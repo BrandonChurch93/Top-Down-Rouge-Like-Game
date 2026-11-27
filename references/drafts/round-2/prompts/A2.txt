@@ -1,0 +1,21 @@
+A single wide 16:9 landscape image: one frame of gameplay from a top-down action roguelite video game, shown exactly as the player would see it during a run, but with no interface of any kind.
+
+STYLE REFERENCE: image 1 is an earlier picture from this same game. Match its rendering style exactly: the way things are drawn or rendered, the level of detail, the line and edge quality, the way light and shadow are handled, and the size and clarity of the figures. Use it for style only. Do not reuse its setting, its enemies, its colours or its layout; everything shown is described below.
+
+LOOK (this defines the whole picture): a hand-drawn, hand-painted 2D illustration style, like a premium hand-animated 2D action game. Bold black brush-ink outlines and heavy inked shadows, confident angular shapes, flat and softly painted areas of saturated colour, visible brush texture. No 3D rendering, no photorealism, no pixels.
+
+CAMERA: the game's fixed camera, high above the ground and looking steeply down at it (a top-down three-quarter view, about 65 degrees). The ground fills the entire frame from edge to edge: no horizon, no sky. Everything is drawn at one consistent scale across the frame, as in a game view, with everything in sharp focus.
+
+THE MOMENT: in the exact centre of the frame, one armoured knight rides a horse at full gallop. He is about one-eighth of the frame's height and is the single most readable figure in the picture. He wears steel plate armour with gold trim, a long crimson cloak and a crimson plume, and carries a lance; his horse is dark brown with a crimson-and-gold caparison. The horse is an ordinary horse. A huge horde of enemies, well over a hundred of them, closes in on him from every side and from every edge of the frame. The horde is densest toward the edges and thins into a ragged cleared ring around the knight where his weapons have cut enemies down. The enemies come in distinct kinds and sizes: bandage-wrapped tomb guards with curved bronze swords; swarms of large iridescent blue-green scarab beetles; hooded sand-wraiths trailing dust behind them; and two or three elite giant scorpions with armoured black shells, three times the size of the others.
+
+WEAPONS, all firing at once on their own: a ring of six crackling blue-white lightning orbs spinning in orbit around the knight, lighting the sand beneath them; a fan of ice-blue crystal shards flying outward into the horde with frosty trails; and one tall spinning whirlwind of blue-white wind tearing through a cluster of enemies and flinging them into the air.
+
+PICKUPS on the ground: in the cleared ring and where enemies have fallen, dozens of small glowing experience gems in emerald green and magenta, a scattering of gold coins, and one treasure chest.
+
+SETTING: desert ruins at sunset: warm orange sand rippled by wind, long violet-blue shadows, fallen sandstone columns, cracked paving stones, the half-buried hand of a colossal statue, and a turquoise oasis pool ringed with palm trees seen from above.
+
+COLOUR: glowing orange and amber sand with violet-blue shadows; bone white, bronze, iridescent blue-green and black for the enemies; crimson and gold for the knight, and cold blue-white reserved for his weapons. Warm, dramatic sunset light, rich in colour.
+
+READABILITY: the knight, every enemy, every projectile and every pickup is big and clear enough to read at a glance on a phone screen. The knight and his weapon effects carry the brightest, most distinct colours in the picture so he is never lost in the crowd. The ground is calmer and lower in contrast than the characters standing on it. Enemy kinds can be told apart by silhouette alone.
+
+STRICTLY EXCLUDED: any user interface. No health bars, no numbers, no icons, no minimap, no buttons, no cursor, no text, no letters, no writing of any kind, no logo, no watermark, no border, no frame, no panels. All designs are original; do not copy characters or art from any existing game.

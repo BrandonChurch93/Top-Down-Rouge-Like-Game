@@ -11,5 +11,22 @@ One folder per reference round (`round-1/`, `round-2/` and so on). The chat that
 | E | 1 | Frostbound Pixels: modern high-definition pixel art with lighting on top. A frozen northern tundra; whites and blues, fire weapons. Crisp and adventurous. |
 | F | 1 | Living Manuscript: a medieval manuscript painting come alive, flat ink and gold leaf on vellum. Snails, rabbits and sun-faced imps as enemies. Witty and charming. |
 | Round 1 Sheet | 1 | Contact sheet of A to F with their codes. |
+| A1 | 2 | Ink style (A): sunlit castle ruins, flaming axes and fire. |
+| A2 | 2 | Ink style (A): desert at sunset, lightning orbs and ice. |
+| A3 | 2 | Ink style (A): swamp boss fight, close view. |
+| C1 | 2 | Realistic style (C): sunlit castle ruins, flaming axes and fire. |
+| C2 | 2 | Realistic style (C): desert at sunset, lightning orbs and ice. |
+| C3 | 2 | Realistic style (C): swamp boss fight, close view. |
+| E1 | 2 | Pixel style (E): sunlit castle ruins, flaming axes and fire. |
+| E2 | 2 | Pixel style (E): desert at sunset, lightning orbs and ice. |
+| E3 | 2 | Pixel style (E): swamp boss fight, close view. |
+| AC1 | 2 | Fusion of A and C on the sunlit castle ruins: realistic rendering with A's saturated colour. |
+| AE1 | 2 | Fusion of A and E on the sunlit castle ruins: pixel art with ink outlines. |
+| CE1 | 2 | Fusion of C and E on the sunlit castle ruins: pixel figures in a realistically lit world. |
+| ACE1 | 2 | Fusion of A, C and E on the sunlit castle ruins. |
+| Round 2 Sheet | 2 | Contact sheet of all thirteen Round 2 pictures with their codes. |
+| Round 2 Close Look | 2 | The knight cut out at full size from A1, E1, C1, AC1, AE1, CE1 and ACE1, side by side. |
 
 File prefix: Rougelite-Game, the title of the reference chat without its stage tag, as Brandon typed it on Nov 27, 2026 (house rules, Project names).
+
+Fusion codes (added in Round 2, not in REFERENCE-PLAN.md): the letters of the directions mixed, then a number, for example AC1.
