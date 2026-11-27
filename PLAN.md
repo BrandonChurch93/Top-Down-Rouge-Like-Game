@@ -80,7 +80,7 @@ What reviewers hold against the two games' pictures (STATED; sources in the rese
 
 The research and Project Planner's proposals for those systems are in `research/Top-Down Roguelike - Systems research and proposals.md`, with the seven topic reports and the source check in `research/systems/`. Every item in them is a proposal; none is decided until Brandon says so.
 
-## Brandon's answers of the evening of Nov 27, 2026 (Mountain Time)
+## Brandon's answers of about 4:30 PM MT, Nov 27, 2026
 
 Given after he read the systems research. Each line is his sentence; readings of dictated words are in brackets.
 
