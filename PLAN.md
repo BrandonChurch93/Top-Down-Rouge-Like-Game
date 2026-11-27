@@ -80,15 +80,30 @@ What reviewers hold against the two games' pictures (STATED; sources in the rese
 
 The research and Project Planner's proposals for those systems are in `research/Top-Down Roguelike - Systems research and proposals.md`, with the seven topic reports and the source check in `research/systems/`. Every item in them is a proposal; none is decided until Brandon says so.
 
+## Brandon's answers of the evening of Nov 27, 2026 (Mountain Time)
+
+Given after he read the systems research. Each line is his sentence; readings of dictated words are in brackets.
+
+- On the short list of proposals (18 weapons in six elements, the mount, 12 enemy behaviours with 10 regular enemies and 4 elites or bosses per landscape, run length, one earned currency, the sound plan): "I liked everything you mentioned above the decisions that shaped the most"
+- The browser version and saved progress: "Regarding the Safari version, that's really just for people checking out my portfolio. It's OK if they lose their same data the whole point is you checked out the game now you can download it on your mobile device if you'd like" [same data = save data]
+- Price: "Yeah, I don't plan to charge money for anything on this game. It will just be free to anyone who wants to play it." Later in the same message: "I'm not opposed to having a free trial and then selling it for like three bucks what are your honest thoughts here?" Not settled; free unless he says otherwise.
+- Unlocking mounts: "you unlock a mouth after beating a certain area I actually like that idea" [mouth = mount]
+- How the mount works: "What I think happens is there are six different mountains in the game like different animals maybe or something these kids just be purely cosmetic for the sake of balancing. And then throughout the run, they get different mutations based on what you choose so they're getting stronger as you get stronger maybe leaving a trail of fire behind them if you choose like the fireball spell or something for example" [mountains = mounts]
+- Run length: "I agree with the run length I think 8 to 10 minutes is probably good for each level with 15 minutes being for the final level that unlocks the next portion of the game"
+- Orientation and iPad: "I agree with your phone orientation. We also need to consider iPad to me being someone who owns a phone, an iPad, and a computer. I only play mobile games on iPad and I feel like a lot of people will be in the same boat." The orientation he agreed with: upright by default on a phone, with sideways available.
+- Blood: "For the blood, I'm all for blood, but we don't have to have it there, especially if that changes the rating because of Gore as long as the deaths look cool they don't have to be super gory"
+- Naming: "I think we should differentiate the naming conventions of them so we don't get confused." (the starting weapon against the weapons, skills or abilities picked during a run)
+
+Still open from that message: the words for the things picked in a run; whether mount mutations follow the weapons picked or have their own cards; the ElevenLabs credit budget (he asked for a recommendation; no number is set); free against a free trial with one purchase.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
 
 - The name.
-- When the mount mutates: during a run from card picks, between runs as an unlock, or both.
-- How many mount mutations.
+- Whether mount mutations follow the weapons picked or have their own cards. (Mounts unlock between runs and mutate during a run: answered, see his answers above.)
+- Which six animals the mounts are, and how many mutations.
 - Whether the knight is the only playable character.
-- Which way a phone is held: upright or sideways.
 
 Needed before the build kit is written:
 
