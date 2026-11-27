@@ -1,0 +1,19 @@
+A single wide 16:9 landscape image: one frame of gameplay from a top-down action roguelite video game, shown exactly as the player would see it during a run, but with no interface of any kind.
+
+LOOK (this defines the whole picture): a luminous, glow-on-darkness stylised look. The world is nearly black and everything that matters in play gives off its own light. Shapes are clean and simple with smooth gradients; enemies read as dark silhouettes edged with coloured rim light and lit from within by glowing eyes and cores; weapon effects are intense streaks of light with soft bloom that spill coloured light onto the ground. Not realistic, not pixel art, not a daylight scene.
+
+CAMERA: the game's fixed camera, high above the ground and looking steeply down at it (a top-down three-quarter view, about 65 degrees). The ground fills the entire frame from edge to edge: no horizon, no sky. Everything is drawn at one consistent scale across the frame, as in a game view, with everything in sharp focus.
+
+THE MOMENT: in the exact centre of the frame, one armoured knight rides a horse at full gallop. He is about one-eighth of the frame's height and is the single most readable figure in the picture. His armour is dark but every edge is traced in warm gold-white light, with a glowing gold visor slit; his horse is dark with a softly glowing white mane and tail and glowing hoof-prints left behind it. The horse is an ordinary horse. A huge horde of enemies, well over a hundred of them, closes in on him from every side and from every edge of the frame. The horde is densest toward the edges and thins into a ragged cleared ring around the knight where his weapons have cut enemies down. The enemies come in distinct kinds and sizes: fungal walkers with wide glowing magenta caps for heads; swarms of knee-high beetles with paired violet glowing eyes and violet-lit shells; tall, thin thorn-vine stalkers with glowing red hearts; and two or three elite behemoths shaped like enormous walking mushrooms, three times the size of the others, with pulsing magenta gills.
+
+WEAPONS, all firing at once on their own: a ring of six gold-white crescent blades of light spinning in orbit around the knight; a fan of bright lime-white arrows of light flying outward into the horde with long glowing trails; and one radial sunburst blast of gold-white light erupting in a cluster of enemies, throwing their silhouettes outward.
+
+PICKUPS on the ground, in the cleared ring and where enemies have fallen: dozens of small glowing experience gems, a scattering of coins, and one treasure chest. The gems are small bright cyan and green lights with halos; the coins are warm gold glints; the chest glows gold from its seams.
+
+SETTING: the floor of an ancient bioluminescent forest at night. Dark roots and stones, patches of softly glowing teal moss, clusters of giant mushrooms glowing cyan, drifting motes of glowing spores, and shallow black pools that mirror the lights above them.
+
+COLOUR AND MOOD: black and deep indigo ground; cyan and teal for the environment's glow; magenta, violet and red for the enemies; gold-white and lime reserved for the knight and his weapons. The mood is mysterious, magical and electric.
+
+READABILITY: the knight, every enemy, every projectile and every pickup is big and clear enough to read at a glance on a phone screen. The knight and his weapon effects carry the brightest, most distinct colours in the picture so he is never lost in the crowd. The ground is calmer and lower in contrast than the characters standing on it. Enemy kinds can be told apart by silhouette alone.
+
+STRICTLY EXCLUDED: any user interface. No health bars, no numbers, no icons, no minimap, no buttons, no cursor, no text, no letters, no writing of any kind, no logo, no watermark, no border, no frame, no panels. All designs are original; do not copy characters or art from any existing game.

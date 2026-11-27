@@ -1,0 +1,19 @@
+A single wide 16:9 landscape image: one frame of gameplay from a top-down action roguelite video game, shown exactly as the player would see it during a run, but with no interface of any kind.
+
+LOOK (this defines the whole picture): a stylised 3D render, like a premium stylised 3D game seen in miniature. Chunky, rounded, toy-like character models with simple big shapes, smooth matte clay-and-painted-wood materials, soft global illumination, gentle contact shadows and ambient occlusion, clean bright rendering. Not realistic, not flat 2D, not pixel art.
+
+CAMERA: the game's fixed camera, high above the ground and looking steeply down at it (a top-down three-quarter view, about 65 degrees). The ground fills the entire frame from edge to edge: no horizon, no sky. Everything is drawn at one consistent scale across the frame, as in a game view, with everything in sharp focus.
+
+THE MOMENT: in the exact centre of the frame, one armoured knight rides a horse at full gallop. He is about one-eighth of the frame's height and is the single most readable figure in the picture. He is a stout little figure in rounded white-and-royal-blue armour with a tall red plume and a blunt lance; his horse is a chunky cream-coloured horse with a blue blanket. The horse is an ordinary horse. A huge horde of enemies, well over a hundred of them, closes in on him from every side and from every edge of the frame. The horde is densest toward the edges and thins into a ragged cleared ring around the knight where his weapons have cut enemies down. The enemies come in distinct kinds and sizes: round-bodied goblin raiders wearing cooking pots as helmets and waving clubs; pumpkin-headed scarecrows in patchwork armour with pitchforks; fat angry striped bees hovering just above the ground and casting small shadows; and two or three big ogre elites, each carrying a barn door as a shield, three times the size of the goblins.
+
+WEAPONS, all firing at once on their own: a ring of five round painted shields spinning in orbit around the knight; a fan of chunky crossbow bolts flying outward into the horde, each with a clean white speed streak; and one big powder-keg explosion bursting in a cluster of enemies, a stylised orange-and-yellow blast with rounded smoke puffs, tossing goblins into the air.
+
+PICKUPS on the ground, in the cleared ring and where enemies have fallen: dozens of small glowing experience gems, a scattering of coins, and one treasure chest. The gems are chunky faceted crystals in bright cyan and pink; the coins are fat gold discs; the chest is a rounded red-and-gold toy chest.
+
+SETTING: sunny storybook farmland at midday. Bright green meadow grass, a patch of golden wheat partly trampled, a pale dirt road, low wooden fences, round haystacks, a few apple trees seen from above, and the long shadow of a windmill's sails falling across the field.
+
+COLOUR AND MOOD: fresh grass green and sunflower yellow for the ground with soft sky-blue shadows; purples, oranges and dark reds for the enemies; white, royal blue and red for the knight. The mood is cheerful, playful and punchy.
+
+READABILITY: the knight, every enemy, every projectile and every pickup is big and clear enough to read at a glance on a phone screen. The knight and his weapon effects carry the brightest, most distinct colours in the picture so he is never lost in the crowd. The ground is calmer and lower in contrast than the characters standing on it. Enemy kinds can be told apart by silhouette alone.
+
+STRICTLY EXCLUDED: any user interface. No health bars, no numbers, no icons, no minimap, no buttons, no cursor, no text, no letters, no writing of any kind, no logo, no watermark, no border, no frame, no panels. All designs are original; do not copy characters or art from any existing game.
