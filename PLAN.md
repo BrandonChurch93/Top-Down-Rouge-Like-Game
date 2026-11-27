@@ -116,6 +116,12 @@ Settled by these words: the game is free; iPad is a custom experience from the s
 
 Proposals written in answer are in `research/round2/` once committed. None is decided until Brandon says so.
 
+## Brandon's words of about 4:52 PM MT, Nov 27, 2026
+
+- Unlocks and staying power: "one thing to keep the user on playing the game I think there should be unlocked when it comes to the currencies cosmetic different players that look different, have different armor, we should probably get the weapons behind a currency, unlock as well if anything else you can think I mean game currency by the way, not actual US dollars just wanna make sure there's enough content here to keep the game interesting level wise and purchase wise that they keep playing even after they have finished it. I'm open to maybe having like 20 different cosmetics for the player and open other types of cosmetics that we may have not considered user interfaces, and so on the user interface might be kind of weird."
+
+Readings: unlocks are bought with the game's earned currency, never real money; player looks with different armour, about 20 ("like 20" is not a fixed count); weapons are unlocked with currency too; he asked what else could be unlocked; he doubts interface skins. This replaces the earlier proposal that weapons unlock by play and never by gold.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
