@@ -12,10 +12,14 @@ Brandon's order, 27 Nov 2026: "Run the motion test on A and ACE1 with a few hund
 - One scene (sunlit castle ruins), one knight on a horse on autopilot (drag or WASD to steer),
   300 enemies by default (boar-headed raiders, gargoyle hounds, ogre-knights), three automatic
   weapons (orbiting flaming axes, fire-arrow fans, fire explosions), gem and coin pickups.
-- Two looks from the same engine, switched with `?style=A` or `?style=ACE`:
+- Looks from the same engine, switched with `?style=A`, `?style=ACE` or `?style=ACE2`:
   - A: figures as drawn, soft blob shadows, modest additive glow on fire.
   - ACE1: cast silhouette shadows, a half-resolution light map multiplied over the world
     (fire lights the ground and the enemies near it, gems give small cool lights), embers, smoke.
+  - ACE2 (`?style=ACE2`, added after Brandon's first look): the ACE1 figures and effects on a
+    brighter field. The ground picture is brightened offline (`assets/ACE/ground_bright.jpg`,
+    no runtime cost) and the ambient light is lifted from 0.84/0.78/0.69 to 0.90/0.875/0.82, so
+    weapons and explosions still light the ground and the enemies near them.
 - Not included: per-figure normal-map lighting (figures are lit as flat cards by the light map),
   sound, any interface beyond the test readout, any game rules.
 
@@ -23,7 +27,7 @@ Brandon's order, 27 Nov 2026: "Run the motion test on A and ACE1 with a few hund
 
 Serve this folder with any static server and open `index.html`.
 
-- `?style=A|ACE` `&n=300` (100 to 800) `&hud=1|0` `&warm=<seconds>` `&seed=1`
+- `?style=A|ACE|ACE2` `&n=300` (100 to 800) `&hud=1|0` `&warm=<seconds>` `&seed=1`
 - `&fx=-lightmap,-shadows,-embers,-smoke` turns single effects off to see their cost.
 - PixiJS 8.23.0 from jsdelivr, with the same version in `vendor/` as fallback.
 

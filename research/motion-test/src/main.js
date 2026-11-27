@@ -56,7 +56,7 @@ function fit() {
 fit();
 if (!capture) window.addEventListener('resize', fit);
 
-const art = await loadArt(q.get('art') || style.art);
+const art = await loadArt(q.get('art') || style.art, style.groundFile);
 const fxTex = makeFxTextures();
 const game = new Game(app, art, fxTex, style, { n, seed });
 for (let i = 0, steps = Math.round(warm * 60); i < steps; i++) game.step();
@@ -172,7 +172,7 @@ function setupHud() {
   let curN = n;
   const link = (key) => { const p = new URLSearchParams(location.search); p.set('style', key); p.set('n', String(curN)); return '?' + p.toString(); };
   el.innerHTML = `<div class="row"><span class="lbl">Style</span>
-    <a class="sw" data-k="A">A</a><a class="sw" data-k="ACE">ACE1</a>
+    <a class="sw" data-k="A">A</a><a class="sw" data-k="ACE">ACE1</a><a class="sw" data-k="ACE2">ACE2</a>
     <span class="lbl gap">Enemies</span>
     <button class="pm" data-d="-100" aria-label="Fewer enemies">&minus;</button><span class="nv" id="hudn"></span><button class="pm" data-d="100" aria-label="More enemies">+</button></div>
     <div class="nums"><span id="hfps"></span><span id="hlow"></span><span id="hms"></span><span id="hspr"></span></div>`;

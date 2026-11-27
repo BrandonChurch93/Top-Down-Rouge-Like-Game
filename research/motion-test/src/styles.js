@@ -58,6 +58,16 @@ export const STYLES = {
     smoke: true,
   },
 };
+// ACE2: the ACE1 figures and effects on a brighter field. The ground picture is brightened offline
+// (no runtime cost) and the ambient is lifted, so fire still has room to light the ground and figures.
+STYLES.ACE2 = {
+  ...STYLES.ACE,
+  key: 'ACE2', label: 'ACE2', title: 'Lit world, bright',
+  groundFile: 'ground_bright.jpg',
+  ambient: [0.90, 0.875, 0.82],
+  castAlpha: 0.5,
+  spill: 0.2, boomSpill: 0.6,
+};
 
 const FX_KEYS = ['shadows', 'blob', 'lightmap', 'embers', 'smoke', 'dust', 'glow', 'spill', 'gemGlow', 'glint', 'deathBurst', 'scorch', 'shake'];
 const NUMERIC_OFF = { spill: 0, gemGlow: 0, glint: 0, scorch: 0, shake: 0 };

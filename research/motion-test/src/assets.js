@@ -21,7 +21,7 @@ async function fetchJson(url) {
 
 // Loads assets/<dir>/manifest.json, atlas.json, atlas.png and the ground.
 // Falls back to PLACEHOLDER if the style's assets are not packed yet.
-export async function loadArt(dir) {
+export async function loadArt(dir, groundFile) {
   let base = `./assets/${dir}/`;
   let manifest;
   try {
@@ -35,7 +35,7 @@ export async function loadArt(dir) {
   const atlas = await fetchJson(base + (manifest.atlas || 'atlas.json'));
   const [atlasImg, groundImg] = await Promise.all([
     loadImage(base + atlas.image),
-    loadImage(base + (manifest.ground || 'ground.png')),
+    loadImage(base + ((dir !== 'PLACEHOLDER' && groundFile) || manifest.ground || 'ground.png')),
   ]);
   const atlasSource = new ImageSource({ resource: atlasImg, autoGenerateMipmaps: true, scaleMode: 'linear' });
   const groundSource = new ImageSource({ resource: groundImg, scaleMode: 'linear' });

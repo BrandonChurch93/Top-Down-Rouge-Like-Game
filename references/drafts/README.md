@@ -24,6 +24,7 @@ One folder per reference round (`round-1/`, `round-2/` and so on). The chat that
 | AE1 | 2 | Fusion of A and E on the sunlit castle ruins: pixel art with ink outlines. |
 | CE1 | 2 | Fusion of C and E on the sunlit castle ruins: pixel figures in a realistically lit world. |
 | ACE1 | 2 | Fusion of A, C and E on the sunlit castle ruins. |
+| ACE2 | Motion test | Not a reference picture: a preset in `research/motion-test` (`?style=ACE2`). ACE1's figures and effects on a brighter field, with weapon and explosion light kept. Listed so the code is not reused. |
 | Round 2 Sheet | 2 | Contact sheet of all thirteen Round 2 pictures with their codes. |
 | Round 2 Close Look | 2 | The knight cut out at full size from A1, E1, C1, AC1, AE1, CE1 and ACE1, side by side. |
 
