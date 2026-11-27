@@ -1,0 +1,95 @@
+# Plan
+
+Written by Project Planner on Nov 27, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known.
+
+Every quote below is Brandon's, Nov 27, 2026, unless it says otherwise. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
+
+## Name
+
+Not picked. Brandon on the two names Project Planner offered (Steedshift, Hoofstorm): "I think we can do a bit better than that!"
+
+Until he picks, the working title is "Top-Down Roguelike". The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
+
+## What is built
+
+- "a top down rogue light game tons of enemies coming at you in different waves getting harder" [rogue light = roguelite]
+- "think vampire survivors or Survivor!.io"
+- "time runs, chess, experience levels that give you cards that you can select new abilities, maxed out abilities, confused together" [timed runs, chests, level-up cards that give new abilities, and maxed-out abilities fused together]
+- "we should take both of those games smash them together take what's best about both and improve upon everything"
+- "The graphics should look better, it should have a bunch of levels, enemies should be really nice, spawning should be really good. The weapon should all look really good and actually be useful in game."
+- The player: "you're like a night riding on a horse so there's like some mutations that could affect the horse maybe turning it into a different type of animal or shooting out stuff as well. I think that would be a really cool fun idea." [night = knight]
+- Other characters: "playable characters I don't really have many in mind"
+
+## Where it runs and what Brandon receives
+
+- "I want to be played in browser, but I'm also not opposed to turning it into a mobile application"
+- "This will still be a video showcase at the end where we showcasing the game."
+- "I'd want it to be on both android and Apple stores."
+
+So far that is: the game, playable in a browser; a showcase film of it; and later, releases on the Google and Apple stores. The exact list of delivered files is settled when the build kit is written.
+
+## Counts
+
+Project Planner proposed the levels, landscapes, weapons, passives and fusions at about 12:45 PM MT. Brandon's answer: "I like everything that you propose to your except for the name".
+
+| What | Count | Status |
+|---|---|---|
+| Levels | 60 | Proposed by Project Planner, approved by Brandon |
+| Landscapes | 6, with 10 levels on each | Proposed by Project Planner, approved by Brandon |
+| Weapons | 18, each with one evolved form | Proposed by Project Planner, approved by Brandon |
+| Passives | 12 | Proposed by Project Planner, approved by Brandon |
+| Fusions of two weapons | 6 | Proposed by Project Planner, approved by Brandon |
+| Weapon looks to draw | 42 (18 base, 18 evolved, 6 fused) | Follows from the three rows above |
+| Regular enemies per landscape | 8 to 12 | Working range. Proposed by Project Planner at about 12:30 PM MT from other games' numbers, in an earlier message than the one Brandon answered. He has not named a number |
+| Bosses and elites per landscape | 3 to 6 | Working range, same as the row above |
+| Mount mutations | Not set | Open |
+| Playable characters | The knight on the horse. Whether there are others is open | Open |
+
+Why 10 levels per landscape: the levels on one landscape differ by enemy mix, map shape, run length and bosses, not by new ground art. Repetition is a stated criticism of Survivor.io, so no landscape is stretched further than that.
+
+Both games Brandon named use 6 weapon slots and 6 passive slots and offer 3 cards on level up (STATED by guides and wikis; sources in the research file). Whether this game keeps those numbers is not settled.
+
+## The road to the stores
+
+Proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered with "I like everything". He has not objected. Treat it as the working path until he confirms it:
+
+- Build the browser game with web technology, with the game logic kept separate from the drawing.
+- Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine.
+- The iPhone build runs on Brandon's MacBook. MEASURED: the project files generate in the cloud, but the build needs Xcode, which only runs on a Mac.
+- Move to Unity through Claude Code only if tests on real phones show the wrapped game cannot hold up. Phone performance is UNKNOWN until then.
+
+Only Brandon can: pay Apple's 99 USD per year and Google's one-time 25 USD, verify his identity, recruit the 12 testers Google requires for 14 days, answer the store forms, hold the signing keys and press submit.
+
+Whether the store release belongs to this project or to a later one is open.
+
+## The look
+
+Brandon has named no art style and no picture to match. His words on the bar are under "What is built". The reference rounds exist to find the look; see `references/REFERENCE-PLAN.md`.
+
+What reviewers hold against the two games' pictures (STATED; sources in the research file), given as background and not as Brandon's rules:
+
+- Vampire Survivors: basic art and maps, and things get hard to read when the screen is crowded.
+- Survivor.io: very small enemies and projectiles that are hard to see.
+
+## Open, for Brandon
+
+Needed during the reference rounds:
+
+- The name.
+- When the mount mutates: during a run from card picks, between runs as an unlock, or both.
+- How many mount mutations.
+- Whether the knight is the only playable character.
+- Which way a phone is held: upright or sideways.
+
+Needed before the build kit is written:
+
+- The quality clock: 12, 24 or 36 hours.
+- The final resolution of the showcase film.
+- The sound plan and the ElevenLabs credit budget, or none.
+- The review stops.
+- What is cut.
+- Whether the store release is in this project.
+
+## Not decided here
+
+Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet.
