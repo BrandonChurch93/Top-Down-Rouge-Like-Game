@@ -1,0 +1,9 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Draw six single objects to match its hand-drawn and hand-painted 2D art exactly: bold black brush-ink contours, heavy inked shadows, angular shapes, saturated jewel-like colours, confident inky comic style. Use bold forms and simple details that hold up at small in-game scale. Nothing else from the reference scene.
+
+CONTENT: exactly six separate, isolated objects in a 3-column by 2-row relaxed grid. Keep each item centered in its own equally sized grid cell, with very generous transparent space between items and at image edges. Nothing is cut off. Use one object per cell, never multiples. View as from the game camera steeply looking down, in top-down three-quarter view except the axe as specified below. The cell order is required, left to right top row then bottom row:
+
+TOP LEFT: one flaming double-bitted battle axe seen flat from directly above, its two mirrored edges united by one central long handle. Rich orange fire hugs both blade edges, with an unbroken outer silhouette; no detached sparks. It will spin on its own pivot. TOP MIDDLE: one long fire arrow aimed horizontally right, with a short small attached flame around its arrowhead. The shaft is continuous with a visible fletched tail on the left. TOP RIGHT: one faceted pointed cyan crystal gem. BOTTOM LEFT: one faceted pointed violet crystal gem matching the cyan gem's shape and size. BOTTOM MIDDLE: one round gold coin, seen slightly from above and showing its rim, single coin only. BOTTOM RIGHT: one small closed wooden treasure chest with gold bands and an understated central latch.
+
+Completely transparent everywhere outside each object's actual silhouette: no ground, no base, no cast shadow, no dust, no glow spilling outside, no trails, no scattered particles, no grid lines, no frame borders, no numbers, no text, no labels.

@@ -1,0 +1,11 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Match the rendering style of the fiery explosion and billowing smoke in image 1: crisp high-definition volumetric flame and dark smoke with bold readable shapes, rich orange-yellow fire cores and textured charcoal smoke (no pixel grid). Do not include anything else from image 1: no ground, no characters, no weapons, no pickups.
+
+CONTENT: six animation frames of one fire explosion sequence, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each frame's effect is strictly centred inside its own equal grid cell with generous empty transparent space around it so nothing touches a cell boundary, nothing overlaps a neighbour, and nothing is cut off at the image edge.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees).
+
+THE SIX FRAMES of the explosion, in order: 1) small compact white-hot ignition flash at the centre of the cell; 2) bright expanding yellow-orange fireball bursting outward; 3) full-size roaring fireball, bright orange and yellow with sharp licks of flame; 4) fireball breaking up into ragged flames with dark charcoal smoke curling around the edges; 5) mostly billowing dark grey-brown smoke cloud with a few glowing orange embers inside; 6) thin fading translucent grey smoke wisps dissipating.
+
+Transparent background everywhere outside the flames and smoke: no ground, no scorch mark, no baked outer halo glow beyond the flame itself, no cast shadow, no grid lines, no frame borders, no numbers, no text, no labels.

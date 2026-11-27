@@ -1,0 +1,9 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Draw a single fire explosion effect such as the one in image 1. Exactly match the hand-drawn, hand-painted 2D style of image 1: bold black brush-ink contours, heavy inked shadows, angular flame shapes, saturated red-orange-yellow colour, like a premium inked comic. The smoke is warm to charcoal grey. Do not draw anything else from the reference.
+
+CONTENT: exactly six successive stages of ONE fire explosion, arranged in a neat 3 columns by 2 rows grid, read left to right, top row then bottom row. Equal grid cells on the 16:9 sheet. Pin each stage to the exact geometric center of its own cell so the central point never jumps when animated. Large generous transparent margin on every side of every cell, including the largest explosion; nothing touching any cell edge or the sheet edge. No two stages overlap. Viewed from the game's high camera, about 65 degrees down, the explosion spreads out in a radial three-quarter overhead pattern.
+
+SIX FRAMES, in order: 1) small white-hot flash with short orange points, no smoke; 2) bright expanding yellow fireball with an orange contour, clearly larger than frame 1; 3) full-sized orange and yellow fireball with sharp licks of flame, the biggest flame frame; 4) fireball breaking up into pockets of orange flame, with dark smoke beginning at the edges, at the same center; 5) mostly inked dark smoke with a few orange embers, no bright central fireball; 6) thin fading smoke wisps and transparent space around them, no embers. Stage 6 still has clearly visible but sparse wisps. The effect is stylistically crisp, with no broad soft glow outside its visible shapes.
+
+Transparent background everywhere outside each effect, including the spaces between wisps. No ground, no cast shadow, no figures, no scene, no grid lines, no frame borders, no numbers, no text, no labels.

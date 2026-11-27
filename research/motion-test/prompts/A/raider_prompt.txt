@@ -1,0 +1,13 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Draw a stocky boar raider matching its inked-and-painted art exactly: bold black brush-ink contours, heavy inked shadows, confident angular forms, saturated local colour, selective hand-painted highlights, like a premium inked comic. Match the characteristic figure outline weight. Only the one raider is shown, without other contents of image 1.
+
+CONTENT: exactly four successive walk-cycle animation frames of the same raider, arranged in a neat grid of 2 columns and 2 rows, read left to right, top row then bottom row. Each individual is centered in its cell and fully visible from head to feet and from shield to weapon tip. Generous empty margins between frames and at every edge. No overlap. Use large distinct color blocks and a strong, clear silhouette that will be readable at 46 pixels tall.
+
+THE CHARACTER, identical in every frame: stocky humanoid with a brown boar's head with broad snout and ivory tusks, rust-red leather jerkins and dark iron scraps, a single crude cleaver in the right hand, one small round wood-and-iron shield in the left hand. Same size, proportions, pose angle, armour, weapons and colors in all four frames. Keep the shield and cleaver on the same hand, always visible; no extra weapons or hands.
+
+VIEW: the game's camera high above and looking steeply down, a top-down three-quarter view about 65 degrees, the same view from which the figures are seen in image 1. The raider's head, cleaver and feet point to the RIGHT in all four frames; he is walking right in every pose. Not a front view.
+
+THE FOUR FRAMES, in order: 1) near foot reaching right ready for heel contact and far foot trailing; 2) near foot planted under the body and far foot passing below the hip; 3) far foot reaching right ready for heel contact, near foot trailing; 4) far foot planted under the body while near foot passes below the hip, returning to frame 1. Short heavy steps, slight bob and restrained opposing arm swings. Keep the head angle, angle of torso and volumes constant.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow, no grid lines, no frame borders, no numbers, no text, no labels.

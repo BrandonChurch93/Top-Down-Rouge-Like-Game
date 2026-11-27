@@ -1,0 +1,15 @@
+A sprite sheet of six separate game items on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Match the drawing style of the flaming axes, fire arrows, crystal gems, gold coins and treasure chest in image 1: bold crisp black ink outlines and strong saturated colours combined with fine high-definition detail, realistic metal, wood, crystal and flame textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid). Do not include anything else from image 1: no ground, no characters, no enemies.
+
+CONTENT: six completely separate objects arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row, well apart with generous empty transparent space around each object so none touch each other or the image edges.
+
+THE SIX OBJECTS, in exact grid order:
+Top-left (row 1, col 1): a double-bitted flaming battle axe wreathed in bright orange-yellow fire along both curved blades, seen flat from directly above so it can be spun in 2D, no baked outer halo beyond the flame itself.
+Top-middle (row 1, col 2): a single fire arrow oriented horizontally pointing strictly to the RIGHT, with a wooden shaft, fletching on the left, and a sharp steel arrowhead wrapped in a short compact lick of orange-yellow flame on the right, no long trail and no outer halo beyond the flame itself.
+Top-right (row 1, col 3): a single faceted cyan crystal experience gem, crisp geometric facets, bright cyan and ice-blue.
+Bottom-left (row 2, col 1): a single faceted violet crystal experience gem, crisp geometric facets, rich purple and bright violet.
+Bottom-middle (row 2, col 2): a single round stamped gold coin with metallic sheen and embossed rim.
+Bottom-right (row 2, col 3): a single small closed wooden treasure chest bound with ornate gold-and-iron bands and a front lockplate, seen from the game's top-down three-quarter view (about 65 degrees).
+
+Transparent background everywhere outside the six objects: no ground, no cast shadow, no outer glow aura, no grid lines, no frame borders, no numbers, no text, no labels.

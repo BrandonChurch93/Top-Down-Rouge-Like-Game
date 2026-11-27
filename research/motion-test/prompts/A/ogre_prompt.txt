@@ -1,0 +1,13 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. Draw an ogre-knight matching its hand-drawn, hand-painted 2D art exactly: bold black brush-ink contours, heavy inked shadows, confident angular shapes and saturated colors like a premium inked comic. Match the distinctive figure outline weight, armour strokes and broad colour blocks. Only the ogre is shown, without other elements from image 1.
+
+CONTENT: exactly four successive walk-cycle animation frames of the same armoured ogre-knight, arranged in a neat grid of 2 columns and 2 rows, read left to right, top row then bottom row. Draw his whole body and weapon, centered in each cell. Generous empty space around each pose and at the outer edges, no overlap, no part clipped. Big angular silhouette, distinctly readable at 120 pixels tall.
+
+THE CHARACTER, identical in every frame: hulking ogre in dark dented plate armour with rusty edges, massive layered shoulder pieces, a distinctive horned helm with exactly two outward horns, decisive lit warm grey planes and deep ink shadows. Holds a single massive spiked mace posed over his far shoulder, the mace head pointing behind to the left; the outline is compact enough to fit whole in each frame. Same size, proportions, colors, weapons and appearance across all four frames. No extra arms or weapons.
+
+VIEW: the game's camera high above and looking steeply down, a top-down three-quarter view about 65 degrees, as on the knight in image 1. Ogre's head and feet point to the RIGHT in all four frames. He lumbers to the right, without turning to face the viewer.
+
+THE FOUR FRAMES, in order: 1) near armored boot reaching forward toward the right at heel strike, far boot trailing; 2) near boot bearing the weight beneath the torso; far boot lifts and swings forward; 3) far boot reaching forward toward the right, near boot trailing; 4) far boot bears the weight as the near boot lifts and moves forward, looping into frame 1. Small rhythmic shoulder and torso dip; mace held steady as it rides over his shoulder. Keep head and torso angle fixed. Show four visibly different leg positions but identical armor shapes.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow, no grid lines, no frame borders, no numbers, no text, no labels.

@@ -1,0 +1,13 @@
+A sprite sheet for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The giant armoured ogre-knights in image 1 are the character style to match, and the whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong colour blocks combined with fine high-definition detail, realistic dark dented iron plate armour, weathered bronze/gold trim and leathery skin textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no other enemies, no weapons effects, no pickups.
+
+CONTENT: four animation frames of one looping heavy lumbering walk cycle of the same armoured ogre-knight elite, arranged in a neat grid of 2 columns and 2 rows, read left to right, top row then bottom row. Each frame shows the complete hulking figure with generous empty space around it so no frame touches or overlaps another and nothing is cut off at the image edge.
+
+THE CHARACTER, identical in every frame: a huge, broad-shouldered hulking ogre warrior wearing dark dented plate armour with rusted rivets, massive spiked pauldrons, a dark horned iron helm showing his fierce snarling lower jaw and tusks, and carrying a massive heavy spiked iron mace resting back over his right shoulder with his right hand, left fist clenched at his side. Bold readable silhouette with strong shapes. Same size, same proportions, same colours, same details in all four frames.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the ogre-knights are seen from in image 1. The ogre faces and lumbers to the RIGHT in every frame.
+
+THE FOUR FRAMES of the heavy lumbering stride, in order (looping back from frame 4 to frame 1): 1) left armoured leg stepping forward, right leg back, body leaning slightly into the step, mace dipping slightly on shoulder; 2) passing pose, right foot lifting and passing under the heavy torso, shoulders rising slightly; 3) right armoured leg stepping forward, left leg back, left arm swinging back, mace rocking slightly forward on shoulder; 4) passing pose, left foot lifting and passing under body, returning smoothly toward frame 1. Only the legs, left arm, heavy shoulder sway and slight mace rock change between frames.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow, no grid lines, no frame borders, no numbers, no text, no labels.

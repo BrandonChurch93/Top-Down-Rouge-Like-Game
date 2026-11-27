@@ -1,0 +1,9 @@
+{
+ "style": "ACE",
+ "atlas": "atlas.json",
+ "groundSize": [
+  1672,
+  941
+ ],
+ "ground": "ground.jpg"
+}
