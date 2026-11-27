@@ -94,23 +94,44 @@ Given after he read the systems research. Each line is his sentence; readings of
 - Blood: "For the blood, I'm all for blood, but we don't have to have it there, especially if that changes the rating because of Gore as long as the deaths look cool they don't have to be super gory"
 - Naming: "I think we should differentiate the naming conventions of them so we don't get confused." (the starting weapon against the weapons, skills or abilities picked during a run)
 
-Still open from that message: the words for the things picked in a run; whether mount mutations follow the weapons picked or have their own cards; the ElevenLabs credit budget (he asked for a recommendation; no number is set); free against a free trial with one purchase.
+Still open after that message: the ElevenLabs credit budget (he asked for a recommendation; no number is set). His later words below settle the price and how mutations are chosen.
+
+## Brandon's words of about 4:43 PM MT, Nov 27, 2026
+
+Each line is his sentence; readings of dictated words are in brackets.
+
+- Starting weapons: "I think we should have like four or five of those I'm thinking like a sword like a giant sword, a lance, a flail with like a ball and chain on it with spikes, a bow and arrow, and maybe something involving spells?"
+- Slots: "For the weapons, I see what you mean so we have 18 in total but you can only have six at a time. Are we capping them at just six or are we not counting other things cause a lot of games like this will have things that increase your health in your speed and so on I feel like survivor I owe let you have like eight things." [survivor I owe = Survivor.io] And on six weapons with six relics: "so the 12 slots in total? That seems like a lot how much of our competitors using". He asked; he set no count.
+- Mutations follow the weapons: "Mutations changes to the mount yes, infuse weapons together so while you're upgrading your weapons, you're also upgrading your mouth" [mouth = mount]
+- Mounts: "I was suggesting six different animals by a lot beating the Lords all have the same stats purely cosmetic." [by a lot beating = unlocked by beating]
+- What a mutation is: "if you choose like a fire spell, for example it changes the way your mouth looks, but it also could leave a small stream of fire behind your mouth that enemies can walk through and take damage. That's just an example as a lot of different things that we can do here to stack mutations on top of one another." [mouth = mount]
+- iPad: "I agree on the iPad. It should be addressed as a custom experience from the start."
+- Price: "I agree let's just keep it free. I don't really expect to make a lot of money on this game, but I think it will turn out really nice and premium, especially if we put in the work upfront."
+- Deaths: "I like your proposal on the death scary show by element" [the proposal: deaths shown by element, with a short fading blood spray, no pools, no dismemberment, and a blood setting]
+- ElevenLabs: "You're 11 lab credits is very generous. I'm not opposed to it but we need to have everything documented upfront so we can be sure that we're not wasting credits and getting the actual assets that we need." [11 lab = ElevenLabs] No number is set. No ElevenLabs call is made until he states one.
+- The bar: "One thing that I am worried about this project is quality, user experience, overall fun and enjoyment of playing the game, and balancing all of these have to be done extremely well. The user experience and the user interface has to be super tasteful and Modern and feel like a AAA video game. The graphics themselves have to look amazing much better than the typical games you see in this genre think like Diablo immortal and he look really good! The balancing has to be right. The player actually has to have fun at this. The game can't feel super easy but it also can't feel like brutally hard. We need to do a lot of test testing to really dial that in while we're developing. The particle affects the animations all the weapons have to be fun and look good."
+- Reviews: "They'll probably need to be multiple review steps on this one where I actually played the game in the web browser and figure out what feels fun and what doesn't but the model itself should be able to do a lot of this testing also"
+
+Settled by these words: the game is free; iPad is a custom experience from the start; six mounts are six animals with the same stats, unlocked by beating lords; mutations follow the weapons carried, change the mount's look, add an effect and stack; deaths are shown by element.
+
+Proposals written in answer are in `research/round2/` once committed. None is decided until Brandon says so.
 
 ## Open, for Brandon
 
 Needed during the reference rounds:
 
 - The name.
-- Whether mount mutations follow the weapons picked or have their own cards. (Mounts unlock between runs and mutate during a run: answered, see his answers above.)
-- Which six animals the mounts are, and how many mutations.
+- How many weapons and relics a rider can carry at once.
+- Whether the fifth starting weapon is a spell, and which.
+- Which six animals the mounts are.
 - Whether the knight is the only playable character.
 
 Needed before the build kit is written:
 
 - The quality clock: 12, 24 or 36 hours.
 - His answer on the final resolution of the showcase film (house rule 8: asked before the final render).
-- The sound plan and the ElevenLabs credit budget, or none.
-- The review stops.
+- The ElevenLabs credit budget as a number, after he has read the documented sound list, or none.
+- The review stops. He expects several where he plays the game in the browser; he has not named them.
 - What is cut.
 - Whether the store release is in this project.
 
