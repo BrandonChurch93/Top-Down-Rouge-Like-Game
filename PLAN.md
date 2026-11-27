@@ -71,6 +71,15 @@ What reviewers hold against the two games' pictures (STATED; sources in the rese
 - Vampire Survivors: basic art and maps, and things get hard to read when the screen is crowded.
 - Survivor.io: very small enemies and projectiles that are hard to see.
 
+## Brandon's words of about 4:07 PM MT, Nov 27, 2026
+
+- On the look: "our rouge lite game has finished the over overall looking feel of the game and it's looking really good. I'm happy where it is." [rouge lite = roguelite; over overall looking feel = overall look and feel]
+- On the tone: "The overall look and feel of our game will be like medieval fantasy. It'll be more of a mature game than for kids. kids are welcome to play it, but we're building it with a specific vision in mind that isn't this is a kids game"
+- On what is still to plan: "We still need to figure out the weapons, things like what type of enemies will be in the game, what type of sound effects are needed, I can use royalty, free music, the menu system, the user experience in the interface, the different kind amounts"
+- On the planning itself: "there will be a lot of planning and decision-making here before we actually make the final build."
+
+The research and Project Planner's proposals for those systems are in `research/Top-Down Roguelike - Systems research and proposals.md`, with the seven topic reports and the source check in `research/systems/`. Every item in them is a proposal; none is decided until Brandon says so.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
