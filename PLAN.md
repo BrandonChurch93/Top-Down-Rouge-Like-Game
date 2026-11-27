@@ -2,13 +2,13 @@
 
 Written by Project Planner on Nov 27, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known.
 
-Every quote below is Brandon's, Nov 27, 2026, unless it says otherwise. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
+Text in quotation marks is Brandon's own, from his messages of Nov 27, 2026. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
 
 ## Name
 
 Not picked. Brandon on the two names Project Planner offered (Steedshift, Hoofstorm): "I think we can do a bit better than that!"
 
-Until he picks, the working title is "Top-Down Roguelike". The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
+Until he picks, the working title is Top-Down Roguelike, and exported files use it as their prefix. The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
 
 ## What is built
 
@@ -26,7 +26,7 @@ Until he picks, the working title is "Top-Down Roguelike". The title of the proj
 - "This will still be a video showcase at the end where we showcasing the game."
 - "I'd want it to be on both android and Apple stores."
 
-So far that is: the game, playable in a browser; a showcase film of it; and later, releases on the Google and Apple stores. The exact list of delivered files is settled when the build kit is written.
+So far that is: the game, playable in a browser; a showcase film of it; and, as something he wants, releases on the Google and Apple stores. Every film has a public review page (house rules, Portfolio Live link), so the film brings one with it. The exact list of delivered files is settled when the build kit is written.
 
 ## Counts
 
@@ -34,31 +34,31 @@ Project Planner proposed the levels, landscapes, weapons, passives and fusions a
 
 | What | Count | Status |
 |---|---|---|
-| Levels | 60 | Proposed by Project Planner, approved by Brandon |
-| Landscapes | 6, with 10 levels on each | Proposed by Project Planner, approved by Brandon |
-| Weapons | 18, each with one evolved form | Proposed by Project Planner, approved by Brandon |
-| Passives | 12 | Proposed by Project Planner, approved by Brandon |
-| Fusions of two weapons | 6 | Proposed by Project Planner, approved by Brandon |
-| Weapon looks to draw | 42 (18 base, 18 evolved, 6 fused) | Follows from the three rows above |
+| Levels | 60 | Proposed by Project Planner; STATED approval, his sentence above |
+| Landscapes | 6, with 10 levels on each | Proposed by Project Planner; STATED approval, his sentence above |
+| Weapons | 18, each with one evolved form | Proposed by Project Planner; STATED approval, his sentence above |
+| Passives | 12 | Proposed by Project Planner; STATED approval, his sentence above |
+| Fusions of two weapons | 6 | Proposed by Project Planner; STATED approval, his sentence above |
+| Weapon looks to draw | 42 (18 base, 18 evolved, 6 fused) | Project Planner's arithmetic from the rows above |
 | Regular enemies per landscape | 8 to 12 | Working range. Proposed by Project Planner at about 12:30 PM MT from other games' numbers, in an earlier message than the one Brandon answered. He has not named a number |
 | Bosses and elites per landscape | 3 to 6 | Working range, same as the row above |
 | Mount mutations | Not set | Open |
 | Playable characters | The knight on the horse. Whether there are others is open | Open |
 
-Why 10 levels per landscape: the levels on one landscape differ by enemy mix, map shape, run length and bosses, not by new ground art. Repetition is a stated criticism of Survivor.io, so no landscape is stretched further than that.
+Project Planner's reason for 10 levels per landscape, as given to Brandon: the levels on one landscape differ by enemy mix, map shape, run length and bosses, not by new ground art, and repetition is a stated criticism of Survivor.io. This is the reasoning behind the proposal, not a limit Brandon set.
 
 Both games Brandon named use 6 weapon slots and 6 passive slots and offer 3 cards on level up (STATED by guides and wikis; sources in the research file). Whether this game keeps those numbers is not settled.
 
 ## The road to the stores
 
-Proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered with "I like everything". He has not objected. Treat it as the working path until he confirms it:
+Proposed by Project Planner at about 12:30 PM MT, in an earlier message than the one Brandon answered. He has not confirmed it. Treat it as the working path until he does:
 
 - Build the browser game with web technology, with the game logic kept separate from the drawing.
 - Wrap it for Android from the cloud. MEASURED on Nov 27, 2026: a small browser game was wrapped with Capacitor 8.6.3 and a signed store bundle built on a cloud machine.
 - The iPhone build runs on Brandon's MacBook. MEASURED: the project files generate in the cloud, but the build needs Xcode, which only runs on a Mac.
 - Move to Unity through Claude Code only if tests on real phones show the wrapped game cannot hold up. Phone performance is UNKNOWN until then.
 
-Only Brandon can: pay Apple's 99 USD per year and Google's one-time 25 USD, verify his identity, recruit the 12 testers Google requires for 14 days, answer the store forms, hold the signing keys and press submit.
+Steps that fall to Brandon himself (STATED by Apple's and Google's help pages; sources in the research file): paying Apple's 99 USD per year and Google's one-time 25 USD, verifying his identity, answering the store forms, holding the signing keys and submitting. If his Google account is a new personal one, Google also requires a closed test with 12 testers for 14 days first.
 
 Whether the store release belongs to this project or to a later one is open.
 
@@ -84,7 +84,7 @@ Needed during the reference rounds:
 Needed before the build kit is written:
 
 - The quality clock: 12, 24 or 36 hours.
-- The final resolution of the showcase film.
+- His answer on the final resolution of the showcase film (house rule 8: asked before the final render).
 - The sound plan and the ElevenLabs credit budget, or none.
 - The review stops.
 - What is cut.

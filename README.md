@@ -2,7 +2,7 @@
 
 Brandon Church's top-down roguelite. The name is not picked yet; the title of the project's chat is the name, and this heading changes to match it.
 
-Stage: (Planning). Reference pictures are being made. Nothing is built yet.
+Stage: (Planning). The reference rounds are about to start. Nothing is built yet.
 
 ## Read in this order
 
@@ -19,6 +19,6 @@ Stage: (Planning). Reference pictures are being made. Nothing is built yet.
 | `research/` | Planning research |
 | `prompts/` | The opening prompts sent to this project's chats, kept for the record |
 
-The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once the references are picked and Brandon has set the quality clock, the final resolution, the sound budget and the review stops.
+The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once the references are picked and Brandon has stated the quality clock, his answer on the final resolution, the ElevenLabs budget and the review stops.
 
 Rules that govern every chat on this project: `HOUSE-RULES.md` and `shared/` in `BrandonChurch93/studio-workflow` (read at commit b005e6f when this was written, Nov 27, 2026).
