@@ -1,6 +1,6 @@
 # Round 3 reference drafts (overnight run of Nov 27 to 28, 2026)
 
-Last written: Nov 27, 2026, 11:24 PM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
+Last written: Nov 27, 2026, 11:56 PM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
 
 ## What this is
 
@@ -10,8 +10,8 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## Counts (MEASURED from this folder's records)
 
-- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 56. Sheets whose shown take passed the fresh review: 56.
-- Takes recorded: 60. Takes with a logged fault (kept, shown behind the passing take): 4. Failed calls: 0.
+- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 87. Sheets whose shown take passed the fresh review: 86.
+- Takes recorded: 99. Takes with a logged fault (kept, shown behind the passing take): 12. Failed calls: 0.
 
 ## File names
 
@@ -97,37 +97,37 @@ Review page (every subject as its own tile; private to Brandon's account): https
 | PR5 | Landscape 5 props and decals: Frostpeak Pass | 1 | passed |  |
 | LA6 | Landscape 6: Ashen Citadel | 1 | passed |  |
 | PR6 | Landscape 6 props and decals: Ashen Citadel | 1 | passed |  |
-| WE1 | The 4 starting weapons, none of them magic | not drawn yet | | |
-| WE-EV1 | Evolved forms of WE1 | not drawn yet | | |
-| WE2 | Base weapons found in a run, A | not drawn yet | | |
-| WE-EV2 | Evolved forms of WE2 | not drawn yet | | |
-| WE3 | Base weapons found in a run, B (magic) | not drawn yet | | |
-| WE-EV3 | Evolved forms of WE3 | not drawn yet | | |
-| WE4 | Remaining weapons A | not drawn yet | | |
-| WE-EV4 | Evolved forms of WE4 | not drawn yet | | |
-| WE5 | Remaining weapons B | not drawn yet | | |
-| WE-EV5 | Evolved forms of WE5 | not drawn yet | | |
-| WE-FU1 | Fused weapons A | not drawn yet | | |
-| WE-FU2 | Fused weapons B | not drawn yet | | |
-| PA1 | Relic icons 1 to 6 | not drawn yet | | |
-| PA2 | Relic icons 7 to 12 | not drawn yet | | |
-| PA3 | Core pickups | not drawn yet | | |
-| PA4 | Special pickups and chests | not drawn yet | | |
-| FX1 | Elemental effects and deaths A: Steel, Fire, Frost | not drawn yet | | |
-| FX2 | Elemental effects and deaths B: Storm, Holy, Blight | not drawn yet | | |
-| FX3 | Enemy danger marks and impact feedback | not drawn yet | | |
-| MU1 | Mount mutations A on the horse: Steel and Fire | not drawn yet | | |
-| MU2 | Mount mutations B on the horse: Frost and Holy | not drawn yet | | |
-| MU3 | Mount mutations C on the horse: Blight and Storm | not drawn yet | | |
-| MU4 | Stacked mount mutations and cross-mount fitting check | not drawn yet | | |
-| CO1 | Landscape armour sets | not drawn yet | | |
-| CO2 | Prestige armour sets and rider studies | not drawn yet | | |
-| CO3 | Element armour dyes | not drawn yet | | |
-| CO4 | Finish armour dyes | not drawn yet | | |
-| CO5 | Heraldry banners 1 to 6 | not drawn yet | | |
-| CO6 | Heraldry banners 7 to 12 | not drawn yet | | |
-| CO7 | Unlockable level-up card frames | not drawn yet | | |
-| CO8 | Mount caparison cloth colours | not drawn yet | | |
+| WE1 | The 4 starting weapons, none of them magic | 1 | passed |  |
+| WE-EV1 | Evolved forms of WE1 | 1 | passed |  |
+| WE2 | Base weapons found in a run, A | 1 | passed |  |
+| WE-EV2 | Evolved forms of WE2 | 2 | passed | take 1: WE-EV2 pos 1 (Aegis of the Last Keep): The vignette repeats the base WE2 Iron Bulwark shield and chevrons with no stepped double rim or second row of inward-hooked silver slashes.; WE-EV2 pos 2 (Thurible of Judgement): The vignette repeats the base WE2 Censer smoke curls with only two raiders added and no visible evolved tier or climbing coils.; WE-EV2 pos 3 (Pestilence): The vignette repeats the  |
+| WE3 | Base weapons found in a run, B (magic) | 1 | passed |  |
+| WE-EV3 | Evolved forms of WE3 | 2 | passed | take 1: WE-EV3 pos 3 (Doom Bell): The vignette is identical to base WE3 Thunder Bell with no cracked bell and no horizontal zigzag branches between foes.; WE-EV3 pos 4 (Wyrd Stones): The vignette is identical to base WE3 Rune Stones with still only two stones and no upward forks or violet-indigo Shock rings. |
+| WE4 | Remaining weapons A | 1 | passed |  |
+| WE-EV4 | Evolved forms of WE4 | 1 | passed |  |
+| WE5 | Remaining weapons B | 1 | passed |  |
+| WE-EV5 | Evolved forms of WE5 | 2 | passed | take 1: WE-EV5 pos 1 (Storm Eagles): The vignette is identical to base WE5 Storm Falcons with no eagles and no vertical white-blue lightning fork at the strike point.; WE-EV5 pos 2 (Eye of Dawn): The vignette is identical to base WE5 Saint's Ray with only one forward beam and no opposite second beam or forked tips. |
+| WE-FU1 | Fused weapons A | 1 | passed |  |
+| WE-FU2 | Fused weapons B | 2 | passed | take 1: WE-FU2i pos 3 (Comet Flail icon): The icon is a plain spiked steel flail with no gold-white coal or deep-orange flame tongues from its Fireball parent. |
+| PA1 | Relic icons 1 to 6 | 1 | passed |  |
+| PA2 | Relic icons 7 to 12 | 1 | passed |  |
+| PA3 | Core pickups | 1 | passed |  |
+| PA4 | Special pickups and chests | 1 | passed |  |
+| FX1 | Elemental effects and deaths A: Steel, Fire, Frost | 2 | passed | take 1: FX1-4: An unprompted extra boar raider stands in the upper left alongside the two dying gargoyle hounds. |
+| FX2 | Elemental effects and deaths B: Storm, Holy, Blight | 2 | passed | take 1: FX2-6: An unprompted extra boar raider stands in the upper left alongside the two dying gargoyle hounds. |
+| FX3 | Enemy danger marks and impact feedback | 2 | passed | take 1: FX3-1: Two magenta-crimson bolts appear instead of one, and the second bolt trails straight off the knight's lance tip. |
+| MU1 | Mount mutations A on the horse: Steel and Fire | 2 | fault; unreviewed | take 1: Fire steps 1 to 3 (bottom row): all three horses wear the iron faceplate that belongs to the Steel line (the reviewer's note). Counted as a wrong subject by the reference chat, because a Fire tile would show a Steel part; take 2 redraws the sheet with the two rows kept apart. |
+| MU2 | Mount mutations B on the horse: Frost and Holy | 1 | passed |  |
+| MU3 | Mount mutations C on the horse: Blight and Storm | 1 | passed |  |
+| MU4 | Stacked mount mutations and cross-mount fitting check | 1 | passed |  |
+| CO1 | Landscape armour sets | 1 | passed |  |
+| CO2 | Prestige armour sets and rider studies | 1 | passed |  |
+| CO3 | Element armour dyes | 1 | passed |  |
+| CO4 | Finish armour dyes | 1 | passed |  |
+| CO5 | Heraldry banners 1 to 6 | 1 | passed |  |
+| CO6 | Heraldry banners 7 to 12 | 1 | passed |  |
+| CO7 | Unlockable level-up card frames | 1 | passed |  |
+| CO8 | Mount caparison cloth colours | 1 | passed |  |
 | UI1 | Interface kit candidates | not drawn yet | | |
 | UI2 | In-run HUD layouts | not drawn yet | | |
 | UI3 | Level-up card screen | not drawn yet | | |
@@ -165,4 +165,12 @@ One take per sheet. A retake only when a call fails, or when a fresh reviewer wh
 - Reviewer's notes on passing takes (not faults, listed so Brandon can mark them): MO6 option 3 has swept horns without branches; EN13 Night Owlkin is drawn as a flying owl; EN19 Frost Revenant and EN25 Winter Sovereign follow familiar frost-undead types; EN22 Horned Warden's stag skull is a familiar forest-spirit type; EN6 take 2 phase 3 has cropped grey hair; EN26 take 2: the Monarch's spear tip sits 1 px inside the right edge, whole; EN8 Camp Looter came out grey and white.
 - Heraldry carried over from the style reference: the banners in LA5 and PR5 carry a gold cross device, and the banners in LA6 and PR6 carry a gold sun or star device close to the knight's own. The plan does not say whose banners stand in each area. Passed as drawn; flagged here for Brandon.
 - Landscapes: LA1 is matched to the brightness of the ACE2 still. LA2 to LA6 keep their own palette from the plan, held to the same rule that the ground stays calm under the figures. Each prop sheet was drawn with its landscape's passing take passed in as the place reference.
+- Weapons (WE, WE-EV, WE-FU): each vignette is a cut-out with the same knight (KN1, the working pick) once, the weapon going off beside or around him. Small plain raiders are drawn only where the description names a foe; no pickups are drawn. The icon rows were drawn after the vignettes, with the vignette sheet passed in so that icon and in-play look agree, and with PA1 passed in for icon style.
+- Evolved weapons, take 1: the base weapon sheet was passed in as a reference. WE-EV2 (all four), WE-EV3 (Doom Bell, Wyrd Stones) and WE-EV5 (Storm Eagles, Eye of Dawn) came back as copies of the base weapons with no evolved step (the fresh reviewer's wrong-subject faults). Take 2 was drawn without the base sheet: the knight picture was passed in instead and each line states what must be seen. Take 2 passed. The icon rows of these three sheets had passed and are carried over unchanged into take 2.
+- WE-FU2 take 1: the Comet Flail icon was a plain steel flail with no fire (fault). Take 2 redraws the icon row; the vignette picture had passed and is carried over unchanged.
+- Fused weapons (WE-FU1, WE-FU2): drawn with a picture of the six parent weapons passed in. Each vignette also holds five or six small enemies and one magenta-crimson danger ring, the plan's late-run test that an enemy mark stays readable beside the strongest effects.
+- Effects (FX1 to FX3): each subject is its own 4:3 picture over the ground of the ACE2 still, the knight about one fifth of the picture's height, with the characters cut from tonight's passing takes passed in. Take 1 faults (count): FX1-4 and FX2-6 had an extra Boar Raider standing by the two dying hounds; FX3-1 had a second bolt trailing off the knight's lance. In take 2 only the faulted picture of each sheet was redrawn; the other five pictures are the take 1 files, unchanged. Take 2 passed.
+- PA2 was drawn with PA1 passed in for icon style.
+- Heraldry carried over from the style reference onto weapons: the shield of Iron Bulwark (WE2), Aegis of the Last Keep (WE-EV2) and Unbroken Charge (WE-FU1, vignette and icon) carries a gold cross; the Rune Stones (WE3) carry a gold sun or star; the Knight's Lance icon (WE1) has a crimson pennant with a small gold lion where the description says plain dark leather. Passed as drawn; flagged here for Brandon.
+- Reviewer's notes on passing weapon takes (placement or detail, not faults, listed so Brandon can mark them): WE2 Iron Bulwark throws four chevrons, not three; WE2 Censer smoke streams ahead of the horse rather than around the saddle; WE3 Pyre Nova ring sits ahead of the horse; WE3 Thunder Bell forks leave the bell rather than fall from above; WE4 Iron Snares lie ahead of the horse rather than behind; WE5 Saint's Ray icon has six teeth, not five; WE-EV4 Winter's Crescent second glaive follows the forward arc; WE-FU1 Unbroken Charge has four raiders, not five or six; WE-FU1 Stormward Snares sit below and ahead of the horse; WE-FU2 The Wild Hunt: the knight holds his lance, not a longbow; WE-FU2 Comet Flail: the fire stays on the orbit rather than throwing a separate coal.
 

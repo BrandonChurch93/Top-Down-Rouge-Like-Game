@@ -1,0 +1,21 @@
+A sheet of six separate relic icons (small treasured objects the knight collects) for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, stone, glass and crystal textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+ICON STYLE: image 2 is this game's sheet of the first six relic icons, drawn tonight. Draw these six the same way: one compact object each, with the same outline weight, amount of detail, shading and size on the sheet. Do not repeat its objects; the six objects of this sheet are described below.
+
+CONTENT: six completely separate relic icons, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each object is drawn complete and large, all about the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX RELIC ICONS, in exact grid order:
+Top-left (row 1, col 1): Reliquary: a narrow bronze capsule stands on a flared foot with a stepped lid. One almond-shaped piece of milky amber sits in its face, surrounded by an unmarked dark bronze band.
+Top-middle (row 1, col 2): Fletching: one arrow-tail section runs diagonally, with two broad cream feather vanes bound to a short ash shaft. The larger vane is clipped square at the shoulder, and a dark nock projects beyond the binding.
+Top-right (row 1, col 3): Troll's Heart: one large stone-skinned heart tips to the right, with two blunt lobes and a crooked lower point. Moss-green outer plates meet across a single amber seam; no cut flesh is visible.
+Bottom-left (row 2, col 1): Lodestone: a squat wedge of midnight-grey magnetite sits on its blunt heel with a rough broken peak. Two thick bluish iron veins meet on its widest face and stop at the broken edge.
+Bottom-middle (row 2, col 2): Gambler's Bones: one polished ivory knucklebone lies diagonally, with two fat rounded knobs and a deep narrow waist. A scorched crescent covers one end and a warm brown rim darkens the other.
+Bottom-right (row 2, col 3): Scholar's Crown: a low tarnished brass circlet rests tilted, with three broad raised points that look like folded leaves. One deep blue oval stone sits low at the front beneath the taller middle point.
+
+ Every object is one single compact thing with a strong, simple silhouette that still reads when it is shrunk very small.
+
+VIEW: each icon is a clear picture of the object alone, set as described, as an inventory icon shows it.
+
+Transparent background everywhere outside the objects: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.

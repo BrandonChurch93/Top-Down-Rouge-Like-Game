@@ -1,0 +1,19 @@
+A sheet of six separate empty card frames (the ornamental borders of the cards a player picks from when levelling up) for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic iron, wood, gold, stone, leather and bone textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects, no pickups.
+
+CONTENT: six completely separate card frames, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each card frame is drawn complete and large, all the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX CARD FRAMES, in exact grid order:
+Top-left (row 1, col 1): Card frame 1: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is dark riveted iron plates with round rivet heads along every edge and heavy square corner brackets.
+Top-middle (row 1, col 2): Card frame 2: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is carved dark oak with oak-leaf and acorn relief along the sides and black iron straps capping the four corners.
+Top-right (row 1, col 3): Card frame 3: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is thin gold filigree, curling scrollwork over black enamel, a small amber stone in each corner.
+Bottom-left (row 2, col 1): Card frame 4: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is weathered grey castle masonry, squared blocks with mossy joints and small battlements along the top edge.
+Bottom-middle (row 2, col 2): Card frame 5: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is tooled brown leather stitched along both edges, with brass studs at intervals and brass corner caps, the leather slightly worn.
+Bottom-right (row 2, col 3): Card frame 6: an empty upright card frame, flat front view; standard inner layout (square window on top, name strip, text panel) empty and dark; the frame is pale carved bone strips along the sides, with short curved dark antler tines rising from both top corners.
+
+The inner windows are identical in size and place on all six frames and stay empty; only the frame's material and ornament change, and no ornament crosses into the windows, so card text, level pips and recipe seal sit in the same place on every frame. Every card is the same upright rectangle, the same size and the same proportions (about two wide to three tall), standing straight.
+
+VIEW: each card frame is seen flat from the front, upright, as the level-up screen shows it.
+
+Transparent background everywhere outside the six card frames: no ground, no cast shadow, no glow. The windows inside every frame are empty, plain and dark: no pictures, no icons, no text, no letters, no numbers, no labels anywhere on the sheet.

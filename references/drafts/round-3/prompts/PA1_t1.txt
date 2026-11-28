@@ -1,0 +1,19 @@
+A sheet of six separate relic icons (small treasured objects the knight collects) for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, stone, glass and crystal textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+CONTENT: six completely separate relic icons, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each object is drawn complete and large, all about the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX RELIC ICONS, in exact grid order:
+Top-left (row 1, col 1): Whetstone: a long rectangular sharpening stone lies diagonally with one chipped end. Its charcoal sides frame a broad slate-grey face, cut by one pale worn strip that follows the long edge.
+Top-middle (row 1, col 2): Barding: a detached horse breastplate curves into a broad U with two high shoulder wings. Three overlapping iron lames descend to a wide central point, backed by a single saddle-brown leather edge.
+Top-right (row 1, col 3): Gilded Spurs: a single gold-plated spur tilts diagonally, its open heel band forming a thick horseshoe. One short shank ends in a chunky star-shaped rowel, and the inner band is nearly black.
+Bottom-left (row 2, col 1): Quiver: a broad oxblood leather quiver leans diagonally from its rounded heel to an open oval mouth. A pale horn rim and one close-hugging dark strap break up the tapered tube.
+Bottom-middle (row 2, col 2): Hourglass: an hourglass stands with two heavy walnut caps and a narrow glass waist. Pale gold sand forms one small triangle in the lower bulb and a single thread through the neck.
+Bottom-right (row 2, col 3): Grimoire: a thick green-black leather book opens into a deep V with a square metal clasp projecting from one cover. Two broad cream page fans curl outward from the bare crease; the pages are blank.
+
+Read the relics as single compact objects; a few broad material divisions carry the detail at slot size. Every object is one single compact thing with a strong, simple silhouette that still reads when it is shrunk very small.
+
+VIEW: each icon is a clear picture of the object alone, set as described, as an inventory icon shows it.
+
+Transparent background everywhere outside the objects: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.

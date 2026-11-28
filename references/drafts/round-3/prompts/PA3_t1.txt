@@ -1,0 +1,17 @@
+A sheet of four separate pickups that lie on the battlefield for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, stone, glass and crystal textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+CONTENT: four completely separate objects, arranged in a neat grid of 2 columns and 2 rows, read left to right, top row then bottom row. Each object is drawn complete and large, all about the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE FOUR OBJECTS, in exact grid order:
+Top-left (row 1, col 1): XP gem tier 1: a slim single cyan crystal leans slightly, with one pointed tip and a flat broken heel. A pale central facet over a dark teal edge makes the narrow shard read on light and dark ground.
+Top-right (row 1, col 2): XP gem tier 2: a broad violet diamond balances on its bottom point, twice as wide as the slim cyan shard at equal height. Two lilac facets meet along a raised shoulder, with dark plum below.
+Bottom-left (row 2, col 1): XP gem tier 3: three joined emerald crystal peaks rise from one broad base, the centre taller and the two outer points splayed. Mint-white planes break against dark green seams; the forks between peaks stay deep.
+Bottom-right (row 2, col 2): Gold coin pile: a compact pile of broad hammered gold coins rests flat, with three low steps of exposed round rims and one coin tilted on top. The faces are blank, bright gold against dark bronze gaps.
+
+Cyan and violet preserve the existing crystal colours at tiers one and two. In greyscale the rank steps from one slim point to a broad diamond to a three-peak cluster. Every object is one single compact thing with a strong, simple silhouette that still reads when it is shrunk very small.
+
+VIEW: the game's camera, above and looking steeply down (about 65 degrees): each object is drawn as it lies or stands on the ground in play, complete, with no ground under it.
+
+Transparent background everywhere outside the objects: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.

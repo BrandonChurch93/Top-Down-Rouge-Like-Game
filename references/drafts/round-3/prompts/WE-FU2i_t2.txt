@@ -1,0 +1,18 @@
+A sheet of three separate weapon icons for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, horn and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+IN-PLAY REFERENCE: image 2 is this game's sheet of the same three weapons going off in play around the knight, in the same order (read left to right). Each icon shows the same weapon object as it appears in image 2: the same shape, materials and colours, so that icon and in-play look agree. Draw only the weapon object itself: no knight, no horse, no enemies, no attack trails.
+
+ICON STYLE: image 3 is this game's sheet of relic icons, drawn tonight. Draw the weapon icons the same way: one compact object each, with the same outline weight, amount of detail and shading, and a silhouette that still reads when the icon is shrunk to a small interface slot. Do not repeat its objects.
+
+CONTENT: three completely separate icons, side by side in one row, read left to right, with wide empty transparent space between them. Each is one single object drawn complete and large, all three about the same size, none touching or overlapping another, nothing cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE ICONS, in order from left to right:
+Left: The Wild Hunt. One honey-brown longbow tilted diagonally, with a pointed slate falcon carved into the upper limb and blue-white inlay along its folded wings.
+Middle: Cathedral of Dawn. One domed bronze censer canted down right, with a short chain and four blunt amber spokes cast around its cream-gold lid.
+Right: Comet Flail. One spiked steel flail dangling diagonally, with a short dark chain and a gold-white coal showing between the ball's deep-orange flame tongues. The spiked ball is burning: short deep-orange flame tongues wrap the ball and a gold-white coal glows between them, so it is plainly a flail of fire and never a plain steel flail.
+
+VIEW: each icon is a clear picture of the object alone, tilted as described, as an inventory icon shows it.
+
+Transparent background everywhere outside the icons: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.

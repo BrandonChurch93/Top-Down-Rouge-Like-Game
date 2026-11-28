@@ -1,0 +1,19 @@
+A sheet of six separate heraldry banners for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic woven cloth, thread and wood textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects, no pickups.
+
+CONTENT: six completely separate banners, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each banner is drawn complete and large, all the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX BANNERS, in exact grid order:
+Top-left (row 1, col 1): Banner 1: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided diagonally (per bend) into dull gold above and oxblood below, a bold black charging boar across the middle, big enough to read as a dark blot on a pennant.
+Top-middle (row 1, col 2): Banner 2: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided across the middle (per fess) into slate blue above and charcoal below, a tall bone-white castle tower with three battlements standing over the division line.
+Top-right (row 1, col 3): Banner 3: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided down the middle (per pale) into midnight blue and black, a large silver crescent moon with its horns turned upward in the centre across the line.
+Bottom-left (row 2, col 1): Banner 4: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided by a chevron line into bone-white above and dark ochre below, a black raven with spread wings in the white upper part above the point of the chevron.
+Bottom-middle (row 2, col 2): Banner 5: a hanging cloth banner on a short wooden crossbar, seen flat from the front, forest green field with a broad black band across the top (a chief), a large gold stag's head facing front with wide antlers in the green below the band.
+Bottom-right (row 2, col 3): Banner 6: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided across by a wavy line into wine-dark red above and black below, a silver-grey wolf standing on the wavy line, head raised, facing left.
+
+All six banners share one shape (a plain rectangle hanging from a short crossbar, lower edge cut in a shallow swallowtail) so only charge, division and colours change. One bold charge, one field division, dark medieval colours, no letters, crosses or real devices. Each charge is one bold flat shape that still reads when the banner is shrunk to a tiny pennant.
+
+VIEW: each banner is seen flat from the front, hanging straight down from its crossbar, as a menu shows it.
+
+Transparent background everywhere outside the banners: no ground, no pole stand, no cast shadow, no glow, no frame, no border, no panel behind a banner, no numbers, no text, no letters, no labels.

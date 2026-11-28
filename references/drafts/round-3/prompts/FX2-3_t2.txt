@@ -1,0 +1,11 @@
+A moment of play from a 2D top-down action video game, 4:3 image: one of the knight's attacks landing, shown clearly over the game's ground.
+
+WORLD REFERENCE: image 1 is a frame of the game in play. Match it exactly: its drawing style (bold crisp black ink outlines, strong saturated colour, fine high-definition painted detail), its camera (above and looking steeply down, about 65 degrees), its sunlit ground of grass, worn dirt and old flagstones, its brightness, and how calm the ground stays under the figures. This picture shows a small patch of that same ground from a little closer: a knight on horseback would be about one fifth of the picture's height. Do not copy image 1's crowd or its effects: only the few characters named below appear, with open ground around them.
+
+CAST REFERENCE: image 2 shows on the left the knight on his horse, on the right a Brigand Crossbowman, as drawn for this game, on plain grey. Every character in this picture looks exactly like its figure in image 2 (the same design, colours and gear), drawn small and seen from the game's camera. The figures in image 2 are not to scale with each other: in this picture a regular enemy on foot stands about two thirds as tall as the knight on his horse. Image 2's grey background is not part of the picture.
+
+THE MOMENT (Holy attack): The mounted knight rides right just below centre, small at game size. A bronze sun lens above the saddle sweeps one straight cream-gold ray through three brigand crossbowmen staggered ahead of him. Two fine burnished amber edges define the narrow beam, with a translucent centre and a tiny open sunburst at each contact. Let the ray feather out at its tip instead of swelling into a wedge. All three pairs of boots, two cyan XP gems and the ground beneath the line remain visible through it.
+
+Keep the effect crisp, small and local, as described: the ground's texture stays readable everywhere, and nothing fills the picture with glow, smoke or flame. A cyan XP gem is a small bright cyan crystal shard, about the size of a hoofprint, lying on the ground.
+
+No text, no letters, no numbers, no labels, no interface, no health bars, no borders, no frame, no watermark.

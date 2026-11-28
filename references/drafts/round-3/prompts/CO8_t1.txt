@@ -1,0 +1,21 @@
+A character sheet showing the game's knight on his horse six times, each time with the horse's cloth in a different colour and pattern, for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, hide, hair, wood and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no grass, no enemies, no weapon effects, no pickups.
+
+BASE FIGURE: image 2 is the game's knight on his horse (a game picture on plain grey). Every figure on this sheet is that same knight on that same horse, galloping RIGHT: the same design, proportions, colours and pose as in image 2, drawn the same way (the weight of the black ink outline, the fine painted detail, the material textures, the soft shading from above) and at the same size in every cell. Only the cloth the horse wears (its caparison) changes, as described for each cell: its colour, its woven or embroidered motifs and its trim. The cut and drape of the cloth, the horse, its tack, and the rider with his armour, cloak, plume and lance are identical in all six and exactly as in image 2.
+
+CONTENT: six completely separate mounted figures, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each figure is drawn complete from the horse's nose to the tip of its tail and from the plume to the hooves, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX FIGURES, in exact grid order:
+Top-left (row 1, col 1): Cloth colour 1. Keep the reference cloth bright warm crimson, with the original gold sunbursts on the breast and rear panels. Trace the existing scalloped hem with gold braid, and keep the little gold knots at the tips of the scallops.
+Top-middle (row 1, col 2): Cloth colour 2. Dye the cloth deep midnight blue and edge the existing hem with a narrow silver grey woven band. Embroider a row of low open silver chevrons just inside that border and leave the upper fields of both panels plain blue.
+Top-right (row 1, col 3): Cloth colour 3. Dye the cloth deep pine green, then follow the hem with a single curling stem in muted antique gold thread. Place paired narrow leaves along the stem, all flat against the cloth, and leave the centre panels free of embroidery.
+Bottom-left (row 2, col 1): Cloth colour 4. Dye the cloth a matte amber ochre. Inside the existing hem, weave a charcoal band of alternating high and low square steps. Leave a fine ochre margin below the band and keep the breast and rear panels solid ochre above it.
+Bottom-middle (row 2, col 2): Cloth colour 5. Dye the cloth warm ivory and stitch two narrow lines of deep teal along its hem. Link the lines with small open loops sewn flat into the fabric. Keep the pale upper panels plain so the dark hem remains the only pattern.
+Bottom-right (row 2, col 3): Cloth colour 6. Dye the cloth a muted blue violet with slate shadows in the folds. Along the hem, embroider large flat copper lozenges separated by violet gaps and capped by a fine copper thread. Leave the upper panels plain and keep the copper matte.
+
+Use the same reference knight and horse in the same rightward gallop. Alter only the colour, woven or embroidered motifs and trim pattern of the horse's caparison; keep cloth cut and drape, plates, gold tack, coat, mane and rider identical, and add no mutation effects.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every horse and its rider face and move RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

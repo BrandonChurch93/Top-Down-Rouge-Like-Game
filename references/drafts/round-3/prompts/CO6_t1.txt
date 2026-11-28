@@ -1,0 +1,21 @@
+A sheet of six separate heraldry banners for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic woven cloth, thread and wood textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects, no pickups.
+
+BANNER REFERENCE: image 2 is this game's sheet of banners 1 to 6, drawn tonight. These six are the next six of the same set: draw them the same way, with the same banner shape, the same size on the sheet, the same cloth, the same wooden crossbar and the same outline weight and shading. Do not repeat any of its charges or colour pairs; the six banners of this sheet are described below.
+
+CONTENT: six completely separate banners, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each banner is drawn complete and large, all the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX BANNERS, in exact grid order:
+Top-left (row 1, col 1): Banner 7: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided down the middle (per pale) into mustard ochre and rust brown, a large black bear standing upright on its hind legs across the centre line.
+Top-middle (row 1, col 2): Banner 8: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided diagonally from the upper right (per bend sinister) into deep teal and black, a large gold key lying along the diagonal with its bow at the top.
+Top-right (row 1, col 3): Banner 9: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided into four quarters (quarterly) of dark rust red and charcoal, a large silver smith's anvil sitting square in the centre over the meeting point.
+Bottom-left (row 2, col 1): Banner 10: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided across low down (per fess) into pale bone above and earth brown below, a large dark green oak tree with a broad round crown rooted on the division line.
+Bottom-middle (row 2, col 2): Banner 11: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field of six horizontal stripes (barry) in navy and steel grey, a large bone-white horseshoe with its open end turned upward set in the centre over the stripes.
+Bottom-right (row 2, col 3): Banner 12: a hanging cloth banner on a short wooden crossbar, seen flat from the front, field divided across by a zigzag line (per fess indented) into dark olive above and charcoal below, a large gold serpent coiled in an S across both halves.
+
+All six banners share one shape (a plain rectangle hanging from a short crossbar, lower edge cut in a shallow swallowtail) so only charge, division and colours change. One bold charge, one field division, dark medieval colours, no letters, crosses or real devices. Each charge is one bold flat shape that still reads when the banner is shrunk to a tiny pennant.
+
+VIEW: each banner is seen flat from the front, hanging straight down from its crossbar, as a menu shows it.
+
+Transparent background everywhere outside the banners: no ground, no pole stand, no cast shadow, no glow, no frame, no border, no panel behind a banner, no numbers, no text, no letters, no labels.

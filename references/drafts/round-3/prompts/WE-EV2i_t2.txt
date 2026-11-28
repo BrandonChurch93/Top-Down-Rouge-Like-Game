@@ -1,0 +1,19 @@
+A sheet of four separate weapon icons for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, horn and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+IN-PLAY REFERENCE: image 2 is this game's sheet of the same four weapons going off in play around the knight, in the same order (read left to right, top row then bottom row). Each icon shows the same weapon object as it appears in image 2: the same shape, materials and colours, so that icon and in-play look agree. Draw only the weapon object itself: no knight, no horse, no enemies, no attack trails.
+
+ICON STYLE: image 3 is this game's sheet of relic icons, drawn tonight. Draw the weapon icons the same way: one compact object each, with the same outline weight, amount of detail and shading, and a silhouette that still reads when the icon is shrunk to a small interface slot. Do not repeat its objects.
+
+CONTENT: four completely separate icons, side by side in one row, read left to right, with wide empty transparent space between them. Each is one single object drawn complete and large, all four about the same size, none touching or overlapping another, nothing cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE FOUR ICONS, in order from left to right:
+First from the left: Aegis of the Last Keep. An iron-bound tower shield tilted right, with a stepped double rim and one blunt broken-arch crest in raised silver over dark oak.
+Second from the left: Thurible of Judgement. A pear-shaped gilded bronze thurible hanging down right, with two pierced tiers, a narrow waist, a blunt finial and a short dark chain.
+Third from the left: Pestilence. One green-black seed husk tipped diagonally, split into three projecting thorn lobes with chartreuse seams and a deep bog-violet hollow.
+Fourth from the left (rightmost): Horn of the Long Winter. A heavy crescent horn tilted mouth up right, capped by two projecting glacier-cyan ice lips over pale bone and a narrow black grip.
+
+VIEW: each icon is a clear picture of the object alone, tilted as described, as an inventory icon shows it.
+
+Transparent background everywhere outside the icons: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.

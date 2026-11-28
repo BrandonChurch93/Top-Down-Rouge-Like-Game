@@ -1,0 +1,18 @@
+A sheet of five separate pickups and treasure chests that lie on the battlefield for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, wood, leather, stone, glass and crystal textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects.
+
+CONTENT: five completely separate objects, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row: three in the top row and two in the bottom row, the bottom row filled from the left; the remaining cell stays empty. Each object is drawn complete and large, all about the same size, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE FIVE OBJECTS, in exact grid order:
+Top-left (row 1, col 1): Healing item: a squat peach-red glass vial has two rounded shoulders that pinch to a small lower point. A wide ivory stopper caps its short neck, and the amber liquid line shows across the belly.
+Top-middle (row 1, col 2): Magnet pickup: a blocky cobalt horseshoe magnet tilts so its mouth stays wide open. Two pale square iron tips face forward, and the curve is broad enough to read as one continuous piece.
+Top-right (row 1, col 3): Bomb or screen-clear pickup: a charcoal ceramic orb has a squat brass cap and one short bent wick with an amber ember. A broad ochre rib wraps its belly and sets off the nearly round outline.
+Bottom-left (row 2, col 1): Ordinary chest: a low rectangular oak chest has a flat hinged lid, square corners and two broad charcoal iron bands. A small bronze rectangle sits flush on the front as a plain lockplate.
+Bottom-middle (row 2, col 2): Rare evolution chest: a tall midnight-blue coffer rises to a sharply pitched roof with two projecting eaves. Broad pale gold ribs frame the steep lid, and one large ivory oval clasp sits high on the front.
+
+The healing item is a vial and the bomb is a stoppered burst orb. The rare chest is roofed and flared; the ordinary chest is flat and boxy. Every object is one single compact thing with a strong, simple silhouette that still reads when it is shrunk very small.
+
+VIEW: the game's camera, above and looking steeply down (about 65 degrees): each object is drawn as it lies or stands on the ground in play, complete, with no ground under it.
+
+Transparent background everywhere outside the objects: no ground, no cast shadow, no glow aura, no frame, no border, no badge, no panel or tile behind an object, no numbers, no text, no labels.
