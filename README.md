@@ -1,26 +1,29 @@
-# Top-Down Roguelike (working title)
+# Dusk Knight
 
-Brandon Church's top-down roguelite. The name is not picked yet; the title of the project's chat is the name, and this heading changes to match it.
+Brandon Church's top-down roguelite. He picked the name on Nov 28, 2026, between about 4:05 and 4:08 PM MT; his words are in `PLAN.md`, under Name.
 
-Stage: (Planning). The reference rounds are about to start. Nothing is built yet.
+Older names still on files here: Rouge lite Game and Rougelite-Game, the two titles the reference chat has had, on that chat's files; and Top-Down Roguelike, the working title before the pick, on Project Planner's earlier files. `PLAN.md`, under Name, says where each stands. The repo itself is still named Top-Down-Rouge-Like-Game.
+
+Stage: (Planning). The fourth reference round is running; it started on Nov 28, 2026, at about 3:00 PM MT. No part of the game is built yet.
 
 ## Read in this order
 
 1. `PLAN.md`: what is being built, what Brandon has settled in his own words, and what is still open.
-2. `references/REFERENCE-PLAN.md`: what the reference rounds make, in what order, and how they are delivered.
-3. `research/Top-Down Roguelike - Planning research.md`: the research behind the numbers, with sources.
+2. `references/SHEETS-PLAN.md`: the plan of the reference sheets, by code; its section 9 holds Brandon's picks of Nov 28 and the sheets of Round 4. `references/REFERENCE-PLAN.md` is the earlier plan for the rounds and says how they are delivered.
+3. `research/open-items/OPEN-ITEMS.md`: what is still to figure out, with the updates of Nov 28 near the top.
+4. `research/Top-Down Roguelike - Planning research.md`: the first research behind the numbers, with sources.
 
 ## Folders
 
 | Folder | What it holds |
 |---|---|
 | `references/drafts/` | Every reference round, one folder per round. Read only once pushed |
-| `references/approved/` | Only pictures Brandon has picked. Empty until he says which |
+| `references/approved/` | Only pictures Brandon has approved as final references. A pick that narrows a round is not that. Empty until he says which |
 | `research/` | Planning research |
-| `prompts/` | The opening prompts sent to this project's chats, kept for the record |
+| `prompts/` | The prompts and notes written for this project's chats, kept for the record |
 | `research/open-items/` | The list of everything still to figure out (`OPEN-ITEMS.md`), with the three audit lists it was assembled from |
-| `research/names/` | The name check of Nov 28, 2026 (`NAME-CHECK.md`): Dusk Knight and other names against stores, trademark registers and web addresses, with the three reviewers' notes. Not a legal clearance |
+| `research/names/` | The name check of Nov 28, 2026 (`NAME-CHECK.md`), made before Brandon picked the name: Dusk Knight and other names against stores, trademark registers and web addresses, with the three reviewers' notes. Not a legal clearance |
 
-The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once the references are picked and Brandon has stated the quality clock, his answer on the final resolution, the ElevenLabs budget and the review stops.
+The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once Brandon has approved the references and settled what `PLAN.md` lists, under Open, for Brandon, as needed before the build kit is written.
 
-Rules that govern every chat on this project: `HOUSE-RULES.md` and `shared/` in `BrandonChurch93/studio-workflow` (read at commit b005e6f when this was written, Nov 27, 2026).
+Rules that govern every chat on this project: `HOUSE-RULES.md` and `shared/` in `BrandonChurch93/studio-workflow` (first read at commit b005e6f on Nov 27, 2026; read again at commit f3d58b2 on Nov 28, 2026, at 4:08 PM MT).

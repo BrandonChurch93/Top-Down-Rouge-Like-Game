@@ -33,6 +33,18 @@ New since Nov 27, in no row:
 - The interface kit. He was tied between `UI1-1` and `UI1-2` and asked which matches the game. Project Planner's answer was `UI1-1`. At about 2:33 PM MT he asked for a third option: "Maybe we can make a third option a combination of the two?" Round 4 draws it first (`UI17`). Open until he has seen it.
 - The chest opening and the evolution are to feel more animated. Round 4 draws each as a strip of moments (`UI13`, `UI14`). A small moving mock was proposed and asked of him at about 2:30 PM MT; he has not answered, so it is not in the Round 4 prompt.
 
+## Update of Nov 28, 2026, about 4:26 PM MT: the name is picked
+
+Brandon picked the name Dusk Knight between about 4:05 and 4:08 PM MT, Nov 28, 2026. His words are whole in `PLAN.md` under that time, and the Name section of `PLAN.md` says where the name stands in the files. The rows further down are left as they were written on Nov 27. A row is named by its first cell; the quoted text is the row's label, not his words.
+
+| Row | Where it stands now |
+|---|---|
+| "What is the game's name?" (Part B) | Settled: Dusk Knight |
+| "What is the name of the game?" (Part C) | Settled: Dusk Knight. Of the things that row says the name sets: the README heading is changed; the build chat's title waits for a build chat; file prefixes are in `PLAN.md`, under Name; the store title is not secured by the name check, which is not a legal clearance (`research/names/NAME-CHECK.md`) |
+| Section 4, Build kit items: the game's name | Settled. The other items on that line are still not asked |
+
+Open because of the pick, and listed in `PLAN.md` under Open, for Brandon: whether the repo on GitHub is renamed; the reference chat's title, which is his to change; the title's lettering, which no sheet has drawn as a design of its own.
+
 ## How it was made
 
 - Three auditors, each a different model, went through the project repo and listed what is missing in one area each: play inside a run; everything outside a run and the interface; and how the game gets made, heard, tested and released.

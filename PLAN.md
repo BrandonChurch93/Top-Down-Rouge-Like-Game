@@ -6,9 +6,15 @@ Text in quotation marks is Brandon's own, from his messages of Nov 27 and Nov 28
 
 ## Name
 
-Not picked. Brandon on the two names Project Planner offered (Steedshift, Hoofstorm): "I think we can do a bit better than that!"
+Dusk Knight. Brandon picked it on Nov 28, 2026, in three messages between about 4:05 and 4:08 PM MT. The first was dictated and came out wrong; the second says so and gives the name as it sounds; the third gives the spelling:
 
-On Nov 28, at about 3:00 PM MT: "I like the name dusk Knight, but I'm not sure if that's already taken or not. I'm open to other ones." So Dusk Knight is the name he likes. It is not picked until he says so.
+- "Oh, let's go with us tonight wanna go ahead and update repo?" [us tonight = Dusk Knight, by his next two messages]
+- "Sorry, talk to text car that I said let's go with dusk night" [talk to text = dictation; dusk night = Dusk Knight]
+- "Dusk Knight"
+
+The name is two words, written as in his third message. When a build chat is started, on his word, its title is the name with (Building) after it.
+
+Before the pick. On the two names Project Planner offered on Nov 27 (Steedshift, Hoofstorm): "I think we can do a bit better than that!" On Nov 28, at about 3:00 PM MT: "I like the name dusk Knight, but I'm not sure if that's already taken or not. I'm open to other ones." Project Planner had the name checked and answered at about 3:28 PM MT. His pick came after that answer was sent.
 
 What the check of Nov 28 found, in brief (`research/names/NAME-CHECK.md`, run 3:01 to 3:25 PM MT; it is not a legal clearance):
 
@@ -16,7 +22,14 @@ What the check of Nov 28 found, in brief (`research/names/NAME-CHECK.md`, run 3:
 - MEASURED: the name is a character's name inside other games. The closest is The Dusk Knight, a playable knight in Keeper's Toll, a game of the same kind. DUSK on its own is a registered United States mark for game software. The address dusknight.com, with one k, belongs to someone else.
 - UNKNOWN: social media handles; registers TMview does not carry; rights that were never registered; whether Apple's records hold the name.
 
-Until he picks, the working title is Top-Down Roguelike, and Project Planner's exported files use it as their prefix. The reference chat's files carry its chat title, Rouge lite Game (MEASURED: its commit of 3:20 PM MT, Nov 28, renamed Round 3's files). The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
+Where the name stands in the files:
+
+- This update writes Dusk Knight into the plan, the README, the open-items list and the name check's record.
+- The reference chat's title read Rouge lite Game (Planning) at 4:10 PM MT, Nov 28 (MEASURED). Under the house rule on project names a chat's title is the project's name, and Brandon keeps the titles. So that chat's Round 3 and Round 4 files keep the prefix Rouge lite Game until he changes its title, and the Round 4 prompt has its page's heading follow the same title. It has renamed files to match its title once already (MEASURED: its commit of 3:20 PM MT, Nov 28, renamed Round 3's files). Its files of Rounds 1 and 2, of the motion test and of the Blender test keep the prefix Rougelite-Game, the title it had when they were made (MEASURED: `references/drafts/README.md` and the file names).
+- The title word drawn inside the pictures has been Round 3's placeholder, ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed the main menu sheet (`UI10`) at 0 of 4 tiles complete (MEASURED). Project Planner wrote a short note for Brandon to paste into the reference chat (`prompts/06-round-4-name.md`). The note proposes DUSK KNIGHT in place of ROUGELITE on the four main menu tiles. UNKNOWN here: whether and when he pasted it.
+- The repo on GitHub is named Top-Down-Rouge-Like-Game. He said to update the repo; he did not say to rename it. Whether it is renamed is under Open, for Brandon.
+- Five of Project Planner's files written before the pick keep Top-Down Roguelike in their names for now, all under `research/`. Other files here point to them by name. Three of the five, the check sheets in `research/round4/`, are named in `research/round4/PICTURE-CHECKS.md`, which the Round 4 prompt tells the reference chat to read, and in `research/round4/ROUND4-ANSWERS.md`, which section 9 of the sheets plan points to. Project Planner proposes renaming the five in one commit, together with every line that points to them, after Round 4's last push, so that no pointer breaks during the run. The same commit would change the headings of Project Planner's documents that still open with the working title.
+- Project Planner's new exported files start with Dusk Knight. Files that are part of the repo's own structure keep their plain names (`PLAN.md`, `prompts/06-round-4-name.md`).
 
 ## What is built
 
@@ -342,12 +355,12 @@ His message, whole:
 Settled by these words:
 
 - The name is talked through before building starts.
-- He likes Dusk Knight, and he is open to other names. No name is picked.
+- He liked Dusk Knight and was open to other names. No name was picked then. He picked it about an hour later; the next section has his words.
 
 Readings (Project Planner's, not his words):
 
 - "dusk Knight" is read as the name Dusk Knight, two words.
-- "building stuff" is read as the build itself, not the reference rounds. He had started Round 4 in the reference chat at about 3:00 PM MT, and its pictures carry Round 3's placeholder title word because the name is not settled.
+- "building stuff" is read as the build itself, not the reference rounds. He had started Round 4 in the reference chat at about 3:00 PM MT, and its pictures carried Round 3's placeholder title word because the name was not settled then.
 
 What Project Planner did, between 3:01 and 3:28 PM MT: had three reviewers on three models check the name (stores; trademarks and web addresses; other names), then ran the main checks again. The record is `research/names/NAME-CHECK.md`, with the reviewers' notes beside it. In brief:
 
@@ -355,11 +368,39 @@ What Project Planner did, between 3:01 and 3:28 PM MT: had three reviewers on th
 - Project Planner's short list of other names that came out with nothing found on the same checks, as a proposal and not his: Dusk Lancer, Dusk Cavalier, Ride Into Dusk, Knight of the Last Sun, Six Lords Must Fall. The last is right only while the game has six lords.
 - Found taken, so not offered: Dusk Rider, Duskbound, Crimson Vigil, The Long Dusk, Lone Lancer, Crimson Oath, Duskward, Nightward, Sunfall.
 
+## Brandon's words of about 4:05 PM MT, Nov 28, 2026
+
+Three messages, whole, sent between about 4:05 and 4:08 PM MT:
+
+- "Oh, let's go with us tonight wanna go ahead and update repo?"
+- "Sorry, talk to text car that I said let's go with dusk night"
+- "Dusk Knight"
+
+Settled by these words:
+
+- The name is Dusk Knight.
+- The repo is to be updated.
+
+Readings (Project Planner's, not his words):
+
+- The first message was dictated and came out wrong. "us tonight" is read as Dusk Knight, on his next two messages.
+- "talk to text" is read as dictation, and "dusk night" as Dusk Knight. The third message gives the spelling: two words, a capital on each, Knight with a K.
+- "update repo" is read as writing the pick into this repo's files. It is not read as renaming the repo on GitHub, which he did not say. Project Planner asks him that in its reply to these messages.
+
+What Project Planner did, between 4:08 and 4:26 PM MT:
+
+- Wrote the pick into the Name section above, into `README.md` (its heading is now the name), into the open-items list (`research/open-items/OPEN-ITEMS.md`, a dated update near the top), into the name check's record (`research/names/NAME-CHECK.md`, one dated line) and into `references/REFERENCE-PLAN.md` (one dated line). In `README.md` it also brought the reading order, the folder table and the last two paragraphs up to date.
+- Wrote a note for the reference chat, `prompts/06-round-4-name.md`, for Brandon to paste. It proposes that the four main menu tiles (`UI10-1` to `UI10-4`) carry DUSK KNIGHT in place of the placeholder ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed that sheet at 0 of 4 tiles complete (MEASURED).
+- Renamed no file and changed no prompt that was already sent. The Name section says which older names are left, and why.
+- Had three reviewers on three models check the changes and the note before the push.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
 
-- The name. He likes Dusk Knight and is open to others (Nov 28, about 3:00 PM MT); the check is `research/names/NAME-CHECK.md`. Until he picks, the title word in the pictures is Round 3's placeholder; the main menu sheet (UI10) is where it shows most.
+- After the name (picked Nov 28: Dusk Knight): whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Project Planner asks this in its reply to his messages of about 4:05 PM MT, Nov 28.
+- The reference chat's title, which is his to change. It read Rouge lite Game (Planning) at 4:10 PM MT, Nov 28, and that chat's file names and page follow it.
+- The title's lettering. No sheet has drawn it as a design of its own: Round 3 wrote the placeholder word in large letters on `UI5-1`, and Round 4's main menu (`UI10`) follows `UI5-1`. To ask once he has seen `UI10` with the name on it.
 - How many weapons and relics a rider can carry at once (torn between 6 and 4, and 6 and 6).
 - The run length (reopened).
 - What the base game contains.

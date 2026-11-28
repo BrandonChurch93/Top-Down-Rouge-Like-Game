@@ -10,6 +10,8 @@ Whose words: the one quotation under "Brandon's words" is Brandon's. Quotation m
 
 Who checked: three reviewers on three different models each took one part (stores, trademarks and web addresses, other names). Their notes are in this folder as written. Project Planner then ran the main checks again; every line below marked "Project Planner" was run again by Project Planner, and lines marked with a reviewer were not.
 
+Added at about 4:26 PM MT, Nov 28, 2026: Project Planner gave Brandon the result of this check at about 3:28 PM MT, and he picked Dusk Knight between about 4:05 and 4:08 PM MT. His words are in `PLAN.md`. Nothing below this line was changed; it is the check as it stood before he picked.
+
 ## Brandon's words (about 3:00 PM MT, Nov 28, 2026)
 
 "We still need to talk about names before we actually start building stuff. I like the name dusk Knight, but I'm not sure if that's already taken or not. I'm open to other ones."
