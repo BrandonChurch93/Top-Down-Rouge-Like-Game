@@ -122,12 +122,26 @@ Proposals written in answer are in `research/round2/` (SUMMARY.md first, then th
 
 Readings: unlocks are bought with the game's earned currency, never real money; player looks with different armour, about 20 ("like 20" is not a fixed count); weapons are unlocked with currency too; he asked what else could be unlocked; he doubts interface skins. This replaces the earlier proposal that weapons unlock by play and never by gold.
 
+## Brandon's words of about 5:20 PM MT, Nov 27, 2026
+
+Each line is his sentence; readings of dictated words are in brackets.
+
+- Slots and run length, both reopened: "I don't know, I'm torn between six and four and six and six. I mean, we don't necessarily have to make the runs 8 to 10 minutes. What's the difference between that and 15 to 30 minutes each? Is it just having a better plan to had a balance the game throughout the duration?" Neither is settled. His earlier agreement to 8 to 10 minutes stands only until he answers.
+- A later picture round for cosmetics: "when we get to the cosmetic side, I would love to do another round of image generation. This can be done while we're building the base game, but just gonna throw out our ideas there, see what they look like. Maybe we'll come up with new ones such as different genders for the rider."
+- More mounts and a collection screen: "Also not opposed to having like different mounts, but obviously the ones that you will lock from the bosses can be purchased, and we would need some type of user interface to show that whole index of what's possible to get, but he's be a good user interface, so like? Then you click on it, you might get a tool tip that says unlock by doing this, and that way we can even have stuff locked behind certain challenges instead of just a currency- based system" [he's be = it has to be. "the ones that you will lock from the bosses can be purchased" is unclear as dictated: either mounts won from lords cannot be bought, or they can also be bought. To ask when the extras are planned.]
+- The first mount: "I think to start off with, the horse is definitely the way to go."
+- Base first, extras after: "As far as the extra stuff, I think we actually can hold off on that. Let's get him working and then we can build into the plan all the extra stuff that we plan on adding. Does that make sense? So we can figure out like the weapons, the cosmetics, the different mounts, and so on. Once we have a base understanding of what the base actually looks like" [him = it, the base game]
+
+Settled by these words: the horse is the first mount; the base game is built first, and the full weapon list, the cosmetics and the other mounts are planned after he has seen the base; unlocks may be earned by challenges as well as bought with earned currency; a collection screen shows everything that can be had and how each thing is unlocked. The round 2 documents stay as proposals for that later planning.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
 
 - The name.
-- How many weapons and relics a rider can carry at once.
+- How many weapons and relics a rider can carry at once (torn between 6 and 4, and 6 and 6).
+- The run length (reopened).
+- What the base game contains.
 - Whether the fifth starting weapon is a spell, and which.
 - Which six animals the mounts are.
 - Whether the knight is the only playable character.
