@@ -16,32 +16,33 @@ Plain terms: a sheet is one wide 16:9 image holding several separate subjects in
 
 What our repos show:
 - MEASURED in `research/motion-test/prompts/ACE/items_prompt.txt` and `research/motion-test/art/ACE/`: a single 16:9 generated sheet held 6 separate game items cleanly in a 3x2 grid (axe, arrow, two gems, coin, chest) in one take.
-- MEASURED in `research/motion-test/prompts/ACE/knight_prompt.txt`: a single 16:9 sheet held 6 frames of one knight in a 3x2 grid, and 4 frames per enemy in a 2x2 grid (`raider`, `hound`, `ogre`).
+- MEASURED in `research/motion-test/prompts/ACE/` (`knight_prompt.txt`, `raider_prompt.txt`, `hound_prompt.txt`, `ogre_prompt.txt`): a single 16:9 sheet held 6 frames of one knight in a 3x2 grid, and 4 frames per enemy in a 2x2 grid (`raider`, `hound`, `ogre`).
 - MEASURED in `references/drafts/round-2/README.md`: the default image generator outputs 1672x941 pixels (~1.57 megapixels). At 1672x941, a 3x2 grid gives each subject roughly 557x470 pixels (less margins); a 2x2 grid gives roughly 836x470 pixels.
 - MEASURED in `research/blender/inhouse_evidence.md`: AI review checks read images at roughly 1.15 to 1.2 megapixels at most, so crowded grids lose fine detail for both human phone review and automated checks.
 - UNKNOWN: how many distinct, complex characters (different enemy bodies, bosses or mounts) the default image model can draw on a single 1672x941 sheet without style drift, proportion mismatch or merged silhouettes. We have only measured 6 frames of one character or 6 simple items, never 6 different characters.
 
 Sheet density rule for the reference chat:
 - Regular enemies, mounts, weapons and rider cosmetics: 4 to 6 subjects per sheet (3x2 grid for 5 or 6 subjects; 2x2 grid for 4 subjects or large bosses). Never exceed 6 subjects on one sheet.
-- Icons, relics, pickups, props and mutation steps: 4 to 6 subjects per sheet (3x2 or 2x2 grid), staying inside the 6-item grid already measured in `items_prompt.txt`.
+- Icons, relics, pickups, props and mutation steps: 4 to 6 subjects per sheet (3x2 or 2x2 grid), staying inside the 6-item grid already measured in `research/motion-test/prompts/ACE/items_prompt.txt`.
 - Landscapes, full UI screens and finished scene anchors: 1 to 4 views per sheet (1 full-width view for each landscape or scene anchor; 2 to 4 side-by-side mockups for UI comparisons or multi-device HUD layouts).
-- Mandatory first-sheet test: because multi-character density is UNKNOWN, the very first enemy sheet (`EN1`, 5 regular enemies of Borderland Keep) tests whether 5 distinct characters stay sharp and on style on one 1672x941 image. If any subject looks soft, cramped or off-style, reduce character sheets to 4 per sheet (2x2) before generating the rest.
+- Mandatory first-sheet test: because multi-character density is UNKNOWN, the very first enemy sheet (`EN1`, 5 regular enemies of Borderland Keep) tests whether 5 distinct characters stay sharp and on style on one 1672x941 image. If any subject looks soft, cramped or off-style, reduce character sheets (enemies, mounts, rider looks) to 4 per sheet (2x2) before generating the rest. Item, icon and prop sheets are not affected.
+- Game-size check (`references/REFERENCE-PLAN.md`, Coded studies): with each character and weapon sheet, deliver the same subjects at the size they have in the game view, on the ACE2 ground, to prove they still read. It carries the sheet's code with the words Game Size.
 
 ## 2. Keeping Every Sheet in the Approved Look
 
-The look is settled in Brandon's words: "Darn, he sent me a couple videos. I approved the look of the videos." Project Planner's reading: the videos are the motion test clips, and the look is ACE2 as in Motion Test 04 (ACE1's figures, shadows and weapon light on a brighter field), the last clip sent, which he answered with "These came out great. I love the look and feel". Do not make new exploratory styles.
+The look is settled in Brandon's words: "Darn, he sent me a couple videos. I approved the look of the videos." Project Planner's reading: the videos are the motion test clips, and the look is ACE2 as in Motion Test 04 (ACE1's figures, shadows and weapon light on a brighter field), the last clip sent, which he answered with words that begin "These came out great. I love the look and feel". Do not make new exploratory styles.
 
 He has not named a still picture as the final reference. `references/approved/` changes only when he says which picture goes in (`references/REFERENCE-PLAN.md`, Delivery).
 
-Style references to pass into every sheet (files in this repo, unchanged):
+Style references (files in this repo, unchanged). Pass in the ones that apply to the sheet, and once a design is locked, pass its locked sheet into every later sheet that shows it:
 - `references/drafts/round-2/clean/Rougelite-Game - Round 2 ACE1 - Clean - 1672x941.png`: controls how figures are drawn (bold ink outlines, saturated painterly colour, metal, wood and cloth texture, the camera angle from above).
 - `research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png`: controls the brightness of the world, the warm light pools, the cast shadows and the ground contrast. Pass it into landscape, effect, prop, interface and scene sheets.
 - `references/drafts/round-2/Rougelite-Game - Round 2 Close Look - 1690x2470.jpg`: controls the crimson-and-steel knight's proportions and armour trim. Pass it into `KN`, `MO`, `CO` and `MU` sheets.
 
-Prompting rules carried from `user:reference-derby`, `REFERENCE-PLAN.md` and `motion-test/prompts/ACE/`:
+Prompting rules carried from `user:reference-derby`, `references/REFERENCE-PLAN.md` and `research/motion-test/prompts/ACE/`:
 - State explicitly what each attached style reference controls (ink outlines, colour saturation, material texture, lighting) and what is excluded (do not copy scene backgrounds or unrelated characters onto plain-background study sheets).
-- Use a plain neutral background with generous empty space around each subject on every character, mount, weapon, cosmetic, relic, pickup and prop sheet.
-- Generate every clean original with zero text, numbers, borders or grid lines. Stamp the code in the top-left corner on the delivery copy only, large enough to read on a phone, and attach a labelled contact sheet first.
+- Use a plain neutral background with generous empty space around each subject on every character, mount, weapon, cosmetic, relic, pickup and prop sheet. Landscape, effect, interface and finished-view sheets show the world or the screen instead.
+- Generate every clean original of isolated art with zero text, numbers, borders or grid lines. Interface sheets are the exception: they carry the words and numbers the screen itself would show. Stamp the code in the top-left corner on the delivery copy only, large enough to read on a phone, and attach a labelled contact sheet first.
 - Name every file `<Project> - <Round and Code> - <Width>x<Height>.<ext>` (keep the project prefix the reference chat's files already use), push delivery copies to `references/drafts/round-<N>/` and clean originals to `clean/` with ` - Clean` before the size.
 
 ## 3. Code Prefixes
@@ -56,8 +57,10 @@ Existing prefixes kept from `references/REFERENCE-PLAN.md` (no code is reused):
 - `MU`: Mount mutations (steps and stacked previews).
 - `SC`: Finished game-view scene anchors combining all locked pieces.
 
+These codes replace the option labels in `research/round2/visual_and_interface_bar.md` (UI1 to UI3, MO1, MO2, MU1 to MU3 there meant other things and were never drawn).
+
 New prefixes added only where no existing prefix fits:
-- `CO`: Cosmetics (rider armour shapes, dyes, heraldry banners, card frames, mount caparison cloth colours). `KN` covers the base knight only, and Brandon's cosmetics list includes banners, card frames and dyes.
+- `CO`: Cosmetics (rider armour shapes, dyes, heraldry banners, card frames, mount caparison cloth colours). `KN` covers the base knight only, and the round 2 cosmetics proposal includes banners, card frames and dyes.
 - `MO`: Cosmetic mount animals (the 6-animal roster chosen from the 11-animal shortlist). `MU` covers elemental mutations on a mount, not the base animals themselves.
 - `FX`: Visual effects, elemental deaths and reserved enemy danger telegraphs. None of the existing prefixes covers shared combat effects and danger markings.
 - `PR`: Landscape props and ground decals (ruins, pillars, trees, cracks, puddles). Keeping props separate from `LA` lets each ground tile stay clean while props are reviewed as individual objects.
@@ -70,8 +73,8 @@ The boss sheets follow `research/round3/bosses.md` and the weapon sheets follow 
 
 | Code | What is on the sheet | Subjects | What it must prove | Stage |
 |---|---|---|---|---|
-| UI1 | UI Kit candidates (3 directions from `visual_and_interface_bar.md`: dark iron + warm gold, weathered slate + crimson seals, obsidian + parchment lines) showing panel, button, bar and icon frame | 3 | Matches mature medieval ACE look; modern AAA restraint; 4.5:1 text contrast; no glossy cartoon clutter | BASE |
-| UI2 | In-run HUD layouts in the picked UI kit across 3 screens: 16:9 desktop, 4:3 iPad (uncropped horizontal width), 9:16 phone upright (lower 40% clean thumb zone) | 3 | HUD stays under 12% of screen; safe areas clear; 44x44 pt Pause target; XP bar, timer, health, 12 slots and boss bar read at arm's length | BASE |
+| UI1 | UI Kit candidates (3 directions from `research/round2/visual_and_interface_bar.md`: dark iron + warm gold, weathered slate + crimson seals, obsidian + parchment lines) showing panel, button, bar and icon frame | 3 | Matches mature medieval ACE look; modern AAA restraint; 4.5:1 text contrast; no glossy cartoon clutter | BASE |
+| UI2 | In-run HUD layouts in the picked UI kit across 3 screens: 16:9 desktop, 4:3 iPad (uncropped horizontal width), 9:16 phone upright (lower 40% clean thumb zone) | 3 | HUD stays under 12% of screen; safe areas clear; 44x44 pt Pause target; XP bar, timer, health, slots for 6 weapons and 6 relics (the larger of the two layouts still open) and boss bar read at arm's length | BASE |
 | UI3 | Level-up card screen (3 options in picked UI kit showing base weapon, evolution-ready weapon, mount-mutation cue, current-build strip above and 4 rarity borders) | 3 | Matches competitor clarity; rarity reads by corner shape as well as colour; exact numbers readable on phone | BASE |
 | UI4 | Chest opening screen (1, 3 and 5-item celebration, shown with and without a redraw button) and 2-second evolution/fusion reveal screen | 2 | Polished Vampire Survivors-level chest moment; base-to-evolved weapon contrast reads immediately | BASE |
 | UI5 | Base menu flow: Title (with Resume), Main Menu war camp, Landscape 1 Level Select (10 seals), and Pause/Results/Upgrades template | 4 | Cohesive dark medieval material language; readable stats and refund controls; works with touch, mouse and controller glyphs | BASE |
@@ -105,7 +108,8 @@ The boss sheets follow `research/round3/bosses.md` and the weapon sheets follow 
 | EN8 | Stronger tier of Borderland Keep regulars 6 to 10 | 5 | Same test as EN7 | BASE |
 | EN9 | Stronger forms of bosses A (Siege-Breaker Ogre, ranged boss, sapper boss), each beside its plain form | 3 | One visible change each, readable at boss size | BASE |
 | EN10 | Stronger forms of bosses B (flier, banner-and-summoner, chest-runner), each beside its plain form | 3 | Same test as EN9 | BASE |
-| EN11 | The elite-version rule (1.8x with a coloured rim) shown on four regulars: Ogre-Knight, Brigand Crossbowman, Siege Sapper, Battering Rammer | 4 | The rim and size say elite without hiding the design; the same rule then covers the other regulars | BASE |
+| EN11 | The elite-version rule (1.8x with a coloured rim) shown on four regulars: Ogre-Knight, Brigand Crossbowman, Siege Sapper, Battering Rammer | 4 | The rim and size say elite without hiding the design; the rim never reads as the enemy danger colour | BASE |
+| EN27 | The elite-version rule on the other four regulars that can arrive as elites: Boar Raider, Gargoyle Hound, Warhorn Herald, Rookery Gargoyle | 4 | Same test as EN11 | BASE |
 | EN12 | Blackwood Weald regular enemies 1 to 5: Briar Thrall, Dire Wolf, Barkskin Treant, Thorn Archer, Spore Puff | 5 | Forest theme reads instantly; silhouettes stay distinct from Borderland Keep foes | FULL |
 | EN13 | Blackwood Weald regular enemies 6 to 10: Bramble Pod, Coven Hexer, Night Owlkin, Root Creeper, Relic Stag | 5 | Splitter, summoner, flier, burrower and loot stag read cleanly from above | FULL |
 | EN14 | Blighted Mire regular enemies 1 to 5: Bog Drowned, Marsh Leech, Mire Troll, Venom Toad, Bloat Corpse | 5 | Bog silhouettes and wet textures stay crisp on murky ground | FULL |
@@ -122,7 +126,7 @@ The boss sheets follow `research/round3/bosses.md` and the weapon sheets follow 
 | EN25 | Frostpeak Pass elites, mid-boss and lord: Frost Giant Jarl, Blizzard Caller, Mammoth Bull, The Winter Sovereign (baseline 4; grows by the Borderland Keep pattern once that is approved) | 4 | Huge mammoth and sovereign shapes stand out at 2.5x to 3x scale | FULL |
 | EN26 | Ashen Citadel elites, mid-boss and lord: Dread Champion, Brimstone Warlock, Twin Forge-Wardens, The Ashen Monarch (baseline 4; grows by the Borderland Keep pattern once that is approved) | 4 | Dual melee/ranged mid-bosses tell apart immediately; final monarch reads as endgame climax | FULL |
 
-Landscapes 2 to 6 each grow by the pattern approved for Borderland Keep: five more boss designs, three giants, stronger tiers and stronger boss forms (counts in `research/round3/bosses.md`, Part 4). Those sheets are listed once the base pattern is approved, so nothing is drawn to a pattern Brandon has not seen.
+Landscapes 2 to 6 each grow by the pattern approved for Borderland Keep: five more boss designs, three giants, stronger tiers, elite versions and stronger boss forms (about 32 more picture entries per landscape; counts in `research/round3/bosses.md`, Part 4). Those sheets are listed once the base pattern is approved, so nothing is drawn to a pattern Brandon has not seen.
 
 ### Cosmetics
 
@@ -130,19 +134,19 @@ Landscapes 2 to 6 each grow by the pattern approved for Borderland Keep: five mo
 |---|---|---|---|---|
 | CO1 | Landscape armour sets (6 rider armour silhouettes, one per landscape, changing helm crest, pauldrons and cloak cut) | 6 | Big upper shapes tell apart at 128 px game height; crimson-knight identity holds; never overlaps mount mutation zones | FULL |
 | CO2 | Prestige armour sets (3 deed-only boldest silhouettes) plus 2 rider gender silhouette studies | 5 | Prestige looks feel clearly earned; gender options read cleanly from above while sharing mount fit | FULL |
-| CO3a | Element armour dyes (6 mask colourways on base rider shape: Steel, Fire, Frost, Storm, Holy, Blight) | 6 | Recoloured painterly armour keeps crisp shading; never uses reserved danger colour; pops on all 6 grounds | FULL |
-| CO3b | Finish armour dyes (4 metallic/surface colourways on base rider shape: tarnished, gilded, blackened, pale bone/ivory) | 4 | Tells apart from element dyes at gameplay zoom; maintains rich metal texture | FULL |
-| CO4 | Heraldry banners 1 to 6 (crest and colour banners for results screen, map and lance pennant) | 6 | Bold medieval heraldry readable both large on results screen and tiny on lance pennant | FULL |
-| CO5 | Heraldry banners 7 to 12 | 6 | Visually distinct from CO4; cohesive dark medieval palette | FULL |
-| CO6 | Unlockable level-up card frames (6 cosmetic border designs around standard card layout) | 6 | Frames feel distinct and collectible while keeping card text, level pips and recipe seal 100% identical | FULL |
-| CO7 | Mount caparison cloth colours (6 heraldic cloth colours on the horse) | 6 | Changes cloth only; never touches armour plates (Steel mutation), gold tack (Holy) or body tint (Blight) | FULL |
+| CO3 | Element armour dyes (6 mask colourways on base rider shape: Steel, Fire, Frost, Storm, Holy, Blight) | 6 | Recoloured painterly armour keeps crisp shading; never uses reserved danger colour; pops on all 6 grounds | FULL |
+| CO4 | Finish armour dyes (4 metallic/surface colourways on base rider shape: tarnished, gilded, blackened, pale bone/ivory) | 4 | Tells apart from element dyes at gameplay zoom; maintains rich metal texture | FULL |
+| CO5 | Heraldry banners 1 to 6 (crest and colour banners for results screen, map and lance pennant) | 6 | Bold medieval heraldry readable both large on results screen and tiny on lance pennant | FULL |
+| CO6 | Heraldry banners 7 to 12 | 6 | Visually distinct from CO5; cohesive dark medieval palette | FULL |
+| CO7 | Unlockable level-up card frames (6 cosmetic border designs around standard card layout) | 6 | Frames feel distinct and collectible while keeping card text, level pips and recipe seal 100% identical | FULL |
+| CO8 | Mount caparison cloth colours (6 heraldic cloth colours on the horse) | 6 | Changes cloth only; never touches armour plates (Steel mutation), gold tack (Holy) or body tint (Blight) | FULL |
 
 ### Mounts
 
 | Code | What is on the sheet | Subjects | What it must prove | Stage |
 |---|---|---|---|---|
 | KN1 | Base crimson knight on ordinary horse: game-camera angle (~65 deg), front view and side view (showing separate rider, weapon and mount layers) | 3 | Locks base knight and horse proportions, layer seams and crimson/gold trim for every later sheet and sprite build | BASE |
-| MO1 | Mount candidates 1 to 6 (recommended shortlist from `weapons_relics_mutations_v2.md`: Destrier, Dire Wolf, War Bear, Great Stag, Giant Boar, Wingless Drake, each with knight seated at game angle) | 6 | Six unmistakable top-down silhouettes fitting the same collision footprint; no wings hiding enemies; clean rider seat | FULL |
+| MO1 | Mount candidates 1 to 6 (shortlist from `research/round2/weapons_relics_mutations_v2.md`: Destrier, Dire Wolf, War Bear, Great Stag, Giant Boar, Wingless Drake, each with knight seated at game angle) | 6 | Six unmistakable top-down silhouettes fitting the same collision footprint; no wings hiding enemies; clean rider seat | FULL |
 | MO2 | Mount candidates 7 to 11 (remaining shortlist: Sabre Cat, Aurochs, War Ram, Gryphon, Nightmare, each with knight seated at game angle) | 5 | Gives Brandon the full 11-animal shortlist in one consistent style so he can pick his final 6 | FULL |
 
 ### Weapons
@@ -161,7 +165,8 @@ Each weapon subject shows two things: its icon, and how it looks going off in pl
 | WE5 | Remaining weapons B: Storm Falcons, Saint's Ray, Plague Mire | 3 | Birds, beam and ground zone stay faint enough over gems and enemies | FULL |
 | WE-EV4 | Evolved forms of WE4: Wildfire Volley, Winter's Crescent, Maw of the Pit | 3 | A clear step up over WE4 | FULL |
 | WE-EV5 | Evolved forms of WE5: Storm Eagles, Eye of Dawn, Drowned Fen | 3 | A clear step up over WE5; ground zones never hide pickups | FULL |
-| WE-FU1 | The 6 fused weapons: Unbroken Charge, Stormward Snares, Frostfire Maelstrom, The Wild Hunt, Cathedral of Dawn, Comet Flail (icon and in-play look; split into two sheets if six pairs crowd one) | 6 | Late-run spectacle that shows both parent weapons while enemies and danger marks stay visible | FULL |
+| WE-FU1 | Fused weapons A: Unbroken Charge, Stormward Snares, Frostfire Maelstrom | 3 | Late-run spectacle that shows both parent weapons while enemies and danger marks stay visible | FULL |
+| WE-FU2 | Fused weapons B: The Wild Hunt, Cathedral of Dawn, Comet Flail | 3 | Same test as WE-FU1 | FULL |
 
 ### Implied Sets (Relics, Pickups, Effects, Mutations, Props and Scene Anchors)
 
@@ -176,7 +181,7 @@ Brandon's message names UI, landscapes, enemies, cosmetics, mounts and weapons. 
 | FX1 | Elemental effects and deaths A (Steel, Fire, Frost: attack visual + death beat, including blood-off Steel variant) over ACE2 ground | 6 | Locked colour and shape per element; short fading deaths never leave gore pools or hide gems | BASE |
 | FX2 | Elemental effects and deaths B (Storm, Holy, Blight: attack visual + death beat) over ACE2 ground | 6 | Confirms Storm death (rigid arcs to scorch outline) fits the approved tone alongside Holy and Blight | BASE |
 | FX3 | Enemy danger telegraphs and impact feedback: magenta-crimson projectile, charge line, airdrop ring, stampede arrow, boss shockwave, hit-flash/hoof dust | 6 | Reserved enemy danger colour cuts cleanly through overlapping max-build player effects | BASE |
-| MU1 | Mount mutations A on the horse: Steel (Steps 1 to 3) and Fire (Steps 1 to 3, including Brandon's fire trail) | 6 | Clear step 1 to 3 progression; sits on mount and ground only, never covering rider armour | BASE |
+| MU1 | Mount mutations A on the horse: Steel (Steps 1 to 3) and Fire (Steps 1 to 3, including the fire trail, Brandon's example of a mutation) | 6 | Clear step 1 to 3 progression; sits on mount and ground only, never covering rider armour | BASE |
 | MU2 | Mount mutations B on the horse: Frost (Steps 1 to 3) and Holy (Steps 1 to 3) | 6 | Distinct home layers (hoofprints vs ground halo); stays dimmer than enemy danger cues | BASE |
 | MU3 | Mount mutations C on the horse: Blight (Steps 1 to 3) and Storm (Steps 1 to 3) | 6 | Body tint/veins (Blight) and leg sparks/arcs (Storm) read cleanly without turning the horse into a glowing blob | BASE |
 | MU4 | Stacked mount mutations and cross-mount fitting check (3 three-line stacked combos shown on the horse and on 2 other picked mounts) | 3 | Proves 3 active mutation lines stay legible together and shared parts fit non-horse animals cleanly | FULL |
@@ -197,16 +202,21 @@ Brandon's message names UI, landscapes, enemies, cosmetics, mounts and weapons. 
 
 Brandon said the base comes first and that cosmetic pictures can be made while the base is being built. The rounds below follow that. Round numbers continue from the two rounds already run.
 
-- Round 3 (base, foundation): `UI1` (interface kit candidates), `LA1` (Borderland Keep ground), `PR1` (its props), `KN1` (knight and horse), and `EN1` first among the enemy sheets as the test of five characters on one sheet.
-- Round 4 (base, enemies): `EN2` to `EN11`, at the sheet size `EN1` proved.
+- Round 3 (base, foundation): `UI1` (interface kit candidates), `LA1` (Borderland Keep ground), `PR1` (its props), `KN1` (knight and horse), and `EN1` as the test of five characters on one sheet. `EN1` is drawn on a plain background and its game-size check uses the ACE2 ground, so it does not wait for `LA1`.
+- Round 4 (base, enemies): `EN2` to `EN11` and `EN27`, at the sheet size `EN1` proved.
 - Round 5 (base, weapons, relics, pickups): `WE1` to `WE3`, `WE-EV1` to `WE-EV3`, `PA1` to `PA4`.
-- Round 6 (base, interface in the picked kit): `UI2` to `UI5`.
-- Round 7 (base, effects, mutations, the finished view): `FX1` to `FX3`, `MU1` to `MU3`, then `SC1`. The base's visuals are then all in front of Brandon.
-- Round 8 (full, mounts and cosmetics): `MO1`, `MO2`, `CO1` to `CO7`, then `MU4` on the mounts he picks.
-- Round 9 (full, landscapes 2 to 6 and props): `LA2` to `LA6`, `PR2` to `PR6`.
-- Round 10 (full, enemies of landscapes 2 to 6): `EN12` to `EN26`, plus the sheets added by the approved base pattern.
-- Round 11 (full, remaining weapons and fusions): `WE4`, `WE5`, `WE-EV4`, `WE-EV5`, `WE-FU1`.
-- Round 12 (full, remaining interface, app icon, finished views): `UI6` to `UI9`, `SC2` to `SC6`.
+- Round 6 (base, interface in the kit Brandon picked from `UI1`): `UI2` to `UI5`.
+- Round 7 (base, effects and mutations): `FX1` to `FX3`, `MU1` to `MU3`.
+- Round 8 (base, the finished view): `SC1`, made from what Brandon has locked in rounds 3 to 7. The base's visuals are then all in front of him.
+- Round 9 (full, mounts and cosmetics): `MO1`, `MO2`, `CO1` to `CO8`.
+- Round 10 (full, stacked mutations): `MU4`, on the mounts Brandon picked from `MO1` and `MO2`.
+- Round 11 (full, landscapes 2 to 6 and props): `LA2` to `LA6`, `PR2` to `PR6`.
+- Round 12 (full, enemies of landscapes 2 to 6): `EN12` to `EN26`, plus the sheets added by the approved base pattern.
+- Round 13 (full, remaining weapons and fusions): `WE4`, `WE5`, `WE-EV4`, `WE-EV5`, `WE-FU1`, `WE-FU2`.
+- Round 14 (full, remaining interface and app icon): `UI6` to `UI9`.
+- Round 15 (full, finished views): `SC2` to `SC6`, each from what Brandon has locked for that landscape.
+
+A round that depends on a pick starts only after that pick. Rounds 9 and later can run while the base is being built (Brandon, about 6:05 PM MT, Nov 27, 2026, on the cosmetic pictures).
 
 ## 6. Totals
 
@@ -216,18 +226,18 @@ Counted from the tables in section 4 (MEASURED):
 |---|---|---|---|---|---|---|
 | Interface (UI) | 5 | 15 | 4 | 10 | 9 | 25 |
 | Landscapes (LA) | 1 | 1 | 5 | 5 | 6 | 6 |
-| Enemies (EN) | 11 | 42 | 15 | 70 | 26 | 112 |
+| Enemies (EN) | 12 | 46 | 15 | 70 | 27 | 116 |
 | Cosmetics (CO) | 0 | 0 | 8 | 45 | 8 | 45 |
 | Knight and mounts (KN, MO) | 1 | 3 | 2 | 11 | 3 | 14 |
-| Weapons (WE, WE-EV, WE-FU) | 6 | 24 | 5 | 18 | 11 | 42 |
+| Weapons (WE, WE-EV, WE-FU) | 6 | 24 | 6 | 18 | 12 | 42 |
 | Relics and pickups (PA) | 4 | 21 | 0 | 0 | 4 | 21 |
 | Effects and danger marks (FX) | 3 | 18 | 0 | 0 | 3 | 18 |
 | Mutations (MU) | 3 | 18 | 1 | 3 | 4 | 21 |
 | Props (PR) | 1 | 6 | 5 | 30 | 6 | 36 |
 | Finished views (SC) | 1 | 1 | 5 | 5 | 6 | 6 |
-| Total | 36 | 149 | 50 | 197 | 86 | 346 |
+| Total | 37 | 153 | 51 | 197 | 88 | 350 |
 
-- The FULL enemy count is today's baseline. It rises when landscapes 2 to 6 take the base pattern (about 26 more picture entries per landscape, from `research/round3/bosses.md`).
+- The FULL enemy count is today's baseline. It rises when landscapes 2 to 6 take the base pattern (about 32 more picture entries per landscape, from `research/round3/bosses.md`).
 - These are counts of what is listed, not limits.
 
 ## 7. What Brandon is asked at each sheet

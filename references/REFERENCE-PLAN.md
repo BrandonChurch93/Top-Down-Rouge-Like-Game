@@ -12,7 +12,7 @@ A game played in a browser and later on phones, seen from above, with one mounte
 
 Keep in mind when drawing (background from `PLAN.md`, not Brandon's rules): the two games Brandon named are criticised for basic art, for enemies and projectiles too small to see, and for a screen that gets hard to read when it is crowded. Brandon's words (Nov 27, 2026): "The graphics should look better".
 
-Which way a phone is held is open. Until Brandon says, draw game views wide (16:9).
+A phone is held upright by default, with sideways offered (Brandon agreed, about 4:30 PM MT, Nov 27, 2026, in `PLAN.md`). Study sheets and finished game views are still drawn wide (16:9); the interface sheets show each device in its own shape.
 
 ## Rounds
 

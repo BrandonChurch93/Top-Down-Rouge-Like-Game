@@ -1,5 +1,7 @@
 # Starting weapons without magic, and what it changes
 
+Note added by Project Planner, about 7:50 PM MT, Nov 27, 2026: where this report differs from `ROUND3-DECISIONS.md`, that file is the newer proposal.
+
 Prepared Nov 27, 2026 (Mountain Time) for Project Planner. Everything marked PROPOSAL is a suggestion and can change; nothing is decided until Brandon says so. All names are the working names already in the repo; no new names are added.
 
 Labels: MEASURED (counted or worked out here), STATED (Brandon or a named source says it), UNKNOWN (not established).
