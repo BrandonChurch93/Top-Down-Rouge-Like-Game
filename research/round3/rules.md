@@ -1,6 +1,6 @@
 # Round 3: Cards, chests, equipment levels and gold
 
-Note added by Project Planner, about 7:50 PM MT, Nov 27, 2026: where this report differs from `ROUND3-DECISIONS.md`, that file is the newer proposal. It adds one redraw per chest as a perk bought once (this report proposes none), it has every elite and every boss except the level-ending one drop a chest, and it compares run lengths of 8, 10, 12 and 15 minutes.
+Note added by Project Planner, about 7:35 PM MT, Nov 27, 2026: where this report differs from `ROUND3-DECISIONS.md`, that file is the newer proposal. It adds one redraw per chest as a perk bought once (this report proposes none), it has every elite and every boss except the level-ending one drop a chest, and it compares run lengths of 8, 10, 12 and 15 minutes.
 
 Use Vampire Survivors for the chest reveal and chest-led evolutions. Use Survivor.io for the three-card choice and five equipment ranks. Both are benchmarks, not reasons to cut depth. Brandon's gold rule takes priority over both: pick it up during the run, get it from chests, earn bonuses at the end, and lose only part of the current run's gold on defeat.
 

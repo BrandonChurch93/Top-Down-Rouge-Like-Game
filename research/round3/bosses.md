@@ -1,6 +1,6 @@
 # Bosses, elites, enemy variants and how a level ends
 
-Note added by Project Planner, about 7:50 PM MT, Nov 27, 2026: where this report differs from `ROUND3-DECISIONS.md`, that file is the newer proposal. It sets five elites per level (this report lists three), and the boss that ends a level drops no chest.
+Note added by Project Planner, about 7:35 PM MT, Nov 27, 2026: where this report differs from `ROUND3-DECISIONS.md`, that file is the newer proposal. It sets five elites per level (this report lists three), and the boss that ends a level drops no chest.
 
 Prepared Nov 27, 2026, Mountain Time, for Brandon's message of about 7:20 PM (tdr_round3/BRANDON-MSG26.md). Part 1 is facts. Parts 2 to 4 are a proposal and are marked as such.
 
