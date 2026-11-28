@@ -1,6 +1,6 @@
 # Round 3 reference drafts (overnight run of Nov 27 to 28, 2026)
 
-Last written: Nov 27, 2026, 11:09 PM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
+Last written: Nov 27, 2026, 11:24 PM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
 
 ## What this is
 
@@ -10,8 +10,8 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## Counts (MEASURED from this folder's records)
 
-- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 5. Sheets whose shown take passed the fresh review: 5.
-- Takes recorded: 6. Takes with a logged fault (kept, shown behind the passing take): 1. Failed calls: 0.
+- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 56. Sheets whose shown take passed the fresh review: 56.
+- Takes recorded: 60. Takes with a logged fault (kept, shown behind the passing take): 4. Failed calls: 0.
 
 ## File names
 
@@ -45,58 +45,58 @@ Review page (every subject as its own tile; private to Brandon's account): https
 | KN2 | Knight and horse, option 2: great helm, fan crest, shield and armoured horse | 1 | passed |  |
 | KN3 | Knight and horse, option 3: winged sallet, fur mantle and quilted trapper | 1 | passed |  |
 | KN4 | Knight and horse, option 4: feathered armet, half-cloak and light tack | 1 | passed |  |
-| MO1 | Mount candidates 1 to 6 | not drawn yet | | |
-| MO2 | Mount candidates 7 to 11 | not drawn yet | | |
-| MO3 | Destrier: three options | not drawn yet | | |
-| MO4 | Dire Wolf: three options | not drawn yet | | |
-| MO5 | War Bear: three options | not drawn yet | | |
-| MO6 | Great Stag: three options | not drawn yet | | |
-| MO7 | Giant Boar: three options | not drawn yet | | |
-| MO8 | Wingless Drake: three options | not drawn yet | | |
-| MO9 | Sabre Cat: three options | not drawn yet | | |
-| MO10 | Aurochs: three options | not drawn yet | | |
-| MO11 | War Ram: three options | not drawn yet | | |
-| MO12 | Gryphon: three options | not drawn yet | | |
-| MO13 | Nightmare: three options | not drawn yet | | |
+| MO1 | Mount candidates 1 to 6 | 1 | passed |  |
+| MO2 | Mount candidates 7 to 11 | 1 | passed |  |
+| MO3 | Destrier: three options | 1 | passed |  |
+| MO4 | Dire Wolf: three options | 1 | passed |  |
+| MO5 | War Bear: three options | 1 | passed |  |
+| MO6 | Great Stag: three options | 1 | passed |  |
+| MO7 | Giant Boar: three options | 1 | passed |  |
+| MO8 | Wingless Drake: three options | 1 | passed |  |
+| MO9 | Sabre Cat: three options | 1 | passed |  |
+| MO10 | Aurochs: three options | 1 | passed |  |
+| MO11 | War Ram: three options | 1 | passed |  |
+| MO12 | Gryphon: three options | 1 | passed |  |
+| MO13 | Nightmare: three options | 1 | passed |  |
 | EN1 | Borderland Keep regular enemies 1 to 5 | 2 | passed | take 1: Ogre-Knight tower shield, right edge: The lower-right outer edge of the Ogre-Knight's tower shield is clipped off at the right border of the image. |
-| EN2 | Borderland Keep regular enemies 6 to 10 | not drawn yet | | |
-| EN7 | Stronger tier of Borderland Keep regulars 1 to 5 | not drawn yet | | |
-| EN8 | Stronger tier of Borderland Keep regulars 6 to 10 | not drawn yet | | |
-| EN11 | The elite-version rule on four regulars | not drawn yet | | |
-| EN27 | The elite-version rule on the other four regulars | not drawn yet | | |
-| EN3 | Borderland Keep elites and giants | not drawn yet | | |
-| EN4 | Borderland Keep bosses A | not drawn yet | | |
-| EN9 | Stronger forms of bosses A | not drawn yet | | |
-| EN5 | Borderland Keep bosses B | not drawn yet | | |
-| EN10 | Stronger forms of bosses B | not drawn yet | | |
-| EN6 | Borderland Keep lord: Castellan Vane, with each of its phases | not drawn yet | | |
-| EN12 | Blackwood Weald regular enemies 1 to 5 | not drawn yet | | |
-| EN13 | Blackwood Weald regular enemies 6 to 10 | not drawn yet | | |
-| EN22 | Blackwood Weald elites, mid-boss and lord | not drawn yet | | |
-| EN14 | Blighted Mire regular enemies 1 to 5 | not drawn yet | | |
-| EN15 | Blighted Mire regular enemies 6 to 10 | not drawn yet | | |
-| EN23 | Blighted Mire elites, mid-boss and lord | not drawn yet | | |
-| EN16 | Scorched Wastes regular enemies 1 to 5 | not drawn yet | | |
-| EN17 | Scorched Wastes regular enemies 6 to 10 | not drawn yet | | |
-| EN24 | Scorched Wastes elites, mid-boss and lord | not drawn yet | | |
-| EN18 | Frostpeak Pass regular enemies 1 to 5 | not drawn yet | | |
-| EN19 | Frostpeak Pass regular enemies 6 to 10 | not drawn yet | | |
-| EN25 | Frostpeak Pass elites, mid-boss and lord | not drawn yet | | |
-| EN20 | Ashen Citadel regular enemies 1 to 5 | not drawn yet | | |
-| EN21 | Ashen Citadel regular enemies 6 to 10 | not drawn yet | | |
-| EN26 | Ashen Citadel elites, mid-boss and lord | not drawn yet | | |
-| LA1 | Landscape 1: Borderland Keep | not drawn yet | | |
-| PR1 | Landscape 1 props and decals: Borderland Keep | not drawn yet | | |
-| LA2 | Landscape 2: Blackwood Weald | not drawn yet | | |
-| PR2 | Landscape 2 props and decals: Blackwood Weald | not drawn yet | | |
-| LA3 | Landscape 3: Blighted Mire | not drawn yet | | |
-| PR3 | Landscape 3 props and decals: Blighted Mire | not drawn yet | | |
-| LA4 | Landscape 4: Scorched Wastes | not drawn yet | | |
-| PR4 | Landscape 4 props and decals: Scorched Wastes | not drawn yet | | |
-| LA5 | Landscape 5: Frostpeak Pass | not drawn yet | | |
-| PR5 | Landscape 5 props and decals: Frostpeak Pass | not drawn yet | | |
-| LA6 | Landscape 6: Ashen Citadel | not drawn yet | | |
-| PR6 | Landscape 6 props and decals: Ashen Citadel | not drawn yet | | |
+| EN2 | Borderland Keep regular enemies 6 to 10 | 1 | passed |  |
+| EN7 | Stronger tier of Borderland Keep regulars 1 to 5 | 1 | passed |  |
+| EN8 | Stronger tier of Borderland Keep regulars 6 to 10 | 1 | passed |  |
+| EN11 | The elite-version rule on four regulars | 1 | passed |  |
+| EN27 | The elite-version rule on the other four regulars | 1 | passed |  |
+| EN3 | Borderland Keep elites and giants | 1 | passed |  |
+| EN4 | Borderland Keep bosses A | 1 | passed |  |
+| EN9 | Stronger forms of bosses A | 1 | passed |  |
+| EN5 | Borderland Keep bosses B | 1 | passed |  |
+| EN10 | Stronger forms of bosses B | 2 | passed | take 1: Chest-runner boss: the war boar's snout touches the right edge of the picture (measured by the cut-out check). |
+| EN6 | Borderland Keep lord: Castellan Vane, with each of its phases | 2 | passed | take 1: Castellan Vane, phases 2 and 3: the bare head (swept white hair, beard, a scar across the eye) recalls a character from an existing game (the reviewer's note). Brandon's rule is original designs, so the reference chat counted it as a wrong subject; take 2 redraws the head. |
+| EN12 | Blackwood Weald regular enemies 1 to 5 | 1 | passed |  |
+| EN13 | Blackwood Weald regular enemies 6 to 10 | 1 | passed |  |
+| EN22 | Blackwood Weald elites, mid-boss and lord | 1 | passed |  |
+| EN14 | Blighted Mire regular enemies 1 to 5 | 1 | passed |  |
+| EN15 | Blighted Mire regular enemies 6 to 10 | 1 | passed |  |
+| EN23 | Blighted Mire elites, mid-boss and lord | 1 | passed |  |
+| EN16 | Scorched Wastes regular enemies 1 to 5 | 1 | passed |  |
+| EN17 | Scorched Wastes regular enemies 6 to 10 | 1 | passed |  |
+| EN24 | Scorched Wastes elites, mid-boss and lord | 1 | passed |  |
+| EN18 | Frostpeak Pass regular enemies 1 to 5 | 1 | passed |  |
+| EN19 | Frostpeak Pass regular enemies 6 to 10 | 1 | passed |  |
+| EN25 | Frostpeak Pass elites, mid-boss and lord | 1 | passed |  |
+| EN20 | Ashen Citadel regular enemies 1 to 5 | 1 | passed |  |
+| EN21 | Ashen Citadel regular enemies 6 to 10 | 1 | passed |  |
+| EN26 | Ashen Citadel elites, mid-boss and lord | 2 | passed | take 1: Dread Champion and The Ashen Monarch: the tall spiked crown-helms recall a well-known film villain (the reviewer's note). Counted as a wrong subject under the original-designs rule; take 2 redraws both helms. |
+| LA1 | Landscape 1: Borderland Keep | 1 | passed |  |
+| PR1 | Landscape 1 props and decals: Borderland Keep | 1 | passed |  |
+| LA2 | Landscape 2: Blackwood Weald | 1 | passed |  |
+| PR2 | Landscape 2 props and decals: Blackwood Weald | 1 | passed |  |
+| LA3 | Landscape 3: Blighted Mire | 1 | passed |  |
+| PR3 | Landscape 3 props and decals: Blighted Mire | 1 | passed |  |
+| LA4 | Landscape 4: Scorched Wastes | 1 | passed |  |
+| PR4 | Landscape 4 props and decals: Scorched Wastes | 1 | passed |  |
+| LA5 | Landscape 5: Frostpeak Pass | 1 | passed |  |
+| PR5 | Landscape 5 props and decals: Frostpeak Pass | 1 | passed |  |
+| LA6 | Landscape 6: Ashen Citadel | 1 | passed |  |
+| PR6 | Landscape 6 props and decals: Ashen Citadel | 1 | passed |  |
 | WE1 | The 4 starting weapons, none of them magic | not drawn yet | | |
 | WE-EV1 | Evolved forms of WE1 | not drawn yet | | |
 | WE2 | Base weapons found in a run, A | not drawn yet | | |
@@ -157,4 +157,12 @@ One take per sheet. A retake only when a call fails, or when a fresh reviewer wh
 - EN6 (Castellan Vane) is one subject in the plan; it is shown as three tiles, one per phase.
 - Weapon sheets are two pictures each: the weapons going off around the knight, and a row of their icons.
 - Effects (FX), interface (UI) and MU4 sheets are one picture per subject.
+- EN6 take 1 and EN26 take 1 were counted as faults by the reference chat, not by the fresh reviewer: the reviewer noted that Castellan Vane's bare head recalled a character from an existing game and that the two EN26 crown-helms recalled a well-known film villain. Brandon's brief says original designs, so a likeness to a named game or film character was treated as a wrong subject and redrawn. Echoes of general fantasy types (a frost undead, a horned forest spirit) were not treated as faults.
+- EN10 take 1: the war boar's snout touched the right edge of the picture (measured by the cut-out check). Take 2 passed.
+- Variant sheets (EN3 stronger tier, EN7 to EN11 bosses, EN11 and EN27 elites) were drawn with a picture of the base characters passed in, cut from the passing takes, so the same character is recognisable across sheets.
+- Stronger tier (EN3): shown as soot-black gear with bone-white edging and a spiked collar on the same body. This is the reference chat's reading of the plan's "stronger tier", not a decision.
+- Enemy size at game view: the plan gives no heights for enemies, so the game-size pictures use the reference chat's own working heights by tier (regular 78 px, heavy 109, elite 140, boss 195, final boss 234 at 1280x720, against the knight and horse at their motion-test size). A body wider than it is tall is lowered so it covers the same area. These heights are for looking only.
+- Reviewer's notes on passing takes (not faults, listed so Brandon can mark them): MO6 option 3 has swept horns without branches; EN13 Night Owlkin is drawn as a flying owl; EN19 Frost Revenant and EN25 Winter Sovereign follow familiar frost-undead types; EN22 Horned Warden's stag skull is a familiar forest-spirit type; EN6 take 2 phase 3 has cropped grey hair; EN26 take 2: the Monarch's spear tip sits 1 px inside the right edge, whole; EN8 Camp Looter came out grey and white.
+- Heraldry carried over from the style reference: the banners in LA5 and PR5 carry a gold cross device, and the banners in LA6 and PR6 carry a gold sun or star device close to the knight's own. The plan does not say whose banners stand in each area. Passed as drawn; flagged here for Brandon.
+- Landscapes: LA1 is matched to the brightness of the ACE2 still. LA2 to LA6 keep their own palette from the plan, held to the same rule that the ground stays calm under the figures. Each prop sheet was drawn with its landscape's passing take passed in as the place reference.
 

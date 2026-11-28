@@ -1,0 +1,21 @@
+A sheet of six separate scenery props for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic bark, root, moss, stone and earth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects, no pickups.
+
+PLACE REFERENCE: image 2 is the ground of this landscape (Blackwood Weald), drawn tonight. These props stand on that ground: match its palette, its light and the way its stone, plants and soil are drawn, so each prop looks at home there. Do not copy the ground itself or the view: each prop is drawn alone on the transparent background.
+
+CONTENT: six completely separate scenery props, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each prop is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX SCENERY PROPS, in exact grid order:
+Top-left (row 1, col 1): Gnarled tree: a crooked ancient black-barked oak trunk twisting upward into thick knotted dead boughs and sparse dark blue-green canopy tufts, buttressed by wide spreading roots dusted with cool silver-grey lichen and damp moss.
+Top-middle (row 1, col 2): Moss shrine: a small weathered grey-slate wayside shrine shaped like a narrow gabled stone niche on a cracked pedestal, draped thickly in muted sage-green moss with a chipped roof peak, hollow darkened recess, and fallen leaf litter around its steps.
+Top-right (row 1, col 3): Twisted roots: a sprawling low tangle of thick knotted dark-umber tree roots arching out of damp forest soil like curved ribs, skinned in places to pale grey deadwood and patched with damp lichen.
+Bottom-left (row 2, col 1): Standing stone: a tall, slightly leaning monolithic slab of rough blue-grey slate tapered to a broken point, its weathered face pitted by rain and scarred with faint eroded concentric spiral carvings softened by pale moss along the base.
+Bottom-middle (row 2, col 2): Fallen log: a heavy rotting oak trunk lying lengthwise with a splintered hollow end, peeling dark charcoal bark, damp olive moss carpeting its upper ridge, and a small shelf of pale cream woodland bracket fungi along one flank.
+Bottom-right (row 2, col 3): Forest floor decals: a small grouped set of three flat woodland floor patches shown together: a damp cluster of fallen brown-grey needles and twigs, a low ring of muted lichen and pale toadstools, and a dark wet leaf-mold hollow.
+
+Isolated props and ground decals for Blackwood Weald, matching the cool moonlit umber, slate, and lichen-green tone of image 2. The last entry is a small set of flat marks that lie on the ground; draw them as flat shapes seen from the same camera, close together as one group.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle as image 1. Standing props stand upright as they would in the world; flat marks lie flat.
+
+Transparent background everywhere outside the props: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

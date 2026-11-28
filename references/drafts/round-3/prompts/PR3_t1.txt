@@ -1,0 +1,21 @@
+A sheet of six separate scenery props for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic mud, water, reed, timber and stone textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no enemies, no weapon effects, no pickups.
+
+PLACE REFERENCE: image 2 is the ground of this landscape (Blighted Mire), drawn tonight. These props stand on that ground: match its palette, its light and the way its stone, plants and soil are drawn, so each prop looks at home there. Do not copy the ground itself or the view: each prop is drawn alone on the transparent background.
+
+CONTENT: six completely separate scenery props, arranged in a neat grid of 3 columns and 2 rows, read left to right, top row then bottom row. Each prop is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE SIX SCENERY PROPS, in exact grid order:
+Top-left (row 1, col 1): Sunken statue: the tilted upper torso and weathered hooded head of a medieval stone sentinel half-swallowed by dark peat mud, carved from pitted grey-green limestone streaked with wet algae and missing one shattered arm.
+Top-middle (row 1, col 2): Rotten boardwalk: a short, sagging section of sodden grey-brown timber walkway built from uneven warped planks nailed across two sunken log stringers, several boards snapped or missing with slimy olive moss coating the weathered grain.
+Top-right (row 1, col 3): Dead willow: a stooped, split-trunk marsh willow leaning sharply to one side, its bleached ash-brown bark rotting away near the wet roots while bare twisted upper limbs droop curtain-like tendrils of dry grey-olive hanging moss.
+Bottom-left (row 2, col 1): Reed clump: a dense shaggy tuft of tall bent marsh reeds and dark brown cattail stalks rising from a small rim of wet peat mud, frayed blades tinted dull khaki and muted olive-grey.
+Bottom-middle (row 2, col 2): Bog bubbles: a low flat cluster of murky olive-grey swamp bubbles swelling and bursting from a dark circular vent of slick wet peat, ringed by faint muddy ripples and tiny bits of floating brown duckweed.
+Bottom-right (row 2, col 3): Mud and moss decals: a small grouped set of three flat mire ground marks shown together: a dark slick peat mud slick with shallow hoof ruts, a ragged mat of desaturated duckweed-olive bog moss, and a murky grey-teal puddle ring.
+
+Isolated props and ground decals for Blighted Mire, keeping wet mud, wood, and murky greens desaturated to match LA3 without clashing with bright Blight effects. The last entry is a small set of flat marks that lie on the ground; draw them as flat shapes seen from the same camera, close together as one group.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle as image 1. Standing props stand upright as they would in the world; flat marks lie flat.
+
+Transparent background everywhere outside the props: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

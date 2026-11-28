@@ -1,0 +1,18 @@
+A character sheet of three enemy characters for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, bone, stone, wood and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no weapon effects, no pickups.
+
+BASE CHARACTERS: image 2 is this game's own sheet of the same three bosses in their plain form, in the same left-to-right order. This sheet is their stronger form. Redraw the same three characters in the same order: the same design, proportions, colours and pose as in image 2, drawn the same way (the weight of the black ink outline, the fine painted detail, the material textures, the soft shading from above), each with exactly one added change, described below.
+
+CONTENT: three completely separate enemy characters, side by side in one row, read left to right, with wide empty transparent space between them. Each character is drawn complete from head to foot, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE ENEMY CHARACTERS, in exact grid order:
+Left: Flier boss: the same dark slate gargoyle with ram horns, flying right with a torn battlement block in its talons. One change: a second, smaller pair of spread stone wings grows below the first, so four wings fan out from its back. No ground shadow.
+Middle: Banner-and-summoner boss: the same boar-headed warchief in bone-white fur mantle. One change: his standard grows a second and third crossbar, each hung with its own long forked teal-and-bone hide banner, so it rises as a tall triple-banner tower above him.
+Right: Chest-runner boss: the same fox-headed chief riding the galloping war boar, looking back. One change: the boar now drags a rattling two-wheeled wooden cart chained behind it, heaped with three treasure chests, sacks and spilling gold, all bouncing as it flees right.
+
+Stronger forms of bosses B, shown alone; each keeps its plain form entirely and adds exactly one visible change, named first in each entry.  The third character (the rider, the war boar and the cart behind it, together) is the widest thing on the sheet: draw that whole group small enough that the boar's snout and tusks end well short of the right edge, leaving an empty gap there at least one twelfth of the image width.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every character faces RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.
