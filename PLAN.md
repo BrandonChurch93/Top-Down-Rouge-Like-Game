@@ -153,7 +153,14 @@ What he was answering (Project Planner's message of about 6:15 PM MT): permanent
 
 - "One thing I need you to look into if creating blender assets for this project makes sense?"
 
-Answered about 6:36 PM MT in `research/blender/BLENDER-ANSWER.md`, with three reports beside it. PROPOSAL only: Blender as a source of flat frames for the knight, the mount, rider looks and mutation parts, after one small test; nothing else. Nothing about how the art is made is changed until Brandon says so. Open for him: run the knight and horse test now, wait for the weapons pack, or leave Blender out.
+Answered about 6:36 PM MT in `research/blender/BLENDER-ANSWER.md`, with three reports beside it. PROPOSAL only: Blender as a source of flat frames for the knight, the mount, rider looks and mutation parts, after one small test; nothing else. Nothing about how the art is made is changed until Brandon says so. He chose to run the test (his words of about 6:57 PM below).
+
+## Brandon's words of about 6:57 PM MT, Nov 27, 2026
+
+- The Blender test: "Sure, you wanna give me a prompt to pass this to the agent for them to do this blender test?"
+- The open items: "And from there, you can output a document that has everything missing that we need to figure out such as what the enemies will be, with those enemies have variance, and whatever else" [with those enemies have variance = whether those enemies have variants]
+
+Readings: the knight and horse Blender test goes ahead, run by another chat from a prompt he pastes himself; the prompt is in `prompts/02-blender-test.md`. Project Planner's message that he answered said the test "would need an account with a picture-to-3D service and your word that the pictures may be sent to it"; his "Sure" is read as covering that, and the key he gives the test chat is his word for that one service. He has stated no time limit, round limit or spending amount for the test. The list of everything still to figure out is in `research/open-items/OPEN-ITEMS.md`.
 
 ## Open, for Brandon
 

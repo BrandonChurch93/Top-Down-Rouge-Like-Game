@@ -42,7 +42,7 @@ All MEASURED from our repos unless marked.
 - Nothing in any repo has built, rigged or animated a character or an animal in Blender.
 - STATED by you, Nov 27, 2026, about the weapons pack: "This is just rigged with no animations currently because this is a test at this test is successful then yes we will be building characters and all types of animations." That test is still running.
 - STATED by you, Nov 27, 2026, about the roguelike's painted look: "it's looking really good. I'm happy where it is." Anything from Blender has to match that look, not replace it.
-- Render time looks affordable. A 1280 by 720 frame at weapon quality takes 9.2 seconds on a four-core cloud machine, so 1,000 frames would be about 2.6 hours (arithmetic). Game frames are smaller. Their real time is UNKNOWN, and so is the speed of your RTX 5080 desktop and MacBook Pro.
+- Render time looks affordable. A 1280 by 720 test frame at low quality (32 samples) takes 9.2 seconds on a four-core cloud machine; a weapon frame at the pack's look quality (96 samples, 720 by 1280) took 27.7 seconds on two cores. So 1,000 frames would be about 2.6 hours at the first rate and about 7.7 hours at the second (arithmetic). Game frames are smaller. Their real time is UNKNOWN, and so is the speed of your RTX 5080 desktop and MacBook Pro. (Corrected about 7:05 PM MT: the first version of this line called the 9.2 second frame weapon quality. It was a low-quality test frame.)
 
 ## What the tools can do today
 

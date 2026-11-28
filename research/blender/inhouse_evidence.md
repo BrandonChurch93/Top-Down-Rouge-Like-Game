@@ -140,7 +140,7 @@ For:
 - Headless Blender runs in our cloud with no PC, scripted end to end, and has run there all evening on 19 weapons (MEASURED).
 - A 3D model gives the same design in every frame and every direction by construction; our generated sprites drift between frames (emblem, armour details, 8 to 13% area swings) and between figures in camera angle (MEASURED). That drift is the problem 3D would remove.
 - We have only one facing direction today; 3D renders could give 8 or more directions from one model, and swapping armour for the "like 20" cosmetic looks is a model change, not a new drawing (PROPOSAL reasoning; untested here).
-- Render speed for small sprite frames should be affordable on CPU: a 720x1280 frame takes 27.7 s on 2 cores and 1280x720 9.2 s on 4 cores at weapon quality (MEASURED); sprites are smaller, but their time is UNKNOWN.
+- Render speed for small sprite frames should be affordable on CPU: a 720x1280 weapon look frame at 96 samples takes 27.7 s on 2 cores, and a 1280x720 probe frame at 32 samples (scene not recorded) 9.2 s on 4 cores (MEASURED; corrected by the author's own later check); sprites are smaller, but their time is UNKNOWN.
 - Brandon has a Windows desktop with an RTX 5080 and a MacBook Pro that could render faster (STATED by him to Partner); speed there is UNKNOWN.
 
 Against:
