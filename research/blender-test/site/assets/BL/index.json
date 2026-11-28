@@ -1,0 +1,60 @@
+{
+ "sets": {
+  "attack": {
+   "anim": "attack",
+   "elev": 25.0,
+   "frames": 8,
+   "dispScale": 0.4521819870009285,
+   "pxPerM": 51.67794137153468,
+   "store": 0.904363974001857,
+   "eOpaqueHeightOnScreen": 123.7
+  },
+  "cam65": {
+   "anim": "gallop",
+   "elev": 65.0,
+   "frames": 8,
+   "dispScale": 0.4521819870009285,
+   "pxPerM": 51.67794137153468,
+   "store": 0.904363974001857,
+   "eOpaqueHeightOnScreen": 78.2
+  },
+  "edit": {
+   "anim": "gallop",
+   "elev": 25.0,
+   "frames": 8,
+   "dispScale": 0.4521819870009285,
+   "pxPerM": 51.67794137153468,
+   "store": 0.904363974001857,
+   "eOpaqueHeightOnScreen": 122.2
+  },
+  "plain": {
+   "anim": "gallop",
+   "elev": 25.0,
+   "frames": 8,
+   "dispScale": 0.4521819870009285,
+   "pxPerM": 51.67794137153468,
+   "store": 0.904363974001857,
+   "eOpaqueHeightOnScreen": 121.8
+  },
+  "variant": {
+   "anim": "gallop",
+   "elev": 25.0,
+   "frames": 8,
+   "dispScale": 0.4521819870009285,
+   "pxPerM": 51.67794137153468,
+   "store": 0.904363974001857,
+   "eOpaqueHeightOnScreen": 122.2
+  }
+ },
+ "plainScale": 0.4521819870009285,
+ "plainPxPerM": 51.67794137153468,
+ "plainScaleFrom": "plain E gallop frames (this run)",
+ "paintedTargetH": 121.75,
+ "painted": {
+  "meanH": 121.75,
+  "meanW": 194.5,
+  "unionH": 128,
+  "frames": 6,
+  "footGapMax": 10.0
+ }
+}
