@@ -1,0 +1,13 @@
+A moment of play from a painted 2D top-down action game, 16:9 picture, seen from above and looking steeply down (about 65 degrees), on a calm sunlit patch of grass, worn dirt and a few old flagstones.
+
+PICTURES PASSED IN, and what each is for:
+Image 1 is for the drawing style only: bold crisp black ink outlines, strong saturated colour, fine painted detail. Do not copy its crowd, its layout or its effects.
+Image 2 is for the world's brightness and the calm ground only: match its sunlit grass and dirt and how bright the picture is. Do not copy its crowd or its effects.
+Image 3 is the knight on his horse: draw him exactly like it (steel plate with gold trim, closed helm with a tall crimson plume, crimson cloak with a gold sunburst, crimson-and-gold horse cloth), seen from the same camera. Its black background is not part of the picture.
+Image 4 is a Gargoyle Hound (a low, long grey stone hound with small wings) as drawn for this game: every enemy in this picture looks exactly like it, drawn small at game size. Its grey background is not part of the picture.
+
+SCALE: the knight on his horse is about one quarter of the picture's height; each enemy on foot stands about two thirds as tall as the knight. 
+
+THE MOMENT: The Holy attack. The mounted knight gallops right, left of centre, and calls down holy light on five gargoyle hounds on the right: a tall pillar of warm white-gold light beams straight down from above onto them, as wide as the knight and horse, with a bright four-pointed gleam of light shining inside it at the ground, and a clean thin ring of golden light drawn on the ground around the pillar's foot; golden motes and small glowing feathers of light flying outward; the hounds inside the ring thrown down and cracking; warm gold light thrown on the ground and the hounds around it; a soft fading haze of gold rising above.
+
+Build the effect in layers, all large and bright: a white-hot core where it hits; the element's own shape; pieces flying outward; a mark left on the ground; light thrown onto the ground and onto the nearby enemies; a thin fading wisp. The effect covers roughly a third of the picture; the ground still shows around it. The knight's cloak, plume and horse cloth stay their own deep crimson (#A01316) under any coloured light from the effect; the light may brighten his steel but never recolours his crimson. No colour of magenta, hot pink or pink-red anywhere (that colour is kept for enemy danger marks). No text, letters, numbers, labels, interface, health bars, borders, frame or watermark.

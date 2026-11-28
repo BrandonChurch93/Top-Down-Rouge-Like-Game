@@ -1,0 +1,12 @@
+Edit image 1 to show Moment 2 ("Halfway") of a broad ground danger stampede arrow-lane (Stampede lane, way A: arrowheads travel along the lane) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the cyan crystal XP gem on the dirt, the Giant Boar Raider and two regular Boar Raiders on the left in their exact poses, and the mounted knight on horseback on the right in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+STYLE REFERENCE (image 2): Match image 2's bold crisp black ink outlines and sharp game-art clarity for the painted ground danger mark. Do not copy any subjects from image 2.
+
+ADDITION (Moment 2 — Halfway — Stampede lane, way A): Paint the EXACT same broad horizontal arrow-shaped enemy stampede danger lane lying flat ON THE GROUND (underneath all characters' boots, hooves, and underneath the cyan XP gem so every boot, hoof, and the cyan gem remain cleanly on top and completely unobscured):
+- Exact lane shape and placement: The same wide broad arrow lying flat on the worn dirt pointing straight right, its wide shaft starting beneath the three boar raiders' feet on the left, crossing the cyan XP gem and the horse's hooves, and flaring into a wide bold triangular arrowhead pointing straight right just past the mounted knight.
+- Border and see-through fill: A strong, dark, crisp outer border in enemy danger magenta-crimson (#CD2449) backed by a fine pale rose-white inner keyline tracing the entire outer arrow silhouette. The ENTIRE interior is filled with a lighter, even, see-through translucent magenta-rose wash (about 25 to 30 percent opacity) so the worn dirt texture, pebbles, the bright cyan XP gem, all three boar raiders' boots, and all four horse hooves stay clearly visible right through the tint.
+- Way A moving arrowheads (Moment 2 — Halfway): Inside the translucent lane, now travelled halfway down the corridor across the MIDDLE section (straddling the cyan XP gem, with the gem sitting cleanly visible on top), paint TWO wide, evenly spaced, bold bright pale-rimmed chevron arrowheads (> >) pointing straight right, lying flat on the ground inside the lane, showing animated chevrons marching right toward the knight.
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.

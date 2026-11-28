@@ -1,0 +1,13 @@
+A moment of play from a painted 2D top-down action game, 16:9 picture, seen from above and looking steeply down (about 65 degrees), on a calm sunlit patch of grass, worn dirt and a few old flagstones.
+
+PICTURES PASSED IN, and what each is for:
+Image 1 is for the drawing style only: bold crisp black ink outlines, strong saturated colour, fine painted detail. Do not copy its crowd, its layout or its effects.
+Image 2 is for the world's brightness and the calm ground only: match its sunlit grass and dirt and how bright the picture is. Do not copy its crowd or its effects.
+Image 3 is the knight on his horse: draw him exactly like it (steel plate with gold trim, closed helm with a tall crimson plume, crimson cloak with a gold sunburst, crimson-and-gold horse cloth), seen from the same camera. Its black background is not part of the picture.
+Image 4 is an Ogre-Knight (a big armoured ogre with a spiked mace and a tall plank shield) as drawn for this game: every enemy in this picture looks exactly like it, drawn small at game size. Its grey background is not part of the picture.
+
+SCALE: the knight on his horse is about one quarter of the picture's height; each enemy on foot stands about two thirds as tall as the knight. 
+
+THE MOMENT: The Storm attack. The mounted knight gallops right, left of centre, and calls down lightning on four ogre-knights on the right: three huge forked bolts of electric blue-white lightning strike down from above into them, jagged and branching, each bolt as tall as the picture's upper half, white-hot at the core with a pale ice-blue glow, and a second fork striking again from each hit point to the next ogre in a chain; bright blue-white flash bursts where the bolts land, crackling arcs crawling over the ogres' armour, sparks and broken earth flying outward; black scorch marks with branching burnt lines on the ground under each strike; cold blue-white light thrown on the ground and the ogres; thin wisps of smoke rising.
+
+Build the effect in layers, all large and bright: a white-hot core where it hits; the element's own shape; pieces flying outward; a mark left on the ground; light thrown onto the ground and onto the nearby enemies; a thin fading wisp. The effect covers roughly a third of the picture; the ground still shows around it. The knight's cloak, plume and horse cloth stay their own deep crimson (#A01316) under any coloured light from the effect; the light may brighten his steel but never recolours his crimson. No colour of magenta, hot pink or pink-red anywhere (that colour is kept for enemy danger marks). No text, letters, numbers, labels, interface, health bars, borders, frame or watermark.

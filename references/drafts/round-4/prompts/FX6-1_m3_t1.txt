@@ -1,0 +1,12 @@
+Edit image 1 to show Moment 3 ("The instant before the hit") of an airborne enemy crossbow bolt in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, weathered flagstones, stone ruins, wildflowers, the cyan crystal XP gem on the dirt, the Brigand Crossbowman on the left in his exact pose, and the mounted knight on horseback on the right in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood with nothing coming off it.
+
+STYLE REFERENCE (image 2): Match image 2's bold crisp black ink outlines, saturated colour blocks, and fine painted detail for the added bolt effect. Do not copy any subjects from image 2.
+
+ADDITION (Moment 3 — The instant before the hit): Add ONLY ONE airborne enemy crossbow bolt flying straight horizontally to the right, now almost touching the mounted knight — its sharp pointed tip is just inches to the left of the horse's hindquarters and the knight's trailing crimson cloak, about to strike. Do NOT draw an impact explosion or hit flash yet (this is the instant BEFORE the hit).
+- Bolt shape and colour: The same sharp, clearly readable pointed horizontal crossbow bolt aimed right, drawn with a bold, thick dark magenta-crimson (#CD2449) outer outline and crisp dark border, a bright pale rose-white core along its shaft and tip, and a slightly tauter broken translucent magenta-crimson speed tail trailing to the left behind its fletching.
+- Airborne ground shadow: Directly vertically below the flying bolt on the worn dirt ground (clearly separated below the bolt, just to the left of the horse's hind hooves while keeping every hoof clearly visible), paint a crisp, compact dark oval ground shadow so the projectile clearly floats above the ground.
+- Strict count and cleanliness: Exactly ONE bolt in the entire picture, right behind the horse about to hit. Keep the ground, boots, hooves, and cyan XP gem completely clear and readable. No second bolt, no magenta or glow anywhere near the knight's lance or ahead of the horse.
+
+No text, no letters, no numbers, no labels, no interface, no borders, no frame, no watermark.

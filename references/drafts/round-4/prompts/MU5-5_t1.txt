@@ -1,0 +1,11 @@
+Edit image 1. Image 1 is the game's knight riding his horse, a cut-out on a transparent background, with a mount mutation already on the horse at its step 1. Image 2 is the same knight and horse with no mutation, given only so that the rider and the horse stay exactly as drawn there. Keep everything in image 1 exactly as it is, the same knight, the same horse, the same pose, size, place in the frame, camera angle and drawing style, and change only what is described below.
+
+THE MUTATION: this is the Fire mutation at step 2 of 3, and it lives only on the hooves and the ground behind the hind hooves. Keep image 1's fire and make it more: all four hooves now burn, each wrapped in flame up to the fetlock, and the trail of flame behind the hind hooves is about twice as long as in image 1, about half the horse's body length, trailing back to the left on the unseen ground. It must be clearly more than step 1.
+
+Fire is drawn in the game's fire colours: a gold-white core inside deep orange outer flame. Draw it with the same bold ink outlines and painted detail as the figure.
+
+Nothing is added to the rider or changed on him: his helmet, his polished steel armour with gold trim, his crimson plume, his crimson cloak with its gold sunburst and his lance stay exactly as in the picture, the cloak stays the same crimson, and no effect covers, lights or recolours him. The horse's crimson saddle cloth stays unchanged. Nothing anywhere is magenta, pink or rose.
+
+The whole horse and rider, and every part of the mutation, stay inside the picture with clear empty space on every side; nothing is cut off at an edge. Same game camera as the picture: above and looking down at the game's three-quarter top-down angle, the horse galloping RIGHT, the same size and place in the frame as in the picture.
+
+Fully transparent background everywhere outside the figure and its mutation: no ground drawn, no cast shadow, no text, no letters, no numbers, no border.

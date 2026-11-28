@@ -1,0 +1,11 @@
+One single weapon icon for a 2D video game, square 1:1 image, fully transparent background.
+
+IMAGE 1 is for ICON DRAWING STYLE ONLY: a sheet of this game's relic icons. Draw the icon the same way: one compact object, bold crisp black ink outline, strong saturated colour blocks with fine painted high-definition detail, realistic metal, wood, leather, horn and stone textures, soft shading lit from above. Do not copy any of its objects.
+
+IMAGE 2 is for ELEMENT COLOURS AND THE EVOLVED WEAPON'S OWN SHAPES ONLY: this weapon going off in play beside the knight. Take from it only the colours of its element and the shapes of the weapon and its effect. Do not draw the knight, the horse, any enemy, the ground or the background, and do not copy its framing.
+
+THE ICON: Winter's Crescent, the evolved form of a plain glaive. A long glaive on a silver haft with sapphire-blue fittings, tilted up to the right. At its head a huge crescent blade of faceted ice that curves around almost into a full circle, and a second smaller ice crescent at the butt end. The ice glows ice-white at its core with glacier-cyan edges, and small frost crystals drift from both blades.
+
+It must still read at once as the same kind of weapon as its plain base, but pushed much further: a bolder outline with new parts, a richer material and its element alive inside it with a bright core. Shrunk to 40 pixels and turned grey, its outline must be plainly different from a plain pole with one small hooked blade: the near-circle crescent head and the second crescent at the butt must show in the outline.
+
+DRAWING: the object alone, whole and centred, filling most of the square, with a clear empty transparent margin of about one twelfth of the width on every side; nothing cut off at any edge. Transparent background everywhere outside the icon: no ground, no cast shadow, no frame, no border, no panel or tile behind it, no badge, no text, no letters, no numbers. The element's glow belongs to the object and stays close to it. Never use magenta, pink or hot crimson-pink anywhere.

@@ -1,0 +1,11 @@
+One single weapon icon for a 2D video game, square 1:1 image, fully transparent background.
+
+IMAGE 1 is for ICON DRAWING STYLE ONLY: a sheet of this game's relic icons. Draw the icon the same way: one compact object, bold crisp black ink outline, strong saturated colour blocks with fine painted high-definition detail, realistic metal, wood, leather, horn and stone textures, soft shading lit from above. Do not copy any of its objects.
+
+IMAGE 2 is for ELEMENT COLOURS AND THE EVOLVED WEAPON'S OWN SHAPES ONLY: this weapon going off in play beside the knight. Take from it only the colours of its element and the shapes of the weapon and its effect. Do not draw the knight, the horse, any enemy, the ground or the background, and do not copy its framing.
+
+THE ICON: Stormward Snares, the fusion of a thunder bell and an iron trap. A large iron bell, the biggest part of the icon and clearly bell-shaped, with gold bands, a loop on top and a glowing clapper, whose open rim is forged into the jagged teeth of an iron trap pointing downward. The trap's hinged spring bar and a short chain hang below it. Forked white-blue lightning with a violet glow crackles around the bell and between the teeth.
+
+This is a fusion of two weapons, and both must show plainly in the one object: anyone must be able to name the bell and the iron trap's toothed jaws at a glance. Neither part may be small, hidden or covered by the other or by the glow.
+
+DRAWING: the object alone, whole and centred, filling most of the square, with a clear empty transparent margin of about one twelfth of the width on every side; nothing cut off at any edge. Transparent background everywhere outside the icon: no ground, no cast shadow, no frame, no border, no panel or tile behind it, no badge, no text, no letters, no numbers. The element's glow belongs to the object and stays close to it. Never use magenta, pink or hot crimson-pink anywhere.
