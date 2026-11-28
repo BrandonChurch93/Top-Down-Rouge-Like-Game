@@ -153,7 +153,7 @@ What he was answering (Project Planner's message of about 6:15 PM MT): permanent
 
 - "One thing I need you to look into if creating blender assets for this project makes sense?"
 
-Being looked into; findings go in `research/blender/`. Nothing about how the art is made is changed by the question itself.
+Answered about 6:36 PM MT in `research/blender/BLENDER-ANSWER.md`, with three reports beside it. PROPOSAL only: Blender as a source of flat frames for the knight, the mount, rider looks and mutation parts, after one small test; nothing else. Nothing about how the art is made is changed until Brandon says so. Open for him: run the knight and horse test now, wait for the weapons pack, or leave Blender out.
 
 ## Open, for Brandon
 
