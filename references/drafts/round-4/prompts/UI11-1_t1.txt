@@ -1,0 +1,13 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: one original pause panel: keep its three actions and their priority, but expand them into a complete screen.
+
+Passed-in picture 3: reference for the painted, sunlit fight and the identity of the mounted knight; remove every old HUD element and put the fight behind the new foreground panel.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Hold a full-bleed frozen fight behind a translucent charcoal scrim. Centre one generous panel; retain a clearly discernible mounted knight and ruins around its sides. Heading "PAUSED"; beneath it three stacked controls labelled top to bottom "RESUME", "SETTINGS", "QUIT RUN". The first is dominant warm gold; the last is visually secondary and separated slightly to avoid accidental taps. No result or upgrade panel.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

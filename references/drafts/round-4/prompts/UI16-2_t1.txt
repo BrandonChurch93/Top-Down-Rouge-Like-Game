@@ -1,0 +1,19 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: one Outfitter screen for the placement of painted item thumbnails, the gold coin, the outfit preview and the selected-item action. Do not repeat its old labels or prices.
+
+Passed-in picture 3: the individual Borderland Keep armour and mounted figure used for the large selected preview. Preserve its battlement crest, polished steel and crimson cape, not its background or stamp.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+One earned-gold catalogue. The header has a back-arrow glyph at left, then "STORE", with a small coin and "1,240" at upper right. Directly below show tabs "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES". Only Armour is selected.
+
+On the left show exactly four spacious painted armour item cards in two rows of two. Top left: highlighted bright steel Keep set, labelled "BORDERLAND KEEP", with coin plus "600". Top right: green bronze antlered set, "BLACKWOOD WEALD", with coin plus "900". Bottom left: dull pewter kettle helm set, "BLIGHTED MIRE" and "OWNED". Bottom right: pale steel fan-crested set, "FROSTPEAK PASS" and a lock with "ACHIEVEMENT".
+
+On the right show exactly one large mounted preview of the highlighted Keep outfit on a turntable with a small rotate-arrow icon. Put one broad action beneath the preview, with "EXCHANGE" followed by the gold coin icon and "600" inside the button.
+
+Earned game gold only. The balance and every amount spent use the same round gold coin pictogram immediately beside the digits, including the exchange button if present. No real prices, money signs, gems, offers, sales badges, payment controls, currency packs, or second currency.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

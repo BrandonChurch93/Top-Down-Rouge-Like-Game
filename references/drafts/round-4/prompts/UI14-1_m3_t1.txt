@@ -1,0 +1,19 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: the new card springs out larger.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is moment 1 of this same animation (the two are pulled toward each other). Hold everything in it still: the same camera, the same frozen fight behind with every figure in the same place, the same darkening, the same EVOLUTION header plate in the same place, and the new card's place at the centre. Draw only what changes, as described below; do not redraw it as a different scene.
+
+IMAGE 3 is this game's Sunderlance icon. Draw the new card's icon like it (the same object, shape and colours): a heavy war lance with a three-pronged gold crown point, a cone vamplate and gold and ivory ribbons, the Knight's Lance made grander. The Gilded Spurs is a relic, so it lends its gold and its star-shaped rowel to the light around the new card.
+
+THIS MOMENT, the new card springs out larger: the Sunderlance card bursts out of the fading flash at the new card's place, at its largest, 30% of the screen wide, larger than the two cards that made it, tilted slightly toward the viewer as if leaping out, with speed lines radiating from it. Its legendary frame has outward-pointed corners and a blood-crimson edge. A great burst of rays fans out behind it to the screen's edges, the remains of the shockwave ring hang around it, and sparks fly. Its name plate reads Sunderlance.
+
+RARITY BY CORNER SHAPE as well as colour, on every item frame and card: common has plain square corners and an iron edge; uncommon has its corners clipped at 45 degrees and a silver edge; rare has each corner cut with a small inward square notch and a gold edge; legendary has its corners grown into short outward points and a deep blood-crimson edge.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "EVOLUTION", "Sunderlance". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

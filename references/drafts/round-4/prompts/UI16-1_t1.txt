@@ -1,0 +1,19 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the original single Outfitter screen, for its medieval shop context, gold coin pictogram and painted item presentation. Build the new directory from the content below, not the reference’s product grid.
+
+Passed-in picture 3: the individual Stable screen, solely as a source for the timber stall and Destrier illustration in one entry.
+
+Passed-in picture 4: the single Codex screen, solely as the source for the look of the open field guide illustration in one entry.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+A single Store directory in the camp. Header "STORE", with a back-arrow glyph on the left and gold coin plus earned balance "1,240" at the right. Beneath the header place exactly four large equal entry tiles in a two-by-two arrangement, each with one painted symbol and a large legible label.
+
+In reading order: "OUTFITTER" with a painted armour stand, "STABLE" with a horse in a timber stall, "CODEX" with an open illustrated field guide, and "ACHIEVEMENTS" with an engraved medal. The images alone distinguish the destinations. Do not show any of those four destination screens here; these are entry cards, not items for sale.
+
+Earned game gold only. The balance and every amount spent use the same round gold coin pictogram immediately beside the digits, including the exchange button if present. No real prices, money signs, gems, offers, sales badges, payment controls, currency packs, or second currency.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

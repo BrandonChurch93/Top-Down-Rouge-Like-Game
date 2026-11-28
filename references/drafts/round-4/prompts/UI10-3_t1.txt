@@ -1,0 +1,17 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the title composition and painting: preserve the sunset on the ruined keep, the gold wordmark, the grassy ridge and the mounted crimson knight with the cape sweeping left. The new labels replace the old labels.
+
+Passed-in picture 3: the coin counter and adjacent gear only; never import the camp, its labels, or its navigation.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Keep the original composition: title and controls on the left, whole mounted knight dominant on the right, sunset and ruined keep spanning behind both. Set the large gold title "ROUGELITE" at upper left. At top right put a coin icon and the balance "1,240", then a distinct unlabeled gear icon to its right.
+
+In the main stack put "RESUME" first, on the brightest gold button. Inside that saved-run button under its label print "LEVEL 4" and "6:40" beside a tiny landscape thumbnail. Put "LEVEL SELECT" on the second main button and its smaller subtitle directly beneath it, "Borderland Keep  •  Level 4  •  Best 8:21". Put "UPGRADES" on the third main button.
+
+Under the three main buttons place a quieter, equal-width row of three distinct buttons: "STORE", "STABLE", "CODEX", in that order. Put a small "NEW" tab on Store only. The catalog and the achievement entry live behind these destinations, not as extra buttons. The gear is the only settings control.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

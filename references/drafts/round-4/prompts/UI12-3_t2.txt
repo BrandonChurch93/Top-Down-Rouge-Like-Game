@@ -1,0 +1,21 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the previous realm view, only for the six land identities and the general map framing. Explicitly discard its grid of sixty seals and its old lettering.
+
+Passed-in picture 3: six isolated landscape extracts, in reading order matching the listed lands. Take their vegetation, materials, light and colours only; do not copy this reference board’s layout.
+
+Passed-in picture 4: the existing draft, used only to preserve the composition and already-correct elements while fixing the specific faults below.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Fill the picture with a real oak campaign table at the knight’s camp, viewed overhead. A single continuous carved relief shows six regions as wood and stone textures. Exactly seven upright miniatures across the table: one small crimson mounted player knight and six separate lord pieces, one per region. In the top-left Keep region alone are two separate pieces on their own round bases: an unmistakable tall bronze lord with a long halberd near the castle, and the much smaller crimson knight on a chestnut horse beside the three cleared flags. The Keep alone has three tiny cleared flags; do not draw a separate route of level sockets. The labels sit on compact brass pointers anchored to that relief.
+
+Put "WORLD MAP" in the header and an unlabeled back arrow at far left. Place one name and one progress value at each land and no other letters or numbers on the map. From the start of the route use these six land labels with their progress, in this order: "BORDERLAND KEEP" with "3/10" at the pale ruined castle and a golden-green bridge meadow; "BLACKWOOD WEALD" with "0/10" at the moonlit roots and a blue-black stone shrine; "BLIGHTED MIRE" with "0/10" at the foggy green-brown fen and a timber boardwalk; "SCORCHED WASTES" with "0/10" at the sun-baked ochre dunes and broken columns; "FROSTPEAK PASS" with "0/10" at the glacier-blue gorge, snowy pass and slate ridges; "ASHEN CITADEL" with "0/10" at the dark basalt fortress and dull orange lava ravine.
+
+Show exactly six named lands with progress at this zoom, no level seals, extra region, zoomed inset, or alternate view.
+
+Retake: keep the first draft’s six geographical regions and all its UI lettering. Preserve its existing lord pieces in the other five regions. Add one clearly isolated, tall bronze halberd lord miniature to Borderland Keep, left of the region’s miniature mounted knight, with visible wood between their two bases. Keep the existing small, different-coloured mounted knight and three flags. The viewer must count six lord pieces plus the one mounted player piece.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

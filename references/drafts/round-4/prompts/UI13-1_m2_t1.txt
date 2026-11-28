@@ -1,0 +1,17 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: the chest opens.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is moment 1 of this same animation (the chest lands). Hold everything in it still: the same camera, the same frozen fight behind with every figure in the same place, the same darkening, the same TREASURE header plate in the same place, the chest in the same place at the same size, and the gold counter plate in the same place. Draw only what changes, as described below; do not redraw it as a different scene.
+
+THE CHEST, this game's own design: a heavy dark-oak treasure chest bound in three bands of black iron, with gold corner caps shaped like small heater shields, a big round gold lock plate engraved with a sunburst, and a rounded lid; seen from the front and a little above, in the same drawing style as the game.
+
+THIS MOMENT, Open: the lid has just been thrown back hard on its hinges and is still swinging, a curved motion trail behind its edge. A dazzling wedge of gold-white light pours straight up out of the open chest, with fat golden sparks and a few loose gold coins popping up out of it. The dust ring from the landing is gone. The space above the chest holds only the rising light. The gold counter shows +0.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "TREASURE", "+0". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

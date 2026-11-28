@@ -1,0 +1,17 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the previous realm view, only for the six land identities and the general map framing. Explicitly discard its grid of sixty seals and its old lettering.
+
+Passed-in picture 3: six isolated landscape extracts, in reading order matching the listed lands. Take their vegetation, materials, light and colours only; do not copy this reference board’s layout.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Make one broad continuous road the main shape, running as a wide S from the Keep in the lower left to the Citadel in the upper right. One different physical gate interrupts the road in each land, changing from arch to roots, boardwalk arch, sandstone, glacier bridge and basalt portcullis. Each gate gets its matching name and progress. Show cues of the connected geography between gates and no level dots.
+
+Put "WORLD MAP" in the header and an unlabeled back arrow at far left. Place one name and one progress value at each land and no other letters or numbers on the map. From the start of the route use these six land labels with their progress, in this order: "BORDERLAND KEEP" with "3/10" at the pale ruined castle and a golden-green bridge meadow; "BLACKWOOD WEALD" with "0/10" at the moonlit roots and a blue-black stone shrine; "BLIGHTED MIRE" with "0/10" at the foggy green-brown fen and a timber boardwalk; "SCORCHED WASTES" with "0/10" at the sun-baked ochre dunes and broken columns; "FROSTPEAK PASS" with "0/10" at the glacier-blue gorge, snowy pass and slate ridges; "ASHEN CITADEL" with "0/10" at the dark basalt fortress and dull orange lava ravine.
+
+Show exactly six named lands with progress at this zoom, no level seals, extra region, zoomed inset, or alternate view.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

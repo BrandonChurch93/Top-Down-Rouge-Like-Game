@@ -1,0 +1,13 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the original upgrades panel only, including the sword, heart, horseshoe, rank squares and costs.
+
+Passed-in picture 3: only the warm blacksmith forge environment and lighting; do not import its other stations or any text.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+One complete camp forge screen: a dark central panel with the heading "UPGRADES", framed by a softly lit anvil, tongs and stone hearth. Stack three wide selectable cards. First, sword icon and label "MIGHT", gold coin with cost "120", with three filled rank pips and one empty. Second, heart icon and label "HEALTH", gold coin and "60", two filled and two empty pips. Third, horseshoe icon and label "SPEED", gold coin and "195", three filled and one empty pip. Put "REFUND" on a separate subdued button below, with no extra prompts.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

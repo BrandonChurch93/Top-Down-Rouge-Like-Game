@@ -1,0 +1,19 @@
+A single full-bleed 9:16 upright phone screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the original one-land screen, for its ten-stop progression and selected state, not its wide two-column layout or old button label.
+
+Passed-in picture 3: the Borderland Keep field, pale ruins, stream bridge and sunlit grass; use this terrain for the actual land art.
+
+Passed-in picture 4: the game’s own crimson mounted knight only, for any tiny player marker.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Look down over one carved wood relief of the Keep around its model stream and bridge. Set ten round brass plugs into keyed positions in the relief, laid as two shallow zigzag rows of five. Give the first three cleared plugs tiny planted flags, put the mounted knight miniature beside the fourth and a carved castle behind the tenth. Fit the complete board above the inset.
+
+Put "BORDERLAND KEEP" in the header and an unlabeled back arrow at far left. Use ten and only ten level stops, in order, with these exact marks each once on its stop: "1", "2", "3", "4", "5", "6", "7", "8", "9", "10". Stops one through three are cleared with a small check glyph or opened mark, four is chosen with the bright gold rim, and five through ten are locked with small padlocks. Never obscure the numerals.
+
+Keep one inset selected-level panel anchored above the bottom safe inset within the same screen. At its top "LEVEL 4"; then the compact heading "BOSSES" with two readable names, "SIEGE-BREAKER OGRE" and "CASTELLAN VANE"; one line "LENGTH 10:00" and another "BEST TIME 8:21". A wide gold "START" button anchors the bottom of this panel; nothing below it.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

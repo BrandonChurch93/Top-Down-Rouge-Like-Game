@@ -1,0 +1,13 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the previous achievement screen’s one-screen composition: left icons, wide horizontal progress, right reward previews, and the completion counter. Update the old title as specified below; never copy its old wording.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Set the heading "ACHIEVEMENTS" in the top header, with a back-arrow glyph on the left and "12/40" on the right. Below are five even full-width rows, each with an original achievement glyph, its short label, one progress bar with its exact printed state and one painted reward at the far right.
+
+First row "SLAY 1,000 FOES" and "DONE" on a full gold bar with a tick and a chest reward. Second row "BEAT 3 LORDS" and "2/3" on a two-thirds fill beside a blue dye swatch. Third row "NO HEALING LORD" and "0/1" on an empty bar beside a locked armour silhouette. Fourth "SHARPENED STEEL" and "5/10" with a dark gold card frame. Fifth "TRAILBLAZER" and "6/10" with an original sunburst banner. Give the last two rows partially filled bars. Icons and rewards have no text.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

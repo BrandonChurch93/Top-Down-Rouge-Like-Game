@@ -1,0 +1,17 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: frame 3 of the evolved card's frame loop.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is the end of this game's evolution animation: the Sunderlance card resting in its frame. Hold everything in it still: the same camera, the same frozen fight behind, the same darkening, the EVOLUTION header plate, the card in the same place at the same size with the same icon and words, and the Continue button. Only the light on the card's frame and the sparks change, as described below.
+
+IMAGE 3 is this game's Sunderlance icon; the card's icon stays exactly like it.
+
+THIS FRAME, one of three frames of a loop of light running round the card's border: the legendary frame (outward-pointed corners, blood-crimson edge inlaid with gold) carries one bright bead of gold-white light that travels clockwise round the border; in this frame the bead of light is at the bottom edge a little left of centre, running left, its tail fading back toward the bottom-right corner; sparks drift off the bottom edge and rise. The rest of the border glows softly. The four pointed corners glint as the light passes. A few slow sparks drift off the frame and fade. Behind the card, the halo stays the same.
+
+RARITY BY CORNER SHAPE as well as colour, on every item frame and card: common has plain square corners and an iron edge; uncommon has its corners clipped at 45 degrees and a silver edge; rare has each corner cut with a small inward square notch and a gold edge; legendary has its corners grown into short outward points and a deep blood-crimson edge.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "EVOLUTION", "Sunderlance", "Damage +100%", "Continue". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

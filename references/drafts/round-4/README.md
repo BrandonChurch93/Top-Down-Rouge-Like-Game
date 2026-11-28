@@ -1,6 +1,6 @@
 # Round 4 reference drafts
 
-Last written: Nov 28, 2026, 4:04 PM MT. Nothing in this folder is approved or locked.
+Last written: Nov 28, 2026, 4:25 PM MT. Nothing in this folder is approved or locked.
 
 ## What this is
 
@@ -8,11 +8,11 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
 ## Counts (MEASURED)
 
-- Complete tiles: 113 of 143; sheets with shown pictures: 27 of 35.
+- Complete tiles: 143 of 143; sheets with shown pictures: 35 of 35.
 
-- Shown pictures: 145; recorded readable takes (including bases): 155; fault verdicts: 5.
+- Shown pictures: 187; recorded readable takes (including bases): 201; fault verdicts: 9.
 
-- Generation logs: 6 files; 159 logged calls, 4 failed calls; 163 attempts, 8 failed attempts.
+- Generation logs: 7 files; 205 logged calls, 4 failed calls; 209 attempts, 8 failed attempts.
 
 ## File names
 
@@ -522,18 +522,194 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
 ### Interface
 
-- **UI10: Main menu in the look of UI5-1: layout A and layout B**: 0/4 complete.
+- **UI10: Main menu in the look of UI5-1: layout A and layout B**: 4/4 complete.
 
-- **UI11: Pause, victory, upgrades and defeat as whole screens**: 0/4 complete.
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
 
-- **UI12: Four ideas for the world map**: 0/8 complete.
+  - Working pick: Use the reference’s current Destrier and crimson knight rather than inventing an equipped state; both layouts should compare navigation only.
 
-- **UI13: Chest opening: five moments, and its peak for one, three and five items**: 0/4 complete.
+  - Working pick: Show a saved level 4 run at 6:40, a sample best time of 8:21 and a balance of 1,240 gold; reuse the same data in A and B for a fair comparison.
 
-- **UI14: Evolution, fusion and the evolved card's moving frame**: 0/3 complete.
+  - Working pick: Place New on Store in both layouts to compare the same earned-item notification; on phone move the whole menu below the title art instead of shrinking it.
 
-- **UI15: Bestiary and Achievements**: 0/3 complete.
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
 
-- **UI16: Store, for each menu layout**: 0/2 complete.
+  - Passed in: rr-deploy/l/UI5-1.jpg: the title composition and painting: preserve the sunset on the ruined keep, the gold wordmark, the grassy ridge and the mounted crimson knight with the cape sweeping left. The new labels replace the old labels.
 
-- **UI18: The HUD of UI2-1 on an iPad and on an upright phone**: 0/2 complete.
+  - Passed in: r4/author-inputs/UI5-2-gold.png: the coin counter and adjacent gear only; never import the camp, its labels, or its navigation.
+
+- **UI11: Pause, victory, upgrades and defeat as whole screens**: 4/4 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Use the matching single UI5-4 panel as content reference, not the original three-panel sheet. Defeat inherits the hierarchy of the victory panel.
+
+  - Working pick: Use a Continue action on Victory so the result screen has an obvious exit. Defeat gets the requested Retry and Main Menu actions.
+
+  - Working pick: Use 6:40, 812 kills, and 54 gold as sample defeat results; these are not game values.
+
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
+
+  - Passed in: r4/author-inputs/UI5-4-pause.png: one original pause panel: keep its three actions and their priority, but expand them into a complete screen.
+
+  - Passed in: rr-deploy/l/UI2-1.jpg: reference for the painted, sunlit fight and the identity of the mounted knight; remove every old HUD element and put the fight behind the new foreground panel.
+
+  - Passed in: r4/author-inputs/UI5-4-victory.png: the original victory panel only; preserve its stat types, sequence and values. Replace the borrowed lion motif with the game’s own abstract sunburst. / the single original results panel, used only for information hierarchy. Do not carry over its victory heading, seals or triumphant banner.
+
+  - Passed in: r4/author-inputs/UI5-4-upgrades.png: the original upgrades panel only, including the sword, heart, horseshoe, rank squares and costs.
+
+  - Passed in: rr-deploy/l/UI5-2.jpg: only the warm blacksmith forge environment and lighting; do not import its other stations or any text.
+
+- **UI12: Four ideas for the world map**: 8/8 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Use Borderland Keep for all phone views so the four navigation ideas can be compared on the same terrain and selected level.
+
+  - Working pick: Use the same sample progress, three of ten at the Keep and zero elsewhere; level 4 shows two sample bosses, length 10:00 and best time 8:21. The run length and encounters are unconfirmed.
+
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
+
+  - Passed in: rr-deploy/l/UI6-1.jpg: the previous realm view, only for the six land identities and the general map framing. Explicitly discard its grid of sixty seals and its old lettering.
+
+  - Passed in: r4/author-inputs/land-studies.png: six isolated landscape extracts, in reading order matching the listed lands. Take their vegetation, materials, light and colours only; do not copy this reference board’s layout.
+
+  - Passed in: rr-deploy/l/UI5-3.jpg: the original one-land screen, for its ten-stop progression and selected state, not its wide two-column layout or old button label.
+
+  - Passed in: rr-deploy/l/LA1.jpg: the Borderland Keep field, pale ruins, stream bridge and sunlit grass; use this terrain for the actual land art.
+
+  - Passed in: r4/refs/cut/KN1-1.png: the game’s own crimson mounted knight only, for any tiny player marker.
+
+  - Fault: UI12-1, take 1: misses-sentence: the five unreached 0/10 lands (Blackwood Weald, Blighted Mire, Scorched Wastes, Frostpeak Pass, Ashen Citadel): Idea A requires 'the lands not yet reached under cloud'; all five 0/10 lands are in full sunlit view with mist only at the outer screen borders.; wrong-subject: the mounted knight at lower left: The knight rides a white/grey horse instead of his locked chestnut Destrier (KN1-1).
+
+  - Fault: UI12-3, take 1: misses-sentence: Borderland Keep (top-left land on the war table): Idea B requires 'a piece for each lord' in addition to the knight figure; only 5 lord pieces appear (the 0/10 lands) and Borderland Keep has no lord piece.
+
+- **UI13: Chest opening: five moments, and its peak for one, three and five items**: 4/4 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Shown on the wide 16:9 screen with the paused fight darkened behind and the in-run interface hidden, so the show and the words are the whole screen.
+
+  - Working pick: The chest is this game's own design (dark oak, three black iron bands, shield-shaped gold corner caps, round sunburst lock plate); nothing taken from another game.
+
+  - Working pick: Strip items: Knight's Lance, Greatsword, Gilded Spurs (weapons and a relic in play); five-item peak adds the Longbow and the Whetstone.
+
+  - Working pick: Gold counts as a plain number by a coin stack (+60, +150, +250); no currency sign, no price, no second currency.
+
+  - Working pick: Peaks show the climax of the show (no Collect button); the strip's finished screen carries Collect.
+
+  - Working pick: One, three and five items grow from one light column, to three beams and a fan of rays, to a pillar, a turning wheel of rays, a ring across the fight and coins raining over the whole screen.
+
+  - Working pick: Item icons passed in as one row on plain grey (made by code from the cut-outs) so a picture needs at most three passed-in pictures; Whetstone and Gilded Spurs cut from r3/gen/PA1_t1.png into r4/refs_b/ (copies; the gen picture is untouched).
+
+  - Passed in: r4/gen/UI17-1_t1.png: UI17-1: the interface kit, passed in as image 1 for materials only (working pick, Brandon had not picked a kit)
+
+  - Passed in: r3/refs/ACE2_still.png: the game behind (moment 1 and the peaks only)
+
+  - Passed in: r4/gen/UI13-1_m1_t1.png: moment 1 passed in to moments 2 to 5 to hold camera, fight, chest, header and counter still
+
+  - Passed in: r4/refs_b/row3_lance_greatsword_spurs.png: the three item icons (from r4/refs/icons/WE1-2.png, WE1-1.png and the Gilded Spurs cut from PA1)
+
+  - Passed in: r4/refs_b/row5_longbow_lance_greatsword_spurs_whetstone.png: the five item icons (adds WE1-4.png and the Whetstone cut from PA1)
+
+  - Passed in: r4/refs/icons/WE1-1.png: the Greatsword for the one-item peak
+
+  - Passed in: r4/gen/UI13-1_m3_t1.png: passed in to UI13-1_m4 take 2 only, for the open chest (painter_ef's fault on take 1: lid shut)
+
+  - Fault: UI13-1_m4, take 1: look-broken: the treasure chest in the lower centre: The chest lid is closed shut (matching m1) even though the chest opened in m2, was wide open in m3, and is wide open again in m5, while coins stream out of the top of the closed wooden lid.
+
+- **UI14: Evolution, fusion and the evolved card's moving frame**: 3/3 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Cards are upright 3:4 kit cards; the parents meet at the centre, and the new card always lands centred 50% across and 55% down (30% wide when it springs out, 24% when it rests).
+
+  - Working pick: The evolved and fused icons shown are Round 4's, not yet picked: Sunderlance r4/gen/WE-EV6-2_t1.png and Comet Flail r4/gen/WE-FU4-3_t1.png; base weapons and relics use their Round 3 icons.
+
+  - Working pick: The evolution's light is gold and white; the fusion's adds fire orange and ember red from the Fireball.
+
+  - Working pick: The moving frame: one bead of light runs clockwise round the legendary border, at the top-left corner, the right edge and the bottom edge in the three loop frames, with sparks drifting off; made from UI14-1's resting moment so the loop plays on that card.
+
+  - Working pick: Placeholder effect lines: Damage +100% (Sunderlance), Fire damage +100% (Comet Flail); a Continue button on the resting screen.
+
+  - Passed in: r4/gen/UI17-1_t1.png: UI17-1: the interface kit, passed in as image 1 for materials only (working pick, Brandon had not picked a kit)
+
+  - Passed in: r3/refs/ACE2_still.png: the game behind (moment 1 only)
+
+  - Passed in: r4/gen/UI14-1_m1_t1.png, r4/gen/UI14-2_m1_t1.png: moment 1 passed in to later moments to hold camera, fight, header and the new card's place still
+
+  - Passed in: r4/gen/UI14-1_m4_t1.png: passed in to the three loop frames of UI14-3
+
+  - Passed in: r4/refs/icons/WE1-2.png: Knight's Lance
+
+  - Passed in: r4/refs_b/PA1-3_GildedSpurs.png: Gilded Spurs (cut from r3/gen/PA1_t1.png)
+
+  - Passed in: r4/gen/WE-EV6-2_t1.png: Sunderlance
+
+  - Passed in: r4/refs/icons/WE1-3.png: Spiked Flail
+
+  - Passed in: r4/refs/icons/WE3-1.png: Fireball
+
+  - Passed in: r4/gen/WE-FU4-3_t1.png: Comet Flail (Round 4 fused icon, not yet picked)
+
+- **UI15: Bestiary and Achievements**: 3/3 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Bestiary grid shows the first visible page of entries, 15 as drawn (the plan was 12): five slain Borderland Keep enemies painted from EN1 and ten enemies not yet met as dark shapes, with scrolling signalled by the bar at the right.
+
+  - Working pick: Open Gargoyle Hound as the sample entry; two short lore sentences come first, followed by placeholder count and stats.
+
+  - Working pick: Retain UI7-2’s three named achievements, with sample titles and progress for its two unnamed rows; rename the screen and matching navigation to Achievements.
+
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
+
+  - Passed in: rr-deploy/l/UI7-1.jpg: the Codex’s single-screen navigation shell and spacing only. Replace the old Armoury pane with the Bestiary; do not carry over old words or weapon icons.
+
+  - Passed in: r4/author-inputs/keep-creatures.png: five individually cut Round 3 enemies arranged as a reference strip. The portraits of slain entries must preserve these five designs in order; do not copy the grey background or the strip shape.
+
+  - Passed in: rr-deploy/l/EN1-2.jpg: the individual Gargoyle Hound painting; preserve its exact stone colour, wings, long forelimbs, canine head and horn shapes. Take the creature only, not its background or any stamp.
+
+  - Passed in: rr-deploy/l/LA1.jpg: the Borderland Keep ruins paint and palette, for the quiet light backdrop to the creature portrait only.
+
+  - Passed in: rr-deploy/l/UI7-2.jpg: the previous achievement screen’s one-screen composition: left icons, wide horizontal progress, right reward previews, and the completion counter. Update the old title as specified below; never copy its old wording.
+
+  - Fault: UI15-1, take 1: look-broken: bottom-right cell (row 3, column 5) of the Bestiary grid: The 15th cell is completely empty (no enemy silhouette and no padlock) even though the scrollbar on the right shows the list continues below.
+
+- **UI16: Store, for each menu layout**: 2/2 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Layout A is the four-directory Store entrance; destinations are not for sale, so it shows a gold balance but no item price or checkout.
+
+  - Working pick: Layout B opens the Armour tab using existing armour designs, with sample costs 600 and 900 and one achievement-gated example to prove the renamed label.
+
+  - Working pick: Use Exchange on the acquisition button to distinguish earned-gold spending from anything using real money.
+
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
+
+  - Passed in: rr-deploy/l/UI8-2.jpg: the original single Outfitter screen, for its medieval shop context, gold coin pictogram and painted item presentation. Build the new directory from the content below, not the reference’s product grid. / one Outfitter screen for the placement of painted item thumbnails, the gold coin, the outfit preview and the selected-item action. Do not repeat its old labels or prices.
+
+  - Passed in: rr-deploy/l/UI8-1.jpg: the individual Stable screen, solely as a source for the timber stall and Destrier illustration in one entry.
+
+  - Passed in: rr-deploy/l/UI7-1.jpg: the single Codex screen, solely as the source for the look of the open field guide illustration in one entry.
+
+  - Passed in: rr-deploy/l/CO1-1.jpg: the individual Borderland Keep armour and mounted figure used for the large selected preview. Preserve its battlement crest, polished steel and crimson cape, not its background or stamp.
+
+- **UI18: The HUD of UI2-1 on an iPad and on an upright phone**: 2/2 complete.
+
+  - Working pick: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit.
+
+  - Working pick: Preserve the selected desktop HUD hierarchy, including its visible numeric health; adapt spacing for the two device shapes without splitting or moving the groups.
+
+  - Working pick: Use the existing phone and tablet examples only for gameplay crop and margins; the selected desktop HUD controls arrangement, slots and placement on both.
+
+  - Working pick: Keep the lower 40 percent clear for touch input, and keep the top-right Pause button icon-only.
+
+  - Passed in: r4/gen/UI17-1_t1.png: Drawn in kit UI17-1, the reference chat's working pick; Brandon has not picked a kit. Controls panel colour, frame, gold, type and seal only.
+
+  - Passed in: rr-deploy/l/UI2-1.jpg: the selected desktop HUD, its gameplay, item/icon style and exact arrangement. Preserve the top-left, top-centre and top-right groupings.
+
+  - Passed in: rr-deploy/l/UI2-2.jpg: the Round 3 tablet screen, for gameplay composition, zoom and device proportions only. Do not follow its alternate placement of interface components or duplicate its widgets.
+
+  - Passed in: rr-deploy/l/UI2-3.jpg: the Round 3 upright phone screen, for gameplay composition, zoom and device proportions only. Do not follow its alternate placement of interface components or duplicate its widgets.

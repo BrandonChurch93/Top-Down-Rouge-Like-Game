@@ -1,0 +1,19 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: the chest lands.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is a frame of this game in play, for the game seen behind the screen only: the same drawing style (bold crisp black ink outlines, strong saturated colour, fine painted detail), the same steep top-down camera, the same sunlit grass, worn dirt and old flagstones, the knight in polished steel with a crimson cloak on a brown horse at about the same size, and crowds of enemies around him. Do not copy its exact arrangement. The game is paused: everything behind is frozen mid-fight, darkened to about half its brightness under a deep warm vignette so the show in front reads, and the in-run interface (bars, slots, timer) is hidden.
+
+THE CHEST, this game's own design: a heavy dark-oak treasure chest bound in three bands of black iron, with gold corner caps shaped like small heater shields, a big round gold lock plate engraved with a sunburst, and a rounded lid; seen from the front and a little above, in the same drawing style as the game.
+
+THE LAYOUT, held still in every moment: a header plate from the kit at top centre, 30% of the screen wide, from 4% to 14% down, carrying the word TREASURE in the kit's serif in gold. The chest stands at the horizontal centre, 22% of the screen wide, its base at 84% down. A gold counter plate from the kit (a small stack of gold coins and a number) sits to the right of the chest, centred 74% across and 78% down. The space above the chest, from 18% to 60% down, is where the items appear.
+
+THIS MOMENT, the chest lands: the chest has just slammed down onto the frozen battlefield from above, its lid still shut. A ring of dust and a gold shockwave burst out flat around its base; small stones, grass and gold sparks are flung up; short vertical speed streaks above it show it falling the instant before. A thin line of warm light leaks from under the closed lid. The space above the chest is empty. The gold counter shows +0.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "TREASURE", "+0". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

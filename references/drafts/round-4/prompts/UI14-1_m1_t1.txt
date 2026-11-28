@@ -1,0 +1,21 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: the two are pulled toward each other.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is a frame of this game in play, for the game seen behind the screen only: the same drawing style (bold crisp black ink outlines, strong saturated colour, fine painted detail), the same steep top-down camera, the same sunlit grass, worn dirt and old flagstones, the knight in polished steel with a crimson cloak on a brown horse at about the same size, and crowds of enemies around him. Do not copy its exact arrangement. The game is paused: everything behind is frozen mid-fight, darkened to about half its brightness under a deep warm vignette so the show in front reads, and the in-run interface (bars, slots, timer) is hidden.
+
+IMAGE 3 is this game's Knight's Lance icon and IMAGE 4 is its Gilded Spurs icon. Draw each card's icon like its icon there (the same object, shape and colours).
+
+THE LAYOUT, held still in every moment: a header plate from the kit at top centre, 30% of the screen wide, from 4% to 14% down, carrying the word EVOLUTION in the kit's serif in gold. Every card is an upright kit card, 3 wide to 4 tall, with the item's icon large in its upper part and a kit name plate across its lower part. The new card's place is fixed: centred 50% across and 55% down.
+
+THIS MOMENT, the two are pulled toward each other: the Knight's Lance card in a rare frame, 17% of the screen wide, centred 30% across and 55% down, tilted a little toward the centre, and the Gilded Spurs card in a rare frame, the same size, centred 70% across and 55% down, tilted toward the centre. Their name plates read Knight's Lance and Gilded Spurs. Long motion streaks trail behind their outer sides, back toward the screen's edges they flew in from. Between them, at the centre, a swirling vortex of light draws them in, with bright threads of energy pulling from each card into it and particles spiralling inward.
+
+RARITY BY CORNER SHAPE as well as colour, on every item frame and card: common has plain square corners and an iron edge; uncommon has its corners clipped at 45 degrees and a silver edge; rare has each corner cut with a small inward square notch and a gold edge; legendary has its corners grown into short outward points and a deep blood-crimson edge.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "EVOLUTION", "Knight's Lance", "Gilded Spurs". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

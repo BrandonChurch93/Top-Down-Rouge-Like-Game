@@ -1,0 +1,17 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: they meet in a flash.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is moment 1 of this same animation (the two are pulled toward each other). Hold everything in it still: the same camera, the same frozen fight behind with every figure in the same place, the same darkening, the same EVOLUTION header plate in the same place, and the new card's place at the centre. Draw only what changes, as described below; do not redraw it as a different scene.
+
+IMAGE 3 is this game's Knight's Lance icon and IMAGE 4 is its Gilded Spurs icon. Draw each card's icon like its icon there (the same object, shape and colours).
+
+THIS MOMENT, they meet in a flash: the two cards have slammed together at the centre of the screen, overlapping, the Knight's Lance and the Gilded Spurs icons half melted into each other, both frames cracking apart. A blinding star-shaped flash bursts from where they meet, with a white-hot core and a sharp shockwave ring expanding across the frozen fight; shards of both frames and sparks fly outward. Their name plates are lost in the light.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "EVOLUTION". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

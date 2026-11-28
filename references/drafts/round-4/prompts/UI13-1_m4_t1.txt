@@ -1,0 +1,23 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image, one whole screen edge to edge. It is one frame of an animated reward show, caught mid-motion: each item locks in with a flash while the gold counts up.
+
+IMAGE 1 is this game's interface kit, for the interface's materials only: how its frames, plates, header plates, buttons, card frames and counters are made, their colours, edges and rivets, and its two type faces (the serif for headings, the clean sans-serif for names and numbers). Do not copy its layout, its panels, its pictures or its words.
+
+IMAGE 2 is moment 1 of this same animation (the chest lands). Hold everything in it still: the same camera, the same frozen fight behind with every figure in the same place, the same darkening, the same TREASURE header plate in the same place, the chest in the same place at the same size, and the gold counter plate in the same place. Draw only what changes, as described below; do not redraw it as a different scene.
+
+IMAGE 3 shows, on plain grey, this game's own icons for the three items in this chest, in reading order: the Knight's Lance, the Greatsword and the Gilded Spurs. Draw each like its icon there (the same object, shape and colours). The grey is not part of the screen.
+
+THE CHEST, this game's own design: a heavy dark-oak treasure chest bound in three bands of black iron, with gold corner caps shaped like small heater shields, a big round gold lock plate engraved with a sunburst, and a rounded lid; seen from the front and a little above, in the same drawing style as the game.
+
+The three items now sit in their frames in a gentle arc above the chest, each 11% of the screen wide: the Knight's Lance in an uncommon frame centred 33% across and 40% down, the Greatsword in a rare frame centred 50% across and 30% down, the Gilded Spurs in a rare frame centred 67% across and 40% down.
+
+THIS MOMENT, each item locks in with a flash and the gold counts up: the Knight's Lance and the Greatsword are already locked in their frames, glowing softly. The Gilded Spurs is locking in right now: a burst of white-gold light like a star flashes at its frame, with a bright ring expanding from it and sparks flying out. The light fountain from the chest is lower now. A stream of gold coins pours from the chest across to the gold counter plate, and the counter is mid-count, showing +90, its number glowing.
+
+RARITY BY CORNER SHAPE as well as colour, on every item frame and card: common has plain square corners and an iron edge; uncommon has its corners clipped at 45 degrees and a silver edge; rare has each corner cut with a small inward square notch and a gold edge; legendary has its corners grown into short outward points and a deep blood-crimson edge.
+
+THE SHOW is big, rich and generous: bold light, many sparks, real motion. Motion is shown with streaks, trails, motion blur on fast things, rays and flying particles. The interface parts themselves stay clean and sharp-edged.
+
+COLOUR RULES: the light show is warm gold, white-gold and amber. No magenta, no pink, no rose and no hot crimson-pink anywhere, in light, sparks, smoke, gems or frames. The knight's cloak behind stays its own deep crimson under the light and is not recoloured. Legendary frames are a deep blood crimson, never pink.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "TREASURE", "+90". No other words, letters or numbers anywhere: no captions, no titles of the moment, no filler text, no tiny pseudo-writing, no currency signs, no prices, nothing that reads as money.
+
+This is the whole screen, edge to edge: one screen only, never two screens or panels side by side; no device around it, no bezel, no cursor, no hands, no watermark, no border around the image.

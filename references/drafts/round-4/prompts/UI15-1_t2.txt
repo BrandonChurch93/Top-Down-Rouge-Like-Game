@@ -1,0 +1,19 @@
+A single full-bleed 16:9 wide screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the Codex’s single-screen navigation shell and spacing only. Replace the old Armoury pane with the Bestiary; do not carry over old words or weapon icons.
+
+Passed-in picture 3: five individually cut Round 3 enemies arranged as a reference strip. The portraits of slain entries must preserve these five designs in order; do not copy the grey background or the strip shape.
+
+Passed-in picture 4: the existing draft, used only to preserve the composition and already-correct elements while fixing the specific faults below.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+At top put "CODEX" at left and an unlabeled back arrow beside it. Above the content centre three tabs in this order: "ARMOURY", "BESTIARY", "ACHIEVEMENTS"; only the middle tab is selected in gold.
+
+Preserve the existing five-column by three-row grid from the last passed-in picture. Its top row contains the five existing slain paintings, including the focused Gargoyle Hound. Its second and third rows each contain five locked dark enemy silhouettes. There are no empty cells. No names or numbers beneath these tiles. A slim scroll thumb at far right implies more entries below but no partial cards are visible.
+
+Retake: edit only the empty bottom-right cell in row three, column five of the existing full screen. Insert a solid black crouching enemy silhouette with a long angular lizard tail inside the cell, and add one small muted gold padlock at the same lower-right inset as the neighbouring locked tiles. Maintain a clear gap between the silhouette and the padlock. Keep the existing fourteen cells, all borders, every label, and the scroll thumb unchanged; only the formerly blank cell gets new art.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.

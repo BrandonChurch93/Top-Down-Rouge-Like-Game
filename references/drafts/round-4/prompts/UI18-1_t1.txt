@@ -1,0 +1,17 @@
+A single full-bleed 4:3 tablet screenshot of an original painted medieval fantasy action game's interface. Show one complete screen, not a mockup, comparison, or collection of screens.
+
+Use the interface kit of the first passed-in picture: its panel colour, frame, gold, heading style and seal. Take only the component design, not the kit board layout or its words. Use the seal at the heading where there is room, and never add a heavy frame to the playfield.
+
+Passed-in picture 2: the selected desktop HUD, its gameplay, item/icon style and exact arrangement. Preserve the top-left, top-centre and top-right groupings.
+
+Passed-in picture 3: the Round 3 tablet screen, for gameplay composition, zoom and device proportions only. Do not follow its alternate placement of interface components or duplicate its widgets.
+
+Use strong text contrast, generous space, crisp small icons, and restrained ornament. Keep the knight’s crimson cloak and gold sunburst faithful to the references. Use no pink, magenta-crimson, real heraldry or religious symbols.
+
+Fill the whole 4:3 tablet screen with the same sunlit ruin fight: same steep game view with the crimson knight galloping right on a brown horse near the centre, raiders and hounds on yellow-green grass, stone arches, and the tall armoured boss in the upper-right playfield. Paint the gameplay to fit the full aspect ratio without a device bezel. Keep the centre clear of HUD, and keep the lower 40 percent entirely free of HUD, labels and controls for thumbs.
+
+Use the selected desktop arrangement on this aspect ratio as one compact HUD across the top under a modest safe inset: a thin unlabeled XP bar spanning the full safe width; immediately below, align three groups left, centre and right, with clear gaps. Upper left: round "Level 12" badge and red health bar showing "120 / 150"; under those put exactly two stacked rows, each of exactly six equal square slots. The top row has three weapons and three empty slots. The bottom row has two relics and four empty slots. Do not put any text, numerals or pips in the slots.
+
+Top centre: timer "07:42", immediately over a narrow boss-health bar labelled "Castellan Vane". Top right: one coin followed by "1,284", then one distinct high-contrast square Pause button carrying only two vertical bars. Keep the slot rows beside the boss bar rather than wrapping; the pause control stays large enough for a comfortable tablet tap. No secondary HUD, big seal, joystick overlay or decorative border on the playfield.
+
+Render only the exact words, numbers and punctuation quoted above; no other text, labels, digits, pseudo-writing, logos or watermarks anywhere. Do not include the quotation marks. No device body, hands, mouse cursor, status-bar clock or exterior frame.
