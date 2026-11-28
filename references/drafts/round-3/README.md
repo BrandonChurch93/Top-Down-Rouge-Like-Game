@@ -1,6 +1,6 @@
 # Round 3 reference drafts (overnight run of Nov 27 to 28, 2026)
 
-Last written: Nov 28, 2026, 12:01 AM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
+Last written: Nov 28, 2026, 12:30 AM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
 
 ## What this is
 
@@ -10,12 +10,13 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## Counts (MEASURED from this folder's records)
 
-- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 87. Sheets whose shown take passed the fresh review: 87.
-- Takes recorded: 100. Takes with a logged fault (kept, shown behind the passing take): 13. Failed calls: 0.
+- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 96. Sheets whose shown take passed the fresh review: 96.
+- Takes recorded: 112. Takes with a logged fault (kept, shown behind the passing take): 16. Failed calls: 0.
 
 ## File names
 
 - `Rougelite-Game - Round 3 <CODE> - <W>x<H>.jpg`: the sheet with its code stamped (the code is the only thing added). A later take is `<CODE> take <N>`.
+- On the interface sheets (UI) and the finished game views (SC) the stamp sits in a grey band added above the picture, so it covers none of the screen's own words; the size in the file name includes that band.
 - `clean/Rougelite-Game - Round 3 <CODE> - Clean - <W>x<H>.png`: the picture exactly as generated, no text added.
 - `Rougelite-Game - Round 3 <CODE> Game Size - 1280x720.jpg`: the same subjects at game-view size on the ACE2 ground.
 - `Rougelite-Game - Round 3 <CODE>-<n> ...`: sheets made of several pictures (effects, interface, MU4). `<CODE> Icons`: the icon row of a weapon sheet.
@@ -36,6 +37,7 @@ Review page (every subject as its own tile; private to Brandon's account): https
 - Elite rim colour (EN11, EN27): A thin steady gold rim with a dark outer line. Why: Gold reads as loot (an elite drops a chest) and cannot be mistaken for the magenta-crimson enemy danger colour.
 - The two other mounts on MU4 (stacked mutations fitting check): Dire Wolf and War Bear. Why: The lowest, longest body and the broadest, heaviest body: the hardest fit for parts first drawn on a horse.
 - Figure drawing reference passed into the enemy sheets: EN1 take 2 (the reference chat's passing take). Why: Keeps outline weight and detail the same from sheet to sheet; the plan would pass in a locked sheet, and nothing is locked yet.
+- Interface kit for UI2 to UI8 and the finished game views (UI1 offers three): Kit 1: dark iron and warm gold. Why: It keeps red out of the interface, so the knight's crimson and the enemy danger colour stay the only strong reds in play, and its dark framed panels hold their edge over the bright ground.
 
 ## Sheets
 
@@ -128,15 +130,15 @@ Review page (every subject as its own tile; private to Brandon's account): https
 | CO6 | Heraldry banners 7 to 12 | 1 | passed |  |
 | CO7 | Unlockable level-up card frames | 1 | passed |  |
 | CO8 | Mount caparison cloth colours | 1 | passed |  |
-| UI1 | Interface kit candidates | not drawn yet | | |
-| UI2 | In-run HUD layouts | not drawn yet | | |
-| UI3 | Level-up card screen | not drawn yet | | |
-| UI4 | Chest opening and evolution reveal | not drawn yet | | |
-| UI5 | Base menu flow | not drawn yet | | |
-| UI6 | War map and loadout | not drawn yet | | |
-| UI7 | Codex and deeds | not drawn yet | | |
-| UI8 | Stable and cosmetics | not drawn yet | | |
-| UI9 | App icon candidates | not drawn yet | | |
+| UI1 | Interface kit candidates | 1 | passed |  |
+| UI2 | In-run HUD layouts | 2 | passed | take 1: UI2-3 (phone 9:16 HUD): The HUD shows five weapon slots and five relic slots instead of six weapon slots and six relic slots. |
+| UI3 | Level-up card screen | 1 | passed |  |
+| UI4 | Chest opening and evolution reveal | 1 | passed |  |
+| UI5 | Base menu flow | 2 | passed | take 1: UI5-3 (level select): the knight token beside seal 4 is a foot knight in a white surcoat with a red cross on his chest and shield, not the game's crimson knight (the reviewer's note). Counted as a wrong subject by the reference chat; take 2 redraws that one picture with the game's knight as the token. The other three pictures are carried over unchanged. |
+| UI6 | War map and loadout | 2 | passed | take 1: UI6-1 (war map): five of the six regions carry fewer than the ten seals the plan names (the reviewer's note; the reference chat counted nine in each). Counted as a wrong count by the reference chat; take 2 redraws that one picture. The loadout picture is carried over unchanged. |
+| UI7 | Codex and deeds | 1 | passed |  |
+| UI8 | Stable and cosmetics | 1 | passed |  |
+| UI9 | App icon candidates | 1 | passed |  |
 | SC1 | Finished game view: Borderland Keep | not drawn yet | | |
 | SC2 | Finished game view: Blackwood Weald | not drawn yet | | |
 | SC3 | Finished game view: Blighted Mire | not drawn yet | | |
@@ -178,4 +180,12 @@ One take per sheet. A retake only when a call fails, or when a fresh reviewer wh
 - MU4 (three mutations at once on three mounts) is three separate pictures on flat grey, not cut-outs. The two mounts beside the horse, Dire Wolf and War Bear, are the reference chat's working pick, not approved. The mounts were drawn from MO1 and the mutation parts from the step 3 figures of MU1 to MU3 (MU1 take 1 was the Steel and Fire reference at the time, and its Fire figure carried the unwanted faceplate; the MU4 picture drawn with Fire was looked at and shows no faceplate, and MU4 passed).
 - Cosmetics on the knight (CO1 to CO4, CO8): the same knight on true alpha with only the named thing changed (armour set, dye, metal finish, horse cloth). CO2 has five figures: three prestige armour sets and two studies of the rider's build.
 - Banners and emblems: CO6 was drawn with CO5 passed in so the two sheets match. Card frames (CO7) were drawn on their own, before any interface kit was picked; they are not yet matched to the kit of UI1.
+- Interface (UI1 to UI9): each subject is one whole picture that carries the screen's own words; nothing else is written on the clean originals. UI1 offers three kits, each drawn with the ACE2 still and a row of tonight's weapon and relic icons passed in. The reference chat's working pick is Kit 1 (dark iron and warm gold), not approved: it keeps red out of the interface, so the knight's crimson and the enemy danger colour stay the only strong reds in play, and its dark framed panels hold their edge over the bright ground. UI2 to UI8 were drawn in Kit 1 with the kit picture passed in, plus the pictures each screen shows: the ACE2 still for screens over the game, the ACE1 picture for painted screens, the knight's game picture, tonight's icons, the six landscape picks, the MU4 mounts and the CO1 armour sheet. If Brandon picks Kit 2 or Kit 3, UI2 to UI8 are redrawn in it.
+- UI9 (app icon): four candidates, drawn with the ACE1 picture and the knight's game picture passed in. Each is a rounded square; the flat grey in the four corners is outside the icon.
+- Words on the interface sheets are placeholders, not decisions: the title ROUGELITE; the camp places WAR MAP, FORGE, STABLE, CODEX, DEEDS and OUTFITTER; the Stable line names IRONCLAD, EMBERBORN, RIMEBORN, STORMBORN, HALOED and BLIGHTBORN; every price, level, timer and count; CLEAR LEVEL 8. Weapon, relic, landscape and boss names are the plan's.
+- UI4-2 (evolution and fusion reveal): the fusion row uses the plan's own recipe, Spiked Flail and Fireball into Comet Flail. The first draft of the screen had a made-up pair in that row.
+- Rarity is shown by corner shape as well as colour, the same on every screen: common square corners with an iron edge, uncommon corners clipped with a silver edge, rare a small square notch at each corner with a gold edge, legendary short outward points with a crimson edge. This is the reference chat's working scheme, first drawn on UI1; it is not Brandon's. The card frames of CO7 were drawn before it and do not follow it.
+- Interface retakes. UI2 take 1: the phone HUD (UI2-3) had five weapon slots and five relic slots where the plan has six and six (the fresh reviewer's count fault). UI5 take 1: the knight token on the level select (UI5-3) was a foot knight in a white surcoat with a red cross on chest and shield (the reviewer's note; the reference chat counted it as a wrong subject, since it is not the game's knight). UI6 take 1: five of the six regions of the war map (UI6-1) carried fewer than the ten seals the description names (the reviewer's note, counting eight; the reference chat counted nine and treated it as a wrong count). In take 2 only the faulted picture of each sheet was redrawn; the other pictures of the sheet are the take 1 files, unchanged. Take 2 passed on all three.
+- Reviewer's notes on passing interface takes (not faults, listed so Brandon can mark them): UI1 Kit 1 and Kit 3 put a full stop after "Ride into darkness"; UI2-1 has "120 / 150" on the health bar, and UI2-1 and UI2-3 show the Whetstone (a relic) in the third weapon slot; UI3-2 keeps the health bar with "120 / 150" and the Level 12 badge above LEVEL UP; UI6-2 has three small wax seals beside RIDE OUT that the description does not ask for; UI7-2 the reward in row 3 is a painted armour set rather than a dark outline; UI8-1 adds a gold counter reading 1,284 at the bottom right.
+- Heraldry on the interface sheets, passed as drawn and flagged for Brandon: UI5-2 (war camp) has two small castle banners with a gold cross and camp banners and shields with a gold lion; UI5-4 has a lion on the victory banner; UI6-2 has a fleur-de-lis on its three wax seals; UI7-1 shows the Unbroken Charge shield with its small gold cross; UI7-2 has a lion on one reward banner; in UI1, Kit 3's coin carries a lion and Kit 2 has laurel sprigs. The knight's own gold sunburst is used on the knight, his cloth and the app icons.
 

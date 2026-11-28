@@ -1,0 +1,13 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image: Level select: Borderland Keep, 10 seals.
+
+INTERFACE KIT: image 1 is this game's interface kit board (dark brushed iron frames with fine warm-gold hairlines and rivets). Every panel, header bar, button, tab, tag, bar, slot, card and tooltip on this screen is built from that kit: the same materials and edges, the same colours, the same two type faces (the kit's serif for headings, its clean sans-serif for body text and numbers), the same button styles, the same health bar and XP bar. Do not copy the board's layout or its words: take only how its parts are made. Mature medieval with modern restraint: flat, tidy and calm, clean even spacing, strong text contrast. No glossy cartoon effects, no candy colours, no bubbly shapes, no bouncing badges, no heavy glow, and no magenta or pink anywhere.
+
+LAND REFERENCE: image 2 is the ground of the landscape Borderland Keep as drawn tonight. The painted parchment map shows that same land (its sunlit grass, pale stone castle ruins, its stream and bridge) redrawn as a map, in the same drawing style: bold crisp ink outlines and fine painted detail.
+
+THE SCREEN (Level select: Borderland Keep, 10 seals): Top 0.12 of the screen: a header bar in the interface kit with the landscape name BORDERLAND KEEP centred and a back arrow at the left. Below, the left 0.65 of the screen is a painted parchment map of the keep's lands, sunlit castle ruins, a stream and a bridge, with a dotted road winding through ten round wax seals, each about 0.08 of the screen high and numbered 1 to 10. Seals 1 to 3 are cracked open, done. Seal 4 is whole, glowing and larger, with a small knight token beside it: current. Seals 5 to 10 are dark grey with a small padlock. Seal 10 sits on the castle and is twice as large. The right 0.3 is a panel in the interface kit showing a painted thumbnail of level 4, the words LEVEL 4, and a large RIDE OUT button.
+
+ALSO: Every button carries a small blank round controller-button symbol beside it, with no letter on it.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "BORDERLAND KEEP", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "LEVEL 4", "RIDE OUT". RIDE OUT appears once; the numbers 1 to 10 each appear once, one on each seal. No other words, letters or numbers anywhere on the screen: no extra captions, no filler text, no tiny pseudo-writing.
+
+This is the whole screen, edge to edge: no device around it, no bezel, no cursor, no hands, no watermark.

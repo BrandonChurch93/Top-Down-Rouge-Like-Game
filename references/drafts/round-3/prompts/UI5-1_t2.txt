@@ -1,0 +1,15 @@
+A screen of a 2D top-down medieval action video game, wide 16:9 landscape image: Title screen with Resume.
+
+INTERFACE KIT: image 1 is this game's interface kit board (dark brushed iron frames with fine warm-gold hairlines and rivets). Every panel, header bar, button, tab, tag, bar, slot, card and tooltip on this screen is built from that kit: the same materials and edges, the same colours, the same two type faces (the kit's serif for headings, its clean sans-serif for body text and numbers), the same button styles, the same health bar and XP bar. Do not copy the board's layout or its words: take only how its parts are made. Mature medieval with modern restraint: flat, tidy and calm, clean even spacing, strong text contrast. No glossy cartoon effects, no candy colours, no bubbly shapes, no bouncing badges, no heavy glow, and no magenta or pink anywhere.
+
+STYLE REFERENCE: image 2 is a picture of the game. Every painted picture on this screen (scenes, maps, figures, icons) is drawn in that style: bold crisp black ink outlines, strong saturated colour blocks, fine high-definition painted detail, realistic materials, soft shading. Do not copy its scene.
+
+THE KNIGHT: image 3 is the game's knight on his horse (a game picture on plain grey): polished steel armour with gold trim, a crimson plume, a crimson cloak with a gold sunburst, a red and gold lance, a brown horse in a crimson and gold cloth. The knight on this screen is that knight (the same design, colours and gear). Image 3's grey background is not part of the screen.
+
+THE SCREEN (Title screen with Resume): A full-screen painted view of the crimson knight on his horse at dawn on a hill above a ruined border castle, the knight in the right half, facing right, filling about 0.6 of the screen height. The upper left third holds the title ROUGELITE in large letters, about 0.12 of the screen height. Below it, on the left, a column of three buttons in the interface kit, each about 0.3 of the screen wide: the top one larger, RESUME, with a small painted thumbnail of the saved run and the words LEVEL 4 and 6:40 under it; then NEW RUN; then SETTINGS. A small gear icon sits in the top right corner. The lower 0.15 of the screen is calm grass and mist, with nothing else on it.
+
+ALSO: Every button carries a small blank round controller-button symbol beside it, with no letter on it.
+
+THE WORDS: this screen carries exactly these words and numbers, spelled exactly as written here, in clean, sharp, fully legible lettering, each placed where the description puts it: "ROUGELITE", "RESUME", "LEVEL 4", "6:40", "NEW RUN", "SETTINGS". No other words, letters or numbers anywhere on the screen: no extra captions, no filler text, no tiny pseudo-writing.
+
+This is the whole screen, edge to edge: no device around it, no bezel, no cursor, no hands, no watermark.

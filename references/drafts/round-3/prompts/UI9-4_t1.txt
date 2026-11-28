@@ -1,0 +1,11 @@
+An app icon for a medieval action video game, square 1:1 image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The icon is painted in that style: bold crisp black ink outlines, strong saturated colour blocks, fine high-definition painted detail, realistic steel, cloth and gold. Do not copy its scene.
+
+THE KNIGHT: image 2 is the game's knight on his horse (a game picture on plain grey): polished steel armour with gold trim, a crimson plume, a crimson cloak with a gold sunburst, a red and gold lance, a brown horse in a crimson and gold cloth. The knight on this screen is that knight (the same design, colours and gear). Image 2's grey background is not part of the screen. His helm, plume, cloak and lance on this icon are his.
+
+THE ICON (App icon candidate 4): A rounded-square app icon. The knight's helm in profile, facing right, fills about 0.75 of the icon high and sits slightly left of centre: a rounded polished steel helm with a pointed visor jutting forward, a row of small breathing holes, and a narrow eye slit lit from within by a warm glint. A crimson plume sweeps back from the crown to the left edge, and a crimson cloth mantling hangs from the back of the helm. A thin gold trim edges the visor. The field is near-black slate with a single cool light from the right lighting the helm's front edge.
+
+The knight's colours lead the icon: crimson cloth, polished steel and gold trim, on a dark field with one strong light. It must read at a glance when shown very small (about 60 pixels across on a phone home screen): one bold shape, few parts, strong contrast. No magenta or pink, no real coat of arms, no religious symbols.
+
+The icon is one rounded square that fills the image edge to edge; its rounded corners are its only frame, and the four small corner areas outside the rounded square are plain flat mid-grey (hex #7C7A76). No words, no letters, no numbers, no border line, no badge, no watermark, no device, no second icon.
