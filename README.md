@@ -19,6 +19,7 @@ Stage: (Planning). The reference rounds are about to start. Nothing is built yet
 | `research/` | Planning research |
 | `prompts/` | The opening prompts sent to this project's chats, kept for the record |
 | `research/open-items/` | The list of everything still to figure out (`OPEN-ITEMS.md`), with the three audit lists it was assembled from |
+| `research/names/` | The name check of Nov 28, 2026 (`NAME-CHECK.md`): Dusk Knight and other names against stores, trademark registers and web addresses, with the three reviewers' notes. Not a legal clearance |
 
 The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once the references are picked and Brandon has stated the quality clock, his answer on the final resolution, the ElevenLabs budget and the review stops.
 

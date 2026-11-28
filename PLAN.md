@@ -8,7 +8,15 @@ Text in quotation marks is Brandon's own, from his messages of Nov 27 and Nov 28
 
 Not picked. Brandon on the two names Project Planner offered (Steedshift, Hoofstorm): "I think we can do a bit better than that!"
 
-Until he picks, the working title is Top-Down Roguelike, and exported files use it as their prefix. The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
+On Nov 28, at about 3:00 PM MT: "I like the name dusk Knight, but I'm not sure if that's already taken or not. I'm open to other ones." So Dusk Knight is the name he likes. It is not picked until he says so.
+
+What the check of Nov 28 found, in brief (`research/names/NAME-CHECK.md`, run 3:01 to 3:25 PM MT; it is not a legal clearance):
+
+- MEASURED: no game or app titled Dusk Knight on any store or game site that could be read; no trademark record for the phrase in the United States register or in TMview; twelve web addresses built on duskknight are unregistered.
+- MEASURED: the name is a character's name inside other games. The closest is The Dusk Knight, a playable knight in Keeper's Toll, a game of the same kind. DUSK on its own is a registered United States mark for game software. The address dusknight.com, with one k, belongs to someone else.
+- UNKNOWN: social media handles; registers TMview does not carry; rights that were never registered; whether Apple's records hold the name.
+
+Until he picks, the working title is Top-Down Roguelike, and Project Planner's exported files use it as their prefix. The reference chat's files carry its chat title, Rouge lite Game (MEASURED: its commit of 3:20 PM MT, Nov 28, renamed Round 3's files). The title of the project's chat is the name (house rules, Project names). When the chat title changes, every name here changes to match it.
 
 ## What is built
 
@@ -325,11 +333,33 @@ Readings (Project Planner's, not his words):
 - "everything I gave you way earlier" is read as his review of about 12:50 PM MT.
 - Not answered in this message, and still open: the seventh land, "MO1", the moving mock. The mock is left out of the prompt.
 
+## Brandon's words of about 3:00 PM MT, Nov 28, 2026
+
+His message, whole:
+
+- "We still need to talk about names before we actually start building stuff. I like the name dusk Knight, but I'm not sure if that's already taken or not. I'm open to other ones."
+
+Settled by these words:
+
+- The name is talked through before building starts.
+- He likes Dusk Knight, and he is open to other names. No name is picked.
+
+Readings (Project Planner's, not his words):
+
+- "dusk Knight" is read as the name Dusk Knight, two words.
+- "building stuff" is read as the build itself, not the reference rounds. He had started Round 4 in the reference chat at about 3:00 PM MT, and its pictures carry Round 3's placeholder title word because the name is not settled.
+
+What Project Planner did, between 3:01 and 3:28 PM MT: had three reviewers on three models check the name (stores; trademarks and web addresses; other names), then ran the main checks again. The record is `research/names/NAME-CHECK.md`, with the reviewers' notes beside it. In brief:
+
+- Nothing found blocks Dusk Knight (the Name section above has the findings). This is not a legal clearance.
+- Project Planner's short list of other names that came out with nothing found on the same checks, as a proposal and not his: Dusk Lancer, Dusk Cavalier, Ride Into Dusk, Knight of the Last Sun, Six Lords Must Fall. The last is right only while the game has six lords.
+- Found taken, so not offered: Dusk Rider, Duskbound, Crimson Vigil, The Long Dusk, Lone Lancer, Crimson Oath, Duskward, Nightward, Sunfall.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
 
-- The name.
+- The name. He likes Dusk Knight and is open to others (Nov 28, about 3:00 PM MT); the check is `research/names/NAME-CHECK.md`. Until he picks, the title word in the pictures is Round 3's placeholder; the main menu sheet (UI10) is where it shows most.
 - How many weapons and relics a rider can carry at once (torn between 6 and 4, and 6 and 6).
 - The run length (reopened).
 - What the base game contains.
