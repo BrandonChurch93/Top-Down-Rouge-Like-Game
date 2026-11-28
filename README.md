@@ -18,6 +18,7 @@ Stage: (Planning). The reference rounds are about to start. Nothing is built yet
 | `references/approved/` | Only pictures Brandon has picked. Empty until he says which |
 | `research/` | Planning research |
 | `prompts/` | The opening prompts sent to this project's chats, kept for the record |
+| `research/open-items/` | The list of everything still to figure out (`OPEN-ITEMS.md`), with the three audit lists it was assembled from |
 
 The build kit (`AGENTS.md` and `kit/`) is not here yet. It is written from `kit-template/` in the private repo `BrandonChurch93/studio-workflow` once the references are picked and Brandon has stated the quality clock, his answer on the final resolution, the ElevenLabs budget and the review stops.
 
