@@ -105,14 +105,14 @@ Sheets someone has to write so that you can react to them. These are work, not d
 Picture rounds that have not been run:
 
 - Enemies, the interface kit, the card screen, the danger marking, weapons in play, relic icons, and props for the castle ruins.
-- The knight and horse art route waits on the result of the Blender test. Painted frames stay the working route until you pick.
+- The knight and horse art route waits on the result of the Blender test. Painted frames stay the working route until you pick. Update, about 10:15 PM MT, Nov 27, 2026: the test ran, and your words on it (about 9:50 PM MT, Nov 27, 2026) were "comparing the two side-by-side, painted does look better. Although blender did seem to run smoother". The route stays open; see `research/blender/AFTER-THE-TEST.md`.
 
 Things only playing or testing can settle:
 
 - Run length and the weapon and relic slot counts. Both are review switches because you reopened them at about 6:05 PM. With five weapons in the base, six weapon slots cannot be tested until the full game (MEASURED in the base plan).
 - How strong the permanent upgrades are, and how hard the lord is.
 - How many enemies a real phone can hold on screen. One document proposes a cap of 250 to 300 with a hard stop at 400; the testing plan checks a peak of 120 to 220 with 300 as a stress case. Phone performance is UNKNOWN.
-- How many directions the knight and the lords face (crowds are proposed as one drawing mirrored left and right), which depends on the Blender test and a phone memory test.
+- How many directions the knight and the lords face (crowds are proposed as one drawing mirrored left and right), which depends on the Blender test and a phone memory test. Update, about 10:15 PM MT, Nov 27, 2026: the Blender test showed eight directions working; one eight-direction gallop set takes 28.6 MB once loaded (arithmetic from its measured picture sizes); the phone memory test has not been run.
 - Shake, hit pause, effect brightness and other feel values.
 - Whether the starting targets for the automated test riders (how often each kind of rider should clear a level or a lord) match your taste. They are PROPOSED in the balance plan.
 - How the sound mix holds up on a real phone, an iPad and headphones.
