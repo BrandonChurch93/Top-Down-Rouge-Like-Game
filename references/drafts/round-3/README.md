@@ -1,6 +1,6 @@
 # Round 3 reference drafts (overnight run of Nov 27 to 28, 2026)
 
-Last written: Nov 28, 2026, 12:30 AM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
+Last written: Nov 28, 2026, 12:55 AM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
 
 ## What this is
 
@@ -10,8 +10,8 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## Counts (MEASURED from this folder's records)
 
-- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 96. Sheets whose shown take passed the fresh review: 96.
-- Takes recorded: 112. Takes with a logged fault (kept, shown behind the passing take): 16. Failed calls: 0.
+- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 102. Sheets whose shown take passed the fresh review: 102.
+- Takes recorded: 118. Takes with a logged fault (kept, shown behind the passing take): 16. Failed calls: 0.
 
 ## File names
 
@@ -38,6 +38,7 @@ Review page (every subject as its own tile; private to Brandon's account): https
 - The two other mounts on MU4 (stacked mutations fitting check): Dire Wolf and War Bear. Why: The lowest, longest body and the broadest, heaviest body: the hardest fit for parts first drawn on a horse.
 - Figure drawing reference passed into the enemy sheets: EN1 take 2 (the reference chat's passing take). Why: Keeps outline weight and detail the same from sheet to sheet; the plan would pass in a locked sheet, and nothing is locked yet.
 - Interface kit for UI2 to UI8 and the finished game views (UI1 offers three): Kit 1: dark iron and warm gold. Why: It keeps red out of the interface, so the knight's crimson and the enemy danger colour stay the only strong reds in play, and its dark framed panels hold their edge over the bright ground.
+- What each finished game view shows (SC1 to SC6): Two weapons, one larger foe and one enemy danger mark per view: SC1 Knight's Lance and Spiked Flail, Siege-Breaker Ogre, enemy bolt; SC2 Censer and Rune Stones, Alpha Dire Wolf, charge line; SC3 Thunder Bell and Longbow, Fen Hydra-Spawn, airdrop ring; SC4 Frost Horn and Greatsword, Giant Dune Scorpion, charge line; SC5 Pyre Nova and Knight's Lance, Mammoth Bull, enemy javelin; SC6 Fireball and Thunder Bell, Twin Forge-Wardens, airdrop ring. Why: The plan names what a finished view holds but not which weapons or which larger foe. These spread ten different weapons and three kinds of danger mark over the six views, with a larger foe from each landscape's own enemy sheets.
 
 ## Sheets
 
@@ -139,12 +140,12 @@ Review page (every subject as its own tile; private to Brandon's account): https
 | UI7 | Codex and deeds | 1 | passed |  |
 | UI8 | Stable and cosmetics | 1 | passed |  |
 | UI9 | App icon candidates | 1 | passed |  |
-| SC1 | Finished game view: Borderland Keep | not drawn yet | | |
-| SC2 | Finished game view: Blackwood Weald | not drawn yet | | |
-| SC3 | Finished game view: Blighted Mire | not drawn yet | | |
-| SC4 | Finished game view: Scorched Wastes | not drawn yet | | |
-| SC5 | Finished game view: Frostpeak Pass | not drawn yet | | |
-| SC6 | Finished game view: Ashen Citadel | not drawn yet | | |
+| SC1 | Finished game view: Borderland Keep | 1 | passed |  |
+| SC2 | Finished game view: Blackwood Weald | 1 | passed |  |
+| SC3 | Finished game view: Blighted Mire | 1 | passed |  |
+| SC4 | Finished game view: Scorched Wastes | 1 | passed |  |
+| SC5 | Finished game view: Frostpeak Pass | 1 | passed |  |
+| SC6 | Finished game view: Ashen Citadel | 1 | passed |  |
 
 ## Review rule used tonight
 
@@ -188,4 +189,11 @@ One take per sheet. A retake only when a call fails, or when a fresh reviewer wh
 - Interface retakes. UI2 take 1: the phone HUD (UI2-3) had five weapon slots and five relic slots where the plan has six and six (the fresh reviewer's count fault). UI5 take 1: the knight token on the level select (UI5-3) was a foot knight in a white surcoat with a red cross on chest and shield (the reviewer's note; the reference chat counted it as a wrong subject, since it is not the game's knight). UI6 take 1: five of the six regions of the war map (UI6-1) carried fewer than the ten seals the description names (the reviewer's note, counting eight; the reference chat counted nine and treated it as a wrong count). In take 2 only the faulted picture of each sheet was redrawn; the other pictures of the sheet are the take 1 files, unchanged. Take 2 passed on all three.
 - Reviewer's notes on passing interface takes (not faults, listed so Brandon can mark them): UI1 Kit 1 and Kit 3 put a full stop after "Ride into darkness"; UI2-1 has "120 / 150" on the health bar, and UI2-1 and UI2-3 show the Whetstone (a relic) in the third weapon slot; UI3-2 keeps the health bar with "120 / 150" and the Level 12 badge above LEVEL UP; UI6-2 has three small wax seals beside RIDE OUT that the description does not ask for; UI7-2 the reward in row 3 is a painted armour set rather than a dark outline; UI8-1 adds a gold counter reading 1,284 at the bottom right.
 - Heraldry on the interface sheets, passed as drawn and flagged for Brandon: UI5-2 (war camp) has two small castle banners with a gold cross and camp banners and shields with a gold lion; UI5-4 has a lion on the victory banner; UI6-2 has a fleur-de-lis on its three wax seals; UI7-1 shows the Unbroken Charge shield with its small gold cross; UI7-2 has a lion on one reward banner; in UI1, Kit 3's coin carries a lion and Kit 2 has laurel sprigs. The knight's own gold sunburst is used on the knight, his cloth and the app icons.
+
+- Finished game views (SC1 to SC6): each sheet is one whole 16:9 picture, the game screen from edge to edge with its interface, one for each landscape. Nothing in them is locked. Each is put together from the reference chat's working picks and tonight's passed sheets, and is redrawn if Brandon changes what it rests on. Five pictures were passed in for every view: the ACE2 still; that landscape's passed picture (LA1 to LA6), whose ground and border props the view keeps; a cast picture (the knight KN1, one larger foe and that landscape's five regular enemies, cut from tonight's enemy sheets and set at their game sizes relative to each other); the in-run interface parts cut from UI2-1 (Kit 1), with the slots emptied and no boss bar; and a kit picture (the two weapons in use with their icons, one FX3 danger-mark picture, and the pickups of PA3 and PA4). The prop sheets PR1 to PR6 were not passed in: the props in a view are the ones in its landscape picture.
+- What each view shows is the reference chat's own choice (the plan names what a finished view holds, not which weapons or which larger foe): SC1 Borderland Keep: Knight's Lance and Spiked Flail, the Siege-Breaker Ogre, one enemy crossbow bolt. SC2 Blackwood Weald: Censer and Rune Stones, the Alpha Dire Wolf, one charge line. SC3 Blighted Mire: Thunder Bell and Longbow, the Fen Hydra-Spawn, one airdrop ring. SC4 Scorched Wastes: Frost Horn and Greatsword, the Giant Dune Scorpion, one charge line. SC5 Frostpeak Pass: Pyre Nova and Knight's Lance, the Mammoth Bull, one enemy javelin. SC6 Ashen Citadel: Fireball and Thunder Bell, the Twin Forge-Wardens, one airdrop ring. The first two weapon slots of each HUD show the two weapons in use and the first relic slot a gold spur.
+- The words on the six HUDs are placeholders and are the same in all six: Level 12, 120 / 150, 07:42 and 1,284.
+- Horde size in the finished views: each view was asked for about seventy foes. The fresh reviewer counted about 49 (SC1), 45 (SC2), 46 (SC3), 46 (SC4), 43 (SC5) and 45 (SC6), with all five regular kinds and the one larger foe present in every view. Before the review the reference chat ruled that the number is a density target and not a count to be met: a view was to fail only if a kind was missing, the knight or the larger foe was doubled or missing, or there were fewer than about forty foes. That ruling is the reference chat's, not Brandon's. The views show the look of a fight; they hold far fewer foes than the few hundred of the motion test.
+- Passed as drawn in the finished views, listed so Brandon can mark them (none was counted as a fault, so none was retaken): the Thunder Bell (SC3, SC6) is drawn as lightning running from the bell to two foes, as on tonight's WE3 picture, where the request asked for four separate forks striking down; the airdrop ring (SC3, SC6) is a ring with four tick marks and has no shadow in its middle; the timer sits on a small dark plate in all six, which UI2-1 does not have; in SC5 one tusk of the Mammoth Bull touches the right edge of the picture (a few pixels, measured by the reference chat on an eight times enlargement; the reviewer passed the figure as whole); the Venom Toads of SC3 keep the small pink-red spit drops of their enemy sheet, and each Cinder Acolyte of SC6 holds the small magenta-crimson orb of its enemy sheet, so the one danger mark is not the only magenta-crimson in those two views.
+- Heraldry in the finished views, passed as drawn and flagged for Brandon: the two frozen banners of SC5 carry the gold cross of LA5, and the banners of SC6 carry the gold eight-pointed star of LA6, which is close to the knight's own gold sunburst although the citadel is the enemy's.
 
