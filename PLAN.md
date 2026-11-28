@@ -134,6 +134,15 @@ Each line is his sentence; readings of dictated words are in brackets.
 
 Settled by these words: the horse is the first mount; the base game is built first, and the full weapon list, the cosmetics and the other mounts are planned after he has seen the base; unlocks may be earned by challenges as well as bought with earned currency; a collection screen shows everything that can be had and how each thing is unlocked. The round 2 documents stay as proposals for that later planning.
 
+## Brandon's words of about 6:13 PM MT, Nov 27, 2026
+
+- Permanent upgrades: "One thing that these games have that ours don't have in the pipeline and that is making your character stronger, because I played those games and some levels you just can't beat, but you're still making progress even though you die because you get points or currency or whatever to buy upgrades to your character small, but over time they stack up and really make a difference. so some of it's luck are in G and the other part is strategically upgrading your character" [luck are in G = luck, RNG]
+- No build plan yet: "Also, no, I'm not saying let's go ahead and make the build plan now and pass it over. I was just saying we should get the base figured out with a known in working progress, cosmetic and additional features" [a known in working progress = a known work in progress]
+
+Readings: the game has permanent upgrades to the knight, bought with what runs earn, paid even on a death, small each and large together; some levels are meant to be too hard until the knight is upgraded. Planning continues: no kit is written and no build chat is started until he says so. The base is worked out first; cosmetics and the other additions are kept as a known list still in progress.
+
+Note: the round 1 proposal had permanent upgrades (three training tracks of four steps, 660 gold in all) but kept them deliberately small. His words ask for more than that.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
