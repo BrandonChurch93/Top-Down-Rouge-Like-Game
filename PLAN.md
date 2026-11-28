@@ -162,6 +162,40 @@ Answered about 6:36 PM MT in `research/blender/BLENDER-ANSWER.md`, with three re
 
 Readings: the knight and horse Blender test goes ahead, run by another chat from a prompt he pastes himself; the prompt is in `prompts/02-blender-test.md`. Project Planner's message that he answered said the test "would need an account with a picture-to-3D service and your word that the pictures may be sent to it"; his "Sure" is read as covering that, and the key he gives the test chat is his word for that one service. He has stated no time limit, round limit or spending amount for the test. The list of everything still to figure out is in `research/open-items/OPEN-ITEMS.md`.
 
+## Brandon's answers of about 7:20 PM MT, Nov 27, 2026
+
+Given after reading the open-items list (`research/open-items/OPEN-ITEMS.md`). Dictated; readings in square brackets.
+
+- Enemies and bosses: "For your enemies, everything sounds great. The only thing I worry about though is maybe more bosses? Because the end of each level should have a boss to it and bosses throughout just like vampire survivors, and survivors.io does," [survivors.io = Survivor.io]
+- Enemy sheets: "I'd also want a rough draft of what all of these should look like we should have character sheets with multiple different enemies on them all within our art style generated so we can take a look and approve"
+- Weapon and cosmetic sheets: "I think the same goes for the weapons and all the cosmetics going forward we need character sheets, and item sheets, so there's no guessing on what something looks like we already have the art style down so it shouldn't be a lot of work"
+- How a level ends: "Good ask on how the game ends. I think it just depends on the level but if you wanna keep it simple and have the final boss for each level, I'm totally open to that too. It's definitely the cleanest option."
+- Bosses per level: "I say each level probably has two or three bosses but I guess it comes down to what we're calling an elite versus a boss. I'm not sure I think we should copy the formula of our competitors on that one."
+- Standing still: "The horse should stop when you're no longer moving. You should be able to stand still in these games or walk around."
+- Chests: "I like the chest screen on vampire Survivor it's super polished. It does give you one reroll chance I think or maybe that's a perk you can add in." [vampire Survivor = Vampire Survivors]
+- Gold: "I think gold is collected as you play the game similar to our competitors. You can also get it out of chest and then you're awarded bonuses at the end of various things? And if you die, you lose a portion of your gold."
+- Starting weapons: "I actually don't think we should have a magic weapon to start with. I think all magic item should be weapons that you pick up"
+- The look: "Darn, he sent me a couple videos. I approved the look of the videos." [he = the reference chat, most likely; the first word is unclear]
+- Controller: "Yes, control controller is definitely supported!"
+- Cards: "I think for the cards we should copy the form of our competitors"
+- Evolutions, and the rule for everything else: "I think we should copy our competitors on how weapons evolve pretty much all of these answers is going to be. Let's take a look at what our competitors does and do something similar."
+- The bar: "What I want to convey you as I'm not trying to cheap out on this game I actually wanna make a really good quality user experience if we can come up with something better than what our competitors did. I'm totally open to that but they're the baseline I don't wanna look at something and be like huh? Let's just do this to make it easier and simpler of a build."
+- Recommendations: "That being said, you can look at everything through your lenses and I'll go with your recommendations on pretty much everything here"
+- Reference pictures: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+
+Settled by these words:
+
+- The enemy proposal stands as written, with more bosses added: every level ends with a boss, and bosses appear during a level as well. How many, and what counts as an elite against a boss, follows the two games he named.
+- The horse stops when there is no input. The rider can stand still.
+- Gold is picked up during a run, also comes out of chests, bonuses are paid at the end, and a death loses a portion of the gold. Read together with his words of about 6:13 PM ("you're still making progress even though you die"): a death keeps the rest.
+- No starting weapon is magic. Magic weapons are found during a run. The starters he named are the giant sword, the lance, the spiked flail and the bow; a fifth is open ("four or five", about 4:43 PM).
+- A controller is supported.
+- Cards, chests and evolutions follow the two games he named. The chest screen follows Vampire Survivors.
+- The rule for everything not answered one by one: the two games are the baseline; better is welcome; nothing is made simpler only to make the build easier. He goes with Project Planner's recommendations.
+- No visual is approved without reference pictures first: the interface, the landscapes, the enemies, the cosmetics, the mounts, the weapons. Enemies, weapons and cosmetics are shown as character sheets and item sheets in the art style already chosen.
+
+The look, Project Planner's reading: the videos are the motion test clips the reference chat sent him. MEASURED from that chat's record: the last clip it sent was Motion Test 04, the ACE2 look (ACE1's figures, shadows and weapon light on a brighter field), delivered 4:02 PM MT; his reply there was "These came out great. I love the look and feel I'm going to get with the project planner now". So the approved look is read as ACE2 as seen in motion. He has not named a still picture, and `references/approved/` is unchanged until he does.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
@@ -170,7 +204,7 @@ Needed during the reference rounds:
 - How many weapons and relics a rider can carry at once (torn between 6 and 4, and 6 and 6).
 - The run length (reopened).
 - What the base game contains.
-- Whether the fifth starting weapon is a spell, and which.
+- Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM).
 - Which six animals the mounts are.
 - Whether the knight is the only playable character.
 
