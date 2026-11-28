@@ -114,7 +114,7 @@ Each line is his sentence; readings of dictated words are in brackets.
 
 Settled by these words: the game is free; iPad is a custom experience from the start; six mounts are six animals with the same stats, unlocked by beating lords; mutations follow the weapons carried, change the mount's look, add an effect and stack; deaths are shown by element.
 
-Proposals written in answer are in `research/round2/` once committed. None is decided until Brandon says so.
+Proposals written in answer are in `research/round2/` (SUMMARY.md first, then the five documents and the two source checks). None is decided until Brandon says so.
 
 ## Brandon's words of about 4:52 PM MT, Nov 27, 2026
 
