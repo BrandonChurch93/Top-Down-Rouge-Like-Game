@@ -1,0 +1,12 @@
+Edit image 1 to show Moment 2 ("Halfway") of a huge circular boss shockwave ground danger ring (Boss shockwave, way A: the ring turns) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the hulking Siege-Breaker Ogre planted near the left-of-centre with his massive club raised, the bright cyan crystal XP gem on the dirt midway between them, and the mounted knight on horseback on the right in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+RING STYLE & SIZE REFERENCE (image 2): Image 2 shows Moment 1 of this EXACT same turning boss shockwave ring. Keep the EXACT same wide ring size, elliptical perspective, ground position, dark magenta-crimson (#CD2449) border thickness, fine pale inner line, and lighter ~25 to 30 percent see-through translucent magenta-rose fill (keeping the worn dirt, pebbles, the Ogre's boots, the cyan XP gem, and the horse's hooves completely clear right through the fill).
+
+ROTATION CHANGE (Moment 2 — Halfway — rotated 45 degrees clockwise from image 2): Rotate the entire outer ring's markers and gaps **45 degrees clockwise** around its centre compared to image 2:
+- Move the TWO bold bright white/pale-rose triangular inward pointer ticks and their sweeping rim glow arcs clockwise from 12 & 6 o'clock to **1:30 (upper-right diagonal)** and **7:30 (lower-left diagonal)** on the oval ring.
+- Move the TWO crisp narrow open gaps in the dark outer rim clockwise from 3 & 9 o'clock to **4:30 (lower-right diagonal)** and **10:30 (upper-left diagonal)** on the oval ring.
+- Do NOT leave any triangles at 12 & 6 or gaps at 3 & 9 — only the rotated positions at 1:30/7:30 (triangles) and 4:30/10:30 (gaps), so comparing image 2 and this picture unmistakably shows the wide boss shockwave ring spinning clockwise!
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.

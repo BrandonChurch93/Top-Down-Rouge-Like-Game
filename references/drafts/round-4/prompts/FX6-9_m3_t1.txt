@@ -1,0 +1,9 @@
+Edit image 1 to show Moment 3 ("The instant before the hit") of a huge circular boss shockwave ground danger ring (Boss shockwave, way B: the fill grows from the centre) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the hulking Siege-Breaker Ogre planted near the left-of-centre with his massive club raised, the bright cyan crystal XP gem on the dirt midway between them, and the mounted knight on horseback on the right in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+RING STYLE & FOOTPRINT REFERENCE (image 2): Image 2 shows Moment 2 of this EXACT same growing-fill boss shockwave ring. Keep the EXACT same wide outer dark magenta-crimson (#CD2449) border ellipse size, perspective, and ground placement.
+
+GROWING INNER FILL CHANGE (Moment 3 — The instant before the hit — ~94% radius): Expand the concentric growing inner translucent magenta-rose fill disk (~30 to 35 percent opacity — still clearly see-through!) outward from image 2's 68 percent size until it fills **94 percent of the outer ring's diameter** — its crisp bright pale-rose glowing expanding inner rim is now just a razor-thin sliver inside the dark outer #CD2449 border all the way around (nearly touching the outer border right beside the horse's front hoof), showing the boss shockwave is about to land the instant it reaches the border! Keep the warm worn dirt texture, pebbles, the Siege-Breaker Ogre's heavy boots, the bright cyan XP gem, and the horse's hooves completely clear and readable right through the translucent fill.
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.

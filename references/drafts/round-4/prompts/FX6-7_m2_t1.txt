@@ -1,0 +1,11 @@
+Edit image 1 to show Moment 2 ("Halfway") of a circular ground airdrop danger ring (Airdrop ring, way B: the fill grows from the centre) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the hovering Rookery Gargoyle in the upper right, its dark oval drop shadow on the dirt below it, the bright cyan crystal XP gem beside the shadow, and the mounted knight riding right in the lower left in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+RING FOOTPRINT REFERENCE (image 2): Image 2 shows the exact outer ellipse size, perspective, and ground placement of this airdrop ring. Match that exact outer ellipse footprint and ground position on image 1. Do NOT copy image 2's gaps or turning triangles.
+
+ADDITION (Moment 2 — Halfway — Airdrop ring, way B — fill grows from the centre): Paint the EXACT same circular enemy airdrop danger ring lying flat ON THE GROUND (underneath the cyan XP gem so the dirt, gargoyle drop shadow, and cyan gem stay completely readable):
+- Outer fixed boundary border: The same continuous, unbroken, strong dark outer oval border in enemy danger magenta-crimson (#CD2449) backed by a fine pale rose-white inner keyline at the exact outer footprint of image 2 (no gaps, no turning triangles). Keep the remaining outer band inside this border very lightly tinted (~10 percent translucent wash).
+- Growing inner fill (Moment 2 — Halfway — ~65% radius): Centred on the Rookery Gargoyle's dark drop shadow, the concentric inner oval fill disk has now grown to about **two thirds (65 percent) of the outer ring's diameter** — expanding past the drop shadow and now covering the bright cyan XP gem (keeping the cyan gem, dark shadow, and worn dirt texture crystal clear through its ~30 percent see-through translucent magenta-rose fill), edged by a crisp bright pale-rose glowing expanding ring rim with a clear visible margin still left before the dark outer #CD2449 border.
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.

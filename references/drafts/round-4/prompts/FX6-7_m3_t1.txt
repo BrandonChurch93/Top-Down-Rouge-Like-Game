@@ -1,0 +1,9 @@
+Edit image 1 to show Moment 3 ("The instant before the hit") of a circular ground airdrop danger ring (Airdrop ring, way B: the fill grows from the centre) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the hovering Rookery Gargoyle in the upper right, its dark oval drop shadow on the dirt below it, the bright cyan crystal XP gem beside the shadow, and the mounted knight riding right in the lower left in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+RING STYLE & FOOTPRINT REFERENCE (image 2): Image 2 shows Moment 2 of this EXACT same growing-fill airdrop ring. Keep the EXACT same outer dark magenta-crimson (#CD2449) border ellipse size, perspective, and ground placement.
+
+GROWING INNER FILL CHANGE (Moment 3 — The instant before the hit — ~94% radius): Expand the concentric growing inner translucent magenta-rose fill disk (~30 to 35 percent opacity — still clearly see-through!) outward from image 2's 65 percent size until it fills **94 percent of the outer ring's diameter** — its crisp bright pale-rose glowing expanding inner rim is now just a razor-thin sliver inside the dark outer #CD2449 border all the way around, about to touch the outer border and trigger the hit! Keep the warm worn dirt texture, pebbles, the gargoyle's dark drop shadow, and the bright cyan XP gem completely clear and readable right through the translucent fill.
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.

@@ -1,6 +1,6 @@
 # Round 4 reference drafts
 
-Last written: Nov 28, 2026, 3:45 PM MT. Nothing in this folder is approved or locked.
+Last written: Nov 28, 2026, 4:04 PM MT. Nothing in this folder is approved or locked.
 
 ## What this is
 
@@ -8,11 +8,11 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
 ## Counts (MEASURED)
 
-- Complete tiles: 107 of 143; sheets with shown pictures: 26 of 35.
+- Complete tiles: 113 of 143; sheets with shown pictures: 27 of 35.
 
-- Shown pictures: 131; recorded readable takes (including bases): 139; fault verdicts: 5.
+- Shown pictures: 145; recorded readable takes (including bases): 155; fault verdicts: 5.
 
-- Generation logs: 6 files; 148 logged calls, 2 failed calls; 150 attempts, 4 failed attempts.
+- Generation logs: 6 files; 159 logged calls, 4 failed calls; 163 attempts, 8 failed attempts.
 
 ## File names
 
@@ -48,6 +48,8 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
   - Passed in: r3/refs/ACE2_still.png: the camera height and the calm, evenly lit floor only
 
+  - Checks made: Game-size check: coded study, not a drawn view.
+
 - **LA8: Heavenly land candidate (leaning heavenly)**: 1/1 complete.
 
   - Working pick: What the place is, is the reference chat's own reading of his words ("very like Faye heavenly vibes"): A marble terrace above the clouds in morning light: blue-grey paving with thin gold inlay, white colonnades, gold-leaved trees, azure pools. The floor was kept away from pale gold and from pink so the Holy effect and the danger marks can be judged on it.
@@ -56,6 +58,8 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
   - Passed in: r3/refs/ACE2_still.png: the camera height and the calm, evenly lit floor only
 
+  - Checks made: Game-size check: coded study, not a drawn view.
+
 - **LA9: Fae and heavenly land candidate (mixing the two)**: 1/1 complete.
 
   - Working pick: What the place is, is the reference chat's own reading of his words ("very like Faye heavenly vibes"): A garden-ruin at first light where the wood has grown through the sanctuary: sage-green grass over pearl marble paving, vine-wrapped arches, a spilling basin, cloud at one corner. The floor was kept away from pale gold and from pink so the Holy effect and the danger marks can be judged on it.
@@ -63,6 +67,8 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
   - Passed in: r3/refs/ACE1.png: the drawing style only
 
   - Passed in: r3/refs/ACE2_still.png: the camera height and the calm, evenly lit floor only
+
+  - Checks made: Game-size check: coded study, not a drawn view.
 
 ### Weapon icons
 
@@ -264,7 +270,7 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
   - Passed in: r4/gen/<tile>_m1_t1.png: passed into that strip's m2 and m3 to hold camera, ground and figures
 
-- **FX6: Enemy danger marks, each as three moments**: 5/9 complete.
+- **FX6: Enemy danger marks, each as three moments**: 9/9 complete.
 
   - Working pick: Shared bases for A/B pairs: FX6-2_base serves both FX6-2 and FX6-3 (charge line A and B), FX6-4_base serves both FX6-4 and FX6-5 (stampede lane A and B), FX6-6_base serves both FX6-6 and FX6-7 (airdrop ring A and B), and FX6-8_base serves both FX6-8 and FX6-9 (boss shockwave A and B), so every A and B way is directly comparable over identical ground and figures.
 
@@ -294,9 +300,39 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
   - Passed in: r4/gen/FX6-6_base_t1.png: locked base scene passed into FX6-6_m1..m3 and FX6-7_m1..m3 (plus FX6-6_m1 passed into FX6-6_m2..m3 and FX6-7 to lock outer ring footprint)
 
-  - Passed in: r4/gen/FX6-8_base_t1.png: locked base scene passed into FX6-8_m1..m3 (and shared with FX6-9)
+  - Passed in: r4/gen/FX6-8_base_t1.png: locked base scene passed into FX6-8_m1..m3 and FX6-9_m1..m3 (plus FX6-8_m1 passed into FX6-8_m2..m3 and FX6-9 to lock outer ring footprint)
 
-- **FX7: Two crowded test views with everything going off at once**: 0/2 complete.
+- **FX7: Two crowded test views with everything going off at once**: 2/2 complete.
+
+  - Working pick: FX7-1 carries the three FX4 effects (Steel, Fire, Frost); FX7-2 carries the three FX5 effects (Storm, Holy, Blight), so every new effect is in one of the two views at full size, not six effects in one view.
+
+  - Working pick: Each view has 4 danger marks: the bolt, one lane, the airdrop ring and the boss ring. The two views use opposite ways: FX7-1 has stampede lane A (chevrons), airdrop A (turning ring) and boss B (growing fill); FX7-2 has charge lane B (sweep band), airdrop B (growing fill) and boss A (turning ring).
+
+  - Working pick: Knight at about one sixth of the picture height, with about 40 enemies, matching the Round 3 game-view scale (SC1/SC6).
+
+  - Working pick: Ashen Citadel boss is a giant Obsidian Knight (EN20-3 at boss size), since no Ashen boss tile was passed in; Borderland boss is the Siege-Breaker Ogre (EN4-1), as in FX6.
+
+  - Working pick: First call failed twice with 'Too many reference images' (6 passed in). I dropped ACE1 and moved the style words into the ground line; the same take 1 then drew on the first attempt with 5 pictures. No picture was overwritten.
+
+  - Working pick: Pictures passed in were built by code (crops and grids, no captions), in r4/work_a/ on my side. marks_*.png are crops of look_developer_b's fx6_ref_for_fx7.jpg overview (m2 frames, about 636x356 per cell) because I do not have the full-resolution FX6 files.
+
+  - Working pick: Not drawn by code: both output pictures are as generated.
+
+  - Passed in: rr-deploy/l/LA1.jpg (FX7-1) and rr-deploy/l/LA6.jpg (FX7-2): the ground of the place, plus the drawing style
+
+  - Passed in: r4/refs/cut/KN1-1.png: the knight
+
+  - Passed in: r4/work_a/en_bk.png: grid of EN1-1, EN1-2, EN1-3, EN1-4 and EN4-1 tiles (Borderland Keep enemies and boss)
+
+  - Passed in: r4/work_a/en_ac.png: grid of EN20-1 to EN20-5 tiles (Ashen Citadel enemies)
+
+  - Passed in: r4/work_a/fx_bk.png: FX4-1_t1, FX4-4_t1, FX4-6_t1 side by side (my effects to repeat)
+
+  - Passed in: r4/work_a/fx_ac.png: FX5-1_t1, FX5-3_t1, FX5-5_t1 side by side (my effects to repeat)
+
+  - Passed in: r4/work_a/marks_bk.png: FX6-1, FX6-4, FX6-6, FX6-9 m2 crops (danger mark look)
+
+  - Passed in: r4/work_a/marks_ac.png: FX6-1, FX6-3, FX6-7, FX6-8 m2 crops (danger mark look)
 
 ### Mount mutations
 
@@ -372,6 +408,8 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
 
   - Passed in: MU8-4 take 2: MU7-3_t1 (edited), MU5-3_t1, MU5-6_t1, MU6-3_t1, MU7-6_t1
 
+  - Checks made: Game size on ACE2 with FX6-2.
+
 - **MU9: All six lines at step 3 on four more of his mounts**: 4/4 complete.
 
   - Working pick: Each tile is an edit of the spec's cut-out for that mount (War Bear MO5-3, Wingless Drake MO1-6, Gryphon MO12-3, Giant Boar MO7-1), padded by code onto a larger transparent 4:3 canvas without changing it, so the effects have room inside the frame.
@@ -393,6 +431,8 @@ Round 4 addresses the review of Nov 28 in six groups. See Section 9 of the sheet
   - Passed in: MU9-4: r4/refs_hba/MO7-1_pad.png (edited), MU8-4_t2
 
   - Passed in: MU9-1 take 2: r4/refs_hba/MO5-3_pad.png only
+
+  - Checks made: Game size on ACE2 with FX6-2.
 
   - Fault: MU9-1, take 1: wrong-subject: mount head, bridle, and all four feet: War Bear drifted into a horse: it has an elongated horse muzzle with a horse bridle and four horse hooves instead of a broad bear head/snout and clawed bear paws.
 

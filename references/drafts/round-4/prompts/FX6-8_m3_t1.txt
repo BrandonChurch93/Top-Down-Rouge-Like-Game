@@ -1,0 +1,12 @@
+Edit image 1 to show Moment 3 ("The instant before the hit") of a huge circular boss shockwave ground danger ring (Boss shockwave, way A: the ring turns) in a 2D top-down action video game, wide 16:9 image.
+
+BASE SCENE LOCK (image 1): Keep EVERY detail of image 1 completely identical and unmoved — the exact same camera angle, sunlit grass, worn dirt, ruins, flagstones, the hulking Siege-Breaker Ogre planted near the left-of-centre with his massive club raised, the bright cyan crystal XP gem on the dirt midway between them, and the mounted knight on horseback on the right in his exact pose. Do not shift, crop, recolour, or alter the background, ground, or figures. The knight's cloak stays deep crimson and his lance stays plain steel and wood.
+
+RING STYLE & SIZE REFERENCE (image 2): Image 2 shows Moment 1 of this EXACT same turning boss shockwave ring. Keep the EXACT same wide ring size, elliptical perspective, ground position, dark magenta-crimson (#CD2449) border thickness, fine pale inner line, and lighter ~30 percent see-through translucent magenta-rose fill (keeping the worn dirt, pebbles, the Ogre's boots, the cyan XP gem, and the horse's hooves completely clear right through the fill).
+
+ROTATION CHANGE (Moment 3 — The instant before the hit — rotated 90 degrees clockwise from image 2): Rotate the entire outer ring's markers and gaps a full **90 degrees clockwise** around its centre compared to image 2:
+- Move the TWO bold bright white/pale-rose triangular inward pointer ticks and their sweeping rim glow arcs clockwise to **3 o'clock (far right, right beside the horse's front hoof)** and **9 o'clock (far left)** on the oval ring, pointing inward horizontally toward the boss, with a slightly brighter urgent rim gleam showing the boss slam is about to land.
+- Move the TWO crisp narrow open gaps in the dark outer rim clockwise to **12 o'clock (top)** and **6 o'clock (bottom)** on the oval ring.
+- Do NOT leave any triangles at 12 & 6 or gaps at 3 & 9 — the triangles are strictly at 3 & 9 o'clock and the gaps are strictly at 12 & 6 o'clock, unmistakably showing a 90-degree clockwise spin from Moment 1!
+
+No text, no letters, no numbers, no labels, no interface, no borders around the image, no frame, no watermark.
