@@ -6,7 +6,7 @@ Labels: MEASURED = the page, store or register was opened and showed this; STATE
 
 This is not a legal clearance. It reports what public stores, registers and registries showed at the minute they were asked. A search that finds nothing does not prove a name is free. Outside it are: unlisted and unreleased projects, names held inside store accounts, rights that were never registered, and registers that were not searched. Only a trademark lawyer can give a clearance.
 
-Whose words: the one quotation under "Brandon's words" is Brandon's. Quotation marks anywhere else in this file are the linked page's own text.
+Whose words: the one quotation under "Brandon's words" is Brandon's. Quotation marks anywhere else in this file are the linked page's own text, or the exact words that were searched.
 
 Who checked: three reviewers on three different models each took one part (stores, trademarks and web addresses, other names). Their notes are in this folder as written. Project Planner then ran the main checks again; every line below marked "Project Planner" was run again by Project Planner, and lines marked with a reviewer were not.
 
