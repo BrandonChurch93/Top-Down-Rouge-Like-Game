@@ -122,7 +122,7 @@ Proposals written in answer are in `research/round2/` (SUMMARY.md first, then th
 
 Readings: unlocks are bought with the game's earned currency, never real money; player looks with different armour, about 20 ("like 20" is not a fixed count); weapons are unlocked with currency too; he asked what else could be unlocked; he doubts interface skins. This replaces the earlier proposal that weapons unlock by play and never by gold.
 
-## Brandon's words of about 5:20 PM MT, Nov 27, 2026
+## Brandon's words of about 6:05 PM MT, Nov 27, 2026
 
 Each line is his sentence; readings of dictated words are in brackets.
 
