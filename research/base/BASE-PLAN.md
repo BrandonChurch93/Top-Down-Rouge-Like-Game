@@ -68,6 +68,8 @@ Catch 2, slots. MEASURED: the five weapons need only four relics (Whetstone serv
 
 ## Mutations in the base
 
+Update of Nov 28, 2026, about 2:39 PM MT. Brandon's review of the Round 3 pictures moves where the lines show. His words of about 12:50 PM MT that day: "They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet", with fire kept there ("I do like the idea of fire being on the feet though, and leaving like a trail behind them when they run"). The looks in the table below are the round 2 proposal and are out of date: it puts Fire in the mane and tail, Frost in the hoofprints and Holy in a ring on the ground. The new places are proposed in `research/round4/ROUND4-ANSWERS.md`, section 5, and drawn in Round 4 (`MU5` to `MU10`). This table is rewritten once he has picked from those pictures. A change to what a line does in play, so that it matches its new look, would be proposed then; none is decided. Nothing else in this file is changed by that review.
+
 PROPOSAL. Each element owns one place on the horse, so several can show at once. Effects are small helpers, never stronger than a weapon. Nothing is drawn on the knight.
 
 | Element (weapon) | Step 1 | Step 2 | Step 3 |
@@ -78,7 +80,7 @@ PROPOSAL. Each element owns one place on the horse, so several can show at once.
 | Holy (Knight's Lance) | Gilded tack and a faint ring of light under the horse | Gold wing ornaments; a small heal per kill inside the ring | A radiant plume; the ring flashes and strikes the strongest foe inside |
 | Blight (Spiked Flail) | Green-black veins; foes that touch the horse are weakened | Bone spurs; a puff of rot when the horse is hit | A horned skull mask; weakened foes that die nearby spread it |
 
-The Fire line's first step is your example.
+The stream of fire in the Fire line's first step is your example (about 4:43 PM MT, Nov 27, 2026). The embers in the mane and tail are mine.
 
 ## The landscape, its enemies and its wall
 
@@ -162,7 +164,7 @@ Not in the base. Each item is recorded so it is not lost; none is designed in de
 - The other 13 weapons, their evolutions and the six fusions.
 - The shop: weapons and looks bought with earned gold, never real money.
 - About 20 rider looks, including ideas such as different genders for the rider. STATED: "I would love to do another round of image generation. This can be done while we're building the base game".
-- More mounts. STATED: six animals with the same stats, won from lords; "not opposed to having like different mounts".
+- More mounts. STATED: six animals with the same stats, won from lords (about 4:43 PM MT, Nov 27, 2026); "not opposed to having like different mounts" (about 6:05 PM MT, Nov 27, 2026). Update of Nov 28, 2026: he picked eight animals from the Round 3 sheets (the list is in `PLAN.md` under about 12:50 PM MT, Nov 28). How eight fit with six lords is open; the arithmetic is in `research/round4/ROUND4-ANSWERS.md`, section 7.
 - Unlocks earned by challenges as well as bought.
 - The collection screen: everything that can be had, with a tooltip on each saying how it is unlocked.
 - The other five landscapes and their lords.

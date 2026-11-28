@@ -297,3 +297,271 @@ Tonight's order (groups 1 to 4 are what he named; the work runs in parallel wher
 
 Not in tonight's run: the extra enemy sheets that landscapes 2 to 6 gain from the Borderland Keep pattern (section 4, under the enemy table). They wait until Brandon has approved that pattern.
 
+## 9. Round 4: what Brandon's review of Nov 28 changes (added about 2:39 PM MT, Nov 28, 2026)
+
+Brandon went through the whole Round 3 page and answered at about 12:50 PM MT, Nov 28, 2026. His message is in `PLAN.md` whole, under that time. Project Planner's answers to what he asked, and the reasons, are in `research/round4/ROUND4-ANSWERS.md`; the measurements are in `research/round4/PICTURE-CHECKS.md`. The prompt is `prompts/05-round-4-changes.md`; this section is the sheet-by-sheet detail it points to.
+
+Whose words. A line introduced as his words is Brandon's, from that message unless another date is given, and [square brackets] show how his dictation is read. Everything else in this section is Project Planner's proposed way to draw what he asked: readings, designs, tests, working subjects. None of it is Brandon's rule or limit, and anything he says in the reference chat overrides it. Other text in quotation marks is a label on a picture, a name, or a line from a Round 3 generator prompt.
+
+### His picks, used as locks for drawing
+
+A pick is passed into every later picture that shows it. A pick is not a final reference: `references/approved/` changes only when he names a picture as final.
+
+| What | Pick | His words (Nov 28, about 12:50 PM MT unless another time is given) |
+|---|---|---|
+| Knight | `KN1` (his `KN1-1` is its game view) | "For the night, my favorite is KN1-1" [night = knight] |
+| Mounts | `MO1-1` Destrier, `MO4-1` Dire Wolf, `MO5-3` War Bear, `MO7-1` Giant Boar, `MO1-6` Wingless Drake (to be seen in red), `MO9-3` Sabre Cat, `MO2-2` Aurochs, `MO12-3` Gryphon | "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3". "MO1" with no number is read as `MO1-1`; to be confirmed |
+| Enemies and lands | `EN1` to `EN27` and `LA1` to `LA6` as drawn | "All the enemies look really good, as well as the land areas" |
+| Weapons in play | The in-play pictures on `WE-EV1` to `WE-EV5`, `WE-FU1`, `WE-FU2` | "I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool" |
+| Armour and dyes | `CO1` to `CO4` | "For the armor cosmetics that you picked out all of these look great" and "I really like the dice too nice touch" [dice = dyes] |
+| HUD | `UI2-1` | "For the hood, my favorite is definitely UI2-1" [hood = HUD] |
+| Level-up screen | `UI3-1` | "For the level up screen, I like UI3-1" |
+| Loadout | `UI6-2` | "The load out screen looks great. I don't really have any complaints there." |
+| Stable and Outfitter | `UI8-1`, `UI8-2` | "Stable cosmetics, and outfitter look really good." |
+| Main menu, the look | `UI5-1` | "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here." |
+| Finished views | `SC1` to `SC6` | "The first views look really good" [first views = finished views] |
+| App icon | `UI9-4` | "UI9-4 is my pick for the icon" (about 2:33 PM MT) |
+
+The interface kit is not picked yet. At about 12:50 PM MT he was tied between `UI1-1` and `UI1-2` and asked which matches the game more; Project Planner answered `UI1-1` (the reasons are in the answers file). His words of about 2:33 PM MT, Nov 28, 2026, looking at the kit check sheet, where `UI1-1` is on the left and `UI1-2` on the right: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?" `UI17` draws that third option.
+
+### Codes
+
+- A sheet drawn again because of Brandon's note gets a new code. It is not a take of the old code. Reason: Round 3 already used take numbers for fault retakes (`UI2`, `UI5` and `UI6` passed on take 2), and Round 4 often offers several answers to one note. With new codes, every code he quotes points at one picture. This replaces the wording in section 7 (`EN1 slot 3 take 2`) from Round 4 on.
+- Take numbers stay for what they meant in Round 3: a retake inside a round for a fault that can be pointed at.
+- Codes used before Round 4 stop at `KN4`, `MO13`, `EN27`, `LA6`, `PR6`, `WE5`, `WE-EV5`, `WE-FU2`, `PA4`, `FX3`, `MU4`, `CO8`, `UI9` and `SC6`.
+- Tiles are numbered in the order this section lists them. The tile numbers are written out below so that every code points at one picture.
+
+### Words used in this section
+
+- Tile: one subject on the page.
+- Strip: several moments of one view, side by side in one picture, read left to right. Each moment is drawn as its own picture, with the first moment passed in so that the camera, the ground and the figures hold still, and the moments are joined by code. A strip is one tile.
+- By code: made with a script from pictures that already exist, not drawn again by the picture generator.
+- Pass in: give a picture to the generator as a reference, with a line saying what it controls. Pass in the cut-out of the one subject (the `KN1-1` game view, the `MO1-6` tile), not the whole sheet it came from, so that its neighbours cannot leak in.
+- Game-size check: the same figures at the size they have in play, placed by code on the ground named, as the Round 3 Game Size pictures were. It goes with its sheet's tiles and is not a tile of its own.
+- Mutation line: one element's row of three steps on the mount (Steel, Fire, Frost, Storm, Holy, Blight). The charge line is something else, a danger mark.
+- Working pick: a choice the reference chat makes where Brandon has not chosen yet, named in one line with its reason. It is not an approval.
+
+### The Round 4 sheets at a glance
+
+| Code | What is on the sheet | Tiles | What it must prove | Follows |
+|---|---|---|---|---|
+| MO14 | The Wingless Drake of `MO1-6` in three reds, the `KN1` knight seated | 3 | A red animal still reads under the crimson cloak, on bright grass and on the red-gold sand of the Scorched Wastes | `MO1-6` |
+| UI17 | A third interface kit: the colours of `UI1-1` with the seal and leaves of `UI1-2`, the seal as he saw it and the seal in gold | 2 | Reads as Kit 1 with that seal; holds its edge over all six lands; shows him whether a crimson seal crowds the knight's red | `UI1` |
+| LA7, LA8, LA9 | Three candidates for one fae, heavenly land, one tile each | 3 | Clearly a mood the six lands do not have; pale effects and the danger marks still read on it; no pink or magenta ground | New |
+| WE-EV6 | Evolved icons: Crimson Oath, Sunderlance, Morning Star of Ruin, Bow of the Long Winter | 4 | The same weapon at a glance, changed in outline, material and element; told from its base at 40 pixels with the colour taken out | `WE-EV1` |
+| WE-EV7 | Evolved icons: Aegis of the Last Keep, Thurible of Judgement, Pestilence, Horn of the Long Winter | 4 | Same test | `WE-EV2` |
+| WE-EV8 | Evolved icons: Hellfire Barrage, Pyre of Kings, Doom Bell, Wyrd Stones | 4 | Same test | `WE-EV3` |
+| WE-EV9 | Evolved icons: Wildfire Volley, Winter's Crescent, Maw of the Pit | 3 | Same test | `WE-EV4` |
+| WE-EV10 | Evolved icons: Storm Eagles, Eye of Dawn, Drowned Fen | 3 | Same test | `WE-EV5` |
+| WE-FU3 | Fused icons: Unbroken Charge, Stormward Snares, Frostfire Maelstrom | 3 | Both parents show plainly in one icon | `WE-FU1` |
+| WE-FU4 | Fused icons: The Wild Hunt, Cathedral of Dawn, Comet Flail | 3 | Same test | `WE-FU2` |
+| FX4 | Steel, Fire, Frost: the attack as one picture each; the death as a strip of three moments each; the Steel death twice, blood off and blood on | 7 | Effects at the size and strength of the weapon pictures he liked, each element told apart by shape | `FX1` |
+| FX5 | Storm, Holy, Blight: the same | 6 | Same test | `FX2` |
+| FX6 | Enemy danger marks, each as a strip of three moments: the bolt; the charge line and the stampede two ways each; the airdrop ring and the boss shockwave two ways each | 9 | Dark border, lighter see-through fill, movement that says where and when; the ground and the pickups still show through | `FX3` |
+| FX7 | Two crowded test views, Borderland Keep and Ashen Citadel, several weapons going off at once, with the new danger marks, hit flashes and hoof dust | 2 | The knight and every danger mark can still be found | New |
+| MU5 | Mutation steps 1 to 3 on the horse: Steel (armour on the body) and Fire (hooves and trail) | 6 | Each line owns its own part of the animal and grows clearly | `MU1` |
+| MU6 | Steps 1 to 3: Frost (head and breath) and Holy (halo and wings of light) | 6 | Same test | `MU2` |
+| MU7 | Steps 1 to 3: Blight (coat and skin) and Storm (mane and tail) | 6 | Same test | `MU3` |
+| MU8 | Stacks on the horse: Fire with Storm; his four ideas at mixed steps; all six at step 1; all six at step 3 | 4 | Lines can be told apart when stacked; the rider still reads | `MU4` |
+| MU9 | All six lines at step 3 on the War Bear `MO5-3`, the Wingless Drake `MO1-6`, the Gryphon `MO12-3` and the Giant Boar `MO7-1` | 4 | Each line finds its part on a body with no mane, with feathers, with wings of its own | `MU4` |
+| MU10 | Second ideas for Frost and Holy, steps 1 to 3 each | 6 | A real alternative that keeps to a part no other line uses | New |
+| CO9 | Six more armour sets | 6 | New outlines, none repeating `CO1` or `CO2`; the crimson knight still found at game size | `CO1` |
+| CO10 | Three more prestige sets | 3 | The boldest outlines, clearly earned | `CO2` |
+| CO11 | Six more dyes, two colours each | 6 | Told apart from `CO3` and from each other at game size; no danger colour | `CO3` |
+| CO12 | Four more finishes | 4 | Told apart from `CO4`; rich surface | `CO4` |
+| CO13 | Three special dyes (galaxy, many-coloured, Daedric-looking as an original design), each with the cloak crimson and with the cloak taking the look | 6 | Special at a glance; shows what is lost or kept when the cloak changes | New |
+| UI10 | Main menu in the look of `UI5-1`: layout A and layout B, each wide and on an upright phone | 4 | Everything he asked for is on it; A and B have the same main buttons and extras and group the Store, the Outfitter, the Stable, the Codex and the Achievements differently | `UI5-1` |
+| UI11 | Pause, victory, upgrades and defeat as whole screens | 4 | The same quality as the main menu | `UI5-4` |
+| UI12 | Four ideas for the world map, each as the wide view of the realm and the upright phone view of one land | 8 | Reads as a place; never sixty seals on one screen | `UI6-1`, `UI5-3` |
+| UI13 | Chest opening as a strip of five moments; its peak for one, three and five items | 4 | A bigger show at each size; the moments are enough to animate from | `UI4-1` |
+| UI14 | Evolution as a strip (weapon and relic join); fusion as a strip (two weapons join); the evolved card's moving frame as a strip of three frames of its loop | 3 | Two things visibly become one; the new card feels special | `UI4-2` |
+| UI15 | Bestiary: the grid of slain and unmet enemies, and one entry open. Achievements, renamed from Deeds | 3 | An entry that is fun to read, numbers last | `UI7` |
+| UI16 | Store: for layout A (one screen with four large entries) and for layout B (what gold buys, in tabs) | 2 | Earned gold only; nothing reads as real money | New |
+| UI18 | The HUD of `UI2-1` on an iPad and on an upright phone | 2 | The same arrangement on each device, thumbs clear | `UI2` |
+
+MEASURED from this table: 35 sheets and 143 tiles. Counts of what is listed, not limits.
+
+### Order
+
+Six groups, the quick answers first. Work runs in parallel where the inputs allow; the order says what comes first if anything has to wait.
+
+1. Three quick answers: `UI17` (first, because group 6 is drawn in the kit he picks), `MO14`, `LA7` to `LA9`.
+2. Icons: `WE-EV6` to `WE-EV10`, `WE-FU3`, `WE-FU4`.
+3. Effects and danger marks: `FX4` to `FX6`, then `FX7`, then the game-size checks of `LA7` to `LA9`.
+4. Mutations: `MU5` to `MU7`, then `MU8` to `MU10`.
+5. Armour and dyes: `CO9` to `CO13`.
+6. Interface: `UI10` to `UI16`, and `UI18`.
+
+### Group 1 in detail: three quick answers
+
+The app icon is not in this round. He picked `UI9-4` at about 2:33 PM MT, Nov 28 ("UI9-4 is my pick for the icon"), so no icon is drawn again.
+
+`MO14` (three tiles: `MO14-1` oxblood, `MO14-2` ember red, `MO14-3` scarlet). His words: "mo1-6 (but red?)".
+
+- The Wingless Drake of `MO1-6` in three reds. Each is an edit of the `MO1-6` cut-out in which only the hide's colour changes; the pose and the `KN1` knight stay as drawn. If an edit changes the knight or the pose, the hide is recoloured by code instead.
+- All three reds lean toward brown or orange, away from pink and from the enemy danger colour (magenta-crimson).
+- Game-size check: the three on the bright grass of `LA1` and on the red-gold sand of `LA4`. A red animal under a crimson cloak on red sand is the hardest case.
+- The page shows `MO1-6` beside them.
+
+`UI17` (two tiles: `UI17-1` the seal as he saw it, `UI17-2` the seal in gold). His words of about 2:33 PM MT, Nov 28, 2026: "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?" [the one on the left = `UI1-1`, the one on the right = `UI1-2`, as they sit on the kit check sheet he was sent]
+
+- A third kit, drawn in the layout of the `UI1` pictures (the title panel, the land panel, the bars, the slots, the card, the relic panel, the counters), so that it sits beside `UI1-1` and `UI1-2` on the page.
+- From `UI1-1`, passed in: everything about colour and material. The dark iron frames, the warm gold lettering and lines, the gold button, the parchment card.
+- From `UI1-2`, passed in: only the round seal with its eight-point star and the sprig of leaves coming out to each side of it, set at the top centre of the headed panels and on the card, where `UI1-2` has it. Not the slate, not the crimson button.
+- `UI17-1`: the seal as he saw it on `UI1-2`, crimson wax. `UI17-2`: the same kit with the seal in Kit 1's gold. The second is Project Planner's, for one MEASURED reason (PICTURE-CHECKS, check 2): the crimson of that seal sits 8.6 steps from the knight's crimson, closer than the knight's crimson is to the danger colour (14.0), so it may read as a third red in play. He decides by looking.
+- With each, by code: its land panel laid over the six lands, as on the kit check sheet.
+- The page shows `UI1-1`, `UI1-2`, `UI17-1` and `UI17-2` side by side.
+
+`LA7`, `LA8`, `LA9` (one tile each: `LA7` leaning fae, `LA8` leaning heavenly, `LA9` mixing the two). His words: "The first views look really good, but it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes," [Faye = fae; his message ends there]
+
+- Three candidates for one more land, drawn as `LA1` to `LA6` were, each clearly different. No pink or magenta ground, so that the danger marks still cut through.
+- Only the land is drawn. Its enemies, its props and its lord wait until he says the land is in. The counts in `PLAN.md` are unchanged.
+- A game-size check for each is made after group 3: the knight, a few enemies from another land, one of the new danger marks and the new Holy effect on that ground, because pale gold effects can vanish on a pale gold land. Until then the tile says the check is still to come.
+
+### Group 2 in detail: evolved and fused weapon icons
+
+His words: "After reviewing the weapons, I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool however, the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super powerful evolved weapon when you look at the icon."
+
+- Icons only; the pictures of the weapons in play stay. All 18 evolved icons on `WE-EV6` to `WE-EV10` and all 6 fused icons on `WE-FU3` and `WE-FU4`, in the groups and the order of the table above. He said "some". Drawing all 24, so that they read as one family, is Project Planner's choice, and he keeps a Round 3 icon wherever he prefers it.
+- The design rule (Project Planner's): the same weapon at a glance, pushed further than the small weapon in the knight's hand, by three changes at once: a bolder outline with new parts (a second blade, wings, a crown, chains); a richer material (gilded, runed, set with gems); and its element alive inside the icon, with a bright core. A fused icon shows both parents plainly.
+- What to pass in. The Round 3 README says two things. The icon rows were drawn with the in-play sheet passed in (and `PA1` for the icon style), and those are the icons he finds bland. And in-play pictures drawn with the base sheet passed in came back as copies of the base (`WE-EV2`, `WE-EV3`, `WE-EV5`, take 1). So: write out for each icon what must be seen; pass in the in-play picture only for the element's colours and the evolved weapon's own shapes; pass in `PA1` for the icon style; pass in no base icon sheet.
+- The test, by code: each new icon beside its base icon (from the icon rows of `WE1` to `WE5`) at 40 pixels with the colour taken out, enlarged four times. That check picture goes to the fresh reviewer. A pair that cannot be told apart is a fault. For a fused icon, the reviewer must be able to name both parents.
+- MEASURED on Round 3 by the picture checker (PICTURE-CHECKS, check 3): the two least changed pairs are Pyre Nova to Pyre of Kings and Greatsword to Crimson Oath, the sword he names. By eye, three fused icons hide a parent: the bell in Stormward Snares, the falcons in The Wild Hunt, the ray in Cathedral of Dawn.
+- The page shows, for every weapon, its base icon, its Round 3 icon and its Round 4 icon side by side.
+
+### Group 3 in detail: effects and danger marks
+
+His words on the effects: "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better."
+
+- Why Round 3's were weak: every Round 3 effect prompt says "Keep the effect crisp, small and local" and "nothing fills the picture with glow, smoke or flame". Those lines were the reference chat's, written to meet the goals in sections 4 and 8 here, which were about readability only. None of that was Brandon's. They are dropped.
+- The size to aim at is the weapon pictures he liked. Measured against the knight, their effects cover roughly 5 to 20 times the area of the effects on `FX1` and `FX2` (the picture checker's rough measure, PICTURE-CHECKS check 4).
+- `FX4` (seven tiles): `FX4-1` Steel attack, `FX4-2` Steel death with blood off, `FX4-3` Steel death with blood on, `FX4-4` Fire attack, `FX4-5` Fire death, `FX4-6` Frost attack, `FX4-7` Frost death.
+- `FX5` (six tiles): `FX5-1` Storm attack, `FX5-2` Storm death, `FX5-3` Holy attack, `FX5-4` Holy death, `FX5-5` Blight attack, `FX5-6` Blight death.
+- An attack is one picture. A death is a strip of three moments.
+- Every effect is built in layers: a bright core at the point of the hit; the element's own shape; flying pieces; a mark left on the ground; light thrown on the ground and on nearby enemies; a wisp that fades.
+- Each element is told apart by its shape, not only by its colour. Attacks: Steel, a razor crescent with hot sparks. Fire, rolling tongues of flame and rising embers. Frost, faceted crystal spikes growing outward. Storm, forked bolts that strike again. Holy, a pillar of light with a four-point gleam inside a clean ring. Blight, thorned chains, bursting bubbles and heavy drips.
+- Deaths, in the same order: cut down in a flash of steel; burnt to a burst of ash and embers; frozen solid and shattered; locked rigid in arcs, then dropped, leaving a scorch outline; cracked with light and risen as gold motes; melted into a small fading stain.
+- The Steel death with blood on is not from his review. It is Project Planner's proposal of Nov 27 (a short fading spray, no pools, no dismemberment, and a setting to turn it off), made after his words of about 4:30 PM MT that day: "as long as the deaths look cool they don't have to be super gory". Round 3 drew blood off only.
+- `FX3-6`, the plain hit flash and the hoof dust, is not drawn alone again. The bright core of each hit is the new hit flash, and both appear in `FX7`.
+
+His words on the danger marks: "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent, and then we could have like an animated arrow like pointing direction the attacks gonna go or like an animated cylinder or something that moves for the circle we could have it kinda like spinning in a circle indicating that this is how he's going to attack."
+
+- `FX6` (nine tiles): `FX6-1` the bolt; `FX6-2` and `FX6-3` the charge line, way A and way B; `FX6-4` and `FX6-5` the stampede lane, A and B; `FX6-6` and `FX6-7` the airdrop ring, A and B; `FX6-8` and `FX6-9` the boss shockwave, A and B. These are the five marks of `FX3-1` to `FX3-5`.
+- Each tile is a strip of three moments (just appeared; halfway; the instant before the hit), because a still cannot show movement.
+- Every mark has a dark border and, inside it, a lighter, see-through fill through which the ground, the pickups and the knight's feet still show. The pale edge detail of Round 3 is kept where a mark has one.
+- The two lanes (charge line, stampede). Way A: arrowheads that travel along the lane in the direction of the attack (his "animated arrow"). Way B: a bright band that sweeps down the lane (Project Planner's reading of his "animated cylinder or something that moves"; those words can also be read as belonging to the circle).
+- The two rings (airdrop ring, boss shockwave). Way A: the ring turns (his "spinning in a circle"). Way B: the fill grows from the centre and the hit lands when it reaches the border (Project Planner's).
+- The bolt gets a thicker outline and keeps its ground shadow.
+- Shape or movement always repeats what the colour says, for a player who cannot tell the colours apart.
+- To hold the three moments together, one base picture is drawn per mark (the ground and the figures, no mark) and the three moments are made from it. If the generator cannot keep the fill see-through or the ground the same, the border, the fill and the moving part are laid over the base by code, and the tile says so.
+- Diablo is named for how border and fill work together, not as a look to copy.
+
+`FX7` (two tiles: `FX7-1` Borderland Keep, bright; `FX7-2` Ashen Citadel, dark), after `FX4` to `FX6`.
+
+- Each is a crowded test view with several weapons going off at once, the new danger marks, hit flashes and hoof dust.
+- The test: the knight and every danger mark can be found at a glance.
+- If not, that view is drawn once more with the effects turned down, both takes are shown, and the tile says what changed. `FX4` and `FX5` stay as drawn either way.
+- Then the three game-size checks of `LA7` to `LA9` are made (group 1).
+
+### Group 4 in detail: mount mutations
+
+His words: "I do have some major issues with the mutations themselves. They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet for example, lightning can change the color of the hair of the horse on its main tail to white or yellow with like blue lightning coming around it. I do like the idea of fire being on the feet though, and leaving like a trail behind them when they run, we should reconsider these mutations to figure out how it changes the actual look of our amount. It's OK if like the amount still doesn't look like it's normal self by the end maybe one thing puts on armor maybe another thing changes the skin color of it there's a lot we can do here we just have to brainstorm" [main tail = mane and tail; amount = mount]
+
+- Why Round 3 ended at the feet: Project Planner's Round 2 proposal put four of the six mutation lines on or near the ground (Fire's trail, Frost's hoofprints, Holy's ring on the ground, Storm's sparks at the lower legs), and the Round 3 prompts kept every step small and dimmer than the danger marks. Both are dropped.
+- Kept, and also Project Planner's: nothing is added to the rider, and his colours stay his own (light from a mutation may fall on him, but his cloak stays crimson and his armour keeps its look); no mutation line uses the danger colour.
+- He asked for a brainstorm. This is Project Planner's first pass. Each mutation line owns a different part of the animal, so that all six can show at once. Fire at the feet with a trail, lightning in the mane and tail, armour, and a change of skin colour are his ideas. Which line gets which, the places of Frost and Holy, and the three steps of every line are Project Planner's.
+
+| Line | Part it owns | Step 1 | Step 2 | Step 3 |
+|---|---|---|---|---|
+| Fire | The hooves and the ground behind | Embers at the hooves and a short trail of flame | Burning hooves and a longer trail | The legs wreathed in flame to the knee, and a wide trail that leaves scorched ground |
+| Storm | The mane and the tail | Streaks of white-gold through the hair, with small blue sparks | The whole mane and tail white-gold and standing as if charged, with blue arcs along the neck | A mane and tail of blue-white lightning, with arcs jumping from them |
+| Steel | Armour on the body | A chest plate | Flank and rump plates added | Heavier, crested plates on the chest, the flanks and the rump, with mail hanging below them |
+| Blight | The skin and the coat | Patches of the coat darken, with faint green veins | The whole coat ashen grey-green, the veins glowing | A hide cracked like bark, with green light in the cracks, and green eyes |
+| Frost | The head and the breath | A frosted muzzle and cold breath | Ice horns on the brow and an icicle beard | A crown of ice and a long freezing breath |
+| Holy | Above and beside the animal | A thin halo of gold light above the head | A brighter halo, and small wings of light folded along the shoulders | A halo with rays, and wide wings of light raised clear of the rider |
+
+- Steel leaves the head, the neck, the legs, the mane and the tail bare at every step, so that the other lines still show. Under Steel's plates, Blight's green shows in the gaps between them.
+- `MU5` (six tiles): `MU5-1` to `MU5-3` Steel steps 1 to 3, `MU5-4` to `MU5-6` Fire steps 1 to 3. `MU6`: Frost, then Holy, the same way. `MU7`: Blight, then Storm. All on the horse, laid out as `MU1` to `MU3` were.
+- `MU8` (four tiles), stacks on the horse, each its own picture as on `MU4`, with the step pictures of `MU5` to `MU7` passed in: `MU8-1` Fire 2 with Storm 2 (his two examples); `MU8-2` his four ideas together at mixed steps (Fire 2, Storm 3, Steel 1, Blight 2); `MU8-3` all six lines at step 1; `MU8-4` all six at step 3.
+- `MU9` (four tiles), all six lines at step 3 on four more of his picks, each its own picture: `MU9-1` the War Bear `MO5-3`, `MU9-2` the Wingless Drake `MO1-6` (in the colour it was drawn in; its red is not picked yet), `MU9-3` the Gryphon `MO12-3`, `MU9-4` the Giant Boar `MO7-1`. On an animal with no mane the Storm line takes what that animal has: the back ridge, the crest feathers, the bristles. On a pale animal, such as the white bear, the hair turns yellow-gold, not white. Where an animal already has the part (the gryphon's wings), the line changes that part and adds no second one.
+- `MU10` (six tiles): a second idea each for Frost (`MU10-1` to `MU10-3`) and for Holy (`MU10-4` to `MU10-6`), steps 1 to 3, each on a place no other line uses and not on the horse's cloth, which is a cosmetic (`CO8`). Working subjects: Frost as a collar of ice spikes round the base of the neck; Holy as small suns that circle the animal: one, then three, then a ring of them. The reference chat may swap either for a better one of its own and say why in a line.
+- Game-size check for `MU8` and `MU9`: the same figures on the ACE2 ground with a few enemies and one of the new danger marks. The rider must still be found.
+- If a stack still drops a line or runs its colours together on the retake, the better take is shown with the fault written on its tile. Whether six at once still reads is the question these pictures are there to answer.
+
+### Group 5 in detail: armour and dyes
+
+His words: "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch. Why don't we double the number of dies we have here. Let's also add in three really unique color combinations like something like galaxy or multicolored one that's like Dedric looking." [dice, dies = dyes; Dedric = Daedric]
+
+- Armour. Nine sets were drawn (six on `CO1`, three on `CO2`; the two rider studies on `CO2` are not sets), so nine more. `CO9` is six sets and `CO10` is three prestige sets. They are drawn as `CO1` and `CO2` were, with the `KN1-1` knight and `CO1` passed in: only the rider changes, every set keeps a large crimson cloak, and each set changes the outline in a different way.
+- Working subjects, Project Planner's; the reference chat swaps any whose outline repeats a set already drawn. `CO9-1` to `CO9-6`: Tourney Champion, Winged Lancer, Lion Knight, Raven Knight, Old Legion and Fae Court (a fae-looking set, drawn whether or not the fae land comes in). `CO10-1` Dragonslayer; `CO10-2` and `CO10-3` the reference chat's own.
+- Dyes. Ten were drawn (six on `CO3`, four on `CO4`), so ten more, in `CO3`'s dye zones, with `CO3` passed in.
+- `CO11` is six two-colour dyes, plates in the first colour and trim in the second. Working subjects, `CO11-1` to `CO11-6`: azure and gold; forest green and silver; sand and turquoise; royal purple and silver; yellow and black; black and white in quarters.
+- `CO12` is four finishes, `CO12-1` to `CO12-4`: verdigris copper; patterned Damascus steel; hammered bronze; weathered stone.
+- `CO13` (six tiles): three special dyes, each drawn twice, once with the cloak staying crimson and once with the cloak taking the look. Every look so far kept the crimson cloak as the way to find the knight in a crowd, so he should see both. `CO13-1` and `CO13-2` a galaxy one; `CO13-3` and `CO13-4` a many-coloured one; `CO13-5` and `CO13-6` a Daedric-looking one, drawn as an original design (black plate with seams that glow ember red, the armour's shape unchanged, nothing copied from the game that look is known from).
+- No dye uses the enemy danger colour (magenta-crimson) or a pink or magenta near it.
+- Game-size check for each sheet, on the ACE2 ground. A set or dye that cannot be told at that size from one already drawn is swapped.
+
+### Group 6 in detail: interface
+
+For every sheet in this group:
+
+- The kit: the one Brandon has picked by the time this group starts, with its picture passed in. If he has not picked by then, `UI17-1`, the combination as he described it, as a working pick that every tile names.
+- Every tile is its own whole screen, never two screens in one picture. Wide screens are 16:9. The upright phone and the iPad are in the proportions Round 3 used for `UI2-3` and `UI2-2`.
+- Every word a screen carries is written out in its prompt, as in Round 3. The words are placeholders, not decisions.
+
+`UI10`, main menu (four tiles: `UI10-1` layout A wide, `UI10-2` layout A on an upright phone, `UI10-3` layout B wide, `UI10-4` layout B on an upright phone). His words: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up" and "Maybe we'll need a store section or something on the main menu for all of these different screens".
+
+- In `UI5-1`'s look. In both layouts: Resume (shown when a run is saved, with its level and time, as `UI5-1` has it), then Level Select, then Upgrades; no Settings button; at the top right a gold counter and then the gear, as `UI5-2` has them.
+- He floated a store section. How it is laid out is Project Planner's, two ways. Layout A, the closest reading of his sentence: a fourth button, Store, which opens one screen with four large entries: Outfitter, Stable, Codex, Achievements. Layout B, Project Planner's pick: under the three buttons a quieter row of three: Store (what gold buys: weapons, and the Outfitter with its looks), Stable, and Codex (Armoury, Bestiary, Achievements).
+- Three extras of Project Planner's, the same in both layouts, which Brandon may strike: one small line under Level Select (the land and level he is on, and his best time there); a small "New" mark on an entry when something was earned; and the knight in the title art in the look and on the mount he currently has.
+- Left out on purpose, by Project Planner: daily rewards, energy, ads, mail, events, a second currency.
+
+`UI11` (four tiles: `UI11-1` pause, `UI11-2` victory, `UI11-3` upgrades, `UI11-4` defeat). His words: "I feel like we should probably regenerate the menu. It definitely doesn't look as good as the main menu screen."
+
+- Read as `UI5-4`, which showed pause, victory and upgrades as three plain panels. The other reading is `UI5-2`, the war camp, which `UI10` replaces.
+- Each is a whole screen in the main menu's quality, holding what `UI5-4` held.
+- Defeat is Project Planner's addition; `UI5-4` did not have it. It is the victory screen for a lost run: what was earned, how long he lasted, Retry, Main Menu.
+
+`UI12`, world map (eight tiles: ideas A to D, each as the wide view of the realm and then the upright phone view of one land; `UI12-1` and `UI12-2` are A, and so on to `UI12-7` and `UI12-8` for D). His words: "The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that."
+
+- Why `UI6-1` fell short: section 4 here asked for all 60 levels on one screen, and it came out as six rectangles of seals, a table and not a place.
+- In all four ideas the realm view shows only the lands, each with its progress. The land view shows that land's ten levels, with one level chosen and a panel for it inside the same picture: its bosses, its length, his best time and Start. Never sixty seals on one view. Six lands, as the counts stand.
+- A, the painted realm: one painting of the whole realm from high above, each land a landmark, the lands not yet reached under cloud, a road joining them, the lord's banner over each.
+- B, the war table: the map table in the knight's camp seen from above, a carved map with the knight as a figure on it, a piece for each lord, flags in the levels cleared.
+- C, the long road: one road that scrolls from the Keep to the Citadel, the levels as stops along it and a gate at each lord.
+- D, the lands as cards: one land at a time as a large painting with its lord's shape behind it, its ten levels in a row beneath.
+
+`UI13` and `UI14`, chest opening and evolution. His words: "the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivors is a great job at this. Their chest opening is like super nice feeling in the animation. Looks great. I should be the same. The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together and you get this new and maybe the frame of the car should be animated on the evolution to make it feel special" [is a great job = does a great job; I should be the same = it should be the same; car = card]
+
+- `UI13` (four tiles). `UI13-1`: the opening as a strip of five moments (the chest lands with the fight frozen behind it; Open; light bursts upward while the items stream past; each item locks in with a flash while the gold counts up; the finished screen). `UI13-2`, `UI13-3`, `UI13-4`: its peak for one, three and five items, each a bigger show than the last.
+- `UI14` (three tiles). `UI14-1`: the evolution as a strip of four moments (the Knight's Lance and its relic, the Gilded Spurs, are pulled toward each other; they meet in a flash; the Sunderlance's card springs out larger than the two that made it; it rests in its frame). `UI14-2`: the fusion as the same strip with two weapons (Spiked Flail and Fireball into Comet Flail). `UI14-3`: the evolved card's frame as a strip of three frames of its loop (light running round the border, sparks drifting off it).
+- The feel of that chest is the aim. Nothing from Vampire Survivors is copied.
+
+`UI15`, Bestiary and Achievements (three tiles: `UI15-1` the Bestiary's grid, `UI15-2` one entry open, `UI15-3` the Achievements screen). His words: "I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats. Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users." [Kodak = Codex; the beast to hell = the Bestiary to hold; slaying = slain]
+
+- The grid: every slain enemy as its painting from `EN1` to `EN27`, every enemy not yet met as a dark shape.
+- One entry open: the painting, the name, the land it lives in, two short sentences about it that are fun to read, how many he has slain, and its numbers last and small. The sentences are samples, not decisions. If the small text still comes out garbled on the retake, it is set by code on the drawn panel, and the tile says so.
+- The Achievements screen: `UI7-2` with Deeds renamed.
+
+`UI16`, Store (two tiles: `UI16-1` for layout A, one screen with four large entries; `UI16-2` for layout B, what gold buys, in tabs: weapons, armour, dyes, banners, card frames).
+
+- Earned gold only: the button and every price carry the gold coin, and nothing reads as real money. His words of about 4:52 PM MT, Nov 27, 2026: "I mean game currency by the way, not actual US dollars".
+- The Outfitter's label DEED ONLY (on `UI8-2`) reads ACHIEVEMENT.
+
+`UI18` (two tiles: `UI18-1` iPad, `UI18-2` upright phone): the HUD of `UI2-1` in `UI2-1`'s arrangement, thumbs clear. `UI2-2` and `UI2-3` were the same HUD on those devices, so his pick is read as that arrangement.
+
+### A moving mock (Project Planner's proposal; not in the prompt; it is made only if Brandon orders it)
+
+- Asked of him at about 2:30 PM MT, Nov 28; not answered yet.
+- Why: his words are about movement ("an animated arrow", "spinning in a circle", "Maybe they're a bit more animated", "the frame of the car should be animated"), and a still cannot show it.
+- What: once groups 3 and 6 have landed, one small page at an address of its own, private to Brandon's account as the review page is. It plays, from this round's pictures: the danger marks of `FX6` looping over the ACE2 ground at game size (the bolt, and both ways of each lane and ring); the chest opening of `UI13` for one, three and five items; the evolution and the fusion of `UI14` with the moving card frame.
+- How: step or cross-fade through the drawn moments, with simple movement laid over them (slide, scale, turn, glow). A replay button and the code on each. Silent.
+- What it is not: it is a moving reference for looking only. It is not a build of the game, nothing in it is carried into the build, and it is not approved art.
+
+### Not drawn again in Round 4
+
+The enemies, `LA1` to `LA6`, `KN1`, the weapons' in-play pictures, `UI3-1`, `UI6-2`, `UI7-1`, `UI8`, `SC1` to `SC6`, `PA1` to `PA4`, `PR1` to `PR6` and `CO5` to `CO8`.
+
+- `UI8-1` shows the old mutations and is drawn again once the new ones are settled.
+- `SC1` to `SC6` show the old effects and danger marks. They are drawn again after his picks from this round, not in it.
+- His words on the weapons in play were "for the most part". Any in-play picture he names is drawn again; none is named yet.

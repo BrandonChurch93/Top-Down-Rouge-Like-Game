@@ -1,8 +1,8 @@
 # Plan
 
-Written by Project Planner on Nov 27, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known.
+Written by Project Planner on Nov 27, 2026, and added to on Nov 28, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known.
 
-Text in quotation marks is Brandon's own, from his messages of Nov 27, 2026. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
+Text in quotation marks is Brandon's own, from his messages of Nov 27 and Nov 28, 2026; each section heading gives the day and time. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
 
 ## Name
 
@@ -221,6 +221,110 @@ Settled by these words:
 
 Readings (Project Planner's, not his words): "him" is the reference chat, Rougelite-Game (Planning). "building all the assets" is read as the pictures he approves, not the game or its moving frames, because of his words of about 7:20 PM MT ("I'm just firm that we have to get reference photos on the visuals before we approve them"). "A few different options" is read as three more options of the knight and three options of each of the eleven shortlisted animals. "About 10 hours" is how long he is away, not a deadline; he stated no limit. The prompt is `prompts/04-overnight-reference-run.md`; it replaces `prompts/03-reference-sheets.md`, which was never pasted. The added sheets and the order are in `references/SHEETS-PLAN.md`, section 8.
 
+## Brandon's words of about 12:50 PM MT, Nov 28, 2026
+
+After the overnight run (Round 3: 102 sheets, 394 tiles on the review page, `references/drafts/round-3/`). His message is given whole, in his order. The headings in plain text between the quotes are Project Planner's, to find things by.
+
+Opening:
+
+- "I completely went through the robe light game and gave my feedback on the entire index that it created" [robe light = roguelite; the index = the review page]
+- "Here's my feedback on the top down rogue like video game we're building"
+
+Knight, mounts, enemies, lands:
+
+- "For the night, my favorite is KN1-1" [night = knight]
+- "For the mounts MO1, mO4-1, mO5-3, mO7-1 mo1-6 (but red?), MO9-3, mO2-2, mO12-3"
+- "All the enemies look really good, as well as the land areas"
+
+Weapons and effects:
+
+- "After reviewing the weapons, I don't really have an issue with like the evolved forms attack animation for the most part. A lot of them look cool however, the icons for some of them are a bit bland like the sword for example, it hardly even changes it doesn't feel like some super powerful evolved weapon when you look at the icon."
+- "Now, when we get to the effects, they're all pretty much lackluster. They need to look a lot better."
+- "The enemy danger marks are pretty cool and very helpful for a game like this. I kinda wish they were like filled in though maybe not the same color as the border but a lighter transparency color think like Diablo handles this it's like the border is like really dark, kinda like it is now, but the inner is also filled in but more transparent, and then we could have like an animated arrow like pointing direction the attacks gonna go or like an animated cylinder or something that moves for the circle we could have it kinda like spinning in a circle indicating that this is how he's going to attack."
+
+Mount mutations:
+
+- "I do have some major issues with the mutations themselves. They all seem to be related to the mount's feet. This should not be the case mutations will stack. They all can't be happening on the feet for example, lightning can change the color of the hair of the horse on its main tail to white or yellow with like blue lightning coming around it. I do like the idea of fire being on the feet though, and leaving like a trail behind them when they run, we should reconsider these mutations to figure out how it changes the actual look of our amount. It's OK if like the amount still doesn't look like it's normal self by the end maybe one thing puts on armor maybe another thing changes the skin color of it there's a lot we can do here we just have to brainstorm" [main tail = mane and tail; amount = mount]
+
+Cosmetics:
+
+- "For the armor cosmetics that you picked out all of these look great I love if we could actually double the amount of armor that you have here they came out so good, I really like the dice too nice touch. Why don't we double the number of dies we have here. Let's also add in three really unique color combinations like something like galaxy or multicolored one that's like Dedric looking." [dice, dies = dyes; Dedric = Daedric, the black armour with glowing red seams of the Elder Scrolls games]
+
+Interface:
+
+- "For the user interface, it's kind of a tie for me between UI1-1 and UI1-2 they both look really good! Which one do you think would max the vibe of our game a bit more?" [max = match]
+- "For the hood, my favorite is definitely UI2-1" [hood = HUD]
+- "For the level up screen, I like UI3-1 the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivors is a great job at this. Their chest opening is like super nice feeling in the animation. Looks great. I should be the same. The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together and you get this new and maybe the frame of the car should be animated on the evolution to make it feel special" [is a great job = does a great job; I should be the same = it should be the same; car = card]
+- "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up anything else you think would benefit from being on the user interface you could take a look at our competitors to see if we're missing something?"
+- "I feel like we should probably regenerate the menu. It definitely doesn't look as good as the main menu screen."
+- "The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that."
+- "The load out screen looks great. I don't really have any complaints there."
+- "I love the Kodak that we have a armory of beastiary I definitely want the beast to hell every enemy in the game that's been slaying with some base information about them. That is interesting and fun to read. Not just boring game stats. Deeds is a clever name for achievements, but I really think achievements is probably more straightforward for users. Stable cosmetics, and outfitter look really good. Maybe we'll need a store section or something on the main menu for all of these different screens or something we need to think about right now for the app icon I have two that I really really like! I think my favorite is UI9-2 my only concern with that one is the image will look pretty small and hard to see and UI9-4 might look better because of that those are my two pics though what are your recommendation for it? If you if you think the one that I think looks the best wouldn't be a problem at that small app size then let's go with that if you think it would be then the second candidate I said is j." [Kodak = Codex; a armory of beastiary = an Armoury and a Bestiary; the beast to hell = the Bestiary to hold; slaying = slain; pics = picks; the last words are cut off and read as: then the second candidate is the one]
+
+Finished views, and one more land:
+
+- "The first views look really good, but it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes," [first views = finished views; Faye = fae. The message ends there, mid-sentence]
+
+Settled by these words:
+
+- The knight is KN1, the knight of the approved clips, as seen in its game view KN1-1.
+- The enemies as drawn (EN1 to EN27) and the land areas as drawn (LA1 to LA6) look right to him. No change is asked on either.
+- The evolved weapons' pictures in play stay. The icons of some evolved weapons are too close to their base icons and are drawn again; he names the sword (Greatsword to Crimson Oath).
+- The effects are all drawn again, a lot stronger.
+- The enemy danger marks are kept and changed: a dark border as now, a lighter and more see-through fill inside, and movement that shows what is coming (an arrow that moves along the direction of an attack; something that moves or spins on a circle).
+- The mount mutations are thought out again. They stack, so they cannot all sit at the feet. Fire stays at the feet with a trail behind. His examples for the others: Storm changes the hair of the mane and tail to white or yellow with blue lightning around it; one line puts on armour; one changes the colour of the skin. The mount may end a run not looking like its normal self.
+- Armour looks: all nine drawn sets are liked, and the number is doubled. Dyes: liked, and the number is doubled. Three special colour combinations are added; his examples are galaxy, multicoloured, and one that looks Daedric.
+- The HUD he likes is UI2-1. The level-up screen is UI3-1. The loadout screen (UI6-2) has no complaints. The Stable and the Outfitter (UI8) look right.
+- The chest opening and the evolution screen are to feel more animated. The chest opening should feel as good as the one in Vampire Survivors. The evolution should show two things forming together into the new one, and the frame of the evolved card should be animated.
+- The main menu is UI5-1 with these changes: Resume stays; New Run becomes Level Select (his wording: "level select or something"); Upgrades sits below it; the Settings button goes, because the gear is already in the top right corner; a gold counter is added, set up as on UI5-2.
+- The world map is drawn again from better ideas.
+- The Codex with its Armoury and Bestiary stays. The Bestiary holds every enemy that has been slain, each with something interesting and fun to read, not only numbers. Deeds is renamed Achievements.
+- The game is painted and nothing here changes that.
+
+Asked of Project Planner in this message, and answered the same day (`research/round4/ROUND4-ANSWERS.md`); these are Project Planner's answers, not Brandon's words, and stand unless he says otherwise:
+
+- Which interface kit matches the game more, UI1-1 or UI1-2: UI1-1 (Kit 1, dark iron and warm gold). MEASURED reasons in `research/round4/PICTURE-CHECKS.md`. He then asked for a third option that combines the two (his words of about 2:33 PM MT, below), so the kit is not picked yet.
+- The app icon. His rule, in his words above: UI9-2 if it holds up at small size, otherwise UI9-4. MEASURED: at home-screen size UI9-2 still reads as a horse and rider against a sun, but the helm, the plume and the lance are lost; at search and settings size (40 and 29 points) it is a dark shape on orange. UI9-4 keeps its helm, plume and gold sun at every size. So by his rule Project Planner answered UI9-4. He then picked UI9-4 himself (his words of about 2:33 PM MT, below). No icon is drawn again.
+- What the menu is missing against the competitors, and where a store goes: the answer and the menu proposal are in the answers file.
+
+Readings (Project Planner's, not his words):
+
+- "MO1" with no number is read as MO1-1, the Destrier (the horse), because his list follows the animals in sheet order and he said on Nov 27 that the horse is the mount to start with. To confirm.
+- His eight picks are read as: Destrier MO1-1, Dire Wolf MO4-1, War Bear MO5-3 (the ivory white one), Giant Boar MO7-1, Wingless Drake MO1-6 drawn in red, Sabre Cat MO9-3 (the spotted one), Aurochs MO2-2, Gryphon MO12-3 (the pale grey one). Not picked: Great Stag, War Ram, Nightmare. "(but red?)" is read as a wish to see that drake in red before deciding, so it is drawn in red in Round 4.
+- Eight animals are more than the six he named on Nov 27 ("six different animals"). Whether all eight are in the game, and how the ones beyond the lords' six are earned, is open. Arithmetic only: with the horse to start and one animal from each lord, six lands give seven animals and seven lands give eight.
+- "double the amount of armor": nine armour sets were drawn (six on CO1, three on CO2; the two rider build studies on CO2 are not sets), so nine more are drawn, 18 in all. "double the number of dies": ten dyes were drawn (six on CO3, four on CO4), so ten more are drawn, 20 in all, plus the three special ones.
+- "three really unique color combinations like something like galaxy or multicolored one that's like Dedric looking" is read as three special dyes: a galaxy one, a multicoloured one and a Daedric-looking one. The Daedric one is described by its look (black with glowing red seams) and drawn as an original design.
+- "For the hood, my favorite is definitely UI2-1": UI2-1, UI2-2 and UI2-3 are the same HUD on a computer, an iPad and an upright phone, not three options. His pick is read as: this HUD, in the arrangement the wide screen shows. The iPad and phone versions are drawn again in that arrangement in Round 4.
+- "I feel like we should probably regenerate the menu" is read as UI5-4, the picture with the pause menu, the results and the upgrades as three plain panels. The other reading is UI5-2, the war camp. Round 4 draws the pause, results and upgrades screens again as whole screens and the main menu again from UI5-1, so both readings are covered.
+- "a store section or something on the main menu for all of these different screens" is read as: the main menu needs a way in to the Stable, the Outfitter, the Codex and the Achievements, and one of those ways in may be called Store. The proposal is in the answers file.
+- "Maybe they're a bit more animated though" cannot be shown by a still picture. Round 4 draws each as a strip of moments. Project Planner also proposed a small moving mock (throwaway, like the motion test) so he can feel it, and asked him at about 2:30 PM MT, Nov 28, whether he wants it. He has not answered, so it is not in the Round 4 prompt.
+- "another environment like one that's kind of very like Faye heavenly vibes," [Faye = fae]: read as a wish for one more land with a fae, heavenly feel. "another" is read as one more beside the six, so a seventh land, not a swap; to confirm. It is a wish ("kinda make me wish"), not yet an order, and the sentence ends on a comma. Round 4 draws candidates so he can see it first. A seventh land would change the counts above (levels, enemies, lords); nothing is changed until he says.
+- His likes are picks. A pick is passed into later pictures as a reference. It is not yet a final reference in `references/approved/`; that folder stays as it is until he says a picture is approved.
+
+Not said in this message, and left as they are: the relic and pickup icons (PA1 to PA4), the props (PR1 to PR6), the banners (CO5, CO6), the card frames (CO7), the horse cloth colours (CO8), the Codex's Armoury screen (UI7-1).
+
+## Brandon's words of about 2:33 PM MT, Nov 28, 2026
+
+At about 2:30 PM MT Project Planner sent him the answers to what he had asked (kit UI1-1; icon UI9-4 under his rule; what the menu is missing; a store), the kit check sheet and the app icon check sheet, and three questions (a seventh land or a swap; whether "MO1" is the horse; a moving mock, in or out). His reply, whole:
+
+- "UI9-4 is my pick for the icon"
+- "We should have him generate a new UI kit. The one on the left looks better color wise, but the one on the right has that seal with the fern leaves coming out of it and it looks really good. Maybe we can make a third option a combination of the two?"
+- "Can you go ahead and give me the prompt to get him to work on everything I gave you way earlier?"
+
+Settled by these words:
+
+- The app icon is UI9-4.
+- The reference chat draws a new interface kit: a third option that combines the two he was tied between.
+- He wants the prompt for the reference chat now. It is `prompts/05-round-4-changes.md`.
+
+Readings (Project Planner's, not his words):
+
+- "The one on the left" is UI1-1 and "the one on the right" is UI1-2, as they sit on the kit check sheet he had just been sent. The seal is the round crimson wax seal with an eight-point star at the top centre of UI1-2's panels and on its card, with a sprig of leaves coming out to each side.
+- The combination is read as UI1-1's colours and materials with that seal and its leaves. Round 4 draws it twice as UI17: with the seal as he saw it, and with the seal in gold. The second is Project Planner's addition, for one MEASURED reason: that crimson sits 8.6 steps from the knight's crimson (`research/round4/PICTURE-CHECKS.md`, check 2).
+- The interface kit is therefore not picked yet. The Round 4 interface screens are drawn in the kit he has picked by the time they start, or in UI17-1 as a working pick.
+- "everything I gave you way earlier" is read as his review of about 12:50 PM MT.
+- Not answered in this message, and still open: the seventh land, "MO1", the moving mock. The mock is left out of the prompt.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
@@ -230,7 +334,11 @@ Needed during the reference rounds:
 - The run length (reopened).
 - What the base game contains.
 - Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM).
-- Which six animals the mounts are.
+- The mounts. He picked eight on Nov 28 (the section above). To confirm: that "MO1" means the horse. Open: how eight fit with six lords (with a seventh land they fit exactly: the horse and one from each lord); whether a lord's mount can also be bought (open since Nov 27); and the drake in red, once he has seen it.
+- The fae or heavenly land of Nov 28. Read as a seventh land beside the six; to confirm, once he has seen the candidates.
+- Whether a mount shows every mutation line it has, or at most three (Project Planner's Round 2 proposal). His words of Nov 28, "mutations will stack", point to every line; it is asked once he has seen the stacked pictures.
+- The moving mock of the danger marks, the chest opening and the evolution (Project Planner's proposal of Nov 28): in or out. Asked at about 2:30 PM MT, Nov 28; not answered; left out of the Round 4 prompt.
+- The interface kit: UI1-1, or the combination he asked for (UI17-1 or UI17-2), once he has seen them.
 - Whether the knight is the only playable character.
 
 Needed before the build kit is written:

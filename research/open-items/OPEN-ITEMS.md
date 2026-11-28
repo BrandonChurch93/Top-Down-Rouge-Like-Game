@@ -6,6 +6,33 @@ You asked at about 6:57 PM MT: "And from there, you can output a document that h
 
 This is a list, not a plan. It proposes nothing new and pitches no names. Where one of the earlier documents already proposes an answer, the list says so and names the file. Nothing here is a question you have to answer today.
 
+## Update of Nov 28, 2026, about 2:39 PM MT: what Brandon's review of the Round 3 pictures changes
+
+Brandon went through the Round 3 review page and answered at about 12:50 PM MT, Nov 28, 2026. His words are whole in `PLAN.md` under that time. He added two things at about 2:33 PM MT (also whole in `PLAN.md`). The answers to what he asked are in `research/round4/ROUND4-ANSWERS.md`, and the Round 4 sheets are in `references/SHEETS-PLAN.md`, section 9. The rows further down are left as they were written on Nov 27. This section says which of them his review settles, moves or reopens. A row is named by its first cell; the quoted text there is the row's label, not his words. Quoted text in the second column is his, of about 12:50 PM MT unless another time is given.
+
+| Row | What his review changes | Where it stands now |
+|---|---|---|
+| "Wolf names in landscape 2" (section 1) and "Landscape 2 wolf names" (Part A) | He picked the Dire Wolf as a mount (`MO4-1`). Round 3 drew the enemies under the other file's names: `EN12-2` Dire Wolf and `EN22-1` Alpha Dire Wolf. The clash is now between a picked mount and two drawn enemies | Open: a pick of names, when names are settled. All names are working names |
+| "Show at most three mutation lines at once?" (Part A), and the same point in section 2 | "mutations will stack. They all can't be happening on the feet". That points to every line showing. Round 4 draws stacks of two, four and six lines (`MU8`, `MU9`) | Open until he has seen the stacks |
+| "How are mount mutation parts drawn in the base game vs the full game?" (Part C) | Where each line shows on the animal is proposed again, from his examples: fire at the feet with a trail, lightning in the mane and tail, one line that puts on armour, one that changes the skin colour. The count of parts to draw changes with it; UNKNOWN until he picks | Open: Round 4, `MU5` to `MU10` |
+| "Can a lord-awarded mount also be bought?" (Part B) | Not answered. It now also decides whether a Store has a Mounts tab | Open |
+| "How many mount animals must be drawn, and which six animals are they?" (Part C) | He named eight: Destrier, Dire Wolf, War Bear, Giant Boar, Wingless Drake (to be seen in red), Sabre Cat, Aurochs, Gryphon. "MO1" in his list is read as the horse, to confirm | Which animals: answered. How eight fit with six lords: open; the arithmetic is in section 7 of the answers file |
+| "What visual effects, elemental deaths and enemy danger telegraphs must be drawn?" (Part C) | Round 3 drew them. The effects: "they're all pretty much lackluster. They need to look a lot better." The danger marks: "pretty cool and very helpful", with a see-through fill and movement asked for | Drawn again in Round 4, `FX4` to `FX7` |
+| "What weapon art (in-play visuals and icons) is needed for the base and full game?" (Part C) | The evolved weapons in play are fine. "the icons for some of them are a bit bland" | The 18 evolved and 6 fused icons are drawn again in Round 4, `WE-EV6` to `WE-EV10`, `WE-FU3`, `WE-FU4` |
+| "What should the app icon and browser favicon look like?" (Part C) | Round 3 drew four. His two are `UI9-2` (his favourite) and `UI9-4`, with a rule for choosing between them | Settled: `UI9-4`. His words of about 2:33 PM MT, Nov 28: "UI9-4 is my pick for the icon". The browser favicon is still not covered |
+| "What does the main menu show?" (Part B) | `UI5-1` "definitely looks the best", with his changes: Resume, Level Select in place of New Run, Upgrades, no Settings button, a gold counter by the gear | His changes are settled. Two layouts are drawn in Round 4 (`UI10`) |
+| "What is on level or landscape select?" (Part B) | "The world map can definitely be better. I don't like the way it looks currently" | Four ideas are drawn in Round 4 (`UI12`) |
+| "What is on pause and its stats tab?" and "What is on win and loss Results?" (Part B) | "I feel like we should probably regenerate the menu", read as `UI5-4` | Drawn again as whole screens in Round 4 (`UI11`) |
+| "What spends gold after permanent upgrades?" and "What is on the later armoury or cosmetic shop?" (Part B) | "Maybe we'll need a store section or something on the main menu for all of these different screens" | Two layouts are proposed and drawn in Round 4 (`UI10`, `UI16`). Prices are not touched |
+| "How is a locked collection entry shown and opened?", "What are the Codex, Bestiary, Collection and Field Journal relative to one another?" and "What is on the Deeds or Quest Board view?" (Part B) | "I love the Kodak that we have a armory of beastiary" [Kodak = Codex]. The Bestiary holds every slain enemy with something fun to read. "achievements is probably more straightforward for users" | Settled: the Codex with its Armoury and Bestiary as drawn (`UI7`), and the name Achievements in place of Deeds. Still open: the words of each entry, and the Field Journal and Quest Board ideas |
+| "What does about 20 rider looks mean?" and "Which armour dyes can be earned and where can they be used?" (Part B) | The nine armour sets and the ten dyes are liked. Both numbers are doubled, and three special dyes are added | Drawn in Round 4, `CO9` to `CO13`. How each is earned or priced: open |
+
+New since Nov 27, in no row:
+
+- One more land with a fae, heavenly feel. His words: "it does kinda make me wish we had another environment like one that's kind of very like Faye heavenly vibes," [Faye = fae; the message ends there]. Three candidates are drawn in Round 4 (`LA7` to `LA9`). Whether it comes in, and with it ten levels, a lord and that land's enemies, is his to say. The counts in `PLAN.md` are unchanged.
+- The interface kit. He was tied between `UI1-1` and `UI1-2` and asked which matches the game. Project Planner's answer was `UI1-1`. At about 2:33 PM MT he asked for a third option: "Maybe we can make a third option a combination of the two?" Round 4 draws it first (`UI17`). Open until he has seen it.
+- The chest opening and the evolution are to feel more animated. Round 4 draws each as a strip of moments (`UI13`, `UI14`). A small moving mock was proposed and asked of him at about 2:30 PM MT; he has not answered, so it is not in the Round 4 prompt.
+
 ## How it was made
 
 - Three auditors, each a different model, went through the project repo and listed what is missing in one area each: play inside a run; everything outside a run and the interface; and how the game gets made, heard, tested and released.
