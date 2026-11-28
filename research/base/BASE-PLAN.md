@@ -4,6 +4,10 @@ Prepared Nov 27, 2026, Mountain Time, by Project Planner. This is a working plan
 
 Labels: MEASURED (counted or worked out here), STATED (Brandon or a named source says it), UNKNOWN (not established). Anything marked PROPOSAL is mine and can change. All names are working names, not picks.
 
+## Changed by Brandon's answers of about 7:20 PM MT, Nov 27, 2026
+
+Read `research/round3/ROUND3-DECISIONS.md` first; where it differs from the text below, it is the newer proposal. In short: no starting weapon is magic, so the base has four starters and eight weapons found in a run (12, not five); every level ends with a boss and has two or three, so the base landscape has six boss designs, three giants and the lord (not one lesser boss); the horse stops with no input; gold is picked up in play and a death loses a portion; a controller is supported.
+
 ## Why there is a base
 
 STATED by Brandon, Nov 27, 2026:

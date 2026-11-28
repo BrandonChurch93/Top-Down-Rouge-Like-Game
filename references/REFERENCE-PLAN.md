@@ -50,6 +50,12 @@ Each subject close, whole and clearly lit on a plain background, so the design c
 
 Landscapes come before enemies, because each landscape has its own enemies.
 
+### The sheet list (added about 7:35 PM MT, Nov 27, 2026)
+
+Brandon's words (about 7:20 PM MT, Nov 27, 2026): "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons." He asked for character sheets and item sheets.
+
+`references/SHEETS-PLAN.md` now lists every sheet, with its code, in a suggested order, base game first. It replaces the "How many" column above where the two differ. It adds four prefixes: `CO` (cosmetics), `MO` (mount animals), `FX` (effects and danger marks), `PR` (props).
+
 ### Anchors, then scenes
 
 After Brandon has picked from the studies: one finished game view per landscape that puts the picked knight, mount, enemies, weapons and interface together. These become the pictures the build is judged against, and go to `references/approved/` only on his word.
