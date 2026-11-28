@@ -1,6 +1,6 @@
 # Round 3 reference drafts (overnight run of Nov 27 to 28, 2026)
 
-Last written: Nov 27, 2026, 11:56 PM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
+Last written: Nov 28, 2026, 12:01 AM MT. Nothing in this folder is approved or locked. `references/approved/` is untouched.
 
 ## What this is
 
@@ -10,8 +10,8 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## Counts (MEASURED from this folder's records)
 
-- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 87. Sheets whose shown take passed the fresh review: 86.
-- Takes recorded: 99. Takes with a logged fault (kept, shown behind the passing take): 12. Failed calls: 0.
+- Sheets planned: 102 (394 tiles on the page). Sheets with a picture: 87. Sheets whose shown take passed the fresh review: 87.
+- Takes recorded: 100. Takes with a logged fault (kept, shown behind the passing take): 13. Failed calls: 0.
 
 ## File names
 
@@ -116,7 +116,7 @@ Review page (every subject as its own tile; private to Brandon's account): https
 | FX1 | Elemental effects and deaths A: Steel, Fire, Frost | 2 | passed | take 1: FX1-4: An unprompted extra boar raider stands in the upper left alongside the two dying gargoyle hounds. |
 | FX2 | Elemental effects and deaths B: Storm, Holy, Blight | 2 | passed | take 1: FX2-6: An unprompted extra boar raider stands in the upper left alongside the two dying gargoyle hounds. |
 | FX3 | Enemy danger marks and impact feedback | 2 | passed | take 1: FX3-1: Two magenta-crimson bolts appear instead of one, and the second bolt trails straight off the knight's lance tip. |
-| MU1 | Mount mutations A on the horse: Steel and Fire | 2 | fault; unreviewed | take 1: Fire steps 1 to 3 (bottom row): all three horses wear the iron faceplate that belongs to the Steel line (the reviewer's note). Counted as a wrong subject by the reference chat, because a Fire tile would show a Steel part; take 2 redraws the sheet with the two rows kept apart. |
+| MU1 | Mount mutations A on the horse: Steel and Fire | 3 | passed | take 1: Fire steps 1 to 3 (bottom row): all three horses wear the iron faceplate that belongs to the Steel line (the reviewer's note). Counted as a wrong subject by the reference chat, because a Fire tile would show a Steel part; take 2 redraws the sheet with the two rows kept apart. / take 2: pos 6 (Fire step 3, bottom-right): Orange-yellow fire glow lights and recolours the lower hem of the rider's crimson cloak and his helmet plume. |
 | MU2 | Mount mutations B on the horse: Frost and Holy | 1 | passed |  |
 | MU3 | Mount mutations C on the horse: Blight and Storm | 1 | passed |  |
 | MU4 | Stacked mount mutations and cross-mount fitting check | 1 | passed |  |
@@ -173,4 +173,9 @@ One take per sheet. A retake only when a call fails, or when a fresh reviewer wh
 - PA2 was drawn with PA1 passed in for icon style.
 - Heraldry carried over from the style reference onto weapons: the shield of Iron Bulwark (WE2), Aegis of the Last Keep (WE-EV2) and Unbroken Charge (WE-FU1, vignette and icon) carries a gold cross; the Rune Stones (WE3) carry a gold sun or star; the Knight's Lance icon (WE1) has a crimson pennant with a small gold lion where the description says plain dark leather. Passed as drawn; flagged here for Brandon.
 - Reviewer's notes on passing weapon takes (placement or detail, not faults, listed so Brandon can mark them): WE2 Iron Bulwark throws four chevrons, not three; WE2 Censer smoke streams ahead of the horse rather than around the saddle; WE3 Pyre Nova ring sits ahead of the horse; WE3 Thunder Bell forks leave the bell rather than fall from above; WE4 Iron Snares lie ahead of the horse rather than behind; WE5 Saint's Ray icon has six teeth, not five; WE-EV4 Winter's Crescent second glaive follows the forward arc; WE-FU1 Unbroken Charge has four raiders, not five or six; WE-FU1 Stormward Snares sit below and ahead of the horse; WE-FU2 The Wild Hunt: the knight holds his lance, not a longbow; WE-FU2 Comet Flail: the fire stays on the orbit rather than throwing a separate coal.
+- Mount mutations (MU1 to MU3): the same knight (KN1, the working pick) six times per sheet as cut-outs, two mutation lines of three steps each, drawn with the knight's game picture passed in; only the horse changes.
+- MU1 took three takes. Take 1: the three Fire horses also wore the Steel line's iron faceplate (the fresh reviewer passed it with a note; the reference chat counted it as a wrong subject and retook). Take 2: the faceplates were gone, but the fire of Fire step 3 lit and recoloured the edge of the rider's cloak and his plume (the fresh reviewer's wrong-subject fault). Take 3 passed. All three takes are kept.
+- MU4 (three mutations at once on three mounts) is three separate pictures on flat grey, not cut-outs. The two mounts beside the horse, Dire Wolf and War Bear, are the reference chat's working pick, not approved. The mounts were drawn from MO1 and the mutation parts from the step 3 figures of MU1 to MU3 (MU1 take 1 was the Steel and Fire reference at the time, and its Fire figure carried the unwanted faceplate; the MU4 picture drawn with Fire was looked at and shows no faceplate, and MU4 passed).
+- Cosmetics on the knight (CO1 to CO4, CO8): the same knight on true alpha with only the named thing changed (armour set, dye, metal finish, horse cloth). CO2 has five figures: three prestige armour sets and two studies of the rider's build.
+- Banners and emblems: CO6 was drawn with CO5 passed in so the two sheets match. Card frames (CO7) were drawn on their own, before any interface kit was picked; they are not yet matched to the kit of UI1.
 
