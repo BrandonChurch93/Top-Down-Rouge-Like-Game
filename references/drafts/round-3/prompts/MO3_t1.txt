@@ -1,0 +1,18 @@
+A character sheet of three different design options for one war mount, the Destrier, each ridden by the same knight, for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, horn, scale and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no enemies, no weapon effects, no pickups.
+
+THE RIDER: image 2 is the game's knight on his horse (a game picture on plain grey). The same knight, unchanged, rides every mount on this sheet: polished steel plate armour with gold trim, a closed steel helm with a tall crimson plume, a long crimson cloak with a large gold sunburst streaming back, and a long lance with a crimson shaft and gold head held level and pointing right. He sits upright in a saddle on the middle of the animal's back. Only the animal under him changes. Every animal is about as long and as wide as the horse in image 2, so all read at the same size, and each is shown in full from nose to tail tip.
+
+CONTENT: three completely separate mounted figures, side by side in one row, read left to right, with wide empty transparent space between them. Each is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE OPTIONS OF THE DESTRIER, in order from left to right (three clearly different takes on the same animal):
+Left: Crested Bay Charger. A red bay horse has an arched neck, a square muzzle and an upright clipped mane, with a short tail bound close at its root. Low overlapping steel plates cover the chest over a gold edged crimson cloth, leaving the leather saddle seat open. It gallops right with one foreleg reaching and the other folded. The knight of image 2 rides it, lance level.
+Middle: Feathered Iron Cob. A compact iron grey cob has a broad barrel, a short neck, shaggy fetlocks and a thick blunt tail. Deep crimson cloth drops in three gold edged scallops beside its leather saddle but stops above the fetlock fringe. A small steel brow plate leaves the ears clear. It gallops right with its four broad hooves gathered. The knight of image 2 rides it, lance level.
+Right: Long Stride Courser. A lean chestnut courser has long clean legs, a low stretched neck and a thin tail tied into a single tapering braid. The pale mane is laid flat. A light leather saddle sits on a narrow crimson strip with gold piping and tiny steel rings. It gallops right with forehooves reaching and hind legs stretched back. The knight of image 2 rides it, lance level.
+
+Keep all three within the ordinary horse's length and width, with a clear centered saddle seat. The rider is identical on every mount.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every mount and its rider face and move RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

@@ -1,0 +1,18 @@
+A character sheet of three different design options for one war mount, the Aurochs, each ridden by the same knight, for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, horn, scale and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no enemies, no weapon effects, no pickups.
+
+THE RIDER: image 2 is the game's knight on his horse (a game picture on plain grey). The same knight, unchanged, rides every mount on this sheet: polished steel plate armour with gold trim, a closed steel helm with a tall crimson plume, a long crimson cloak with a large gold sunburst streaming back, and a long lance with a crimson shaft and gold head held level and pointing right. He sits upright in a saddle on the middle of the animal's back. Only the animal under him changes. Every animal is about as long and as wide as the horse in image 2, so all read at the same size, and each is shown in full from nose to tail tip.
+
+CONTENT: three completely separate mounted figures, side by side in one row, read left to right, with wide empty transparent space between them. Each is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE OPTIONS OF THE AUROCHS, in order from left to right (three clearly different takes on the same animal):
+Left: Forward Prong Bull. A coal brown ox has a broad flat forehead, a tall wither and a narrow rump with a tufted tail. Two compact horns point straight forward beside its face, leaving a gap around the square nose. A close steel brow plate sits above a gold edged crimson saddlecloth and leather saddle. It gallops right with one cloven forehoof driving forward. The knight of image 2 rides it, lance level.
+Middle: Low Crescent Ox. A red brown ox has a long ribcage, a heavy low head and broad horn roots. Its horns bend down and back like two short crescents beside its jaw. Gold braid follows the square corners of the crimson cloth under a broad leather saddle with steel strap plates. It gallops right with its neck stretched and both front hooves lifting. The knight of image 2 rides it, lance level.
+Right: Bent Horn Brute. A dun ox has boxy shoulders, stout hocks and a pale square muzzle. Blunt horns start wide, angle sharply back, then turn upward at the ends without branching. Layered steel fits close across the chest below a gold edged crimson saddlecloth. Its leather saddle sits level. It gallops right with one front hoof under its chest and the other reaching. The knight of image 2 rides it, lance level.
+
+Keep horn tips inside the ordinary horse's width and the full animal inside its length. Leave the saddle area behind the shoulder rise clear. The rider is identical on every mount.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every mount and its rider face and move RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

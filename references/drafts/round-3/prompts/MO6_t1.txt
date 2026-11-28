@@ -1,0 +1,18 @@
+A character sheet of three different design options for one war mount, the Great Stag, each ridden by the same knight, for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, horn, scale and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no enemies, no weapon effects, no pickups.
+
+THE RIDER: image 2 is the game's knight on his horse (a game picture on plain grey). The same knight, unchanged, rides every mount on this sheet: polished steel plate armour with gold trim, a closed steel helm with a tall crimson plume, a long crimson cloak with a large gold sunburst streaming back, and a long lance with a crimson shaft and gold head held level and pointing right. He sits upright in a saddle on the middle of the animal's back. Only the animal under him changes. Every animal is about as long and as wide as the horse in image 2, so all read at the same size, and each is shown in full from nose to tail tip.
+
+CONTENT: three completely separate mounted figures, side by side in one row, read left to right, with wide empty transparent space between them. Each is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE OPTIONS OF THE GREAT STAG, in order from left to right (three clearly different takes on the same animal):
+Left: Upright Fork Stag. A lean red stag has a slim upright neck, a short tail and tall paired antler beams ending in two prongs with a long gap between them. A bare leather saddle rests on a narrow crimson pad edged in gold, held with steel strap rings. It bounds right with one fine foreleg reaching and the other folded closely. The knight of image 2 rides it, lance level.
+Middle: Shovel Crown Stag. A broad chested dun stag carries two blunt palm shaped antlers, each with a shallow notch at its tip. The palms sit close to its brow above a short steel plate. A low leather saddle rests on gold edged crimson cloth cut square across the flanks. It runs right with its neck lowered and both forehooves lifting under the breast. The knight of image 2 rides it, lance level.
+Right: Low Sickle Stag. A dark russet stag has a narrow lowered neck, a raised white tail and two antler beams swept back beside the head. Each beam carries one short upright tine and stops before the shoulder. A steel breast clasp secures the gold trimmed crimson saddle pad. It bounds right with its hind hooves gathered and one front hoof extended low. The knight of image 2 rides it, lance level.
+
+Keep all three within the ordinary horse's length and width. Antlers remain forward of the clear saddle seat and inside that width. The rider is identical on every mount.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every mount and its rider face and move RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

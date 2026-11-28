@@ -1,0 +1,18 @@
+A character sheet of three different design options for one war mount, the Dire Wolf, each ridden by the same knight, for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, horn, scale and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no enemies, no weapon effects, no pickups.
+
+THE RIDER: image 2 is the game's knight on his horse (a game picture on plain grey). The same knight, unchanged, rides every mount on this sheet: polished steel plate armour with gold trim, a closed steel helm with a tall crimson plume, a long crimson cloak with a large gold sunburst streaming back, and a long lance with a crimson shaft and gold head held level and pointing right. He sits upright in a saddle on the middle of the animal's back. Only the animal under him changes. Every animal is about as long and as wide as the horse in image 2, so all read at the same size, and each is shown in full from nose to tail tip.
+
+CONTENT: three completely separate mounted figures, side by side in one row, read left to right, with wide empty transparent space between them. Each is drawn complete, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE OPTIONS OF THE DIRE WOLF, in order from left to right (three clearly different takes on the same animal):
+Left: High Eared Runner. A rangy silver wolf has tall triangular ears, a long narrow muzzle, thin ankles and a narrow brush tail held straight behind. A whorl of fur stands up only at the nape. Black straps with steel buckles hold a light saddle on a gold bound crimson pad. It runs right with one forepaw stretched far forward. The knight of image 2 rides it, lance level.
+Middle: Split Ruff Grey. An ash grey wolf has a broad muzzle that still comes to a point, close ears and a thick ruff divided into two sharp shoulder tufts. Fitted steel plates follow the chest outside a crimson breast strap. A gold edged pad under its leather saddle ends before the hip. It bounds right with both forepaws folded and its brush low. The knight of image 2 rides it, lance level.
+Right: Low Brush Hound. A low soot brown wolf has bent forelegs, a pointed nose, outward tilted ears and an unusually full brush hooked close around one hip. Short crimson cloth with a gold edged diagonal hem sits beneath a low leather saddle. Thin steel rings join the chest straps. It runs right with one wide forepaw grounded and its hind legs drawing forward. The knight of image 2 rides it, lance level.
+
+Keep all three within the ordinary horse's length and width, with the saddle behind the ruff. The rider is identical on every mount.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every mount and its rider face and move RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.

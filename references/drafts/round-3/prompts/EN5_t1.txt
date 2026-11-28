@@ -1,0 +1,18 @@
+A character sheet of three different enemy characters for a 2D video game on a fully transparent background, wide 16:9 landscape image.
+
+STYLE REFERENCE: image 1 is a picture of the game. The whole sheet must match image 1's drawing style exactly: bold crisp black ink outlines and strong saturated colour blocks combined with fine high-definition detail, realistic metal, leather, fur, hide, bone, stone, wood and cloth textures, and soft volumetric shading lit neutrally from above in soft daylight (no pixel grid, no strong one-sided coloured light). Do not include anything else from image 1: no ground, no knight, no weapon effects, no pickups.
+
+FIGURE REFERENCE: image 2 is another sheet of this same game's enemies, drawn tonight. Match exactly how its figures are drawn: the weight of the black ink outline, the amount of fine painted detail, the material textures and the soft shading from above. Do not copy its characters; the characters of this sheet are described below.
+
+CONTENT: three completely separate enemy characters, side by side in one row, read left to right, with wide empty transparent space between them. Each character is drawn complete from head to foot, as large as its cell allows, with generous empty transparent space around it so none touches or overlaps another and nothing is cut off at the image edge. Keep a clear empty transparent margin all round: nothing comes closer to the left, right, top or bottom edge of the image than one twelfth of the image width.
+
+THE THREE ENEMY CHARACTERS, in exact grid order:
+Left: Flier boss: a great winged gargoyle of dark slate stone with streaks of moss and ochre lichen, a heavy beaked head with long curled ram horns, flying to the right with huge ragged stone-membrane wings spread wide so that they dwarf its body, a long tail streaming behind, its hind talons gripping a broken crenellated block of castle battlement torn from a wall, chips of masonry falling from it; no shadow beneath it.
+Middle: Banner-and-summoner boss: a tall, stooped boar-headed warchief with a grey-white mane, wrapped in a long bone-white fur mantle over dark iron scale, holding upright in one hand a war standard twice his height topped with a horned boar skull and a crossbar, from which hangs a long forked banner of stitched hides in dark teal and bone colours, raising a curved horn knife in the other hand, walking slowly to the right; no other figure carries a standard.
+Right: Chest-runner boss: a fox-headed looter chief in a patched hooded cloak and a stolen gilded breastplate worn askew, riding hard to the right on a galloping bristly brown war boar, clinging to its harness with one hand and glancing back over his shoulder, a big iron-bound treasure chest lashed behind the saddle with its lid bulging over gold coins, goblets and a jewelled crown, coins spilling behind them in a trail.
+
+Bosses B at 2.5x. The flier is shown in flight with no ground shadow (the game adds it); each `tell` leaves room for warning shapes that are not drawn here.
+
+VIEW: the game's camera, above and looking steeply down (a top-down three-quarter view, about 65 degrees), the same angle the figures are seen from in image 1. Every character faces RIGHT.
+
+Transparent background everywhere outside the figures: no ground, no cast shadow, no dust, no glow aura, no grid lines, no frame borders, no arrows, no numbers, no text, no labels.
