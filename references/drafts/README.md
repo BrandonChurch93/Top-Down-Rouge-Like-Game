@@ -28,7 +28,7 @@ One folder per reference round (`round-1/`, `round-2/` and so on). The chat that
 | Round 2 Sheet | 2 | Contact sheet of all thirteen Round 2 pictures with their codes. |
 | Round 2 Close Look | 2 | The knight cut out at full size from A1, E1, C1, AC1, AE1, CE1 and ACE1, side by side. |
 
-File prefix: Rougelite-Game, the title of the reference chat without its stage tag, as Brandon typed it on Nov 27, 2026 (house rules, Project names).
+File prefix: Rougelite-Game, the title of the reference chat without its stage tag, as Brandon typed it on Nov 27, 2026 (house rules, Project names). From Nov 28, 2026 the chat's title reads "Rouge lite Game (Planning)": Round 3's files were renamed to `Rouge lite Game - Round 3 ...` in one commit that day and Round 4's files use the same prefix. Rounds 1 and 2 keep `Rougelite-Game` (the Round 4 brief names only Round 3's files, and `references/SHEETS-PLAN.md` points at two Round 2 files by path).
 
 Fusion codes (added in Round 2, not in REFERENCE-PLAN.md): the letters of the directions mixed, then a number, for example AC1.
 

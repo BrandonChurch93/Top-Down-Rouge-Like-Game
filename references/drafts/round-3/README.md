@@ -15,13 +15,15 @@ Review page (every subject as its own tile; private to Brandon's account): https
 
 ## File names
 
-- `Rougelite-Game - Round 3 <CODE> - <W>x<H>.jpg`: the sheet with its code stamped (the code is the only thing added). A later take is `<CODE> take <N>`.
+- `Rouge lite Game - Round 3 <CODE> - <W>x<H>.jpg`: the sheet with its code stamped (the code is the only thing added). A later take is `<CODE> take <N>`.
 - On the interface sheets (UI) and the finished game views (SC) the stamp sits in a grey band added above the picture, so it covers none of the screen's own words; the size in the file name includes that band.
-- `clean/Rougelite-Game - Round 3 <CODE> - Clean - <W>x<H>.png`: the picture exactly as generated, no text added.
-- `Rougelite-Game - Round 3 <CODE> Game Size - 1280x720.jpg`: the same subjects at game-view size on the ACE2 ground.
-- `Rougelite-Game - Round 3 <CODE>-<n> ...`: sheets made of several pictures (effects, interface, MU4). `<CODE> Icons`: the icon row of a weapon sheet.
-- `Rougelite-Game - Round 3 Sheet <n> <group> - <W>x<H>.jpg`: one contact sheet per group of tonight's order.
+- `clean/Rouge lite Game - Round 3 <CODE> - Clean - <W>x<H>.png`: the picture exactly as generated, no text added.
+- `Rouge lite Game - Round 3 <CODE> Game Size - 1280x720.jpg`: the same subjects at game-view size on the ACE2 ground.
+- `Rouge lite Game - Round 3 <CODE>-<n> ...`: sheets made of several pictures (effects, interface, MU4). `<CODE> Icons`: the icon row of a weapon sheet.
+- `Rouge lite Game - Round 3 Sheet <n> <group> - <W>x<H>.jpg`: one contact sheet per group of tonight's order.
 - `prompts/<CODE>_t<N>.txt`: the exact words given to the picture generator for that take.
+
+Renamed Nov 28, 2026, about 3:20 PM MT: every picture file in this folder and in `clean/` went from `Rougelite-Game - Round 3 ...` to `Rouge lite Game - Round 3 ...` in one commit, because the reference chat's title read "Rouge lite Game (Planning)" when Round 4 began and the house rule on project names makes the chat's title the project's name. Only the names changed; no picture was redrawn or re-saved. The word ROUGELITE inside the interface pictures is the Round 3 placeholder title and stays. Rounds 1 and 2, the motion test and the Blender test keep their old file names: the Round 4 brief names only Round 3's files, and `references/SHEETS-PLAN.md` points at three of those older files by path.
 
 ## Style references passed in, and what each controls
 
