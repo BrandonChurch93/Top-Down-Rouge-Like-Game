@@ -205,6 +205,22 @@ After the Blender test (`research/blender-test/`, finished 9:02 PM MT):
 
 Readings: he judged the test's knight and found the painted knight better looking, and the Blender knight smoother in motion; he decided nothing about how the art is made. Answered about 10:15 PM MT in `research/blender/AFTER-THE-TEST.md`: Blender-made frames are not lighter to run than painted ones (MEASURED there, on a cloud machine; a real phone is UNKNOWN); the map and the enemies on the Blender test page are the same painted pictures as in the motion test (MEASURED there). PROPOSAL only: the map, enemies, weapons, effects and interface stay painted; the knight and horse route stays open, with the painted look and the smoother motion together as the target; the reference sheets come next; the route is picked on a side by side after the knight's sheet is approved. Nothing about how the art is made changes until Brandon says so.
 
+## Brandon's words of about 10:15 PM MT, Nov 27, 2026
+
+After Project Planner's answer on the Blender test:
+
+- "Let's just go with the painted game. I think that's totally fine! Can you go ahead and give me a prompt for him to start building out the character, the mounts, with a few different options, and then all of the the enemies, and whatever else that needs to be generated? It'd be nice if he could put them all on a single page with their name so I could go through and review them and ones that I wanna update I can let him know that I don't like. You should also generate different areas as well"
+- "Honestly, you know the plan a bit better than me because you wrote it and there's so much information there. I'm gonna leave it up to you to write out that prompt. It's just that I'm about to go to sleep and there will be about 10 hours where I will be inactive. That's plenty of time for him to keep generating and building all the assets. I'll review what needs to be changed in the morning and get with you and we could write that prompt together"
+
+Settled by these words:
+
+- The game is painted. That closes how the knight and horse art is made: painted, like everything else. No Blender route for this game.
+- The reference chat makes the pictures overnight, unattended, for about 10 hours while he is away: the character and the mounts with a few options, all the enemies, the areas, and whatever else needs generating.
+- He reviews them on a single page that shows every one with its name, and says which he does not like.
+- Project Planner writes the prompt. After his morning review, he and Project Planner write the next prompt together.
+
+Readings (Project Planner's, not his words): "him" is the reference chat, Rougelite-Game (Planning). "building all the assets" is read as the pictures he approves, not the game or its moving frames, because of his words of about 7:20 PM MT ("I'm just firm that we have to get reference photos on the visuals before we approve them"). "A few different options" is read as three more options of the knight and three options of each of the eleven shortlisted animals. "About 10 hours" is how long he is away, not a deadline; he stated no limit. The prompt is `prompts/04-overnight-reference-run.md`; it replaces `prompts/03-reference-sheets.md`, which was never pasted. The added sheets and the order are in `references/SHEETS-PLAN.md`, section 8.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:

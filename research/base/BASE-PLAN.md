@@ -173,7 +173,7 @@ Not in the base. Each item is recorded so it is not lost; none is designed in de
 
 One line of yours is still unclear as dictated and waits for that planning: "the ones that you will lock from the bosses can be purchased". It reads either as mounts won from lords cannot be bought, or as they can also be bought.
 
-## How the knight and horse art is made (open)
+## How the knight and horse art is made (settled about 10:15 PM MT, Nov 27, 2026: painted)
 
 Added about 6:45 PM MT, Nov 27, 2026, after your question: "One thing I need you to look into if creating blender assets for this project makes sense?" The full answer is in `research/blender/BLENDER-ANSWER.md`.
 
@@ -181,6 +181,7 @@ Added about 6:45 PM MT, Nov 27, 2026, after your question: "One thing I need you
 - PROPOSAL: the knight and horse are loaded as one swappable sheet (frames, directions, where parts attach), so a Blender-made version could replace the pictures later without touching the game.
 - A third catch. MEASURED (arithmetic): the mutation table above puts 15 attached parts on the horse. Painted, with six gallop frames and one facing direction, that is 90 overlay pictures that must each line up with the body, which is what our painted frames do worst (the motion test's frames drift by 8 to 13 percent in drawn area). PROPOSAL: in the base, mutations can start as effects and simple overlays, and gain their attached parts once the art route is decided.
 - Update, about 10:15 PM MT, Nov 27, 2026: the Blender test ran (`research/blender-test/`). Your words on it, about 9:50 PM MT, Nov 27, 2026: "comparing the two side-by-side, painted does look better. Although blender did seem to run smoother". MEASURED on a cloud machine: no difference in speed between the Blender knight and the painted one. Arithmetic from measured picture sizes: one eight-direction gallop set takes 28.6 MB against about 5 MB for the painted knight's six frames, because it has 64 frames. MEASURED by the test chat: a second edit took 2 minutes 16 seconds. The full answer is in `research/blender/AFTER-THE-TEST.md`. PROPOSAL: the knight and horse route stays open, with the painted look and the smoother motion together as the target; they stay one swappable sheet; the route is picked on a side by side after the knight's reference sheet is approved. Everything else stays painted.
+- Settled, about 10:15 PM MT, Nov 27, 2026, in your words: "Let's just go with the painted game. I think that's totally fine!" The knight and horse are painted, like everything else. The side by side proposed in the update above is dropped. Still open, and mine to raise later, not yours to answer now: how many pictures per stride and how many directions the painted knight gets.
 
 ## What this leaves open
 
@@ -189,6 +190,6 @@ For the base itself:
 1. Mutation steps driven by a weapon's own level in the base (my proposal), or left at step 1 only until more weapons exist.
 2. All ten levels of the landscape, or the leaner three.
 
-3. Blender: run the knight and horse test now, wait for the weapons pack, or leave it out.
+3. Blender: run the knight and horse test now, wait for the weapons pack, or leave it out. Closed: the test ran, and the game is painted (your words of about 10:15 PM MT, Nov 27, 2026).
 
 Not asked now, because you said this is not yet the build plan: the name, the quality clock, the review stops and the ElevenLabs number.

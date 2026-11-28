@@ -2,6 +2,8 @@
 
 Written by Project Planner on Nov 27, 2026 (Mountain Time) for Brandon to paste into the reference chat, Rougelite-Game (Planning). Kept here for the record.
 
+Replaced about 10:35 PM MT, Nov 27, 2026, by `04-overnight-reference-run.md`, after Brandon asked for everything to be made overnight on one page. This prompt was never pasted.
+
 ```text
 REFERENCE RUN
 Project: Rougelite-Game

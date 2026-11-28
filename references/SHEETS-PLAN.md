@@ -247,3 +247,53 @@ Every delivered round opens with a labelled contact sheet, followed by the singl
 - Change: keep the overall design and run a surgical edit or targeted take 2 (for example, `EN1 slot 3 take 2: give the Ogre-Knight a taller tower shield`) without re-doing the approved slots.
 - Redo: reject the design or layout and generate a fresh take 2 with Brandon's note (for example, `CO1 slot 4 take 2: broader shoulders, no horns`).
 - On pick sheets (`UI1`, `UI3`, `UI9`, `MO1`+`MO2`): Brandon also names which candidate code(s) win before downstream sheets use them as locks.
+
+## 8. The overnight run (added about 10:35 PM MT, Nov 27, 2026)
+
+Brandon's words (about 10:15 PM MT, Nov 27, 2026, in `PLAN.md`):
+- "Let's just go with the painted game. I think that's totally fine!"
+- "Can you go ahead and give me a prompt for him to start building out the character, the mounts, with a few different options, and then all of the the enemies, and whatever else that needs to be generated? It'd be nice if he could put them all on a single page with their name so I could go through and review them and ones that I wanna update I can let him know that I don't like. You should also generate different areas as well"
+- "It's just that I'm about to go to sleep and there will be about 10 hours where I will be inactive. That's plenty of time for him to keep generating and building all the assets. I'll review what needs to be changed in the morning"
+
+What this changes for tonight. Everything in this section apart from his words is Project Planner's suggestion, not Brandon's rule or limit. The prompt is `prompts/04-overnight-reference-run.md`:
+
+- Nothing waits for him. The whole list in section 4 runs straight through as one round, Round 3; the round numbers 3 to 15 in section 5 are not used tonight. Sections 5 and 7 and `REFERENCE-PLAN.md` say a round starts on his word and that a round depending on a pick waits for the pick; for this run the reference chat makes a working pick itself, marks it as its own and carries on. Where a sheet should be passed a locked sheet, it is passed the reference chat's own passing take instead. Working picks are not approvals or locks; his pick in the morning replaces them.
+- If the `EN1` test fails (section 1), each character sheet of five or six is drawn as two sheets coded a and b (for example `EN2a`, `EN2b`) with no more than four on each. Every subject and its position number is kept.
+- He reviews on one hosted page where every subject is a tile with its code and its name, not sheet by sheet in the chat. The three calls in section 7 (approve, change, redo) still apply to what he says after reading the page.
+- The game is painted: every figure is a painted picture, the knight and horse included. `KN1` is unchanged.
+- Project Planner reads "generating and building all the assets" as the pictures he approves, not the game itself, because of his words of about 7:20 PM MT above ("I'm just firm that we have to get reference photos on the visuals before we approve them"). The run makes pictures only.
+
+Sheets added for "a few different options" (Project Planner's reading: a few options of the knight, and a few options of each animal on top of the eleven animals already listed). None of these codes was used before:
+
+| Code | What is on the sheet | Subjects | What it must prove | Stage |
+|---|---|---|---|---|
+| KN2 | Knight and horse, option 2: the same crimson knight in the approved look with a different helm, shoulders, cloak and horse tack; the same three views as `KN1` | 3 | A real alternative to `KN1` that Brandon can pick by code | BASE |
+| KN3 | Knight and horse, option 3; the same three views | 3 | Same test, clearly different from `KN1` and `KN2` | BASE |
+| KN4 | Knight and horse, option 4; the same three views | 3 | Same test, clearly different from `KN1` to `KN3` | BASE |
+| MO3 | Destrier: three options, each with the `KN1` knight seated, at the game angle | 3 | Brandon can pick the animal and the option he likes | FULL |
+| MO4 | Dire Wolf: three options, the same way | 3 | Same test | FULL |
+| MO5 | War Bear: three options | 3 | Same test | FULL |
+| MO6 | Great Stag: three options | 3 | Same test | FULL |
+| MO7 | Giant Boar: three options | 3 | Same test | FULL |
+| MO8 | Wingless Drake: three options | 3 | Same test | FULL |
+| MO9 | Sabre Cat: three options | 3 | Same test | FULL |
+| MO10 | Aurochs: three options | 3 | Same test | FULL |
+| MO11 | War Ram: three options | 3 | Same test | FULL |
+| MO12 | Gryphon: three options | 3 | Same test | FULL |
+| MO13 | Nightmare: three options | 3 | Same test | FULL |
+
+With these 14 sheets and 42 subjects the list is 102 sheets and 392 subjects (88 and 350 in section 6, plus these). Counts of what is listed, not limits.
+
+Tonight's order (groups 1 to 4 are what he named; the work runs in parallel where the inputs allow):
+
+1. Knight and horse: `KN1` to `KN4`. At the same time `EN1`, the test of five different characters on one sheet (section 1).
+2. Mounts: `MO1`, `MO2`, then `MO3` to `MO13`. The rider on every mount sheet is the `KN1` knight.
+3. Enemies: `EN2` to `EN27`.
+4. Areas: `LA1` to `LA6`, with their props, `PR1` to `PR6`.
+5. Weapons: `WE1` to `WE5`, `WE-EV1` to `WE-EV5`, `WE-FU1`, `WE-FU2`. Relics and pickups: `PA1` to `PA4`. Effects: `FX1` to `FX3`.
+6. Mount mutations: `MU1` to `MU4`. Cosmetics: `CO1` to `CO8`.
+7. Interface: `UI1`, then `UI2` to `UI9` in the reference chat's working pick.
+8. Finished views: `SC1` to `SC6`, last, from the working picks.
+
+Not in tonight's run: the extra enemy sheets that landscapes 2 to 6 gain from the Borderland Keep pattern (section 4, under the enemy table). They wait until Brandon has approved that pattern.
+
