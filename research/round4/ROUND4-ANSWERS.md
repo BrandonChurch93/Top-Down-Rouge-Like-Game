@@ -1,6 +1,6 @@
 # Top-Down Roguelike: answers to your review of Nov 28, and what Round 4 draws
 
-Written by Project Planner on Nov 28, 2026, about 2:39 PM Mountain Time, for Brandon's review of about 12:50 PM MT the same day. His review is quoted whole in `PLAN.md`.
+Written by Project Planner on Nov 28, 2026, about 2:44 PM Mountain Time, for Brandon's review of about 12:50 PM MT the same day. His review is quoted whole in `PLAN.md`.
 
 Labels: MEASURED (measured or looked at; the method is in `PICTURE-CHECKS.md` beside this file), STATED (you or a named page said it), UNKNOWN (not established), PROPOSAL (mine, not yours until you say so). Text in quotation marks that is introduced as your words is yours, from about 12:50 PM MT, Nov 28, 2026, unless another speaker or date is given. Other quoted text is a label on a picture, a name, or a line from a generator prompt.
 
@@ -196,7 +196,7 @@ PROPOSAL, what Round 4 draws. Each mark as three moments (just appeared, halfway
 
 - Every mark: a dark border as now, a lighter see-through fill inside so the ground and the pickups still show, and the pale edge detail kept where round 3 has one.
 - Charge line and stampede, two ways: A, arrowheads that travel along the lane in the direction of the attack; B, a bright band that sweeps down the lane (my reading of your "animated cylinder or something that moves"; those words can also be read as belonging to the circle).
-- Airdrop ring and boss shockwave, two ways: A, the ring turns, as you described; B, the fill grows from the centre and the hit lands when it reaches the border (mine).
+- Airdrop ring and boss shockwave, two ways: A, the ring turns, as you described (the few bright marks on its border, so that the turn shows in a still, are mine); B, the fill grows from the centre and the hit lands when it reaches the border (mine).
 - The enemy bolt keeps its ground shadow and gets a thicker outline.
 - Shape or movement always says what the colour says, so the marks still work for a player who cannot tell red from green.
 
@@ -330,7 +330,7 @@ Three readings to confirm. None of them holds up Round 4.
 ## 10. Flags, not questions
 
 - Names. The enemies Dire Wolf (EN12) and Alpha Dire Wolf (EN22) share a name with the Dire Wolf mount you picked. All names are still working names; one of the two is renamed when names are settled.
-- The icon is your pick, UI9-4. The kit is not picked yet: Round 4 draws the combination you asked for first (UI17), and you choose between UI1-1, UI17-1 and UI17-2 by looking.
+- The icon is your pick, UI9-4. The kit is not picked yet: Round 4 draws the combination you asked for first (UI17), and you choose between UI1-1, UI1-2, UI17-1 and UI17-2 by looking.
 - The Stable's picture of the horse (UI8-1) shows the old mutations. It is drawn again once the new ones are settled, not in Round 4.
 - The Outfitter's label DEED ONLY (UI8-2) follows the rename: in the Store sheet it reads ACHIEVEMENT.
 - Nothing in Round 4 touches what you said looks right: the enemies, the six lands, the weapons in play, the loadout, the Outfitter and the finished views. The finished views show the old effects and danger marks; they are drawn again after your picks from Round 4, not in it.

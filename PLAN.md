@@ -338,7 +338,7 @@ Needed during the reference rounds:
 - The fae or heavenly land of Nov 28. Read as a seventh land beside the six; to confirm, once he has seen the candidates.
 - Whether a mount shows every mutation line it has, or at most three (Project Planner's Round 2 proposal). His words of Nov 28, "mutations will stack", point to every line; it is asked once he has seen the stacked pictures.
 - The moving mock of the danger marks, the chest opening and the evolution (Project Planner's proposal of Nov 28): in or out. Asked at about 2:30 PM MT, Nov 28; not answered; left out of the Round 4 prompt.
-- The interface kit: UI1-1, or the combination he asked for (UI17-1 or UI17-2), once he has seen them.
+- The interface kit: UI1-1, UI1-2, or the combination he asked for (UI17-1 or UI17-2), once he has seen them.
 - Whether the knight is the only playable character.
 
 Needed before the build kit is written:

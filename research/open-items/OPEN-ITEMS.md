@@ -6,7 +6,7 @@ You asked at about 6:57 PM MT: "And from there, you can output a document that h
 
 This is a list, not a plan. It proposes nothing new and pitches no names. Where one of the earlier documents already proposes an answer, the list says so and names the file. Nothing here is a question you have to answer today.
 
-## Update of Nov 28, 2026, about 2:39 PM MT: what Brandon's review of the Round 3 pictures changes
+## Update of Nov 28, 2026, about 2:44 PM MT: what Brandon's review of the Round 3 pictures changes
 
 Brandon went through the Round 3 review page and answered at about 12:50 PM MT, Nov 28, 2026. His words are whole in `PLAN.md` under that time. He added two things at about 2:33 PM MT (also whole in `PLAN.md`). The answers to what he asked are in `research/round4/ROUND4-ANSWERS.md`, and the Round 4 sheets are in `references/SHEETS-PLAN.md`, section 9. The rows further down are left as they were written on Nov 27. This section says which of them his review settles, moves or reopens. A row is named by its first cell; the quoted text there is the row's label, not his words. Quoted text in the second column is his, of about 12:50 PM MT unless another time is given.
 

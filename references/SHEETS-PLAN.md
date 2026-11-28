@@ -297,7 +297,7 @@ Tonight's order (groups 1 to 4 are what he named; the work runs in parallel wher
 
 Not in tonight's run: the extra enemy sheets that landscapes 2 to 6 gain from the Borderland Keep pattern (section 4, under the enemy table). They wait until Brandon has approved that pattern.
 
-## 9. Round 4: what Brandon's review of Nov 28 changes (added about 2:39 PM MT, Nov 28, 2026)
+## 9. Round 4: what Brandon's review of Nov 28 changes (added about 2:44 PM MT, Nov 28, 2026)
 
 Brandon went through the whole Round 3 page and answered at about 12:50 PM MT, Nov 28, 2026. His message is in `PLAN.md` whole, under that time. Project Planner's answers to what he asked, and the reasons, are in `research/round4/ROUND4-ANSWERS.md`; the measurements are in `research/round4/PICTURE-CHECKS.md`. The prompt is `prompts/05-round-4-changes.md`; this section is the sheet-by-sheet detail it points to.
 
@@ -450,7 +450,7 @@ His words on the danger marks: "The enemy danger marks are pretty cool and very 
 - Each tile is a strip of three moments (just appeared; halfway; the instant before the hit), because a still cannot show movement.
 - Every mark has a dark border and, inside it, a lighter, see-through fill through which the ground, the pickups and the knight's feet still show. The pale edge detail of Round 3 is kept where a mark has one.
 - The two lanes (charge line, stampede). Way A: arrowheads that travel along the lane in the direction of the attack (his "animated arrow"). Way B: a bright band that sweeps down the lane (Project Planner's reading of his "animated cylinder or something that moves"; those words can also be read as belonging to the circle).
-- The two rings (airdrop ring, boss shockwave). Way A: the ring turns (his "spinning in a circle"). Way B: the fill grows from the centre and the hit lands when it reaches the border (Project Planner's).
+- The two rings (airdrop ring, boss shockwave). Way A: the ring turns (his "spinning in a circle"); its border carries a few bright marks or a gap, which are Project Planner's, so that the turn can be seen from one moment to the next. Way B: the fill grows from the centre and the hit lands when it reaches the border (Project Planner's).
 - The bolt gets a thicker outline and keeps its ground shadow.
 - Shape or movement always repeats what the colour says, for a player who cannot tell the colours apart.
 - To hold the three moments together, one base picture is drawn per mark (the ground and the figures, no mark) and the three moments are made from it. If the generator cannot keep the fill see-through or the ground the same, the border, the fill and the moving part are laid over the base by code, and the tile says so.
@@ -505,13 +505,13 @@ His words: "For the armor cosmetics that you picked out all of these look great 
 
 For every sheet in this group:
 
-- The kit: the one Brandon has picked by the time this group starts, with its picture passed in. If he has not picked by then, `UI17-1`, the combination as he described it, as a working pick that every tile names.
-- Every tile is its own whole screen, never two screens in one picture. Wide screens are 16:9. The upright phone and the iPad are in the proportions Round 3 used for `UI2-3` and `UI2-2`.
+- The kit: the one Brandon has picked by the time this group starts, with its picture passed in. If he has not picked by then, `UI17-1`, the combination as he described it, as a working pick that every tile names. Where a screen follows a Round 3 pick (`UI5-1`, `UI2-1`), the pick gives the layout and the art, and the kit gives the interface's colours, materials and parts. Round 3 drew those screens in Kit 1, its working pick.
+- Every tile is one whole screen, never two screens in one picture. The strips are the one exception in form (`UI13-1`, and `UI14-1` to `UI14-3`): each moment is drawn as its own whole screen, and the moments are joined into one strip by code. Wide screens are 16:9. The upright phone and the iPad are in the proportions Round 3 used for `UI2-3` and `UI2-2`.
 - Every word a screen carries is written out in its prompt, as in Round 3. The words are placeholders, not decisions.
 
 `UI10`, main menu (four tiles: `UI10-1` layout A wide, `UI10-2` layout A on an upright phone, `UI10-3` layout B wide, `UI10-4` layout B on an upright phone). His words: "For the base menu the first option UI5-1 definitely looks the best, but it doesn't give you everything that we need here. I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up" and "Maybe we'll need a store section or something on the main menu for all of these different screens".
 
-- In `UI5-1`'s look. In both layouts: Resume (shown when a run is saved, with its level and time, as `UI5-1` has it), then Level Select, then Upgrades; no Settings button; at the top right a gold counter and then the gear, as `UI5-2` has them.
+- The title art and the placing are `UI5-1`'s. In both layouts: Resume (shown when a run is saved, with its level and time, as `UI5-1` has it), then Level Select, then Upgrades; no Settings button; at the top right a gold counter and then the gear, as `UI5-2` has them.
 - He floated a store section. How it is laid out is Project Planner's, two ways. Layout A, the closest reading of his sentence: a fourth button, Store, which opens one screen with four large entries: Outfitter, Stable, Codex, Achievements. Layout B, Project Planner's pick: under the three buttons a quieter row of three: Store (what gold buys: weapons, and the Outfitter with its looks), Stable, and Codex (Armoury, Bestiary, Achievements).
 - Three extras of Project Planner's, the same in both layouts, which Brandon may strike: one small line under Level Select (the land and level he is on, and his best time there); a small "New" mark on an entry when something was earned; and the knight in the title art in the look and on the mount he currently has.
 - Left out on purpose, by Project Planner: daily rewards, energy, ads, mail, events, a second currency.
@@ -528,8 +528,8 @@ For every sheet in this group:
 - In all four ideas the realm view shows only the lands, each with its progress. The land view shows that land's ten levels, with one level chosen and a panel for it inside the same picture: its bosses, its length, his best time and Start. Never sixty seals on one view. Six lands, as the counts stand.
 - A, the painted realm: one painting of the whole realm from high above, each land a landmark, the lands not yet reached under cloud, a road joining them, the lord's banner over each.
 - B, the war table: the map table in the knight's camp seen from above, a carved map with the knight as a figure on it, a piece for each lord, flags in the levels cleared.
-- C, the long road: one road that scrolls from the Keep to the Citadel, the levels as stops along it and a gate at each lord.
-- D, the lands as cards: one land at a time as a large painting with its lord's shape behind it, its ten levels in a row beneath.
+- C, the long road: one road from the Keep to the Citadel. The realm view shows the whole road with a gate for each land and no level stops. The land view shows that land's stretch of the road, with its ten levels as stops along it.
+- D, the lands as cards: the realm view shows the six lands as cards, each with its progress. The land view shows one land as a large painting with its lord's shape behind it, and its ten levels in a row beneath.
 
 `UI13` and `UI14`, chest opening and evolution. His words: "the opening in the chest and the evolution screens look pretty good as well. Maybe they're a bit more animated though. Vampire survivors is a great job at this. Their chest opening is like super nice feeling in the animation. Looks great. I should be the same. The evolution screen is a bit mid to be honest it doesn't look bad but really what's going to make it as you really feel like these two objects are forming together and you get this new and maybe the frame of the car should be animated on the evolution to make it feel special" [is a great job = does a great job; I should be the same = it should be the same; car = card]
 

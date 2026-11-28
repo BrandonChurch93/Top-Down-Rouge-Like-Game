@@ -1,6 +1,6 @@
 # Prompt: Round 4, the changes from Brandon's review of Nov 28
 
-Written by Project Planner on Nov 28, 2026, about 2:39 PM Mountain Time, for Brandon to paste into the reference chat, Rouge lite Game (Planning). His words of about 2:33 PM MT that day: "Can you go ahead and give me the prompt to get him to work on everything I gave you way earlier?" The sheet-by-sheet detail is in `references/SHEETS-PLAN.md`, section 9. Kept here for the record.
+Written by Project Planner on Nov 28, 2026, about 2:44 PM Mountain Time, for Brandon to paste into the reference chat, Rouge lite Game (Planning). His words of about 2:33 PM MT that day: "Can you go ahead and give me the prompt to get him to work on everything I gave you way earlier?" The sheet-by-sheet detail is in `references/SHEETS-PLAN.md`, section 9. Kept here for the record.
 
 ```text
 REFERENCE RUN
@@ -16,7 +16,7 @@ Read HOUSE-RULES.md and shared/ in the private repo BrandonChurch93/studio-workf
 - PLAN.md: the two sections headed "Brandon's words of about 12:50 PM MT, Nov 28, 2026" and "Brandon's words of about 2:33 PM MT, Nov 28, 2026" hold his review whole.
 - references/SHEETS-PLAN.md, section 9 (new): his picks, the codes, and for every sheet his words, what each numbered tile shows, what to pass in, and the test it must pass. This message is the outline; section 9 is the detail.
 - research/round4/PICTURE-CHECKS.md: what was measured on your Round 3 pictures, and how.
-If a repo cannot be read, do not stop: keep retrying while you work from your last copy and from this message, which names every sheet and its tile count, and say so in your first status. If you find yourself without your team, tell Partner in one line and keep working.
+If the project repo cannot be read, do not stop: keep retrying, and meanwhile draw only what this message states in full (UI17 and MO14). The other sheets wait for section 9, which holds their numbered tiles; do not draw them from this outline alone. If studio-workflow cannot be read, work from your last copy of it. Say so in your first status. If you find yourself without your team, tell Partner in one line and keep working.
 
 Name. This chat's title read "Rouge lite Game (Planning)" at about 2:34 PM MT, Nov 28. Round 3's files, folder and page say "Rougelite-Game". The house rule on project names makes the chat's title, without its stage tag, the project's name, and has a name that disagrees corrected to match it, without asking. So:
 - Use the title as it reads when you start for every file this round makes and for the page's heading.
@@ -66,8 +66,8 @@ GROUP 5. Armour and dyes: CO9 (6 tiles), CO10 (3), CO11 (6), CO12 (4), CO13 (6).
 - No dye uses the enemy danger colour or a pink or magenta near it.
 
 GROUP 6. Interface: UI10 (4 tiles), UI11 (4), UI12 (8), UI13 (4), UI14 (3), UI15 (3), UI16 (2), UI18 (2).
-- The kit: the one Brandon has picked by the time this group starts. If he has not picked, UI17-1, the combination as he described it, as a working pick that every tile names.
-- Every tile is its own whole screen. Write out every word a screen carries, as you did in Round 3.
+- The kit: the one Brandon has picked by the time this group starts. If he has not picked, UI17-1, the combination as he described it, as a working pick that every tile names. Where a screen follows a Round 3 pick (UI5-1, UI2-1), the pick gives the layout and the art, and the kit gives the interface's colours, materials and parts.
+- Every tile is one whole screen, except the strips of UI13 and UI14, where each moment is drawn as its own whole screen and the moments are joined by code. Write out every word a screen carries, as you did in Round 3.
 - UI10, main menu. His words: "I like the resume button, but instead of New run I think we should have it say like level select or something, and then below that we should have upgrades, we can also just toss the setting since the setting icon is already in the top right hand corner. It would be nice if we replaced that with like a gold counter kinda like how the second UI is set up" and "Maybe we'll need a store section or something on the main menu for all of these different screens". Two layouts of the store section, both Project Planner's, each wide and on an upright phone.
 - UI11. His words: "I feel like we should probably regenerate the menu." Read as UI5-4: pause, victory and upgrades as whole screens, with defeat added by Project Planner.
 - UI12, world map. His words: "The world map can definitely be better. I don't like the way it looks currently let's come up with some better ideas for that." Four ideas, each as the realm and as one land.
@@ -84,7 +84,7 @@ THE PAGE (the same page, at the same address):
 
 STANDING RULES (Brandon's house rules and the reference-derby skill; they are not Project Planner's to change):
 - Pictures only. No game code, no frames cut for the game, no sound. No ElevenLabs calls: no budget has been stated (house rule 17).
-- Every status is a real delivered message in the shared/status.md form, with each group as a phase, two to four small current pictures attached, and the page's address in place of a preview video (house rules 4, 5a and 6). A status is not a pause, and neither is a question from Brandon (house rule 7).
+- Every status is a real delivered message in the shared/status.md form, with each group as a phase, the newest pictures attached (2 to 4 small images, as shared/status.md has it), and the page's address in place of a preview video (house rules 4, 5a and 6). A status is not a pause, and neither is a question from Brandon (house rule 7).
 - The sheets are delivered as attached files (the Rule line above, and reference-derby).
 - If something truly needs Brandon, ask in this chat, send Partner one line, and keep working on everything that is not blocked (house rule 22).
 - Label claims MEASURED, STATED or UNKNOWN, and show times in Mountain Time (house rules 18 and 19).
@@ -100,9 +100,9 @@ METHOD (suggested by Project Planner; not Brandon's rules or limits, and anythin
 - Names are working labels. Original designs: do not recreate characters, enemies or art from Vampire Survivors, Survivor.io, Diablo or any other game.
 - Pushes as in Round 3, as each group lands. A failed push does not stop the run: keep going, retry, and report it.
 - Keep yourself going: set a repeating wake-up so that the run continues after a turn ends, and turn it off when you send the closing message.
-- When to send a status: when UI17 exists, as each group lands, and about once an hour when no group has landed. A group's status attaches its contact sheet first (all of that group's Round 4 tiles with their codes and working names), then its code-stamped sheets as files, split over more than one message where one cannot hold them.
+- When to send a status: when UI17 exists, as each group lands, and about once an hour when no group has landed. When a group lands, deliver its sheets as well, in that status or in messages straight after it: its contact sheet first (all of that group's Round 4 tiles with their codes and working names), then its code-stamped sheets as files, over more than one message where one cannot hold them.
 - The closing message, when all six groups are on the page and checked. First line: what Brandon does next, which is to open the Round 4 section and answer by code.
-- Then the picks this round asks of him, one line each: the kit (UI1-1, UI17-1 or UI17-2); the drake's colour; a fae land, and which, or none; any Round 3 icon he prefers to its Round 4 one; any weapon in play he wants drawn again (his "for the most part"); lanes A or B and rings A or B for the danger marks; blood on or off as the default; each mutation line to keep, change or strike, the first or the second idea for Frost and Holy, and whether six lines at once still read; any armour set or dye to drop, and the cloak crimson or taking the look on the special dyes; menu layout A or B, and which extras stay; a world map idea.
+- Then the picks this round asks of him, one line each: the kit (UI1-1, UI1-2, UI17-1 or UI17-2); the drake's colour; a fae land, and which, or none; any Round 3 icon he prefers to its Round 4 one; any weapon in play he wants drawn again (his "for the most part"); lanes A or B and rings A or B for the danger marks; blood on or off as the default; each mutation line to keep, change or strike, the first or the second idea for Frost and Holy, and whether six lines at once still read; any armour set or dye to drop, and the cloak crimson or taking the look on the special dyes; menu layout A or B, and which extras stay; a world map idea.
 - Then: that Round 4 is complete; the MEASURED counts of what landed; what failed or is missing; every working pick you made; which message delivered each group's sheets; the page's address; the commit link; the ElevenLabs credits used, which is 0; one contact sheet per group attached, with any sheet not yet delivered. Then wait for him. Do not invent subjects beyond the list.
 ```
 
