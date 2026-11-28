@@ -143,6 +143,18 @@ Readings: the game has permanent upgrades to the knight, bought with what runs e
 
 Note: the round 1 proposal had permanent upgrades (three training tracks of four steps, 660 gold in all) but kept them deliberately small. His words ask for more than that.
 
+## Brandon's answer of about 6:23 PM MT, Nov 27, 2026
+
+- "I agree with your recommendations. Sounds great"
+
+What he was answering (Project Planner's message of about 6:15 PM MT): permanent upgrades of about 10 kinds with 5 ranks each plus two single purchases, each rank small and the full set worth roughly 40 to 50 percent more damage and health; a death always pays gold; each landscape's lord is the wall; test riders run with no, expected and all upgrades; free refunds; the size of each rank, the run length and the slot counts built as settings he judges at a play review; the base as listed there (the knight on the horse, one landscape through its lord, the five starting weapons with relics and mutations, permanent upgrades and gold, the card, upgrade and in-run screens on phone, iPad and computer); and the known list for later. The base is written out in `research/base/BASE-PLAN.md`.
+
+## Brandon's words of about 6:25 PM MT, Nov 27, 2026
+
+- "One thing I need you to look into if creating blender assets for this project makes sense?"
+
+Being looked into; findings go in `research/blender/`. Nothing about how the art is made is changed by the question itself.
+
 ## Open, for Brandon
 
 Needed during the reference rounds:
