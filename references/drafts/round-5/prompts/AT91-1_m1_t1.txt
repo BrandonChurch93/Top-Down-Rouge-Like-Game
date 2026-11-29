@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: warm orange desert sand over worn old paving stones; ruined sandstone walls and pillars only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Obsidian Scarab-Guard (veteran trim): a hulking six-legged blackened-obsidian and turquoise-inlaid rhinoceros-beetle construct with a thick domed carapace and a single massive straight black horn-lance jutting forward from its brow; veteran trim: one joined ivory-edged horn ridge fitted over the horn root, projecting above the brow as a single pale gilded ridged assembly; burnished pitch-black obsidian with bone-white temple glyphs. Match image 3's exact design. Ignore its grey background. The beetle stands at the right of the picture, where its first charge stopped, now turned round to face LEFT, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-3, a bright band sweeps down it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+POSE KEY (image 5): it is the plain (non-veteran) version of this attack drawn earlier, moment 2, given only for where the body stands, its size and general pose; here the body is turned round to face LEFT. Draw image 3's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARK: the fresh danger lane (Charge lane): a shorter wide straight rectangle on the ground starting at the horn tip and running LEFT from the beetle (which stands at the right of the picture) to about a third of the way across the picture, about as wide as the beetle is broad, ending well inside the picture with a clear rounded end cap and plain ground beyond it; it does not touch any edge of the picture. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright band has swept all the way to the far (left) end.
+
+THE POSE, moment 1 (W4): Wind-up 4: pivoted round to face left, horned brow dropped level along the fresh lane, rear legs coiled tight, sand spilling from its turn (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

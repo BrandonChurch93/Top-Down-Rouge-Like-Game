@@ -1,0 +1,17 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+WHERE THINGS STAND (image 3): it is moment 2 of this attack, given so that the stopped beetle and the bracket stay exactly where they are in it.
+
+MARK LOOK (image 4): it shows the look of the neutral broken bracket (FX9-3), here drawn in sandy tan as a low sand ridge at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+POSE KEY (image 5): it is the plain (non-veteran) version of this attack drawn earlier, moment 3, given only for where the body stands, its size and general pose; here the body is turned round to face LEFT. Draw image 2's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARKS: the fresh danger lane (Charge lane): gone; the ground where it lay is plain, the same ground as around it. the sand ridge (Sand Ridges): a short bracket on the ground lying crosswise just in front of (to the left of) the beetle's stopped front feet at the left end of the fresh lane, about as long as the beetle is long, seen in perspective. This cue is harmless: it is drawn in pale sandy tan and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: at its fullest: one solid, unbroken raised crest of packed sand lying crosswise exactly where the bracket was in image 3, heaped up off the floor with a lit top and a cast shadow.
+
+THE POSE, moment 3 (R1): Recovery 1: exactly where it stopped in image 3, wing-cases popped slightly ajar venting heat haze, brow still low. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

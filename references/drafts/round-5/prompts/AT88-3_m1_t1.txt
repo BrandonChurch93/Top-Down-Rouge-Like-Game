@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its defeat.
+
+GROUND (image 1): use image 1's land: pale orange desert sand over cracked sandstone paving, broken pillars and ruins only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Pharaoh of Dust (phase III): a desert ruler held up by wind: a gold and turquoise fractured crown mask, torn blue and cream wraps split into two tails, a torso standing on a twisting sand vortex instead of legs, and two floating gold-banded stone pillars held level at mask height either side of him. Phase III. Match image 3's exact design. Ignore its background. The Pharaoh floats in the middle of the picture on his sand vortex, facing the viewer a little to the right, and is about half of the picture's height (a lord, larger than any boss), his vortex's point on the sand. No other figures in the picture.
+
+THE MARK: none in this moment.
+
+No gore, no blood, no gems, no rider. Nothing here is a danger mark.
+
+THE POSE, moment 1 (K1: Both stones lose height): The fight is over: both floating stone pillars sink lower, dropping from mask height to about his waist, still level, the vortex under him slowing.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

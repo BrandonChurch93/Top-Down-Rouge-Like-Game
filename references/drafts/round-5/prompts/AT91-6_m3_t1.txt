@@ -1,0 +1,13 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+POSE KEY (image 3): it is the plain (non-veteran) version of this attack drawn earlier, moment 3, given only for where the body stands, its size, facing and general pose. Draw image 2's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARK: the burst ring (spoked Landing ring): gone; the ground where it lay is plain, the same ground as around it.
+
+THE POSE, moment 3 (R3): Recovery 3: hovering a little lower, gripping the sceptre tight, three new faint orbs blinking back into slow orbit round his palm; a few dying grey sparks where the burst was, no fire pool. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

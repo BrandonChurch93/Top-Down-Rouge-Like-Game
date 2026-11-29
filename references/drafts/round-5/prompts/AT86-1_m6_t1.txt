@@ -1,0 +1,11 @@
+Edit image 1 to show moment 6 of this enemy's rest between attacks. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 shows this enemy at rest. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Giant Boar Raider is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE GROUND: no marks of any kind on the ground: no danger mark, no ring, no circle, no glow.
+
+THE POSE, moment 6 (R3): Rest 3: it snorts, a small puff of breath, the belt trophies swinging. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

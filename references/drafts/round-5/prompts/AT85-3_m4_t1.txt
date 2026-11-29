@@ -1,0 +1,13 @@
+Edit image 1 to show moment 4 of this enemy's entry into the fight ring. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is the first moment of this entry. Keep the camera, the framing, the whole ground and the stake wall exactly as in image 1, with any stakes it bent or broke. The Fox and its boar is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. The small edge marker of image 1 is gone. No other figures.
+
+WHERE IT IS (image 2): image 2 is moment 3 (E3, the fox looks round and grins). In this moment the Fox and its boar is in the same place on the floor as in image 2; NOT where image 1 shows it. Floor and camera still as image 1.
+
+BODY (image 3): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE GROUND: no marks of any kind on the ground: no danger mark, no ring, no circle, no glow.
+
+THE POSE, moment 4 (E4): Entry 4: in the same place as image 2, the boar paws the ground with one forefoot, a little dust, fox facing forward. The pose must be clearly different from image 1's and image 2's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

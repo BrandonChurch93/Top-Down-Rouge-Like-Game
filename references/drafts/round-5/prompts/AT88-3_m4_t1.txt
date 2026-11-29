@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this lord's defeat. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same lord as in image 1, the same design, colours and size, in the same place; it is further into its defeat, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+WHERE IT STANDS (image 3): image 3 is moment 3 of this strip. The body stays exactly where it is in image 3, at that spot on the floor, not back at its place in image 1; keep image 1's camera and ground.
+
+THE MARK: none in this moment.
+
+CARRY OVER (image 3): image 3 is moment 3 of this strip, the moment just before. Everything that has already happened in image 3 stays as it is there (what has fallen stays fallen, what has dimmed stays dim); only the change below is added. No gore, no blood, no gems, no rider. Nothing here is a danger mark.
+
+THE POSE, moment 4 (K4: Torso turns into crossed curtains of grit): His torso loosens into two crossed curtains of falling sand and grit, the mask and wraps still held in the falling sand. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

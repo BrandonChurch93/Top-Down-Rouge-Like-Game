@@ -1,0 +1,15 @@
+Edit image 1 to show moment 5 of this lord's defeat. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same lord as in image 1, the same design, colours and size, in the same place; it is further into its defeat, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+WHERE IT STANDS (image 3): image 3 is moment 4 of this strip. The body stays exactly where it is in image 3, at that spot on the floor, not back at its place in image 1; keep image 1's camera and ground.
+
+THE MARK: none in this moment.
+
+SCENERY LOCK: every piece of scenery (the ruined arch at the left, the broken stone obelisk at the lower right, the walls and fallen columns near the edges) stays exactly as in image 1, upright and unmoved. The scenery obelisk at the lower right is NOT one of the Pharaoh's stones and does not tip or fall. The Pharaoh's two stones are the two gold-banded stone pillars floating level beside him, one on his left and one on his right. Image 3 may show the scenery obelisk tipped and both floating pillars level; ignore that: follow this text and image 1 for the scenery and the two pillars. CARRY OVER (image 3): image 3 is moment 4 of this strip, the moment just before. Everything that has already happened in image 3 stays as it is there (what has fallen stays fallen, what has dimmed stays dim); only the change below is added. No gore, no blood, no gems, no rider. Nothing here is a danger mark.
+
+THE POSE, moment 5 (K5: The other stone comes down gently): His RIGHT floating stone pillar (the gold-banded one beside him on the right) comes down gently and lies flat on the sand beside him; his LEFT pillar lies tipped and half buried in the sand beside him on the left, where it fell; his torso is still two crossed curtains of falling grit as in image 3, the mask held in the falling sand. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the neutral broken bracket (FX9-3), here drawn in sandy tan as a low sand ridge at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the fresh danger lane (Charge lane): a shorter wide straight rectangle on the ground starting at the horn tip and running LEFT from the beetle (which stands at the right of the picture) to about a third of the way across the picture, about as wide as the beetle is broad, ending well inside the picture with a clear rounded end cap and plain ground beyond it; it does not touch any edge of the picture. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: fading. the sand ridge (Sand Ridges): a short bracket on the ground lying crosswise just in front of (to the left of) the beetle's stopped front feet at the left end of the fresh lane, about as long as the beetle is long, seen in perspective. This cue is harmless: it is drawn in pale sandy tan and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: just appearing: the first short pieces of the bracket.
+
+THE POSE, moment 2 (S4): Strike 4: it has rushed the whole fresh lane leftward and brakes at its far (left) end, front claws dug in, a wake of kicked sand behind it; it is no longer where it was in image 1. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

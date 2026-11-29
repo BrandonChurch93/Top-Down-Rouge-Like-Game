@@ -1,0 +1,13 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, inside the fight ring, at rest between attacks.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Giant Boar Raider: a tusked boar-man in riveted plate pauldrons and a mail shirt, a broad cleaver in the right hand, a round wooden shield with an iron boss on the left arm, a belt hung with trophies including small iron helms. Match image 3's exact design. Ignore its grey background. It is a boss: about two fifths of the picture's height. It stands in the middle of the picture, a little left of centre, facing right. No other figures in the picture.
+
+THE GROUND: no marks of any kind on the ground: no danger mark, no ring, no circle, no glow.
+
+THE POSE, moment 4 (R1): Rest 1: standing, shield up in front of it, cleaver low, facing right.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

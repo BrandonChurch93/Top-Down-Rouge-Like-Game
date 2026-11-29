@@ -1,10 +1,10 @@
 # Round 5 reference drafts
-Updated Nov 29, 2026, 11:39 AM MT. Nothing here is approved or locked.
+Updated Nov 29, 2026, 11:47 AM MT. Nothing here is approved or locked.
 The project's file title is Rouge lite Game; the title inside the pictures is DUSK KNIGHT.
 ## Counts (MEASURED)
-- 783/811 tiles complete, 211/216 sheets showing art, 2361/2545 required pictures shown; 184 still to come.
+- 811/811 tiles complete, 216/216 sheets showing art, 2545/2545 required pictures shown; 0 still to come.
 - Counted apart: 24/24 lord back-view tiles, 8/8 sheets, 24/24 pictures; 0 still to come. The EN42 trial passed.
-- 2685 logged calls (9 failed), 2709 attempts (33 failed), from 7 logs.
+- 2798 logged calls (10 failed), 2824 attempts (36 failed), from 7 logs.
 ## File names and work by code
 - `clean/Rouge lite Game - Round 5 <PIC> - Clean - <W>x<H>.webp`: delivered WebP, unchanged by this builder; later takes say `take <N>`.
 - `prompts/<PIC>_t<N>.txt`: exact words supplied to generation, where present.
@@ -18,7 +18,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
 - Reviewers: painter_ef leads; painter_cd is the second reviewer. A written fault from either is a review by a fresh reviewer who sees the style references.
 - True-size run screens: each is an edit of a fight frame built by code at the exact device pixels (`r5/tools/playview.py`, seed 742), so bodies keep their plan sizes; UI49 and UI50 are made wholly by code and their counts are MEASURED.
 - The run screens were not generated until the last menu picture of group 1 existed (11:00 AM MT), as the brief orders; they were then drawn at the working pick.
-- One page holds Rounds 3, 4 and 5 (Round 5 above Round 4). Groups open as the reader reaches them, so the page still opens quickly on a phone; a second page was not needed.
+- Round 5 has a page of its own; the first page keeps its address and holds Rounds 3 and 4; each links to the other. Cause, MEASURED: the host takes at most 5,000 files for one page, and the one page had grown to 6,169 files, so the upload of 11:44 AM MT left out the style sheet and 1,168 pictures and the page showed unstyled with pictures missing until it was put right. This is the remedy the brief names for a page too slow on a phone, used here for a different cause; it is root's working decision, not Brandon's rule. The Round 5 page carries the Round 3 and Round 4 tiles that Round 5 tiles are shown beside (118 and 23), so every beside picture opens there.
 - Ruling, strips: a floor measure over the pipeline's line is not a fault by itself (first ruled on AT8-4); a retake is asked only where a change of ground, camera or body can be pointed at.
 - Ruling, device shape: a device tile shown more than a tenth off its device's shape fails its test. Upright-phone pictures that came back 794x1981 (0.401 against the phone's 0.461) got one retake; where the retake came back the same, the better take is shown with the fault written on its tile (no loop).
 - UI28 moment 2 (defeat inside a boss ring): the plan gives the rule but no checked sample (SCREENS-run.md, Redraw brief F; BALANCE.md section 10). Drawn with a dash for every value the plan does not sample, the boss name the plan gives for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage.
@@ -411,7 +411,42 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - UI53-3_m3, take 1 fault: fails-test: the whole frame: Shown at 794x1981 (0.401 vs 0.461 upright phone; superseded by passing 852x1846 t2).
   - UI53-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI53-4_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
-- **UI54**: 0/4 tiles; 0/28 pictures.
+- **UI54**: 4/4 tiles; 28/28 pictures.
+  - Passed in: bg/fight_computer_hud.jpg
+  - Passed in: r5/refs/UI47-1.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT21-1_m3_t1.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA3 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT21-3_m3_t2.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT22-1_m3_t1.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT22-4_m3_t2.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA6 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT23-1_m1_t1.png
+  - Passed in: r5/refs/at/AT23-1_m2_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT23-4_m1_t1.png
+  - Passed in: r5/refs/at/AT23-4_m3_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r5/refs/at/AT24-1_m1_t1.png
+  - Passed in: bg/fight_ipad_hud.jpg
+  - Passed in: bg/fight_phone_hud.jpg
+  - Passed in: bg/fight_sideways_hud.jpg
+  - Working pick: Recommended (324 square L), working pick
+  - Plan gap: UI54: BALANCE.md section 10 has checked samples only for Borderland Keep, so the frame's HUD values (79 / 100, Level 21, 07:42, 624, 2,504) and crowd are kept for lands 2 to 8 (UNKNOWN for those lands and for the minute of each first meeting).
+  - Plan gap: UI54 LA4: Screen 19 gives the bracket no length; about 1.6 L is drawn as a working pick from the AT22-1 picture.
+  - Plan gap: UI54 LA7: the carrier's parent mark is drawn about 2 L long as in AT23-4 moment 3; Screen 19 gives no length.
+  - UI54-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
+  - UI54-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
+  - UI54-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
+  - UI54-3_m1, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461.
+  - UI54-3_m1, take 2 fault: fails-test: the whole frame: take 2 still returned 794x1981 (0.401 vs 0.461 upright phone); all land-rule text and art clean, closing on take 2 after one retake.
+  - UI54-3_m6, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461.
+  - UI54-3_m6, take 2 fault: fails-test: the whole frame: take 2 still returned 794x1981 (0.401 vs 0.461 upright phone); all land-rule text and art clean, closing on take 2 after one retake.
+  - UI54-3_m7, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461.
+  - UI54-3_m7, take 2 fault: fails-test: the whole frame: take 2 still returned 794x1981 (0.401 vs 0.461 upright phone); all land-rule text and art clean, closing on take 2 after one retake.
+  - UI54-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
 
 ## The two new lands
 - **EN28**: 4/4 tiles; 4/4 pictures.
@@ -1496,8 +1531,37 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Entry 1 adds a stretch of the PR12-1 stake wall down the left of the picture and a small neutral FX9-6 edge marker just inside it, where the body comes in.
   - Working pick: There are no danger marks on any picture. Deaths follow the house rule: a short dark brownish-red spray and dust, fading, with no pools; the last death key has nothing that reads as standing.
   - Plan gap: The opening pose is drawn from the card's Opening pose line. Whether it is the same pose the body's attack strips end on is for the reviewer to tick, as SHEETS-PLAN says; I do not hold those strips.
-- **AT85**: 0/3 tiles; 0/45 pictures.
-- **AT86**: 0/3 tiles; 0/42 pictures.
+- **AT85**: 3/3 tiles; 45/45 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg (floor, base only)
+  - Passed in: r3/refs/ACE1.png (style, base only)
+  - Passed in: r5/refs/cut3/EN5-1.png
+  - Passed in: r5/refs/cut3/EN5-2.png
+  - Passed in: r5/refs/cut3/EN5-3.png
+  - Passed in: r5/refs/PR12-1.webp (arena wall, Entry 1 only)
+  - Passed in: r5/refs/marks/FX9-6_m2_t1.webp (edge marker, Entry 1 only)
+  - Passed in: each strip's own base (first Rest moment), Entry 1 for later entry moments, and the anchor moment named in each prompt
+  - Working pick: Moments are numbered in card order: Entry, Rest, Opening pose, Flinch, Death (bosses 4, 3, 1, 3, 4; giants 3, 3, 1, 3, 4).
+  - Working pick: The base of each strip is its first Rest moment, drawn from the LA1 floor. Every other moment edits the base. Entry 2 onward edit Entry 1, so the stake wall holds. Flinch, death and entry moments from the second on are anchored on the moment before (the travel rule).
+  - Working pick: Entry 1 adds a stretch of the PR12-1 stake wall down the left of the picture and a small neutral FX9-6 edge marker just inside it, where the body comes in.
+  - Working pick: There are no danger marks on any picture. Deaths follow the house rule: a short dark brownish-red spray and dust, fading, with no pools; the last death key has nothing that reads as standing.
+  - Plan gap: The opening pose is drawn from the card's Opening pose line. Whether it is the same pose the body's attack strips end on is for the reviewer to tick, as SHEETS-PLAN says; I do not hold those strips.
+- **AT86**: 3/3 tiles; 42/42 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg (floor, base only)
+  - Passed in: r3/refs/ACE1.png (style, base only)
+  - Passed in: r5/refs/cut3/EN3-3.png
+  - Passed in: r5/refs/cut3/EN3-4.png
+  - Passed in: r5/refs/cut3/EN3-5.png
+  - Passed in: r5/refs/PR12-1.webp (arena wall, Entry 1 only)
+  - Passed in: r5/refs/marks/FX9-6_m2_t1.webp (edge marker, Entry 1 only)
+  - Passed in: each strip's own base (first Rest moment), Entry 1 for later entry moments, and the anchor moment named in each prompt
+  - Working pick: Moments are numbered in card order: Entry, Rest, Opening pose, Flinch, Death (bosses 4, 3, 1, 3, 4; giants 3, 3, 1, 3, 4).
+  - Working pick: The base of each strip is its first Rest moment, drawn from the LA1 floor. Every other moment edits the base. Entry 2 onward edit Entry 1, so the stake wall holds. Flinch, death and entry moments from the second on are anchored on the moment before (the travel rule).
+  - Working pick: Entry 1 adds a stretch of the PR12-1 stake wall down the left of the picture and a small neutral FX9-6 edge marker just inside it, where the body comes in.
+  - Working pick: There are no danger marks on any picture. Deaths follow the house rule: a short dark brownish-red spray and dust, fading, with no pools; the last death key has nothing that reads as standing.
+  - Plan gap: The opening pose is drawn from the card's Opening pose line. Whether it is the same pose the body's attack strips end on is for the reviewer to tick, as SHEETS-PLAN says; I do not hold those strips.
+  - Plan gap: Giant entries have 3 keys (SHEETS-PLAN: Entry 3), so the base is m4 (Rest 1).
+  - AT86-3_m12, take 1 fault: look-broken: giant's back and ground in front: Shows the log ram twice — one strapped on his back and a second dropped on the ground in front (unlike m11 where his back is bare once dropped); remove the duplicate log ram from his back.
+  - AT86-3_m13, take 1 fault: look-broken: giant's back and ground in front: Shows the log ram twice — one strapped on his back and a second dropped on the ground in front (unlike m11 where his back is bare once dropped); remove the duplicate log ram from his back.
 - **AT87**: 2/2 tiles; 9/9 pictures.
   - Passed in: r3/refs/LA1_pick.jpg
   - Passed in: r3/refs/ACE1.png
@@ -2504,8 +2568,29 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Phase-change tiles: before, change and after keys at 0.00, 0.85 and 1.70 s of lord_phase_break_s 2.0 s; the change moment passes both phase cut-outs.
   - Plan gap: The arena-scale marks (5.2 L line, 4.4 L line, 2.25 L slabs, 4.8 L triangle, 7.8 L sectors) do not fit one 16:9 frame at the Archon's lord size; the marks keep their shapes and the ratios to the body where they fit and run off the picture's edges otherwise. Code draws the real sizes from the card.
   - Plan gap: AT69-1: the sectors are drawn on the horizontal axis with the right one dotted; code picks the axis and which sector lingers.
-- **AT88**: 0/4 tiles; 0/24 pictures.
-- **AT89**: 0/3 tiles; 0/18 pictures.
+- **AT88**: 4/4 tiles; 24/24 pictures.
+  - Passed in: r3/refs/LA2_pick.jpg, LA3_pick.jpg, LA4_pick.jpg, r5/refs_b/att/LA5_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN59-2_t1, EN60-2_t1, EN61-2_t1, EN62-2_t1
+  - Passed in: each strip's own m1_t1 and the moment before
+  - Working pick: Defeat strips (LR92, SHEETS-PLAN AT88): six moments, one per death key K1 to K6 at 0.00 to 2.50 s, on the lords' phase III bodies (EN59-2, EN60-2, EN61-2, EN62-2, knight_builder_b's own). No danger mark; no rider; no gems (the ring's break into gems is FX10-1, not this strip).
+  - Working pick: Method: m1 from the land floor pick, ACE1 and the phase III cut-out; every later moment is an edit with m1 as image 1 (camera and floor), the body cut-out as image 2, and the moment before it as image 3, so each key keeps what has already happened.
+  - Working pick: Floors: LA2, LA3, LA4 picks (r3/refs) and LA5 pick (r5/refs_b/att). Lords drawn about half the picture's height (Lord 2.20 L).
+  - Plan gap: The method's later moments pass m1 plus the body and the mark moment; a defeat has no mark, so the moment before is passed in its place, as the travel strips' recovery passes the impact moment. Each tile's moments are therefore drawn one after another.
+  - Plan gap: AT88-3 K6 and AT88-2 K6 show the body gone or sunk, as the cards' keys say (an empty crown print; one ring of bubbles); 'the body stays one body' is read as no second figure.
+  - AT88-3_m2, take 1 fault: strip-drift: bottom-right scenery obelisk and flanking floating pillars: The background scenery obelisk tips/falls instead of staying locked to m1 while the Pharaoh's flanking floating stone pillars stay level; keep the background scenery obelisk upright and fixed like m1 and tilt the flanking floating pillars instead.
+  - AT88-3_m5, take 1 fault: strip-drift: bottom-right scenery obelisk and flanking floating pillars: The background scenery obelisk tips/falls instead of staying locked to m1 while the Pharaoh's flanking floating stone pillars stay level; keep the background scenery obelisk upright and fixed like m1 and tilt the flanking floating pillars instead.
+- **AT89**: 3/3 tiles; 18/18 pictures.
+  - Passed in: refs/at89/EN63-2_t1.webp: The Ashen Monarch phase III body cut-out
+  - Passed in: refs/at89/EN35-3_t1.webp: The Gloaming Queen phase III body cut-out
+  - Passed in: refs/at89/EN41-3_t1.webp: The Dawn Archon phase III body cut-out
+  - Passed in: refs/at89/PR12-6_t2.webp: Ashen Citadel arena floor and ring
+  - Passed in: refs/at89/PR9-1_t1.webp: Gloaming Glade arena floor and ring
+  - Passed in: refs/at89/PR9-2_t1.webp: Dawnreach Terrace arena floor and ring
+  - Working pick: 4:3 framing per defeat key so wide Phase III silhouettes (ember lance/censer, spread birch-ribbed gown, wide stone-blade wings) fit comfortably with room for each land's arena rim and floor cues.
+  - Working pick: Moment 1 uses each lord's passed-in Phase III body cut-out and land arena wall reference; Moments 2 to 6 edit Moment 1 directly (with the Phase III body cut-out as Image 2) so camera, floor, rim, and body stay locked across all six keys.
+  - AT89-1_m6, take 1 fault: strip-drift: Ashen Monarch body: Body rises back up into the m1 standing pose instead of staying collapsed on his knees from m5; chain m6 from m5 so the collapsed ash husk cools with the single ember at his hem.
+  - AT89-3_m6, take 1 fault: fails-test: central armoured Dawn Archon body: Wings dissolved cleanly, but the central armoured body, halo and spear popped back solid from m1 instead of finishing the golden-mote dissolution begun in m5; chain m6 from m5 so the whole figure dissolves with nothing standing.
 
 ### Lords from behind (drawn because the trial EN42 passed; 24 tiles, counted apart)
 - **LB1**: 3/3 tiles; 3/3 pictures.
@@ -3128,7 +3213,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - EN94-2 by code: EN32-2
   - EN94-3 by code: EN38-1
   - EN94-4 by code: EN38-2
-- **AT90**: 5/6 tiles; 15/18 pictures.
+- **AT90**: 6/6 tiles; 18/18 pictures.
   - Passed in: AT90-1_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-1_t1.png, r5/refs/marks/FX8-1_m3_t1.webp, r5/refs/veteran_poses/AT20-2_m8_t1.webp
   - Passed in: AT90-1_m2: r5/gen/AT90-1_m1_t1.png, r5/gen/EN92-1_t1.png, r5/refs/marks/FX8-1_m3_t1.webp
   - Passed in: AT90-1_m3: r5/gen/AT90-1_m1_t1.png, r5/gen/EN92-1_t1.png
@@ -3152,7 +3237,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - AT90-3 by code: EN92-3
   - AT90-4 by code: EN92-4
   - AT90-5 by code: EN92-5
-- **AT91**: 0/6 tiles; 3/18 pictures.
+- **AT91**: 6/6 tiles; 18/18 pictures.
   - Passed in: r3/refs/LA4_pick.jpg, LA5_pick.jpg, LA6_pick.jpg
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/clean/EN93-1..5_t1, EN93-6_t2 .webp
@@ -3160,7 +3245,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: pose keys r5/clean/AT26-3, AT26-6, AT27-1, AT27-3, AT27-6, AT28-1 (shown take)
   - Working pick: Veteran added beats (LR54, LR92), three moments each on the veteran trim body; the plain card strip I drew (AT26 to AT28) is passed in as the pose key, the shown take.
   - Working pick: Every danger line and ring ends inside the picture with its end visible.
-- **AT92**: 0/4 tiles; 3/12 pictures.
+- **AT92**: 4/4 tiles; 12/12 pictures.
   - Passed in: r4/gen/LA7_t1.png, LA8_t1.png
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/clean/EN94-1..4_t1.webp
