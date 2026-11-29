@@ -2,6 +2,8 @@
 
 Written on Nov 28, 2026, between about 5:20 and 9:11 PM MT, by Project Planner and its helpers, after Brandon's two messages of that evening. His words are whole in `PLAN.md`, under the headings Brandon's words of about 5:20 PM MT, Nov 28, 2026 and Brandon's words of about 5:42 PM MT, Nov 28, 2026. Where a file in this folder says message 37 it means the first of those, and message 38 the second.
 
+Three small corrections followed at about 9:20 PM MT the same evening: the wording of lead ruling LR73, section 18 of `GAME-PLAN-text.md`, and the answers under Questions for the team lead in `SCREENS-menus.md`. No rule, number or name changed.
+
 Whose it is. Everything in this folder is Project Planner's recommendation unless a line gives Brandon's own words in quotation marks with the date. He has not yet read this plan. Nothing here is a limit, a budget or a deadline of his, and anything he says overrides it. No part of the game is built, no build kit is written and no build chat is started.
 
 Labels: STATED (a source or a named file says so), MEASURED (counted or computed by a script, or read off a picture), UNKNOWN (not known), PROPOSAL (Project Planner's). MEASURED never means measured by play: nothing has been played.
