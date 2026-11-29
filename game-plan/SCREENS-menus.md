@@ -581,12 +581,14 @@ Review settings are test controls in `BALANCE.md`, not player-facing Options. Th
 
 ## Questions for the team lead
 
-| Issue | Two possible answers or reading |
-|---|---|
-| Menu and Store | Does Brandon confirm the working B layouts? Does the proposed New state or equipped title art stay? A is parked; Buy and the shared confirmation are settled. |
-| Realm details | Should the realm itself have a knight marker, and should lord flags vary by lord? The stage record itself follows LR14. |
-| Mounts and mutations | The ninth mount is to be drawn as candidates. Whether a lord's mount could also be bought stays on Brandon's list; do not draw a purchase path in the current earn-only plan. Confirm mutation names before final art. |
-| Decorative copy | Leave seals, the blank disk and unexplained outlines out. Do the two kit taglines have a place in live text, or are they swatch-only? |
+Answered by Project Planner at about 9:20 PM MT, Nov 28, 2026. The answers are Project Planner's, not Brandon's, except where a line says the choice is his.
+
+| Issue | Two possible answers or reading | Answer |
+|---|---|---|
+| Menu and Store | Does Brandon confirm the working B layouts? Does the proposed New state or equipped title art stay? A is parked; Buy and the shared confirmation are settled. | His to say. On the Store he leans to B (his words are near the top of this file). The main menu, A or B, is on his list (Systems §14), with B as the working pick (LR15). The New mark and the equipped rider in the title art stay as PROPOSALS of record M1; Round 5 draws them and he judges them on the picture. |
+| Realm details | Should the realm itself have a knight marker, and should lord flags vary by lord? The stage record itself follows LR14. | The flags vary: one flag for each lord, eight different flags (record W1; Brief for the painter, the row World map, realm). No file gives a lord's flag a design yet, so Round 5 makes each from its lord's look as a working pick. The knight marker on the realm is allowed and not required: where it is drawn it is the crimson rider of UI12-2, and it is never the only sign of the current land (the same row of the brief). He judges it on the picture. |
+| Mounts and mutations | The ninth mount is to be drawn as candidates. Whether a lord's mount could also be bought stays on Brandon's list; do not draw a purchase path in the current earn-only plan. Confirm mutation names before final art. | The ninth mount is his pick from six drawn candidates (LR72). Mounts are earned from lords and not sold, a working pick he can overrule (Systems §14, D32); no purchase path is drawn. The eighteen mutation names are in Systems §7 and are put to him with the plan. |
+| Decorative copy | Leave seals, the blank disk and unexplained outlines out. Do the two kit taglines have a place in live text, or are they swatch-only? | Left out, as record A1 says. The two taglines are swatch samples only: `GAME-PLAN-text.md` (section 17, the row for the kit swatch) places neither, so no screen carries them. |
 
 ## Decision records
 

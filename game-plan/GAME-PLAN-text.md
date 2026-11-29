@@ -1065,7 +1065,7 @@ UNKNOWN, not written here:
 
 - Ending prose after the last lord, and the names in the credits. SCREENS-menus says not to invent either; only the titles and buttons have keys.
 - The ninth mount's shown name, if the catalogue changes it; the text reads `{mount}` only.
-- The three boss signatures being rewritten (Great Roc, Ruin Arbalester, Gilded Hob-King): their Bestiary sentences name only what their kit shows and must be rechecked when the cards land.
+- Closed, not UNKNOWN any more: the boss signatures rewritten under LR73 (Great Roc, Ruin Arbalester, Marshal of Ruin, Gilded Hob-King). The cards landed, and Project Planner read the four Bestiary sentences in section 16 against the Signature, Sees and Can do lines of their cards in `boss-cards/` at about 9:20 PM MT, Nov 28, 2026: each sentence tells the play its card gives (Buck the Downdraft, Slag-Fused Groove, Empty the Banner, Pin the Shadow).
 
 Least sure, PROPOSAL:
 
