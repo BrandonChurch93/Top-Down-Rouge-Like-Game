@@ -1,0 +1,20 @@
+A single enemy cut-out for a 2D top-down action video game: the Giant Iron Juggernaut, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Ashen Citadel (cracked basalt bridge and courtyard, iron chains, charred battlements, glowing lava chasms), for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm ember light. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this same land (an ash-charred skeletal soldier), passed in for size and for the land's finish (rusted iron, charred cloth, ember-orange eyes) only: do not draw it and do not copy its design.
+IMAGE 3 is a 2.5x boss of this same land (two furnace-armoured wardens), passed in for size class and for the land's finish (blackened riveted iron, molten orange furnace glow, outline weight) only: do not draw it and do not copy its design.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+IMAGE 5 is the regular Iron Juggernaut of this land, the creature this giant is: draw this same creature, the same design, parts, colours and proportions, only grown to giant size with more fine detail. It must read at once as the Iron Juggernaut the player already knows.
+
+SIZE: the Giant Iron Juggernaut is a 2.5x body of this game: exactly the size class of the 2.5x enemy (IMAGE 3), 2.5 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play.
+
+THE LOOK: a massive hunched brute of dark cracked stone-and-iron hide, wearing a huge wedge-shaped barred iron furnace-grate helm with a single brow spike and orange furnace fire burning behind the vertical bars; oversized riveted iron pauldrons; huge spiked iron-plated gauntlets over bare rock-knuckled fists; a red-brown ragged loincloth with a pale cloth strip and a heavy iron waist chain; thick riveted iron greaves. It fights bare-fisted, with no weapon.
+
+SIZE IN THE GAME: giant size, about 2.0 L across and 2.3 L tall. (1 L is one horse's body length). Read at a glance: the Iron Juggernaut of the last picture passed in, grown huge: the same wedge-shaped barred furnace helm with its brow spike, oversized pauldrons and spiked gauntlet fists, no weapon.
+
+COLOUR: charred black basalt, blackened riveted iron, dark rust-brown leather and ash-grey cloth, lit by molten ember-orange and amber glow (seams, eyes, furnace fire), as on this land's drawn enemies, so it reads dark with orange light against the dark-grey basalt floor. Any red cloth is a dull deep brick or oxblood red, never bright. Lava and fire stay orange and amber, never red-pink. No magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

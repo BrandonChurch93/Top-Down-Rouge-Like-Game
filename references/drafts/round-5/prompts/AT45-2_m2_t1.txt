@@ -1,0 +1,15 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (PR18-2_m1); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 4: cue detail for this moment only (FX8-4:3); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 5: cue detail for this moment only (PR19-1); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 2, Travel, steps out of far arch: She alone has crossed from the near arch to the far arch, emerging toward the right just beyond its mouth. Keep both arches fixed at their original sites, thread taut, the near floor patch contained, and one small separate silver exit print just behind her. No duplicate courtier.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One exact body only. No rider, audience or duplicate. No text, number, signature, user interface, border, panel, gore or added flare. 

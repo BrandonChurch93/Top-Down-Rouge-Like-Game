@@ -1,0 +1,14 @@
+Paint one fixed-camera 16:9 opaque in-play keyframe.
+
+Image 1: land floor and camera angle; reframe onto open ground so no landscape focal point competes.
+Image 2: material painting method and lighting only; do not copy any figures, objects, framing, letters or layout.
+Image 3: sole body cut-out for exact anatomy, materials, colours and facing; replace its pose as directed.
+Image 4: cue detail for this moment only (PR18-2_m1); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, near and far arches appear: Stand at the near woven vine arch on the left, stepping toward its opening. Place the far arch three metres of apparent game space to its right as a thin silver outlined silhouette; one taut silver thread joins them. Keep the small unfilled silver horseshoe exit print separate at the far destination, a body width behind where she will emerge. A compact, flat hatched thorn patch under the near arch alone warns of contact; the far exit is clear.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One exact body only. No rider, audience or duplicate. No text, number, signature, user interface, border, panel, gore or added flare. 

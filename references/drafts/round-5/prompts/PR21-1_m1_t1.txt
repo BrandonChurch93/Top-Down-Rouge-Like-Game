@@ -1,0 +1,15 @@
+A single cut-out for a 2D top-down action video game, land Dawnreach Terrace: the Seraph of the Long Watch's statue head lying on the floor. One subject, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the Seraph of the Long Watch, which holds this statue head in its arms: draw only the head exactly as it is, lying on its own. Do not draw the Seraph.
+IMAGE 2 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+STYLE: this game's style as in the terrace pictures: bold crisp black ink outlines where there are edges, strong colour, fine painted detail, warm morning sun from the upper left.
+
+THE SUBJECT: the broken marble statue head the Seraph carries, now lying on its side on the floor as a solid block: pale veined marble with a gold-filled crack, a calm closed-eyed face, the broken neck edge rough grey. Seen from the game's camera.
+SIZE IN THE GAME: about 1.0 L across.
+It is a heavy solid object with its own volume, resting on the ground; keep its dark ink outline bold so the pale marble reads on a pale floor.
+
+This is harmless floor art or a harmless prop, never a warning: no red, no magenta, no pink, rose or crimson-pink anywhere, no warning stripes, no arrows, no hazard glow. Gold here is the quiet burnished gold of the terrace inlay.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor drawn around it, no cast shadow, no other scenery, no figures unless named, no text, no labels, no numbers, no letters, no border, no frame, no interface.

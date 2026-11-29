@@ -1,0 +1,18 @@
+A single cut-out for a 2D top-down action video game, land Dawnreach Terrace: the Thurifer's haul-back refill: the Charge lane refilling back toward him, the chain along its middle. One subject, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the censer chain line lying on the floor (the state before this one): the same chain and censer, same length, size and angle, now lying inside the lane.
+IMAGE 2 is the game's Charge lane danger mark (way A, with arrowheads), cut from a test picture: copy the mark's look only (its crimson-rose fill, bright border, chevrons). Do not draw the figures, the floor or the gem.
+IMAGE 3 is the same Charge lane danger mark (way B, a bright band sweeping along it as it fills), cut from a test picture: copy the filling look only. Do not draw the figures, the floor or the gem.
+IMAGE 4 is the Thurifer, who hauls the censer back, for the land only. Do not draw him.
+IMAGE 5 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+STYLE: this game's style as in the terrace pictures: bold crisp black ink outlines where there are edges, strong colour, fine painted detail, warm morning sun from the upper left.
+
+THE SUBJECT: the Charge lane danger mark as in the lane pictures passed in, running left to right, with the same chain and censer as IMAGE 1 lying along its middle: the thin dark blackened-bronze chain along the lane's centre line from its left end (his hand, not drawn) to the censer at the right end. The lane is refilling from its right (far) end back toward the left: the right half is filled crimson-rose with the bright sweeping band at its leading edge moving left, the left half shows only the lane's thin bright border, not yet filled. Chevrons in the lane point left, toward him. The chain stays a thin dark line, never the danger colour.
+SIZE IN THE GAME: the lane about 5 L long and 1.0 L wide; the censer about 0.7 L across.
+It lies perfectly flat on the ground plane (no thickness unless named), seen at the game's three-quarter top-down angle, so a circle on the floor shows as a wide oval.
+
+This is a DANGER MARK that warns of damage: its danger colour is exactly the deep crimson-rose #CD2449 of the marks passed in, used only on the mark itself. Keep the mark's form exactly as in the passed-in mark pictures (same border, fill, light and line weight); change only what is described. No other pink or magenta anywhere.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor drawn around it, no cast shadow, no other scenery, no figures unless named, no text, no labels, no numbers, no letters, no border, no frame, no interface.

@@ -1,0 +1,5 @@
+Edit the exact provided Venom Toad first-form cut-out EN14-4. Leave its pose, proportions, direction, warts, mouth and feet, transparency and complete silhouette intact. Change the toad's finishes, making the new tier obvious even without the spit: the entire upper body and all four limbs read DEEP SLATE-BLACK with clearly visible, muted dark-bronze scattered spots, not ochre, olive, orange, or yellow. Set the entire large textured throat sac apart in pale CHALK IVORY, almost white, NOT tan, ochre, or pink. Maintain the reference's bold ink linework and painted texture. Those are the only new body colors.
+
+The small magenta-crimson glob and short thread already suspended immediately in front of its mouth are a reserved in-game hazard cue. KEEP precisely that existing glob, shape, position, dimensions and magenta-crimson hue (#CD2449) unchanged. Do not recolor it green; it is the sole location where magenta-crimson is present. Do not add an effect, a new glob, or any other magenta.
+
+A single fictional illustrated game toad, full silhouette centered with margin, transparent alpha only. No floor, cast shadow, text, border or extra elements.

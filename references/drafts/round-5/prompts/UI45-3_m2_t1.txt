@@ -1,0 +1,17 @@
+Edit image 1 to show state 2 (the shared Buy confirmation dialog used from Store and Loadout, Save B) while keeping image 1's EXACT dimensions, aspect ratio, centred riveted dark-iron modal frame, wax-red crest emblem, gold divider ornament, and overall dialog scale completely consistent.
+Image 2 is the icon reference board (no text): use icon #11 (Row 2 Slot 5 / bottom-left flaming orange fire ring — Pyre Nova).
+Image 3 (UI47-1) is the kit swatch for the single round gold coin plate and warm antique-gold primary button.
+
+Exact changes from image 1:
+1. Dimmed background behind the modal: replace the dimmed Resume screen with a softly darkened, softly blurred dark-iron Store/Loadout screen backdrop (no legible background text except one crisp top-right dark-iron coin wallet plate showing the painted gold coin and "4,825" from Save B).
+2. Modal interior (inside the exact centred dark-iron frame from image 1):
+   - Top row inside modal: small warm parchment square card displaying the painted flaming fire-ring icon of Pyre Nova (#11 from image 2) beside or above the bold gold serif title "Pyre Nova".
+   - Directly below the title: a centred price badge displaying one painted round gold coin icon beside crisp bold gold numerals "400".
+   - Beneath the gold divider line, crisp warm-ivory serif body text: "Adds to card choices on every level. Not a starter."
+   - Bottom action buttons (stacked full-width CANCEL above BUY):
+     - Dark-iron bevelled button with gold border: "CANCEL"
+     - Warm burnished antique-gold primary button with dark ink or crisp bright ivory serif text: "BUY"
+
+Every single allowed legible word on this screen (and NO other text anywhere): "4,825", "Pyre Nova", "400", "Adds to card choices on every level. Not a starter.", "CANCEL", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "ABANDON", NO "CONFIRM", NO "EXCHANGE", NO "PURCHASE", NO "STORE", NO "LOADOUT", NO "ROUGELITE", NO second currency or gems.
+Every letter and digit must be sharp, high-contrast, properly spaced, and spelled verbatim.

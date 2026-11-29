@@ -1,0 +1,13 @@
+Edit image 1 to show state 4 (a locked-item tip prompt naming what opens a locked mount, land, or land armour) while keeping image 1's EXACT dimensions, aspect ratio, centred riveted dark-iron modal frame, gold trim, and overall kit craft consistent.
+Image 2 is the Stable screen (UI41, showing Giant Boar locked) — use image 2 softly dimmed and blurred under a 70% dark charcoal scrim as the parent screen behind the foreground modal.
+Image 3 (UI47-1) is the kit swatch for the forged cast-iron padlock emblem and dark-iron BACK button.
+
+Exact foreground modal interior (clean, compact, centred):
+- At the top centre inside the modal frame: a crisp painted forged cast-iron padlock emblem (closed lock shackle, subtle metallic highlight, matching image 3's padlock — NO extra word like LOCKED).
+- Directly below the padlock, bold warm gold serif primary unlock cause: "Beat Castellan Vane"
+- Directly beneath a delicate thin gold divider line, crisp warm-ivory serif location line: "Borderland Keep • Level 10"
+- At the bottom centre, a single clean dark-iron bevelled button with warm gold rim and centred gold/ivory serif label: "BACK"
+
+Every single allowed foreground word on this modal (and NO other foreground text anywhere): "Beat Castellan Vane", "Borderland Keep • Level 10", "BACK".
+FORBIDDEN WORDS (must NOT appear anywhere in the foreground modal): NO "LOCKED", NO "UNLOCK", NO "REQUIREMENT", NO "BUY", NO "ABANDON", NO "CANCEL", NO "CONFIRM", NO "OK", NO "CLOSE", NO price or coin, NO "ROUGELITE".
+Every foreground letter and digit must be sharp, high-contrast, properly spaced, and spelled verbatim.

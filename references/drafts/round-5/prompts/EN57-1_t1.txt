@@ -1,0 +1,19 @@
+A single enemy cut-out for a 2D top-down action video game: the Marshal of Ruin, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Ashen Citadel (cracked basalt bridge and courtyard, iron chains, charred battlements, glowing lava chasms), for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm ember light. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this same land (an ash-charred skeletal soldier), passed in for size and for the land's finish (rusted iron, charred cloth, ember-orange eyes) only: do not draw it and do not copy its design.
+IMAGE 3 is a 2.5x boss of this same land (two furnace-armoured wardens), passed in for size class and for the land's finish (blackened riveted iron, molten orange furnace glow, outline weight) only: do not draw it and do not copy its design.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+
+SIZE: the Marshal of Ruin is a 2.5x body of this game: exactly the size class of the 2.5x enemy (IMAGE 3), 2.5 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play.
+
+THE LOOK: a tall armoured siege commander in blackened riveted plate, an ash-scorched mantle and a spiked iron crown-helm; fierce orange eyes burn inside its narrow visor slit. In his right gauntlet a broad notched iron greatsword held angled across his front; in his left hand a tall iron-shafted burning citadel banner planted upright beside him: tattered deep brick-red cloth with a glowing ember-orange eight-pointed sigil, small flames and sparks along its tattered hem.
+
+SIZE IN THE GAME: boss size, about 1.5 L across, 2.4 L tall to the crown (the banner rises higher, about 3.2 L). (1 L is one horse's body length). Read at a glance: a blackened-plate commander in a spiked crown-helm, a notched greatsword in the right hand, a tall burning banner with an eight-pointed ember sigil planted in the left. The banner cloth is dull brick-red, never pink, never the bright crimson of the hero's cloak.
+
+COLOUR: charred black basalt, blackened riveted iron, dark rust-brown leather and ash-grey cloth, lit by molten ember-orange and amber glow (seams, eyes, furnace fire), as on this land's drawn enemies, so it reads dark with orange light against the dark-grey basalt floor. Any red cloth is a dull deep brick or oxblood red, never bright. Lava and fire stay orange and amber, never red-pink. No magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface. The whole banner, its flames and its shaft stay inside the picture.

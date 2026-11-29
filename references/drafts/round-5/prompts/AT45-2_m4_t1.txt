@@ -1,0 +1,14 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (PR18-2_m2); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 4: travel or landing anchor: copy the body position and contact point where this moment left it, not the first moment's position.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 4, Reaction, held open then mask lifted: At the exit footing in the travel or landing anchor's she is caught, narrow gown's panels trembling, both hands raising the slipped half-mask back towards her face; the bow hangs low against her bent arm. Both arches lie wilted at their original sites, trail thread broken. No damage warning or other figure.
+
+This moment has no damage warning. Any described cue stays neutral or naturally coloured; no magenta, pink, crimson, hazard fill or bright warning ring anywhere.
+
+One exact body only. No rider, audience or duplicate. No text, number, signature, user interface, border, panel, gore or added flare. 

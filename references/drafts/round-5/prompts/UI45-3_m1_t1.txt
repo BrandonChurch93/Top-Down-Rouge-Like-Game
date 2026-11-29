@@ -1,0 +1,14 @@
+Painted dark-fantasy medieval heraldic game UI modal overlay, matching image 1's EXACT dimensions and aspect ratio and image 2's (UI47-1) dark-iron, corner rivets, fine warm-gold border lines, and wax-red crimson button materials.
+Background: take image 1 (the Resume Run screen) and dim it smoothly with a dark translucent veil (about 70% dark charcoal scrim, softly blurred) so it clearly reads as the parent Resume screen behind the popup while keeping all focus on the foreground modal. Do NOT rewrite or invent any new words in the dimmed background.
+
+Foreground centred confirmation dialog (Tall upright phone layout (exact 1179:2556 proportions matching image 1). Full-width centred modal panel (~88% of width) with generous padding; full-width stacked or clearly separated large touch buttons at the bottom: CANCEL above or left, distinct deep crimson CONFIRM below or right.):
+- Heavy dark cast-iron rectangular panel with chamfered bevelled corners, small dark rivets, fine inner warm-gold ornamental trim, subtle crimson top accent diamond, and soft dark drop shadow over the dimmed background.
+- Top centred gold serif title (clean, crisp, bold): "ABANDON THIS RUN?"
+- Beneath a thin horizontal gold divider line, crisp warm-ivory serif body text centred cleanly with generous margins: "You keep 266 gold. No survival or clear bonuses."
+- Bottom action row with two distinct, clearly separated bevelled buttons:
+  - Safe cancel button (dark iron plate with warm antique-gold rim and crisp gold/ivory serif label): "CANCEL"
+  - Destructive confirm button (deep crimson wax-red fill #A01316 with warm gold rim and crisp ivory serif label): "CONFIRM"
+
+Every single allowed foreground word on this modal (and NO other foreground text anywhere): "ABANDON THIS RUN?", "You keep 266 gold. No survival or clear bonuses.", "CANCEL", "CONFIRM".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "WARNING", NO "ARE YOU SURE", NO "OK", NO "YES", NO "NO", NO "EXIT", NO "355", NO "ROUGELITE".
+Every foreground letter must be sharp, high-contrast, properly spaced, and spelled verbatim.

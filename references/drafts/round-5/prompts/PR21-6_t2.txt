@@ -1,0 +1,18 @@
+A single cut-out for a 2D top-down action video game, land Dawnreach Terrace: the Arbiter of Rays' gold spark patch. One subject, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the game's striped lingering patch danger mark (full fill), cut from a test picture: copy the patch's look exactly (its oval, bright rim, diagonal crimson-rose stripes). Its dark caltrops are replaced as described. Do not draw the grass.
+IMAGE 2 is the Arbiter of Rays, whose light leaves these sparks: the sparks' gold is the gold of its halo and rays. Do not draw the Arbiter.
+IMAGE 3 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+STYLE: this game's style as in the terrace pictures: bold crisp black ink outlines where there are edges, strong colour, fine painted detail, warm morning sun from the upper left.
+
+THE SUBJECT: the striped lingering patch exactly as in the patch picture passed in (same oval, bright rim, diagonal crimson-rose stripes, with see-through gaps between them), but its dark caltrops are replaced by scattered small bright gold sparks: about fifteen small four-point gold star sparks and tiny gold flecks resting on and just above the patch, some brighter than others. Nothing outside the rim.
+SIZE IN THE GAME: the same size as the striped patch in its picture, about 2.2 L across.
+It lies perfectly flat on the ground plane (no thickness unless named), seen at the game's three-quarter top-down angle, so a circle on the floor shows as a wide oval.
+
+SEE-THROUGH: the patch is a mark laid over the floor, not a disc of ground. Between the crimson-rose stripes the patch is see-through: the gaps between the stripes are fully transparent (at most a very faint thin wash of the same crimson-rose), so the land's own floor shows through when it is placed in the game. Draw no earth, sand, dirt, grass, stone or any ground texture inside the patch or anywhere; the tan earth in IMAGE 1 is that test picture's floor, not part of the mark. Only the stripes, the bright rim and the nails or sparks are opaque.
+
+This is a DANGER MARK that warns of damage: its danger colour is exactly the deep crimson-rose #CD2449 of the marks passed in, used only on the mark itself. Keep the mark's form exactly as in the passed-in mark pictures (same border, fill, light and line weight); change only what is described. No other pink or magenta anywhere.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor drawn around it, no cast shadow, no other scenery, no figures unless named, no text, no labels, no numbers, no letters, no border, no frame, no interface.

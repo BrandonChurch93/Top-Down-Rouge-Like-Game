@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a twilight fae glade of deep green moss and short grass with faint pale paths; standing stones, bluebells and roots only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ring-Weaver: a bare-headed, pale-faced hovering fae weaver with long pale hair in a narrow sleeveless charcoal-plum shroud, encircled mid-air by three tilted floating tan woven-willow hoops orbiting her torso like an armillary sphere, thin pale-gold threads running between her bare outstretched hands. She floats a little above the ground, bare feet hanging. Match image 3's exact design. Ignore its grey background. The Ring-Weaver hovers left of centre, facing right, and is about one third of the picture's height; her shadow lies on the moss below her. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Landing ring (FX6-7, the fill grows from the centre) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+MARK LOOK (image 5): it shows the look of the neutral broken spawn circles (FX9-4) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the danger disk (Landing ring): a round danger disk on the ground centred a little ahead (to the right) of her, about two and a half of her body-heights across (radius 1.20 L), seen in perspective as a wide flat ellipse. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the full rim is drawn; the bright fill is a small disk at the centre. the two child circles: two small broken rings (three short pale arcs each) inside the danger disk, one in its upper half and one in its lower half, each about half her height across. They are separate from the danger disk and never coloured like it. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: just appeared, crisp and pale.
+
+THE POSE, moment 1 (W1): Wind-up 1: she raises both bare hands, palms up, the hoops turning slowly.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

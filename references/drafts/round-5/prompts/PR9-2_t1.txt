@@ -1,0 +1,11 @@
+An arena wall picture for a 2D top-down action video game: the boss-fight ring wall of the land Dawnreach Terrace, standing on that land's own floor, wide 16:9 landscape image, seen from the game's camera.
+
+IMAGE 1 is the Dawnreach Terrace land picture: keep its floor, its camera, its light and its framing exactly; the ring wall is added onto its open pale blue-grey marble terrace, and everything else stays as it is.
+IMAGE 2 is the knight on his horse in the game's camera view, for the camera angle and for one L only (he is about 1 L long, 1 L being one horse's body length; he would be about 7% of the picture's width). Do not draw him.
+
+THE RING WALL: one round ring, 12 L across (the boss arena, radius 6 L), centred in the picture: about half the picture's width from its left edge to its right edge, and seen at the game's three-quarter top-down angle so it lies on the floor as a wide oval. The inside of the ring is clear open floor.
+The wall is the terrace's own thin gold floor inlay lifting into light: a thin unbroken gold inlay ring on the marble, and rising straight up from it all the way round a thin, even, translucent curtain of pale gold-white light about 1 L tall, fading out at its top, with faint fine vertical light threads in it; the marble shows through the light.
+
+It reads as a harmless wall, a boundary, never as a danger mark: the light is pale warm gold and white, thin and calm, quieter than any warning mark. No magenta, pink, rose, red or crimson-pink anywhere, and no warning stripes, arrows or shapes inside the ring.
+
+No text, no labels, no numbers, no interface, no border. No knight, no horse, no enemies, no figures.

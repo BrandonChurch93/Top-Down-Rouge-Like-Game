@@ -1,0 +1,19 @@
+Edit image 1 (the Store screen) to switch to the CARD FRAMES tab (Save B, showcasing Riveted Iron card frame).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "STORE", single top-right gold coin wallet plate "4,825"), all six category tabs in the exact same positions ("WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH"), overall panel geometry, vertical scrollbar, and bottom BUY button placement COMPLETELY STILL and unchanged.
+Image 2 is the 3-frame reference board (no text): left Riveted Iron (dark forged iron plates with heavy square riveted corner brackets), middle Carved Oak (carved oak leaf and acorn wood relief with iron corner straps), right Gold Filigree (fine ornamental gold curls over black enamel with glowing amber corner gems).
+Image 3 (UI47-1) is for the Standard Frame clean dark-iron & warm-gold card border and kit consistency.
+
+Exact changes from image 1:
+1. Tab bar: move the glowing warm gold active highlight from "ARMOUR" to "CARD FRAMES".
+2. Stock grid (replaces the 4 armour cards inside the exact same 2x2 grid):
+   - Top-left card (standard dark-iron border): thumbnail of Standard Frame (clean dark-iron card border with fine warm-gold inner trim, blank dark interior, NO text inside thumbnail), ivory label "Standard Frame", crisp label "OWNED".
+   - Top-right card (FOCUSED with bright glowing warm-gold border): thumbnail of Riveted Iron frame (left of image 2, blank dark interior), gold label "Riveted Iron", gold coin + "400".
+   - Bottom-left card (standard dark-iron border): thumbnail of Carved Oak frame (middle of image 2, blank dark interior), ivory label "Carved Oak", gold coin + "400".
+   - Bottom-right card (standard dark-iron border): thumbnail of Gold Filigree frame (right of image 2, blank dark interior), ivory label "Gold Filigree", gold coin + "400".
+3. Preview pane (inside the exact same preview box):
+   - Large upright showcase preview of the **Riveted Iron** card frame (exact match to left of image 2: dark hammered iron plates, heavy bolted square corner brackets, clean upper artwork window displaying a simple painted steel greatsword emblem on warm parchment, and clean dark lower text panel left blank with decorative thin gold lines — NO fake stats or extra words inside the sample card!).
+   - Bottom primary antique-gold action button in the exact same position: "BUY" + painted round gold coin + "400".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Standard Frame", "OWNED", "Riveted Iron", "Carved Oak", "Gold Filigree", "400", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "Tourney Champion", NO "Old Legion", NO "Borderland Keep", NO "Crowned Marshal", NO "Beat Castellan Vane", NO "ACHIEVEMENT", NO "700", NO "800", NO "EXCHANGE", NO "Weapon", NO "GREATSWORD", NO fake card stats, NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

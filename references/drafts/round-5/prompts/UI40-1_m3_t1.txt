@@ -1,0 +1,19 @@
+Edit image 1 (the Store screen) to switch to the DYES tab (Save B, showcasing Azure and gold dye).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "STORE", single top-right gold coin wallet plate "4,825"), all six category tabs in the exact same positions ("WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH"), overall panel geometry, vertical scrollbar, and bottom BUY button placement COMPLETELY STILL and unchanged.
+Image 2 is the 2x2 dye subject board (no text): top-left Original Colours (base silver-steel Knight's Plate), top-right Azure and gold (rich saturated azure blue plate with bright polished warm gold trim, crimson sunburst cloak), bottom-left Patterned Damascus steel (alternating graphite and silver water-grain bands), bottom-right Obsidian Ember dye (blackened charcoal-obsidian plate with glowing narrow amber seams).
+Image 3 (UI47-1) is for dark-iron/gold kit consistency.
+
+Exact changes from image 1:
+1. Tab bar: move the glowing warm gold active highlight from "ARMOUR" to "DYES".
+2. Stock grid (replaces the 4 armour cards inside the exact same 2x2 grid):
+   - Top-left card (standard dark-iron border): Original Colours knight (top-left of image 2), ivory label "Original Colours", crisp label "OWNED".
+   - Top-right card (FOCUSED with bright glowing warm-gold border): Azure and gold knight (top-right of image 2), gold label "Azure and gold", gold coin + "250".
+   - Bottom-left card (standard dark-iron border): Patterned Damascus steel knight (bottom-left of image 2), ivory label "Patterned Damascus steel", gold coin + "400".
+   - Bottom-right card (LOCKED, slightly dimmed): Obsidian Ember dye knight (bottom-right of image 2), ivory label "Obsidian Ember dye", small cast-iron padlock beside gold "ACHIEVEMENT" and neat line directly below reading "Unbroken Oath: 0 of 8".
+3. Turning-plinth preview pane (KEEP the exact same circular stone-and-gold turntable plinth and the two curved gold 45-degree turn arrows!):
+   - Replace the rider on the plinth with the large mounted knight wearing **Azure and gold** dye (exact match to top-right of image 2: saturated azure blue steel plate with polished warm gold trim, crimson plume, crimson sunburst cloak, bay warhorse with crimson sunburst horse cloth).
+   - Bottom primary antique-gold action button in the exact same position: "BUY" + painted round gold coin + "250".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Original Colours", "OWNED", "Azure and gold", "250", "Patterned Damascus steel", "400", "Obsidian Ember dye", "ACHIEVEMENT", "Unbroken Oath: 0 of 8", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "Tourney Champion", NO "Old Legion", NO "Borderland Keep", NO "Crowned Marshal", NO "Beat Castellan Vane", NO "Dawnbringer", NO "700", NO "800", NO "EXCHANGE", NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

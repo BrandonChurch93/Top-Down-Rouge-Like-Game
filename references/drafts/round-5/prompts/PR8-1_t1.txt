@@ -1,0 +1,13 @@
+A single prop cut-out for a 2D top-down action video game: the Colonnade column of the land Dawnreach Terrace, one prop only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the Colonnade column exactly as it stands in the Dawnreach Terrace land picture: draw this same prop, same design, materials, colours and light, lifted out whole on its own.
+IMAGE 2 is the whole Dawnreach Terrace land picture, for drawing style, camera and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left. Draw nothing else from it.
+IMAGE 3 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+VIEW: the same three-quarter top-down game camera as the land picture, looking down at about 45 degrees.
+
+THE PROP: one standing white marble column of the terrace colonnade: a square stepped marble plinth, a gold torus ring at the base, a fluted white marble shaft with fine grey veins and thin gold veins, and an ornate gilt capital of curled leaves on top, standing alone (no arch, no neighbouring columns).
+SIZE IN THE GAME: about 0.8 L across the plinth and about 3 L tall.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor around it, no cast shadow, no other scenery, no text, no labels, no numbers, no border, no frame, no interface. No magenta, pink, rose or crimson-pink anywhere.

@@ -1,0 +1,16 @@
+Edit image 1 to show state 3 (the Upgrades Refund confirmation dialog, Save A with active saved run) while keeping image 1's EXACT dimensions, aspect ratio, centred riveted dark-iron modal frame, wax-red crest emblem, and gold ornament style consistent (slightly taller inside if needed so both text paragraphs breathe comfortably).
+Image 2 (UI47-1) is the kit swatch for materials, coin plate, and buttons.
+
+Exact changes from image 1:
+1. Dimmed background behind the modal: replace the dimmed Resume screen with a softly darkened, softly blurred medieval forge/Upgrades backdrop (warm dark charcoal stone and faint glowing forge embers, no legible background text except one crisp top-right dark-iron coin wallet plate showing the painted gold coin and "1,997" from Save A).
+2. Modal interior (inside the riveted dark-iron modal frame):
+   - Top centred bold gold serif title: "REFUND UPGRADES?"
+   - Beneath a thin horizontal gold divider line, crisp warm-ivory serif paragraph: "You get 2,260 gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned."
+   - Directly below that paragraph, inside a slim dark warm-amber bordered inset note box: "Your saved run keeps the upgrades it started with. Charges it has spent stay spent."
+   - Bottom action buttons (stacked full-width CANCEL above REFUND):
+     - Dark-iron bevelled button with gold border: "CANCEL"
+     - Deep crimson wax-red fill (#A01316) bevelled button with warm gold rim and clean centred ivory serif label "REFUND" (plain clean button text only — NO empty circle or badge inside the button!).
+
+Every single allowed legible word on this screen (and NO other text anywhere): "1,997", "REFUND UPGRADES?", "You get 2,260 gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.", "Your saved run keeps the upgrades it started with. Charges it has spent stay spent.", "CANCEL", "REFUND".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "REFUND TRAINING?", NO "ABANDON", NO "CONFIRM", NO "266", NO "FREE", NO "ROUGELITE", NO vacant circle icon inside the REFUND button.
+Every letter and digit must be sharp, high-contrast, properly spaced, and spelled verbatim.

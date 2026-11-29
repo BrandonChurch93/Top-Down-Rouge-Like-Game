@@ -1,0 +1,19 @@
+Edit image 1 (the Store screen) to switch to the BANNERS tab (Save B, showcasing Charging Boar banner).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "STORE", single top-right gold coin wallet plate "4,825"), all six category tabs in the exact same positions ("WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH"), overall panel geometry, vertical scrollbar, and bottom BUY button placement COMPLETELY STILL and unchanged.
+Image 2 is the 3-banner reference board (no text): left Charging Boar (black charging boar on diagonal gold and oxblood swallowtail banner), middle White Tower (bone-white stone tower on slate-blue and charcoal swallowtail banner), right Silver Crescent (upturned silver crescent moon on midnight blue and black swallowtail banner).
+Image 3 (UI47-1) is for dark-iron/gold kit consistency.
+
+Exact changes from image 1:
+1. Tab bar: move the glowing warm gold active highlight from "ARMOUR" to "BANNERS".
+2. Stock grid (replaces the 4 armour cards inside the exact same 2x2 grid):
+   - Top-left card (standard dark-iron border): shallow-swallowtail deep crimson banner displaying a bright gold sunburst emblem, ivory label "Crimson Standard", crisp label "OWNED".
+   - Top-right card (FOCUSED with bright glowing warm-gold border): Charging Boar banner (left of image 2), gold label "Charging Boar", gold coin + "200".
+   - Bottom-left card (standard dark-iron border): White Tower banner (middle of image 2), ivory label "White Tower", gold coin + "200".
+   - Bottom-right card (standard dark-iron border): Silver Crescent banner (right of image 2), ivory label "Silver Crescent", gold coin + "200".
+3. Preview pane (inside the exact same preview box):
+   - Large detailed painted **Charging Boar** shallow-swallowtail heraldic banner (exact match to left of image 2: black boar charging across diagonal burnished gold and deep oxblood fabric, hanging cleanly from a dark-iron crossbar with gold finials above the dark showcase plinth; omit horse).
+   - Bottom primary antique-gold action button in the exact same position: "BUY" + painted round gold coin + "200".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Crimson Standard", "OWNED", "Charging Boar", "White Tower", "Silver Crescent", "200", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "Tourney Champion", NO "Old Legion", NO "Borderland Keep", NO "Crowned Marshal", NO "Beat Castellan Vane", NO "ACHIEVEMENT", NO "700", NO "800", NO "EXCHANGE", NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

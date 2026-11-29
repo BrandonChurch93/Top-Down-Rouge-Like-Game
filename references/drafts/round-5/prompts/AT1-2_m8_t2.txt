@@ -1,0 +1,13 @@
+Edit image 1 to show moment 8 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts; only its pose and its place change, as below. No other figures.
+
+WHERE IT STANDS (image 2): image 2 is the moment just before this one, after the charge. The Ogre has charged across the floor and stands at the far right end of the charge, in exactly the spot where image 2 shows it, on the right side of the picture. It stays there in this moment: draw it at the right lane end, in the same place on the floor as in image 2, NOT back at its starting spot on the left where image 1 shows it. The dust of image 2 may thin out.
+
+BODY (image 3): image 3 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE MARK: gone. The danger mark of image 1 is no longer on the ground; the ground under it is plain, the same ground as around it.
+
+THE POSE, moment 8: Recovery 2: it drives the club's head down into the ground to stop itself, both hands on the haft. The pose must be clearly different from image 2's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

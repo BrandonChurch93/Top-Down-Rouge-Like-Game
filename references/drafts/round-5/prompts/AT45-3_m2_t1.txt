@@ -1,0 +1,13 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (PR18-3_m1); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 2, Strike, bursts leave two buds: Extend the throwing arm and tip the bonnet back. At the precise two original ring centres, settle two ochre buds into the moss, each with one narrow plum-grey dotted growth perimeter. The warning rims are gone; the little bud dots never use pink. No new actor.
+
+This moment has no damage warning. Any described cue stays neutral or naturally coloured; no magenta, pink, crimson, hazard fill or bright warning ring anywhere.
+
+One exact body only. No rider, audience or duplicate. No text, number, signature, user interface, border, panel, gore or added flare. 

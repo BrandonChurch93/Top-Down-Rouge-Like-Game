@@ -1,0 +1,27 @@
+Painted dark-fantasy medieval heraldic game UI screen: the Store (Layout B, ARMOUR tab active, Save B).
+Image 1 (UI47-1) is the kit swatch: use its dark forged iron panels, bevelled corner rivets, warm antique-gold trim lines, focused bright-gold ring, locked dimmed card with cast-iron padlock, wax-red sunburst seal, and single round gold coin plate.
+Image 2 (UI16-2) is for Layout B Store structure ONLY — its old words ("EXCHANGE", "1,240", "600", "900", "BLIGHTED MIRE", "FROSTPEAK PASS") and 5-tab bar are STALE and MUST be replaced as specified below.
+Image 3 is the 2x2 armour subject board (no text): top-left Tourney Champion (high half-moon silver/gold jousting shoulder guard, crimson sunburst cloak), top-right Old Legion (transverse Roman brush crest, overlapping pewter shoulder bands), bottom-left Borderland Keep (battlement helm crest, steel plate), bottom-right Crowned Marshal (gold coronet, double crimson plume, three-sun cloak).
+
+Layout & Device Shape: Computer widescreen 16:9 layout following image 2's (UI16-2) clean two-column Store composition: full-width top header bar, single horizontal row of ALL SIX category tabs below the header, 2x2 item stock grid with vertical scrollbar on the left (~56% width), and large turning-plinth preview + BUY button on the right (~42% width).
+
+Exact screen regions and verbatim text:
+1. Top header bar:
+   - Left: dark-iron back arrow button.
+   - Centre: crimson wax-seal emblem with gold laurel sprigs and bold gold serif title "STORE".
+   - Right: single dark-iron gold coin wallet plate displaying painted round gold coin + "4,825" (ONE currency only!).
+2. Category tab bar (ALL SIX tabs clearly visible and spelled verbatim):
+   - "WEAPONS", "ARMOUR" (ACTIVE tab: glowing warm burnished gold highlight), "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH".
+3. Stock grid (2x2 grid of 4 riveted dark-iron armour cards + slim gold vertical scrollbar on the right edge):
+   - Top-left card (FOCUSED with bright glowing warm-gold border): Tourney Champion rider (top-left of image 3); gold serif label "Tourney Champion"; gold coin + "700".
+   - Top-right card (available, standard dark-iron border): Old Legion rider (top-right of image 3); ivory serif label "Old Legion"; gold coin + "800".
+   - Bottom-left card (LOCKED, slightly dimmed): Borderland Keep rider (bottom-left of image 3); ivory serif label "Borderland Keep"; small forged cast-iron padlock icon beside/above crisp text "Beat Castellan Vane".
+   - Bottom-right card (LOCKED, slightly dimmed): Crowned Marshal rider (bottom-right of image 3); ivory serif label "Crowned Marshal"; small forged cast-iron padlock icon beside gold label "ACHIEVEMENT" and neat line directly below it reading "Dawnbringer: 9 of 80".
+4. Turning-plinth preview pane:
+   - Large detailed painting of the mounted knight wearing Tourney Champion armour (exact match to top-left of image 3: high half-moon jousting shoulder guard with gold-and-ivory edge, closed jousting helm, crimson sunburst cloak, bay warhorse with crimson sunburst horse cloth) perched cleanly on a bevelled circular stone-and-gold turntable plinth.
+   - Flanking the left and right base of the circular plinth: two crisp curved antique-gold 45-degree rotation arrows (left-curving arrow on left, right-curving arrow on right).
+   - Directly below the plinth, wide burnished antique-gold primary button with crisp bold serif label: "BUY" + painted round gold coin + "700".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Tourney Champion", "700", "Old Legion", "800", "Borderland Keep", "Beat Castellan Vane", "Crowned Marshal", "ACHIEVEMENT", "Dawnbringer: 9 of 80", "BUY".
+FORBIDDEN WORDS AND ELEMENTS (must NOT appear anywhere): NO "EXCHANGE", NO "1,240", NO "600", NO "900", NO "BLACKWOOD WEALD", NO "BLIGHTED MIRE", NO "FROSTPEAK PASS", NO "OWNED" (all 4 shown cards are buyable or locked), NO "DEED ONLY", NO gems/rubies/cash, NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

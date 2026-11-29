@@ -1,0 +1,16 @@
+A single cut-out for a 2D top-down action video game, land Dawnreach Terrace: the Colossus's loose drum lying on the floor, with its neutral roll line. One subject, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the Colossus of the Gate, the boss whose column this drum comes from: draw one drum exactly like the drums of its column (its marble, gold bands and cracks). Do not draw the Colossus.
+IMAGE 2 is the terrace's marble floor with its gold inlay, cut from the land picture, for the gold inlay's look, material and light only. Do not draw the marble floor.
+IMAGE 3 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+STYLE: this game's style as in the terrace pictures: bold crisp black ink outlines where there are edges, strong colour, fine painted detail, warm morning sun from the upper left.
+
+THE SUBJECT: one loose marble column drum from the Colossus's broken column lying on its side on the floor: dark blue-grey marble veined with black, cracks filled with gold, gold bands, both round gold ends gleaming. At right angles to its long axis (the way it would roll) lies one thin, straight, quiet gold line on the floor, about 4 L long, centred on the drum, showing the way it would roll.
+SIZE IN THE GAME: the drum 1.0 L long and 0.7 L across; the line about 4 L long and very thin.
+The drum is a solid low object with its own volume; the roll line lies flat on the ground plane under and through it.
+
+This is harmless floor art or a harmless prop, never a warning: no red, no magenta, no pink, rose or crimson-pink anywhere, no warning stripes, no arrows, no hazard glow. Gold here is the quiet burnished gold of the terrace inlay.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor drawn around it, no cast shadow, no other scenery, no figures unless named, no text, no labels, no numbers, no letters, no border, no frame, no interface.

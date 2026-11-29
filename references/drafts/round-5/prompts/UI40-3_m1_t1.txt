@@ -1,0 +1,23 @@
+Edit image 1 (the Store screen) to switch to the WEAPONS tab (Save B, showing revealed found weapon Pyre Nova).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "STORE", single top-right gold coin wallet plate "4,825"), all six category tabs in the exact same positions ("WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH"), overall panel geometry, vertical scrollbar, and bottom BUY button placement COMPLETELY STILL and unchanged.
+Image 2 is the weapon icon board (no text): #1 Greatsword (broad steel blade), #2 Knight's Lance (steel lance with crimson pennon), #11 Pyre Nova (flaming orange fire ring), #12 Rune Stones (dark stone with glowing blue-white lightning runes).
+Image 3 (UI47-1) is for dark-iron/gold kit consistency.
+
+Exact changes from image 1:
+1. Tab bar: remove the glowing gold active highlight from "ARMOUR" (returns to dark iron) and apply the glowing warm gold active highlight to "WEAPONS".
+2. Stock grid (replaces the 4 armour cards inside the exact same stock panel):
+   - Top row (2 cards, standard dark-iron borders):
+     - Top-left card: Greatsword icon (#1 from image 2), ivory label "Greatsword", crisp label "OWNED".
+     - Top-right card: Knight's Lance icon (#2 from image 2), ivory label "Knight's Lance", gold coin + "200".
+   - Slim horizontal section divider bar across the middle of the stock grid reading in clean gold serif: "Found weapons".
+   - Bottom row (2 cards below "Found weapons"):
+     - Bottom-left card (FOCUSED with bright glowing warm-gold border): Pyre Nova flaming-ring icon (#11 from image 2), gold label "Pyre Nova", gold coin + "400".
+     - Bottom-right card (standard dark-iron border): Rune Stones icon (#12 from image 2), ivory label "Rune Stones", gold coin + "400".
+3. Preview pane (replaces the mounted armour preview inside the exact same preview box):
+   - Large crisp painted Pyre Nova flaming fire-ring icon (#11 from image 2) mounted on an ornate dark-iron-and-parchment showcase medallion above the plinth area (NO horse, NO rotation arrows needed).
+   - Directly below the medallion: bold gold serif name "Pyre Nova", crisp warm-ivory line "A ring of flame spreads from you and pushes foes back.", and neat helper line "Adds to card choices on every level. Not a starter."
+   - Bottom primary antique-gold action button in the exact same position: "BUY" + painted round gold coin + "400".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Greatsword", "OWNED", "Knight's Lance", "200", "Found weapons", "Pyre Nova", "400", "Rune Stones", "A ring of flame spreads from you and pushes foes back.", "Adds to card choices on every level. Not a starter.", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "Tourney Champion", NO "Old Legion", NO "Borderland Keep", NO "Crowned Marshal", NO "Beat Castellan Vane", NO "ACHIEVEMENT", NO "700", NO "800", NO "EXCHANGE", NO "Fireball", NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

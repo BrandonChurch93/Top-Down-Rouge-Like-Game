@@ -1,0 +1,19 @@
+Edit image 1 (the Store screen) to switch to the HORSE CLOTH tab (Save B, showcasing Midnight Chevrons horse cloth).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "STORE", single top-right gold coin wallet plate "4,825"), all six category tabs in the exact same positions ("WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH"), overall panel geometry, vertical scrollbar, and bottom BUY button placement COMPLETELY STILL and unchanged.
+Image 2 is the 2x2 horse cloth subject board (no text): top-left Crimson Sunbursts (warm crimson cloth with gold sunbursts and braided hem), top-right Midnight Chevrons (deep midnight-blue horse cloth with silver band and low silver chevron pattern), bottom-left Pine Leaves (pine-green horse cloth with gold paired-leaf hem), bottom-right Amber Steps (amber-ochre horse cloth with charcoal stepped border).
+Image 3 (UI47-1) is for dark-iron/gold kit consistency.
+
+Exact changes from image 1:
+1. Tab bar: move the glowing warm gold active highlight from "ARMOUR" to "HORSE CLOTH".
+2. Stock grid (replaces the 4 armour cards inside the exact same 2x2 grid):
+   - Top-left card (standard dark-iron border): mounted horse wearing Crimson Sunbursts cloth (top-left of image 2), ivory label "Crimson Sunbursts", crisp label "OWNED".
+   - Top-right card (FOCUSED with bright glowing warm-gold border): mounted horse wearing Midnight Chevrons cloth (top-right of image 2), gold label "Midnight Chevrons", gold coin + "300".
+   - Bottom-left card (standard dark-iron border): mounted horse wearing Pine Leaves cloth (bottom-left of image 2), ivory label "Pine Leaves", gold coin + "300".
+   - Bottom-right card (standard dark-iron border): mounted horse wearing Amber Steps cloth (bottom-right of image 2), ivory label "Amber Steps", gold coin + "300".
+3. Turning-plinth preview pane (KEEP the exact same circular stone-and-gold turntable plinth and the two curved gold 45-degree turn arrows!):
+   - Replace the rider on the plinth with the large mounted knight in base steel Knight's Plate and crimson sunburst cloak riding the bay warhorse draped in **Midnight Chevrons** horse cloth (exact match to top-right of image 2: rich midnight-blue barding cloth with silver band and crisp silver chevron hem).
+   - Bottom primary antique-gold action button in the exact same position: "BUY" + painted round gold coin + "300".
+
+Every single allowed word on this screen (and NO other text anywhere): "STORE", "4,825", "WEAPONS", "ARMOUR", "DYES", "BANNERS", "CARD FRAMES", "HORSE CLOTH", "Crimson Sunbursts", "OWNED", "Midnight Chevrons", "Pine Leaves", "Amber Steps", "300", "BUY".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "Tourney Champion", NO "Old Legion", NO "Borderland Keep", NO "Crowned Marshal", NO "Beat Castellan Vane", NO "ACHIEVEMENT", NO "700", NO "800", NO "EXCHANGE", NO "ROUGELITE".
+Every letter and digit must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.
