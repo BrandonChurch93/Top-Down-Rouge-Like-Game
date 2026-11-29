@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The hound is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of this mark at this stage only; do not copy its figures, ground or size.
+
+THE MARK: the Charge lane: one straight rectangle on the ground, starting at the hound's front feet and running straight right a little longer than the hound's body, and about two fifths as wide as the hound is long, with a square end. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the two chevrons have slid a third of the way down the lane.
+
+THE POSE, moment 2 (W2): Wind-up 2: hips drop and the hind legs gather under the body. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

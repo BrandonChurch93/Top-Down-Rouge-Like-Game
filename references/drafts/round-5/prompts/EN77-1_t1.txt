@@ -1,0 +1,14 @@
+A single boss cut-out for a 2D top-down action video game: Seraph of the Long Watch, a boss of Dawnreach Terrace, in its STRONGER FORM; one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Dawnreach Terrace, for drawing style and light only. Do not draw its floor or scenery.
+IMAGE 2 is the plain form of Seraph of the Long Watch, already drawn: keep exactly its design, pose, materials, colours, face and proportions, and draw it at this same size; add only the part described.
+IMAGE 3 is the knight on his horse in the game's camera view, for the camera angle only. Do not draw him.
+
+VIEW: the same view and facing as IMAGE 2, seen slightly from above as in play.
+
+THE ONE CHANGE: the same boss as IMAGE 2 with one added part: EIGHT wings instead of six: one more pair of the same dark feathered wings, so four pairs fan out; and the halo above is lit bright gold, with a gold glow showing through the blindfold band. Nothing else changes. The added part must read at a glance at small size, as large and bold as the boss's main parts.
+
+STYLE: exactly the style of IMAGE 2: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface. No magenta, pink, rose, crimson or red anywhere.

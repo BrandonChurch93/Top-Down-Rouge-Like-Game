@@ -1,0 +1,23 @@
+Painted dark-fantasy medieval heraldic game UI screen: WORLD MAP showing the dramatic FOG-LIFTING moment over BLACKWOOD WEALD immediately after beating Castellan Vane (Save B post-Vane handoff).
+Image 1 (UI47-1) is the kit swatch: dark iron header frame, wax-red sunburst seal, gold trim, small forged cast-iron padlock icon.
+Image 2 (UI12-1 take 2) is the exact painted top-down realm map style (stone road, dark iron/gold land plaques, crimson-and-gold lord flags, swirling silver-grey fog over unreached regions) — EXTEND it cleanly to include all eight lands!
+Image 3 (LA7) shows the distinct look of Land 7 GLOAMING GLADE (teal moss, pale white twisted roots, spiral standing stones, blooming vine arch).
+Image 4 (LA8) shows the distinct look of Land 8 DAWNREACH TERRACE (sunlit pale marble terrace, golden birch trees, clear blue pools, white cloud edge).
+
+Layout & Device Shape: 4:3 iPad tablet layout showing ALL EIGHT lands along the winding painted realm road across the full map in spacious, readable geographic tiers (BORDERLAND KEEP, BLACKWOOD WEALD, BLIGHTED MIRE, SCORCHED WASTES, FROSTPEAK PASS, ASHEN CITADEL, GLOAMING GLADE, DAWNREACH TERRACE).
+
+Exact screen header & all 8 land states (EVERY name and count verbatim):
+1. Top header bar: left dark-iron back arrow button, centred crimson wax sunburst seal with gold laurels and bold gold serif title "WORLD MAP". (NO wallet/coin bar.)
+2. All 8 painted regions along the winding stone road, each with a clean riveted dark-iron/gold name plaque + count pill + small crimson-gold lord flag:
+   - "BORDERLAND KEEP" | "10/10" — completely clear, sunlit green hills & stone castle keep, golden cleared pennant, NO fog, NO padlock.
+   - "BLACKWOOD WEALD" | "0/10" — HERO MOMENT: luminous silver-gold fog clouds visibly curling back and lifting outward from the ancient dark twilight oak woods, warm golden light breaking across the newly revealed road and unlocked lord flag! NO padlock on Blackwood Weald!
+   - "BLIGHTED MIRE" | "0/10" — shrouded in dense cool grey fog, small cast-iron padlock beside its dimmed plaque.
+   - "SCORCHED WASTES" | "0/10" — shrouded in dense cool grey fog over desert ruins, small cast-iron padlock beside its dimmed plaque.
+   - "FROSTPEAK PASS" | "0/10" — shrouded in dense cool grey fog over snowy peaks, small cast-iron padlock beside its dimmed plaque.
+   - "ASHEN CITADEL" | "0/10" — shrouded in dense cool grey fog over volcanic fortress, small cast-iron padlock beside its dimmed plaque.
+   - "GLOAMING GLADE" | "0/10" — shrouded in dense cool grey fog over teal mossy root-grove and spiral stones (image 3), small cast-iron padlock beside its dimmed plaque.
+   - "DAWNREACH TERRACE" | "0/10" — shrouded in dense cool grey fog over high marble terraces and cloud edge (image 4), small cast-iron padlock beside its dimmed plaque.
+
+Every single allowed word on this screen (and NO other text anywhere): "WORLD MAP", "BORDERLAND KEEP", "10/10", "BLACKWOOD WEALD", "0/10", "BLIGHTED MIRE", "SCORCHED WASTES", "FROSTPEAK PASS", "ASHEN CITADEL", "GLOAMING GLADE", "DAWNREACH TERRACE".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "3/10", NO "UNLOCKED", NO "NEW LAND", NO "CONTINUE", NO "LOCKED", NO "ROUGELITE".
+Every single plaque label and fraction must be sharp, uncluttered, unobstructed by fog, and spelled verbatim.

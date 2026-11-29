@@ -1,0 +1,13 @@
+Edit image 1 to show moment 5 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The gargoyle may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Landing ring (FX6-6, two bright ticks turn round a still rim) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the landing ring: a round danger disk on the ground in the middle of the picture, a little right of centre, about one and a third times as wide as the gargoyle's spread wings, seen in perspective as a flat ellipse; two short bright tick marks sit on its rim. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the ticks have come nearly full circle.
+
+THE POSE, moment 5 (S1): Strike 1: wings pinched tight, it dives steeply down toward the centre of the disk, now low above it; its shadow is almost under it at the disk. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

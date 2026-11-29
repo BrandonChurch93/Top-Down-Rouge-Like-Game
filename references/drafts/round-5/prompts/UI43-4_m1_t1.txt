@@ -1,0 +1,22 @@
+Painted dark-fantasy medieval heraldic game UI screen: the Codex — BESTIARY grid (state 1).
+Image 1 (UI47-1) is the kit swatch: dark forged iron frames, bevelled corner rivets, warm antique-gold borders, bright gold focused border, cast-iron padlock icon, and wax-red sunburst seal.
+Image 2 (UI15-1 take 2) is the exact visual reference for the Bestiary grid, its five slain Borderland Keep enemy portraits (Boar Raider with cleaver & buckler, winged grey stone Gargoyle Hound, Ogre-Knight with spiked mace & door shield, hooded Brigand Crossbowman, animal-headed Siege Sapper with lit barrel), and its ten dark locked enemy silhouettes with small lower-right padlocks.
+
+Layout & Device Shape: Wide sideways phone layout matching image 3's EXACT 2556:1179 full-bleed canvas proportions (fill edge-to-edge with dark-iron UI, NO black bars). Compact top Codex header bar (back arrow, crimson wax seal + CODEX, ARMOURY, BESTIARY active gold, ACHIEVEMENTS); below header, crisp 5-column by 3-row Bestiary grid (15 visible portrait tiles) with slim vertical gold scrollbar on the right edge.
+
+Exact screen regions and verbatim text:
+1. Top Codex header bar (clean, balanced, matching UI42 and UI44):
+   - Left: dark-iron back arrow button, crimson wax sunburst seal with golden laurel sprigs, bold gold serif title "CODEX".
+   - Right (or neatly tucked below title on upright phone): three sibling section tabs — "ARMOURY", "BESTIARY" (ACTIVE tab: glowing warm antique gold fill/border), "ACHIEVEMENTS".
+2. Bestiary index grid (15 visible framed tiles inside one riveted dark-iron panel + slim vertical gold scrollbar along the right edge):
+   - First 5 tiles (slain Borderland Keep enemies — crisp full-colour painted portraits from image 2, NO printed names or text labels on any tile):
+     1. Boar Raider (boar warrior with butcher's cleaver & round shield)
+     2. Gargoyle Hound (winged grey stone hound — FOCUSED with a bright warm glowing gold selection ring!)
+     3. Ogre-Knight (broad armoured ogre with spiked mace & tall shield)
+     4. Brigand Crossbowman (green-hooded crossbowman)
+     5. Siege Sapper (animal-headed sapper carrying lit powder barrel)
+   - Remaining 10 tiles (unmet enemies): dark shadowed fantasy monster silhouettes on dark charcoal-brown card interiors, each with a small forged cast-iron padlock in its lower-right corner and NO printed text.
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS".
+FORBIDDEN WORDS (must NOT appear anywhere): NO enemy names on the tiles, NO "SLAIN", NO "176", NO "LOCKED", NO "DEEDS", NO numbers, NO "ROUGELITE".
+Every header letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

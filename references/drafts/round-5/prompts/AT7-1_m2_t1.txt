@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the neutral aura ring (FX9-5) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the rally ring: one large broken ring of thin warm bone-white line (a few short gaps in it) on the ground centred on the herald's feet, wide enough to span about two thirds of the picture's width, seen in perspective as a flat ellipse. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: at its full width, its line crisp.
+
+THE POSE, moment 2 (W2): Wind-up 2: he draws a deep breath, chest and ribs lifting, the banner cloth on his back hanging taut. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

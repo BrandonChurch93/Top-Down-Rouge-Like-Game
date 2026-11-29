@@ -1,0 +1,15 @@
+Edit image 1 to show moment 6 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. The only other figures are the two rising Redcap Cutthroats, one in each child circle.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the neutral broken spawn circles (FX9-4) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE SUMMONED BODY (image 4): it is the design of the Redcap Cutthroats that rise here, given only for their parts and colours; match it exactly and ignore its grey background and pose.
+
+THE MARKS: the danger disk (Landing ring): gone; the ground where it lay is plain, the same ground as around it. the two child circles: two small broken rings (three short pale arcs each) inside the danger disk, one in its upper half and one in its lower half, each about half her height across. They are separate from the danger disk and never coloured like it. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: fading around the rising bodies.
+
+THE POSE, moment 6 (S2): Strike 2: fists still shut. In each child circle the head and shoulders of a Redcap Cutthroat rise out of the moss. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,22 @@
+Edit image 1 (the Codex Bestiary screen) to show state 6: the earned NAMED ELITE Bestiary entry for IRONCLAD CAPTAIN.
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, and top Codex header bar (left back arrow, crimson wax sunburst seal with gold laurels, "CODEX", "ARMOURY", "BESTIARY" active glowing gold, "ACHIEVEMENTS") COMPLETELY STILL and unchanged in the exact same positions.
+Image 2 is the EXACT character art of the Ironclad Captain (EN3-1: towering blackened-plate knight with plumed barrel-visor helm, torn crimson cloak, golden ground aura ring at his feet, raised notched curved falchion, and crimson-rimmed kite shield with a vertical gold rib).
+Image 3 (UI15-2) is for sunlit Borderland Keep flagstone courtyard background mood ONLY (do NOT copy the hound or any text from image 3!).
+Image 4 (UI47-1) is for kit materials.
+
+Layout below the unchanged Codex header: Sideways phone wide compact two-pane detail layout (exact 1846x852 proportions matching image 1): framed painted portrait panel on the left (~44% width) and wide dark-iron detail card on the right (~54% width) with neat scrolling lore area and crisp footer bar.
+1. Portrait panel: rich painted portrait of the towering blackened-plate Ironclad Captain (exact match to image 2: plumed barrel-visor helm, torn crimson cloak, raised notched falchion, crimson-rimmed kite shield, subtle warm golden aura ring on the ground) standing on sunlit Borderland Keep flagstones with ruined stone arches behind him.
+2. Detail card (riveted dark iron with fine warm-gold inner trim):
+   - Top decorative crimson wax seal with gold laurel sprigs.
+   - Bold gold serif heading: "IRONCLAD CAPTAIN"
+   - Thin gold horizontal divider, crisp ivory subtitle: "BORDERLAND KEEP"
+   - Exact verbatim two-sentence Bestiary lore paragraph in crisp warm-ivory serif:
+     "Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright."
+   - Two clean side-by-side dark-iron attack badges directly above the footer reading verbatim in crisp gold/ivory serif:
+     "Shield-Wall Rally"  |  "Heavy Cleave"
+   - Bottom class footer bar divided into three neat cells by thin vertical gold rules (class words ONLY, NO numbers):
+     "HEALTH ELITE" | "DAMAGE HEAVY" | "SPEED WALK"
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "IRONCLAD CAPTAIN", "BORDERLAND KEEP", "Once sergeant-at-arms to Castellan Vane, he still drills brigands and boars alike with the flat of his notched falchion. Even dying in the mud, his troops stand taller while that battered kite shield stays upright.", "Shield-Wall Rally", "Heavy Cleave", "HEALTH ELITE", "DAMAGE HEAVY", "SPEED WALK".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "SLAIN", NO "37", NO raw stat numbers, NO "GARGOYLE", NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

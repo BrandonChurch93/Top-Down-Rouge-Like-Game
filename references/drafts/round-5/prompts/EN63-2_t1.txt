@@ -1,0 +1,19 @@
+A single lord cut-out for a 2D top-down action video game: The Ashen Monarch, the lord of Ashen Citadel, in its Phase III; one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Ashen Citadel, for drawing style and light only. Do not draw its floor or scenery.
+IMAGE 2 is The Ashen Monarch in Phase I, the drawn base of this lord: keep exactly its design, materials, colours, face or mask, weapon and proportions, and draw it at this same size; change only the pose and the phase changes described, so its outline clearly differs from Phase I.
+IMAGE 3 is The Ashen Monarch in Phase II (drawn just before this one): the changes that Phase II made stay unless this phase changes them again.
+IMAGE 4 is the knight on his horse in the game's camera view, for the camera angle only. Do not draw him.
+
+SIZE: the same body as Phase I (IMAGE 2), a lord of this game, about 2.2 L long in the game (1 L is one horse's body length). The same outline weight and size of detail as IMAGE 2.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play, as in IMAGE 2.
+
+THE LORD: the citadel's war king, a furnace with a man inside: a low battlement helm with a furnace grille, blackened plate, a torn scorched cloak, a massive ember lance and a chained, spiked iron censer (as drawn in IMAGE 2).
+
+THIS PHASE: Phase III: the grille slits and the plate seams glow bright orange like a bellows, light breaking through the seams up the body; the lance low and planted; the cape dropped, exposing the glowing furnace back; the censer dragged low on a hanging chain until it strikes the ground. Ember art is orange and amber, never red-pink.
+
+STYLE AND COLOUR: exactly the style and colours of IMAGE 2: bold crisp black ink outlines, strong colour, fine painted detail. No magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure (weapon, cloak, floating parts included) inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no water, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

@@ -1,10 +1,10 @@
 # Round 5 reference drafts
-Updated Nov 29, 2026, 10:20 AM MT. Nothing here is approved or locked.
+Updated Nov 29, 2026, 10:38 AM MT. Nothing here is approved or locked.
 The project's file title is Rouge lite Game; the title inside the pictures is DUSK KNIGHT.
 ## Counts (MEASURED)
-- 330/811 tiles complete, 85/216 sheets showing art, 481/2545 required pictures shown; 2064 still to come.
+- 436/811 tiles complete, 118/216 sheets showing art, 905/2545 required pictures shown; 1640 still to come.
 - Counted apart: 0/24 lord back-view tiles, 0/8 sheets, 0/24 pictures; 24 still to come. The EN42 trial passed.
-- 544 logged calls (5 failed), 557 attempts (18 failed), from 7 logs.
+- 962 logged calls (5 failed), 976 attempts (19 failed), from 7 logs.
 ## File names and work by code
 - `clean/Rouge lite Game - Round 5 <PIC> - Clean - <W>x<H>.webp`: delivered WebP, unchanged by this builder; later takes say `take <N>`.
 - `prompts/<PIC>_t<N>.txt`: exact words supplied to generation, where present.
@@ -87,7 +87,17 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Four section tabs (Weapons, Evolved Forms, Relics, Fusions) sit inside the Armoury pane with 15 visible grid slots + vertical scrollbar for all 18 weapons, uniform dark-iron borders (no rarity rims, LR8), and no Buy button in Codex.
   - Working pick: State 1 (Save A) focuses Greatsword showing its Crimson Oath evolution recipe plus the unseen Pyre Nova lock ('Not yet found / Found on Borderland Keep • Level 5'); State 2 (Save B) edits State 1 in place to reveal Pyre Nova and Rune Stones, focus Pyre Nova ('Revealed. Buy it in the Store or Loadout.'), show Pyre Nova + Hourglass -> Pyre of Kings, and show Knight's Lance + Iron Bulwark -> Unbroken Charge under a separate Fusions box.
   - Working pick: Built r5/blockouts/UI42_icons_board.png by code from Round 3 base/relic icons and Round 4 evolved/fused icons (WE-EV6-1, WE-EV8-2, WE-FU3-1).
-- **UI43**: 0/4 tiles; 0/24 pictures.
+- **UI43**: 4/4 tiles; 24/24 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI15-1 take 2 - Clean - 1672x941.png: grid layout & portraits
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI15-2 - Clean - 1672x941.png: Gargoyle Hound portrait & split layout (stale SLAIN 37, sample lore, and raw numbers replaced)
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png & EN6 take 2 - Clean - 1672x941.png
+  - Passed in: r5/blockouts/UI43_weald_trio.png, UI43_briar_thrall.png, UI43_captain.png: cropped Round 3 enemy references (EN12, EN3-1)
+  - Passed in: r5/gen/UI43-<d>_m1_t1.png passed into m2..m6
+  - Working pick: All six states hold the Codex header bar (CODEX, ARMOURY, BESTIARY active, ACHIEVEMENTS) completely still per device by passing m1 into m2..m6.
+  - Working pick: Follows SCREENS-menus.md line 467 strictly: omits any invented SLAIN count (retired UI15-2's sample SLAIN 37) and replaces raw numbers with Spine class words (HEALTH/DAMAGE/SPEED).
+  - Working pick: Uses exact verbatim two-sentence Bestiary lore from ENEMIES-rosters.md (Gargoyle Hound, Briar Thrall, Ironclad Captain) and ENEMIES-lords.md (Castellan Vane), and exact run.hud.land_rule_la2 copy on the Blackwood Weald land page.
+  - Plan gap: No checked per-enemy kill count exists in Saves A or B for Gargoyle Hound, Briar Thrall, Castellan Vane, or Ironclad Captain (SCREENS-menus.md line 467); SLAIN tally line intentionally omitted rather than invented.
 - **UI44**: 4/4 tiles; 4/4 pictures.
   - Passed in: r5/refs/UI47-1.png: interface kit swatch
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI15-3 - Clean - 1672x941.png: Achievements row/bar layout only (mock tasks, 12/40, DONE, and chest/banner/frame rewards replaced)
@@ -110,7 +120,17 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: m3 uses GAME-PLAN-text.md's exact menu.upgrades.refund_title (REFUND UPGRADES?), menu.upgrades.refund_body (2,260 gold back), and full menu.upgrades.refund_saved (including 'Charges it has spent stay spent.'), with no vacant circle in the REFUND button.
   - Working pick: m4 omits any invented heading word (such as LOCKED) and pairs the forged padlock emblem directly with Beat Castellan Vane, Borderland Keep • Level 10, and BACK so Back keeps focus on the locked item.
   - Plan gap: Minor wording alignment: SCREENS-menus.md line 528 omits the second sentence 'Charges it has spent stay spent.' from menu.upgrades.refund_saved, whereas owning file GAME-PLAN-text.md line 397 includes both sentences; followed GAME-PLAN-text.md.
-- **UI46**: 0/4 tiles; 0/24 pictures.
+- **UI46**: 4/4 tiles; 24/24 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch
+  - Passed in: r5/blockouts/UI46_giant_boar.png (MO7-1) & UI46_gryphon.png (MO12-3)
+  - Passed in: r4/refs/cut/KN1-1.png: Dusk Knight on Campaign ending (m4)
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI12-1 take 2 - Clean - 1671x941.png, LA7, LA8
+  - Passed in: r5/gen/UI46-<d>_m1_t1.png passed into m3; r5/gen/UI46-<d>_m2_t1.png passed into m6
+  - Working pick: m3 (Gryphon) is edited directly from m1 (Giant Boar) per device so the Mount won layout holds still; m6 (Fully open map) is edited directly from m2 (Fog lifting over Blackwood Weald) per device so all eight land positions and plaque layouts hold still.
+  - Working pick: m2 and m6 extend UI12-1 take 2 to all eight lands, adding Gloaming Glade (LA7) and Dawnreach Terrace (LA8).
+  - Working pick: m6 shows 10/10 on all eight lands because reaching and beating the Dawn Archon (Land 8 Level 10) mathematically requires clearing Levels 1..10 of every prior land under the Win-the-level-before and lord-gate rules.
+  - Plan gap: Ending prose is UNKNOWN (GAME-PLAN-text.md menu.ending.title; SCREENS-menus.md line 531); m4 intentionally contains only DUSK KNIGHT and CONTINUE with pure dawn illustration and zero invented prose.
+  - Plan gap: Contributor credit names are UNKNOWN (GAME-PLAN-text.md menu.credits.title; SCREENS-menus.md line 531); m5 intentionally contains only CREDITS, BACK, and WORLD MAP with an ornamental empty scroll frame and zero invented names.
 - **UI47**: 1/1 tiles; 1/1 pictures.
   - Passed in: game/references/drafts/round-4/clean UI17-1: the picked kit swatch, for materials and arrangement only
   - Passed in: r5/refs/boards/saveA_build_icons.png: the ten icons of save A's build in slot order, made by code from the Round 3 icon cut-outs (WE1-1, WE1-3, WE3-1, WE1-4, WE2-4, WE3-3, PA2-2, PA1-2, PA1-6, PA1-1)
@@ -124,8 +144,41 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Save A saved checkpoint (Borderland Keep, Level 4, Saved time 04:30, exact 6-weapon + 4-relic ranked build strip matching UI47-1).
   - Working pick: State 2 (boss-restart state) generated by editing each device's own state 1 image so backdrop, panel geometry, icons, pip counts, and buttons hold still while adding the amber-gold boss-restart notice.
   - Working pick: Warm amber-gold trim used for the informational boss-restart notice (never enemy danger magenta #CD2449).
-- **UI49**: 0/4 tiles; 0/4 pictures.
-- **UI50**: 0/2 tiles; 0/6 pictures.
+- **UI49**: 4/4 tiles; 4/4 pictures.
+  - Passed in: r5/base/ground1..9_t1.png (drawn ground, prompt UI50_ground.txt)
+  - Passed in: r5/base/knight_mut_t1.png (prompt UI49_knight_mut.txt)
+  - Passed in: r5/refs/cut3: EN1-1, EN1-3, EN3-1, EN4-1, EN6-1 (picked cut-outs)
+  - Working pick: Made by code, not drawn as one picture (root's working pick): a drawn picture cannot hold exact pixel sizes, so each body is its picked cut-out, scaled by code to the plan's drawn length at the device's pixels per L, on ground drawn for this round. Each picture is the exact device size.
+  - Working pick: Drawn at the working view size, Recommended (324 square L). If Brandon picks Close or Wide, the four are made again by code at that size, as new takes.
+  - Working pick: The knight wears War Barding and Wings of Light, as Screen 25's check note asks; the piece was drawn for this sheet from the picked knight (KN1-1) and the mutation pictures (MU5-2, MU6-5 take 2).
+  - Working pick: The elite's steady gold rim and dark outer line (LR70) are drawn by code around the picked Ironclad Captain; the gold ground ring of his Round 3 cut-out is taken off by code.
+  - Working pick: On the upright phone the six figures stand in two rows of three; on the other three shapes they stand in one row.
+  - Plan gap: game-plan/BALANCE-feel.md sections 1 and 4 and SCREENS-run.md Screen 25 give the knight's full sprite as 1.71 x 0.95 L (137 x 76 px on the computer). The picked knight cut-out, set so that the horse's core body is 1.00 L as the same table says, measures about 1.8 x 1.25 L with lance, cloak and tail. The body length was followed; the full-sprite figure is not met.
+  - Plan gap: SCREENS-run.md Screen 25: '0.60 L Landing circle' does not say radius or diameter. Read as the diameter.
+  - Plan gap: SCREENS-run.md Screen 25 asks for a '0.18 L enemy bolt'; the Crossbowman's card gives its bolt line as 0.22 L wide. The 0.18 L of Screen 25 was followed here.
+  - Plan gap: SCREENS-run.md Screen 25, Lord row: 2.20 L is taken as head to feet; the halberd rises above that.
+  - UI49-1 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 80.0 px per L (324 square L). MEASURED: the horse's core body is 80 px long; the whole knight sprite is 145 x 99 px.
+  - UI49-2 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 98.5 px per L (324 square L). MEASURED: the horse's core body is 99 px long; the whole knight sprite is 179 x 122 px.
+  - UI49-3 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 96.4 px per L (324 square L). MEASURED: the horse's core body is 96 px long; the whole knight sprite is 175 x 120 px.
+  - UI49-4 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 96.4 px per L (324 square L). MEASURED: the horse's core body is 96 px long; the whole knight sprite is 175 x 120 px.
+- **UI50**: 2/2 tiles; 6/6 pictures.
+  - Passed in: r5/base/ground1..9_t1.png (drawn ground, prompt UI50_ground.txt)
+  - Passed in: r5/base/knight_mut_t1.png (prompt UI49_knight_mut.txt)
+  - Passed in: r5/base/hud_parts_t1.png (prompt UI50_hud_parts.txt, in the UI47-1 kit)
+  - Passed in: r5/refs/cut3: EN1-1 to EN1-5, EN2-1, EN2-2, EN3-1 (picked cut-outs); PA3-1, PA3-4 (drops)
+  - Working pick: Made by code, not drawn as three pictures (root's working pick): Screen 26 asks for the same knight position, camera centre, enemy seed, lighting and HUD pixels in all three options, with the view size the only thing that differs, and for about 105 enemies in a stated mix. Drawn pictures cannot hold that; code can, and the counts are MEASURED.
+  - Working pick: The crowd is laid out so that the Recommended view holds exactly 105 regular enemies and 1 elite on each device; the Close view shows fewer of the same crowd and the Wide view shows more, at the same density.
+  - Working pick: Live danger marks, at their card sizes: a Ram lane 3.20 x 0.75 L, two Cut-in lanes 1.50 x 0.52 L with chevrons, a Bolt line 0.22 L wide with a bolt in flight, and a Lit Fuse ring of 1.35 L radius. All in #CD2449; nothing harmless uses it.
+  - Working pick: A dark label strip sits above each frame (64 px on the computer, 104 px on the phone) and names the option, its px/L and its span, as Screen 26 asks. The strip is outside the device frame, so the frame keeps its exact size.
+  - Working pick: The elite's gold rim with dark outer line (LR70), the ground shadows and the under-mount health bar (79%) are by code.
+  - Plan gap: SCREENS-run.md Screen 26 asks for 55% Fodder, 25% Light, 14% Medium and 6% Heavy at 'minute 07:42 of Land 1 level 1'. ENEMIES-rosters.md (first-met levels) lets only the Boar Raider and the Gargoyle Hound appear at level 1. SCREENS-run.md was followed, with the land's whole roster.
+  - Plan gap: No plan file gives the build the knight holds at 07:42 of this scene. The illustrative build of SCREENS-run.md was used: Greatsword (3 pips), Knight's Lance (5 pips, READY), Gilded Spurs (2 pips), Whetstone (1 pip); Level 21, 79 / 100, 624 gold, 2,504 kills.
+  - Plan gap: SCREENS-run.md gives the upright phone's HUD positions on a 941-pixel-wide grid; they were read at 1.253 times for the 1179-pixel phone. It gives no HUD positions for the computer; the computer layout here is root's, after UI2-1 and UI18-1.
+  - Plan gap: No plan file says whether ground marks are drawn foreshortened in the play view. They are drawn unforeshortened, at their card sizes in L.
+  - Plan gap: No plan file gives the drawn size of an experience gem or a coin pile on the ground. Drawn at 0.24 L tall and 0.30 L wide.
+  - Plan gap: Knight full-sprite size: see UI49's first gap.
+  - UI50-1 by code: Made by code: the same fight (seed 742), knight position, camera centre and lighting in all three; the HUD keeps the same device pixels; only the view size changes. MEASURED on screen in the Recommended view: 105 regular enemies (58 Fodder, 26 Light, 15 Medium, 6 Heavy) and 1 elite. The frame under each label strip is exactly 1920x1080 px.
+  - UI50-2 by code: Made by code: the same fight (seed 742), knight position, camera centre and lighting in all three; the HUD keeps the same device pixels; only the view size changes. MEASURED on screen in the Recommended view: 105 regular enemies (58 Fodder, 26 Light, 15 Medium, 6 Heavy) and 1 elite. The frame under each label strip is exactly 1179x2556 px.
 - **UI51**: 0/3 tiles; 0/6 pictures.
 - **UI52**: 0/4 tiles; 0/8 pictures.
 - **UI53**: 0/4 tiles; 0/12 pictures.
@@ -430,11 +483,42 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: r5/refs/EN31-2_cut.png (EN31-2_t1 from /root, the regular Ring-Weaver, cut by its alpha)
   - Working pick: Each elite is drawn by the EN11/EN27 rule: the regular's own design and pose, made a little heavier, with a thin steady gold rim and a dark outer line (LR70). The 1.8x size is a game scale and is not drawn into a lone cut-out, the same as EN27.
   - Working pick: EN27-1 (Elite Boar Raider) is passed in for how the rim looks only.
-- **AT2**: 0/5 tiles; 0/55 pictures.
+- **AT2**: 5/5 tiles; 55/55 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r5/refs/cut3/EN1-2.png
+  - Passed in: r5/refs/cut3/EN2-4.png
+  - Passed in: r5/refs/cut3/EN2-5.png
+  - Passed in: r5/refs/cut3/EN27-1.png
+  - Passed in: r5/refs/cut3/EN27-2.png
+  - Passed in: r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: r5/refs/marks/FX8-1_m2_t1.webp
+  - Passed in: r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: r5/refs/marks/FX9-6_m1_t1.webp
+  - Passed in: r5/refs/marks/FX9-6_m2_t1.webp
+  - Passed in: r5/refs/marks/FX9-6_m3_t1.webp
+  - Passed in: r5/refs/marks/R4_FX6-2_m1.webp
+  - Passed in: r5/refs/marks/R4_FX6-2_m2.webp
+  - Passed in: r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: r5/refs/marks/R4_FX6-4_m1.webp
+  - Passed in: r5/refs/marks/R4_FX6-4_m2.webp
+  - Passed in: r5/refs/marks/R4_FX6-4_m3.webp
+  - Passed in: r3/refs/ACE1.png (moment 1 only)
+  - Passed in: each strip's own m1_t1, and the anchor moment named in each prompt
+  - Working pick: Method as AT1: moment 1 drawn first; every later moment is an edit with moment 1 passed in as image 1, plus the body cut-out and the mark tile for that stage. Travel strips (AT2-2, AT2-3, AT2-4): the impact or landing moment is passed in beside moment 1 for every recovery moment (rule from /root after the pilot).
+  - Working pick: Floor LA1 for all five (Keep regulars). 16:9, opaque, one body, no knight.
+  - Working pick: Mark tiles: Cone FX8-1; Charge lane FX6-2 (way A, travelling chevrons, as the warning table gives for Cut-in); Stampede lane FX6-4 (way A, as the table gives for Crow Sweep); edge marker FX9-6.
+  - Working pick: Times: each phase is split evenly over the keys the card lists (STATED card durations; the even split follows the cards' reading rule).
+  - Working pick: Elite sizes are shown against their marks from the drawn lengths (elite 1.35 L, Fodder 0.55 L): the elite Cone of 0.75 L reaches a little over half the elite's height.
+  - Working pick: AT2-1 second Cone turned 35 degrees clockwise (toward the lower right): the first swing finishes past the near shoulder, read as that side.
+  - Working pick: AT2-4 second lane aims toward the lower right, a working pick for 'the rider's position when the new tell starts'.
+  - Working pick: AT2-2: the flock is shown just inside the entry edge during the tell, so the body can be seen; the card has it form outside the edge, with the edge marker standing for it. Recovery is shown at the far edge, leaving the picture.
+  - Working pick: AT2-5: the looter runs right, so the Back Kick Cone opens left, behind him.
+  - Plan gap: AT2-1 and AT2-4: SHEETS-PLAN gives 13 moments for a two-cut card whose cut is 4/4/3 (11). Read as: the first cut in full (4/4/3), then the second cut's two new keys, its held last wind-up on the new bearing and its strike; the card says the second cut reuses the first's pose sequence on the new bearing, so its other keys are the same pictures turned.
+  - Plan gap: AT2-2: the crossing time depends on the locked screen width (8.00 L per 1.15 s); per-moment strike times are given as thirds of the crossing (UNKNOWN in seconds).
 - **AT3**: 0/4 tiles; 0/42 pictures.
 - **AT4**: 0/6 tiles; 0/58 pictures.
 - **AT5**: 0/4 tiles; 0/42 pictures.
-- **AT6**: 0/4 tiles; 4/41 pictures.
+- **AT6**: 4/4 tiles; 41/41 pictures.
   - Passed in: r3/refs/LA2_pick.jpg
   - Passed in: r4/gen/LA7_t1.png
   - Passed in: r3/refs/ACE1.png
@@ -455,11 +539,98 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: The elite Ring-Weaver's silver armillary hoop: EN43-4 draws all hoops tan willow; the card says the hoop it lifts stays silver. The prompt asks for the uppermost hoop to be silver-grey; if the picture keeps it tan, that is noted.
   - Plan gap: Raise card: the Fodder bodies are local Swarmers; their own arrival frames are to be used, but no arrival strip of the Briar Thrall or Redcap Cutthroat exists yet, so the rise is drawn from the card words (shoulders break ground, feet settle).
   - Plan gap: Fairy-ring Rank Raise: the card says a silver armillary hoop, while EN43-4 (elite Ring-Weaver) shows only tan willow hoops (game-plan/ENEMIES-behaviours.md, #### Fairy-ring Rank Raise, LA7 elite Summoner).
-- **AT7**: 0/6 tiles; 0/70 pictures.
-- **AT8**: 0/4 tiles; 0/36 pictures.
-- **AT9**: 0/4 tiles; 0/35 pictures.
+  - AT6-3_m4, take 1 fault: strip-drift: Landing-ring inner fill: Inner fill ring snaps back to m1 tiny circle instead of expanding past m3 almost to the outer rim before m5 full fill.
+  - AT6-4_m4, take 1 fault: strip-drift: Landing-ring inner fill: Inner fill ring snaps back to m1 tiny circle instead of expanding past m3 almost to the outer rim before m5 full fill.
+- **AT7**: 5/6 tiles; 68/70 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/LA2_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN2-1.png
+  - Passed in: r5/refs/cut3/EN27-3.png
+  - Passed in: r5/refs/cut3/EN2-3.png
+  - Passed in: r5/refs/cut3/EN27-4.png
+  - Passed in: r5/refs/cut3/EN13-4.png
+  - Passed in: r5/clean/EN43-3_t1.webp
+  - Passed in: r5/refs/marks/FX9-5_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-6_m1..m3
+  - Passed in: r5/refs/marks/FX8-3_m1..m3
+  - Passed in: each strip's own m1_t1 and its landing or break-out moment
+  - Working pick: Method as the pilot AT1: moment 1 from the land floor pick, ACE1, the body cut-out and the mark moment; later moments are edits with moment 1, the body cut-out and the mark moment passed in.
+  - Working pick: Travel strips (Dive, Echo Dive, Erupt, Double Break): from the landing or break-out on, that moment is passed in so the body stays where the strike left it; marked wind-up moments of the Fissure strips pass the first marked moment in so the strip stays put.
+  - Working pick: Rally and Marching Rally: the links and the pennant over linked allies are separate effects, not drawn (the card: links and the moving aura are separate effects); no allies are drawn. The aura ring is neutral bone, never the danger colour.
+  - Working pick: Erupt and Double Break begin with the card's separate 3-frame dig; the underground travel ripple is code.
+  - Working pick: Echo Dive (13) and Double Break (16): the second dive or emergence is two moments (held tell with its new mark, and the impact), by the counting rule of section 10.
+  - Working pick: Floors: LA1 pick for the Keep regulars and elites (EN2, EN27); LA2 pick for the Root Creeper (Blackwood Weald).
+  - Working pick: Distances: drawn in proportion to the body (1 L is about the regular body height); code sets the true size in the build.
+  - Plan gap: Rally card: "Show the attacker rising a little taller with a small ragged pennant above it" reads as the linked ally, not the Banner; drawn without it.
+- **AT8**: 0/4 tiles; 4/36 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN3-3.png
+  - Passed in: r5/refs/cut3/EN3-4.png
+  - Passed in: r5/refs/marks/FX8-1_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-9_m1..m3
+  - Passed in: r5/refs/marks/FX9-2_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-2_m1..m3
+  - Passed in: each strip's own m1_t1 and its landing moment
+  - Working pick: Method as the pilot AT1. Travel strips (Giant Cut-in, Pounce Chain): from the landing on, the landing moment is passed in so the body stays where the strike left it; each Pounce Chain moment passes the moment before it so the lanes stay put.
+  - Working pick: Poses are the LA1 card's (game-plan/boss-cards/LA1-borderland-keep.md) for each giant; geometry from the behaviours card (Giant Hook, Giant Cut-in) and the bosses file (G1, G2).
+  - Working pick: AT8-3 Giant Cut-in, 8 moments: the LA1 card gives 3/3/3 (recovery skid; turn; crouch); the plan counts 8. The crouch is the wind-up's drop-low pose repeated, so it is not drawn again (judgment call).
+  - Working pick: AT8-2 Warcry Rally: way B (FX6-9, the fill grows from the centre), read from the card's "its band shown, filling"; the six entry marks are neutral FX9-2. The six arriving Boar Raiders are code, not drawn.
+  - Working pick: Lanes on AT8-4 laid out as a zigzag across the picture so all three fit; each next lane starts at the last one's end, as the card says.
+  - Working pick: Giants are 2.5x; distances are drawn in proportion to the body, code sets the true size.
+  - Plan gap: AT8-3: the LA1 card lists 9 key poses, SHEETS-PLAN counts 8 (see working picks).
+  - Plan gap: G1 does not say which FX6 way the Shockwave ring uses; way B picked.
+- **AT9**: 0/4 tiles; 4/35 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/LA2_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN3-5.png
+  - Passed in: r5/clean/EN46-3_t1.webp
+  - Passed in: r5/refs/marks/R4_FX6-3_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-7_m1..m3
+  - Passed in: r5/refs/marks/FX8-1_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-9_m1..m3
+  - Passed in: each strip's own m1_t1 and its stop or impact moment
+  - Working pick: Method as the pilot AT1. Travel strips (Giant Ram, Wall Breaker): from the stop or impact on, that moment is passed in so the body stays where the strike left it.
+  - Working pick: Poses from the land cards (LA1 for the Rammer, LA2 for the Treant); geometry from the behaviours card and the bosses file G3, G4.
+  - Working pick: AT9-1 Giant Ram, 8 moments: the LA1 card gives 3/3/3 (strike ends on the arrival and brake; recovery skid; log down; heave up); the plan counts 8. The recovery skid is the strike's brake pose, so it is not drawn twice (judgment call).
+  - Working pick: AT9-2: the end ring is drawn as a Landing ring way B (FX6-7, fill grows), filling with the lane as the card says ("both fill together").
+  - Working pick: AT9-4: Shockwave ring way B (FX6-9), read from "filling 1.0 s"; the strike has two moments, the impact and the band halfway out (the card's travel key).
+  - Working pick: Treant on its own LA2 floor (Blackwood Weald); body EN46-3 t1.
+  - Plan gap: AT9-1: the LA1 card lists 9 key poses, SHEETS-PLAN counts 8 (see working picks).
+  - Plan gap: G3 does not say which way the end Landing ring moves; way B picked.
 - **AT10**: 0/5 tiles; 0/37 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN4-1.png
+  - Passed in: r5/refs/cut3/EN9-1.png
+  - Passed in: r5/refs/marks/R4_FX6-6_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-8_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-3_m1..m3
+  - Passed in: r5/refs/marks/FX9-1_m3_t1.webp
+  - Passed in: each strip's own m1_t1 and its stop moments
+  - Working pick: Method as the pilot AT1 (AT1-2 Breaker Charge shows this Ogre). Poses are the LA1 card's table and signature lines; numbers from the bosses file B2, B3, B4.
+  - Working pick: Travel strip B4: from each stop, that moment is passed in so the Ogre stays where the run left it; the first run's impact and "plants its feet" are one moment (14 as the plan counts).
+  - Working pick: B2 Landing ring drawn way A (FX6-6, ticks), as the plan's mark column says; the bosses file words "the fill closes from the edge toward the centre" are noted as a gap.
+  - Working pick: B3 Shockwave ring way A (FX6-8), read from "Short ticks run outward along the band"; its 70-degree gap is drawn at the top (the Ogre's left), as the LR29 rule puts it 90 degrees round from the rider line on odd loops. The Ogre is drawn smaller so the 6 L band fits.
+  - Working pick: Wrong Foot and Wall Stun have no danger mark. Wall Stun shows a stretch of the ring wall (FX9-1) as a neutral prop.
+  - Working pick: Floor: LA1 pick (no keep arena floor picture exists, as in the pilot).
+  - Plan gap: B2: the bosses file says the Landing ring fill closes from the edge to the centre (a way B motion) while the plan and card name FX6-6 (way A, ticks).
+  - Plan gap: B3: the Ogre is drawn at about a fifth of the height so the full band fits; other strips show it at two fifths.
 - **AT11**: 0/4 tiles; 0/29 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN4-2.png
+  - Passed in: r5/refs/marks/R4_FX6-1_m1..m3
+  - Passed in: r5/refs/marks/R4_FX6-6_m1..m3
+  - Passed in: r5/refs/marks/FX8-4_m1..m2
+  - Passed in: each strip's own m1_t1 and its stop moments
+  - Working pick: Method as the pilot AT1. Poses are the LA1 card's M1, M2, M3 and Crank Wind lines.
+  - Working pick: Bolt lines run to the picture edge (the plan: to the ring wall or 12 L).
+  - Working pick: Fall Back is a travel strip: the leap moment is passed in for the recovery so he stays where he landed; the four rings become caltrop patches (FX8-4) at the strike.
+  - Working pick: Tracking Burst shows three lines, each appearing at its own time; a line is shown gone once its bolt has flown.
+  - Working pick: Floor: LA1 pick.
 - **PR10**: 6/6 tiles; 11/11 pictures.
   - Passed in: r3/refs/LA1_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
   - Passed in: r5/refs/cut3/EN5-1.png: Battlement Gargoyle masonry palette only; do not depict the body or wings
@@ -635,18 +806,209 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - EN58-1 by code: MEASURED: cut-out 1273x1210 px on a 1281x1227 canvas (the generator's own canvas in transparent mode); 57.1% of the canvas transparent; touches edge: yes; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 3468; mean lightness of the body 0.28 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
   - EN58-2 by code: MEASURED: cut-out 1541x973 px on a 1599x984 canvas (the generator's own canvas in transparent mode); 58.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 5014; mean lightness of the body 0.27 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
   - EN58-3 by code: MEASURED: cut-out 1211x1234 px on a 1231x1277 canvas (the generator's own canvas in transparent mode); 38.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 14515; mean lightness of the body 0.28 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
-- **AT30**: 0/3 tiles; 0/12 pictures.
-- **AT31**: 0/3 tiles; 0/12 pictures.
-- **AT32**: 0/2 tiles; 0/6 pictures.
-- **AT33**: 0/3 tiles; 0/12 pictures.
-- **AT34**: 0/3 tiles; 0/12 pictures.
+- **AT30**: 3/3 tiles; 12/12 pictures.
+  - Passed in: AT30-1_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN22-3.png, r5/gen/PR13-1_t1.png
+  - Passed in: AT30-1_m2: r5/gen/AT30-1_m1_t1.png, r5/refs/cut3/EN22-3.png, r5/gen/PR13-1_t1.png
+  - Passed in: AT30-1_m3: r5/gen/AT30-1_m1_t1.png, r5/refs/cut3/EN22-3.png, r5/gen/PR13-1_t1.png
+  - Passed in: AT30-1_m4: r5/gen/AT30-1_m1_t1.png, r5/refs/cut3/EN22-3.png, r5/gen/PR13-1_t1.png
+  - Passed in: AT30-2_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN44-1_t1.png, r5/refs/marks/FX8-5_m3_t1.webp, r5/gen/PR13-2_t1.png
+  - Passed in: AT30-2_m2: r5/gen/AT30-2_m1_t1.png, r5/gen/EN44-1_t1.png, r5/refs/marks/FX9-3_m3_t1.webp
+  - Passed in: AT30-2_m3: r5/gen/AT30-2_m1_t1.png, r5/gen/EN44-1_t1.png, r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: AT30-2_m4: r5/gen/AT30-2_m1_t1.png, r5/gen/EN44-1_t1.png, r5/refs/marks/FX9-3_m1_t1.webp
+  - Passed in: AT30-3_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN44-2_t1.png, r5/refs/marks/R4_FX6-7_m3.webp, r5/gen/PR13-3_t1.png
+  - Passed in: AT30-3_m2: r5/gen/AT30-3_m1_t1.png, r5/gen/EN44-2_t1.png, r5/gen/PR13-3_t1.png
+  - Passed in: AT30-3_m3: r5/gen/AT30-3_m1_t1.png, r5/gen/EN44-2_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/gen/PR13-3_t1.png
+  - Passed in: AT30-3_m4: r5/gen/AT30-3_m1_t1.png, r5/gen/EN44-2_t1.png
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT30-1 by code: EN22-3
+  - AT30-2 by code: EN44-1
+  - AT30-2_m3, take 1 fault: fails-test: shot lines from the bow across the stake tether: This repeats the M1 fan and the vine is missing. The Thorn Stakes opening requires the first single tracked M2 shot to visibly cross and cut the previously taut vine, then continue to its normal endpoint. Keep the m1 camera, floor and body, include the two stakes and snapped neutral vine ends at the crossing, and show one shot line only in this frame.
+  - AT30-3 by code: EN44-2
+- **AT31**: 3/3 tiles; 12/12 pictures.
+  - Passed in: AT31-1_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN44-3_t1.png, r5/refs/marks/R4_FX6-1_m1.webp
+  - Passed in: AT31-1_m2: r5/gen/AT31-1_m1_t1.png, r5/gen/EN44-3_t1.png, r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: AT31-1_m3: r5/gen/AT31-1_m1_t1.png, r5/gen/EN44-3_t1.png
+  - Passed in: AT31-1_m4: r5/gen/AT31-1_m1_t1.png, r5/gen/EN44-3_t1.png
+  - Passed in: AT31-2_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN45-1_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/cut3/EN12-2.png
+  - Passed in: AT31-2_m2: r5/gen/AT31-2_m1_t1.png, r5/gen/EN45-1_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/cut3/EN12-2.png
+  - Passed in: AT31-2_m3: r5/gen/AT31-2_m1_t1.png, r5/gen/EN45-1_t1.png, r5/refs/marks/FX9-2_m3_t1.webp, r5/refs/cut3/EN12-2.png
+  - Passed in: AT31-2_m4: r5/gen/AT31-2_m1_t1.png, r5/gen/EN45-1_t1.png, r5/refs/cut3/EN12-2.png
+  - Passed in: AT31-3_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN45-2_t1.png, r5/refs/marks/FX9-4_m3_t1.webp
+  - Passed in: AT31-3_m2: r5/gen/AT31-3_m1_t1.png, r5/gen/EN45-2_t1.png, r5/refs/marks/FX9-3_m3_t1.webp
+  - Passed in: AT31-3_m3: r5/gen/AT31-3_m1_t1.png, r5/gen/EN45-2_t1.png, r5/gen/AT31-3_m2_t1.png, r5/refs/marks/FX9-3_m3_t1.webp
+  - Passed in: AT31-3_m4: r5/gen/AT31-3_m1_t1.png, r5/gen/EN45-2_t1.png, r5/gen/AT31-3_m2_t1.png, r5/refs/marks/FX9-3_m3_t1.webp
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT31-1 by code: EN44-3
+  - AT31-2 by code: EN45-1
+  - AT31-2_m1, take 1 fault: fails-test: first wolf's orange Charge lane: The live damage warning reads like a neutral gold cue. Match FX6-2's magenta-crimson danger rim and fill on the first lane; keep the pale one/two paw count neutral.
+  - AT31-2_m2, take 1 fault: fails-test: first wolf's orange Charge lane: The active strike still uses a neutral-looking gold lane instead of FX6-2's magenta-crimson damage rim and fill. Keep only the first live lane and retain pale paw ticks.
+  - AT31-2_m4, take 1 fault: fails-test: ground under the wolves after the count breaks: The spent lane and order cue reappear in the earned opening and the lead wolf snaps back. Keep her dropped hand and muzzle by the spear, clear the lane and warning ticks, and keep the lead wolf at the last recovery endpoint from m3.
+  - AT31-3 by code: EN45-2
+  - AT31-3_m3, take 1 fault: fails-test: reliquary lid and Hart pose at the side hinge opening: The lid still appears closed and the Hart repeats its leap. Visibly swing the lid open at its side hinge as the head tips or lowers, keeping the neutral five-disc wall and ground fixed.
+  - AT31-3_m4, take 1 fault: fails-test: forelegs and loose chest strap during the reaction: The Hart is still airborne rather than kneeling to recover the strap. Show its foreknees on the moss, neck bent back toward a visibly loose strap, with the chest still open and the neutral wall unchanged.
+- **AT32**: 2/2 tiles; 6/6 pictures.
+  - Passed in: AT32-1_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN46-1_t1.png, r5/refs/marks/R4_FX6-9_m3.webp, r5/refs/cut3/EN12-1.png
+  - Passed in: AT32-1_m2: r5/gen/AT32-1_m1_t1.png, r5/gen/EN46-1_t1.png, r5/refs/marks/R4_FX6-9_m3.webp, r5/refs/marks/FX9-2_m3_t1.webp, r5/refs/cut3/EN12-1.png
+  - Passed in: AT32-1_m3: r5/gen/AT32-1_m1_t1.png, r5/gen/EN46-1_t1.png, r5/refs/marks/FX9-2_m1_t1.webp, r5/refs/cut3/EN12-1.png
+  - Passed in: AT32-2_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN46-2_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/cut3/EN12-2.png
+  - Passed in: AT32-2_m2: r5/gen/AT32-2_m1_t1.png, r5/gen/EN46-2_t1.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT32-2_m3: r5/gen/AT32-2_m1_t1.png, r5/gen/EN46-2_t1.png, r5/gen/AT32-2_m2_t1.png
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT32-1 by code: EN46-1
+  - AT32-2 by code: EN46-2
+  - AT32-2_m1, take 1 fault: fails-test: amber broken paths in front of the Dire Wolf: The damaging paths read as three forked neutral routes. Draw three straight magenta-crimson FX6-2 lane segments in series, with each next lane starting at the previous endpoint, not branching from the wolf; keep a tell without live strike fill.; strip-drift: outer forest floor: m1 differs 9.172/9.572 from m2/m3; m2 and m3 match at 4.411. Keep the shared floor and camera by using m2 or m3 as the reference for the m1 surface and lighting.
+- **AT33**: 3/3 tiles; 12/12 pictures.
+  - Passed in: AT33-1_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN47-1_t1.png, r5/refs/marks/R4_FX6-6_m3.webp, r5/gen/PR14-1_t1.png
+  - Passed in: AT33-1_m2: r5/gen/AT33-1_m1_t1.png, r5/gen/EN47-1_t1.png, r5/refs/marks/R4_FX6-6_m3.webp, r5/gen/PR14-1_t1.png
+  - Passed in: AT33-1_m3: r5/gen/AT33-1_m1_t1.png, r5/gen/EN47-1_t1.png, r5/gen/PR14-1_t1.png
+  - Passed in: AT33-1_m4: r5/gen/AT33-1_m1_t1.png, r5/gen/EN47-1_t1.png, r5/gen/PR14-1_t1.png
+  - Passed in: AT33-2_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN23-3.png, r5/refs/marks/R4_FX6-1_m1.webp, r5/gen/PR14-4_t1.png
+  - Passed in: AT33-2_m2: r5/gen/AT33-2_m1_t1.png, r5/refs/cut3/EN23-3.png, r5/gen/PR14-4_t1.png
+  - Passed in: AT33-2_m3: r5/gen/AT33-2_m1_t1.png, r5/refs/cut3/EN23-3.png, r5/gen/PR14-3_t1.png, r5/gen/PR14-4_t1.png
+  - Passed in: AT33-2_m4: r5/gen/AT33-2_m1_t1.png, r5/refs/cut3/EN23-3.png, r5/gen/AT33-2_m3_t1.png, r5/gen/PR14-4_t1.png
+  - Passed in: AT33-3_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN47-2_t1.png, r5/refs/marks/R4_FX6-7_m3.webp, r5/refs/marks/FX9-4_m3_t1.webp
+  - Passed in: AT33-3_m2: r5/gen/AT33-3_m1_t1.png, r5/gen/EN47-2_t1.png, r5/refs/marks/R4_FX6-7_m3.webp, r5/refs/marks/FX9-4_m2_t1.webp
+  - Passed in: AT33-3_m3: r5/gen/AT33-3_m1_t1.png, r5/gen/EN47-2_t1.png, r5/refs/marks/R4_FX6-7_m3.webp, r5/refs/marks/FX9-4_m2_t1.webp
+  - Passed in: AT33-3_m4: r5/gen/AT33-3_m1_t1.png, r5/gen/EN47-2_t1.png, r5/refs/marks/FX9-4_m1_t1.webp
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT33-1 by code: EN47-1
+  - AT33-1_m4, take 1 fault: strip-drift: sinkhole and Colossus position: Neutral sinkhole balloons and shifts left from m3, and the Colossus teleports into the center of the sinkhole instead of recovering at its m3 position on the left rim.
+  - AT33-2 by code: EN23-3
+  - AT33-2_m4, take 1 fault: strip-drift: Hydra recovery position: Hydra snaps back left toward its m1 start position instead of recovering at its m3 forward position.
+  - AT33-3 by code: EN47-2
+- **AT34**: 3/3 tiles; 12/12 pictures.
+  - Passed in: AT34-1_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN47-3_t1.png, r5/refs/marks/FX8-1_m3_t1.webp, r5/gen/PR14-2_t1.png
+  - Passed in: AT34-1_m2: r5/gen/AT34-1_m1_t1.png, r5/gen/EN47-3_t1.png, r5/refs/marks/FX8-1_m3_t1.webp, r5/gen/PR14-2_t1.png
+  - Passed in: AT34-1_m3: r5/gen/AT34-1_m1_t1.png, r5/gen/EN47-3_t1.png, r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: AT34-1_m4: r5/gen/AT34-1_m1_t1.png, r5/gen/EN47-3_t1.png
+  - Passed in: AT34-2_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN48-1_t1.png, r5/gen/PR14-2_t1.png, r5/refs/cut3/EN14-1.png
+  - Passed in: AT34-2_m2: r5/gen/AT34-2_m1_t1.png, r5/gen/EN48-1_t1.png, r5/gen/PR14-2_t1.png, r5/refs/cut3/EN14-1.png
+  - Passed in: AT34-2_m3: r5/gen/AT34-2_m1_t1.png, r5/gen/EN48-1_t1.png, r5/gen/PR14-2_t1.png, r5/refs/cut3/EN14-1.png
+  - Passed in: AT34-2_m4: r5/gen/AT34-2_m1_t1.png, r5/gen/EN48-1_t1.png, r5/gen/PR14-2_t1.png, r5/refs/cut3/EN14-1.png
+  - Passed in: AT34-3_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN48-2_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/marks/R4_FX6-6_m3.webp
+  - Passed in: AT34-3_m2: r5/gen/AT34-3_m1_t1.png, r5/gen/EN48-2_t1.png, r5/refs/marks/R4_FX6-6_m3.webp, r5/gen/PR14-2_t1.png
+  - Passed in: AT34-3_m3: r5/gen/AT34-3_m1_t1.png, r5/gen/EN48-2_t1.png, r5/gen/AT34-3_m2_t1.png, r5/gen/PR14-2_t1.png
+  - Passed in: AT34-3_m4: r5/gen/AT34-3_m1_t1.png, r5/gen/EN48-2_t1.png, r5/gen/AT34-3_m2_t1.png, r5/gen/PR14-2_t1.png
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT34-1 by code: EN47-3
+  - AT34-2 by code: EN48-1
+  - AT34-2_m2, take 1 fault: fails-test: left guards and dashed circle near the right bank: The guards remain at their left-bank marks with no readable transfer, and the neutral approach circle floats near the chosen right bank instead of at the left clapper being vacated.
+  - AT34-2_m3, take 1 fault: fails-test: upper-left stand and faded middle-floor loop: The newly empty left clapper still reads unchanged, while a large faint loop sits in the middle of the floor. Show the left clapper visibly twisted with its light blinking, with no approach mark on the filled right bank.
+  - AT34-2_m4, take 1 fault: strip-drift: two guards at left during the captain fold: Both guards snap back to their old left-bank spots after arriving at right in m3. The successful clapper hit cancels the next rotation; hold both at the right bank while the captain folds.
+  - AT34-3 by code: EN48-2
 - **AT35**: 0/3 tiles; 0/9 pictures.
-- **AT36**: 0/3 tiles; 0/12 pictures.
-- **AT37**: 0/3 tiles; 0/12 pictures.
-- **AT38**: 0/3 tiles; 0/9 pictures.
-- **AT39**: 0/3 tiles; 0/12 pictures.
-- **AT40**: 0/3 tiles; 0/12 pictures.
-- **AT41**: 0/3 tiles; 0/9 pictures.
+- **AT36**: 3/3 tiles; 12/12 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN24-3.png
+  - Passed in: r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: r5/gen/AT36-1_m1_t1.png
+  - Passed in: r5/gen/EN50-1_t1.png
+  - Passed in: r5/gen/AT36-2_m1_t1.png
+  - Passed in: r5/gen/PR15-1_t1.png
+  - Passed in: r5/gen/EN50-2_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-6_m3.webp
+  - Passed in: r5/gen/AT36-3_m1_t1.png
+  - Passed in: r5/gen/PR15-3_t1.png
+  - Passed in: r5/gen/AT36-3_m2_t1.png
+  - Passed in: r5/gen/AT36-3_m3_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+  - Working pick: Targeted written correction AT36-3_m4; only the named moment(s) have t2.
+  - AT36-3_m4, take 1 fault: strip-drift: blast ring and Cinder Husk: After m3 detonated and cleared both the Cinder Husk and the #CD2449 blast ring into a scorched ash spot, m4 brings both the intact husk and live danger ring back during upside-down recovery.
+- **AT37**: 3/3 tiles; 12/12 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN50-3_t2.png
+  - Passed in: r5/gen/PR15-5_t1.png
+  - Passed in: r5/gen/AT37-1_m1_t1.png
+  - Passed in: r5/gen/AT37-1_m2_t1.png
+  - Passed in: r5/gen/AT37-1_m3_t1.png
+  - Passed in: r5/gen/EN51-1_t1.png
+  - Passed in: r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: r5/gen/AT37-2_m1_t1.png
+  - Passed in: r5/gen/PR15-2_t1.png
+  - Passed in: r5/gen/EN51-2_t1.png
+  - Passed in: r5/gen/PR15-4_t1.png
+  - Passed in: r5/gen/AT37-3_m1_t1.png
+  - Passed in: r5/gen/AT37-3_m2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+- **AT38**: 3/3 tiles; 9/9 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN52-1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-8_m3.webp
+  - Passed in: r5/gen/AT38-1_m1_t1.png
+  - Passed in: r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: r5/gen/EN52-2_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: r5/gen/AT38-2_m1_t1.png
+  - Passed in: r5/gen/AT38-2_m2_t1.png
+  - Passed in: r5/gen/EN52-3_t1.png
+  - Passed in: r5/gen/AT38-3_m1_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+  - Plan gap: AT38-2: Three images compress the three damage beats: final impact is held as the recovery anchor.
+- **AT39**: 3/3 tiles; 12/12 pictures.
+  - Passed in: r3/refs/LA5_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN53-1_t1.png
+  - Passed in: r5/gen/PR16-1_t1.png
+  - Passed in: r5/gen/AT39-1_m1_t1.png
+  - Passed in: r5/gen/EN53-2_t1.png
+  - Passed in: r5/gen/PR16-2_t1.png
+  - Passed in: r5/gen/AT39-2_m1_t1.png
+  - Passed in: r5/gen/EN53-3_t1.png
+  - Passed in: r5/gen/PR16-3_t1.png
+  - Passed in: r5/gen/AT39-3_m1_t1.png
+  - Passed in: r5/gen/PR16-4_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+- **AT40**: 3/3 tiles; 12/12 pictures.
+  - Passed in: r3/refs/LA5_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN54-1_t1.png
+  - Passed in: r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: r5/gen/AT40-1_m1_t1.png
+  - Passed in: r5/refs/cut3/EN25-3.png
+  - Passed in: r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: r5/gen/AT40-2_m1_t1.png
+  - Passed in: r5/gen/EN54-2_t1.png
+  - Passed in: r5/gen/PR16-5_t1.png
+  - Passed in: r5/gen/AT40-3_m1_t1.png
+  - Passed in: r5/gen/AT40-3_m2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+- **AT41**: 3/3 tiles; 9/9 pictures.
+  - Passed in: r3/refs/LA5_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN55-1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-8_m3.webp
+  - Passed in: r5/gen/AT41-1_m1_t1.png
+  - Passed in: r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: r5/gen/EN55-2_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: r5/gen/AT41-2_m1_t1.png
+  - Passed in: r5/gen/AT41-2_m2_t1.png
+  - Passed in: r5/gen/EN55-3_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-3_m3.webp
+  - Passed in: r5/gen/AT41-3_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-6_m3.webp
+  - Passed in: r5/gen/AT41-3_m2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+  - Plan gap: AT41-2: Three-image count compresses a three-beat attack; chose final impact as the recovery anchor.
 - **AT42**: 0/3 tiles; 0/12 pictures.
 - **AT43**: 0/3 tiles; 0/12 pictures.
 - **AT44**: 0/3 tiles; 0/9 pictures.
@@ -673,8 +1035,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
   - Working pick: AT45-1_m1: two cue references distinguish the signature-specific prop from its warning. Any third cue is described in words.
   - Working pick: AT45-2_m1: two cue references distinguish the signature-specific prop from its warning. Any third cue is described in words.
+  - Working pick: Targeted written correction AT45-1_m2; only the named moment(s) have t2.
   - AT45-1_m2, take 1 fault: fails-test: right side of the red strike band at the standing stone: The bright band ends at the stone on both sides, losing the outer strike footprint shown by the tell. Keep the same camera, stone, band radius and kit gap as m1; carry the red band past both sides of the stone up to the edges of the ivory lee. Only the strip behind the stone stays unfilled.
-- **AT46**: 0/3 tiles; 0/12 pictures.
+- **AT46**: 3/3 tiles; 12/12 pictures.
   - Passed in: r5/refs/LA7-open-floor.png
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/gen/EN34-1_t1.png
@@ -691,9 +1054,34 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: r5/gen/PR19-4_t1.png
   - Passed in: r5/gen/AT46-3_m1_t1.png
   - Passed in: r5/gen/AT46-3_m2_t1.png
+  - Passed in: r5/gen/AT46-2_m3_t1.png
   - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
   - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
-- **AT47**: 0/4 tiles; 0/12 pictures.
+  - Working pick: Targeted written correction AT46-2_m4, AT46-3_m4; only the named moment(s) have t2.
+  - AT46-2_m4, take 1 fault: fails-test: ivory line between the stilt feet: The broken silk cue reappears after the topple. This frame is the Herald rising on its pole, not a new Call or Roar tell. Keep the recovery pose, floor and standard but clear the ground-level ivory line, leaving the gap cue only in its live beat.
+  - AT46-3_m4, take 1 fault: fails-test: long silver-rimmed shadow behind the horse: The stretched pin target is still visible at the end. In this reset frame the shadow snaps to normal length under the horse and the long plum ribbon and silver-rimmed disc disappear. Keep the floor, camera, horse and rider.
+- **AT47**: 4/4 tiles; 12/12 pictures.
+  - Passed in: r5/refs/LA7-open-floor.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN32-3_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-8_m3.webp
+  - Passed in: r5/gen/AT47-1_m1_t1.png
+  - Passed in: r5/gen/PR18-6_t2.png
+  - Passed in: r5/gen/EN32-4_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: r5/gen/AT47-2_m1_t1.png
+  - Passed in: r5/gen/AT47-2_m2_t1.png
+  - Passed in: r5/refs/marks/FX9-3_m1_t1.webp
+  - Passed in: r5/gen/AT47-3_m1_t1.png
+  - Passed in: r5/refs/marks/FX9-3_m2_t1.webp
+  - Passed in: r5/gen/AT47-3_m2_t1.png
+  - Passed in: r5/gen/EN32-5_t1.png
+  - Passed in: r5/gen/AT47-4_m1_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+  - Working pick: Targeted written correction AT47-2_m3; only the named moment(s) have t2.
+  - Plan gap: AT47-2: Three-image count compresses three damage beats. Final strike image illustrates the third landing so recovery has a real landing anchor; no two live lanes are shown at once.
+  - AT47-2_m3, take 1 fault: fails-test: red lane under and behind the sprawled hound: The final lane still reads live during the 1.0 s open recovery. Keep m2's landing point, the low sprawl, camera and floor, but remove the whole red strip, rim and chevrons from this moment.
 - **AT48**: 0/3 tiles; 0/13 pictures.
 - **AT49**: 0/3 tiles; 0/13 pictures.
 - **AT50**: 0/3 tiles; 0/9 pictures.
@@ -732,7 +1120,29 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
 - **PR16**: 5/5 tiles; 5/5 pictures.
   - Passed in: r3/refs/LA5_pick.jpg: match the selected land's floor appearance, angle and light where ground is requested
   - Passed in: r3/refs/ACE1.png: paint and ink treatment only; don't copy its objects
-- **PR17**: 0/6 tiles; 0/7 pictures.
+- **PR17**: 6/6 tiles; 7/7 pictures.
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN56-1_t1.png
+  - Passed in: r5/gen/EN56-2_t1.png
+  - Passed in: r5/gen/EN56-3_t1.png
+  - Passed in: r5/gen/EN57-1_t1.png
+  - Passed in: r5/gen/EN57-2_t1.png
+  - Passed in: r5/gen/PR17-1_m1_t1.png
+  - Passed in: r5/refs/cut3/EN26-3.png
+  - Passed in: r5/refs_b/LA6_floorcrop.png
+  - Passed in: r5/refs_b/fx/FX6-2_m2_crop.png
+  - Passed in: r5/refs_b/fx/FX8-4_m1_crop.png
+  - Working pick: Read item by item from the LA6 card row 'LA6 signature props and mark variants' and each boss's Sees line (LR92). Cut-outs on a transparent background at the game angle.
+  - Working pick: Danger marks (PR17-1_m1 and the ember rift on PR17-5) take the FX8-4 striped-patch form (cropped from /root's whole-picture R5_FX8-4_m1_t1, a take nobody has reviewed yet) with #CD2449 on the mark only. The card's neutral cues (heat wedge, aura ring, foot rim) stay ember orange or pale gold.
+  - Working pick: Two-state tile PR17-1: hot (m1) first, passed into cooled (m2).
+  - Working pick: The floor reference is a code-made crop of the plain basalt floor from LA6 (r5/refs_b/LA6_floorcrop.png).
+  - Working pick: The sheet's row also lists 'plus shared Cone and Arena ring marks if not yet painted'; those are drawn already (FX8-1, FX9-1) and left out, as the SHEETS-PLAN signature-props rule says.
+  - Plan gap: The card's Twin Forge-Wardens body is EN26-3 take 2 (Round 3); it was passed in as the Wardens' cut-out.
+  - PR17-2 by code: MEASURED: cut-out 1483x398 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 85.3% transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 1782; mean lightness 0.32. Class: harmless prop or mark (orange ember and lava glow sits at hue 5 to 45; a few red-orange pixels fall inside the range's lower edge).
+  - PR17-3 by code: MEASURED: cut-out 1408x554 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 82.6% transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness 0.75. Class: harmless prop or mark (orange ember and lava glow sits at hue 5 to 45; a few red-orange pixels fall inside the range's lower edge).
+  - PR17-4 by code: MEASURED: cut-out 873x1173 px on a 1254x1254 canvas (the generator's own canvas in transparent mode); 71.8% transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 1092; mean lightness 0.30. Class: harmless prop or mark (orange ember and lava glow sits at hue 5 to 45; a few red-orange pixels fall inside the range's lower edge).
+  - PR17-5 by code: MEASURED: cut-out 1473x845 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 73.4% transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 55971; mean lightness 0.47. Class: danger mark.
+  - PR17-6 by code: MEASURED: cut-out 1622x192 px on a 1774x887 canvas (the generator's own canvas in transparent mode); 87.2% transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 37; mean lightness 0.37. Class: harmless prop or mark (orange ember and lava glow sits at hue 5 to 45; a few red-orange pixels fall inside the range's lower edge).
 - **PR18**: 6/6 tiles; 8/8 pictures.
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: match the selected land's floor appearance, angle and light where ground is requested
   - Passed in: r3/refs/ACE1.png: paint and ink treatment only; don't copy its objects
@@ -797,11 +1207,51 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - PR21-6, take 1 fault: fails-test: inside the patch, between the stripes: Same as PR21-5: the patch is opaque (MEASURED: alpha 250 to 255 across the centre) and the gaps between the stripes are tan earth, not the floor showing through as on FX8-4. On the LA8 marble floor it would read as a brown earth disc, so the mark does not keep its FX8 form on its own land floor.
 
 ## The lords
-- **EN59**: 0/2 tiles; 0/2 pictures.
-- **EN60**: 0/2 tiles; 0/2 pictures.
-- **EN61**: 0/2 tiles; 0/2 pictures.
-- **EN62**: 0/2 tiles; 0/2 pictures.
-- **EN63**: 0/2 tiles; 0/2 pictures.
+- **EN59**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN22-4.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN59-1_t1.png (into EN59-2 only)
+  - Working pick: Each phase passed in its drawn phase I (EN22-4, the Round 3 cut-out) for design and size, the Round 3 LA2 clean picture for style and light, and the KN1 cut-out for the camera; phase III also passed in phase II (4 pictures per call). One take each, no failed calls.
+  - Plan gap: The lords file's floor-bound phase cues (waterline, drained bed, ice rim, dirt) are floor art; the cut-outs carry no ground, per the cut-out rule.
+  - EN59-1 by code: MEASURED: cut-out 1463x1008 px on a 1465x1074 canvas (the generator's own canvas in transparent mode); 56.9% of the canvas transparent; touches edge: yes; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 223; mean lightness of the body 0.27 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN59-2 by code: MEASURED: cut-out 1281x878 px on a 1465x1074 canvas (the generator's own canvas in transparent mode); 63.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 252; mean lightness of the body 0.28 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN60**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN23-4.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA3 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN60-1_t1.png (into EN60-2 only)
+  - Working pick: Each phase passed in its drawn phase I (EN23-4, the Round 3 cut-out) for design and size, the Round 3 LA3 clean picture for style and light, and the KN1 cut-out for the camera; phase III also passed in phase II (4 pictures per call). One take each, no failed calls.
+  - Plan gap: The lords file's floor-bound phase cues (waterline, drained bed, ice rim, dirt) are floor art; the cut-outs carry no ground, per the cut-out rule.
+  - EN60-1 by code: MEASURED: cut-out 1426x922 px on a 1501x1048 canvas (the generator's own canvas in transparent mode); 56.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 97; mean lightness of the body 0.25 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN60-2 by code: MEASURED: cut-out 1175x1089 px on a 1427x1102 canvas (the generator's own canvas in transparent mode); 54.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 428; mean lightness of the body 0.24 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN61**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN24-4.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN61-1_t1.png (into EN61-2 only)
+  - Working pick: Each phase passed in its drawn phase I (EN24-4, the Round 3 cut-out) for design and size, the Round 3 LA4 clean picture for style and light, and the KN1 cut-out for the camera; phase III also passed in phase II (4 pictures per call). One take each, no failed calls.
+  - Plan gap: The lords file's floor-bound phase cues (waterline, drained bed, ice rim, dirt) are floor art; the cut-outs carry no ground, per the cut-out rule.
+  - EN61-1 by code: MEASURED: cut-out 1171x1326 px on a 1185x1327 canvas (the generator's own canvas in transparent mode); 55.7% of the canvas transparent; touches edge: yes; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 73; mean lightness of the body 0.33 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN61-2 by code: MEASURED: cut-out 1160x1326 px on a 1185x1327 canvas (the generator's own canvas in transparent mode); 59.0% of the canvas transparent; touches edge: yes; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 37; mean lightness of the body 0.34 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN62**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN25-4.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN62-1_t1.png (into EN62-2 only)
+  - Working pick: Each phase passed in its drawn phase I (EN25-4, the Round 3 cut-out) for design and size, the Round 3 LA5 clean picture for style and light, and the KN1 cut-out for the camera; phase III also passed in phase II (4 pictures per call). One take each, no failed calls.
+  - Plan gap: The lords file's floor-bound phase cues (waterline, drained bed, ice rim, dirt) are floor art; the cut-outs carry no ground, per the cut-out rule.
+  - EN62-1 by code: MEASURED: cut-out 1300x1081 px on a 1377x1142 canvas (the generator's own canvas in transparent mode); 51.1% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 245; mean lightness of the body 0.29 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN62-2 by code: MEASURED: cut-out 1338x1072 px on a 1377x1142 canvas (the generator's own canvas in transparent mode); 53.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 603; mean lightness of the body 0.28 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN63**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN26-4.png
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA6 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: r5/gen/EN63-1_t1.png (into EN63-2 only)
+  - Working pick: Each phase passed in its drawn phase I (EN26-4 (take 2), the Round 3 cut-out) for design and size, the Round 3 LA6 clean picture for style and light, and the KN1 cut-out for the camera; phase III also passed in phase II (4 pictures per call). One take each, no failed calls.
+  - Plan gap: The lords file's floor-bound phase cues (waterline, drained bed, ice rim, dirt) are floor art; the cut-outs carry no ground, per the cut-out rule.
+  - EN63-1 by code: MEASURED: cut-out 1435x1002 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 60.3% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 9128; mean lightness of the body 0.22 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN63-2 by code: MEASURED: cut-out 1360x896 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 62.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 6276; mean lightness of the body 0.25 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
 - **AT51**: 0/4 tiles; 0/12 pictures.
 - **AT52**: 0/4 tiles; 0/12 pictures.
 - **AT53**: 0/4 tiles; 0/13 pictures.
@@ -815,8 +1265,35 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
 - **AT61**: 0/3 tiles; 0/11 pictures.
 - **AT62**: 0/3 tiles; 0/11 pictures.
 - **AT63**: 0/3 tiles; 0/10 pictures.
-- **AT64**: 0/4 tiles; 0/12 pictures.
-- **AT65**: 0/3 tiles; 0/9 pictures.
+- **AT64**: 4/4 tiles; 12/12 pictures.
+  - Passed in: r5/refs/LA7-open-floor.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN35-1_t1.png
+  - Passed in: r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: r5/gen/AT64-1_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: r5/gen/AT64-2_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-6_m3.webp
+  - Passed in: r5/gen/AT64-3_m1_t1.png
+  - Passed in: r5/gen/EN35-2_t1.png
+  - Passed in: r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: r5/gen/AT64-4_m1_t1.png
+  - Passed in: r5/gen/EN30-2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
+- **AT65**: 3/3 tiles; 9/9 pictures.
+  - Passed in: r5/refs/LA7-open-floor.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/gen/EN35-2_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-6_m3.webp
+  - Passed in: r5/gen/AT65-1_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-1_m3.webp
+  - Passed in: r5/gen/AT65-2_m1_t1.png
+  - Passed in: r5/gen/EN35-3_t1.png
+  - Passed in: r5/gen/AT65-3_m1_t1.png
+  - Passed in: r5/gen/AT65-3_m2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Short strip beats select the fullest tell, strike or interrupt, and actual recovery; four-moment signatures retain the boss reaction called for by LR92.
 - **AT66**: 0/3 tiles; 0/10 pictures.
 - **AT67**: 0/4 tiles; 0/13 pictures.
 - **AT68**: 0/3 tiles; 0/12 pictures.
@@ -927,8 +1404,24 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: gen/EN34-1_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
   - Passed in: gen/EN34-2_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
   - Passed in: gen/EN34-3_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
-- **EN76**: 0/3 tiles; 0/3 pictures.
-- **EN77**: 0/3 tiles; 0/3 pictures.
+- **EN76**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/gen/EN39-1..3_t1.png / EN40-1..3_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Working pick: Each passed in its plain cut-out (my EN39/EN40 t1) for identity and size, the Round 4 LA8 clean picture for style, and KN1 for the camera (3 pictures). The added part follows the card's 'Stronger form' line. One take each, no failed calls.
+  - Plan gap: Group 6 says the plain form sits beside the stronger form by code, so the plain form is not drawn again.
+  - EN76-1 by code: MEASURED: cut-out 1174x1257 px on a 1199x1312 canvas (the generator's own canvas in transparent mode); 57.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 7; mean lightness of the body 0.36 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN76-2 by code: MEASURED: cut-out 862x1514 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 53.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 1; mean lightness of the body 0.29 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN76-3 by code: MEASURED: cut-out 916x1495 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 53.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 33; mean lightness of the body 0.27 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN77**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/gen/EN39-1..3_t1.png / EN40-1..3_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Working pick: Each passed in its plain cut-out (my EN39/EN40 t1) for identity and size, the Round 4 LA8 clean picture for style, and KN1 for the camera (3 pictures). The added part follows the card's 'Stronger form' line. One take each, no failed calls.
+  - Plan gap: Group 6 says the plain form sits beside the stronger form by code, so the plain form is not drawn again.
+  - EN77-1 by code: MEASURED: cut-out 1152x1247 px on a 1208x1302 canvas (the generator's own canvas in transparent mode); 49.7% of the canvas transparent; touches edge: yes; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 103; mean lightness of the body 0.27 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN77-2 by code: MEASURED: cut-out 885x1508 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 62.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 12; mean lightness of the body 0.28 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN77-3 by code: MEASURED: cut-out 1347x981 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 53.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 32; mean lightness of the body 0.32 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
 - **AT70**: 0/3 tiles; 0/9 pictures.
 - **AT71**: 0/3 tiles; 0/9 pictures.
 - **AT72**: 0/3 tiles; 0/9 pictures.
@@ -1086,8 +1579,28 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: gen/EN31-3_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
   - Passed in: gen/EN31-4_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
   - Passed in: gen/EN31-5_t1.png: the same base subject, camera, pose, identity and attack-free rest presentation; keep all areas not changed by the written brief
-- **EN90**: 0/5 tiles; 0/5 pictures.
-- **EN91**: 0/5 tiles; 0/5 pictures.
+- **EN90**: 5/5 tiles; 5/5 pictures.
+  - Passed in: r5/gen/EN36-1..5_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Working pick: Each passed in its first-form cut-out (my EN36/EN37 t1), the Round 4 LA8 clean picture, and KN1 (3 pictures). The prompt keeps the shape and swaps gold to bone-white and navy to pitch-black. One take each, no failed calls.
+  - Plan gap: The first forms are already navy-black with gold, so the tougher tell is mainly the gold-to-bone-white trim swap, not darkness; the MEASURED gold and white shares are in each note.
+  - EN90-1 by code: MEASURED: cut-out 452x967 px on a 1243x1266 canvas (the generator's own canvas in transparent mode); 80.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.30 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN90-2 by code: MEASURED: cut-out 788x986 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 72.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.43 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN90-3 by code: MEASURED: cut-out 814x1221 px on a 1230x1279 canvas (the generator's own canvas in transparent mode); 70.8% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.33 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN90-4 by code: MEASURED: cut-out 466x1588 px on a 973x1617 canvas (the generator's own canvas in transparent mode); 68.8% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.30 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN90-5 by code: MEASURED: cut-out 897x987 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 74.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.39 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN91**: 5/5 tiles; 5/5 pictures.
+  - Passed in: r5/gen/EN37-1..5_t1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Working pick: Each passed in its first-form cut-out (my EN36/EN37 t1), the Round 4 LA8 clean picture, and KN1 (3 pictures). The prompt keeps the shape and swaps gold to bone-white and navy to pitch-black. One take each, no failed calls.
+  - Plan gap: The first forms are already navy-black with gold, so the tougher tell is mainly the gold-to-bone-white trim swap, not darkness; the MEASURED gold and white shares are in each note.
+  - EN91-1 by code: MEASURED: cut-out 1528x1009 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 73.6% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.30 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN91-2 by code: MEASURED: cut-out 566x1256 px on a 1227x1282 canvas (the generator's own canvas in transparent mode); 71.8% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.34 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN91-3 by code: MEASURED: cut-out 702x1215 px on a 1211x1299 canvas (the generator's own canvas in transparent mode); 66.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.30 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN91-4 by code: MEASURED: cut-out 722x1229 px on a 1243x1265 canvas (the generator's own canvas in transparent mode); 71.5% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.35 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN91-5 by code: MEASURED: cut-out 1514x1003 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 65.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.28 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
 - **EN92**: 0/6 tiles; 0/6 pictures.
 - **EN93**: 0/6 tiles; 0/6 pictures.
 - **EN94**: 0/4 tiles; 0/4 pictures.

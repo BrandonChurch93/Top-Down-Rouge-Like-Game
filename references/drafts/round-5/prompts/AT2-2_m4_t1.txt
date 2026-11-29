@@ -1,0 +1,17 @@
+Edit image 1 to show moment 4 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The flock is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of this mark at this stage only; do not copy its figures, ground or size.
+
+MARK LOOK (image 4): it shows the look of this mark at this stage only; do not copy its figures, ground or size.
+
+THE MARK: the Stampede lane: one wide straight band on the ground running the whole width of the picture from the left edge to the right edge, about one quarter of the picture's height wide, across the middle of the picture, with an arrow-shaped head at the right edge; moving bright chevrons (>) inside it point right. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the chevrons have travelled three quarters of the way along the lane.
+
+EDGE MARKER: the small grey bracket with the bird silhouette and the right-pointing arrow at the left edge of the lane stays exactly where image 1 shows it (it is grey, never magenta), unless the mark line below says it is gone.
+
+THE POSE, moment 4 (W4): Wind-up 4: at the left edge, the ranks settle their wings into swept-down shapes, all heads pointing right. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

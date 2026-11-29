@@ -1,0 +1,55 @@
+UI49-4, take 1: Size check, Phone held sideways 2556x1179. MADE BY CODE, not by a picture call.
+Tool: r5/tools/playview.py ui49 (kept in the workspace of the run; the method is in the README of round-5).
+Why by code: the sheet must show each body at an exact number of pixels on an exact device size (96.4 px per L at 324 square L). A drawn picture cannot hold exact pixel sizes, so the picked cut-outs are scaled and placed by code on drawn ground.
+Source: game-plan/SCREENS-run.md, "Screen 25 (New): Size check"; the figure names, lengths in L and pixel figures on the labels are copied from its table.
+
+Drawn pieces this picture is assembled from (the prompts of the three drawn for it follow below):
+- the ground: nine pieces of Borderland Keep grass and worn flagstones (r5/base/ground1..9_t1.png, prompt UI50_ground.txt), joined by code into one field;
+- the knight with War Barding and Wings of Light (r5/base/knight_mut_t1.png, prompt UI49_knight_mut.txt), from the picked knight KN1-1 and the mutation pictures MU5-2 and MU6-5 take 2;
+- the enemy bodies: the picked cut-outs of Round 3 (EN1-1 Boar Raider, EN1-2 Gargoyle Hound, EN1-3 Ogre-Knight, EN1-4 Crossbowman, EN1-5 Siege Sapper, EN2-1 Warhorn Herald, EN2-2 Battering Rammer, EN3-1 Ironclad Captain, EN4-1 Siege-Breaker Ogre, EN6-1 Castellan Vane);
+- the drops: PA3-1 (experience gem) and PA3-4 (coins);
+- the HUD parts in the UI47-1 kit (r5/base/hud_parts_t1.png, prompt UI50_hud_parts.txt).
+Drawn by code, not by a picture call: every size and position, the ground shadows, the danger marks in #CD2449 (lanes, chevrons, ring, bolt), the elite's steady gold rim with its dark outer line (LR70), the under-mount health bar, the scale bar, the ruler and the labels.
+
+--- UI50_ground.txt ---
+A square piece of game ground for a top-down medieval action game, painted in exactly the style, camera angle, sunlight and colours of image 1 (the Borderland Keep land): the same hand-painted sunlit meadow seen from the same high three-quarter view, the same warm yellow-green grass with patches of worn bare earth, the same scattered clusters of half-buried pale square flagstones lying in the same diagonal direction, and a few tiny yellow and purple wildflowers.
+
+Paint it at exactly the same scale as image 1: grass tufts, flagstones and flowers are the same size in pixels as in image 1, with the same crisp level of detail. This is a zoomed crop of open field, not a wider or closer view.
+
+This piece is open field only: no walls, no ruins, no towers, no arches, no bridge, no water, no trees, no rocks larger than a flagstone, no characters, no animals, no shadows cast by anything outside the picture, no effects. About one fifth of the ground is bare earth and flagstone clusters, the rest is grass.
+
+Flat even daylight across the whole picture: no vignette, no darker corners, no light pool in the middle, no horizon, no border, no frame, no text. The ground continues past all four edges; keep flagstone clusters away from the edges so the outer band of the picture is plain grass and earth.
+
+--- UI50_hud_parts.txt ---
+A sheet of separate interface parts for the top-down medieval action game, on a fully transparent background. Each part is complete, none overlap, and wide clear gaps of empty transparent space separate every part from the others. Paint every part in exactly the materials of image 1 (the kit: dark iron plates with thin gold trim, a crimson wax seal with a gold eight-point star, cream and white serif lettering) and shape each like the matching part of the play screen in image 2 (its top-left level plate and health bar, its slot rows, its clock, its coin plate, its pause button, its experience bar). Crisp, flat-on, evenly lit, no perspective.
+
+The parts, in this arrangement:
+
+ROW 1, across the top, nearly the full width: one long thin horizontal experience bar: a dark iron and gold frame with pointed diamond endcaps, filled bright cyan-blue from its left end across about three fifths of its length, the rest dark and empty. No text on it.
+
+ROW 2, left: the level and health plate, one joined part: a round crimson wax seal with a gold eight-point star at the far left, overlapping the left end of a dark iron gold-trimmed badge that reads "Level 21" in cream serif; joined directly to the right of the badge, a long health bar in a dark iron and gold frame, filled red across about four fifths of its length, with the white numerals "79 / 100" centred on it.
+
+ROW 2, centre: the run clock, one part: the numerals "07:42" in large white serif with a thin dark outline and no box behind them, flanked on the left and on the right by a thin tapered gold spear-point line ending in a small four-point gold diamond.
+
+ROW 2, right: three separate parts side by side with clear gaps between them. First, the gold plate: a dark iron gold-trimmed pill holding a small stack of gold coins at its left and "624" in cream serif. Second, the kill plate: an identical pill of the same height, holding a small gold skull at its left and "2,504" in cream serif. Third, the pause button: a square dark iron gold-trimmed button with two upright cream bars.
+
+ROW 3, left: the item slots, one part: two rows of six square slots, twelve slots in all, every slot in the same plain dark iron frame with small even gaps. Image 3 shows the four item icons with their codes; copy each icon faithfully, centred in its slot. Top row, from the left: slot 1 holds the greatsword (WE1-1) with three small gold rank pips in a row along its bottom edge; slot 2 holds the knight's lance (WE1-2) with five small gold rank pips along its bottom edge, and this one slot has a glowing gold rim and a small gold tag over its top edge that reads "READY"; slots 3, 4, 5 and 6 are empty and dark. Bottom row, from the left: slot 1 holds the gilded spurs (PA1-3) with two small gold rank pips; slot 2 holds the whetstone (PA1-1) with one small gold rank pip; slots 3, 4, 5 and 6 are empty and dark. The inside of every slot is solid dark iron, not see-through.
+
+TEXT RULES: the only words and numbers anywhere in the picture are exactly these, spelt exactly so: "Level 21", "79 / 100", "07:42", "624", "2,504", "READY". Nothing else is written: no codes, no labels, no captions, no title. These stale samples must not appear: "Level 12", "Level 36", "120 / 150", "112 / 120", "1,284", "15:00", "Castellan Vane".
+
+There is exactly one wax seal in the whole picture, the one on the level badge. No second seal anywhere.
+
+Everything that is not one of these parts is fully transparent: no ground, no scene, no characters, no panel behind the parts, no drop shadows on the background, no border, no frame.
+
+--- UI49_knight_mut.txt ---
+The mounted knight of image 1, drawn again exactly as he is: the same knight in the same armour with the same crimson cloak and plume, the same lance held the same way, the same Destrier with the same crimson caparison, the same galloping pose, the same high three-quarter game camera angle, facing right, the same proportions, the same hand-painted style with the same dark outline and warm light.
+
+Two changes, both on the horse only:
+
+1. Steel, step 2, "War Barding", as on the horse of image 2: riveted steel plates over the horse's flank and rump, lying over the caparison.
+
+2. Holy, step 2, "Wings of Light", as on the horse of image 3: a brighter thin halo of gold light floating above the horse's head, and a pair of small wings of golden light folded along the horse's shoulders, kept low and clear of the rider.
+
+The rider is unchanged. Nothing else is added: no fire, no ice, no lightning, no extra weapons, no enemies.
+
+The whole horse and rider are inside the picture with clear space on every side, the lance tip and the tail included. Fully transparent background: no ground, no ground shadow, no dust, no scene, no border, no text.

@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dim forest clearing of dark mossy loam and leaf litter with pale shafts of light; gnarled roots, ferns and old stones only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Giant Barkskin Treant: a huge blocky mossy tree-giant with bark skin, orange shelf-fungus caps on his shoulders and head, red-amber eyes, a knotted root-club right arm and a tall flat bark-slab shield held on his left. Match image 3's exact design. Ignore its grey background. The Giant Barkskin Treant stands a little left of centre, facing right, and is about half of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Cone (FX8-1, a bright seam moves out to the rim) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger fan (Cone): a broad flat fan-shaped wedge on the ground opening to the right from his feet, a 70-degree fan reaching out about as far as he is tall, its far edge a curved rim. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: just appeared; a pale bright seam sits at the fan's point by his shield.
+
+THE POSE, moment 1 (W1): Wind-up 1: he squares the bark slab in front of him, eyes peering over its top edge.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

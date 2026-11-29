@@ -1,0 +1,20 @@
+Edit image 1 (the Codex Bestiary screen) to show state 2: the regular Bestiary entry for GARGOYLE HOUND (replacing the 15-slot grid below the header with the detail view).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, and top Codex header bar (left back arrow, crimson wax sunburst seal with gold laurels, "CODEX", "ARMOURY", "BESTIARY" active glowing gold, "ACHIEVEMENTS") COMPLETELY STILL and unchanged in the exact same positions.
+Image 2 (UI15-2) is the exact portrait & layout reference for the Gargoyle Hound painted scene (horned, winged grey stone hound with glowing amber eyes on sunlit mossy flagstones with ruined castle arches and stone bridge behind it) — HOWEVER image 2's old sample lore, "SLAIN 37", and raw numbers ("HEALTH 80", "DAMAGE 12", "SPEED 1.4") are STALE and MUST be completely replaced as specified below!
+Image 3 (UI47-1) is for kit materials.
+
+Layout below the unchanged Codex header: Wide 16:9 two-pane detail layout matching UI15-2: large framed painted portrait panel on the left (~53% width), riveted dark-iron detail card on the right (~45% width).
+1. Portrait panel: rich painted scene of the horned, winged grey stone Gargoyle Hound with glowing amber eyes striding across sunlit mossy flagstones with ruined Borderland Keep arches and a stone bridge in the background (matching image 2).
+2. Detail card (riveted dark iron with fine warm-gold inner trim):
+   - Top decorative crimson wax seal with gold laurel sprigs.
+   - Bold gold serif heading: "GARGOYLE HOUND"
+   - Thin gold horizontal divider, crisp ivory subtitle: "BORDERLAND KEEP"
+   - Crisp warm-ivory serif two-sentence lore paragraph (exact verbatim copy, well spaced, high contrast):
+     "Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs."
+   - DO NOT include any "SLAIN" line or kill number anywhere! Leave clean breathing space above the footer.
+   - Bottom class footer bar divided into three neat cells by thin vertical gold rules (class words ONLY, NO numbers):
+     "HEALTH LIGHT" | "DAMAGE HIT" | "SPEED RUN"
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "GARGOYLE HOUND", "BORDERLAND KEEP", "Carved to guard the keep's gutters from trespassers, these stone curs never learned that the garrison fell a century ago. They still hunt in silent flanking packs, grinding their stone teeth on rusted spurs.", "HEALTH LIGHT", "DAMAGE HIT", "SPEED RUN".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "SLAIN", NO "37", NO "80", NO "12", NO "1.4", NO "It was carved to guard the gate", NO "rain", NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

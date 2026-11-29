@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Giant Boar Raider: a huge tusked boar-man brute in riveted steel pauldrons and a mail shirt over a fur-trimmed tunic, a broad notched cleaver in his right hand, a round wooden shield with an iron boss on his left arm, a belt hung with small iron helms as trophies. Match image 3's exact design. Ignore its grey background. The Giant Boar Raider stands in the middle of the picture, facing right, and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Shockwave ring (FX6-9, the fill grows from the centre) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+MARK LOOK (image 5): it shows the look of the dashed grey entry mark (FX9-2) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the danger ring (Shockwave ring): a large round danger disk on the ground centred on his feet, about twice his height across, seen in perspective as a wide flat ellipse. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the full rim is drawn; the bright fill is a small disk round his feet. the six entry marks: six small dashed grey rings, evenly spaced right on the outer edge of the danger disk all the way round it, each about a quarter of his height across. They are separate from the danger disk and never coloured like it. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: just appeared, crisp.
+
+THE POSE, moment 1 (W1): Wind-up 1: he bangs the flat of the cleaver against his shield, shield raised in front of his chest.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

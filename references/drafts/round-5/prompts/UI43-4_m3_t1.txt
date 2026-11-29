@@ -1,0 +1,22 @@
+Edit image 1 (the Codex Bestiary screen) to show state 3: the Bestiary LAND PAGE for BLACKWOOD WEALD (naming its land rule and teaching enemies).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, and top Codex header bar (left back arrow, crimson wax sunburst seal with gold laurels, "CODEX", "ARMOURY", "BESTIARY" active glowing gold, "ACHIEVEMENTS") COMPLETELY STILL and unchanged in the exact same positions.
+Image 2 (LA2) is the exact painted landscape reference for Blackwood Weald (ancient dark twilight oak forest road with pale shafts of moonlight, mossy stone ruins, autumn undergrowth, and tangled thorny roots).
+Image 3 is the 3-enemy reference board (no text) for the three teaching enemies of Blackwood Weald: left Briar Thrall (hunched skeletal wood-and-root husk with amber eyes), middle Thorn Archer (pale bark-skinned forest archer with thorn bow), right Bramble Pod (spiky orange-gold mushroom/bramble pod with glowing eyes).
+Image 4 (UI47-1) is for kit materials.
+
+Layout below the unchanged Codex header: Sideways phone wide compact two-pane detail layout (exact 1846x852 proportions matching image 1): framed painted portrait panel on the left (~44% width) and wide dark-iron detail card on the right (~54% width) with neat scrolling lore area and crisp footer bar.
+1. Landscape portrait panel: rich painted view of the Blackwood Weald forest road (matching image 2) featuring a clearly visible patch of tangled amber-glowing thorny Briar Snag roots crossing part of the mossy track (amber neutral glow — NOT crimson red!).
+2. Detail card (riveted dark iron with fine warm-gold inner trim):
+   - Top decorative crimson wax seal with gold laurel sprigs.
+   - Bold gold serif heading: "BLACKWOOD WEALD"
+   - Thin gold horizontal divider.
+   - Gold section heading: "LAND RULE"
+   - Prominent warm-ivory/gold rule name: "Briar Snags"
+   - Exact verbatim rule lesson in crisp warm-ivory serif:
+     "Root patches slow your horse. They do not hurt. Ride a clean path."
+   - Beneath a thin gold horizontal rule at the bottom of the card: three small framed dark-iron portrait chips side by side showing the three teaching enemies from image 3, each cleanly labelled underneath in crisp ivory serif:
+     "Briar Thrall" | "Thorn Archer" | "Bramble Pod"
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "BLACKWOOD WEALD", "LAND RULE", "Briar Snags", "Root patches slow your horse. They do not hurt. Ride a clean path.", "Briar Thrall", "Thorn Archer", "Bramble Pod".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "SLAIN", NO "HEALTH", NO "DAMAGE", NO "SPEED", NO "TEACHING ENEMIES", NO "LEVEL", NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

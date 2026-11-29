@@ -1,0 +1,19 @@
+A single lord cut-out for a 2D top-down action video game: The Drowned Baron, the lord of Blighted Mire, in its Phase III; one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Blighted Mire, for drawing style and light only. Do not draw its floor or scenery.
+IMAGE 2 is The Drowned Baron in Phase I, the drawn base of this lord: keep exactly its design, materials, colours, face or mask, weapon and proportions, and draw it at this same size; change only the pose and the phase changes described, so its outline clearly differs from Phase I.
+IMAGE 3 is The Drowned Baron in Phase II (drawn just before this one): the changes that Phase II made stay unless this phase changes them again.
+IMAGE 4 is the knight on his horse in the game's camera view, for the camera angle only. Do not draw him.
+
+SIZE: the same body as Phase I (IMAGE 2), a lord of this game, about 2.2 L long in the game (1 L is one horse's body length). The same outline weight and size of detail as IMAGE 2.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play, as in IMAGE 2.
+
+THE LORD: a drowned noble: corroded green-bronze armour, a narrow crowned grille, a sodden blue-green cape, a bone-like collar and a two-fluke rusted anchor carried one-handed (as drawn in IMAGE 2). No sword and no visible chain.
+
+THIS PHASE: Phase III: the cape hanging in strips; the nearer knee raised clear as if stepping out of lowered water; the rusted anchor planted with its two flukes spread wide before him, framing an empty space at his feet; crown tilted. Wet, dripping, darker than Phase I.
+
+STYLE AND COLOUR: exactly the style and colours of IMAGE 2: bold crisp black ink outlines, strong colour, fine painted detail. No magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure (weapon, cloak, floating parts included) inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no water, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

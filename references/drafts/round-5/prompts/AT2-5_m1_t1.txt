@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Camp Looter: a fox-headed thief in a patched brown leather coat and grey breeches, running with a big iron-banded wooden chest on his back spilling gold coins and pearls. Match image 3's exact design. Ignore its grey background. The Camp Looter is just right of centre, running away to the right, and is about one third of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this Cone mark's look and shape (from the game's mark sheet) only; do not copy its figures or ground.
+
+THE MARK: the Cone: a fan (a slice of a circle) behind him, with its point at his heels, opening to the LEFT (behind him, away from where he runs), 60 degrees wide in all, reaching out to the left about as far as he is tall, with a curved far rim. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the unbroken rim and see-through wash are there in full; the bright crescent lies just behind his heels, at the fan's point.
+
+THE POSE, moment 1 (W1): Wind-up 1: he plants his lead (right) foot and looks back over his shoulder to the left, the chest on his back.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

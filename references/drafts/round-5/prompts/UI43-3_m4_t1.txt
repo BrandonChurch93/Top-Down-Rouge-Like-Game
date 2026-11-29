@@ -1,0 +1,21 @@
+Edit image 1 (the Codex Bestiary screen) to show state 4: the land-rule Bestiary entry for BRIAR THRALL.
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, and top Codex header bar (left back arrow, crimson wax sunburst seal with gold laurels, "CODEX", "ARMOURY", "BESTIARY" active glowing gold, "ACHIEVEMENTS") COMPLETELY STILL and unchanged in the exact same positions.
+Image 2 is the exact character art of the Briar Thrall (EN12-1: hunched skeletal wood-and-root husk with glowing amber eye sockets, twig crown, tattered autumn leaves, long knotted claw-hands reaching forward).
+Image 3 (LA2) is the Blackwood Weald forest background for the portrait.
+Image 4 (UI47-1) is for kit materials.
+
+Layout below the unchanged Codex header: Upright phone vertical stacked detail layout (exact 852x1846 proportions matching image 1): large framed painted portrait panel in the upper half directly below the Codex header, and full-width riveted dark-iron detail card in the lower half with generous 8-line room for crisp lore text and clean 3-column class footer at the bottom.
+1. Portrait panel: rich painted portrait of the hunched wooden Briar Thrall (exact match to image 2) lurching along the moonlit mossy forest road of Blackwood Weald (image 3) with a subtle glowing amber Briar Snag root patch curling on the ground near its clawed feet.
+2. Detail card (riveted dark iron with fine warm-gold inner trim):
+   - Top decorative crimson wax seal with gold laurel sprigs.
+   - Bold gold serif heading: "BRIAR THRALL"
+   - Thin gold horizontal divider, crisp ivory subtitle: "BLACKWOOD WEALD"
+   - Exact verbatim two-sentence Bestiary lore paragraph in crisp warm-ivory serif:
+     "Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones."
+   - Clean compact dark-iron badge strip above the footer: gold tag "LAND RULE" beside crisp ivory "Briar Snags".
+   - Bottom class footer bar divided into three neat cells by thin vertical gold rules (class words ONLY, NO numbers):
+     "HEALTH FODDER" | "DAMAGE GRAZE" | "SPEED WALK"
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "BRIAR THRALL", "BLACKWOOD WEALD", "Wanderers who slept beneath the Weald's elder oaks woke to find the roots had already taken up residence behind their ribs. They march with the slow stubbornness of weeds pushing through flagstones.", "LAND RULE", "Briar Snags", "HEALTH FODDER", "DAMAGE GRAZE", "SPEED WALK".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "SLAIN", NO numbers, NO "GARGOYLE", NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

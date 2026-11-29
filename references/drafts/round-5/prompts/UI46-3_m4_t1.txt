@@ -1,0 +1,16 @@
+Painted dark-fantasy medieval heraldic game UI screen: CAMPAIGN ENDING (shown after the Gryphon reveal and before Credits — purely visual triumph with NO invented story prose!).
+Image 1 (UI47-1) is the kit swatch: riveted dark-iron outer trim, crimson wax sunburst seal with gold laurels, warm antique-gold CONTINUE button.
+Image 2 (KN1-1) is the EXACT Dusk Knight reference (steel plate armour, crimson plumed helm, streaming crimson cloak with gold sunburst, bay warhorse with crimson sunburst horse cloth).
+Image 3 (LA8) is the sunlit pale-marble Dawnreach Terrace with golden birch trees, blue pools, and bright sunlit dawn clouds.
+
+Layout & Device Shape: Tall upright phone layout matching image 4's EXACT 1179:2556 full-bleed canvas proportions (NO black bars): top-left dark-iron back arrow button; upper third holds the crimson wax sunburst seal with gold laurels and grand metallic-gold serif title 'DUSK KNIGHT'; sweeping vertical golden-dawn painting of our crimson Dusk Knight atop the sunlit marble balustrade of Dawnreach Terrace looking across bright breaking dawn clouds and distant sunlit hills below; full-width warm burnished antique-gold 'CONTINUE' button cleanly framed at the bottom.
+
+CRITICAL TEXT RULE: Do NOT write ANY story paragraph, epilogue text, subtitle, tagline, or "THE END" anywhere on this screen! The plan deliberately has NO approved ending prose yet — let the glorious breaking-dawn painting carry the entire finale mood!
+Exact UI text (ONLY these two strings):
+- Grand gold serif title (check spelling carefully: D-U-S-K  K-N-I-G-H-T with a K!): "DUSK KNIGHT"
+- Bottom primary warm antique-gold button: "CONTINUE"
+- Top-left dark-iron back arrow button (icon only, no word).
+
+Every single allowed word on this screen (and NO other text anywhere): "DUSK KNIGHT", "CONTINUE".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "DUSK NIGHT" (must be KNIGHT with K!), NO "ROUGELITE", NO "THE END", NO "VICTORY", NO "CONGRATULATIONS", NO "THANK YOU", NO epilogue sentences, NO subtitles, NO numbers.
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

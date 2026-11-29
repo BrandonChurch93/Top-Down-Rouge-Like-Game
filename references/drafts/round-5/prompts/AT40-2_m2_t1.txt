@@ -1,0 +1,13 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (FX6-1:3); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 2, Strike, two shafts travel on their lines: The same two crew are leaning over the same rail arms extended, exactly one visible ice javelin in flight along each old line. Mammoth braces weight on forefeet; danger only on those two locked paths, no extra actor on ground.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: the two named Rime Javelineers inside the mammoth howdah, not separate ground figures. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

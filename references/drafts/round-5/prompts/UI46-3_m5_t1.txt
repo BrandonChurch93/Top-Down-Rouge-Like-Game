@@ -1,0 +1,16 @@
+Painted dark-fantasy medieval heraldic game UI screen: CREDITS (shown after the Campaign Ending, before returning to the fully open World Map — ZERO invented contributor names!).
+Image 1 (UI47-1) is the kit swatch: riveted dark cast-iron frames with corner bolts, warm antique-gold trim lines, crimson wax sunburst seal with gold laurels, dark-iron BACK button, and warm antique-gold primary WORLD MAP button.
+Image 2 (LA8) is for the softly dimmed golden dawn cloud backdrop behind the dark-iron Credits panel.
+
+Layout & Device Shape: Tall upright phone layout matching image 3's EXACT 1179:2556 full-bleed canvas proportions (NO black bars): full-height riveted dark-iron Credits frame over dimmed dawn sky; top header bar with left back arrow, crimson wax seal with gold laurels, and bold gold serif 'CREDITS'; tall serene central scroll area decorated ONLY with fine gold ornamental filigree rules and a soft embossed golden sunburst crest (ZERO invented names or text!); bottom action area holds clean large touch buttons: dark-iron 'BACK' and warm burnished antique-gold 'WORLD MAP'.
+
+CRITICAL TEXT RULE: Do NOT invent ANY contributor names, roles, studio names, copyright lines, dates, Lorem Ipsum, or placeholder English text inside the Credits body! There are NO approved credit names in the plan — keep the central Credits body purely ornamental (fine antique-gold filigree dividers, subtle vertical scroll bar along the right edge, and a quiet centred embossed dark-gold sunburst heraldic watermark) ready to receive the final approved credit roll later.
+
+Exact UI text (ONLY these three labels):
+- Header title: "CREDITS"
+- Secondary dark-iron gold-rimmed button: "BACK"
+- Primary burnished antique-gold button: "WORLD MAP"
+
+Every single allowed word on this screen (and NO other text anywhere): "CREDITS", "BACK", "WORLD MAP".
+FORBIDDEN WORDS (must NOT appear anywhere): NO personal names, NO "DIRECTOR", NO "ARTIST", NO "DESIGN", NO "MUSIC", NO "SPECIAL THANKS", NO "STUDIO", NO "COMING SOON", NO "TBD", NO "DUSK KNIGHT", NO "ROUGELITE", NO Lorem Ipsum or gibberish squiggles!
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

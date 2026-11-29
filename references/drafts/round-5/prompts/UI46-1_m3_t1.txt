@@ -1,0 +1,13 @@
+Edit image 1 (the Mount won — Giant Boar screen) to show state 3: MOUNT WON — GRYPHON (earned after defeating the Dawn Archon at Dawnreach Terrace Level 10).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border frame, top-left back arrow button, crimson wax sunburst seal with gold laurels, "MOUNT WON" heading placement, mount name placement, and bottom warm burnished antique-gold "CONTINUE" button COMPLETELY STILL and unchanged in the exact same positions!
+Image 2 is the EXACT Gryphon mount art (MO12-3): our crimson-cloaked steel-plate Dusk Knight riding the majestic eagle-headed winged Gryphon with snowy-white feathered neck and head, golden beak, spread tawny-brown eagle wings, taloned lion-paws, and crimson sunburst saddle cloth.
+Image 3 (LA8) is the sunlit pale-marble Dawnreach Terrace with golden birch trees, blue pools, and bright sunlit clouds for the celebratory background.
+
+Exact changes from image 1:
+1. Replace the Borderland Keep courtyard backdrop with the radiant high-altitude marble courtyard and sunlit golden-dawn cloud-edge sky of Dawnreach Terrace (matching image 3), with warm golden sunbeams radiating behind the mount.
+2. Replace the Giant Boar mount with the heroic knight astride the winged Gryphon (exact match to image 2: snowy-white eagle head and ruff, spread brown feathered wings, golden talons, crimson sunburst cloak and saddle cloth, levelled lance).
+3. Replace ONLY the mount name text "GIANT BOAR" with bold gold serif "GRYPHON".
+
+Every single allowed word on this screen (and NO other text anywhere): "MOUNT WON", "GRYPHON", "CONTINUE".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "GIANT BOAR", NO "UNLOCKED", NO "VICTORY", NO "DAWN ARCHON", NO "BACK", NO gold wallet or numbers, NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

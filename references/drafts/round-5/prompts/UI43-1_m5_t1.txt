@@ -1,0 +1,23 @@
+Edit image 1 (the Codex Bestiary screen) to show state 5: the earned 3-phase LORD Bestiary entry for CASTELLAN VANE.
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, and top Codex header bar (left back arrow, crimson wax sunburst seal with gold laurels, "CODEX", "ARMOURY", "BESTIARY" active glowing gold, "ACHIEVEMENTS") COMPLETELY STILL and unchanged in the exact same positions.
+Image 2 (EN6 take 2) is the EXACT reference for Castellan Vane's three visual phases (left to right):
+- Phase 1: full closed blue-and-brass plate helmet with tall blue plume, full blue mantle, white-tower banner on upright curved-head halberd.
+- Phase 2: open weathered bearded face under half-helm with shortened blue crest, banner strapped across his back, curved-head halberd held low in both hands.
+- Phase 3: bare cropped grey hair (no helmet), chainmail and torn blue cloth, crouching low in a two-handed thrust with a shortened battle-broken hooked halberd.
+Image 3 (UI47-1) is for dark-iron/gold kit materials.
+
+Layout below the unchanged Codex header: Wide 16:9 lord detail layout: left/upper showcase holds three framed portrait panels side-by-side showing Castellan Vane's three phases (exact match to image 2 EN6 take 2) with crisp captions directly beneath each frame, and right/lower dark-iron panel holds the crimson wax emblem, CASTELLAN VANE, BORDERLAND KEEP, and two-sentence lore.
+1. Three framed phase portrait panels (set against a sunlit ruined Borderland Keep courtyard flagstone backdrop, matching image 2's three exact poses and armour changes):
+   - Frame 1 (Phase 1 full helm & blue plume): gold caption "Phase 1 of 3" and crisp ivory attack name "Gate Sweep".
+   - Frame 2 (Phase 2 half helm & open face, banner on back): gold caption "Phase 2 of 3" and crisp ivory attack name "Pike Wall".
+   - Frame 3 (Phase 3 bare grey head & broken hooked halberd): gold caption "Phase 3 of 3" and crisp ivory attack names "Banner Reversal • Last Gate".
+2. Lord title & lore section (riveted dark iron with fine warm-gold inner trim):
+   - Decorative crimson wax seal with gold laurel sprigs.
+   - Bold gold serif heading: "CASTELLAN VANE"
+   - Thin gold horizontal divider, crisp ivory subtitle: "BORDERLAND KEEP"
+   - Exact verbatim two-sentence lord lore in crisp warm-ivory serif:
+     "The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend."
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "CASTELLAN VANE", "BORDERLAND KEEP", "The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.", "Phase 1 of 3", "Gate Sweep", "Phase 2 of 3", "Pike Wall", "Phase 3 of 3", "Banner Reversal", "Last Gate".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "SLAIN", NO "BOSS", NO "LORD", NO "HP", NO raw stat numbers, NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

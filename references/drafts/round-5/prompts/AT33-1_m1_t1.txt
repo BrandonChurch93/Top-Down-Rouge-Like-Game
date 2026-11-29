@@ -1,0 +1,9 @@
+One game-play illustration, opaque landscape 16:9, a steep three-quarter camera looking about 65 degrees down, without horizon or sky.
+GROUND (image 1): Use the exact land's terrain materials, light, palette and perspective: a clear open area of mossy dark mire mud and muted wet reflections; pilings or reeds only on edges. A playable clearing with a wide empty area to the right. Keep a few stationary terrain landmarks out at the edges, no terrain clutter behind the subject or mark.
+STYLE (image 2): ACE1's crisp dark ink edges and detailed painted color only; no subject, visible UI or effects from the style picture.
+BODY (image 3): exact body cut-out EN47-1. Preserve its identifying anatomy, palette, all gear and proportions. Show the full body just left of center at about a third of frame height, with all extremities inside the image. Looks down and right from the same game camera.
+
+Image 4 (R4_FX6-6:3): mark appearance at this stage only; ignore its terrain, figures, frames, tokens, and UI. Image 5 (PR14-1): mark appearance at this stage only; ignore its terrain, figures, frames, tokens, and UI.
+POSE: Bell held on an oblique slant toward its arm-side lip, free wrist hooked under the bell, mask low.
+MARK: Full #CD2449 B2 landing circle. Beneath it a visibly separate neutral dashed 2 L-radius future-disk boundary with a pale 1.5 L-wide accessible outer lip on the bell-arm side. No open hole yet.
+No extra figures. No knight or person other than the named subject and any card extras. No injury, text, numbers, UI, sprite sheet, inset, frame or border. Every explicitly damaging warning uses magenta-crimson #CD2449 for its ground outline or active direction; shape samples do not override this palette. That reserved color never appears in harmless cues, terrain accents or unrelated glow. If the written mark is gone or harmless, do not retain earlier dangerous strokes from image 1.

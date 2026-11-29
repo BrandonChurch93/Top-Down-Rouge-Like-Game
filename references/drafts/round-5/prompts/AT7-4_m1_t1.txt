@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the elite Rookery Gargoyle: a winged grey stone gargoyle with lichen-flecked granite skin, broad bat-like stone wings, a horned snarling beast head with amber eyes, clawed limbs and a long tapering stone tail. Its whole outline is traced by a thin steady gold rim with a dark outer line (the elite rim). Match image 3's exact design. Ignore its grey background. The gargoyle flies in the air in the left part of the picture, facing right, well above the ground, and is about two fifths of the picture's height; its dark oval shadow lies on the ground straight below it. Keep the gold rim exactly. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Landing ring (FX6-6, two bright ticks turn round a still rim) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the landing ring: a round danger disk on the ground in the middle of the picture, a little right of centre, about one and a third times as wide as the gargoyle's spread wings, seen in perspective as a flat ellipse; two short bright tick marks sit on its rim. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: just appeared; the two ticks sit at the top and bottom of the rim.
+
+THE POSE, moment 1 (W1): Wind-up 1: it grows tall in the air, wings raised high and claws tucked under it. The gold rim stays.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

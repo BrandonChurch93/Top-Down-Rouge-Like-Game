@@ -1,0 +1,14 @@
+Paint one fixed-camera 16:9 opaque in-play keyframe.
+
+Image 1: land floor and camera angle; reframe onto open ground so no landscape focal point competes.
+Image 2: material painting method and lighting only; do not copy any figures, objects, framing, letters or layout.
+Image 3: sole body cut-out for exact anatomy, materials, colours and facing; replace its pose as directed.
+Image 4: cue detail for this moment only (PR16-1); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, two heads turn and pale blind-side arc holds: One towering two-headed brute at centre, bald blind head dipping to listen on its left, bearded sighted head craning the other direction. Both hands hold pine club across torso. One pale desaturated blue open crescent lies to the bald head's flank; no fill, extra ring or warning. Open clear snow around the opposite flank.
+
+This moment has no damage warning. Any cue stays neutral or naturally coloured; no magenta, pink, crimson, hazard fill or bright warning ring anywhere.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. 

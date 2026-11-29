@@ -1,0 +1,18 @@
+Painted dark-fantasy medieval heraldic game UI celebration screen: MOUNT WON — GIANT BOAR (earned on first clear of Castellan Vane at Borderland Keep Level 10).
+Image 1 (UI47-1) is the kit swatch: dark forged iron frames with corner rivets, fine warm-gold trim, wax-red sunburst seal with gold laurels, warm burnished antique-gold primary button.
+Image 2 is the EXACT mount artwork (MO7-1): our crimson-cloaked steel-plate Dusk Knight riding the thick-set brown Giant Boar with massive curved ivory tusks, bristled back, and crimson sunburst saddle cloth.
+
+Layout & Device Shape: 16:9 computer widescreen layout: top-left dark-iron back arrow button; top centred crimson wax sunburst seal with gold laurels and bold gold serif heading 'MOUNT WON'; full dramatic mounted silhouette of the knight on the Giant Boar centred across the sunlit golden courtyard with warm sunbeams behind; below the mount (never covering the boar), bold gold serif 'GIANT BOAR' and centred warm burnished antique-gold primary button 'CONTINUE'.
+
+Visual details:
+- Rich painterly golden-dawn Borderland Keep courtyard behind the mount, with shafts of warm golden sunrise light, drifting golden dust motes, and subtle dark iron frame vignettes framing the outer edges.
+- Render the knight and Giant Boar faithfully matching image 2 (crimson sunburst cloak streaming back, crimson plumed steel helm, lowered lance, sturdy brown Giant Boar with broad ivory tusks and crimson sunburst cloth) standing proud and completely unobstructed.
+- Exact UI text (sharp, high-contrast serif):
+  - Top/title banner: "MOUNT WON"
+  - Mount name directly below/beside the mount: "GIANT BOAR"
+  - Primary burnished antique-gold button: "CONTINUE"
+  - Top-left dark-iron back arrow button (icon only, no word).
+
+Every single allowed word on this screen (and NO other text anywhere): "MOUNT WON", "GIANT BOAR", "CONTINUE".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "UNLOCKED", NO "NEW MOUNT", NO "VICTORY", NO "CASTELLAN VANE", NO "BACK", NO gold wallet or numbers, NO "ROUGELITE".
+Every letter must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

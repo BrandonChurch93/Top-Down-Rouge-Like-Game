@@ -1,0 +1,14 @@
+Paint one fixed-camera 16:9 opaque in-play keyframe.
+
+Image 1: land floor and camera angle; reframe onto open ground so no landscape focal point competes.
+Image 2: material painting method and lighting only; do not copy any figures, objects, framing, letters or layout.
+Image 3: sole body cut-out for exact anatomy, materials, colours and facing; replace its pose as directed.
+Image 4: cue detail for this moment only (PR16-5); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, raised axe and neutral trace-release ring: Keep the exact raider-sled-and-two-wolf team. It moves right, leather harness pulled taut; raider stands raising ice axe above the harness. At the traces draw one short broken grey-blue release ring lying on the snow, with an obvious gap and no danger fill.
+
+This moment has no damage warning. Any cue stays neutral or naturally coloured; no magenta, pink, crimson, hazard fill or bright warning ring anywhere.
+
+One primary body. Allowed only when named in this moment's pose: only the two named Snow Stalkers that are already the mounted unit’s team, until they leave. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

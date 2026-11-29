@@ -1,0 +1,21 @@
+Edit image 1 (the World Map from state 2) to show state 6: the FULLY OPEN WORLD MAP after the Credits (all 8 lands cleared and completely clear of ALL fog and ALL padlocks, with NO fog-lifting animation!).
+Keep image 1's EXACT dimensions, aspect ratio, outer dark-iron border, top header bar (back arrow, crimson wax seal with gold laurels, "WORLD MAP"), geographic arrangement of all eight regions, winding stone road, and exact plaque positions COMPLETELY STILL and consistent!
+Image 2 (LA7) shows full clear vibrant sunlit detail of GLOAMING GLADE (teal moss, white twisted roots, spiral standing stones, blooming vine arch).
+Image 3 (LA8) shows full clear vibrant sunlit detail of DAWNREACH TERRACE (pale marble colonnade, golden birch trees, bright turquoise pools, sunlit white cloud edge).
+
+Exact changes from image 1:
+1. REMOVE ALL FOG, MIST, CLOUD VEILS, AND FOG-LIFTING SWIRLS across the entire map! Every single one of the eight regions now shines clearly in its full rich painted daylight/biome colours with zero grey haze and no fog animation anywhere.
+2. REMOVE ALL PADLOCKS from every plaque on the map! Not a single padlock remains anywhere.
+3. Update EVERY ONE of the eight land plaques so every single region displays a proud bright crimson-and-gold lord flag and reads "10/10":
+   - "BORDERLAND KEEP" | "10/10" (bright green sunlit keep)
+   - "BLACKWOOD WEALD" | "10/10" (rich clear twilight-gold oak woods, no fog swirl)
+   - "BLIGHTED MIRE" | "10/10" (clear misty-free mossy ruins & emerald fen pools)
+   - "SCORCHED WASTES" | "10/10" (clear sunlit golden desert sandstone ruins & dunes)
+   - "FROSTPEAK PASS" | "10/10" (clear crisp sunlit snow-capped alpine peaks & ice arch)
+   - "ASHEN CITADEL" | "10/10" (clear dramatic dark-basalt fortress & glowing lava bridge)
+   - "GLOAMING GLADE" | "10/10" (clear vibrant teal mossy grove, white roots, spiral stones & vine arch matching image 2)
+   - "DAWNREACH TERRACE" | "10/10" (clear radiant sunlit marble terrace, golden birches & blue pools matching image 3)
+
+Every single allowed word on this screen (and NO other text anywhere): "WORLD MAP", "BORDERLAND KEEP", "BLACKWOOD WEALD", "BLIGHTED MIRE", "SCORCHED WASTES", "FROSTPEAK PASS", "ASHEN CITADEL", "GLOAMING GLADE", "DAWNREACH TERRACE", "10/10".
+FORBIDDEN WORDS (must NOT appear anywhere): NO "0/10", NO "3/10", NO padlocks, NO fog banks, NO "COMPLETE", NO "CLEARED", NO "ROUGELITE".
+Every single plaque label and "10/10" must be razor-sharp, high-contrast, properly spaced, and spelled verbatim.

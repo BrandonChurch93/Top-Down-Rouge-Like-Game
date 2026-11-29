@@ -1,0 +1,13 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (FX6-6:3); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 2, Strike, heel stamps at exact ring centre: True Queen is now firmly at the endpoint, true heel driving into the precise already marked disk centre, one knee bent, rosette train low. Her dark shadow touches that true heel. Only that single disk is live. The two dim bodies stay parallel and unmarked, each without a shadow or mark.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: exactly 2 card-required shadowless hollow reflections of the Queen, only as stated in the moment; none has a floor decal, shadow, mark, effect on weapons, or its own attack. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

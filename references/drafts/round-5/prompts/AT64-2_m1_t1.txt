@@ -1,0 +1,14 @@
+Paint one fixed-camera 16:9 opaque in-play keyframe.
+
+Image 1: land floor and camera angle; reframe onto open ground so no landscape focal point competes.
+Image 2: material painting method and lighting only; do not copy any figures, objects, framing, letters or layout.
+Image 3: sole body cut-out for exact anatomy, materials, colours and facing; replace its pose as directed.
+Image 4: cue detail for this moment only (FX6-1:3); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, one true line beyond hollow copies: True Queen stands firm, tilting her mirror toward the moss and pointing her wand down ONE strong narrow warning line to the right. Two dim hollow crown-and-torso silhouettes flank at clear distances, static hands lowered; no separate wand or body shadow, and no ground treatment beneath either. Queen alone has a solid footprint shadow.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: exactly 2 card-required shadowless hollow reflections of the Queen, only as stated in the moment; none has a floor decal, shadow, mark, effect on weapons, or its own attack. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

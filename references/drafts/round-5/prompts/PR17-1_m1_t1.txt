@@ -1,0 +1,18 @@
+A single cut-out for a 2D top-down action video game, land Ashen Citadel: the Basalt Behemoth's hot step plate: its charge lane left as a striped burning magma crack. One subject, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the game's striped lingering patch danger mark (full fill), cut from a test picture: copy the patch's danger look only (its bright crimson-rose rim and diagonal crimson-rose stripes, see-through between them), drawn here in a long strip shape instead of an oval. No caltrops. Do not draw the grass or earth.
+IMAGE 2 is the game's Charge lane danger mark (way A, with arrowheads), cut from a test picture: copy the lane's long straight shape and bright border only; no chevrons on this strip. Do not draw the figures, the floor or the gem.
+IMAGE 3 is the citadel's cracked basalt floor, cut from the land picture, for its stone, colour and light only. Do not draw the floor around the subject.
+IMAGE 4 is the Basalt Behemoth, whose charge leaves this strip, for the land's lava and stone only. Do not draw it.
+IMAGE 5 is the knight on his horse in the game's camera view, for the camera angle and scale only (he is about 1 L long, 1 L being one horse's body length). Do not draw him.
+
+STYLE: this game's style as in the citadel pictures: bold crisp black ink outlines where there are edges, strong colour, fine painted detail, warm ember light.
+
+THE SUBJECT: a long straight lane-shaped strip on the floor where the Behemoth charged: the strip's own basalt is split by a glowing molten-orange magma crack running along its middle, with smaller orange cracks branching off; over it lie the diagonal crimson-rose danger stripes and the bright crimson-rose rim of the striped patch passed in, so it reads as a live burning strip. Between the stripes the strip is see-through (the land's floor shows through in play) except for the glowing molten cracks themselves; outside the rim nothing is drawn. No earth, sand or ground texture.
+SIZE IN THE GAME: about 8 L long and 1.6 L wide (a long thin strip, five times as long as wide).
+It lies perfectly flat on the ground plane (no thickness unless named), seen at the game's three-quarter top-down angle, so a circle on the floor shows as a wide oval.
+
+This is a DANGER MARK that warns of damage: its danger colour is exactly the deep crimson-rose #CD2449 of the marks passed in, used only on the mark itself. Keep the mark's form exactly as in the passed-in mark pictures (same border, fill, light and line weight); change only what is described. No other pink or magenta anywhere.
+
+CUT-OUT RULES: one subject only, entire subject inside the picture with clear transparent space all round, nothing cut off, fully transparent background. No floor drawn around it, no cast shadow, no other scenery, no figures unless named, no text, no labels, no numbers, no letters, no border, no frame, no interface.

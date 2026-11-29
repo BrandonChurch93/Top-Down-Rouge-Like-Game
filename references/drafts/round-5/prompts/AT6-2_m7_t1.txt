@@ -1,0 +1,17 @@
+Edit image 1 to show moment 7 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. The only other figures are the three Briar Thralls, one in each ring.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the neutral broken spawn circles (FX9-4) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+WHERE THINGS STAND (image 4): it is moment 6 of this attack, given so that the three Briar Thralls stay exactly where they stand in it, the same size and pose.
+
+THE SUMMONED BODY (image 5): it is the design of the Briar Thralls that rise here, given only for their parts and colours; match it exactly and ignore its grey background and pose.
+
+THE MARK: the three spawn circles: three small broken rings (three short pale arcs each, gaps between them) on the ground to his right: one up and to the right, one down and to the right (each about one body-height sideways and half a body-height forward), and one straight ahead of him about three quarters of a body-height away; each ring about half his height across. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: very faint, nearly gone.
+
+THE POSE, moment 7 (S3): Strike 3: he straightens a little. Two side Briar Thralls stand whole, root feet settling; the front one is up to its waist. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

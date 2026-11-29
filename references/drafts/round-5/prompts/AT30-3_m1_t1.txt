@@ -1,0 +1,9 @@
+One game-play illustration, opaque landscape 16:9, a steep three-quarter camera looking about 65 degrees down, without horizon or sky.
+GROUND (image 1): Use the exact land's terrain materials, light, palette and perspective: a calm open patch of cool blackwood loam and moss, with the purple forest flowers, tree roots and small ruins kept at the edges. A playable clearing with a wide empty area to the right. Keep a few stationary terrain landmarks out at the edges, no terrain clutter behind the subject or mark.
+STYLE (image 2): ACE1's crisp dark ink edges and detailed painted color only; no subject, visible UI or effects from the style picture.
+BODY (image 3): exact body cut-out EN44-2. Preserve its identifying anatomy, palette, all gear and proportions. Show the full body just left of center at about a third of frame height, with all extremities inside the image. Looks down and right from the same game camera.
+
+MARK REFERENCES (image 4, image 5): Use their mark appearance at this stage only, ignoring all subjects, terrain, background, frames, tokens, or UI in those references.
+POSE: She raises one modest spore bulb above the open strap, fingers stretching apart, cap tilting wildly toward the last target.
+MARK: To her right, one compact flat 1.4 L-radius landing ring at full tell, two nested magenta-crimson #CD2449 rims with a clear striped second rim framing translucent ground; no cloud yet. Preserve a quiet floor and an open route toward the ring.
+No extra figures. No knight or person other than the named subject and any card extras. No injury, text, numbers, UI, sprite sheet, inset, frame or border. Any added magenta-crimson #CD2449 is reserved only for the explicitly damaging warning marks, and never put it in harmless cues or unrelated glow.
