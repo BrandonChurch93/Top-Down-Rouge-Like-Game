@@ -1,0 +1,9 @@
+Edit Image 1 (upright phone portrait (1179x2556) dimmed combat frame) to paint State 1 of Run Overlays Part Two: the Revive prompt (Screen 23) for DUSK KNIGHT, using Image 2's UI17-1 iron-and-gold kit.
+Use interface kit UI17-1 from Image 2: dark hammered iron panels with subtle corner rivets, warm brushed gold bevel trim, crisp serif typography, and a crimson eight-point-star wax seal flanked by gold fern leaves. Keep every pixel of Image 1's battlefield scale, terrain, riders, enemies, camera tilt, and exact frame proportions completely unchanged behind the overlay; no zoom, no crop, no extra vignette border, no frame labels or captions outside the UI. Never use #CD2449 or bright pink for any harmless glow or aura. Every word and number must be spelled cleanly and legibly with generous horizontal padding.
+- Keep the exact dimmed battlefield, rider, enemies, and HUD layout of Image 1 behind the modal; update the top-left HUD health bar to empty red reading '0 / 150', and add a subtle deep crimson-dark edge tint across the frozen lethal frame behind the modal.
+- Centered modal (~88% screen width): compact dark hammered iron panel with warm brushed gold double-bevel trim, corner rivets, and the crimson eight-point-star wax seal flanked by gold fern leaves mounted at the top center of the panel.
+- Modal contents (exact spelling, generous padding):
+  * Large gold serif heading: FALLEN
+  * Clear warm-white serif subline: Rise with 50% health. Revives left this run: 1
+  * Bottom action row: two stacked full-width buttons with generous vertical spacing: primary warm brushed-gold button 'Rise again' on top, and dark hammered iron gold-trimmed button 'Fall' below.
+- No strip header, no bottom caption bar, no extra buttons.

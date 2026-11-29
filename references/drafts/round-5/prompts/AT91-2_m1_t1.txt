@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: warm orange desert sand over worn old paving stones; ruined sandstone walls and pillars only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Sun-Priestess (veteran trim): a tall gold-crowned priestess in navy-blue and gilded robes holding a towering golden sunburst banner-staff trailed by blue ribbons in her right hand, a glowing orb in her left palm; veteran trim: one large open ivory sunburst finial on the standard with readable open through-cuts. Match image 3's exact design. Ignore its grey background. The priestess stands at the left of the picture, facing right, and is about a quarter of the picture's height. Her glowing orb hangs still in the air in the middle of the picture, above a small shadow. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Bolt line (FX6-1, a bright fill runs from the shooter outward) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+POSE KEY (image 5): it is the plain (non-veteran) version of this attack drawn earlier, moment 3, given only for where the body stands, its size, facing and general pose. Draw image 3's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARK: the four danger lines (Bolt lines, a cross): four thin straight lines on the ground running out from the orb hanging in the middle of the picture: one straight up, one straight down, one right (ahead) and one left (back toward her, stopping well short of her), a plus sign seen in perspective; the up and down lines are each a little longer than the left and right ones; every line ending well inside the picture with a clear rounded end cap and plain ground beyond it; it does not touch any edge of the picture; the four diagonal corners between them are wide plain ground. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fills have reached the far ends of all four lines.
+
+THE POSE, moment 1 (W4): Wind-up 4: her left palm dropped, the orb hanging still in the middle of the picture, glowing seams splitting it four ways (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

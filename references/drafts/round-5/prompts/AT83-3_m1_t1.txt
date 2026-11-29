@@ -1,0 +1,19 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Ark Flare.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Treasury Chariot, stronger form: a two-wheeled chariot of blackened bronze leafed in tarnished gold with plain heavy wheels, a faceless dark bronze driver in a navy cloak, a gold ark with two small winged figures on its lid in the car; in its stronger form TWO winged horses of dark obsidian-veined marble with gold-leafed wings pull side by side, and the ark's lid stands open a crack, white-gold light blazing from the gap. Match image 3's exact design. Ignore its background. The Treasury Chariot is in the right half of the picture, facing right, about one quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 5: the rail network's look only (from the game's prop sheet): gold inlay rails set into the marble. Do not copy its layout or background.
+
+THE MARK: the Cone: one 120-degree fan on the floor whose point sits at the ark at the back of the chariot and which opens backward to the LEFT, behind the chariot, reaching back about one and a half times the chariot's length. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the cone fully filled, its fill having swept out from the ark.
+
+THE RAIL: one straight gold inlay rail runs across the floor from the left edge to the right edge, a little below the picture's middle; both wheels run on it. It is floor art, gold, never magenta.
+
+THE POSE, moment 1 (Tell at its fullest, the ark's lid open): Both winged horses running right along the rail, wings lifting; the ark's lid has lifted behind the driver and stands open, white-gold light pouring from it backward; the driver hunched forward with the reins.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

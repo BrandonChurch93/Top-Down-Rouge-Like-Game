@@ -1,0 +1,12 @@
+Make the written targeted correction to image 1, preserving its exact 16:9 opaque framing and everything not named.
+
+Image 1: original tell; exactly lock the camera, floor, main body and real warning, changing only the item described in the written correction.
+Image 2: main body art only; not a second subject.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Wind-up, squares shoulders: At centre facing down-screen, Phase II Vane squares shoulders with blue tower banner draped over the back. Quiet far-top stone gate edge in frame. Two small dashed GREY hollow entry rings sit symmetrically to the left and right of the gate opening, both bare.
+
+This moment has no damage warning. Any cue stays neutral or naturally coloured; no magenta, pink, hazard fill or bright warning ring anywhere.
+
+One primary body. Allowed only when named in this moment's pose: the two base Battering Rammer helpers named by V6; small, iron-helmeted, one by each ring on the entrance and quiet recovery only. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. Written fault only: both entry positions to the sides of the gate must be completely EMPTY of helpers until arrival. Remove BOTH tiny humanoids entirely, including helmets, clothing and their cast shadows, from the top-left and top-right positions in this exact scene. Preserve the same gate and central Phase II Vane, no change to body, weapon, size, ground, camera or lighting. KEEP TWO readable hollow grey dashed circles on the grass at both former helper sites, equal to their original footprints. Their interiors are natural and empty grass, no fill or glow, no damage colour. Neither circle is a body or prop. Keep Vane's square-shouldered opening pose unchanged. No one else in the yard.

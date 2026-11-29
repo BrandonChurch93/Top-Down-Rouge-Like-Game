@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. The same two Marble Acolytes (image 3) as in image 4, at the same places, now striding in, star motes over them. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+HELPER BODY (image 3): it is the design of the Marble Acolyte, the statues it rallies; ignore its grey background and its pose.
+
+WHERE THINGS STAND (image 4): it is moment 2 of this attack, given so that the two Marble Acolytes stay exactly where they are in it.
+
+THE MARK: the octagon aura: gone; the ground where it lay is plain, the same ground as around it.
+
+THE POSE, moment 3 (R1): Recovery 1: the chime-staff lowered to its right flank, the halo slowing. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this lord's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, two marks: the Charge lane, one long straight rectangle on the floor about three quarters as wide as the Monarch is tall, running from his feet straight right to near the right edge of the picture; and the rear Cone, a 110-degree fan whose point (vertex) sits exactly on the lane's far right end and which opens BACKWARD, to the LEFT, back over the lane toward the Monarch, reaching back about three quarters of his height; nothing of the cone lies to the right of the lane's end: the fan's wide curved edge is on its left side, toward the Monarch, and its narrow point is at the right, at the lane's end. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the lane still shown, one small bright accent on its rim at his front; the rear Cone still shown at the lane's end, waiting.
+
+THE POSE, moment 2 (Beat 1: the lance charge): Front knee driving, he charges along the lane with the lance levelled, now halfway along it, cloak streaming behind, sparks at his heels. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

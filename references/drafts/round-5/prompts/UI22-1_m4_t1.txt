@@ -1,0 +1,13 @@
+EDIT of Image 1 (Chest opening Moment 1). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the exact dimmed fight behind, the "TREASURE" top banner with crimson wax seal and gold fern leaves, and the lower-left "Skip" button in their EXACT same places.
+
+CHANGE ONLY THE CHEST, LOCKED-IN ITEM TILES, AND GOLD COUNTER (Moment 4 — Each item locks in with a flash, gold counts up, following Image 3's energy):
+- Open iron-bound wooden chest (keyhole lock plate on front) glows warmly at lower-center with rising golden light wisps.
+- Across the middle of the screen, THREE item tiles lock into place in a gentle arc — ALL THREE tiles MUST share the EXACT SAME UNIFORM dark-iron and warm-gold Card Frame border (matching Image 2, NEVER different silver/gold rarity borders!):
+  1. Left tile: Knight's Lance icon (locked in, crisp golden rim).
+  2. Center tile: Greatsword icon (locked in, crisp golden rim).
+  3. Right tile: Gilded Spurs icon (locking in RIGHT NOW with a bright white-gold radial impact flash and starburst rays!).
+- Update the lower-right coin counter plate from "+0" to "+90" with a warm gold shimmer as the coins count up.
+
+EXACT ALLOWED OVERLAY TEXT: "TREASURE", "+90", "Skip". ZERO other overlay words.

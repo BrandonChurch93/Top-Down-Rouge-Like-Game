@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's entry into the fight ring. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is the first moment of this entry. Keep the camera, the framing, the whole ground and the stake wall exactly as in image 1, with any stakes it bent or broke. The Quarrelmaster is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. The small edge marker of image 1 is gone. No other figures.
+
+WHERE IT IS: in this moment the Quarrelmaster has come on from where image 1 shows it, into the ring, only as the pose below says.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE GROUND: no marks of any kind on the ground: no danger mark, no ring, no circle, no glow.
+
+THE POSE, moment 2 (E2): Entry 2: it lands in a low crouch a stride inside the ring, to the right of the stake wall, about a third of the way across the picture, crossbow held close. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

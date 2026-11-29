@@ -1,0 +1,25 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed 852x1846 / 1179x2556 proportions of Image 1 with zero borders or cropping.
+
+Edit Image 1 (State 1 on upright phone portrait (1179x2556)) to paint State 2 of the Chest Evolve-or-Fuse Choice screen (two changes ready: one Evolution and one Fusion) for DUSK KNIGHT, using Image 2's UI17-1 kit.
+Use interface kit UI17-1 from Image 2: dark hammered iron panels with subtle corner rivets, warm brushed gold bevel trim, crisp serif typography, and a crimson eight-point-star wax seal flanked by gold fern leaves. Keep every pixel of Image 1's battlefield scale, terrain, riders, enemies, camera tilt, and exact frame proportions completely unchanged behind the overlay; no zoom, no crop, no extra vignette border, no frame labels or captions outside the UI. Never use #CD2449 or bright pink for any harmless glow or aura. Every word and number must be spelled cleanly and legibly with generous horizontal padding.
+- Keep the exact dimmed battlefield and HUD behind Image 1 completely unchanged.
+- Top-center banner (same style and position as Image 1, with crimson eight-point-star wax seal and gold fern leaves): change title text to: CHOOSE ONE CHANGE
+- Center choice area: two stacked full-width dark-iron and gold-trimmed horizontal choice cards (~88% width each, generous vertical gap between them: Sunderlance card on top, Unbroken Charge card below), with the 'Not now' dark iron button and helper caption placed well below the second card with clear visual separation. Both cards share the exact same dark hammered iron and gold-trimmed frame style (no rarity color coding on borders).
+- Card 1 (Evolution):
+  * Radiant winged golden-steel lance artwork icon
+  * Pill badge: Evolution
+  * Bold gold serif title: Sunderlance
+  * Uses Knight's Lance at rank 5. Gilded Spurs stays.
+  * The couched thrust pierces a whole line of the screen and ends in a burst of light.
+  * Your mount gains Radiant Glory.
+  * Knight's Lance can no longer be fused this run.
+- Card 2 (Fusion):
+  * Radiant tower-shield-and-lance crest artwork icon (steel bulwark shield crossed with glowing golden lance)
+  * Pill badge: Fusion
+  * Bold gold serif title: Unbroken Charge
+  * Uses Knight's Lance and Iron Bulwark. One weapon slot is freed.
+  * Shielded while you gallop. Each lance hit sends a shockwave.
+  * Your mount gains Radiant Glory and a second stage 3.
+  * Knight's Lance can no longer evolve this run.
+- Clearly separated well below the cards: the dark iron button labeled 'Not now' and directly beneath it the quiet helper caption: Take ranks instead. The change stays ready for a later chest.
+- Every single word must fit inside its card with generous padding and crisp legibility. No strip header, no bottom caption bar.

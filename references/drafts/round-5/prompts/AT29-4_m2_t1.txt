@@ -1,0 +1,15 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. The same two Marble Acolytes (image 3) as in image 1, each with a few small bone-gold star motes over it. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+HELPER BODY (image 3): it is the design of the Marble Acolyte, the statues it rallies; ignore its grey background and its pose.
+
+MARK LOOK (image 4): it shows the look of the neutral aura ring (FX9-5) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the octagon aura: a large broken octagon outline on the ground centred on the Seraph's shadow, about four times its height across, seen in perspective, made of eight straight warm bone-gold strokes with small gaps at the corners. This cue is harmless: it is drawn in warm bone-gold and pale ivory colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: at its brightest.
+
+THE POSE, moment 2 (S3): Strike 3: it has struck the rings with its left gauntlet; a clean bone-gold octagon ripple runs out across the floor. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

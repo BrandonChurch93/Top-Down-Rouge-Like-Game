@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of his Hung Chain.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ashen Monarch (phase II): the Ashen Monarch, a war king who is now a furnace with a man still standing inside it: a low battlement crown-helm with a glowing furnace grille for a face, blackened riveted plate with thin ember-orange seams, a torn scorched charcoal cloak, a massive glowing ember lance and a spiked iron censer ball on a chain in his left hand. His ember glow is orange and gold, never magenta or pink. Phase II: the censer raised high on a taut glowing chain in his off hand, the cape dropped behind him. Match image 3's exact design. Ignore its background. The Monarch stands in the middle of the picture, a little left of centre, facing right, and is about half of the picture's height (he is a lord, larger than any boss). No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 5: the reverse Cone's look at this stage (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: two marks: the Landing ring disk, one circle on the floor to the Monarch's right, a little wider than he is tall, its near edge just in front of his feet, marked with one notch; and the reverse Cone, a 100-degree fan behind him with its point at his feet, opening to the left, reaching about one and a half times his height, marked with two notches. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the disk's fill closed inside its rim; the fan's crescent built across it.
+
+THE POSE, moment 1 (Tell at its fullest, censer hung vertical): He lifts the censer high by its chain so it hangs straight down over the disk, the lance turned back along his hip, the rear boot braced.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Muster Line.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Hierarch of the Host, stronger form: a robed figure in heavy midnight-navy robes worked with gold sun-rays, a tall collar, a smooth dark-bronze mask with a gold sunburst on the brow, a gilt flanged mace in the right hand, a towering blackened bronze sun-standard in the left hand topped by an astrolabe; in its stronger form the astrolabe has FOUR nested gold-marked rings, the fourth larger and on its own tilt. Match image 3's exact design. Ignore its background. The Hierarch stands a little left of centre, facing right, and is about one third of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the Stampede file: one straight band on the floor running from the top edge of the picture to the bottom edge, near the left of the picture just behind the Hierarch (between him and the left edge), about two thirds as thick as the Hierarch is tall; one gap in it, a plain stretch of floor a little wider than the Hierarch is tall, a little below the picture's middle, on the line straight to the right where the rider would be. Small arrows on the band point to the right, the way it marches. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the band fully filled, the fill having run across its thickness toward the right; the gap plain.
+
+THE POSE, moment 1 (Tell at its fullest, the standard pointing): The fourth ring unfolded round the other three; the sun-standard swung down to point straight right along the march, held pointing; the mace raised; the astrolabe's four rings flashing.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

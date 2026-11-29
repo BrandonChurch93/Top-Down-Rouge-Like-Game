@@ -1,0 +1,14 @@
+EDIT of Image 1 (Chest opening Moment 1). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the exact dimmed fight behind and the "TREASURE" top banner with crimson wax seal and gold fern leaves in the exact same position.
+
+CHANGE TO MOMENT 5 (The finished chest reward screen — NO Redraw button because Redraw is not owned yet; REMOVE the "Skip" button):
+- Open ornate iron-bound chest (keyhole lock plate on front) rests glowing softly in the lower middle behind/below the tiles.
+- Show three unified vertical item tiles arranged neatly side by side across the middle of the screen above the softly glowing open chest. ALL THREE tiles MUST share the EXACT SAME UNIFORM dark-iron and warm-gold Card Frame border (matching Image 2, NEVER mixed rarity borders!). Directly beneath each icon inside/under its dark iron nameplate, display the crisp item name, rank change, and stat line:
+  1. Knight's Lance icon — "Knight's Lance" — "Rank 4 to 5" — "Damage +33%"
+  2. Greatsword icon — "Greatsword" — "Rank 3 to 4" — "Damage +14%"
+  3. Gilded Spurs icon — "Gilded Spurs" — "Rank 1 to 2" — "Mount speed +2.5%"
+- Lower-right coin counter plate reads "+150" (final total gold).
+- At bottom center: ONE wide, bright bevelled gold primary action button reading "Collect" in bold dark serif. Strictly NO "Redraw" button and NO "Skip" button anywhere on this screen.
+
+EXACT ALLOWED OVERLAY TEXT: "TREASURE", "Knight's Lance", "Rank 4 to 5", "Damage +33%", "Greatsword", "Rank 3 to 4", "Damage +14%", "Gilded Spurs", "Rank 1 to 2", "Mount speed +2.5%", "+150", "Collect". ZERO typos.

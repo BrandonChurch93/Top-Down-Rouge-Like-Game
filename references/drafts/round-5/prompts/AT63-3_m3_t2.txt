@@ -1,0 +1,11 @@
+Edit image 1 to show moment 3 of this lord's second phase change. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The figure stands in the same place as in image 1, but it now has its phase III look, exactly as image 2. No other figures.
+
+BODY (image 2): image 2 is the figure's phase III design, its new look after the change. Draw it with exactly these parts and colours. Ignore its background.
+
+THE MARK: none in this moment.
+
+THE POSE, moment 3 (After: cape fallen, furnace back exposed): The cape has dropped off him entirely and lies crumpled on the floor at his heels; nothing hangs or streams from his shoulders. His exposed back plate glows as an open furnace, lit from inside; seams and grille slits blaze, the lance held low, the censer hanging low. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

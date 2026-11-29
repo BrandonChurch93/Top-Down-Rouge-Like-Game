@@ -1,0 +1,13 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+BACKGROUND (STRICT): Keep the dimmed fight, every body, the knight, and the dimmed HUD in Image 1 at the EXACT same true play-view scale and camera behind the chest ceremony — do not zoom in or enlarge any battlefield body.
+
+CHEST PEAK — ONE ITEM (follow Image 3's celebratory chest peak lighting and Image 2's hammered iron, warm gold trim, and crimson eight-point-star wax seal kit):
+- Top-center banner: dark iron gold-trimmed plate with ONE crimson eight-point-star wax seal and gold fern leaves on top, reading "TREASURE" in bold gold serif.
+- Lower-center: wide-open ornate iron-bound wooden treasure chest with a brass-gold KEYHOLE LOCK PLATE on its front clasp (strictly keyhole lock, NEVER a skull), emitting a warm focused vertical golden light beam and rising sparkles.
+- Center: ONE centered framed item tile hovering cleanly above the open chest, framed in Image 2's dark hammered iron and warm gold Card Frame:
+  - Greatsword icon + crisp nameplate directly beneath reading "Greatsword" and "Rank 3 to 4" (plus concise tag "Damage +14%").
+- Lower-right: dark iron gold-trimmed coin counter plate reading "+60".
+- Lower-left: compact dark-iron "Skip" cue button with fast-forward icon.
+
+EXACT ALLOWED OVERLAY TEXT: "TREASURE", "Greatsword", "Rank 3 to 4", "Damage +14%", "+60", "Skip". ZERO typos.

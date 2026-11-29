@@ -1,0 +1,8 @@
+EDIT of Image 1 (Chest Moment 5 with Redraw button). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the exact dimmed fight behind, the "TREASURE" banner, the open chest, ALL THREE item tiles with their exact text, the "+150" gold counter, and the bright active gold "Collect" button in the EXACT same positions as Image 1.
+
+CHANGE ONLY THE "Redraw (1)" BUTTON TO "Redraw (0)" DIMMED / SPENT (clearly told apart from active "Redraw (1)" WITHOUT relying on colour alone):
+- Replace "Redraw (1)" in the exact same spot with a visibly DISABLED, RECESSED, FLAT DARK-CHARCOAL button with a muted dull grey DASHED outer rim, a crossed-out/hollow redraw arrow icon, and dim grey text reading "Redraw (0)" so it reads unmistakably as spent/off even in black-and-white compared to the bright solid bevelled "Collect" button beside it.
+
+EXACT BUTTON LABELS: "Redraw (0)" and "Collect". ZERO typos.

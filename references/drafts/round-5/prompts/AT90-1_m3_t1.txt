@@ -1,0 +1,8 @@
+Edit image 1 to make one later game moment, not a new composition, opaque landscape 16:9.
+LOCK CAMERA AND FLOOR (image 1): Keep exactly this same crop, distance, angle, lighting and full land floor. Every stone, root, plant cluster, cast patch and terrain edge remains in its exact place. Keep the same exact body unit and fixed scale. This is an edit of the source scene, not a repaint. Change only the body pose/position specifically described and the mark state.
+BODY DESIGN (image 2): exact full cut-out EN92-1, only for the same anatomical details, colors and physical gear.
+
+
+POSE: Opens his guarded side, blade hangs low; visible relaxed recovery. Owning card's added action boundary: Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and a safe route holds, Captain skips straight to a fresh 0.80 s tell (4 Wind-up keys pulling blade back from low left), then sweeps a narrower 1.90 L, 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery (3 keys).
+MARK: No active magenta warning or projectile. Effects fade in place unless the pose names a strictly neutral original card prop.
+No extra figures. No knight or person other than the named subject and any card extras. No injury, text, numbers, UI, sprite sheet, inset, frame or border. Every explicitly damaging warning uses magenta-crimson #CD2449 for its ground outline or active direction; shape samples do not override this palette. That reserved color never appears in harmless cues, terrain accents or unrelated glow. If the written mark is gone or harmless, do not retain earlier dangerous strokes from image 1.

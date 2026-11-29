@@ -1,0 +1,12 @@
+EDIT of Image 1 (Chest peak 1-item screen). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the exact dimmed fight behind, the "TREASURE" top banner with crimson wax seal, the lower-center open iron-bound chest (keyhole lock plate on front), and the lower-left "Skip" button in their EXACT same places.
+
+CHANGE TO CHEST PEAK — THREE ITEMS (bigger golden fan of rays and flying coins, following Image 3's energy):
+- Show THREE unified framed item tiles arranged in a gentle balanced horizontal arc across the center above the open chest. ALL THREE tiles MUST share the EXACT SAME UNIFORM dark-iron and warm-gold Card Frame border (NEVER mixed rarity colours!). Each tile shows its crisp item icon and nameplate beneath:
+  1. Knight's Lance icon — "Knight's Lance" — "Rank 4 to 5"
+  2. Greatsword icon — "Greatsword" — "Rank 3 to 4"
+  3. Gilded Spurs icon — "Gilded Spurs" — "Rank 1 to 2"
+- Update lower-right coin counter plate from "+60" to "+150".
+
+EXACT ALLOWED OVERLAY TEXT: "TREASURE", "Knight's Lance", "Rank 4 to 5", "Greatsword", "Rank 3 to 4", "Gilded Spurs", "Rank 1 to 2", "+150", "Skip". ZERO typos.

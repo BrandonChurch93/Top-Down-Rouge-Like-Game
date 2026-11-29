@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Twin Charge.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Colossus of the Gate, stronger form: a giant faceless marble warrior statue in a crested helm, dark blue-grey marble veined black with gold-filled cracks, a carved breastplate, a broken marble cloak stump; in its stronger form it carries TWO broken columns (marble drums bound with gold bands, gilt capital heads), one tucked under each arm like battering rams, and a cracked gold halo ring floats upright behind the helm. Match image 3's exact design. Ignore its background. The Colossus stands near the left of the picture, facing right, and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the first Charge lane: one long straight rectangle on the floor, about as wide as the Colossus's shoulders, running from its front edge straight to the right to about four fifths of the way across the picture. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the first lane fully filled, arrowheads having travelled the whole lane to its end. No second lane yet.
+
+THE POSE, moment 1 (Tell at its fullest, both columns levelled): Both broken columns swung level, one under each arm, capitals pointing right down the lane; blank face lowered; back foot grinding on the marble with sparks of gold; gold seams blazing, the body set.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, ten thin straight Bolt lines on the floor in a fan, all leaving the one point at the sceptre's sun-disc and running out to the right to the picture's edges. The fan spans 120 degrees, centred straight to the right: twelve evenly spaced slots from 60 degrees above the straight-right line to 60 degrees below it; two slots are left empty as the gaps, the fifth and the eighth counted from the top, so ten lines show, with two clear gaps either side of the middle. Each line is narrow, about one eighth of the Arbiter's height wide. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: all ten lines at their strongest, each with a small bright accent where its ray runs; the gaps plain.
+
+THE POSE, moment 2 (Strike: ten rays leave together): Ten thin rays of pale gold light leave the sceptre's disc together along the ten lines; the recoil pushes it back a step, the vestments flaring back. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

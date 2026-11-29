@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of his Ember Litany.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ashen Monarch (phase III): the Ashen Monarch, a war king who is now a furnace with a man still standing inside it: a low battlement crown-helm with a glowing furnace grille for a face, blackened riveted plate with thin ember-orange seams, a torn scorched charcoal cloak, a massive glowing ember lance and a spiked iron censer ball on a chain in his left hand. His ember glow is orange and gold, never magenta or pink. Phase III: the seams and grille slits blazing like a bellows, the lance held low, the censer dragged low on a hanging chain, the cape fallen to expose the furnace back. Match image 3's exact design. Ignore its background. The Monarch stands at the left quarter of the picture, facing right, and is about half of the picture's height (he is a lord, larger than any boss). No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: four Landing rings on the floor in a cross, each a circle a little less wide than the Monarch is tall: the centre ring in the middle of the picture a little right of centre, a second ring to its right (these two are the first group, each with one dash), and one ring above and one below the centre ring near the top and bottom edges (the second group, each with two dashes). The upper ring of the second group also has a row of dotted accents round its outer rim (the one that lingers). The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: all four rings with their fill closed inside each rim; the falling dashes shown; the dotted accents on the upper ring.
+
+THE POSE, moment 1 (Tell at its fullest, lance raised): He lifts the lance straight up, its crown toward the sky, the chain spooled round his boot, the rents in his cloak glowing brighter.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,11 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+BACKGROUND (STRICT): Keep the dimmed fight, every body, the knight, and the dimmed HUD in Image 1 at the EXACT same true play-view scale and camera behind the chest ceremony — do not zoom in or enlarge any battlefield body.
+
+CHEST OPENING — MOMENT 1 (The chest lands, fight frozen behind it; follow the ceremony lighting and ornate iron-bound wooden chest style of Image 3 and the hammered iron + warm gold + crimson wax seal kit of Image 2):
+- Top-center banner: dark iron gold-trimmed plate with ONE crimson eight-point-star wax seal and gold fern leaves at top crest, reading "TREASURE" in bold gold serif.
+- Lower-center: ONE closed ornate iron-bound wooden treasure chest resting solidly over the dimmed field with a crisp brass-gold KEYHOLE LOCK PLATE on its front clasp (strictly a keyhole lock, NEVER a skull). Subtle warm golden aura under its base.
+- Lower-right: dark iron gold-trimmed coin counter plate with gold coin stack icon reading "+0".
+- Lower-left (clearly separated from the chest and coin counter): one compact dark-iron button with warm gold rim and fast-forward icon reading "Skip".
+
+EXACT ALLOWED OVERLAY TEXT: "TREASURE", "+0", "Skip". ZERO other overlay words.

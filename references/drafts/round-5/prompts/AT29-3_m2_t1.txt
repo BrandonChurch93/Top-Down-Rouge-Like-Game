@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The chime-staff stays planted where it is in image 1.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Boss shockwave (FX6-9) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger arc (Bell-Arc): a large round danger disk on the ground centred on the planted chime-staff, about twice the Seraph's height across, seen in perspective as a wide flat ellipse, with one wide wedge (a third of the circle) cut out of it on the side facing right, so a clear open lane of plain ground leads straight in to the staff from the right; short tick arcs inside it. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the whole arc at its brightest: the hit; the open wedge still plain.
+
+THE POSE, moment 2 (S2): Strike 2: the staff's twin rings flare outward; a sound-wave sweeps through the arc only, the open wedge staying plain. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

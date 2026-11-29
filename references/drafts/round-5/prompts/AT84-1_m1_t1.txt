@@ -1,0 +1,13 @@
+Edit image 1 to show the first moment of this enemy's entry into the fight ring. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 shows this enemy at rest inside the ring. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Ogre is the same as in image 1, the same design, colours, size and parts; only its pose and its place change, as said below. No other figures.
+
+THE RING WALL (image 2): image 2 shows the fight ring's wall: a ring of tall sharpened wooden stakes with a few torn blue banners. Do not copy image 2's layout, ruins or stream. In this picture one stretch of that stake wall curves down the left part of the picture from the top edge to the bottom edge, about one fifth of the way in from the left; the ring's inside is to its right. Same stakes, wood colour and banners as image 2, drawn at this picture's scale.
+
+BODY (image 3): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+EDGE MARKER (image 4): image 4 shows the look of the game's edge marker only: two small pale grey-white broken corner brackets round a small dark silhouette, with a small arrow, never filled. Do not copy its ground. In this picture one such small marker sits on the ground just inside the stake wall where the Ogre comes in, its arrow pointing into the ring. It is a harmless cue: pale and desaturated, no magenta-crimson.
+
+THE POSE, moment 1 (E1): Entry 1: it shoulders through the stake wall from outside, at the stake wall on the left of the picture, two or three stakes bending aside round its shoulder, club on its shoulder.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

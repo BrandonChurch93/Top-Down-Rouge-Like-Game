@@ -1,0 +1,11 @@
+Edit image 1 to show moment 8 of this enemy's opening (the held tired pose after an attack). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 shows this enemy at rest. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Ogre is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE GROUND: no marks of any kind on the ground: no danger mark, no ring, no circle, no glow.
+
+THE POSE, moment 8 (O): Opening pose: the club's head rests on the ground in front of it, both hands on the haft, shoulders heaving, breath steaming from the helm. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink or rose anywhere in the picture.

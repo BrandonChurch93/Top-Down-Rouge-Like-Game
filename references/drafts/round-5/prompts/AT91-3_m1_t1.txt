@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a snowy mountain pass of packed snow and grey stone patches; rocks, icicles and old banners only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Frost Giant Jarl (veteran trim): a towering blue-skinned crowned frost giant draped in a massive wolf-fur mantle, gripping a colossal double-headed iron battleaxe with both hands; veteran trim: one bulky bone-white fur-edged wolf mantle collar sitting high and wide on the shoulders; charcoal-black mantle, blackened iron crown, pale frosted steel axe heads. Match image 3's exact design. Ignore its grey background. The giant stands a little left of centre, at the middle of the picture's height, facing right, and is about a third of the picture's height; his axe is buried in the cracked ice just in front of (right of) his boots. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Bolt line (FX6-1, a bright fill runs from the shooter outward) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+POSE KEY (image 5): it is the plain (non-veteran) version of this attack drawn earlier, moment 3, given only for where the body stands, its size, facing and general pose. Draw image 3's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARK: the five splinter lines (Jarl Frost-Splinters): five thin straight lines on the ground starting at the buried axe blade and fanning out to the right: one straight right, two at a slight angle above and below it (35 degrees) and two steep ones (70 degrees, nearly straight up and down), each about as long as the giant is tall, each with two small notches cut into its sides, every line ending well inside the picture with a clear rounded end cap and plain ground beyond it; it does not touch any edge of the picture. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fills have reached the far ends of all five lines.
+
+THE POSE, moment 1 (W4): Wind-up 4: both hands straining on the haft of the axe still buried in the cracked ice, frost creeping out from the blade along the lines (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of his Last Draught.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ashen Monarch (phase III): the Ashen Monarch, a war king who is now a furnace with a man still standing inside it: a low battlement crown-helm with a glowing furnace grille for a face, blackened riveted plate with thin ember-orange seams, a torn scorched charcoal cloak, a massive glowing ember lance and a spiked iron censer ball on a chain in his left hand. His ember glow is orange and gold, never magenta or pink. Phase III: the seams and grille slits blazing like a bellows, the lance held low, the censer dragged low on a hanging chain, the cape fallen to expose the furnace back. Match image 3's exact design. Ignore its background. The Monarch stands in the middle of the picture, facing right, and is about half of the picture's height (he is a lord, larger than any boss). No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: two tapered Stampede funnels on the floor pointing in toward the Monarch at the centre of the picture: the first comes in from the right edge, wide at the edge (about one of his heights across) and narrowing to about half that width where it stops, about one and a quarter of his heights from him; the second comes in the same way from the upper-left corner, at a wide angle from the first. The first funnel carries one notch, the second two. A dry ring of plain floor round the Monarch at the centre is never marked. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: both funnels fully filled, the fill having run in from their outer gates; the dry hub plain.
+
+THE POSE, moment 1 (Tell at its fullest, chest driven forward): The grille lit from below, the lance seated on the floor, the chain draped behind, his shoulders pulled back and his chest driven forward.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

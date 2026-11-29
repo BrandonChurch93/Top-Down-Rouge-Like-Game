@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of his Great Censer.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Thurifer, stronger form: a towering hooded prelate in midnight-navy robes with tarnished gold bands, only a gold-lit chin inside the deep hood, a long blackened bronze chain from his right hand to a great censer (a blackened bronze sphere pierced with star holes, amber core glowing through); in his stronger form a SECOND censer of the same pierced shape, its core white-gold, hangs at his belt on a short chain. Match image 3's exact design. Ignore its background. The Thurifer stands near the left edge of the picture and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: one large Landing ring: a wide flat circle on the floor centred in the middle-right of the picture on the second censer, which sits on the floor at the ring's centre; the circle is about seven tenths of the picture's width across, its left edge a little to the right of the Thurifer. Three small star-hole marks sit evenly spaced on the ring's rim. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the ring fully filled; on its rim all three star-hole marks lit, the third just lighting.
+
+THE SECOND CENSER: the white-gold pierced bronze ball from his belt sits on the floor at the ring's centre, harmless in itself, white-gold light through its star holes, never magenta.
+
+THE POSE, moment 1 (Tell at its fullest, the last star hole lighting): He has set the second censer down at the ring's centre and processed away at Run to the left: now just outside the ring's left edge, robes streaming, his great censer swinging wide on its chain, looking back over his shoulder from inside the hood. His belt is empty; the second censer sits on the floor, white-gold light in all three of its lit star holes.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

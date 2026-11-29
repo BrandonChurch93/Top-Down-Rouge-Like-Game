@@ -1,0 +1,10 @@
+Edit Image 1 (State 1 on computer landscape (1920x1080)) to paint State 3 of Run Overlays Part Two: the Controller Lost interruption modal (Screen 24) for DUSK KNIGHT, using Image 2's UI17-1 iron-and-gold kit.
+Use interface kit UI17-1 from Image 2: dark hammered iron panels with subtle corner rivets, warm brushed gold bevel trim, crisp serif typography, and a crimson eight-point-star wax seal flanked by gold fern leaves. Keep every pixel of Image 1's battlefield scale, terrain, riders, enemies, camera tilt, and exact frame proportions completely unchanged behind the overlay; no zoom, no crop, no extra vignette border, no frame labels or captions outside the UI. Never use #CD2449 or bright pink for any harmless glow or aura. Every word and number must be spelled cleanly and legibly with generous horizontal padding.
+- Keep the exact dimmed battlefield and HUD layout behind Image 1 completely unchanged (neutral dark pause dimming, removing the crimson lethal tint and keeping the top-left HUD health bar normal at '120 / 150').
+- Replace the FALLEN modal with a crisp, lightweight centered UI17-1 dark hammered iron modal (~38% screen width) with warm gold bevel trim, corner rivets, and the crimson eight-point-star wax seal with gold fern leaves at top center.
+- Modal contents (exact spelling, generous padding):
+  * Clean warm-gold gamepad/controller icon with a clear diagonal disconnect break mark above the heading
+  * Bold gold serif heading: CONTROLLER LOST
+  * Clear warm-white serif body text (2-3 clean lines): Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.
+  * Bottom action: a single wide centered primary warm brushed-gold button labeled 'RESUME'.
+- No strip header, no bottom caption bar.

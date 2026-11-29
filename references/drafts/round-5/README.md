@@ -1,10 +1,10 @@
 # Round 5 reference drafts
-Updated Nov 29, 2026, 11:22 AM MT. Nothing here is approved or locked.
+Updated Nov 29, 2026, 11:39 AM MT. Nothing here is approved or locked.
 The project's file title is Rouge lite Game; the title inside the pictures is DUSK KNIGHT.
 ## Counts (MEASURED)
-- 682/811 tiles complete, 188/216 sheets showing art, 1942/2545 required pictures shown; 603 still to come.
-- Counted apart: 21/24 lord back-view tiles, 7/8 sheets, 21/24 pictures; 3 still to come. The EN42 trial passed.
-- 2147 logged calls (9 failed), 2169 attempts (31 failed), from 7 logs.
+- 783/811 tiles complete, 211/216 sheets showing art, 2361/2545 required pictures shown; 184 still to come.
+- Counted apart: 24/24 lord back-view tiles, 8/8 sheets, 24/24 pictures; 0 still to come. The EN42 trial passed.
+- 2685 logged calls (9 failed), 2709 attempts (33 failed), from 7 logs.
 ## File names and work by code
 - `clean/Rouge lite Game - Round 5 <PIC> - Clean - <W>x<H>.webp`: delivered WebP, unchanged by this builder; later takes say `take <N>`.
 - `prompts/<PIC>_t<N>.txt`: exact words supplied to generation, where present.
@@ -13,9 +13,20 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
 - Game-size illustrations, colour readings, and strip-test measurements are separately labelled; coded views are not drawn views.
 - Pipeline working tests: compare each moment with moment 1. Floor RGB mean absolute difference is at most 9/255 (three least-changing of four outer 12% bands, excluding visible danger pixels by default; when annotated, at least 30% known floor). Silhouette change after centring verified masks is at least 3.5%; body motion is separate. Unverified silhouette masks and cue regions are labelled UNKNOWN.
 ## Working picks from the round state
+- View size: Recommended (324 square L; MEASURED by code 80.0 px per L on the computer, 96.4 px per L on the upright phone) is root's working pick for the run screens (UI19 to UI31, UI51 to UI54), the size check UI49 and the finished views SC7 and SC8, because Brandon had not picked a size when the menus of group 1 were drawn (11:00 AM MT, Nov 29). It is named on each tile. If he picks Close or Wide, those pictures are drawn again at it as new takes and the by-code checks are made again by code.
 - Clean originals are kept as WebP (quality 92, same size, transparency kept), not PNG: 2,545 PNGs are about 6 GB, more than the repo or the shared disk can hold.
-- Reviewers: painter_ef leads; a second reviewer is added when the queue grows.
-- True-size run screens: a layout built by code at the exact scale is passed in, the result is measured by code (to be proven on UI49 and UI50).
+- Reviewers: painter_ef leads; painter_cd is the second reviewer. A written fault from either is a review by a fresh reviewer who sees the style references.
+- True-size run screens: each is an edit of a fight frame built by code at the exact device pixels (`r5/tools/playview.py`, seed 742), so bodies keep their plan sizes; UI49 and UI50 are made wholly by code and their counts are MEASURED.
+- The run screens were not generated until the last menu picture of group 1 existed (11:00 AM MT), as the brief orders; they were then drawn at the working pick.
+- One page holds Rounds 3, 4 and 5 (Round 5 above Round 4). Groups open as the reader reaches them, so the page still opens quickly on a phone; a second page was not needed.
+- Ruling, strips: a floor measure over the pipeline's line is not a fault by itself (first ruled on AT8-4); a retake is asked only where a change of ground, camera or body can be pointed at.
+- Ruling, device shape: a device tile shown more than a tenth off its device's shape fails its test. Upright-phone pictures that came back 794x1981 (0.401 against the phone's 0.461) got one retake; where the retake came back the same, the better take is shown with the fault written on its tile (no loop).
+- UI28 moment 2 (defeat inside a boss ring): the plan gives the rule but no checked sample (SCREENS-run.md, Redraw brief F; BALANCE.md section 10). Drawn with a dash for every value the plan does not sample, the boss name the plan gives for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage.
+- UI53 moment 1 (the first hand of the first run) shows Reroll 1 (GAME-PLAN-text.md, note on `run.teach.first_card_tools`; GAME-PLAN-systems.md section 5); UI21 moment 3 keeps Reroll 2 because it is not a first-run screen.
+- AT20-3 (Kennel Call): the summoned hounds' arrival is drawn from EN1-2 and the card's words; the card speaks of reused arrival frames, which are game frames and are not drawn in this round.
+- SC7 and SC8 are edits of the by-code computer frame at the working pick; their HUD values are that frame's, because the plan gives the finished views no HUD values of their own.
+- Plan gap found by root: AT29-3 Cardinal Choir Cross is listed in SHEETS-PLAN section 10 but has no card in game-plan/ENEMIES-elites.md; it was drawn from the Resonant Chime-Staff card (LR53).
+- Plan gap found by root: SHEETS-PLAN section 10 gives the lords' back views no codes and no place in the counts; they carry the working codes LB1 to LB8 and are counted apart.
 - LB1 to LB8 are working codes chosen by root. SHEETS-PLAN lists the conditional views but assigns no codes.
 
 ## Screens
@@ -36,10 +47,37 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - UI21-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (hud_dim frame for m1, m3, m4; m2 and m5 edit m1 directly).
   - UI21-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (hud_dim frame for m1, m3, m4; m2 and m5 edit m1 directly).
   - UI21-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (hud_dim frame for m1, m3, m4; m2 and m5 edit m1 directly).
-- **UI22**: 0/4 tiles; 0/28 pictures.
-- **UI23**: 0/4 tiles; 0/12 pictures.
-- **UI24**: 0/4 tiles; 0/16 pictures.
-- **UI25**: 0/4 tiles; 0/16 pictures.
+- **UI22**: 4/4 tiles; 28/28 pictures.
+  - UI22-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2-m5 edit m1; m6 edits m5; m7 edits m6 so the fight behind never moves).
+  - UI22-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2-m5 edit m1; m6 edits m5; m7 edits m6 so the fight behind never moves).
+  - UI22-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2-m5 edit m1; m6 edits m5; m7 edits m6 so the fight behind never moves).
+  - UI22-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2-m5 edit m1; m6 edits m5; m7 edits m6 so the fight behind never moves).
+- **UI23**: 4/4 tiles; 12/12 pictures.
+  - UI23-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2 and m3 edit m1 so the fight behind never moves).
+  - UI23-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2 and m3 edit m1 so the fight behind never moves).
+  - UI23-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2 and m3 edit m1 so the fight behind never moves).
+  - UI23-3_m3, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846 like m1 and m2); redraw m3 as t2 at the true 0.461 upright phone shape.
+  - UI23-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (m1 edits hud_dim; m2 and m3 edit m1 so the fight behind never moves).
+- **UI24**: 4/4 tiles; 16/16 pictures.
+  - UI24-1 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI24-2 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI24-3 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI24-3_m1, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI24-3_m1, take 2 fault: fails-test: the whole frame: take 2 returned 794x1981 (0.401 vs 0.461 upright phone); all words and layout clean, closing on take 2 after one retake.
+  - UI24-3_m2, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI24-3_m3, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI24-3_m4, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI24-4 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+- **UI25**: 4/4 tiles; 16/16 pictures.
+  - UI25-1 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI25-2 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI25-3 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
+  - UI25-3_m1, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI25-3_m1, take 2 fault: fails-test: the whole frame: take 2 returned 794x1981 (0.401 vs 0.461 upright phone); all words and layout clean, closing on take 2 after one retake.
+  - UI25-3_m2, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI25-3_m3, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI25-3_m4, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI25-4 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2..m4 edit m1 so the fight behind never moves.
 - **UI26**: 4/4 tiles; 12/12 pictures.
   - Passed in: bg/fight_computer_hud_dim.jpg
   - Passed in: r5/refs/UI47-1.png
@@ -69,10 +107,61 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - UI27-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
   - UI27-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
   - UI27-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
-- **UI28**: 0/4 tiles; 0/12 pictures.
-- **UI29**: 0/4 tiles; 0/16 pictures.
-- **UI30**: 0/4 tiles; 0/12 pictures.
-- **UI31**: 0/3 tiles; 0/15 pictures.
+- **UI28**: 4/4 tiles; 12/12 pictures.
+  - Passed in: bg/fight_computer_plain.jpg
+  - Passed in: r5/refs/UI47-1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png
+  - Passed in: r4/refs/cut/KN1-1.png
+  - Passed in: bg/fight_ipad_plain.jpg
+  - Passed in: bg/fight_phone_plain.jpg
+  - Passed in: bg/fight_sideways_plain.jpg
+  - Working pick: Recommended (324 square L), working pick
+  - Plan gap: UI28 m1: run.defeat.first_buy_hint fills {upgrade} with an upgrade kind; SCREENS-run writes Your gold can buy Damage., but the up_damage kind's word in GAME-PLAN-text.md is MIGHT (menu.upgrades.up_damage), so the line reads Your gold can buy MIGHT. (the text file owns the word, LR76).
+  - Plan gap: UI28: the section asks for DPS beside each weapon's damage, but GAME-PLAN-text.md has no key for a DPS label, so only damage totals are shown.
+  - Plan gap: UI28: the defeat scene is redrawn at true scale over root's plain frame; the lord ring itself (8 L, 64.0 px/L camera) is not drawn behind the m3 panel, because LR75 keeps the picked defeat background for every defeat.
+  - Plan gap: UI28 m2: SCREENS-run.md Redraw brief F (and LR68) gives the boss-ring defeat rule but BALANCE.md section 10 has no checked boss-ring defeat sample (seed 21329 killed its boss in 41 s; seed 20072 is the lord), so by root's ruling every value is a dash, the bar fill is illustrative and there is no buy hint; boss from ENEMIES-bosses.md, ### Order for Borderland Keep (land 1), level 1 at 5:00.
+  - UI28-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI28-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI28-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI28-3_m1, take 2 fault: fails-test: the whole frame: both takes 794x1981 (0.401 vs 0.461 upright phone) with knight enlarged; words/numbers crisp; closed at t2.
+  - UI28-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+- **UI29**: 4/4 tiles; 16/16 pictures.
+  - Passed in: bg/fight_computer_hud.jpg
+  - Passed in: r5/refs/UI47-1.png
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1672x941.png
+  - Passed in: bg/fight_ipad_hud.jpg
+  - Passed in: bg/fight_phone_hud.jpg
+  - Passed in: bg/fight_sideways_hud.jpg
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png
+  - Working pick: Recommended (324 square L), working pick
+  - Plan gap: UI29 m1/m2: the starting weapon is the player's choice of four starters (README); the Greatsword, the frame's first slot, is drawn as the one carried weapon at rank 1 (working pick).
+  - Plan gap: UI29 m3: BALANCE.md section 10 has no checked values at 05:00; the frame's other HUD values (79 / 100, Level 21, 624 gold, 2,504 kills, sample A at 07:42) are kept and only the clock is parked at 05:00 (UNKNOWN for 05:00).
+  - UI29-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
+  - UI29-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
+  - UI29-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
+  - UI29-3_m3, take 2 fault: fails-test: the whole frame: both takes 794x1981 (0.401 vs 0.461 upright phone); art, words, boss warning and golden ring pass; closed at t2.
+  - UI29-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
+- **UI30**: 4/4 tiles; 12/12 pictures.
+  - UI30-1 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim, m2 edits bright hud for live post-revive combat, and m3 edits m1 so the dimmed fight behind never moves.
+  - UI30-2 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim, m2 edits bright hud for live post-revive combat, and m3 edits m1 so the dimmed fight behind never moves.
+  - UI30-3 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim, m2 edits bright hud for live post-revive combat, and m3 edits m1 so the dimmed fight behind never moves.
+  - UI30-3_m1, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846 like m2); redraw as t2 at the true 0.461 upright phone shape.
+  - UI30-3_m3, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846 like m2); redraw as t2 at the true 0.461 upright phone shape.
+  - UI30-4 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim, m2 edits bright hud for live post-revive combat, and m3 edits m1 so the dimmed fight behind never moves.
+- **UI31**: 3/3 tiles; 15/15 pictures.
+  - Passed in: r5/refs/ui21/UI21-1_m1_t1.png
+  - Passed in: r5/refs/UI47-1.png
+  - Passed in: r5/refs/ui22/UI22-1_m6_t1.png
+  - Passed in: r5/refs/ui21/UI21-2_m1_t1.png
+  - Passed in: r5/refs/ui22/UI22-2_m6_t1.png
+  - Passed in: r5/refs/ui21/UI21-4_m1_t1.png
+  - Passed in: r5/refs/ui22/UI22-4_m6_t1.png
+  - Working pick: Recommended (324 square L), working pick
+  - Plan gap: UI31 m3: UI26 drew the focus ring on RESUME as Pause opens; GAME-PLAN-settings.md section 4 says focus starts on the active tab on tabbed screens, Pause included, so UI31 puts it on BUILD (the settings file owns focus rules). UI26 may need the same change.
+  - Plan gap: UI31 m4/m5: no rule names the default focus on Victory or Defeat; the first control in focus order (NEXT LEVEL, RETRY) is used, as UI27 and UI28 drew it.
+  - UI31-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
+  - UI31-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
+  - UI31-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
 - **UI32**: 4/4 tiles; 16/16 pictures.
   - Passed in: r5/refs/UI47-1.png
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI10-3 - Clean - 1672x941.png
@@ -291,8 +380,37 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - UI51-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (built directly on UI19's lord ring and bar for this device shape).
   - UI51-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (built directly on UI19's lord ring and bar for this device shape).
   - UI51-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it (built directly on UI19's lord ring and bar for this device shape).
-- **UI52**: 0/4 tiles; 0/8 pictures.
-- **UI53**: 0/4 tiles; 0/12 pictures.
+- **UI52**: 4/4 tiles; 8/8 pictures.
+  - UI52-1 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2 edits m1 so the fight behind never moves.
+  - UI52-2 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2 edits m1 so the fight behind never moves.
+  - UI52-3 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2 edits m1 so the fight behind never moves.
+  - UI52-3_m1, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI52-3_m2, take 1 fault: fails-test: the whole frame: shown at 0.401 (794x1981); the upright phone is 0.461 (852x1846); redraw as t2 at the true 0.461 upright phone shape.
+  - UI52-3_m2, take 2 fault: fails-test: the whole frame: take 2 returned 794x1981 (0.401 vs 0.461 upright phone); all words and layout clean, closing on take 2 after one retake.
+  - UI52-4 by code: The fight behind the screen is root's by-code frame at the exact device size; m1 edits hud_dim and m2 edits m1 so the fight behind never moves.
+- **UI53**: 4/4 tiles; 12/12 pictures.
+  - Passed in: r5/refs/ui21/UI21-1_m3_t1.png
+  - Passed in: r5/refs/UI47-1.png
+  - Passed in: r5/refs/ui22/UI22-1_m5_t1.png
+  - Passed in: r5/refs/ui21/UI21-2_m3_t1.png
+  - Passed in: r5/refs/ui22/UI22-2_m5_t1.png
+  - Passed in: r5/refs/ui21/UI21-3_m3_t1.png
+  - Passed in: r5/refs/ui22/UI22-3_m5_t1.png
+  - Passed in: bg/fight_phone_hud.jpg
+  - Passed in: r5/refs/ui21/UI21-4_m3_t1.png
+  - Passed in: r5/refs/ui22/UI22-4_m5_t1.png
+  - Working pick: Recommended (324 square L), working pick
+  - Plan gap: UI53 m1: the first hand of the FIRST run shows Reroll 1, not UI21 m3's Reroll 2. GAME-PLAN-text.md line 112 (run.teach.first_card_tools note: the caption is first-run only and the first run has no Extra Reroll) and GAME-PLAN-systems.md section 5 (Reroll 1 per run, plus 1 more if Extra Reroll is owned). Root's ruling: UI53 m1 shows 1; UI21 m3 stays as drawn (not a first-run screen).
+  - Plan gap: UI53 m3: BALANCE.md section 10 has no checked HUD values at 05:00 (as UI29 m3).
+  - UI53-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI53-1_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
+  - UI53-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI53-2_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
+  - UI53-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI53-3_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
+  - UI53-3_m3, take 1 fault: fails-test: the whole frame: Shown at 794x1981 (0.401 vs 0.461 upright phone; superseded by passing 852x1846 t2).
+  - UI53-4 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
+  - UI53-4_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
 - **UI54**: 0/4 tiles; 0/28 pictures.
 
 ## The two new lands
@@ -1096,10 +1214,128 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - AT16-3_m7, take 1 fault: fails-test: second rising swoop stripe: Missing the second rising #CD2449 swoop stripe (bottom-left to top-right, matching m11).
   - AT16-3_m9, take 1 fault: fails-test: second rising swoop stripe: Missing the second rising #CD2449 swoop stripe (matching m11) and shows full body on ground instead of shadow-only.
   - AT16-3_m10, take 1 fault: fails-test: second rising swoop stripe: Missing the second rising #CD2449 swoop stripe (matching m11) under the swooping gargoyle.
-- **AT17**: 0/2 tiles; 0/10 pictures.
-- **AT18**: 0/4 tiles; 0/34 pictures.
-- **AT19**: 0/2 tiles; 0/12 pictures.
-- **AT20**: 0/4 tiles; 0/44 pictures.
+- **AT17**: 2/2 tiles; 10/10 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN10-3.png
+  - Passed in: r5/gen/AT17-1_m1_t1.png
+  - Passed in: r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: r5/refs/marks/FX8-1_m2_t1.webp
+  - Passed in: r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: r5/gen/AT17-1_m3_t1.png
+  - Passed in: r5/gen/AT17-1_m4_t1.png
+  - Passed in: r5/refs/cut3/EN5-3.png
+  - Passed in: r5/gen/AT17-2_m1_t1.png
+  - Passed in: r5/gen/AT17-2_m2_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Full card keys mapped in order. Any discrepancy between the card and the sheet total is recorded in planGaps. LA1 is the picked courtyard-and-grass reference.
+- **AT18**: 4/4 tiles; 34/34 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN6-1.png
+  - Passed in: r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: r5/gen/AT18-1_m1_t1.png
+  - Passed in: r5/refs/marks/FX8-1_m2_t1.webp
+  - Passed in: r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: r5/gen/AT18-1_m5_t1.png
+  - Passed in: r5/gen/AT18-1_m6_t1.png
+  - Passed in: r5/refs/cut3/EN6-2.png
+  - Passed in: r5/refs/marks/R4_FX6-5_m1.webp
+  - Passed in: r5/gen/AT18-2_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-5_m2.webp
+  - Passed in: r5/refs/marks/R4_FX6-5_m3.webp
+  - Passed in: r5/gen/AT18-2_m4_t1.png
+  - Passed in: r5/gen/AT18-2_m5_t1.png
+  - Passed in: r5/refs/cut3/EN6-3.png
+  - Passed in: r5/refs/marks/R4_FX6-2_m1.webp
+  - Passed in: r5/gen/AT18-3_m1_t1.png
+  - Passed in: r5/refs/marks/R4_FX6-2_m2.webp
+  - Passed in: r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: r5/gen/AT18-3_m5_t1.png
+  - Passed in: r5/gen/AT18-3_m6_t1.png
+  - Passed in: r5/gen/AT18-4_m1_t1.png
+  - Passed in: r5/gen/AT18-4_m4_t1.png
+  - Passed in: r5/gen/AT18-4_m5_t1.png
+  - Passed in: r5/gen/AT18-2_m6_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Full card keys mapped in order. Any discrepancy between the card and the sheet total is recorded in planGaps. LA1 is the picked courtyard-and-grass reference.
+  - Working pick: Targeted written correction AT18-2_m7; only the named moment(s) have t2.
+  - Plan gap: AT18-2: game-plan/ENEMIES-lords.md, ### V3. Pike Wall, Castellan Vane: card's five wind-ups plus one strike plus three recoveries make 9; SHEETS-PLAN specifies 8. Lead-approved working pick: combine the two adjacent free-hand seam gestures while retaining the full strike and three clear recovery states (upright, holding, sinking pikes).
+  - AT18-2_m7, take 1 fault: fails-test: both flanking pike ranks: Both iron pike ranks vanish abruptly on m7 instead of visibly sinking into the ground before clearing on m8; redraw m7 as t2 with both flanking pike ranks half-sunk into the grass.
+- **AT19**: 2/2 tiles; 12/12 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN6-2.png
+  - Passed in: r5/refs/marks/FX9-2_m1_t1.webp
+  - Passed in: r5/gen/AT19-1_m1_t1.png
+  - Passed in: r5/refs/marks/FX9-2_m2_t1.webp
+  - Passed in: r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: r5/gen/AT19-1_m4_t1.png
+  - Passed in: r5/refs/cut3/EN2-2.png
+  - Passed in: r5/gen/AT19-2_m1_t1.png
+  - Passed in: r5/refs/cut3/EN6-3.png
+  - Passed in: r5/gen/AT19-1_m1_t2.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Full card keys mapped in order. Any discrepancy between the card and the sheet total is recorded in planGaps. LA1 is the picked courtyard-and-grass reference.
+  - Working pick: Targeted written correction AT19-1_m1, AT19-1_m2, AT19-1_m3; only the named moment(s) have t2.
+  - AT19-1_m1, take 1 fault: fails-test: two entry circles behind Vane: Both summoned helpers already stand inside the grey dashed entry circles during the summon tell; remove the early helpers on m1-m3 so only empty dashed entry circles show before arrival in m4.
+  - AT19-1_m2, take 1 fault: fails-test: two entry circles behind Vane: Both summoned helpers already stand inside the grey dashed entry circles during the summon tell; remove the early helpers on m1-m3 so only empty dashed entry circles show before arrival in m4.
+  - AT19-1_m3, take 1 fault: fails-test: two entry circles behind Vane: Both summoned helpers already stand inside the grey dashed entry circles during the summon tell; remove the early helpers on m1-m3 so only empty dashed entry circles show before arrival in m4.
+- **AT20**: 4/4 tiles; 44/44 pictures.
+  - Passed in: AT20-1_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m1_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m2: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m2_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m3: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m4: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m5: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m6: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m7: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m8: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m9: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m10: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-1_m11: r5/gen/AT20-1_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX9-5_m3_t1.webp, r5/refs/cut3/EN1-1.png
+  - Passed in: AT20-2_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: AT20-2_m2: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m2_t1.webp
+  - Passed in: AT20-2_m3: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m2_t1.webp
+  - Passed in: AT20-2_m4: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: AT20-2_m5: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: AT20-2_m6: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: AT20-2_m7: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png, r5/refs/marks/FX8-1_m1_t1.webp
+  - Passed in: AT20-2_m8: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png
+  - Passed in: AT20-2_m9: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png
+  - Passed in: AT20-2_m10: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png
+  - Passed in: AT20-2_m11: r5/gen/AT20-2_m1_t1.png, r5/refs/cut3/EN3-1.png
+  - Passed in: AT20-3_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/FX9-2_m1_t1.webp
+  - Passed in: AT20-3_m2: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/FX9-2_m2_t1.webp
+  - Passed in: AT20-3_m3: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/FX9-2_m2_t1.webp
+  - Passed in: AT20-3_m4: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/FX9-2_m3_t1.webp
+  - Passed in: AT20-3_m5: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m6: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m7: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m8: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m9: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m10: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-3_m11: r5/gen/AT20-3_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/gen/AT20-3_m5_t1.png, r5/refs/cut3/EN1-2.png
+  - Passed in: AT20-4_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m1.webp
+  - Passed in: AT20-4_m2: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m2.webp
+  - Passed in: AT20-4_m3: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m2.webp
+  - Passed in: AT20-4_m4: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT20-4_m5: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT20-4_m6: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT20-4_m7: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png, r5/refs/marks/R4_FX6-2_m1.webp
+  - Passed in: AT20-4_m8: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png
+  - Passed in: AT20-4_m9: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png
+  - Passed in: AT20-4_m10: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png
+  - Passed in: AT20-4_m11: r5/gen/AT20-4_m1_t1.png, r5/refs/cut3/EN3-2.png
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - Working pick: Full named-elite cards: 4 wind-up, 4 strike, 3 recovery keys each. Standard Elite size; use the pilot's 2.5× inspection for pose/mark coherence. Phase spans are split evenly among key pictures.
+  - Working pick: AT20-3 samples the legal full three-hound batch, all at regular Fodder size; no hound appears during the four anticipatory keys.
+  - AT20-1 by code: EN3-1
+  - AT20-2 by code: EN3-1
+  - AT20-3 by code: EN3-2
+  - AT20-3_m2, take 1 fault: fails-test: three summon circles on the meadow: Three early hounds appear inside the summon circles during the m2 windup tell and then vanish in m3-m4; keep all three summon circles empty in m2 (matching m1, m3, m4) until the hounds arrive in m5.
+  - AT20-4 by code: EN3-2
 - **AT21**: 5/5 tiles; 15/15 pictures.
   - Passed in: r3/refs/LA2_pick.jpg
   - Passed in: r3/refs/LA3_pick.jpg
@@ -1170,7 +1406,12 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Troll Bile Pool: Landing ring with a double rim and olive-green acid.
   - Working pick: Travel strips (AT25-1, AT25-5): the stop moment is passed into the recovery.
   - Plan gap: Troll Bile Pool card says crimson acid-crest; the acid is drawn olive-green inside the danger rim so nothing near magenta sits inside it.
-- **AT26**: 3/6 tiles; 15/18 pictures.
+  - AT25-2_m1, take 1 fault: fails-test: upper-left and lower-right sides of the ivory howl ring: Both helper wolves stand outside the neutral howl ring. Show at least one eligible helper inside the locked boundary before the haste beat.
+  - AT25-2_m1, take 2 fault: strip-drift: near-left cut stone and moss patch: The enlarged neutral ring now contains the wolves, but the low rocks at the near-left corner replace the tall standing chunk visible in the retained opening.
+  - AT25-2_m2, take 1 fault: fails-test: helper paws beyond the ivory ring: Both helpers stay outside the radius at the haste beat and no inside helper has legible ivory haste streaks. Keep their eligible positions from m1 and show the buff where it actually applies.
+  - AT25-3_m1, take 1 fault: fails-test: left-hand red wand gem and lower bolt ray: One red ray begins in empty ground below the caster while the matching wand gem is above and left. Show both rays from their own gem-projected floor origins converging on the same X.
+  - AT25-3_m1, take 2 fault: fails-test: lower ray origin beside the skirt: The lower ray still starts away from either physical wand. Its new red node is a third floating gem, while the left-hand gem still has no ray. Keep take 1 with the detached origin noted.
+- **AT26**: 6/6 tiles; 18/18 pictures.
   - Passed in: r3/refs/LA3_pick.jpg
   - Passed in: r3/refs/LA4_pick.jpg
   - Passed in: r3/refs/ACE1.png
@@ -1184,7 +1425,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Solar Standard: bone-gold sun ring (FX9-5); two Jackal Raiders as the rallied regulars; the planted staff stays put.
   - Working pick: Sunburst Split-Orb: the third moment is the Stage 2 split tell while the caster recovers.
   - Working pick: Travel strip AT26-3: the stop moment is passed into the recovery.
-- **AT27**: 4/6 tiles; 16/18 pictures.
+  - AT26-2_m2, take 1 fault: fails-test: red rim of the nearer first disk: At the second eruption the spent first ring still has a crimson rim and fill. Leave only harmless dust or mud where the first hands sank, with the far second disk the only active red.
+  - AT26-3_m3, take 1 fault: fails-test: far-right bracket just beyond the stopped horn: The recovery shows the same empty broken tan bracket as the tell; it never becomes the promised continuous low solid crest. Put packed sand across the bearing inside that footprint with readable near-edge shadow.
+- **AT27**: 6/6 tiles; 18/18 pictures.
   - Passed in: r3/refs/LA5_pick.jpg
   - Passed in: r3/refs/LA6_pick.jpg
   - Passed in: r3/refs/ACE1.png
@@ -1197,7 +1440,10 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: X-Cleave Finish: two Cones (FX8-1) as a butterfly with a nose notch and rear pocket.
   - Working pick: Twin-Blade Rush is a travel strip: the landing moment is passed into the recovery.
   - Working pick: Dread Champion drawn on the LA6 floor.
-- **AT28**: 0/7 tiles; 7/21 pictures.
+  - AT27-3_m1, take 1 fault: cut-off: right edge through the five Bolt tips: All rays reach the right frame boundary and their locked ends are not visible. Keep all five whole routes on the original arena plate with clear wedges.
+  - AT27-3_m1, take 2 fault: strip-drift: near-right ice ledge and lower-left banner footing: The whole fan is visible, but the right ice ledge projects much farther into the new plate and the banner footing has shifted versus the retained recovery.
+  - AT27-3_m2, take 1 fault: cut-off: right edge through the five shard channels: The release still cuts off the five routes. Match the corrected tell bearings and include their whole endpoints while the shards are in flight.
+- **AT28**: 7/7 tiles; 21/21 pictures.
   - Passed in: r3/refs/LA6_pick.jpg
   - Passed in: r4/gen/LA7_t1.png
   - Passed in: r3/refs/ACE1.png
@@ -1213,7 +1459,15 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Fairy Ring Snare: Landing ring with three neutral circles on it; three Redcap Cutthroats.
   - Working pick: Armillary Ring-Volley: four curved Bolt lines (FX8-6) in two pairs with an open centre.
   - Working pick: Travel strip AT28-3: the landing moment is passed into the recovery.
-- **AT29**: 0/4 tiles; 4/12 pictures.
+  - AT28-1_m1, take 1 fault: cut-off: right frame boundary beyond orb 1: The first maximum-range bolt line exits the picture with no readable endpoint. Keep the floor plate and fit the entire locked line on legal visible ground.
+  - AT28-1_m1, take 2 fault: strip-drift: lower arena corners: The whole bolt line is visible, but the foreground molten notch moves from the left in recovery to the right in the new plate; the stone railing swaps sides.
+  - AT28-1_m2, take 1 fault: cut-off: right boundary at the newly locked lower line: The first orb is now visible, but the fresh second line has no visible endpoint. Keep the first flight bearing and show the whole second line.
+  - AT28-5_m3, take 1 fault: cut-off: right edge beyond the true Huntsman landing: The post-pop red lane begins under the solid body as intended but is cut off before its far end. Keep the landing feet and original plate; fit a full legal clear heading after the pop.
+  - AT28-5_m3, take 2 fault: fails-test: chevron directly in front of the settled feet: The repaired full lane and spear run left, but the chevron points right back toward the Huntsman. Keep t2 for the entire visible footprint while recording the contradictory direction.
+  - AT28-7_m1, take 1 fault: cut-off: right edge through both outer bolt pairs: The four Gate lines are visible at the origin but all run out of view at the right. Show complete ends of both pairs while retaining the large empty central arch.
+  - AT28-7_m1, take 2 fault: strip-drift: upper-right carved standing stones: The full four-ray gate fits, but three carved stones appear in the t2 plate and vanish at the retained recovery.
+  - AT28-7_m2, take 1 fault: cut-off: right edge beyond the four in-flight bolts: Both paired paths still leave the frame. Keep the bolts within the corrected m1 paths and show their endpoints while preserving the safe arch.
+- **AT29**: 4/4 tiles; 12/12 pictures.
   - Passed in: r4/gen/LA8_t1.png
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/clean/EN38-1_t1, EN38-2_t1, EN36-1_t1 .webp
@@ -1225,10 +1479,38 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Harmonic Cadence: bone-gold broken octagon (FX9-5 family); two Marble Acolytes as the rallied statues.
   - Working pick: Travel strip AT29-1: the stop moment is passed into the recovery.
   - Plan gap: The plan names AT29-3 "Cardinal Choir Cross"; ENEMIES-elites.md has no such card for Seraph of the Choir (its cards are Resonant Chime-Staff and Harmonic Cadence; the card was rewritten under LR53 so Seraph never shares the four-way cross). Drawn from Resonant Chime-Staff.
-- **AT84**: 0/3 tiles; 0/45 pictures.
+  - AT29-4_m1, take 1 fault: fails-test: left and right Marble Acolytes outside the octagon: Neither eligible statue is inside the aura about to snapshot them. Place both sets of feet just inside the existing neutral octagon.
+  - AT29-4_m1, take 2 fault: strip-drift: terrace water channel and balustrade: The two targets now fit inside the aura, but the visible water channel moves from lower left in the new plate to upper right at recovery.
+  - AT29-4_m2, take 1 fault: fails-test: rally motes over both statues beyond the octagon sides: The statues are marked as rallied while both stand outside at the snapshot beat. Use the same corrected m1 inside positions and show the chime links there.
+- **AT84**: 3/3 tiles; 45/45 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg (floor, base only)
+  - Passed in: r3/refs/ACE1.png (style, base only)
+  - Passed in: r5/refs/cut3/EN4-1.png
+  - Passed in: r5/refs/cut3/EN4-2.png
+  - Passed in: r5/refs/cut3/EN4-3.png
+  - Passed in: r5/refs/PR12-1.webp (arena wall, Entry 1 only)
+  - Passed in: r5/refs/marks/FX9-6_m2_t1.webp (edge marker, Entry 1 only)
+  - Passed in: each strip's own base (first Rest moment), Entry 1 for later entry moments, and the anchor moment named in each prompt
+  - Working pick: Moments are numbered in card order: Entry, Rest, Opening pose, Flinch, Death (bosses 4, 3, 1, 3, 4; giants 3, 3, 1, 3, 4).
+  - Working pick: The base of each strip is its first Rest moment, drawn from the LA1 floor. Every other moment edits the base. Entry 2 onward edit Entry 1, so the stake wall holds. Flinch, death and entry moments from the second on are anchored on the moment before (the travel rule).
+  - Working pick: Entry 1 adds a stretch of the PR12-1 stake wall down the left of the picture and a small neutral FX9-6 edge marker just inside it, where the body comes in.
+  - Working pick: There are no danger marks on any picture. Deaths follow the house rule: a short dark brownish-red spray and dust, fading, with no pools; the last death key has nothing that reads as standing.
+  - Plan gap: The opening pose is drawn from the card's Opening pose line. Whether it is the same pose the body's attack strips end on is for the reviewer to tick, as SHEETS-PLAN says; I do not hold those strips.
 - **AT85**: 0/3 tiles; 0/45 pictures.
 - **AT86**: 0/3 tiles; 0/42 pictures.
-- **AT87**: 0/2 tiles; 0/9 pictures.
+- **AT87**: 2/2 tiles; 9/9 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN6-1.png
+  - Passed in: r5/gen/AT87-1_m1_t1.png
+  - Passed in: r5/gen/AT87-1_m2_t1.png
+  - Passed in: r5/refs/cut3/EN6-3.png
+  - Passed in: r5/gen/AT87-2_m1_t1.png
+  - Passed in: r5/gen/AT87-2_m2_t1.png
+  - Passed in: r5/gen/AT87-2_m3_t1.png
+  - Passed in: r5/gen/AT87-2_m5_t1.png
+  - Working pick: Opaque 16:9, one body at game size and no knight unless indispensable. The land floor, ACE1, cut-out and moment's mark seed m1. Every edit uses its own m1 as image 1, with the same body and the required cue reference. Travel aftermath also gets the impact/landing image and must not snap back.
+  - Working pick: Full card keys mapped in order. Any discrepancy between the card and the sheet total is recorded in planGaps. LA1 is the picked courtyard-and-grass reference.
 
 ## Bosses and giants
 - **EN44**: 3/3 tiles; 3/3 pictures.
@@ -1996,7 +2278,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - AT54-2_m2, take 1 fault: fails-test: firing T-beam: The lit T-beam turns completely cyan with no #CD2449 danger edges retained; redraw m2 as t2 keeping crisp #CD2449 danger edges along the firing T-beam.
   - AT54-3 by code: EN23-4
   - AT54-4 by code: EN60-1
-- **AT55**: 0/3 tiles; 3/9 pictures.
+- **AT55**: 3/3 tiles; 9/9 pictures.
   - Passed in: r3/refs/LA4_pick.jpg
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/refs/cut3/EN24-4.png
@@ -2008,7 +2290,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: D2 bank drawn left to right across the lower half of the picture, arrows pointing right; both flanks plain.
   - Working pick: D3: the tell drawn at its end, with the Pharaoh sunk to his crown in the ring and the neutral sand seam behind; D3 mark is FX6-6 (way A) as the plan says.
   - Working pick: Floor: LA4 pick (the arena court is not separately drawn).
-- **AT56**: 0/3 tiles; 3/11 pictures.
+- **AT56**: 3/3 tiles; 11/11 pictures.
   - Passed in: r3/refs/LA4_pick.jpg
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/refs/cut3/EN24-4.png
@@ -2019,7 +2301,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Working pick: Phase as the card: D4 on phase I (EN24-4, its first slot); D5 on phase III (EN61-2); D6 on phase II (EN61-1, its first phase).
   - Working pick: D6 recovery drawn as not followed by D4 (far disk drains at strike end).
   - Working pick: Floor: LA4 pick.
-- **AT57**: 0/3 tiles; 3/10 pictures.
+- **AT57**: 3/3 tiles; 10/10 pictures.
   - Passed in: r3/refs/LA4_pick.jpg
   - Passed in: r3/refs/ACE1.png
   - Passed in: r5/refs/cut3/EN24-4.png
@@ -2083,10 +2365,54 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - AT60-1_m4, take 1 fault: fails-test: ground around feet: Recovery retains a thin #CD2449 warning circle around the Sovereign; remove all danger marks on m4 recovery.
   - AT60-2 by code: EN25-4
   - AT60-3 by code: EN62-1
-- **AT61**: 0/3 tiles; 1/11 pictures.
+- **AT61**: 3/3 tiles; 11/11 pictures.
+  - Passed in: r5/refs_b/att/LA6_pick.jpg (the LA6 land floor pick sent by /root)
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: the Monarch's phase cut-out (r5/refs/cut3/EN26-4.png, the Round 3 cut-out of EN26 take 2, for phase I; r5/gen/EN63-1_t1 and EN63-2_t1 for phases II and III)
+  - Passed in: the FX mark moment named in each prompt (r5/refs/marks)
+  - Passed in: each strip's own m1_t1 (and, for the travel recovery of AT61-1, the stop moment)
+  - Working pick: Method: the pilot's (AT1): moment 1 drawn from the LA6 floor pick, ACE1, the Monarch's phase cut-out and the mark moment; every later moment is an edit of moment 1 with the cut-out and the mark moment. 16:9, opaque, one body, no knight, no helpers (the card names none).
+  - Working pick: Phase body by the card's first slot in the fight order (I: A1, A2, A4; II: A6, A4, A2, A3; III: A5, A4, A6, A7): A1, A2, A4 on EN26-4 take 2; A3, A6 on EN63-1; A5, A7 on EN63-2.
+  - Working pick: Size: Lord 2.20 L, drawn about half the picture's height.
+  - Working pick: Short strips: tell at its fullest with the mark, strike (one moment per extra live beat), and the recovery; the open recovery keys where the card's slot ends its phase loop (A4 in I, A3 in II, A7 in III), else the plain keys.
+  - Plan gap: The arena-scale marks (A3's 6.0 L outer band, A5's 2.3 L ring spacing, A7's 8 L funnels) do not fit one 16:9 frame at the Monarch's lord size; the marks keep their shapes and run off the picture's edges or are drawn closer. Code draws the real sizes from the card.
   - AT61-1_m1, take 1 fault: fails-test: rear cone at lane end: The 110-degree #CD2449 cone opens forward to the right instead of directly back to the left along the lane; redraw m1 as t2 with its vertex at the lane stop and the fan opening back to the left over the lane.
-- **AT62**: 0/3 tiles; 0/11 pictures.
-- **AT63**: 0/3 tiles; 0/10 pictures.
+  - AT61-1_m3, take 1 fault: fails-test: right-hand charge stop and rear fan: The marked cone apex stays at the locked right-hand stop, but the heels brake visibly left of it and the brightest rear sparks begin left of the marked fan. Brake at the existing apex and show the live fan only within that same rear wedge.
+  - AT61-3_m3, take 1 fault: fails-test: left and near edge of the inner ring: The m3 wrist snap lights only the censer-side crescent; the inner shockwave is an inward-moving ring. Carry one narrow live front around the visible inner circle, retaining the clear middle belt and leaving the outer ring spent.
+  - AT61-3_m3, take 2 fault: fails-test: inside the bright inner circle around the Monarch: The new full-circle front is clear, but the crimson wash fills the entire inner disk to the Monarchs feet, implying a hit across ground that should be dry. Keep take 1 for the correct annulus, with its incomplete active crescent noted.
+- **AT62**: 3/3 tiles; 11/11 pictures.
+  - Passed in: r5/refs_b/att/LA6_pick.jpg (the LA6 land floor pick sent by /root)
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: the Monarch's phase cut-out (r5/refs/cut3/EN26-4.png, the Round 3 cut-out of EN26 take 2, for phase I; r5/gen/EN63-1_t1 and EN63-2_t1 for phases II and III)
+  - Passed in: the FX mark moment named in each prompt (r5/refs/marks)
+  - Passed in: each strip's own m1_t1 (and, for the travel recovery of AT61-1, the stop moment)
+  - Working pick: Method: the pilot's (AT1): moment 1 drawn from the LA6 floor pick, ACE1, the Monarch's phase cut-out and the mark moment; every later moment is an edit of moment 1 with the cut-out and the mark moment. 16:9, opaque, one body, no knight, no helpers (the card names none).
+  - Working pick: Phase body by the card's first slot in the fight order (I: A1, A2, A4; II: A6, A4, A2, A3; III: A5, A4, A6, A7): A1, A2, A4 on EN26-4 take 2; A3, A6 on EN63-1; A5, A7 on EN63-2.
+  - Working pick: Size: Lord 2.20 L, drawn about half the picture's height.
+  - Working pick: Short strips: tell at its fullest with the mark, strike (one moment per extra live beat), and the recovery; the open recovery keys where the card's slot ends its phase loop (A4 in I, A3 in II, A7 in III), else the plain keys.
+  - Plan gap: The arena-scale marks (A3's 6.0 L outer band, A5's 2.3 L ring spacing, A7's 8 L funnels) do not fit one 16:9 frame at the Monarch's lord size; the marks keep their shapes and run off the picture's edges or are drawn closer. Code draws the real sizes from the card.
+  - Plan gap: AT62-2: the second group's rings are drawn nearer than 2.3 L (near the top and bottom edges) so all four fit the frame.
+- **AT63**: 3/3 tiles; 10/10 pictures.
+  - Passed in: r5/refs_b/att/LA6_pick.jpg (the LA6 land floor pick sent by /root)
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: the Monarch's phase cut-out (r5/refs/cut3/EN26-4.png, the Round 3 cut-out of EN26 take 2, for phase I; r5/gen/EN63-1_t1 and EN63-2_t1 for phases II and III)
+  - Passed in: the FX mark moment named in each prompt (r5/refs/marks)
+  - Passed in: each strip's own m1_t1 (and, for the travel recovery of AT61-1, the stop moment)
+  - Passed in: for AT63-2 and AT63-3, both phase cut-outs of each gate
+  - Working pick: Method: the pilot's (AT1): moment 1 drawn from the LA6 floor pick, ACE1, the Monarch's phase cut-out and the mark moment; every later moment is an edit of moment 1 with the cut-out and the mark moment. 16:9, opaque, one body, no knight, no helpers (the card names none).
+  - Working pick: Phase body by the card's first slot in the fight order (I: A1, A2, A4; II: A6, A4, A2, A3; III: A5, A4, A6, A7): A1, A2, A4 on EN26-4 take 2; A3, A6 on EN63-1; A5, A7 on EN63-2.
+  - Working pick: Size: Lord 2.20 L, drawn about half the picture's height.
+  - Working pick: Short strips: tell at its fullest with the mark, strike (one moment per extra live beat), and the recovery; the open recovery keys where the card's slot ends its phase loop (A4 in I, A3 in II, A7 in III), else the plain keys.
+  - Working pick: Phase-change tiles: before, change and after keys at 0.00, 0.85 and 1.70 s of lord_phase_break_s 2.0 s; the change moment passes both phase cut-outs.
+  - Plan gap: The arena-scale marks (A3's 6.0 L outer band, A5's 2.3 L ring spacing, A7's 8 L funnels) do not fit one 16:9 frame at the Monarch's lord size; the marks keep their shapes and run off the picture's edges or are drawn closer. Code draws the real sizes from the card.
+  - Plan gap: AT63-1: the two funnels are drawn from the right edge and the upper-left corner (about 125 degrees apart); code picks the legal pair rotation.
+  - AT63-1_m1, take 1 fault: cut-off: upper-left and right funnel mouths at the frame edges: Both locked funnels run in from outside the picture, so neither legal rim start nor the safe outer turn between mouths can be read. Keep the arena plate and fit both full mouth-to-tip paths on visible basalt.
+  - AT63-1_m1, take 2 fault: fails-test: flat ends of the two arrow-shaped marks: The mouths are now fully visible, but both start on open interior paving, not at the rim; the newly framed floor also differs from the retained recovery.
+  - AT63-1_m2, take 1 fault: cut-off: right edge at the live first funnel and upper-left at the second: The live funnel and the pending funnel still leave the frame at their widest ends. Build on the repaired m1 footprint; show the first active front on the fixed path and both mouths within frame.
+  - AT63-1_m2, take 2 fault: fails-test: right-hand entrance of the live first path: The visible live path has a wide arrow silhouette starting on interior paving rather than at the rim. The second entrance has the same error.
+  - AT63-1_m3, take 1 fault: cut-off: upper-left edge at the live second funnel: The remaining funnel starts off-frame. Build on the repaired m1 footprint and keep the second full path from its visible rim mouth to its existing stop, with the first spent.
+  - AT63-1_m3, take 2 fault: fails-test: upper-left entrance of the live second path: The full second path is visible but starts on interior paving instead of at the rim; it still reads as an arrow rather than a tapering funnel.
+  - AT63-3_m3, take 1 fault: wrong-subject: far shoulder and trailing cape: The Phase III end still wears a long attached cape flowing out of the shoulder. Drop it below the shoulder/back in the final gate key so the lit furnace back is clearly exposed.
 - **AT64**: 4/4 tiles; 12/12 pictures.
   - Passed in: r5/refs/LA7-open-floor.png
   - Passed in: r3/refs/ACE1.png
@@ -2221,7 +2547,15 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - LB5-1 by code: EN25-4
   - LB5-2 by code: EN62-1
   - LB5-3 by code: EN62-2
-- **LB6**: 0/3 tiles; 0/3 pictures.
+- **LB6**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/refs/cut3/EN26-4.png, r5/gen/EN63-1_t1.png, r5/gen/EN63-2_t1.png
+  - Passed in: r5/refs_b/att/LA6_pick.jpg (style and light only)
+  - Passed in: r4/refs/cut/KN1-1.png (camera angle only)
+  - Working pick: LB6 is root's code: the Ashen Monarch from behind, back three-quarter, tiles LB6-1, LB6-2, LB6-3 = phases I, II, III, from EN26-4 (phase I) and EN63-1, EN63-2 (phases II, III), the way LB8 was made: same parts, same height, facing away up-screen at three-quarter, transparent.
+  - Working pick: Passed in per tile: the same phase's front cut-out for parts and proportions, the LA6 floor pick for style and light only, KN1-1 for the camera angle only. Aspect is the nearest allowed one to the front file's shape (16:9 for the 962x497 EN26-4 cut-out; 4:3 for the 1536x1024 EN63 files).
+  - Plan gap: The EN42 trial pictures and prompts are not in this sandbox, so the EN42 method is followed from its SHEETS-PLAN text (parts list, height share, facing up-screen), not from its files.
+  - Plan gap: The plan's height test names 'a set share' without a number; heights are given as MEASURED ratios of the alpha-box height to the canvas height, against the front's.
+  - Plan gap: EN26-4's phase I cut-out (962x497) is not an allowed aspect; 16:9 was used and the generator returned 1744x901, so LB6-1 is compared by share of canvas height, not in pixels.
 - **LB7**: 3/3 tiles; 3/3 pictures.
   - Passed in: r5/gen/EN35-1_t1.png
   - Passed in: r5/gen/EN35-2_t1.png
@@ -2558,8 +2892,34 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - AT81-1_m2, take 1 fault: fails-test: diagonal lane and moth touchdown: S4 m2 must show the second perpendicular diagonal dive landing, not diving along the first #CD2449 lane
   - AT81-1_m3, take 1 fault: fails-test: pale perpendicular lane guide lines across grass: residual faint guide lines remain across the frame in recovery instead of clearing all lane marks
   - AT81-2_m2, take 1 fault: fails-test: middle safe gap in Stampede lane: ghostly guard row and #CD2449 borders fill the safe gap instead of keeping the gap clearly open and unoccupied
-- **AT82**: 0/3 tiles; 0/9 pictures.
-- **AT83**: 0/3 tiles; 0/9 pictures.
+- **AT82**: 3/3 tiles; 9/9 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: each stronger-form cut-out (r5/gen/EN76-1..3_t1, EN77-1..3_t1)
+  - Passed in: the FX mark moment named in each prompt (r5/refs/marks)
+  - Passed in: each strip's own m1_t1 (and, for a travel recovery, the strike moment)
+  - Working pick: Method as the pilot AT1 and as AT48 to AT50: moment 1 from the LA8 clean floor, ACE1, the stronger-form body cut-out (EN76, EN77, knight_builder_b's own) and the mark moment; later moments are edits of m1_t1 with the body cut-out and the mark moment. 16:9, opaque, one body, no knight.
+  - Working pick: Short strips (SHEETS-PLAN, three moments): the tell at its fullest with its mark, the strike, the recovery or opening. Stronger forms are bosses: Boss size, drawn about two fifths of the picture's height (one third for the Seraph, Hierarch; one quarter for the long chariot), as AT48 to AT50.
+  - Working pick: Each strip uses the land's dressing of the fourth card (LA8 boss cards: Twin Charge, Bolt Wall, Great Censer, Cross Dive, Muster Line, Ark Flare) with the kit card's numbers (ENEMIES-bosses.md B4, M4, Bo4, S4, W4, R4).
+  - Working pick: Marks: Charge lane R4_FX6-2 (arrowheads) for Twin Charge; Bolt line R4_FX6-1 for Bolt Wall; Landing ring R4_FX6-7 (fill from the centre) for Great Censer, its three star holes drawn on the rim as the count.
+  - Plan gap: AT82-1: a short strip has three moments; Twin Charge has two runs, so m2 is the first run's impact with the second lane appearing, and m3 is the skid after the second run; the second run itself is not drawn. The second lane's aim (down-left) stands for the rider's place, which code sets.
+  - Plan gap: AT82-2: the card picks the two empty slots nearest the rider that pass the way-out check; with no rider in frame they are drawn as the fifth and eighth of twelve, either side of the middle. Code picks the real slots.
+  - Plan gap: AT82-3: the kit's Great Barrel ring is 3.5 L radius; drawn about seven tenths of the picture's width so it fits. The card's 'three star-hole marks' are drawn on the ring's rim; the kit says fuse marks on its rim, so they are the same count. No great-censer prop picture exists (PR10-3 is land 1's barrel).
+- **AT83**: 3/3 tiles; 9/9 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: each stronger-form cut-out (r5/gen/EN76-1..3_t1, EN77-1..3_t1)
+  - Passed in: the FX mark moment named in each prompt (r5/refs/marks)
+  - Passed in: each strip's own m1_t1 (and, for a travel recovery, the strike moment)
+  - Passed in: r5/gen/EN36-3_t1.png (spectral guards' design, AT83-2 m2)
+  - Passed in: r5/gen/PR21-4_t1.png (rail look, AT83-3 m1)
+  - Working pick: Method as the pilot AT1 and as AT48 to AT50: moment 1 from the LA8 clean floor, ACE1, the stronger-form body cut-out (EN76, EN77, knight_builder_b's own) and the mark moment; later moments are edits of m1_t1 with the body cut-out and the mark moment. 16:9, opaque, one body, no knight.
+  - Working pick: Short strips (SHEETS-PLAN, three moments): the tell at its fullest with its mark, the strike, the recovery or opening. Stronger forms are bosses: Boss size, drawn about two fifths of the picture's height (one third for the Seraph, Hierarch; one quarter for the long chariot), as AT48 to AT50.
+  - Working pick: Each strip uses the land's dressing of the fourth card (LA8 boss cards: Twin Charge, Bolt Wall, Great Censer, Cross Dive, Muster Line, Ark Flare) with the kit card's numbers (ENEMIES-bosses.md B4, M4, Bo4, S4, W4, R4).
+  - Working pick: Marks: Stampede lane R4_FX6-5 for Cross Dive and Muster Line; Cone FX8-1 for Ark Flare. Extras named by the cards: the six spectral guards of Muster Line (from the Marble Praetor EN36-3, the land's guard), the chariot's rail (PR21-4 look) and its spilled coins.
+  - Plan gap: AT83-1: the kit's tell has the Skylord out of view with only its shadow; the strip needs the body, so m1 draws it high above the lane's start, small, with its shadow at the start. The Cross Dive lanes are drawn on the N-S and W-E diameters; the card's clockwise rule picks the real diameters in code.
+  - Plan gap: AT83-2: the file is drawn as a band near the left edge behind the Hierarch with a gap on the rider's line; the kit's 1.2 L thickness and 2 L gap are drawn to the body's scale. Edge markers at the file's start (off screen) are not drawn. 'Land's guard looks' read as the Marble Praetor (the Hierarch's square guards in AT49-2).
+  - Plan gap: AT83-3: the chariot runs on one straight rail stretch; where rails curve is the PR21-4 network's, not drawn here.
 - **EN78**: 5/5 tiles; 5/5 pictures.
   - Passed in: r5/refs/cut3/EN12-1.png: exact plain EN12-1 cut-out for EN78-1; retain all parts and pose except the written tier change.
   - Passed in: r5/refs/cut3/EN12-2.png: exact plain EN12-2 cut-out for EN78-2; retain all parts and pose except the written tier change.
@@ -2768,6 +3128,43 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - EN94-2 by code: EN32-2
   - EN94-3 by code: EN38-1
   - EN94-4 by code: EN38-2
-- **AT90**: 0/6 tiles; 0/18 pictures.
-- **AT91**: 0/6 tiles; 0/18 pictures.
-- **AT92**: 0/4 tiles; 0/12 pictures.
+- **AT90**: 5/6 tiles; 15/18 pictures.
+  - Passed in: AT90-1_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-1_t1.png, r5/refs/marks/FX8-1_m3_t1.webp, r5/refs/veteran_poses/AT20-2_m8_t1.webp
+  - Passed in: AT90-1_m2: r5/gen/AT90-1_m1_t1.png, r5/gen/EN92-1_t1.png, r5/refs/marks/FX8-1_m3_t1.webp
+  - Passed in: AT90-1_m3: r5/gen/AT90-1_m1_t1.png, r5/gen/EN92-1_t1.png
+  - Passed in: AT90-2_m1: r3/refs/LA1_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-2_t2.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/veteran_poses/AT20-4_m8_t1.webp
+  - Passed in: AT90-2_m2: r5/gen/AT90-2_m1_t1.png, r5/gen/EN92-2_t2.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT90-2_m3: r5/gen/AT90-2_m1_t1.png, r5/gen/EN92-2_t2.png
+  - Passed in: AT90-3_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-3_t1.png, r5/refs/marks/R4_FX6-2_m3.webp, r5/refs/veteran_poses/AT25-1_m3_t1.webp
+  - Passed in: AT90-3_m2: r5/gen/AT90-3_m1_t1.png, r5/gen/EN92-3_t1.png, r5/refs/marks/R4_FX6-2_m3.webp
+  - Passed in: AT90-3_m3: r5/gen/AT90-3_m1_t1.png, r5/gen/EN92-3_t1.png, r5/gen/AT90-3_m2_t1.png
+  - Passed in: AT90-4_m1: r5/refs/attack_floors/LA2_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-4_t1.png, r5/refs/marks/FX8-5_m3_t1.webp, r5/refs/veteran_poses/AT25-3_m2_t1.webp
+  - Passed in: AT90-4_m2: r5/gen/AT90-4_m1_t1.png, r5/gen/EN92-4_t1.png, r5/refs/marks/FX8-5_m3_t1.webp
+  - Passed in: AT90-4_m3: r5/gen/AT90-4_m1_t1.png, r5/gen/EN92-4_t1.png
+  - Passed in: AT90-5_m1: r5/refs/attack_floors/LA3_pick.jpg, r3/refs/ACE1.png, r5/gen/EN92-5_t1.png, r5/refs/marks/R4_FX6-7_m3.webp, r5/refs/veteran_poses/AT25-6_m3_t1.webp
+  - Passed in: AT90-5_m2: r5/gen/AT90-5_m1_t1.png, r5/gen/EN92-5_t1.png, r5/refs/marks/R4_FX6-7_m3.webp
+  - Passed in: AT90-5_m3: r5/gen/AT90-5_m1_t1.png, r5/gen/EN92-5_t1.png
+  - Working pick: Pilot method: each strip's m1 establishes camera, land floor and subject; all later moments are edits of that exact m1 (image 1), keeping floor, framing and body identity locked. Impact/landing additionally anchors traveling recovery when specified.
+  - Working pick: One 16:9 opaque frame per moment; no knight or other body except owning-card extras named per tile. Marks alone carry #CD2449 when they warn of damage. No assembly by author.
+  - Working pick: Short strips sample card keys; timings are the local card phase labels or phase spans, not a new compressed gameplay timeline.
+  - AT90-1 by code: EN92-1
+  - AT90-2 by code: EN92-2
+  - AT90-3 by code: EN92-3
+  - AT90-4 by code: EN92-4
+  - AT90-5 by code: EN92-5
+- **AT91**: 0/6 tiles; 3/18 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg, LA5_pick.jpg, LA6_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/clean/EN93-1..5_t1, EN93-6_t2 .webp
+  - Passed in: r5/refs/marks/R4_FX6-1, R4_FX6-3, R4_FX6-7, FX9-3
+  - Passed in: pose keys r5/clean/AT26-3, AT26-6, AT27-1, AT27-3, AT27-6, AT28-1 (shown take)
+  - Working pick: Veteran added beats (LR54, LR92), three moments each on the veteran trim body; the plain card strip I drew (AT26 to AT28) is passed in as the pose key, the shown take.
+  - Working pick: Every danger line and ring ends inside the picture with its end visible.
+- **AT92**: 0/4 tiles; 3/12 pictures.
+  - Passed in: r4/gen/LA7_t1.png, LA8_t1.png
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/clean/EN94-1..4_t1.webp
+  - Passed in: r5/refs/marks/R4_FX6-7, R4_FX6-8, FX8-3, FX8-1
+  - Passed in: pose keys r5/clean/AT28-4, AT28-6, AT29-2, AT29-3 (shown take)
+  - Working pick: Veteran added beats (LR54, LR92), three moments each on the veteran trim body; the plain card strip I drew (AT28, AT29) passed in as the pose key, the shown take.
+  - Working pick: Every danger mark ends inside the picture with its end visible.

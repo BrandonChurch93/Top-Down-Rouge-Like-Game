@@ -1,0 +1,11 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same figure as in image 1, at the same size and standing in the same place, but its design now changes to image 2's, as below. No other figures.
+
+BODY (image 2): image 2 is the body's new design for this moment (its next phase): a towering desert lord: a gold and turquoise fractured spiked crown mask, wraps split into two long tails, stone-grey hands, a low narrow sand funnel; two floating gold-banded stone pillars lie horizontal at mask height, one each side, their chipped gold caps glowing (phase III). Ignore its grey background and its pose.
+
+THE MARK: the two etched floor axes: two thin straight etched lines of pale light on the ground, one running left to right and one up and down, crossing below him, projected from the two stones' gold caps. This cue is harmless: it is drawn in warm bone-gold and pale ivory colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: fully drawn.
+
+THE POSE, moment 3 (G3): Phase III settled: the horizontal stones held level at mask height, caps glowing, two cloth tails above the low funnel. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

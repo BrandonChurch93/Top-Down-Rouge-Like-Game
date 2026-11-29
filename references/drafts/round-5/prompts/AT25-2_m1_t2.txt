@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dim forest clearing of dark mossy loam and leaf litter with pale shafts of light; gnarled roots, ferns and old stones only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Alpha Dire Wolf: a huge grizzled grey forest wolf wrapped in thick thorny vines dotted with a single yellow briar blossom, dragging a broken rusted iron chain from one foreleg, amber eyes blazing. Match image 3's exact design. Ignore its grey background. The wolf stands in the middle of the picture, side-on facing right, and is about a fifth of the picture's height. Two ordinary Dire Wolves (image 5), each about two thirds of his size, stand inside the howl ring, near its left and lower-right inner edge, about one of his lengths from him, all four paws well inside the ivory ring, facing him. No other figures.
+
+MARK LOOK (image 4): it shows the look of the neutral aura ring (FX9-5) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+HELPER BODY (image 5): it is the design of the ordinary Dire Wolf, his pack; ignore its grey background and its pose.
+
+THE MARK: the howl ring (Pack Snarl): a broken ring on the ground centred on the wolf, about three times his height across, seen in perspective as a wide flat ellipse, made of short warm-ivory arcs with small jagged fang-shaped notches along it. This cue is harmless: it is drawn in warm ivory and pale bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: pulsing outward, at its full size.
+
+THE POSE, moment 1 (W3): Wind-up 3: forepaws planted rigid, neck arched, jaws tilted straight up to the sky at full howl, ruff bristling.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

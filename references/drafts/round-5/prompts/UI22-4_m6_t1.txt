@@ -1,0 +1,8 @@
+EDIT of Image 1 (Chest Moment 5 finished screen). Phone held sideways 19.5:9 wide landscape (2556x1179 proportions). Keep the EXACT wide full-bleed proportions of Image 1 with zero borders or cropping.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the exact dimmed fight behind, the "TREASURE" banner with wax seal, the softly glowing open chest, ALL THREE item tiles with their exact names, rank changes, and stat lines ("Knight's Lance" "Rank 4 to 5" "Damage +33%", "Greatsword" "Rank 3 to 4" "Damage +14%", "Gilded Spurs" "Rank 1 to 2" "Mount speed +2.5%"), and the "+150" gold counter plate EXACTLY as in Image 1.
+
+CHANGE ONLY THE BOTTOM BUTTON ROW (Moment 5 with active Redraw charge owned):
+- Shift the bright bevelled gold "Collect" button slightly right and place an active bevelled dark-iron-and-gold secondary button cleanly beside it on the left reading "Redraw (1)" with a crisp glowing gold circular redraw-arrow icon on its left side (clearly solid, interactive, and available; matching Image 2's iron and warm gold button style).
+
+EXACT BUTTON LABELS: "Redraw (1)" and "Collect". ZERO typos.

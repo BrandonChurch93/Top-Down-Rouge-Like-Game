@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a snowy mountain pass of packed snow and grey stone patches; rocks, icicles and old banners only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Blizzard Caller: a pale-skinned hooded frost sorceress in dark-blue furred robes clutching a glowing frost-orb staff in her right hand, two pale frost-crawlers crouching beside her hem. Match image 3's exact design. Ignore its grey background. The sorceress stands at the left of the picture, facing right, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Bolt line (FX6-1, a bright fill runs from the shooter outward) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the five danger lines (Bolt lines): five thin straight lines on the ground fanning out to the right from her raised left hand at equal angles (one straight right, two above it and two below it, the outer ones well spread), all five the same fixed length, about two fifths of the picture's width, each ending well inside the picture with a clear rounded end cap and plain ground beyond it; it does not touch any edge of the picture, with wide open wedges of plain ground between them. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fills have reached the far ends of all five lines.
+
+THE POSE, moment 1 (W4): Wind-up 4: the orb staff planted upright in the snow in her right hand, left palm raised and splayed rigid, five sharp ice needles in an arc behind her fingers, furred sleeves flared (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

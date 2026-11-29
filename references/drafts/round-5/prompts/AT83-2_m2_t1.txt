@@ -1,0 +1,17 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 4: the Marble Praetor's design (the land's guard), for the six spectral guards only: draw each guard with this design but pale and see-through, a pale wash with no rim, never magenta. Ignore its background.
+
+THE MARK: the same mark as in image 1, the Stampede file: one straight band on the floor running from the top edge of the picture to the bottom edge, near the left of the picture just behind the Hierarch (between him and the left edge), about two thirds as thick as the Hierarch is tall; one gap in it, a plain stretch of floor a little wider than the Hierarch is tall, a little below the picture's middle, on the line straight to the right where the rider would be. Small arrows on the band point to the right, the way it marches. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the band at its strongest with a small bright accent on its right edge; the gap plain.
+
+THE SPECTRAL GUARDS (named by the card): six spectral marble guards in a row standing in the band, three above the gap and three below it, stepping off to the right; each is pale and see-through like a ghost of the guard design, with no rim and never magenta. No one stands in the gap.
+
+THE POSE, moment 2 (Strike: the spectral row starts to march): The standard points as the row starts to march; the Hierarch stands firm. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

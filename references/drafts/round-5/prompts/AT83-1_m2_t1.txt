@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, two Stampede lanes on the floor crossing at right angles in the middle of the picture like an X turned upright: the first runs straight down the picture from the top edge to the bottom edge (north to south) through the centre; the second runs straight across the picture from the left edge to the right edge (west to east) through the centre. Each lane is wide, about half again as wide as the Seraph's body is tall. Both are outlined from the start. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the first lane at its strongest with a small bright accent on its rim at the Seraph's front; the second lane still outlined only, waiting.
+
+THE POSE, moment 2 (Strike: the first dive): It dives down the first lane, all eight wings swept back, the statue head clutched to its chest, now halfway down the lane just above the crossing, its shadow right under it. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

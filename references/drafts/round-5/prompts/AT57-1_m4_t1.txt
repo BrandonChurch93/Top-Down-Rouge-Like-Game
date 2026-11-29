@@ -1,0 +1,11 @@
+Edit image 1 to show moment 4 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE MARKS: the first pair of danger lines (Bolt lines): gone; the ground where it lay is plain, the same ground as around it. the second pair of danger lines (Bolt lines): gone; the ground where it lay is plain, the same ground as around it.
+
+THE POSE, moment 4 (R1): Recovery 1: wrists curled over the mask, the stones stacked close to his torso, wraps settling behind. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

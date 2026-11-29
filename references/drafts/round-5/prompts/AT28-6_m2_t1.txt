@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. Three Redcap Cutthroats (image 3), each about half her height, rise from the ground, one on each small circle, facing left toward the open ground. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+HELPER BODY (image 3): it is the design of the Redcap Cutthroat, the helpers she calls; ignore its grey background and its pose.
+
+THE MARKS: the danger disk (Landing ring): gone; the ground where it lay is plain, the same ground as around it. the three spawn circles: three small broken circles inside the danger disk, set in a triangle, each about a third as wide as the disk, seen in perspective, drawn on top of the disk's wash. This cue is harmless: it is drawn in pale stone-grey and dull bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: fading under the risen figures.
+
+THE POSE, moment 2 (S2): Strike 2: she has snapped the hoop sharply downward. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

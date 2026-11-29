@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of his Furnace Lance charge.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ashen Monarch (phase I): the Ashen Monarch, a war king who is now a furnace with a man still standing inside it: a low battlement crown-helm with a glowing furnace grille for a face, blackened riveted plate with thin ember-orange seams, a torn scorched charcoal cloak, a massive glowing ember lance and a spiked iron censer ball on a chain in his left hand. His ember glow is orange and gold, never magenta or pink. Phase I: the wide lance stance, the lance held level, the censer hanging low on its chain. Match image 3's exact design. Ignore its background. The Monarch stands at the left edge of the picture, facing right, and is about half of the picture's height (he is a lord, larger than any boss). No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 5: the rear Cone's look at this stage (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: two marks: the Charge lane, one long straight rectangle on the floor about three quarters as wide as the Monarch is tall, running from his feet straight right to near the right edge of the picture; and the rear Cone, a 110-degree fan whose point (vertex) sits exactly on the lane's far right end and which opens BACKWARD, to the LEFT, back over the lane toward the Monarch, reaching back about three quarters of his height; nothing of the cone lies to the right of the lane's end: the fan's wide curved edge is on its left side, toward the Monarch, and its narrow point is at the right, at the lane's end. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: one long arrow has run forward along the whole lane to its end; in the rear Cone two reverse crescent ticks point back toward him.
+
+THE POSE, moment 1 (Tell at its fullest, lance lowered): The lance lowered level and pointing straight right down the lane, one boot turned, the head settled low behind the lance, the censer hanging on its chain.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

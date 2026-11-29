@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dark ashen courtyard of grey-brown cracked stone and ash; scorched walls and glowing lava cracks only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Dread Champion (veteran trim): a towering dark-plate knight with a sweeping white-plumed visor helm and a tattered charcoal cloak, dual-wielding two glowing orange magma-edged longswords, no shield; veteran trim: one coarse bone-white plume fixed to the helm crown sweeping backward. Match image 3's exact design. Ignore its grey background. The knight is in the middle of the picture, facing the viewer, and is about a third of the picture's height when standing. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Landing ring (FX6-7, the fill grows from the centre) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+POSE KEY (image 5): it is the plain (non-veteran) version of this attack drawn earlier, moment 3, given only for where the body stands, its size, facing and general pose. Draw image 3's veteran design, not the figure in this image. Its marks are not this moment's marks. Do not copy its ground or framing.
+
+THE MARK: the death ring (double-rimmed Landing ring): a round danger disk on the ground centred on the fallen knight, about one and a half times his standing height across, seen in perspective as a flat ellipse, with TWO rims: a second thin rim just inside the outer one, a narrow band of plain ground between them; a glowing orange magma core at the centre under him. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fill has grown almost to the outer rim, a bright bead on the rim.
+
+THE POSE, moment 1 (W3): Wind-up 3: defeated, he has sunk to one knee, both swords dropped beside him, head bowed; orange magma light swells through the cracks of his armour (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

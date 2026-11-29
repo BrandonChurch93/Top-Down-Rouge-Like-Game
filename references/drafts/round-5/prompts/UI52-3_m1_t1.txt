@@ -1,0 +1,14 @@
+Edit Image 1 (upright phone portrait (1179x2556) dimmed combat frame) to paint State 1 of the Chest Evolve-or-Fuse Choice screen (one change ready: Evolution) for DUSK KNIGHT, using Image 2's UI17-1 dark hammered iron, warm gold trim, and crimson wax seal kit, and Image 3 for Sunderlance icon/artwork inspiration.
+Use interface kit UI17-1 from Image 2: dark hammered iron panels with subtle corner rivets, warm brushed gold bevel trim, crisp serif typography, and a crimson eight-point-star wax seal flanked by gold fern leaves. Keep every pixel of Image 1's battlefield scale, terrain, riders, enemies, camera tilt, and exact frame proportions completely unchanged behind the overlay; no zoom, no crop, no extra vignette border, no frame labels or captions outside the UI. Never use #CD2449 or bright pink for any harmless glow or aura. Every word and number must be spelled cleanly and legibly with generous horizontal padding.
+- Top-center banner: dark hammered iron plate topped with the crimson eight-point-star wax seal and gold fern leaves, bold gold serif title: EVOLUTION READY
+- Center choice area: one wide centered full-width dark-iron and gold-trimmed horizontal-format choice card (~88% screen width) in the middle of the portrait frame, with the 'Not now' dark iron button and helper caption placed well below it with clear separation.
+- The choice card has a dark hammered iron body with warm gold double-bevel frame (same clean frame family, no rarity border coding) and displays ALL of these exact elements cleanly and legibly:
+  * Radiant winged golden-steel lance artwork icon
+  * Small warm-gold pill badge: Evolution
+  * Bold gold serif card title: Sunderlance
+  * Line 1 (parchment white): Uses Knight's Lance at rank 5. Gilded Spurs stays.
+  * Line 2 (crisp white): The couched thrust pierces a whole line of the screen and ends in a burst of light.
+  * Line 3 (warm gold with small mount-wing icon): Your mount gains Radiant Glory.
+  * Line 4 (muted amber/parchment): Knight's Lance can no longer be fused this run.
+- Clearly separated well below the card (so a quick tap cannot hit it by mistake): a dark hammered iron button with subtle gold rim labeled 'Not now', and directly beneath the button a quiet readable helper caption: Take ranks instead. The change stays ready for a later chest.
+- Every word must fit inside its box with generous horizontal padding and zero clipping. No strip header, no bottom caption bar.

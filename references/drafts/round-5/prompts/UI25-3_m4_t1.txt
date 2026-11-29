@@ -1,0 +1,10 @@
+Edit Image 1 (Moment 1 on upright phone portrait (1179x2556)) to paint Moment 4 of the Fusion ceremony: the Comet Flail card rests upright in its frame with the restored crimson wax seal, exact plan description, freed weapon slot callout, and Continue button, matching Image 3's layout while fixing its missing seal and text, using Image 2's UI17-1 kit.
+Use interface kit UI17-1 from Image 2: dark hammered iron panels with subtle corner rivets, warm brushed gold bevel trim, crisp serif typography, and a crimson eight-point-star wax seal flanked by gold fern leaves. Keep every pixel of Image 1's battlefield scale, terrain, riders, enemies, camera tilt, and exact frame proportions completely unchanged behind the overlay; no zoom, no crop, no extra vignette border, no frame labels or captions outside the UI. Never use #CD2449 or bright pink for any harmless glow or aura. Every word and number must be spelled cleanly and legibly with generous horizontal padding.
+- Keep the exact dimmed battlefield, HUD, and top-center 'FUSION' banner with crimson wax seal from Image 1 in the exact same positions.
+- Center: the large upright crimson-and-gold spiked fusion card resting cleanly in place, WITH THE CRIMSON EIGHT-POINT-STAR WAX SEAL PRESENT AT THE TOP CENTER OF THE CARD BORDER (restoring continuity with Moment 3), blazing comet-flail artwork, and a bright fiery white-gold traveling spark bead on the right border with glowing golden rays behind.
+- Text inside the resting card (exact spelling, NO 'Fire damage +100%'):
+  1. Gold serif title: Comet Flail
+  2. Clean white serif description: The ball becomes a burning comet. Each full turn hurls a fireball.
+  3. Quiet warm parchment note: Spiked Flail + Fireball
+  4. Freed-slot callout strip at bottom of card: label 'One weapon slot freed' beside a compact mini row of 6 dark-iron weapon squares showing filled weapons and one newly empty weapon slot glowing softly warm gold.
+- Below the card (centered, clean margin): a wide brushed-gold metallic button labeled 'Continue' in crisp dark serif. No 'Skip' cue on Moment 4. No strip header, no bottom caption bar.
