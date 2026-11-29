@@ -1,0 +1,7 @@
+Weald striped lingering patch. One circular striped warning rim, matching the selected FX8-4 example's shape language and reserved danger #CD2449 only on its own striped warning perimeter. Inside it, low thin ash-grey spore cloud remains confined and translucent, with moss readable through it. No warning anywhere else, no filled bright disk, purple cloud or second ring.
+
+A single gameplay reference on Blackwood Weald's moss and black-root floor. Match the game's bright three-quarter overhead view and keep the surrounding ground calm. Crisp ink and painted texture, no text, HUD, panel or actors. Only the cue or prop specified, readable at game size.
+
+Reference 1: FX8-4 midpoint from horse_builder_a's clean FX8 pack, for the stripe footprint, reserved warning border color and broken hatched treatment; localize the terrain and physical residue only
+Reference 2: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 3: fungus visual lineage for the spore residue only; do not include an enemy body

@@ -1,0 +1,7 @@
+Mire striped lingering patch. One circular shallow olive-acid disk with a few small muted bubbles, surrounded by one striped circular warning rim matching the selected FX8-4 reference. The reserved danger #CD2449 is restricted to its striped rim only, not the bile, land or props. The adjacent swamp water remains readable with no separate attack cue, columns of light or actor.
+
+A single gameplay reference on Blighted Mire's shallow brown-green water and rotten marsh edges. Match the game's bright three-quarter overhead view. Crisp ink and painted texture, clear water/ground distinction, no text, HUD or actor. Only the cue or prop specified, readable at game size.
+
+Reference 1: FX8-4 midpoint from horse_builder_a's clean FX8 pack, for the stripe footprint, reserved warning border color and broken hatched treatment; localize the terrain and physical residue only
+Reference 2: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 3: Fen Hydra-Spawn palette for acid residue only; no creature

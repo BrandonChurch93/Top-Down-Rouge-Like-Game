@@ -1,0 +1,6 @@
+Standard and target bar. One whole planted standard, an upright wooden pole with one crossbar, ONE horned ox skull at the top and torn teal-white banner cloth hanging from the crossbar. Put exactly one very small narrow neutral-framed pale ochre target bar just beneath the skull in screen space, readable as a separate floating hit target with no letters, figures or numbers. No giant, person or ground.
+
+Single whole art layer, centered with generous edge clearance, authentic TRANSPARENT background with clean alpha. No floor plane, scenery, cast, mount, text, margin, pink, magenta or danger-colour accent. Original, crisply inked and painted in readable game daylight at the same three-quarter top-down game angle.
+
+Reference 1: specific skull, one-crossbar standard, teal and white cloth from the Warchief only, exclude its carrier
+Reference 2: picked ink-and-painted style only; do not copy people, architecture or composition

@@ -1,0 +1,6 @@
+Neutral sinkhole. One neutral circular flooded sinkhole after the hit has passed. Its center has an obvious dark silt spiral and no solid footing; the outer boundary is faint broken slate-gray dashes, with the passable lip shown by a narrow light-gray mark on one side outside the disk. No red or warning fill, no suction trails, no actor.
+
+A single gameplay reference on Blighted Mire's shallow brown-green water and rotten marsh edges. Match the game's bright three-quarter overhead view. Crisp ink and painted texture, clear water/ground distinction, no text, HUD or actor. Only the cue or prop specified, readable at game size.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: picked ink-and-painted style only; do not copy people, architecture or composition

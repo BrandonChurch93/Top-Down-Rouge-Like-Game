@@ -1,0 +1,19 @@
+A single enemy cut-out for a 2D top-down action video game: the Seraph of the Choir, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 3 is a 2.5x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+
+SIZE: the Seraph of the Choir is a 1.8x body of this game: 1.8 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play.
+
+THE LOOK: Hovering winged choir-prelate in deep midnight-blue vestments and bright burnished-gold breastplate ringed by a triple notched bronze halo, spreading four wide iron-and-ivory wings horizontally and holding a tall twin-ringed golden chime-staff.
+
+Read at a glance: a broad soaring diamond-cross shape: exactly four wide wings spread flat out to the sides (an upper pair and a lower pair), a faceless blackened-bronze mask, a wide triple notched bronze halo behind the shoulders, deep midnight-blue pleated vestments below a bright burnished-gold breastplate, a tall golden chime-staff with two rings held upright in the right hand, the left palm lifted toward the halo. THE WINGS ARE DARK: almost all of each wing is blackened iron feathers (dark iron outer pinions and dark iron coverts with thin tarnished-gold edges); the ivory is only one narrow band of warm aged-ivory inner plumes close to the body, each edged in dark line. No white or silver wings. It hovers a little above the ground; Under its feet, part of the figure: a thin steady gold elite ground rim (a flat thin gold ring lying around its feet) with a dark outer line; nothing else beneath it, no floor.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

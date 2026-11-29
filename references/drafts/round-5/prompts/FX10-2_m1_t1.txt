@@ -1,0 +1,6 @@
+Harmless reset hatch. One short curved service sector on a faint arena rim, as a harmless reset cue. Sparse slanted short flat ivory-gray hatch strokes clipped neatly within that little curved sector, with broken border strokes and wide grass gaps between every slash. Ground between the hatching and the rest of the arena is bare. No solid area, no ray, no arrow.
+
+Single opaque 16:9 direct gameplay reference, fixed three-quarter overhead game camera, daytime Borderland Keep grass and worn flagstone like the terrain reference. Leave most of the background quiet. Original painted dark medieval game art, crisp outline and calm readable daylight. This cue does not hurt. Use only low-chroma graphite, stone gray, weathered tan, neutral ivory, or a clear blue confined to established banners or XP. Absolutely no red, crimson, rose, pink, magenta, purple, strong warning glow, or damage overlay anywhere, even in the distance. Ground and grass remain fully readable throughout; no region of the play area is filled. No actor, mount, HUD, words, margins, panel edges, or extra symbols.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: neutral arena footprint and game camera; this cue is only a short hatched sector, not a whole new ring

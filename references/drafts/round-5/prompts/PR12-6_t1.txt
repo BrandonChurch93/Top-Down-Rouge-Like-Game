@@ -1,0 +1,6 @@
+Ashen Citadel arena wall. A low full circular fence of soot-black forged iron spikes anchored on dark rough ash-streaked flags, with tiny isolated amber embers at its outer foot. No pink, red or flame wall. Maintain a clear whole closed ring and an open play area.
+
+One opaque widescreen gameplay reference; show the entire single ring in frame with breathing room on every side, near and far wall equally clear. Match the provided locked game view and land materials, not a cinematic view. Calm readable daylight, original crisp painted shapes, generous open arena interior. Harmless physical boundary, no projected attack graphics, actors, HUD, emblems or letters. Absolutely no red, crimson, pink, magenta, or purple anywhere.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: arena wall shape, overhead camera, relative height, spacing and unfilled interior only; only LA1 keeps its wood and banners

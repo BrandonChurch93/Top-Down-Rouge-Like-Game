@@ -1,0 +1,19 @@
+A game-size test picture for a 2D top-down action video game, wide 16:9 landscape image: six enemy bodies standing on this game's Dawnreach Terrace floor, seen from the game's camera, in full colour.
+
+IMAGE 1 is the same test drawn as outlines: keep its floor, its camera and its framing exactly, and keep each body in the same place, at the same size and with the same outline; now paint each body in full colour as described below. Nothing else changes.
+
+SIZE, the game's true size: the picture shows about 24 L across, where 1 L is one horse's body length. IMAGE 4 (the knight on his horse, passed in for the camera angle and for one L only; do not draw him) would be about 7% of the picture's width. IMAGE 2 is a 1x enemy of this game and IMAGE 3 is a 2.5x enemy, passed in for size only (do not draw them or copy their designs). Heights in the picture: a 1x body stands about 5% of the picture's height, a 1.4x body about 7%, a 1.8x body about 9%. These are small figures on a big open floor, exactly as small as in play; do not enlarge them.
+
+HOW THE BODIES ARE DRAWN, in colour: each body is painted in this game's style (bold crisp black ink outlines, strong colour, fine painted detail, lit from the same sun as the floor), with a soft small contact shadow on the marble under it.
+
+THE SIX BODIES, each standing alone with clear open floor all round it, none touching another, all facing down toward the viewer:
+1. Marble Acolyte (1x, about 5% of the picture's height), at the left of the upper row, centred about 25% across and 40% down: a living votive statue of cracked dark-slate stone and gilded bronze, in a deep midnight-navy hooded robe, gripping a notched bronze short-sword upright against its chest.
+2. Sun-Wheel (1x, about 5% of the picture's height), at the middle of the upper row, centred about 50% across and 36% down: a rolling bladed wheel construct of blackened bronze and burnished gold, standing upright on its rim, with six sharp outer spokes and an unblinking carved dark-stone eye in its central hub.
+3. Marble Praetor (1.4x, about 7% of the picture's height), at the right of the upper row, centred about 75% across and 40% down: a broad-shouldered living statue in charcoal-veined marble plate with tarnished-bronze pauldrons and a faceless bronze visor, holding a dark-bronze tower shield etched with a recessed four-point star and a heavy bronze halberd-pike.
+4. Choir Cantor (1x, about 5% of the picture's height), at the left of the lower row, centred about 25% across and 68% down: a tall solemn sentinel in deep midnight-blue vestments with a slatted blackened-bronze blindfold-helm, one notched bronze tuning-halo hovering high above its head, a vertical bronze censer-sceptre held tight to its chest; a narrow straight needle-column shape with no wings and no banner.
+5. Votive Censer (1x, about 5% of the picture's height), at the middle of the lower row, centred about 50% across and 66% down: a four-legged blackened-bronze mechanical reliquary-thurible scuttling on four jointed bronze legs, a cracked blazing amber-white fire core caged behind dark iron ribs.
+6. Dawn Lancer (1.4x, about 7% of the picture's height), at the right of the lower row, centred about 75% across and 68% down: a rigid faceless living statue of a foot lancer in obsidian and bronze with a winged helm and a deep midnight-navy tabard, bracing a huge squared bronze jousting lance across its chest.
+
+No body uses magenta, pink, rose or a hot crimson-pink anywhere. Each body keeps the heavy dark value its look gives it (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it stands out dark against the pale marble.
+
+No text, no labels, no numbers, no arrows, no circles or markers drawn around the bodies, no interface, no border. No knight, no horse, no other figures.

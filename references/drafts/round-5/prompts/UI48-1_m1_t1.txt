@@ -1,0 +1,35 @@
+Full-bleed 16:9 computer widescreen layout (1920 by 1080 proportions). Softly darkened sunset Borderland Keep backdrop fills the frame; the crisp centered Resume Run modal panel occupies about 68% width and 78% height with generous breathing room around every slot and label.
+
+Hand-painted medieval dark-fantasy game overlay screen showing the Resume Run modal panel over a softly darkened sunset Borderland Keep landscape.
+Image 1 (the kit swatch UI47-1) provides BOTH the exact interface kit (dark riveted iron frames, warm antique gold hairline trim, bronze corner studs, crimson pointed-sunburst wax seal with paired gold laurel leaves, burnished gold primary button with gold focus glow, dark iron secondary button, slots with gold diamond rank pips, crisp ivory/gold serif lettering) AND the EXACT ten painted item icons in its two 6-slot rows (Row 1: Greatsword with 3 gold pips, Spiked Flail with 2 gold pips, Fireball with 3 gold pips, Longbow with 1 gold pip, Frost Horn with 1 gold pip, Thunder Bell with 1 gold pip; Row 2: Fletching with 2 gold pips, Barding with 1 gold pip, Grimoire with 2 gold pips, Whetstone with 1 gold pip, plus two empty dark iron slots). Copy those ten painted icons and their exact gold diamond rank pip counts faithfully into the Resume Run panel's build strip.
+Image 2 (the old main menu) is ONLY for the softly darkened background sunset ruined-keep landscape and stone-road mood behind the centered modal panel — do NOT copy ANY text, title, buttons, or wallet from image 2.
+
+Exact centered modal panel regions and text (Save A saved checkpoint, every word copied character for character):
+- Top bar inside the modal panel: top-left dark iron button with gold left arrow and "BACK"; centered crimson pointed-sunburst wax seal with gold laurel leaves and gold serif heading "RESUME RUN".
+- Saved run summary strip: small framed Borderland Keep castle-ruin thumbnail on the left, and beside it three crisp stacked ivory/gold lines:
+  "Borderland Keep"
+  "Level 4"
+  "Saved time 04:30"
+- Ranked build section (directly below the summary strip, clean dark-iron sub-frame, NO rarity-coloured borders):
+  - Row heading "Weapons" above 6 square dark-iron slots in order (copied from image 1's top icon row, each with its exact gold diamond rank pips inside the bottom of the slot and its crisp ivory label directly beneath):
+    1. Greatsword icon (3 gold pips) — "Greatsword"
+    2. Spiked Flail icon (2 gold pips) — "Spiked Flail"
+    3. Fireball icon (3 gold pips) — "Fireball"
+    4. Longbow icon (1 gold pip) — "Longbow"
+    5. Frost Horn icon (1 gold pip) — "Frost Horn"
+    6. Thunder Bell icon (1 gold pip) — "Thunder Bell"
+  - Row heading "Relics" above 6 square dark-iron slots in order (copied from image 1's second icon row, with exact gold diamond pips and crisp ivory labels beneath the 4 filled slots, and 2 empty dark-iron slots on the right with no labels):
+    1. Fletching icon (2 gold pips) — "Fletching"
+    2. Barding icon (1 gold pip) — "Barding"
+    3. Grimoire icon (2 gold pips) — "Grimoire"
+    4. Whetstone icon (1 gold pip) — "Whetstone"
+    5. Empty dark-iron slot
+    6. Empty dark-iron slot
+- Leave a neat dark-iron breathing margin below the Relics row above the bottom buttons.
+- Bottom action buttons side by side:
+  - Left/primary burnished gold button with warm gold focus glow: "RESUME" (dark ink serif capitals)
+  - Right/secondary dark riveted iron button: "ABANDON" (ivory serif capitals)
+
+Every single allowed word on this screen (and NO other text anywhere): "BACK", "RESUME RUN", "Borderland Keep", "Level 4", "Saved time 04:30", "Weapons", "Greatsword", "Spiked Flail", "Fireball", "Longbow", "Frost Horn", "Thunder Bell", "Relics", "Fletching", "Barding", "Grimoire", "Whetstone", "RESUME", "ABANDON".
+FORBIDDEN WORDS AND ELEMENTS (must NOT appear anywhere): NO "ROUGELITE", NO "DUSK KNIGHT", NO "LEVEL SELECT", NO "UPGRADES", NO "STORE", NO "STABLE", NO "CODEX", NO "6:40", NO "8:21", NO "1,240", NO "1,997", NO "Level 14", NO "74 / 110", NO gold coin wallet, NO boss warning text in this state, NO magenta #CD2449 danger pink.
+Every letter must be sharp, high-contrast, properly spaced, and spelled exactly as quoted. No watermark or extra text.

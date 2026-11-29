@@ -1,0 +1,11 @@
+Edit image 1 to show moment 1 of 3 ("Just appeared") of the game's Curved Bolt line danger mark. Wide 16:9 picture.
+
+KEEP (image 1): keep every detail of image 1 exactly as it is: the same camera, the same ground, grass, dirt, stones and ruins, and every figure in exactly the same pose, size and place. Add only the mark. The knight's crimson stays crimson.
+
+MARK LOOK (image 2): image 2 shows how the game's danger marks look (their colour, dark rim, pale keyline and see-through fill) only. Do not copy its shape, figures, chevrons or ground.
+
+THE MARK: ONE curved Bolt line: a narrow strip on the ground, about as wide as a hoof, starting at the ground under the crossbow's tip and curving in a smooth even arc: it bows upward (toward the top of the picture) by about half a horse-length at its middle and comes back down to pass right under the knight's horse, ending in a short flat end cap about half a horse-length beyond him. One smooth bend, like a drawn bow, not a wave. The bolt is not yet loosed: no bolt is in the air. The mark is the game's enemy danger mark: it lies flat on the ground in perspective, under every foot, hoof and paw; a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline just inside the rim, and a see-through magenta-crimson wash over its whole inside so the grass, dirt and stones show clearly through it. The moving part inside it is a thin bright pale-rose line with an inked edge. Its outline is fixed and complete from the first moment and never changes size or place; only the moving part inside it changes.
+
+MOMENT 1 (Just appeared): a small bright pointed tip, like an arrowhead lying flat on the line and following its curve, sits one third of the way along the curved line from the crossbow: aiming has just begun.
+
+The mark is the only magenta-crimson thing in the picture. No text, no letters, no numbers, no interface, no border, no frame.

@@ -1,0 +1,6 @@
+Submerged wake. One long readable shallow S-shaped trail of water ripples, tiny muddy bubbles and a very thin receding silt line in the Blighted Mire. The low broken ripples indicate movement beneath water, not a straight glowing attack lane. Creature stays wholly beneath the water; no head, body, extra bubbles at separate target sites, red or warning mark.
+
+A single gameplay reference on Blighted Mire's shallow brown-green water and rotten marsh edges. Match the game's bright three-quarter overhead view. Crisp ink and painted texture, clear water/ground distinction, no text, HUD or actor. Only the cue or prop specified, readable at game size.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: Fen Hydra-Spawn scale and black-green body palette only; do not show the head, body, eyes or neck above water

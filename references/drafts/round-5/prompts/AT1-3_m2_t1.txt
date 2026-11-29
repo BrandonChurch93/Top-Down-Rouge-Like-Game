@@ -1,0 +1,15 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of this danger mark at this stage only; do not copy its figures, ground or size.
+
+ON THE GROUND: the root patch: a BROKEN round circle of amber-brown root strands on the ground, centred on the tip of the Cone's far rim, a little wider across than the Thrall is tall. It is a harmless cue, not a danger mark: muted amber and brown, its edge broken into separate arcs with gaps, never filled, nothing in it is magenta or crimson. In this moment: the Cone fading away; the root patch appears: thin root tips curling at its centre, its broken circle outlined faintly.
+
+The Cone is the same Cone as in image 1. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments.
+
+THE POSE, moment 2 (Root 1): Recovery 1: hunched and overbalanced forward, the claw-hand trailing low. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

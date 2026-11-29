@@ -1,0 +1,19 @@
+A single enemy cut-out for a 2D top-down action video game: the Treasury Chariot, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 3 is a 2.5x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+
+SIZE: the Treasury Chariot is a 2.5x body of this game: exactly the size class of the 2.5x enemy (IMAGE 3), 2.5 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play.
+
+THE LOOK: a two-wheeled chariot of blackened bronze leafed in tarnished gold, its wheels plain and heavy. It is drawn by a winged horse of dark obsidian-veined marble with gold-leafed wings half folded and a gold-filled crack down its neck. The driver is a faceless statue of dark bronze in a navy cloak, reins in one hand, the other free to throw. In the car sits a gold ark, a box with two small winged figures on its lid, lid shut.
+
+SIZE IN THE GAME: boss size, about 1.6 L for the horse and 2.4 L long with the chariot. (1 L is one horse's body length). Read at a glance: one winged horse (the plain form) of dark obsidian-veined marble, gold-leafed wings half folded, pulling one two-wheeled heavy chariot; the faceless dark-bronze driver in a navy cloak holds the reins in one hand; the gold ark box with two small winged figures on its lid sits in the car, lid shut. Horse, chariot and driver are one cut-out, all inside the picture.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

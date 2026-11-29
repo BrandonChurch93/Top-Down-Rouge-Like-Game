@@ -1,0 +1,6 @@
+Neutral graft seam. One 1.6 L short dashed neutral seam across a quiet patch of moss floor, with one small hoof-shaped tick on each side, nearer tick subtly brighter. A small pale woody shoot approaches each end in the same plane, unobtrusive. No full circle, no arrows on this first look, and no barrier. No red, rose, pink or magenta
+
+A single gameplay reference on Blackwood Weald's moss and black-root floor. Match the game's bright three-quarter overhead view and keep the surrounding ground calm. Crisp ink and painted texture, no text, HUD, panel or actors. Only the cue or prop specified, readable at game size.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: Hollow Sentinel matching pale woody root material only; exclude its enormous torso

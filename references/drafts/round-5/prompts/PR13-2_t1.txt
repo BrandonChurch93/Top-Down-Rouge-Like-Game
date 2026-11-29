@@ -1,0 +1,6 @@
+Split reserve icons. One small grouped emblem containing exactly two adjacent broken open-ivory brackets: each frames a single husk silhouette, first gently pale on the edge and second dim gray, both readable as linked neutral reserve cues. Each silhouette has its own bare area and clear margin. No enemies, text, numeral, digits or color card.
+
+Single whole art layer, centered with generous edge clearance, authentic TRANSPARENT background with clean alpha. No floor plane, scenery, cast, mount, text, margin, pink, magenta or danger-colour accent. Original, crisply inked and painted in readable game daylight at the same three-quarter top-down game angle.
+
+Reference 1: Bramble Pod's woody seed case and thorn silhouette inform these icon glyphs, not an enemy sprite
+Reference 2: picked ink-and-painted style only; do not copy people, architecture or composition

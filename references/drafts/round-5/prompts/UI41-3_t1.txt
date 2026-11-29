@@ -1,0 +1,36 @@
+Upright smartphone portrait layout (exact 1179 by 2556 tall narrow screen inside the 9:16 canvas). Image 5 defines the exact tall narrow inner screen rectangle: draw the entire Stable interface tightly inside that central tall narrow rectangle, keeping solid pure black vertical side bars on the far left and far right outside the screen rectangle with NOTHING crossing into the black bars (do not draw the yellow guide line itself, only dark iron menu frame inside it). Stacked cleanly top to bottom inside the narrow phone screen: (1) compact header bar with back arrow, seal, 'STABLE'; (2) wooden lantern-lit stall showing the Fire+Storm Destrier with 'DESTRIER' / 'Equipped' and the slim 'HORSE CLOTH' ('Crimson Sunbursts' / 'Equipped') bar right under it; (3) compact 3-by-3 grid of all nine mount tiles with crisp labels plus the 'Giant Boar' lock callout bar ('Beat Castellan Vane' / 'Borderland Keep • Level 10') directly beneath the grid; (4) 'MUTATION PREVIEW' panel at the bottom with the six mutation rows in two compact columns of three (or six slim rows) and the three trigger lines cleanly stacked underneath.
+
+Hand-painted medieval dark-fantasy game menu screen for the Stable, matching the exact dark riveted iron frames, warm antique gold hairline trim, bronze corner studs, crimson pointed-sunburst wax seal with gold laurel leaves, gold focus rings, iron padlocks, and crisp ivory/gold serif lettering from image 1 (the kit swatch).
+Image 2 (the old Stable picture) is for the wooden lantern-lit stall and right-side mutation panel layout ONLY — ALL words, old mutation names, flaming horse mane, and gold coin button in image 2 are STALE and MUST NOT be copied.
+Image 3 shows the exact mounted knight and bay Destrier to paint inside the wooden stall: our silver-armoured knight with bright crimson cloak (#A01316, kept true crimson) and crimson sunburst horse cloth, riding the chestnut Destrier with the Fire + Storm stacked mutation preview — roaring golden-orange flames on the hooves and glowing fire trail on the stall floor ONLY, and crackling white-gold lightning in the mane and tail ONLY (NO fire in the mane or tail).
+Image 4 is the icon reference board (3 by 3 order, no text) for the nine mount tiles in the mount selector: 1 Destrier, 2 Giant Boar, 3 War Wolf, 4 Aurochs, 5 Sabre Cat, 6 War Bear, 7 ember-red Wingless Drake, 8 unnamed shrouded dark beast silhouette (no identifiable animal), 9 pale-grey Gryphon.
+
+Exact UI regions and text (every word copied character for character):
+- Top header bar: left gold back-arrow button in dark iron frame, centered crimson wax seal with gold leaves and gold serif title "STABLE" — NO wallet, NO gold coin counter, NO price button anywhere on the screen.
+- Wooden lantern-lit stall preview panel: shows the mounted knight on the bay Destrier from image 3 with blazing fire hooves/trail and white-gold lightning mane/tail. Top-left nameplate inside or above the stall reads "DESTRIER" with a small gold-trimmed badge reading "Equipped". Directly below the stall sits a compact dark-iron cosmetic bar reading "HORSE CLOTH", showing a crimson-and-gold sunburst cloth swatch with label "Crimson Sunbursts" and badge "Equipped".
+- Mount selector (all nine mounts clearly shown in order from image 4, Save A state):
+  1. "Destrier" — bright lit portrait, small gold label "Equipped".
+  2. "Giant Boar" — darkened locked tile with iron padlock icon and a bright warm gold focus ring around its frame (showing focused locked state).
+  3. "War Wolf" — darkened locked tile with iron padlock.
+  4. "Aurochs" — darkened locked tile with iron padlock.
+  5. "Sabre Cat" — darkened locked tile with iron padlock.
+  6. "War Bear" — darkened locked tile with iron padlock.
+  7. "Wingless Drake" — darkened locked tile with iron padlock, ember-red drake from image 4.
+  8. "The ninth mount" — unnamed dark shrouded silhouette with iron padlock (no species features).
+  9. "Gryphon" — darkened locked tile with iron padlock.
+- Lock detail box linked to the focused locked tile ("Giant Boar"): dark iron plate with iron padlock icon and three crisp stacked ivory lines: "Giant Boar", "Beat Castellan Vane", "Borderland Keep • Level 10" — NO price and NO coin icon.
+- Mutation Preview panel: dark iron panel titled "MUTATION PREVIEW" in gold serif capitals. Six stacked horizontal rows matching image 1's bevelled iron style, each with its round element icon on the left, its exact current stage name in ivory capitals/title case, and three circular stage pips on the right:
+  1. Flame icon, "Blazing Hooves", 2 of 3 pips lit bright gold (and row subtly highlighted).
+  2. Lightning bolt icon, "Stormcrest", 2 of 3 pips lit bright gold (and row subtly highlighted).
+  3. Iron shield icon, "Forged Plate", 0 of 3 pips lit (all three hollow dark).
+  4. Snowflake icon, "Frost Breath", 0 of 3 pips lit.
+  5. Golden sunburst halo icon, "Halo", 0 of 3 pips lit.
+  6. Green venom drop icon, "Blight Veins", 0 of 3 pips lit.
+- Directly below the six rows (where image 2 had its stale coin button), a dark iron rule panel with three clean ivory text lines explaining mutation triggers (NO coin button, NO number wallet):
+  "Stage 1: carry a Fire weapon."
+  "Stage 2: that weapon reaches rank 3."
+  "Stage 3: that weapon evolves. A fusion counts for both its elements."
+
+Every single allowed word on this screen (and NO other text anywhere): "STABLE", "DESTRIER", "Equipped", "HORSE CLOTH", "Crimson Sunbursts", "Destrier", "Giant Boar", "War Wolf", "Aurochs", "Sabre Cat", "War Bear", "Wingless Drake", "The ninth mount", "Gryphon", "Beat Castellan Vane", "Borderland Keep • Level 10", "MUTATION PREVIEW", "Blazing Hooves", "Stormcrest", "Forged Plate", "Frost Breath", "Halo", "Blight Veins", "Stage 1: carry a Fire weapon.", "Stage 2: that weapon reaches rank 3.", "Stage 3: that weapon evolves. A fusion counts for both its elements.".
+FORBIDDEN WORDS AND ELEMENTS (must NOT appear anywhere): NO "EMBERBORN", NO "RIMEBORN", NO "STORMBORN", NO "HALOED", NO "IRONCLAD", NO "BLIGHTBORN", NO "NEXT: 2 FROST", NO "DIRE WOLF", NO "1,284", NO gold coin button, NO wallet or coin stack, NO prices, NO "BUY", NO "EXCHANGE", NO "ROUGELITE", NO flaming mane or flaming tail on the horse.
+Every letter must be sharp, high-contrast, properly spaced, and spelled exactly as quoted. No rarity-coloured borders (no green/blue/purple/orange rarity rims). No watermark or extra labels.

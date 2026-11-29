@@ -1,0 +1,9 @@
+Edit image 1 to show moment 2 of 3 ("Half its time") of the game's Striped lingering patch danger mark. Wide 16:9 picture.
+
+KEEP (image 1): image 1 is moment 1 of this mark. Keep every detail of image 1 exactly as it is: the same camera, the same ground, every figure in the same pose, size and place, and the mark's outline, rim and fill in exactly the same shape, size and place. Change only the moving part inside the mark, as described below. Image 2 is the same scene with no mark, given only to hold the ground and figures still. The knight's crimson stays crimson.
+
+THE MARK: ONE striped lingering patch: a round patch on the ground exactly covering the scatter of caltrops, about one horse-length across, its whole inside filled with even diagonal stripes, see-through magenta-crimson stripes alternating with plain see-through gaps, so it reads as ground that stays dangerous for a while (the caltrops stay sharp on top of it). It never has a solid fill. The mark is the game's enemy danger mark: it lies flat on the ground in perspective, under every foot, hoof and paw; a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline just inside the rim, and a see-through magenta-crimson wash over its whole inside so the grass, dirt and stones show clearly through it. The moving part inside it is a thin bright pale-rose line with an inked edge. Its outline is fixed and complete from the first moment and never changes size or place; only the moving part inside it changes.
+
+MOMENT 2 (Half its time): the bright line round the rim has drained to half the way round, like a clock hand going round from the top: half its time is left.
+
+The mark is the only magenta-crimson thing in the picture. No text, no letters, no numbers, no interface, no border, no frame.

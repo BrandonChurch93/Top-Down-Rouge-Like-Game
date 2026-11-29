@@ -1,0 +1,13 @@
+Edit image 1 to show moment 6 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of this danger mark at this stage only; do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, the Cone: a fan (a slice of a circle) with its point at the Boar Raider's front foot, opening to the right, 55 degrees wide in all, reaching out to the right about as far as the raider is tall, with a curved far rim. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the Cone almost faded away: only a faint rim left.
+
+THE POSE, moment 6 (S3): Strike 3: follow-through, the cleaver has crossed past his near (left) shoulder, body twisted the other way. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

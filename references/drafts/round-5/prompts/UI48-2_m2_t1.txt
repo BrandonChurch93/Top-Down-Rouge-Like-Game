@@ -1,0 +1,8 @@
+Edit image 1 (state 1 of the Resume Run screen) to show state 2 (the boss-restart state) while keeping image 1's EXACT dimensions, aspect ratio, sunset Borderland Keep backdrop, modal panel frame, header ("BACK", crimson wax seal, "RESUME RUN"), saved run summary ("Borderland Keep", "Level 4", "Saved time 04:30"), all 6 Weapons icons with their exact gold rank pips ("Greatsword", "Spiked Flail", "Fireball", "Longbow", "Frost Horn", "Thunder Bell"), all 6 Relics slots with their exact gold rank pips ("Fletching", "Barding", "Grimoire", "Whetstone", plus 2 empty slots), and the bottom "RESUME" and "ABANDON" buttons completely UNCHANGED and held still in the same positions.
+Image 2 (UI47-1) is for dark-iron and warm antique-gold kit consistency only.
+
+The ONLY addition in state 2: directly above the "RESUME" and "ABANDON" buttons (in the open dark-iron margin below the Relics section), add one neat dark-iron notice bar framed with a warm amber-gold hairline trim (NEVER pink or magenta #CD2449), a small warm amber-gold warning triangle icon on the left, and crisp ivory serif text reading exactly:
+"This fight restarts at its warning. The boss returns at full health."
+
+Every single allowed word on this screen (and NO other text anywhere): "BACK", "RESUME RUN", "Borderland Keep", "Level 4", "Saved time 04:30", "Weapons", "Greatsword", "Spiked Flail", "Fireball", "Longbow", "Frost Horn", "Thunder Bell", "Relics", "Fletching", "Barding", "Grimoire", "Whetstone", "This fight restarts at its warning. The boss returns at full health.", "RESUME", "ABANDON".
+FORBIDDEN: NO extra text, NO magenta/pink #CD2449 anywhere, NO "ROUGELITE", NO changes to any icon, pip count, time, or button label from image 1. Every letter must be sharp and spelled exactly as quoted.

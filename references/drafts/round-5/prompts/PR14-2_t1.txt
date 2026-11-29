@@ -1,0 +1,6 @@
+Feeding rim and bank marks. One coherent swamp floor prop reference: a large wide thin dashed neutral ivory-gray feeding rim over still shallows, with two squat rusted bronze shore-bell stands bank-side on opposite edges. Along ONE side, a short sequence of broken muted neutral bank-transfer lines points to that bell, while the other stand has a small broken neutral approach circle around it. Neither cue has a filled region. No attack cone, crimson or magenta; the shoreline remains open.
+
+A single gameplay reference on Blighted Mire's shallow brown-green water and rotten marsh edges. Match the game's bright three-quarter overhead view. Crisp ink and painted texture, clear water/ground distinction, no text, HUD or actor. Only the cue or prop specified, readable at game size.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: picked ink-and-painted style only; do not copy people, architecture or composition

@@ -1,0 +1,6 @@
+Arena ring. One large circular arena footprint, centred with the entire ellipse within frame. Paint a narrow flat 0.4 L annulus of faint gray-tan ground banding with paired dark stone-gray edges, subtle separations, and tiny inward-facing ivory ticks spaced around its rim. The broad grassy interior is untouched. No stakes or upright wall yet.
+
+Single opaque 16:9 direct gameplay reference, fixed three-quarter overhead game camera, daytime Borderland Keep grass and worn flagstone like the terrain reference. Leave most of the background quiet. Original painted dark medieval game art, crisp outline and calm readable daylight. This cue does not hurt. Use only low-chroma graphite, stone gray, weathered tan, neutral ivory, or a clear blue confined to established banners or XP. Absolutely no red, crimson, rose, pink, magenta, purple, strong warning glow, or damage overlay anywhere, even in the distance. Ground and grass remain fully readable throughout; no region of the play area is filled. No actor, mount, HUD, words, margins, panel edges, or extra symbols.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: FX6 game camera angle, single-shot staging and clarity only. Remove every crimson/pink mark and all characters; never copy the danger art

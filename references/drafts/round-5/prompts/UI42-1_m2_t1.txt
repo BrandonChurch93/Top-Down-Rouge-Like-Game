@@ -1,0 +1,16 @@
+Edit image 1 (state 1 of the Codex Armoury screen) to show state 2 (Save B later reveal with recipe detail) while keeping image 1's EXACT dimensions, aspect ratio, dark iron shell, Codex top header ("CODEX", "ARMOURY" active, "BESTIARY", "ACHIEVEMENTS"), four section tabs ("Weapons" active, "Evolved Forms", "Relics", "Fusions"), outer panel frames, gold scrollbar, and all ten icons in Rows 1 and 2 of the left grid completely UNCHANGED and held still in the same positions.
+Image 2 is the 6-by-3 icon reference board (no text): #2 Knight's Lance, #7 Iron Bulwark, #11 Pyre Nova (ring of orange fire), #12 Rune Stones (dark stone with glowing blue-white lightning runes), #14 Hourglass, #16 Pyre of Kings (gold crown inside a ring of fire), #17 Unbroken Charge (lance piercing a kite shield with fire trail).
+Image 3 (UI47-1) is for dark-iron and warm gold kit consistency only.
+
+Exact changes from image 1 to state 2:
+1. Left weapon grid:
+   - Remove the warm gold focus glow from Row 1 Slot 1 (Greatsword returns to a plain uniform dark-iron border like slots 2 to 10).
+   - In Row 3 (the found weapons row): reveal Slot 11 (far left of Row 3) as the lit painted Pyre Nova flaming-ring icon (#11 from image 2) with the bright warm gold focus ring around it, and reveal Slot 12 (second from left in Row 3) as the lit painted Rune Stones icon (#12 from image 2) with a plain dark-iron border (no padlock on slots 11 and 12). Slots 13, 14, and 15 remain dark locked silhouettes with padlocks.
+2. Right detail panel (replaces Greatsword detail cleanly inside the same right panel frame — NO Buy button, NO price, NO coin):
+   - Top detail header: Pyre Nova icon (#11 from image 2) on a small parchment card; beside it gold serif title "PYRE NOVA", small dark-iron element pill "Fire", crisp ivory description "A ring of flame spreads from you and pushes foes back.", and right beneath it a neat dark-iron status line reading "Revealed. Buy it in the Store or Loadout."
+   - Upper recipe box (titled "Evolved Forms"): [Pyre Nova icon #11] "Pyre Nova" + [Hourglass icon #14] "Hourglass" → [Pyre of Kings icon #16] "Pyre of Kings"; beneath the icons: "Pyre Nova at rank 5 with Hourglass" and "Rank 5 and a chest".
+   - Lower recipe box (titled "Fusions", replacing the bottom lock box): [Knight's Lance icon #2] "Knight's Lance" + [Iron Bulwark icon #7] "Iron Bulwark" → [Unbroken Charge icon #17] "Unbroken Charge"; beneath the icons: "Knight's Lance and Iron Bulwark, both at rank 5".
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "Weapons", "Evolved Forms", "Relics", "Fusions", "PYRE NOVA", "Fire", "A ring of flame spreads from you and pushes foes back.", "Revealed. Buy it in the Store or Loadout.", "Pyre Nova", "Hourglass", "Pyre of Kings", "Pyre Nova at rank 5 with Hourglass", "Rank 5 and a chest", "Knight's Lance", "Iron Bulwark", "Unbroken Charge", "Knight's Lance and Iron Bulwark, both at rank 5".
+FORBIDDEN WORDS AND ELEMENTS (must NOT appear anywhere): NO "GREATSWORD", NO "Whetstone", NO "Crimson Oath", NO "Not yet found", NO "Found on Borderland Keep • Level 5", NO "BUY" button, NO gold coin, NO price "400", NO "DEEDS", NO "CLEAR LEVEL 8", NO rarity-coloured rims, NO "ROUGELITE".
+Every letter must be sharp, high-contrast, properly spaced, and spelled exactly as quoted.

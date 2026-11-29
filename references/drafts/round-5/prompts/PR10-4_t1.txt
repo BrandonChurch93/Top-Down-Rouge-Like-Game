@@ -1,0 +1,6 @@
+Caltrop patch. One small oval scatter of dispersed dark forged fantasy caltrops on bare Keep flagstones. Show the physical props only and their tiny gray contact shadows. Keep actual spikes and flags high-contrast, with no separate hazard rim, hatching, overlay, or danger colour.
+
+One 16:9 gameplay art reference, three-quarter top-down camera facing right, original hand-painted dark medieval game asset art, calm playable daylight. Borderland Keep grass and worn square flags. The prop reads at game size, with generous crop margin. No actor or horse, no HUD unless an attached target bar is explicitly requested, no text or margin. No pink, magenta, rose or purple. No hostile visualization unless this prompt expressly specifies a reserved danger rim.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: picked ink-and-painted style only; do not copy people, architecture or composition

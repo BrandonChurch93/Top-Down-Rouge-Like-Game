@@ -1,0 +1,11 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+ON THE GROUND: the root patch: a BROKEN round circle of amber-brown root strands on the ground, centred on the tip of the Cone's far rim, a little wider across than the Thrall is tall. It is a harmless cue, not a danger mark: muted amber and brown, its edge broken into separate arcs with gaps, never filled, nothing in it is magenta or crimson. In this moment: no Cone; the root patch: forked root strands reaching out from the centre toward its broken edge.
+
+THE POSE, moment 3 (Root 2): Recovery 2: it brings the claw-hand back under its ribs. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

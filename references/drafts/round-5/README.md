@@ -1,0 +1,727 @@
+# Round 5 reference drafts
+Updated Nov 29, 2026, 10:07 AM MT. Nothing here is approved or locked.
+The project's file title is Rouge lite Game; the title inside the pictures is DUSK KNIGHT.
+## Counts (MEASURED)
+- 154/811 tiles complete, 38/216 sheets showing art, 233/2545 required pictures shown; 2312 still to come.
+- 376 logged calls (5 failed), 389 attempts (18 failed), from 7 logs.
+## File names and work by code
+- `clean/Rouge lite Game - Round 5 <PIC> - Clean - <W>x<H>.webp`: delivered WebP, unchanged by this builder; later takes say `take <N>`.
+- `prompts/<PIC>_t<N>.txt`: exact words supplied to generation, where present.
+- `Rouge lite Game - Round 5 <TILE> - <W>x<H>.jpg`: stamped in a band; strip frames, names, times and the card citation are assembled by code.
+- `Rouge lite Game - Round 5 <SHEET> Sheet - <W>x<H>.jpg` and `Rouge lite Game - Round 5 Group <n> <Name> Contact Sheet - <W>x<H>.jpg`.
+- Game-size illustrations, colour readings, and strip-test measurements are separately labelled; coded views are not drawn views.
+- Pipeline working tests: floor RGB mean absolute difference at most 9/255 over at least 30% known floor; at least 3.5% silhouette change after centring masks, with body motion reported separately. Unverified masks and cue regions are labelled UNKNOWN.
+## Working picks from the round state
+- Clean originals are kept as WebP (quality 92, same size, transparency kept), not PNG: 2,545 PNGs are about 6 GB, more than the repo or the shared disk can hold.
+- Reviewers: painter_ef leads; a second reviewer is added when the queue grows.
+- True-size run screens: a layout built by code at the exact scale is passed in, the result is measured by code (to be proven on UI49 and UI50).
+
+## Screens
+- **UI19**: 0/4 tiles; 0/4 pictures.
+- **UI20**: 0/4 tiles; 0/28 pictures.
+- **UI21**: 0/4 tiles; 0/20 pictures.
+- **UI22**: 0/4 tiles; 0/28 pictures.
+- **UI23**: 0/4 tiles; 0/12 pictures.
+- **UI24**: 0/4 tiles; 0/16 pictures.
+- **UI25**: 0/4 tiles; 0/16 pictures.
+- **UI26**: 0/4 tiles; 0/12 pictures.
+- **UI27**: 0/4 tiles; 0/4 pictures.
+- **UI28**: 0/4 tiles; 0/12 pictures.
+- **UI29**: 0/4 tiles; 0/16 pictures.
+- **UI30**: 0/4 tiles; 0/12 pictures.
+- **UI31**: 0/3 tiles; 0/15 pictures.
+- **UI32**: 0/4 tiles; 0/16 pictures.
+- **UI33**: 0/4 tiles; 0/16 pictures.
+- **UI34**: 0/4 tiles; 0/28 pictures.
+- **UI35**: 0/4 tiles; 0/4 pictures.
+- **UI36**: 0/4 tiles; 0/16 pictures.
+- **UI37**: 0/4 tiles; 0/12 pictures.
+- **UI38**: 0/4 tiles; 0/8 pictures.
+- **UI39**: 0/4 tiles; 0/4 pictures.
+- **UI40**: 0/4 tiles; 0/24 pictures.
+- **UI41**: 4/4 tiles; 4/4 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 UI8-1 - Clean - 1672x941.png: Stable wooden stall and mutation panel layout only (words, flaming mane, and coin button explicitly replaced)
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 MU8-1 - Clean - 1450x1085.png: Destrier with KN1 knight showing Fire stage 2 hooves/trail + Storm stage 2 lightning mane/tail
+  - Passed in: r5/blockouts/UI41_mounts_board.png: 3x3 icon reference board of the 9 mounts (MO1-1, MO7-1, MO4-1, MO2-2, MO9-3, MO5-3, MO14-2, shrouded ninth mount, MO12-3)
+  - Passed in: r5/blockouts/phone_upright_frame.png (UI41-3) and phone_sideways_frame.png (UI41-4): true phone aspect matte guides
+  - Working pick: Save A baseline (only Destrier owned/equipped, all 8 lord mounts locked; Giant Boar focused to show the lock condition without any price).
+  - Working pick: Stall preview uses MU8-1 (Fire stage 2 Blazing Hooves + Storm stage 2 Stormcrest: flame at hooves/trail and lightning at mane/tail), matching 2 lit pips on Fire and Storm rows.
+  - Working pick: Built r5/blockouts/UI41_mounts_board.png by code (all 9 mounts in catalogue order on plain dark ground, no text) so all 9 mounts fit inside the 5-image reference cap.
+  - Working pick: Phone shapes: passed phone_upright_frame.png (9:16 with 1179:2556 inner box) for UI41-3 and phone_sideways_frame.png (16:9 with 2556:1179 inner box) for UI41-4; the generator output 794x1981 (0.401) for UI41-3 and 1846x852 (2.167, exact 2556:1179) for UI41-4 directly without needing post-crop.
+  - Plan gap: The ninth mount (mount_ninth, LA7 lord The Gloaming Queen) remains unnamed until Brandon picks from MO15 candidates (LR72); shown as a dark shrouded silhouette labelled 'The ninth mount' per GAME-PLAN-text.md menu.stable.ninth.
+- **UI42**: 4/4 tiles; 8/8 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch
+  - Passed in: game/references/drafts/round-3/clean/Rouge lite Game - Round 3 UI7-1 - Clean - 1671x941.png: Armoury two-pane layout only (old UI1-1 kit, DEEDS, CLEAR LEVEL 8, and coloured rims replaced)
+  - Passed in: r5/blockouts/UI42_icons_board.png: 6x3 icon reference board (WE1-3 Icons, PA1, WE-EV6-1, WE-EV8-2, WE-FU3-1)
+  - Passed in: r5/blockouts/phone_upright_full.png & phone_sideways_full.png (m1 phone shapes)
+  - Passed in: r5/gen/UI42-<d>_m1_t1.png passed into UI42-<d>_m2
+  - Working pick: Four section tabs (Weapons, Evolved Forms, Relics, Fusions) sit inside the Armoury pane with 15 visible grid slots + vertical scrollbar for all 18 weapons, uniform dark-iron borders (no rarity rims, LR8), and no Buy button in Codex.
+  - Working pick: State 1 (Save A) focuses Greatsword showing its Crimson Oath evolution recipe plus the unseen Pyre Nova lock ('Not yet found / Found on Borderland Keep • Level 5'); State 2 (Save B) edits State 1 in place to reveal Pyre Nova and Rune Stones, focus Pyre Nova ('Revealed. Buy it in the Store or Loadout.'), show Pyre Nova + Hourglass -> Pyre of Kings, and show Knight's Lance + Iron Bulwark -> Unbroken Charge under a separate Fusions box.
+  - Working pick: Built r5/blockouts/UI42_icons_board.png by code from Round 3 base/relic icons and Round 4 evolved/fused icons (WE-EV6-1, WE-EV8-2, WE-FU3-1).
+- **UI43**: 0/4 tiles; 0/24 pictures.
+- **UI44**: 4/4 tiles; 4/4 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI15-3 - Clean - 1672x941.png: Achievements row/bar layout only (mock tasks, 12/40, DONE, and chest/banner/frame rewards replaced)
+  - Passed in: r5/blockouts/UI44_rewards_board.png: 3x3 reward reference board (CO2-3, CO10-3, CO13-5, CO2-2, CO10-2, CO2-1, CO10-1, CO13-1, CO13-3)
+  - Passed in: r5/blockouts/phone_upright_full.png (UI44-3) and phone_sideways_full.png (UI44-4): full-bleed true phone aspect canvases
+  - Working pick: Save A baseline (0/9 granted, Codex newly open before first prize; Dawnbringer 3/80, Rider of Every Beast 0/9, Unbroken Oath 0/8) showing all nine planned achievements and their exact catalogue reward looks.
+  - Working pick: Used two-column card grid on Computer and iPad, single stacked column on Upright phone (with '{done} of {count}' on its own line per GAME-PLAN-text.md), and scrollable list beside selected prize showcase on Sideways phone per SCREENS-menus.md line 501.
+  - Working pick: Built r5/blockouts/UI44_rewards_board.png by code (3x3 reward armour & special dye board, no text) to stay within the 5-image reference cap.
+  - Working pick: Passed full-bleed 1179:2556 (phone_upright_full.png) and 2556:1179 (phone_sideways_full.png) blank dark canvases without black bars to test native full-bleed phone proportions.
+  - Plan gap: BALANCE.md §10 (Checked menu snapshots) and D42 keep no running lifetime kill total or unique Bestiary body tally for Save A; per SCREENS-menus.md line 468 ('The sample only uses achievement progress derivable from its cleared levels and lords'), no guessed kill or Bestiary tally is invented (Slayer of Hosts and Keeper of the Bestiary shown at 0 / 250,000 and 0 / 176).
+- **UI45**: 0/4 tiles; 0/16 pictures.
+- **UI46**: 0/4 tiles; 0/24 pictures.
+- **UI47**: 1/1 tiles; 1/1 pictures.
+  - Passed in: game/references/drafts/round-4/clean UI17-1: the picked kit swatch, for materials and arrangement only
+  - Passed in: r5/refs/boards/saveA_build_icons.png: the ten icons of save A's build in slot order, made by code from the Round 3 icon cut-outs (WE1-1, WE1-3, WE3-1, WE1-4, WE2-4, WE3-3, PA2-2, PA1-2, PA1-6, PA1-1)
+  - Working pick: The land plate reads Borderland Keep with Level 4 under it, in place of the earlier swatch's Blackwood Weald: the swatch uses save A (the checked build), and save A stands in Borderland Keep level 4. The stage marker sits on the land plate and the run level sits on the sealed badge by the health bar, so the experience bar carries no marker.
+  - Working pick: The three control states are drawn as a row of three small buttons: focused LEVEL SELECT, disabled CONFIRM, locked CODEX with its lock line.
+- **UI48**: 4/4 tiles; 8/8 pictures.
+  - Passed in: r5/refs/UI47-1.png: interface kit swatch and exact Save A weapon/relic icons with gold rank pips
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI10-3 - Clean - 1672x941.png: sunset ruined Keep backdrop mood only (m1)
+  - Passed in: r5/blockouts/phone_upright_full.png (UI48-3_m1) and phone_sideways_full.png (UI48-4_m1): full-bleed true phone aspect canvases
+  - Passed in: r5/gen/UI48-<d>_m1_t1.png: passed in as image 1 to UI48-<d>_m2 so layout holds still
+  - Working pick: Save A saved checkpoint (Borderland Keep, Level 4, Saved time 04:30, exact 6-weapon + 4-relic ranked build strip matching UI47-1).
+  - Working pick: State 2 (boss-restart state) generated by editing each device's own state 1 image so backdrop, panel geometry, icons, pip counts, and buttons hold still while adding the amber-gold boss-restart notice.
+  - Working pick: Warm amber-gold trim used for the informational boss-restart notice (never enemy danger magenta #CD2449).
+- **UI49**: 0/4 tiles; 0/4 pictures.
+- **UI50**: 0/2 tiles; 0/6 pictures.
+- **UI51**: 0/3 tiles; 0/6 pictures.
+- **UI52**: 0/4 tiles; 0/8 pictures.
+- **UI53**: 0/4 tiles; 0/12 pictures.
+- **UI54**: 0/4 tiles; 0/28 pictures.
+
+## The two new lands
+- **EN28**: 4/4 tiles; 4/4 pictures.
+  - Passed in: Round 4 LA7 clean: selected teal moss floor and light
+  - Passed in: refs/cut3/EN1-1.png: 1x sizing and EN3-3.png: 2.5x comparator
+  - Passed in: r4/refs/cut/KN1-1.png: game angle only
+  - Passed in: r3/refs/ACE1.png: line and material treatment
+  - Passed in: For colour, the two new outline studies control creature order and identity.
+  - Passed in: blockouts/EN28-4.png: true-size placement derived from EN28-2 for the last image call.
+  - Working pick: Working view: Recommended computer view, 24 L wide, 80 px/L at 1920 px. The generated scenes show the bodies larger than the requested game-size fraction; retain exact originals and compare temporary crops reduced to the working scale (56 px for a 1x body, 78 for 1.4x, 101 for 1.8x).
+  - Working pick: Widen and ink the Wisp cage and enlarge the shaped skull insert while keeping the light inside the cage. The insert became a pinprick among LA7's fairy lights and cage holes became fine at the working scale.
+  - Working pick: Keep the Toadstool's stepped three-cap profile but enlarge its dark crawling root-basket, sharpen its splayed tendrils, and confine cap gold to the undersides. Bright caps alone were too like LA7's static mushrooms.
+  - Working pick: Strengthen the Ring-Weaver's three open willow planes. The Lady's single rigid armillary over her wide skirt then stays distinct from the loose multiple planes.
+  - Working pick: EN28-4 rendered on the lead-authorized fourth call, using a placement blockout drawn by code at the working scale and material-only descriptions. The renderer still enlarged figures; the reduced-size comparison, not the clean original, is the game-size diagnostic.
+  - EN28-4 by code: 1920 × 1080 composition blockout at working body size supplied. The final generated picture is retained unaltered.
+- **EN29**: 4/4 tiles; 4/4 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for floor, camera and light (EN29-1, EN29-2)
+  - Passed in: r5/refs/cut3/EN1-1.png: a 1x enemy, for size only, not drawn
+  - Passed in: r5/refs/cut3/EN3-3.png: a 2.5x enemy, for size only, not drawn
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for camera angle and one L only, not drawn
+  - Passed in: r5/gen/EN29-1_t1.png: layout for EN29-3 (same floor, places, outlines)
+  - Passed in: r5/gen/EN29-2_t1.png: layout for EN29-4 (same floor, places, outlines)
+  - Working pick: Outlines only = each body drawn as bold black ink lines with a plain pale fill, on the full-colour LA8 floor, so the outline alone is judged against the real paving.
+  - Working pick: The colour pictures (EN29-3, EN29-4) are each made from their outline picture (EN29-1, EN29-2 passed in as layout), so floor, camera, places and outlines hold.
+  - Working pick: Six bodies per picture in two rows of three, each alone on open floor; the knight (KN1-1) is passed in for camera angle and one L only and is not drawn, so no view holds more than six subjects.
+  - Working pick: Size asked in the prompts: 1x about 5%, 1.4x about 7%, 1.8x about 9% of picture height, from the Recommended 324 L^2 view (24 L across, 80 px/L, knight 137x76 px on 1920).
+  - Working pick: Style references ACE1 and ACE2 are not passed in: the group 2 preamble allows only the written look, the LA8 picture and EN1-1/EN3-3; LA8 carries the drawing style and light.
+  - Working pick: Result of the test: all twelve bodies are found and nameable at true screen size (picture viewed at 0.45 scale, 1x body about 54 px tall on a 1080 screen). No body is lost; every one is dark (slate, obsidian, blackened bronze, midnight navy with gold) on the pale marble.
+  - Working pick: Design change for its sheet (EN38): Seraph of the Choir. Its iron-and-ivory wings came out mostly pale silver-ivory, the palest part of any LA8 body, close to the pale marble at game size. On EN38 the wings are drawn with blackened-iron outer pinions and covert feathers over most of the wing, the ivory kept to a thin band of warm aged-ivory inner plumes with dark edges, so the four-wing diamond reads dark on the floor. Body, halo, breastplate, chime-staff and outline are unchanged.
+  - Working pick: No other design changes: the other eleven bodies are drawn on their sheets as their look lines say.
+  - EN29-1 by code: MEASURED by code (dark-pixel box, luminance under 70, per body area, includes held props and halos): Acolyte 12.8%, Sun-Wheel 13.2%, Praetor 19.8%, Cantor 16.7%, Censer 14.3%, Lancer 17.0% of picture height (941 px). Bodies drawn about 2.5 times the asked 5%, so these are larger than true game size; readability was judged on a copy scaled to 0.45. Magenta-crimson range (hue 300 to 5 degrees, saturation over 0.35): 1 stray pixel at the frame edge, none on a body.
+  - EN29-2 by code: MEASURED by code (dark-pixel box, luminance under 70, per body area, includes held props and halos): Idol 22.1%, Prelate 29.6% (with its portal-frame and key-staff), Standard 29.9% (with mast), Sentinel 20.3%, Judicator 24.0%, Seraph 24.0% of picture height. Drawn larger than asked, and the 1x/1.8x ratio does not hold in this picture (the tall props of the 1x Prelate and Standard make them taller than the 1.8x elites); the sheets set the ratio against EN1-1. Magenta-crimson range: 0 pixels.
+  - EN29-3 by code: MEASURED by code (dark-pixel box, luminance under 70, per body area, includes held props and halos): Acolyte 13.1%, Sun-Wheel 13.7%, Praetor 20.4%, Cantor 17.3%, Censer 14.8%, Lancer 17.7% of picture height. Same caveat as EN29-1 (about 2.5 times the asked size). Magenta-crimson range: 2 stray anti-alias pixels, none forming a mark.
+  - EN29-4 by code: MEASURED by code (dark-pixel box, luminance under 70, per body area, includes held props and halos): Idol 22.2%, Prelate 29.8%, Standard 29.9%, Sentinel 20.6%, Judicator 24.2%, Seraph 24.3% of picture height. Same caveat as EN29-2. Magenta-crimson range: 7 stray anti-alias pixels, none forming a mark.
+- **EN30**: 5/5 tiles; 5/5 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Working pick: The original cut-out canvases have different dimensions. Use the physical tiers on the game-size comparison (upright phone: 68 px for 1x, 95 px for 1.4x) rather than comparing raw pixel heights.
+  - Working pick: EN28 working change: widen and ink the Wisp cage and enlarge the shaped insert. In the reduced comparison the insert became a pinprick near the floor's own fairy lights, and the cage holes were too fine.
+  - Working pick: EN28 working change: keep the tall stepped three-cap profile but strengthen the black crawling root-basket, sharpen its four splayed tendrils and confine gold to the undersides. Bright caps alone were too like LA7's static mushrooms.
+- **EN31**: 5/5 tiles; 5/5 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: gen/EN31-1_t1.png: reference the same subject identity, pose and clothing shapes; replace the warm reddish colour, not its design
+  - Working pick: EN28 working change: strengthen the three open uneven willow planes for the Ring-Weaver. The Lady's single rigid metal armillary stays distinct over the wide skirt.
+  - EN31-1, take 1 fault: fails-test: inner cloak and skirt folds of Glamour Changeling: Large bright magenta-rose areas on the inner cloak folds (1,451 pixels within ΔE00 < 10 of reserved danger colour #CD2449) violate the Group 2 reserved-colour rule.
+- **EN32**: 5/5 tiles; 5/5 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: gen/EN30-1_t1.png: parent silhouette and materials only, not size
+  - Passed in: gen/EN30-2_t1.png: parent silhouette and materials only, not size
+  - Passed in: gen/EN30-3_t1.png: parent silhouette and materials only, not size
+- **EN33**: 3/3 tiles; 3/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - EN33-1, take 1 fault: wrong-subject: whole body: Drew a boar-headed warrior with cleaver and wooden shield instead of Briar Boggart (hunched dark iron-brown bark-and-moss fae brute, torn long ears, crown of 5 rust-ochre toadstools, carved double-spiral standing-stone club).
+  - EN33-2, take 1 fault: wrong-subject: whole body: Drew a crimson-cloaked musketeer in a plumed tricorne holding a lantern staff instead of Lantern Courtier (tall straight-backed fae noble in layered plum-charcoal/rust-ochre moth-wing gown, ivory porcelain half-mask, bluebell-pinned hair, silver birch longbow with amber wisp-flame arrows).
+  - EN33-3, take 1 fault: wrong-subject: gown, cap, and face: Drew a green/blue glowing mushroom figure instead of Spore Duchess (rust-ochre/ivory tiered mushroom-gill skirts, plum-charcoal bark bodice, broad split rust-ochre toadstool bonnet showing ivory gills in the split, and a narrow pale face with slit eyes).
+- **EN34**: 3/3 tiles; 3/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+- **EN35**: 3/3 tiles; 3/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: terrain's palette and light only; paint no ground
+  - Passed in: gen/EN34-1_t1.png: this Glade boss at 2.5x for scale only, never the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: gen/EN35-1_t1.png: same Queen's identity, equipment and palette, not this phase's profile
+  - Passed in: gen/EN35-2_t1.png: same Queen's identity, equipment and palette, not this phase's profile
+- **PR7**: 6/6 tiles; 6/6 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: the selected glade picture controls palette and visible asset design
+  - Passed in: refs/LA7-stone.png: the single matching detail of the same approved landscape
+  - Passed in: r3/refs/ACE1.png: paint grain and ink weight only
+  - Passed in: refs/LA7-mushroom.png: the single matching detail of the same approved landscape
+  - Passed in: refs/LA7-arch.png: the single matching detail of the same approved landscape
+  - Passed in: refs/LA7-pool.png: the single matching detail of the same approved landscape
+  - Passed in: refs/LA7-root.png: the single matching detail of the same approved landscape
+  - Passed in: refs/LA7-bluebells.png: the single matching detail of the same approved landscape
+  - Working pick: Extract single-object reference views from the approved LA7 picture, without changing the original.
+- **EN36**: 5/5 tiles; 5/5 pictures.
+  - Passed in: blockouts/<PIC>.png: code-made size guide (grey shape), not drawn; the generator ignored it in transparent mode
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only, no floor drawn
+  - Passed in: r5/refs/cut3/EN1-1.png: the Boar Raider, a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: the giant boar, a 2.5x enemy, for size only
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Working pick: Each body is drawn from its roster Look line, word for word in the prompt, plus one plain 'read at a glance' line that repeats the named parts and their counts (for example six spokes, four legs).
+  - Working pick: Size: the prompt states each body's size class against the passed-in 1x (EN1-1) and 2.5x (EN3-3) enemies. A code-made size guide (blockouts/<PIC>.png) was passed in as IMAGE 1, and the generator ignored it in transparent mode. Ruling from /root (Nov 29): a cut-out fills its own canvas, its game size is set by code from sizeClass and lengthL (game-plan/BALANCE-feel.md, the table under Body radius), and the height test is made on the code-made game-size check.
+  - Working pick: Palette: every body keeps the roster note's heavy dark value (dark slate, obsidian, blackened bronze, midnight navy with tarnished or burnished gold); no white-on-white, no danger colour, no pink.
+  - Working pick: Camera: the figure faces the viewer, seen slightly from above, as the Round 3 enemies (EN1-1) and the KN1-1 game view are.
+  - Working pick: sizeClass for 1x bodies: Light, except Standard of Dawn, which is Medium (its roster Stats say Medium health). 1.4x bodies are Heavy (BALANCE-feel's 1.4x tier).
+  - Plan gap: Marble Acolyte: game-plan/ENEMIES-rosters.md '#### 85. Marble Acolyte' gives Size 1x with Fodder health, but game-plan/BALANCE-feel.md 'Body radius' puts the Fodder class at 0.8x. I followed the roster's 1x and wrote sizeClass Light (0.70 L).
+  - EN36-1 by code: MEASURED: cut-out 424x940 px on a 1242x1266 canvas (the generator's own canvas in transparent mode); 82.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 1; mean lightness of the body 0.22 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN36-2 by code: MEASURED: cut-out 769x974 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 73.5% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 11; mean lightness of the body 0.27 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN36-3 by code: MEASURED: cut-out 822x1231 px on a 1230x1279 canvas (the generator's own canvas in transparent mode); 70.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.22 (0 black, 1 white). Size tier 1.4x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN36-4 by code: MEASURED: cut-out 446x1583 px on a 973x1616 canvas (the generator's own canvas in transparent mode); 70.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 4; mean lightness of the body 0.19 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN36-5 by code: MEASURED: cut-out 831x939 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 77.6% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 12; mean lightness of the body 0.26 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN37**: 5/5 tiles; 5/5 pictures.
+  - Passed in: blockouts/<PIC>.png: code-made size guide (grey shape), not drawn; the generator ignored it in transparent mode
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only, no floor drawn
+  - Passed in: r5/refs/cut3/EN1-1.png: the Boar Raider, a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: the giant boar, a 2.5x enemy, for size only
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Working pick: Each body is drawn from its roster Look line, word for word in the prompt, plus one plain 'read at a glance' line that repeats the named parts and their counts (for example six spokes, four legs).
+  - Working pick: Size: the prompt states each body's size class against the passed-in 1x (EN1-1) and 2.5x (EN3-3) enemies. A code-made size guide (blockouts/<PIC>.png) was passed in as IMAGE 1, and the generator ignored it in transparent mode. Ruling from /root (Nov 29): a cut-out fills its own canvas, its game size is set by code from sizeClass and lengthL (game-plan/BALANCE-feel.md, the table under Body radius), and the height test is made on the code-made game-size check.
+  - Working pick: Palette: every body keeps the roster note's heavy dark value (dark slate, obsidian, blackened bronze, midnight navy with tarnished or burnished gold); no white-on-white, no danger colour, no pink.
+  - Working pick: Camera: the figure faces the viewer, seen slightly from above, as the Round 3 enemies (EN1-1) and the KN1-1 game view are.
+  - Working pick: sizeClass for 1x bodies: Light, except Standard of Dawn, which is Medium (its roster Stats say Medium health). 1.4x bodies are Heavy (BALANCE-feel's 1.4x tier).
+  - EN37-1 by code: MEASURED: cut-out 1531x1008 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 74.1% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 28; mean lightness of the body 0.21 (0 black, 1 white). Size tier 1.4x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN37-2 by code: MEASURED: cut-out 563x1270 px on a 1227x1282 canvas (the generator's own canvas in transparent mode); 71.8% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 6; mean lightness of the body 0.25 (0 black, 1 white). Size tier 1.4x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN37-3 by code: MEASURED: cut-out 675x1178 px on a 1211x1299 canvas (the generator's own canvas in transparent mode); 68.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 4; mean lightness of the body 0.23 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN37-4 by code: MEASURED: cut-out 726x1247 px on a 1244x1265 canvas (the generator's own canvas in transparent mode); 71.5% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 4; mean lightness of the body 0.20 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN37-5 by code: MEASURED: cut-out 1522x1012 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 67.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 7; mean lightness of the body 0.17 (0 black, 1 white). Size tier 1x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN38**: 5/5 tiles; 5/5 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only, no floor drawn
+  - Passed in: r5/refs/cut3/EN1-1.png: the Boar Raider, a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: the giant boar, a 2.5x enemy, for size only
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Passed in: r5/gen/EN36-1_t1.png: the regular Marble Acolyte, the body EN38-3 grows from
+  - Passed in: r5/gen/EN36-2_t1.png: the regular Sun-Wheel, the body EN38-4 grows from
+  - Passed in: r5/gen/EN37-1_t1.png: the regular Dawn Lancer, the body EN38-5 grows from
+  - Working pick: Looks: the elites from their roster Look lines with the parts named in their painter briefs in ENEMIES-elites.md (### 15. and ### 16.); the giants from their boss-card Look lines ('## Giant ...').
+  - Working pick: EN29 design change applied (the only one): Seraph of the Choir's wings are blackened iron over most of each wing, with one narrow band of warm aged-ivory inner plumes near the body, so the four-wing diamond reads dark on the pale marble. The roster Look line ('iron-and-ivory wings') and the painter brief ('dark iron outer pinion feathers framing pale bone-ivory inner plumes') allow this.
+  - Working pick: The elite ground rim (thin steady gold ring with a dark outer line, LR70) is drawn as part of each elite's cut-out, the only thing under the feet; no floor is drawn.
+  - Working pick: Each giant is drawn from its regular's cut-out (EN36-1, EN36-2, EN37-1) passed in as 'the body it grows from' (CONTRACT section 3), so regular and giant read as one family. Painted facing right, as the cards and briefs say.
+  - Working pick: Size: each cut-out fills its own canvas; game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29). No size guide was passed in.
+  - Plan gap: Giants: game-plan/boss-cards/LA8-dawnreach-terrace.md ('## Giant Marble Acolyte', '## Giant Sun-Wheel', '## Giant Dawn Lancer') says 'Size: boss size'; game-plan/ENEMIES-rosters.md ('Early giant bosses') says 2.5x. Both agree under game-plan/BALANCE-feel.md's Body radius table (Giant and Boss are both 2.5x, 1.85 L), so I wrote sizeClass Giant.
+  - EN38-1 by code: MEASURED: cut-out 905x1294 px on a 1199x1312 canvas (the generator's own canvas in transparent mode); 58.8% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 46; mean lightness of the body 0.25 (0 black, 1 white). Size tier 1.8x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN38-2 by code: MEASURED: cut-out 1231x1212 px on a 1241x1268 canvas (the generator's own canvas in transparent mode); 56.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 11; mean lightness of the body 0.22 (0 black, 1 white). Size tier 1.8x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN38-3 by code: MEASURED: cut-out 687x1417 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 61.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 30; mean lightness of the body 0.27 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN38-4 by code: MEASURED: cut-out 1063x1248 px on a 1243x1266 canvas (the generator's own canvas in transparent mode); 51.5% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 60; mean lightness of the body 0.34 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN38-5 by code: MEASURED: cut-out 685x1501 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 65.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 46; mean lightness of the body 0.25 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN39**: 3/3 tiles; 3/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only, no floor drawn
+  - Passed in: r5/refs/cut3/EN1-1.png: the Boar Raider, a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: the giant boar, a 2.5x enemy, for size only
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Working pick: Each boss is drawn in its plain form from its boss-card Look line, word for word in the prompt, with the card's size line in L and a 'read at a glance' line repeating the counted parts (for example three drums, eight halo blades, six wings, three astrolabe rings, one horse). The stronger forms are not on these sheets.
+  - Working pick: Painted facing right in three-quarter view, as each card's 'Body and gait' line says. Every boss keeps the LA8 roster note's dark value (blackened bronze, dark veined marble, midnight navy, tarnished gold).
+  - Working pick: Size: each cut-out fills its own canvas; game size is set by code from sizeClass (Boss, 1.85 L) and lengthL (ruling from /root, Nov 29). The cards' own L sizes (for example 2.2 L tall, wings 3.4 L) are in the prompts and in each tile's note.
+  - EN39-1 by code: MEASURED: cut-out 1021x1293 px on a 1199x1312 canvas (the generator's own canvas in transparent mode); 58.5% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.27 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN39-2 by code: MEASURED: cut-out 859x1514 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 55.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.22 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN39-3 by code: MEASURED: cut-out 917x1482 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 54.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 18; mean lightness of the body 0.18 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN40**: 3/3 tiles; 3/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only, no floor drawn
+  - Passed in: r5/refs/cut3/EN1-1.png: the Boar Raider, a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: the giant boar, a 2.5x enemy, for size only
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Working pick: Each boss is drawn in its plain form from its boss-card Look line, word for word in the prompt, with the card's size line in L and a 'read at a glance' line repeating the counted parts (for example three drums, eight halo blades, six wings, three astrolabe rings, one horse). The stronger forms are not on these sheets.
+  - Working pick: Painted facing right in three-quarter view, as each card's 'Body and gait' line says. Every boss keeps the LA8 roster note's dark value (blackened bronze, dark veined marble, midnight navy, tarnished gold).
+  - Working pick: Size: each cut-out fills its own canvas; game size is set by code from sizeClass (Boss, 1.85 L) and lengthL (ruling from /root, Nov 29). The cards' own L sizes (for example 2.2 L tall, wings 3.4 L) are in the prompts and in each tile's note.
+  - EN40-1 by code: MEASURED: cut-out 1180x1278 px on a 1208x1302 canvas (the generator's own canvas in transparent mode); 58.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 7; mean lightness of the body 0.21 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN40-2 by code: MEASURED: cut-out 866x1507 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 63.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 5; mean lightness of the body 0.22 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN40-3 by code: MEASURED: cut-out 1237x958 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 57.2% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 2; mean lightness of the body 0.26 (0 black, 1 white). Size tier 2.5x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **EN41**: 0/3 tiles; 0/3 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for drawing style and light only
+  - Passed in: r5/refs/cut3/EN1-1.png: a 1x enemy, for size only
+  - Passed in: r5/refs/cut3/EN3-3.png: a 2.5x enemy, for size only (EN41-1 only)
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle only
+  - Passed in: r5/gen/EN39-1_t1.png: the Colossus of the Gate, a boss of this land, for scale only
+  - Passed in: r5/gen/EN41-1_t1.png: Phase I of the lord, passed into EN41-2 and EN41-3 so the body holds
+  - Working pick: Look from ENEMIES-lords.md '## Dawnreach Terrace: The Dawn Archon', 'Look and phases' and 'Phase pictures and layers', word for word, plus one plain line per phase saying what alone changes.
+  - Working pick: Phase I was drawn first, then passed into Phase II and Phase III so the body, materials and parts hold while pose, wings and halo change.
+  - Working pick: Scale: the Colossus of the Gate cut-out (EN39-1, this land's bosses sheet) was passed in for scale only, as the group 2 preamble allows for the lord. For Phases II and III the 2.5x size cut-out EN3-3 was left out to stay within five pictures per call (CONTRACT section 13, as ruled); the boss cut-out gives the 2.5x scale.
+  - Working pick: Failed calls: the first EN41-2 and EN41-3 calls passed six pictures and failed ('Too many reference images', 2 attempts each). A failed call is not a take, so the rerun with five pictures is t1, and its prompt replaces the unused one.
+  - Working pick: Size: game size is set by code from sizeClass Lord (2.20 L) (ruling from /root, Nov 29).
+  - Plan gap: Palette: game-plan/ENEMIES-lords.md ('## Dawnreach Terrace: The Dawn Archon', Look and phases) asks for dark-veined white marble and pale stone wings; game-plan/ENEMIES-rosters.md (Land 8 'Ground read check') asks every LA8 enemy for heavy dark value with no white-on-white. I followed the lords file (the owner for lords): pale veined stone wings, with the plate blue-grey to dark slate and a bold dark outline so the figure reads on the pale floor. The finished view SC8 should check this read at game size.
+  - EN41-1 by code: MEASURED: cut-out 774x1316 px on a 1185x1327 canvas (the generator's own canvas in transparent mode); 57.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 19; mean lightness of the body 0.38 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN41-2 by code: MEASURED: cut-out 1197x1205 px on a 1226x1283 canvas (the generator's own canvas in transparent mode); 50.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 35; mean lightness of the body 0.39 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+  - EN41-3 by code: MEASURED: cut-out 1515x1000 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 60.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 2; mean lightness of the body 0.41 (0 black, 1 white). Size tier 3x; the cut-out fills its own canvas, and its game size is set by code from sizeClass and lengthL (ruling from /root, Nov 29).
+- **PR8**: 0/6 tiles; 0/6 pictures.
+  - Passed in: r5/refs_b/PR8-1_LA8crop.png to PR8-6_LA8crop.png: code-made crops of each prop from the LA8 picture, the subject
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, for style, camera and light
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle and scale only
+  - Working pick: Each prop is taken from the LA8 picture. A code-made crop of that prop from LA8 (r5/refs_b/PR8-n_LA8crop.png) is passed in as the one subject, with the whole LA8 picture for style and light and KN1-1 for the camera angle and scale.
+  - Working pick: Props are white marble, gold and azure as on the LA8 picture: they are scenery, not enemies, so the roster's dark-value rule does not apply to them.
+  - Working pick: PR8-6 follows the PR1-6 pattern: a set of three flat decal pieces (four-point star, ring arc, constellation) on one cut-out.
+  - PR8-1 by code: MEASURED: cut-out 484x1486 px on a 1024x1536 canvas (the generator's own canvas in transparent mode); 73.7% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.67 (0 black, 1 white).
+  - PR8-2 by code: MEASURED: cut-out 1435x756 px on a 1994x789 canvas (the generator's own canvas in transparent mode); 64.9% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 10; mean lightness of the body 0.73 (0 black, 1 white).
+  - PR8-3 by code: MEASURED: cut-out 1045x1243 px on a 1237x1272 canvas (the generator's own canvas in transparent mode); 61.0% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 6; mean lightness of the body 0.58 (0 black, 1 white).
+  - PR8-4 by code: MEASURED: cut-out 1781x803 px on a 1813x868 canvas (the generator's own canvas in transparent mode); 64.4% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 1; mean lightness of the body 0.58 (0 black, 1 white).
+  - PR8-5 by code: MEASURED: cut-out 1125x875 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 64.1% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.62 (0 black, 1 white).
+  - PR8-6 by code: MEASURED: cut-out 1336x463 px on a 1536x1024 canvas (the generator's own canvas in transparent mode); 95.3% of the canvas transparent; touches edge: no; pixels in the danger range (hue 300 to 5 deg, sat over 0.35, opaque): 0; mean lightness of the body 0.61 (0 black, 1 white).
+- **PR9**: 0/2 tiles; 0/2 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: the LA7 land picture, the floor of PR9-1
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png: the LA8 land picture, the floor of PR9-2
+  - Passed in: r4/refs/cut/KN1-1.png: the knight in game view, for the camera angle and one L only
+  - Working pick: PR9 is a scene: the sheet's test is 'Reads as the ring wall on its floor', so each wall is drawn on its own land picture (LA7, LA8), as PR12 stands each wall on its land floor.
+  - Working pick: Ring size asked: 12 L across (boss_arena_radius_L 6 L, ENEMIES-bosses.md section 1), about half the picture's width at 24 L across. STATED from the picture: PR9-1 is about 58% of the width; PR9-2 is about 38% (about 9 L), smaller than asked.
+  - Working pick: FX9-1 (the Arena ring) is not on my machine, so it was not passed in; the ring form is described in words.
+  - Working pick: PR9-1 toadstool glow is warm cream-gold, kept apart from the teal moss (glow on glow is LA7's risk); PR9-2's light is pale gold-white.
+  - PR9-1 by code: MEASURED: 1672x941 scene; pixels in the danger range (hue 300 to 5 deg, sat over 0.35): 6, none forming a mark.
+  - PR9-2 by code: MEASURED: 1672x941 scene; pixels in the danger range: 2, none forming a mark.
+- **MO15**: 6/6 tiles; 6/6 pictures.
+  - Passed in: r4/refs/cut/KN1-1.png: the rider identity, pose, lance, cloth colours and angle; do not copy its horse
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: illumination and contrast only; no ground
+  - Passed in: r3/refs/ACE1.png: ink contours and painted realistic materials only; no subjects copied
+  - Working pick: Compared six dark silhouettes on an LA7 moss patch at 91 px normalized full-rig height, beside the eight picked mounts. This shared upright-phone reference height is a diagnostic working pick, not a mount decision.
+  - Working pick: Show each candidate at the same game angle with mount-specific fitted tack and the four unobstructed mutation zones. No mutation or mount pick is implied.
+  - MO15-5, take 1 fault: fails-test: head horn and body silhouette at game size: In the 91 px dark silhouette check against MO1-1 (Destrier), the slender forward-pointing horn merges into the knight's horizontal lance and the equine body/tail profile reads nearly identical to Destrier, failing LR72 ('each reads apart from his eight mounts as a dark shape at game size'). For t2, angle a bolder spiraled horn sharply upward clear of the lance and give a more distinct silhouette (e.g. long lion-tufted tail, goat beard/feathered fetlocks).
+- **SC7**: 0/1 tiles; 0/1 pictures.
+- **SC8**: 0/1 tiles; 0/1 pictures.
+
+## The attacks
+- **FX8**: 6/6 tiles; 18/18 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg: ground (bases)
+  - Passed in: r3/refs/ACE1.png: drawing style only (bases)
+  - Passed in: r4/refs/cut/KN1-1.png: the knight (bases)
+  - Passed in: r5/refs/cut3/EN1-1.png, EN13-1.png, EN13-4.png, EN1-4.png: carriers (bases)
+  - Passed in: Round 4 clean FX6-2_m2: the danger mark's look only (moment 1)
+  - Passed in: r5/gen/FX8-n_base_t1.png: the scene (moment 1); FX8-n_m1_t1.png plus base (moments 2 and 3)
+  - Working pick: FX6's method: each tile has one base scene (LA1 ground, the carrier and the knight, no mark), FX8-n_base. Moment 1 is an edit of the base, and moments 2 and 3 are edits of moment 1 with the base passed in as well, so the outline stays fixed and only the moving part changes.
+  - Working pick: The three fills are the tell's progress (just appeared, halfway, at release), each mark's moving part following the warning table in ENEMIES-behaviours.md (What the warning tells the rider). The wash is a little stronger at release, after MarkFill 25% to 35%.
+  - Working pick: Cone: the crescent moves outward from the fan's point to the rim, after the table's 'the crescent completes the swing's wind-up at the fan rim'. The Hook card's 'drags from the weapon side' was read as the same motion.
+  - Working pick: Striped lingering patch: a danger patch has no strike to count down to, so its three fills show the time it has left: a bright rim line that drains round like a clock, and stripes that fade at the end. It is shown on Caltrop Spill caltrops with no carrier in the picture.
+  - Working pick: Carriers: the Boar Raider (EN1-1) for the Cone, the Bramble Pod (EN13-1, the Splitter of LA2) for the Clamp box, the Root Creeper (EN13-4, the Burrower) for the Fissure strip, and the Brigand Crossbowman (EN1-4) for both Bolt lines.
+  - Working pick: Curved Bolt line: shown from the Crossbowman on LA1 as a stand-in, because its carrier, LA7's Lure Bolts boss, has no picture yet. It has one bend, bowing about 1.0 L to one side (courtier.lure_bulge_L).
+  - Working pick: Sizes are given against the mounted knight (about 1.7 L long, from the knightPx 137 at 80 px per L example in CONTRACT): Cone 0.75 L at 55 degrees; Clamp 0.80 by 0.62 L; Fissure 1.90 by 0.65 L; Bolt line about 5 L long and as wide as the 0.22 L bolt.
+  - Plan gap: The striped lingering mark (ENEMIES-bosses.md, the list of what is to be drawn, and the caltrop cards) is given no fill or timer motion by any card. Followed the working pick above.
+- **FX9**: 6/6 tiles; 18/18 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 FX6-6_m2 - Clean - 1672x941.png: FX6 game camera angle, single-shot staging and clarity only. Remove every crimson/pink mark and all characters; never copy the danger art
+  - Passed in: r5/gen/FX9-1_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-2_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 FX6-3_m2 - Clean - 1672x941.png: FX6 game camera angle, single-shot staging and clarity only. Remove every crimson/pink mark and all characters; never copy the danger art
+  - Passed in: r5/gen/FX9-3_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-4_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-5_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-6_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Working pick: Graphite and weathered stone are the neutral base; rim segmentation separates the cues in grayscale, while the standing LA1 wall uses its torn blue banners.
+  - Working pick: For non-enumerated cue moments: onset, held cue, and eased cue, with no shift of footprint; distinct dash cadence for helper entry, spawn and rally.
+  - Plan gap: ENEMIES-bosses.md, The arena ring: the card describes a translucent strip within the narrow neutral annulus, while the shared no-fill rule forbids a filled danger mark. The marked center remains untouched; quiet shading is confined to the narrow physical band.
+  - Plan gap: SHEETS-PLAN.md FX9-2 through FX9-6 specifies three moments without timing or a key breakdown; the pictures use untimed visual beats, not provisional seconds.
+- **FX10**: 3/3 tiles; 9/9 pictures.
+  - Passed in: r5/gen/FX9-1_m3_t1.png: exact Keep wall footprint, staging, camera and floor to preserve
+  - Passed in: r5/refs/hb_xp_ui2.png: gem design from the drawn run screen UI2-1 take 2 only: small cyan, bright faceted diamond with deep blue underside; do not copy crop framing
+  - Passed in: r3/refs/LA1_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r5/gen/FX10-1_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-1_m1_t1.png: neutral arena footprint and game camera; this cue is only a short hatched sector, not a whole new ring
+  - Passed in: r5/gen/FX10-2_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/gen/FX9-6_m1_t1.png: hollow edge-marker form, edge margin, floor and camera; substitute closed-helm lord silhouette for wings
+  - Passed in: r5/gen/FX10-3_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Working pick: The reset cue is confined to a short curved rim sector with widely spaced neutral hatching; the far-source marker uses a helmet and a hollow direction arrow so neither resembles a damaging mark.
+  - Plan gap: ENEMIES-lords.md, What is to be drawn: reset hatch and distant source marker are named but have no keyed art or full geometry; follow the harmless neutrality and phone silhouette test of SHEETS-PLAN.md FX10 for their cue forms.
+  - FX10-1_m1, take 1 fault: fails-test: the circular palisade wall: Moment 1 must show the intact standing wall before it breaks, but the palisade is already splintering with flying wood shards and cyan XP gems around the rim (duplicating moment 2).
+- **AT1**: 4/4 tiles; 38/38 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg
+  - Passed in: r3/refs/LA2_pick.jpg
+  - Passed in: r3/refs/ACE1.png
+  - Passed in: r5/refs/cut3/EN1-1.png
+  - Passed in: r5/refs/cut3/EN6-1.png
+  - Passed in: r5/refs/cut3/EN6-2.png
+  - Passed in: Ogre and Thrall cut-outs from r5/refs/cut3
+  - Passed in: FX8-1, FX8-2 clean moments
+  - Passed in: each strip's own m1_t1
+  - Working pick: Method: moment 1 of each strip is drawn first from the land floor (LA1 or LA2 pick), ACE1, the body cut-out and the FX8 mark tile. Every later moment is an edit with moment 1's take passed in as image 1, plus the body cut-out (and EN6-2 for the gate moments), plus the mark tile where a mark shows. The prompt tells it to keep camera, floor and body the same and change only the pose and the mark.
+  - Working pick: One body per strip, no knight, so the floor outside the body and mark is a clean test-2 area. 16:9, opaque.
+  - Working pick: Floors: LA1 for AT1-1, AT1-2 and AT1-4 (the Vane arena is shown on LA1 courtyard flagstones, a working pick because no keep-gate arena picture exists yet); LA2 for AT1-3.
+  - Working pick: AT1-1 Hook: the Cone's crescent moves outward from the point to the rim across W1-W3, read from the warning table in ENEMIES-behaviours.md; 'drags from the weapon side' read as the same motion. Strike moments carry the rim accent then fade; no mark in recovery.
+  - Working pick: AT1-2 Breaker Charge: the lane fill sweeps 1/4, 1/2, 3/4, full over W1-W4 with two chevrons riding the fill front; in S1 the lane behind the Ogre is gone and the part ahead stays; S2 is the impact at the lane end.
+  - Working pick: AT1-3 Briar Snags: drawn on the Briar Thrall, starting from Hook's strike moment. The root patch is a broken amber ring of roots, 0.90 L, harmless, unfilled, at the fan tip, drawn from the card's words (FX9-3 was not available to me). The Thrall steps a little each fade moment so neighbouring silhouettes change.
+  - Working pick: AT1-4 V2 Gate Thrust plus first gate: 4 wind-up keys, 1 strike, 3 plain recovery keys, then 4 phase-break keys over lord_phase_break_s 2.0 s (ENEMIES-lords.md Fight order: 'First gate: unhooks the mantle and lifts the face guard'), ending on the EN6-2 Phase II body.
+  - Working pick: Times: each moment's span is its share of the card's phase, split evenly over the keys the card gives (MEASURED from the card numbers; the even split is my pick).
+  - Plan gap: AT1-3: the Briar Snags card does not give a moment count per key; I read 8 as Hook strike, Root 1-3, Live, Fade 1-3.
+  - Plan gap: AT1-4: the V2 card lists four strike phrases ('Heel pushes; top hand slides; tip extends; tip hangs low') and two recovery sets, but SHEETS-PLAN counts 8 moments for the attack. I used 4 wind-up keys, 1 strike, 3 plain recovery keys.
+  - Plan gap: AT1-3: FX9-3 (the harmless root mark) is not drawn yet, so the root patch is from words.
+  - Plan gap: AT1-4: no keep-gate arena floor exists; LA1 courtyard used.
+  - AT1-2_m8, take 1 fault: strip-drift: Ogre horizontal position on floor: In R2 (m8), the Ogre teleports back to the left start position of m1 instead of recovering at the right lane end where S2 (m6) and R1 (m7) left him.
+  - AT1-2_m9, take 1 fault: strip-drift: Ogre horizontal position on floor: In R3 (m9), the Ogre teleports back to the left start position of m1 instead of recovering at the right lane end where S2 (m6) and R1 (m7) left him.
+- **EN42**: 0/3 tiles; 0/3 pictures.
+- **EN43**: 0/4 tiles; 0/4 pictures.
+- **AT2**: 0/5 tiles; 0/55 pictures.
+- **AT3**: 0/4 tiles; 0/42 pictures.
+- **AT4**: 0/6 tiles; 0/58 pictures.
+- **AT5**: 0/4 tiles; 0/42 pictures.
+- **AT6**: 0/4 tiles; 0/41 pictures.
+- **AT7**: 0/6 tiles; 0/70 pictures.
+- **AT8**: 0/4 tiles; 0/36 pictures.
+- **AT9**: 0/4 tiles; 0/35 pictures.
+- **AT10**: 0/5 tiles; 0/37 pictures.
+- **AT11**: 0/4 tiles; 0/29 pictures.
+- **PR10**: 6/6 tiles; 11/11 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r5/refs/cut3/EN5-1.png: Battlement Gargoyle masonry palette only; do not depict the body or wings
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/gen/PR10-1_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/refs/cut3/EN4-3.png: match the Badger's small oak keg and hardware only; exclude the boss
+  - Passed in: r5/gen/PR10-2_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/refs/cut3/EN9-3.png: Badger's great barrel, stave material, hoops and three top fuse positions only; exclude the boss
+  - Passed in: r5/gen/PR10-3_m1_t1.png: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+  - Passed in: r5/refs/cut3/EN5-2.png: specific skull, one-crossbar standard, teal and white cloth from the Warchief only, exclude its carrier
+  - Passed in: r5/gen/FX9-1_m3_t1.png: Keep's sharpened stakes and torn-blue banners; only a stretch of the inside wall should be visible
+  - Working pick: The pale stave makes the same keg's three rotation keys identifiable. The standard carries one compact neutral-framed warm-ochre target bar with no text.
+  - Plan gap: SHEETS-PLAN.md PR10-2 and the LA1 Powder-Badger card ask for three rotation keys, with no exact rotation angles; key spacing is one-third turns, centered for comparison.
+  - PR10-5, take 1 fault: fails-test: above/around the standard: The standard is missing its readable target bar (only a tiny gold crosspiece sits under the skull; nothing reads as a target bar at game size).
+- **PR11**: 5/5 tiles; 5/5 pictures.
+  - Passed in: r5/refs/cut3/EN4-1.png: weight and palette of the Ogre's heavy shuffle, only; exclude the body
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN4-3.png: material and local small fuse glow from the painted Badger keg; do not draw the body or barrel
+  - Passed in: r5/refs/cut3/EN4-2.png: the existing crank hardware's warm metal palette only; do not draw hardware or the body
+  - Passed in: r5/gen/PR10-1_m2_t1.png: the existing block, only to judge how a crack would angle down its near face; exclude the stone itself
+  - Working pick: Dust and glints are isolated alpha layers, not baked onto their prospective bodies or terrain.
+- **AT12**: 0/5 tiles; 0/38 pictures.
+- **AT13**: 0/4 tiles; 0/27 pictures.
+- **AT14**: 0/4 tiles; 0/25 pictures.
+- **AT15**: 0/4 tiles; 0/26 pictures.
+- **AT16**: 0/4 tiles; 0/41 pictures.
+- **AT17**: 0/2 tiles; 0/10 pictures.
+- **AT18**: 0/4 tiles; 0/34 pictures.
+- **AT19**: 0/2 tiles; 0/12 pictures.
+- **AT20**: 0/4 tiles; 0/44 pictures.
+- **AT21**: 0/5 tiles; 0/15 pictures.
+- **AT22**: 0/6 tiles; 0/18 pictures.
+- **AT23**: 0/6 tiles; 0/24 pictures.
+- **AT24**: 0/3 tiles; 0/9 pictures.
+- **AT25**: 0/6 tiles; 0/18 pictures.
+- **AT26**: 0/6 tiles; 0/18 pictures.
+- **AT27**: 0/6 tiles; 0/18 pictures.
+- **AT28**: 0/7 tiles; 0/21 pictures.
+- **AT29**: 0/4 tiles; 0/12 pictures.
+- **AT84**: 0/3 tiles; 0/45 pictures.
+- **AT85**: 0/3 tiles; 0/45 pictures.
+- **AT86**: 0/3 tiles; 0/42 pictures.
+- **AT87**: 0/2 tiles; 0/9 pictures.
+
+## Bosses and giants
+- **EN44**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/refs/cut3/EN12-4.png: the Round 3 Thorn Archer provides the wood-wight anatomy, bark grain, bramble bow lineage and viewing angle only; replace its crown with the specified hood
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN12-5.png: the Round 3 Spore Puff is the fungus lineage, color and gill texture, not the anatomy, exact color layout or silhouette of this new boss
+  - Passed in: r5/refs/cut3/EN13-3.png: the Round 3 Night Owlkin provides the true owl anatomy, body-to-wing hierarchy and wing pattern technique; change the head and feathers to the boss's gray-barred form
+  - Working pick: Use the named local Round 3 cut-outs as visual-family sources, not as canonically documented parentage; the boss card controls the new silhouette. Draw independent bodies at the plan's 2.5x intended game scale.
+- **EN45**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN12-2.png: the Round 3 Dire Wolf provides tawny brindled fur, pale to gray jowls and lupine skull anatomy only; change posture to an upright wolf warrior
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN13-5.png: the Round 3 Stag Thief provides stag anatomy and living pale hide; move the chest from back to between the antlers and keep it latched
+  - Working pick: Use the named local Round 3 cut-outs as visual-family sources, not as canonically documented parentage; the boss card controls the new silhouette. Draw independent bodies at the plan's 2.5x intended game scale.
+- **EN46**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/refs/cut3/EN12-1.png: the Round 3 Briar Thrall is the exact parent identity: keep the skeletal root husk, amber eyes, twig crown and dead leaf apron
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN12-2.png: the exact Round 3 Dire Wolf parent: preserve the tawny dark-brown coloring, lighter ruff, amber eye and collarless anatomy
+  - Passed in: r5/refs/cut3/EN12-3.png: the exact Round 3 Barkskin Treant parent: match cap palette, shield-side layout, blocky mossy body and root club
+  - Working pick: Use the exact Round 3 parent cut-out from each giant card; redraw the body rather than enlarge the old file. Keep the recognizable silhouette, materials and handed props.
+- **EN47**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/refs/cut3/EN14-1.png: the Round 3 Bog Drowned figure supplies drenched ochre weeds, blue-gray land palette and forward-leaning right-facing gait, not the finished weapon or flesh
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN15-2.png: the Round 3 Swamp Hag gives sodden slate fabric, marsh workwear and the lantern-lit swamp palette, not the straw hat, witch anatomy or lantern as equipment
+  - Passed in: r5/refs/cut3/EN15-3.png: the Round 3 Plague Mosquito is the body family reference: wing root layout, compound eye, six thin legs, needle anatomy and abdomen material
+  - Working pick: Use the named local Round 3 cut-outs as visual-family sources, not as canonically documented parentage; the boss card controls the new silhouette. Draw independent bodies at the plan's 2.5x intended game scale.
+- **EN48**: 2/2 tiles; 2/2 pictures.
+  - Passed in: r5/refs/cut3/EN14-1.png: Round 3 Bog Drowned body palette, drowned soldier anatomy and boathook silhouette; replace ragged commoner with open-helmed skipper while retaining blue-gray swamp skin
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN15-5.png: Round 3 Chest Smuggler supplies the coated hunch and backpack ironwork palette, not its giant pack or hat; retain distinct trade character on the specified mount
+  - Passed in: r5/refs/cut3/EN14-4.png: Round 3 Venom Toad parent for warty coat, throat sac, webbed toes and toad anatomy ONLY; do not copy the spit or pink effects
+  - Working pick: Use the named local Round 3 cut-outs as visual-family sources, not as canonically documented parentage; the boss card controls the new silhouette. Draw independent bodies at the plan's 2.5x intended game scale.
+- **EN49**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r5/refs/cut3/EN14-1.png: the exact Round 3 Bog Drowned parent: preserve ochre rags, blue-gray drowned skin, two-handed iron boat hook and broken wrist chain
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN14-2.png: the exact Round 3 Marsh Leech parent: preserve olive-brown segmentation, mustard-yellow longitudinal stripe and the round tooth rim with no separate eyes
+  - Passed in: r5/refs/cut3/EN14-3.png: the exact Round 3 Mire Troll parent: keep gray-green mottled skin, hooked nose, reed shoulders, rotten log club and rope-lashed plank shield
+  - Working pick: Use the exact Round 3 parent cut-out from each giant card; redraw the body rather than enlarge the old file. Keep the recognizable silhouette, materials and handed props.
+- **EN50**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: refs/cut3/EN16-2.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN16-5.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN17-4.png: parent or family silhouette and materials only, not size
+  - Passed in: gen/EN50-3_t1.png: preserve this exact bird, its head, feather colours, wing pose and game camera; add only the object under its talons
+  - EN50-3, take 1 fault: wrong-subject: talons: The Great Roc's riveted bronze-capped talons are empty; the fluted sandstone column drum named in its card ('heavy riveted bronze talon caps gripping a fluted sandstone column drum', LA4-scorched-wastes.md) is missing.
+- **EN51**: 0/2 tiles; 0/2 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: refs/cut3/EN16-2.png: 1x body scale only; not the design
+- **EN52**: 0/3 tiles; 0/3 pictures.
+  - Passed in: refs/cut3/EN16-1.png: parent silhouette and materials only, not size
+  - Passed in: r3/refs/LA4_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: refs/cut3/EN16-2.png: parent silhouette and materials only, not size
+  - Passed in: refs/cut3/EN16-3.png: parent silhouette and materials only, not size
+  - Passed in: refs/cut3/EN16-1.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN16-2.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN16-2.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN16-3.png: parent or family silhouette and materials only, not size
+- **EN53**: 0/3 tiles; 0/3 pictures.
+  - Passed in: r3/refs/LA5_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: refs/cut3/EN18-1.png: 1x body scale only; not the design
+- **EN54**: 0/2 tiles; 0/2 pictures.
+  - Passed in: r3/refs/LA5_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: r3/refs/ACE1.png: bold ink lines and grounded painted materials only; no figures copied
+  - Passed in: refs/cut3/EN19-4.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN18-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN18-2.png: appearance of each of the two Snow Stalkers pulling the sled only, never the raider or sled
+- **EN55**: 0/3 tiles; 0/3 pictures.
+  - Passed in: refs/cut3/EN18-1.png: parent silhouette and materials only, not size
+  - Passed in: r3/refs/LA5_pick.jpg: terrain's palette and light only; paint no ground
+  - Passed in: refs/cut3/EN1-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN3-3.png: 2.5x boss-and-giant body scale only; not the design
+  - Passed in: r4/refs/cut/KN1-1.png: steep overhead game camera only; no horse or knight
+  - Passed in: refs/cut3/EN18-2.png: parent silhouette and materials only, not size
+  - Passed in: refs/cut3/EN19-1.png: parent silhouette and materials only, not size
+  - Passed in: refs/cut3/EN18-1.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN18-1.png: 1x body scale only; not the design
+  - Passed in: refs/cut3/EN18-2.png: parent or family silhouette and materials only, not size
+  - Passed in: refs/cut3/EN19-1.png: parent or family silhouette and materials only, not size
+- **EN56**: 0/3 tiles; 0/3 pictures.
+- **EN57**: 0/2 tiles; 0/2 pictures.
+- **EN58**: 0/3 tiles; 0/3 pictures.
+- **AT30**: 0/3 tiles; 0/12 pictures.
+- **AT31**: 0/3 tiles; 0/12 pictures.
+- **AT32**: 0/2 tiles; 0/6 pictures.
+- **AT33**: 0/3 tiles; 0/12 pictures.
+- **AT34**: 0/3 tiles; 0/12 pictures.
+- **AT35**: 0/3 tiles; 0/9 pictures.
+- **AT36**: 0/3 tiles; 0/12 pictures.
+- **AT37**: 0/3 tiles; 0/12 pictures.
+- **AT38**: 0/3 tiles; 0/9 pictures.
+- **AT39**: 0/3 tiles; 0/12 pictures.
+- **AT40**: 0/3 tiles; 0/12 pictures.
+- **AT41**: 0/3 tiles; 0/9 pictures.
+- **AT42**: 0/3 tiles; 0/12 pictures.
+- **AT43**: 0/3 tiles; 0/12 pictures.
+- **AT44**: 0/3 tiles; 0/9 pictures.
+- **AT45**: 0/3 tiles; 0/12 pictures.
+- **AT46**: 0/3 tiles; 0/12 pictures.
+- **AT47**: 0/4 tiles; 0/12 pictures.
+- **AT48**: 0/3 tiles; 0/13 pictures.
+- **AT49**: 0/3 tiles; 0/13 pictures.
+- **AT50**: 0/3 tiles; 0/9 pictures.
+- **PR12**: 6/6 tiles; 6/6 pictures.
+  - Passed in: r3/refs/LA1_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r5/gen/FX9-1_m3_t1.png: arena wall shape, overhead camera, relative height, spacing and unfilled interior only; only LA1 keeps its wood and banners
+  - Passed in: r3/refs/LA2_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r3/refs/LA3_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r3/refs/LA4_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r3/refs/LA5_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r3/refs/LA6_pick.jpg: picked land floor and daylight; the PR12-6 retake edited this exact background instead of copying the Keep composition
+  - Passed in: r5/blockouts/PR12-6.png: retake shape-only guide measured from standing FX9-1's projected arena footprint, without carrying its LA1 grass, stream or architecture
+  - Working pick: Use the standing FX9-1 arena footprint on all six lands; only its land materials and floor change.
+  - PR12-6, take 1 fault: wrong-subject: ground floor and fence spikes: Floor is Borderland Keep (LA1 bright green grass, stone bridge, blue stream) instead of Ashen Citadel (LA6 volcanic basalt/ash floor), and the iron spike fence lacks embers.
+- **PR13**: 3/3 tiles; 3/3 pictures.
+  - Passed in: r3/refs/LA2_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r5/refs/cut3/EN22-3.png: Hollow Sentinel matching pale woody root material only; exclude its enormous torso
+  - Passed in: r5/refs/cut3/EN13-1.png: Bramble Pod's woody seed case and thorn silhouette inform these icon glyphs, not an enemy sprite
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/FX8-4_m2_t1.png: FX8-4 midpoint from horse_builder_a's clean FX8 pack, for the stripe footprint, reserved warning border color and broken hatched treatment; localize the terrain and physical residue only
+  - Passed in: r5/refs/cut3/EN12-5.png: fungus visual lineage for the spore residue only; do not include an enemy body
+  - Working pick: Split reserve is a single two-part neutral icon group, one bright and one dim, using the Bramble Pod husk shape. The stripe prop copies the selected FX8-4 outline and previews Sporemother's gray residue on moss.
+  - Plan gap: LA2-blackwood-weald.md, Pictures still needed names split reserve icons without count or morphology. Use the Bramble Pod's existing husk for a neutral paired glyph, not gameplay text.
+- **PR14**: 4/4 tiles; 4/4 pictures.
+  - Passed in: r3/refs/LA3_pick.jpg: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+  - Passed in: r3/refs/ACE1.png: picked ink-and-painted style only; do not copy people, architecture or composition
+  - Passed in: r5/refs/cut3/EN23-3.png: Fen Hydra-Spawn scale and black-green body palette only; do not show the head, body, eyes or neck above water
+  - Passed in: r5/refs/FX8-4_m2_t1.png: FX8-4 midpoint from horse_builder_a's clean FX8 pack, for the stripe footprint, reserved warning border color and broken hatched treatment; localize the terrain and physical residue only
+  - Passed in: r5/refs/cut3/EN23-3.png: Fen Hydra-Spawn palette for acid residue only; no creature
+  - Working pick: For the grouped feeding rim and bank marks, place both bell stands on one patch of the Mire with a separate thin broken neutral bank cue; omit the damaging attack cone so the neutral reading stands alone.
+  - Plan gap: SHEETS-PLAN.md PR14-2 groups the Feeding Reach rim and Empty-Bank Clapper bank-mark examples into one picture; they remain separate cues, not a single new combined gameplay mechanic.
+- **PR15**: 0/5 tiles; 0/5 pictures.
+  - Passed in: r3/refs/LA4_pick.jpg: match the selected land's floor appearance, angle and light where ground is requested
+  - Passed in: r3/refs/ACE1.png: paint and ink treatment only; don't copy its objects
+  - Passed in: refs/cut3/EN16-1.png: specific Sand Skitterer identity, cobalt and gold shell; show it curled, ignited and in the husk state
+- **PR16**: 0/5 tiles; 0/5 pictures.
+- **PR17**: 0/6 tiles; 0/7 pictures.
+- **PR18**: 6/6 tiles; 8/8 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: match the selected land's floor appearance, angle and light where ground is requested
+  - Passed in: r3/refs/ACE1.png: paint and ink treatment only; don't copy its objects
+  - Passed in: refs/LA7-open-floor.png: sole floor texture and placement reference; keep the view tight on open moss
+  - Passed in: gen/PR18-2_m1_t1.png: lock the exact crop, framing, light, camera, ground and object sites; change only the named state
+  - Passed in: gen/PR18-3_m1_t1.png: lock the exact crop, framing, light, camera, ground and object sites; change only the named state
+  - Passed in: blockouts/PR18-6.png: exact count, placement and dash ring geometry; keep all six grey dashed perimeters visible and paint tiny mushrooms around each
+  - PR18-6, take 1 fault: fails-test: six entry marks on LA7 moss: Each mark is only a tiny 4-mushroom tuft with no dashed grey ring, so at game size they blend into the white moss flowers instead of reading as 'six dashed grey entry marks, drawn as tiny toadstool rings' (LA7-gloaming-glade.md). Draw each of the 6 spots as an unmistakable small dashed grey/pale-ivory ring studded with tiny toadstools.
+- **PR19**: 4/4 tiles; 4/4 pictures.
+  - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png: match the selected land's floor appearance, angle and light where ground is requested
+  - Passed in: r3/refs/ACE1.png: paint and ink treatment only; don't copy its objects
+  - Passed in: refs/LA7-open-floor.png: sole floor texture and placement reference; keep the view tight on open moss
+- **PR20**: 0/6 tiles; 0/8 pictures.
+- **PR21**: 0/6 tiles; 0/7 pictures.
+
+## The lords
+- **EN59**: 0/2 tiles; 0/2 pictures.
+- **EN60**: 0/2 tiles; 0/2 pictures.
+- **EN61**: 0/2 tiles; 0/2 pictures.
+- **EN62**: 0/2 tiles; 0/2 pictures.
+- **EN63**: 0/2 tiles; 0/2 pictures.
+- **AT51**: 0/4 tiles; 0/12 pictures.
+- **AT52**: 0/4 tiles; 0/12 pictures.
+- **AT53**: 0/4 tiles; 0/13 pictures.
+- **AT54**: 0/4 tiles; 0/13 pictures.
+- **AT55**: 0/3 tiles; 0/9 pictures.
+- **AT56**: 0/3 tiles; 0/11 pictures.
+- **AT57**: 0/3 tiles; 0/10 pictures.
+- **AT58**: 0/3 tiles; 0/9 pictures.
+- **AT59**: 0/3 tiles; 0/9 pictures.
+- **AT60**: 0/3 tiles; 0/10 pictures.
+- **AT61**: 0/3 tiles; 0/11 pictures.
+- **AT62**: 0/3 tiles; 0/11 pictures.
+- **AT63**: 0/3 tiles; 0/10 pictures.
+- **AT64**: 0/4 tiles; 0/12 pictures.
+- **AT65**: 0/3 tiles; 0/9 pictures.
+- **AT66**: 0/3 tiles; 0/10 pictures.
+- **AT67**: 0/4 tiles; 0/13 pictures.
+- **AT68**: 0/3 tiles; 0/12 pictures.
+- **AT69**: 0/3 tiles; 0/9 pictures.
+- **AT88**: 0/4 tiles; 0/24 pictures.
+- **AT89**: 0/3 tiles; 0/18 pictures.
+
+## Harder versions
+- **EN64**: 0/3 tiles; 0/3 pictures.
+  - Passed in: r5/refs/cut3/EN22-3.png: exact plain EN22-3 cut-out for EN64-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN44-1_t1.png: exact plain EN44-1 cut-out for EN64-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN44-2_t1.png: exact plain EN44-2 cut-out for EN64-3; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - EN64-1 by code: EN22-3
+  - EN64-2 by code: EN44-1
+  - EN64-3 by code: EN44-2
+- **EN65**: 0/3 tiles; 0/3 pictures.
+  - Passed in: r5/gen/EN44-3_t1.png: exact plain EN44-3 cut-out for EN65-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN45-1_t1.png: exact plain EN45-1 cut-out for EN65-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN45-2_t1.png: exact plain EN45-2 cut-out for EN65-3; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - EN65-1 by code: EN44-3
+  - EN65-2 by code: EN45-1
+  - EN65-3 by code: EN45-2
+- **EN66**: 0/3 tiles; 0/3 pictures.
+  - Passed in: r5/gen/EN47-1_t1.png: exact plain EN47-1 cut-out for EN66-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN23-3.png: exact plain EN23-3 cut-out for EN66-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN47-2_t1.png: exact plain EN47-2 cut-out for EN66-3; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - EN66-1 by code: EN47-1
+  - EN66-2 by code: EN23-3
+  - EN66-3 by code: EN47-2
+- **EN67**: 0/3 tiles; 0/3 pictures.
+  - Passed in: r5/gen/EN47-3_t1.png: exact plain EN47-3 cut-out for EN67-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN48-1_t1.png: exact plain EN48-1 cut-out for EN67-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/gen/EN48-2_t1.png: exact plain EN48-2 cut-out for EN67-3; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - EN67-1 by code: EN47-3
+  - EN67-2 by code: EN48-1
+  - EN67-3 by code: EN48-2
+- **EN68**: 0/3 tiles; 0/3 pictures.
+- **EN69**: 0/3 tiles; 0/3 pictures.
+- **EN70**: 0/3 tiles; 0/3 pictures.
+- **EN71**: 0/3 tiles; 0/3 pictures.
+- **EN72**: 0/3 tiles; 0/3 pictures.
+- **EN73**: 0/3 tiles; 0/3 pictures.
+- **EN74**: 0/3 tiles; 0/3 pictures.
+- **EN75**: 0/3 tiles; 0/3 pictures.
+- **EN76**: 0/3 tiles; 0/3 pictures.
+- **EN77**: 0/3 tiles; 0/3 pictures.
+- **AT70**: 0/3 tiles; 0/9 pictures.
+- **AT71**: 0/3 tiles; 0/9 pictures.
+- **AT72**: 0/3 tiles; 0/9 pictures.
+- **AT73**: 0/3 tiles; 0/9 pictures.
+- **AT74**: 0/3 tiles; 0/9 pictures.
+- **AT75**: 0/3 tiles; 0/9 pictures.
+- **AT76**: 0/3 tiles; 0/9 pictures.
+- **AT77**: 0/3 tiles; 0/9 pictures.
+- **AT78**: 0/3 tiles; 0/9 pictures.
+- **AT79**: 0/3 tiles; 0/9 pictures.
+- **AT80**: 0/3 tiles; 0/9 pictures.
+- **AT81**: 0/3 tiles; 0/9 pictures.
+- **AT82**: 0/3 tiles; 0/9 pictures.
+- **AT83**: 0/3 tiles; 0/9 pictures.
+- **EN78**: 0/5 tiles; 0/5 pictures.
+  - Passed in: r5/refs/cut3/EN12-1.png: exact plain EN12-1 cut-out for EN78-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN12-2.png: exact plain EN12-2 cut-out for EN78-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN12-3.png: exact plain EN12-3 cut-out for EN78-3; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN12-4.png: exact plain EN12-4 cut-out for EN78-4; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN12-5.png: exact plain EN12-5 cut-out for EN78-5; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - Plan gap: BALANCE-feel.md enemy size table: the roster's 1.4x entries are Heavy for drawn length even where their separate health class is Medium or Light. The roster health subtype distinguishes 1x entries; Fodder takes its dedicated scale from BALANCE-feel.md.
+  - EN78-1 by code: EN12-1
+  - EN78-2 by code: EN12-2
+  - EN78-3 by code: EN12-3
+  - EN78-4 by code: EN12-4
+  - EN78-5 by code: EN12-5
+- **EN79**: 0/5 tiles; 0/5 pictures.
+  - Passed in: r5/refs/cut3/EN13-1.png: exact plain EN13-1 cut-out for EN79-1; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN13-2.png: exact plain EN13-2 cut-out for EN79-2; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN13-3.png: exact plain EN13-3 cut-out for EN79-3; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN13-4.png: exact plain EN13-4 cut-out for EN79-4; retain all parts and pose except the written tier change.
+  - Passed in: r5/refs/cut3/EN13-5.png: exact plain EN13-5 cut-out for EN79-5; retain all parts and pose except the written tier change.
+  - Working pick: Phase/tier colour is confined to the specified upgrades. Original pose, anatomy and silhouette stay fixed unless the owning card changes a piece. Game size is set by code, not by the picture.
+  - Plan gap: BALANCE-feel.md enemy size table: the roster's 1.4x entries are Heavy for drawn length even where their separate health class is Medium or Light. The roster health subtype distinguishes 1x entries; Fodder takes its dedicated scale from BALANCE-feel.md.
+  - EN79-1 by code: EN13-1
+  - EN79-2 by code: EN13-2
+  - EN79-3 by code: EN13-3
+  - EN79-4 by code: EN13-4
+  - EN79-5 by code: EN13-5
+- **EN80**: 0/5 tiles; 0/5 pictures.
+- **EN81**: 0/5 tiles; 0/5 pictures.
+- **EN82**: 0/5 tiles; 0/5 pictures.
+- **EN83**: 0/5 tiles; 0/5 pictures.
+- **EN84**: 0/5 tiles; 0/5 pictures.
+- **EN85**: 0/5 tiles; 0/5 pictures.
+- **EN86**: 0/5 tiles; 0/5 pictures.
+- **EN87**: 0/5 tiles; 0/5 pictures.
+- **EN88**: 0/5 tiles; 0/5 pictures.
+- **EN89**: 0/5 tiles; 0/5 pictures.
+- **EN90**: 0/5 tiles; 0/5 pictures.
+- **EN91**: 0/5 tiles; 0/5 pictures.
+- **EN92**: 0/6 tiles; 0/6 pictures.
+- **EN93**: 0/6 tiles; 0/6 pictures.
+- **EN94**: 0/4 tiles; 0/4 pictures.
+- **AT90**: 0/6 tiles; 0/18 pictures.
+- **AT91**: 0/6 tiles; 0/18 pictures.
+- **AT92**: 0/4 tiles; 0/12 pictures.

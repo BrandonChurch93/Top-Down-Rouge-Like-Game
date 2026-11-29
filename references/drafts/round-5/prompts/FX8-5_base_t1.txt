@@ -1,0 +1,13 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: a clean base view of open sunlit ground with the figures below, and no danger mark drawn yet.
+
+GROUND (image 1): use image 1's land: sunlit grass, worn dirt and scattered old flagstones, soft daylight, and its steep three-quarter top-down camera (about 65 degrees looking down). Show a closer patch of that same open ground, so the mounted knight is about one fifth of the picture's height. Keep the middle of the picture open: ruins and flowers only near the top and bottom edges. Do not copy image 1's layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+KNIGHT (image 3): the mounted knight in his game view. Match image 3's exact design: silver plate armour with gold trim, crimson plume, crimson cloak with a gold sunburst, brown warhorse with a crimson-and-gold saddle cloth, lance. His crimson stays true deep crimson. Ignore image 3's background.
+
+ENEMY (image 4): the Brigand Crossbowman: a hooded brigand in a green hooded cloak and leather, aiming a heavy crossbow from the shoulder; at game size, about two thirds as tall as the mounted knight. Match image 4's exact design. Ignore image 4's grey background.
+
+COMPOSITION: The Brigand Crossbowman stands near the left edge, about one sixth of the way in, vertically centred, facing right, crossbow levelled at the knight. The mounted knight rides right, standing about two thirds of the way across, on the same line, right on the crossbow's line of aim. Keep the ground between them flat and open. No danger mark, no lines, no arrows.
+
+No magenta, pink or rose anywhere in the picture. No text, no letters, no numbers, no interface, no health bars, no border, no frame.

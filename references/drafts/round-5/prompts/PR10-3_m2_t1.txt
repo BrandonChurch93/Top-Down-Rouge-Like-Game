@@ -1,0 +1,6 @@
+Great barrel fuse states. Same great upright barrel and top hardware, exact same camera and flags. Leftmost tip dark and spent, the middle and rightmost still burning amber. Keep all three locations and only two lights.
+
+One 16:9 gameplay art reference, three-quarter top-down camera facing right, original hand-painted dark medieval game asset art, calm playable daylight. Borderland Keep grass and worn square flags. The prop reads at game size, with generous crop margin. No actor or horse, no HUD unless an attached target bar is explicitly requested, no text or margin. No pink, magenta, rose or purple. No hostile visualization unless this prompt expressly specifies a reserved danger rim.
+
+Reference 1: Exact image to edit. Preserve shot, framing, camera, ground features and placement. Change only the cue or object identified in the moment. No redraw of unaffected pixels.
+Edit reference 1 as a single image, do not make a fresh composition. Pixel-identical floor and camera outside the localized change. Return only this moment; do not include the previous or next moment in the output.

@@ -1,0 +1,5 @@
+One picture: Lantern Courtier. Size: boss size, about 1.6 L across with the gown spread, 2.2 L tall, slender.
+
+This is a 2.5x enemy. Compare the body height with the provided body-scale references. Subject faces right in the game's steep three-quarter overhead view. Image 1: terrain's palette and light only; paint no ground. Image 2: 1x body scale only; not the design. Image 3: 2.5x boss-and-giant body scale only; not the design. Image 4: steep overhead game camera only; no horse or knight. Image 5: bold ink lines and grounded painted materials only; no figures copied.
+
+One subject, fully inside the frame and centered with conspicuous transparent padding on all sides. True alpha, no floor, background, scenery, ground shadow or separate side studies. Painted material texture and bold readable ink silhouette. No pink, magenta, enemy warning marks, effects other than the described prop, labels, text, borders, interface, or extra figures.

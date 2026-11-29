@@ -1,0 +1,7 @@
+Rolling keg. A single small squat oak keg on its side on open brown-gray flags, with dark iron hoops, one long pale stave as orientation anchor, and one small fictional fuse nub with a quiet amber ember. Its barrel axis runs diagonally up-left to down-right, its rolling direction is screen RIGHT. In this first position the pale stave is at twelve o'clock.
+
+One 16:9 gameplay art reference, three-quarter top-down camera facing right, original hand-painted dark medieval game asset art, calm playable daylight. Borderland Keep grass and worn square flags. The prop reads at game size, with generous crop margin. No actor or horse, no HUD unless an attached target bar is explicitly requested, no text or margin. No pink, magenta, rose or purple. No hostile visualization unless this prompt expressly specifies a reserved danger rim.
+
+Reference 1: picked land floor and daylight, only; use its terrain materials, not a set piece or cast
+Reference 2: match the Badger's small oak keg and hardware only; exclude the boss
+Reference 3: picked ink-and-painted style only; do not copy people, architecture or composition

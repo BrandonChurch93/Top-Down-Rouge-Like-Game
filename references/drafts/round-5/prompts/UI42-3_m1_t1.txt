@@ -1,0 +1,26 @@
+Full-bleed tall upright smartphone portrait layout (exact 1179 by 2556 aspect proportions, matching image 4 edge to edge with NO black bars). Compact Codex header bar at top ('CODEX' + tabs 'ARMOURY' active, 'BESTIARY', 'ACHIEVEMENTS'). Below it, the four section tabs ('Weapons' active, 'Evolved Forms', 'Relics', 'Fusions') and the 5-by-3 weapon grid (rows 1-2 lit, row 3 all five dark padlocked slots) in the upper half; below the grid, the full-width Greatsword detail panel, Crimson Oath evolution recipe, and bottom unseen found-weapon lock note cleanly stacked.
+
+Hand-painted medieval dark-fantasy game menu screen for the Codex Armoury (Save A early save, no found weapons revealed yet), matching the exact dark riveted iron frames, warm antique gold hairline trim, bronze corner studs, crimson pointed-sunburst wax seal with paired gold laurel leaves, gold focus ring, iron padlocks, parchment card style, and crisp ivory/gold serif lettering from image 1 (the kit swatch UI47-1).
+Image 2 (the old Armoury screen UI7-1) is for the two-pane grid-left / recipe-right layout composition ONLY — its old UI1-1 kit, "DEEDS" tab, unexplained coloured borders, bottom fusion row, and "CLEAR LEVEL 8" lock bar are STALE and MUST NOT be copied.
+Image 3 is the 6-by-3 icon reference board (no text) giving exact painted icons in order: Row 1: 1 Greatsword, 2 Knight's Lance, 3 Spiked Flail, 4 Longbow, 5 Fireball, 6 Frost Horn; Row 2: 7 Iron Bulwark, 8 Thunder Bell, 9 Censer, 10 Blight Curse, 11 Pyre Nova (flaming ring), 12 Rune Stones; Row 3: 13 Whetstone, 14 Hourglass, 15 Crimson Oath (blazing curved evolved sword), 16 Pyre of Kings, 17 Unbroken Charge.
+
+Exact UI regions and text (every word copied character for character):
+- Top Codex header bar: left gold back-arrow button, crimson wax seal with gold laurel leaves and gold serif "CODEX", three sibling tabs in order: "ARMOURY" (active burnished gold), "BESTIARY" (inactive dark iron), "ACHIEVEMENTS" (inactive dark iron). NO coin counter, NO wallet.
+- Left pane (Armoury index):
+  - Directly above the grid, four neat section tabs side by side: "Weapons" (active gold-highlighted tab), "Evolved Forms", "Relics", "Fusions".
+  - Below the four tabs, a 5-column by 3-row (15 visible slots) dark-iron weapon grid with a slim gold vertical scrollbar on its right edge (indicating continuation to all 18 weapons). ALL tile frames use uniform dark iron borders — NO rarity-coloured rims!
+    - Row 1 (5 lit painted weapon icons from image 3 #1 to #5): slot 1 Greatsword (selected with bright warm gold focus ring), slot 2 Knight's Lance, slot 3 Spiked Flail, slot 4 Longbow, slot 5 Fireball.
+    - Row 2 (5 lit painted weapon icons from image 3 #6 to #10): slot 6 Frost Horn, slot 7 Iron Bulwark, slot 8 Thunder Bell, slot 9 Censer, slot 10 Blight Curse.
+    - Row 3 (5 unseen found-weapon slots, slots 11 to 15): ALL FIVE are dark shadowed silhouette tiles with neat iron padlocks (NO lit Pyre Nova or Rune Stones icons in Save A!).
+- Right pane (Selected weapon detail & evolution recipe, NO Buy button anywhere):
+  - Top detail header: Greatsword icon (#1 from image 3) on a small parchment card on the left; beside it gold serif title "GREATSWORD", small dark-iron element pill "Steel", and crisp ivory description line: "Cuts left, then right, across your front. Bleeds."
+  - Evolution recipe panel (titled with a small header "Evolved Forms"): shows three square icons linked by "+" and a gold right arrow "→" — [Greatsword icon #1] labelled "Greatsword" + [Whetstone icon #13] labelled "Whetstone" → [Crimson Oath icon #15] labelled "Crimson Oath". Directly below the recipe icons, two crisp ivory lines:
+    "Greatsword at rank 5 with Whetstone"
+    "Rank 5 and a chest"
+  - Bottom unseen found-weapon note bar (replacing stale CLEAR LEVEL 8): dark iron sub-panel with a small dark silhouette icon with an iron padlock on the left, and two crisp ivory lines on the right:
+    "Not yet found"
+    "Found on Borderland Keep • Level 5"
+
+Every single allowed word on this screen (and NO other text anywhere): "CODEX", "ARMOURY", "BESTIARY", "ACHIEVEMENTS", "Weapons", "Evolved Forms", "Relics", "Fusions", "GREATSWORD", "Steel", "Cuts left, then right, across your front. Bleeds.", "Greatsword", "Whetstone", "Crimson Oath", "Greatsword at rank 5 with Whetstone", "Rank 5 and a chest", "Not yet found", "Found on Borderland Keep • Level 5".
+FORBIDDEN WORDS AND ELEMENTS (must NOT appear anywhere): NO "DEEDS", NO "CLEAR LEVEL 8", NO "UNBROKEN CHARGE", NO "KNIGHT'S LANCE" text, NO "IRON BULWARK" text, NO "BUY", NO gold coin wallet, NO prices, NO green/blue/purple/orange rarity-coloured tile borders, NO "ROUGELITE".
+Every letter must be sharp, high-contrast, properly spaced, and spelled exactly as quoted. No watermark or extra text.

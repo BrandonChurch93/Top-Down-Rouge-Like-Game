@@ -1,0 +1,7 @@
+Arena wall breaking into experience gems. A full standing low circular Keep arena palisade of sharpened weathered timber stakes and a few torn slate-blue banners. Match the exact footprint and ground of reference 1, whose wall is still standing. Whole ellipse in shot. No gems yet.
+
+Single opaque 16:9 direct gameplay reference, fixed three-quarter overhead game camera, daytime Borderland Keep grass and worn flagstone like the terrain reference. Leave most of the background quiet. Original painted dark medieval game art, crisp outline and calm readable daylight. This cue does not hurt. Use only low-chroma graphite, stone gray, weathered tan, neutral ivory, or a clear blue confined to established banners or XP. Absolutely no red, crimson, rose, pink, magenta, purple, strong warning glow, or damage overlay anywhere, even in the distance. Ground and grass remain fully readable throughout; no region of the play area is filled. No actor, mount, HUD, words, margins, panel edges, or extra symbols.
+
+Reference 1: exact Keep wall footprint, staging, camera and floor to preserve
+Reference 2: gem design from the drawn run screen UI2-1 take 2 only: small cyan, bright faceted diamond with deep blue underside; do not copy crop framing
+Reference 3: picked land floor and daylight, only; use its terrain materials, not a set piece or cast

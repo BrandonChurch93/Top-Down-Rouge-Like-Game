@@ -1,0 +1,19 @@
+A single enemy cut-out for a 2D top-down action video game: the Thurifer, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 3 is a 2.5x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+
+SIZE: the Thurifer is a 2.5x body of this game: exactly the size class of the 2.5x enemy (IMAGE 3), 2.5 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: three-quarter view facing to the right, seen slightly from above as in play.
+
+THE LOOK: a towering hooded prelate in midnight-navy robes with tarnished gold bands down the front; the hood is deep and only a gold-lit chin shows inside it. Thin dark hands. A long chain of blackened bronze runs from his right hand to a great censer, a blackened bronze sphere pierced with star-shaped holes, its blazing core warm amber showing through them. Smoke rises from the censer in thin straight threads.
+
+SIZE IN THE GAME: boss size, about 1.6 L across the robes and 2.4 L tall. (1 L is one horse's body length). Read at a glance: a towering hooded prelate, only a gold-lit chin in the hood, the long blackened-bronze chain from the right hand to one great censer sphere pierced with star-shaped holes, its core warm amber (never pink), thin straight threads of smoke rising from it. One censer only (the plain form). The censer and chain count as part of the figure and stay inside the picture.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

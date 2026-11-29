@@ -1,0 +1,17 @@
+A single enemy cut-out for a 2D top-down action video game: the Standard of Dawn, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is a code-made size guide only: the grey rounded shape marks where the figure stands and how tall it is. The figure's highest point touches the top of the grey shape and its lowest point (feet, base or lowest part) the bottom of it, so the figure stands about 34% of the picture's height. Never draw the grey shape, the ellipse or any box; the background stays transparent.
+IMAGE 2 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 3 is a 1x enemy of this game and IMAGE 4 a 2.5x enemy, passed in for size only: do not draw them and do not copy their designs, colours or species.
+IMAGE 5 is the knight on his horse in the game's camera view, passed in for the camera angle only: three-quarter top-down, looking down at about 45 degrees, figure facing down toward the viewer and slightly to the right. Do not draw the knight or the horse.
+
+SIZE: the Standard of Dawn is a 1x body of this game: the same size class as IMAGE 3; at this picture's scale it stands about 34% of the picture's height, as IMAGE 1 marks.
+
+THE LOOK: Tall rigid dark-bronze statue bearing a towering deep-navy and burnished-gold embroidered sun-standard crowned with a rotating three-ring bronze astrolabe. Outline contrast against Choir Cantor and Seraph of the Choir: reads as an asymmetric L-shaped silhouette with a wide rectangular banner slab hanging far out to one side from a tall mast topped with a spherical astrolabe and no wings or head halo, contrasting a heavy blackened-bronze body against a broad bright-gold-bordered banner field.
+
+The mast and its astrolabe count in the figure's height: the astrolabe's top touches the top of the grey shape; the banner hangs out to one side beyond the grey shape's width.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

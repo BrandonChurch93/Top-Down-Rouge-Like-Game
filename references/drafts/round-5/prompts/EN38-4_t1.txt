@@ -1,0 +1,20 @@
+A single enemy cut-out for a 2D top-down action video game: the Giant Sun-Wheel, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 2 is a 1x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 3 is a 2.5x enemy of this game, passed in for size only: do not draw it and do not copy its design, colours or species.
+IMAGE 4 is the knight on his horse in the game's camera view, passed in for the camera angle only: seen slightly from above, as in play. Do not draw the knight or the horse.
+IMAGE 5 is the regular Sun-Wheel of this game, the body this giant grows from: keep its design, colours and parts, drawn as the giant described below. Do not draw the small one.
+
+SIZE: the Giant Sun-Wheel is a 2.5x body of this game: exactly the size class of the 2.5x enemy (IMAGE 3), 2.5 times the height of the 1x enemy (IMAGE 2). Show that scale in the drawing: the same outline weight and the same size of detail as those enemies, so a bigger body carries more detail, not thicker lines.
+
+VIEW: the wheel stands upright on its rim, seen on edge in three-quarter view turned to the right and slightly from above, so its face with the hub eye still reads.
+
+THE LOOK: A bladed wheel of blackened bronze and gold, six spokes, a dark stone eye at the hub. At giant size: the rim's blades are notched, gold on the edges; the eye in the hub turns to follow the rider.
+
+Read at a glance: exactly six notched blade-spokes, gold on their edges, one carved dark-stone eye in the hub. No rider, no legs, no arms.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.

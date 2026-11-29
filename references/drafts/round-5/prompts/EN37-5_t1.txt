@@ -1,0 +1,17 @@
+A single enemy cut-out for a 2D top-down action video game: the Winged Sentinel, one figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is a code-made size guide only: the grey rounded shape marks where the figure stands and how tall it is. The figure's highest point touches the top of the grey shape and its lowest point (feet, base or lowest part) the bottom of it, so the figure stands about 34% of the picture's height. Never draw the grey shape, the ellipse or any box; the background stays transparent.
+IMAGE 2 is this game's land Dawnreach Terrace, for drawing style and light only: bold crisp black ink outlines, strong colour, fine painted detail, warm morning sun from the upper left as on that terrace. Do not draw any of its floor or scenery.
+IMAGE 3 is a 1x enemy of this game and IMAGE 4 a 2.5x enemy, passed in for size only: do not draw them and do not copy their designs, colours or species.
+IMAGE 5 is the knight on his horse in the game's camera view, passed in for the camera angle only: three-quarter top-down, looking down at about 45 degrees, figure facing down toward the viewer and slightly to the right. Do not draw the knight or the horse.
+
+SIZE: the Winged Sentinel is a 1x body of this game: the same size class as IMAGE 3; at this picture's scale it stands about 34% of the picture's height, as IMAGE 1 marks.
+
+THE LOOK: Faceless dark-bronze angelic construct with sweeping blackened-feather iron wings, a blindfold iron halo locked across its brow, and a long executioner's spear pointed downward in flight.
+
+Read at a glance: a flying figure, wings spread wide and dark (blackened iron feathers, not white), the iron halo worn as a band across where the eyes would be, the long spear held point-down below it. Its wing tips may reach a little beyond the grey shape's sides.
+
+COLOUR: the figure keeps a heavy dark value (dark slate, obsidian, blackened bronze, midnight navy) with tarnished or burnished gold accents, so it reads dark against a pale marble floor. No white-on-white, and no magenta, pink, rose or crimson-pink anywhere.
+
+CUT-OUT RULES: one figure only, entire figure inside the picture with clear transparent space all round, nothing cut off. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame, no interface.
