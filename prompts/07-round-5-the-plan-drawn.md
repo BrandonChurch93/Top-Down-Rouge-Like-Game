@@ -1,6 +1,6 @@
 # Prompt: Round 5, the plan drawn
 
-Written by Project Planner on Nov 28, 2026, about 9:14 PM Mountain Time, for Brandon to paste into the reference chat, Rouge lite Game (Planning). His words of about 5:20 PM MT that day: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like." [finalize views = finalized views] The plan the pictures follow is in `game-plan/`. The sheet-by-sheet detail is in `references/SHEETS-PLAN.md`, section 10. Nothing is drawn until he pastes this. Kept here for the record.
+Written by Project Planner on Nov 28, 2026, about 9:11 PM Mountain Time, for Brandon to paste into the reference chat, Rouge lite Game (Planning). His words of about 5:20 PM MT that day: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like." [finalize views = finalized views] The plan the pictures follow is in `game-plan/`. The sheet-by-sheet detail is in `references/SHEETS-PLAN.md`, section 10. Nothing is drawn until he pastes this. Kept here for the record.
 
 ```text
 REFERENCE RUN

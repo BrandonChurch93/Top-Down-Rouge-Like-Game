@@ -45,7 +45,7 @@ Brandon picked the name Dusk Knight between about 4:05 and 4:08 PM MT, Nov 28, 2
 
 Open because of the pick, and listed in `PLAN.md` under Open, for Brandon: whether the repo on GitHub is renamed; the reference chat's title, which is his to change; the title's lettering, which no sheet has drawn as a design of its own.
 
-## Update of Nov 28, 2026, about 9:14 PM MT: the game plan is written
+## Update of Nov 28, 2026, about 9:11 PM MT: the game plan is written
 
 Brandon asked at about 5:20 PM MT, Nov 28, 2026, for a finalized plan for the game, and set the bar for it at about 5:42 PM MT. His words are whole in `PLAN.md` under those times. The plan is in `game-plan/`, and `game-plan/README.md` is the way in. Everything in it is Project Planner's recommendation unless a line gives his words, and he has not read it yet.
 

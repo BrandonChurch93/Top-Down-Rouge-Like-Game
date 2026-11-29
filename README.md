@@ -4,7 +4,7 @@ Brandon Church's top-down roguelite. He picked the name on Nov 28, 2026, between
 
 Older names still on files here: Rouge lite Game and Rougelite-Game, the two titles the reference chat has had, on that chat's files; and Top-Down Roguelike, the working title before the pick, on Project Planner's earlier files. `PLAN.md`, under Name, says where each stands. The repo itself is still named Top-Down-Rouge-Like-Game.
 
-Stage: (Planning). Four reference rounds are done; Round 4 ended with 143 of 143 tiles on 35 sheets (STATED by its README). The plan for the game was written on Nov 28, 2026, between about 5:20 and 9:14 PM MT, and is in `game-plan/`. It is Project Planner's recommendation, and Brandon has not read it yet. The prompt for a fifth reference round, which draws the plan, is written (`prompts/07-round-5-the-plan-drawn.md`) and not started; Brandon starts it. No build kit is written, no build chat is started, and no part of the game is built yet.
+Stage: (Planning). Four reference rounds are done; Round 4 ended with 143 of 143 tiles on 35 sheets (STATED by its README). The plan for the game was written on Nov 28, 2026, between about 5:20 and 9:11 PM MT, and is in `game-plan/`. It is Project Planner's recommendation, and Brandon has not read it yet. The prompt for a fifth reference round, which draws the plan, is written (`prompts/07-round-5-the-plan-drawn.md`) and not started; Brandon starts it. No build kit is written, no build chat is started, and no part of the game is built yet.
 
 ## Read in this order
 

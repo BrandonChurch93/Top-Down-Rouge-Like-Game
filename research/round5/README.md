@@ -1,6 +1,6 @@
 # Round 5 research: how the game plan was checked
 
-The plan is in `game-plan/`. This folder holds what was written around it on Nov 28, 2026, between about 5:20 and 9:14 PM MT: the reviewers' reports, the scripts that were run, the decision on what Round 5 draws, and the briefs the helpers were given. It is kept for the record. A build reads `game-plan/`, not this folder.
+The plan is in `game-plan/`. This folder holds what was written around it on Nov 28, 2026, between about 5:20 and 9:11 PM MT: the reviewers' reports, the scripts that were run, the decision on what Round 5 draws, and the briefs the helpers were given. It is kept for the record. A build reads `game-plan/`, not this folder.
 
 Nothing in this folder is Brandon's unless it is in quotation marks with a date. His words are whole in `PLAN.md`.
 

@@ -26,7 +26,7 @@ Where the name stands in the files:
 
 - This update writes Dusk Knight into the plan, the README, the open-items list and the name check's record.
 - The reference chat's title read Rouge lite Game (Planning) at 4:10 PM MT, Nov 28 (MEASURED). Under the house rule on project names a chat's title is the project's name, and Brandon keeps the titles. So that chat's files and its page follow its title, not this pick: its Round 3 and Round 4 files carry the prefix Rouge lite Game. The Round 4 prompt has the round's files and the page's heading use the title as it read when the round started (MEASURED: `prompts/05-round-4-changes.md`), and the note of Nov 28 for that chat leaves that as it is. Project Planner proposes that a change of title during the round is carried into the file names after the round's last push, not during it. It has renamed files to match its title once already (MEASURED: its commit of 3:20 PM MT, Nov 28, renamed Round 3's files). Its files of Rounds 1 and 2, of the motion test and of the Blender test keep the prefix Rougelite-Game, the title it had when they were made (MEASURED: `references/drafts/README.md` and the file names).
-- The title word drawn inside the pictures has been Round 3's placeholder, ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed the main menu sheet (`UI10`) at 0 of 4 tiles complete (MEASURED). Project Planner wrote a short note for Brandon to paste into the reference chat (`prompts/06-round-4-name.md`). The note proposes DUSK KNIGHT in place of ROUGELITE on the four main menu tiles. UNKNOWN here: whether and when he pasted it. Added at about 9:14 PM MT, Nov 28: Round 4 ended with the placeholder on all four main menu tiles (MEASURED from the pictures: `game-plan/SCREENS-menus.md`). Round 5 draws the title with the name on sheet `UI32`.
+- The title word drawn inside the pictures has been Round 3's placeholder, ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed the main menu sheet (`UI10`) at 0 of 4 tiles complete (MEASURED). Project Planner wrote a short note for Brandon to paste into the reference chat (`prompts/06-round-4-name.md`). The note proposes DUSK KNIGHT in place of ROUGELITE on the four main menu tiles. UNKNOWN here: whether and when he pasted it. Added at about 9:11 PM MT, Nov 28: Round 4 ended with the placeholder on all four main menu tiles (MEASURED from the pictures: `game-plan/SCREENS-menus.md`). Round 5 draws the title with the name on sheet `UI32`.
 - The repo on GitHub is named Top-Down-Rouge-Like-Game. He said to update the repo; he did not say to rename it. Whether it is renamed is under Open, for Brandon.
 - Five of Project Planner's files written before the pick keep Top-Down Roguelike in their names for now, all under `research/`. Other files here point to them by name. Three of the five, the check sheets in `research/round4/`, are named in `research/round4/PICTURE-CHECKS.md`, which the Round 4 prompt tells the reference chat to read, and in `research/round4/ROUND4-ANSWERS.md`, which section 9 of the sheets plan points to. Project Planner proposes renaming the five in one commit, together with every line that points to them, after Round 4's last push, so that no pointer breaks during the run. The same commit would change the headings of Project Planner's documents that still open with the working title.
 - Project Planner's new exported files start with Dusk Knight. Files that are part of the repo's own structure keep their plain names (`PLAN.md`, `prompts/06-round-4-name.md`).
@@ -70,7 +70,7 @@ Project Planner's reason for 10 levels per landscape, as given to Brandon: the l
 
 Both games Brandon named use 6 weapon slots and 6 passive slots and offer 3 cards on level up (STATED by guides and wikis; sources in the research file). Whether this game keeps those numbers is not settled.
 
-Update of Nov 28, 2026, about 9:14 PM MT. The table above is left as it stood on Nov 27. The game plan (`game-plan/`) works with the counts below. A row that does not give his words is Project Planner's working number, and he can change it.
+Update of Nov 28, 2026, about 9:11 PM MT. The table above is left as it stood on Nov 27. The game plan (`game-plan/`) works with the counts below. A row that does not give his words is Project Planner's working number, and he can change it.
 
 | What | Count in the game plan | Whose |
 |---|---|---|
@@ -480,7 +480,7 @@ Readings (Project Planner's, not his words):
 - "what all the enemy attacks are going to look like" and "especially the animation side": every attack in the plan is written as key poses (the warning, the strike, the recovery) with its times and its danger mark, and Round 5 draws them as strips. A strip of stills cannot show timing. Project Planner again proposes a small moving preview, of four attacks, and asks him; it is not in the prompt.
 - "our agent" is read as the agent of the build chat. No build chat is started and no kit is written. Both wait for his word.
 
-What Project Planner did, between 5:20 and 9:14 PM MT:
+What Project Planner did, between 5:20 and 9:11 PM MT:
 
 - Wrote the plan as 24 files in `game-plan/` (16 parts, and one file of boss cards for each of the 8 lands): the rules of the game, the exact order of every edge case, every word the player reads, every store item, mount, achievement and Bestiary entry, every setting, every number, every enemy with its attacks, every boss and lord, and every screen. `game-plan/README.md` gives the plan in brief and says where each thing is.
 - How it was written: by helpers on three models. The files were then read by reviewers that had not written them: decision audits, consistency reviews, two build-readiness walks and an audit of the numbers, with second passes after the fixes. The reports are in `research/round5/`. Where two files disagreed, Project Planner ruled; the 94 rulings are in `game-plan/LEAD-RULINGS.md`. They are Project Planner's decisions, not his.
@@ -512,7 +512,7 @@ What Project Planner did with it:
 
 ## Open, for Brandon
 
-Brought up to date at about 9:14 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
+Brought up to date at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
 
 What only he can decide:
 
