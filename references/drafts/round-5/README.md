@@ -1,5 +1,5 @@
 # Round 5 reference drafts
-Updated Nov 29, 2026, 11:47 AM MT. Nothing here is approved or locked.
+Updated Nov 29, 2026, 12:50 PM MT. Nothing here is approved or locked.
 The project's file title is Rouge lite Game; the title inside the pictures is DUSK KNIGHT.
 ## Counts (MEASURED)
 - 811/811 tiles complete, 216/216 sheets showing art, 2545/2545 required pictures shown; 0 still to come.
@@ -13,20 +13,27 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
 - Game-size illustrations, colour readings, and strip-test measurements are separately labelled; coded views are not drawn views.
 - Pipeline working tests: compare each moment with moment 1. Floor RGB mean absolute difference is at most 9/255 (three least-changing of four outer 12% bands, excluding visible danger pixels by default; when annotated, at least 30% known floor). Silhouette change after centring verified masks is at least 3.5%; body motion is separate. Unverified silhouette masks and cue regions are labelled UNKNOWN.
 ## Working picks from the round state
-- View size: Recommended (324 square L; MEASURED by code 80.0 px per L on the computer, 96.4 px per L on the upright phone) is root's working pick for the run screens (UI19 to UI31, UI51 to UI54), the size check UI49 and the finished views SC7 and SC8, because Brandon had not picked a size when the menus of group 1 were drawn (11:00 AM MT, Nov 29). It is named on each tile. If he picks Close or Wide, those pictures are drawn again at it as new takes and the by-code checks are made again by code.
+- View size: PICKED BY BRANDON at about 12:24 PM MT, Nov 29. His words: "Pick the Recommended view size for the Round 5 run screens". Recommended (324 square L; MEASURED by code 80.0 px per L on the computer, 96.4 px per L on the upright phone) is the size the run screens (UI19 to UI31, UI51 to UI54), the size check UI49 and the finished views SC7 and SC8 were already drawn at: it was root's working pick from 11:00 AM MT, because he had not picked when the menus of group 1 were drawn, until he picked it. Nothing was drawn again and no by-code check changed. The tiles now read `picked by Brandon, Nov 29`, and UI50-1 and UI50-2 carry the mark.
 - Clean originals are kept as WebP (quality 92, same size, transparency kept), not PNG: 2,545 PNGs are about 6 GB, more than the repo or the shared disk can hold.
 - Reviewers: painter_ef leads; painter_cd is the second reviewer. A written fault from either is a review by a fresh reviewer who sees the style references.
 - True-size run screens: each is an edit of a fight frame built by code at the exact device pixels (`r5/tools/playview.py`, seed 742), so bodies keep their plan sizes; UI49 and UI50 are made wholly by code and their counts are MEASURED.
-- The run screens were not generated until the last menu picture of group 1 existed (11:00 AM MT), as the brief orders; they were then drawn at the working pick.
+- The run screens were not generated until the last menu picture of group 1 existed (11:00 AM MT), as the brief orders; they were then drawn at Recommended, the working pick at that hour and Brandon's pick since about 12:24 PM MT.
 - Round 5 has a page of its own; the first page keeps its address and holds Rounds 3 and 4; each links to the other. Cause, MEASURED: the host takes at most 5,000 files for one page, and the one page had grown to 6,169 files, so the upload of 11:44 AM MT left out the style sheet and 1,168 pictures and the page showed unstyled with pictures missing until it was put right. This is the remedy the brief names for a page too slow on a phone, used here for a different cause; it is root's working decision, not Brandon's rule. The Round 5 page carries the Round 3 and Round 4 tiles that Round 5 tiles are shown beside (118 and 23), so every beside picture opens there.
 - Ruling, strips: a floor measure over the pipeline's line is not a fault by itself (first ruled on AT8-4); a retake is asked only where a change of ground, camera or body can be pointed at.
 - Ruling, device shape: a device tile shown more than a tenth off its device's shape fails its test. Upright-phone pictures that came back 794x1981 (0.401 against the phone's 0.461) got one retake; where the retake came back the same, the better take is shown with the fault written on its tile (no loop).
 - UI28 moment 2 (defeat inside a boss ring): the plan gives the rule but no checked sample (SCREENS-run.md, Redraw brief F; BALANCE.md section 10). Drawn with a dash for every value the plan does not sample, the boss name the plan gives for Borderland Keep level 1 at 5:00, a part-filled bar with no percentage.
 - UI53 moment 1 (the first hand of the first run) shows Reroll 1 (GAME-PLAN-text.md, note on `run.teach.first_card_tools`; GAME-PLAN-systems.md section 5); UI21 moment 3 keeps Reroll 2 because it is not a first-run screen.
 - AT20-3 (Kennel Call): the summoned hounds' arrival is drawn from EN1-2 and the card's words; the card speaks of reused arrival frames, which are game frames and are not drawn in this round.
-- SC7 and SC8 are edits of the by-code computer frame at the working pick; their HUD values are that frame's, because the plan gives the finished views no HUD values of their own.
+- SC7 and SC8 are edits of the by-code computer frame at Recommended (the working pick at that hour, Brandon's pick since about 12:24 PM MT); their HUD values are that frame's, because the plan gives the finished views no HUD values of their own.
 - Plan gap found by root: AT29-3 Cardinal Choir Cross is listed in SHEETS-PLAN section 10 but has no card in game-plan/ENEMIES-elites.md; it was drawn from the Resonant Chime-Staff card (LR53).
 - Plan gap found by root: SHEETS-PLAN section 10 gives the lords' back views no codes and no place in the counts; they carry the working codes LB1 to LB8 and are counted apart.
+- NOT CHECKED, found by root at closing: 47 prop cut-out tiles have no by-code game-size check (PR7-1 to PR7-6, PR8-1 to PR8-6, PR10-5, PR11-1 to PR11-5, PR13-2, PR15-1 to PR15-5, PR16-1, PR16-2, PR16-4, PR16-5, PR17-2 to PR17-6, PR18-4, PR18-5, PR19-2 to PR19-4, PR20-1, PR20-3, PR20-4, PR20-6, PR21-2 to PR21-6). For 46 the tool has no size in L for the prop; for PR17-5 the plan gives two sizes for a two-piece picture and the tool sets one length for a whole cut-out. SHEETS-PLAN's test for those sheets says each reads at game size on its own land floor. STATED by both reviewers who passed them (painter_ef 43 tiles, painter_ab 5): they were judged from scaled-down thumbnails of the cut-outs, never on the land floor at game scale. So that part of the test is not checked on these 47 tiles; each tile says so. No picture is known to be wrong; whether each reads at game size on its floor is UNKNOWN.
+- Made by root at closing (about 12:50 PM MT): the game-size check of PR16-3, by code, at the 1.0 L the plan gives it (SHEETS-PLAN section 10, PR16-3: "1.0 L solid ice-spike clusters"; one cluster in the picture), on the LA5 floor. It opens with its tile.
+- Plan gap found by root, behind the two lines above (MEASURED): `references/SHEETS-PLAN.md`, heading `## 10. Round 5: the plan drawn`, the tile lines of PR7, PR8, PR10, PR11, PR13 and PR15 to PR21 name each prop but give a number in L on only 3 of the 64 lines (PR16-3, one size; PR17-5, two sizes; PR19-1, a distance, on a tile that is not a cut-out). The boss-card rows those sheets cite give no number in L in `game-plan/boss-cards/LA1-borderland-keep.md` (heading `## Pictures this land still needs`, row `Props and marks`), `LA2-blackwood-weald.md` (heading `## Pictures still needed`, row `Black thorn hedge and shared marks`), `LA4-scorched-wastes.md` (heading `## Pictures This Land Still Needs`, rows `LA4 arena wall and shared props` and `Jackal Sun-Archer`) and `LA8-dawnreach-terrace.md` (heading `## Pictures this land still needs`, row `Props and marks`); one in `LA5-frostpeak-pass.md` (same heading, row `LA5 signature props and mark variants`: 1.0 L) and in `LA7-gloaming-glade.md` (same heading, row `Props and marks`: 1.0 L, a distance); two in `LA6-ashen-citadel.md` (same heading, row `LA6 signature props and mark variants`: 3.0 L and 0.9 L). PR7 and PR8 are taken from the LA7 and LA8 pictures and the plan gives them no size either. A prop needs a footprint in L before code can set it at game size; none was guessed.
+- By-code strip tests, as they stand at closing (MEASURED): on 334 strips (AT1 to AT92) the floor holds still between moments within the tool's limit on 299 and changes more than the limit on 35; the 35 are listed in the picks-and-gaps file and each strip's test plate opens with its tile. The silhouette half of the test is UNKNOWN on all 334, because the body outlines are estimates by code. None of the 35 was drawn again for it.
+- By-code danger-colour test on tiles with a harmless cue (MEASURED): no pixel near the danger colour on 19 tiles; on AT1-3, AT21-1 and AT21-2 pixels near it were found, and code cannot tell the cue from a rightful danger mark without a cue box (UNKNOWN).
+- By-code game-size plates were made again at closing (261, MEASURED), same size and same scale, so that each plate's own caption reads `picked by Brandon, Nov 29` and not `working pick`.
+- Page wording corrected by code at closing (about 12:45 PM MT): the tile line `Rests on a working pick` had listed everything a tile follows, Brandon's own picks among them (LA1, for one). It now names only working picks: the brief's list (WE-EV6 to WE-EV10, WE-FU3, WE-FU4, CO9 to CO13, main menu layout B UI10-3 and UI10-4, the two ways of the danger marks FX6-2 to FX6-9) or an entry that says so itself; 43 tiles carry such a line (MEASURED). Everything else a tile follows is under `Follows`. The stamped line under those 43 pictures now reads `Rests on working pick`. The `Checks inside` badge now shows only where a check picture opens with the tile, and a check that has no picture is printed on the tile as a line.
 - LB1 to LB8 are working codes chosen by root. SHEETS-PLAN lists the conditional views but assigns no codes.
 
 ## Screens
@@ -85,10 +92,10 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_ipad_hud_dim.jpg
   - Passed in: bg/fight_phone_hud_dim.jpg
   - Passed in: bg/fight_sideways_hud_dim.jpg
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI26 m1: Pause lists Hits taken (run.pause.stat_hits) and Damage dealt per weapon (run.pause.stat_damage), but BALANCE.md §10 sample A gives neither value at 07:42, so both are left off rather than invented (UNKNOWN).
   - Plan gap: UI26 m1: the Pause build rows use the card partner keys run.card.partner_evolve, run.card.partner_evolves_one and run.card.partner_evolves_two; the run.pause section has no partner key of its own.
   - Plan gap: UI26 m1: Pause STATS tab contents (run stats) have no keys in GAME-PLAN-text.md §8, so the STATS tab is shown unselected.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI26-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI26-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI26-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
@@ -100,9 +107,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_ipad_plain.jpg
   - Passed in: bg/fight_phone_plain.jpg
   - Passed in: bg/fight_sideways_plain.jpg
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI27: the section asks for DPS beside each weapon's damage, but GAME-PLAN-text.md has no key for a DPS label, so only the damage totals are shown (sample A DPS 65, 37, 31, 31, 20, 14 not drawn).
   - Plan gap: UI27: sample A gives chests 6 but no count of chests left unopened on the ground, so no Unopened chests line is drawn (UNKNOWN).
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI27-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
   - UI27-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
   - UI27-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it.
@@ -115,11 +122,11 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_ipad_plain.jpg
   - Passed in: bg/fight_phone_plain.jpg
   - Passed in: bg/fight_sideways_plain.jpg
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI28 m1: run.defeat.first_buy_hint fills {upgrade} with an upgrade kind; SCREENS-run writes Your gold can buy Damage., but the up_damage kind's word in GAME-PLAN-text.md is MIGHT (menu.upgrades.up_damage), so the line reads Your gold can buy MIGHT. (the text file owns the word, LR76).
   - Plan gap: UI28: the section asks for DPS beside each weapon's damage, but GAME-PLAN-text.md has no key for a DPS label, so only damage totals are shown.
   - Plan gap: UI28: the defeat scene is redrawn at true scale over root's plain frame; the lord ring itself (8 L, 64.0 px/L camera) is not drawn behind the m3 panel, because LR75 keeps the picked defeat background for every defeat.
   - Plan gap: UI28 m2: SCREENS-run.md Redraw brief F (and LR68) gives the boss-ring defeat rule but BALANCE.md section 10 has no checked boss-ring defeat sample (seed 21329 killed its boss in 41 s; seed 20072 is the lord), so by root's ruling every value is a dash, the bar fill is illustrative and there is no buy hint; boss from ENEMIES-bosses.md, ### Order for Borderland Keep (land 1), level 1 at 5:00.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI28-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI28-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI28-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
@@ -133,9 +140,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_phone_hud.jpg
   - Passed in: bg/fight_sideways_hud.jpg
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI29 m1/m2: the starting weapon is the player's choice of four starters (README); the Greatsword, the frame's first slot, is drawn as the one carried weapon at rank 1 (working pick).
   - Plan gap: UI29 m3: BALANCE.md section 10 has no checked values at 05:00; the frame's other HUD values (79 / 100, Level 21, 624 gold, 2,504 kills, sample A at 07:42) are kept and only the clock is parked at 05:00 (UNKNOWN for 05:00).
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI29-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
   - UI29-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
   - UI29-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4.
@@ -156,9 +163,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: r5/refs/ui22/UI22-2_m6_t1.png
   - Passed in: r5/refs/ui21/UI21-4_m1_t1.png
   - Passed in: r5/refs/ui22/UI22-4_m6_t1.png
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI31 m3: UI26 drew the focus ring on RESUME as Pause opens; GAME-PLAN-settings.md section 4 says focus starts on the active tab on tabbed screens, Pause included, so UI31 puts it on BUILD (the settings file owns focus rules). UI26 may need the same change.
   - Plan gap: UI31 m4/m5: no rule names the default focus on Victory or Defeat; the first control in focus order (NEXT LEVEL, RETRY) is used, as UI27 and UI28 drew it.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI31-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
   - UI31-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
   - UI31-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5.
@@ -346,7 +353,6 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: r5/base/knight_mut_t1.png (prompt UI49_knight_mut.txt)
   - Passed in: r5/refs/cut3: EN1-1, EN1-3, EN3-1, EN4-1, EN6-1 (picked cut-outs)
   - Working pick: Made by code, not drawn as one picture (root's working pick): a drawn picture cannot hold exact pixel sizes, so each body is its picked cut-out, scaled by code to the plan's drawn length at the device's pixels per L, on ground drawn for this round. Each picture is the exact device size.
-  - Working pick: Drawn at the working view size, Recommended (324 square L). If Brandon picks Close or Wide, the four are made again by code at that size, as new takes.
   - Working pick: The knight wears War Barding and Wings of Light, as Screen 25's check note asks; the piece was drawn for this sheet from the picked knight (KN1-1) and the mutation pictures (MU5-2, MU6-5 take 2).
   - Working pick: The elite's steady gold rim and dark outer line (LR70) are drawn by code around the picked Ironclad Captain; the gold ground ring of his Round 3 cut-out is taken off by code.
   - Working pick: On the upright phone the six figures stand in two rows of three; on the other three shapes they stand in one row.
@@ -354,6 +360,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Plan gap: SCREENS-run.md Screen 25: '0.60 L Landing circle' does not say radius or diameter. Read as the diameter.
   - Plan gap: SCREENS-run.md Screen 25 asks for a '0.18 L enemy bolt'; the Crossbowman's card gives its bolt line as 0.22 L wide. The 0.18 L of Screen 25 was followed here.
   - Plan gap: SCREENS-run.md Screen 25, Lord row: 2.20 L is taken as head to feet; the halberd rises above that.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Drawn at the working view size, Recommended (324 square L). If Brandon picks Close or Wide, the four are made again by code at that size, as new takes.
   - UI49-1 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 80.0 px per L (324 square L). MEASURED: the horse's core body is 80 px long; the whole knight sprite is 145 x 99 px.
   - UI49-2 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 98.5 px per L (324 square L). MEASURED: the horse's core body is 99 px long; the whole knight sprite is 179 x 122 px.
   - UI49-3 by code: Made by code at the exact device size from the picked cut-outs on drawn ground; each body is set to its drawn length at 96.4 px per L (324 square L). MEASURED: the horse's core body is 96 px long; the whole knight sprite is 175 x 120 px.
@@ -399,9 +406,9 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_phone_hud.jpg
   - Passed in: r5/refs/ui21/UI21-4_m3_t1.png
   - Passed in: r5/refs/ui22/UI22-4_m5_t1.png
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI53 m1: the first hand of the FIRST run shows Reroll 1, not UI21 m3's Reroll 2. GAME-PLAN-text.md line 112 (run.teach.first_card_tools note: the caption is first-run only and the first run has no Extra Reroll) and GAME-PLAN-systems.md section 5 (Reroll 1 per run, plus 1 more if Extra Reroll is owned). Root's ruling: UI53 m1 shows 1; UI21 m3 stays as drawn (not a first-run screen).
   - Plan gap: UI53 m3: BALANCE.md section 10 has no checked HUD values at 05:00 (as UI29 m3).
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI53-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
   - UI53-1_m1, take 1 fault: wrong-word: Reroll button: Shows Reroll 2 instead of Reroll 1 on first run (superseded by passing t2).
   - UI53-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3.
@@ -433,10 +440,10 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: bg/fight_ipad_hud.jpg
   - Passed in: bg/fight_phone_hud.jpg
   - Passed in: bg/fight_sideways_hud.jpg
-  - Working pick: Recommended (324 square L), working pick
   - Plan gap: UI54: BALANCE.md section 10 has checked samples only for Borderland Keep, so the frame's HUD values (79 / 100, Level 21, 07:42, 624, 2,504) and crowd are kept for lands 2 to 8 (UNKNOWN for those lands and for the minute of each first meeting).
   - Plan gap: UI54 LA4: Screen 19 gives the bracket no length; about 1.6 L is drawn as a working pick from the AT22-1 picture.
   - Plan gap: UI54 LA7: the carrier's parent mark is drawn about 2 L long as in AT23-4 moment 3; Screen 19 gives no length.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L), working pick
   - UI54-1 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
   - UI54-2 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
   - UI54-3 by code: The fight behind the screen is root's by-code frame at the exact device size; the screen is drawn over it. State strip joined by code in order m1, m2, m3, m4, m5, m6, m7.
@@ -456,7 +463,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: r3/refs/ACE1.png: line and material treatment
   - Passed in: For colour, the two new outline studies control creature order and identity.
   - Passed in: blockouts/EN28-4.png: true-size placement derived from EN28-2 for the last image call.
-  - Working pick: Working view: Recommended computer view, 24 L wide, 80 px/L at 1920 px. The generated scenes show the bodies larger than the requested game-size fraction; retain exact originals and compare temporary crops reduced to the working scale (56 px for a 1x body, 78 for 1.4x, 101 for 1.8x).
+  - Working pick: View: Recommended computer view (picked by Brandon, Nov 29), 24 L wide, 80 px/L at 1920 px. The generated scenes show the bodies larger than the requested game-size fraction; retain exact originals and compare temporary crops reduced to the working scale (56 px for a 1x body, 78 for 1.4x, 101 for 1.8x).
   - Working pick: Widen and ink the Wisp cage and enlarge the shaped skull insert while keeping the light inside the cage. The insert became a pinprick among LA7's fairy lights and cage holes became fine at the working scale.
   - Working pick: Keep the Toadstool's stepped three-cap profile but enlarge its dark crawling root-basket, sharpen its splayed tendrils, and confine cap gold to the undersides. Bright caps alone were too like LA7's static mushrooms.
   - Working pick: Strengthen the Ring-Weaver's three open willow planes. The Lady's single rigid armillary over her wide skirt then stays distinct from the loose multiple planes.
@@ -665,18 +672,17 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png
   - Passed in: r5/refs/sc7/glade-scene-picks.png
   - Passed in: r5/refs/sc7/glade-scene-props.png
-  - Working pick: Recommended (324 square L) is root's working pick until Brandon picks a view size. Same 80 px per L in the exact 1920 × 1080 input.
   - Working pick: Huntsman of the Glade replaces the only elite. No room for a Boss (1.85 L) footprint without enlarging the Elite (1.35 L) slot or changing the layout; no boss added.
   - Working pick: Small props at scene scale: spiral stone 0.85 L, mushroom cluster 0.45 L, decal 0.50 L. Palette scales match body notes at 80 px per L; model output must preserve normalized footprints.
   - Plan gap: references/SHEETS-PLAN.md §10, Group 2, SC7 lists one finished scene but gives no local HUD values. Reuse the exact Screen 26 illustrative frame from root's RUN-SCREENS.md and its 'SCREENS-run.md' Screen 26 example (Level 21, 79 / 100, 07:42, 624, 2,504, READY and listed slots/pips).
   - Plan gap: references/SHEETS-PLAN.md §10, Group 2, PR7 lists the props but no absolute L sizes for SC7. Use small scene working sizes recorded under workingPicks.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): Recommended (324 square L) is root's working pick until Brandon picks a view size. Same 80 px per L in the exact 1920 × 1080 input.
   - SC7-1 by code: The layout, the sizes and the HUD come from root's by-code frame at the exact computer size; the land is drawn over it.
 - **SC8**: 1/1 tiles; 1/1 pictures.
   - Passed in: bg/fight_computer_hud.jpg (root's by-code frame, computer, image 1)
   - Passed in: game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png (LA8 floor and light, image 2)
   - Passed in: r5/refs_b/sc8/SC8_bodies_board.png (by-code board of the Terrace cut-outs, image 3)
   - Passed in: r5/refs_b/sc8/SC8_props_board.png (by-code board of PR8-5, PR8-3, PR8-6, image 4)
-  - Working pick: View size: Recommended (324 square L), root's working pick until Brandon picks a view size (RUN-SCREENS.md).
   - Working pick: Method per root (11:03 AM MT): an EDIT of root's by-code frame fight_computer_hud.jpg (computer, 1920x1080, 80 px per L): camera, knight, his size and place, the HUD and every danger mark's shape kept; the Borderland ground replaced by the LA8 floor and light; each enemy replaced by the Terrace body of the same behaviour and size class in the same place; a few LA8 props added.
   - Working pick: Role mapping by ENEMIES-rosters.md behaviour: Boar Raider (Swarmer) to Marble Acolyte EN36-1; Gargoyle Hound (Pack Flanker) to Sun-Wheel EN36-2; Ogre-Knight (Heavy Shieldbearer) to Marble Praetor EN36-3; Brigand Crossbowman (Skirmisher) to Choir Cantor EN36-4; Siege Sapper (Sapper) to Votive Censer EN36-5; Battering Rammer (Telegraphed Charger) to Dawn Lancer EN37-1; Warhorn Herald (War Banner) to Standard of Dawn EN37-4; Ironclad Captain (Named Elite 1) to Judicator of the Gate EN38-1 (Named Elite 1).
   - Working pick: No boss added: the frame's elite place holds the named elite and no other place has room at boss size.
@@ -685,6 +691,7 @@ The project's file title is Rouge lite Game; the title inside the pictures is DU
   - Plan gap: No LA8 pick file exists in r3/refs; the floor passed in is the Round 4 LA8 clean picture, as on the Terrace strips.
   - Plan gap: The output is 1672x941 (16:9, the generator's size), not the frame's 1920x1080; the proportions are kept, so 80 px per L at 1920 wide is 69.7 px per L at this size (MEASURED from the file size, by ratio).
   - Plan gap: SHEETS-PLAN line 1171 says SC8 is made 'as SC1 was made' from the cut-outs, KN1-1 and UI17-1; root's RUN-SCREENS method (edit of the by-code frame) is followed instead, by root's message.
+  - View size, picked by Brandon, Nov 29 (written as a working pick when this was drawn): View size: Recommended (324 square L), root's working pick until Brandon picks a view size (RUN-SCREENS.md).
   - SC8-1 by code: The layout, the sizes and the HUD come from root's by-code frame at the exact computer size; the land is drawn over it.
 
 ## The attacks
