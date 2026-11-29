@@ -1,0 +1,11 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: warm orange desert sand over worn old paving stones; ruined sandstone walls and pillars only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Pharaoh of Dust: a towering desert lord: a gold and turquoise fractured spiked crown mask, torn navy-blue and cream wraps snapping level, stone-grey hands, his body poised on a narrow sand funnel point; two chipped floating gold-banded stone pillars cant outward at his sides (phase II). Match image 3's exact design. Ignore its grey background. The Pharaoh floats in the middle of the picture, facing the viewer, and is about a third of the picture's height. No other figures in the picture.
+
+THE POSE, moment 1 (G1): Gate: the canted stones begin to swing in toward his mask, his hands lifting to guide them.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

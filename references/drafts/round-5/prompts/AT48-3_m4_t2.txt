@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures, except those named below.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+THE RIDER (image 3): the game's knight on his horse, exactly as in image 3 (his design and size against the body), riding up the picture at an angle across the middle of where the lane was; the chain crosses in front of his horse's chest and snags on it for a moment, mid-span, then runs on unbroken to the censer.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+THE CHAIN AND CENSER: the censer stays on the floor at the right, on the same straight line from the Thurifer as in image 1 (the lane's axis), where it lay at the end of the haul. The chain is one unbroken dark line from the Thurifer's hand to the censer; the rider's horse crosses it at an angle about halfway along and the chain bends against the horse's chest there, pulled taut to both ends. The chain does not end at the horse, is not tied or buckled to the barding, and continues past the horse to the censer. The damage mark is gone.
+
+THE POSE, moment 4 (Reaction: the chain snaps taut, he pitches forward): The chain snaps taut; he pitches forward, his hood flying back to show a gold-lit faceless face for a moment. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

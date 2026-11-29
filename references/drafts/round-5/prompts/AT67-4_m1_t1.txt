@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one lord, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Marble Sentence.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Dawn Archon (phase II): the Dawn Archon, a severe living statue of dark-veined white marble in aged gold and blue-grey plate, no human face: a closed rectangular helm visor with one thin slit, a heavy straight execution spear, two wings of thin pale stone blades, and a detached gold halo marked like a surveyor's circle floating above the helm. Phase II: the wings open into two straight architectural halves with dark grey undersides, the two halo rings side by side. Match image 3's exact design. Ignore its background. The Archon stands at the left third of the picture, facing right, and is about half of the picture's height (it is a lord, larger than any boss). No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: four square Landing patches: four touching squares on the floor in a two-by-two checkerboard block to the right of the Archon, the whole block about four fifths of the picture's height, each square a little less wide than the Archon is tall, their edges along the floor's gold inlay; the upper-left and lower-right squares (the first pair) each carry one bright bar, the upper-right and lower-left squares (the second pair) each carry two slotted bars. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: all four squares filled toward their corners at full strength, the first pair with one bar each, the second pair with two slotted bars each.
+
+THE POSE, moment 1 (Tell at its fullest, first wing lifted): The spear points down at the floor, both wings open, the first wing (its right) lifted high, the opposite wing set on edge.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

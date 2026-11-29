@@ -1,0 +1,12 @@
+EDIT of Image 1 (true play-view scale gameplay frame with Run HUD). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the ground, every enemy body, the mounted knight, every danger mark, their exact sizes and places, and the entire existing top HUD (XP bar, single top-left crimson wax seal on "Level 21" and "79 / 100", 6+6 slot grid with "READY", "624" gold, "2,504" kills, Pause button) EXACTLY as in Image 1.
+
+CHANGE ONLY:
+1. Update the top-center clock from "07:00" to parked boss arrival time "10:00".
+2. Replace the plain Giant boss bar in the exact same spot with the TWIN BOSS shared bar variant (matching Image 2's dark iron and warm gold kit, NO crimson wax seal on the boss plate):
+   - Nameplate reading "Twin Forge-Wardens" in crisp gold serif.
+   - Directly beneath the nameplate: one shared-width continuous red boss health bar (about 78% filled, NO numbers, NO outer Dread band) split right down its exact horizontal midpoint by a bold forged vertical IRON-AND-GOLD CENTER DIVIDER PILLAR with diamond finials top and bottom, clearly marking the twin share without colour alone.
+   - Directly beneath the center divider (centered directly beneath the boss health bar): a compact neutral dark-iron underbar caption plate with warm gold trim and crisp light ivory serif text reading "One health for both" (never pink or #CD2449).
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "10:00", "624", "2,504", "Twin Forge-Wardens", "One health for both". ZERO other text anywhere.

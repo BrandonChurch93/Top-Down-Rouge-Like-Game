@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: shaded forest-floor clearing of dark moss, earth and fallen autumn leaves with a few old mossy flagstone paths; great roots, ferns, purple flowers and mossy stones only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the elite Bramble Pod: a big spiky olive-and-moss chestnut-like seed pod walking on four gnarled root-legs, a crown of red-brown autumn leaves on top, its cracked front shell glowing orange inside where three huddled round brown seed-creatures are crammed within. It is an elite: a thin, steady, even gold rim with a thin dark outer line runs all round its outline, exactly as on image 3; the rim is gold only, never red or pink. Match image 3's exact design. Ignore its grey background. The elite Bramble Pod stands in the middle of the picture, facing right, and is about three tenths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows the look of the game's neutral broken spawn circle only (pale broken arcs on the ground, never filled); do not copy its ground or size.
+
+THE MARK: the three neutral broken spawn circles: three small circles on the ground, each about half as wide as the Pod is tall, placed round the Pod at about the Pod's own height away from it and evenly spaced: one to the left of the Pod, one up and to the right of it, one down and to the right of it. This is a harmless cue, not a danger mark: pale grey-white, desaturated, made of short broken arcs, never filled; there is no magenta-crimson anywhere. In this moment: the three broken circles show, their broken arcs as image 4.
+
+THE POSE, moment 1 (W1): Wind-up 1: it has just been killed by a weapon blow (a Steel kill): the shell tilts over to one side, its silhouette still whole, a thin silver streak of light across it.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

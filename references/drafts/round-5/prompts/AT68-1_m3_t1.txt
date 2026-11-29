@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this lord's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same triangle as in image 1, but only its left side (side two, two dashes) and its upper side (side three, three dashes) are marked now; the lower side from the right corner to the lower-left corner is plain floor. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: side one is gone; side two at its strongest with a small bright accent along its rim; side three still shown, waiting.
+
+INSIDE AND OUTSIDE THE TRIANGLE: plain marble floor, exactly like the floor round it: no wash, no tint, no fill, no colour of any kind between the three strips. Only the three narrow side strips are marked, each its own strip with its own rim. THE ORDER DASHES: on each side strip, short bold pale-rose dashes with inked edges lie across the strip, clearly readable: one dash on side one, two dashes side by side on side two, three dashes side by side on side three.
+
+THE POSE, moment 3 (Beat S3: side two lights): The wings turn to the left; side two (the left side) blazes with pale gold light. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

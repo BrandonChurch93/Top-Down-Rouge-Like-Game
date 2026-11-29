@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dim forest clearing of dark mossy loam and leaf litter with pale shafts of light; gnarled roots, ferns and old stones only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Alpha Dire Wolf: a huge grizzled grey forest wolf wrapped in thick thorny vines dotted with a single yellow briar blossom, dragging a broken rusted iron chain from one foreleg, amber eyes blazing. Match image 3's exact design. Ignore its grey background. The wolf crouches at the lower left of the picture, facing up and to the right, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-2, chevrons slide along it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the first danger lane (Charge lane): a straight rectangle on the ground starting at the wolf's front and running up and to the right, about three times the wolf's length long and about as wide as the wolf's body is tall. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: its two chevrons (>) have slid to the far end and stopped there.
+
+THE POSE, moment 1 (W4): Wind-up 4 of lunge 1: haunches dropped flat, jaws snapping wide, an amber glint in his eye, the chain pulled taut behind his leg, aimed straight along the lane.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

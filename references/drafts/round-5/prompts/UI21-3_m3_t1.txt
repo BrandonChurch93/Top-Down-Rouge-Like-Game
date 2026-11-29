@@ -1,0 +1,18 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed proportions of Image 1 with zero borders or cropping.
+
+BACKGROUND (STRICT): Keep the dimmed fight, every body, the knight, and the dimmed HUD in Image 1 at the EXACT same true play-view scale and camera behind the level-up overlay.
+
+LEVEL-UP OVERLAY (built in Image 2's dark hammered iron, warm gold trim, warm parchment card face, and crimson eight-point-star wax seal kit):
+- Top banner: dark iron gold-trimmed header plate with ONE crimson eight-point-star wax seal and gold fern leaves on top, reading "LEVEL UP" in gold serif (no chain counter on a single first hand).
+- Current-build strip directly below header: 6+6 slot strip showing 6 weapon slots (Greatsword 1 pip, 5 empty) and 6 relic slots (all 6 empty).
+- CARDS (THREE stacked full-width horizontal card rows stacked vertically (each row has the item art icon on the left and the title, badges, rank change, pips, stat lines, and partner/mutation lines cleanly laid out on the right)): ALL THREE CARDS SHARE THE EXACT SAME UNIFORM DARK-IRON AND WARM-GOLD PARCHMENT CARD FRAME BORDER (never different coloured borders!).
+  1. Card 1 (FIRST HAND FOUND LOAN CARD): Pyre Nova flaming ring weapon icon. Crisp top badges: "Weapon" and a distinct gold-and-ivory ribbon badge reading "Found" (with a tiny compass/spark emblem). Title: "Pyre Nova". Element tag: "Fire". Rank label: "New" with 5 pips (1 glowing gold + 4 dark). Text: "A ring of flame spreads from you and pushes foes back." Mount line: "Your mount gains Ember Hooves." Partner line: "Evolves with Hourglass".
+  2. Card 2: Greatsword art icon. Top badge: "Weapon". Title: "Greatsword". Element tag: "Steel". Rank label: "Rank 1 to 2" with 5 pips (1 solid gold + 1 glowing 2nd pip + 3 dark). Stat line: "Damage +33%". Partner line: "Evolves with Whetstone".
+  3. Card 3: Whetstone art icon. Top badges: "Relic" and "New". Title: "Whetstone". Rank label: "New" with 5 pips (1 glowing gold + 4 dark). Text: "Sharpens every weapon you carry.", "Damage +8%". Partner line: "Evolves Greatsword or Spiked Flail".
+- TOOL ROW (a clean 2x2 grid of four touch-sized tool buttons below the cards with each button's short helper caption cleanly below its button):
+  - Gold button: "Reroll 2" — caption: "Redraw unheld choices. Guarantees stay."
+  - Gold button: "Hold 1" — caption: "Save an item for the next hand."
+  - Gold button: "Banish 1" — caption: "Remove an item for this run. You still choose."
+  - Dark iron button: "Skip" with "+8 XP" — caption: "Pass and regain part of this level's experience."
+
+Every word and number must be crisp and exact with zero typos and zero pink (#CD2449) on harmless cues.

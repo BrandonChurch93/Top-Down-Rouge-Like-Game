@@ -1,0 +1,11 @@
+EDIT of Image 1 (true play-view scale gameplay frame with Run HUD). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the Borderland Keep ground, every single enemy body, the mounted knight, every danger mark, every body's exact size and exact position, the top cyan XP bar, the single top-left crimson wax seal on "Level 21" and "79 / 100", the 6+6 slot grid ("READY" on Knight's Lance), "624" gold, "2,504" kills, and the Pause button EXACTLY as in Image 1. No zoom, no new camera, no vignette, no painted border.
+
+CHANGE ONLY:
+1. Update the top-center clock from "07:42" to parked boss arrival time "07:00" in the exact same white serif style.
+2. Add ONE plain dark-iron gold-trimmed boss bar (matching the hammered iron and warm gold style of Image 2) positioned centered directly below the top-center clock:
+   - Dark iron nameplate reading "Giant Battering Rammer" in crisp gold serif — strictly NO crimson wax seal on or above the boss nameplate, NO phase badge.
+   - Directly beneath the nameplate: one plain continuous pointed red boss health bar about 72% filled, with NO numbers, NO vertical phase notches, NO outer double band, NO center divider, and NO second bar below it.
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "07:00", "624", "2,504", "Giant Battering Rammer". ZERO other text anywhere.

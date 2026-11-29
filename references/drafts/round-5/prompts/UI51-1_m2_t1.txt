@@ -1,0 +1,14 @@
+EDIT of Image 1 (Castellan Vane lord fight at true play-view scale). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the sunlit Borderland Keep ground, the mounted knight standing still at exact same size and center place, dropped cyan XP gems and coins, the top cyan XP bar, the single top-left crimson wax seal on "Level 36" and "112 / 120", the 6+6 slot grid ("READY" on Knight's Lance), the parked "15:00" clock, "1,118" gold, "7,989" kills, the Pause button, and the off-screen chest arrow EXACTLY as in Image 1. NO full-screen dark dimmer, NO second crimson wax seal anywhere, NO danger red or pink (#CD2449) anywhere on screen.
+
+CHANGE ONLY TWO THINGS (Moment 2 — Level clear at the final lord hit):
+1. Boss bar & underbar caption:
+   - Keep the "Castellan Vane" dark-iron nameplate (NO second wax seal), and REMOVE the phase badge completely (no "Phase 1 of 3" or "Phase 2 of 3" badge).
+   - Empty the boss health bar completely (0% red fill inside the empty dark iron bar frame), while keeping BOTH vertical iron-and-gold phase notches (at 2/3 and 1/3) clearly visible on the empty bar frame.
+   - Place a compact neutral dark-iron underbar caption plate with warm gold rim and crisp light ivory serif text reading "Level clear", centered directly beneath the Castellan Vane boss health bar (exact same centered underbar position where "Guarded" sat, replacing it). Strictly neutral dark iron and light ivory — zero danger red or pink.
+2. Lord death & arena ring release (at the exact same play-view scale):
+   - Castellan Vane has fallen to one knee and collapsed onto the grass in his exact spot (his visored helmet, torn blue Keep banner, and halberd dropped on the grass beside his fallen armoured body, harmless pale golden dust wisps rising quietly around him).
+   - The 8 L Borderland Keep wooden stake-and-banner arena ring is releasing — stakes and banners quietly sinking and dissolving into soft harmless warm-ivory dust along the ring line, opening the field cleanly. Zero enemy danger marks anywhere.
+
+EXACT ALLOWED TEXT: "Level 36", "112 / 120", "READY", "15:00", "1,118", "7,989", "Castellan Vane", "Level clear". ZERO other text anywhere.

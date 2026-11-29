@@ -1,0 +1,14 @@
+EDIT of Image 1 (Level-up cards overlay). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed proportions of Image 1 with zero borders or cropping.
+
+KEEP IDENTICAL BEHIND THE MODAL: Keep Image 1's entire "LEVEL UP" screen (dimmed fight, "LEVEL UP" header with "1 of 3", 6+6 build strip clearly visible at the top, the 3 cards, and bottom tool row) intact behind a soft extra dark veil over the cards and tools.
+
+ADD ONE COMPACT CENTERED CONFIRMATION SHEET (in Image 2's dark hammered iron and warm gold trim kit, keeping the top 6+6 build strip visible above it):
+- Title at top of sheet in bold gold serif: "BANISH?"
+- Small Greatsword icon beside or above the body line.
+- Exact crisp white/ivory body copy (NO abbreviations, NO rewording):
+  "Keep Greatsword, but it cannot gain more ranks from cards or chests this run"
+- Two clear action buttons at the bottom of the confirmation sheet:
+  - Left primary gold-trimmed iron/amber confirm button reading: "Banish"
+  - Right dark iron cancel button reading: "Cancel"
+
+Every single word in "BANISH?", "Keep Greatsword, but it cannot gain more ranks from cards or chests this run", "Banish", and "Cancel" must be 100% razor-sharp and spelled identically.

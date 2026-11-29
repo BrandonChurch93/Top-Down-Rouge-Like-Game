@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+WHERE THINGS STAND (image 3): it is moment 2 of this attack, given so that the stopped scorpion stays exactly where it is in it.
+
+MARK LOOK (image 4): it shows the look of the neutral broken bracket (FX9-3) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the danger lane (Charge lane): gone; the ground where it lay is plain, the same ground as around it. the ridge bracket (Sand Ridges): a long narrow broken rectangle outline on the ground, made of short tan bracket strokes with gaps between, just ahead of the stopped scorpion's front claws as in image 3, on the side it was running toward, never behind it or along the path it ran, lying across the direction the body moved (running up and down the picture), about three times the body's width long and about a third as wide. This cue is harmless: it is drawn in sand-tan, pale bone and soft brown colours only, never magenta, pink, rose or red; no arrows, no glow. It lies flat on the ground in perspective. In this moment: at its fullest: inside it, sand grains have run in from both tips into a packed seam just under the surface.
+
+THE POSE, moment 3 (R1): Recovery 1: exactly where it stopped in image 3, its legs split and skid, tail drooping. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

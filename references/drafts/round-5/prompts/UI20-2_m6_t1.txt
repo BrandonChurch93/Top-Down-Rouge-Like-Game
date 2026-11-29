@@ -1,0 +1,10 @@
+EDIT of Image 1 (Runner boss bar frame). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the ground, every enemy body, the mounted knight, every danger mark, the entire top HUD ("Level 21", "79 / 100", "READY", "07:00", "624", "2,504", Pause), the "Fox Plunder-Rider" nameplate, and the red boss health bar (68% filled) EXACTLY as in Image 1.
+
+CHANGE ONLY THE THIN RUNNER ESCAPE BAR DIRECTLY BELOW THE BOSS HEALTH BAR (clock has run out — Runner is now heading for the farthest gate):
+- Keep the portcullis gate icon on the left end, now showing the gate RAISED/OPEN.
+- The thin escape bar is now fully drained/empty (dark charcoal iron interior with glowing gold rim and crisp outward-pointing double chevron arrows `>>` flanking the label) and displays crisp, bold, high-contrast ivory-gold serif text centered cleanly across the bar reading: "Escaping".
+- Make sure "Escaping" is razor-sharp, readable, and unmistakably distinct from both the running bar and the paused bar by shape and label.
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "07:00", "624", "2,504", "Fox Plunder-Rider", "Escaping". ZERO other text anywhere.

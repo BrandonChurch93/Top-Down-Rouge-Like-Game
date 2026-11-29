@@ -1,0 +1,14 @@
+Paint one fixed-camera 16:9 opaque in-play keyframe.
+
+Image 1: land floor and camera angle; reframe onto open ground so no landscape focal point competes.
+Image 2: material painting method and lighting only; do not copy any figures, objects, framing, letters or layout.
+Image 3: sole body cut-out for exact anatomy, materials, colours and facing; replace its pose as directed.
+Image 4: match the named prop silhouette and materials only; do not copy other subjects, the layout, UI or background.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Shies and rears: Boar rears onto two hind feet with front hooves well above flagstones. Fox leans back. Along the open foreground: a very faint neutral cream dust path curving toward its interrupted former destination, not a warning.
+
+This moment has no damage warning. Any cue stays neutral or naturally coloured; no magenta, pink, hazard fill or bright warning ring anywhere.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. 

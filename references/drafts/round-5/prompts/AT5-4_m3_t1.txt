@@ -1,0 +1,13 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Pod is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): image 4 shows the look of the game's neutral broken spawn circle only (pale broken arcs on the ground, never filled); do not copy its ground or size
+
+THE MARK: the three neutral broken spawn circles: three small circles on the ground, each about half as wide as the Pod is tall, placed round the Pod at about the Pod's own height away from it and evenly spaced: one to the left of the Pod, one up and to the right of it, one down and to the right of it. This is a harmless cue, not a danger mark: pale grey-white, desaturated, made of short broken arcs, never filled; there is no magenta-crimson anywhere. In this moment: the broken arcs have turned further inward, nearly closed round each shadow.
+
+THE POSE, moment 3 (W3): Wind-up 3: held: the empty husk folds inward, and at the middle of each of the three circles lies a short low dark shadow, the size of a small child creature. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

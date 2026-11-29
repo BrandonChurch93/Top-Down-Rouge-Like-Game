@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Pod is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+WHERE IT IS (image 2): image 2 is moment 3 of this attack (W3, husk closes inward, child shadows at the points). In this moment the Pod is in the same place on the floor as in image 2; NOT back where image 1 shows it. Floor and camera still as image 1. The three Briarlings (or their shadows) are exactly where image 2 shows them.
+
+BODY (image 3): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 4): image 4 shows the look of the game's neutral broken spawn circle only (pale broken arcs on the ground, never filled); do not copy its ground or size
+
+THE MARK: the three neutral broken spawn circles: three small circles on the ground, each about half as wide as the Pod is tall, placed round the Pod at about the Pod's own height away from it and evenly spaced: one to the left of the Pod, one up and to the right of it, one down and to the right of it. This is a harmless cue, not a danger mark: pale grey-white, desaturated, made of short broken arcs, never filled; there is no magenta-crimson anywhere. In this moment: the broken arcs nearly closed round each shadow.
+
+THE POSE, moment 4 (W4): Wind-up 4: the husk twitches a second time, a few short shake lines beside it; the three shadows still at the circles. The pose must be clearly different from image 1's and image 2's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

@@ -1,0 +1,20 @@
+Edit image 1. Wide 16:9 picture, exactly image 1's proportions: a finished in-game view of a 2D top-down action game, the fight moved onto a heavenly marble terrace.
+
+KEEP EXACTLY AS IN IMAGE 1: the camera (its height and tilt), the framing, the mounted knight in red and silver at the centre with his crimson cloak, his size and his place, the small health bar under him; the whole interface on top: the long blue bar along the top edge, the red wax seal, "Level 21", the red health bar "79 / 100", the clock "07:42" with its gold stars, the coin count "624", the skull count "2,504", the pause button, and the two rows of slots on the left with their four icons, their pips and the small "READY" tag, all with exactly the same words and numbers. Keep every danger mark exactly where it is and the same shape and size: the long thin lane up-left of the knight, the short lane with two chevrons above it, the wide lane with a white bar left-below the knight, the short lane with two chevrons right of the knight, and the large ring with its inner ring lower right; they stay the same magenta-crimson danger colour. Keep the small blue gem shards and the gold coins on the ground where they are. No zoom, no new camera, no vignette, no border.
+
+CHANGE THE GROUND (image 2): replace the grass, dirt and broken paving everywhere with image 2's land: pale blue-grey marble slabs with thin quiet gold inlay lines, a few gold arcs and small four-pointed gold stars set into the floor, in bright clear morning light with soft cool shadows. The inlay is much fainter than the danger marks. The floor fills the whole picture; no columns, pools, trees or drop inside the fight. Only image 2's floor and light are used; do not copy its layout or its buildings.
+
+CHANGE EVERY ENEMY (image 3): image 3 is a board of this land's bodies, at their sizes relative to one another (top row left to right: Marble Acolyte, a small hooded figure of white-veined dark marble; Sun-Wheel, a rolling gold-and-bronze wheel with curved blades; Choir Cantor, a tall thin robed singer with a small halo; Votive Censer, a squat bronze lantern pot glowing amber on short legs. Bottom row left to right: Marble Praetor, an armoured statue soldier with a tall shield and halberd; Dawn Lancer, a crouching armoured statue with a long lance; Standard of Dawn, a statue bearing a navy and gold sun banner; Judicator of the Gate, the large elite statue knight with shield and halberd). Replace each enemy in image 1 with the Terrace body of the same role, standing in exactly the same place, facing the same way and exactly the same size as the enemy it replaces, never larger or closer:
+- every small brown brute becomes a Marble Acolyte;
+- every grey hound becomes a Sun-Wheel;
+- every green-hooded crossbowman becomes a Choir Cantor;
+- the hunched figure inside the big ring becomes a Votive Censer;
+- every brute with a tall wooden shield becomes a Marble Praetor;
+- every ram-helmed brute becomes a Dawn Lancer;
+- every horn-blower with a small banner becomes a Standard of Dawn;
+- the large black elite knight with the gold outline at the upper right becomes the Judicator of the Gate, keeping the thin gold outline round it.
+The same count of enemies as in image 1, in the same places. No other figures. These marble bodies are darker than the floor: blue-grey and black-veined marble, navy cloth, bronze and gold, each with bold dark ink outlines and a soft dark shadow under it, so every one is found at once against the pale floor.
+
+PROPS (image 4): add a few of this land's props at their true size, on open floor away from the knight, the danger marks and the enemies: two or three fallen marble column drums with gold bands (each about as long as the knight's horse), one gold-leaved birch in its round marble planter near an edge of the picture, and a few faint gold inlay arcs and stars set into the floor. Draw only those props from image 4, not its grey background.
+
+No text other than the interface's own words and numbers above. Nothing except the danger marks is magenta, pink or rose.

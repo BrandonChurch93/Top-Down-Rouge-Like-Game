@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dark ashen courtyard of grey-brown cracked stone and ash; scorched walls and glowing lava cracks only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Dread Champion: a towering dark-plate knight with a sweeping white-plumed visor helm and a tattered charcoal cloak, dual-wielding two glowing orange magma-edged longswords, no shield. Match image 3's exact design. Ignore its grey background. The knight crouches at the left of the picture, facing right, and is about a third of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-3, a bright band sweeps down it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger lane (Charge lane): a wide straight rectangle on the ground starting at his boots and running right to about five sixths of the way across the picture, about as wide as he is broad. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright band has swept all the way to the far end.
+
+THE POSE, moment 1 (W4): Wind-up 4: in a low sprinting crouch, cloak pulled straight back, the two swords just uncrossing outward in front of his visor (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,11 @@
+EDIT of Image 1 (true play-view scale gameplay frame with Run HUD). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed proportions of Image 1 with zero borders or cropping.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the ground, every enemy body, the mounted knight, every danger mark, their exact sizes and places, and the entire existing top HUD (XP bar, single top-left crimson wax seal on "Level 21" and "79 / 100", 6+6 slot grid with "READY", "624" gold, "2,504" kills, Pause button) EXACTLY as in Image 1.
+
+CHANGE ONLY:
+1. Update the top-center clock from "07:00" to parked boss arrival time "10:00".
+2. Replace the plain Giant boss bar in the exact same spot with the DREAD BOSS bar variant (matching Image 2's dark iron and warm gold kit, NO crimson wax seal on the boss plate):
+   - Nameplate reading "Dread Hollow Sentinel" in crisp gold serif.
+   - Directly beneath the nameplate: the red boss health bar (about 72% filled, NO numbers, NO phase notches) framed by a bold, unmistakable SECOND OUTER RIVETED IRON BAND wrapping all the way around the bar with forged angular corner iron clasps/brackets at both ends and riveted iron shoulders, clearly distinct in silhouette and border structure from a plain boss bar even without colour.
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "10:00", "624", "2,504", "Dread Hollow Sentinel". ZERO other text anywhere.

@@ -1,0 +1,10 @@
+EDIT of Image 1 (Runner boss bar frame). Phone held sideways 19.5:9 wide landscape (2556x1179 proportions). Keep the EXACT wide full-bleed proportions of Image 1 with zero borders or cropping.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the ground, every enemy body, the mounted knight, every danger mark, the entire top HUD ("Level 21", "79 / 100", "READY", "07:00", "624", "2,504", Pause), the "Fox Plunder-Rider" nameplate, and the red boss health bar (68% filled) EXACTLY as in Image 1.
+
+CHANGE ONLY THE THIN RUNNER ESCAPE BAR DIRECTLY BELOW THE BOSS HEALTH BAR (make it unmistakably PAUSED while the Runner cannot be hit, clearly distinct from the running bar without relying on colour alone):
+- Keep the portcullis gate icon on the left end of the thin escape bar.
+- Replace the solid active amber fill with a paused, held fill at the same ~60% length rendered in muted cool silver-slate with crisp diagonal hatch stripes across the fill (never pink or #CD2449).
+- Place a crisp high-contrast ivory-white double vertical PAUSE SYMBOL ("||") badge anchored clearly on the escape bar beside the gate icon (and a small solid vertical stop-bar at the 60% fill edge) so any player instantly tells the escape clock is PAUSED by shape and symbol alone, even in black-and-white. Do NOT write extra words on the bar.
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "07:00", "624", "2,504", "Fox Plunder-Rider". ZERO other text anywhere.

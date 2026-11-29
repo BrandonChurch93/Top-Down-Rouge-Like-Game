@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Cone (FX8-1) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger fan (Cone): a fan-shaped wedge on the ground spreading out to the right from the giant's feet, about as long as the giant is tall, its two straight sides opening at a medium angle, its far edge a curved arc. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: at its brightest: the hit.
+
+THE POSE, moment 2 (S2): Strike 2: he rips the blade up and across through the snow; a jagged fan of frost and ice chips sprays out inside the wedge only. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

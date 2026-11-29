@@ -1,0 +1,15 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (FX6-7:2); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 4: match planted barrel base, and preserve its lid geometry only.
+Image 5: accepted m7 for the planted barrel's centre and large crimson floor circle only. Circle is already visible in this earlier moment but not yet at m7's strongest fill; retain this key's own actor pose..
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 4, Tell, first fuse burns: He leans to look at the first visibly lit fuse, with two lit followers on the same lid at staggered lengths. The actor is at the barrel side outside its centre.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. Written correction: the #CD2449 warning circle is already clearly visible FLAT on the grass around the planted great barrel, visibly growing toward the reference m7 ring. Keep the circle placed at the exact fixed barrel centre. It must be legible on screen, not only a small bright rim under the cask. It must not follow the badger at all. Preserve the original actor's action and add no other keg or warning. Early-growing clearly separate circle diameter about three quarters of m7; sparks remain on fuse tips only.

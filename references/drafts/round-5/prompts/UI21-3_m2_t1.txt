@@ -1,0 +1,8 @@
+EDIT of Image 1 (Level-up cards overlay). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed proportions of Image 1 with zero borders or cropping.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the dimmed fight behind, the "LEVEL UP" banner with crimson wax seal and "1 of 3" badge, the 6+6 build strip, ALL THREE cards (Greatsword, Knight's Lance, Whetstone with all their art, uniform borders, badges, pips, stats, and lines), the active gold "Reroll 2" button with its caption, and the active dark-iron "Skip" "+18 XP" button with its caption EXACTLY as in Image 1.
+
+CHANGE ONLY THE "Hold" AND "Banish" BUTTONS (used up — zero charges left, visibly empty without relying on colour alone):
+- Change "Hold 1" to "Hold 0": render the button as a visibly EMPTY, RECESSED, FLAT DARK-CHARCOAL DISABLED FRAME with dashed/muted dull grey rim, hollow/struck-out pin icon, dim grey text "Hold 0", and replace its helper caption with "Used this run".
+- Change "Banish 1" to "Banish 0": render the button as a visibly EMPTY, RECESSED, FLAT DARK-CHARCOAL DISABLED FRAME with dashed/muted dull grey rim, hollow/struck-out circle icon, dim grey text "Banish 0", and replace its helper caption with "Used this run".
+- Make sure "Hold 0" and "Banish 0" read unmistakably as empty/spent compared to the bright solid bevelled gold "Reroll 2" button even in black-and-white!

@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+WHERE THINGS STAND (image 3): it is moment 2 of this attack, given so that the stopped wolf and the root patch stay exactly where they are in it.
+
+MARK LOOK (image 4): it shows the look of the neutral broken bracket (FX9-3), here drawn as a broken patch of roots at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the third danger lane (Charge lane): gone; the ground where it lay is plain, the same ground as around it. the root patch (Briar Snags): a small broken circle on the ground made of thin curling amber roots in three arcs with gaps between, under and just behind the wolf where he stopped at the far (lower right) end of the third lane, about as wide as the wolf is tall, seen in perspective as a flat ellipse; fork-tipped root strands reach in toward its centre. This cue is harmless: it is drawn in dull amber, root-brown and pale bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: at its fullest: three hooked arcs upright round its rim, fork tips reaching into the centre, one small amber petal flicking up.
+
+THE POSE, moment 3 (R1): Recovery 1: exactly where he stopped in image 3, paws splayed, panting, tongue out, chest heaving under the vine coils. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

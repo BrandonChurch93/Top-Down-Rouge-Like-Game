@@ -1,0 +1,12 @@
+EDIT of Image 1 (true play-view scale gameplay frame with Run HUD). iPad 4:3 tablet (2048x1536 proportions). Keep the exact proportions of Image 1.
+
+KEEP IDENTICAL TO IMAGE 1: Keep the ground, every enemy body, the mounted knight, every danger mark, their exact sizes and places, and the entire existing top HUD (XP bar, single top-left crimson wax seal on "Level 21" and "79 / 100", 6+6 slot grid with "READY", parked "07:00" clock, "624" gold, "2,504" kills, Pause button) EXACTLY as in Image 1.
+
+CHANGE ONLY THE BOSS BAR (Runner escape bar, actively running):
+- Change the boss nameplate text from "Giant Battering Rammer" to "Fox Plunder-Rider" in crisp gold serif (keep NO crimson wax seal on the boss plate).
+- Keep the standard single red boss health bar about 68% filled (NO numbers, NO notches, NO outer double band).
+- Directly beneath the boss health bar (centered directly beneath the boss health bar), add the thin RUNNER ESCAPE BAR (same width as the boss health bar, framed in dark hammered iron with warm gold trim):
+  - On its left end: a crisp, unmistakable iron PORTCULLIS GATE ICON inside a small square badge.
+  - Inside the thin escape bar: about 60% filled from left to right with a solid bright warm amber-gold active timer fill (never pink or #CD2449) and a crisp bright leading-edge tick showing it is actively draining/running, with NO pause symbol and NO text inside the bar.
+
+EXACT ALLOWED TEXT: "Level 21", "79 / 100", "READY", "07:00", "624", "2,504", "Fox Plunder-Rider". ZERO other text anywhere.

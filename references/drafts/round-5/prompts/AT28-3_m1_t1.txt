@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a twilight fae glade of deep green moss and short grass with faint pale paths; standing stones, bluebells and roots only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Huntsman of the Glade: a tall lean Wild Hunt stalker in dark iron-brown leather brigandine, a sweeping charcoal-black raven-feather mantle, a tarnished bronze antlered great-helm with wide spreading stag tines, a long curved bronze hunting spear gripped low in his right hand and two broken rusted-iron hound chains trailing from his left wrist. Match image 3's exact design. Ignore its grey background. The Huntsman crouches at the left of the picture, facing right, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-2, chevrons slide along it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger lane (Charge lane): a long narrow straight rectangle on the ground starting at his boots and running right almost to the picture's right edge, about as wide as his shoulders. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: its two chevrons (>) have slid to the far end and stopped there.
+
+THE POSE, moment 1 (W4): Wind-up 4: in a long runner's crouch, the curved bronze spear levelled dead flat along the lane, mantle gathered tight, antlers tilted forward, rear boot digging the moss, the spearhead glinting (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

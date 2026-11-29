@@ -1,0 +1,18 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact proportions of Image 1.
+
+BACKGROUND (STRICT): Keep the dimmed fight, every body, the knight, and the dimmed HUD in Image 1 at the EXACT same true play-view scale and camera behind the level-up overlay — do not zoom in or redraw the fight closer.
+
+LEVEL-UP OVERLAY (built in Image 2's dark hammered iron, warm gold trim, warm aged parchment card face, and crimson eight-point-star wax seal kit):
+- Top banner: dark iron gold-trimmed header plate with ONE crimson eight-point-star wax seal and gold fern leaves on its top crest, reading "LEVEL UP" in bold gold serif, with a compact gold-rimmed chain badge directly beside it reading "1 of 3".
+- Current-build strip centered directly below the header: compact dark-iron 6+6 slot strip showing 6 weapon slots on top (Greatsword 2 pips, Knight's Lance 4 pips, 4 empty) and 6 relic slots below (Gilded Spurs 2 pips, 5 empty).
+- CARDS (THREE vertical cards side by side in 3 neat equal columns across the center): ALL THREE CARDS MUST SHARE THE EXACT SAME UNIFORM DARK-IRON AND WARM-GOLD PARCHMENT CARD FRAME BORDER (never different coloured metallic rarity borders!). Kind and state are communicated ONLY through crisp labelled badges:
+  1. Card 1: Greatsword art icon. Top badges: "Weapon" and "Mutation" (with tiny horseshoe icon). Title: "Greatsword". Element tag: "Steel". Rank label: "Rank 2 to 3" with 5 diamond pips (2 solid gold + 1 glowing highlighted 3rd pip + 2 dark). Stat lines: "Damage +17%", "Attack speed +5%", "Arc +10 degrees", "Bleed +0.5 s". Mount line: "Your mount gains War Barding." Partner line with tiny whetstone icon: "Evolves with Whetstone".
+  2. Card 2: Knight's Lance art icon. Top badges: "Weapon" and "Evolve Ready". Title: "Knight's Lance". Element tag: "Holy". Rank label: "Rank 4 to 5" with 5 diamond pips (4 solid gold + 1 glowing highlighted 5th pip). Stat lines: "Damage +33%", "Couched damage +10%", "Attack speed +4%", "Couches 0.2 s sooner". Partner line with tiny gilded spurs icon: "Evolves with Gilded Spurs".
+  3. Card 3: Whetstone art icon. Top badges: "Relic" and "New". Title: "Whetstone". Rank label: "New" with 5 diamond pips (1 glowing gold + 4 dark). Text: "Sharpens every weapon you carry.", "Damage +8%". Partner line: "Evolves Greatsword or Spiked Flail".
+- TOOL ROW (four crisp horizontal tool buttons side by side in one clean row at the bottom with each button's short helper caption directly beneath it):
+  - Gold button: "Reroll 2" (circular arrow icon) — caption: "Redraw unheld choices. Guarantees stay."
+  - Gold button: "Hold 1" (pin/bookmark icon) — caption: "Save an item for the next hand."
+  - Gold button: "Banish 1" (crossed-circle icon) — caption: "Remove an item for this run. You still choose."
+  - Dark iron button: "Skip" with "+18 XP" sub-label (fast-forward icon) — caption: "Pass and regain part of this level's experience."
+
+Every word and number must be crisp, legible serif typography with zero typos, zero clipping, and zero pink (#CD2449) on harmless UI cues.

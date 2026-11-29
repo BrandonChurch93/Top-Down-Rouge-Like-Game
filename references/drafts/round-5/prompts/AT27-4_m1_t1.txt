@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a snowy mountain pass of packed snow and grey stone patches; rocks, icicles and old banners only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Blizzard Caller: a pale-skinned hooded frost sorceress in dark-blue furred robes clutching a glowing frost-orb staff in her right hand, two pale frost-crawlers crouching beside her hem. Match image 3's exact design. Ignore its grey background. The sorceress stands left of centre, facing right, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the neutral broken spawn circle (FX9-4) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the three spawn circles: three small broken circles of swirling snow on the ground in front of (to the right of) her, spread one above another, each about as wide as she is tall, seen in perspective as flat ellipses, turning inward. This cue is harmless: it is drawn in pale ice-blue and white colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: complete, swirling tight.
+
+THE POSE, moment 1 (W4): Wind-up 4: the orb staff held high in both hands, furred sleeves lifting in the gale (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

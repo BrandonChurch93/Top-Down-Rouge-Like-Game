@@ -1,0 +1,11 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a twilight fae glade of deep green moss and short grass with faint pale paths; standing stones, bluebells and roots only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Glamour Changeling: a slender fae figure with wild dark curly hair, a layered ragged charcoal and midnight-indigo cloak, holding up a small hand mirror. Match image 3's exact design. Ignore its grey background. The Glamour Changeling is at the lower left of the picture, walking right, and is about a quarter of the picture's height. The copy: a second outline of the same body standing a little above it (further up the picture), as far from it as its own height, facing right the same way, drawn only as a thin glowing teal-white outline with nothing filled in (the ground shows through it), with no shadow of its own and no mark. It is not a second enemy and is never drawn in the danger colour. No other figures in the picture.
+
+THE POSE, moment 1 (W3): Copy W3: it moves along at its normal gait; beside it its copy stands fully formed, hair, fur or cloth edges pulled taut.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: warm orange desert sand over worn old paving stones; ruined sandstone walls and pillars only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Sun-Priestess: a tall gold-crowned priestess in navy-blue and gilded robes holding a towering golden sunburst banner-staff trailed by blue ribbons in her right hand, a glowing orb in her left palm. Match image 3's exact design. Ignore its grey background. The priestess stands in the middle of the picture, facing the viewer, and is about a quarter of the picture's height. Two Jackal Raiders (image 5), each about two thirds of her height, stand inside the picture at the left and right, about two of her heights from her, facing her. No other figures.
+
+MARK LOOK (image 4): it shows the look of the neutral aura ring (FX9-5) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+HELPER BODY (image 5): it is the design of the Jackal Raider, the desert regulars she rallies; ignore its grey background and its pose.
+
+THE MARK: the sun ring (Solar Standard): a large broken ring on the ground centred on the staff's point, about four times her height across, seen in perspective as a wide flat ellipse, made of short warm bone-gold arcs with small sunburst rays pointing outward. This cue is harmless: it is drawn in warm bone-gold and pale ivory colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: unfolding outward, at its full size.
+
+THE POSE, moment 1 (W4): Wind-up 4: banner-staff held poised overhead in both hands, point down, blue ribbons streaming, sunburst rays glinting (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

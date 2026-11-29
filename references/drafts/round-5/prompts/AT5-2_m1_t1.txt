@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: shaded forest-floor clearing of dark moss, earth and fallen autumn leaves with a few old mossy flagstone paths; great roots, ferns, purple flowers and mossy stones only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the elite Bramble Pod: a big spiky olive-and-moss chestnut-like seed pod walking on four gnarled root-legs, a crown of red-brown autumn leaves on top, its cracked front shell glowing orange inside where three huddled round brown seed-creatures are crammed within. It is an elite: a thin, steady, even gold rim with a thin dark outer line runs all round its outline, exactly as on image 3; the rim is gold only, never red or pink. Match image 3's exact design. Ignore its grey background. The elite Bramble Pod stands a little left of centre, facing right, and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows the look of the game's Clamp box mark only (its colour, rim, see-through wash and the two bright seams inside that close toward the middle); do not copy its figures, ground or size.
+
+THE MARK: the Clamp box: one short fixed rectangle on the ground just in front of the Pod, starting at its front edge and running right, about four fifths as long as the Pod is tall and about three fifths as wide as the Pod is tall, its long sides running left to right. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the full box's rim and wash are there; two thin bright seams run along the box's length, each lying just inside one of its two long sides.
+
+THE POSE, moment 1 (W1): Wind-up 1: it spreads its four root-legs wide and low, its front toward the right.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+EDIT of Image 1 (dimmed true play-view scale Borderland Keep fight). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed proportions of Image 1 with zero borders or cropping.
+
+BACKGROUND (STRICT): Keep the dimmed fight, every body, the knight, and the dimmed HUD in Image 1 at the EXACT same true play-view scale and camera behind the level-up overlay.
+
+FALLBACK-ONLY LEVEL-UP OVERLAY (all carried slots maxed, no legal items left — built in Image 2's kit):
+- Top banner: dark iron gold-trimmed header plate with ONE crimson eight-point-star wax seal and gold fern leaves on top, reading "LEVEL UP" in gold serif.
+- Current-build strip directly below header: full 6+6 slot strip showing ALL 6 weapon slots filled at max rank (5 gold pips each) and ALL 6 relic slots filled at max rank (5 gold pips each).
+- CARDS (TWO stacked full-width horizontal card rows centered vertically): STRICTLY TWO CARDS ONLY, both sharing the EXACT SAME UNIFORM DARK-IRON AND WARM-GOLD PARCHMENT CARD FRAME BORDER:
+  1. Card 1: Warm glowing red-and-gold healing chalice/heart icon. Top badge: "Supplies". Title: "Heal". Text: "Restore 10% of your health." (no rank pips, no partner line).
+  2. Card 2: Gleaming stacked gold coins icon. Top badge: "Supplies". Title: "Gold". Text: "Gain 25 gold." (no rank pips, no partner line).
+- TOOL ROW (a clean 2x2 grid of four touch-sized tool buttons below the cards with each button's short helper caption cleanly below its button): ALL FOUR TOOL BUTTONS ("Reroll 2", "Hold 1", "Banish 1", "Skip") MUST READ UNMISTAKABLY AS OFF / DISABLED EVEN WITHOUT COLOUR ALONE — flat recessed dark-charcoal frames with muted dull grey dashed rims, dimmed icons, low-contrast grey labels, keeping their remaining counts ("Reroll 2", "Hold 1", "Banish 1", "Skip"). Directly beneath "Reroll 2", show the crisp caption: "No choices to redraw".
+
+Every word and number must be crisp and exact with zero typos and zero pink (#CD2449) on harmless cues.

@@ -1,0 +1,15 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Charge lane (FX6-2, chevrons slide along it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+MARK LOOK (image 4): it shows the look of the neutral broken bracket (FX9-3), here drawn as a broken patch of roots at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the first danger lane (Charge lane): gone; the ground where it lay is plain, the same ground as around it. the third danger lane (Charge lane): a straight rectangle on the ground from just left of the picture's centre running down and to the right to the right third of the picture, about three times the wolf's length long and about as wide as the wolf's body is tall. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: fading. the root patch (Briar Snags): a small broken circle on the ground made of thin curling amber roots in three arcs with gaps between, under and just behind the wolf where he stopped at the far (lower right) end of the third lane, about as wide as the wolf is tall, seen in perspective as a flat ellipse; fork-tipped root strands reach in toward its centre. This cue is harmless: it is drawn in dull amber, root-brown and pale bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: just appearing: the first short root arcs uncurling.
+
+THE POSE, moment 2 (S3): Strike 3 of lunge 3: after zigzagging he has run the whole third lane and brakes at its far (lower right) end, front claws carving the turf, chain whipping behind; he is no longer where he was in image 1. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this lord's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, four Bolt lines in a cross: four straight flat strips on the floor, each about two fifths as wide as the Archon is tall, meeting at the centre of the picture and running from there straight up, straight down, straight left and straight right to the picture's edges, lying along the floor's main gold inlay lines; the four quarters between the strips are plain floor. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: all four strips at their strongest with a small bright accent along each rim.
+
+THE POSE, moment 2 (Strike: all four rays light): The spear heel taps the stone; four rays of pale gold light blaze along all four strips together from the centre to the edges; the halo flattens. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

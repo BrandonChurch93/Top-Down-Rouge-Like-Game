@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a dark ashen courtyard of grey-brown cracked stone and ash; scorched walls and glowing lava cracks only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Obsidian Knight: a heavily armoured knight in dark obsidian plate with glowing lava-red cracks, a great helm with a narrow slit, a tall dark shield cracked with glowing red, and a heavy warhammer. Match image 3's exact design. Ignore its grey background. The Obsidian Knight is in the middle of the picture and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Landing ring (FX6-7, the fill grows from the centre) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger disk (Landing ring): a round danger disk on the ground centred on the armoured figure, about one and a half times its height across, seen in perspective as a flat ellipse; a few small glowing ember points sit inside it. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fill has climbed out through the ember points almost to the rim.
+
+THE POSE, moment 1 (W3): Wind-up 3: it sinks to its knees, shield dropping flat, hammer falling from its hand, beaten, embers and grey ash rising off it.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

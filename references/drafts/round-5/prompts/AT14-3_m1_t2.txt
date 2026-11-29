@@ -1,0 +1,15 @@
+Make the written targeted correction to image 1, preserving its exact 16:9 opaque framing and everything not named.
+
+Image 1: original tell; exactly lock the camera, floor, main body and real warning, changing only the item described in the written correction.
+Image 2: main body art only; not a second subject.
+Image 3: cue detail for this moment only (FX8-1:1); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 4: travel or landing anchor: copy the body position and contact point where this moment left it, not the first moment's position.
+Image 5: match the named prop silhouette and materials only; do not copy other subjects, the layout, UI or background.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, draws back across far hip: At left third facing right, draws the scimitar low across its own body toward far hip. One small grounded cone begins on the open right; sole standard behind its left shoulder.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. Replace ONLY the small disconnected right-side wedge. Draw ONE full-sized ground fan exactly where the accepted m2 reference puts it. The vertex is physically touching the toes of the forward boot at paving level (NEVER at the waist, blade or face), so no empty grass gap exists between boot and fan. Keep the original actor, upright standard, limbs, footprint and camera in image 1. Show only first-quarter #CD2449 fill INSIDE the full warning boundary.

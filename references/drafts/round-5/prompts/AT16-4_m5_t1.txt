@@ -1,0 +1,14 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (FX6-5:3); copy only the named shape/material/edge, not its floor, size or anything else.
+Image 4: copy the exact split of the stripe; the full-width middle gap must stay empty of even thin lines.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 5, Strike, spectral row marches: The Warchief makes a pronounced point with the triple standard. One dim shadowless row of exactly six small spectral guards starts along the far section beyond the safe gap. The near section is separate. No fill, edging, mark or guard in the gap.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: a single dim shadowless spectral march row on the named strike only, in the far section and entirely outside the gap. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

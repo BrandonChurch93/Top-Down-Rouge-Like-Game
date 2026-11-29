@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a twilight fae glade of deep green moss and short grass with faint pale paths; standing stones, bluebells and roots only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Lady of the Ring: a tall stately fae noblewoman in a sweeping plum-black and tarnished-silver court gown with sharp pleated skirts, a high stiff ivory collar framing a smooth white smiling porcelain mask under a delicate silver crescent circlet, holding aloft a wide thin gleaming silver-wire armillary hoop between both pale gloved hands. Match image 3's exact design. Ignore its grey background. The Lady stands at the left of the picture, facing right, and is about a quarter of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Curved Bolt line (FX8-6, the Gloaming Glade bolt) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the four danger lines (curved Bolt lines): four thin lines on the ground starting at her hoop and running right toward the picture's right edge, each with a slight gentle curve, in two close pairs: one pair angled up-right and one pair angled down-right, leaving a wide open gap of plain ground straight to the right between the two pairs; no line runs straight ahead. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright fills have reached the far ends of all four lines.
+
+THE POSE, moment 1 (W4): Wind-up 4: the silver hoop held edge-on facing right like a tall doorway, mask tilted to peer through its hollow centre, four small motes lit on its left and right rims, gloved fingers spread lightly (the held pose). The hoop is silver, never red.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.
