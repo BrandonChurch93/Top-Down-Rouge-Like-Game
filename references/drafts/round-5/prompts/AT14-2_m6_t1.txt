@@ -1,0 +1,12 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 6, Recovery, snorts: Shrugs the white mantle and snorts with shoulders down. Standard planted; old aura entirely gone.
+
+Erase every previous danger mark from image 1 and any anchor: rim, interior, centre ticks and directional arrowheads. Continue the adjacent land texture invisibly across any erased patch. Draw only the neutral cues explicitly named for this moment, if any. Nothing magenta, pink or warning-coloured anywhere.
+
+One primary body. Allowed only when named in this moment's pose: one small Boar Raider guard, only in the roar pose as the intended beneficiary of W2; if shown keep it at the far right. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

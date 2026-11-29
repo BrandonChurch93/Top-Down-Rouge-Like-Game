@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Head Drop.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Seraph of the Long Watch: a faceless winged construct of dark blackened bronze with six wings of dark iron-blade feathers edged in tarnished gold (three pairs), a smooth bronze oval head under a floating bronze ring halo bound with a navy blindfold cloth, a long armoured robe ending in a tapered point instead of legs, holding a broken pale marble statue head with a calm closed-eyed face against its chest. Match image 3's exact design. Ignore its background. The Seraph flies in the middle of the picture, a little left of centre, facing right, its body about one third of the picture's height, with its dark shadow on the floor below it. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the Landing ring: one flat circle on the floor below and just ahead of the Seraph, about as wide as the Seraph's body with its wings folded, with the dark shadow of the statue head in its centre. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the bright ticks have made almost a whole turn round the rim; the head's dark shadow in the centre has grown large.
+
+THE POSE, moment 1 (Tell at its fullest: the head lifted high): It hovers over the ring, all six wings beating hard, lifting the statue head high above its halo in both arms.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 9 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The body may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+WHERE THINGS STAND (image 3): it is moment 8 of this attack, given so that the hound's line of travel stay exactly where they are in it.
+
+THE MARKS: the first danger lane: gone; the ground where it lay is plain, the same ground as around it. the second danger lane: gone; the ground where it lay is plain, the same ground as around it. the third danger lane: gone; the ground where it lay is plain, the same ground as around it.
+
+THE POSE, moment 9 (I3): Impact 3: he lands at the far (upper right) end of the third lane, teeth closing under his low forehead. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

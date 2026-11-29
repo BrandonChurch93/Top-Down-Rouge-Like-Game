@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures, except those named below.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the land's Ash Thrall, the guard and helper of this land, each about a third of the boss's height: a charred skeletal soldier in a rusted dome helm and ash-pale tattered surcoat with a notched cleaver.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+The aura ring and the rifts are gone. The same three Ash Thrall guards stand far off to the right.
+
+THE POSE, moment 3 (Opening: on one knee rekindling the banner, held): He drops to one knee clutching the doused, smoking banner shaft in both gauntlets, fanning the dead cloth, the greatsword flat across his thigh, crown-helm bowed, eyes dimmed, black smoke curling off the banner. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

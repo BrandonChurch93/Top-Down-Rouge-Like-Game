@@ -1,0 +1,11 @@
+Edit image 1 to show moment 5 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Sapper is no longer there: there is no body at all in this moment, only what is said below. No other figures.
+
+BODY (image 2): the Sapper's design, given only so that the keg's iron hoops and wooden staves in the debris match it. Do not draw the Sapper himself.
+
+THE MARK: the Landing ring: one round disk on the ground centred under the Sapper, about four times as wide as he is tall, with a fixed solid outer ring. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the disk under the smoke, its rim still showing round the edge of the smoke.
+
+THE POSE, moment 5 (S2): Strike 2: a low flat skirt of grey-brown smoke and dust rolls out across the whole ring, hiding the spot where the body was; no gore. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

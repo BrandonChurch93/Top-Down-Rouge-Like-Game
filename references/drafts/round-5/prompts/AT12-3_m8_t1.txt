@@ -1,0 +1,15 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: travel or landing anchor: copy the body position and contact point where this moment left it, not the first moment's position.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Strip layout and continuity: Exact squat badger, brown-orange leather apron, wooden keg frame, cap and smouldering match. Keep the actor at the centre, open ground on all sides unless stated otherwise.
+
+Moment 8, Recovery, cough: Small neutral smoke puff from its own coughing mouth with one paw near the cap. All four blast marks and kegs gone.
+
+Erase every previous danger mark from image 1 and any anchor: rim, interior, centre ticks and directional arrowheads. Continue the adjacent land texture invisibly across any erased patch. Draw only the neutral cues explicitly named for this moment, if any. Nothing magenta, pink or near-crimson anywhere.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. 

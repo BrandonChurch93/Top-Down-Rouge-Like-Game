@@ -1,0 +1,13 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the same mark as in image 1, Five Bolt lines: five thin straight narrow lines on the floor fanning out from the sceptre's foot point on five compass bearings 45 degrees apart across a half circle opening to the right (one straight right, one up-right, one down-right, one straight up the picture and one straight down), each reaching about twice the Arbiter's height, each lying exactly along a straight gold line of the floor's inlay. Each line is a separate thin strip, only about as wide as the sceptre's disc; the floor between the lines is plain marble: no wash, no fill, no outer arc or rim joining the lines, so five thin lines with open safe ground between them read, never one solid cone. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the five lines with one small bright accent at each far tip.
+
+THE POSE, moment 2 (Strike: five rays leave together): Five thin rays of pale gold light leave the sceptre's disc together along the five lines, the vestments flaring back. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

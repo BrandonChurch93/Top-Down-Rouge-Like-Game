@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open boggy marsh ground of dark mud and flattened brown-green grass with a few small shallow still puddles; reeds, mist and mossy ruins only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Venom Toad: a big squat warty toad, yellow-ochre with orange-brown mottling, golden eyes, pale four-toed feet and a huge round pale cream throat sac. Leave out the small round blob at its mouth in image 3 for now: its mouth is shut. Match image 3's exact design. Ignore its grey background. The Venom Toad sits near the left edge, about one tenth of the way in, vertically centred, facing right, and is about one sixth of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows the look of the game's narrow pre-release Bolt line only (its colour, edge, the faint full line and the bright tip running along it); do not copy its figures, ground or length.
+
+THE MARK: the Bolt line: one narrow straight line on the ground, starting just under the Toad's mouth and running straight right, level across the picture, about seven times as long as the Toad is tall, ending about three quarters of the way across the picture, and about a third as wide as the Toad is tall. The danger mark lies flat on the ground in perspective: a strong dark edge in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash so the ground shows through; its moving part is a small bright pale-rose tip with an inked edge. The line never changes place, length, width or bearing between moments; only its tip and its fading change. In this moment: the whole line shows faintly to its far end; a bright tip has run a third of the way along it from the Toad.
+
+THE POSE, moment 1 (W1): Wind-up 1: the Toad spreads all four feet low and flat, facing along the line.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: a misty marsh of mossy wet ground and short reeds with a few old flagstones; dead trees, pools and boardwalks only near the edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Marsh Leech: a long fat marsh leech, olive-yellow with dark stripes, a round mouth full of small teeth at its front end. Match image 3's exact design. Ignore its grey background. The Marsh Leech lies on the ground at the left third of the picture, facing right, and is about a quarter of the picture's width long. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-2, chevrons slide along it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger lane (Charge lane): a straight rectangle on the ground starting at the leech's front and running right, about one and a half times the leech's length long and about as wide as the leech is thick. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: its two chevrons (>) have slid to the far end and stopped there.
+
+THE POSE, moment 1 (W3): Wind-up 3: it holds low and coiled, front end flat and aimed along the lane (the held pose).
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

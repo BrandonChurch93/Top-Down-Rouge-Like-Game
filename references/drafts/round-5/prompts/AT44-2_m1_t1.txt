@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one giant, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Pounce Chain.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Giant Hellhound: a massive sleek cracked-basalt black hound veined with glowing molten-orange lava cracks, a jagged ridge of pale bone-ash dorsal spines, bared white fangs and glowing orange eyes. Match image 3's exact design. Ignore its background. The giant stands near the left of the picture, facing right, and is about one third of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: three Charge lanes in a zigzag: each a straight rectangle as wide as the hound's body is tall and about twice as long as the hound; lane 1 runs from the hound's nose to the right and a little up, lane 2 runs on from lane 1's far end to the right and down, lane 3 runs on from lane 2's far end to the right and up, ending near the right edge. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: lane 1 fully filled, its chevrons at its far end; lane 2 half filled, chevrons halfway along; lane 3 just shown, its chevrons at its start.
+
+THE POSE, moment 1 (Tell, held: spring poise at lane 1): Held taut spring poise at the back of lane 1, haunches coiled tight, lava cracks flaring white-orange down the ribs, dorsal spines rigid, fangs bared, eyes fixed down lane 1.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

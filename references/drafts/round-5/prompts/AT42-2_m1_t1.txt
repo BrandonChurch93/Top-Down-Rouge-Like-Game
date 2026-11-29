@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Cinder Bead, third shot.
+
+GROUND (image 1): use image 1's land: a courtyard of cracked dark grey basalt flagstones laid in a square grid, grey ash dust in the joints, a few thin dull ember-orange seams in the cracks; charred battlements, iron chains and glowing lava chasms only near the edges of the picture. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Ruin Arbalester: a tall gaunt siege marksman in charred chainmail and an ash-stained surcoat, a barred iron furnace-visor helm with burning orange eyes behind the bars, a heavy two-handed iron arbalest with a glowing smouldering bolt-box on top. Match image 3's exact design. Ignore its background. The Arbalester stands near the left third of the picture, facing right, and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 5: the heat-band wedge and the white-hot groove look only (from the game's prop sheet): the faint orange wedge is a harmless neutral cue, and the arbalest's flight groove glows white-orange. Do not copy its background or draw a second arbalest.
+
+THE MARK: one narrow Bolt line: a single thin straight strip on the floor from the arbalest's muzzle straight to the right, about three times the Arbalester's height long, only as wide as the bolt-box. Round it lies a faint harmless wedge of warm orange haze (the heat band, about 20 degrees wide, opening from the muzzle along the same bearing), never filled with the danger colour. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the third Bolt line fully filled with its bright line at the far end; the first two lines are gone.
+
+THE POSE, moment 1 (Tell at its fullest: third shot locked inside the heat band): Held rock-steady aim down the locked line, stock pressed hard to the visor cheek, the bolt head glowing white-orange; the arbalest's flight groove on top glows white-orange with trailing sparks.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

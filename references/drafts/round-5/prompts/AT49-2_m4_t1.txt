@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures, except those named below.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+THE RIDER (image 3): the game's knight on his horse, exactly as in image 3 (his design and size against the body), inside the square, having come in through the open left side, close to the Hierarch on its left.
+
+THE MARK: none in this moment.
+
+The six guards are still on their posts but starting to turn; the square's outline is as in image 1.
+
+THE POSE, moment 4 (Reaction: it whirls round, the standard tips): It whirls round to face left toward the rider, the standard tipping, the astrolabe rings spinning loose. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

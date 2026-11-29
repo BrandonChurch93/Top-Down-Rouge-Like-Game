@@ -1,0 +1,11 @@
+Edit image 1 to show moment 2 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Sapper is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE MARK: no danger mark: only a neutral ring. Harmless cues in this game are pale grey-white, desaturated, made of short broken strokes, and never filled. In this moment: a low neutral ring of pale grey-white dust and air spills out flat across the ground round him, about four times as wide as he is tall, broken into short dashes, not filled.
+
+THE POSE, moment 2 (S2): Strike 2: the warm white flash spreads low from the keg; his body is sinking, half hidden by the flash. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

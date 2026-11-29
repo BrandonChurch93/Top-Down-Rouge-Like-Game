@@ -1,0 +1,13 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No figures at all.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Bolt line (FX6-1, a bright fill runs from the shooter outward) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the danger disk (Landing ring): gone; the ground where it lay is plain, the same ground as around it. the three shard lines (Shatter Shards): three thin straight danger lines on the ground, each about as wide as a hand, all starting from one point at the centre of the burst, where the wisp was and spreading out to the right: the middle one straight right along the way the body was going, the other two about thirty-five degrees above and below it, each about twice the body's height long. Small frost twinkles sit inside the lines. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: at their fullest: bright tips have swept out to the end of all three lines.
+
+THE POSE, moment 3 (R3): Recovery 3: the frost has cleared; only a few clean ice crystals and a bent iron band lie on the snow where it was. It is gone. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

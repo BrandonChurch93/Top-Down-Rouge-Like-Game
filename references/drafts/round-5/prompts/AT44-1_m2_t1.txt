@@ -1,0 +1,17 @@
+Edit image 1 to show moment 2 of this giant's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 4: the called helper: the Ash Thrall, the regular this giant is a giant of, each about a third of the giant's height.
+
+THE MARK: the same mark as in image 1, the Shockwave ring: one flat circle on the floor centred on the giant's feet, about twice as wide as the giant is tall. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the live band: a bright ring at the rim, the wash fading inside.
+
+THE HELPERS: at each of the six small dashed grey circles on the ring's rim, exactly where image 1 has them, an Ash Thrall is just stepping in, standing on its circle, six in all: three in the upper-right group, three in the lower-right group.
+
+THE POSE, moment 2 (Strike: the warcry, six Thralls enter): A rasping furnace warcry: its left gauntlet sweeps outward, right hand on the planted cleaver, a bright band runs along the ring's rim as it grows outward. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

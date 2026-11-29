@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its run on the rails.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Treasury Chariot: a two-wheeled chariot of blackened bronze leafed in tarnished gold with plain heavy wheels, drawn by a winged horse of dark obsidian-veined marble with gold-leafed half-folded wings and a gold-filled crack down its neck; the driver is a faceless dark bronze statue in a navy cloak; a gold ark with two small winged figures on its shut lid sits in the car. Match image 3's exact design. Ignore its background. The Treasury Chariot is in the lower middle of the picture, facing right, about one quarter of the picture's height. No other figures in the picture.
+
+IMAGE 4: the rail network's look only (from the game's prop sheet): gold inlay rails set into the marble, a gold glint along a branch. Do not copy its layout or background.
+
+THE MARK: the junction glint: a thin pale-gold glint running along the full length of one rail branch. This cue is harmless: thin, broken-edged, pale neutral grey, ivory or gold lying flat on the ground in perspective, never filled, never magenta, pink, rose or red. It does not change place between moments. In this moment: the straight spoke rail running up from the junction glints pale gold along its length.
+
+THE RAILS (floor inlay, named by the card): a wide curved gold rail inlaid in the marble runs across the lower part of the picture from left to right (part of the outer circle); at the middle of the picture a straight gold spoke rail branches off it straight up to a tighter curved gold rail near the top of the picture (part of the inner circle).
+
+THE POSE, moment 1 (Tell: the inward branch glints): The chariot runs right at full speed along the lower curved rail toward the junction, the horse's wings lifting at its stride.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

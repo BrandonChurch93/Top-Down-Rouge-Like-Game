@@ -1,0 +1,13 @@
+Edit image 1 to show moment 4 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures, except those named below.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+THE RIDER (image 3): the game's knight on his horse, exactly as in image 3 (his design and size against the body), riding up the picture across the middle of where the lane was, the chain caught taut on his horse's barding.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+THE POSE, moment 4 (Reaction: the chain snaps taut, he pitches forward): The chain snaps taut; he pitches forward, his hood flying back to show a gold-lit faceless face for a moment. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

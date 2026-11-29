@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this giant's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the called helper: the Marble Acolyte, the regular this giant is a giant of, each about a third of the giant's height.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+THE HELPERS: the six Marble Acolytes walk in two straight files of three toward the right, each file evenly spaced; the dashed grey circles are gone.
+
+THE POSE, moment 3 (Recovery: lowers the sword and bows): It lowers the sword upright to its chest and bows its hood. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

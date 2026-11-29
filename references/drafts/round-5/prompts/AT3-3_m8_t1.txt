@@ -1,0 +1,13 @@
+Edit image 1 to show moment 8 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Rammer is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+WHERE IT IS (image 2): image 2 is moment 6 of this attack (S3 strike, rear limbs drop to brake). In this moment the Rammer is in the same place on the floor as in image 2; NOT back where image 1 shows it. Floor and camera still as image 1.
+
+BODY (image 3): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+THE MARK: gone. The danger mark of image 1 is no longer on the ground; the ground under it is plain, the same ground as around it.
+
+THE POSE, moment 8 (R2): Recovery 2: still at the far end, his head and shoulders hang low, winded. The pose must be clearly different from image 1's and image 2's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

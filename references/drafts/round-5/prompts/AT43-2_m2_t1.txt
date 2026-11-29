@@ -1,0 +1,17 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures, except those named below.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the banner aura ring and ember rift look only (from the game's prop sheet): the big thin warm-orange ring is the harmless banner aura (never magenta); the small striped round patch is one live ember rift (danger). Do not copy its background.
+
+IMAGE 4: the land's Ash Thrall, the guard and helper of this land, each about a third of the boss's height: a charred skeletal soldier in a rusted dome helm and ash-pale tattered surcoat with a notched cleaver.
+
+THE MARK: the same mark as in image 1, four small round danger rings on the floor round the Marshal, each about a quarter of his height wide, at four points well away from him (two to the right, one up-left, one down-left). The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the four rings have become live striped ember rifts, the danger colour's stripes burning, as in image 3's small striped patch.
+
+THE BANNER AURA: the same ring round his boots, now flickering pale grey (no guard is inside it). All three Ash Thrall guards seen in image 1 (the one that stood inside the ring and the two at the right) are walking away to the right, well outside the ring.
+
+THE POSE, moment 2 (Strike: live rifts; the guards leave the aura): He turns his head toward the guards, banner flame flickering low. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

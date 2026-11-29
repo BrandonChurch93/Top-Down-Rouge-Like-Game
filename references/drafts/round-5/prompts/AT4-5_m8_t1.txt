@@ -1,0 +1,11 @@
+Edit image 1 to show moment 8 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The elite Sapper is no longer there: there is no body at all in this moment, only what is said below. No other figures.
+
+BODY (image 2): the Sapper's design, given only so that the keg's iron hoops and wooden staves in the debris match it. Do not draw the Sapper himself.
+
+THE MARK: the Deep Fuse ring: one round disk on the ground centred under the Sapper, about three times as wide as he is tall, with a fixed solid outer ring, and inside it a second, smaller fixed ring outline (the core), also centred on him, a little wider than he is tall; both rings show from the first moment. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: only a very faint trace of the outer rim.
+
+THE POSE, moment 8 (S4): Strike 4: a small second puff of smoke over the debris collapses downward onto the ground (not a second blast). The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the heat-band wedge and the white-hot groove look only (from the game's prop sheet): the faint orange wedge is a harmless neutral cue, and the arbalest's flight groove glows white-orange. Do not copy its background or draw a second arbalest.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+The heat-band wedge is gone. No rider is shown.
+
+THE POSE, moment 4 (Reaction: beats the jammed rail): Hunched over the arbalest held across his knees, he pounds the fused flight groove with his right gauntlet raised high, sparks and slag chips jumping, shoulders hunched in fury. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

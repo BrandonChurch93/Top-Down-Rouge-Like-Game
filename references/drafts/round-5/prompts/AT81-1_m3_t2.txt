@@ -1,0 +1,13 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: travel or landing anchor: copy the body position and contact point where this moment left it, not the first moment's position.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 3, Recovery, perches at second endpoint: Settle its feet and wing shadow at the exact end of the second dive anchor. Wingtips relax; gilded hindwing eyes partly blink. Old crossed ground lanes entirely gone.
+
+Erase every previous danger mark from image 1 and any anchor: rim, interior, centre ticks and directional arrowheads. Continue the adjacent land texture invisibly across any erased patch. Draw only the neutral cues explicitly named for this moment, if any. Nothing magenta, pink or near-crimson anywhere.
+
+One exact body only. No separate knight, audience or duplicate. Keep the body cut-out’s own rider/mount if it already has one. No text, number, signature, user interface, border, panel, gore or added flare. The corrected second-dive endpoint is supplied in the other edit image: the moth's new perch is at the UPPER RIGHT, where the rising / diagonal left it. Do not use the low-right spot of the rejected pose. Erase both diagonals utterly: remove even the thinnest grey outline or hairline trace from lower left to upper right and from top left to lower right. Uninterrupted natural LA7 grass on the whole floor. Relax the moth from dive to perch.

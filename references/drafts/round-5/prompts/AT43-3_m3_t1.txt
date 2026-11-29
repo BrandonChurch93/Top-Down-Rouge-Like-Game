@@ -1,0 +1,15 @@
+Edit image 1 to show moment 3 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the molten-gold puddle look only (from the game's prop sheet), left to right: fresh molten puddle, cooling, cooling more, hardened, and the cooled gold coin. Do not copy its background.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+THE COOLED GOLD: where the puddles lay, two hardened gold coins remain on the floor at the left of the row; the other three places are empty. The coins are harmless gold, never magenta. No rider of ours is shown.
+
+THE POSE, moment 3 (Opening: the greed skid, held): The Hellhound skids sideways with foreclaws dug into the basalt, jaws panting sparks; the rider is twisted backward in the saddle, one hand on the iron pommel, the other clutching his spilling tithe-chest, helm tipped, eyes squinting. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

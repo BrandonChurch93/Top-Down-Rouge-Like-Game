@@ -1,0 +1,17 @@
+Edit image 1 to show moment 2 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+MARK LOOK (image 3): image 3 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 4: the heat-band wedge and the white-hot groove look only (from the game's prop sheet): the faint orange wedge is a harmless neutral cue, and the arbalest's flight groove glows white-orange. Do not copy its background or draw a second arbalest.
+
+THE MARK: the same mark as in image 1, one narrow Bolt line: a single thin straight strip on the floor from the arbalest's muzzle straight to the right, about three times the Arbalester's height long, only as wide as the bolt-box. Round it lies a faint harmless wedge of warm orange haze (the heat band, about 20 degrees wide, opening from the muzzle along the same bearing), never filled with the danger colour. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the Bolt line at full strength with a bright streak running along it.
+
+The heat-band wedge is fading.
+
+THE POSE, moment 2 (Strike: the shot fires and the groove fuses): The arbalest bucks back against his shoulder as the third bolt fires; white-hot slag sparks vent out of the breech, the steel string snagged fast in the groove, orange eyes flaring wide. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

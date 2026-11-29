@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the stronger Siege-Breaker Ogre: a hulking green-grey ogre in a horned iron helm with red eyes, chains crossing its chest, a small iron grate strapped over its heart, a huge double-headed iron maul bound with chain held in both hands, a torn red and tan loincloth and heavy boots. Match image 3's exact design. Ignore its grey background. The Siege-Breaker Ogre is a boss: it is about a quarter of the picture's height. In moment 1 it stands near the left edge, in the upper half, facing right. No other figures in the picture.
+
+MARK LOOK (image 4): it shows the look of the Charge lane (FX6-3, a bright band sweeps along it, with chevrons) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the first danger lane (Charge lane): a long straight rectangle on the ground, as wide as the Ogre's shoulders, starting at the Ogre's feet near the left edge and running straight right to about four fifths of the way across the picture, with a square end. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: just appeared; the bright swept fill has run a quarter of the way along it, two small chevrons (>) in it pointing right.
+
+THE POSE, moment 1 (W1): Wind-up 1: the maul swings down off its right shoulder, its eyes on the far end of the lane.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

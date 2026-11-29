@@ -1,0 +1,8 @@
+Edit image 1 to make one later game moment, not a new composition, opaque landscape 16:9.
+LOCK CAMERA AND FLOOR (image 1): Keep exactly this same crop, distance, angle, lighting and full land floor. Every stone, root, plant cluster, cast patch and terrain edge remains in its exact place. Keep the same exact body unit and fixed scale. This is an edit of the source scene, not a repaint. Change only the body pose/position specifically described and the mark state.
+BODY DESIGN (image 2): exact full cut-out EN73-3, only for the same anatomical details, colors and physical gear.
+
+Image 3 (FX8-1:3): mark appearance at this stage only; ignore its terrain, figures, frames, tokens, and UI.
+POSE: Prop sweeps once behind the moving body at full extent. Keep same number of limbs, riders, mounts and pulling animals as the source. 1: 1. Hellhound whips its flanks and the chained iron tithe-chest sweeps violently across the full 120 deg 3 L Cone behind, smashing everything in the arc, orange eyes fierce.
+MARK: Same rear Cone and pivot footprint locked. Sweep just the named prop through it once; no second hit or stray mark. No coins, gems or spill while the cone is active.
+Only these extra objects/figures from the card may appear: one small bounded coin spill on recovery only. No knight or person other than the named subject and any card extras. No injury, text, numbers, UI, sprite sheet, inset, frame or border. Every explicitly damaging warning uses magenta-crimson #CD2449 for its ground outline or active direction; shape samples do not override this palette. That reserved color never appears in harmless cues, terrain accents or unrelated glow. If the written mark is gone or harmless, do not retain earlier dangerous strokes from image 1.

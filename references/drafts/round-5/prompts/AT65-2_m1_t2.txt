@@ -1,0 +1,13 @@
+Make the written targeted correction to image 1, preserving its exact 16:9 opaque framing and everything not named.
+
+Image 1: original tell; exactly lock the camera, floor, main body and real warning, changing only the item described in the written correction.
+Image 2: main body art only; not a second subject.
+Image 3: cue detail for this moment only (FX6-1:3); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Fixed steep three-quarter overhead view across level ground. This is a wide scene with empty floor all the way to its edges and one compact but readable body; figure occupies roughly 24% of frame height (higher only for a very tall stilt silhouette). All cue geometry fits with margins. Avoid giant foreground body or tiny distant actor.
+
+Moment 1, Tell, wand aimed through mirror along one Bolt line: True split-veil Queen lifts and rolls her mirror so the wand points through it into one long narrow locked warning stripe. One pale torso reflection well to the other side lowers an empty sleeve. Only the Queen casts a shadow; copy neither flickers nor casts floor effect.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: exactly 1 card-required shadowless hollow reflections of the Queen, only as stated in the moment; none has a floor decal, shadow, mark, effect on weapons, or its own attack. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. ONLY move the left-offset reflection; erase the old upper-right endpoint reflection and restore uninterrupted moss there. Place the one shadowless copy on the UPPER-LEFT moss above and a little to the right of the true Queen but well LEFT of the diagonal line, at about one quarter of screen width and one quarter of screen height. This must leave roughly one full Queen width (2.2 L) of completely clear moss between silhouette and nearest line, measured perpendicular to the line. Its hem cannot touch any line or thorn, and the far tip of the true diagonal line must finish in completely EMPTY upper-right moss. No pale copy at the line tip. Keep true Queen, floor and the original narrow red line in their exact places; only true Queen has a foot shadow.

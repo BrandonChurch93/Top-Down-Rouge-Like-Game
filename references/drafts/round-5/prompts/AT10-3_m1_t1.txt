@@ -1,0 +1,11 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Siege-Breaker Ogre: a hulking green-grey ogre in a horned iron helm with red eyes, chains crossing its chest, a small iron grate strapped over its heart, a banded iron-capped log club held in both hands, a torn red and tan loincloth and heavy boots. Match image 3's exact design. Ignore its grey background. The Siege-Breaker Ogre is a boss: it stands in the middle of the picture and is about two fifths of the picture's height. No other figures in the picture.
+
+THE POSE, moment 1 (K1): Key 1: it turns on a fast heavy shuffle step toward the lower right, a puff of dust under the boot, club on its shoulder.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or red.

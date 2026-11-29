@@ -1,0 +1,13 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the neutral broken bracket (FX9-3), here drawn as a broken circle of roots at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARKS: the danger box (Clamp box): gone; the ground where it lay is plain, the same ground as around it. the root circle (Briar Snags): a small broken circle on the ground made of thin curling amber roots in three arcs with gaps between, centred on the far (right) edge of the danger box, about as wide as the body is tall, seen in perspective as a flat ellipse; fork-tipped root strands reach in toward its centre. This cue is harmless: it is drawn in dull amber, root-brown and pale bone colours only, never magenta, pink, rose or red. It lies flat on the ground in perspective. In this moment: at its fullest: three hooked arcs upright round its rim, fork tips reaching into the centre, one small amber petal flicking up.
+
+THE POSE, moment 3 (R2): Recovery 2: its front edge droops and its weight settles back to centre, shell half open. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

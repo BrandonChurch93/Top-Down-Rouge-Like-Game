@@ -1,0 +1,11 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Sapper is no longer there: his body is gone, only the remnant said below. No other figures.
+
+BODY (image 2): the Sapper's design, given only so that the keg's iron hoops and wooden staves in the debris match it. Do not draw the Sapper himself.
+
+THE MARK: no danger mark: only the fading neutral ring. Harmless cues in this game are pale grey-white, desaturated, made of short broken strokes, and never filled. In this moment: the neutral ring has faded to a few faint pale grey dashes.
+
+THE POSE, moment 3 (S3): Strike 3: he has dropped and crumpled away; only the Steel remnant is left: a little fan of dull metal sparks and dust, with the keg's bent empty iron hoops and broken staves on the ground; no body. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

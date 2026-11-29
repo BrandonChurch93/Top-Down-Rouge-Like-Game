@@ -1,0 +1,11 @@
+Edit image 1 to show moment 7 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Sapper is no longer there: there is no body at all in this moment, only what is said below. No other figures.
+
+BODY (image 2): the Sapper's design, given only so that the keg's iron hoops and wooden staves in the debris match it. Do not draw the Sapper himself.
+
+THE MARK: gone. The danger mark of image 1 is no longer on the ground; the ground under it is plain, the same ground as around it.
+
+THE POSE, moment 7 (R1): Recovery 1: the loose hoops and stave pieces fall inward onto the middle of the spot.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

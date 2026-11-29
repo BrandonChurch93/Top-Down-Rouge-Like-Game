@@ -1,0 +1,12 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 6, Recovery, points forward: Turns to point the lowered scimitar across the open foreground toward the off-screen rider; no knight visible. Guard is out of frame and floor cues clear.
+
+Erase every previous danger mark from image 1 and any anchor: rim, interior, centre ticks and directional arrowheads. Continue the adjacent land texture invisibly across any erased patch. Draw only the neutral cues explicitly named for this moment, if any. Nothing magenta, pink or warning-coloured anywhere.
+
+One primary body. Allowed only when named in this moment's pose: the single first Boar Raider guard named by the summon action; it is a smaller supporting figure and only appears when named. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. 

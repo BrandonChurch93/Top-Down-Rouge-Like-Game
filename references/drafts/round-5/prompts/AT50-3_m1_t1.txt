@@ -1,0 +1,15 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one giant, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Wall Breaker.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Giant Dawn Lancer: a giant foot lancer in a winged helm whose wings sweep back past the shoulders, obsidian and bronze armour, a navy tabard with a gold sun, a long squared bronze lance with a spike head as long as a horse. Match image 3's exact design. Ignore its background. The giant stands near the left edge of the picture, facing right, and is about one third of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the Charge lane with its end ring: one long straight rectangle on the floor as wide as the giant's shoulders, from its feet straight right, about three times as long as the giant is tall, along a straight gold inlay line of the floor (a compass axis), ending in a round Landing ring at its far end about twice as wide as the lane. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: lane and end ring both fully filled, the bright band at the far end of the ring.
+
+THE POSE, moment 1 (Tell, held: lance high, stamped twice): It holds the lance high over its head, point down, levelled along the lane, one foot just stamped down.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one enemy, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of an attack.
+
+GROUND (image 1): use image 1's land: open sunlit worn dirt and grass with a few old flagstones; ruins and flowers only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Siege Sapper: a stout badger-folk sapper with a black-and-white striped badger face, a riveted leather skullcap, a tan work tunic and leather apron, a miner's pick and a rope coil at his belt, hugging a heavy iron-banded black-powder keg with a fuse. He has just been killed by a weapon blow (a Steel kill). Match image 3's exact design. Ignore its grey background. The Sapper is in the middle of the picture, facing right, and is about one fifth of the picture's height. No other figures in the picture.
+
+THE MARK: there is no danger mark in this moment and no magenta-crimson anywhere. Harmless cues in this game are pale grey-white, desaturated, made of short broken strokes, and never filled. In this moment: only a small neutral broken spark, pale grey-white, made of short broken strokes, at the keg where it flashes.
+
+THE POSE, moment 1 (S1): his death pose: knees buckling, sagging sideways, the keg slipping down out of his arms, its fuse dead and smoking with no flame; a thin silver streak of light cuts across him from the killing blow, and the middle of the keg flashes warm white.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No magenta, crimson, pink, rose or red anywhere in the picture.

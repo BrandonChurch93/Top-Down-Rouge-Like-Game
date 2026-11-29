@@ -1,0 +1,13 @@
+Edit image 1 into a single 16:9 opaque subsequent keyframe, not a collage.
+
+Image 1: this strip's moment 1; exact immovable camera, framing, every ground texture and lighting. Same body, changing only pose, stated position and marks.
+Image 2: sole body design and colours, not a pose or a background.
+Image 3: cue detail for this moment only (FX6-4:3); copy only the named shape/material/edge, not its floor, size or anything else.
+
+Absolutely lock camera, zoom and background to image 1. Keep all ground texture outside the exact body or cue footprints untouched. Do not redesign, enlarge or rescale the subject. If a travel or landing anchor is supplied, lock the feet to its landing position.
+
+Moment 2, Strike, spectral guard row starts: Point the standard down across the original lane. Show one advancing row of a few very dim translucent shadowless glamour guard silhouettes along its active front, leaving the one original clear route untouched; they are part of this attack only, with no marks or shadows of their own. No knight.
+
+Where the moment describes a live damage warning, only that ground mark may use translucent magenta-crimson #CD2449 with a dark outline and a thin inner readable edge. Harmless cue pieces, body and floor must be free of pink and magenta.
+
+One primary body. Allowed only when named in this moment's pose: the spectral glamour-guard row the named Muster Line strike calls for, and only on that strike. No other or incidental figure, knight or audience. No text, number, signature, user interface, border, panel, gore or added flare. Show two completely separate crimson rectangular lane sections in an eastward path with a wide central BREAK of open moss between the sections (about 15% of frame width). The FREE break is full width across the stripe: NO line, rim, outline, arrow, shading, silhouette, glow or guard body between the sections. This break stays in the exact space set by m1. Keep the sparse translucent guard row in the far right section to the right of the break. At left the Herald points the banner along the floor.

@@ -1,0 +1,17 @@
+Edit image 1 to show moment 13 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The gargoyle may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Landing ring (FX6-6, two bright ticks turn round a still rim) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+WHERE THINGS STAND (image 4): it is moment 12 of this attack, given so that the second disk stay exactly where they are in it.
+
+THE MARKS: the landing ring: gone; the ground where it lay is plain, the same ground as around it. the second landing ring: a second, smaller round danger disk on the ground in the lower right part of the picture, about as wide as the gargoyle's spread wings, seen in perspective as a flat ellipse, two short bright ticks on its rim. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the whole second disk at its brightest: the landing hit.
+
+THE POSE, moment 13 (S2b): Second landing: it lands at the centre of the second disk, feet spread, one flat ring of dust flashing out around its feet. It is on the ground at the second disk. The pose must be clearly different from image 1's.
+
+SHADOW: image 1 shows the creature flying, with its shadow on the grass to the left. In this moment that flying shadow is gone: the grass on the left is plain and empty, and the only shadow is the creature's own small contact shadow directly under its body where it is now.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

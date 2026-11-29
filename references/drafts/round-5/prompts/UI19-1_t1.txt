@@ -1,0 +1,25 @@
+EDIT of Image 1 (true play-view scale gameplay frame for a top-down painterly medieval action game). Computer 16:9 widescreen (1920x1080 proportions). Keep the exact landscape framing of Image 1.
+
+SCALE AND CAMERA (STRICT): Image 1 sets the exact camera height, tilt, sunlit Borderland Keep grass and ruined paving, and the TRUE size of the mounted knight (the horse's core body length is 1.00 L). Keep the mounted knight at the EXACT same size and in the EXACT same center spot as in Image 1 — DO NOT zoom in, DO NOT enlarge the knight, DO NOT change the camera angle, and add NO vignette or painted frame border.
+
+WHAT CHANGES ON THE FIELD:
+- Remove ALL ordinary enemies (every Boar Raider, Gargoyle Hound, Ogre-Knight, and Ironclad Captain) and remove ALL red ground danger marks from Image 1.
+- Keep scattered small cyan experience gems and tiny gold coins lying naturally on the grass where they fell.
+- Keep the mounted knight in the center at Image 1's exact size, wielding his couched Knight's Lance, with subtle stacked mount mutations visible on his Destrier horse: dark steel flank and rump armour plates plus a small bright golden halo and folded golden wings. Keep the thin crisp red health bar directly beneath his horse.
+- Place ONE boss figure, Castellan Vane (from Image 4: Phase 1 dark blue-steel full plate armour, visored helm with blue plume, long polearm halberd with torn blue tower banner), standing to the upper-right of the knight inside the arena ring. Size Castellan Vane to about 2.2 times the knight's horse core body length (imposing lord scale, true play-view size, NOT close-up).
+- Draw the wide circular Borderland Keep 8 L lord arena ring enclosing the knight and Castellan Vane: a 0.4 L wide ground band with dark borders, lighter fill, and inward ticks, topped by a low perimeter ring wall of sharpened wooden stakes and torn blue Keep banners.
+- Pin one small clean gold-trimmed dark-iron edge arrow with a tiny treasure chest icon near the middle of the right screen edge.
+
+RUN HUD (copy the exact HUD style, widget sizes, 6+6 slot grid, single top-left crimson wax seal, and dark hammered iron + warm gold trim from Image 2 and Image 3, updating ONLY the text/numbers and adding the lord boss bar below):
+- Top edge: full-width bright cyan-blue experience bar about 70% filled in a dark iron and gold frame.
+- Top-left: ONE crimson wax seal stamped with an eight-point star on the left end of the level plate reading "Level 36" joined to the full-length red health bar reading "112 / 120" (about 93% filled). This top-left level seal is the ONLY crimson wax seal on the entire HUD.
+- Below top-left: exact 6+6 square slot grid from Image 2. Top row (6 weapon slots): slot 1 Greatsword icon with 3 gold rank pips at bottom; slot 2 Knight's Lance icon with 5 gold rank pips at bottom, glowing gold rim, and crisp tiny "READY" tag at top; slots 3 to 6 empty dark iron. Bottom row (6 relic slots): slot 1 Gilded Spurs icon with 2 gold rank pips; slot 2 Whetstone icon with 1 gold rank pip; slots 3 to 6 empty dark iron.
+- Top-center: parked run clock reading "15:00" in crisp white serif numerals (matching Image 2's clock style).
+- Top-right: gold coin plate '1,118', kill skull plate '7,989' directly beside it, and square '||' Pause button at top-right corner, matching Image 2's exact placement.
+- Boss bar placement: centered directly below the '15:00' clock. Dark iron gold-trimmed nameplate reading 'Castellan Vane' in gold serif with a small compact badge 'Phase 1 of 3' on its right end — strictly NO crimson wax seal on or above the boss nameplate. Directly below the nameplate: one continuous pointed red boss health bar about 82% filled, with NO numbers on the bar, divided by two crisp vertical iron-and-gold phase notches at two-thirds (67%) and one-third (33%) health remaining.
+
+EXACT ALLOWED TEXT — render ONLY these exact words and numbers cleanly in crisp serif type, and ZERO other text anywhere:
+"Level 36", "112 / 120", "READY", "15:00", "1,118", "7,989", "Castellan Vane", "Phase 1 of 3"
+
+FORBIDDEN STALE TEXT (MUST NOT APPEAR ANYWHERE):
+"Level 21", "Level 12", "79 / 100", "120 / 150", "07:42", "624", "2,504", "1,284", "Phase 1/3", "Guarded", "Level clear", "BOSS", "LORD", "DUSK KNIGHT", "UI19", "UI2-1", "UI18-1", "UI18-2", or any numeric health on the boss bar.

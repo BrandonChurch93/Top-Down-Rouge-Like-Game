@@ -1,0 +1,17 @@
+A moment of play from a 2D top-down action game, wide 16:9 picture: one boss, the game's steep three-quarter top-down camera (about 65 degrees looking down), as in image 1, on its land's floor, at the first moment of its Fan of Bearings.
+
+GROUND (image 1): use image 1's land: pale blue-grey marble slabs with thin gold inlay lines, arcs and small four-pointed gold stars set into the floor; white columns, birches, balustrades and pools only near the top and bottom edges. Same camera and light as image 1. Show a closer, open patch of it. Do not copy its layout.
+
+STYLE (image 2): image 2 shows the drawing style only (bold crisp black ink outlines, saturated colour, fine painted detail). Do not copy its subjects or effects.
+
+THE BODY (image 3): the Arbiter of Rays: a tall sentinel of blackened bronze in long midnight-navy vestments edged with tarnished gold, a sun-disc halo of eight notched bronze blades behind its head, a smooth bronze face plate with one thin lit slit, a sceptre topped with a small gold sun-disc in its right hand. Match image 3's exact design. Ignore its background. The Arbiter stands a little left of centre, facing right, and is about two fifths of the picture's height. No other figures in the picture.
+
+MARK LOOK (image 4): image 4 shows this mark's look at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+IMAGE 5: the bearing glint on the halo (from the game's prop sheet), a small neutral pale-gold glint on the blade that points along the bearing in use. Do not copy its background.
+
+THE MARK: Five Bolt lines: five thin straight narrow lines on the floor fanning out from the sceptre's foot point on five compass bearings 45 degrees apart across a half circle opening to the right (one straight right, one up-right, one down-right, one straight up the picture and one straight down), each reaching about twice the Arbiter's height, each lying exactly along a straight gold line of the floor's inlay. The danger mark lies flat on the ground in perspective, under the feet: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: each line's bright travelling tip has reached the line's far end (at release).
+
+THE POSE, moment 1 (Tell at its fullest, sighting along the bearings): The sceptre raised level, pointing right; five of the halo's blades lit in a half circle, the face slit blazing pale gold.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

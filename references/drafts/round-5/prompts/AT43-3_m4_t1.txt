@@ -1,0 +1,15 @@
+Edit image 1 to show moment 4 of this boss's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this strip. Keep the camera, the framing and the whole ground exactly as in image 1: every slab, inlay line and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its background and its pose.
+
+IMAGE 3: the molten-gold puddle look only (from the game's prop sheet), left to right: fresh molten puddle, cooling, cooling more, hardened, and the cooled gold coin. Do not copy its background.
+
+THE MARK: gone. No danger mark is on the ground in this moment; the ground where it lay is plain, the same ground as around it.
+
+THE COOLED GOLD: the same two gold coins on the floor at the left of the row, the other three places empty. Harmless gold, never magenta.
+
+THE POSE, moment 4 (Reaction: yanks the reins, glares at his stolen gold): He yanks the iron reins hard in fury and glares back over his shoulder at the coin row, mace hand raised; the Hellhound rears its head round, claws scraping sparks. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink or rose.

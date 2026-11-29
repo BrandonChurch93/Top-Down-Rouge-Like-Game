@@ -1,0 +1,15 @@
+Edit image 1 to show moment 16 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures. The creature may move as the pose says.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Fissure strip (FX8-3, a bright fault runs outward along it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+WHERE THINGS STAND (image 4): it is moment 15 of this attack, given so that the second danger strip and its seam stay exactly where they are in it.
+
+THE MARKS: the first danger strip (Fissure strip): gone; the ground where it lay is plain, the same ground as around it. the second danger strip (Fissure strip): a second, shorter flat rectangle on the ground running straight down the picture (turned crosswise to the first), from just below the first seam toward the bottom edge, about a third as wide as it is long; its seam lies at its top end. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the whole second strip at its brightest: the hit.
+
+THE POSE, moment 16 (S1b): Second break-out: it bursts straight up out of the ground at the top end of the second strip, forelimbs flung wide, soil exploding upward. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

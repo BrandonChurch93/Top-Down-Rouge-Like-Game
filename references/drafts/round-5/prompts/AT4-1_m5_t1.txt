@@ -1,0 +1,13 @@
+Edit image 1 to show moment 5 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Crossbowman is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): shows the look of the game's bolt in flight only (a short dark shaft, a bright magenta-crimson head, a short rose streak behind it, a small ground shadow); do not copy its figures or ground
+
+THE MARK: the Bolt line: one narrow straight line on the ground, starting just under the tip of his crossbow and running straight right, level across the picture, to near the right edge, about seven times as long as he is tall and about a third as wide as he is tall. The danger mark lies flat on the ground in perspective: a strong dark edge in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash so the ground shows through; its moving part is a small bright pale-rose tip with an inked edge. The line never changes place, length, width or bearing between moments; only its tip and its fading change. In this moment: the bolt (one short dark crossbow bolt with a bright magenta-crimson head and a thin rose streak behind it, flying right along the line at the crossbow's height, with a small dark round shadow on the ground under it, on the line) is about one eighth of the way along the line; the line has faded behind the bolt, the part ahead of it still shows.
+
+THE POSE, moment 5 (S2): Strike 2: his shoulder pulls back with the recoil, the crossbow kicking up a little. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

@@ -1,0 +1,13 @@
+Edit image 1 to show moment 4 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The Toad is the same as in image 1, the same design, colours, size and parts; only its pose, and its place where said below, change. No other figures.
+
+BODY (image 2): its design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose. The small round blob at its mouth in this image is the look of the acid glob.
+
+MARK LOOK (image 3): shows the look of the game's narrow pre-release Bolt line only (its colour, edge, the faint full line and the bright tip running along it); do not copy its figures, ground or length
+
+THE MARK: the Bolt line: one narrow straight line on the ground, starting just under the Toad's mouth and running straight right, level across the picture, about seven times as long as the Toad is tall, ending about three quarters of the way across the picture, and about a third as wide as the Toad is tall. The danger mark lies flat on the ground in perspective: a strong dark edge in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash so the ground shows through; its moving part is a small bright pale-rose tip with an inked edge. The line never changes place, length, width or bearing between moments; only its tip and its fading change. In this moment: the whole line bright, and the glob: one round magenta-crimson glob of acid, about a third as wide as the toad is tall, flying right along the line at mouth height, with a small dark round falling shadow on the ground under it, on the line; the glob is just leaving its mouth.
+
+THE POSE, moment 4 (S1): Strike 1: its jaw snaps open and it spits the glob. The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.

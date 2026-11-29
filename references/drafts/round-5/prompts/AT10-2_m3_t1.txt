@@ -1,0 +1,13 @@
+Edit image 1 to show moment 3 of this enemy's attack. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft and shadow of the floor in the same place. The body is the same body as in image 1, the same design, colours, size and parts, standing in the same place (unless the pose below says it moves); only its pose changes, as below. No other figures.
+
+BODY (image 2): image 2 is the body's design, given only so that its parts and colours stay exactly the same. Ignore its grey background and its pose.
+
+MARK LOOK (image 3): it shows the look of the Shockwave ring (FX6-8, ticks turn round it) at this stage only (from the game's mark sheet); do not copy its figures, ground or size.
+
+THE MARK: the danger band (Shockwave ring): a very wide flat ring-shaped band on the ground centred on the Ogre, its outer edge spanning most of the picture (about six times the Ogre's height across) and its inner edge close round the Ogre (about its own height across), seen in perspective as a flat ellipse; one wedge-shaped gap about a fifth of the ring wide is left open at the top of the ring (on the Ogre's left side), where the ground is plain and safe. The danger mark lies flat on the ground in perspective: a strong dark outer rim in the one enemy danger colour, magenta-crimson (#CD2449), a fine pale keyline inside it, and a see-through magenta-crimson wash inside so the ground shows through; its moving part is a thin bright pale-rose line with an inked edge. Its outline never changes shape, size or place between moments. In this moment: the ticks have reached the band's outer edge.
+
+THE POSE, moment 3 (W3): Wind-up 3: it holds on one leg, foot raised, dust lifting from the ground around it (the held pose). The pose must be clearly different from image 1's.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing else in the picture is magenta, pink or rose.
