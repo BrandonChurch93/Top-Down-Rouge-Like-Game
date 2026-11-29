@@ -26,7 +26,7 @@ Where the name stands in the files:
 
 - This update writes Dusk Knight into the plan, the README, the open-items list and the name check's record.
 - The reference chat's title read Rouge lite Game (Planning) at 4:10 PM MT, Nov 28 (MEASURED). Under the house rule on project names a chat's title is the project's name, and Brandon keeps the titles. So that chat's files and its page follow its title, not this pick: its Round 3 and Round 4 files carry the prefix Rouge lite Game. The Round 4 prompt has the round's files and the page's heading use the title as it read when the round started (MEASURED: `prompts/05-round-4-changes.md`), and the note of Nov 28 for that chat leaves that as it is. Project Planner proposes that a change of title during the round is carried into the file names after the round's last push, not during it. It has renamed files to match its title once already (MEASURED: its commit of 3:20 PM MT, Nov 28, renamed Round 3's files). Its files of Rounds 1 and 2, of the motion test and of the Blender test keep the prefix Rougelite-Game, the title it had when they were made (MEASURED: `references/drafts/README.md` and the file names).
-- The title word drawn inside the pictures has been Round 3's placeholder, ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed the main menu sheet (`UI10`) at 0 of 4 tiles complete (MEASURED). Project Planner wrote a short note for Brandon to paste into the reference chat (`prompts/06-round-4-name.md`). The note proposes DUSK KNIGHT in place of ROUGELITE on the four main menu tiles. UNKNOWN here: whether and when he pasted it.
+- The title word drawn inside the pictures has been Round 3's placeholder, ROUGELITE. The reference chat's Round 4 README, written at 4:04 PM MT, showed the main menu sheet (`UI10`) at 0 of 4 tiles complete (MEASURED). Project Planner wrote a short note for Brandon to paste into the reference chat (`prompts/06-round-4-name.md`). The note proposes DUSK KNIGHT in place of ROUGELITE on the four main menu tiles. UNKNOWN here: whether and when he pasted it. Added at about 9:14 PM MT, Nov 28: Round 4 ended with the placeholder on all four main menu tiles (MEASURED from the pictures: `game-plan/SCREENS-menus.md`). Round 5 draws the title with the name on sheet `UI32`.
 - The repo on GitHub is named Top-Down-Rouge-Like-Game. He said to update the repo; he did not say to rename it. Whether it is renamed is under Open, for Brandon.
 - Five of Project Planner's files written before the pick keep Top-Down Roguelike in their names for now, all under `research/`. Other files here point to them by name. Three of the five, the check sheets in `research/round4/`, are named in `research/round4/PICTURE-CHECKS.md`, which the Round 4 prompt tells the reference chat to read, and in `research/round4/ROUND4-ANSWERS.md`, which section 9 of the sheets plan points to. Project Planner proposes renaming the five in one commit, together with every line that points to them, after Round 4's last push, so that no pointer breaks during the run. The same commit would change the headings of Project Planner's documents that still open with the working title.
 - Project Planner's new exported files start with Dusk Knight. Files that are part of the repo's own structure keep their plain names (`PLAN.md`, `prompts/06-round-4-name.md`).
@@ -69,6 +69,23 @@ Project Planner proposed the levels, landscapes, weapons, passives and fusions a
 Project Planner's reason for 10 levels per landscape, as given to Brandon: the levels on one landscape differ by enemy mix, map shape, run length and bosses, not by new ground art, and repetition is a stated criticism of Survivor.io. This is the reasoning behind the proposal, not a limit Brandon set.
 
 Both games Brandon named use 6 weapon slots and 6 passive slots and offer 3 cards on level up (STATED by guides and wikis; sources in the research file). Whether this game keeps those numbers is not settled.
+
+Update of Nov 28, 2026, about 9:14 PM MT. The table above is left as it stood on Nov 27. The game plan (`game-plan/`) works with the counts below. A row that does not give his words is Project Planner's working number, and he can change it.
+
+| What | Count in the game plan | Whose |
+|---|---|---|
+| Landscapes (the plan calls them lands) | 8, with 10 levels on each | He approved six. The seventh and eighth are his words of about 5:20 PM MT, Nov 28: "can we do LA7 and LA8?". Ten levels on each new land is Project Planner's, by the pattern he approved |
+| Levels | 80 | He approved 60. 80 is Project Planner's arithmetic: 8 lands of 10 |
+| Weapons, passives, fusions, weapon looks | 18, 12, 6 and 42 | Unchanged. The plan calls the passives relics |
+| Regular enemies per land | 10 | Inside the working range above. The short list he answered at about 4:30 PM MT, Nov 27, held 10; his answer is in that section. He has named no number himself |
+| Named elites, giants, bosses and lords per land | 2, 3, 6 and 1 | Project Planner's working numbers, above the working range. The short list of Nov 27 held 4 elites or bosses; he then asked for more (about 7:20 PM MT, Nov 27): "The only thing I worry about though is maybe more bosses?". Six bosses a land, one of each kind, is the Round 3 proposal (`research/round3/bosses.md`), drawn for Borderland Keep; of Round 3 he said at about 12:50 PM MT, Nov 28: "All the enemies look really good, as well as the land areas" |
+| Bosses in one level | 2 on levels 1 and 2; 3 on levels 3 to 9; 2 and then the lord on level 10 | Project Planner's, after his words of about 7:20 PM MT, Nov 27: "I say each level probably has two or three bosses" |
+| Bodies in the Bestiary | 176, 22 a land | Project Planner's arithmetic from the two rows on enemies above |
+| Mount mutations | 6 lines of 3 stages, 18 stages | Of the Round 4 pictures he said at about 5:20 PM MT, Nov 28: "All the new effects, mutations look great to me!". The names and the numbers are Project Planner's |
+| Mounts | 9: the horse and one from each lord | He picked eight at about 12:50 PM MT, Nov 28. The ninth is open (Open, for Brandon) |
+| Playable characters | The knight | Open, as in the table above |
+| Weapons and relics carried at once | 6 and 6 | A start value. He judges it at the play review (his answer of about 6:23 PM MT, Nov 27) |
+| Cards in a hand | 3 | Project Planner's working pick, as in both games he named |
 
 ## The road to the stores
 
@@ -394,23 +411,138 @@ What Project Planner did, between 4:08 and 4:27 PM MT:
 - Renamed no file and changed no prompt that was already sent. The Name section says which older names are left, and why.
 - Had three reviewers on three models check the changes and the note before the push.
 
+## Brandon's words of about 5:20 PM MT, Nov 28, 2026
+
+After Round 4 (35 sheets, 143 tiles on the review page, `references/drafts/round-4/`). His message is given whole, in his order. The headings in plain text between the quotes are Project Planner's, to find things by.
+
+Picks, and two more lands:
+
+- "Here's my feedback on the latest reply from the rogue lite game: UI17-1, m014-2 can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [m014-2 = MO14-2; bosse = bosses]
+
+Effects and mutations:
+
+- "All the new effects, mutations look great to me! But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore. You just rename them to whatever makes sense and is appropriate for what the effect is and what brings it on"
+
+World map:
+
+- "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog"
+
+Chest and evolution:
+
+- "The new treasure screens look great and the evolve cards"
+
+Store:
+
+- "For the store, I might prefer a layout B"
+
+HUD:
+
+- "Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there." [the heights = the HUDs, UI18-1 on an iPad and UI18-2 on an upright phone]
+
+A plan for the game, and the screens checked against it:
+
+- "Next have you went through all of the screens in the counter for all this for example I'm looking at the user interface HUD on iPad and it shows our level I actually think levels are really cool but is that something we had anticipated and planned? We just need to make sure these screens are accounting for the actual plan for the game. Do you have a plan for the game? I know you did research in our competitors, but I never told you to go ahead the right one if we don't have a finalized plan in place, I say we take the time right now and go ahead and get that done. Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like." [in the counter = accounted; go ahead the right one = go ahead and write one; finalize views = finalized views]
+
+Enemies:
+
+- "Another big aspect of this game are the enemies, and we have yet to find what all the enemy attacks are going to look like that should definitely be planned for this goes into balancing, the fun level, how difficult the game is, how it scales, also we should figure out how enemies progress. Those are things. I think we should definitely plan for especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing" [yet to find = yet to define]
+
+Settled by these words:
+
+- The interface kit is UI17-1.
+- The drake is MO14-2, the ember red one.
+- He wants LA7 and LA8 in the game, with new enemies and bosses made for them.
+- The Round 4 effects and mutations look right to him. The mutations are renamed, by Project Planner, to fit what each effect is and what brings it on.
+- The world map is UI12-1, idea A, with the levels not yet opened under fog.
+- The new treasure screens and the evolve cards look right to him.
+- The Store: he leans to layout B. It is a lean, not a pick.
+- Both HUDs look right to him, with one change: on the phone the boss's health bar is centred in the open space, or uses all of it.
+- He likes having levels, and asks whether they were planned.
+- The screens must match the plan for the game. A finalized plan is written now. Then every screen that has to change is drawn again, so that he sees finished views of the game as it will be.
+- The enemies' attacks and how they look in motion, the balance, the difficulty, how the game scales and how enemies progress are planned and defined, so that the build's agent does not guess.
+
+Asked of Project Planner in this message, and answered the same day; these are Project Planner's answers, not Brandon's words:
+
+- Whether the level on the HUD was planned: yes. It is the run level. It rises with experience during a run, and each rise opens the cards; his words of Nov 27 under What is built name it: "experience levels that give you cards that you can select new abilities". It starts again at 1 on every run. There is no account level (`game-plan/GAME-PLAN-systems.md`, section 1).
+- Whether there was a plan for the game: there was research, a working plan for the base game and the decisions of Rounds 2 to 4, but no single finished plan that every screen had been checked against. The plan written this evening is in `game-plan/`; its `README.md` is the way in.
+- Whether the screens account for the plan: every screen was checked against it, at its true size on a computer, an iPad and a phone. The verdict for each screen, with the reason, is in `game-plan/SCREENS-run.md` and `game-plan/SCREENS-menus.md`, and the ones to draw again are in section 10 of `references/SHEETS-PLAN.md`.
+
+Readings (Project Planner's, not his words):
+
+- "m014-2" is read as MO14-2. MO14 is the sheet of the Wingless Drake in three reds, and its second tile is ember red.
+- "can we do LA7 and LA8?" is read as: both lands are in, beside the six. LA7 is the candidate leaning fae and LA8 the candidate leaning heavenly. LA9, which mixed the two, is not taken. That makes eight lands. The rest is Project Planner's arithmetic, not his numbers: ten levels on each is 80 levels, and eight lords.
+- The names of the two lands, their lords, their enemies and their bosses are Project Planner's working names: Gloaming Glade with the Gloaming Queen, and Dawnreach Terrace with the Dawn Archon.
+- A ninth mount. He picked eight mounts on Nov 28 (the section of about 12:50 PM MT). With the horse to start and one mount from each lord, eight lands need nine. He has not asked for a ninth. The plan holds a place for it as the Gloaming Queen's mount and Round 5 draws six candidates. It is under Open, for Brandon.
+- "rename those mutations": the eighteen names are Project Planner's. Fire, at the hooves: Ember Hooves, Blazing Hooves, Scorched Earth. Storm, in the mane and tail: Static Charge, Stormcrest, Living Lightning. Steel, as armour: Forged Plate, War Barding, Ironclad. Blight, in the skin: Blight Veins, Plague Hide, Blightborn. Frost, at the head and in the breath: Frost Breath, Rime Horns, Winter Crown. Holy, above and beside: Halo, Wings of Light, Radiant Glory.
+- "the heights" is read as the HUDs, as noted beside the quote. "it shows our level" is read as the number beside the experience bar on UI18-1.
+- "I never told you to go ahead the right one" is read as: he had not yet told Project Planner to write a plan. With this message he does.
+- "regenerate any of these screens that needs to change" is read as one more reference round in the reference chat, Round 5. Its prompt is `prompts/07-round-5-the-plan-drawn.md`. He starts it; nothing is drawn until he does.
+- "what all the enemy attacks are going to look like" and "especially the animation side": every attack in the plan is written as key poses (the warning, the strike, the recovery) with its times and its danger mark, and Round 5 draws them as strips. A strip of stills cannot show timing. Project Planner again proposes a small moving preview, of four attacks, and asks him; it is not in the prompt.
+- "our agent" is read as the agent of the build chat. No build chat is started and no kit is written. Both wait for his word.
+
+What Project Planner did, between 5:20 and 9:14 PM MT:
+
+- Wrote the plan as 24 files in `game-plan/` (16 parts, and one file of boss cards for each of the 8 lands): the rules of the game, the exact order of every edge case, every word the player reads, every store item, mount, achievement and Bestiary entry, every setting, every number, every enemy with its attacks, every boss and lord, and every screen. `game-plan/README.md` gives the plan in brief and says where each thing is.
+- How it was written: by helpers on three models. The files were then read by reviewers that had not written them: decision audits, consistency reviews, two build-readiness walks and an audit of the numbers, with second passes after the fixes. The reports are in `research/round5/`. Where two files disagreed, Project Planner ruled; the 94 rulings are in `game-plan/LEAD-RULINGS.md`. They are Project Planner's decisions, not his.
+- The numbers come from a balance model and six check scripts in `game-plan/model/`. MEASURED in those files means a script computed it from the written rows. Nothing has been played, so nothing is measured by play.
+- Wrote section 10 of `references/SHEETS-PLAN.md`, the pictures the plan still needs, and the Round 5 prompt.
+- Changed nothing in `references/approved/`. Started no build chat. Wrote no kit.
+
+## Brandon's words of about 5:42 PM MT, Nov 28, 2026
+
+His message, whole:
+
+- "Make sure if you have to make a decision you really think about it. You do research and do what our competitors do. I think I explained the bar last time that I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually." [in his great visually = and is great visually]
+
+Settled by these words:
+
+- A decision Project Planner has to make is thought through and researched, and follows what the competitors do.
+- The bar: not the easy way out; a game that is really awesome, a great experience for the player and great to look at.
+
+Readings (Project Planner's, not his words):
+
+- "our competitors" is read as Vampire Survivors and Survivor.io, the two games he named on Nov 27 (What is built, above).
+- "the bar last time" is read as his words of Nov 27 on quality, in the sections of about 4:43 PM and 7:20 PM MT above.
+- Following the two games is taken as the floor, not the ceiling: where the plan goes past them, it says what the player gains.
+
+What Project Planner did with it:
+
+- Every decision a player would notice has a record in the plan's files: what Vampire Survivors does, what Survivor.io does, what Dusk Knight does and why, with a link to the page that was opened. Where no page says, the record says UNKNOWN and the decision does not lean on it.
+- Four decision audits checked those records against the pages they cite and against his words, before the second round of writing (`research/round5/DECISIONS-systems.md`, `DECISIONS-enemies.md`, `DECISIONS-bosses-rosters.md` and `DECISIONS-screens.md` in the same folder). The numbers were audited by a reviewer that ran its own arithmetic (`research/round5/BALANCE-AUDIT.md`).
+
 ## Open, for Brandon
 
-Needed during the reference rounds:
+Brought up to date at about 9:14 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
 
-- After the name (picked Nov 28: Dusk Knight): whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Project Planner asks this in its reply to his messages of about 4:05 PM MT, Nov 28.
-- The reference chat's title, which is his to change. It read Rouge lite Game (Planning) at 4:10 PM MT, Nov 28, and that chat's file names and page follow it.
-- The title's lettering. No sheet has drawn it as a design of its own: Round 3 wrote the placeholder word in large letters on `UI5-1`, and Round 4's main menu (`UI10`) follows `UI5-1`. To ask once he has seen `UI10` with the name on it.
-- How many weapons and relics a rider can carry at once (torn between 6 and 4, and 6 and 6).
-- The run length (reopened).
-- What the base game contains.
-- Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM).
-- The mounts. He picked eight on Nov 28 (the section above). To confirm: that "MO1" means the horse. Open: how eight fit with six lords (with a seventh land they fit exactly: the horse and one from each lord); whether a lord's mount can also be bought (open since Nov 27); and the drake in red, once he has seen it.
-- The fae or heavenly land of Nov 28. Read as a seventh land beside the six; to confirm, once he has seen the candidates.
-- Whether a mount shows every mutation line it has, or at most three (Project Planner's Round 2 proposal). His words of Nov 28, "mutations will stack", point to every line; it is asked once he has seen the stacked pictures.
-- The moving mock of the danger marks, the chest opening and the evolution (Project Planner's proposal of Nov 28): in or out. Asked at about 2:30 PM MT, Nov 28; not answered; left out of the Round 4 prompt.
-- The interface kit: UI1-1, UI1-2, or the combination he asked for (UI17-1 or UI17-2), once he has seen them.
+What only he can decide:
+
+- The ninth mount. He picked eight on Nov 28 (the section of about 12:50 PM MT). With the horse to start and one mount from each lord, eight lands need nine. Round 5 draws six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox. He picks one or names another.
+- The size of the play view. On the three drawn HUDs the knight is about 2.7, 2.7 and 2.5 times wider on the screen than the plan's recommended view makes him (MEASURED from the pictures; `game-plan/BALANCE-feel.md`, section 1). Round 5 draws one fight at three view sizes side by side on sheet `UI50`. The middle size is the working pick, and every number in the plan is written for it.
+- The main menu layout, A or B. B is Project Planner's working pick (`UI10-3`). He has not spoken on it.
+- The Store layout. His words of about 5:20 PM MT, Nov 28: "For the store, I might prefer a layout B". Read as a lean, not a pick. The plan and Round 5 draw B.
+- The danger marks, once he has seen both ways drawn.
+- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change.
+- The moving preview. Asked at about 2:30 PM MT, Nov 28, for the danger marks, the chest opening and the evolution; not answered. Asked again with the game plan, for four attacks, because a strip of stills cannot show timing. In or out.
+- Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered.
+- The reference chat's title, which is his to change. It read Rouge lite Game (Planning) at 9:08 PM MT, Nov 28 (MEASURED), and that chat's file names and page follow it.
+- The title's lettering. Round 4's main menu (`UI10`) still carries the placeholder word on all four tiles (MEASURED; `game-plan/SCREENS-menus.md`). Round 5 draws the title with DUSK KNIGHT on sheet `UI32`. To ask once he has seen it.
+- Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM MT, Nov 27).
 - Whether the knight is the only playable character.
+- The mounts, two older points. To confirm: that "MO1" means the horse. And whether a lord's mount can also be bought (open since Nov 27); the working pick is that mounts are earned from lords and not sold.
+- Whether a mount shows every mutation line it has, or at most three. The working pick is every line. His words of about 12:50 PM MT, Nov 28: "mutations will stack". Round 4 drew the stacked horse on sheet `MU8`, and of that round he said at about 5:20 PM MT: "All the new effects, mutations look great to me!". He was not asked the question in so many words.
+- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18).
+
+Settings he judges at the play review, not questions asked now (his answer of about 6:23 PM MT, Nov 27):
+
+- How many weapons and relics a rider can carry at once. He was torn between 6 and 4, and 6 and 6. The plan starts at 6 and 6.
+- The run length. The plan starts at 10 minutes a level, and 15 for the tenth level of a land.
+
+Settled since this list was last written, by his words of about 5:20 PM MT, Nov 28:
+
+- The interface kit: UI17-1.
+- The drake in red: MO14-2.
+- The fae or heavenly land: LA7 and LA8 are both in. LA9 is not taken.
+- The world map: UI12-1, idea A, with fog.
 
 Needed before the build kit is written:
 
@@ -420,6 +552,7 @@ Needed before the build kit is written:
 - The review stops. He expects several where he plays the game in the browser; he has not named them.
 - What is cut.
 - Whether the store release is in this project.
+- What the first build contains. The game plan describes the whole game. What the base game contains was already open, and it is his to say.
 
 ## Not decided here
 

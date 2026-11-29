@@ -45,6 +45,43 @@ Brandon picked the name Dusk Knight between about 4:05 and 4:08 PM MT, Nov 28, 2
 
 Open because of the pick, and listed in `PLAN.md` under Open, for Brandon: whether the repo on GitHub is renamed; the reference chat's title, which is his to change; the title's lettering, which no sheet has drawn as a design of its own.
 
+## Update of Nov 28, 2026, about 9:14 PM MT: the game plan is written
+
+Brandon asked at about 5:20 PM MT, Nov 28, 2026, for a finalized plan for the game, and set the bar for it at about 5:42 PM MT. His words are whole in `PLAN.md` under those times. The plan is in `game-plan/`, and `game-plan/README.md` is the way in. Everything in it is Project Planner's recommendation unless a line gives his words, and he has not read it yet.
+
+The rows further down are left as they were written on Nov 27. They were not gone through one by one against the plan, so how many of the 289 open rows it answers is UNKNOWN. The table says where each kind of open item is now answered. A kind is named by the heading it has further down. Sections 2 and 3 sort the same items by need, and section 5 holds notes made while the list was assembled; they are not listed apart.
+
+| Kind of open item | Where the plan answers it |
+|---|---|
+| Enemies and their variants (section 1; Part A, Enemies) | `game-plan/ENEMIES-rosters.md`, `game-plan/ENEMIES-behaviours.md`, `game-plan/ENEMIES-elites.md`, `game-plan/ENEMIES-bosses.md`, `game-plan/boss-cards/`, `game-plan/ENEMIES-lords.md` |
+| Spawning and waves (Part A) | `game-plan/BALANCE.md`, sections 5 and 6 |
+| Levels and landscapes (Part A) | `game-plan/GAME-PLAN-systems.md`, section 9; `game-plan/ENEMIES-bosses.md`, section 5 |
+| The knight and the mount in play (Part A) | `game-plan/GAME-PLAN-systems.md`, sections 3, 7 and 8; `game-plan/BALANCE-feel.md` |
+| Weapons, relics, evolutions, fusions, mutations (Part A) | `game-plan/GAME-PLAN-systems.md`, sections 4, 6 and 7; `game-plan/BALANCE-weapons.md`; `game-plan/BALANCE-build.md` |
+| Level-up cards, rerolls, banishes, chests, pickups, events, difficulty and balance (Part A) | `game-plan/GAME-PLAN-systems.md`, sections 5 and 6; `game-plan/GAME-PLAN-exact-rules.md`; `game-plan/BALANCE.md` |
+| Camera, readability and hit feedback (Part A) | `game-plan/BALANCE-feel.md`; `game-plan/GAME-PLAN-settings.md`, section 3 (the danger marks in colour) |
+| Testing items inside a run (Part A) | Only on paper: `game-plan/BALANCE.md`, section 10, holds a model and its known limits. Nothing has been played |
+| Permanent upgrades; Currency and economy; Unlocks (Part B) | `game-plan/GAME-PLAN-systems.md`, section 10; `game-plan/BALANCE.md`, sections 2 and 8; `game-plan/GAME-PLAN-catalogue.md` |
+| Staying power after level 60 (Part B) | In part. There are now 80 levels; replays pay; there are achievements and a Codex. Nothing is planned after the last lord beyond the ending and the credits |
+| Progress and saving; First minutes (Part B) | `game-plan/GAME-PLAN-exact-rules.md`, sections H and I; `game-plan/GAME-PLAN-systems.md`, section 2 |
+| Screens and flow (Part B) | `game-plan/GAME-PLAN-systems.md`, section 11; `game-plan/SCREENS-run.md`; `game-plan/SCREENS-menus.md` |
+| Words on screen (Part B) | `game-plan/GAME-PLAN-text.md` |
+| Settings and accessibility (Part B) | `game-plan/GAME-PLAN-settings.md` |
+| Player-facing rules (Part B) | `game-plan/GAME-PLAN-systems.md`, section 1; `game-plan/GAME-PLAN-exact-rules.md` |
+| Art (Part C) | In part. The pictures the plan still needs are section 10 of `references/SHEETS-PLAN.md`. That round, Round 5, is not started |
+| Sound; Technology; Testing and Reviews; Release; Build Kit Items Not Yet Settled; Legal and Credit (Part C); section 4, Build kit items | Not answered. The plan says what the game is. It does not say how the game is made, heard, tested or released. `game-plan/GAME-PLAN-systems.md`, section 13, points to the Round 2 sound list and no further |
+
+Settled by his words of about 5:20 PM MT, Nov 28 (whole in `PLAN.md`):
+
+- The interface kit is `UI17-1`, and the drake is `MO14-2`.
+- `LA7` and `LA8` are both in, with new enemies and bosses to be made for them. `LA9` is not taken. That makes eight lands and, by Project Planner's arithmetic, 80 levels.
+- The world map is `UI12-1`, idea A, with fog over the levels not yet opened.
+- The Round 4 effects and mutations look right to him. The mutations are renamed.
+- The Round 3 row on whether a mount shows at most three mutation lines: every line is the working pick. Round 4 drew the stacked horse (`MU8`) and he passed that round's mutations. He was not asked the question in so many words.
+- How eight mounts fit with six lords: there are now eight lords, so nine mounts are needed, and the ninth is his to pick.
+
+Still open, and listed in `PLAN.md` under Open, for Brandon: the ninth mount; the size of the play view; the main menu layout; the Store layout, where he leans to B; the danger marks; the working names; the moving preview; the repo's name; the reference chat's title; the title's lettering; a fifth starting weapon; whether the knight is the only playable character; whether a lord's mount can be bought; the ending's words and the credits. The slot counts and the run length are settings he judges at a play review.
+
 ## How it was made
 
 - Three auditors, each a different model, went through the project repo and listed what is missing in one area each: play inside a run; everything outside a run and the interface; and how the game gets made, heard, tested and released.

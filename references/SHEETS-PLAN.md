@@ -565,3 +565,2137 @@ The enemies, `LA1` to `LA6`, `KN1`, the weapons' in-play pictures, `UI3-1`, `UI6
 - `UI8-1` shows the old mutations and is drawn again once the new ones are settled.
 - `SC1` to `SC6` show the old effects and danger marks. They are drawn again after his picks from this round, not in it.
 - His words on the weapons in play were "for the most part". Any in-play picture he names is drawn again; none is named yet.
+
+## 10. Round 5: the plan drawn (added about 6:53 PM MT, Nov 28, 2026; last amended about 8:23 PM MT)
+
+Brandon looked at the Round 4 pictures and wrote at about 5:20 PM MT, Nov 28, 2026. His message is in `PLAN.md` whole, under the heading `Brandon's words of about 5:20 PM MT, Nov 28, 2026`. He picked a kit, a red drake and two new lands, asked for new enemies and bosses for those lands, asked for the screens to be drawn again as they will really look, and asked for the enemy attacks to be planned, the animation side above all, so that the build is not guessing. The plan files that answer him are in `game-plan/`; `game-plan/README.md` is the way in. Project Planner's decisions on what is drawn and in what order are in `research/round5/ROUND5-SCOPE.md`; this section is the sheet-by-sheet detail. The prompt is `prompts/07-round-5-the-plan-drawn.md`.
+
+Whose words. A line introduced as his words is Brandon's, from that message unless another date is given, and [square brackets] show how his dictation is read. Everything else in this section is Project Planner's proposed way to draw what he asked: readings, designs, tests, groupings and working subjects. None of it is Brandon's rule or limit, and anything he says in the reference chat overrides it. He has stated no round limit, no time limit and no cap on pictures. Names in backticks are labels on a picture, codes or setting names, not quotations. Claims are labelled MEASURED (counted or read from a file or picture), STATED (written in a file named), UNKNOWN (no file holds it yet) or PROPOSAL (Project Planner's).
+
+His words that set the bar for this round:
+
+- Nov 28, about 5:20 PM MT: "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for" [yet to find = yet to define] and "especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing".
+- Nov 28, about 5:20 PM MT: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like." [finalize views = finalized views]
+- Nov 27, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+- Nov 28, about 5:42 PM MT: "I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually." [in his great = and is great]
+
+### His picks, used as locks for drawing
+
+A pick is passed into every later picture that shows it. A pick is not a final reference: `references/approved/` changes only when he names a picture as final.
+
+| What | Pick | His words (Nov 28, about 5:20 PM MT) |
+|---|---|---|
+| Interface kit | `UI17-1`, the crimson wax seal | "UI17-1, m014-2 can we do LA7 and LA8?" |
+| Red drake | `MO14-2`, ember red | "UI17-1, m014-2" [m014-2 = `MO14-2`] |
+| Two more lands | `LA7` and `LA8` as drawn; `LA9` not picked | "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses] |
+| World map | `UI12-1`, idea A, with unopened levels in fog | "For the world map ideas UI12-1 world map idea a is my favorite. I like that the levels you haven't unlocked yet are in fog" |
+| Store | Layout B, a leaning, not a final pick (lead ruling LR15 makes it the working layout; A is kept as the comparison) | "For the store, I might prefer a layout B" |
+| Effects and mutations | The Round 4 effects (`FX4` to `FX7`) and mutations (`MU5` to `MU10`), with new names for the mutations | "All the new effects, mutations look great to me" and "But we gotta rename those mutations. Everything is just something step and they don't all apply to the feet anymore." |
+| Treasure screens and evolve cards | `UI13` and `UI14` | "The new treasure screens look great and the evolve cards" |
+| HUD heights | Both heights of `UI18` | "Both the heights look good to me, but on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons. I think it should be centered right there in that space or just use all the available space right there." Lead ruling LR11 uses all the space. |
+
+The picks of section 9 stand: `KN1`, the eight mounts, `EN1` to `EN27`, `LA1` to `LA6`, the weapons in play, `CO1` to `CO4`, `UI2-1`, `UI3-1`, `UI6-2`, `UI8-1`, `UI8-2`, `UI5-1` as the look, `SC1` to `SC6` and `UI9-4`. Nothing he picked is drawn again except where a screen must show new content or a new device shape.
+
+The new mutation names (STATED, `game-plan/GAME-PLAN-systems.md`) are the ones every screen carries: Fire `Ember Hooves`, `Blazing Hooves`, `Scorched Earth`; Storm `Static Charge`, `Stormcrest`, `Living Lightning`; Steel `Forged Plate`, `War Barding`, `Ironclad`; Blight `Blight Veins`, `Plague Hide`, `Blightborn`; Frost `Frost Breath`, `Rime Horns`, `Winter Crown`; Holy `Halo`, `Wings of Light`, `Radiant Glory`.
+
+His question about levels on the iPad HUD ("I'm looking at the user interface HUD on iPad and it shows our level I actually think levels are really cool but is that something we had anticipated and planned?") is answered in the plan files, not here; the HUD sheet below draws what those files settle.
+
+### Codes
+
+- A new prefix, `AT`, for attack strips. An `AT` tile is one attack of one body as a row of moments with its danger mark on the ground. `FX` stays for shared effects and the marks on their own; `EN` stays for how an enemy looks standing.
+- Codes used before Round 5 stop at `KN4`, `MO14`, `EN27`, `LA9`, `PR6`, `WE5`, `WE-EV10`, `WE-FU4`, `PA4`, `FX7`, `MU10`, `CO13`, `UI18` and `SC6`. Round 5 continues them: `UI19` to `UI54`, `EN28` to `EN94`, `PR7` to `PR21`, `MO15`, `FX8` to `FX10`, `SC7` and `SC8`, and `AT1` to `AT92`. Lead ruling LR92 added `UI51`, `FX10`, `PR10` to `PR21` and `AT84` to `AT92`. The closing check of the run screens added `UI52` to `UI54`. No code is used twice (checked by script over the table below).
+- As in section 9: a sheet drawn again because of his note gets a new code; take numbers stay for fault retakes inside a round; tiles are numbered in the order this section lists them.
+- A code used inside a table before its sheet is drawn (for example `EN31-2` for the Ring-Weaver) is the tile number that sheet will carry.
+
+### Words used in this section
+
+- Tile, strip, by code, pass in, game-size check and working pick mean what section 9 says.
+- Full strip: every key pose the card lists, as lead ruling LR39 sets them: at least three in the tell and at least one for every 0.35 s of it, one impact pose for every damage beat (and a travel pose where the card has a travelling strike), and three or more in the recovery.
+- Short strip: three moments: the tell at its fullest with the mark, the strike, and the recovery or opening. Where a lord card has two or more beats, the lords file asks for every beat, so that strip has one more moment per extra beat. A boss signature strip of group 4 has a fourth moment, the boss's own reaction (LR92).
+- Key pose: one painted picture of the body at a moment the card names. The build moves painted parts between key poses (LR39); the strip shows only the key poses.
+- Land rule: what one land adds to three of its regular roles (lead ruling LR42), written in `game-plan/ENEMIES-behaviours.md`.
+- Signature: the one move a boss of land 2 or later adds to its role's kit, written in its body card.
+- Phase: one of a lord's three stages of a fight (LR41); a phase change is the strip of what the lord sheds between two phases.
+- Carrier body: a regular that carries its land's rule.
+- Pilot: the first four full strips of group 3, drawn and checked before the rest of the group.
+- Picture to draw: one call of the picture generator. A still tile is one picture; a strip is as many pictures as it has moments. Pictures joined or placed by code are not counted.
+
+### The Round 5 sheets at a glance
+
+| Code | What is on the sheet | Tiles | What it must prove | Follows |
+|---|---|---|---|---|
+| UI19 | Run HUD with the lord boss bar (parked `15:00`, phase notches, `Phase 1 of 3`), four device shapes | 4 | Same arrangement on each shape; the crimson seal is the level badge, top left, on every shape, and the boss name plate has no second seal (LR57); on the upright phone the boss bar uses all the open space beside the slots (LR11) and does not touch them | `UI2-1`, `UI18-1`, `UI18-2` |
+| UI20 | Special boss bars, seven states: lord phase-break hatch (`Guarded`), the plain bar on a Giant (`Giant Battering Rammer`), `Dread {boss}` double band (key `run.boss.dread_name`, `Dread Hollow Sentinel`), Runner escape bar with gate icon, running (`Fox Plunder-Rider`), the escape bar paused while the Runner cannot be hit (LR63), the escape bar reading `Escaping` (key `run.boss.escape`), Twin Forge-Wardens divider (`One health for both`) | 4 | Each of the six special states is told apart from the plain bar and from the others without colour, by shape and label; the paused escape bar is told apart from the running one | UI19 |
+| UI21 | Level-up cards (`LR9`): the hand, Banish and Hold used up, the first hand with a found weapon on loan (`Found`, key `run.card.badge_found`), the fallback-only hand (`Supplies`: `Heal` and `Gold`, tools dimmed, LR24), the Banish confirmation for a carried item (LR38) | 4 | Three columns on computer and iPad, three wide rows on the phone held sideways, three stacked rows on the upright phone; empty Banish and Hold read as empty; `1 of 3` counter shows; on the fallback-only hand all four tools read as off; the confirmation says the carried item is kept | `UI3-1` |
+| UI22 | Chest opening, five moments, with the three Redraw states of moment 5 (LR21): no button when Redraw is not owned, `Redraw (1)`, `Redraw (0)` dimmed | 4 | The five moments read in order on every shape; the three Redraw states are told apart without colour | `UI13-1` |
+| UI23 | Chest peaks for one, three and five items | 4 | Every item name and icon fits on every shape | `UI13-2` to `UI13-4` |
+| UI24 | Evolution, four moments | 4 | Both parts and the evolved weapon are named in each moment | `UI14-1` |
+| UI25 | Fusion, four moments | 4 | Both parents can be named in each moment | `UI14-2` |
+| UI26 | Pause with Resume, Settings, Restart and Leave; the Leave prompt: Save and leave, or End the run (LR59); and the separate End the run confirmation (`END THE RUN?`, exact rules G6) | 4 | The four controls and the two Leave choices are present and reachable by thumb on the phones; Back cancels the prompt and the confirmation; the confirmation names the gold kept and opens with Cancel in focus | `UI11-1` |
+| UI27 | Victory | 4 | Words and rewards as the run screens file writes them | `UI11-2` |
+| UI28 | Defeat: standard; inside a boss ring, naming the boss with its health bar as it stood; inside a lord ring, with the phase marks (LR68); the background as he picked it (LR75) | 4 | The ring states name the boss or lord and show its bar as it stood; nothing is paid for it | `UI11-4` |
+| UI29 | Run overlays, part one: first-run teaching `Hold to ride`, the found-weapon banner as the level opens (key `run.found.banner`), Boss warning with the gems and coins left where they lie (LR62), Restart confirm showing the gold kept (`gold_kept_on_death`) | 4 | Each overlay leaves the danger marks and the knight readable behind it | New |
+| UI30 | Run overlays, part two: Revive prompt, the safety window after a revive (LR34), Controller lost | 4 | Same test as UI29; the safety window shows the glow on the mount, no enemy shot or mark, and the health the revive gives | New |
+| UI31 | Controller focus ring across the run modals: Level-up, Chest, Pause, Victory, Defeat | 3 | The focused control is found at a glance without colour | New |
+| UI32 | Title: `DUSK KNIGHT`, `RIDE` and the small gear: the first Ride, returning with Main only, returning with Resume first and Main, and the first ride starting; Reduce Motion honoured from the first frame | 4 | The title word is `DUSK KNIGHT`; nothing reads `ROUGELITE`; the gear is reachable | UI10 title art |
+| UI33 | Main menu, layout B: saved, unsaved and early locked-entry states, and the deferred View victory | 4 | One gold balance; Resume card only with a saved run; locked entries visible | `UI10-3`, `UI10-4` |
+| UI34 | Settings and save controls: the Save and About page with Credits and account-only export, the `offscreen_arrows` setting that hides only the chest, shrine and elite arrows (LR83), the import preview (replacement, never merging) and an invalid code, both delete steps, the unsaved-progress banner with Retry, the read-only extra tab with Take over | 4 | Opens from the Title gear, Main or Pause with the right return; browser build in English, no Language row | New |
+| UI35 | World map, idea A: the realm of eight named lands, fog over what is not open, locks with the previous lord | 4 | Eight lands named; fog and locks read; counts clear | `UI12-1` |
+| UI36 | Land view and level panel: actual boss names and times, first-clear reward, lock tips, dark found-weapon marks; the best lord bar kept after a defeat in the ring (LR68) | 4 | Cleared, locked, open and Level 10 read apart | `UI12-2` |
+| UI37 | Upgrades and refund: ten kinds with five ranks, the three one-time purchases | 4 | Prices as `game-plan/BALANCE.md`; confirmation and refund shown | `UI11-3` |
+| UI38 | Loadout: equipped weapon, four starters, mounts, outfit, and the revealed found weapon with `BUY` apart from the starter tray | 4 | `BUY` is never in the starter tray | `UI6-2` |
+| UI39 | Owned-looks Outfitter: owned, equipped and locked looks; returns to Loadout | 4 | Owned, equipped and locked read apart | `UI8-2` |
+| UI40 | Store, layout B: six tabs (LR7), `BUY` with coin, actual lock causes, the revealed found weapon | 4 | All six tabs reachable on every shape; prices match Loadout | `UI16-2` |
+| UI41 | Stable: earned mounts with locks and the six mutation previews under their new names; the ninth mount slot unnamed, as a dark shape, until he picks from the six candidates (LR72) | 4 | The new mutation names are on the previews | `UI8-1` |
+| UI42 | Armoury: four sections with recipes; early save with no found weapon revealed, then a later reveal | 4 | Early lock and later reveal read apart | `UI7-1` |
+| UI43 | Bestiary of 176 entries (LR65): grid, entry, land page, land-rule entry, lord entry with three phases, named elite entry | 4 | Sample data replaced by plan data | `UI15-1`, `UI15-2` |
+| UI44 | Achievements: exact task, progress and reward | 4 | Readable on every shape when the Codex opens | `UI15-3` |
+| UI45 | Prompts: Abandon with Abandon and ride, Buy from Store, Upgrades or Loadout, Refund of ranks and singles, a lock tip naming what opens it | 4 | Right parent and return; amounts from checked samples | New |
+| UI46 | Win and ending: Mount won with the Giant Boar after Castellan Vane, the fog lifting over the next land; after the Dawn Archon: Mount won with the Gryphon, ending, credits, the fully open map with no fog event | 4 | Follows the handoff in the exact rules | New |
+| UI47 | Kit swatch: `UI17-1` materials with the second wallet removed and current card and slot examples | 1 | Same materials as `UI17-1` | `UI17-1` |
+| UI48 | Resume panel: saved land, level, wave clock and the ranked weapon and relic strip; Resume, Abandon and Back; the boss-restart words only in that state | 4 | The saved values read at a glance; the boss-restart state is told apart | New |
+| UI49 | Size check (`game-plan/SCREENS-run.md`, row `Size check`): the knight, a Fodder, a Heavy, an elite with its steady gold rim, a boss and a lord at the play view's true size, side by side on Borderland Keep grass | 4 | Each body is drawn at the pixels per L of its shape in `game-plan/BALANCE-feel.md` section 1 (80.0 computer, 98.5 iPad, 96.4 on both phones); the knight measures 137 by 76, 169 by 93, 165 by 91 and 165 by 91 px; the drawn lengths are 0.55 L Fodder, 1.05 L Heavy, 1.35 L elite, 1.85 L boss and 2.20 L lord (section 4 of the same file) | `KN1`, the `EN1` to `EN6` and `EN11` bodies |
+| UI50 | View choice (`game-plan/SCREENS-run.md`, row `View choice`): one Borderland Keep fight at minute 07:42, about 105 enemies on screen, danger marks live, the `UI17-1` HUD with its one seal top left, at three view sizes (225, 324 and 400 square L), for Brandon to pick | 2 | The same scene, crowd and moment in all three; only the view size differs (96.0, 80.0, 72.0 px per L on the computer; 115.7, 96.4, 86.8 on the upright phone); each picture names its option | `UI49` |
+| UI51 | Live lord overlays: the phase break (`Guarded`) and the level clear (`Level clear`), on three shapes (`game-plan/SCREENS-run.md`, row `Live lord overlays`; `game-plan/ENEMIES-lords.md`, `### Live lord overlays (UI51)`; keys `run.boss.phase_break` and `run.boss.stage_clear` in `game-plan/GAME-PLAN-text.md`; lead ruling LR92) | 3 | The phase break is told apart from the level clear at a glance on each shape; the caption sits under the lord bar as the lords file places it; every word fits; nothing uses the danger colour | `UI19`, `UI20` |
+| UI52 | Evolve or Fuse choice in a chest (`game-plan/SCREENS-run.md`, `## Screen 21 (New): Chest Evolve or Fuse choice screen`; lead ruling LR25): one change ready (`EVOLUTION READY`, Sunderlance) and two ready (`CHOOSE ONE CHANGE`, Sunderlance or Unbroken Charge), each with `Not now` | 4 | Each card carries the lines the run screens file gives it (what it uses, what it gives, what it does to the mount, what it closes); `Not now` sits apart from the cards; every word fits | `UI22`, `UI24`, `UI25` |
+| UI53 | First-run teaching, the later three moments (`game-plan/SCREENS-run.md`, `## Screen 15 (New): First-run teaching captions`): the first hand with the tools line, the first chest, the first boss warning | 4 | No caption covers the knight, a danger mark, the boss bar, a card or a button; each is spelt as its key | `UI21`, `UI22`, `UI29` |
+| UI54 | Each land's rule at its first meeting, lands 2 to 8 (`game-plan/SCREENS-run.md`, `## Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions`): the rule's mark on its own land's ground with its caption (keys `run.hud.land_rule_la2` to `run.hud.land_rule_la8` in `game-plan/GAME-PLAN-text.md`) | 4 | Each caption is spelt as its key; the mark is the one its attack strip draws; the caption covers neither the knight, the mark nor the top of the HUD | `LA2` to `LA8`, `AT1`, `AT21` to `AT24` |
+| EN28 | Gloaming Glade test: the twelve roster bodies (ten regulars, two named elites) at game size on `LA7` teal moss | 4 | Every body is found and named at game size; no glow lost on glow | `LA7` |
+| EN29 | Dawnreach Terrace test: the twelve roster bodies at game size on `LA8` blue-grey paving | 4 | Every body is found and named at game size; no pale body lost on the pale floor | `LA8` |
+| EN30 | Gloaming Glade regulars 1 to 5: Redcap Cutthroat, Gloam Hound, Blackthorn Knight, Will-o'-Wisp, Cap-Blight Toadstool | 5 | Distinct silhouettes and size tiers at game size, as `EN1` | EN28 |
+| EN31 | Gloaming Glade regulars 6 to 10: Glamour Changeling, Ring-Weaver, Gloom Piper, Dusk Moth, Gilded Hob | 5 | Same test as EN30 | EN28 |
+| EN32 | Gloaming Glade named elites and giants: Huntsman of the Glade, Lady of the Ring, Giant Redcap Cutthroat, Giant Gloam Hound, Giant Blackthorn Knight | 5 | The 1.8x and 2.5x steps read against the regulars, as `EN3` | EN30, EN31 |
+| EN33 | Gloaming Glade bosses A: Briar Boggart, Lantern Courtier, Spore Duchess | 3 | Each reads as its own design at 2.5x and its role's marks fit it | EN30, EN31 |
+| EN34 | Gloaming Glade bosses B: Death's-Head Moth, Hollow Herald, Gilded Hob-King | 3 | Same test as EN33 | EN30, EN31 |
+| EN35 | The Gloaming Queen in her three phases | 3 | Reads as the land's wall at 3x; each phase looks different | EN33, EN34 |
+| PR7 | Gloaming Glade props and decals, taken from the `LA7` picture | 6 | Breaks up the ground; tall props depth-sort without hiding marks | `LA7` |
+| EN36 | Dawnreach Terrace regulars 1 to 5: Marble Acolyte, Sun-Wheel, Marble Praetor, Choir Cantor, Votive Censer | 5 | Same test as EN30, on `LA8` | EN29 |
+| EN37 | Dawnreach Terrace regulars 6 to 10: Dawn Lancer, Shattered Idol, Gate Prelate, Standard of Dawn, Winged Sentinel | 5 | Same test as EN30, on `LA8` | EN29 |
+| EN38 | Dawnreach Terrace named elites and giants: Judicator of the Gate, Seraph of the Choir, Giant Marble Acolyte, Giant Sun-Wheel, Giant Dawn Lancer | 5 | Same test as EN32 | EN36, EN37 |
+| EN39 | Dawnreach Terrace bosses A: Colossus of the Gate, Arbiter of Rays, Thurifer | 3 | Same test as EN33 | EN36, EN37 |
+| EN40 | Dawnreach Terrace bosses B: Seraph of the Long Watch, Hierarch of the Host, Treasury Chariot | 3 | Same test as EN33 | EN36, EN37 |
+| EN41 | The Dawn Archon in its three phases | 3 | Same test as EN35; reads as the last lord of the game | EN39, EN40 |
+| PR8 | Dawnreach Terrace props and decals, taken from the `LA8` picture | 6 | Same test as PR7 | `LA8` |
+| PR9 | Arena walls of the two new lands | 2 | Reads as the ring wall on its floor, harmless, never the danger colour | PR7, PR8 |
+| MO15 | The ninth mount: six candidates for the mount the Gloaming Queen gives (LR72, working names), each carrying the `KN1` knight at the game angle | 6 | Each reads apart from his eight mounts as a dark shape at game size; each has feet, head, hide and back for the six mutation lines to show on | `KN1` |
+| SC7 | Finished game view of Gloaming Glade | 1 | Master visual bar for the land | All of group 2 for LA7 |
+| SC8 | Finished game view of Dawnreach Terrace | 1 | Master visual bar for the land | All of group 2 for LA8 |
+| FX8 | New danger marks, each a strip of three fills in the form of `FX6`: Cone, Clamp box, Fissure strip, striped lingering patch, narrow pre-release Bolt line, curved Bolt line | 6 | Each reads as danger at game size on `LA1` and on `LA8`; the fill shows how near the strike is | `FX6` |
+| FX9 | New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral aura ring, edge marker | 6 | None can be taken for a danger mark at game size; none uses the danger colour | `FX6` |
+| FX10 | Lords' shared harmless art, in the form of `FX6` (`game-plan/ENEMIES-lords.md`, `## What is to be drawn`; lead ruling LR92): the ring breaking into experience gems, the harmless reset hatch, the distant source edge marker | 3 | None can be taken for a danger mark at game size; none uses the danger colour; the gems read as the experience gems of the run | `FX9` |
+| AT1 | The pilot: one regular attack, one boss kit attack, one land rule, one lord attack with a phase change, all full | 4 | The five pilot tests (see Group 3 in detail) | FX8, FX9, `FX6` |
+| EN42 | Vane's facing trial: back three-quarter key poses tested on Castellan Vane, with the fallback | 3 | Parts checklist matches `EN6`; height within the set percent of the front; halberd direction nameable in greyscale at upright phone size beside `KN1` | `EN6` take 2 |
+| EN43 | Elite versions of four regulars that have none: Bramble Pod, Coven Hexer, Root Creeper (Blackwood Weald) and Ring-Weaver (Gloaming Glade) | 4 | Same test as `EN11`: rim and 1.8x size say elite; the rim never reads as the danger colour | `EN13-1`, `EN13-2`, `EN13-4`, EN31-2 |
+| AT2 | Swarmer, Pack Flanker and Plunderer cards, full | 5 | The pilot tests | AT1 |
+| AT3 | Heavy Shieldbearer and Telegraphed Charger cards, full | 4 | The pilot tests | AT1 |
+| AT4 | Skirmisher and Sapper cards, full | 6 | The pilot tests | AT1 |
+| AT5 | Splitter cards, full | 4 | The pilot tests | AT1, EN43 |
+| AT6 | Summoner cards, full | 4 | The pilot tests | AT1, EN43, EN31 |
+| AT7 | War Banner, Flier and Burrower cards, full | 6 | The pilot tests | AT1, EN43 |
+| AT8 | Keep giants, part one: inherited moves and shared giant moves, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT9 | Keep giant, part two, and the first Heavy giant, full | 4 | The pilot tests at 2.5x | AT1, EN46 |
+| AT10 | Siege-Breaker Ogre kit, full | 5 | The pilot tests at 2.5x | AT1 |
+| AT11 | Brigand Quarrelmaster kit, full | 4 | The pilot tests at 2.5x | AT1 |
+| PR10 | Keep fight props (lead ruling LR92; `game-plan/boss-cards/LA1-borderland-keep.md`, `## Pictures this land still needs`, row `Props and marks`) | 6 | Each reads as a prop, not a body and not a danger mark, at game size on `LA1`; no prop uses the danger colour | `EN4`, `EN5`, `EN9`, `EN10`, `LA1` |
+| PR11 | Keep signature props and glints, the rest of the same row (PROPOSAL, a judgment call: the row lists them with the fight props and LR92 names only the six above) | 5 | Each is seen at game size on `LA1` and none uses the danger colour | `EN4`, `EN5` |
+| AT12 | Powder-Badger kit, full | 5 | The pilot tests at 2.5x | AT1 |
+| AT13 | Battlement Gargoyle kit, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT14 | Skull-Banner Warchief kit, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT15 | Fox Plunder-Rider kit, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT16 | Keep stronger-form cards, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT17 | Keep Runner: stronger card and escape, full | 2 | The pilot tests at 2.5x | AT1 |
+| AT18 | Castellan Vane, part one, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT19 | Castellan Vane, part two, full | 2 | The pilot tests at 2.5x | AT1 |
+| AT20 | Borderland Keep named elites, full | 4 | The pilot tests at 2.5x | AT1 |
+| AT21 | Land rules by difference: Briar Snags (other two carriers), Lingering Bile | 5 | Each strip shows what the land rule adds to the plain card | AT1 to AT7 |
+| AT22 | Land rules by difference: Sand Ridges, Shatter Shards | 6 | Same test as AT21 | AT1 to AT7 |
+| AT23 | Land rules by difference: Cinder Fall, Fae Glamour | 6 | Same test as AT21 | AT1 to AT7, EN30, EN31 |
+| AT24 | Land rule by difference: Geometric Formation | 3 | Same test as AT21 | AT1 to AT7, EN36, EN37 |
+| AT25 | Named elite cards by difference: Blackwood Weald, and Bile-Belly Troll | 6 | The tell at its fullest names the card at a glance | AT20 |
+| AT26 | Named elite cards by difference: Coven Mire-Witch, Scorched Wastes | 6 | Same test as AT25 | AT20 |
+| AT27 | Named elite cards by difference: Frostpeak Pass, Dread Champion | 6 | Same test as AT25 | AT20 |
+| AT28 | Named elite cards by difference: Brimstone Warlock, Gloaming Glade | 7 | Same test as AT25 | AT20, EN32 |
+| AT29 | Named elite cards by difference: Dawnreach Terrace | 4 | Same test as AT25 | AT20, EN38 |
+| AT84 | Keep bosses, entry, rest, opening, flinch and death, part one, full (LR92) | 3 | Same body in every moment; the opening reads as safe to hit; the death ends with nothing left that looks alive | `EN4`, AT1 |
+| AT85 | Keep bosses, entry, rest, opening, flinch and death, part two, full (LR92) | 3 | Same test as AT84 | `EN5`, AT1 |
+| AT86 | Keep giants, entry, rest, opening, flinch and death, full (LR92) | 3 | Same test as AT84, at 2.5x | `EN3`, AT1 |
+| AT87 | Castellan Vane, march and defeat, full (LR92); his two phase-break sets are on AT1 and AT18 | 2 | Same body in every moment; the march halberd stays harmless; the defeat ends on the armour still in the dust, as the card says | `EN6` take 2, AT18 |
+| EN44 | Blackwood Weald bosses without a picture, part A: Briar Huntmistress, Rotcap Sporemother, Hollowmoon Owl | 3 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN45 | Blackwood Weald bosses without a picture, part B: Wolfmother Thane, Reliquary Hart | 2 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN46 | Blackwood Weald giants: Giant Briar Thrall, Giant Dire Wolf, Giant Barkskin Treant | 3 | The 2.5x giant still reads as the regular the player already knows | its land's regular sheet |
+| EN47 | Blighted Mire bosses without a picture, part A: Drowned Colossus, Marsh-Gas Ferryman, Bloodfen Mosquito Queen | 3 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN48 | Blighted Mire bosses without a picture, part B: Drowned Bell-Captain, Toadback Smuggler | 2 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN49 | Blighted Mire giants: Giant Bog Drowned, Giant Marsh Leech, Giant Mire Troll | 3 | The 2.5x giant still reads as the regular the player already knows | its land's regular sheet |
+| EN50 | Scorched Wastes bosses without a picture, part A: Jackal Sun-Archer, Cinder Dung-Roller, Great Roc | 3 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN51 | Scorched Wastes bosses without a picture, part B: Sand-Khan of the Jackals, Gold-Thief on a Sand Strider | 2 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN52 | Scorched Wastes giants: Giant Sand Skitterer, Giant Jackal Raider, Giant Sandstone Golem | 3 | The 2.5x giant still reads as the regular the player already knows | its land's regular sheet |
+| EN53 | Frostpeak Pass bosses without a picture, part A: Avalanche Ettin, Frostbow Draugr, Icebound Mortarman | 3 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN54 | Frostpeak Pass bosses without a picture, part B: Crag Wyvern Matriarch, Draugr Sled-Robber | 2 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN55 | Frostpeak Pass giants: Giant Frost Draugr, Giant Snow Stalker, Giant Glacial Ram | 3 | The 2.5x giant still reads as the regular the player already knows | its land's regular sheet |
+| EN56 | Ashen Citadel bosses without a picture, part A: Basalt Behemoth, Ruin Arbalester, Ember Wyrm | 3 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN57 | Ashen Citadel bosses without a picture, part B: Marshal of Ruin, Ashen Tithe-Rider | 2 | Each reads as its own design at 2.5x on its land; its role's marks fit the design | its land's `EN` sheets |
+| EN58 | Ashen Citadel giants: Giant Ash Thrall, Giant Hellhound, Giant Iron Juggernaut | 3 | The 2.5x giant still reads as the regular the player already knows | its land's regular sheet |
+| AT30 | Blackwood Weald boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT31 | Blackwood Weald boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT32 | Blackwood Weald giant moves | 2 | The giant move is told apart from the inherited move | its giant bodies |
+| AT33 | Blighted Mire boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT34 | Blighted Mire boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT35 | Blighted Mire giant moves | 3 | The giant move is told apart from the inherited move | its giant bodies |
+| AT36 | Scorched Wastes boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT37 | Scorched Wastes boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT38 | Scorched Wastes giant moves | 3 | The giant move is told apart from the inherited move | its giant bodies |
+| AT39 | Frostpeak Pass boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT40 | Frostpeak Pass boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT41 | Frostpeak Pass giant moves | 3 | The giant move is told apart from the inherited move | its giant bodies |
+| AT42 | Ashen Citadel boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT43 | Ashen Citadel boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT44 | Ashen Citadel giant moves | 3 | The giant move is told apart from the inherited move | its giant bodies |
+| AT45 | Gloaming Glade boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT46 | Gloaming Glade boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT47 | Gloaming Glade giant moves | 4 | The giant move is told apart from the inherited move | its giant bodies |
+| AT48 | Dawnreach Terrace boss signatures, part A | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT49 | Dawnreach Terrace boss signatures, part B | 3 | The signature is told apart from the role's plain card at a glance | its bodies |
+| AT50 | Dawnreach Terrace giant moves | 3 | The giant move is told apart from the inherited move | its giant bodies |
+| PR12 | Arena walls of lands 1 to 6 (`game-plan/ENEMIES-bosses.md` section 1; lead ruling LR92), each standing on its land floor in the form of the Arena ring (`FX9-1`) | 6 | Reads as the ring wall on its floor, harmless, never the danger colour | `FX9`, `PR9`, `LA1` to `LA6` |
+| PR13 | Blackwood Weald signature props and marks (`game-plan/boss-cards/LA2-blackwood-weald.md`, row `Black thorn hedge and shared marks`; LR92) | 3 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA2` |
+| PR14 | Blighted Mire signature props and marks (`game-plan/boss-cards/LA3-blighted-mire.md`, row `Rotten pilings and shared marks`; LR92) | 4 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA3` |
+| PR15 | Scorched Wastes signature props and marks (`game-plan/boss-cards/LA4-scorched-wastes.md`, rows `LA4 arena wall and shared props` and `Jackal Sun-Archer`; LR92) | 5 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA4` |
+| PR16 | Frostpeak Pass signature props and marks (`game-plan/boss-cards/LA5-frostpeak-pass.md`, row `LA5 signature props and mark variants`; LR92) | 5 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA5` |
+| PR17 | Ashen Citadel signature props and marks (`game-plan/boss-cards/LA6-ashen-citadel.md`, row `LA6 signature props and mark variants`; LR92) | 6 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA6` |
+| PR18 | Gloaming Glade signature props and marks, part A (`game-plan/boss-cards/LA7-gloaming-glade.md`, row `Props and marks`; LR92) | 6 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA7`, `PR7` |
+| PR19 | Gloaming Glade signature props and marks, part B (same row, and the stretched shadow from row `Signature poses`; LR92) | 4 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA7`, `PR7` |
+| PR20 | Dawnreach Terrace signature props and marks, part A (`game-plan/boss-cards/LA8-dawnreach-terrace.md`, row `Props and marks`; LR92) | 6 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA8`, `PR8` |
+| PR21 | Dawnreach Terrace signature props and marks, part B (same row; LR92) | 6 | Each reads as a prop or a harmless mark at game size on its own land floor; no prop uses the danger colour; a mark that warns of damage keeps its `FX6` or `FX8` form | its bodies, `LA8`, `PR8` |
+| EN59 | The Horned Warden: phases II and III, beside the drawn phase I (`EN22-4`) | 2 | Each phase looks different; the body stays one body at 3x | `EN22-4` |
+| EN60 | The Drowned Baron: phases II and III, beside the drawn phase I (`EN23-4`) | 2 | Each phase looks different; the body stays one body at 3x | `EN23-4` |
+| EN61 | Pharaoh of Dust: phases II and III, beside the drawn phase I (`EN24-4`) | 2 | Each phase looks different; the body stays one body at 3x | `EN24-4` |
+| EN62 | The Winter Sovereign: phases II and III, beside the drawn phase I (`EN25-4`) | 2 | Each phase looks different; the body stays one body at 3x | `EN25-4` |
+| EN63 | The Ashen Monarch: phases II and III, beside the drawn phase I (`EN26-4` take 2) | 2 | Each phase looks different; the body stays one body at 3x | `EN26-4` take 2 |
+| AT51 | The Horned Warden strips, part 1 of 2 | 4 | The card is named from its tell at a glance; phase changes show what is shed | `EN22-4`, EN59-1 |
+| AT52 | The Horned Warden strips, part 2 of 2 | 4 | The card is named from its tell at a glance; phase changes show what is shed | `EN22-4`, EN59-1 |
+| AT53 | The Drowned Baron strips, part 1 of 2 | 4 | The card is named from its tell at a glance; phase changes show what is shed | `EN23-4`, EN60-1 |
+| AT54 | The Drowned Baron strips, part 2 of 2 | 4 | The card is named from its tell at a glance; phase changes show what is shed | `EN23-4`, EN60-1 |
+| AT55 | Pharaoh of Dust strips, part 1 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN24-4`, EN61-1 |
+| AT56 | Pharaoh of Dust strips, part 2 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN24-4`, EN61-1 |
+| AT57 | Pharaoh of Dust strips, part 3 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN24-4`, EN61-1 |
+| AT58 | The Winter Sovereign strips, part 1 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN25-4`, EN62-1 |
+| AT59 | The Winter Sovereign strips, part 2 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN25-4`, EN62-1 |
+| AT60 | The Winter Sovereign strips, part 3 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN25-4`, EN62-1 |
+| AT61 | The Ashen Monarch strips, part 1 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN26-4` take 2, EN63-1 |
+| AT62 | The Ashen Monarch strips, part 2 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN26-4` take 2, EN63-1 |
+| AT63 | The Ashen Monarch strips, part 3 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | `EN26-4` take 2, EN63-1 |
+| AT64 | The Gloaming Queen strips, part 1 of 3 | 4 | The card is named from its tell at a glance; phase changes show what is shed | EN35-1 |
+| AT65 | The Gloaming Queen strips, part 2 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | EN35-1 |
+| AT66 | The Gloaming Queen strips, part 3 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | EN35-1 |
+| AT67 | The Dawn Archon strips, part 1 of 3 | 4 | The card is named from its tell at a glance; phase changes show what is shed | EN41-1 |
+| AT68 | The Dawn Archon strips, part 2 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | EN41-1 |
+| AT69 | The Dawn Archon strips, part 3 of 3 | 3 | The card is named from its tell at a glance; phase changes show what is shed | EN41-1 |
+| AT88 | Lord defeats, part one: the Horned Warden, the Drowned Baron, Pharaoh of Dust, the Winter Sovereign (LR92) | 4 | Each of the six keys the lords file names is seen, named by a reviewer from the strip alone; the body stays one body | the lords' phase III looks |
+| AT89 | Lord defeats, part two: the Ashen Monarch, the Gloaming Queen, the Dawn Archon (LR92) | 3 | Same test as AT88 | the lords' phase III looks |
+| EN64 | Blackwood Weald stronger forms, part A: Hollow Sentinel, Briar Huntmistress, Rotcap Sporemother | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN65 | Blackwood Weald stronger forms, part B: Hollowmoon Owl, Wolfmother Thane, Reliquary Hart | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN66 | Blighted Mire stronger forms, part A: Drowned Colossus, Fen Hydra-Spawn, Marsh-Gas Ferryman | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN67 | Blighted Mire stronger forms, part B: Bloodfen Mosquito Queen, Drowned Bell-Captain, Toadback Smuggler | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN68 | Scorched Wastes stronger forms, part A: Giant Dune Scorpion, Jackal Sun-Archer, Cinder Dung-Roller | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN69 | Scorched Wastes stronger forms, part B: Great Roc, Sand-Khan of the Jackals, Gold-Thief on a Sand Strider | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN70 | Frostpeak Pass stronger forms, part A: Avalanche Ettin, Frostbow Draugr, Icebound Mortarman | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN71 | Frostpeak Pass stronger forms, part B: Crag Wyvern Matriarch, Mammoth Bull, Draugr Sled-Robber | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN72 | Ashen Citadel stronger forms, part A: Basalt Behemoth, Ruin Arbalester, Twin Forge-Wardens | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN73 | Ashen Citadel stronger forms, part B: Ember Wyrm, Marshal of Ruin, Ashen Tithe-Rider | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN74 | Gloaming Glade stronger forms, part A: Briar Boggart, Lantern Courtier, Spore Duchess | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN75 | Gloaming Glade stronger forms, part B: Death's-Head Moth, Hollow Herald, Gilded Hob-King | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN76 | Dawnreach Terrace stronger forms, part A: Colossus of the Gate, Arbiter of Rays, Thurifer | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| EN77 | Dawnreach Terrace stronger forms, part B: Seraph of the Long Watch, Hierarch of the Host, Treasury Chariot | 3 | One visible change each, readable at boss size, beside its plain form (placed by code) | its plain bosses |
+| AT70 | Blackwood Weald stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT71 | Blackwood Weald stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT72 | Blighted Mire stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT73 | Blighted Mire stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT74 | Scorched Wastes stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT75 | Scorched Wastes stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT76 | Frostpeak Pass stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT77 | Frostpeak Pass stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT78 | Ashen Citadel stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT79 | Ashen Citadel stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT80 | Gloaming Glade stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT81 | Gloaming Glade stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT82 | Dawnreach Terrace stronger-form attacks, part A | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| AT83 | Dawnreach Terrace stronger-form attacks, part B | 3 | Shows what the stronger form changes in the attack | its stronger forms |
+| EN78 | Blackwood Weald tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN79 | Blackwood Weald tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN80 | Blighted Mire tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN81 | Blighted Mire tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN82 | Scorched Wastes tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN83 | Scorched Wastes tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN84 | Frostpeak Pass tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN85 | Frostpeak Pass tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN86 | Ashen Citadel tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN87 | Ashen Citadel tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN88 | Gloaming Glade tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN89 | Gloaming Glade tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN90 | Dawnreach Terrace tougher regulars, part A (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN91 | Dawnreach Terrace tougher regulars, part B (met from level 6) | 5 | Each is told apart from its first form at phone size (check by code) | its first forms |
+| EN92 | Named elites in veteran trim (from level 6), part A | 6 | The one readable added part shows; the trim is never the danger colour | their elite tiles |
+| EN93 | Named elites in veteran trim (from level 6), part B | 6 | The one readable added part shows; the trim is never the danger colour | their elite tiles |
+| EN94 | Named elites in veteran trim (from level 6), part C | 4 | The one readable added part shows; the trim is never the danger colour | their elite tiles |
+| AT90 | Veteran elites' added attack beats, part A (LR92) | 6 | The added beat is told apart from the plain card at a glance | EN92, its elite card strips |
+| AT91 | Veteran elites' added attack beats, part B (LR92) | 6 | The added beat is told apart from the plain card at a glance | EN93, its elite card strips |
+| AT92 | Veteran elites' added attack beats, part C (LR92) | 4 | The added beat is told apart from the plain card at a glance | EN94, its elite card strips |
+
+MEASURED from this table and the tile lists below, by a script that reads the table rows and the moments column of every strip: 216 sheets, 811 tiles and 2545 pictures to draw. A count of what is listed, not a cap. By group:
+
+| Group | Sheets | Tiles | Pictures to draw |
+|---|---|---|---|
+| Group 1, screens | 36 | 137 | 476 |
+| Group 2, Gloaming Glade and Dawnreach Terrace | 20 | 78 | 78 |
+| Group 3, the attacks | 40 | 176 | 1102 |
+| Group 4, bosses and giants of lands 2 to 6, the signatures, walls and props | 46 | 154 | 330 |
+| Group 5, the lords | 26 | 80 | 257 |
+| Group 6, the harder versions | 48 | 186 | 302 |
+
+Not in these counts: the game-size checks, the beside-the-plain-form pages and the side-by-side pages, which are made by code; the retakes the reviewer asks for; and the 24 back three-quarter tiles of the lords, which are drawn only if Vane's facing trial `EN42` passes and are counted apart under Group 5 in detail.
+
+### Order
+
+Six groups, in the order his message gives them weight. Work runs in parallel where the inputs allow; the order says what comes first if anything has to wait. Nothing waits on Brandon: a status is not a pause.
+
+1. Screens: `UI47` (the kit swatch) first, because every screen is drawn in it; then `UI49` (size check) and `UI50` (view choice), and he picks a view size; then the run screens `UI19` to `UI31`, `UI52` and `UI53` at the size he picked; the menus `UI32` to `UI46` and `UI48`, and the lords' phase break and level clear `UI51`, in any order (PROPOSAL, a judgment call: a run screen drawn before the pick may have to be drawn again). `UI54` comes after the land-rule strips `AT1` and `AT21` to `AT24` of group 3, because it shows their marks.
+2. Gloaming Glade and Dawnreach Terrace: the tests `EN28` and `EN29` first. Then the regulars `EN30`, `EN31`, `EN36`, `EN37`; then the elites and giants `EN32`, `EN38`; then the bosses `EN33`, `EN34`, `EN39`, `EN40`; then the lords `EN35`, `EN41`; the props and walls `PR7` to `PR9` and the ninth mount `MO15` alongside; the finished views `SC7`, `SC8` last.
+3. The attacks: the new marks `FX8` and `FX9` first, because every strip after them uses them, and the lords' harmless art `FX10` beside them. Then the pilot `AT1`, with Vane's facing trial `EN42` beside it. The pilot is checked by a fresh reviewer and sent in a status; the rest of the group waits for that check, not for Brandon. Then `EN43` (the four elite bodies the full strips need), then `AT2` to `AT11`, then the Keep fight props `PR10` and `PR11` before `AT12` to `AT15`, which use them, then `AT12` to `AT20`, then the by-difference strips `AT21` to `AT29`, then the Keep's entry, rest, opening, flinch and death strips `AT84` to `AT86` and Vane's march and defeat `AT87`. The Gloaming Glade and Dawnreach Terrace bodies of group 2 come before the strips that use them: `AT6` needs `EN31-2`; `AT23`, `AT24`, `AT28` and `AT29` need `EN30`, `EN31`, `EN32`, `EN36`, `EN37` and `EN38`. `AT9` needs the Giant Barkskin Treant of `EN46-3` from group 4.
+4. Bosses and giants: the look sheets `EN44` to `EN58` and the arena walls and signature props `PR12` to `PR21` first, then their strips `AT30` to `AT50`. The land 7 and land 8 strips use the bodies of group 2.
+5. The lords: the phase sheets `EN59` to `EN63`, then the lord strips `AT51` to `AT69` and the lord defeats `AT88` and `AT89`. Lords 7 and 8 use `EN35` and `EN41`.
+6. The harder versions: stronger forms `EN64` to `EN77` before their strips `AT70` to `AT83`; tougher regulars `EN78` to `EN91` in any order; veteran trim `EN92` to `EN94` before the veteran beats `AT90` to `AT92`.
+
+### Group 1 in detail: the screens
+
+His words: "Then we can regenerate any of these screens that needs to change so we get finalize views of whatever everything is actually going to look like." [finalize views = finalized views] And on the HUD: "on iPhone it's a bit weird that the bosses health bar isn't centered in that open space it's kind of just pushed all the way to the left touching the weapons."
+
+- Sources (STATED): the run screens are `game-plan/SCREENS-run.md`, its `## Redraw list for the reference chat` at the top for the rows, `## Device-shape coverage (LR18)` and `## Painter redraw briefs (ready to paste)`, briefs A to H, for what each picture must change. The menus are `game-plan/SCREENS-menus.md`, its redraw table at the top (final, its author says), and `## Brief for the painter` with its save table (`### Which save each proof uses`) for what each proof shows. The words a screen shows come from `game-plan/GAME-PLAN-text.md` (LR76); the store, mount, Achievement and Bestiary lists from `game-plan/GAME-PLAN-catalogue.md`, the settings, defaults and button legends from `game-plan/GAME-PLAN-settings.md` (LR77). Each sheet below names the drawn code it follows; its brief is the row or the lettered brief with that code in it. Every word a screen carries is copied from those files, not invented; the old sample words in the drawn pictures are not used.
+- Kit: `UI17-1` on every screen. Title word `DUSK KNIGHT` in place of `ROUGELITE` everywhere it shows.
+- Devices (PROPOSAL, a judgment call): all four shapes for every screen except the kit swatch and the controller focus ring (no ring on an upright phone, which is touch). The Round 5 scope asks for the computer and the upright phone everywhere, and the iPad and the sideways phone where the screens files say the layout changes; both screens files list every one of these screens as still to draw on the iPad and the sideways phone (LR18), so all four are listed. Sizes (STATED, `game-plan/BALANCE-feel.md` section 1, reference sizes): computer 1920 by 1080, iPad 2048 by 1536, upright phone 1179 by 2556, phone held sideways 2556 by 1179. The HUD pictures he passed are 1672 by 1054 (`UI2-1`, Round 3), 941 by 1764 (`UI18-2`) and 1448 by 1178 (`UI18-1`, both Round 4) (MEASURED from the files). `game-plan/SCREENS-run.md` now holds the same four sizes and puts every run screen at the true play-view scale.
+- The play view at its true size (lead notes, round 2): in the HUD pictures he passed, the knight takes about 2.7, 2.7 and 2.5 times more of the screen's width than he will at the recommended view (`view_area_L2` 324). The view is 8.80 L wide drawn against 24.00 L planned on the computer (2.73), 7.70 L against 20.78 L on the iPad (2.70) and 4.83 L against 12.23 L on the upright phone (2.53) (MEASURED from `game-plan/BALANCE-feel.md` section 1: drawn widths 1672, 1448 and 941 px at 190, 188 and 195 px per L; planned widths at 80.0, 98.5 and 96.4 px per L). Every run screen (`UI19` to `UI31` and `UI51` to `UI54`) is drawn at the pixels per L of its shape. In the waves that is 80.0 on the computer, 98.5 on the iPad and 96.4 on both phones, with a crowd as thick as `game-plan/BALANCE.md` gives for the minute the screen shows. Inside a ring it is the eased-out scale of `game-plan/BALANCE-feel.md` section 2 (`### Boss, Lord, and Runner rings across shapes`), on the computer, the iPad, the upright phone and the phone held sideways in that order: 64.0, 81.4, 96.4 and 77.2 in a lord's 8 L ring; 74.2, 98.5, 96.4 and 79.2 in a boss's or a Giant's 6 L ring; 64.0, 78.8, 96.4 and 77.2 in a Runner's 9 L ring. Inside a ring the regulars are cleared (LR33), so only what the fight's card puts there shows. `UI49` checks the sizes and `UI50` puts three view sizes to him (225, 324 and 400 square L, the three options of the feel file).
+- Edge warnings (lead ruling LR83, STATED): the chevrons for an attack starting off screen, the marker that shows where a boss, lord or Runner is, and the Runner's gate marks are drawn on every run screen that has them, whatever the settings; only the chest, shrine and elite arrows may be hidden. The Achievements screen shows Rider of Every Beast as counting the mounts ridden, nine in all, the starter horse included (LR84), in the catalogue's words.
+- States: where a screen has states that its file names as proofs, they are one strip per shape (the states side by side, joined by code), so a code points at one shape of one screen.
+- Duplicate counted once (judgment call): the run overlay `Mount won` in `game-plan/SCREENS-run.md` and the menus' mount reveal are the same moment in the exact rules (Victory, then the reveal on Next), so it is drawn once, on `UI46`.
+- What to pass in: the cut-out of the `UI17-1` panel, bar or slot that the screen uses (for colour and material); for a redraw, the drawn picture it follows (for the layout only, with a line saying that its words and numbers are stale and only the file's are used); the `KN1-1` game view cut-out wherever the knight shows; the `MO14-2` cut-out wherever the drake shows; the `MU5` to `MU10` tiles on the Stable; the `LA7` and `LA8` pictures on the world map for the two new regions. Never a whole earlier sheet.
+- The test, checkable without taste: every label on the screen is in the file's list for it, spelt as there (checked by a reviewer who reads the picture against the list); no `ROUGELITE` anywhere; on the upright phone HUD the boss bar spans `x = 389` to `927` on the 941 px picture, or the same share of the width at the size used, and clears the slots (MEASURED target in `game-plan/SCREENS-run.md`); on every run screen the knight measures, within a few pixels, the size `game-plan/BALANCE-feel.md` gives for that shape (section 1 in the waves; the ring table of section 2 inside a ring: 110 by 61, 139 by 77, 165 by 91 and 132 by 73 px in a lord's ring); every state its row names is present; no control sits in the lower 40% of an upright phone during a run; prices are the `game-plan/BALANCE.md` numbers the file quotes.
+
+`UI19` (4 tiles, 4 pictures): Run HUD with the lord boss bar (parked `15:00`, phase notches, `Phase 1 of 3`), four device shapes.
+
+- `UI19-1`: Computer, redraw of `UI2-1`.
+- `UI19-2`: iPad, redraw of `UI18-1`.
+- `UI19-3`: Upright phone, redraw of `UI18-2`, boss bar across the open space.
+- `UI19-4`: Phone held sideways, new.
+- Scale: the knight is inside Castellan Vane's 8 L ring, so the four tiles are drawn at 64.0, 81.4, 96.4 and 77.2 px per L and the knight measures 110 by 61, 139 by 77, 165 by 91 and 132 by 73 px (`game-plan/BALANCE-feel.md` section 2, the ring table).
+
+`UI20` (4 tiles, 28 pictures): Special boss bars, seven states: lord phase-break hatch (`Guarded`), the plain bar on a Giant (`Giant Battering Rammer`), `Dread {boss}` double band (key `run.boss.dread_name`, `Dread Hollow Sentinel`), Runner escape bar with gate icon, running (`Fox Plunder-Rider`), the escape bar paused while the Runner cannot be hit (LR63), the escape bar reading `Escaping` (key `run.boss.escape`), Twin Forge-Wardens divider (`One health for both`).
+
+- `UI20-1`: Computer: strip of the seven bar states (7 pictures).
+- `UI20-2`: iPad: strip of the seven bar states (7 pictures).
+- `UI20-3`: Upright phone: strip of the seven bar states (7 pictures).
+- `UI20-4`: Phone held sideways: strip of the seven bar states (7 pictures).
+- The seven, in order (`game-plan/SCREENS-run.md`, `## Screen 18 (New): Boss bar variants and Live lord overlays (UI51)`, and brief G, item 3): the lord's bar at a phase break, its held fill hatched and `Guarded` under it; the plain bar on `Giant Battering Rammer`; `Dread Hollow Sentinel` with the second iron band; `Fox Plunder-Rider` with the thin escape bar under the health bar, gate icon at its left end, draining; the same bar held still while the Runner cannot be hit (LR63); the same bar reading `Escaping` once the 30 s are spent (LR32); the Twin Forge-Wardens' shared bar with its divider and `One health for both`.
+- The paused bar (PROPOSAL): the run screens file says the escape clock visibly pauses and does not fix the look. The painter draws the fill hatched and the gate icon dimmed, so that it is told apart from the running bar without colour.
+- Scale: each picture is drawn at the ring scale of its fight (`game-plan/BALANCE-feel.md` section 2): the lord's 8 L ring; the 6 L ring for the Giant, the Dread boss and the Twin Forge-Wardens; the Runner's 9 L ring for the three escape bar states. No boss plate carries a seal (LR57).
+
+`UI21` (4 tiles, 20 pictures): Level-up cards (`LR9`): the hand, Banish and Hold used up, the first hand with a found weapon on loan (`Found`, key `run.card.badge_found`), the fallback-only hand (`Supplies`: `Heal` and `Gold`, tools dimmed, LR24), the Banish confirmation for a carried item (LR38).
+
+- `UI21-1`: Computer: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures).
+- `UI21-2`: iPad: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures).
+- `UI21-3`: Upright phone: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures).
+- `UI21-4`: Phone held sideways: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures).
+- The fallback-only hand (LR24; `game-plan/SCREENS-run.md`, `## Screen 20 (New): Short and fallback-only Level-up hand + Banish carried-item confirm`): two cards, `Heal` and `Gold`, each with the `Supplies` badge, and all four tools dimmed with their counts unchanged.
+- The Banish confirmation (LR38): `BANISH?` over the hand, with the carried-item words of key `run.card.banish_carried` filled for Greatsword, and the buttons `Banish` and `Cancel`.
+
+`UI22` (4 tiles, 28 pictures): Chest opening, five moments, with the three Redraw states of moment 5 (LR21): no button when Redraw is not owned, `Redraw (1)`, `Redraw (0)` dimmed.
+
+- `UI22-1`: Computer: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures).
+- `UI22-2`: iPad: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures).
+- `UI22-3`: Upright phone: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures).
+- `UI22-4`: Phone held sideways: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures).
+- The Redraw states (LR21; key `run.chest.redraw`): a rider who has not bought Redraw sees no button at all, so moments 1 to 5 are drawn without one; the two further pictures are moment 5 for a rider who owns it, with the charge unspent and then spent.
+
+`UI23` (4 tiles, 12 pictures): Chest peaks for one, three and five items.
+
+- `UI23-1`: Computer: strip of three: one, three and five items (3 pictures).
+- `UI23-2`: iPad: strip of three: one, three and five items (3 pictures).
+- `UI23-3`: Upright phone: strip of three: one, three and five items (3 pictures).
+- `UI23-4`: Phone held sideways: strip of three: one, three and five items (3 pictures).
+
+`UI24` (4 tiles, 16 pictures): Evolution, four moments.
+
+- `UI24-1`: Computer: strip of four moments (4 pictures).
+- `UI24-2`: iPad: strip of four moments (4 pictures).
+- `UI24-3`: Upright phone: strip of four moments (4 pictures).
+- `UI24-4`: Phone held sideways: strip of four moments (4 pictures).
+
+`UI25` (4 tiles, 16 pictures): Fusion, four moments.
+
+- `UI25-1`: Computer: strip of four moments (4 pictures).
+- `UI25-2`: iPad: strip of four moments (4 pictures).
+- `UI25-3`: Upright phone: strip of four moments (4 pictures).
+- `UI25-4`: Phone held sideways: strip of four moments (4 pictures).
+
+`UI26` (4 tiles, 12 pictures): Pause with Resume, Settings, Restart and Leave; the Leave prompt: Save and leave, or End the run (LR59); and the separate End the run confirmation (`END THE RUN?`, exact rules G6).
+
+- `UI26-1`: Computer: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures).
+- `UI26-2`: iPad: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures).
+- `UI26-3`: Upright phone: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures).
+- `UI26-4`: Phone held sideways: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures).
+- The End the run confirmation (exact rules G6: End the run and Restart each need a separate, explicit confirmation): title `END THE RUN?` (key `run.pause.end_title`), the body of key `run.pause.leave_end_desc` with the gold filled in, and the buttons `End the run` and `Cancel`, with Cancel in focus as it opens. The Restart confirmation is on `UI29`.
+
+`UI27` (4 tiles, 4 pictures): Victory.
+
+- `UI27-1`: Computer.
+- `UI27-2`: iPad.
+- `UI27-3`: Upright phone.
+- `UI27-4`: Phone held sideways.
+
+`UI28` (4 tiles, 12 pictures): Defeat: standard; inside a boss ring, naming the boss with its health bar as it stood; inside a lord ring, with the phase marks (LR68); the background as he picked it (LR75).
+
+- `UI28-1`: Computer: strip of three: standard; in a boss ring; in a lord ring (3 pictures).
+- `UI28-2`: iPad: strip of three: standard; in a boss ring; in a lord ring (3 pictures).
+- `UI28-3`: Upright phone: strip of three: standard; in a boss ring; in a lord ring (3 pictures).
+- `UI28-4`: Phone held sideways: strip of three: standard; in a boss ring; in a lord ring (3 pictures).
+
+`UI29` (4 tiles, 16 pictures): Run overlays, part one: first-run teaching `Hold to ride`, the found-weapon banner as the level opens (key `run.found.banner`), Boss warning with the gems and coins left where they lie (LR62), Restart confirm showing the gold kept (`gold_kept_on_death`).
+
+- `UI29-1`: Computer: strip of the four overlays (4 pictures).
+- `UI29-2`: iPad: strip of the four overlays (4 pictures).
+- `UI29-3`: Upright phone: strip of the four overlays (4 pictures).
+- `UI29-4`: Phone held sideways: strip of the four overlays (4 pictures).
+
+`UI30` (4 tiles, 12 pictures): Run overlays, part two: Revive prompt, the safety window after a revive (LR34), Controller lost.
+
+- `UI30-1`: Computer: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures).
+- `UI30-2`: iPad: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures).
+- `UI30-3`: Upright phone: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures).
+- `UI30-4`: Phone held sideways: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures).
+- The safety window (LR34; `game-plan/SCREENS-run.md`, `## Screen 23 (New): Revive prompt and post-revive safety window`): the fight live again, the knight at the health the revive gives with the golden glow round the mount, enemy shots and marks gone, the regulars pushed back. The Resume panel is a menu screen and is on `UI48`.
+
+`UI31` (3 tiles, 15 pictures): Controller focus ring across the run modals: Level-up, Chest, Pause, Victory, Defeat.
+
+- `UI31-1`: Computer: strip of the five modals (5 pictures).
+- `UI31-2`: iPad: strip of the five modals (5 pictures).
+- `UI31-3`: Phone held sideways: strip of the five modals (5 pictures).
+
+`UI32` (4 tiles, 16 pictures): Title: `DUSK KNIGHT`, `RIDE` and the small gear: the first Ride, returning with Main only, returning with Resume first and Main, and the first ride starting; Reduce Motion honoured from the first frame.
+
+- `UI32-1`: Computer: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures).
+- `UI32-2`: iPad: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures).
+- `UI32-3`: Upright phone: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures).
+- `UI32-4`: Phone held sideways: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures).
+
+`UI33` (4 tiles, 16 pictures): Main menu, layout B: saved, unsaved and early locked-entry states, and the deferred View victory.
+
+- `UI33-1`: Computer: strip of four: saved; unsaved; early locked entries; View victory (4 pictures).
+- `UI33-2`: iPad: strip of four: saved; unsaved; early locked entries; View victory (4 pictures).
+- `UI33-3`: Upright phone: strip of four: saved; unsaved; early locked entries; View victory (4 pictures).
+- `UI33-4`: Phone held sideways: strip of four: saved; unsaved; early locked entries; View victory (4 pictures).
+
+`UI34` (4 tiles, 28 pictures): Settings and save controls: the Save and About page with Credits and account-only export, the `offscreen_arrows` setting that hides only the chest, shrine and elite arrows (LR83), the import preview (replacement, never merging) and an invalid code, both delete steps, the unsaved-progress banner with Retry, the read-only extra tab with Take over.
+
+- `UI34-1`: Computer: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures).
+- `UI34-2`: iPad: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures).
+- `UI34-3`: Upright phone: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures).
+- `UI34-4`: Phone held sideways: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures).
+
+`UI35` (4 tiles, 4 pictures): World map, idea A: the realm of eight named lands, fog over what is not open, locks with the previous lord.
+
+- `UI35-1`: Computer, redraw of `UI12-1`.
+- `UI35-2`: iPad, new.
+- `UI35-3`: Upright phone, new.
+- `UI35-4`: Phone held sideways, new.
+
+`UI36` (4 tiles, 16 pictures): Land view and level panel: actual boss names and times, first-clear reward, lock tips, dark found-weapon marks; the best lord bar kept after a defeat in the ring (LR68).
+
+- `UI36-1`: Computer: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures).
+- `UI36-2`: iPad: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures).
+- `UI36-3`: Upright phone: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures).
+- `UI36-4`: Phone held sideways: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures).
+
+`UI37` (4 tiles, 12 pictures): Upgrades and refund: ten kinds with five ranks, the three one-time purchases.
+
+- `UI37-1`: Computer: strip of three: forge; confirmation; refund (3 pictures).
+- `UI37-2`: iPad: strip of three: forge; confirmation; refund (3 pictures).
+- `UI37-3`: Upright phone: strip of three: forge; confirmation; refund (3 pictures).
+- `UI37-4`: Phone held sideways: strip of three: forge; confirmation; refund (3 pictures).
+
+`UI38` (4 tiles, 8 pictures): Loadout: equipped weapon, four starters, mounts, outfit, and the revealed found weapon with `BUY` apart from the starter tray.
+
+- `UI38-1`: Computer: strip of two: Loadout; the Buy proof (2 pictures).
+- `UI38-2`: iPad: strip of two: Loadout; the Buy proof (2 pictures).
+- `UI38-3`: Upright phone: strip of two: Loadout; the Buy proof (2 pictures).
+- `UI38-4`: Phone held sideways: strip of two: Loadout; the Buy proof (2 pictures).
+
+`UI39` (4 tiles, 4 pictures): Owned-looks Outfitter: owned, equipped and locked looks; returns to Loadout.
+
+- `UI39-1`: Computer.
+- `UI39-2`: iPad.
+- `UI39-3`: Upright phone.
+- `UI39-4`: Phone held sideways.
+
+`UI40` (4 tiles, 24 pictures): Store, layout B: six tabs (LR7), `BUY` with coin, actual lock causes, the revealed found weapon.
+
+- `UI40-1`: Computer: strip of six: one picture per tab (6 pictures).
+- `UI40-2`: iPad: strip of six: one picture per tab (6 pictures).
+- `UI40-3`: Upright phone: strip of six: one picture per tab (6 pictures).
+- `UI40-4`: Phone held sideways: strip of six: one picture per tab (6 pictures).
+
+`UI41` (4 tiles, 4 pictures): Stable: earned mounts with locks and the six mutation previews under their new names; the ninth mount slot unnamed, as a dark shape, until he picks from the six candidates (LR72).
+
+- `UI41-1`: Computer.
+- `UI41-2`: iPad.
+- `UI41-3`: Upright phone.
+- `UI41-4`: Phone held sideways.
+
+`UI42` (4 tiles, 8 pictures): Armoury: four sections with recipes; early save with no found weapon revealed, then a later reveal.
+
+- `UI42-1`: Computer: strip of two: early save; later reveal with recipe detail (2 pictures).
+- `UI42-2`: iPad: strip of two: early save; later reveal with recipe detail (2 pictures).
+- `UI42-3`: Upright phone: strip of two: early save; later reveal with recipe detail (2 pictures).
+- `UI42-4`: Phone held sideways: strip of two: early save; later reveal with recipe detail (2 pictures).
+
+`UI43` (4 tiles, 24 pictures): Bestiary of 176 entries (LR65): grid, entry, land page, land-rule entry, lord entry with three phases, named elite entry.
+
+- `UI43-1`: Computer: strip of six (6 pictures).
+- `UI43-2`: iPad: strip of six (6 pictures).
+- `UI43-3`: Upright phone: strip of six (6 pictures).
+- `UI43-4`: Phone held sideways: strip of six (6 pictures).
+
+`UI44` (4 tiles, 4 pictures): Achievements: exact task, progress and reward.
+
+- `UI44-1`: Computer.
+- `UI44-2`: iPad.
+- `UI44-3`: Upright phone.
+- `UI44-4`: Phone held sideways.
+
+`UI45` (4 tiles, 16 pictures): Prompts: Abandon with Abandon and ride, Buy from Store, Upgrades or Loadout, Refund of ranks and singles, a lock tip naming what opens it.
+
+- `UI45-1`: Computer: strip of the four prompts (4 pictures).
+- `UI45-2`: iPad: strip of the four prompts (4 pictures).
+- `UI45-3`: Upright phone: strip of the four prompts (4 pictures).
+- `UI45-4`: Phone held sideways: strip of the four prompts (4 pictures).
+
+`UI46` (4 tiles, 24 pictures): Win and ending: Mount won with the Giant Boar after Castellan Vane, the fog lifting over the next land; after the Dawn Archon: Mount won with the Gryphon, ending, credits, the fully open map with no fog event.
+
+- `UI46-1`: Computer: strip of six (6 pictures).
+- `UI46-2`: iPad: strip of six (6 pictures).
+- `UI46-3`: Upright phone: strip of six (6 pictures).
+- `UI46-4`: Phone held sideways: strip of six (6 pictures).
+
+`UI47` (1 tiles, 1 pictures): Kit swatch: `UI17-1` materials with the second wallet removed and current card and slot examples.
+
+- `UI47-1`: The swatch, one picture.
+
+`UI48` (4 tiles, 8 pictures): Resume panel: saved land, level, wave clock and the ranked weapon and relic strip; Resume, Abandon and Back; the boss-restart words only in that state.
+
+- `UI48-1`: Computer: strip of two: Resume panel; the boss-restart state (2 pictures).
+- `UI48-2`: iPad: strip of two: Resume panel; the boss-restart state (2 pictures).
+- `UI48-3`: Upright phone: strip of two: Resume panel; the boss-restart state (2 pictures).
+- `UI48-4`: Phone held sideways: strip of two: Resume panel; the boss-restart state (2 pictures).
+
+`UI49` (4 tiles, 4 pictures): Size check (`game-plan/SCREENS-run.md`, row `Size check`): the knight, a Fodder, a Heavy, an elite with its steady gold rim, a boss and a lord at the play view's true size, side by side on Borderland Keep grass.
+
+- `UI49-1`: Computer.
+- `UI49-2`: iPad.
+- `UI49-3`: Upright phone.
+- `UI49-4`: Phone held sideways.
+
+`UI50` (2 tiles, 6 pictures): View choice (`game-plan/SCREENS-run.md`, row `View choice`): one Borderland Keep fight at minute 07:42, about 105 enemies on screen, danger marks live, the `UI17-1` HUD with its one seal top left, at three view sizes (225, 324 and 400 square L), for Brandon to pick.
+
+- `UI50-1`: Computer: strip of three: Close; Recommended; Wide (3 pictures).
+- `UI50-2`: Upright phone: strip of three: Close; Recommended; Wide (3 pictures).
+
+`UI51` (3 tiles, 6 pictures): Live lord overlays: the phase break (`Guarded`) and the level clear (`Level clear`), on three shapes (`game-plan/SCREENS-run.md`, row `Live lord overlays`; `game-plan/ENEMIES-lords.md`, `### Live lord overlays (UI51)`; keys `run.boss.phase_break` and `run.boss.stage_clear` in `game-plan/GAME-PLAN-text.md`; lead ruling LR92).
+
+- `UI51-1`: iPad: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures).
+- `UI51-2`: Upright phone: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures).
+- `UI51-3`: Phone held sideways: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures).
+
+Added by lead ruling LR92, which settles the list that was headed Picture needs no sheet covers yet. His words of Nov 27, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+
+- What it shows, as `game-plan/ENEMIES-lords.md` `### Live lord overlays (UI51)` writes it: the phase break, with the next phase in the badge (`Phase 2 of 3` or `Phase 3 of 3`), the held health fill hatched without hiding either notch, and `Guarded` in the caption under the lord bar; the level clear, at the final lord hit, with all danger art gone, the empty bar frame and notches held, and `Level clear` in the same caption place. The words are the keys `run.boss.phase`, `run.boss.phase_break` and `run.boss.stage_clear` of `game-plan/GAME-PLAN-text.md`. The lords file names upright phone, sideways phone and iPad; the computer follows the iPad by code (PROPOSAL). `game-plan/SCREENS-run.md`, row `Live lord overlays`, owns the exact drawn layout: one strip of two moments per shape, Phase break then Level clear, the caption centred on the lord bar (in the right-of-slots column on the upright phone), and only the top-left level seal (LR57).
+- What to pass in: the `UI17-1` panel and seal cut-outs; `UI19` and `UI20` of the same shape for the bar; the `KN1-1` game view cut-out.
+- The test, checkable without taste: every word is spelt as its key gives it; a reviewer tells phase break from level clear with the words covered; no part uses the danger colour (by code).
+
+`UI52` (4 tiles, 8 pictures): Evolve or Fuse choice in a chest (`game-plan/SCREENS-run.md`, `## Screen 21 (New): Chest Evolve or Fuse choice screen`; lead ruling LR25): one change ready (`EVOLUTION READY`, Sunderlance) and two ready (`CHOOSE ONE CHANGE`, Sunderlance or Unbroken Charge), each with `Not now`.
+
+- `UI52-1`: Computer: strip of two: one change ready; two changes ready (2 pictures).
+- `UI52-2`: iPad: strip of two: one change ready; two changes ready (2 pictures).
+- `UI52-3`: Upright phone: strip of two: one change ready; two changes ready (2 pictures).
+- `UI52-4`: Phone held sideways: strip of two: one change ready; two changes ready (2 pictures).
+
+Added by the closing check of the run screens: the run screens file gives this screen its own row and no sheet drew it.
+
+- What it shows: one card for each change that is ready, and `Not now` set apart below them (on the upright phone, the fixed button at the bottom). Each card says what it uses, what it gives, what it does to the mount and what it closes for this run (LR25; exact rules D4), in the keys `run.chest.choice_*`.
+- One change ready: the heading `EVOLUTION READY`; the card `Sunderlance` with the badge `Evolution`, `Uses Knight's Lance at rank 5. Gilded Spurs stays.` and `Your mount gains Radiant Glory.`; `Not now` with its helper line `Take ranks instead. The change stays ready for a later chest.`
+- Two changes ready: the heading `CHOOSE ONE CHANGE`; the Sunderlance card as above, with `Knight's Lance can no longer be fused this run.` added; the card `Unbroken Charge` with the badge `Fusion`, `Uses Knight's Lance and Iron Bulwark. One weapon slot is freed.`, `Your mount gains Radiant Glory and a second stage 3.` and `Knight's Lance can no longer evolve this run.`; `Not now` as above.
+- The test, checkable without taste: every word is in the file's list for the screen, spelt as there; a reviewer finds `Not now` apart from the cards with the words covered; no card is cut off on any shape.
+
+`UI53` (4 tiles, 12 pictures): First-run teaching, the later three moments (`game-plan/SCREENS-run.md`, `## Screen 15 (New): First-run teaching captions`): the first hand with the tools line, the first chest, the first boss warning.
+
+- `UI53-1`: Computer: strip of three: the first hand; the first chest; the first boss warning (3 pictures).
+- `UI53-2`: iPad: strip of three: the first hand; the first chest; the first boss warning (3 pictures).
+- `UI53-3`: Upright phone: strip of three: the first hand; the first chest; the first boss warning (3 pictures).
+- `UI53-4`: Phone held sideways: strip of three: the first hand; the first chest; the first boss warning (3 pictures).
+
+Added by the closing check of the run screens. `Hold to ride`, the first of the four captions, is on `UI29`.
+
+- The words, each from its key in `game-plan/GAME-PLAN-text.md`: on the first hand, `Choose a weapon or relic` and under it `Reroll, Banish, Hold and Skip are below. Each can be used once a run.` (`run.teach.first_card`, `run.teach.first_card_tools`); on the first chest, `Skip the show any time. The reward is the same. Press Collect to take it.` (`run.teach.first_chest`); on the first boss warning, `A boss is coming. Red marks show where and when it will strike.` (`run.teach.first_boss`).
+- Where each sits: as the run screens file places it for each shape; a caption never takes the focus and never covers the knight, a danger mark, the boss bar, a card or a button (exact rules I2).
+- The test, checkable without taste: each caption is spelt as its key; nothing in the list above is covered (checked by a reviewer against the same screen without the caption: `UI21`, `UI22`, `UI29`).
+
+`UI54` (4 tiles, 28 pictures): Each land's rule at its first meeting, lands 2 to 8 (`game-plan/SCREENS-run.md`, `## Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions`): the rule's mark on its own land's ground with its caption (keys `run.hud.land_rule_la2` to `run.hud.land_rule_la8` in `game-plan/GAME-PLAN-text.md`).
+
+- `UI54-1`: Computer: strip of seven, lands 2 to 8 (7 pictures).
+- `UI54-2`: iPad: strip of seven, lands 2 to 8 (7 pictures).
+- `UI54-3`: Upright phone: strip of seven, lands 2 to 8 (7 pictures).
+- `UI54-4`: Phone held sideways: strip of seven, lands 2 to 8 (7 pictures).
+
+Added by the closing check of the run screens: the run screens file gives the land rules their own row, on all four shapes.
+
+- The seven, in order: Briar Snags in Blackwood Weald, Lingering Bile in Blighted Mire, Sand Ridges in Scorched Wastes, Shatter Shards in Frostpeak Pass, Cinder Fall in Ashen Citadel, Fae Glamour in Gloaming Glade, Geometric Formation in Dawnreach Terrace. Each picture is a moment of an ordinary wave, at the wave scale, with the crowd of its minute: the rule's mark on the ground as its attack strip draws it (`AT1`, `AT21` to `AT24`), on a carrier body of that land, and the caption in the place the run screens file gives (under the clock on the computer, the iPad and the phone held sideways; under the slots on the upright phone).
+- The captions: the seven keys `run.hud.land_rule_la2` to `run.hud.land_rule_la8`, word for word; each shows once, for `land_rule_caption_s`.
+- What to pass in: the ground of that land (`LA2` to `LA8`), the mark cut out of its attack strip, the carrier's body tile, the `UI17-1` cut-outs and the `KN1-1` game view cut-out.
+- The test, checkable without taste: each caption is spelt as its key; the mark matches its strip (a reviewer puts the two side by side); the caption covers neither the knight, the mark nor the top of the HUD.
+
+### Group 2 in detail: Gloaming Glade and Dawnreach Terrace
+
+His words: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses]
+
+- Sources (STATED): looks and names in `game-plan/ENEMIES-rosters.md` (each regular and elite under `#### <number>. <name>`, the look on its `- Look` line, the giants on the land's `Early giant bosses` line); elites in `game-plan/ENEMIES-elites.md` (`### 13.` to `### 16.`, which carry painter briefs); bosses and giants in `game-plan/boss-cards/LA7-gloaming-glade.md` and `game-plan/boss-cards/LA8-dawnreach-terrace.md`, each under its own `## <name> (<role>)` heading, with the stronger forms in the same cards (they and `game-plan/ENEMIES-bosses.md` sections 4.7 and 4.8 name the same bosses); lords in `game-plan/ENEMIES-lords.md` `## Gloaming Glade: The Gloaming Queen` and `## Dawnreach Terrace: The Dawn Archon`; themes in the Round 5 spine.
+- The test first (`EN28`, `EN29`): the twelve roster bodies of a land drawn as rough figures from their written looks at game size on the land's own floor, six to a view so no view has more than six subjects, first as outlines and then in colour. Pale on pale is the risk on `LA8`; glow on glow on `LA7`. A body that a reviewer cannot find and name at game size has its design changed before its sheet is drawn.
+- Sheets follow the pattern of land 1: two sheets of five regulars, one sheet of the two named elites and three giants, two sheets of three bosses, the lord in three phases, props, arena wall, one finished view. Never more than six subjects on a sheet, four for a large boss.
+- The ninth mount (`MO15`): lead ruling LR72 names six candidates on one sheet, working names: White Hart, Moon Hare, Glade Strider (a tall running bird), Thorn Beetle (a great stag beetle), Dusk Unicorn, Gloam Fox (STATED). Each carries `KN1` at the game angle. The test (LR72): each reads apart from his eight mounts as a dark shape at game size, and each has feet, head, hide and back for the six mutation lines. The mount stays the ninth mount until Brandon picks; no mutations on it until then.
+- Colour: the enemy danger colour is reserved. No body, prop, wall or mount uses it or a pink or magenta near it. The roster looks already steer away from it (the file gives the Redcap a dark brown-rust cap, never bright red).
+- What to pass in: for each subject, its written look and nothing drawn except the land picture (`LA7` or `LA8`, for floor and light) and, for size, the `EN1-1` cut-out (1x) and the `EN3-3` cut-out (2.5x). For the lord, the land's bosses sheet cut-outs for scale only. For `SC7` and `SC8`, the cut-outs of the picked subjects, the `KN1-1` game view and the `UI17-1` HUD parts, as `SC1` was made.
+- The test, checkable without taste: every part named in a body's look line is in the picture (a reviewer ticks the list); heights in the ratio 1x, 1.8x, 2.5x, 3x within a tenth, measured by code against `EN1-1`; no pixel of a body within the reserved colour range (by code, as Round 4 checked `MO14`); the three phases of a lord each change the outline, not only colour.
+
+`EN28` (4 tiles, 4 pictures): Gloaming Glade test: the twelve roster bodies (ten regulars, two named elites) at game size on `LA7` teal moss.
+
+- `EN28-1`: Outlines only, regulars 1 to 6 at game size.
+- `EN28-2`: Outlines only, regulars 7 to 10 and the two named elites.
+- `EN28-3`: In colour, regulars 1 to 6.
+- `EN28-4`: In colour, regulars 7 to 10 and the two named elites.
+
+`EN29` (4 tiles, 4 pictures): Dawnreach Terrace test: the twelve roster bodies at game size on `LA8` blue-grey paving.
+
+- `EN29-1`: Outlines only, regulars 1 to 6 at game size.
+- `EN29-2`: Outlines only, regulars 7 to 10 and the two named elites.
+- `EN29-3`: In colour, regulars 1 to 6.
+- `EN29-4`: In colour, regulars 7 to 10 and the two named elites.
+
+`EN30` (5 tiles, 5 pictures): Gloaming Glade regulars 1 to 5: Redcap Cutthroat, Gloam Hound, Blackthorn Knight, Will-o'-Wisp, Cap-Blight Toadstool.
+
+- `EN30-1`: Redcap Cutthroat.
+- `EN30-2`: Gloam Hound.
+- `EN30-3`: Blackthorn Knight.
+- `EN30-4`: Will-o'-Wisp.
+- `EN30-5`: Cap-Blight Toadstool.
+
+`EN31` (5 tiles, 5 pictures): Gloaming Glade regulars 6 to 10: Glamour Changeling, Ring-Weaver, Gloom Piper, Dusk Moth, Gilded Hob.
+
+- `EN31-1`: Glamour Changeling.
+- `EN31-2`: Ring-Weaver.
+- `EN31-3`: Gloom Piper.
+- `EN31-4`: Dusk Moth.
+- `EN31-5`: Gilded Hob.
+
+`EN32` (5 tiles, 5 pictures): Gloaming Glade named elites and giants: Huntsman of the Glade, Lady of the Ring, Giant Redcap Cutthroat, Giant Gloam Hound, Giant Blackthorn Knight.
+
+- `EN32-1`: Huntsman of the Glade.
+- `EN32-2`: Lady of the Ring.
+- `EN32-3`: Giant Redcap Cutthroat.
+- `EN32-4`: Giant Gloam Hound.
+- `EN32-5`: Giant Blackthorn Knight.
+
+`EN33` (3 tiles, 3 pictures): Gloaming Glade bosses A: Briar Boggart, Lantern Courtier, Spore Duchess.
+
+- `EN33-1`: Briar Boggart.
+- `EN33-2`: Lantern Courtier.
+- `EN33-3`: Spore Duchess.
+
+`EN34` (3 tiles, 3 pictures): Gloaming Glade bosses B: Death's-Head Moth, Hollow Herald, Gilded Hob-King.
+
+- `EN34-1`: Death's-Head Moth.
+- `EN34-2`: Hollow Herald.
+- `EN34-3`: Gilded Hob-King.
+
+`EN35` (3 tiles, 3 pictures): The Gloaming Queen in her three phases.
+
+- `EN35-1`: Phase I.
+- `EN35-2`: Phase II.
+- `EN35-3`: Phase III.
+
+`PR7` (6 tiles, 6 pictures): Gloaming Glade props and decals, taken from the `LA7` picture.
+
+- `PR7-1`: Spiral-carved standing stone.
+- `PR7-2`: Glowing toadstool cluster.
+- `PR7-3`: Vine arch.
+- `PR7-4`: Lily pool edge.
+- `PR7-5`: Silver-barked root.
+- `PR7-6`: Bluebell and moss decals.
+
+`EN36` (5 tiles, 5 pictures): Dawnreach Terrace regulars 1 to 5: Marble Acolyte, Sun-Wheel, Marble Praetor, Choir Cantor, Votive Censer.
+
+- `EN36-1`: Marble Acolyte.
+- `EN36-2`: Sun-Wheel.
+- `EN36-3`: Marble Praetor.
+- `EN36-4`: Choir Cantor.
+- `EN36-5`: Votive Censer.
+
+`EN37` (5 tiles, 5 pictures): Dawnreach Terrace regulars 6 to 10: Dawn Lancer, Shattered Idol, Gate Prelate, Standard of Dawn, Winged Sentinel.
+
+- `EN37-1`: Dawn Lancer.
+- `EN37-2`: Shattered Idol.
+- `EN37-3`: Gate Prelate.
+- `EN37-4`: Standard of Dawn.
+- `EN37-5`: Winged Sentinel.
+
+`EN38` (5 tiles, 5 pictures): Dawnreach Terrace named elites and giants: Judicator of the Gate, Seraph of the Choir, Giant Marble Acolyte, Giant Sun-Wheel, Giant Dawn Lancer.
+
+- `EN38-1`: Judicator of the Gate.
+- `EN38-2`: Seraph of the Choir.
+- `EN38-3`: Giant Marble Acolyte.
+- `EN38-4`: Giant Sun-Wheel.
+- `EN38-5`: Giant Dawn Lancer.
+
+`EN39` (3 tiles, 3 pictures): Dawnreach Terrace bosses A: Colossus of the Gate, Arbiter of Rays, Thurifer.
+
+- `EN39-1`: Colossus of the Gate.
+- `EN39-2`: Arbiter of Rays.
+- `EN39-3`: Thurifer.
+
+`EN40` (3 tiles, 3 pictures): Dawnreach Terrace bosses B: Seraph of the Long Watch, Hierarch of the Host, Treasury Chariot.
+
+- `EN40-1`: Seraph of the Long Watch.
+- `EN40-2`: Hierarch of the Host.
+- `EN40-3`: Treasury Chariot.
+
+`EN41` (3 tiles, 3 pictures): The Dawn Archon in its three phases.
+
+- `EN41-1`: Phase I.
+- `EN41-2`: Phase II.
+- `EN41-3`: Phase III.
+
+`PR8` (6 tiles, 6 pictures): Dawnreach Terrace props and decals, taken from the `LA8` picture.
+
+- `PR8-1`: Colonnade column.
+- `PR8-2`: Balustrade over cloud.
+- `PR8-3`: Gold-leaved birch.
+- `PR8-4`: Azure pool edge.
+- `PR8-5`: Broken marble block.
+- `PR8-6`: Gold inlay decals.
+
+`PR9` (2 tiles, 2 pictures): Arena walls of the two new lands.
+
+- `PR9-1`: Gloaming Glade: a fairy ring of glowing toadstools and bluebells.
+- `PR9-2`: Dawnreach Terrace: the gold floor inlay lifting into a ring of thin light.
+
+`MO15` (6 tiles, 6 pictures): The ninth mount: six candidates for the mount the Gloaming Queen gives (LR72, working names), each carrying the `KN1` knight at the game angle.
+
+- `MO15-1`: White Hart.
+- `MO15-2`: Moon Hare.
+- `MO15-3`: Glade Strider, a tall running bird.
+- `MO15-4`: Thorn Beetle, a great stag beetle.
+- `MO15-5`: Dusk Unicorn.
+- `MO15-6`: Gloam Fox.
+
+`SC7` (1 tiles, 1 pictures): Finished game view of Gloaming Glade.
+
+- `SC7-1`: One view.
+
+`SC8` (1 tiles, 1 pictures): Finished game view of Dawnreach Terrace.
+
+- `SC8-1`: One view.
+
+### Group 3 in detail: what the attacks look like
+
+His words: "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for" [yet to find = yet to define] and "especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing".
+
+- Land 1 in full, later lands by difference (scope decision 4). Every strip is a row of the key poses its card lists, the body the same body in every moment, the camera and ground still, the mark on the ground under the body at the fill its moment has, seen from above at game view on the land's own floor. A strip of more than five moments is set in two rows, the tell above and the strike and recovery below.
+- How the moments were counted (PROPOSAL, a judgment call): each distinct key pose the card lists counts once, in tell, strike and recovery. A held beat that the card writes as a repeat of an earlier one adds two (its own held tell with its mark, and its impact), unless the card lists distinct tell poses for it, in which case those are counted and one impact added. Where a card lists two sets (for example a pool or a dig drawn on the floor), both are counted. The number is in the Moments column.
+- New marks first (`FX8`, `FX9`), in the form of `FX6`: three fills or three moments each, at game view on `LA1` grass. Sources: `game-plan/ENEMIES-behaviours.md` `### Marks, sound and reserved attacks` and `game-plan/ENEMIES-bosses.md` section 1. The scope lists the Cone, Arena ring, Clamp box, Fissure strip, dashed entry mark, striped lingering patch and neutral broken bracket. Five more are added (judgment call), because the cards use them and the plan files list them as still to be drawn: the narrow pre-release Bolt line (`game-plan/ENEMIES-behaviours.md` says `FX6-1` shows a shot in flight, not the line before release), the neutral broken spawn circle, the neutral aura ring for buffs, the edge marker (same file), and the curved Bolt line (`game-plan/boss-cards/LA7-gloaming-glade.md`, its pictures table, a new variant of `FX6`). Harmless cues are desaturated, broken-edged and never filled (STATED, same file), so they sit on their own sheet.
+- Which card is the source when two disagree (judgment call): the body card in `game-plan/boss-cards/` owns the key poses of a giant; `game-plan/ENEMIES-behaviours.md` owns the regulars and elites; `game-plan/ENEMIES-lords.md` owns the lords. Giant Hook was 3, 1, 3 in the land 1 card and 3, 3, 3 in the behaviours file; the two authors settled it at 3, 3, 3 in both, so its strip has 9 moments (MEASURED, both files).
+- What to pass in: the cut-out of the one body from its picked sheet by code (for example the Boar Raider cut from `EN1` take 2 as `EN1-1`), for the body; the mark tile (`FX6-n`, `FX8-n` or `FX9-n`), for the mark's shape and colour; the land floor cut from `LA1` (or the carrier's land), for the ground. For every moment after the first, the first moment as drawn, for camera, ground and body. Never a whole sheet.
+
+`FX8` (6 tiles, 18 pictures): New danger marks, each a strip of three fills in the form of `FX6`: Cone, Clamp box, Fissure strip, striped lingering patch, narrow pre-release Bolt line, curved Bolt line.
+
+- `FX8-1`: Cone, three fills (3 pictures).
+- `FX8-2`: Clamp box, three fills (3 pictures).
+- `FX8-3`: Fissure strip, three fills (3 pictures).
+- `FX8-4`: Striped lingering patch, three fills (3 pictures).
+- `FX8-5`: Narrow pre-release Bolt line, three fills (3 pictures).
+- `FX8-6`: Curved Bolt line (the Gloaming Glade variant of `FX6-1`), three fills (3 pictures).
+
+`FX9` (6 tiles, 18 pictures): New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral aura ring, edge marker.
+
+- `FX9-1`: Arena ring: band, rising wall, standing wall (3 pictures).
+- `FX9-2`: Dashed grey entry mark, three moments (3 pictures).
+- `FX9-3`: Neutral broken bracket, three moments (3 pictures).
+- `FX9-4`: Neutral broken spawn circle, three moments (3 pictures).
+- `FX9-5`: Neutral aura ring, three moments (3 pictures).
+- `FX9-6`: Edge marker, three moments (3 pictures).
+
+Lords' shared harmless art (LR92: the ring breaking into experience gems, the harmless reset hatch and the distant source edge marker, on a new sheet beside `FX9`, which already holds six). Source: `game-plan/ENEMIES-lords.md` `## What is to be drawn`.
+
+- What to pass in: `FX9-1` (Arena ring) and `FX9-6` (edge marker) for the form; the experience gem from the drawn run screens; the `LA1` floor.
+- The test, checkable without taste: in greyscale at upright phone size a reviewer sorts these three apart from every `FX6` and `FX8` danger mark; no pixel is in the danger colour range (by code). The breaking ring is drawn once on the Keep wall; the build breaks each land's wall the same way from its `PR9` or `PR12` tile (PROPOSAL).
+
+`FX10` (3 tiles, 9 pictures): Lords' shared harmless art, in the form of `FX6` (`game-plan/ENEMIES-lords.md`, `## What is to be drawn`; lead ruling LR92): the ring breaking into experience gems, the harmless reset hatch, the distant source edge marker.
+
+- `FX10-1`: The ring breaking into experience gems: standing wall; wall cracking; gems on the floor (3 pictures).
+- `FX10-2`: Harmless reset hatch, three moments (3 pictures).
+- `FX10-3`: Distant source edge marker, three moments (3 pictures).
+
+`AT1` (4 tiles, 38 pictures): The pilot: one regular attack, one boss kit attack, one land rule, one lord attack with a phase change, all full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT1-1` | Boar Raider (`EN1-1`) | Hook | Full | 9 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Hook, Swarmer` |
+| `AT1-2` | Siege-Breaker Ogre (`EN4-1`) | B1 Breaker Charge | Full | 9 | Charge lane (`FX6-2`, `FX6-3`, as the card) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT1-3` | Briar Thrall (`EN12-1`) | Briar Snags on Hook | Full | 8 | Cone (`FX8-1`), then the broken amber root circle (harmless cue, form of `FX9-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter` |
+| `AT1-4` | Castellan Vane, Phase I (`EN6` take 2) | V2 Gate Thrust, then the first gate phase change | Full | 12 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-lords.md`, `### V2. Gate Thrust, Castellan Vane` |
+
+Why these four (PROPOSAL, a judgment call): each is the first of its kind the rider meets and each uses a different mark family. Hook is the first attack of the game and tests the new Cone; Breaker Charge is the first boss kit attack and tests a travelling strike over a filling lane; Briar Snags on Hook is the first land rule and tests a harmless cue after a danger mark on a new floor (`LA2`); Gate Thrust is the lord's commonest attack (in every phase of the fight order in `game-plan/ENEMIES-lords.md`) and the one the facing trial also uses, and the first gate change follows it in the same strip.
+
+- `AT1-4` moments: Gate Thrust 8 as its card lists, and the first gate phase change in 4 (PROPOSAL: before, mantle unhooked, face guard lifted, after), 12 in all, in two rows.
+- The five pilot tests, each checkable without taste: (1) the body is the same body in every moment: a reviewer ticks the same parts list in every moment; (2) the camera and ground do not move: by code, the floor outside the body and mark differs by less than a set amount between moments; (3) the mark is the picked one and reads under the body: its shape matches its `FX` tile and it is not hidden by the body for more than a third of its outline; (4) each moment differs from its neighbours in outline: by code, the body's silhouette mask changes between neighbours by more than a set share; (5) the strike moment is unmistakable at game size on an upright phone: placed by code at game size in the `UI18-2` frame, a reviewer who has not seen the card picks the strike moment from the row.
+- The pilot is sent in a status with the reviewer's findings. What the pilot teaches changes the method for the rest of the group; that change is written into the status.
+
+`EN42` (3 tiles, 3 pictures): Vane's facing trial: back three-quarter key poses tested on Castellan Vane, with the fallback.
+
+- `EN42-1`: Back three-quarter, Phase I at guard.
+- `EN42-2`: Back three-quarter, V2 held wind-up over its lane.
+- `EN42-3`: Fallback: front facing mirrored, weapon layer turned to point up-screen at the same moment.
+
+Vane's facing trial sits beside the pilot (lead ruling LR39; `game-plan/ENEMIES-lords.md`, `## What is to be drawn`). It answers whether lords can be painted with a back three-quarter view as well as the front, or must fall back to one facing with a turning weapon layer.
+
+- Before it, `EN6` take 2's phases are cut out by code as the turn references; they are passed in for the parts and proportions.
+- The test, checkable without taste: every part on the `EN6` parts list shows in the back views (a reviewer ticks it); the back view's height is within a set share of the front's, by code; in greyscale at upright phone size beside `KN1-1`, a reviewer names which way the halberd points.
+- If the back view passes, every lord gets back three-quarter key poses. That is 8 lords by 3 phases, 24 more tiles, listed after `AT89` and not counted here because the trial decides it (UNKNOWN until the trial). If it fails, `EN42-3` is the method and nothing more is drawn.
+
+`EN43` (4 tiles, 4 pictures): Elite versions of four regulars that have none: Bramble Pod, Coven Hexer, Root Creeper (Blackwood Weald) and Ring-Weaver (Gloaming Glade).
+
+- `EN43-1`: Elite Bramble Pod.
+- `EN43-2`: Elite Coven Hexer.
+- `EN43-3`: Elite Root Creeper.
+- `EN43-4`: Elite Ring-Weaver.
+
+Why `EN43` (PROPOSAL, a judgment call): the full strips of four elite cards need an elite body that no sheet has. `EN11` and `EN27` drew elites of eight Keep regulars only. The elite Bramble Pod, Coven Hexer, Root Creeper and Ring-Weaver are drawn here by the `EN11` rule (1.8x, the rim), so that `AT5`, `AT6` and `AT7` have a body to draw on. The rim is gold as drawn on `EN11` and `EN27`, a thin steady gold rim with a dark outer line (lead ruling LR70).
+
+The full strips of the twelve behaviours, on the body of the land where each role is first met (land 1 for nine roles; land 2 for the Splitter, Summoner and Burrower; the Venom Toad of land 3 and the Ring-Weaver of land 7 for their own cards). Elite cards are drawn on the elite bodies of `EN11`, `EN27` and `EN43`. The `EN11` and `EN27` tile numbers are read from the order those sheets list their subjects in section 4 (Ogre-Knight, Brigand Crossbowman, Siege Sapper, Battering Rammer; Boar Raider, Gargoyle Hound, Warhorn Herald, Rookery Gargoyle); the reference chat checks them against the drawn sheets before passing a cut-out in.
+
+`AT2` (5 tiles, 55 pictures): Swarmer, Pack Flanker and Plunderer cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT2-1` | Boar Raider, elite (`EN27-1`) | Raking Pair | Full | 13 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Raking Pair, elite Swarmer` |
+| `AT2-2` | Carrion Crow-Swarm (`EN2-4`) | Crow Sweep | Full | 11 | Stampede lane (`FX6-4`, `FX6-5`) and edge marker (`FX9-6`) | `game-plan/ENEMIES-behaviours.md`, `#### Crow Sweep, Carrion Crow-Swarm event only` |
+| `AT2-3` | Gargoyle Hound (`EN1-2`) | Cut-in | Full | 9 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-behaviours.md`, `#### Cut-in, Pack Flanker` |
+| `AT2-4` | Gargoyle Hound, elite (`EN27-2`) | Crossing Pair | Full | 13 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-behaviours.md`, `#### Crossing Pair, elite Pack Flanker` |
+| `AT2-5` | Camp Looter (`EN2-5`) | Back Kick | Full | 9 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Back Kick, Plunderer` |
+
+`AT3` (4 tiles, 42 pictures): Heavy Shieldbearer and Telegraphed Charger cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT3-1` | Ogre-Knight (`EN1-3`) | Shield Shove | Full | 9 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Shield Shove, Heavy Shieldbearer` |
+| `AT3-2` | Ogre-Knight, elite (`EN11-1`) | Braced Shove | Full | 11 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Braced Shove, elite Heavy Shieldbearer` |
+| `AT3-3` | Battering Rammer (`EN2-2`) | Ram | Full | 9 | Charge lane (`FX6-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Ram, Telegraphed Charger` |
+| `AT3-4` | Battering Rammer, elite (`EN11-4`) | Turnback Ram | Full | 13 | Charge lane (`FX6-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Turnback Ram, elite Telegraphed Charger` |
+
+`AT4` (6 tiles, 58 pictures): Skirmisher and Sapper cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT4-1` | Brigand Crossbowman (`EN1-4`) | Single Bolt | Full | 9 | pre-release Bolt line (`FX8-5`), then Bolt line (`FX6-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Single Bolt, Skirmisher` |
+| `AT4-2` | Brigand Crossbowman, elite (`EN11-2`) | Fan Shot | Full | 11 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Fan Shot, elite Skirmisher` |
+| `AT4-3` | Venom Toad (`EN14-4`) | Acid Glob and Puddle | Full | 12 | Bolt line (`FX6-1`), Landing ring (`FX6-7`), striped lingering patch (`FX8-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Acid Glob and Puddle, LA3 Venom Toad` |
+| `AT4-4` | Siege Sapper (`EN1-5` take 2) | Lit Fuse | Full | 9 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-behaviours.md`, `#### Lit Fuse, Sapper` |
+| `AT4-5` | Siege Sapper, elite (`EN11-3`) | Deep Fuse | Full | 11 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-behaviours.md`, `#### Deep Fuse, elite Sapper` |
+| `AT4-6` | Siege Sapper (`EN1-5` take 2) | Dead Fuse | Full | 6 | neutral, no danger mark | `game-plan/ENEMIES-behaviours.md`, `#### Dead Fuse, Sapper killed by the player or by another Sapper before a live blast` |
+
+`AT5` (4 tiles, 42 pictures): Splitter cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT5-1` | Bramble Pod (`EN13-1`) | Shell Snap | Full | 9 | Clamp box (`FX8-2`) | `game-plan/ENEMIES-behaviours.md`, `#### Shell Snap, Splitter` |
+| `AT5-2` | Bramble Pod, elite (EN43-1) | Elite Shell Snap | Full | 11 | Clamp box (`FX8-2`) | `game-plan/ENEMIES-behaviours.md`, `#### Elite Shell Snap, elite Splitter` |
+| `AT5-3` | Bramble Pod (`EN13-1`) | Split | Full | 9 | neutral broken spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Split, Splitter on death` |
+| `AT5-4` | Bramble Pod, elite (EN43-1) | Backlog Brood | Full | 13 | neutral broken spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Backlog Brood, elite Splitter on death` |
+
+`AT6` (4 tiles, 41 pictures): Summoner cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT6-1` | Coven Hexer (`EN13-2`) | Raise | Full | 9 | neutral broken spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Raise, Summoner` |
+| `AT6-2` | Coven Hexer, elite (EN43-2) | Rank Raise | Full | 11 | neutral broken spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Rank Raise, elite Summoner` |
+| `AT6-3` | Ring-Weaver (EN31-2) | Fairy-ring Raise | Full | 10 | Landing ring (`FX6-7`), neutral spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Fairy-ring Raise, LA7 Ring-Weaver` |
+| `AT6-4` | Ring-Weaver, elite (EN43-4) | Fairy-ring Rank Raise | Full | 11 | Landing ring (`FX6-7`), neutral spawn circle (`FX9-4`) | `game-plan/ENEMIES-behaviours.md`, `#### Fairy-ring Rank Raise, LA7 elite Summoner` |
+
+`AT7` (6 tiles, 70 pictures): War Banner, Flier and Burrower cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT7-1` | Warhorn Herald (`EN2-1`) | Rally | Full | 9 | neutral aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Rally, War Banner` |
+| `AT7-2` | Warhorn Herald, elite (`EN27-3`) | Marching Rally | Full | 11 | neutral aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Marching Rally, elite War Banner` |
+| `AT7-3` | Rookery Gargoyle (`EN2-3`) | Dive | Full | 9 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-behaviours.md`, `#### Dive, Flier` |
+| `AT7-4` | Rookery Gargoyle, elite (`EN27-4`) | Echo Dive | Full | 13 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-behaviours.md`, `#### Echo Dive, elite Flier` |
+| `AT7-5` | Root Creeper (`EN13-4`) | Erupt | Full | 12 | Fissure strip (`FX8-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Erupt, Burrower` |
+| `AT7-6` | Root Creeper, elite (EN43-3) | Double Break | Full | 16 | Fissure strip (`FX8-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Double Break, elite Burrower` |
+
+The giants: the Keep's three, in their inherited move and their shared giant move (giants have no signature, lead ruling LR74), and the first giant of a Heavy Shieldbearer (Blackwood Weald's Giant Barkskin Treant, drawn in group 4 as `EN46-3`), because the Keep has no Heavy giant.
+
+`AT8` (4 tiles, 36 pictures): Keep giants, part one: inherited moves and shared giant moves, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT8-1` | Giant Boar Raider (`EN3-3`) | Giant Hook | Full | 9 | Cone (`FX8-1`) | `game-plan/ENEMIES-behaviours.md`, `#### Giant Hook, inherited giant Swarmer move` |
+| `AT8-2` | Giant Boar Raider (`EN3-3`) | G1 Warcry Rally | Full | 7 | Shockwave ring (`FX6-8`, `FX6-9`) and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Boar Raider (giant of the Swarmer)` |
+| `AT8-3` | Giant Gargoyle Hound (`EN3-4`) | Giant Cut-in | Full | 8 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-behaviours.md`, `#### Giant Cut-in, inherited giant Pack Flanker move` |
+| `AT8-4` | Giant Gargoyle Hound (`EN3-4`) | G2 Pounce Chain | Full | 12 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Gargoyle Hound (giant of the Pack Flanker)` |
+
+`AT9` (4 tiles, 35 pictures): Keep giant, part two, and the first Heavy giant, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT9-1` | Giant Battering Rammer (`EN3-5`) | Giant Ram | Full | 8 | Charge lane (`FX6-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Giant Ram, inherited giant Telegraphed Charger move` |
+| `AT9-2` | Giant Battering Rammer (`EN3-5`) | G3 Wall Breaker | Full | 9 | Charge lane (`FX6-3`) and end Landing ring | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Battering Rammer (giant of the Telegraphed Charger)` |
+| `AT9-3` | Giant Barkskin Treant (EN46-3) | Giant Shield Shove | Full | 8 | Cone (`FX8-1`) | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Barkskin Treant (giant of Heavy Shieldbearer)` |
+| `AT9-4` | Giant Barkskin Treant (EN46-3) | G4 Bulwark Slam | Full | 10 | Shockwave ring with rear gap (`FX6-8`, `FX6-9`) | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Barkskin Treant (giant of Heavy Shieldbearer)` |
+
+The six boss kits on the six Borderland Keep bosses: every card, the signature as rewritten under lead ruling LR73 (Wrong Foot on the Ogre and Hold Still on the Badger, five key poses each in `game-plan/boss-cards/LA1-borderland-keep.md`; the Quarrelmaster, Gargoyle, Warchief and Fox signatures four each), the two kit counters the card keeps on its body (the Ogre's Wall Stun, the Badger's self-blast; LR51) and the stronger-form card. B1 Breaker Charge is in the pilot. Including the signatures and the stronger-form cards in the full set is a judgment call (PROPOSAL): scope decision 4 says land 1 gets every key pose of every card, and the land 1 cards list them.
+
+`AT10` (5 tiles, 37 pictures): Siege-Breaker Ogre kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT10-1` | Siege-Breaker Ogre (`EN4-1`) | B2 Overhead Smash | Full | 7 | Landing ring (`FX6-6`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT10-2` | Siege-Breaker Ogre (`EN4-1`) | B3 Quake Stomp | Full | 7 | Shockwave ring (`FX6-8`, `FX6-9`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT10-3` | Siege-Breaker Ogre (`EN4-1`) | Wrong Foot (signature) | Full | 5 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT10-4` | Siege-Breaker Ogre (`EN4-1`) | Wall Stun (the Breaker kit's counter) | Full | 4 | Arena ring wall (`FX9-1`), no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT10-5` | Siege-Breaker Ogre, stronger (`EN9-1`) | B4 Twin Charge | Full | 14 | Charge lane, two lanes | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+
+`AT11` (4 tiles, 29 pictures): Brigand Quarrelmaster kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT11-1` | Brigand Quarrelmaster (`EN4-2`) | M1 Fan Volley | Full | 7 | Bolt line (`FX6-1`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+| `AT11-2` | Brigand Quarrelmaster (`EN4-2`) | M2 Tracking Burst | Full | 11 | Bolt line (`FX6-1`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+| `AT11-3` | Brigand Quarrelmaster (`EN4-2`) | M3 Fall Back | Full | 7 | Landing ring (`FX6-6`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+| `AT11-4` | Brigand Quarrelmaster (`EN4-2`) | Crank Wind (signature) | Full | 4 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+
+Keep fight props (LR92), drawn before the strips `AT12` to `AT15` that place them. Source: `game-plan/boss-cards/LA1-borderland-keep.md`, `## Pictures this land still needs`, row `Props and marks`, read item by item. His words of Nov 27, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+
+- What to pass in: the cut-out of the body that owns each prop (`EN4-3` and `EN9-3` for the kegs and barrel, `EN5-1` for the block, `EN5-2` for the standard, `EN5-3` and `EN4-2` for the trail and caltrops); the `LA1` floor.
+- The test, checkable without taste: each prop matches its owner's picture (the three lit fuses of `EN9-3`, the kegs of `EN4-3`), ticked by a reviewer; at game size each is found and named; no prop uses the danger colour (by code). The danger marks under them stay the `FX6` and `FX8` tiles.
+
+`PR10` (6 tiles, 11 pictures): Keep fight props (lead ruling LR92; `game-plan/boss-cards/LA1-borderland-keep.md`, `## Pictures this land still needs`, row `Props and marks`).
+
+- `PR10-1`: Falling block: in the air over its shadow; landed on the flags (PROPOSAL, two states) (2 pictures).
+- `PR10-2`: Rolling keg, its own three-step roll (STATED in the card) (3 pictures).
+- `PR10-3`: Great barrel fuse states: three lit fuses; two; the last fuse burning (PROPOSAL; the three fuses are STATED) (3 pictures).
+- `PR10-4`: Caltrop patch.
+- `PR10-5`: The standard and its target bar.
+- `PR10-6`: Neutral dust trail of the Runner's path.
+
+`PR11` (5 tiles, 5 pictures): Keep signature props and glints, the rest of the same row (PROPOSAL, a judgment call: the row lists them with the fight props and LR92 names only the six above).
+
+- `PR11-1`: Ogre shuffle dust.
+- `PR11-2`: Badger hoof-dust puffs.
+- `PR11-3`: Badger sputtering fuse with its puff of smoke.
+- `PR11-4`: Quarrelmaster crank-spin glint.
+- `PR11-5`: Gargoyle block crack glint.
+
+`AT12` (5 tiles, 38 pictures): Powder-Badger kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT12-1` | Powder-Badger (`EN4-3`) | Bo1 Keg Lob | Full | 11 | Landing ring (`FX6-6`, `FX6-7`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+| `AT12-2` | Powder-Badger (`EN4-3`) | Bo2 Fuse Roll | Full | 8 | Charge lane and Landing ring | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+| `AT12-3` | Powder-Badger (`EN4-3`) | Bo3 Powder Ring | Full | 10 | Landing rings | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+| `AT12-4` | Powder-Badger (`EN4-3`) | Hold Still (signature) | Full | 5 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+| `AT12-5` | Powder-Badger (`EN4-3`) | Self-blast (the Bombardier kit's counter) | Full | 4 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+
+`AT13` (4 tiles, 27 pictures): Battlement Gargoyle kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT13-1` | Battlement Gargoyle (`EN5-1`) | S1 Swoop | Full | 9 | Stampede lane (`FX6-4`, `FX6-5`) and edge marker (`FX9-6`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+| `AT13-2` | Battlement Gargoyle (`EN5-1`) | S2 Block Drop | Full | 7 | Landing ring | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+| `AT13-3` | Battlement Gargoyle (`EN5-1`) | S3 Rookery Call | Full | 7 | Shockwave ring | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+| `AT13-4` | Battlement Gargoyle (`EN5-1`) | Stone on Stone (signature) | Full | 4 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+
+`AT14` (4 tiles, 25 pictures): Skull-Banner Warchief kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT14-1` | Skull-Banner Warchief (`EN5-2`) | W1 Call to Arms | Full | 7 | dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+| `AT14-2` | Skull-Banner Warchief (`EN5-2`) | W2 Rallying Roar | Full | 7 | neutral aura ring (`FX9-5`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+| `AT14-3` | Skull-Banner Warchief (`EN5-2`) | W3 Scimitar Reave | Full | 7 | Cone (`FX8-1`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+| `AT14-4` | Skull-Banner Warchief (`EN5-2`) | Strike the Standard (signature) | Full | 4 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+
+`AT15` (4 tiles, 26 pictures): Fox Plunder-Rider kit, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT15-1` | Fox Plunder-Rider (`EN5-3`) | R1 Caltrop Spill | Full | 7 | Landing rings, then striped lingering patch (`FX8-4`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+| `AT15-2` | Fox Plunder-Rider (`EN5-3`) | R2 Knife Flick | Full | 7 | Bolt line (`FX6-1`), three backward | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+| `AT15-3` | Fox Plunder-Rider (`EN5-3`) | R3 Wheel and Gore | Full | 8 | Charge lane | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+| `AT15-4` | Fox Plunder-Rider (`EN5-3`) | Head Off (signature) | Full | 4 | neutral dust trail, no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+
+`AT16` (4 tiles, 41 pictures): Keep stronger-form cards, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT16-1` | Brigand Quarrelmaster, stronger (`EN9-2`) | M4 Bolt Wall | Full | 8 | Bolt line (`FX6-1`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+| `AT16-2` | Powder-Badger, stronger (`EN9-3`) | Bo4 Great Barrel | Full | 11 | Landing ring | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+| `AT16-3` | Battlement Gargoyle, stronger (`EN10-1`) | S4 Cross Swoop | Full | 14 | Stampede lane, two passes | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+| `AT16-4` | Skull-Banner Warchief, stronger (`EN10-2`) | W4 Muster Line | Full | 8 | Stampede lane and edge marker (`FX9-6`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+
+`AT17` (2 tiles, 10 pictures): Keep Runner: stronger card and escape, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT17-1` | Fox Plunder-Rider, stronger (`EN10-3` take 2) | R4 Cart Fishtail | Full | 7 | Cone (`FX8-1`) behind the cart | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+| `AT17-2` | Fox Plunder-Rider (`EN5-3`) | Escape (LR32) | Full | 3 | no danger mark; the gate | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+
+Castellan Vane: every card and both phase changes (V2 and the first change are in the pilot). The body is the `EN6` take 2 phase the card belongs to in the fight order of `game-plan/ENEMIES-lords.md` (I: V1, V1, V2; II: V3, V6, V2; III: V5, V2, V4). Marks follow lead ruling LR17 as the lords file assigns them. The second phase change is 4 moments (PROPOSAL: before, helm and banner dropped, haft butt snapped, after).
+
+`AT18` (4 tiles, 34 pictures): Castellan Vane, part one, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT18-1` | Castellan Vane (`EN6` take 2, phase as the card) | V1 Gate Sweep | Full | 9 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### V1. Gate Sweep, Castellan Vane` |
+| `AT18-2` | Castellan Vane (`EN6` take 2, phase as the card) | V3 Pike Wall | Full | 8 | Stampede lane (`FX6-5`) | `game-plan/ENEMIES-lords.md`, `### V3. Pike Wall, Castellan Vane` |
+| `AT18-3` | Castellan Vane (`EN6` take 2, phase as the card) | V4 Last Gate | Full | 9 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-lords.md`, `### V4. Last Gate, Castellan Vane` |
+| `AT18-4` | Castellan Vane (`EN6` take 2, phase as the card) | V5 Banner Reversal | Full | 8 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### V5. Banner Reversal, Castellan Vane` |
+
+`AT19` (2 tiles, 12 pictures): Castellan Vane, part two, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT19-1` | Castellan Vane (`EN6` take 2, Phase II) | V6 To the Gate | Full | 8 | dashed entry marks (`FX9-2`) | `game-plan/ENEMIES-lords.md`, `### V6. To the Gate, Castellan Vane` |
+| `AT19-2` | Castellan Vane (`EN6` take 2, Phase II to III) | Second gate phase change | Full | 4 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane` |
+
+The Keep's two named elites in full (PROPOSAL, a judgment call): the scope puts named elites by difference, but they are land 1, where every card is drawn in full, and `game-plan/ENEMIES-elites.md` gives each card its key poses.
+
+`AT20` (4 tiles, 44 pictures): Borderland Keep named elites, full.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT20-1` | Ironclad Captain (`EN3-1`) | Shield-Wall Rally | Full | 11 | as the card | `game-plan/ENEMIES-elites.md`, `#### Shield-Wall Rally, Ironclad Captain` |
+| `AT20-2` | Ironclad Captain (`EN3-1`) | Heavy Cleave | Full | 11 | as the card | `game-plan/ENEMIES-elites.md`, `#### Heavy Cleave, Ironclad Captain` |
+| `AT20-3` | Houndmaster (`EN3-2`) | Kennel Call | Full | 11 | as the card | `game-plan/ENEMIES-elites.md`, `#### Kennel Call, Houndmaster` |
+| `AT20-4` | Houndmaster (`EN3-2`) | Chain-Collar Lash | Full | 11 | as the card | `game-plan/ENEMIES-elites.md`, `#### Chain-Collar Lash, Houndmaster` |
+
+By difference: three moments each (the tell at its fullest with the mark, the strike, the recovery or opening). Land rules on all three carriers of each land, 21 strips less the one in the pilot (judgment call: the scope names the carrier bodies, plural). The land rule shows on top of the plain card: the strip is the plain card's three moments with what the rule adds. Carriers and names are as `game-plan/ENEMIES-behaviours.md` gives them. The Fae Glamour strips have five moments (lead ruling LR55 and the Fae Glamour card in `game-plan/ENEMIES-behaviours.md`, which adds three appearance keys, three step keys and three fade keys to the parent's card; one moment for each group is a PROPOSAL): the copy fully formed beside the carrier (W3); the carrier mid-step, shoulders crossing the ribbons with its true shadow (P2); landed in the copy's footing, the full parent tell at its fullest with the mark drawn from that origin; the strike; the recovery, the copy's wisps gone (R3). The copy never has a mark or a shadow of its own. The Huntsman of the Glade (`AT28`) and the Giant Gloam Hound (`AT47`) draw their own three step keys, as the card says.
+
+`AT21` (5 tiles, 15 pictures): Land rules by difference: Briar Snags (other two carriers), Lingering Bile.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT21-1` | Thorn Archer (`EN12-4`) | Briar Snags | Short | 3 | broken amber root circle (harmless cue, form of `FX9-3`) after the parent mark | `game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter` |
+| `AT21-2` | Bramble Pod (`EN13-1`) | Briar Snags | Short | 3 | broken amber root circle (harmless cue, form of `FX9-3`) after the parent mark | `game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter` |
+| `AT21-3` | Marsh Leech (`EN14-2`) | Lingering Bile | Short | 3 | striped lingering patch (`FX8-4`) after the parent mark | `game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper` |
+| `AT21-4` | Venom Toad (`EN14-4`) | Lingering Bile | Short | 3 | striped lingering patch (`FX8-4`) after the parent mark | `game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper` |
+| `AT21-5` | Bloat Corpse (`EN14-5`) | Lingering Bile | Short | 3 | striped lingering patch (`FX8-4`) after the parent mark | `game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper` |
+
+`AT22` (6 tiles, 18 pictures): Land rules by difference: Sand Ridges, Shatter Shards.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT22-1` | Jackal Raider (`EN16-2`) | Sand Ridges | Short | 3 | neutral broken bracket (`FX9-3`) for the ridge | `game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger` |
+| `AT22-2` | Sandstone Golem (`EN16-3`) | Sand Ridges | Short | 3 | neutral broken bracket (`FX9-3`) for the ridge | `game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger` |
+| `AT22-3` | Dune Scorpion (`EN17-1`) | Sand Ridges | Short | 3 | neutral broken bracket (`FX9-3`) for the ridge | `game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger` |
+| `AT22-4` | Snow Stalker (`EN18-2`) | Shatter Shards | Short | 3 | Bolt line (`FX6-1`) for the shards | `game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper` |
+| `AT22-5` | Rime Javelineer (`EN18-4`) | Shatter Shards | Short | 3 | Bolt line (`FX6-1`) for the shards | `game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper` |
+| `AT22-6` | Shatter Wisp (`EN18-5`) | Shatter Shards | Short | 3 | Bolt line (`FX6-1`) for the shards | `game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper` |
+
+`AT23` (6 tiles, 24 pictures): Land rules by difference: Cinder Fall, Fae Glamour.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT23-1` | Hellhound (`EN20-2`) | Cinder Fall | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger` |
+| `AT23-2` | Obsidian Knight (`EN20-3`) | Cinder Fall | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger` |
+| `AT23-3` | Iron Juggernaut (`EN21-1`) | Cinder Fall | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger` |
+| `AT23-4` | Gloam Hound (EN30-2) | Fae Glamour: the copy and the step to its place (LR55) | Short, with the step | 5 | the parent mark, drawn from the place the carrier stepped to; the copy has none | `game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter` |
+| `AT23-5` | Will-o'-Wisp (EN30-4) | Fae Glamour: the copy and the step to its place (LR55) | Short, with the step | 5 | the parent mark, drawn from the place the carrier stepped to; the copy has none | `game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter` |
+| `AT23-6` | Glamour Changeling (EN31-1) | Fae Glamour: the copy and the step to its place (LR55) | Short, with the step | 5 | the parent mark, drawn from the place the carrier stepped to; the copy has none | `game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter` |
+
+`AT24` (3 tiles, 9 pictures): Land rule by difference: Geometric Formation.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT24-1` | Marble Acolyte (EN36-1) | Geometric Formation | Short | 3 | the parent mark, set on the formation | `game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger` |
+| `AT24-2` | Choir Cantor (EN36-4) | Geometric Formation | Short | 3 | the parent mark, set on the formation | `game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger` |
+| `AT24-3` | Dawn Lancer (EN37-1) | Geometric Formation | Short | 3 | the parent mark, set on the formation | `game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger` |
+
+Named elites of lands 2 to 8: both of each elite's cards (judgment call: the scope says the special attack, and each elite in `game-plan/ENEMIES-elites.md` has two cards; drawing both gives every elite card a picture). Body codes for lands 7 and 8 are the tiles of `EN32` and `EN38`.
+
+`AT25` (6 tiles, 18 pictures): Named elite cards by difference: Blackwood Weald, and Bile-Belly Troll.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT25-1` | Alpha Dire Wolf (`EN22-1`) | Triple Briar Lunge | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Triple Briar Lunge, Alpha Dire Wolf` |
+| `AT25-2` | Alpha Dire Wolf (`EN22-1`) | Pack Snarl | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Pack Snarl, Alpha Dire Wolf` |
+| `AT25-3` | Elder Briar Witch (`EN22-2`) | Crossed Hex-Wands | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Crossed Hex-Wands, Elder Briar Witch` |
+| `AT25-4` | Elder Briar Witch (`EN22-2`) | Briar Ring Call | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Briar Ring Call, Elder Briar Witch` |
+| `AT25-5` | Bile-Belly Troll (`EN23-1`) | Acid Stampede | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Acid Stampede, Bile-Belly Troll` |
+| `AT25-6` | Bile-Belly Troll (`EN23-1`) | Belly Belch | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Belly Belch, Bile-Belly Troll` |
+
+`AT26` (6 tiles, 18 pictures): Named elite cards by difference: Coven Mire-Witch, Scorched Wastes.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT26-1` | Coven Mire-Witch (`EN23-2`) | Drowned Toll | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Drowned Toll, Coven Mire-Witch` |
+| `AT26-2` | Coven Mire-Witch (`EN23-2`) | Mire Grasp | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Mire Grasp, Coven Mire-Witch` |
+| `AT26-3` | Obsidian Scarab-Guard (`EN24-1`) | Obsidian Lance-Charge | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Obsidian Lance-Charge, Obsidian Scarab-Guard` |
+| `AT26-4` | Obsidian Scarab-Guard (`EN24-1`) | Horn-Toss Fissure | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Horn-Toss Fissure, Obsidian Scarab-Guard` |
+| `AT26-5` | Sun-Priestess (`EN24-2`) | Solar Standard | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Solar Standard, Sun-Priestess` |
+| `AT26-6` | Sun-Priestess (`EN24-2`) | Sunburst Split-Orb | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Sunburst Split-Orb, Sun-Priestess` |
+
+`AT27` (6 tiles, 18 pictures): Named elite cards by difference: Frostpeak Pass, Dread Champion.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT27-1` | Frost Giant Jarl (`EN25-1`) | Glacial Cleave | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Glacial Cleave, Frost Giant Jarl` |
+| `AT27-2` | Frost Giant Jarl (`EN25-1`) | Frost-Wake Drag | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Frost-Wake Drag, Frost Giant Jarl` |
+| `AT27-3` | Blizzard Caller (`EN25-2`) | Crystal Hail Fan | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Crystal Hail Fan, Blizzard Caller` |
+| `AT27-4` | Blizzard Caller (`EN25-2`) | Drift Summon | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Drift Summon, Blizzard Caller` |
+| `AT27-5` | Dread Champion (`EN26-1`) | Twin-Blade Rush | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Twin-Blade Rush, Dread Champion` |
+| `AT27-6` | Dread Champion (`EN26-1`) | X-Cleave Finish | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### X-Cleave Finish, Dread Champion` |
+
+`AT28` (7 tiles, 21 pictures): Named elite cards by difference: Brimstone Warlock, Gloaming Glade.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT28-1` | Brimstone Warlock (`EN26-2`) | Tri-Orb Barrage | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Tri-Orb Barrage, Brimstone Warlock` |
+| `AT28-2` | Brimstone Warlock (`EN26-2`) | Cinder Muster | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Cinder Muster, Brimstone Warlock` |
+| `AT28-3` | Huntsman of the Glade (EN32-1) | Glamour Spear-Vault | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Glamour Spear-Vault, Huntsman of the Glade` |
+| `AT28-4` | Huntsman of the Glade (EN32-1) | Chain-Snare Orbit | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Chain-Snare Orbit, Huntsman of the Glade` |
+| `AT28-5` | Huntsman of the Glade (EN32-1) | Fae Glamour step, its own three body keys (LR55): P1 the real lead foot planted, turned to the copy; P2 shoulders crossing the ribbons; P3 landed in the copy's footing | Short | 3 | the parent mark only, from where it lands; the copy has none | `game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter` |
+| `AT28-6` | Lady of the Ring (EN32-2) | Fairy Ring Snare | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Fairy Ring Snare, Lady of the Ring` |
+| `AT28-7` | Lady of the Ring (EN32-2) | Armillary Ring-Volley | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Armillary Ring-Volley, Lady of the Ring` |
+
+`AT29` (4 tiles, 12 pictures): Named elite cards by difference: Dawnreach Terrace.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT29-1` | Judicator of the Gate (EN38-1) | Cardinal Bastion March | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Cardinal Bastion March, Judicator of the Gate` |
+| `AT29-2` | Judicator of the Gate (EN38-1) | Judgment Halberd-Cross | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Judgment Halberd-Cross, Judicator of the Gate` |
+| `AT29-3` | Seraph of the Choir (EN38-2) | Cardinal Choir Cross | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Cardinal Choir Cross, Seraph of the Choir` |
+| `AT29-4` | Seraph of the Choir (EN38-2) | Harmonic Cadence | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Harmonic Cadence, Seraph of the Choir` |
+
+Entry, rest, opening, flinch and death of every land 1 boss and giant, and Castellan Vane's march and defeat (LR92; land 1 is drawn in full). His words of Nov 28, about 5:20 PM MT: "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for" [yet to find = yet to define].
+
+- How counted: the key poses of each body's `Entry`, `Rest`, `Opening pose`, `Flinch` and `Death` lines in `game-plan/boss-cards/LA1-borderland-keep.md`, by a script that reads the highest number on each line (the opening pose is one held pose). Bosses 4, 3, 1, 3, 4; giants 3, 3, 1, 3, 4. The Fox's escape is already on `AT17`.
+- Vane: his two phase-break sets are drawn already, the first in the pilot (`AT1-4`) and the second on `AT18`. His defeat is the six keys of `Death and reward` in `game-plan/ENEMIES-lords.md`. His march is the three keys of `March keys (AT87)` in the same file (K1 and K2 repeat while he marches; K3 at the stop).
+- What to pass in: the body cut-out; the `LA1` floor; for the entry, the edge marker `FX9-6` and the arena wall of `PR12-1`.
+- The test, checkable without taste: the five pilot tests of `AT1`; the opening pose is the same pose the body's attack strips end on (a reviewer ticks it); the death's last key has no part that reads as standing.
+
+`AT84` (3 tiles, 45 pictures): Keep bosses, entry, rest, opening, flinch and death, part one, full (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT84-1` | Siege-Breaker Ogre (`EN4-1`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)` |
+| `AT84-2` | Brigand Quarrelmaster (`EN4-2`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)` |
+| `AT84-3` | Powder-Badger (`EN4-3`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)` |
+
+`AT85` (3 tiles, 45 pictures): Keep bosses, entry, rest, opening, flinch and death, part two, full (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT85-1` | Battlement Gargoyle (`EN5-1`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)` |
+| `AT85-2` | Skull-Banner Warchief (`EN5-2`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+| `AT85-3` | Fox Plunder-Rider (`EN5-3`) | Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); the escape is on AT17 | Full | 15 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)` |
+
+`AT86` (3 tiles, 42 pictures): Keep giants, entry, rest, opening, flinch and death, full (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT86-1` | Giant Boar Raider (`EN3-3`) | Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 14 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Boar Raider (giant of the Swarmer)` |
+| `AT86-2` | Giant Gargoyle Hound (`EN3-4`) | Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 14 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Gargoyle Hound (giant of the Pack Flanker)` |
+| `AT86-3` | Giant Battering Rammer (`EN3-5`) | Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92) | Full | 14 | no danger mark | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Battering Rammer (giant of the Telegraphed Charger)` |
+
+`AT87` (2 tiles, 9 pictures): Castellan Vane, march and defeat, full (LR92); his two phase-break sets are on AT1 and AT18.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT87-1` | Castellan Vane (`EN6` take 2, Phase I) | March, K1 to K3 (K1 and K2 repeat while he marches; K3 once at the stop) | Full | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane`, `March keys (AT87)` |
+| `AT87-2` | Castellan Vane (`EN6` take 2, Phase III) | Defeat, K1 to K6 | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane`, `Death and reward` |
+
+### Group 4 in detail: bosses and giants of lands 2 to 6, and every land's signatures
+
+Why (scope decision 2): lands 2 to 6 come up to the pattern he passed for Borderland Keep. His words of Nov 28, about 12:50 PM MT: "All the enemies look really good, as well as the land areas".
+
+- Looks: per land, the five bosses with no picture (one boss per land is already drawn on `EN22` to `EN26`: Hollow Sentinel `EN22-3`, Fen Hydra-Spawn `EN23-3`, Giant Dune Scorpion `EN24-3`, Mammoth Bull `EN25-3`, Twin Forge-Wardens `EN26-3` take 2) on two sheets (three, then two), and the three giants on one sheet. Bodies are in the land's card, `game-plan/boss-cards/LA<n>-<land>.md`, under the boss's own `###` heading; giants under `## Giants` or `## Giant cards`.
+- Strips: each boss's signature and each giant's shared giant move (giants have no signature, lead ruling LR74), on that body: a signature in four moments (the tell at its fullest with the mark, the strike, the opening, and the boss's own reaction when the rider answers it, the pose each land card lists, such as Courtier caught or Hob-King shadow pinned; lead ruling LR92 adds this fourth moment), a giant move in three. The shared giant moves are `G1` to `G4` of `game-plan/ENEMIES-bosses.md` `## 3. The giants`, as each land card dresses them (land 4 names them Carapace Chitter, Dune-Pack Zigzag and Monolith Drop). Blackwood Weald's Bulwark Slam is drawn in full in group 3 (`AT9-4`), so it is not repeated here.
+- Gloaming Glade and Dawnreach Terrace: their six signatures and three shared giant moves are drawn here too, on the bodies of group 2. The signature names are those of the land cards, which rewrote most of the working twists in `game-plan/ENEMIES-bosses.md` sections 4.7 and 4.8 (for example Glamour Charge became Standing Stone; the cards' decision records GG1 to GG6 and DT1 to DT6 say why). The card wins. The signatures rewritten under lead ruling LR73 are drawn under their new names: Crossed Graft (Hollow Sentinel), Feeding Reach (Bloodfen Mosquito Queen), Buck the Downdraft (Great Roc), Two-Head Quarrel (Avalanche Ettin), Ice-Spike Box-In (Icebound Mortarman), Slag-Fused Groove (Ruin Arbalester), Empty the Banner (Marshal of Ruin), Pin the Shadow (Gilded Hob-King). Their new props (the Arbalester's 20 degree heat-band wedge and its white-hot jammed groove, the Marshal's 3.0 L banner ring, the Roc's streaming tan sand downdraft cone, the Hob-King's shadow on its own layer, stretching to 3.0 L with a silver rim) are in each land card's pictures table and are drawn with the other signature props on `PR17` to `PR19` and `PR15` (LR92).
+- A signature strip draws the prop its signature puts on the floor (a planted stone, a bud, a loose drum) inside the strip, from the card's words. Each prop and mark also has a sheet of its own, `PR13` to `PR21`, so the strip and the build copy one drawing (LR92).
+- What to pass in: the boss or giant cut-out from its sheet; the signature's mark tile; the land floor cut from its `LA` picture; for a giant, the parent regular's cut-out for its identity.
+- The test, checkable without taste: every part in the card's body line shows (ticked); boss height 2.5x the land's 1x regular within a tenth, by code; each signature strip shows the thing the card says the rider sees (for example the false copy with no lane for Glamour Charge), named by a reviewer from the strip alone.
+
+`EN44` (3 tiles, 3 pictures): Blackwood Weald bosses without a picture, part A: Briar Huntmistress, Rotcap Sporemother, Hollowmoon Owl.
+
+- `EN44-1`: Briar Huntmistress (Marksman).
+- `EN44-2`: Rotcap Sporemother (Bombardier).
+- `EN44-3`: Hollowmoon Owl (Skylord).
+
+`EN45` (2 tiles, 2 pictures): Blackwood Weald bosses without a picture, part B: Wolfmother Thane, Reliquary Hart.
+
+- `EN45-1`: Wolfmother Thane (Warlord).
+- `EN45-2`: Reliquary Hart (Runner).
+
+`EN46` (3 tiles, 3 pictures): Blackwood Weald giants: Giant Briar Thrall, Giant Dire Wolf, Giant Barkskin Treant.
+
+- `EN46-1`: Giant Briar Thrall (giant of Swarmer).
+- `EN46-2`: Giant Dire Wolf (giant of Pack Flanker).
+- `EN46-3`: Giant Barkskin Treant (giant of Heavy Shieldbearer).
+
+`EN47` (3 tiles, 3 pictures): Blighted Mire bosses without a picture, part A: Drowned Colossus, Marsh-Gas Ferryman, Bloodfen Mosquito Queen.
+
+- `EN47-1`: Drowned Colossus (Breaker).
+- `EN47-2`: Marsh-Gas Ferryman (Bombardier).
+- `EN47-3`: Bloodfen Mosquito Queen (Skylord).
+
+`EN48` (2 tiles, 2 pictures): Blighted Mire bosses without a picture, part B: Drowned Bell-Captain, Toadback Smuggler.
+
+- `EN48-1`: Drowned Bell-Captain (Warlord).
+- `EN48-2`: Toadback Smuggler (Runner).
+
+`EN49` (3 tiles, 3 pictures): Blighted Mire giants: Giant Bog Drowned, Giant Marsh Leech, Giant Mire Troll.
+
+- `EN49-1`: Giant Bog Drowned (giant of Swarmer).
+- `EN49-2`: Giant Marsh Leech (giant of Pack Flanker).
+- `EN49-3`: Giant Mire Troll (giant of Heavy Shieldbearer).
+
+`EN50` (3 tiles, 3 pictures): Scorched Wastes bosses without a picture, part A: Jackal Sun-Archer, Cinder Dung-Roller, Great Roc.
+
+- `EN50-1`: Jackal Sun-Archer (Marksman).
+- `EN50-2`: Cinder Dung-Roller (Bombardier).
+- `EN50-3`: Great Roc (Skylord).
+
+`EN51` (2 tiles, 2 pictures): Scorched Wastes bosses without a picture, part B: Sand-Khan of the Jackals, Gold-Thief on a Sand Strider.
+
+- `EN51-1`: Sand-Khan of the Jackals (Warlord).
+- `EN51-2`: Gold-Thief on a Sand Strider (Runner).
+
+`EN52` (3 tiles, 3 pictures): Scorched Wastes giants: Giant Sand Skitterer, Giant Jackal Raider, Giant Sandstone Golem.
+
+- `EN52-1`: Giant Sand Skitterer (giant of Swarmer).
+- `EN52-2`: Giant Jackal Raider (giant of Pack Flanker).
+- `EN52-3`: Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3).
+
+`EN53` (3 tiles, 3 pictures): Frostpeak Pass bosses without a picture, part A: Avalanche Ettin, Frostbow Draugr, Icebound Mortarman.
+
+- `EN53-1`: Avalanche Ettin (Breaker).
+- `EN53-2`: Frostbow Draugr (Marksman).
+- `EN53-3`: Icebound Mortarman (Bombardier).
+
+`EN54` (2 tiles, 2 pictures): Frostpeak Pass bosses without a picture, part B: Crag Wyvern Matriarch, Draugr Sled-Robber.
+
+- `EN54-1`: Crag Wyvern Matriarch (Skylord).
+- `EN54-2`: Draugr Sled-Robber (Runner).
+
+`EN55` (3 tiles, 3 pictures): Frostpeak Pass giants: Giant Frost Draugr, Giant Snow Stalker, Giant Glacial Ram.
+
+- `EN55-1`: Giant Frost Draugr (giant of Swarmer).
+- `EN55-2`: Giant Snow Stalker (giant of Pack Flanker).
+- `EN55-3`: Giant Glacial Ram (giant of Telegraphed Charger).
+
+`EN56` (3 tiles, 3 pictures): Ashen Citadel bosses without a picture, part A: Basalt Behemoth, Ruin Arbalester, Ember Wyrm.
+
+- `EN56-1`: Basalt Behemoth (Breaker).
+- `EN56-2`: Ruin Arbalester (Marksman).
+- `EN56-3`: Ember Wyrm (Skylord).
+
+`EN57` (2 tiles, 2 pictures): Ashen Citadel bosses without a picture, part B: Marshal of Ruin, Ashen Tithe-Rider.
+
+- `EN57-1`: Marshal of Ruin (Warlord).
+- `EN57-2`: Ashen Tithe-Rider (Runner).
+
+`EN58` (3 tiles, 3 pictures): Ashen Citadel giants: Giant Ash Thrall, Giant Hellhound, Giant Iron Juggernaut.
+
+- `EN58-1`: Giant Ash Thrall (giant of Swarmer).
+- `EN58-2`: Giant Hellhound (giant of Pack Flanker).
+- `EN58-3`: Giant Iron Juggernaut (giant of Telegraphed Charger).
+
+`AT30` (3 tiles, 12 pictures): Blackwood Weald boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT30-1` | Hollow Sentinel (`EN22-3`) | Crossed Graft (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollow Sentinel (Breaker)` |
+| `AT30-2` | Briar Huntmistress (EN44-1) | Thorn Stakes (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Briar Huntmistress (Marksman)` |
+| `AT30-3` | Rotcap Sporemother (EN44-2) | Backdraft Bloom (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Rotcap Sporemother (Bombardier)` |
+
+`AT31` (3 tiles, 12 pictures): Blackwood Weald boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT31-1` | Hollowmoon Owl (EN44-3) | Bare-Wing Volley (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollowmoon Owl (Skylord)` |
+| `AT31-2` | Wolfmother Thane (EN45-1) | Broken Hunt Count (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Wolfmother Thane (Warlord)` |
+| `AT31-3` | Reliquary Hart (EN45-2) | Bramble Cutoff (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Reliquary Hart (Runner)` |
+
+`AT32` (2 tiles, 6 pictures): Blackwood Weald giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT32-1` | Giant Briar Thrall (EN46-1) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Briar Thrall (giant of Swarmer)` |
+| `AT32-2` | Giant Dire Wolf (EN46-2) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Dire Wolf (giant of Pack Flanker)` |
+
+`AT33` (3 tiles, 12 pictures): Blighted Mire boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT33-1` | Drowned Colossus (EN47-1) | Bellside Sinkhole (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Colossus (Breaker)` |
+| `AT33-2` | Fen Hydra-Spawn (`EN23-3`) | Acid Backwash (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Fen Hydra-Spawn (Marksman)` |
+| `AT33-3` | Marsh-Gas Ferryman (EN47-2) | False Moorings (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Marsh-Gas Ferryman (Bombardier)` |
+
+`AT34` (3 tiles, 12 pictures): Blighted Mire boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT34-1` | Bloodfen Mosquito Queen (EN47-3) | Feeding Reach (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Bloodfen Mosquito Queen (Skylord)` |
+| `AT34-2` | Drowned Bell-Captain (EN48-1) | Empty-Bank Clapper (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Bell-Captain (Warlord)` |
+| `AT34-3` | Toadback Smuggler (EN48-2) | Committed Landing (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Toadback Smuggler (Runner)` |
+
+`AT35` (3 tiles, 9 pictures): Blighted Mire giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT35-1` | Giant Bog Drowned (EN49-1) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Bog Drowned (giant of Swarmer)` |
+| `AT35-2` | Giant Marsh Leech (EN49-2) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Marsh Leech (giant of Pack Flanker)` |
+| `AT35-3` | Giant Mire Troll (EN49-3) | G4 Bulwark Slam (giant move) | Short | 3 | Shockwave ring with rear gap | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Mire Troll (giant of Heavy Shieldbearer)` |
+
+`AT36` (3 tiles, 12 pictures): Scorched Wastes boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT36-1` | Giant Dune Scorpion (`EN24-3`) | Venom Spray (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Dune Scorpion (Breaker)` |
+| `AT36-2` | Jackal Sun-Archer (EN50-1) | Sun-Mirror Flank (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Jackal Sun-Archer (Marksman)` |
+| `AT36-3` | Cinder Dung-Roller (EN50-2) | Chain Blast (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Cinder Dung-Roller (Bombardier)` |
+
+`AT37` (3 tiles, 12 pictures): Scorched Wastes boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT37-1` | Great Roc (EN50-3) | Buck the Downdraft (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Great Roc (Skylord)` |
+| `AT37-2` | Sand-Khan of the Jackals (EN51-1) | Outrider Fork (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Sand-Khan of the Jackals (Warlord)` |
+| `AT37-3` | Gold-Thief on a Sand Strider (EN51-2) | Sand-Plunge Collapse (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Gold-Thief on a Sand Strider (Runner)` |
+
+`AT38` (3 tiles, 9 pictures): Scorched Wastes giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT38-1` | Giant Sand Skitterer (EN52-1) | G1 Carapace Chitter (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Sand Skitterer (giant of Swarmer)` |
+| `AT38-2` | Giant Jackal Raider (EN52-2) | G2 Dune-Pack Zigzag (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Jackal Raider (giant of Pack Flanker)` |
+| `AT38-3` | Giant Sandstone Golem (EN52-3) | G4 Monolith Drop (giant move) | Short | 3 | Shockwave ring with rear gap | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3)` |
+
+`AT39` (3 tiles, 12 pictures): Frostpeak Pass boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT39-1` | Avalanche Ettin (EN53-1) | Two-Head Quarrel (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Avalanche Ettin (Breaker)` |
+| `AT39-2` | Frostbow Draugr (EN53-2) | Wall-Shatter Ricochet (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Frostbow Draugr (Marksman)` |
+| `AT39-3` | Icebound Mortarman (EN53-3) | Ice-Spike Box-In (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Icebound Mortarman (Bombardier)` |
+
+`AT40` (3 tiles, 12 pictures): Frostpeak Pass boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT40-1` | Crag Wyvern Matriarch (EN54-1) | Interruptible Frost Breath (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Crag Wyvern Matriarch (Skylord)` |
+| `AT40-2` | Mammoth Bull (`EN25-3`) | Platform Crew (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Mammoth Bull (Warlord)` |
+| `AT40-3` | Draugr Sled-Robber (EN54-2) | Cut Loose (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Draugr Sled-Robber (Runner)` |
+
+`AT41` (3 tiles, 9 pictures): Frostpeak Pass giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT41-1` | Giant Frost Draugr (EN55-1) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Frost Draugr (giant of Swarmer)` |
+| `AT41-2` | Giant Snow Stalker (EN55-2) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Snow Stalker (giant of Pack Flanker)` |
+| `AT41-3` | Giant Glacial Ram (EN55-3) | G3 Wall Breaker (giant move) | Short | 3 | Charge lane (`FX6-3`) and end Landing ring | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Glacial Ram (giant of Telegraphed Charger)` |
+
+`AT42` (3 tiles, 12 pictures): Ashen Citadel boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT42-1` | Basalt Behemoth (EN56-1) | Cracked Step Plates (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Basalt Behemoth (Breaker)` |
+| `AT42-2` | Ruin Arbalester (EN56-2) | Slag-Fused Groove (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ruin Arbalester (Marksman)` |
+| `AT42-3` | Twin Forge-Wardens (`EN26-3` take 2) | Crossfire (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Twin Forge-Wardens (Bombardier)` |
+
+`AT43` (3 tiles, 12 pictures): Ashen Citadel boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT43-1` | Ember Wyrm (EN56-3) | Shatter the Hot Slab (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ember Wyrm (Skylord)` |
+| `AT43-2` | Marshal of Ruin (EN57-1) | Empty the Banner (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Marshal of Ruin (Warlord)` |
+| `AT43-3` | Ashen Tithe-Rider (EN57-2) | Molten Trail and Greed Turn (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ashen Tithe-Rider (Runner)` |
+
+`AT44` (3 tiles, 9 pictures): Ashen Citadel giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT44-1` | Giant Ash Thrall (EN58-1) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Ash Thrall (giant of Swarmer)` |
+| `AT44-2` | Giant Hellhound (EN58-2) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Hellhound (giant of Pack Flanker)` |
+| `AT44-3` | Giant Iron Juggernaut (EN58-3) | G3 Wall Breaker (giant move) | Short | 3 | Charge lane (`FX6-3`) and end Landing ring | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Iron Juggernaut (giant of Telegraphed Charger)` |
+
+`AT45` (3 tiles, 12 pictures): Gloaming Glade boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT45-1` | Briar Boggart (EN33-1) | Standing Stone (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Briar Boggart (Breaker)` |
+| `AT45-2` | Lantern Courtier (EN33-2) | Follow Her Through (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Lantern Courtier (Marksman)` |
+| `AT45-3` | Spore Duchess (EN33-3) | Trample the Buds (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Spore Duchess (Bombardier)` |
+
+`AT46` (3 tiles, 12 pictures): Gloaming Glade boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT46-1` | Death's-Head Moth (EN34-1) | Lost in the Dust (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Death's-Head Moth (Skylord)` |
+| `AT46-2` | Hollow Herald (EN34-2) | Between the Stilts (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Hollow Herald (Warlord)` |
+| `AT46-3` | Gilded Hob-King (EN34-3) | Pin the Shadow (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Gilded Hob-King (Runner)` |
+
+`AT47` (4 tiles, 12 pictures): Gloaming Glade giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT47-1` | Giant Redcap Cutthroat (EN32-3) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Redcap Cutthroat (giant of the Swarmer)` |
+| `AT47-2` | Giant Gloam Hound (EN32-4) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Gloam Hound (giant of the Pack Flanker)` |
+| `AT47-3` | Giant Gloam Hound (EN32-4) | Fae Glamour step, its own three body keys (LR55): folding into streaks; stretched along the step ribbon; landing in the copy's place | Short | 3 | the parent mark only, from where it lands; the copy has none | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Gloam Hound (giant of the Pack Flanker)` |
+| `AT47-4` | Giant Blackthorn Knight (EN32-5) | G4 Bulwark Slam (giant move) | Short | 3 | Shockwave ring with rear gap | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Blackthorn Knight (giant of the Heavy)` |
+
+`AT48` (3 tiles, 13 pictures): Dawnreach Terrace boss signatures, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT48-1` | Colossus of the Gate (EN39-1) | Loose Drum (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Colossus of the Gate (Breaker)` |
+| `AT48-2` | Arbiter of Rays (EN39-2) | Fixed Angles (signature), with the boss's own reaction as a fourth moment (LR92), and a fifth, the sidestep (a sideways walk with the halo grinding), from the card's `Signature poses` row | Short | 5 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Arbiter of Rays (Marksman)` |
+| `AT48-3` | Thurifer (EN39-3) | Snag the Chain (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Thurifer (Bombardier)` |
+
+`AT49` (3 tiles, 13 pictures): Dawnreach Terrace boss signatures, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT49-1` | Seraph of the Long Watch (EN40-1) | Keep the Head (signature), with the boss's own reaction as a fourth moment (LR92), and a fifth, the headless travel pose, from the card's `Signature poses` row | Short | 5 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Seraph of the Long Watch (Skylord)` |
+| `AT49-2` | Hierarch of the Host (EN40-2) | Break the Square (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Hierarch of the Host (Warlord)` |
+| `AT49-3` | Treasury Chariot (EN40-3) | Rails (signature), with the boss's own reaction as a fourth moment (LR92) | Short | 4 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Treasury Chariot (Runner)` |
+
+`AT50` (3 tiles, 9 pictures): Dawnreach Terrace giant moves.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT50-1` | Giant Marble Acolyte (EN38-3) | G1 Warcry Rally (giant move) | Short | 3 | Shockwave ring and dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Marble Acolyte (giant of the Swarmer)` |
+| `AT50-2` | Giant Sun-Wheel (EN38-4) | G2 Pounce Chain (giant move) | Short | 3 | Charge lane (`FX6-2`), three lanes | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Sun-Wheel (giant of the Pack Flanker)` |
+| `AT50-3` | Giant Dawn Lancer (EN38-5) | G3 Wall Breaker (giant move) | Short | 3 | Charge lane (`FX6-3`) and end Landing ring | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Dawn Lancer (giant of the Telegraphed Charger)` |
+
+Arena walls and signature props (LR92). His words of Nov 27, about 7:20 PM MT: "I'm just firm that we have to get reference photos on the visuals before we approve them and that means the UI, the landscapes, the enemies, the cosmetics, the mounts, the weapons."
+
+- Walls: lands 1 to 6, as `game-plan/ENEMIES-bosses.md` section 1 writes them; lands 7 and 8 are on `PR9`.
+- Signature props and marks: each land card's pictures table read item by item (rows named on each sheet). Left out because drawn already: the Cone (`FX8-1`), the Arena ring (`FX9-1`) and the curved Bolt line (`FX8-6`), which LA2, LA3, LA5, LA6 and LA7 list as shared marks; the arena walls, on `PR12`; each land's wall breaking into gems, from `FX10-1`.
+- Two-state tiles follow the card's own words (basalt plates hot to cooled, the vine arch and its wilt, the bud and its crush puff, the drum and its break into gold dust, the censer chain and its haul-back refill, the statue head and the new head forming); the split into two pictures is a PROPOSAL. The land 7 table no longer lists a coin pile glint; spilled coins are the game's ordinary pickups.
+- What to pass in: the owning boss's cut-out; the land floor from its `LA` picture; the land's `PR` prop sheet for material.
+- The test, checkable without taste: at upright phone game size each is found and named by a reviewer; harmless ones sort apart from every danger mark in greyscale; no prop uses the danger colour (by code).
+
+`PR12` (6 tiles, 6 pictures): Arena walls of lands 1 to 6 (`game-plan/ENEMIES-bosses.md` section 1; lead ruling LR92), each standing on its land floor in the form of the Arena ring (`FX9-1`).
+
+- `PR12-1`: Borderland Keep: sharpened stakes and torn blue banners.
+- `PR12-2`: Blackwood Weald: black thorn hedge.
+- `PR12-3`: Blighted Mire: rotten pilings in a ring of mist.
+- `PR12-4`: Scorched Wastes: whirling sand wall.
+- `PR12-5`: Frostpeak Pass: jagged ice shards.
+- `PR12-6`: Ashen Citadel: a fence of iron spikes with embers.
+
+`PR13` (3 tiles, 3 pictures): Blackwood Weald signature props and marks (`game-plan/boss-cards/LA2-blackwood-weald.md`, row `Black thorn hedge and shared marks`; LR92).
+
+- `PR13-1`: Neutral graft seam.
+- `PR13-2`: Split reserve icons.
+- `PR13-3`: Striped patches, the Weald variant of `FX8-4`.
+
+`PR14` (4 tiles, 4 pictures): Blighted Mire signature props and marks (`game-plan/boss-cards/LA3-blighted-mire.md`, row `Rotten pilings and shared marks`; LR92).
+
+- `PR14-1`: Neutral hole.
+- `PR14-2`: Feeding rim and bank marks.
+- `PR14-3`: Submerged wake.
+- `PR14-4`: Stripe variants, the Mire variant of `FX8-4`.
+
+`PR15` (5 tiles, 5 pictures): Scorched Wastes signature props and marks (`game-plan/boss-cards/LA4-scorched-wastes.md`, rows `LA4 arena wall and shared props` and `Jackal Sun-Archer`; LR92).
+
+- `PR15-1`: Two bronze sun-mirror arena props.
+- `PR15-2`: Linked Outrider gold pennant and tether-ribbon.
+- `PR15-3`: Ignited Cinder Husk state.
+- `PR15-4`: Neutral burrow-dig swirl.
+- `PR15-5`: Streaming tan sand downdraft cone.
+
+`PR16` (5 tiles, 5 pictures): Frostpeak Pass signature props and marks (`game-plan/boss-cards/LA5-frostpeak-pass.md`, row `LA5 signature props and mark variants`; LR92).
+
+- `PR16-1`: Ettin 120 degree pale-blue blind-side arc.
+- `PR16-2`: Wall-rebound shard Bolt line glow.
+- `PR16-3`: 1.0 L solid ice-spike clusters.
+- `PR16-4`: Mortarman frost lock ring.
+- `PR16-5`: Sled-Robber neutral trace-release ring.
+
+`PR17` (6 tiles, 7 pictures): Ashen Citadel signature props and marks (`game-plan/boss-cards/LA6-ashen-citadel.md`, row `LA6 signature props and mark variants`; LR92).
+
+- `PR17-1`: Basalt step plates: hot; cooled grey (two states, as the card names them) (2 pictures).
+- `PR17-2`: 20 degree M2 heat-band wedge and white-hot jammed groove glow.
+- `PR17-3`: Crossfire pale-gold foot rim.
+- `PR17-4`: Cracked molten slab with smoke vent.
+- `PR17-5`: 3.0 L Marshal banner aura ring and 0.9 L ember rifts.
+- `PR17-6`: Cooling molten-gold puddles.
+
+`PR18` (6 tiles, 8 pictures): Gloaming Glade signature props and marks, part A (`game-plan/boss-cards/LA7-gloaming-glade.md`, row `Props and marks`; LR92).
+
+- `PR18-1`: Planted spiral stone and its ivory-edged lee strip.
+- `PR18-2`: Vine arch pair with silver thread; its 0.25 s wilt (two states) (2 pictures).
+- `PR18-3`: Bud with dotted growth circle; its crush puff (two states) (2 pictures).
+- `PR18-4`: Harmless dust cloud haze.
+- `PR18-5`: Stilt silk arch.
+- `PR18-6`: Tiny toadstool entry rings.
+
+`PR19` (4 tiles, 4 pictures): Gloaming Glade signature props and marks, part B (same row, and the stretched shadow from row `Signature poses`; LR92).
+
+- `PR19-1`: The Courtier's exit hoof-mark, a small silver hoof-mark on the moss 1.0 L behind her.
+- `PR19-2`: Burr patch.
+- `PR19-3`: Blackthorn patch.
+- `PR19-4`: The Hob-King's stretched shadow, an effect.
+
+`PR20` (6 tiles, 8 pictures): Dawnreach Terrace signature props and marks, part A (`game-plan/boss-cards/LA8-dawnreach-terrace.md`, row `Props and marks`; LR92).
+
+- `PR20-1`: Dawn Compass floor inlay.
+- `PR20-2`: Loose drum and its neutral roll line; its break into gold dust (two states) (2 pictures).
+- `PR20-3`: Four-gap Quake band.
+- `PR20-4`: Compass bearing glints on the halo.
+- `PR20-5`: Censer chain line; its haul-back refill (two states) (2 pictures).
+- `PR20-6`: Watch hand line.
+
+`PR21` (6 tiles, 7 pictures): Dawnreach Terrace signature props and marks, part B (same row; LR92).
+
+- `PR21-1`: Statue head on the floor; the new head forming in the Seraph's arms from gold light (two states) (2 pictures).
+- `PR21-2`: Guard square posts and shield gap.
+- `PR21-3`: Astrolabe alignment.
+- `PR21-4`: Rail network and junction glint.
+- `PR21-5`: Gilt nail patch.
+- `PR21-6`: The Arbiter's gold spark patch.
+
+### Group 5 in detail: the lords
+
+- Looks: for lands 2 to 6, phases II and III of each lord, beside the drawn phase I (`EN22-4` to `EN26-4`) on the page by code. The phase looks to show are listed per lord in `game-plan/ENEMIES-lords.md` `## What is to be drawn`. Lords 7 and 8 have their three phases from group 2 (`EN35`, `EN41`).
+- Strips: every card of lords 2 to 8 and each of their two phase changes. The scope says three moments each; `game-plan/ENEMIES-lords.md` asks for every beat of a multi-beat strike. Where the card has two or three beats, the strip has one more moment per extra beat (judgment call, following the owner file): 4 moments for B3, B5, D5, D6, D7, F7, A1, A3, A5, A6, A7, G8, R4, R6 and 5 for R5 (PROPOSAL reading of the cards: one moment per separate live area in the strike, as the lords file now writes each card; B5 is the outward wake and the return to the drain seal, A1 the lance front and the rear spark arc at the stop; the reference chat checks the count against each card before drawing). Cards whose two fronts go live together (W6, B4, R8) stay at 3; the extra strike body keys some cards list (D7 has five) are the build's, not extra strip moments.
+- Marks follow lead ruling LR17 as the lords file assigns them per card.
+- What to pass in: the lord cut-out of the phase the card belongs to; the card's mark tile; the land floor. For a phase change, the cut-outs of both phases.
+- The test, checkable without taste: each strip shows the moment the lords file names for that card (for example V2's narrow thrust; R5's numbered sides), named by a reviewer from the strip alone; a phase change ends on the next phase's look, parts ticked.
+
+`EN59` (2 tiles, 2 pictures): The Horned Warden: phases II and III, beside the drawn phase I (`EN22-4`).
+
+- `EN59-1`: Phase II.
+- `EN59-2`: Phase III.
+
+`EN60` (2 tiles, 2 pictures): The Drowned Baron: phases II and III, beside the drawn phase I (`EN23-4`).
+
+- `EN60-1`: Phase II.
+- `EN60-2`: Phase III.
+
+`EN61` (2 tiles, 2 pictures): Pharaoh of Dust: phases II and III, beside the drawn phase I (`EN24-4`).
+
+- `EN61-1`: Phase II.
+- `EN61-2`: Phase III.
+
+`EN62` (2 tiles, 2 pictures): The Winter Sovereign: phases II and III, beside the drawn phase I (`EN25-4`).
+
+- `EN62-1`: Phase II.
+- `EN62-2`: Phase III.
+
+`EN63` (2 tiles, 2 pictures): The Ashen Monarch: phases II and III, beside the drawn phase I (`EN26-4` take 2).
+
+- `EN63-1`: Phase II.
+- `EN63-2`: Phase III.
+
+`AT51` (4 tiles, 12 pictures): The Horned Warden strips, part 1 of 2.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT51-1` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W1 Antler Rush | Short | 3 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-lords.md`, `### W1. Antler Rush, The Horned Warden` |
+| `AT51-2` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W2 Crooked Axe | Short | 3 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### W2. Crooked Axe, The Horned Warden` |
+| `AT51-3` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W3 Root Snare | Short | 3 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### W3. Root Snare, The Horned Warden` |
+| `AT51-4` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W4 Call the Hunt | Short | 3 | dashed entry marks (`FX9-2`) | `game-plan/ENEMIES-lords.md`, `### W4. Call the Hunt, The Horned Warden` |
+
+`AT52` (4 tiles, 12 pictures): The Horned Warden strips, part 2 of 2.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT52-1` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W5 Cut Down the Trail | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### W5. Cut Down the Trail, The Horned Warden` |
+| `AT52-2` | The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2) | W6 Crown in the Oak | Short | 3 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-lords.md`, `### W6. Crown in the Oak, The Horned Warden` |
+| `AT52-3` | The Horned Warden (`EN22-4` to EN59-1) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden` |
+| `AT52-4` | The Horned Warden (EN59-1 to EN59-2) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden` |
+
+`AT53` (4 tiles, 13 pictures): The Drowned Baron strips, part 1 of 2.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT53-1` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B1 Anchor Fall | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-lords.md`, `### B1. Anchor Fall, The Drowned Baron` |
+| `AT53-2` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B2 Bog Gates | Short | 3 | Shockwave ring (`FX6-8`) | `game-plan/ENEMIES-lords.md`, `### B2. Bog Gates, The Drowned Baron` |
+| `AT53-3` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B3 Mire Breath | Short, every beat | 4 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### B3. Mire Breath, The Drowned Baron` |
+| `AT53-4` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B4 Undertow Mooring | Short | 3 | Stampede lane (`FX6-4`) | `game-plan/ENEMIES-lords.md`, `### B4. Undertow Mooring, The Drowned Baron` |
+
+`AT54` (4 tiles, 13 pictures): The Drowned Baron strips, part 2 of 2.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT54-1` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B5 The Toll Returns | Short, every beat | 4 | Shockwave ring (`FX6-8`) | `game-plan/ENEMIES-lords.md`, `### B5. The Toll Returns, The Drowned Baron` |
+| `AT54-2` | The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2) | B6 Empty Basin | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### B6. Empty Basin, The Drowned Baron` |
+| `AT54-3` | The Drowned Baron (`EN23-4` to EN60-1) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron` |
+| `AT54-4` | The Drowned Baron (EN60-1 to EN60-2) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron` |
+
+`AT55` (3 tiles, 9 pictures): Pharaoh of Dust strips, part 1 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT55-1` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D1 Twin Pillar Sight | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### D1. Twin Pillar Sight, Pharaoh of Dust` |
+| `AT55-2` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D2 Sandstorm Wall | Short | 3 | Stampede lane (`FX6-4`) | `game-plan/ENEMIES-lords.md`, `### D2. Sandstorm Wall, Pharaoh of Dust` |
+| `AT55-3` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D3 Beneath the Crown | Short | 3 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### D3. Beneath the Crown, Pharaoh of Dust` |
+
+`AT56` (3 tiles, 11 pictures): Pharaoh of Dust strips, part 2 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT56-1` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D4 Sarcophagus Mouth | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-lords.md`, `### D4. Sarcophagus Mouth, Pharaoh of Dust` |
+| `AT56-2` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D5 Crossed Horizons | Short, every beat | 4 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### D5. Crossed Horizons, Pharaoh of Dust` |
+| `AT56-3` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D6 The Two Sand Glasses | Short, every beat | 4 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-lords.md`, `### D6. The Two Sand Glasses, Pharaoh of Dust` |
+
+`AT57` (3 tiles, 10 pictures): Pharaoh of Dust strips, part 3 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT57-1` | Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2) | D7 Pillars of the Last Door | Short, every beat | 4 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### D7. Pillars of the Last Door, Pharaoh of Dust` |
+| `AT57-2` | Pharaoh of Dust (`EN24-4` to EN61-1) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust` |
+| `AT57-3` | Pharaoh of Dust (EN61-1 to EN61-2) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust` |
+
+`AT58` (3 tiles, 9 pictures): The Winter Sovereign strips, part 1 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT58-1` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F1 Boreal Sweep | Short | 3 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### F1. Boreal Sweep, The Winter Sovereign` |
+| `AT58-2` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F2 Needles in the Snow | Short | 3 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-lords.md`, `### F2. Needles in the Snow, The Winter Sovereign` |
+| `AT58-3` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F3 Glacier Draws In | Short | 3 | neutral broken bracket (`FX9-3`) | `game-plan/ENEMIES-lords.md`, `### F3. Glacier Draws In, The Winter Sovereign` |
+
+`AT59` (3 tiles, 9 pictures): The Winter Sovereign strips, part 2 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT59-1` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F4 Low Diamonds | Short | 3 | Charge lane (`FX6-2`) | `game-plan/ENEMIES-lords.md`, `### F4. Low Diamonds, The Winter Sovereign` |
+| `AT59-2` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F5 Glass Faults | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### F5. Glass Faults, The Winter Sovereign` |
+| `AT59-3` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F6 Avalanche Gate | Short | 3 | Shockwave ring (`FX6-8`) | `game-plan/ENEMIES-lords.md`, `### F6. Avalanche Gate, The Winter Sovereign` |
+
+`AT60` (3 tiles, 10 pictures): The Winter Sovereign strips, part 3 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT60-1` | The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2) | F7 Crown of Rime | Short, every beat | 4 | Shockwave ring (`FX6-8`) | `game-plan/ENEMIES-lords.md`, `### F7. Crown of Rime, The Winter Sovereign` |
+| `AT60-2` | The Winter Sovereign (`EN25-4` to EN62-1) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign` |
+| `AT60-3` | The Winter Sovereign (EN62-1 to EN62-2) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign` |
+
+`AT61` (3 tiles, 11 pictures): The Ashen Monarch strips, part 1 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT61-1` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A1 Furnace Lance | Short, every beat | 4 | Charge lane (`FX6-2`) and the rear spark Cone (`FX8-1`), marked before the stop | `game-plan/ENEMIES-lords.md`, `### A1. Furnace Lance, The Ashen Monarch` |
+| `AT61-2` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A2 Iron Thurible | Short | 3 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### A2. Iron Thurible, The Ashen Monarch` |
+| `AT61-3` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A3 Bellows Close | Short, every beat | 4 | Shockwave ring (`FX6-8`) | `game-plan/ENEMIES-lords.md`, `### A3. Bellows Close, The Ashen Monarch` |
+
+`AT62` (3 tiles, 11 pictures): The Ashen Monarch strips, part 2 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT62-1` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A4 Rake the Furnace | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### A4. Rake the Furnace, The Ashen Monarch` |
+| `AT62-2` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A5 Ember Litany | Short, every beat | 4 | Landing ring (`FX6-7`) | `game-plan/ENEMIES-lords.md`, `### A5. Ember Litany, The Ashen Monarch` |
+| `AT62-3` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A6 Hung Chain | Short, every beat | 4 | Landing ring disk (`FX6-7`) and Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### A6. Hung Chain, The Ashen Monarch` |
+
+`AT63` (3 tiles, 10 pictures): The Ashen Monarch strips, part 3 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT63-1` | The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2) | A7 Last Draught | Short, every beat | 4 | Stampede lane (`FX6-5`) | `game-plan/ENEMIES-lords.md`, `### A7. Last Draught, The Ashen Monarch` |
+| `AT63-2` | The Ashen Monarch (`EN26-4` take 2 to EN63-1) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch` |
+| `AT63-3` | The Ashen Monarch (EN63-1 to EN63-2) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch` |
+
+`AT64` (4 tiles, 12 pictures): The Gloaming Queen strips, part 1 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT64-1` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G1 Thorn Courtesy | Short | 3 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### G1. Thorn Courtesy, The Gloaming Queen` |
+| `AT64-2` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G2 Mirror Court | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### G2. Mirror Court, The Gloaming Queen` |
+| `AT64-3` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G3 Bad Ground for Dancing | Short | 3 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### G3. Bad Ground for Dancing, The Gloaming Queen` |
+| `AT64-4` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G4 Loose the Pale Hunt | Short | 3 | dashed entry marks (`FX9-2`) | `game-plan/ENEMIES-lords.md`, `### G4. Loose the Pale Hunt, The Gloaming Queen` |
+
+`AT65` (3 tiles, 9 pictures): The Gloaming Queen strips, part 2 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT65-1` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G5 Kindly Lie | Short | 3 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### G5. Kindly Lie, The Gloaming Queen` |
+| `AT65-2` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G6 Thorn Through Glass | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### G6. Thorn Through Glass, The Gloaming Queen` |
+| `AT65-3` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G7 Silver Footfall | Short | 3 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-lords.md`, `### G7. Silver Footfall, The Gloaming Queen` |
+
+`AT66` (3 tiles, 10 pictures): The Gloaming Queen strips, part 3 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT66-1` | The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3) | G8 Last Court | Short, every beat | 4 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### G8. Last Court, The Gloaming Queen` |
+| `AT66-2` | The Gloaming Queen (EN35-1 to EN35-2) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen` |
+| `AT66-3` | The Gloaming Queen (EN35-2 to EN35-3) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen` |
+
+`AT67` (4 tiles, 13 pictures): The Dawn Archon strips, part 1 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT67-1` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R1 Justiciar Point | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### R1. Justiciar Point, The Dawn Archon` |
+| `AT67-2` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R2 Divide the Terrace | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### R2. Divide the Terrace, The Dawn Archon` |
+| `AT67-3` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R3 Procession of Blades | Short | 3 | Stampede lane (`FX6-5`) | `game-plan/ENEMIES-lords.md`, `### R3. Procession of Blades, The Dawn Archon` |
+| `AT67-4` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R4 Marble Sentence | Short, every beat | 4 | Stampede lane (`FX6-5`) | `game-plan/ENEMIES-lords.md`, `### R4. Marble Sentence, The Dawn Archon` |
+
+`AT68` (3 tiles, 12 pictures): The Dawn Archon strips, part 2 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT68-1` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R5 The Three Edicts | Short, every beat | 5 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### R5. The Three Edicts, The Dawn Archon` |
+| `AT68-2` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R6 First Light | Short, every beat | 4 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### R6. First Light, The Dawn Archon` |
+| `AT68-3` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R7 Hinge Line | Short | 3 | Bolt line (`FX6-1`) | `game-plan/ENEMIES-lords.md`, `### R7. Hinge Line, The Dawn Archon` |
+
+`AT69` (3 tiles, 9 pictures): The Dawn Archon strips, part 3 of 3.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT69-1` | The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3) | R8 A Terrace Apart | Short | 3 | Cone (`FX8-1`) | `game-plan/ENEMIES-lords.md`, `### R8. A Terrace Apart, The Dawn Archon` |
+| `AT69-2` | The Dawn Archon (EN41-1 to EN41-2) | First phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon` |
+| `AT69-3` | The Dawn Archon (EN41-2 to EN41-3) | Second phase change | Short | 3 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon` |
+
+The defeat of each lord of lands 2 to 8 (LR92), one strip a lord, the six keys K1 to K6 of each lord's `Death and reward` line in `game-plan/ENEMIES-lords.md` (counted by script: six for every lord). His words of Nov 28, about 5:20 PM MT: "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for" [yet to find = yet to define].
+
+- What to pass in: the lord's phase III cut-out; the land floor.
+- The test, checkable without taste: a reviewer names each key from the strip against the line; the body stays one body; nothing in the last key reads as standing or as a danger mark.
+
+`AT88` (4 tiles, 24 pictures): Lord defeats, part one: the Horned Warden, the Drowned Baron, Pharaoh of Dust, the Winter Sovereign (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT88-1` | The Horned Warden (EN59-2, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden`, `Death and reward` |
+| `AT88-2` | The Drowned Baron (EN60-2, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron`, `Death and reward` |
+| `AT88-3` | Pharaoh of Dust (EN61-2, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust`, `Death and reward` |
+| `AT88-4` | The Winter Sovereign (EN62-2, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign`, `Death and reward` |
+
+`AT89` (3 tiles, 18 pictures): Lord defeats, part two: the Ashen Monarch, the Gloaming Queen, the Dawn Archon (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT89-1` | The Ashen Monarch (EN63-2, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch`, `Death and reward` |
+| `AT89-2` | The Gloaming Queen (EN35-3, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen`, `Death and reward` |
+| `AT89-3` | The Dawn Archon (EN41-3, phase III) | Defeat, K1 to K6 (LR92) | Full | 6 | no danger mark | `game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon`, `Death and reward` |
+
+Conditional, not in any count above: the back three-quarter views of the lords (LR92), drawn only if Vane's facing trial `EN42` passes its test. One tile for each phase of each lord, 24 tiles and 24 pictures (MEASURED from this list), group 5, after `AT88` and `AT89`. If the trial fails, none is drawn.
+
+- Castellan Vane, from `EN6` take 2: phases I, II and III, 3 tiles.
+- The Horned Warden, from `EN22-4` and its group 5 phase sheet: phases I, II and III, 3 tiles.
+- The Drowned Baron, from `EN23-4` and its phase sheet: phases I, II and III, 3 tiles.
+- Pharaoh of Dust, from `EN24-4` and its phase sheet: phases I, II and III, 3 tiles.
+- The Winter Sovereign, from `EN25-4` and its phase sheet: phases I, II and III, 3 tiles.
+- The Ashen Monarch, from `EN26-4` take 2 and its phase sheet: phases I, II and III, 3 tiles.
+- The Gloaming Queen, from `EN35`: phases I, II and III, 3 tiles.
+- The Dawn Archon, from `EN41`: phases I, II and III, 3 tiles.
+
+### Group 6 in detail: the harder versions
+
+- Stronger forms of the bosses of lands 2 to 8 (42), two sheets of three per land as `game-plan/ENEMIES-bosses.md` `## 6. What is to be drawn` proposes, each set beside its plain form on the page by code (judgment call: beside by code, so the plain form is not drawn again). Each changed attack as a strip of three moments. The changed attack is the role's stronger-form card (B4, M4, Bo4, S4, W4, R4) as the land's card dresses it; where a land card names a different one, the land card wins.
+- Tougher regulars of lands 2 to 8 (70, `game-plan/ENEMIES-rosters.md` art count table), two sheets of five per land; each tougher form's look is on its regular's `Tougher tier` line. Tested beside its first form at phone size by code.
+- Veteran trim of the 16 named elites (`game-plan/ENEMIES-rosters.md` art count notes; the trim rule in `game-plan/ENEMIES-elites.md` `## Shared rules for all 16 named elites`): one readable added part each, not colour alone.
+- What to pass in: the plain form's cut-out (for identity); the written change.
+- The test, checkable without taste: at upright phone game size, a reviewer tells the harder form from the plain one for every pair, by code-placed pairs shown without labels; no added part or trim uses the reserved colour (by code).
+
+`EN64` (3 tiles, 3 pictures): Blackwood Weald stronger forms, part A: Hollow Sentinel, Briar Huntmistress, Rotcap Sporemother.
+
+- `EN64-1`: Hollow Sentinel, stronger form.
+- `EN64-2`: Briar Huntmistress, stronger form.
+- `EN64-3`: Rotcap Sporemother, stronger form.
+
+`EN65` (3 tiles, 3 pictures): Blackwood Weald stronger forms, part B: Hollowmoon Owl, Wolfmother Thane, Reliquary Hart.
+
+- `EN65-1`: Hollowmoon Owl, stronger form.
+- `EN65-2`: Wolfmother Thane, stronger form.
+- `EN65-3`: Reliquary Hart, stronger form.
+
+`EN66` (3 tiles, 3 pictures): Blighted Mire stronger forms, part A: Drowned Colossus, Fen Hydra-Spawn, Marsh-Gas Ferryman.
+
+- `EN66-1`: Drowned Colossus, stronger form.
+- `EN66-2`: Fen Hydra-Spawn, stronger form.
+- `EN66-3`: Marsh-Gas Ferryman, stronger form.
+
+`EN67` (3 tiles, 3 pictures): Blighted Mire stronger forms, part B: Bloodfen Mosquito Queen, Drowned Bell-Captain, Toadback Smuggler.
+
+- `EN67-1`: Bloodfen Mosquito Queen, stronger form.
+- `EN67-2`: Drowned Bell-Captain, stronger form.
+- `EN67-3`: Toadback Smuggler, stronger form.
+
+`EN68` (3 tiles, 3 pictures): Scorched Wastes stronger forms, part A: Giant Dune Scorpion, Jackal Sun-Archer, Cinder Dung-Roller.
+
+- `EN68-1`: Giant Dune Scorpion, stronger form.
+- `EN68-2`: Jackal Sun-Archer, stronger form.
+- `EN68-3`: Cinder Dung-Roller, stronger form.
+
+`EN69` (3 tiles, 3 pictures): Scorched Wastes stronger forms, part B: Great Roc, Sand-Khan of the Jackals, Gold-Thief on a Sand Strider.
+
+- `EN69-1`: Great Roc, stronger form.
+- `EN69-2`: Sand-Khan of the Jackals, stronger form.
+- `EN69-3`: Gold-Thief on a Sand Strider, stronger form.
+
+`EN70` (3 tiles, 3 pictures): Frostpeak Pass stronger forms, part A: Avalanche Ettin, Frostbow Draugr, Icebound Mortarman.
+
+- `EN70-1`: Avalanche Ettin, stronger form.
+- `EN70-2`: Frostbow Draugr, stronger form.
+- `EN70-3`: Icebound Mortarman, stronger form.
+
+`EN71` (3 tiles, 3 pictures): Frostpeak Pass stronger forms, part B: Crag Wyvern Matriarch, Mammoth Bull, Draugr Sled-Robber.
+
+- `EN71-1`: Crag Wyvern Matriarch, stronger form.
+- `EN71-2`: Mammoth Bull, stronger form.
+- `EN71-3`: Draugr Sled-Robber, stronger form.
+
+`EN72` (3 tiles, 3 pictures): Ashen Citadel stronger forms, part A: Basalt Behemoth, Ruin Arbalester, Twin Forge-Wardens.
+
+- `EN72-1`: Basalt Behemoth, stronger form.
+- `EN72-2`: Ruin Arbalester, stronger form.
+- `EN72-3`: Twin Forge-Wardens, stronger form.
+
+`EN73` (3 tiles, 3 pictures): Ashen Citadel stronger forms, part B: Ember Wyrm, Marshal of Ruin, Ashen Tithe-Rider.
+
+- `EN73-1`: Ember Wyrm, stronger form.
+- `EN73-2`: Marshal of Ruin, stronger form.
+- `EN73-3`: Ashen Tithe-Rider, stronger form.
+
+`EN74` (3 tiles, 3 pictures): Gloaming Glade stronger forms, part A: Briar Boggart, Lantern Courtier, Spore Duchess.
+
+- `EN74-1`: Briar Boggart, stronger form.
+- `EN74-2`: Lantern Courtier, stronger form.
+- `EN74-3`: Spore Duchess, stronger form.
+
+`EN75` (3 tiles, 3 pictures): Gloaming Glade stronger forms, part B: Death's-Head Moth, Hollow Herald, Gilded Hob-King.
+
+- `EN75-1`: Death's-Head Moth, stronger form.
+- `EN75-2`: Hollow Herald, stronger form.
+- `EN75-3`: Gilded Hob-King, stronger form.
+
+`EN76` (3 tiles, 3 pictures): Dawnreach Terrace stronger forms, part A: Colossus of the Gate, Arbiter of Rays, Thurifer.
+
+- `EN76-1`: Colossus of the Gate, stronger form.
+- `EN76-2`: Arbiter of Rays, stronger form.
+- `EN76-3`: Thurifer, stronger form.
+
+`EN77` (3 tiles, 3 pictures): Dawnreach Terrace stronger forms, part B: Seraph of the Long Watch, Hierarch of the Host, Treasury Chariot.
+
+- `EN77-1`: Seraph of the Long Watch, stronger form.
+- `EN77-2`: Hierarch of the Host, stronger form.
+- `EN77-3`: Treasury Chariot, stronger form.
+
+`AT70` (3 tiles, 9 pictures): Blackwood Weald stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT70-1` | Hollow Sentinel, stronger (EN64-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollow Sentinel (Breaker)` |
+| `AT70-2` | Briar Huntmistress, stronger (EN64-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Briar Huntmistress (Marksman)` |
+| `AT70-3` | Rotcap Sporemother, stronger (EN64-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Rotcap Sporemother (Bombardier)` |
+
+`AT71` (3 tiles, 9 pictures): Blackwood Weald stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT71-1` | Hollowmoon Owl, stronger (EN65-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollowmoon Owl (Skylord)` |
+| `AT71-2` | Wolfmother Thane, stronger (EN65-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Wolfmother Thane (Warlord)` |
+| `AT71-3` | Reliquary Hart, stronger (EN65-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA2-blackwood-weald.md`, `### Reliquary Hart (Runner)` |
+
+`AT72` (3 tiles, 9 pictures): Blighted Mire stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT72-1` | Drowned Colossus, stronger (EN66-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Colossus (Breaker)` |
+| `AT72-2` | Fen Hydra-Spawn, stronger (EN66-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Fen Hydra-Spawn (Marksman)` |
+| `AT72-3` | Marsh-Gas Ferryman, stronger (EN66-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Marsh-Gas Ferryman (Bombardier)` |
+
+`AT73` (3 tiles, 9 pictures): Blighted Mire stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT73-1` | Bloodfen Mosquito Queen, stronger (EN67-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Bloodfen Mosquito Queen (Skylord)` |
+| `AT73-2` | Drowned Bell-Captain, stronger (EN67-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Bell-Captain (Warlord)` |
+| `AT73-3` | Toadback Smuggler, stronger (EN67-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA3-blighted-mire.md`, `### Toadback Smuggler (Runner)` |
+
+`AT74` (3 tiles, 9 pictures): Scorched Wastes stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT74-1` | Giant Dune Scorpion, stronger (EN68-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Dune Scorpion (Breaker)` |
+| `AT74-2` | Jackal Sun-Archer, stronger (EN68-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Jackal Sun-Archer (Marksman)` |
+| `AT74-3` | Cinder Dung-Roller, stronger (EN68-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Cinder Dung-Roller (Bombardier)` |
+
+`AT75` (3 tiles, 9 pictures): Scorched Wastes stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT75-1` | Great Roc, stronger (EN69-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Great Roc (Skylord)` |
+| `AT75-2` | Sand-Khan of the Jackals, stronger (EN69-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Sand-Khan of the Jackals (Warlord)` |
+| `AT75-3` | Gold-Thief on a Sand Strider, stronger (EN69-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA4-scorched-wastes.md`, `### Gold-Thief on a Sand Strider (Runner)` |
+
+`AT76` (3 tiles, 9 pictures): Frostpeak Pass stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT76-1` | Avalanche Ettin, stronger (EN70-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Avalanche Ettin (Breaker)` |
+| `AT76-2` | Frostbow Draugr, stronger (EN70-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Frostbow Draugr (Marksman)` |
+| `AT76-3` | Icebound Mortarman, stronger (EN70-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Icebound Mortarman (Bombardier)` |
+
+`AT77` (3 tiles, 9 pictures): Frostpeak Pass stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT77-1` | Crag Wyvern Matriarch, stronger (EN71-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Crag Wyvern Matriarch (Skylord)` |
+| `AT77-2` | Mammoth Bull, stronger (EN71-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Mammoth Bull (Warlord)` |
+| `AT77-3` | Draugr Sled-Robber, stronger (EN71-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Draugr Sled-Robber (Runner)` |
+
+`AT78` (3 tiles, 9 pictures): Ashen Citadel stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT78-1` | Basalt Behemoth, stronger (EN72-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Basalt Behemoth (Breaker)` |
+| `AT78-2` | Ruin Arbalester, stronger (EN72-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ruin Arbalester (Marksman)` |
+| `AT78-3` | Twin Forge-Wardens, stronger (EN72-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Twin Forge-Wardens (Bombardier)` |
+
+`AT79` (3 tiles, 9 pictures): Ashen Citadel stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT79-1` | Ember Wyrm, stronger (EN73-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ember Wyrm (Skylord)` |
+| `AT79-2` | Marshal of Ruin, stronger (EN73-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Marshal of Ruin (Warlord)` |
+| `AT79-3` | Ashen Tithe-Rider, stronger (EN73-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ashen Tithe-Rider (Runner)` |
+
+`AT80` (3 tiles, 9 pictures): Gloaming Glade stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT80-1` | Briar Boggart, stronger (EN74-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Briar Boggart (Breaker)` |
+| `AT80-2` | Lantern Courtier, stronger (EN74-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Lantern Courtier (Marksman)` |
+| `AT80-3` | Spore Duchess, stronger (EN74-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Spore Duchess (Bombardier)` |
+
+`AT81` (3 tiles, 9 pictures): Gloaming Glade stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT81-1` | Death's-Head Moth, stronger (EN75-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Death's-Head Moth (Skylord)` |
+| `AT81-2` | Hollow Herald, stronger (EN75-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Hollow Herald (Warlord)` |
+| `AT81-3` | Gilded Hob-King, stronger (EN75-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA7-gloaming-glade.md`, `## Gilded Hob-King (Runner)` |
+
+`AT82` (3 tiles, 9 pictures): Dawnreach Terrace stronger-form attacks, part A.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT82-1` | Colossus of the Gate, stronger (EN76-1) | B4 Twin Charge, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Colossus of the Gate (Breaker)` |
+| `AT82-2` | Arbiter of Rays, stronger (EN76-2) | M4 Bolt Wall, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Arbiter of Rays (Marksman)` |
+| `AT82-3` | Thurifer, stronger (EN76-3) | Bo4 Great Barrel, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Thurifer (Bombardier)` |
+
+`AT83` (3 tiles, 9 pictures): Dawnreach Terrace stronger-form attacks, part B.
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT83-1` | Seraph of the Long Watch, stronger (EN77-1) | S4 Cross Swoop, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Seraph of the Long Watch (Skylord)` |
+| `AT83-2` | Hierarch of the Host, stronger (EN77-2) | W4 Muster Line, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Hierarch of the Host (Warlord)` |
+| `AT83-3` | Treasury Chariot, stronger (EN77-3) | R4 Cart Fishtail, as the land dresses it | Short | 3 | as the card | `game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Treasury Chariot (Runner)` |
+
+`EN78` (5 tiles, 5 pictures): Blackwood Weald tougher regulars, part A (met from level 6).
+
+- `EN78-1`: Briar Thrall, tougher.
+- `EN78-2`: Dire Wolf, tougher.
+- `EN78-3`: Barkskin Treant, tougher.
+- `EN78-4`: Thorn Archer, tougher.
+- `EN78-5`: Spore Puff, tougher.
+
+`EN79` (5 tiles, 5 pictures): Blackwood Weald tougher regulars, part B (met from level 6).
+
+- `EN79-1`: Bramble Pod, tougher.
+- `EN79-2`: Coven Hexer, tougher.
+- `EN79-3`: Night Owlkin, tougher.
+- `EN79-4`: Root Creeper, tougher.
+- `EN79-5`: Relic Stag, tougher.
+
+`EN80` (5 tiles, 5 pictures): Blighted Mire tougher regulars, part A (met from level 6).
+
+- `EN80-1`: Bog Drowned, tougher.
+- `EN80-2`: Marsh Leech, tougher.
+- `EN80-3`: Mire Troll, tougher.
+- `EN80-4`: Venom Toad, tougher.
+- `EN80-5`: Bloat Corpse, tougher.
+
+`EN81` (5 tiles, 5 pictures): Blighted Mire tougher regulars, part B (met from level 6).
+
+- `EN81-1`: Leech Broodmother, tougher.
+- `EN81-2`: Swamp Hag, tougher.
+- `EN81-3`: Plague Mosquito, tougher.
+- `EN81-4`: Mud Lurker, tougher.
+- `EN81-5`: Sunken Peddler, tougher.
+
+`EN82` (5 tiles, 5 pictures): Scorched Wastes tougher regulars, part A (met from level 6).
+
+- `EN82-1`: Sand Skitterer, tougher.
+- `EN82-2`: Jackal Raider, tougher.
+- `EN82-3`: Sandstone Golem, tougher.
+- `EN82-4`: Sun-Cult Archer, tougher.
+- `EN82-5`: Cinder Scarab, tougher.
+
+`EN83` (5 tiles, 5 pictures): Scorched Wastes tougher regulars, part B (met from level 6).
+
+- `EN83-1`: Dune Scorpion, tougher.
+- `EN83-2`: Sand Wraith, tougher.
+- `EN83-3`: Mirage Priest, tougher.
+- `EN83-4`: Desert Roc-Chick, tougher.
+- `EN83-5`: Dune Wyrmling, tougher.
+
+`EN84` (5 tiles, 5 pictures): Frostpeak Pass tougher regulars, part A (met from level 6).
+
+- `EN84-1`: Frost Draugr, tougher.
+- `EN84-2`: Snow Stalker, tougher.
+- `EN84-3`: Icebound Huskarl, tougher.
+- `EN84-4`: Rime Javelineer, tougher.
+- `EN84-5`: Shatter Wisp, tougher.
+
+`EN85` (5 tiles, 5 pictures): Frostpeak Pass tougher regulars, part B (met from level 6).
+
+- `EN85-1`: Glacial Ram, tougher.
+- `EN85-2`: Frost Revenant, tougher.
+- `EN85-3`: Runecarver, tougher.
+- `EN85-4`: Crag Wyvern, tougher.
+- `EN85-5`: Ice Burrower, tougher.
+
+`EN86` (5 tiles, 5 pictures): Ashen Citadel tougher regulars, part A (met from level 6).
+
+- `EN86-1`: Ash Thrall, tougher.
+- `EN86-2`: Hellhound, tougher.
+- `EN86-3`: Obsidian Knight, tougher.
+- `EN86-4`: Cinder Acolyte, tougher.
+- `EN86-5`: Magma Imp, tougher.
+
+`EN87` (5 tiles, 5 pictures): Ashen Citadel tougher regulars, part B (met from level 6).
+
+- `EN87-1`: Iron Juggernaut, tougher.
+- `EN87-2`: Ember Husk, tougher.
+- `EN87-3`: Dread Herald, tougher.
+- `EN87-4`: Banner of Ruin, tougher.
+- `EN87-5`: Ash Drake, tougher.
+
+`EN88` (5 tiles, 5 pictures): Gloaming Glade tougher regulars, part A (met from level 6).
+
+- `EN88-1`: Redcap Cutthroat, tougher.
+- `EN88-2`: Gloam Hound, tougher.
+- `EN88-3`: Blackthorn Knight, tougher.
+- `EN88-4`: Will-o'-Wisp, tougher.
+- `EN88-5`: Cap-Blight Toadstool, tougher.
+
+`EN89` (5 tiles, 5 pictures): Gloaming Glade tougher regulars, part B (met from level 6).
+
+- `EN89-1`: Glamour Changeling, tougher.
+- `EN89-2`: Ring-Weaver, tougher.
+- `EN89-3`: Gloom Piper, tougher.
+- `EN89-4`: Dusk Moth, tougher.
+- `EN89-5`: Gilded Hob, tougher.
+
+`EN90` (5 tiles, 5 pictures): Dawnreach Terrace tougher regulars, part A (met from level 6).
+
+- `EN90-1`: Marble Acolyte, tougher.
+- `EN90-2`: Sun-Wheel, tougher.
+- `EN90-3`: Marble Praetor, tougher.
+- `EN90-4`: Choir Cantor, tougher.
+- `EN90-5`: Votive Censer, tougher.
+
+`EN91` (5 tiles, 5 pictures): Dawnreach Terrace tougher regulars, part B (met from level 6).
+
+- `EN91-1`: Dawn Lancer, tougher.
+- `EN91-2`: Shattered Idol, tougher.
+- `EN91-3`: Gate Prelate, tougher.
+- `EN91-4`: Standard of Dawn, tougher.
+- `EN91-5`: Winged Sentinel, tougher.
+
+`EN92` (6 tiles, 6 pictures): Named elites in veteran trim (from level 6), part A.
+
+- `EN92-1`: Ironclad Captain, veteran trim.
+- `EN92-2`: Houndmaster, veteran trim.
+- `EN92-3`: Alpha Dire Wolf, veteran trim.
+- `EN92-4`: Elder Briar Witch, veteran trim.
+- `EN92-5`: Bile-Belly Troll, veteran trim.
+- `EN92-6`: Coven Mire-Witch, veteran trim.
+
+`EN93` (6 tiles, 6 pictures): Named elites in veteran trim (from level 6), part B.
+
+- `EN93-1`: Obsidian Scarab-Guard, veteran trim.
+- `EN93-2`: Sun-Priestess, veteran trim.
+- `EN93-3`: Frost Giant Jarl, veteran trim.
+- `EN93-4`: Blizzard Caller, veteran trim.
+- `EN93-5`: Dread Champion, veteran trim.
+- `EN93-6`: Brimstone Warlock, veteran trim.
+
+`EN94` (4 tiles, 4 pictures): Named elites in veteran trim (from level 6), part C.
+
+- `EN94-1`: Huntsman of the Glade, veteran trim.
+- `EN94-2`: Lady of the Ring, veteran trim.
+- `EN94-3`: Judicator of the Gate, veteran trim.
+- `EN94-4`: Seraph of the Choir, veteran trim.
+
+The added attack beat of each veteran elite (LR92; the beat is each elite card's `Changes` line under LR54 in `game-plan/ENEMIES-elites.md`; all 16 have one, checked by script), short strips of three moments on the veteran trim body. His words of Nov 28, about 5:20 PM MT: "we have yet to find what all the enemy attacks are going to look like that should definitely be planned for" [yet to find = yet to define].
+
+- What to pass in: the veteran trim cut-out from `EN92` to `EN94`; the plain card's strip from group 3 for the pose; the card's mark tile; the land floor.
+- The test, checkable without taste: a reviewer tells the added beat from the plain card at a glance, by code-placed pairs shown without labels; the mark is the card's.
+
+`AT90` (6 tiles, 18 pictures): Veteran elites' added attack beats, part A (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT90-1` | Ironclad Captain, veteran trim (EN92-1) | Backhand Follow-Through, the added beat of Heavy Cleave (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Heavy Cleave, Ironclad Captain` |
+| `AT90-2` | Houndmaster, veteran trim (EN92-2) | Cross-Snap, the added beat of Chain-Collar Lash (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Chain-Collar Lash, Houndmaster` |
+| `AT90-3` | Alpha Dire Wolf, veteran trim (EN92-3) | Fourth Snapping Lunge, the added beat of Triple Briar Lunge (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Triple Briar Lunge, Alpha Dire Wolf` |
+| `AT90-4` | Elder Briar Witch, veteran trim (EN92-4) | Double-X Volley, the added beat of Crossed Hex-Wands (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Crossed Hex-Wands, Elder Briar Witch` |
+| `AT90-5` | Bile-Belly Troll, veteran trim (EN92-5) | Flank Bile Spill, the added beat of Belly Belch (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Belly Belch, Bile-Belly Troll` |
+| `AT90-6` | Coven Mire-Witch, veteran trim (EN92-6) | Three-Ring Snare, the added beat of Mire Grasp (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Mire Grasp, Coven Mire-Witch` |
+
+`AT91` (6 tiles, 18 pictures): Veteran elites' added attack beats, part B (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT91-1` | Obsidian Scarab-Guard, veteran trim (EN93-1) | Turnback Lance, the added beat of Obsidian Lance-Charge (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Obsidian Lance-Charge, Obsidian Scarab-Guard` |
+| `AT91-2` | Sun-Priestess, veteran trim (EN93-2) | Four-Way Solar Cross, the added beat of Sunburst Split-Orb (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Sunburst Split-Orb, Sun-Priestess` |
+| `AT91-3` | Frost Giant Jarl, veteran trim (EN93-3) | Jarl Frost-Splinters, five rays, the added beat of Glacial Cleave (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Glacial Cleave, Frost Giant Jarl` |
+| `AT91-4` | Blizzard Caller, veteran trim (EN93-4) | Staggered Twin-Wave, the added beat of Crystal Hail Fan (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Crystal Hail Fan, Blizzard Caller` |
+| `AT91-5` | Dread Champion, veteran trim (EN93-5) | Ashen Finality, the added beat of X-Cleave Finish (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### X-Cleave Finish, Dread Champion` |
+| `AT91-6` | Brimstone Warlock, veteran trim (EN93-6) | Cinder Burst, the added beat of Tri-Orb Barrage (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Tri-Orb Barrage, Brimstone Warlock` |
+
+`AT92` (4 tiles, 12 pictures): Veteran elites' added attack beats, part C (LR92).
+
+| Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
+|---|---|---|---|---|---|---|
+| `AT92-1` | Huntsman of the Glade, veteran trim (EN94-1) | Inward Chain Snap, the added beat of Chain-Snare Orbit (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Chain-Snare Orbit, Huntsman of the Glade` |
+| `AT92-2` | Lady of the Ring, veteran trim (EN94-2) | Closing Rim Echo, the added beat of Fairy Ring Snare (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Fairy Ring Snare, Lady of the Ring` |
+| `AT92-3` | Judicator of the Gate, veteran trim (EN94-3) | 45-Degree Star-Turn, the added beat of Judgment Halberd-Cross (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Judgment Halberd-Cross, Judicator of the Gate` |
+| `AT92-4` | Seraph of the Choir, veteran trim (EN94-4) | Harmonic Echo-Ring, the added beat of Resonant Chime-Staff (LR54, LR92) | Short | 3 | as the card | `game-plan/ENEMIES-elites.md`, `#### Resonant Chime-Staff, Seraph of the Choir` |
+
+### Picture needs no sheet covers yet
+
+Lead ruling LR92 settled this list, so nothing is left for Project Planner to decide: the lords' phase break and level clear (`Guarded`, `Level clear`) went to `UI51` (group 1); the ring breaking into gems, the reset hatch and the distant source edge marker to `FX10`, the Keep fight props to `PR10` and `PR11`, and land 1's entry, rest, opening, flinch and death with Vane's march and defeat to `AT84` to `AT87` (group 3); the arena walls of lands 1 to 6 to `PR12`, the signature props and marks of lands 2 to 8 to `PR13` to `PR21`, and each boss's own reaction to a fourth moment on every signature strip (group 4); the lord defeats of lands 2 to 8 to `AT88` and `AT89`, with the lords' back views listed apart as conditional (group 5); the veteran elites' added beats to `AT90` to `AT92` (group 6); the rest is under Not drawn in Round 5.
+
+### A moving preview of the pilot (Project Planner's proposal; not in the scope's drawing list; it is made only if Brandon orders it)
+
+- Why: his words are about movement ("especially the animation side on what their attacks are gonna look like"), and a still row of key poses cannot show timing.
+- What: once the pilot passes its check, one small page private to his account, as the review page is, that plays the four pilot strips at game size on their floors, stepping or cross-fading through the drawn key poses at the times their cards give, with the mark filling under the body. A replay button and the code on each. Silent.
+- What it is not: a build of the game, or approved art. Nothing in it is carried into the build.
+
+### Not drawn in Round 5
+
+- The entry, rest, opening, flinch and death poses of the bosses and giants of lands 2 to 8, and the plain and open recovery sets of the lords' cards (lead ruling LR92): the cards hold them, and the build paints them from the card, the body's picture and land 1's strips.
+- The key poses of every attack on every body of lands 2 to 8. They are written in the cards; the build paints them from the card, the body's picture and land 1's full strips.
+- Weapons, relics, armour, dyes and mutations, which he passed, except where a screen shows them.
+- Mutations on the ninth mount, until he has picked it.
+- Any moving picture, except the preview above if he orders it.
+- Sound. No ElevenLabs call: no budget has been stated.
+- `LA7` and `LA8` themselves, which are his picks as drawn; `LA9`, which was not picked; the Store and menu layout A (`UI10-1`, `UI10-2`, `UI16-1`), kept as the comparison; the app icon `UI9-4`, checked as exports only; `UI14-3`, kept as drawn with its text brought in line.
