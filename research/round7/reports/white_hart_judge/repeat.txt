@@ -1,0 +1,107 @@
+rig sizes (w,h): MO16-1 (1410, 1008) MO15-1 (1412, 1002) MO4-1 (511, 356)
+
+===== MO16-1 at 76 px (line 0.400) =====
+as the tool runs it                                        MO4-1 0.3995  lowest MO4-1 0.3995
+   intersection 2659 px, union 4428 px, 1-IoU 0.399503; one px moved from union-only to intersection changes it by 0.00023
+   pixels of difference short of 0.400 (union fixed): 3
+-- mask shifted one pixel against the other mounts (alignment)
+shift dx=+1 dy=+0 (76 px grid)                             MO4-1 0.3959  lowest MO4-1 0.3959
+shift dx=-1 dy=+0 (76 px grid)                             MO4-1 0.4142  lowest MO4-1 0.4142
+shift dx=+0 dy=+1 (76 px grid)                             MO4-1 0.4110  lowest MO4-1 0.4110
+shift dx=+0 dy=-1 (76 px grid)                             MO4-1 0.4355  lowest MO7-1 0.4148
+shift dx=+1 dy=+1 (76 px grid)                             MO4-1 0.4121  lowest MO4-1 0.4121
+shift dx=-1 dy=-1 (76 px grid)                             MO4-1 0.4479  lowest MO7-1 0.4114
+shift dx=+1 dy=-1 (76 px grid)                             MO4-1 0.4317  lowest MO7-1 0.4239
+shift dx=-1 dy=+1 (76 px grid)                             MO4-1 0.4188  lowest MO4-1 0.4188
+-- source picture padded/shifted one source pixel before the tool (bbox crop undoes whole shifts)
+drop 1 source row top                                      MO4-1 0.3998  lowest MO4-1 0.3998
+drop 1 source row bottom                                   MO4-1 0.3975  lowest MO4-1 0.3975
+drop 1 source col left                                     MO4-1 0.3996  lowest MO4-1 0.3996
+drop 1 source col right                                    MO4-1 0.3989  lowest MO4-1 0.3989
+-- picture scaled plus and minus 1% (PIL Lanczos, premultiplied), then the tool
+scaled x1.01 -> 1424x1018                                  MO4-1 0.3994  lowest MO4-1 0.3994
+scaled x0.99 -> 1396x998                                   MO4-1 0.3995  lowest MO4-1 0.3995
+scaled x1.02 -> 1438x1028                                  MO4-1 0.3994  lowest MO4-1 0.3994
+scaled x0.98 -> 1382x988                                   MO4-1 0.3995  lowest MO4-1 0.3995
+-- Hart alone drawn 1 px taller or shorter than the other mounts (75, 77 vs 76 = about 1.3%)
+Hart at 75 px, others at 76                                MO4-1 0.4095  lowest MO4-1 0.4095
+Hart at 77 px, others at 76                                MO4-1 0.4057  lowest MO4-1 0.4057
+-- all mounts at 75 or 77 px
+all at 75 px                                               MO4-1 0.3984  lowest MO4-1 0.3984
+all at 77 px                                               MO4-1 0.4135  lowest MO4-1 0.4135
+-- another resampling filter (Hart only; then both Hart and other mounts)
+INTER_LINEAR on Hart only                                  MO4-1 0.3986  lowest MO4-1 0.3986
+INTER_LINEAR on all mounts                                 MO4-1 0.3993  lowest MO4-1 0.3993
+INTER_CUBIC on Hart only                                   MO4-1 0.3986  lowest MO4-1 0.3986
+INTER_CUBIC on all mounts                                  MO4-1 0.4001  lowest MO4-1 0.4001
+INTER_LANCZOS4 on Hart only                                MO4-1 0.3986  lowest MO4-1 0.3986
+INTER_LANCZOS4 on all mounts                               MO4-1 0.3999  lowest MO4-1 0.3999
+INTER_NEAREST on Hart only                                 MO4-1 0.3959  lowest MO4-1 0.3959
+INTER_NEAREST on all mounts                                MO4-1 0.3974  lowest MO4-1 0.3974
+PIL BOX on all mounts                                      MO4-1 0.4003  lowest MO4-1 0.4003
+PIL BILINEAR on all mounts                                 MO4-1 0.3992  lowest MO4-1 0.3992
+PIL BICUBIC on all mounts                                  MO4-1 0.3999  lowest MO4-1 0.3999
+PIL LANCZOS on all mounts                                  MO4-1 0.3998  lowest MO4-1 0.3998
+-- coverage threshold (tool uses 0.50)
+threshold 0.45 on all mounts                               MO4-1 0.3998  lowest MO4-1 0.3998
+threshold 0.48 on all mounts                               MO4-1 0.3996  lowest MO4-1 0.3996
+threshold 0.52 on all mounts                               MO4-1 0.3993  lowest MO4-1 0.3993
+threshold 0.55 on all mounts                               MO4-1 0.3985  lowest MO4-1 0.3985
+SPREAD MO16-1: base 0.3995; 36 variants min 0.3959 max 0.4479 mean 0.4048 sd 0.0117; at or over 0.400: 12/36
+
+===== MO16-1 at 91 px =====
+as the tool runs it                                        MO4-1 0.4066  lowest MO4-1 0.4066
+
+===== MO15-1 at 76 px (line 0.400) =====
+as the tool runs it                                        MO4-1 0.4105  lowest MO4-1 0.4105
+   intersection 2583 px, union 4382 px, 1-IoU 0.410543; one px moved from union-only to intersection changes it by 0.00023
+   pixels of difference short of 0.400 (union fixed): -46
+-- mask shifted one pixel against the other mounts (alignment)
+shift dx=+1 dy=+0 (76 px grid)                             MO4-1 0.4062  lowest MO4-1 0.4062
+shift dx=-1 dy=+0 (76 px grid)                             MO4-1 0.4288  lowest MO7-1 0.4267
+shift dx=+0 dy=+1 (76 px grid)                             MO4-1 0.4185  lowest MO4-1 0.4185
+shift dx=+0 dy=-1 (76 px grid)                             MO4-1 0.4491  lowest MO7-1 0.4175
+shift dx=+1 dy=+1 (76 px grid)                             MO4-1 0.4185  lowest MO4-1 0.4185
+shift dx=-1 dy=-1 (76 px grid)                             MO4-1 0.4608  lowest MO7-1 0.4136
+shift dx=+1 dy=-1 (76 px grid)                             MO4-1 0.4432  lowest MO7-1 0.4275
+shift dx=-1 dy=+1 (76 px grid)                             MO4-1 0.4271  lowest MO4-1 0.4271
+-- source picture padded/shifted one source pixel before the tool (bbox crop undoes whole shifts)
+drop 1 source row top                                      MO4-1 0.4135  lowest MO4-1 0.4135
+drop 1 source row bottom                                   MO4-1 0.4099  lowest MO4-1 0.4099
+drop 1 source col left                                     MO4-1 0.4112  lowest MO4-1 0.4112
+drop 1 source col right                                    MO4-1 0.4106  lowest MO4-1 0.4106
+-- picture scaled plus and minus 1% (PIL Lanczos, premultiplied), then the tool
+scaled x1.01 -> 1426x1012                                  MO4-1 0.4105  lowest MO4-1 0.4105
+scaled x0.99 -> 1398x992                                   MO4-1 0.4105  lowest MO4-1 0.4105
+scaled x1.02 -> 1440x1022                                  MO4-1 0.4105  lowest MO4-1 0.4105
+scaled x0.98 -> 1384x982                                   MO4-1 0.4107  lowest MO4-1 0.4107
+-- Hart alone drawn 1 px taller or shorter than the other mounts (75, 77 vs 76 = about 1.3%)
+Hart at 75 px, others at 76                                MO4-1 0.4152  lowest MO4-1 0.4152
+Hart at 77 px, others at 76                                MO4-1 0.3999  lowest MO4-1 0.3999
+-- all mounts at 75 or 77 px
+all at 75 px                                               MO4-1 0.4048  lowest MO4-1 0.4048
+all at 77 px                                               MO4-1 0.4115  lowest MO4-1 0.4115
+-- another resampling filter (Hart only; then both Hart and other mounts)
+INTER_LINEAR on Hart only                                  MO4-1 0.4129  lowest MO4-1 0.4129
+INTER_LINEAR on all mounts                                 MO4-1 0.4135  lowest MO4-1 0.4135
+INTER_CUBIC on Hart only                                   MO4-1 0.4129  lowest MO4-1 0.4129
+INTER_CUBIC on all mounts                                  MO4-1 0.4143  lowest MO4-1 0.4143
+INTER_LANCZOS4 on Hart only                                MO4-1 0.4129  lowest MO4-1 0.4129
+INTER_LANCZOS4 on all mounts                               MO4-1 0.4141  lowest MO4-1 0.4141
+INTER_NEAREST on Hart only                                 MO4-1 0.4026  lowest MO4-1 0.4026
+INTER_NEAREST on all mounts                                MO4-1 0.4092  lowest MO4-1 0.4092
+PIL BOX on all mounts                                      MO4-1 0.4112  lowest MO4-1 0.4112
+PIL BILINEAR on all mounts                                 MO4-1 0.4109  lowest MO4-1 0.4109
+PIL BICUBIC on all mounts                                  MO4-1 0.4120  lowest MO4-1 0.4120
+PIL LANCZOS on all mounts                                  MO4-1 0.4125  lowest MO4-1 0.4125
+-- coverage threshold (tool uses 0.50)
+threshold 0.45 on all mounts                               MO4-1 0.4125  lowest MO4-1 0.4125
+threshold 0.48 on all mounts                               MO4-1 0.4105  lowest MO4-1 0.4105
+threshold 0.52 on all mounts                               MO4-1 0.4115  lowest MO4-1 0.4115
+threshold 0.55 on all mounts                               MO4-1 0.4112  lowest MO4-1 0.4112
+SPREAD MO15-1: base 0.4105; 36 variants min 0.3999 max 0.4608 mean 0.4154 sd 0.0121; at or over 0.400: 35/36
+
+===== MO15-1 at 91 px =====
+as the tool runs it                                        MO4-1 0.4171  lowest MO4-1 0.4171
+
+MO16-1 minus MO15-1, same variant, 76 px: mean -0.0106 min -0.0146 max 0.0058

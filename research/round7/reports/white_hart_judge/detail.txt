@@ -1,0 +1,13 @@
+MO15-1: rig 1412x1002, solid px 534713, part-clear px 35714 (6.679% of solid), sharpness (Laplacian sd inside) 42.7
+   91 px mask area 4405 px, width 127
+   76 px mask area 3075 px, width 107
+MO16-1: rig 1410x1008, solid px 564277, part-clear px 37889 (6.715% of solid), sharpness (Laplacian sd inside) 40.9
+   91 px mask area 4575 px, width 126
+   76 px mask area 3197 px, width 106
+MO4-1: rig 511x356, solid px 85491, part-clear px 12039 (14.082% of solid), sharpness (Laplacian sd inside) 61.6
+   91 px mask area 5594 px, width 129
+   76 px mask area 3890 px, width 107
+MO15-1 at 91 px: lance row about y=25; largest clear box between the antlers above the lance: 12x8 px (need 10x8 for Frost brow at B=71); enclosed clear px 392
+   largest clear box under the lance forward of the brow (12 rows searched): 24x9 px
+MO16-1 at 91 px: lance row about y=25; largest clear box between the antlers above the lance: 7x17 px (need 10x8 for Frost brow at B=71); enclosed clear px 401
+   largest clear box under the lance forward of the brow (12 rows searched): 24x9 px

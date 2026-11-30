@@ -1,0 +1,23 @@
+README line 350: UI69-3_m1_c take 1: fails-test: LR125 width-normalized 48×48 pt touch floor: BACK 98.5×36.6 pt; Sound 107.9×46 pt; Display 105.9×46 pt; Danger Marks 109.4×46 pt; Controls 108.4×46 pt; Gameplay 107.9×46 pt. Enlarge the drawn frames in one retake.
+README line 351: UI69-3_m2_c take 2: fails-test: 48×48 pt touch floor: CANCEL 162.8×47.5 pt.
+README line 352: UI69-3_m4_c take 2: fails-test: 48×48 pt touch floor: CONTINUE 154.9×47.0 pt.
+README line 353: UI69-3_m6_c take 2: fails-test: 48×48 pt touch floor: BACK 99.0×32.7 pt, Retry save 159.9×38.1 pt, Export code 161.9×38.1 pt, Sound 108.4×44.5 pt, Display 110.9×44.5 pt, Danger Marks 109.4×44.5 pt, Controls 109.4×46.5 pt, Gameplay 109.4×46.5 pt, Save 109.4×46.5 pt, Big hits stepper 148.5×39.6 pt, On toggle 103.9×38.6 pt, 100 stepper 150.0×39.6 pt.
+README line 354: UI69-3_m7_c take 2: fails-test: 48×48 pt touch floor: BACK 99.0×35.1 pt, Sound 108.4×41.1 pt, Display 107.9×41.1 pt, Danger Marks 109.9×41.1 pt, Controls 107.4×39.1 pt, Gameplay 107.9×39.1 pt, Save 110.4×41.1 pt.
+README line 355: UI69-3_m8_c take 1: fails-test: LR125 width-normalized 48×48 pt touch floor: BACK 98.5×36.6 pt; Sound 107.9×46 pt; Display 105.9×46 pt; Danger Marks 109.4×46 pt; Controls 108.4×46 pt; Gameplay 107.9×46 pt. Enlarge the drawn frames in one retake.
+README line 356: UI69-4_m1 take 2: fails-test: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.
+README line 357: UI69-4_m2 take 2: fails-test: 48×48 pt touch floor: CANCEL 182.3×41.5 pt.
+README line 358: UI69-4_m3 take 2: fails-test: 48×48 pt touch floor: IMPORT disabled 202.6×45.2 pt.
+README line 359: UI69-4_m6 take 2: fails-test: 48×48 pt touch floor: BACK 145.4×40.2 pt, Retry save 149.1×32.3 pt, Export code 154.6×32.3 pt, Danger Marks 168.5×45.7 pt, Big hits stepper 189.7×39.7 pt, On toggle 89.5×28.2 pt, 100 stepper 189.7×40.2 pt.
+README line 360: UI69-4_m7 take 2: fails-test: 48×48 pt touch floor: BACK 140.3×38.3 pt, Danger Marks 163.8×46.6 pt, Controls 163.8×44.3 pt, Gameplay 163.8×45.2 pt, Take over 121.8×46.6 pt.
+README line 361: UI69-4_m8 take 2: fails-test: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.
+README line 362: UI75-3_m3 take 2: fails-test: boxes6: Achievement line 1 measured 10.5 pt (< 11 pt limit). Shape 0.4615 PASS, smallest touch 48.0 pt PASS, copy & alignment clean; clearly better than t1 (shape/touch/7.6 pt).
+README line 363: UI76-4_m1 take 2: fails-test: Back 41.5 pt and mutation rows 46.2-47.1 pt (< 48 pt); 2 Equipped labels 13.1 pt (< 16 pt).
+README line 364: UI77-1_m2 take 2: fails-test: Back 46.1 pt (< 48 pt); Fire chip text 10.3 pt. Shape 0.4615 & Revealed/Fusions/recipes pass.
+README line 365: UI77-2_m2 take 1: fails-test: Header/sub-tab controls 37.9-46.2 pt (< 48 pt); Revealed line 14.5 pt (< 16 pt).
+README line 366: UI78-3_m1 take 2: fails-test: Back/land chips 46.1 pt (< 48 pt); header count 15.8 pt (< 16 pt). Shape 0.4615 & tabs >= 52 pt pass.
+README line 367: UI78-4_m1 take 2: fails-test: Back/tabs 44.3 pt and land chips 41.5 pt (< 48 pt). Shape 2.1667 & text >= 19.1 pt pass.
+README line 368: UI79-3_m1 take 1: fails-test: Shape 934x1684 (0.5546) fails upright phone 0.461 +/- 0.005; Rider task 10.8 pt (< 13 pt).
+README line 369: UI79-4_m1 take 1: fails-test: Back arrow 46.2 pt (< 48 pt); '0 of 250,000' 13.8 pt (< 14 pt).
+README line 370: UI80-3_m3 take 2: fails-test: boxes6: shape 0.4008 (794x1981, limit 0.461+-0.005) FAIL. Touch 69.3/71.3 pt PASS, text >= 21.9 pt PASS, copy crisp; clearly better than t1 (which failed shape + CANCEL + 7.0 pt heading). Closed.
+README line 371: UI82-1_m1_c take 2: fails-test: Greatsword (9.2 pt) and Grimoire (10.3 pt) captions fail floor. Shape 0.4611 & all controls (BACK 51.5 pt, RESUME/ABANDON >= 74 pt) pass.
+README line 372: UI82-1_m2_c take 1: fails-test: BACK button height 40.6 pt (< 48 pt).

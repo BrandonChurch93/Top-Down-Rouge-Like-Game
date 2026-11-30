@@ -1,0 +1,28 @@
+tiles by kind: Counter({'BORDER9': 12, 'DRIFT9': 10, 'EDIT6': 8, 'COVER0': 2})
+{'AT108-4': ['EDIT6'], 'AT161-2': ['EDIT6'], 'AT163-2': ['EDIT6'], 'AT165-2': ['EDIT6'], 'AT167-2': ['EDIT6'], 'AT169-2': ['EDIT6'], 'AT171-2': ['EDIT6'], 'AT173-2': ['EDIT6'], 'AT180-2': ['COVER0'], 'AT180-3': ['COVER0']}
+shown 905 shown faults 135
+AT163-2_m1 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "225 legacy danger-window pixels remain under protected boots/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%)."}]
+AT163-2_m2 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "6 legacy danger-window pixels (visible crimson trace near boots) remain under protected boots/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0
+AT165-2_m1 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "1,678 legacy danger-window pixels remain under protected weapon/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%
+AT165-2_m2 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "301 legacy danger-window pixels remain under protected weapon/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+AT167-2_m1 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "417 legacy danger-window pixels remain under protected mammoth trunk/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at
+AT167-2_m2 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "285 legacy danger-window pixels remain under protected mammoth feet/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 
+AT168-1_m1a t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Strip outer-bands border MAE vs R5 m1 is 9.3473/255 (still > 9/255 limit), improved over t1's 9.7722/255. Body danger 0/164722 PASS and diagonal slam pose clean; better: 2, closed (no third take)."}]
+AT169-2_m1 t 2 ['EDIT6'] | [{"kind": "fails-test", "entry": 1, "what": "448 legacy danger-window pixels remain under protected boots/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%)."
+AT170-1_m2 t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Normalized outer 16 px RGB MAD 11.051/255 against retained m1, above 9. m2\u2013m3 match to 6.185/255 but the all-moments line does not pass."}]
+AT170-1_m2a t 1 ['BORDER9'] | [{"kind": "fails-test", "entry": 2, "what": "Outer 16 px at 1100\u00d7619: border MAD 14.091/255 vs retained m1 exceeds 9/255."}]
+AT170-1_m3 t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Normalized outer 16 px RGB MAD 10.634/255 against retained m1, above 9. m2\u2013m3 match to 6.185/255 but the all-moments line does not pass."}]
+AT171-1_m1a t 1 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "MEASURED: Restore original floor/camera to border MAD \u22649/255 (13.503 now). Keep the swept-wing first-dive pose and pale perpendicular outline; add the separate active NW\u2013SE leading mark."}]
+AT171-1_m3 t 2 ['BORDER9'] | ["Border 14.711/255 exceeds 9/255."]
+AT172-1_m2a t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 2, "what": "Border MAD 14.92/255 against AT82-1 m1 exceeds 9/255 (t1 16.11)."}]
+AT172-2_m3 t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Border MAD 13.03/255 against AT82-2 m1 exceeds 9/255 (t1 15.18)."}]
+AT173-1_m2a t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Border MAD 16.80/255 against AT83-1 m1 exceeds 9/255 (t1 17.30)."}]
+AT175-1_m1 t 1 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Visual shadow-only inside palisade ring is clean, but Published Strip Tests border vs AT85-1_m1 failed (> 9/255). 1 retake (t2) authorized (eligible for /root's floor-join working pick)."}]
+AT175-1_m4 t 2 ['BORDER9'] | [{"kind": "fails-test", "entry": 1, "what": "Published Strip Tests border vs AT85-1_m1 measured 9.4120/255 (> 9). Visual subject (single gargoyle lifting stone block with open beak) is cleanly fixed over t1's 8-panel grid; closed terminal better: 2."}]
+(('BORDER9',), 'fault', True) 11
+(('BORDER9',), 'pass', False) 26
+(('COVER0',), 'pass', False) 5
+(('DRIFT9',), 'pass', False) 30
+(('EDIT6',), 'fault', True) 7
+(('EDIT6',), 'pass', False) 24
+--- shown faults elsewhere mentioning join/seam/border MAD

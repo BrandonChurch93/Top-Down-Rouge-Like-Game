@@ -1,0 +1,86 @@
+{
+ "AT163-2_m1": {
+  "old_lane_px": 141316,
+  "left_px": 14787,
+  "left_bbox": [
+   11,
+   489,
+   1082,
+   674
+  ],
+  "left_w_px": 370,
+  "left_h_px": 150
+ },
+ "AT163-2_m2": {
+  "old_lane_px": 133736,
+  "left_px": 14160,
+  "left_bbox": [
+   7,
+   474,
+   630,
+   666
+  ],
+  "left_w_px": 576,
+  "left_h_px": 163
+ },
+ "AT165-2_m1": {
+  "old_lane_px": 141488,
+  "left_px": 5128,
+  "left_bbox": [
+   236,
+   418,
+   566,
+   580
+  ],
+  "left_w_px": 158,
+  "left_h_px": 151
+ },
+ "AT165-2_m2": {
+  "old_lane_px": 49769,
+  "left_px": 2842,
+  "left_bbox": [
+   384,
+   448,
+   916,
+   588
+  ],
+  "left_w_px": 518,
+  "left_h_px": 136
+ },
+ "AT167-2_m1": {
+  "old_lane_px": 67284,
+  "left_px": 12617,
+  "left_bbox": [
+   73,
+   518,
+   657,
+   642
+  ],
+  "left_w_px": 567,
+  "left_h_px": 108
+ },
+ "AT167-2_m2": {
+  "old_lane_px": 63296,
+  "left_px": 4478,
+  "left_bbox": [
+   72,
+   522,
+   567,
+   644
+  ],
+  "left_w_px": 443,
+  "left_h_px": 109
+ },
+ "AT169-2_m1": {
+  "old_lane_px": 146128,
+  "left_px": 28638,
+  "left_bbox": [
+   31,
+   423,
+   750,
+   661
+  ],
+  "left_w_px": 680,
+  "left_h_px": 231
+ }
+}

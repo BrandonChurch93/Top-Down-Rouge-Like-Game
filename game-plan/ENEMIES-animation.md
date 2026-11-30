@@ -22,7 +22,7 @@ Written Nov 29, 2026 for Project Planner by the telegraph practice judge, one of
 
 ## 3. Layers by body class
 
-Every class: the painted body key, a code shadow, the projected mark, and the effect parts (hit spark, dust, flash, leading weapon trail) on their own layers (STATED `ENEMIES-behaviours.md`, `## The animation set`). Parts the build moves between keys are weapon, arms, cloak, head, wings (STATED LR39). The list below says which of those each class has (PROPOSAL; reason: a 0.55 L Fodder body is about 53 px long on the phone at 96.4 px per L, too small for five moving parts to read, and Vampire Survivors keeps crowd bodies shallow, above). Where this list gives a class fewer moving parts than LR39, LR168 narrows LR39 for that class (PROPOSAL of Project Planner, to be judged in the moving preview); a part the card names as striking is always its own layer.
+Every class: the painted body key, a code shadow, the mark (laid on the screen at true shape, LR230), and the effect parts (hit spark, dust, flash, leading weapon trail) on their own layers (STATED `ENEMIES-behaviours.md`, `## The animation set`). Parts the build moves between keys are weapon, arms, cloak, head, wings (STATED LR39). The list below says which of those each class has (PROPOSAL; reason: a 0.55 L Fodder body is about 53 px long on the phone at 96.4 px per L, too small for five moving parts to read, and Vampire Survivors keeps crowd bodies shallow, above). Where this list gives a class fewer moving parts than LR39, LR168 narrows LR39 for that class (PROPOSAL of Project Planner, to be judged in the moving preview); a part the card names as striking is always its own layer.
 
 | Class | Painted on its own layer | Driven by code |
 |---|---|---|

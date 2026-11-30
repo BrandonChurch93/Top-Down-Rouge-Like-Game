@@ -1,0 +1,4100 @@
+{
+"UI19-1": {
+"desc": "Computer, redraw of `UI2-1`."
+},
+"UI19-2": {
+"desc": "iPad, redraw of `UI18-1`."
+},
+"UI19-3": {
+"desc": "Upright phone, redraw of `UI18-2`, boss bar across the open space."
+},
+"UI19-4": {
+"desc": "Phone held sideways, new."
+},
+"UI20-1": {
+"desc": "Computer: strip of the seven bar states (7 pictures)."
+},
+"UI20-2": {
+"desc": "iPad: strip of the seven bar states (7 pictures)."
+},
+"UI20-3": {
+"desc": "Upright phone: strip of the seven bar states (7 pictures)."
+},
+"UI20-4": {
+"desc": "Phone held sideways: strip of the seven bar states (7 pictures)."
+},
+"UI21-1": {
+"desc": "Computer: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures)."
+},
+"UI21-2": {
+"desc": "iPad: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures)."
+},
+"UI21-3": {
+"desc": "Upright phone: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures)."
+},
+"UI21-4": {
+"desc": "Phone held sideways: strip of five: a hand with `1 of 3`; Banish and Hold used up; the first hand with the `Found` loan card; the fallback-only hand; the Banish confirmation for a carried item (5 pictures)."
+},
+"UI22-1": {
+"desc": "Computer: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures)."
+},
+"UI22-2": {
+"desc": "iPad: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures)."
+},
+"UI22-3": {
+"desc": "Upright phone: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures)."
+},
+"UI22-4": {
+"desc": "Phone held sideways: strip of seven: moments 1 to 5 with no Redraw button; moment 5 with `Redraw (1)`; moment 5 with `Redraw (0)` dimmed (7 pictures)."
+},
+"UI23-1": {
+"desc": "Computer: strip of three: one, three and five items (3 pictures)."
+},
+"UI23-2": {
+"desc": "iPad: strip of three: one, three and five items (3 pictures)."
+},
+"UI23-3": {
+"desc": "Upright phone: strip of three: one, three and five items (3 pictures)."
+},
+"UI23-4": {
+"desc": "Phone held sideways: strip of three: one, three and five items (3 pictures)."
+},
+"UI24-1": {
+"desc": "Computer: strip of four moments (4 pictures)."
+},
+"UI24-2": {
+"desc": "iPad: strip of four moments (4 pictures)."
+},
+"UI24-3": {
+"desc": "Upright phone: strip of four moments (4 pictures)."
+},
+"UI24-4": {
+"desc": "Phone held sideways: strip of four moments (4 pictures)."
+},
+"UI25-1": {
+"desc": "Computer: strip of four moments (4 pictures)."
+},
+"UI25-2": {
+"desc": "iPad: strip of four moments (4 pictures)."
+},
+"UI25-3": {
+"desc": "Upright phone: strip of four moments (4 pictures)."
+},
+"UI25-4": {
+"desc": "Phone held sideways: strip of four moments (4 pictures)."
+},
+"UI26-1": {
+"desc": "Computer: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures)."
+},
+"UI26-2": {
+"desc": "iPad: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures)."
+},
+"UI26-3": {
+"desc": "Upright phone: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures)."
+},
+"UI26-4": {
+"desc": "Phone held sideways: strip of three: Pause; the Leave prompt; the End the run confirmation (3 pictures)."
+},
+"UI27-1": {
+"desc": "Computer."
+},
+"UI27-2": {
+"desc": "iPad."
+},
+"UI27-3": {
+"desc": "Upright phone."
+},
+"UI27-4": {
+"desc": "Phone held sideways."
+},
+"UI28-1": {
+"desc": "Computer: strip of three: standard; in a boss ring; in a lord ring (3 pictures)."
+},
+"UI28-2": {
+"desc": "iPad: strip of three: standard; in a boss ring; in a lord ring (3 pictures)."
+},
+"UI28-3": {
+"desc": "Upright phone: strip of three: standard; in a boss ring; in a lord ring (3 pictures)."
+},
+"UI28-4": {
+"desc": "Phone held sideways: strip of three: standard; in a boss ring; in a lord ring (3 pictures)."
+},
+"UI29-1": {
+"desc": "Computer: strip of the four overlays (4 pictures)."
+},
+"UI29-2": {
+"desc": "iPad: strip of the four overlays (4 pictures)."
+},
+"UI29-3": {
+"desc": "Upright phone: strip of the four overlays (4 pictures)."
+},
+"UI29-4": {
+"desc": "Phone held sideways: strip of the four overlays (4 pictures)."
+},
+"UI30-1": {
+"desc": "Computer: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures)."
+},
+"UI30-2": {
+"desc": "iPad: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures)."
+},
+"UI30-3": {
+"desc": "Upright phone: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures)."
+},
+"UI30-4": {
+"desc": "Phone held sideways: strip of three: the Revive prompt; the safety window after a revive; Controller lost (3 pictures)."
+},
+"UI31-1": {
+"desc": "Computer: strip of the five modals (5 pictures)."
+},
+"UI31-2": {
+"desc": "iPad: strip of the five modals (5 pictures)."
+},
+"UI31-3": {
+"desc": "Phone held sideways: strip of the five modals (5 pictures)."
+},
+"UI32-1": {
+"desc": "Computer: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures)."
+},
+"UI32-2": {
+"desc": "iPad: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures)."
+},
+"UI32-3": {
+"desc": "Upright phone: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures)."
+},
+"UI32-4": {
+"desc": "Phone held sideways: strip of four: first Ride; returning with Main; returning with Resume; the first ride starting (4 pictures)."
+},
+"UI33-1": {
+"desc": "Computer: strip of four: saved; unsaved; early locked entries; View victory (4 pictures)."
+},
+"UI33-2": {
+"desc": "iPad: strip of four: saved; unsaved; early locked entries; View victory (4 pictures)."
+},
+"UI33-3": {
+"desc": "Upright phone: strip of four: saved; unsaved; early locked entries; View victory (4 pictures)."
+},
+"UI33-4": {
+"desc": "Phone held sideways: strip of four: saved; unsaved; early locked entries; View victory (4 pictures)."
+},
+"UI34-1": {
+"desc": "Computer: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures)."
+},
+"UI34-2": {
+"desc": "iPad: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures)."
+},
+"UI34-3": {
+"desc": "Upright phone: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures)."
+},
+"UI34-4": {
+"desc": "Phone held sideways: strip of seven: Settings and the Save and About page; import preview; invalid code; delete step one; delete step two; storage banner; extra tab (7 pictures)."
+},
+"UI35-1": {
+"desc": "Computer, redraw of `UI12-1`."
+},
+"UI35-2": {
+"desc": "iPad, new."
+},
+"UI35-3": {
+"desc": "Upright phone, new."
+},
+"UI35-4": {
+"desc": "Phone held sideways, new."
+},
+"UI36-1": {
+"desc": "Computer: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures)."
+},
+"UI36-2": {
+"desc": "iPad: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures)."
+},
+"UI36-3": {
+"desc": "Upright phone: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures)."
+},
+"UI36-4": {
+"desc": "Phone held sideways: strip of four: open Level 4; a cleared level; a locked level; Level 10 (4 pictures)."
+},
+"UI37-1": {
+"desc": "Computer: strip of three: forge; confirmation; refund (3 pictures)."
+},
+"UI37-2": {
+"desc": "iPad: strip of three: forge; confirmation; refund (3 pictures)."
+},
+"UI37-3": {
+"desc": "Upright phone: strip of three: forge; confirmation; refund (3 pictures)."
+},
+"UI37-4": {
+"desc": "Phone held sideways: strip of three: forge; confirmation; refund (3 pictures)."
+},
+"UI38-1": {
+"desc": "Computer: strip of two: Loadout; the Buy proof (2 pictures)."
+},
+"UI38-2": {
+"desc": "iPad: strip of two: Loadout; the Buy proof (2 pictures)."
+},
+"UI38-3": {
+"desc": "Upright phone: strip of two: Loadout; the Buy proof (2 pictures)."
+},
+"UI38-4": {
+"desc": "Phone held sideways: strip of two: Loadout; the Buy proof (2 pictures)."
+},
+"UI39-1": {
+"desc": "Computer."
+},
+"UI39-2": {
+"desc": "iPad."
+},
+"UI39-3": {
+"desc": "Upright phone."
+},
+"UI39-4": {
+"desc": "Phone held sideways."
+},
+"UI40-1": {
+"desc": "Computer: strip of six: one picture per tab (6 pictures)."
+},
+"UI40-2": {
+"desc": "iPad: strip of six: one picture per tab (6 pictures)."
+},
+"UI40-3": {
+"desc": "Upright phone: strip of six: one picture per tab (6 pictures)."
+},
+"UI40-4": {
+"desc": "Phone held sideways: strip of six: one picture per tab (6 pictures)."
+},
+"UI41-1": {
+"desc": "Computer."
+},
+"UI41-2": {
+"desc": "iPad."
+},
+"UI41-3": {
+"desc": "Upright phone."
+},
+"UI41-4": {
+"desc": "Phone held sideways."
+},
+"UI42-1": {
+"desc": "Computer: strip of two: early save; later reveal with recipe detail (2 pictures)."
+},
+"UI42-2": {
+"desc": "iPad: strip of two: early save; later reveal with recipe detail (2 pictures)."
+},
+"UI42-3": {
+"desc": "Upright phone: strip of two: early save; later reveal with recipe detail (2 pictures)."
+},
+"UI42-4": {
+"desc": "Phone held sideways: strip of two: early save; later reveal with recipe detail (2 pictures)."
+},
+"UI43-1": {
+"desc": "Computer: strip of six (6 pictures)."
+},
+"UI43-2": {
+"desc": "iPad: strip of six (6 pictures)."
+},
+"UI43-3": {
+"desc": "Upright phone: strip of six (6 pictures)."
+},
+"UI43-4": {
+"desc": "Phone held sideways: strip of six (6 pictures)."
+},
+"UI44-1": {
+"desc": "Computer."
+},
+"UI44-2": {
+"desc": "iPad."
+},
+"UI44-3": {
+"desc": "Upright phone."
+},
+"UI44-4": {
+"desc": "Phone held sideways."
+},
+"UI45-1": {
+"desc": "Computer: strip of the four prompts (4 pictures)."
+},
+"UI45-2": {
+"desc": "iPad: strip of the four prompts (4 pictures)."
+},
+"UI45-3": {
+"desc": "Upright phone: strip of the four prompts (4 pictures)."
+},
+"UI45-4": {
+"desc": "Phone held sideways: strip of the four prompts (4 pictures)."
+},
+"UI46-1": {
+"desc": "Computer: strip of six (6 pictures)."
+},
+"UI46-2": {
+"desc": "iPad: strip of six (6 pictures)."
+},
+"UI46-3": {
+"desc": "Upright phone: strip of six (6 pictures)."
+},
+"UI46-4": {
+"desc": "Phone held sideways: strip of six (6 pictures)."
+},
+"UI47-1": {
+"desc": "The swatch, one picture."
+},
+"UI48-1": {
+"desc": "Computer: strip of two: Resume panel; the boss-restart state (2 pictures)."
+},
+"UI48-2": {
+"desc": "iPad: strip of two: Resume panel; the boss-restart state (2 pictures)."
+},
+"UI48-3": {
+"desc": "Upright phone: strip of two: Resume panel; the boss-restart state (2 pictures)."
+},
+"UI48-4": {
+"desc": "Phone held sideways: strip of two: Resume panel; the boss-restart state (2 pictures)."
+},
+"UI49-1": {
+"desc": "Computer."
+},
+"UI49-2": {
+"desc": "iPad."
+},
+"UI49-3": {
+"desc": "Upright phone."
+},
+"UI49-4": {
+"desc": "Phone held sideways."
+},
+"UI50-1": {
+"desc": "Computer: strip of three: Close; Recommended; Wide (3 pictures)."
+},
+"UI50-2": {
+"desc": "Upright phone: strip of three: Close; Recommended; Wide (3 pictures)."
+},
+"UI51-1": {
+"desc": "iPad: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures)."
+},
+"UI51-2": {
+"desc": "Upright phone: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures)."
+},
+"UI51-3": {
+"desc": "Phone held sideways: strip of two: phase break (`Guarded`); level clear (`Level clear`) (2 pictures)."
+},
+"UI52-1": {
+"desc": "Computer: strip of two: one change ready; two changes ready (2 pictures)."
+},
+"UI52-2": {
+"desc": "iPad: strip of two: one change ready; two changes ready (2 pictures)."
+},
+"UI52-3": {
+"desc": "Upright phone: strip of two: one change ready; two changes ready (2 pictures)."
+},
+"UI52-4": {
+"desc": "Phone held sideways: strip of two: one change ready; two changes ready (2 pictures)."
+},
+"UI53-1": {
+"desc": "Computer: strip of three: the first hand; the first chest; the first boss warning (3 pictures)."
+},
+"UI53-2": {
+"desc": "iPad: strip of three: the first hand; the first chest; the first boss warning (3 pictures)."
+},
+"UI53-3": {
+"desc": "Upright phone: strip of three: the first hand; the first chest; the first boss warning (3 pictures)."
+},
+"UI53-4": {
+"desc": "Phone held sideways: strip of three: the first hand; the first chest; the first boss warning (3 pictures)."
+},
+"UI54-1": {
+"desc": "Computer: strip of seven, lands 2 to 8 (7 pictures)."
+},
+"UI54-2": {
+"desc": "iPad: strip of seven, lands 2 to 8 (7 pictures)."
+},
+"UI54-3": {
+"desc": "Upright phone: strip of seven, lands 2 to 8 (7 pictures)."
+},
+"UI54-4": {
+"desc": "Phone held sideways: strip of seven, lands 2 to 8 (7 pictures)."
+},
+"EN28-1": {
+"desc": "Outlines only, regulars 1 to 6 at game size."
+},
+"EN28-2": {
+"desc": "Outlines only, regulars 7 to 10 and the two named elites."
+},
+"EN28-3": {
+"desc": "In colour, regulars 1 to 6."
+},
+"EN28-4": {
+"desc": "In colour, regulars 7 to 10 and the two named elites."
+},
+"EN29-1": {
+"desc": "Outlines only, regulars 1 to 6 at game size."
+},
+"EN29-2": {
+"desc": "Outlines only, regulars 7 to 10 and the two named elites."
+},
+"EN29-3": {
+"desc": "In colour, regulars 1 to 6."
+},
+"EN29-4": {
+"desc": "In colour, regulars 7 to 10 and the two named elites."
+},
+"EN30-1": {
+"desc": "Redcap Cutthroat."
+},
+"EN30-2": {
+"desc": "Gloam Hound."
+},
+"EN30-3": {
+"desc": "Blackthorn Knight."
+},
+"EN30-4": {
+"desc": "Will-o'-Wisp."
+},
+"EN30-5": {
+"desc": "Cap-Blight Toadstool."
+},
+"EN31-1": {
+"desc": "Glamour Changeling."
+},
+"EN31-2": {
+"desc": "Ring-Weaver."
+},
+"EN31-3": {
+"desc": "Gloom Piper."
+},
+"EN31-4": {
+"desc": "Dusk Moth."
+},
+"EN31-5": {
+"desc": "Gilded Hob."
+},
+"EN32-1": {
+"desc": "Huntsman of the Glade."
+},
+"EN32-2": {
+"desc": "Lady of the Ring."
+},
+"EN32-3": {
+"desc": "Giant Redcap Cutthroat."
+},
+"EN32-4": {
+"desc": "Giant Gloam Hound."
+},
+"EN32-5": {
+"desc": "Giant Blackthorn Knight."
+},
+"EN33-1": {
+"desc": "Briar Boggart."
+},
+"EN33-2": {
+"desc": "Lantern Courtier."
+},
+"EN33-3": {
+"desc": "Spore Duchess."
+},
+"EN34-1": {
+"desc": "Death's-Head Moth."
+},
+"EN34-2": {
+"desc": "Hollow Herald."
+},
+"EN34-3": {
+"desc": "Gilded Hob-King."
+},
+"EN35-1": {
+"desc": "Phase I."
+},
+"EN35-2": {
+"desc": "Phase II."
+},
+"EN35-3": {
+"desc": "Phase III."
+},
+"PR7-1": {
+"desc": "Spiral-carved standing stone."
+},
+"PR7-2": {
+"desc": "Glowing toadstool cluster."
+},
+"PR7-3": {
+"desc": "Vine arch."
+},
+"PR7-4": {
+"desc": "Lily pool edge."
+},
+"PR7-5": {
+"desc": "Silver-barked root."
+},
+"PR7-6": {
+"desc": "Bluebell and moss decals."
+},
+"EN36-1": {
+"desc": "Marble Acolyte."
+},
+"EN36-2": {
+"desc": "Sun-Wheel."
+},
+"EN36-3": {
+"desc": "Marble Praetor."
+},
+"EN36-4": {
+"desc": "Choir Cantor."
+},
+"EN36-5": {
+"desc": "Votive Censer."
+},
+"EN37-1": {
+"desc": "Dawn Lancer."
+},
+"EN37-2": {
+"desc": "Shattered Idol."
+},
+"EN37-3": {
+"desc": "Gate Prelate."
+},
+"EN37-4": {
+"desc": "Standard of Dawn."
+},
+"EN37-5": {
+"desc": "Winged Sentinel."
+},
+"EN38-1": {
+"desc": "Judicator of the Gate."
+},
+"EN38-2": {
+"desc": "Seraph of the Choir."
+},
+"EN38-3": {
+"desc": "Giant Marble Acolyte."
+},
+"EN38-4": {
+"desc": "Giant Sun-Wheel."
+},
+"EN38-5": {
+"desc": "Giant Dawn Lancer."
+},
+"EN39-1": {
+"desc": "Colossus of the Gate."
+},
+"EN39-2": {
+"desc": "Arbiter of Rays."
+},
+"EN39-3": {
+"desc": "Thurifer."
+},
+"EN40-1": {
+"desc": "Seraph of the Long Watch."
+},
+"EN40-2": {
+"desc": "Hierarch of the Host."
+},
+"EN40-3": {
+"desc": "Treasury Chariot."
+},
+"EN41-1": {
+"desc": "Phase I."
+},
+"EN41-2": {
+"desc": "Phase II."
+},
+"EN41-3": {
+"desc": "Phase III."
+},
+"PR8-1": {
+"desc": "Colonnade column."
+},
+"PR8-2": {
+"desc": "Balustrade over cloud."
+},
+"PR8-3": {
+"desc": "Gold-leaved birch."
+},
+"PR8-4": {
+"desc": "Azure pool edge."
+},
+"PR8-5": {
+"desc": "Broken marble block."
+},
+"PR8-6": {
+"desc": "Gold inlay decals."
+},
+"PR9-1": {
+"desc": "Gloaming Glade: a fairy ring of glowing toadstools and bluebells."
+},
+"PR9-2": {
+"desc": "Dawnreach Terrace: the gold floor inlay lifting into a ring of thin light."
+},
+"MO15-1": {
+"desc": "White Hart."
+},
+"MO15-2": {
+"desc": "Moon Hare."
+},
+"MO15-3": {
+"desc": "Glade Strider, a tall running bird."
+},
+"MO15-4": {
+"desc": "Thorn Beetle, a great stag beetle."
+},
+"MO15-5": {
+"desc": "Dusk Unicorn."
+},
+"MO15-6": {
+"desc": "Gloam Fox."
+},
+"SC7-1": {
+"desc": "One view."
+},
+"SC8-1": {
+"desc": "One view."
+},
+"FX8-1": {
+"desc": "Cone, three fills (3 pictures)."
+},
+"FX8-2": {
+"desc": "Clamp box, three fills (3 pictures)."
+},
+"FX8-3": {
+"desc": "Fissure strip, three fills (3 pictures)."
+},
+"FX8-4": {
+"desc": "Striped lingering patch, three fills (3 pictures)."
+},
+"FX8-5": {
+"desc": "Narrow pre-release Bolt line, three fills (3 pictures)."
+},
+"FX8-6": {
+"desc": "Curved Bolt line (the Gloaming Glade variant of `FX6-1`), three fills (3 pictures)."
+},
+"FX9-1": {
+"desc": "Arena ring: band, rising wall, standing wall (3 pictures)."
+},
+"FX9-2": {
+"desc": "Dashed grey entry mark, three moments (3 pictures)."
+},
+"FX9-3": {
+"desc": "Neutral broken bracket, three moments (3 pictures)."
+},
+"FX9-4": {
+"desc": "Neutral broken spawn circle, three moments (3 pictures)."
+},
+"FX9-5": {
+"desc": "Neutral aura ring, three moments (3 pictures)."
+},
+"FX9-6": {
+"desc": "Edge marker, three moments (3 pictures)."
+},
+"FX10-1": {
+"desc": "The ring breaking into experience gems: standing wall; wall cracking; gems on the floor (3 pictures)."
+},
+"FX10-2": {
+"desc": "Harmless reset hatch, three moments (3 pictures)."
+},
+"FX10-3": {
+"desc": "Distant source edge marker, three moments (3 pictures)."
+},
+"AT1-1": {
+"body": "Boar Raider (`EN1-1`)",
+"card": "Hook",
+"kind": "Full",
+"moments": "9",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Hook, Swarmer`"
+},
+"AT1-2": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "B1 Breaker Charge",
+"kind": "Full",
+"moments": "9",
+"mark": "Charge lane (`FX6-2`, `FX6-3`, as the card)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT1-3": {
+"body": "Briar Thrall (`EN12-1`)",
+"card": "Briar Snags on Hook",
+"kind": "Full",
+"moments": "8",
+"mark": "Cone (`FX8-1`), then the broken amber root circle (harmless cue, form of `FX9-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter`"
+},
+"AT1-4": {
+"desc": "Gate Thrust 8 as its card lists, and the first gate phase change in 4 (PROPOSAL: before, mantle unhooked, face guard lifted, after), 12 in all, in two rows."
+},
+"EN42-1": {
+"desc": "Back three-quarter, Phase I at guard."
+},
+"EN42-2": {
+"desc": "Back three-quarter, V2 held wind-up over its lane."
+},
+"EN42-3": {
+"desc": "Fallback: front facing mirrored, weapon layer turned to point up-screen at the same moment."
+},
+"EN43-1": {
+"desc": "Elite Bramble Pod."
+},
+"EN43-2": {
+"desc": "Elite Coven Hexer."
+},
+"EN43-3": {
+"desc": "Elite Root Creeper."
+},
+"EN43-4": {
+"desc": "Elite Ring-Weaver."
+},
+"AT2-1": {
+"body": "Boar Raider, elite (`EN27-1`)",
+"card": "Raking Pair",
+"kind": "Full",
+"moments": "13",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Raking Pair, elite Swarmer`"
+},
+"AT2-2": {
+"body": "Carrion Crow-Swarm (`EN2-4`)",
+"card": "Crow Sweep",
+"kind": "Full",
+"moments": "11",
+"mark": "Stampede lane (`FX6-4`, `FX6-5`) and edge marker (`FX9-6`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Crow Sweep, Carrion Crow-Swarm event only`"
+},
+"AT2-3": {
+"body": "Gargoyle Hound (`EN1-2`)",
+"card": "Cut-in",
+"kind": "Full",
+"moments": "9",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Cut-in, Pack Flanker`"
+},
+"AT2-4": {
+"body": "Gargoyle Hound, elite (`EN27-2`)",
+"card": "Crossing Pair",
+"kind": "Full",
+"moments": "13",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Crossing Pair, elite Pack Flanker`"
+},
+"AT2-5": {
+"body": "Camp Looter (`EN2-5`)",
+"card": "Back Kick",
+"kind": "Full",
+"moments": "9",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Back Kick, Plunderer`"
+},
+"AT3-1": {
+"body": "Ogre-Knight (`EN1-3`)",
+"card": "Shield Shove",
+"kind": "Full",
+"moments": "9",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Shield Shove, Heavy Shieldbearer`"
+},
+"AT3-2": {
+"body": "Ogre-Knight, elite (`EN11-1`)",
+"card": "Braced Shove",
+"kind": "Full",
+"moments": "11",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Braced Shove, elite Heavy Shieldbearer`"
+},
+"AT3-3": {
+"body": "Battering Rammer (`EN2-2`)",
+"card": "Ram",
+"kind": "Full",
+"moments": "9",
+"mark": "Charge lane (`FX6-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Ram, Telegraphed Charger`"
+},
+"AT3-4": {
+"body": "Battering Rammer, elite (`EN11-4`)",
+"card": "Turnback Ram",
+"kind": "Full",
+"moments": "13",
+"mark": "Charge lane (`FX6-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Turnback Ram, elite Telegraphed Charger`"
+},
+"AT4-1": {
+"body": "Brigand Crossbowman (`EN1-4`)",
+"card": "Single Bolt",
+"kind": "Full",
+"moments": "9",
+"mark": "pre-release Bolt line (`FX8-5`), then Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Single Bolt, Skirmisher`"
+},
+"AT4-2": {
+"body": "Brigand Crossbowman, elite (`EN11-2`)",
+"card": "Fan Shot",
+"kind": "Full",
+"moments": "11",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fan Shot, elite Skirmisher`"
+},
+"AT4-3": {
+"body": "Venom Toad (`EN14-4`)",
+"card": "Acid Glob and Puddle",
+"kind": "Full",
+"moments": "12",
+"mark": "Bolt line (`FX6-1`), Landing ring (`FX6-7`), striped lingering patch (`FX8-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Acid Glob and Puddle, LA3 Venom Toad`"
+},
+"AT4-4": {
+"body": "Siege Sapper (`EN1-5` take 2)",
+"card": "Lit Fuse",
+"kind": "Full",
+"moments": "9",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Lit Fuse, Sapper`"
+},
+"AT4-5": {
+"body": "Siege Sapper, elite (`EN11-3`)",
+"card": "Deep Fuse",
+"kind": "Full",
+"moments": "11",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Deep Fuse, elite Sapper`"
+},
+"AT4-6": {
+"body": "Siege Sapper (`EN1-5` take 2)",
+"card": "Dead Fuse",
+"kind": "Full",
+"moments": "6",
+"mark": "neutral, no danger mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Dead Fuse, Sapper killed by the player or by another Sapper before a live blast`"
+},
+"AT5-1": {
+"body": "Bramble Pod (`EN13-1`)",
+"card": "Shell Snap",
+"kind": "Full",
+"moments": "9",
+"mark": "Clamp box (`FX8-2`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Shell Snap, Splitter`"
+},
+"AT5-2": {
+"body": "Bramble Pod, elite (EN43-1)",
+"card": "Elite Shell Snap",
+"kind": "Full",
+"moments": "11",
+"mark": "Clamp box (`FX8-2`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Elite Shell Snap, elite Splitter`"
+},
+"AT5-3": {
+"body": "Bramble Pod (`EN13-1`)",
+"card": "Split",
+"kind": "Full",
+"moments": "9",
+"mark": "neutral broken spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Split, Splitter on death`"
+},
+"AT5-4": {
+"body": "Bramble Pod, elite (EN43-1)",
+"card": "Backlog Brood",
+"kind": "Full",
+"moments": "13",
+"mark": "neutral broken spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Backlog Brood, elite Splitter on death`"
+},
+"AT6-1": {
+"body": "Coven Hexer (`EN13-2`)",
+"card": "Raise",
+"kind": "Full",
+"moments": "9",
+"mark": "neutral broken spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Raise, Summoner`"
+},
+"AT6-2": {
+"body": "Coven Hexer, elite (EN43-2)",
+"card": "Rank Raise",
+"kind": "Full",
+"moments": "11",
+"mark": "neutral broken spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Rank Raise, elite Summoner`"
+},
+"AT6-3": {
+"body": "Ring-Weaver (EN31-2)",
+"card": "Fairy-ring Raise",
+"kind": "Full",
+"moments": "10",
+"mark": "Landing ring (`FX6-7`), neutral spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fairy-ring Raise, LA7 Ring-Weaver`"
+},
+"AT6-4": {
+"body": "Ring-Weaver, elite (EN43-4)",
+"card": "Fairy-ring Rank Raise",
+"kind": "Full",
+"moments": "11",
+"mark": "Landing ring (`FX6-7`), neutral spawn circle (`FX9-4`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fairy-ring Rank Raise, LA7 elite Summoner`"
+},
+"AT7-1": {
+"body": "Warhorn Herald (`EN2-1`)",
+"card": "Rally",
+"kind": "Full",
+"moments": "9",
+"mark": "neutral aura ring (`FX9-5`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Rally, War Banner`"
+},
+"AT7-2": {
+"body": "Warhorn Herald, elite (`EN27-3`)",
+"card": "Marching Rally",
+"kind": "Full",
+"moments": "11",
+"mark": "neutral aura ring (`FX9-5`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Marching Rally, elite War Banner`"
+},
+"AT7-3": {
+"body": "Rookery Gargoyle (`EN2-3`)",
+"card": "Dive",
+"kind": "Full",
+"moments": "9",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Dive, Flier`"
+},
+"AT7-4": {
+"body": "Rookery Gargoyle, elite (`EN27-4`)",
+"card": "Echo Dive",
+"kind": "Full",
+"moments": "13",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Echo Dive, elite Flier`"
+},
+"AT7-5": {
+"body": "Root Creeper (`EN13-4`)",
+"card": "Erupt",
+"kind": "Full",
+"moments": "12",
+"mark": "Fissure strip (`FX8-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Erupt, Burrower`"
+},
+"AT7-6": {
+"body": "Root Creeper, elite (EN43-3)",
+"card": "Double Break",
+"kind": "Full",
+"moments": "16",
+"mark": "Fissure strip (`FX8-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Double Break, elite Burrower`"
+},
+"AT8-1": {
+"body": "Giant Boar Raider (`EN3-3`)",
+"card": "Giant Hook",
+"kind": "Full",
+"moments": "9",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Giant Hook, inherited giant Swarmer move`"
+},
+"AT8-2": {
+"body": "Giant Boar Raider (`EN3-3`)",
+"card": "G1 Warcry Rally",
+"kind": "Full",
+"moments": "7",
+"mark": "Shockwave ring (`FX6-8`, `FX6-9`) and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Boar Raider (giant of the Swarmer)`"
+},
+"AT8-3": {
+"body": "Giant Gargoyle Hound (`EN3-4`)",
+"card": "Giant Cut-in",
+"kind": "Full",
+"moments": "8",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Giant Cut-in, inherited giant Pack Flanker move`"
+},
+"AT8-4": {
+"body": "Giant Gargoyle Hound (`EN3-4`)",
+"card": "G2 Pounce Chain",
+"kind": "Full",
+"moments": "12",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Gargoyle Hound (giant of the Pack Flanker)`"
+},
+"AT9-1": {
+"body": "Giant Battering Rammer (`EN3-5`)",
+"card": "Giant Ram",
+"kind": "Full",
+"moments": "8",
+"mark": "Charge lane (`FX6-3`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Giant Ram, inherited giant Telegraphed Charger move`"
+},
+"AT9-2": {
+"body": "Giant Battering Rammer (`EN3-5`)",
+"card": "G3 Wall Breaker",
+"kind": "Full",
+"moments": "9",
+"mark": "Charge lane (`FX6-3`) and end Landing ring",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Battering Rammer (giant of the Telegraphed Charger)`"
+},
+"AT9-3": {
+"body": "Giant Barkskin Treant (EN46-3)",
+"card": "Giant Shield Shove",
+"kind": "Full",
+"moments": "8",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Barkskin Treant (giant of Heavy Shieldbearer)`"
+},
+"AT9-4": {
+"body": "Giant Barkskin Treant (EN46-3)",
+"card": "G4 Bulwark Slam",
+"kind": "Full",
+"moments": "10",
+"mark": "Shockwave ring with rear gap (`FX6-8`, `FX6-9`)",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Barkskin Treant (giant of Heavy Shieldbearer)`"
+},
+"AT10-1": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "B2 Overhead Smash",
+"kind": "Full",
+"moments": "7",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT10-2": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "B3 Quake Stomp",
+"kind": "Full",
+"moments": "7",
+"mark": "Shockwave ring (`FX6-8`, `FX6-9`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT10-3": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "Wrong Foot (signature)",
+"kind": "Full",
+"moments": "5",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT10-4": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "Wall Stun (the Breaker kit's counter)",
+"kind": "Full",
+"moments": "4",
+"mark": "Arena ring wall (`FX9-1`), no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT10-5": {
+"body": "Siege-Breaker Ogre, stronger (`EN9-1`)",
+"card": "B4 Twin Charge",
+"kind": "Full",
+"moments": "14",
+"mark": "Charge lane, two lanes",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT11-1": {
+"body": "Brigand Quarrelmaster (`EN4-2`)",
+"card": "M1 Fan Volley",
+"kind": "Full",
+"moments": "7",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"AT11-2": {
+"body": "Brigand Quarrelmaster (`EN4-2`)",
+"card": "M2 Tracking Burst",
+"kind": "Full",
+"moments": "11",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"AT11-3": {
+"body": "Brigand Quarrelmaster (`EN4-2`)",
+"card": "M3 Fall Back",
+"kind": "Full",
+"moments": "7",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"AT11-4": {
+"body": "Brigand Quarrelmaster (`EN4-2`)",
+"card": "Crank Wind (signature)",
+"kind": "Full",
+"moments": "4",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"PR10-1": {
+"desc": "Falling block: in the air over its shadow; landed on the flags (PROPOSAL, two states) (2 pictures)."
+},
+"PR10-2": {
+"desc": "Rolling keg, its own three-step roll (STATED in the card) (3 pictures)."
+},
+"PR10-3": {
+"desc": "Great barrel fuse states: three lit fuses; two; the last fuse burning (PROPOSAL; the three fuses are STATED) (3 pictures)."
+},
+"PR10-4": {
+"desc": "Caltrop patch."
+},
+"PR10-5": {
+"desc": "The standard and its target bar."
+},
+"PR10-6": {
+"desc": "Neutral dust trail of the Runner's path."
+},
+"PR11-1": {
+"desc": "Ogre shuffle dust."
+},
+"PR11-2": {
+"desc": "Badger hoof-dust puffs."
+},
+"PR11-3": {
+"desc": "Badger sputtering fuse with its puff of smoke."
+},
+"PR11-4": {
+"desc": "Quarrelmaster crank-spin glint."
+},
+"PR11-5": {
+"desc": "Gargoyle block crack glint."
+},
+"AT12-1": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Bo1 Keg Lob",
+"kind": "Full",
+"moments": "11",
+"mark": "Landing ring (`FX6-6`, `FX6-7`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT12-2": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Bo2 Fuse Roll",
+"kind": "Full",
+"moments": "8",
+"mark": "Charge lane and Landing ring",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT12-3": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Bo3 Powder Ring",
+"kind": "Full",
+"moments": "10",
+"mark": "Landing rings",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT12-4": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Hold Still (signature)",
+"kind": "Full",
+"moments": "5",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT12-5": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Self-blast (the Bombardier kit's counter)",
+"kind": "Full",
+"moments": "4",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT13-1": {
+"body": "Battlement Gargoyle (`EN5-1`)",
+"card": "S1 Swoop",
+"kind": "Full",
+"moments": "9",
+"mark": "Stampede lane (`FX6-4`, `FX6-5`) and edge marker (`FX9-6`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT13-2": {
+"body": "Battlement Gargoyle (`EN5-1`)",
+"card": "S2 Block Drop",
+"kind": "Full",
+"moments": "7",
+"mark": "Landing ring",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT13-3": {
+"body": "Battlement Gargoyle (`EN5-1`)",
+"card": "S3 Rookery Call",
+"kind": "Full",
+"moments": "7",
+"mark": "Shockwave ring",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT13-4": {
+"body": "Battlement Gargoyle (`EN5-1`)",
+"card": "Stone on Stone (signature)",
+"kind": "Full",
+"moments": "4",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT14-1": {
+"body": "Skull-Banner Warchief (`EN5-2`)",
+"card": "W1 Call to Arms",
+"kind": "Full",
+"moments": "7",
+"mark": "dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT14-2": {
+"body": "Skull-Banner Warchief (`EN5-2`)",
+"card": "W2 Rallying Roar",
+"kind": "Full",
+"moments": "7",
+"mark": "neutral aura ring (`FX9-5`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT14-3": {
+"body": "Skull-Banner Warchief (`EN5-2`)",
+"card": "W3 Scimitar Reave",
+"kind": "Full",
+"moments": "7",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT14-4": {
+"body": "Skull-Banner Warchief (`EN5-2`)",
+"card": "Strike the Standard (signature)",
+"kind": "Full",
+"moments": "4",
+"mark": "no danger mark (an opening)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT15-1": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "R1 Caltrop Spill",
+"kind": "Full",
+"moments": "7",
+"mark": "Landing rings, then striped lingering patch (`FX8-4`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT15-2": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "R2 Knife Flick",
+"kind": "Full",
+"moments": "7",
+"mark": "Bolt line (`FX6-1`), three backward",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT15-3": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "R3 Wheel and Gore",
+"kind": "Full",
+"moments": "8",
+"mark": "Charge lane",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT15-4": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "Head Off (signature)",
+"kind": "Full",
+"moments": "4",
+"mark": "neutral dust trail, no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT16-1": {
+"body": "Brigand Quarrelmaster, stronger (`EN9-2`)",
+"card": "M4 Bolt Wall",
+"kind": "Full",
+"moments": "8",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"AT16-2": {
+"body": "Powder-Badger, stronger (`EN9-3`)",
+"card": "Bo4 Great Barrel",
+"kind": "Full",
+"moments": "11",
+"mark": "Landing ring",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT16-3": {
+"body": "Battlement Gargoyle, stronger (`EN10-1`)",
+"card": "S4 Cross Swoop",
+"kind": "Full",
+"moments": "14",
+"mark": "Stampede lane, two passes",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT16-4": {
+"body": "Skull-Banner Warchief, stronger (`EN10-2`)",
+"card": "W4 Muster Line",
+"kind": "Full",
+"moments": "8",
+"mark": "Stampede lane and edge marker (`FX9-6`)",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT17-1": {
+"body": "Fox Plunder-Rider, stronger (`EN10-3` take 2)",
+"card": "R4 Cart Fishtail",
+"kind": "Full",
+"moments": "7",
+"mark": "Cone (`FX8-1`) behind the cart",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT17-2": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "Escape (LR32)",
+"kind": "Full",
+"moments": "3",
+"mark": "no danger mark; the gate",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT18-1": {
+"body": "Castellan Vane (`EN6` take 2, phase as the card)",
+"card": "V1 Gate Sweep",
+"kind": "Full",
+"moments": "9",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### V1. Gate Sweep, Castellan Vane`"
+},
+"AT18-2": {
+"body": "Castellan Vane (`EN6` take 2, phase as the card)",
+"card": "V3 Pike Wall",
+"kind": "Full",
+"moments": "8",
+"mark": "Stampede lane (`FX6-5`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### V3. Pike Wall, Castellan Vane`"
+},
+"AT18-3": {
+"body": "Castellan Vane (`EN6` take 2, phase as the card)",
+"card": "V4 Last Gate",
+"kind": "Full",
+"moments": "9",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### V4. Last Gate, Castellan Vane`"
+},
+"AT18-4": {
+"body": "Castellan Vane (`EN6` take 2, phase as the card)",
+"card": "V5 Banner Reversal",
+"kind": "Full",
+"moments": "8",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### V5. Banner Reversal, Castellan Vane`"
+},
+"AT19-1": {
+"body": "Castellan Vane (`EN6` take 2, Phase II)",
+"card": "V6 To the Gate",
+"kind": "Full",
+"moments": "8",
+"mark": "dashed entry marks (`FX9-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### V6. To the Gate, Castellan Vane`"
+},
+"AT19-2": {
+"body": "Castellan Vane (`EN6` take 2, Phase II to III)",
+"card": "Second gate phase change",
+"kind": "Full",
+"moments": "4",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane`"
+},
+"AT20-1": {
+"body": "Ironclad Captain (`EN3-1`)",
+"card": "Shield-Wall Rally",
+"kind": "Full",
+"moments": "11",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Shield-Wall Rally, Ironclad Captain`"
+},
+"AT20-2": {
+"body": "Ironclad Captain (`EN3-1`)",
+"card": "Heavy Cleave",
+"kind": "Full",
+"moments": "11",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Heavy Cleave, Ironclad Captain`"
+},
+"AT20-3": {
+"body": "Houndmaster (`EN3-2`)",
+"card": "Kennel Call",
+"kind": "Full",
+"moments": "11",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Kennel Call, Houndmaster`"
+},
+"AT20-4": {
+"body": "Houndmaster (`EN3-2`)",
+"card": "Chain-Collar Lash",
+"kind": "Full",
+"moments": "11",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Chain-Collar Lash, Houndmaster`"
+},
+"AT21-1": {
+"body": "Thorn Archer (`EN12-4`)",
+"card": "Briar Snags",
+"kind": "Short",
+"moments": "3",
+"mark": "broken amber root circle (harmless cue, form of `FX9-3`) after the parent mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter`"
+},
+"AT21-2": {
+"body": "Bramble Pod (`EN13-1`)",
+"card": "Briar Snags",
+"kind": "Short",
+"moments": "3",
+"mark": "broken amber root circle (harmless cue, form of `FX9-3`) after the parent mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter`"
+},
+"AT21-3": {
+"body": "Marsh Leech (`EN14-2`)",
+"card": "Lingering Bile",
+"kind": "Short",
+"moments": "3",
+"mark": "striped lingering patch (`FX8-4`) after the parent mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper`"
+},
+"AT21-4": {
+"body": "Venom Toad (`EN14-4`)",
+"card": "Lingering Bile",
+"kind": "Short",
+"moments": "3",
+"mark": "striped lingering patch (`FX8-4`) after the parent mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper`"
+},
+"AT21-5": {
+"body": "Bloat Corpse (`EN14-5`)",
+"card": "Lingering Bile",
+"kind": "Short",
+"moments": "3",
+"mark": "striped lingering patch (`FX8-4`) after the parent mark",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Lingering Bile, LA3 Flanker, Skirmisher and Sapper`"
+},
+"AT22-1": {
+"body": "Jackal Raider (`EN16-2`)",
+"card": "Sand Ridges",
+"kind": "Short",
+"moments": "3",
+"mark": "neutral broken bracket (`FX9-3`) for the ridge",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT22-2": {
+"body": "Sandstone Golem (`EN16-3`)",
+"card": "Sand Ridges",
+"kind": "Short",
+"moments": "3",
+"mark": "neutral broken bracket (`FX9-3`) for the ridge",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT22-3": {
+"body": "Dune Scorpion (`EN17-1`)",
+"card": "Sand Ridges",
+"kind": "Short",
+"moments": "3",
+"mark": "neutral broken bracket (`FX9-3`) for the ridge",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT22-4": {
+"body": "Snow Stalker (`EN18-2`)",
+"card": "Shatter Shards",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`) for the shards",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper`"
+},
+"AT22-5": {
+"body": "Rime Javelineer (`EN18-4`)",
+"card": "Shatter Shards",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`) for the shards",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper`"
+},
+"AT22-6": {
+"body": "Shatter Wisp (`EN18-5`)",
+"card": "Shatter Shards",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`) for the shards",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Shatter Shards, LA5 Flanker, Skirmisher and Sapper`"
+},
+"AT23-1": {
+"body": "Hellhound (`EN20-2`)",
+"card": "Cinder Fall",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT23-2": {
+"body": "Obsidian Knight (`EN20-3`)",
+"card": "Cinder Fall",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT23-3": {
+"body": "Iron Juggernaut (`EN21-1`)",
+"card": "Cinder Fall",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger`"
+},
+"AT23-4": {
+"body": "Gloam Hound (EN30-2)",
+"card": "Fae Glamour: the copy and the step to its place (LR55)",
+"kind": "Short, with the step",
+"moments": "5",
+"mark": "the parent mark, drawn from the place the carrier stepped to; the copy has none",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`"
+},
+"AT23-5": {
+"body": "Will-o'-Wisp (EN30-4)",
+"card": "Fae Glamour: the copy and the step to its place (LR55)",
+"kind": "Short, with the step",
+"moments": "5",
+"mark": "the parent mark, drawn from the place the carrier stepped to; the copy has none",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`"
+},
+"AT23-6": {
+"body": "Glamour Changeling (EN31-1)",
+"card": "Fae Glamour: the copy and the step to its place (LR55)",
+"kind": "Short, with the step",
+"moments": "5",
+"mark": "the parent mark, drawn from the place the carrier stepped to; the copy has none",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`"
+},
+"AT24-1": {
+"body": "Marble Acolyte (EN36-1)",
+"card": "Geometric Formation",
+"kind": "Short",
+"moments": "3",
+"mark": "the parent mark, set on the formation",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger`"
+},
+"AT24-2": {
+"body": "Choir Cantor (EN36-4)",
+"card": "Geometric Formation",
+"kind": "Short",
+"moments": "3",
+"mark": "the parent mark, set on the formation",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger`"
+},
+"AT24-3": {
+"body": "Dawn Lancer (EN37-1)",
+"card": "Geometric Formation",
+"kind": "Short",
+"moments": "3",
+"mark": "the parent mark, set on the formation",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Geometric Formation, LA8 Swarmer, Skirmisher and Charger`"
+},
+"AT25-1": {
+"body": "Alpha Dire Wolf (`EN22-1`)",
+"card": "Triple Briar Lunge",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Triple Briar Lunge, Alpha Dire Wolf`"
+},
+"AT25-2": {
+"body": "Alpha Dire Wolf (`EN22-1`)",
+"card": "Pack Snarl",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Pack Snarl, Alpha Dire Wolf`"
+},
+"AT25-3": {
+"body": "Elder Briar Witch (`EN22-2`)",
+"card": "Crossed Hex-Wands",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Crossed Hex-Wands, Elder Briar Witch`"
+},
+"AT25-4": {
+"body": "Elder Briar Witch (`EN22-2`)",
+"card": "Briar Ring Call",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Briar Ring Call, Elder Briar Witch`"
+},
+"AT25-5": {
+"body": "Bile-Belly Troll (`EN23-1`)",
+"card": "Acid Stampede",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Acid Stampede, Bile-Belly Troll`"
+},
+"AT25-6": {
+"body": "Bile-Belly Troll (`EN23-1`)",
+"card": "Belly Belch",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Belly Belch, Bile-Belly Troll`"
+},
+"AT26-1": {
+"body": "Coven Mire-Witch (`EN23-2`)",
+"card": "Drowned Toll",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Drowned Toll, Coven Mire-Witch`"
+},
+"AT26-2": {
+"body": "Coven Mire-Witch (`EN23-2`)",
+"card": "Mire Grasp",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Mire Grasp, Coven Mire-Witch`"
+},
+"AT26-3": {
+"body": "Obsidian Scarab-Guard (`EN24-1`)",
+"card": "Obsidian Lance-Charge",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Obsidian Lance-Charge, Obsidian Scarab-Guard`"
+},
+"AT26-4": {
+"body": "Obsidian Scarab-Guard (`EN24-1`)",
+"card": "Horn-Toss Fissure",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Horn-Toss Fissure, Obsidian Scarab-Guard`"
+},
+"AT26-5": {
+"body": "Sun-Priestess (`EN24-2`)",
+"card": "Solar Standard",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Solar Standard, Sun-Priestess`"
+},
+"AT26-6": {
+"body": "Sun-Priestess (`EN24-2`)",
+"card": "Sunburst Split-Orb",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Sunburst Split-Orb, Sun-Priestess`"
+},
+"AT27-1": {
+"body": "Frost Giant Jarl (`EN25-1`)",
+"card": "Glacial Cleave",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Glacial Cleave, Frost Giant Jarl`"
+},
+"AT27-2": {
+"body": "Frost Giant Jarl (`EN25-1`)",
+"card": "Frost-Wake Drag",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Frost-Wake Drag, Frost Giant Jarl`"
+},
+"AT27-3": {
+"body": "Blizzard Caller (`EN25-2`)",
+"card": "Crystal Hail Fan",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Crystal Hail Fan, Blizzard Caller`"
+},
+"AT27-4": {
+"body": "Blizzard Caller (`EN25-2`)",
+"card": "Drift Summon",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Drift Summon, Blizzard Caller`"
+},
+"AT27-5": {
+"body": "Dread Champion (`EN26-1`)",
+"card": "Twin-Blade Rush",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Twin-Blade Rush, Dread Champion`"
+},
+"AT27-6": {
+"body": "Dread Champion (`EN26-1`)",
+"card": "X-Cleave Finish",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### X-Cleave Finish, Dread Champion`"
+},
+"AT28-1": {
+"body": "Brimstone Warlock (`EN26-2`)",
+"card": "Tri-Orb Barrage",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Tri-Orb Barrage, Brimstone Warlock`"
+},
+"AT28-2": {
+"body": "Brimstone Warlock (`EN26-2`)",
+"card": "Cinder Muster",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Cinder Muster, Brimstone Warlock`"
+},
+"AT28-3": {
+"body": "Huntsman of the Glade (EN32-1)",
+"card": "Glamour Spear-Vault",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Glamour Spear-Vault, Huntsman of the Glade`"
+},
+"AT28-4": {
+"body": "Huntsman of the Glade (EN32-1)",
+"card": "Chain-Snare Orbit",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Chain-Snare Orbit, Huntsman of the Glade`"
+},
+"AT28-5": {
+"body": "Huntsman of the Glade (EN32-1)",
+"card": "Fae Glamour step, its own three body keys (LR55): P1 the real lead foot planted, turned to the copy; P2 shoulders crossing the ribbons; P3 landed in the copy's footing",
+"kind": "Short",
+"moments": "3",
+"mark": "the parent mark only, from where it lands; the copy has none",
+"src": "`game-plan/ENEMIES-behaviours.md`, `#### Fae Glamour, LA7 Flanker, Skirmisher and Splitter`"
+},
+"AT28-6": {
+"body": "Lady of the Ring (EN32-2)",
+"card": "Fairy Ring Snare",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Fairy Ring Snare, Lady of the Ring`"
+},
+"AT28-7": {
+"body": "Lady of the Ring (EN32-2)",
+"card": "Armillary Ring-Volley",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Armillary Ring-Volley, Lady of the Ring`"
+},
+"AT29-1": {
+"body": "Judicator of the Gate (EN38-1)",
+"card": "Cardinal Bastion March",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Cardinal Bastion March, Judicator of the Gate`"
+},
+"AT29-2": {
+"body": "Judicator of the Gate (EN38-1)",
+"card": "Judgment Halberd-Cross",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Judgment Halberd-Cross, Judicator of the Gate`"
+},
+"AT29-3": {
+"body": "Seraph of the Choir (EN38-2)",
+"card": "Cardinal Choir Cross",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Cardinal Choir Cross, Seraph of the Choir`"
+},
+"AT29-4": {
+"body": "Seraph of the Choir (EN38-2)",
+"card": "Harmonic Cadence",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Harmonic Cadence, Seraph of the Choir`"
+},
+"AT84-1": {
+"body": "Siege-Breaker Ogre (`EN4-1`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Siege-Breaker Ogre (Breaker)`"
+},
+"AT84-2": {
+"body": "Brigand Quarrelmaster (`EN4-2`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Brigand Quarrelmaster (Marksman)`"
+},
+"AT84-3": {
+"body": "Powder-Badger (`EN4-3`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Powder-Badger (Bombardier)`"
+},
+"AT85-1": {
+"body": "Battlement Gargoyle (`EN5-1`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Battlement Gargoyle (Skylord)`"
+},
+"AT85-2": {
+"body": "Skull-Banner Warchief (`EN5-2`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)`"
+},
+"AT85-3": {
+"body": "Fox Plunder-Rider (`EN5-3`)",
+"card": "Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); the escape is on AT17",
+"kind": "Full",
+"moments": "15",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Fox Plunder-Rider (Runner)`"
+},
+"AT86-1": {
+"body": "Giant Boar Raider (`EN3-3`)",
+"card": "Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "14",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Boar Raider (giant of the Swarmer)`"
+},
+"AT86-2": {
+"body": "Giant Gargoyle Hound (`EN3-4`)",
+"card": "Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "14",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Gargoyle Hound (giant of the Pack Flanker)`"
+},
+"AT86-3": {
+"body": "Giant Battering Rammer (`EN3-5`)",
+"card": "Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92)",
+"kind": "Full",
+"moments": "14",
+"mark": "no danger mark",
+"src": "`game-plan/boss-cards/LA1-borderland-keep.md`, `## Giant Battering Rammer (giant of the Telegraphed Charger)`"
+},
+"AT87-1": {
+"body": "Castellan Vane (`EN6` take 2, Phase I)",
+"card": "March, K1 to K3 (K1 and K2 repeat while he marches; K3 once at the stop)",
+"kind": "Full",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane`, `March keys (AT87)`"
+},
+"AT87-2": {
+"body": "Castellan Vane (`EN6` take 2, Phase III)",
+"card": "Defeat, K1 to K6",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Borderland Keep: Castellan Vane`, `Death and reward`"
+},
+"EN44-1": {
+"desc": "Briar Huntmistress (Marksman)."
+},
+"EN44-2": {
+"desc": "Rotcap Sporemother (Bombardier)."
+},
+"EN44-3": {
+"desc": "Hollowmoon Owl (Skylord)."
+},
+"EN45-1": {
+"desc": "Wolfmother Thane (Warlord)."
+},
+"EN45-2": {
+"desc": "Reliquary Hart (Runner)."
+},
+"EN46-1": {
+"desc": "Giant Briar Thrall (giant of Swarmer)."
+},
+"EN46-2": {
+"desc": "Giant Dire Wolf (giant of Pack Flanker)."
+},
+"EN46-3": {
+"desc": "Giant Barkskin Treant (giant of Heavy Shieldbearer)."
+},
+"EN47-1": {
+"desc": "Drowned Colossus (Breaker)."
+},
+"EN47-2": {
+"desc": "Marsh-Gas Ferryman (Bombardier)."
+},
+"EN47-3": {
+"desc": "Bloodfen Mosquito Queen (Skylord)."
+},
+"EN48-1": {
+"desc": "Drowned Bell-Captain (Warlord)."
+},
+"EN48-2": {
+"desc": "Toadback Smuggler (Runner)."
+},
+"EN49-1": {
+"desc": "Giant Bog Drowned (giant of Swarmer)."
+},
+"EN49-2": {
+"desc": "Giant Marsh Leech (giant of Pack Flanker)."
+},
+"EN49-3": {
+"desc": "Giant Mire Troll (giant of Heavy Shieldbearer)."
+},
+"EN50-1": {
+"desc": "Jackal Sun-Archer (Marksman)."
+},
+"EN50-2": {
+"desc": "Cinder Dung-Roller (Bombardier)."
+},
+"EN50-3": {
+"desc": "Great Roc (Skylord)."
+},
+"EN51-1": {
+"desc": "Sand-Khan of the Jackals (Warlord)."
+},
+"EN51-2": {
+"desc": "Gold-Thief on a Sand Strider (Runner)."
+},
+"EN52-1": {
+"desc": "Giant Sand Skitterer (giant of Swarmer)."
+},
+"EN52-2": {
+"desc": "Giant Jackal Raider (giant of Pack Flanker)."
+},
+"EN52-3": {
+"desc": "Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3)."
+},
+"EN53-1": {
+"desc": "Avalanche Ettin (Breaker)."
+},
+"EN53-2": {
+"desc": "Frostbow Draugr (Marksman)."
+},
+"EN53-3": {
+"desc": "Icebound Mortarman (Bombardier)."
+},
+"EN54-1": {
+"desc": "Crag Wyvern Matriarch (Skylord)."
+},
+"EN54-2": {
+"desc": "Draugr Sled-Robber (Runner)."
+},
+"EN55-1": {
+"desc": "Giant Frost Draugr (giant of Swarmer)."
+},
+"EN55-2": {
+"desc": "Giant Snow Stalker (giant of Pack Flanker)."
+},
+"EN55-3": {
+"desc": "Giant Glacial Ram (giant of Telegraphed Charger)."
+},
+"EN56-1": {
+"desc": "Basalt Behemoth (Breaker)."
+},
+"EN56-2": {
+"desc": "Ruin Arbalester (Marksman)."
+},
+"EN56-3": {
+"desc": "Ember Wyrm (Skylord)."
+},
+"EN57-1": {
+"desc": "Marshal of Ruin (Warlord)."
+},
+"EN57-2": {
+"desc": "Ashen Tithe-Rider (Runner)."
+},
+"EN58-1": {
+"desc": "Giant Ash Thrall (giant of Swarmer)."
+},
+"EN58-2": {
+"desc": "Giant Hellhound (giant of Pack Flanker)."
+},
+"EN58-3": {
+"desc": "Giant Iron Juggernaut (giant of Telegraphed Charger)."
+},
+"AT30-1": {
+"body": "Hollow Sentinel (`EN22-3`)",
+"card": "Crossed Graft (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollow Sentinel (Breaker)`"
+},
+"AT30-2": {
+"body": "Briar Huntmistress (EN44-1)",
+"card": "Thorn Stakes (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Briar Huntmistress (Marksman)`"
+},
+"AT30-3": {
+"body": "Rotcap Sporemother (EN44-2)",
+"card": "Backdraft Bloom (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Rotcap Sporemother (Bombardier)`"
+},
+"AT31-1": {
+"body": "Hollowmoon Owl (EN44-3)",
+"card": "Bare-Wing Volley (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollowmoon Owl (Skylord)`"
+},
+"AT31-2": {
+"body": "Wolfmother Thane (EN45-1)",
+"card": "Broken Hunt Count (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Wolfmother Thane (Warlord)`"
+},
+"AT31-3": {
+"body": "Reliquary Hart (EN45-2)",
+"card": "Bramble Cutoff (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Reliquary Hart (Runner)`"
+},
+"AT32-1": {
+"body": "Giant Briar Thrall (EN46-1)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Briar Thrall (giant of Swarmer)`"
+},
+"AT32-2": {
+"body": "Giant Dire Wolf (EN46-2)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Giant Dire Wolf (giant of Pack Flanker)`"
+},
+"AT33-1": {
+"body": "Drowned Colossus (EN47-1)",
+"card": "Bellside Sinkhole (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Colossus (Breaker)`"
+},
+"AT33-2": {
+"body": "Fen Hydra-Spawn (`EN23-3`)",
+"card": "Acid Backwash (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Fen Hydra-Spawn (Marksman)`"
+},
+"AT33-3": {
+"body": "Marsh-Gas Ferryman (EN47-2)",
+"card": "False Moorings (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Marsh-Gas Ferryman (Bombardier)`"
+},
+"AT34-1": {
+"body": "Bloodfen Mosquito Queen (EN47-3)",
+"card": "Feeding Reach (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Bloodfen Mosquito Queen (Skylord)`"
+},
+"AT34-2": {
+"body": "Drowned Bell-Captain (EN48-1)",
+"card": "Empty-Bank Clapper (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Bell-Captain (Warlord)`"
+},
+"AT34-3": {
+"body": "Toadback Smuggler (EN48-2)",
+"card": "Committed Landing (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Toadback Smuggler (Runner)`"
+},
+"AT35-1": {
+"body": "Giant Bog Drowned (EN49-1)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Bog Drowned (giant of Swarmer)`"
+},
+"AT35-2": {
+"body": "Giant Marsh Leech (EN49-2)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Marsh Leech (giant of Pack Flanker)`"
+},
+"AT35-3": {
+"body": "Giant Mire Troll (EN49-3)",
+"card": "G4 Bulwark Slam (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring with rear gap",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Giant Mire Troll (giant of Heavy Shieldbearer)`"
+},
+"AT36-1": {
+"body": "Giant Dune Scorpion (`EN24-3`)",
+"card": "Venom Spray (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Dune Scorpion (Breaker)`"
+},
+"AT36-2": {
+"body": "Jackal Sun-Archer (EN50-1)",
+"card": "Sun-Mirror Flank (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Jackal Sun-Archer (Marksman)`"
+},
+"AT36-3": {
+"body": "Cinder Dung-Roller (EN50-2)",
+"card": "Chain Blast (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Cinder Dung-Roller (Bombardier)`"
+},
+"AT37-1": {
+"body": "Great Roc (EN50-3)",
+"card": "Buck the Downdraft (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Great Roc (Skylord)`"
+},
+"AT37-2": {
+"body": "Sand-Khan of the Jackals (EN51-1)",
+"card": "Outrider Fork (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Sand-Khan of the Jackals (Warlord)`"
+},
+"AT37-3": {
+"body": "Gold-Thief on a Sand Strider (EN51-2)",
+"card": "Sand-Plunge Collapse (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Gold-Thief on a Sand Strider (Runner)`"
+},
+"AT38-1": {
+"body": "Giant Sand Skitterer (EN52-1)",
+"card": "G1 Carapace Chitter (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Sand Skitterer (giant of Swarmer)`"
+},
+"AT38-2": {
+"body": "Giant Jackal Raider (EN52-2)",
+"card": "G2 Dune-Pack Zigzag (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Jackal Raider (giant of Pack Flanker)`"
+},
+"AT38-3": {
+"body": "Giant Sandstone Golem (EN52-3)",
+"card": "G4 Monolith Drop (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring with rear gap",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3)`"
+},
+"AT39-1": {
+"body": "Avalanche Ettin (EN53-1)",
+"card": "Two-Head Quarrel (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Avalanche Ettin (Breaker)`"
+},
+"AT39-2": {
+"body": "Frostbow Draugr (EN53-2)",
+"card": "Wall-Shatter Ricochet (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Frostbow Draugr (Marksman)`"
+},
+"AT39-3": {
+"body": "Icebound Mortarman (EN53-3)",
+"card": "Ice-Spike Box-In (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Icebound Mortarman (Bombardier)`"
+},
+"AT40-1": {
+"body": "Crag Wyvern Matriarch (EN54-1)",
+"card": "Interruptible Frost Breath (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Crag Wyvern Matriarch (Skylord)`"
+},
+"AT40-2": {
+"body": "Mammoth Bull (`EN25-3`)",
+"card": "Platform Crew (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Mammoth Bull (Warlord)`"
+},
+"AT40-3": {
+"body": "Draugr Sled-Robber (EN54-2)",
+"card": "Cut Loose (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Draugr Sled-Robber (Runner)`"
+},
+"AT41-1": {
+"body": "Giant Frost Draugr (EN55-1)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Frost Draugr (giant of Swarmer)`"
+},
+"AT41-2": {
+"body": "Giant Snow Stalker (EN55-2)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Snow Stalker (giant of Pack Flanker)`"
+},
+"AT41-3": {
+"body": "Giant Glacial Ram (EN55-3)",
+"card": "G3 Wall Breaker (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-3`) and end Landing ring",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Giant Glacial Ram (giant of Telegraphed Charger)`"
+},
+"AT42-1": {
+"body": "Basalt Behemoth (EN56-1)",
+"card": "Cracked Step Plates (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Basalt Behemoth (Breaker)`"
+},
+"AT42-2": {
+"body": "Ruin Arbalester (EN56-2)",
+"card": "Slag-Fused Groove (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ruin Arbalester (Marksman)`"
+},
+"AT42-3": {
+"body": "Twin Forge-Wardens (`EN26-3` take 2)",
+"card": "Crossfire (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Twin Forge-Wardens (Bombardier)`"
+},
+"AT43-1": {
+"body": "Ember Wyrm (EN56-3)",
+"card": "Shatter the Hot Slab (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ember Wyrm (Skylord)`"
+},
+"AT43-2": {
+"body": "Marshal of Ruin (EN57-1)",
+"card": "Empty the Banner (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Marshal of Ruin (Warlord)`"
+},
+"AT43-3": {
+"body": "Ashen Tithe-Rider (EN57-2)",
+"card": "Molten Trail and Greed Turn (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ashen Tithe-Rider (Runner)`"
+},
+"AT44-1": {
+"body": "Giant Ash Thrall (EN58-1)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Ash Thrall (giant of Swarmer)`"
+},
+"AT44-2": {
+"body": "Giant Hellhound (EN58-2)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Hellhound (giant of Pack Flanker)`"
+},
+"AT44-3": {
+"body": "Giant Iron Juggernaut (EN58-3)",
+"card": "G3 Wall Breaker (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-3`) and end Landing ring",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Giant Iron Juggernaut (giant of Telegraphed Charger)`"
+},
+"AT45-1": {
+"body": "Briar Boggart (EN33-1)",
+"card": "Standing Stone (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Briar Boggart (Breaker)`"
+},
+"AT45-2": {
+"body": "Lantern Courtier (EN33-2)",
+"card": "Follow Her Through (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Lantern Courtier (Marksman)`"
+},
+"AT45-3": {
+"body": "Spore Duchess (EN33-3)",
+"card": "Trample the Buds (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Spore Duchess (Bombardier)`"
+},
+"AT46-1": {
+"body": "Death's-Head Moth (EN34-1)",
+"card": "Lost in the Dust (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Death's-Head Moth (Skylord)`"
+},
+"AT46-2": {
+"body": "Hollow Herald (EN34-2)",
+"card": "Between the Stilts (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Hollow Herald (Warlord)`"
+},
+"AT46-3": {
+"body": "Gilded Hob-King (EN34-3)",
+"card": "Pin the Shadow (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Gilded Hob-King (Runner)`"
+},
+"AT47-1": {
+"body": "Giant Redcap Cutthroat (EN32-3)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Redcap Cutthroat (giant of the Swarmer)`"
+},
+"AT47-2": {
+"body": "Giant Gloam Hound (EN32-4)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Gloam Hound (giant of the Pack Flanker)`"
+},
+"AT47-3": {
+"body": "Giant Gloam Hound (EN32-4)",
+"card": "Fae Glamour step, its own three body keys (LR55): folding into streaks; stretched along the step ribbon; landing in the copy's place",
+"kind": "Short",
+"moments": "3",
+"mark": "the parent mark only, from where it lands; the copy has none",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Gloam Hound (giant of the Pack Flanker)`"
+},
+"AT47-4": {
+"body": "Giant Blackthorn Knight (EN32-5)",
+"card": "G4 Bulwark Slam (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring with rear gap",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Giant Blackthorn Knight (giant of the Heavy)`"
+},
+"AT48-1": {
+"body": "Colossus of the Gate (EN39-1)",
+"card": "Loose Drum (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Colossus of the Gate (Breaker)`"
+},
+"AT48-2": {
+"body": "Arbiter of Rays (EN39-2)",
+"card": "Fixed Angles (signature), with the boss's own reaction as a fourth moment (LR92), and a fifth, the sidestep (a sideways walk with the halo grinding), from the card's `Signature poses` row",
+"kind": "Short",
+"moments": "5",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Arbiter of Rays (Marksman)`"
+},
+"AT48-3": {
+"body": "Thurifer (EN39-3)",
+"card": "Snag the Chain (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Thurifer (Bombardier)`"
+},
+"AT49-1": {
+"body": "Seraph of the Long Watch (EN40-1)",
+"card": "Keep the Head (signature), with the boss's own reaction as a fourth moment (LR92), and a fifth, the headless travel pose, from the card's `Signature poses` row",
+"kind": "Short",
+"moments": "5",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Seraph of the Long Watch (Skylord)`"
+},
+"AT49-2": {
+"body": "Hierarch of the Host (EN40-2)",
+"card": "Break the Square (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Hierarch of the Host (Warlord)`"
+},
+"AT49-3": {
+"body": "Treasury Chariot (EN40-3)",
+"card": "Rails (signature), with the boss's own reaction as a fourth moment (LR92)",
+"kind": "Short",
+"moments": "4",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Treasury Chariot (Runner)`"
+},
+"AT50-1": {
+"body": "Giant Marble Acolyte (EN38-3)",
+"card": "G1 Warcry Rally (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring and dashed entry marks (`FX9-2`)",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Marble Acolyte (giant of the Swarmer)`"
+},
+"AT50-2": {
+"body": "Giant Sun-Wheel (EN38-4)",
+"card": "G2 Pounce Chain (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`), three lanes",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Sun-Wheel (giant of the Pack Flanker)`"
+},
+"AT50-3": {
+"body": "Giant Dawn Lancer (EN38-5)",
+"card": "G3 Wall Breaker (giant move)",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-3`) and end Landing ring",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Giant Dawn Lancer (giant of the Telegraphed Charger)`"
+},
+"PR12-1": {
+"desc": "Borderland Keep: sharpened stakes and torn blue banners."
+},
+"PR12-2": {
+"desc": "Blackwood Weald: black thorn hedge."
+},
+"PR12-3": {
+"desc": "Blighted Mire: rotten pilings in a ring of mist."
+},
+"PR12-4": {
+"desc": "Scorched Wastes: whirling sand wall."
+},
+"PR12-5": {
+"desc": "Frostpeak Pass: jagged ice shards."
+},
+"PR12-6": {
+"desc": "Ashen Citadel: a fence of iron spikes with embers."
+},
+"PR13-1": {
+"desc": "Neutral graft seam."
+},
+"PR13-2": {
+"desc": "Split reserve icons."
+},
+"PR13-3": {
+"desc": "Striped patches, the Weald variant of `FX8-4`."
+},
+"PR14-1": {
+"desc": "Neutral hole."
+},
+"PR14-2": {
+"desc": "Feeding rim and bank marks."
+},
+"PR14-3": {
+"desc": "Submerged wake."
+},
+"PR14-4": {
+"desc": "Stripe variants, the Mire variant of `FX8-4`."
+},
+"PR15-1": {
+"desc": "Two bronze sun-mirror arena props."
+},
+"PR15-2": {
+"desc": "Linked Outrider gold pennant and tether-ribbon."
+},
+"PR15-3": {
+"desc": "Ignited Cinder Husk state."
+},
+"PR15-4": {
+"desc": "Neutral burrow-dig swirl."
+},
+"PR15-5": {
+"desc": "Streaming tan sand downdraft cone."
+},
+"PR16-1": {
+"desc": "Ettin 120 degree pale-blue blind-side arc."
+},
+"PR16-2": {
+"desc": "Wall-rebound shard Bolt line glow."
+},
+"PR16-3": {
+"desc": "1.0 L solid ice-spike clusters."
+},
+"PR16-4": {
+"desc": "Mortarman frost lock ring."
+},
+"PR16-5": {
+"desc": "Sled-Robber neutral trace-release ring."
+},
+"PR17-1": {
+"desc": "Basalt step plates: hot; cooled grey (two states, as the card names them) (2 pictures)."
+},
+"PR17-2": {
+"desc": "20 degree M2 heat-band wedge and white-hot jammed groove glow."
+},
+"PR17-3": {
+"desc": "Crossfire pale-gold foot rim."
+},
+"PR17-4": {
+"desc": "Cracked molten slab with smoke vent."
+},
+"PR17-5": {
+"desc": "3.0 L Marshal banner aura ring and 0.9 L ember rifts."
+},
+"PR17-6": {
+"desc": "Cooling molten-gold puddles."
+},
+"PR18-1": {
+"desc": "Planted spiral stone and its ivory-edged lee strip."
+},
+"PR18-2": {
+"desc": "Vine arch pair with silver thread; its 0.25 s wilt (two states) (2 pictures)."
+},
+"PR18-3": {
+"desc": "Bud with dotted growth circle; its crush puff (two states) (2 pictures)."
+},
+"PR18-4": {
+"desc": "Harmless dust cloud haze."
+},
+"PR18-5": {
+"desc": "Stilt silk arch."
+},
+"PR18-6": {
+"desc": "Tiny toadstool entry rings."
+},
+"PR19-1": {
+"desc": "The Courtier's exit hoof-mark, a small silver hoof-mark on the moss 1.0 L behind her."
+},
+"PR19-2": {
+"desc": "Burr patch."
+},
+"PR19-3": {
+"desc": "Blackthorn patch."
+},
+"PR19-4": {
+"desc": "The Hob-King's stretched shadow, an effect."
+},
+"PR20-1": {
+"desc": "Dawn Compass floor inlay."
+},
+"PR20-2": {
+"desc": "Loose drum and its neutral roll line; its break into gold dust (two states) (2 pictures)."
+},
+"PR20-3": {
+"desc": "Four-gap Quake band."
+},
+"PR20-4": {
+"desc": "Compass bearing glints on the halo."
+},
+"PR20-5": {
+"desc": "Censer chain line; its haul-back refill (two states) (2 pictures)."
+},
+"PR20-6": {
+"desc": "Watch hand line."
+},
+"PR21-1": {
+"desc": "Statue head on the floor; the new head forming in the Seraph's arms from gold light (two states) (2 pictures)."
+},
+"PR21-2": {
+"desc": "Guard square posts and shield gap."
+},
+"PR21-3": {
+"desc": "Astrolabe alignment."
+},
+"PR21-4": {
+"desc": "Rail network and junction glint."
+},
+"PR21-5": {
+"desc": "Gilt nail patch."
+},
+"PR21-6": {
+"desc": "The Arbiter's gold spark patch."
+},
+"EN59-1": {
+"desc": "Phase II."
+},
+"EN59-2": {
+"desc": "Phase III."
+},
+"EN60-1": {
+"desc": "Phase II."
+},
+"EN60-2": {
+"desc": "Phase III."
+},
+"EN61-1": {
+"desc": "Phase II."
+},
+"EN61-2": {
+"desc": "Phase III."
+},
+"EN62-1": {
+"desc": "Phase II."
+},
+"EN62-2": {
+"desc": "Phase III."
+},
+"EN63-1": {
+"desc": "Phase II."
+},
+"EN63-2": {
+"desc": "Phase III."
+},
+"AT51-1": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W1 Antler Rush",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W1. Antler Rush, The Horned Warden`"
+},
+"AT51-2": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W2 Crooked Axe",
+"kind": "Short",
+"moments": "3",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W2. Crooked Axe, The Horned Warden`"
+},
+"AT51-3": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W3 Root Snare",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W3. Root Snare, The Horned Warden`"
+},
+"AT51-4": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W4 Call the Hunt",
+"kind": "Short",
+"moments": "3",
+"mark": "dashed entry marks (`FX9-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W4. Call the Hunt, The Horned Warden`"
+},
+"AT52-1": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W5 Cut Down the Trail",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W5. Cut Down the Trail, The Horned Warden`"
+},
+"AT52-2": {
+"body": "The Horned Warden (phase as the card: `EN22-4`, EN59-1, EN59-2)",
+"card": "W6 Crown in the Oak",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### W6. Crown in the Oak, The Horned Warden`"
+},
+"AT52-3": {
+"body": "The Horned Warden (`EN22-4` to EN59-1)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden`"
+},
+"AT52-4": {
+"body": "The Horned Warden (EN59-1 to EN59-2)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden`"
+},
+"AT53-1": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B1 Anchor Fall",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B1. Anchor Fall, The Drowned Baron`"
+},
+"AT53-2": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B2 Bog Gates",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring (`FX6-8`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B2. Bog Gates, The Drowned Baron`"
+},
+"AT53-3": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B3 Mire Breath",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B3. Mire Breath, The Drowned Baron`"
+},
+"AT53-4": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B4 Undertow Mooring",
+"kind": "Short",
+"moments": "3",
+"mark": "Stampede lane (`FX6-4`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B4. Undertow Mooring, The Drowned Baron`"
+},
+"AT54-1": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B5 The Toll Returns",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Shockwave ring (`FX6-8`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B5. The Toll Returns, The Drowned Baron`"
+},
+"AT54-2": {
+"body": "The Drowned Baron (phase as the card: `EN23-4`, EN60-1, EN60-2)",
+"card": "B6 Empty Basin",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### B6. Empty Basin, The Drowned Baron`"
+},
+"AT54-3": {
+"body": "The Drowned Baron (`EN23-4` to EN60-1)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron`"
+},
+"AT54-4": {
+"body": "The Drowned Baron (EN60-1 to EN60-2)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron`"
+},
+"AT55-1": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D1 Twin Pillar Sight",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D1. Twin Pillar Sight, Pharaoh of Dust`"
+},
+"AT55-2": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D2 Sandstorm Wall",
+"kind": "Short",
+"moments": "3",
+"mark": "Stampede lane (`FX6-4`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D2. Sandstorm Wall, Pharaoh of Dust`"
+},
+"AT55-3": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D3 Beneath the Crown",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D3. Beneath the Crown, Pharaoh of Dust`"
+},
+"AT56-1": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D4 Sarcophagus Mouth",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D4. Sarcophagus Mouth, Pharaoh of Dust`"
+},
+"AT56-2": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D5 Crossed Horizons",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D5. Crossed Horizons, Pharaoh of Dust`"
+},
+"AT56-3": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D6 The Two Sand Glasses",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D6. The Two Sand Glasses, Pharaoh of Dust`"
+},
+"AT57-1": {
+"body": "Pharaoh of Dust (phase as the card: `EN24-4`, EN61-1, EN61-2)",
+"card": "D7 Pillars of the Last Door",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### D7. Pillars of the Last Door, Pharaoh of Dust`"
+},
+"AT57-2": {
+"body": "Pharaoh of Dust (`EN24-4` to EN61-1)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust`"
+},
+"AT57-3": {
+"body": "Pharaoh of Dust (EN61-1 to EN61-2)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust`"
+},
+"AT58-1": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F1 Boreal Sweep",
+"kind": "Short",
+"moments": "3",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F1. Boreal Sweep, The Winter Sovereign`"
+},
+"AT58-2": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F2 Needles in the Snow",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F2. Needles in the Snow, The Winter Sovereign`"
+},
+"AT58-3": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F3 Glacier Draws In",
+"kind": "Short",
+"moments": "3",
+"mark": "neutral broken bracket (`FX9-3`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F3. Glacier Draws In, The Winter Sovereign`"
+},
+"AT59-1": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F4 Low Diamonds",
+"kind": "Short",
+"moments": "3",
+"mark": "Charge lane (`FX6-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F4. Low Diamonds, The Winter Sovereign`"
+},
+"AT59-2": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F5 Glass Faults",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F5. Glass Faults, The Winter Sovereign`"
+},
+"AT59-3": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F6 Avalanche Gate",
+"kind": "Short",
+"moments": "3",
+"mark": "Shockwave ring (`FX6-8`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F6. Avalanche Gate, The Winter Sovereign`"
+},
+"AT60-1": {
+"body": "The Winter Sovereign (phase as the card: `EN25-4`, EN62-1, EN62-2)",
+"card": "F7 Crown of Rime",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Shockwave ring (`FX6-8`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### F7. Crown of Rime, The Winter Sovereign`"
+},
+"AT60-2": {
+"body": "The Winter Sovereign (`EN25-4` to EN62-1)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign`"
+},
+"AT60-3": {
+"body": "The Winter Sovereign (EN62-1 to EN62-2)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign`"
+},
+"AT61-1": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A1 Furnace Lance",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Charge lane (`FX6-2`) and the rear spark Cone (`FX8-1`), marked before the stop",
+"src": "`game-plan/ENEMIES-lords.md`, `### A1. Furnace Lance, The Ashen Monarch`"
+},
+"AT61-2": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A2 Iron Thurible",
+"kind": "Short",
+"moments": "3",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A2. Iron Thurible, The Ashen Monarch`"
+},
+"AT61-3": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A3 Bellows Close",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Shockwave ring (`FX6-8`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A3. Bellows Close, The Ashen Monarch`"
+},
+"AT62-1": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A4 Rake the Furnace",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A4. Rake the Furnace, The Ashen Monarch`"
+},
+"AT62-2": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A5 Ember Litany",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Landing ring (`FX6-7`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A5. Ember Litany, The Ashen Monarch`"
+},
+"AT62-3": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A6 Hung Chain",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Landing ring disk (`FX6-7`) and Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A6. Hung Chain, The Ashen Monarch`"
+},
+"AT63-1": {
+"body": "The Ashen Monarch (phase as the card: `EN26-4` take 2, EN63-1, EN63-2)",
+"card": "A7 Last Draught",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Stampede lane (`FX6-5`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### A7. Last Draught, The Ashen Monarch`"
+},
+"AT63-2": {
+"body": "The Ashen Monarch (`EN26-4` take 2 to EN63-1)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch`"
+},
+"AT63-3": {
+"body": "The Ashen Monarch (EN63-1 to EN63-2)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch`"
+},
+"AT64-1": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G1 Thorn Courtesy",
+"kind": "Short",
+"moments": "3",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G1. Thorn Courtesy, The Gloaming Queen`"
+},
+"AT64-2": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G2 Mirror Court",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G2. Mirror Court, The Gloaming Queen`"
+},
+"AT64-3": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G3 Bad Ground for Dancing",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G3. Bad Ground for Dancing, The Gloaming Queen`"
+},
+"AT64-4": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G4 Loose the Pale Hunt",
+"kind": "Short",
+"moments": "3",
+"mark": "dashed entry marks (`FX9-2`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G4. Loose the Pale Hunt, The Gloaming Queen`"
+},
+"AT65-1": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G5 Kindly Lie",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G5. Kindly Lie, The Gloaming Queen`"
+},
+"AT65-2": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G6 Thorn Through Glass",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G6. Thorn Through Glass, The Gloaming Queen`"
+},
+"AT65-3": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G7 Silver Footfall",
+"kind": "Short",
+"moments": "3",
+"mark": "Landing ring (`FX6-6`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G7. Silver Footfall, The Gloaming Queen`"
+},
+"AT66-1": {
+"body": "The Gloaming Queen (phase as the card: EN35-1, EN35-2, EN35-3)",
+"card": "G8 Last Court",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### G8. Last Court, The Gloaming Queen`"
+},
+"AT66-2": {
+"body": "The Gloaming Queen (EN35-1 to EN35-2)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen`"
+},
+"AT66-3": {
+"body": "The Gloaming Queen (EN35-2 to EN35-3)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen`"
+},
+"AT67-1": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R1 Justiciar Point",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R1. Justiciar Point, The Dawn Archon`"
+},
+"AT67-2": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R2 Divide the Terrace",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R2. Divide the Terrace, The Dawn Archon`"
+},
+"AT67-3": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R3 Procession of Blades",
+"kind": "Short",
+"moments": "3",
+"mark": "Stampede lane (`FX6-5`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R3. Procession of Blades, The Dawn Archon`"
+},
+"AT67-4": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R4 Marble Sentence",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Stampede lane (`FX6-5`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R4. Marble Sentence, The Dawn Archon`"
+},
+"AT68-1": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R5 The Three Edicts",
+"kind": "Short, every beat",
+"moments": "5",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R5. The Three Edicts, The Dawn Archon`"
+},
+"AT68-2": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R6 First Light",
+"kind": "Short, every beat",
+"moments": "4",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R6. First Light, The Dawn Archon`"
+},
+"AT68-3": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R7 Hinge Line",
+"kind": "Short",
+"moments": "3",
+"mark": "Bolt line (`FX6-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R7. Hinge Line, The Dawn Archon`"
+},
+"AT69-1": {
+"body": "The Dawn Archon (phase as the card: EN41-1, EN41-2, EN41-3)",
+"card": "R8 A Terrace Apart",
+"kind": "Short",
+"moments": "3",
+"mark": "Cone (`FX8-1`)",
+"src": "`game-plan/ENEMIES-lords.md`, `### R8. A Terrace Apart, The Dawn Archon`"
+},
+"AT69-2": {
+"body": "The Dawn Archon (EN41-1 to EN41-2)",
+"card": "First phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon`"
+},
+"AT69-3": {
+"body": "The Dawn Archon (EN41-2 to EN41-3)",
+"card": "Second phase change",
+"kind": "Short",
+"moments": "3",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon`"
+},
+"AT88-1": {
+"body": "The Horned Warden (EN59-2, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blackwood Weald: The Horned Warden`, `Death and reward`"
+},
+"AT88-2": {
+"body": "The Drowned Baron (EN60-2, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Blighted Mire: The Drowned Baron`, `Death and reward`"
+},
+"AT88-3": {
+"body": "Pharaoh of Dust (EN61-2, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Scorched Wastes: Pharaoh of Dust`, `Death and reward`"
+},
+"AT88-4": {
+"body": "The Winter Sovereign (EN62-2, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Frostpeak Pass: The Winter Sovereign`, `Death and reward`"
+},
+"AT89-1": {
+"body": "The Ashen Monarch (EN63-2, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Ashen Citadel: The Ashen Monarch`, `Death and reward`"
+},
+"AT89-2": {
+"body": "The Gloaming Queen (EN35-3, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Gloaming Glade: The Gloaming Queen`, `Death and reward`"
+},
+"AT89-3": {
+"body": "The Dawn Archon (EN41-3, phase III)",
+"card": "Defeat, K1 to K6 (LR92)",
+"kind": "Full",
+"moments": "6",
+"mark": "no danger mark",
+"src": "`game-plan/ENEMIES-lords.md`, `## Dawnreach Terrace: The Dawn Archon`, `Death and reward`"
+},
+"EN64-1": {
+"desc": "Hollow Sentinel, stronger form."
+},
+"EN64-2": {
+"desc": "Briar Huntmistress, stronger form."
+},
+"EN64-3": {
+"desc": "Rotcap Sporemother, stronger form."
+},
+"EN65-1": {
+"desc": "Hollowmoon Owl, stronger form."
+},
+"EN65-2": {
+"desc": "Wolfmother Thane, stronger form."
+},
+"EN65-3": {
+"desc": "Reliquary Hart, stronger form."
+},
+"EN66-1": {
+"desc": "Drowned Colossus, stronger form."
+},
+"EN66-2": {
+"desc": "Fen Hydra-Spawn, stronger form."
+},
+"EN66-3": {
+"desc": "Marsh-Gas Ferryman, stronger form."
+},
+"EN67-1": {
+"desc": "Bloodfen Mosquito Queen, stronger form."
+},
+"EN67-2": {
+"desc": "Drowned Bell-Captain, stronger form."
+},
+"EN67-3": {
+"desc": "Toadback Smuggler, stronger form."
+},
+"EN68-1": {
+"desc": "Giant Dune Scorpion, stronger form."
+},
+"EN68-2": {
+"desc": "Jackal Sun-Archer, stronger form."
+},
+"EN68-3": {
+"desc": "Cinder Dung-Roller, stronger form."
+},
+"EN69-1": {
+"desc": "Great Roc, stronger form."
+},
+"EN69-2": {
+"desc": "Sand-Khan of the Jackals, stronger form."
+},
+"EN69-3": {
+"desc": "Gold-Thief on a Sand Strider, stronger form."
+},
+"EN70-1": {
+"desc": "Avalanche Ettin, stronger form."
+},
+"EN70-2": {
+"desc": "Frostbow Draugr, stronger form."
+},
+"EN70-3": {
+"desc": "Icebound Mortarman, stronger form."
+},
+"EN71-1": {
+"desc": "Crag Wyvern Matriarch, stronger form."
+},
+"EN71-2": {
+"desc": "Mammoth Bull, stronger form."
+},
+"EN71-3": {
+"desc": "Draugr Sled-Robber, stronger form."
+},
+"EN72-1": {
+"desc": "Basalt Behemoth, stronger form."
+},
+"EN72-2": {
+"desc": "Ruin Arbalester, stronger form."
+},
+"EN72-3": {
+"desc": "Twin Forge-Wardens, stronger form."
+},
+"EN73-1": {
+"desc": "Ember Wyrm, stronger form."
+},
+"EN73-2": {
+"desc": "Marshal of Ruin, stronger form."
+},
+"EN73-3": {
+"desc": "Ashen Tithe-Rider, stronger form."
+},
+"EN74-1": {
+"desc": "Briar Boggart, stronger form."
+},
+"EN74-2": {
+"desc": "Lantern Courtier, stronger form."
+},
+"EN74-3": {
+"desc": "Spore Duchess, stronger form."
+},
+"EN75-1": {
+"desc": "Death's-Head Moth, stronger form."
+},
+"EN75-2": {
+"desc": "Hollow Herald, stronger form."
+},
+"EN75-3": {
+"desc": "Gilded Hob-King, stronger form."
+},
+"EN76-1": {
+"desc": "Colossus of the Gate, stronger form."
+},
+"EN76-2": {
+"desc": "Arbiter of Rays, stronger form."
+},
+"EN76-3": {
+"desc": "Thurifer, stronger form."
+},
+"EN77-1": {
+"desc": "Seraph of the Long Watch, stronger form."
+},
+"EN77-2": {
+"desc": "Hierarch of the Host, stronger form."
+},
+"EN77-3": {
+"desc": "Treasury Chariot, stronger form."
+},
+"AT70-1": {
+"body": "Hollow Sentinel, stronger (EN64-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollow Sentinel (Breaker)`"
+},
+"AT70-2": {
+"body": "Briar Huntmistress, stronger (EN64-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Briar Huntmistress (Marksman)`"
+},
+"AT70-3": {
+"body": "Rotcap Sporemother, stronger (EN64-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Rotcap Sporemother (Bombardier)`"
+},
+"AT71-1": {
+"body": "Hollowmoon Owl, stronger (EN65-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Hollowmoon Owl (Skylord)`"
+},
+"AT71-2": {
+"body": "Wolfmother Thane, stronger (EN65-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Wolfmother Thane (Warlord)`"
+},
+"AT71-3": {
+"body": "Reliquary Hart, stronger (EN65-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA2-blackwood-weald.md`, `### Reliquary Hart (Runner)`"
+},
+"AT72-1": {
+"body": "Drowned Colossus, stronger (EN66-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Colossus (Breaker)`"
+},
+"AT72-2": {
+"body": "Fen Hydra-Spawn, stronger (EN66-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Fen Hydra-Spawn (Marksman)`"
+},
+"AT72-3": {
+"body": "Marsh-Gas Ferryman, stronger (EN66-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Marsh-Gas Ferryman (Bombardier)`"
+},
+"AT73-1": {
+"body": "Bloodfen Mosquito Queen, stronger (EN67-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Bloodfen Mosquito Queen (Skylord)`"
+},
+"AT73-2": {
+"body": "Drowned Bell-Captain, stronger (EN67-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Drowned Bell-Captain (Warlord)`"
+},
+"AT73-3": {
+"body": "Toadback Smuggler, stronger (EN67-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA3-blighted-mire.md`, `### Toadback Smuggler (Runner)`"
+},
+"AT74-1": {
+"body": "Giant Dune Scorpion, stronger (EN68-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Giant Dune Scorpion (Breaker)`"
+},
+"AT74-2": {
+"body": "Jackal Sun-Archer, stronger (EN68-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Jackal Sun-Archer (Marksman)`"
+},
+"AT74-3": {
+"body": "Cinder Dung-Roller, stronger (EN68-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Cinder Dung-Roller (Bombardier)`"
+},
+"AT75-1": {
+"body": "Great Roc, stronger (EN69-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Great Roc (Skylord)`"
+},
+"AT75-2": {
+"body": "Sand-Khan of the Jackals, stronger (EN69-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Sand-Khan of the Jackals (Warlord)`"
+},
+"AT75-3": {
+"body": "Gold-Thief on a Sand Strider, stronger (EN69-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA4-scorched-wastes.md`, `### Gold-Thief on a Sand Strider (Runner)`"
+},
+"AT76-1": {
+"body": "Avalanche Ettin, stronger (EN70-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Avalanche Ettin (Breaker)`"
+},
+"AT76-2": {
+"body": "Frostbow Draugr, stronger (EN70-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Frostbow Draugr (Marksman)`"
+},
+"AT76-3": {
+"body": "Icebound Mortarman, stronger (EN70-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Icebound Mortarman (Bombardier)`"
+},
+"AT77-1": {
+"body": "Crag Wyvern Matriarch, stronger (EN71-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Crag Wyvern Matriarch (Skylord)`"
+},
+"AT77-2": {
+"body": "Mammoth Bull, stronger (EN71-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Mammoth Bull (Warlord)`"
+},
+"AT77-3": {
+"body": "Draugr Sled-Robber, stronger (EN71-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA5-frostpeak-pass.md`, `### Draugr Sled-Robber (Runner)`"
+},
+"AT78-1": {
+"body": "Basalt Behemoth, stronger (EN72-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Basalt Behemoth (Breaker)`"
+},
+"AT78-2": {
+"body": "Ruin Arbalester, stronger (EN72-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ruin Arbalester (Marksman)`"
+},
+"AT78-3": {
+"body": "Twin Forge-Wardens, stronger (EN72-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Twin Forge-Wardens (Bombardier)`"
+},
+"AT79-1": {
+"body": "Ember Wyrm, stronger (EN73-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ember Wyrm (Skylord)`"
+},
+"AT79-2": {
+"body": "Marshal of Ruin, stronger (EN73-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Marshal of Ruin (Warlord)`"
+},
+"AT79-3": {
+"body": "Ashen Tithe-Rider, stronger (EN73-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA6-ashen-citadel.md`, `### Ashen Tithe-Rider (Runner)`"
+},
+"AT80-1": {
+"body": "Briar Boggart, stronger (EN74-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Briar Boggart (Breaker)`"
+},
+"AT80-2": {
+"body": "Lantern Courtier, stronger (EN74-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Lantern Courtier (Marksman)`"
+},
+"AT80-3": {
+"body": "Spore Duchess, stronger (EN74-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Spore Duchess (Bombardier)`"
+},
+"AT81-1": {
+"body": "Death's-Head Moth, stronger (EN75-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Death's-Head Moth (Skylord)`"
+},
+"AT81-2": {
+"body": "Hollow Herald, stronger (EN75-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Hollow Herald (Warlord)`"
+},
+"AT81-3": {
+"body": "Gilded Hob-King, stronger (EN75-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA7-gloaming-glade.md`, `## Gilded Hob-King (Runner)`"
+},
+"AT82-1": {
+"body": "Colossus of the Gate, stronger (EN76-1)",
+"card": "B4 Twin Charge, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Colossus of the Gate (Breaker)`"
+},
+"AT82-2": {
+"body": "Arbiter of Rays, stronger (EN76-2)",
+"card": "M4 Bolt Wall, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Arbiter of Rays (Marksman)`"
+},
+"AT82-3": {
+"body": "Thurifer, stronger (EN76-3)",
+"card": "Bo4 Great Barrel, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Thurifer (Bombardier)`"
+},
+"AT83-1": {
+"body": "Seraph of the Long Watch, stronger (EN77-1)",
+"card": "S4 Cross Swoop, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Seraph of the Long Watch (Skylord)`"
+},
+"AT83-2": {
+"body": "Hierarch of the Host, stronger (EN77-2)",
+"card": "W4 Muster Line, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Hierarch of the Host (Warlord)`"
+},
+"AT83-3": {
+"body": "Treasury Chariot, stronger (EN77-3)",
+"card": "R4 Cart Fishtail, as the land dresses it",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/boss-cards/LA8-dawnreach-terrace.md`, `## Treasury Chariot (Runner)`"
+},
+"EN78-1": {
+"desc": "Briar Thrall, tougher."
+},
+"EN78-2": {
+"desc": "Dire Wolf, tougher."
+},
+"EN78-3": {
+"desc": "Barkskin Treant, tougher."
+},
+"EN78-4": {
+"desc": "Thorn Archer, tougher."
+},
+"EN78-5": {
+"desc": "Spore Puff, tougher."
+},
+"EN79-1": {
+"desc": "Bramble Pod, tougher."
+},
+"EN79-2": {
+"desc": "Coven Hexer, tougher."
+},
+"EN79-3": {
+"desc": "Night Owlkin, tougher."
+},
+"EN79-4": {
+"desc": "Root Creeper, tougher."
+},
+"EN79-5": {
+"desc": "Relic Stag, tougher."
+},
+"EN80-1": {
+"desc": "Bog Drowned, tougher."
+},
+"EN80-2": {
+"desc": "Marsh Leech, tougher."
+},
+"EN80-3": {
+"desc": "Mire Troll, tougher."
+},
+"EN80-4": {
+"desc": "Venom Toad, tougher."
+},
+"EN80-5": {
+"desc": "Bloat Corpse, tougher."
+},
+"EN81-1": {
+"desc": "Leech Broodmother, tougher."
+},
+"EN81-2": {
+"desc": "Swamp Hag, tougher."
+},
+"EN81-3": {
+"desc": "Plague Mosquito, tougher."
+},
+"EN81-4": {
+"desc": "Mud Lurker, tougher."
+},
+"EN81-5": {
+"desc": "Sunken Peddler, tougher."
+},
+"EN82-1": {
+"desc": "Sand Skitterer, tougher."
+},
+"EN82-2": {
+"desc": "Jackal Raider, tougher."
+},
+"EN82-3": {
+"desc": "Sandstone Golem, tougher."
+},
+"EN82-4": {
+"desc": "Sun-Cult Archer, tougher."
+},
+"EN82-5": {
+"desc": "Cinder Scarab, tougher."
+},
+"EN83-1": {
+"desc": "Dune Scorpion, tougher."
+},
+"EN83-2": {
+"desc": "Sand Wraith, tougher."
+},
+"EN83-3": {
+"desc": "Mirage Priest, tougher."
+},
+"EN83-4": {
+"desc": "Desert Roc-Chick, tougher."
+},
+"EN83-5": {
+"desc": "Dune Wyrmling, tougher."
+},
+"EN84-1": {
+"desc": "Frost Draugr, tougher."
+},
+"EN84-2": {
+"desc": "Snow Stalker, tougher."
+},
+"EN84-3": {
+"desc": "Icebound Huskarl, tougher."
+},
+"EN84-4": {
+"desc": "Rime Javelineer, tougher."
+},
+"EN84-5": {
+"desc": "Shatter Wisp, tougher."
+},
+"EN85-1": {
+"desc": "Glacial Ram, tougher."
+},
+"EN85-2": {
+"desc": "Frost Revenant, tougher."
+},
+"EN85-3": {
+"desc": "Runecarver, tougher."
+},
+"EN85-4": {
+"desc": "Crag Wyvern, tougher."
+},
+"EN85-5": {
+"desc": "Ice Burrower, tougher."
+},
+"EN86-1": {
+"desc": "Ash Thrall, tougher."
+},
+"EN86-2": {
+"desc": "Hellhound, tougher."
+},
+"EN86-3": {
+"desc": "Obsidian Knight, tougher."
+},
+"EN86-4": {
+"desc": "Cinder Acolyte, tougher."
+},
+"EN86-5": {
+"desc": "Magma Imp, tougher."
+},
+"EN87-1": {
+"desc": "Iron Juggernaut, tougher."
+},
+"EN87-2": {
+"desc": "Ember Husk, tougher."
+},
+"EN87-3": {
+"desc": "Dread Herald, tougher."
+},
+"EN87-4": {
+"desc": "Banner of Ruin, tougher."
+},
+"EN87-5": {
+"desc": "Ash Drake, tougher."
+},
+"EN88-1": {
+"desc": "Redcap Cutthroat, tougher."
+},
+"EN88-2": {
+"desc": "Gloam Hound, tougher."
+},
+"EN88-3": {
+"desc": "Blackthorn Knight, tougher."
+},
+"EN88-4": {
+"desc": "Will-o'-Wisp, tougher."
+},
+"EN88-5": {
+"desc": "Cap-Blight Toadstool, tougher."
+},
+"EN89-1": {
+"desc": "Glamour Changeling, tougher."
+},
+"EN89-2": {
+"desc": "Ring-Weaver, tougher."
+},
+"EN89-3": {
+"desc": "Gloom Piper, tougher."
+},
+"EN89-4": {
+"desc": "Dusk Moth, tougher."
+},
+"EN89-5": {
+"desc": "Gilded Hob, tougher."
+},
+"EN90-1": {
+"desc": "Marble Acolyte, tougher."
+},
+"EN90-2": {
+"desc": "Sun-Wheel, tougher."
+},
+"EN90-3": {
+"desc": "Marble Praetor, tougher."
+},
+"EN90-4": {
+"desc": "Choir Cantor, tougher."
+},
+"EN90-5": {
+"desc": "Votive Censer, tougher."
+},
+"EN91-1": {
+"desc": "Dawn Lancer, tougher."
+},
+"EN91-2": {
+"desc": "Shattered Idol, tougher."
+},
+"EN91-3": {
+"desc": "Gate Prelate, tougher."
+},
+"EN91-4": {
+"desc": "Standard of Dawn, tougher."
+},
+"EN91-5": {
+"desc": "Winged Sentinel, tougher."
+},
+"EN92-1": {
+"desc": "Ironclad Captain, veteran trim."
+},
+"EN92-2": {
+"desc": "Houndmaster, veteran trim."
+},
+"EN92-3": {
+"desc": "Alpha Dire Wolf, veteran trim."
+},
+"EN92-4": {
+"desc": "Elder Briar Witch, veteran trim."
+},
+"EN92-5": {
+"desc": "Bile-Belly Troll, veteran trim."
+},
+"EN92-6": {
+"desc": "Coven Mire-Witch, veteran trim."
+},
+"EN93-1": {
+"desc": "Obsidian Scarab-Guard, veteran trim."
+},
+"EN93-2": {
+"desc": "Sun-Priestess, veteran trim."
+},
+"EN93-3": {
+"desc": "Frost Giant Jarl, veteran trim."
+},
+"EN93-4": {
+"desc": "Blizzard Caller, veteran trim."
+},
+"EN93-5": {
+"desc": "Dread Champion, veteran trim."
+},
+"EN93-6": {
+"desc": "Brimstone Warlock, veteran trim."
+},
+"EN94-1": {
+"desc": "Huntsman of the Glade, veteran trim."
+},
+"EN94-2": {
+"desc": "Lady of the Ring, veteran trim."
+},
+"EN94-3": {
+"desc": "Judicator of the Gate, veteran trim."
+},
+"EN94-4": {
+"desc": "Seraph of the Choir, veteran trim."
+},
+"AT90-1": {
+"body": "Ironclad Captain, veteran trim (EN92-1)",
+"card": "Backhand Follow-Through, the added beat of Heavy Cleave (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Heavy Cleave, Ironclad Captain`"
+},
+"AT90-2": {
+"body": "Houndmaster, veteran trim (EN92-2)",
+"card": "Cross-Snap, the added beat of Chain-Collar Lash (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Chain-Collar Lash, Houndmaster`"
+},
+"AT90-3": {
+"body": "Alpha Dire Wolf, veteran trim (EN92-3)",
+"card": "Fourth Snapping Lunge, the added beat of Triple Briar Lunge (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Triple Briar Lunge, Alpha Dire Wolf`"
+},
+"AT90-4": {
+"body": "Elder Briar Witch, veteran trim (EN92-4)",
+"card": "Double-X Volley, the added beat of Crossed Hex-Wands (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Crossed Hex-Wands, Elder Briar Witch`"
+},
+"AT90-5": {
+"body": "Bile-Belly Troll, veteran trim (EN92-5)",
+"card": "Flank Bile Spill, the added beat of Belly Belch (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Belly Belch, Bile-Belly Troll`"
+},
+"AT90-6": {
+"body": "Coven Mire-Witch, veteran trim (EN92-6)",
+"card": "Three-Ring Snare, the added beat of Mire Grasp (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Mire Grasp, Coven Mire-Witch`"
+},
+"AT91-1": {
+"body": "Obsidian Scarab-Guard, veteran trim (EN93-1)",
+"card": "Turnback Lance, the added beat of Obsidian Lance-Charge (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Obsidian Lance-Charge, Obsidian Scarab-Guard`"
+},
+"AT91-2": {
+"body": "Sun-Priestess, veteran trim (EN93-2)",
+"card": "Four-Way Solar Cross, the added beat of Sunburst Split-Orb (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Sunburst Split-Orb, Sun-Priestess`"
+},
+"AT91-3": {
+"body": "Frost Giant Jarl, veteran trim (EN93-3)",
+"card": "Jarl Frost-Splinters, five rays, the added beat of Glacial Cleave (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Glacial Cleave, Frost Giant Jarl`"
+},
+"AT91-4": {
+"body": "Blizzard Caller, veteran trim (EN93-4)",
+"card": "Staggered Twin-Wave, the added beat of Crystal Hail Fan (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Crystal Hail Fan, Blizzard Caller`"
+},
+"AT91-5": {
+"body": "Dread Champion, veteran trim (EN93-5)",
+"card": "Ashen Finality, the added beat of X-Cleave Finish (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### X-Cleave Finish, Dread Champion`"
+},
+"AT91-6": {
+"body": "Brimstone Warlock, veteran trim (EN93-6)",
+"card": "Cinder Burst, the added beat of Tri-Orb Barrage (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Tri-Orb Barrage, Brimstone Warlock`"
+},
+"AT92-1": {
+"body": "Huntsman of the Glade, veteran trim (EN94-1)",
+"card": "Inward Chain Snap, the added beat of Chain-Snare Orbit (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Chain-Snare Orbit, Huntsman of the Glade`"
+},
+"AT92-2": {
+"body": "Lady of the Ring, veteran trim (EN94-2)",
+"card": "Closing Rim Echo, the added beat of Fairy Ring Snare (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Fairy Ring Snare, Lady of the Ring`"
+},
+"AT92-3": {
+"body": "Judicator of the Gate, veteran trim (EN94-3)",
+"card": "45-Degree Star-Turn, the added beat of Judgment Halberd-Cross (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Judgment Halberd-Cross, Judicator of the Gate`"
+},
+"AT92-4": {
+"body": "Seraph of the Choir, veteran trim (EN94-4)",
+"card": "Harmonic Echo-Ring, the added beat of Resonant Chime-Staff (LR54, LR92)",
+"kind": "Short",
+"moments": "3",
+"mark": "as the card",
+"src": "`game-plan/ENEMIES-elites.md`, `#### Resonant Chime-Staff, Seraph of the Choir`"
+}
+}

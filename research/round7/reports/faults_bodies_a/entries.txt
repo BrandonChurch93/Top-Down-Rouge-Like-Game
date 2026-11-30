@@ -1,0 +1,183 @@
+=========== EN96
+== EN96-1, follows EN30-5: Cap-Blight Toadstool
+   edit, pictures to draw: 1   [glade; ROUND6-bodies.md]
+   Pass in:
+     - EN30-5 clean cut-out
+     - PR7-2 clean cut-out, contrast only
+     - LA7 amber-mushroom floor crop
+   Change: Broaden and darken the solid root-basket only, with two hooked feet reaching forward and two splayed feet behind. Leave a notch between neighbouring feet, and make the foot plants look ready to scrabble, not rooted in the floor.
+   Keep: Tall stepped profile, three stems and three steep ochre bell caps; gold only under the caps. This is the idle crawl, not Lit Fuse; no glow increase, floor, mark or planted scenery.
+   Test: At 0.70 L on the 96.4 px/L amber LA7 patch, research/round6/tools/glade_check.py must find at least 23 dark support pixels per row at the median of rows 68% through 90% of the tight body, counting only alpha >=192 and >=2:1 darker than the same floor pixel. Tick four feet and three caps; image remains taller than wide.
+   Source: game-plan/ENEMIES-rosters.md, #### 77. Cap-Blight Toadstool
+   Cause and evidence: picture fault. MEASURED: EN30-5 has 17 dark support px vs PR7-2's 19 at its scene scale; 18/128 bright body pixels are weak by the joint local contrast/colour test on the amber patch.
+
+=========== EN99
+== EN99-1, follows EN33-1: Briar Boggart
+   draw again, pictures to draw: 1   [glade; ROUND6-bodies.md]
+   Drawn after: EN98-2
+   Pass in:
+     - EN33-1 take 2 clean cut-out, face, palette, bark and double-spiral design (not the old club width)
+     - EN32-3 cut-out, comparison only (LR104: as Round 6 leaves it by code, tile `EN98-2`)
+     - EN32-5 cut-out, comparison only
+     - LA7 open moss floor crop
+   Change: Lower and pitch the brute forward into its right-facing knuckle gait. Plant the left foreknuckle and drag a broad double-spiral standing slab low on the moss behind the hips with the right hand; do not lift it as a shield in the rest reference. Give the spiral face a 1.5 L span at 1.85 L boss scale, about 0.4 L thickness and a taper into the narrow grip end.
+   Keep: Five rust-ochre caps, long ragged ears, iron-brown bark and moss, and short legs. Keep the chest-high slab and its two spirals and silver-birch-root grip on their own layer; retain its 1.5 L face and about 0.4 L thickness in the attack keys. In the planted key, the face is square to the line from the Boggart and spans the full 1.5 L lee.
+   Test: At 1.85 L boss scale, measure the widest span of the unforeshortened spiral face on the stone layer: its width divided by the drawn body length (excluding the stone) is 0.81 within 0.05, targeting 1.5 L. Confirm about 0.4 L thickness and a chest-high slab tapering to the grip. On the phone pose, ground-tag both feet, left foreknuckle and trailing stone tip. The left knuckle is ground-bearing; the centre of the stone's box is >=16 px behind the hip, both marked by the reviewer on the clean cut-out (hip = the top of the rear leg) and lower than the right-hand grip. Normalized dark-mask IoU against EN32-3 <=0.58; tick five caps and two stone spirals.
+   Source: game-plan/boss-cards/LA7-gloaming-glade.md, ## Briar Boggart (Breaker), Standing Stone: Sees (span and lee), Look and Body and gait (default pose)
+   Cause and evidence: picture fault. MEASURED: EN33-1 take 2 shows an upright club about 75 px wide on a body about 340 px long (about 0.4 L at boss scale), ahead of the hips with the left knuckle lifted; normalized dark-mask IoU is 0.644 against Giant Redcap and 0.544 against Giant Blackthorn. STATED: Standing Stone's Sees line calls for a 1.5 L obstacle as wide as its lee.
+
+=========== EN100
+== EN100-1, follows EN35-2: The Gloaming Queen, Phase II
+   draw again, pictures to draw: 1   [glade; ROUND6-bodies.md]
+   Pass in:
+     - EN35-1 clean cut-out, shared crown, torso, wand, mirror and foot anchor
+     - EN35-2 clean cut-out, materials and second phase only
+     - LA7 rosette floor crop, placement only
+   Change: Part the smoke-black veil into two pointed planes with air between the tips. Bring the thorn train to waist height on one side, keep the other side low and leave the true foot shadow readable.
+   Keep: One solid two-branch silver-birch crown, silver bark ribs and bruised teal cloth, hooked-bud wand and left-hand mirror. Use the Phase I body rig, 2.20 L crown-to-ground axis and fixed foot anchor, not the new train width, for scale.
+   Test: At 96.4 px/L register to EN35-1 by crown/ground and torso before adding cosmetic cloth: crown/base anchor drift <=4 px. Annotate a veil-tip gap >=6 px wide for >=8 successive rows; highest lifted thorn is at least 40 px above the highest opposite train thorn. By `research/round6/tools/lord_phase_check.py outline` (LR183): outline overlap with Phase III at most 0.64 and with Phase I at most 0.72; tick same wand, mirror, solid crown and true foot shadow.
+   Source: game-plan/ENEMIES-lords.md, ## Gloaming Glade: The Gloaming Queen, Look and phases
+   Cause and evidence: picture fault. MEASURED: EN35-2 still has one dark drape beneath the crown in tile and plate; train is raised but dark-mask IoU with EN35-3 is 0.710 (I/II is 0.570).
+
+== EN100-2, follows EN35-3: The Gloaming Queen, Phase III
+   edit, pictures to draw: 1   [glade; ROUND6-bodies.md]
+   Drawn after: EN100-1
+   Pass in:
+     - EN35-3 clean cut-out
+     - EN35-1 clean cut-out, shared body anchors
+     - New picked EN35-2 cut-out, veil to shed and phase contrast (the Round 6 tile `EN100-1`)
+     - LA7 rosette floor crop, placement only
+   Change: Remove the last veil cloth from the head and expose one broad flat dark-glass face inside a thin pale bark frame. Keep the low spread train open across both sides of the rosette; do not bring lifted Phase II thorn sheets back.
+   Keep: Same arms, sleeves, crown, ribs, hooked-bud wand, left-hand mirror, low train and solid foot shadow. Fit the phase to the shared 2.20 L body anchor, not a longest-edge scale that shrinks the torso.
+   Test: At 96.4 px/L after registering the common 2.20 L body, crown/base anchor drift <=4 px. The unobstructed flat glass face contains a 10 x 12 px continuous patch with no veil edge or human features; both outer thorn train tips are below the knee line. By `research/round6/tools/lord_phase_check.py outline` (LR183): outline overlap with Phase II at most 0.64 and with Phase I at most 0.72; tick the same crown, wand, mirror and shadow.
+   Source: game-plan/ENEMIES-lords.md, ## Gloaming Glade: The Gloaming Queen, Look and phases
+   Cause and evidence: picture fault. MEASURED: EN35-3 has a dark sliver under its crown but layered cloth still defines the face in the game-size plate; II/III overlap is 0.710 and existing longest-edge sizing drops height to 190 px vs 212 px in I and II.
+
+=========== EN101
+== EN101-1, follows EN36-4: Choir Cantor
+   edit, pictures to draw: 1   [terrace; ROUND6-bodies.md]
+   Pass in:
+     - EN36-4 clean original
+   Change: Only the halo: make the floating notched bronze-gold halo larger and thicker, outer width at least 1.1 times the robe's widest width (now 0.71), band clearly thicker, raised so floor shows between halo and helm. The halo counts inside the 0.70 L length.
+   Keep: Everything else: the slatted blindfold-helm, the midnight-blue vestments with gold trim and sun badges, the censer-sceptre held to the chest, the pose, the facing and the robe outline.
+   Test: By code: (1) halo outer width divided by the robe's widest row, from the alpha mask, at least 1.1; (2) at upright-phone game size (96.4 px per L, Cantor 0.70 L, Acolyte 0.55 L, feet on one line), outline IoU against EN36-1 at most 0.60, measured with research/round6/tools/terrace_plate.py pair (now 0.69; a by-code mock of a 1.6x thickened halo gave 0.60); (3) the halo band shows as a ring with a hole on the 96.4 px per L plate (at least one floor pixel inside it). 0 danger-colour pixels.
+   Source: game-plan/ENEMIES-rosters.md, #### 88. Choir Cantor, Look
+   Cause and evidence: picture fault. MEASURED: Acolyte-to-Cantor outline IoU 0.69 at upright-phone game size; the other land 8 regulars against the Acolyte are 0.24 to 0.33. The halo is 0.71 of the robe width, about 13 px across at game size.
+
+=========== EN102
+== EN102-1, follows EN38-1: Judicator Game Size plate
+   by code, pictures to draw: 0   [terrace; ROUND6-bodies.md]
+   Pass in:
+     - EN38-1 cut-out
+     - LA8 floor
+   Change: Remake the Game Size plate at 1.35 L (Elite, 108 px at 80 px per L) instead of 0.78 L; add the upright-phone plate at 96.4 px per L (130 px).
+   Keep: The cut-out unchanged; same floor and plate layout.
+   Test: By code: the body's longest side is 108 px (plus or minus 1) on the 80 px per L plate and 130 px on the 96.4 px per L plate.
+   Source: game-plan/BALANCE-feel.md, Body radius table (Elite 1.35 L)
+   Cause and evidence: shape or size. MEASURED: the Round 5 plate showed it at 0.78 L. Mock made: research/round6/en38_elite_plate_80pxL.jpg (75x108, 4.56:1 against the floor).
+
+== EN102-2, follows EN38-2: Chime Caller Game Size plate
+   by code, pictures to draw: 0   [terrace; ROUND6-bodies.md]
+   Pass in:
+     - EN38-2 cut-out
+     - LA8 floor
+   Change: Remake the Game Size plate at 1.35 L (Elite, 108 px at 80 px per L) instead of 0.78 L; add the upright-phone plate at 96.4 px per L (130 px).
+   Keep: The cut-out unchanged; same floor and plate layout.
+   Test: By code: the body's longest side is 108 px (plus or minus 1) on the 80 px per L plate and 130 px on the 96.4 px per L plate.
+   Source: game-plan/BALANCE-feel.md, Body radius table (Elite 1.35 L)
+   Cause and evidence: shape or size. MEASURED: the Round 5 plate showed it at 0.78 L. Mock made: research/round6/en38_elite_plate_80pxL.jpg (108x106, 4.99:1).
+
+== EN102-3, follows EN38-5: Giant Dawn Lancer
+   draw again, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN37-1 cut-out
+     - EN38-5 clean original
+   Change: Redraw the pose: the lance braced across the chest as EN37-1 holds it (long axis level, point forward to the right), not upright. At giant size the helm's wings sweep back past the shoulders, the tabard carries a gold sun, and the lance's head is a squared bronze spike as long as the knight (1 L, so at least 0.54 of the giant's 1.85 L length).
+   Keep: From EN38-5: the obsidian and bronze armour, navy tabard and gold detail, the faceless winged helm, the giant's heavier build. From EN37-1: the lance hold and the outline. Facing right.
+   Test: By code (research/round6/tools/terrace_plate.py kin EN37-1 EN38-5, alpha masks): (1) the cut-out's box is at least 1.2 times as wide as it is tall (EN37-1 is 1.52; the current EN38-5 is 0.46); (2) scaled to the same height as EN37-1, the outline overlaps EN37-1's at intersection over union 0.70 or more (now 0.42; the Giant Marble Acolyte against the Marble Acolyte is 0.86). Reviewer ticks: (3) the helm wing tips pass behind the shoulder line; (4) the gold sun on the tabard; (5) the spike head measured with a ruler on the cut-out is at least 0.54 of the body's longest side. By code: 0 danger-colour pixels.
+   Source: game-plan/boss-cards/LA8-dawnreach-terrace.md, ## Giant Dawn Lancer (giant of the Telegraphed Charger), Picture and Body and gait
+   Cause and evidence: plan gap. MEASURED: EN38-5 clean cut-out box 685x1501 (upright lance) against EN37-1 1531x1007; height-matched outline IoU 0.42. STATED: the card said 'walks with the lance upright'.
+
+=========== EN104
+== EN104-1, follows EN41-3: The Dawn Archon: Phase III
+   edit, pictures to draw: 1   [lords; ROUND6-bodies.md]
+   Pass in:
+     - EN41-3 clean original
+     - EN41-1 clean cut-out (halo design)
+   Change: Split the upper halo ring into three separate gold arcs, each about a third of the ring with a clear gap between them, floating in the same place above the helm. The lower halo ring stays one whole ring.
+   Keep: Everything else in EN41-3 unchanged: the crouch on knee and hand, the low stone-blade wings, the spear, the slit visor, the gold and blue-grey plate and the canvas.
+   Test: MEASURED by research/round6/tools/lord_phase_check.py outline: overlap of the new picture with the old EN41-3 at least 0.95 (body unchanged) and with EN41-1 at most 0.72 (now 0.47); danger body share at most 0.10%. A reviewer ticks: the upper halo shows exactly three arcs, each with transparent ground visible in all three gaps at 2x zoom; the lower halo is one closed ring.
+   Source: game-plan/ENEMIES-lords.md, ## Highdawn Terrace: The Dawn Archon, Look and phases and Phase pictures and layers
+   Cause and evidence: picture fault. STATED/seen: EN41-3 clean original, top centre: two whole rings above the helm, where the lords file asks the upper halo to split into three moving arcs.
+
+=========== EN106
+== EN106-1, follows EN44-1: Briar Huntmistress
+   edit, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN44-1 clean cut-out
+     - LA2 floor
+   Change: Redraw the pale vine bowstring as one taut, unbroken straight line running from the upper bow tip through the right drawing fingers to the lower bow tip in front of the bow arm, removing the kinked V-string behind her bicep. Brighten her bark skin, leaf-hood rim and living bow limbs with pale ash-bark and silver-green moss highlights, and shift red briar dart tips to warm amber-brown.
+   Keep: Keep the gaunt three-quarter right-facing huntress silhouette (1.15x1.85 L), russet leaf hood, tall living bow, quiver of briar darts, and sideways mossy footing.
+   Test: Hough/line fit on bowstring pixels between bow tips and drawing fingers has max perpendicular deviation <= 3 px with zero string segment behind the upper arm; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 on LA2 floor (0.32); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`).
+   Source: game-plan/boss-cards/LA2-blackwood-weald.md, ### Briar Huntmistress (Marksman)
+   Cause and evidence: picture fault. MEASURED on EN44-1: bowstring bends in a broken V behind her upper arm instead of meeting her right hand, and whole-body luminance 0.304 on LA2 floor 0.317 gives grey-level ratio 1.04.
+
+== EN106-2, follows EN44-3: Hollowmoon Owl
+   draw again, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN13-3 Night Owlkin cut-out
+     - LA2 floor
+   Change: Draw a distinct Skylord owl body (1.60 L core body, 2.40 L spread wingspan) in moon-pale silver and charcoal-barred plumage rather than scaling up Night Owlkin EN13-3. Give it three clear boss-only parts: a wide concave moon-pale face disc with tall broken-horn ear tufts, strapped dark-bark talon guards on both legs, and a heavy split-end black deadfall log gripped across both talons.
+   Keep: Keep right-facing three-quarter flight bearing, crisp separate ground shadow, and Weald bark-and-moonlight palette with zero danger crimson.
+   Test: By `research/round6/tools/boss_separation.py` against EN13-3 (both cut-outs at equal height, 178 px, as masks of alpha over 127, feet on one line; LR190): binary silhouette non-overlap XOR / union >= 0.45; full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.50 and camo_de12_pct <= 10% on LA2; reviewer ticks concave face disc with broken-horn tufts, bark talon guards, and clutched deadfall log.
+   Source: game-plan/boss-cards/LA2-blackwood-weald.md, ### Hollowmoon Owl (Skylord)
+   Cause and evidence: shape or size. MEASURED on EN44-3: equal-height greyscale silhouette non-overlap vs regular EN13-3 is 21.4% (below the 25.8% giant median), wingspan is clamped to 1.85 L, and 24.9% of pixels fall within dE < 12 of LA2 floor.
+
+=========== EN108
+== EN108-1, follows EN47-3: Bloodfen Mosquito Queen
+   draw again, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN15-3 Plague Mosquito cut-out
+     - LA3 floor
+   Change: Draw a distinct Skylord brood-queen body (1.60 L torso, 2.40 L tattered ash-pale grey wingspan) rather than an enlarged Plague Mosquito EN15-3. Give her three boss-only parts: a tall spiked chitinous royal brood-crown crest atop her humped thorax, a heavy lance-straight armored proboscis levelled forward like a spear, and a long segmented distended plum-black blood-reserve sac (zero danger crimson) counterweighting a wet dark-peat mud clot clasped in her hind legs.
+   Keep: Keep right-facing three-quarter hover bearing, six barbed legs, amber compound eyes, and separate sharp ground shadow.
+   Test: By `research/round6/tools/boss_separation.py` against EN15-3 (both cut-outs at equal height, 178 px, as masks of alpha over 127, feet on one line; LR190): binary silhouette non-overlap XOR / union >= 0.45; wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L torso; passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`); camo_de12_pct <= 10% on LA3 (`research/round6/tools/body_value.py`); reviewer ticks spiked thorax crown, lance proboscis, and plum-black sac with clasped peat clot.
+   Source: game-plan/boss-cards/LA3-blighted-mire.md, ### Bloodfen Mosquito Queen (Skylord)
+   Cause and evidence: shape or size. MEASURED on EN47-3: equal-height greyscale silhouette non-overlap vs regular EN15-3 is 28.4% (aspect 1.08 vs 1.11), wingspan is clamped to 1.85 L, and abdomen carries 208 px within RGB distance 45 of #CD2449.
+
+=========== EN109
+== EN109-1, follows EN48-1: Drowned Bell-Captain
+   edit, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN48-1 clean cut-out
+     - LA3 floor
+   Change: Replace the pirate tricorn/bicorne hat with a rusted open iron pot-helm showing wet weed hair, remove the separate face-height left-hand lamp, and replace the short right-hand cane-hook with one tall curved iron boathook rising to 2.30 L total height with a caged glowing green ship lantern hanging from its upper curve well above his 1.70 L helm. Add pale salt-crust and barnacle highlights across shoulders, helm rim and sodden coat hems so the figure lifts off the dark LA3 mire floor.
+   Keep: Keep the drowned undead soldier face, beard, sodden naval coat silhouette, dragging boots, and right-facing three-quarter Warlord stance.
+   Test: Commander body crown-to-boot height measures 1.65 L to 1.75 L while boathook-and-lantern rises to 2.20 L to 2.40 L above the boots; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 and camo_de12_pct <= 10% on LA3 floor (0.34); reviewer ticks rusted open helm, single tall curved boathook, and caged green lantern hung well above head.
+   Source: game-plan/boss-cards/LA3-blighted-mire.md, ### Drowned Bell-Captain (Warlord)
+   Cause and evidence: picture fault. MEASURED on EN48-1: wears a pirate bicorne hat and holds a separate face-height lamp plus short hook contrary to card, and body luminance 0.256 on LA3 floor 0.335 produces 21.1% dE < 12 camouflage.
+
+=========== EN110
+== EN110-1, follows EN50-2: Cinder Dung-Roller
+   edit, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN50-2 clean cut-out
+     - EN16-5 Cinder Scarab cut-out
+     - LA4 floor
+   Change: Separate the 1.00 L sphere of compacted black cinder and amber-orange coals from the beetle's rear carapace so the sphere rests on the ground as a distinct round ball with rising smoke curls, and re-pose the scarab's hind legs braced against the sphere to push it rather than walking forward with the ball welded to its abdomen. Shift crimson-red coal pixels to warm amber-orange.
+   Keep: Keep the 1.60 L jet-black domed scarab carapace with glowing amber seams, shovel-shaped head crest, spiked forelegs, and high-contrast dark read against LA4 sand (combined beetle-and-sphere span 2.20 L).
+   Test: Combined span 2.10 L to 2.30 L with a visible background/shadow pinch or hind-tarsi joint separating the 1.60 L carapace from the 1.00 L ground-resting sphere; passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`); reviewer ticks separate ground-resting smoking sphere and hind legs braced against it.
+   Source: game-plan/boss-cards/LA4-scorched-wastes.md, ### Cinder Dung-Roller (Bombardier)
+   Cause and evidence: picture fault. MEASURED on EN50-2: cinder ball is fused seamlessly onto the rear shell off the ground like a spider abdomen while all six legs walk away from it, with no smoke and 122 px within RGB distance 45 of #CD2449.
+
+== EN110-2, follows EN50-3: Great Roc
+   draw again, pictures to draw: 1   [bosses and giants; ROUND6-bodies.md]
+   Pass in:
+     - EN17-4 Desert Roc-Chick cut-out
+     - LA4 floor
+   Change: Draw an adult desert eagle-monarch body (1.60 L core body, 2.40 L spread wingspan) rather than a scaled-up Desert Roc-Chick EN17-4 clamped to 1.86 L. Give it three boss-only parts the fledgling lacks: a swept royal crown of rust-brown and gold-tipped adult head plumes above a heavy hooked ivory beak, wide layered golden-ochre and dark-tipped adult primary flight feathers fanned to 2.40 L, and riveted bronze talon-guards clutching a 1.00 L fluted sandstone column drum beneath its belly.
+   Keep: Keep right-facing three-quarter Skylord flight bearing, dark wingtips that contrast cleanly against LA4 sand (0.64 grey level), and crisp ground shadow.
+   Test: By `research/round6/tools/boss_separation.py` against EN17-4 (both cut-outs at equal height, 178 px, as masks of alpha over 127, feet on one line; LR190): binary silhouette non-overlap XOR / union >= 0.45; full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core; passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`); camo_de12_pct <= 8% on LA4 (`research/round6/tools/body_value.py`); reviewer ticks adult plume crown, 2.40 L layered primaries, and clutched sandstone column drum.
+   Source: game-plan/boss-cards/LA4-scorched-wastes.md, ### Great Roc (Skylord)
+   Cause and evidence: shape or size. MEASURED on EN50-3: equal-height greyscale silhouette non-overlap vs fledgling EN17-4 is 31.1% (aspect 1.53 vs 1.57), total width is clamped to 1.86 L instead of card's 2.4 L wingspan, and plumage has 158 px within 45 of #CD2449.
+

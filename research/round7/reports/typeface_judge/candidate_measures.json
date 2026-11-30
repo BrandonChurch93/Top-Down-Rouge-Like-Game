@@ -1,0 +1,1610 @@
+{
+ "Alegreya 600": {
+  "width_ratio": 0.93,
+  "cap_stem_ratio": 1.209,
+  "rows": {
+   "Begin Run": [
+    0.709,
+    5.45,
+    1.22
+   ],
+   "Blackwood Weald": [
+    0.731,
+    5.45,
+    1.22
+   ],
+   "Greatsword": [
+    0.723,
+    4.9,
+    1.36
+   ],
+   "Whetstone": [
+    0.766,
+    5.36,
+    1.22
+   ],
+   "Level 12": [
+    0.604,
+    5.36,
+    1.22
+   ],
+   "1,284": [
+    0.643,
+    5.6,
+    1.25
+   ],
+   "ROUGELITE": [
+    0.857,
+    5.45,
+    1.1
+   ]
+  }
+ },
+ "Alegreya 700": {
+  "width_ratio": 0.94,
+  "cap_stem_ratio": 1.07,
+  "rows": {
+   "Begin Run": [
+    0.713,
+    4.62,
+    1.18
+   ],
+   "Blackwood Weald": [
+    0.738,
+    5.0,
+    1.2
+   ],
+   "Greatsword": [
+    0.741,
+    4.21,
+    1.4
+   ],
+   "Whetstone": [
+    0.756,
+    5.0,
+    1.2
+   ],
+   "Level 12": [
+    0.606,
+    4.92,
+    1.2
+   ],
+   "1,284": [
+    0.658,
+    5.0,
+    1.38
+   ],
+   "ROUGELITE": [
+    0.878,
+    4.54,
+    1.3
+   ]
+  }
+ },
+ "Alegreya 800": {
+  "width_ratio": 0.942,
+  "cap_stem_ratio": 0.899,
+  "rows": {
+   "Begin Run": [
+    0.742,
+    3.93,
+    1.15
+   ],
+   "Blackwood Weald": [
+    0.766,
+    4.21,
+    1.17
+   ],
+   "Greatsword": [
+    0.743,
+    3.53,
+    1.55
+   ],
+   "Whetstone": [
+    0.69,
+    4.19,
+    1.33
+   ],
+   "Level 12": [
+    0.619,
+    4.21,
+    1.19
+   ],
+   "1,284": [
+    0.655,
+    4.23,
+    1.44
+   ],
+   "ROUGELITE": [
+    0.885,
+    3.69,
+    1.33
+   ]
+  }
+ },
+ "Alegreya 900": {
+  "width_ratio": 0.946,
+  "cap_stem_ratio": 0.741,
+  "rows": {
+   "Begin Run": [
+    0.744,
+    3.16,
+    1.24
+   ],
+   "Blackwood Weald": [
+    0.769,
+    3.53,
+    1.13
+   ],
+   "Greatsword": [
+    0.758,
+    3.0,
+    1.54
+   ],
+   "Whetstone": [
+    0.681,
+    3.45,
+    1.33
+   ],
+   "Level 12": [
+    0.631,
+    3.47,
+    1.31
+   ],
+   "1,284": [
+    0.655,
+    3.44,
+    1.58
+   ],
+   "ROUGELITE": [
+    0.881,
+    3.0,
+    1.33
+   ]
+  }
+ },
+ "Vollkorn 600": {
+  "width_ratio": 0.997,
+  "cap_stem_ratio": 1.125,
+  "rows": {
+   "Begin Run": [
+    0.769,
+    4.69,
+    1.18
+   ],
+   "Blackwood Weald": [
+    0.78,
+    5.08,
+    1.71
+   ],
+   "Greatsword": [
+    0.777,
+    4.69,
+    1.62
+   ],
+   "Whetstone": [
+    0.801,
+    4.69,
+    1.84
+   ],
+   "Level 12": [
+    0.67,
+    5.08,
+    1.2
+   ],
+   "1,284": [
+    0.687,
+    5.64,
+    1.57
+   ],
+   "ROUGELITE": [
+    0.907,
+    5.08,
+    1.71
+   ]
+  }
+ },
+ "Vollkorn 700": {
+  "width_ratio": 1.022,
+  "cap_stem_ratio": 0.984,
+  "rows": {
+   "Begin Run": [
+    0.792,
+    4.07,
+    1.15
+   ],
+   "Blackwood Weald": [
+    0.803,
+    4.36,
+    1.75
+   ],
+   "Greatsword": [
+    0.798,
+    4.07,
+    1.67
+   ],
+   "Whetstone": [
+    0.82,
+    4.36,
+    1.41
+   ],
+   "Level 12": [
+    0.684,
+    4.69,
+    1.18
+   ],
+   "1,284": [
+    0.708,
+    4.69,
+    1.55
+   ],
+   "ROUGELITE": [
+    0.92,
+    4.36,
+    2.0
+   ]
+  }
+ },
+ "Vollkorn 800": {
+  "width_ratio": 1.046,
+  "cap_stem_ratio": 0.861,
+  "rows": {
+   "Begin Run": [
+    0.816,
+    3.59,
+    1.21
+   ],
+   "Blackwood Weald": [
+    0.825,
+    3.81,
+    1.6
+   ],
+   "Greatsword": [
+    0.82,
+    3.81,
+    1.6
+   ],
+   "Whetstone": [
+    0.842,
+    3.59,
+    1.42
+   ],
+   "Level 12": [
+    0.701,
+    4.07,
+    1.25
+   ],
+   "1,284": [
+    0.715,
+    4.07,
+    1.67
+   ],
+   "ROUGELITE": [
+    0.938,
+    3.81,
+    2.0
+   ]
+  }
+ },
+ "Vollkorn 900": {
+  "width_ratio": 1.075,
+  "cap_stem_ratio": 0.753,
+  "rows": {
+   "Begin Run": [
+    0.851,
+    3.05,
+    1.25
+   ],
+   "Blackwood Weald": [
+    0.851,
+    3.39,
+    1.64
+   ],
+   "Greatsword": [
+    0.843,
+    3.39,
+    1.64
+   ],
+   "Whetstone": [
+    0.867,
+    3.21,
+    1.36
+   ],
+   "Level 12": [
+    0.719,
+    3.39,
+    1.29
+   ],
+   "1,284": [
+    0.725,
+    3.59,
+    1.7
+   ],
+   "ROUGELITE": [
+    0.956,
+    3.39,
+    2.0
+   ]
+  }
+ },
+ "Merriweather 600": {
+  "width_ratio": 0.955,
+  "cap_stem_ratio": 1.325,
+  "rows": {
+   "Begin Run": [
+    0.729,
+    5.67,
+    1.09
+   ],
+   "Blackwood Weald": [
+    0.739,
+    6.18,
+    1.38
+   ],
+   "Greatsword": [
+    0.712,
+    5.52,
+    1.25
+   ],
+   "Whetstone": [
+    0.776,
+    6.09,
+    1.1
+   ],
+   "Level 12": [
+    0.653,
+    6.09,
+    1.1
+   ],
+   "1,284": [
+    0.687,
+    6.09,
+    1.22
+   ],
+   "ROUGELITE": [
+    0.862,
+    5.58,
+    1.71
+   ]
+  }
+ },
+ "Merriweather 700": {
+  "width_ratio": 0.968,
+  "cap_stem_ratio": 1.114,
+  "rows": {
+   "Begin Run": [
+    0.743,
+    4.86,
+    1.08
+   ],
+   "Blackwood Weald": [
+    0.753,
+    4.86,
+    1.56
+   ],
+   "Greatsword": [
+    0.726,
+    4.93,
+    1.17
+   ],
+   "Whetstone": [
+    0.789,
+    5.15,
+    1.08
+   ],
+   "Level 12": [
+    0.664,
+    4.79,
+    1.17
+   ],
+   "1,284": [
+    0.685,
+    5.23,
+    1.18
+   ],
+   "ROUGELITE": [
+    0.864,
+    4.86,
+    1.75
+   ]
+  }
+ },
+ "Merriweather 800": {
+  "width_ratio": 0.978,
+  "cap_stem_ratio": 1.027,
+  "rows": {
+   "Begin Run": [
+    0.75,
+    4.53,
+    1.07
+   ],
+   "Blackwood Weald": [
+    0.76,
+    4.53,
+    1.5
+   ],
+   "Greatsword": [
+    0.735,
+    4.31,
+    1.33
+   ],
+   "Whetstone": [
+    0.798,
+    4.79,
+    1.08
+   ],
+   "Level 12": [
+    0.668,
+    4.47,
+    1.15
+   ],
+   "1,284": [
+    0.688,
+    4.86,
+    1.23
+   ],
+   "ROUGELITE": [
+    0.886,
+    4.47,
+    1.67
+   ]
+  }
+ },
+ "Merriweather 900": {
+  "width_ratio": 0.985,
+  "cap_stem_ratio": 0.979,
+  "rows": {
+   "Begin Run": [
+    0.758,
+    4.25,
+    1.07
+   ],
+   "Blackwood Weald": [
+    0.766,
+    4.25,
+    1.6
+   ],
+   "Greatsword": [
+    0.741,
+    4.31,
+    1.23
+   ],
+   "Whetstone": [
+    0.801,
+    4.47,
+    1.15
+   ],
+   "Level 12": [
+    0.672,
+    4.47,
+    1.15
+   ],
+   "1,284": [
+    0.691,
+    4.53,
+    1.22
+   ],
+   "ROUGELITE": [
+    0.891,
+    4.19,
+    1.78
+   ]
+  }
+ },
+ "Noto Serif 600": {
+  "width_ratio": 1.024,
+  "cap_stem_ratio": 1.16,
+  "rows": {
+   "Begin Run": [
+    0.78,
+    4.92,
+    1.18
+   ],
+   "Blackwood Weald": [
+    0.82,
+    5.33,
+    1.5
+   ],
+   "Greatsword": [
+    0.8,
+    5.0,
+    1.44
+   ],
+   "Whetstone": [
+    0.836,
+    5.25,
+    1.33
+   ],
+   "Level 12": [
+    0.701,
+    5.33,
+    1.2
+   ],
+   "1,284": [
+    0.691,
+    5.33,
+    1.79
+   ],
+   "ROUGELITE": [
+    0.906,
+    4.92,
+    1.08
+   ]
+  }
+ },
+ "Noto Serif 700": {
+  "width_ratio": 1.023,
+  "cap_stem_ratio": 1.029,
+  "rows": {
+   "Begin Run": [
+    0.781,
+    4.64,
+    1.08
+   ],
+   "Blackwood Weald": [
+    0.823,
+    4.64,
+    1.47
+   ],
+   "Greatsword": [
+    0.796,
+    4.47,
+    1.36
+   ],
+   "Whetstone": [
+    0.831,
+    4.64,
+    1.27
+   ],
+   "Level 12": [
+    0.704,
+    4.64,
+    1.27
+   ],
+   "1,284": [
+    0.686,
+    4.64,
+    2.0
+   ],
+   "ROUGELITE": [
+    0.913,
+    4.33,
+    1.07
+   ]
+  }
+ },
+ "Noto Serif 800": {
+  "width_ratio": 1.048,
+  "cap_stem_ratio": 0.917,
+  "rows": {
+   "Begin Run": [
+    0.798,
+    4.06,
+    1.07
+   ],
+   "Blackwood Weald": [
+    0.841,
+    4.06,
+    1.45
+   ],
+   "Greatsword": [
+    0.815,
+    3.94,
+    1.42
+   ],
+   "Whetstone": [
+    0.865,
+    4.0,
+    1.33
+   ],
+   "Level 12": [
+    0.719,
+    4.06,
+    1.33
+   ],
+   "1,284": [
+    0.692,
+    4.33,
+    2.14
+   ],
+   "ROUGELITE": [
+    0.938,
+    4.06,
+    1.0
+   ]
+  }
+ },
+ "Noto Serif 900": {
+  "width_ratio": 1.059,
+  "cap_stem_ratio": 0.828,
+  "rows": {
+   "Begin Run": [
+    0.814,
+    3.61,
+    1.12
+   ],
+   "Blackwood Weald": [
+    0.858,
+    3.61,
+    1.5
+   ],
+   "Greatsword": [
+    0.845,
+    3.67,
+    1.38
+   ],
+   "Whetstone": [
+    0.82,
+    3.83,
+    1.29
+   ],
+   "Level 12": [
+    0.731,
+    3.61,
+    1.38
+   ],
+   "1,284": [
+    0.705,
+    3.82,
+    2.43
+   ],
+   "ROUGELITE": [
+    0.956,
+    3.61,
+    1.0
+   ]
+  }
+ },
+ "Source Serif 4 600": {
+  "width_ratio": 0.972,
+  "cap_stem_ratio": 1.219,
+  "rows": {
+   "Begin Run": [
+    0.752,
+    5.45,
+    1.22
+   ],
+   "Blackwood Weald": [
+    0.771,
+    5.45,
+    1.38
+   ],
+   "Greatsword": [
+    0.722,
+    5.25,
+    1.5
+   ],
+   "Whetstone": [
+    0.791,
+    5.45,
+    1.4
+   ],
+   "Level 12": [
+    0.658,
+    5.45,
+    1.27
+   ],
+   "1,284": [
+    0.693,
+    5.27,
+    2.2
+   ],
+   "ROUGELITE": [
+    0.862,
+    5.55,
+    2.2
+   ]
+  }
+ },
+ "Source Serif 4 700": {
+  "width_ratio": 1.012,
+  "cap_stem_ratio": 0.906,
+  "rows": {
+   "Begin Run": [
+    0.778,
+    3.93,
+    1.25
+   ],
+   "Blackwood Weald": [
+    0.802,
+    4.21,
+    1.56
+   ],
+   "Greatsword": [
+    0.752,
+    4.13,
+    1.5
+   ],
+   "Whetstone": [
+    0.837,
+    4.14,
+    1.56
+   ],
+   "Level 12": [
+    0.682,
+    3.93,
+    1.36
+   ],
+   "1,284": [
+    0.73,
+    3.8,
+    3.0
+   ],
+   "ROUGELITE": [
+    0.881,
+    4.0,
+    3.0
+   ]
+  }
+ },
+ "Source Serif 4 800": {
+  "width_ratio": 1.0,
+  "cap_stem_ratio": 0.856,
+  "rows": {
+   "Begin Run": [
+    0.77,
+    3.75,
+    1.23
+   ],
+   "Blackwood Weald": [
+    0.794,
+    3.75,
+    1.68
+   ],
+   "Greatsword": [
+    0.746,
+    3.94,
+    1.45
+   ],
+   "Whetstone": [
+    0.815,
+    4.0,
+    1.5
+   ],
+   "Level 12": [
+    0.673,
+    3.75,
+    1.45
+   ],
+   "1,284": [
+    0.728,
+    3.62,
+    2.67
+   ],
+   "ROUGELITE": [
+    0.869,
+    3.81,
+    2.67
+   ]
+  }
+ },
+ "Source Serif 4 900": {
+  "width_ratio": 1.025,
+  "cap_stem_ratio": 0.787,
+  "rows": {
+   "Begin Run": [
+    0.791,
+    3.47,
+    1.21
+   ],
+   "Blackwood Weald": [
+    0.817,
+    3.47,
+    1.55
+   ],
+   "Greatsword": [
+    0.766,
+    3.65,
+    1.42
+   ],
+   "Whetstone": [
+    0.836,
+    3.47,
+    1.55
+   ],
+   "Level 12": [
+    0.693,
+    3.47,
+    1.42
+   ],
+   "1,284": [
+    0.741,
+    3.41,
+    2.83
+   ],
+   "ROUGELITE": [
+    0.887,
+    3.53,
+    2.83
+   ]
+  }
+ },
+ "Lora 600": {
+  "width_ratio": 1.034,
+  "cap_stem_ratio": 1.225,
+  "rows": {
+   "Begin Run": [
+    0.801,
+    5.25,
+    1.09
+   ],
+   "Blackwood Weald": [
+    0.802,
+    5.25,
+    1.5
+   ],
+   "Greatsword": [
+    0.748,
+    5.5,
+    1.33
+   ],
+   "Whetstone": [
+    0.818,
+    5.25,
+    1.5
+   ],
+   "Level 12": [
+    0.74,
+    5.73,
+    1.22
+   ],
+   "1,284": [
+    0.757,
+    5.91,
+    1.43
+   ],
+   "ROUGELITE": [
+    0.905,
+    5.25,
+    1.71
+   ]
+  }
+ },
+ "Lora 700": {
+  "width_ratio": 1.051,
+  "cap_stem_ratio": 1.081,
+  "rows": {
+   "Begin Run": [
+    0.825,
+    4.5,
+    1.17
+   ],
+   "Blackwood Weald": [
+    0.815,
+    4.85,
+    1.3
+   ],
+   "Greatsword": [
+    0.756,
+    4.71,
+    1.27
+   ],
+   "Whetstone": [
+    0.827,
+    4.85,
+    1.62
+   ],
+   "Level 12": [
+    0.764,
+    4.85,
+    1.3
+   ],
+   "1,284": [
+    0.757,
+    5.0,
+    1.41
+   ],
+   "ROUGELITE": [
+    0.914,
+    4.85,
+    1.62
+   ]
+  }
+ },
+ "Lora 800": {
+  "width_ratio": 1.051,
+  "cap_stem_ratio": 1.081,
+  "rows": {
+   "Begin Run": [
+    0.825,
+    4.5,
+    1.17
+   ],
+   "Blackwood Weald": [
+    0.815,
+    4.85,
+    1.3
+   ],
+   "Greatsword": [
+    0.756,
+    4.71,
+    1.27
+   ],
+   "Whetstone": [
+    0.827,
+    4.85,
+    1.62
+   ],
+   "Level 12": [
+    0.764,
+    4.85,
+    1.3
+   ],
+   "1,284": [
+    0.757,
+    5.0,
+    1.41
+   ],
+   "ROUGELITE": [
+    0.914,
+    4.85,
+    1.62
+   ]
+  }
+ },
+ "Lora 900": {
+  "width_ratio": 1.051,
+  "cap_stem_ratio": 1.081,
+  "rows": {
+   "Begin Run": [
+    0.825,
+    4.5,
+    1.17
+   ],
+   "Blackwood Weald": [
+    0.815,
+    4.85,
+    1.3
+   ],
+   "Greatsword": [
+    0.756,
+    4.71,
+    1.27
+   ],
+   "Whetstone": [
+    0.827,
+    4.85,
+    1.62
+   ],
+   "Level 12": [
+    0.764,
+    4.85,
+    1.3
+   ],
+   "1,284": [
+    0.757,
+    5.0,
+    1.41
+   ],
+   "ROUGELITE": [
+    0.914,
+    4.85,
+    1.62
+   ]
+  }
+ },
+ "Crimson Pro 600": {
+  "width_ratio": 1.076,
+  "cap_stem_ratio": 1.053,
+  "rows": {
+   "Begin Run": [
+    0.806,
+    4.73,
+    1.1
+   ],
+   "Blackwood Weald": [
+    0.849,
+    4.73,
+    1.38
+   ],
+   "Greatsword": [
+    0.827,
+    4.33,
+    1.33
+   ],
+   "Whetstone": [
+    0.87,
+    4.73,
+    1.38
+   ],
+   "Level 12": [
+    0.721,
+    4.73,
+    1.38
+   ],
+   "1,284": [
+    0.773,
+    4.73,
+    1.57
+   ],
+   "ROUGELITE": [
+    0.968,
+    4.73,
+    1.57
+   ]
+  }
+ },
+ "Crimson Pro 700": {
+  "width_ratio": 1.099,
+  "cap_stem_ratio": 0.912,
+  "rows": {
+   "Begin Run": [
+    0.827,
+    4.0,
+    1.18
+   ],
+   "Blackwood Weald": [
+    0.869,
+    4.0,
+    1.44
+   ],
+   "Greatsword": [
+    0.846,
+    3.71,
+    1.4
+   ],
+   "Whetstone": [
+    0.891,
+    4.0,
+    1.44
+   ],
+   "Level 12": [
+    0.738,
+    4.33,
+    1.33
+   ],
+   "1,284": [
+    0.777,
+    4.33,
+    1.5
+   ],
+   "ROUGELITE": [
+    0.991,
+    4.0,
+    1.62
+   ]
+  }
+ },
+ "Crimson Pro 800": {
+  "width_ratio": 1.117,
+  "cap_stem_ratio": 0.835,
+  "rows": {
+   "Begin Run": [
+    0.85,
+    3.71,
+    1.08
+   ],
+   "Blackwood Weald": [
+    0.891,
+    3.71,
+    1.4
+   ],
+   "Greatsword": [
+    0.853,
+    3.53,
+    1.42
+   ],
+   "Whetstone": [
+    0.91,
+    3.71,
+    1.31
+   ],
+   "Level 12": [
+    0.752,
+    3.71,
+    1.27
+   ],
+   "1,284": [
+    0.781,
+    3.79,
+    1.75
+   ],
+   "ROUGELITE": [
+    1.0,
+    3.79,
+    1.75
+   ]
+  }
+ },
+ "Crimson Pro 900": {
+  "width_ratio": 1.14,
+  "cap_stem_ratio": 0.749,
+  "rows": {
+   "Begin Run": [
+    0.87,
+    3.25,
+    1.14
+   ],
+   "Blackwood Weald": [
+    0.91,
+    3.25,
+    1.45
+   ],
+   "Greatsword": [
+    0.887,
+    3.25,
+    1.45
+   ],
+   "Whetstone": [
+    0.927,
+    3.25,
+    1.42
+   ],
+   "Level 12": [
+    0.764,
+    3.47,
+    1.36
+   ],
+   "1,284": [
+    0.785,
+    3.53,
+    1.88
+   ],
+   "ROUGELITE": [
+    1.023,
+    3.31,
+    1.78
+   ]
+  }
+ },
+ "Gelasio 600": {
+  "width_ratio": 1.065,
+  "cap_stem_ratio": 1.054,
+  "rows": {
+   "Begin Run": [
+    0.81,
+    4.85,
+    1.08
+   ],
+   "Blackwood Weald": [
+    0.833,
+    4.85,
+    1.44
+   ],
+   "Greatsword": [
+    0.783,
+    4.71,
+    1.5
+   ],
+   "Whetstone": [
+    0.83,
+    4.57,
+    1.56
+   ],
+   "Level 12": [
+    0.72,
+    4.5,
+    1.27
+   ],
+   "1,284": [
+    0.778,
+    4.85,
+    1.3
+   ],
+   "ROUGELITE": [
+    1.004,
+    4.43,
+    2.8
+   ]
+  }
+ },
+ "Gelasio 700": {
+  "width_ratio": 1.104,
+  "cap_stem_ratio": 0.952,
+  "rows": {
+   "Begin Run": [
+    0.843,
+    4.2,
+    1.15
+   ],
+   "Blackwood Weald": [
+    0.871,
+    4.2,
+    1.67
+   ],
+   "Greatsword": [
+    0.823,
+    4.12,
+    1.78
+   ],
+   "Whetstone": [
+    0.87,
+    4.27,
+    1.63
+   ],
+   "Level 12": [
+    0.744,
+    4.2,
+    1.15
+   ],
+   "1,284": [
+    0.784,
+    4.5,
+    1.27
+   ],
+   "ROUGELITE": [
+    1.038,
+    4.13,
+    2.5
+   ]
+  }
+ },
+ "Gelasio 800": {
+  "width_ratio": 1.104,
+  "cap_stem_ratio": 0.952,
+  "rows": {
+   "Begin Run": [
+    0.843,
+    4.2,
+    1.15
+   ],
+   "Blackwood Weald": [
+    0.871,
+    4.2,
+    1.67
+   ],
+   "Greatsword": [
+    0.823,
+    4.12,
+    1.78
+   ],
+   "Whetstone": [
+    0.87,
+    4.27,
+    1.63
+   ],
+   "Level 12": [
+    0.744,
+    4.2,
+    1.15
+   ],
+   "1,284": [
+    0.784,
+    4.5,
+    1.27
+   ],
+   "ROUGELITE": [
+    1.038,
+    4.13,
+    2.5
+   ]
+  }
+ },
+ "Gelasio 900": {
+  "width_ratio": 1.104,
+  "cap_stem_ratio": 0.952,
+  "rows": {
+   "Begin Run": [
+    0.843,
+    4.2,
+    1.15
+   ],
+   "Blackwood Weald": [
+    0.871,
+    4.2,
+    1.67
+   ],
+   "Greatsword": [
+    0.823,
+    4.12,
+    1.78
+   ],
+   "Whetstone": [
+    0.87,
+    4.27,
+    1.63
+   ],
+   "Level 12": [
+    0.744,
+    4.2,
+    1.15
+   ],
+   "1,284": [
+    0.784,
+    4.5,
+    1.27
+   ],
+   "ROUGELITE": [
+    1.038,
+    4.13,
+    2.5
+   ]
+  }
+ },
+ "Cinzel 600": {
+  "width_ratio": 0.996,
+  "cap_stem_ratio": 1.312,
+  "rows": {
+   "ROUGELITE": [
+    0.935,
+    5.25,
+    2.0
+   ]
+  }
+ },
+ "Cinzel 700": {
+  "width_ratio": 1.023,
+  "cap_stem_ratio": 1.125,
+  "rows": {
+   "ROUGELITE": [
+    0.961,
+    4.5,
+    2.33
+   ]
+  }
+ },
+ "Cinzel 800": {
+  "width_ratio": 1.05,
+  "cap_stem_ratio": 0.985,
+  "rows": {
+   "ROUGELITE": [
+    0.986,
+    3.94,
+    2.29
+   ]
+  }
+ },
+ "Cinzel 900": {
+  "width_ratio": 1.082,
+  "cap_stem_ratio": 0.83,
+  "rows": {
+   "ROUGELITE": [
+    1.016,
+    3.32,
+    2.38
+   ]
+  }
+ },
+ "Alegreya Sans 400": {
+  "width_ratio": 0.814,
+  "cap_stem_ratio": 1.377,
+  "rows": {
+   "Choose your fate": [
+    0.616,
+    7.25,
+    1.33
+   ],
+   "Ride into darkness.": [
+    0.576,
+    7.38,
+    1.33
+   ],
+   "Damage +15%": [
+    0.788,
+    7.25,
+    1.34
+   ]
+  }
+ },
+ "Alegreya Sans 500": {
+  "width_ratio": 0.838,
+  "cap_stem_ratio": 1.156,
+  "rows": {
+   "Choose your fate": [
+    0.634,
+    6.33,
+    1.12
+   ],
+   "Ride into darkness.": [
+    0.595,
+    5.8,
+    1.25
+   ],
+   "Damage +15%": [
+    0.81,
+    6.33,
+    1.29
+   ]
+  }
+ },
+ "Source Sans 3 400": {
+  "width_ratio": 0.852,
+  "cap_stem_ratio": 1.346,
+  "rows": {
+   "Choose your fate": [
+    0.636,
+    7.62,
+    1.14
+   ],
+   "Ride into darkness.": [
+    0.627,
+    6.56,
+    1.12
+   ],
+   "Damage +15%": [
+    0.809,
+    7.38,
+    1.33
+   ]
+  }
+ },
+ "Source Sans 3 500": {
+  "width_ratio": 0.864,
+  "cap_stem_ratio": 1.124,
+  "rows": {
+   "Choose your fate": [
+    0.647,
+    6.1,
+    1.11
+   ],
+   "Ride into darkness.": [
+    0.637,
+    5.9,
+    1.11
+   ],
+   "Damage +15%": [
+    0.818,
+    5.9,
+    1.43
+   ]
+  }
+ },
+ "Noto Sans 400": {
+  "width_ratio": 0.892,
+  "cap_stem_ratio": 1.353,
+  "rows": {
+   "Choose your fate": [
+    0.672,
+    7.33,
+    1.12
+   ],
+   "Ride into darkness.": [
+    0.65,
+    7.11,
+    1.12
+   ],
+   "Damage +15%": [
+    0.847,
+    7.11,
+    1.29
+   ]
+  }
+ },
+ "Noto Sans 500": {
+  "width_ratio": 0.894,
+  "cap_stem_ratio": 1.194,
+  "rows": {
+   "Choose your fate": [
+    0.675,
+    6.7,
+    1.0
+   ],
+   "Ride into darkness.": [
+    0.653,
+    5.91,
+    1.1
+   ],
+   "Damage +15%": [
+    0.845,
+    6.5,
+    1.25
+   ]
+  }
+ },
+ "Merriweather Sans 400": {
+  "width_ratio": 0.863,
+  "cap_stem_ratio": 1.135,
+  "rows": {
+   "Choose your fate": [
+    0.65,
+    6.18,
+    1.1
+   ],
+   "Ride into darkness.": [
+    0.618,
+    6.18,
+    1.0
+   ],
+   "Damage +15%": [
+    0.832,
+    5.67,
+    1.33
+   ]
+  }
+ },
+ "Merriweather Sans 500": {
+  "width_ratio": 0.874,
+  "cap_stem_ratio": 1.053,
+  "rows": {
+   "Choose your fate": [
+    0.657,
+    5.67,
+    1.0
+   ],
+   "Ride into darkness.": [
+    0.628,
+    5.44,
+    1.04
+   ],
+   "Damage +15%": [
+    0.842,
+    5.67,
+    1.2
+   ]
+  }
+ },
+ "Open Sans 400": {
+  "width_ratio": 0.882,
+  "cap_stem_ratio": 1.458,
+  "rows": {
+   "Choose your fate": [
+    0.667,
+    8.25,
+    1.14
+   ],
+   "Ride into darkness.": [
+    0.644,
+    7.11,
+    1.29
+   ],
+   "Damage +15%": [
+    0.834,
+    8.0,
+    1.33
+   ]
+  }
+ },
+ "Open Sans 500": {
+  "width_ratio": 0.897,
+  "cap_stem_ratio": 1.218,
+  "rows": {
+   "Choose your fate": [
+    0.679,
+    6.6,
+    1.11
+   ],
+   "Ride into darkness.": [
+    0.657,
+    6.4,
+    1.25
+   ],
+   "Damage +15%": [
+    0.844,
+    6.4,
+    1.43
+   ]
+  }
+ },
+ "Lato 400": {
+  "width_ratio": 0.837,
+  "cap_stem_ratio": 1.302,
+  "rows": {
+   "Choose your fate": [
+    0.632,
+    7.33,
+    1.12
+   ],
+   "Ride into darkness.": [
+    0.603,
+    6.4,
+    1.25
+   ],
+   "Damage +15%": [
+    0.801,
+    7.11,
+    1.29
+   ]
+  }
+ },
+ "Lato 500": {
+  "width_ratio": 0.837,
+  "cap_stem_ratio": 1.302,
+  "rows": {
+   "Choose your fate": [
+    0.632,
+    7.33,
+    1.12
+   ],
+   "Ride into darkness.": [
+    0.603,
+    6.4,
+    1.25
+   ],
+   "Damage +15%": [
+    0.801,
+    7.11,
+    1.29
+   ]
+  }
+ }
+}

@@ -1,0 +1,291 @@
+=== EN136
+== EN136-1, follows EN84-1: Frost Draugr, tougher
+   draw again, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Pass in:
+     - EN18-1 cut-out
+     - LA5 floor
+   Change: Paint the cuirass and nasal-helm stark chalk-white rime-bone framed inside a pitch-black outer wolf-hide cloak and black boots so it cuts cleanly against bright LA5 snow. Add one spiked black-iron shoulder pauldron.
+   Keep: Exact raised-broadsword Swarmer stance and silhouette of EN18-1; zero #CD2449 anywhere.
+   Test: Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%` (or `--added-part` with `outline_diff_pct >= 12.0%` and `union_grey_or_outline_pct >= 38.5%`), `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); and the cut-out passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`).
+   Source: game-plan/ENEMIES-rosters.md, #### 49. Frost Draugr
+   Cause and evidence: plan gap. MEASURED via research/round6/tools/tougher_check.py on clean cut-outs at 53 px: pair_grey=22.5% (<34.6%) because dark hides and blue-grey flesh barely shifted value.
+
+== EN136-2, follows EN84-4: Rime Javelineer, tougher
+   edit, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Pass in:
+     - EN84-4 clean original
+     - EN18-4 cut-out
+     - LA5 floor
+   Change: Restore the reserved #CD2449 crimson-crystal danger colour on the raised javelin spearhead to match EN18-4.
+   Keep: Keep EN84-4's dark charcoal wolfskin coat, bone-white fur trim, blackened iron snow-visor, and pose unchanged; zero #CD2449 on coat or visor.
+   Test: Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%`, `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); inside the box of the active shot or orb the tougher cut-out holds at least half as many pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962` as the first form's shot holds in its own box, both cut-outs scaled to the same long side (LR199; the count in a box is the count `research/round6/tools/danger_check.py` prints without the box, less the count it prints with the box given as `--exclude`); and the cut-out passes `research/round6/tools/danger_check.py` with that box given as `--exclude` (LR184: at most 0.10% of body pixels), a reviewer ticking that the box holds the shot and nothing else.
+   Source: game-plan/ENEMIES-rosters.md, #### 52. Rime Javelineer
+   Cause and evidence: picture fault. MEASURED on clean cut-outs: EN84-4 already passes grey separation (pair_grey=38.5%, floor_sep=85.5%), failing only because #CD2449 javelin pixels dropped from 46 px on EN18-4 to 0 px.
+
+=== EN140
+== EN140-1, follows EN88-1: Redcap Cutthroat, tougher
+   draw again, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Pass in:
+     - EN30-1 cut-out
+     - LA7 floor
+   Change: Flip the boiled-leather jerkin and wool cap to stark bleached chalk-ivory hide and pale bone-washed wool, add one spiked blackened-iron cap band, keep heavy boots and curved pruning sickle soot-black, and cool the ruddy face, ears, and forearm skin to pale ash-putty with zero crimson.
+   Keep: Exact hunched Swarmer lunging stance, iron-shod boots, and curved pruning sickle silhouette of EN30-1; cap and skin pass `research/round6/tools/danger_check.py` (LR184).
+   Test: Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%` (or `--added-part` with `outline_diff_pct >= 12.0%` and `union_grey_or_outline_pct >= 38.5%`), `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); and the cut-out passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`).
+   Source: game-plan/ENEMIES-rosters.md, #### 73. Redcap Cutthroat
+   Cause and evidence: plan gap. MEASURED (added by the numerical rule; not among the 34 of the report): research/round6/tools/tougher_check.py at 53 px gives pair_grey=32.4% (<34.6%), floor_sep=4.8% (<10.0%); the sweeper's own `#CD2449` check (CIEDE2000 under 14, by a script that is not kept in the repo) finds 0 px on the brown wool cap dome (min CIEDE2000=14.28) and 2050 px on ruddy brow/nose/ear/forearm skin below the brim (min CIEDE2000=9.23); code recolour proof passes at pair_grey=97.6%, floor_sep=72.2%.
+
+== EN140-2, follows EN88-3: Blackthorn Knight, tougher
+   draw again, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Pass in:
+     - EN30-3 cut-out
+     - LA7 floor
+   Change: Flip the bark-plate armour and tall standing-stone slab shield to bleached silver-birch white and stark chalk-white stone etched with dark spiral carvings. Add one crown of tall bone-white stag-thorn spikes and blacken the glaive.
+   Keep: Exact 1.4x standing-stone shield stance and low glaive arm of EN30-3; zero #CD2449 anywhere.
+   Test: Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%` (or `--added-part` with `outline_diff_pct >= 12.0%` and `union_grey_or_outline_pct >= 38.5%`), `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); and the cut-out passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`).
+   Source: game-plan/ENEMIES-rosters.md, #### 75. Blackthorn Knight
+   Cause and evidence: plan gap. MEASURED via research/round6/tools/tougher_check.py on clean cut-outs at 53 px: pair_grey=20.4% (<34.6%) and floor_sep=1.1% (<10.0%) on LA7 moss.
+
+== EN140-3, follows EN88-4: Will-o'-Wisp, tougher
+   draw again, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Pass in:
+     - EN30-4 cut-out
+     - LA7 floor
+   Change: Bleach the trailing shroud tatters and lantern bars into broad stark chalk-ivory and pale silver-wash housing a blazing white skull core. Add one spiked bone-white halo crest atop the lantern roof over dark soot inner shadows.
+   Keep: Exact floating wrought-iron cage-lantern silhouette and trailing cloth geometry of EN30-4; zero #CD2449 on body.
+   Test: Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%` (or `--added-part` with `outline_diff_pct >= 12.0%` and `union_grey_or_outline_pct >= 38.5%`), `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); and the cut-out passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`).
+   Source: game-plan/ENEMIES-rosters.md, #### 76. Will-o'-Wisp
+   Cause and evidence: plan gap. MEASURED via research/round6/tools/tougher_check.py on clean cut-outs at 53 px: pair_grey=7.2% (<34.6%, lowest of all 70 tougher regulars) and floor_sep=7.4% (<10.0%).
+
+== EN140-4, follows EN88-5: Cap-Blight Toadstool, tougher tier
+   edit, pictures to draw: 1   [tougher regulars; ROUND6-bodies.md]
+   Drawn after: EN96-1
+   Pass in:
+     - New picked EN30-5 clean cut-out, after plain-form review (the Round 6 tile `EN96-1`)
+     - EN88-5 clean cut-out, tougher paint only
+     - LA7 amber-mushroom floor crop
+   Change: After the plain form is picked, carry over its new widened dark basket and four hooked/splayed feet. Apply the established tougher colours to the new plain anatomy, not the old root outline.
+   Keep: Plain form's stance, number and positions of caps and moving feet. Keep EN88-5's charred basket, plum-black stems and bleached-ivory caps with underneath white-gold; no extra foot halo.
+   Test: At 0.70 L on the upright-phone amber LA7 patch, run the same >=23 px median dark support test as EN30-5. Tick the same four-foot outline over the picked plain mask, three ivory rather than ochre bells, and a separate underneath glow; check the tier against the shared tougher tier rule.
+   Source: game-plan/ENEMIES-rosters.md, #### 77. Cap-Blight Toadstool, Look and Tougher tier from level 6
+   Cause and evidence: plan change. MEASURED: EN88-5 follows the EN30-5 body being sent back; its lower dark support measures 18.5 px like the old 17 px plain basket, so the recolour does not fix the footprint.
+
+=== EN142
+== EN142-1, follows EN90-4: Choir Cantor, tougher
+   edit, pictures to draw: 1   [terrace; ROUND6-bodies.md]
+   Drawn after: EN101-1
+   Pass in:
+     - EN90-4 clean original
+     - new EN36-4 cut-out (LR104: the Round 6 take, tile `EN101-1`, once it has passed)
+   Change: Only the halo, made to the new EN36-4's size, thickness and height above the helm; keep its pale ivory colour.
+   Keep: Everything else as the EN90-4 clean original: black vestments with bone-white hem trim, pose, facing, outline.
+   Test: By code: halo outer width at least 1.1 times the robe's widest row; outline IoU against the new EN36-4 at the same height 0.90 or more (same body); against EN36-1 at most 0.60 at upright-phone game size. 0 danger-colour pixels.
+   Source: game-plan/ENEMIES-rosters.md, #### 88. Choir Cantor, Look and Tougher tier
+   Cause and evidence: plan change. STATED: LR104: a body that follows a plain body drawn again gets its own entry.
+
+=== EN144
+== EN144-1, follows EN92-2: Houndmaster, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN92-2 clean cut-out
+     - EN3-2 clean cut-out (plain form, for outline)
+   Change: Add one part: a second iron chain coiled over the off shoulder, its hooked end hanging free below the elbow and at least 0.25 L outside the plain outline (Cross-Snap is a second chain lane). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN3-2 cut-out vs the new EN92-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Houndmaster, Veteran trim from Level 6; #### Chain-Collar Lash, Houndmaster, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.004 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN144-2, follows EN92-3: Alpha Dire Wolf, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN92-3 clean cut-out
+     - EN22-1 clean cut-out (plain form, for outline)
+   Change: Add one part: a ridge of four iron thorn spikes along the spine, rising at least 0.15 L above the plain back line (Fourth Snapping Lunge: one more strike). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN22-1 cut-out vs the new EN92-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Alpha Dire Wolf, Veteran trim from Level 6; #### Triple Briar Lunge, Alpha Dire Wolf, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN144-3, follows EN92-4: Elder Briar Witch, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN92-4 clean cut-out
+     - EN22-2 clean cut-out (plain form, for outline)
+   Change: Add one part: each wand tip forked in two, each fork at least 0.15 L long (PROPOSAL) and standing clear of the plain outline; the wands keep their plain length (Double-X Volley: wider twin origins). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN22-2 cut-out vs the new EN92-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Elder Briar Witch, Veteran trim from Level 6; #### Crossed Hex-Wands, Elder Briar Witch, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.001 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN144-4, follows EN92-6: Coven Mire-Witch, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN92-6 clean cut-out
+     - EN23-2 clean cut-out (plain form, for outline)
+   Change: Add one part: a crossbar near the staff head carrying two more bells, three bells in all, the outer two hanging out to the sides, the crossbar at least 0.30 L across (PROPOSAL) (Three-Ring Snare: a third ring). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN23-2 cut-out vs the new EN92-6 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Coven Mire-Witch, Veteran trim from Level 6; #### Mire Grasp, Coven Mire-Witch, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.001 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+=== EN145
+== EN145-1, follows EN93-1: Obsidian Scarab-Guard, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-1 clean cut-out
+     - EN24-1 clean cut-out (plain form, for outline)
+   Change: Add one part: a second, rear-facing horn spike at the back end of the shell, about 0.25 L long (Turnback Lance: it charges back). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN24-1 cut-out vs the new EN93-1 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Obsidian Scarab-Guard, Veteran trim from Level 6; #### Obsidian Lance-Charge, Obsidian Scarab-Guard, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN145-2, follows EN93-2: Sun-Priestess, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-2 clean cut-out
+     - EN24-2 clean cut-out (plain form, for outline)
+   Change: Add one part: the standard head becomes a four-armed cross-star, each arm at least 0.20 L, wider than the plain sunburst (Four-Way Solar Cross); the palm orb of EN24-2 comes back in the danger colour as on the plain card. Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN24-2 cut-out vs the new EN93-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962, with the palm orb's box passed as --exclude (the card names it as a danger source; a reviewer ticks that the orb is there, as on EN24-2); reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Sun-Priestess, Veteran trim from Level 6; #### Sunburst Split-Orb, Sun-Priestess, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.002 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part. Danger measure: EN24-2 0.617% all in the palm orb (0.000% with the orb box excluded); EN93-2 0.000%, the orb is gone.
+
+== EN145-3, follows EN93-3: Frost Giant Jarl, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-3 clean cut-out
+     - EN25-1 clean cut-out (plain form, for outline)
+   Change: Add one part: five upright ice shards standing from the shoulders and back, the tallest at least 0.25 L above the head (five splinters instead of three). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN25-1 cut-out vs the new EN93-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Frost Giant Jarl, Veteran trim from Level 6; #### Glacial Cleave, Frost Giant Jarl, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.001 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part. Danger measure: EN93-3 0.002% (EN25-1 0.000%): the crimson loincloth sits outside the window, so no change is asked of it.
+
+== EN145-4, follows EN93-4: Blizzard Caller, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-4 clean cut-out
+     - EN25-2 clean cut-out (plain form, for outline)
+   Change: Add one part: the staff head becomes two stacked crystal crescents, about 0.30 L across, the upper one turned against the lower (Staggered Twin-Wave: two waves). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN25-2 cut-out vs the new EN93-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Blizzard Caller, Veteran trim from Level 6; #### Crystal Hail Fan, Blizzard Caller, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.007 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN145-5, follows EN93-5: Dread Champion, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-5 clean cut-out
+     - EN26-1 clean cut-out (plain form, for outline)
+   Change: Add one part: two cracked smoking horn-chimneys on the back plate, rising at least 0.25 L above the helm, an ember-orange glow in the cracks, which must pass `research/round6/tools/danger_check.py` with no excluded box (Ashen Finality: he bursts on death). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN26-1 cut-out vs the new EN93-5 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Dread Champion, Veteran trim from Level 6; #### X-Cleave Finish, Dread Champion, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.055 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN145-6, follows EN93-6: Brimstone Warlock, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN93-6 clean cut-out
+     - EN26-2 clean cut-out (plain form, for outline)
+   Change: Add one part: a radial-spoke iron halo behind the head, about 0.30 L across, its spokes echoing the radial-spoke Cinder Burst ring. Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN26-2 cut-out vs the new EN93-6 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Brimstone Warlock, Veteran trim from Level 6; #### Tri-Orb Barrage, Brimstone Warlock, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.033 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+=== EN146
+== EN146-1, follows EN94-1: Huntsman of the Glade, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN94-1 clean cut-out
+     - EN32-1 clean cut-out (plain form, for outline)
+   Change: Add one part: loops of iron chain coiled at both hips, hanging at least 0.20 L outside the plain outline (Inward Chain Snap: he reels the chains in). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN32-1 cut-out vs the new EN94-1 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Huntsman of the Glade, Veteran trim from Level 6; #### Chain-Snare Orbit, Huntsman of the Glade, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN146-2, follows EN94-2: Armillary Countess, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN94-2 clean cut-out
+     - EN32-2 clean cut-out (plain form, for outline)
+   Change: Add one part: an outer hoop around the armillary, 1.5 times the plain hoop across, standing clear of her outline (Closing Rim Echo: a second, outer ring). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN32-2 cut-out vs the new EN94-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Armillary Countess, Veteran trim from Level 6; #### Fairy Ring Snare, Armillary Countess, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+== EN146-3, follows EN94-3: Judicator of the Gate, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN94-3 clean cut-out
+     - EN38-1 clean cut-out (plain form, for outline)
+   Change: Add one part: a second crossbar on the halberd head turned 45 degrees, making an eight-point head at least 0.25 L across (Star-Turn: a 45-degree follow-up); the LR70 gold rim round the body is drawn by code as LR202 gives it. Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN38-1 cut-out vs the new EN94-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Judicator of the Gate, Veteran trim from Level 6; #### Judgment Halberd-Cross, Judicator of the Gate, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part. Danger measure: EN38-1 and EN94-3 both 0.000%; the lost ring is gold.
+
+== EN146-4, follows EN94-4: Chime Caller, veteran trim
+   edit, pictures to draw: 1   [veteran elites; ROUND6-bodies.md]
+   Pass in:
+     - EN94-4 clean cut-out
+     - EN38-2 clean cut-out (plain form, for outline)
+   Change: Add one part: a second chime bell hung below the first on the chime-staff, at least 0.20 L across (PROPOSAL), hanging clear of the plain outline; the triple halo stays as on the plain form (Harmonic Echo-Ring: the staff tolls twice). Nothing else is repainted.
+   Keep: The body, pose, paint and veteran colours of the passed-in tile; the 1.35 L size; no danger colour anywhere except where the plain card has it.
+   Test: research/round6/tools/veteran_check.py EN38-2 cut-out vs the new EN94-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script); research/round6/tools/danger_check.py (game-plan/GAME-PLAN-settings.md section 3) on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.
+   Source: game-plan/ENEMIES-elites.md, ### Chime Caller, Veteran trim from Level 6; #### Resonant Chime-Staff, Chime Caller, Changes
+   Cause and evidence: plan gap. MEASURED by research/round6/tools/veteran_check.py: largest added piece 0.000 of plain area as drawn (line 0.035; EN92-5 measures 0.040); the card named colours, not a part.
+
+=== LB10
+== LB10-1, follows LB2-2: The Horned Warden from behind, Phase II
+   draw again, pictures to draw: 1   [lord backs; ROUND6-bodies.md]
+   Pass in:
+     - EN59-1 cut-out
+     - LB2-2 clean original
+   Change: Turn EN59-1's low hunter's stance to the back three-quarter view: the same wide-set bent legs and lowered body, and the poleaxe blade carried low near the feet as in EN59-1, not raised above the shoulder. Root mantle, antlers and plate as LB2-2 paints them from behind.
+   Keep: LB2-2's back parts: root trail, leaf mantle, antlers seen from behind, bark plate, no skull face; the two-handed grip.
+   Test: By code: the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the blade's box; code checks its centre lies in the lowest third of the figure's height. Parts checklist ticked: antlers, root trail, mantle, poleaxe blade and haft, no face.
+   Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Warden, EN22 row; The Horned Warden card, Look and phases
+   Cause and evidence: picture fault. MEASURED: height/width 1.02 for LB2-2 against 0.69 for EN59-1 (the figure mask of `research/round6/tools/outline_overlap.py`), and by looking: the blade sits above the left shoulder in LB2-2 but beside the right foot in EN59-1, so the 'rooted low mantle' stance (STATED, phase table) does not show.
+
+== LB10-2, follows LB2-3: The Horned Warden from behind, Phase III
+   draw again, pictures to draw: 1   [lord backs; ROUND6-bodies.md]
+   Pass in:
+     - EN59-2 cut-out
+     - LB2-3 clean original
+   Change: Turn EN59-2's pose to the back three-quarter view: head and antler base sunk below the top of the shoulders (the buried crown), the shorn shoulder bare, and the poleaxe blade low near the floor as in EN59-2. Shorn mantle and plate as LB2-3 paints them from behind.
+   Keep: LB2-3's back parts: shorn mantle, bark plate, antlers seen from behind, no skull face; the two-handed grip.
+   Test: By code: the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the antler base and the higher shoulder; code checks the antler base is lower on screen than the shoulder top. Reviewer marks the blade's box; its centre lies in the lowest third of the figure's height. Shorn shoulder ticked as visible.
+   Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Warden, EN22 row; The Horned Warden card, Look and phases
+   Cause and evidence: picture fault. MEASURED: height/width 0.96 for LB2-3 against 0.68 for EN59-2 (the figure mask of `research/round6/tools/outline_overlap.py`, which prints the same two figures), and by looking: in LB2-3 the antlers rise straight above the head over the shoulders and the blade is at mid-height on screen right, while in EN59-2 the skull sits below the shoulder top and the blade is near the floor.
+
+=== MO16
+== MO16-1, follows MO15-1: White Hart
+   edit, pictures to draw: 1   [mount; ROUND6-bodies.md]
+   Pass in:
+     - MO15-1 clean ridden cut-out
+   Change: Lift or spread only the low inner antler tines so there is open space above and forward of the forehead below the lance. If needed, move a tack edge or expose a small natural rim of nape hair to leave room at the shoulder and nape. Do not draw Frost, Holy or any mutation.
+   Keep: Keep the white coat, thin branches and both outer antler forks, body and tack design, pose and angle, and the KN1 knight, cape and lance exactly as in MO15-1.
+   Test: Provide the clean transparent cut-out. Run research/round6/tools/mount_proof.py check-shape: at both 91 and 76 px full rig height, centred 50%-alpha mask 1−IoU ≥0.400 and mean two-way contour distance/rig height ≥0.035 against each of the eight mounts Brandon picked on Nov 28, 2026 (`PLAN.md`); IoU to MO15-1 ≥0.88. On a separate 91 px mask, confirm both outer forks and ruler-check each section 7 zone against horizontal rump-to-muzzle span B: Fire two 0.12B distal limbs and 0.35B rear ground; Storm 0.16B × 0.05B ridge and 0.06B tail; Steel 0.15B × 0.09B each breast and high rump; Blight 0.20B × 0.12B exposed lower flank; Frost 0.12B muzzle, 0.14B × 0.10B clear brow, 0.25B forward breath; Holy 0.12B × 0.10B shoulder root and 0.18B × 0.10B clear air apart from Frost. No extra generator retry if it fails.
+   Source: game-plan/GAME-PLAN-systems.md section 7, Six places on every mount
+   Cause and evidence: plan gap. MEASURED: on Round 5 MO15-1 (1230×901), the low inner tines overlap the lance around x=880 to 950, y=225 to 285, crowding the forehead; original 1−IoU nearest-mount distance 0.417 at 91 px and 0.411 at 76 px.
+
+== MO16-1, follows MO15-1: White Hart game-size proof
+   by code, pictures to draw: 0   [mount; ROUND6-bodies.md]
+   Pass in:
+     - MO15-1 clean ridden cut-out as baseline
+     - White Hart second-take clean ridden cut-out from the preceding entry
+     - MO5-3 ivory War Bear clean ridden cut-out
+     - MO12-3 pale grey Gryphon clean ridden cut-out
+     - LA4 floor
+     - LA5 floor
+     - LA8 floor
+   Change: Make a game-size proof plate by code comparing the bare and outlined rider over the three pale floors, in colour and grey, with a separate clearance mask for the six places. Replace the baseline Hart in the floor test with the second take once it is available.
+   Keep: Original floor colour and scale, clean cut-outs, rig proportions, no added mutation or glow.
+   Test: At 96.4 px/L and 91 px full rig height, take the worst of nine prescribed patch positions per floor; 10th-percentile actual ink contrast ≤2 px from original contour must be ≥3.0:1 to visible adjacent floor. Preserve protected gaps, cap outside ink at 1 px, and check both antler forks; report the six separate clearance measurements. Run the wider nine-mount/eight-floor matrix with the White Hart take that passed before implementation sign-off.
+   Source: game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow; game-plan/GAME-PLAN-systems.md section 7, Six places on every mount
+   Cause and evidence: plan change. STATED: the Round 5 decisions call for same-rule rider readability on every floor, regardless of mount; this is the zero-call companion proof, not a second generator entry.
+

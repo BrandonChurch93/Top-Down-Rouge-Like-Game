@@ -1,0 +1,18 @@
+README line 434: AT163-2_m1 take 2: fails-test: 225 legacy danger-window pixels remain under protected boots/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 435: AT163-2_m2 take 2: fails-test: 6 legacy danger-window pixels (visible crimson trace near boots) remain under protected boots/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 436: AT165-2_m1 take 2: fails-test: 1,678 legacy danger-window pixels remain under protected weapon/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 437: AT165-2_m2 take 2: fails-test: 301 legacy danger-window pixels remain under protected weapon/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 438: AT167-2_m1 take 2: fails-test: 417 legacy danger-window pixels remain under protected mammoth trunk/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 439: AT167-2_m2 take 2: fails-test: 285 legacy danger-window pixels remain under protected mammoth feet/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 440: AT168-1_m1a take 2: fails-test: Strip outer-bands border MAE vs R5 m1 is 9.3473/255 (still > 9/255 limit), improved over t1's 9.7722/255. Body danger 0/164722 PASS and diagonal slam pose clean; better: 2, closed (no third take).
+README line 441: AT169-2_m1 take 2: fails-test: 448 legacy danger-window pixels remain under protected boots/body/shadow edge where JOIN mask stopped per Ruling JOIN item 2 (floor inside mask 0 danger, outside MAE 0.0, 8 px seam ring 0.0, no floor seam at 200%).
+README line 442: AT170-1_m2 take 2: fails-test: Normalized outer 16 px RGB MAD 11.051/255 against retained m1, above 9. m2–m3 match to 6.185/255 but the all-moments line does not pass.
+README line 443: AT170-1_m2a take 1: fails-test: Outer 16 px at 1100×619: border MAD 14.091/255 vs retained m1 exceeds 9/255.
+README line 444: AT170-1_m3 take 2: fails-test: Normalized outer 16 px RGB MAD 10.634/255 against retained m1, above 9. m2–m3 match to 6.185/255 but the all-moments line does not pass.
+README line 445: AT171-1_m1a take 1: fails-test: MEASURED: Restore original floor/camera to border MAD ≤9/255 (13.503 now). Keep the swept-wing first-dive pose and pale perpendicular outline; add the separate active NW–SE leading mark.
+README line 446: AT171-1_m3 take 2: Border 14.711/255 exceeds 9/255.
+README line 447: AT172-1_m2a take 2: fails-test: Border MAD 14.92/255 against AT82-1 m1 exceeds 9/255 (t1 16.11).
+README line 448: AT172-2_m3 take 2: fails-test: Border MAD 13.03/255 against AT82-2 m1 exceeds 9/255 (t1 15.18).
+README line 449: AT173-1_m2a take 2: fails-test: Border MAD 16.80/255 against AT83-1 m1 exceeds 9/255 (t1 17.30).
+README line 450: AT175-1_m1 take 1: fails-test: Visual shadow-only inside palisade ring is clean, but Published Strip Tests border vs AT85-1_m1 failed (> 9/255). 1 retake (t2) authorized (eligible for /root's floor-join working pick).
+README line 451: AT175-1_m4 take 2: fails-test: Published Strip Tests border vs AT85-1_m1 measured 9.4120/255 (> 9). Visual subject (single gargoyle lifting stone block with open beak) is cleanly fixed over t1's 8-panel grid; closed terminal better: 2.

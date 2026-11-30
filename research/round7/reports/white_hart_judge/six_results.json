@@ -1,0 +1,526 @@
+{
+ "MO15-1": {
+  "B": 71,
+  "fire_hind": {
+   "ask": "9",
+   "found": "16",
+   "scale": 1.75,
+   "ok": true,
+   "kind": "body",
+   "px": 168
+  },
+  "fire_fore": {
+   "ask": "9",
+   "found": "17",
+   "scale": 1.85,
+   "ok": true,
+   "kind": "body",
+   "px": 139
+  },
+  "fire_ground": {
+   "ask": "25",
+   "found": "60",
+   "scale": 2.4,
+   "ok": true,
+   "kind": "air",
+   "px": 701
+  },
+  "storm_ridge": {
+   "ask": "12x4",
+   "found": "16x5",
+   "scale": 1.3,
+   "ok": true,
+   "kind": "coat",
+   "px": 334
+  },
+  "storm_ridge_croup": {
+   "ask": "12x4",
+   "found": "12x4",
+   "scale": 1.0,
+   "ok": true,
+   "kind": "coat",
+   "px": 91
+  },
+  "storm_tail": {
+   "ask": "5",
+   "found": "10",
+   "scale": 1.95,
+   "ok": true,
+   "kind": "body",
+   "px": 51
+  },
+  "steel_breast": {
+   "ask": "11x7",
+   "found": "10x7",
+   "scale": 0.95,
+   "ok": false,
+   "kind": "coat",
+   "px": 347
+  },
+  "steel_rump": {
+   "ask": "11x7",
+   "found": "10x7",
+   "scale": 0.95,
+   "ok": false,
+   "kind": "coat",
+   "px": 276
+  },
+  "blight_flank": {
+   "ask": "15x9",
+   "found": "10x6",
+   "scale": 0.65,
+   "ok": false,
+   "kind": "coat",
+   "px": 372
+  },
+  "frost_muzzle": {
+   "ask": "9",
+   "found": "19",
+   "scale": 2.1,
+   "ok": true,
+   "kind": "coat",
+   "px": 223
+  },
+  "frost_brow_air": {
+   "ask": "10x8",
+   "found": "22x18",
+   "scale": 2.2,
+   "ok": true,
+   "kind": "air",
+   "px": 581
+  },
+  "frost_brow_air_above_lance": {
+   "ask": "10x8",
+   "found": "15x12",
+   "scale": 1.5,
+   "ok": true,
+   "kind": "air",
+   "px": 668
+  },
+  "frost_breath": {
+   "ask": "18",
+   "found": "39",
+   "scale": 2.15,
+   "ok": true,
+   "kind": "air",
+   "px": 653
+  },
+  "holy_root": {
+   "ask": "9x8",
+   "found": "9x8",
+   "scale": 1.0,
+   "ok": true,
+   "kind": "coat",
+   "px": 291
+  },
+  "holy_air": {
+   "ask": "13x8",
+   "found": "11x7",
+   "scale": 0.85,
+   "ok": false,
+   "kind": "air",
+   "px": 135
+  },
+  "holy_air_above_lance": {
+   "ask": "13x8",
+   "found": "11x7",
+   "scale": 0.85,
+   "ok": false,
+   "kind": "air",
+   "px": 457
+  }
+ },
+ "MO16-1": {
+  "B": 71,
+  "fire_hind": {
+   "ask": "9",
+   "found": "17",
+   "scale": 1.85,
+   "ok": true,
+   "kind": "body",
+   "px": 188
+  },
+  "fire_fore": {
+   "ask": "9",
+   "found": "20",
+   "scale": 2.2,
+   "ok": true,
+   "kind": "body",
+   "px": 147
+  },
+  "fire_ground": {
+   "ask": "25",
+   "found": "60",
+   "scale": 2.4,
+   "ok": true,
+   "kind": "air",
+   "px": 695
+  },
+  "storm_ridge": {
+   "ask": "12x4",
+   "found": "17x6",
+   "scale": 1.45,
+   "ok": true,
+   "kind": "coat",
+   "px": 359
+  },
+  "storm_ridge_croup": {
+   "ask": "12x4",
+   "found": "13x4",
+   "scale": 1.05,
+   "ok": true,
+   "kind": "coat",
+   "px": 91
+  },
+  "storm_tail": {
+   "ask": "5",
+   "found": "10",
+   "scale": 1.95,
+   "ok": true,
+   "kind": "body",
+   "px": 62
+  },
+  "steel_breast": {
+   "ask": "11x7",
+   "found": "13x8",
+   "scale": 1.15,
+   "ok": true,
+   "kind": "coat",
+   "px": 368
+  },
+  "steel_rump": {
+   "ask": "11x7",
+   "found": "10x7",
+   "scale": 0.95,
+   "ok": false,
+   "kind": "coat",
+   "px": 288
+  },
+  "blight_flank": {
+   "ask": "15x9",
+   "found": "12x7",
+   "scale": 0.8,
+   "ok": false,
+   "kind": "coat",
+   "px": 380
+  },
+  "frost_muzzle": {
+   "ask": "9",
+   "found": "18",
+   "scale": 1.95,
+   "ok": true,
+   "kind": "coat",
+   "px": 223
+  },
+  "frost_brow_air": {
+   "ask": "10x8",
+   "found": "22x18",
+   "scale": 2.25,
+   "ok": true,
+   "kind": "air",
+   "px": 585
+  },
+  "frost_brow_air_above_lance": {
+   "ask": "10x8",
+   "found": "14x11",
+   "scale": 1.4,
+   "ok": true,
+   "kind": "air",
+   "px": 662
+  },
+  "frost_breath": {
+   "ask": "18",
+   "found": "39",
+   "scale": 2.15,
+   "ok": true,
+   "kind": "air",
+   "px": 657
+  },
+  "holy_root": {
+   "ask": "9x8",
+   "found": "11x10",
+   "scale": 1.25,
+   "ok": true,
+   "kind": "coat",
+   "px": 308
+  },
+  "holy_air": {
+   "ask": "13x8",
+   "found": "10x6",
+   "scale": 0.8,
+   "ok": false,
+   "kind": "air",
+   "px": 126
+  },
+  "holy_air_above_lance": {
+   "ask": "13x8",
+   "found": "11x7",
+   "scale": 0.85,
+   "ok": false,
+   "kind": "air",
+   "px": 462
+  }
+ },
+ "MO1-1": {
+  "B": 71,
+  "fire_hind": {
+   "ask": "9",
+   "found": "20",
+   "scale": 2.2,
+   "ok": true,
+   "kind": "body",
+   "px": 292
+  },
+  "fire_fore": {
+   "ask": "9",
+   "found": "21",
+   "scale": 2.35,
+   "ok": true,
+   "kind": "body",
+   "px": 356
+  },
+  "fire_ground": {
+   "ask": "25",
+   "found": "68",
+   "scale": 2.7,
+   "ok": true,
+   "kind": "air",
+   "px": 870
+  },
+  "storm_ridge": {
+   "ask": "12x4",
+   "found": "22x7",
+   "scale": 1.8,
+   "ok": true,
+   "kind": "coat",
+   "px": 501
+  },
+  "storm_ridge_croup": {
+   "ask": "12x4",
+   "found": "14x5",
+   "scale": 1.15,
+   "ok": true,
+   "kind": "coat",
+   "px": 152
+  },
+  "storm_tail": {
+   "ask": "5",
+   "found": "17",
+   "scale": 3.5,
+   "ok": true,
+   "kind": "body",
+   "px": 285
+  },
+  "steel_breast": {
+   "ask": "11x7",
+   "found": "12x7",
+   "scale": 1.05,
+   "ok": true,
+   "kind": "coat",
+   "px": 372
+  },
+  "steel_rump": {
+   "ask": "11x7",
+   "found": "12x8",
+   "scale": 1.1,
+   "ok": true,
+   "kind": "coat",
+   "px": 322
+  },
+  "blight_flank": {
+   "ask": "15x9",
+   "found": "13x8",
+   "scale": 0.9,
+   "ok": false,
+   "kind": "coat",
+   "px": 544
+  },
+  "frost_muzzle": {
+   "ask": "9",
+   "found": "19",
+   "scale": 2.1,
+   "ok": true,
+   "kind": "coat",
+   "px": 193
+  },
+  "frost_brow_air": {
+   "ask": "10x8",
+   "found": "22x18",
+   "scale": 2.2,
+   "ok": true,
+   "kind": "air",
+   "px": 474
+  },
+  "frost_brow_air_above_lance": {
+   "ask": "10x8",
+   "found": "24x20",
+   "scale": 2.45,
+   "ok": true,
+   "kind": "air",
+   "px": 855
+  },
+  "frost_breath": {
+   "ask": "18",
+   "found": "39",
+   "scale": 2.15,
+   "ok": true,
+   "kind": "air",
+   "px": 749
+  },
+  "holy_root": {
+   "ask": "9x8",
+   "found": "11x10",
+   "scale": 1.2,
+   "ok": true,
+   "kind": "coat",
+   "px": 459
+  },
+  "holy_air": {
+   "ask": "13x8",
+   "found": "5x3",
+   "scale": 0.35,
+   "ok": false,
+   "kind": "air",
+   "px": 69
+  },
+  "holy_air_above_lance": {
+   "ask": "13x8",
+   "found": "30x18",
+   "scale": 2.3,
+   "ok": true,
+   "kind": "air",
+   "px": 610
+  }
+ },
+ "MO4-1": {
+  "B": 85,
+  "fire_hind": {
+   "ask": "11",
+   "found": "30",
+   "scale": 2.75,
+   "ok": true,
+   "kind": "body",
+   "px": 409
+  },
+  "fire_fore": {
+   "ask": "11",
+   "found": "37",
+   "scale": 3.35,
+   "ok": true,
+   "kind": "body",
+   "px": 419
+  },
+  "fire_ground": {
+   "ask": "30",
+   "found": "45",
+   "scale": 1.5,
+   "ok": true,
+   "kind": "air",
+   "px": 532
+  },
+  "storm_ridge": {
+   "ask": "14x5",
+   "found": "23x8",
+   "scale": 1.65,
+   "ok": true,
+   "kind": "coat",
+   "px": 452
+  },
+  "storm_ridge_croup": {
+   "ask": "14x5",
+   "found": "12x4",
+   "scale": 0.85,
+   "ok": false,
+   "kind": "coat",
+   "px": 136
+  },
+  "storm_tail": {
+   "ask": "6",
+   "found": "27",
+   "scale": 4.45,
+   "ok": true,
+   "kind": "body",
+   "px": 390
+  },
+  "steel_breast": {
+   "ask": "13x8",
+   "found": "16x10",
+   "scale": 1.2,
+   "ok": true,
+   "kind": "coat",
+   "px": 717
+  },
+  "steel_rump": {
+   "ask": "13x8",
+   "found": "16x10",
+   "scale": 1.2,
+   "ok": true,
+   "kind": "coat",
+   "px": 331
+  },
+  "blight_flank": {
+   "ask": "17x11",
+   "found": "16x10",
+   "scale": 0.95,
+   "ok": false,
+   "kind": "coat",
+   "px": 585
+  },
+  "frost_muzzle": {
+   "ask": "11",
+   "found": "21",
+   "scale": 1.9,
+   "ok": true,
+   "kind": "coat",
+   "px": 293
+  },
+  "frost_brow_air": {
+   "ask": "12x9",
+   "found": "22x16",
+   "scale": 1.8,
+   "ok": true,
+   "kind": "air",
+   "px": 529
+  },
+  "frost_brow_air_above_lance": {
+   "ask": "12x9",
+   "found": "32x24",
+   "scale": 2.65,
+   "ok": true,
+   "kind": "air",
+   "px": 1308
+  },
+  "frost_breath": {
+   "ask": "22",
+   "found": "45",
+   "scale": 2.05,
+   "ok": true,
+   "kind": "air",
+   "px": 851
+  },
+  "holy_root": {
+   "ask": "11x9",
+   "found": "10x9",
+   "scale": 0.95,
+   "ok": false,
+   "kind": "coat",
+   "px": 439
+  },
+  "holy_air": {
+   "ask": "16x9",
+   "found": "10x5",
+   "scale": 0.6,
+   "ok": false,
+   "kind": "air",
+   "px": 169
+  },
+  "holy_air_above_lance": {
+   "ask": "16x9",
+   "found": "34x19",
+   "scale": 2.1,
+   "ok": true,
+   "kind": "air",
+   "px": 857
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "ROUGELITE": {
+  "width": 541,
+  "cap": 64,
+  "w_per_char_over_cap": 0.939,
+  "cap_over_stem": 4.0,
+  "thick_over_thin": 2.0,
+  "stem": 16.0,
+  "thin": 8.0,
+  "ink": 0.417,
+  "kind": "serif caps"
+ },
+ "Begin Run": {
+  "width": 281,
+  "cap": 40,
+  "w_per_char_over_cap": 0.781,
+  "cap_over_stem": 4.44,
+  "thick_over_thin": 1.12,
+  "stem": 9.0,
+  "thin": 8.0,
+  "ink": 0.407,
+  "kind": "serif"
+ },
+ "Armoury": {
+  "width": 205,
+  "cap": 31,
+  "w_per_char_over_cap": 0.945,
+  "cap_over_stem": 4.43,
+  "thick_over_thin": 1.41,
+  "stem": 7.0,
+  "thin": 4.949999999999999,
+  "ink": 0.314,
+  "kind": "serif"
+ },
+ "Blackwood Weald": {
+  "width": 529,
+  "cap": 41,
+  "w_per_char_over_cap": 0.86,
+  "cap_over_stem": 4.1,
+  "thick_over_thin": 1.67,
+  "stem": 10.0,
+  "thin": 6.0,
+  "ink": 0.381,
+  "kind": "serif"
+ },
+ "Greatsword": {
+  "width": 242,
+  "cap": 32,
+  "w_per_char_over_cap": 0.756,
+  "cap_over_stem": 4.57,
+  "thick_over_thin": 1.75,
+  "stem": 7.0,
+  "thin": 4.0,
+  "ink": 0.343,
+  "kind": "serif"
+ },
+ "Whetstone": {
+  "width": 203,
+  "cap": 29,
+  "w_per_char_over_cap": 0.778,
+  "cap_over_stem": 4.83,
+  "thick_over_thin": 1.5,
+  "stem": 6.0,
+  "thin": 4.0,
+  "ink": 0.368,
+  "kind": "serif"
+ },
+ "Choose your fate": {
+  "width": 351,
+  "cap": 30,
+  "w_per_char_over_cap": 0.731,
+  "cap_over_stem": 6.0,
+  "thick_over_thin": 1.25,
+  "stem": 5.0,
+  "thin": 4.0,
+  "ink": 0.289,
+  "kind": "sans"
+ },
+ "Ride into darkness.": {
+  "width": 356,
+  "cap": 23,
+  "w_per_char_over_cap": 0.815,
+  "cap_over_stem": 4.6,
+  "thick_over_thin": 1.25,
+  "stem": 5.0,
+  "thin": 4.0,
+  "ink": 0.295,
+  "kind": "sans"
+ },
+ "Damage +15%": {
+  "width": 214,
+  "cap": 22,
+  "w_per_char_over_cap": 0.884,
+  "cap_over_stem": 5.5,
+  "thick_over_thin": 1.33,
+  "stem": 4.0,
+  "thin": 3.0,
+  "ink": 0.306,
+  "kind": "sans"
+ },
+ "1,284": {
+  "width": 92,
+  "cap": 28,
+  "w_per_char_over_cap": 0.657,
+  "cap_over_stem": 4.67,
+  "thick_over_thin": 1.69,
+  "stem": 6.0,
+  "thin": 3.549999999999999,
+  "ink": 0.375,
+  "kind": "serif num"
+ },
+ "Level 12": {
+  "width": 121,
+  "cap": 23,
+  "w_per_char_over_cap": 0.658,
+  "cap_over_stem": 4.6,
+  "thick_over_thin": 1.67,
+  "stem": 5.0,
+  "thin": 3.0,
+  "ink": 0.325,
+  "kind": "serif"
+ },
+ "120 / 150": {
+  "width": 151,
+  "cap": 10,
+  "w_per_char_over_cap": 1.678,
+  "cap_over_stem": 2.5,
+  "thick_over_thin": 1.33,
+  "stem": 4.0,
+  "thin": 3.0,
+  "ink": 0.236,
+  "kind": "serif num"
+ }
+}

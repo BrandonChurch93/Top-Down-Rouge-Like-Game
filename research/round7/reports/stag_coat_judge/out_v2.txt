@@ -1,0 +1,74 @@
+### EN13-5 (R3, white)
+$ python3 stag_coat_v2.py measure '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 EN13 - Clean - 1672x941.png@676,475,1253,903' '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 101 --near 90,0,5 --show show_EN13-5.png
+mask hide | coat share of body 0.131 | coat median Lab [77.6, 6.3, 16.9] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 4.86 | dE00 from mount coat 4.4 | dE00 from danger #CD2449 38.8 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 20.4 | LR115 lines FAIL
+hide spread: L* p10..p90 58.9..90.5 | hide px with WCAG contrast >= 3.0 against floor median 0.848
+game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.317
+
+### EN95-1 (R6 fawn)
+$ python3 stag_coat_v2.py measure '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN95-1 - Clean - 1455x1081.webp' '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 101 --want 64,9,30 --show show_EN95-1.png
+mask hide | coat share of body 0.177 | coat median Lab [67.7, 19.7, 47.6] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 3.60 | dE00 from mount coat 18.7 | dE00 from danger #CD2449 36.7 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 17.8 | LR115 lines PASS
+hide spread: L* p10..p90 51.4..79.9 | hide px with WCAG contrast >= 3.0 against floor median 0.668
+dE00 of hide median from the coat asked for 64,9,30: 8.2
+game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.301
+
+### EN45-2 (R5 Hart)
+$ python3 stag_coat_v2.py measure /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/EN45-2/m1.png '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 178 --near 90,0,5 --show show_EN45-2.png
+mask hide | coat share of body 0.236 | coat median Lab [83.4, 5.4, 14.7] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 5.75 | dE00 from mount coat 4.3 | dE00 from danger #CD2449 41.5 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 23.1 | LR115 lines FAIL
+hide spread: L* p10..p90 64.7..95.5 | hide px with WCAG contrast >= 3.0 against floor median 0.939
+game size 178x132 px on floor: body pixels lost (|dL*|<10) 0.228
+
+### EN107-1 (R6 Hart)
+$ python3 stag_coat_v2.py measure '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN107-1 - Clean - 1414x1112.webp' '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 178 --want 64,9,30 --ref '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN95-1 - Clean - 1455x1081.webp' --show show_EN107-1.png
+mask hide | coat share of body 0.259 | coat median Lab [67.3, 18.4, 40.6] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 3.55 | dE00 from mount coat 17.3 | dE00 from danger #CD2449 34.8 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 18.3 | LR115 lines PASS
+hide spread: L* p10..p90 52.3..79.7 | hide px with WCAG contrast >= 3.0 against floor median 0.664
+dE00 of hide median from the coat asked for 64,9,30: 6.8
+reference hide median Lab [67.7, 19.7, 47.6] | dE00 hide to reference hide 2.5
+game size 178x145 px on floor: body pixels lost (|dL*|<10) 0.222
+
+### EN65-3 (R5 Hart stronger)
+$ python3 stag_coat_v2.py measure /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/EN65-3/m1.png '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 178 --near 90,0,5 --show show_EN65-3.png
+mask hide | coat share of body 0.249 | coat median Lab [82.6, 5.9, 13.8] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 5.62 | dE00 from mount coat 3.9 | dE00 from danger #CD2449 40.5 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 23.4 | LR115 lines FAIL
+hide spread: L* p10..p90 64.8..94.5 | hide px with WCAG contrast >= 3.0 against floor median 0.942
+game size 178x133 px on floor: body pixels lost (|dL*|<10) 0.242
+
+### EN118-2 (R6 Hart stronger)
+$ python3 stag_coat_v2.py measure '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN118-2 - Clean - 1414x1112.webp' '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 178 --want 64,9,30 --ref '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN107-1 - Clean - 1414x1112.webp' --show show_EN118-2.png
+mask hide | coat share of body 0.241 | coat median Lab [69.4, 18.7, 40.4] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 3.80 | dE00 from mount coat 16.5 | dE00 from danger #CD2449 35.6 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 18.8 | LR115 lines PASS
+hide spread: L* p10..p90 53.7..80.9 | hide px with WCAG contrast >= 3.0 against floor median 0.721
+dE00 of hide median from the coat asked for 64,9,30: 7.7
+reference hide median Lab [67.3, 18.4, 40.6] | dE00 hide to reference hide 1.7
+game size 178x143 px on floor: body pixels lost (|dL*|<10) 0.218
+
+(EN118-2 against EN95-1)
+reference hide median Lab [67.7, 19.7, 47.6] | dE00 hide to reference hide 2.9
+### EN79-5 (R5 tougher)
+$ python3 stag_coat_v2.py measure /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/EN79-5/m1.png '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 101 --want 65,0,-8 --ref '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN95-1 - Clean - 1455x1081.webp' --show show_EN79-5.png
+mask hide | coat share of body 0.117 | coat median Lab [63.5, 0.4, -6.8] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 3.14 | dE00 from mount coat 18.9 | dE00 from danger #CD2449 35.3 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 33.7 | LR115 lines PASS
+hide spread: L* p10..p90 49.2..77.8 | hide px with WCAG contrast >= 3.0 against floor median 0.535
+dE00 of hide median from the coat asked for 65,0,-8: 1.7
+reference hide median Lab [67.7, 19.7, 47.6] | dE00 hide to reference hide 29.8
+game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.298
+
+### EN131-3 (R6 tougher)
+$ python3 stag_coat_v2.py measure '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN131-3 - Clean - 1455x1081.webp' '/home/user/workspace/tdr/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' /home/user/workspace/dk_decisions/round7/stag_coat_judge/clean/MO15-1/m1.png --len_px 101 --want 65,0,-8 --ref '/home/user/workspace/r6_drafts/references/drafts/round-6/clean/Rouge lite Game - Round 6 EN95-1 - Clean - 1455x1081.webp' --show show_EN131-3.png
+mask hide | coat share of body 0.173 | coat median Lab [63.3, 0.9, -10.1] | floor median Lab [31.4, -0.2, -1.4]
+contrast coat:floor 3.13 | dE00 from mount coat 20.7 | dE00 from danger #CD2449 36.5 | danger-range coat px 0
+dE00 from chest gold (Lab 64.5, -5.2, 55.4) 37.3 | LR115 lines PASS
+hide spread: L* p10..p90 49.6..78.6 | hide px with WCAG contrast >= 3.0 against floor median 0.540
+dE00 of hide median from the coat asked for 65,0,-8: 2.3
+reference hide median Lab [67.7, 19.7, 47.6] | dE00 hide to reference hide 32.1
+game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.326

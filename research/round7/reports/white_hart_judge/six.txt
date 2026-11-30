@@ -1,0 +1,72 @@
+
+MO15-1 (hart) B = 71 px, picture 128x91
+  fire_hind                    body  ask      9  largest that fits     16 (x1.75)  region  168 px  PASS
+  fire_fore                    body  ask      9  largest that fits     17 (x1.85)  region  139 px  PASS
+  fire_ground                  air   ask     25  largest that fits     60 (x2.40)  region  701 px  PASS
+  storm_ridge                  coat  ask   12x4  largest that fits   16x5 (x1.30)  region  334 px  PASS
+  storm_ridge_croup            coat  ask   12x4  largest that fits   12x4 (x1.00)  region   91 px  PASS
+  storm_tail                   body  ask      5  largest that fits     10 (x1.95)  region   51 px  PASS
+  steel_breast                 coat  ask   11x7  largest that fits   10x7 (x0.95)  region  347 px  FAIL
+  steel_rump                   coat  ask   11x7  largest that fits   10x7 (x0.95)  region  276 px  FAIL
+  blight_flank                 coat  ask   15x9  largest that fits   10x6 (x0.65)  region  372 px  FAIL
+  frost_muzzle                 coat  ask      9  largest that fits     19 (x2.10)  region  223 px  PASS
+  frost_brow_air               air   ask   10x8  largest that fits  22x18 (x2.20)  region  581 px  PASS
+  frost_brow_air_above_lance   air   ask   10x8  largest that fits  15x12 (x1.50)  region  668 px  PASS
+  frost_breath                 air   ask     18  largest that fits     39 (x2.15)  region  653 px  PASS
+  holy_root                    coat  ask    9x8  largest that fits    9x8 (x1.00)  region  291 px  PASS
+  holy_air                     air   ask   13x8  largest that fits   11x7 (x0.85)  region  135 px  FAIL
+  holy_air_above_lance         air   ask   13x8  largest that fits   11x7 (x0.85)  region  457 px  FAIL
+
+MO16-1 (hart) B = 71 px, picture 127x91
+  fire_hind                    body  ask      9  largest that fits     17 (x1.85)  region  188 px  PASS
+  fire_fore                    body  ask      9  largest that fits     20 (x2.20)  region  147 px  PASS
+  fire_ground                  air   ask     25  largest that fits     60 (x2.40)  region  695 px  PASS
+  storm_ridge                  coat  ask   12x4  largest that fits   17x6 (x1.45)  region  359 px  PASS
+  storm_ridge_croup            coat  ask   12x4  largest that fits   13x4 (x1.05)  region   91 px  PASS
+  storm_tail                   body  ask      5  largest that fits     10 (x1.95)  region   62 px  PASS
+  steel_breast                 coat  ask   11x7  largest that fits   13x8 (x1.15)  region  368 px  PASS
+  steel_rump                   coat  ask   11x7  largest that fits   10x7 (x0.95)  region  288 px  FAIL
+  blight_flank                 coat  ask   15x9  largest that fits   12x7 (x0.80)  region  380 px  FAIL
+  frost_muzzle                 coat  ask      9  largest that fits     18 (x1.95)  region  223 px  PASS
+  frost_brow_air               air   ask   10x8  largest that fits  22x18 (x2.25)  region  585 px  PASS
+  frost_brow_air_above_lance   air   ask   10x8  largest that fits  14x11 (x1.40)  region  662 px  PASS
+  frost_breath                 air   ask     18  largest that fits     39 (x2.15)  region  657 px  PASS
+  holy_root                    coat  ask    9x8  largest that fits  11x10 (x1.25)  region  308 px  PASS
+  holy_air                     air   ask   13x8  largest that fits   10x6 (x0.80)  region  126 px  FAIL
+  holy_air_above_lance         air   ask   13x8  largest that fits   11x7 (x0.85)  region  462 px  FAIL
+
+MO1-1 (horse) B = 71 px, picture 117x91
+  fire_hind                    body  ask      9  largest that fits     20 (x2.20)  region  292 px  PASS
+  fire_fore                    body  ask      9  largest that fits     21 (x2.35)  region  356 px  PASS
+  fire_ground                  air   ask     25  largest that fits     68 (x2.70)  region  870 px  PASS
+  storm_ridge                  coat  ask   12x4  largest that fits   22x7 (x1.80)  region  501 px  PASS
+  storm_ridge_croup            coat  ask   12x4  largest that fits   14x5 (x1.15)  region  152 px  PASS
+  storm_tail                   body  ask      5  largest that fits     17 (x3.50)  region  285 px  PASS
+  steel_breast                 coat  ask   11x7  largest that fits   12x7 (x1.05)  region  372 px  PASS
+  steel_rump                   coat  ask   11x7  largest that fits   12x8 (x1.10)  region  322 px  PASS
+  blight_flank                 coat  ask   15x9  largest that fits   13x8 (x0.90)  region  544 px  FAIL
+  frost_muzzle                 coat  ask      9  largest that fits     19 (x2.10)  region  193 px  PASS
+  frost_brow_air               air   ask   10x8  largest that fits  22x18 (x2.20)  region  474 px  PASS
+  frost_brow_air_above_lance   air   ask   10x8  largest that fits  24x20 (x2.45)  region  855 px  PASS
+  frost_breath                 air   ask     18  largest that fits     39 (x2.15)  region  749 px  PASS
+  holy_root                    coat  ask    9x8  largest that fits  11x10 (x1.20)  region  459 px  PASS
+  holy_air                     air   ask   13x8  largest that fits    5x3 (x0.35)  region   69 px  FAIL
+  holy_air_above_lance         air   ask   13x8  largest that fits  30x18 (x2.30)  region  610 px  PASS
+
+MO4-1 (wolf) B = 85 px, picture 131x91
+  fire_hind                    body  ask     11  largest that fits     30 (x2.75)  region  409 px  PASS
+  fire_fore                    body  ask     11  largest that fits     37 (x3.35)  region  419 px  PASS
+  fire_ground                  air   ask     30  largest that fits     45 (x1.50)  region  532 px  PASS
+  storm_ridge                  coat  ask   14x5  largest that fits   23x8 (x1.65)  region  452 px  PASS
+  storm_ridge_croup            coat  ask   14x5  largest that fits   12x4 (x0.85)  region  136 px  FAIL
+  storm_tail                   body  ask      6  largest that fits     27 (x4.45)  region  390 px  PASS
+  steel_breast                 coat  ask   13x8  largest that fits  16x10 (x1.20)  region  717 px  PASS
+  steel_rump                   coat  ask   13x8  largest that fits  16x10 (x1.20)  region  331 px  PASS
+  blight_flank                 coat  ask  17x11  largest that fits  16x10 (x0.95)  region  585 px  FAIL
+  frost_muzzle                 coat  ask     11  largest that fits     21 (x1.90)  region  293 px  PASS
+  frost_brow_air               air   ask   12x9  largest that fits  22x16 (x1.80)  region  529 px  PASS
+  frost_brow_air_above_lance   air   ask   12x9  largest that fits  32x24 (x2.65)  region 1308 px  PASS
+  frost_breath                 air   ask     22  largest that fits     45 (x2.05)  region  851 px  PASS
+  holy_root                    coat  ask   11x9  largest that fits   10x9 (x0.95)  region  439 px  FAIL
+  holy_air                     air   ask   16x9  largest that fits   10x5 (x0.60)  region  169 px  FAIL
+  holy_air_above_lance         air   ask   16x9  largest that fits  34x19 (x2.10)  region  857 px  PASS

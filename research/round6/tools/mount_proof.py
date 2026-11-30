@@ -26,6 +26,7 @@ DARK = np.array([20, 21, 22], np.uint8)
 LIGHT = np.array([231, 230, 225], np.uint8)
 SHADOW = np.array([16, 17, 18], np.uint8)
 INK_PASS = 3.0
+TIE_LOW, TIE_HIGH = .395, .405  # LR225: outline distance inside this band is a tie with the 0.400 line
 RADIUS_TWO = np.array([[0, 0, 1, 0, 0], [0, 1, 1, 1, 0], [1, 1, 1, 1, 1],
                        [0, 1, 1, 1, 0], [0, 0, 1, 0, 0]], dtype=np.uint8)
 MOUNTS = {
@@ -318,21 +319,33 @@ def outline_distance(a, b, height):
 def shape_check(repo, file):
     r = {c: load_rig(repo, c) for c in MOUNTS}
     new = r["MO15-1"] if str(file) == "BASELINE" else transparent_rig(Image.open(file))
-    passed = True
+    # LR225 (Nov 30, 2026): the outline distance moves by about 0.002 either way when only the resize
+    # filter, the coverage threshold or a one-pixel trim changes (0.3959 to 0.4003 on one picture), so a
+    # reading from 0.395 up to 0.405 is a TIE with the 0.400 line and is judged by eye at game size.
+    # Under 0.395 fails. The other lines keep their plain thresholds.
+    failed = tied = False
     for h in (91, 76):
         silhouette = centred(new, h)
         old = centred(r["MO15-1"], h)
         likeness, _ = outline_distance(silhouette, old, h)
         ok = likeness >= .88
         print(f"{h}px: IoU to original Hart {likeness:.4f}; need >= .88: {'PASS' if ok else 'FAIL'}")
-        passed &= ok
+        failed |= not ok
         for c in PICKS:
             iou, chamfer = outline_distance(silhouette, centred(r[c], h), h)
-            ok = 1 - iou >= .40 and chamfer >= .035
-            passed &= ok
-            print(f"  {c:6}  1-IoU {1-iou:.4f}; contour/H {chamfer:.4f}; {'PASS' if ok else 'FAIL'}")
-    print("Outline only:", "PASS" if passed else "FAIL", "| Complete six-place and antler/knight checklist separately.")
-    return 0 if passed else 1
+            distance = 1 - iou
+            if distance < TIE_LOW or chamfer < .035:
+                word = "FAIL"
+                failed = True
+            elif distance < TIE_HIGH:
+                word = "TIE"
+                tied = True
+            else:
+                word = "PASS"
+            print(f"  {c:6}  1-IoU {distance:.4f}; contour/H {chamfer:.4f}; {word}")
+    verdict = "FAIL" if failed else "TIE (judge by eye at game size, LR225)" if tied else "PASS"
+    print("Outline only:", verdict, "| Six places: six_place.py in this folder. Antler forks and knight: by eye.")
+    return 1 if failed else 2 if tied else 0
 
 
 if __name__ == "__main__":

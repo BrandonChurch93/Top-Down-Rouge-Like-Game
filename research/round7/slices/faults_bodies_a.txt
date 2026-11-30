@@ -1,0 +1,14 @@
+README line 373: EN96-1 take 2: fails-test: 20.0 px dark support (minimum 23), up from 14.5; take 2 is the better terminal take. Four feet, three caps and the taller-than-wide profile are intact; no near-danger pixels.
+README line 374: EN99-1 take 2: fails-test: MEASURED: T2 improves stone placement and adds separate stone, but its face spans only .427 of body length versus passage .76–.86. Better t2 with written fault; no t3.
+README line 375: EN99-1_plate1 take 2: Detached two-spiral stone face is 280 px across versus the tagged 655.9 px body length: 0.427, below the required 0.76–0.86 range.
+README line 376: EN100-1 take 2: fails-test: Take 2 is the better II: Phase I overlap is now 0.51 (≤0.72), the split and lift are measurable, and core parts stay. It still overlaps old III at 0.77 (>0.64); the inferred ground drift is 4.17 px (>4). New Phase III must be compared to this selected II.
+README line 377: EN100-2 take 2: fails-test: MEASURED: T2 passes both outline limits and the 10×12 glass patch. Crown/base after torso registration still drifts 8.45–11.69 px, beyond 4. Better t2 with written fault; no t3.
+README line 378: EN101-1 take 2: fails-test: Terminal fault; better take 2. The two-pixel opening leaves no enclosed floor pixel, although the width ratio and outline IoU now pass.
+README line 379: EN102-3 take 2: fails-test: MEASURED: t2 helm tips sweep further rearward but stop inside the shoulder's rear contour. Gold sun, blade and body profile retained; width:height 1.51, IoU .900 and zero danger pass. Better t2; terminal.
+README line 380: EN104-1 take 1: fails-test: Upper halo has five detached arcs, not three; join or redraw it as exactly three broadly equal arcs with transparent gaps. Lower halo remains closed and body overlap 0.95 passes.
+README line 381: EN106-1 take 2: fails-test: body_value.py body_grey = 0.384 (< 0.40 limit); oblique/discontinuous bowstring fit still fails <= 3 px.
+README line 382: EN106-2 take 2: fails-test: body_value.py on LA2: body_grey 0.479 (< 0.50) and camo_de12_pct 17.4% (> 10%).
+README line 383: EN108-1 take 2: fails-test: Swept-back wing projection does not substantiate 2.30-2.50 L wingspan around 1.50-1.70 L torso.
+README line 384: EN109-1 take 2: fails-test: body_value.py on LA3: body_grey 0.318 (< 0.40), camo_de12_pct 13.5% (> 10%); nominal hook 2.156 L (< 2.20 L).
+README line 385: EN110-1 take 2: fails-test: Sphere remains above the planted feet by 56 px on the tagged 640 px view; no shared ground contact reads. Take 2 is better because span/sphere 2.17 is now within 2.10–2.30 and hind legs brace clearly against a distinct smoking ball.
+README line 386: EN110-2 take 1: fails-test: Relative silhouette non-overlap is only 0.365 versus the Desert Roc-Chick (minimum 0.45). Give the adult a more distinct spread and stance without losing its primaries, crown and drum.

@@ -1,0 +1,23 @@
+README line 327: UI58-3_m1 take 2: fails-test: Reroll sub-line 9.4 pt (< 11 pt); touch >= 48.4 pt PASS, shape 0.4615 PASS, card text >= 15.2 pt. Better than t1 (better: 2, closed).
+README line 328: UI58-3_m2 take 2: fails-test: 'Used this run.' 5.3 pt (< 11 pt); touch >= 48.4 pt PASS, shape 0.4615 PASS, card text >= 14.5 pt. Better than t1 (better: 2, closed).
+README line 329: UI58-3_m3 take 2: fails-test: Reroll sub-line 10.0 pt (< 11 pt); touch >= 51.7 pt PASS, shape 0.4615 PASS, single 1-row build strip fixed. Better than t1 (better: 2, closed).
+README line 330: UI58-3_m5 take 2: fails-test: Touch controls 44.7-47.5 pt (< 48 pt: Banish confirm, Cancel, Reroll 2, Hold 1, Banish 1, Skip); text >= 13.8 pt PASS, shape 0.4615 PASS. Better than t1 (better: 2, closed).
+README line 331: UI58-4_m1 take 2: fails-test: Bottom row buttons 46.1 pt (< 48 pt: Reroll 2, Hold 1, Banish 1, Skip); text >= 12.9 pt PASS, shape 2.1678 PASS. Better than t1 (better: 2, closed).
+README line 332: UI59-1_m2 take 1: fails-test: Skip button width 206 px is 11.6% narrower than UI22-1 (233 px), exceeding 10% width limit. boxes6 fails=[]; 1 retake authorized.
+README line 333: UI59-2_m3 take 1: fails-test: Skip button width 252 px is 16.7% wider than UI22-2 (216 px), exceeding 10% width limit (untouched R5 Pause kept:true, not faulted). 1 retake authorized.
+README line 334: UI59-3_m1 take 1: fails-test: boxes6: Skip button height < 48 pt (shape 0.4607 PASS, Skip width 4.1% PASS; untouched R5 Pause kept:true, not faulted). 1 retake authorized.
+README line 335: UI59-3_m2 take 1: fails-test: boxes6: shape 0.5546 (934x1684, limit 0.461+-0.005) FAIL, Skip touch < 48 pt FAIL, Sunderlance caption 10.2 pt (< 11 pt) FAIL (untouched R5 Pause kept:true). 1 retake authorized.
+README line 336: UI59-3_m3 take 1: fails-test: boxes6: Skip button height < 48 pt (shape 0.4615 PASS, Skip width 5.0% PASS; untouched R5 Pause kept:true, not faulted). 1 retake authorized.
+README line 337: UI59-3_m4 take 2: fails-test: boxes6: shape 0.5546 (934x1684) FAIL and Skip height < 48 pt FAIL (single bottom-left '>> Skip', width 5.0% PASS, text 16.3 pt PASS). Better than t1 (27.5% Skip width). Closed.
+README line 338: UI59-4_m1 take 1: fails-test: boxes6: Skip button touch height 41.1 pt < 48 pt (shape 2.1667 PASS, Skip width 8.3% PASS; untouched R5 Pause kept:true). 1 retake authorized.
+README line 339: UI59-4_m2 take 2: fails-test: boxes6: Skip height < 48 pt FAIL and Skip width 270 px (11.6% > 10%) FAIL (exact 1846x852 shape PASS, single bottom-left Skip, improved height over t1). Closed.
+README line 340: UI59-4_m3 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1847x852 shape PASS, single bottom-left Skip, width 7.0% PASS vs 20.2% on t1). Closed.
+README line 341: UI59-4_m4 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1846x852 shape PASS, single bottom-left Skip, width 7.9% PASS vs 21.1% on t1). Closed.
+README line 342: UI66-2_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+README line 343: UI66-3_m2_c take 1: fails-test: Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+README line 344: UI66-3_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+README line 345: UI66-3_m4_c take 1: fails-test: NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+README line 346: UI66-3_m5_c take 1: fails-test: RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+README line 347: UI68-3_m3_c take 2: fails-test: Pure 72:1794 rows and ratio 0.4611. Store, Stable and Codex are 47.0 pt (about 141 px at 1179) versus 48 pt/144 px; wallet, empty state, lock icons and tips pass.
+README line 348: UI68-4_m1 take 2: fails-test: Level Select 43.8 pt, Upgrades 39.7 pt, Store/Stable/Codex 46.2 pt each; minimum is 48 pt. Gear, geometry, connected crest and no Back pass.
+README line 349: UI69-2_m6 take 2: fails-test: 48×48 pt touch floor: Effect slider 182.5×37.5 pt, Shake slider 182.5×37.5 pt, Flashing toggle 142.9×41.0 pt, Auto stepper 207.2×44.6 pt, Big hits stepper 207.2×44.6 pt, Guide toggle 142.9×41.7 pt.

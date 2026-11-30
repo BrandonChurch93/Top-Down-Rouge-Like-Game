@@ -1,0 +1,66 @@
+
+MO15-1  White Hart, first take  B = 71 px  picture 128x91  (section 7 as first written)
+  Fire, near hind limb end         asked       9   found      16   PASS  [fire_hind]
+  Fire, near fore limb end         asked       9   found      17   PASS  [fire_fore]
+  Fire, rear ground lane           asked      25   found      60   PASS  [fire_ground]
+  Storm, ridge                     asked    12x4   found    16x5   PASS  [storm_ridge]   other site storm_ridge_croup: 12x4 PASS
+  Storm, free tail                 asked       5   found      10   PASS  [storm_tail]
+  Steel, breast                    asked    11x7   found    10x7   FAIL  [steel_breast]
+  Steel, high rump                 asked    11x7   found    10x7   FAIL  [steel_rump]
+  Blight, one piece of bare coat   asked    15x9   found    10x6   FAIL  [blight_flank]
+  Frost, muzzle                    asked       9   found      19   PASS  [frost_muzzle]
+  Frost, brow air                  asked    10x8   found   22x18   PASS  [frost_brow_air]   other site frost_brow_air_above_lance: 15x12 PASS
+  Frost, breath lane               asked      18   found      39   PASS  [frost_breath]
+  Holy, shoulder root              asked     9x8   found     9x8   PASS  [holy_root]
+  Holy, halo place                 asked    13x8   found    11x7   FAIL  [holy_air]   other site holy_air_above_lance: 11x7 FAIL
+  9 PASS, 0 TIE, 4 FAIL of 13
+
+MO16-1  White Hart, second take  B = 71 px  picture 127x91  (section 7 as first written)
+  Fire, near hind limb end         asked       9   found      17   PASS  [fire_hind]
+  Fire, near fore limb end         asked       9   found      20   PASS  [fire_fore]
+  Fire, rear ground lane           asked      25   found      60   PASS  [fire_ground]
+  Storm, ridge                     asked    12x4   found    17x6   PASS  [storm_ridge]   other site storm_ridge_croup: 13x4 PASS
+  Storm, free tail                 asked       5   found      10   PASS  [storm_tail]
+  Steel, breast                    asked    11x7   found    13x8   PASS  [steel_breast]
+  Steel, high rump                 asked    11x7   found    10x7   FAIL  [steel_rump]
+  Blight, one piece of bare coat   asked    15x9   found    12x7   FAIL  [blight_flank]
+  Frost, muzzle                    asked       9   found      18   PASS  [frost_muzzle]
+  Frost, brow air                  asked    10x8   found   22x18   PASS  [frost_brow_air]   other site frost_brow_air_above_lance: 14x11 PASS
+  Frost, breath lane               asked      18   found      39   PASS  [frost_breath]
+  Holy, shoulder root              asked     9x8   found   11x10   PASS  [holy_root]
+  Holy, halo place                 asked    13x8   found    11x7   FAIL  [holy_air_above_lance]   other site holy_air: 10x6 FAIL
+  10 PASS, 0 TIE, 3 FAIL of 13
+
+MO1-1  Destrier  B = 71 px  picture 117x91  (section 7 as first written)
+  Fire, near hind limb end         asked       9   found      20   PASS  [fire_hind]
+  Fire, near fore limb end         asked       9   found      21   PASS  [fire_fore]
+  Fire, rear ground lane           asked      25   found      68   PASS  [fire_ground]
+  Storm, ridge                     asked    12x4   found    22x7   PASS  [storm_ridge]   other site storm_ridge_croup: 14x5 PASS
+  Storm, free tail                 asked       5   found      17   PASS  [storm_tail]
+  Steel, breast                    asked    11x7   found    12x7   PASS  [steel_breast]
+  Steel, high rump                 asked    11x7   found    12x8   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked    15x9   found    13x8   FAIL  [blight_flank]
+  Frost, muzzle                    asked       9   found      19   PASS  [frost_muzzle]
+  Frost, brow air                  asked    10x8   found   24x20   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 22x18 PASS
+  Frost, breath lane               asked      18   found      39   PASS  [frost_breath]
+  Holy, shoulder root              asked     9x8   found   11x10   PASS  [holy_root]
+  Holy, halo place                 asked    13x8   found   30x18   PASS  [holy_air_above_lance]   other site holy_air: 5x3 FAIL
+  12 PASS, 0 TIE, 1 FAIL of 13
+
+MO4-1  War Wolf  B = 85 px  picture 131x91  (section 7 as first written)
+  Fire, near hind limb end         asked      11   found      30   PASS  [fire_hind]
+  Fire, near fore limb end         asked      11   found      37   PASS  [fire_fore]
+  Fire, rear ground lane           asked      30   found      45   PASS  [fire_ground]
+  Storm, ridge                     asked    14x5   found    23x8   PASS  [storm_ridge]   other site storm_ridge_croup: 12x4 FAIL
+  Storm, free tail                 asked       6   found      27   PASS  [storm_tail]
+  Steel, breast                    asked    13x8   found   16x10   PASS  [steel_breast]
+  Steel, high rump                 asked    13x8   found   16x10   PASS  [steel_rump]
+  Blight, one piece of bare coat   asked   17x11   found   16x10   FAIL  [blight_flank]
+  Frost, muzzle                    asked      11   found      21   PASS  [frost_muzzle]
+  Frost, brow air                  asked    12x9   found   32x24   PASS  [frost_brow_air_above_lance]   other site frost_brow_air: 22x16 PASS
+  Frost, breath lane               asked      22   found      45   PASS  [frost_breath]
+  Holy, shoulder root              asked    11x9   found    10x9   FAIL  [holy_root]
+  Holy, halo place                 asked    16x9   found   34x19   PASS  [holy_air_above_lance]   other site holy_air: 10x5 FAIL
+  11 PASS, 0 TIE, 2 FAIL of 13
+
+wrote /home/user/workspace/dk_decisions/round7/white_hart_judge/six_out/six_place_as_written.json

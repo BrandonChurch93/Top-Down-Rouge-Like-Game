@@ -1,0 +1,10 @@
+README line 452: PL-PR15 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
+README line 453: PL-PR15_plate1 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
+README line 454: PL-PR17 take 2: fails-test: Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.
+README line 455: PL-PR17_plate1 take 2: fails-test: Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.
+README line 456: PL-PR19 take 1: fails-test: Reader saw the two patch sizes and correctly sorted A/B only, but did not identify blackthorn vs burr or name the silver-rimmed shadow.
+README line 457: PL-PR19_plate1 take 1: fails-test: Reader saw the two patch sizes and correctly sorted A/B only, but did not identify blackthorn vs burr or name the silver-rimmed shadow.
+README line 458: PL-PR20 take 2: fails-test: The reader recognized the eight points and Quake, but also tagged both neutral Watch axis and Dawn Compass as danger; only Quake should be tagged.
+README line 459: PL-PR20_plate1 take 2: fails-test: The reader recognized the eight points and Quake, but also tagged both neutral Watch axis and Dawn Compass as danger; only Quake should be tagged.
+README line 460: PL-PR21 take 2: fails-test: Correctly sorted only the two danger patches, but named them as one grate-like mark at two sizes rather than distinct gilt nails and gold spark.
+README line 461: PL-PR21_plate1 take 2: fails-test: Correctly sorted only the two danger patches, but named them as one grate-like mark at two sizes rather than distinct gilt nails and gold spark.

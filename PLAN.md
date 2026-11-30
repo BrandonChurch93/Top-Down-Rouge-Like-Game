@@ -598,13 +598,58 @@ What Project Planner does with it:
 - Sends the reference chat the Round 6 run (`prompts/08-round-6-the-fixes.md`) and tells it to mail Project Planner whenever it has no work left.
 - His correction of about 6:13 PM MT, Nov 27 stands: no kit is written and no build chat is started until he says so.
 
+## The reference chat's report on Round 6, Nov 29, 2026, 11:50 PM MT
+
+This section holds no words of Brandon's. His next message came at about 12:30 AM MT, Nov 30, and is the section below.
+
+What was reported (the reference chat's mail to Project Planner, its ninth landing, commit `fe0717e`, 11:57 PM MT, and its tenth, commit `f53341f`, 12:25 AM MT, Nov 30):
+
+- At the ninth landing 717 of 842 entries had landed; at the tenth all 842 (STATED, its commit messages). At the tenth, 1,129 pictures are shown: 932 as passes and 197 with a fault written on them (MEASURED by Project Planner from `references/drafts/round-6/LANDED.json`).
+- Seven questions to Project Planner, and the statement that after Round 6 lands the run waits on Project Planner's direction.
+
+What Project Planner did with it, on Nov 30, 2026 (every point a PROPOSAL of Project Planner's; Brandon has seen none of it and chose none of it):
+
+- Had each of the 135 pictures that stood as faults at the eighth landing opened and diagnosed by a helper (`research/round7/reports/`, the folders `faults_*`). All 135 still stand as faults at the tenth landing, and the 62 faults that are new since (55 screens and 7 attack pictures) are being diagnosed the same way. Of the 135, 72 were faults of the tests and the entries, which Project Planner wrote: 36 where the test was wrong, 21 a miss by a hair that reads right at game size, 15 where the entry asked for something the plan contradicts. 62 were wrong pictures made by a way that could not do the job. 1 would likely pass on a further take (MEASURED by Project Planner from the eight `faults.jsonl` files).
+- Answered the seven questions as rulings LR222 to LR228, and wrote LR229 (tests are proved before use and carry a tolerance; no third try the same way) and LR230 (the ground view), in `game-plan/LEAD-RULINGS.md`, `Rulings of Nov 30, 2026, on the Round 6 run`.
+- Corrected three tools: `research/round6/tools/stag_coat.py`, `mount_proof.py`, and the new `six_place.py`.
+- Put the reference chat back to work at once on what needs no picture generator, as his words of about 5:41 PM MT, Nov 29 ask; a second pass on the pictures still at fault follows.
+
+## Brandon's words of about 12:30 AM MT, Nov 30, 2026
+
+To Project Planner. His message, whole:
+
+- "Just a heads up I am going to sleep. Keep working with the rogue light game chat any decisions that come up? Let’s go with your best recommendation. Just make sure you actually think it through and make the right decision. Remember the easiest fastest option isn’t always the best. We really need to think what’s going to give the user the funnest best experience and the highest quality." [rogue light = roguelite]
+- "Keep working until this project is finished!"
+
+Settled by these words, read as below:
+
+- While he sleeps, Project Planner keeps working with the reference chat, and the work does not stop to wait for him.
+- A decision that comes up is made on Project Planner's best recommendation. It is thought through, and the measure is what gives the player the most fun, the best experience and the highest quality; the easiest or fastest way is not the measure.
+
+Readings (Project Planner's, not his words):
+
+- "the rogue light game chat" is read as the reference chat.
+- "any decisions that come up" is read as every decision the reference and plan work needs in order to go on. Project Planner makes each one, writes it in `game-plan/LEAD-RULINGS.md` with its reason and what the competitors do, and marks it as made under these words. Each stays Project Planner's and his to change. It is not read as his approval of any picture: his words of about 7:20 PM MT, Nov 27 stand ("we have to get reference photos on the visuals before we approve them"), so what is decided is drawn and shown to him.
+- "this project" and "finished" are read as the reference and plan work: every screen, land, enemy, mount, cosmetic, weapon and attack brought to a final view (his words of about 5:20 PM MT, Nov 28: "so we get finalize views of whatever everything is actually going to look like"). It is not read as a start of the build. His correction of about 6:13 PM MT, Nov 27 stands: no kit is written and no build chat is started until he says so.
+- The words set no date, no length, no number of rounds and no budget. No ElevenLabs credit is spent under them.
+- Not decided under these words, because each needs his own word or reaches outside the reference work: the name of the GitHub repo, the reference chat's title, the quality clock, the final resolution, the ElevenLabs number, the review stops, what is cut, the store release, what the first build contains, the ending's words and the names in the credits.
+
+What Project Planner does with it:
+
+- Tells the reference chat that he is asleep, that questions go to Project Planner, and that it does not stop on a question: it mails the question and goes on with other work.
+- Decides, one by one and with the pictures open, the points the work needs: the ground view, the White Hart's picture, the typeface, how the screens are made final, and what the second pass on Round 6 draws. Each is written as a ruling from LR231 on.
+- Leaves him one summary of what was decided, with the pictures that need his eye.
+
 ## Open, for Brandon
 
-Brought up to date on Nov 29, 2026, after his four messages of that day (the sections above) and after rulings LR95 to LR221 were written. Before that it was brought up to date at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
+Brought up to date on Nov 30, 2026, after the reference chat's report on Round 6, rulings LR222 to LR230 and his words of about 12:30 AM MT (the two sections above). Before that it was brought up to date on Nov 29, 2026, after his four messages of that day and after rulings LR95 to LR221 were written, and at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
 
-What only he can decide:
+What only he can decide. Under his words of about 12:30 AM MT, Nov 30, a point on this list that the reference work needs is decided by Project Planner on its best recommendation, written as a ruling and shown to him; the line then says so. It stays his to change:
 
 - Round 6, once he has seen it. Every detail of it is Project Planner's (LR95 to LR221) and his to change.
+- The ground view: flat or tilted. The plan's numbers and both mark tools are flat to the screen, and so are Vampire Survivors and Survivor.io (MEASURED on store screenshots, Nov 30, 2026; LR230). The land paintings LA1 to LA8 and the first run screens show the paving tilted, and of those screens he said at about 12:50 PM MT, Nov 28: "The first views look really good". The working rule of Project Planner is flat (LR230). He has never been shown the two side by side: the reference chat makes one pair, the same moment of a run flat and tilted. Project Planner decides with the pair open (his words of about 12:30 AM MT, Nov 30), and he is shown the pair.
+- The White Hart's picture: the first take `MO15-1` or the second take `MO16-1`. Both meet the six mutation places as now worded, and the second take's outline score is a tie with its line (LR225). Project Planner decides with both open (his words of about 12:30 AM MT, Nov 30), and he is shown both; until that ruling, `MO15-1` stays the picture in the plan.
+- The typeface. The lettering on the painted kit `UI17-1` was made by the picture generator; the game needs real font files. A helper measured the painted lettering and set four pairs of open-licence faces beside it (`research/round7/reports/typeface_judge/notes.md`). PROPOSAL of Project Planner: Vollkorn Bold for headings, buttons and numbers, with Noto Sans for small text; runner-up Noto Serif Bold with Noto Sans. He has not seen the boards. Project Planner decides after one composed screen in each pair is set beside the painted one (his words of about 12:30 AM MT, Nov 30), and he is shown the boards.
 - The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change. Eight of them changed on Nov 29 (LR110; the list is under What the sentence approved, above).
 - The moving preview of the chest opening and the evolution. Asked at about 2:30 PM MT, Nov 28, together with the danger marks; not answered. The moving preview of attacks is in the next list.
 - Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): rename it to `Dusk-Knight`. That file lists it apart from the nine, as needing his word, so it still waits for his word.
@@ -621,7 +666,7 @@ Not asked again: the nine mounts are looks only, with the same stats. His words 
 
 No longer open choices on this list. Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change:
 
-- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). Round 5 drew six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox.
+- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). The second take is drawn (`MO16-1`); which of the two is the picture is open, in the list above (LR225). Round 5 drew six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox.
 - The main menu layout: B, `UI33` (LR123 to LR125). Layout A stays on file as a comparison only.
 - The Store layout: B, `UI40` (LR118 to LR122). His words of about 5:20 PM MT, Nov 28, read as a lean: "For the store, I might prefer a layout B".
 - The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164).
@@ -655,4 +700,4 @@ Needed before the build kit is written:
 
 ## Not decided here
 
-Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his.
+Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his. It holds on Nov 30, 2026: his words of about 12:30 AM MT state none, and nothing in rulings LR222 to LR230 is a limit of his.

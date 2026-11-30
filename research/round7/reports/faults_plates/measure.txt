@@ -1,0 +1,10 @@
+PR15 cell2 tether: changed px 5529, floor L 0.392; t1 brightest-10% contrast vs floor 1.39:1, darkest-10% 1.21:1, mean chroma 0.39; t2 brightest 1.11:1, darkest 1.70:1, chroma 0.36
+PR15 cell4 swirl: changed px 25292, floor L 0.391; t1 brightest-10% contrast vs floor 1.42:1, darkest-10% 1.29:1, mean chroma 0.48; t2 brightest 1.01:1, darkest 1.19:1, chroma 0.31
+PR15 cell5 downdraft: changed px 28253, floor L 0.392; t1 brightest-10% contrast vs floor 1.41:1, darkest-10% 1.01:1, mean chroma 0.44; t2 brightest 1.04:1, darkest 1.18:1, chroma 0.33
+PR15 3 LANDING(danger) t1==t2 (unchanged cell)
+PR17 cell1 heat wedge: changed px 64904, floor L 0.091; t1 brightest-10% contrast vs floor 2.43:1, darkest-10% 1.11:1, mean chroma 0.46; t2 brightest 1.48:1, darkest 1.05:1, chroma 0.09
+PR17 cell5 aura: changed px 40363, floor L 0.091; t1 brightest-10% contrast vs floor 2.92:1, darkest-10% 1.09:1, mean chroma 0.55; t2 brightest 1.68:1, darkest 1.02:1, chroma 0.12
+PR20 cell1 compass: changed px 28456, floor L 0.367; t1 brightest-10% contrast vs floor 1.75:1, darkest-10% 4.89:1, mean chroma 0.38; t2 brightest 1.31:1, darkest 1.49:1, chroma 0.10
+PR20 cell5 watch hand: changed px 27080, floor L 0.367; t1 brightest-10% contrast vs floor 1.88:1, darkest-10% 4.34:1, mean chroma 0.26; t2 brightest 1.26:1, darkest 1.25:1, chroma 0.12
+PR19 cell3 shadow: changed px 15317, floor L 0.124; t1 brightest-10% contrast vs floor 1.48:1, darkest-10% 1.74:1, mean chroma 0.14; t2 brightest 2.35:1, darkest 3.40:1, chroma 0.06
+PR21 cell4 rails: changed px 65590, floor L 0.367; t1 brightest-10% contrast vs floor 1.49:1, darkest-10% 1.06:1, mean chroma 0.19; t2 brightest 1.06:1, darkest 1.77:1, chroma 0.06

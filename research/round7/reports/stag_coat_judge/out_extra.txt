@@ -1,0 +1,44 @@
+White Hart coat (white mask) median Lab [78.7  3.6 10.5] #D2C0AF share of rig 0.288 contrast 5.03
+asked 64,9,30: #BC9466 contrast 3.2 chroma 31.3 hue 73.3 dE00 mount 15.3 dE00 gold 14.2 dE00 floor 37.9
+danger #CD2449 Lab [45.3 64.7 22.8] hue 19.4
+EN95-1 (R6 fawn) | chroma 51.4 hue 67.3 #DB954E | dE00 floor 43.9 | dE00 danger 36.4 | dE76 danger 55.7
+   Lmin,R,share,median,contrast (40, 10, 0.163, [67.6, 19.9, 47.8], np.float64(3.59))
+   Lmin,R,share,median,contrast (40, 12, 0.182, [67.3, 19.8, 47.4], np.float64(3.55))
+   Lmin,R,share,median,contrast (40, 16, 0.232, [65.9, 19.5, 46.4], np.float64(3.41))
+   Lmin,R,share,median,contrast (45, 10, 0.162, [67.7, 19.8, 47.8], np.float64(3.61))
+   Lmin,R,share,median,contrast (45, 12, 0.177, [67.7, 19.7, 47.6], np.float64(3.6))
+   Lmin,R,share,median,contrast (45, 16, 0.209, [67.6, 19.2, 46.9], np.float64(3.6))
+EN107-1 (R6 Hart) | chroma 44.5 hue 65.5 #D6955A | dE00 floor 42.8 | dE00 danger 34.6 | dE76 danger 54.0
+   Lmin,R,share,median,contrast (40, 10, 0.228, [66.7, 18.9, 41.0], np.float64(3.49))
+   Lmin,R,share,median,contrast (40, 12, 0.266, [66.9, 18.4, 40.5], np.float64(3.51))
+   Lmin,R,share,median,contrast (40, 16, 0.302, [67.2, 17.5, 39.4], np.float64(3.54))
+   Lmin,R,share,median,contrast (45, 10, 0.222, [67.1, 18.9, 41.2], np.float64(3.53))
+   Lmin,R,share,median,contrast (45, 12, 0.259, [67.3, 18.4, 40.6], np.float64(3.55))
+   Lmin,R,share,median,contrast (45, 16, 0.296, [67.8, 17.5, 39.5], np.float64(3.61))
+EN118-2 (R6 Hart stronger) | chroma 44.4 hue 65.1 #DD9B60 | dE00 floor 44.9 | dE00 danger 35.5 | dE76 danger 54.8
+   Lmin,R,share,median,contrast (40, 10, 0.215, [68.9, 19.1, 40.7], np.float64(3.74))
+   Lmin,R,share,median,contrast (40, 12, 0.244, [69.3, 18.7, 40.3], np.float64(3.79))
+   Lmin,R,share,median,contrast (40, 16, 0.281, [70.0, 17.7, 39.1], np.float64(3.87))
+   Lmin,R,share,median,contrast (45, 10, 0.213, [69.0, 19.0, 40.8], np.float64(3.75))
+   Lmin,R,share,median,contrast (45, 12, 0.241, [69.4, 18.7, 40.4], np.float64(3.8))
+   Lmin,R,share,median,contrast (45, 16, 0.276, [70.2, 17.6, 39.2], np.float64(3.89))
+EN131-3 (R6 tougher) | chroma 10.3 hue -84.8 #8A91A3 | dE00 floor 28.6 | dE00 danger 35.3 | dE76 danger 73.4
+   Lmin,R,share,median,contrast (40, 10, 0.194, [60.3, 0.9, -10.3], np.float64(2.83))
+   Lmin,R,share,median,contrast (40, 12, 0.195, [60.3, 0.9, -10.3], np.float64(2.83))
+   Lmin,R,share,median,contrast (40, 16, 0.195, [60.3, 0.9, -10.3], np.float64(2.83))
+   Lmin,R,share,median,contrast (45, 10, 0.173, [63.3, 0.9, -10.1], np.float64(3.13))
+   Lmin,R,share,median,contrast (45, 12, 0.173, [63.3, 0.9, -10.1], np.float64(3.13))
+   Lmin,R,share,median,contrast (45, 16, 0.173, [63.3, 0.9, -10.1], np.float64(3.13))
+EN79-5 (R5 tougher) | chroma 6.9 hue -86.5 #8C919D | dE00 floor 27.9 | dE00 danger 34.1 | dE76 danger 72.4
+   Lmin,R,share,median,contrast (40, 10, 0.124, [60.1, 0.4, -6.9], np.float64(2.82))
+   Lmin,R,share,median,contrast (40, 12, 0.124, [60.1, 0.4, -6.9], np.float64(2.81))
+   Lmin,R,share,median,contrast (40, 16, 0.123, [60.0, 0.4, -6.9], np.float64(2.81))
+   Lmin,R,share,median,contrast (45, 10, 0.105, [63.8, 0.4, -6.7], np.float64(3.18))
+   Lmin,R,share,median,contrast (45, 12, 0.105, [63.8, 0.4, -6.7], np.float64(3.18))
+   Lmin,R,share,median,contrast (45, 16, 0.105, [63.7, 0.4, -6.7], np.float64(3.17))
+dE00 from EN95-1 hide: EN95-1 (R6 fawn) 0.0 | from asked fawn 8.1
+dE00 from EN95-1 hide: EN107-1 (R6 Hart) 2.5 | from asked fawn 6.6
+dE00 from EN95-1 hide: EN118-2 (R6 Hart stronger) 3.0 | from asked fawn 7.6
+dE00 from EN95-1 hide: EN131-3 (R6 tougher) 32.5 | from asked fawn 27.0
+dE00 from EN95-1 hide: EN79-5 (R5 tougher) 30.3 | from asked fawn 24.8
+EN95-1 hide px: min dE76 from #CD2449 39.8 p1 44.0 | hue p1..p99 [58.6 78.2]
