@@ -1,6 +1,19 @@
 # Changes to the kit order
 
-Kit parts lister, 1:55 AM Mountain Time, Mon Nov 30, 2026. Version 2 to version 3 first; version 1 to version 2 below, as it was sent. One line per change, with the ruling it follows. G21 and G22 are in `lead/RULINGS-3.md`. The version 3 lines are written by `build_kit.py`.
+Kit parts lister, 2:08 AM Mountain Time, Mon Nov 30, 2026. Newest first: version 3 to 3.1, then version 2 to version 3, then version 1 to version 2 as it was sent. One line per change, with the ruling it follows. F12, I2, I3, I11, G21 and G22 are in `lead/RULINGS-3.md`. The lines are written by `build_kit.py`.
+
+## Version 3 to 3.1
+
+Labels and words only. No picture, K number, paint size or piece name changed (checked by script against `kit_parts_v3.json`). Counts are those of version 3.
+
+| # | change | ruling |
+|---|---|---|
+| 1 | `node`: drawn 52 to 56 pt on the phones (was 48 to 56). The iPad and computer figures are as they were. Paint size unchanged: the largest use is still 56 pt at 3x, 168 px, against 340 px painted. | F12 (LR-U16) |
+| 2 | `ribbon.caption`: at least 36 pt high; it grows to keep 8 pt above and below its words (was 36 to 64 and the like, by eye). Paint size unchanged: it is a hollow border, its side edge is repeated (way 4), and the tallest case worked out (two lines at 150%, 59.2 pt) is inside the 72 pt the run figure already used. | F12 |
+| 3 | `scroll`: widths now carry their units and cite I11 (6 pt phones, 8 pt iPad, 12 px computer; 12 is on purpose, not 1.40 times). The numbers were already these; paint size unchanged. | I11 |
+| 4 | `button.danger` (by code): the test is now the mean of the face within CIE76 dE 2 of `#CC2C16` (was dE 5). | I3 (amends G8) |
+| 5 | Icons on buttons: a worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word, the same drawing as the stat's icon on Pause. All six icons were already in the Button icons list, so no icon is added and no count changes. | I2 (amends G17) |
+| 6 | The spare of a run is now one figure, worked out once by the script and written to one decimal in every place (`spare_percent` in `kit_parts.json`); `run over widest use` is written to three decimals. Before, section 1 cut the figure down to a whole number and section 8 rounded it, so a piece could show two figures. Each piece with under 10% spare, the two figures version 3 showed, and the figure now: `header.plate` plate 2% and 3%, now 2.6%; `button.iron` normal 6% and 7%, now 6.5%; `chip` unselected 8% and 9%, now 8.5%; `chip` selected 8% and 9%, now 8.5%; `plate.stat` plate 8% and 8%, now 8.1%. No run, paint size or way changed. | the lead's 2:05 AM mail, item (e); found by the reference chat |
 
 ## Version 2 to version 3
 

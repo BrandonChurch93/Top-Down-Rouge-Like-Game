@@ -1,0 +1,32 @@
+{
+ "screen": "Kit pilot proof 1 (G22 way 4): panel.frame at its largest use, 1100 by 900",
+ "screen_id": "KIT-PILOT-1",
+ "shape": "computer",
+ "notes": [
+  "Look at the four edges at full size: can a repeat be seen? If yes, the edges go to way 3 (RULINGS-3 G22 (4)).",
+  "The measures file says in a NOTE how long each painted run is and whether it was mirrored and repeated."
+ ],
+ "elements": [
+  {
+   "name": "plain ground",
+   "fill": "#3a4a2a",
+   "box": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "bleed": true
+  },
+  {
+   "name": "panel",
+   "part": "panel.frame",
+   "box": [
+    410.0,
+    90.0,
+    1100,
+    900
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "_note": "Copy of rules.json as it stood on Nov 30, 2026, 1:25 AM MT (the pilot's format). Used by dk/tests/test_measure.py only when compose.py cannot read the rules.json beside it (the tool was being rebuilt while the test was written). Text is drawn the same under both.",
+ "shapes": {
+  "upright_phone":  {"pt": [393, 852],  "px_per_pt": 3, "safe": {"top": 59, "bottom": 34, "left": 0,  "right": 0},  "touch": true,  "primary_h": 56},
+  "sideways_phone": {"pt": [852, 393],  "px_per_pt": 3, "safe": {"top": 0,  "bottom": 21, "left": 59, "right": 59}, "touch": true,  "primary_h": 52},
+  "ipad":           {"pt": [1024, 768], "px_per_pt": 2, "safe": {"top": 24, "bottom": 20, "left": 0,  "right": 0},  "touch": true,  "primary_h": 56},
+  "computer":       {"pt": [1920, 1080], "px_per_pt": 1, "safe": {"top": 0, "bottom": 0, "left": 0, "right": 0},    "touch": false, "primary_h": 56}
+ },
+ "primary_min_w": 120, "secondary_h": 52, "tab_h": 52, "tab_min_w": 88, "row_min_h": 52, "pause": [48, 48], "touch_min": [48, 48], "gap_min": 8,
+ "text_min_pt": 11, "cap_min_pt": 7.5, "button_label_min_pt": 15, "label_inset_pt": 8, "tolerance_px": 1
+}

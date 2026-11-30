@@ -1,0 +1,14 @@
+Knight and the danger areas: a naive reading. Pages: page01.png to page12.png in this folder's `pages/`.
+
+Each numbered cell shows a knight riding (on a horse or on a red-orange drake) over a floor, with a pink-red danger area painted on the floor near him.
+In the game, when a danger area goes off it hurts the knight if he is in it.
+
+For every number, answer one word: hurt (you think this knight would be hurt when the area goes off) or safe (you think he would not).
+Judge as a player would, by looking. No rule is given, on purpose: do not ask for one and do not look for one in any file.
+Some areas are rings or have a hole; judge those the same way, by looking.
+Ignore the small line of text at the top of each page; it belongs to an earlier test.
+Look at the pages at full size if you can (you may cut a page into rows by code to see it larger, but do not measure anything by code: the answer is your eye's).
+Answer every number from 1 to 225; if unsure, give your best answer and add '?'.
+
+Write your answers to a file as lines: <number> <hurt|safe>
+After the last line add a line starting with HOW: and say in one or two sentences what you looked at to decide. Do not go back and change answers after writing that line.

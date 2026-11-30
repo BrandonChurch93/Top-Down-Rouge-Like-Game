@@ -1,0 +1,54 @@
+{
+ "_note": "Sizes in pt (computer: px at 1 px per pt). Sources: LR223 (drawn sizes, touch rectangle, gaps), LR125 (text floor), LR-K3 / LR240 (sizes the plan did not give), LR-K4 / LR241 (design boxes, the computer at 1.40 times, capital height). Every size is tested as 'this size or more'. 'std' is the standard size; a control drawn at another size is a NOTE.",
+ "shapes": {
+  "upright_phone": {
+   "pt": [393, 852], "px_per_pt": 3, "touch": true, "scale": 1,
+   "design_box": [16, 60, 377, 818], "pause_box": [329, 60, 48, 48],
+   "sizes": {
+    "primary": {"h": 56, "min_w": 120}, "secondary": {"h": 52}, "small": {"h": 40, "min_w": 64}, "tab": {"h": 52, "min_w": 88},
+    "row": {"h": 52}, "chip": {"h": 32, "min_w": 56}, "pause": {"w": 48, "h": 48}, "iconbox": {"w": 48, "h": 48}, "icon": {"w": 40, "h": 40},
+    "toggle": {"w": 60, "h": 32, "knob": 28, "row_h": 52}, "slider": {"groove": 8, "knob": 28, "touch_h": 48},
+    "stepper": {"h": 40, "min_w": 150, "std_max_w": 220, "arrow_touch": 48}, "field": {"h": 52}, "seal": {"w": 52, "h": 52}
+   },
+   "scrollbar_w": 6, "gap_min": 8, "touch_min": [48, 48], "text_min": 11, "cap_min": 7.5, "label_min": 15, "display_face_min": 12, "large_text": 18
+  },
+  "sideways_phone": {
+   "pt": [852, 393], "px_per_pt": 3, "touch": true, "scale": 1,
+   "design_box": [59, 12, 793, 369], "pause_box": [745, 12, 48, 48],
+   "sizes": {
+    "primary": {"h": 52, "min_w": 120}, "secondary": {"h": 52}, "small": {"h": 40, "min_w": 64}, "tab": {"h": 52, "min_w": 88},
+    "row": {"h": 52}, "chip": {"h": 32, "min_w": 56}, "pause": {"w": 48, "h": 48}, "iconbox": {"w": 48, "h": 48}, "icon": {"w": 40, "h": 40},
+    "toggle": {"w": 60, "h": 32, "knob": 28, "row_h": 52}, "slider": {"groove": 8, "knob": 28, "touch_h": 48},
+    "stepper": {"h": 40, "min_w": 150, "std_max_w": 220, "arrow_touch": 48}, "field": {"h": 52}, "seal": {"w": 52, "h": 52}
+   },
+   "scrollbar_w": 6, "gap_min": 8, "touch_min": [48, 48], "text_min": 11, "cap_min": 7.5, "label_min": 15, "display_face_min": 12, "large_text": 18
+  },
+  "ipad": {
+   "pt": [1024, 768], "px_per_pt": 2, "touch": true, "scale": 1,
+   "design_box": [10, 32, 1014, 743], "pause_box": [966, 37, 48, 48],
+   "sizes": {
+    "primary": {"h": 56, "min_w": 120}, "secondary": {"h": 52}, "small": {"h": 40, "min_w": 64}, "tab": {"h": 52, "min_w": 88},
+    "row": {"h": 52}, "chip": {"h": 36, "min_w": 56}, "pause": {"w": 48, "h": 48}, "iconbox": {"w": 48, "h": 48}, "icon": {"w": 40, "h": 40},
+    "toggle": {"w": 64, "h": 34, "knob": 28, "row_h": 52}, "slider": {"groove": 8, "knob": 28, "touch_h": 48},
+    "stepper": {"h": 44, "min_w": 150, "std_max_w": 220, "arrow_touch": 48}, "field": {"h": 52}, "seal": {"w": 52, "h": 52}
+   },
+   "scrollbar_w": 8, "gap_min": 8, "touch_min": [48, 48], "text_min": 11, "cap_min": 7.5, "label_min": 15, "display_face_min": 12, "large_text": 18
+  },
+  "computer": {
+   "pt": [1920, 1080], "px_per_pt": 1, "touch": false, "scale": 1.4,
+   "design_box": [0, 0, 1920, 1080], "pause_box": [1834, 61, 67, 67],
+   "sizes": {
+    "primary": {"h": 78, "min_w": 168}, "secondary": {"h": 73}, "small": {"h": 56, "min_w": 90}, "tab": {"h": 73, "min_w": 123},
+    "row": {"h": 73}, "chip": {"h": 45, "min_w": 78}, "pause": {"w": 67, "h": 67}, "iconbox": {"w": 67, "h": 67}, "icon": {"w": 56, "h": 56},
+    "toggle": {"w": 84, "h": 45, "knob": 39, "row_h": 73}, "slider": {"groove": 11, "knob": 39, "touch_h": 67},
+    "stepper": {"h": 56, "min_w": 210, "std_max_w": 308, "arrow_touch": 67}, "field": {"h": 73}, "seal": {"w": 73, "h": 73}
+   },
+   "scrollbar_w": 12, "gap_min": 11, "touch_min": [67, 67], "text_min": 18, "cap_min": 10.5, "label_min": 21, "display_face_min": 17, "large_text": 25,
+   "_note": "LR-K4 (1): every LR223 and LR-K3 number times 1.40, rounded. No touch test. PROPOSAL (tool builder): cap_min 10.5 px, display_face_min 17 px and large_text 25 px are the same 1.40; the rulings name only 18 px and 21 px."
+  }
+ },
+ "contrast": {"normal": 4.5, "large": 3.0, "disabled": 3.0},
+ "label_inset_pt": 8,
+ "tolerance_px": 1,
+ "text_scales": [1, 1.25, 1.5]
+}

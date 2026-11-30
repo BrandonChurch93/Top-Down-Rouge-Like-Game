@@ -1,0 +1,369 @@
+{
+ "_note": "Named text styles, lettering treatments, effects and the states made by code. A layout gives the size; the style gives the face, the weight and the treatment. Change the two font files here to change the face of every screen. Values of the states are PROPOSAL start values (LR-K2 (2)); the build tunes them.",
+ "fonts": {
+  "display": {
+   "file": "fonts/Vollkorn-wght.ttf",
+   "weights": "400 900"
+  },
+  "text": {
+   "file": "fonts/NotoSans-var.ttf",
+   "weights": "100 900"
+  }
+ },
+ "features": "'lnum','tnum'",
+ "styles": {
+  "title": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "title_red": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "red",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "heading": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "item_name": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold"
+  },
+  "button_on_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cut_in",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "button_on_iron": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "button_on_danger": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "white",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "tab_selected": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cut_in",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "tab_unselected": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "grey",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "number": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "light"
+  },
+  "number_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold_plain"
+  },
+  "number_ink": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink"
+  },
+  "label": {
+   "font": "display",
+   "weight": 600,
+   "treatment": "light"
+  },
+  "small": {
+   "font": "text",
+   "weight": 400,
+   "treatment": "light"
+  },
+  "small_dim": {
+   "font": "text",
+   "weight": 400,
+   "treatment": "dim"
+  },
+  "small_bold": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "light"
+  },
+  "small_gold": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "gold_plain"
+  },
+  "small_good": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "good"
+  },
+  "small_danger": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "danger"
+  },
+  "small_cyan": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "cyan"
+  },
+  "ink_name": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink"
+  },
+  "ink_text": {
+   "font": "text",
+   "weight": 500,
+   "treatment": "ink"
+  },
+  "ink_tag": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "ink_soft",
+   "tracking_em": 0.03
+  },
+  "ink_danger": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "ink_danger"
+  },
+  "ink_good": {
+   "font": "text",
+   "weight": 600,
+   "treatment": "ink_good"
+  },
+  "button_on_warn": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.02,
+   "scales": false
+  }
+ },
+ "treatments": {
+  "gold": {
+   "base": "#1b0e02",
+   "base_stroke_em": 0.05,
+   "base_dy_em": 0.035,
+   "base_shadow": "0 .04em .04em rgba(0,0,0,.9)",
+   "edge": "#fff7cf",
+   "edge_dy_em": -0.018,
+   "fill": "linear-gradient(180deg,#ffeb9c 10%,#ffcf4f 34%,#f4a51f 55%,#cf790c 76%,#93520a 96%)"
+  },
+  "red": {
+   "base": "#1a0403",
+   "base_stroke_em": 0.05,
+   "base_dy_em": 0.035,
+   "base_shadow": "0 .04em .04em rgba(0,0,0,.9)",
+   "edge": "#ffd9cc",
+   "edge_dy_em": -0.018,
+   "fill": "linear-gradient(180deg,#ff9c86 10%,#f0553f 40%,#cf2f25 65%,#8f1a16 96%)"
+  },
+  "cream": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)"
+  },
+  "grey": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#f1eee6",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#d6d1c5 15%,#aaa497 60%,#807a6e 95%)"
+  },
+  "cut_in": {
+   "base": "rgba(255,240,180,.75)",
+   "base_dy_em": 0.045,
+   "edge": "rgba(70,32,0,.6)",
+   "edge_dy_em": -0.03,
+   "fill": "linear-gradient(180deg,#2e1b07 5%,#1a1005 55%,#100a03 95%)"
+  },
+  "light": {
+   "color": "#f4ecd8",
+   "shadow": "0 1px 1px #000"
+  },
+  "dim": {
+   "color": "#d9d0bd",
+   "shadow": "0 1px 1px #000"
+  },
+  "gold_plain": {
+   "color": "#f6c95a",
+   "shadow": "0 1px 1px #000"
+  },
+  "good": {
+   "color": "#9ad977",
+   "shadow": "0 1px 1px #000"
+  },
+  "danger": {
+   "color": "#ff9d8c",
+   "shadow": "0 1px 1px #000"
+  },
+  "cyan": {
+   "color": "#86e4f1",
+   "shadow": "0 1px 1px #000"
+  },
+  "ink": {
+   "color": "#21140a"
+  },
+  "ink_soft": {
+   "color": "#4a3018"
+  },
+  "ink_danger": {
+   "color": "#7a1410"
+  },
+  "ink_good": {
+   "color": "#1f5a1c"
+  },
+  "disabled": {
+   "color": "#b9b1a1",
+   "shadow": "0 1px 1px #000"
+  },
+  "white": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#ffffff 20%,#ffffff 60%,#f1ece2 95%)"
+  }
+ },
+ "effects": {
+  "glow_gold": "brightness(1.14) saturate(1.2) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.5px rgba(255,196,70,.95)) drop-shadow(0 0 8px rgba(255,140,20,.6))",
+  "glow_gold_soft": "brightness(1.08) saturate(1.1) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.2px rgba(255,196,70,.9)) drop-shadow(0 0 7px rgba(255,140,20,.5))",
+  "glow_cyan": "drop-shadow(0 0 .7px rgba(200,250,255,1)) drop-shadow(0 0 2.5px rgba(90,220,240,.95)) drop-shadow(0 0 8px rgba(30,160,200,.6))",
+  "glow_red": "drop-shadow(0 0 .7px rgba(255,200,190,1)) drop-shadow(0 0 2.5px rgba(240,80,60,.95)) drop-shadow(0 0 8px rgba(200,30,20,.6))",
+  "plate_shadow": "drop-shadow(0 1.5px 1.5px rgba(0,0,0,.75))",
+  "panel_shadow": "drop-shadow(0 3px 6px rgba(0,0,0,.8))",
+  "none": ""
+ },
+ "states": {
+  "_note": "LR-K2 (2). 'whole': the filter also takes the label and the children. 'label': the treatment the label is drawn in. 'glow': false turns the part's glow off.",
+  "pressed": {
+   "filter": "brightness(.88)",
+   "dy": 1,
+   "glow": false,
+   "whole": true
+  },
+  "disabled": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled"
+  },
+  "locked": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled",
+   "padlock": true
+  },
+  "used up": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled"
+  },
+  "dimmed": {
+   "filter": "brightness(.5) saturate(.8)",
+   "glow": false,
+   "whole": true
+  },
+  "selected": {
+   "effect": "glow_gold_soft"
+  },
+  "held": {
+   "effect": "glow_gold_soft"
+  },
+  "ready": {
+   "effect": "glow_gold"
+  },
+  "armed": {
+   "effect": "glow_red"
+  },
+  "error": {
+   "effect": "glow_red"
+  },
+  "listening": {
+   "effect": "glow_cyan"
+  },
+  "owned": {},
+  "at end": {
+   "opacity": 0.35
+  },
+  "focused": {
+   "ring": true
+  },
+  "filled": {},
+  "empty": {
+   "filter": "brightness(.55) saturate(.6)",
+   "glow": false
+  },
+  "ahead": {
+   "filter": "grayscale(.7) brightness(.55)"
+  },
+  "lag ghost": {
+   "filter": "saturate(.35) brightness(1.5)",
+   "opacity": 0.6
+  },
+  "low pulse": {
+   "effect": "glow_red"
+  },
+  "gain flash": {
+   "filter": "brightness(1.45)"
+  },
+  "paused stripes": {
+   "stripes": true
+  },
+  "arrow at end": {},
+  "arrow pressed": {}
+ },
+ "focus_ring": {
+  "gold": "#ffd76a",
+  "gold_w": 3,
+  "dark": "#120b03",
+  "dark_w": 1,
+  "offset": 3,
+  "radius": 5
+ },
+ "dim_layer": {
+  "color": "rgba(0,0,0,.6)",
+  "blur": 3
+ },
+ "scrollbar": {
+  "track": "rgba(6,5,3,.88)",
+  "thumb": "linear-gradient(90deg,#f8d98a,#d39a2c 60%,#a66f14)",
+  "min_thumb": 24
+ },
+ "inner_shadow": "rgba(0,0,0,.62)",
+ "icon_colors": {
+  "light": "#f1e3bd",
+  "dark": "#23150a"
+ },
+ "hl_color": "#f6c95a"
+}

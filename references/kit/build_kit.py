@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The kit order as data. Run: python3 build_kit.py
 Writes kit_parts.json, then KIT-PARTS.md from it (every count in the notes is read back from kit_parts.json).
-Version 3, Nov 30, 2026: in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20 (KIT-GAP-RULINGS.md) and G21, G22 (RULINGS-3.md)."""
+Version 3.1, Nov 30, 2026 (labels and words only since version 3; F12, I2, I3, I11 of RULINGS-3.md): in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20 (KIT-GAP-RULINGS.md) and G21, G22 (RULINGS-3.md)."""
 import json, collections, os, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAG, GRN, EDGE = "magenta #FF00FF", "green #00FF00", "none (painted edge to edge)"
@@ -587,7 +587,7 @@ def plate_calc(uses, cf, lmax):
     if cover >= 1.0995:
         verdict = "met" if H >= H0 - 5 else "met, painted at %.1f px per pt, not 6, so the run fits one picture" % pxpt
     elif cover >= 1.0:
-        verdict = "run covers the widest use with %d%% to spare, not the 10%% asked (the 180 px floor and the picture's width leave no more)" % int((cover - 1) * 100)
+        verdict = "run covers the widest use with %.1f%% to spare, not the 10%% asked (the 180 px floor and the picture's width leave no more)" % ((cover - 1) * 100)
     else:
         verdict = "not met: one picture cannot hold the run; the run is mirror-repeated up to %.1f times on the widest use" % (1 / cover)
     return dict(H=H, L=L, run=run, asked=asked, verdict=verdict, cover=cover, px_per_pt=round(pxpt, 1), dev=dev, cap=int(cf * H), A=A, H0=H0, Hmin=Hmin, tall_pt=tall_pt)
@@ -680,6 +680,23 @@ def ch3(text, ruling):
 for pid in ("bar.fill.red", "bar.fill.cyan", "bar.fill.gold"):
     del PARTS[pid]
 ch3("Removed the painted parts `bar.fill.red`, `bar.fill.cyan` and `bar.fill.gold`. The three fills are made by code: a ramp from top to bottom and a gloss line in the top third, colours read from UI17-1 (section 1b).", "G22 (5)")
+# ---- version 3.1: labels and words only (lead/RULINGS-3.md F12, I2, I3, I11). No picture, K number, paint size or piece name changes.
+CH31 = []
+def ch31(text, ruling):
+    CH31.append((text, ruling))
+sz = list(PARTS["node"]["sizes"]); assert sz[0] == sz[1] == "48 to 56", sz
+PARTS["node"].update(sizes=("52 to 56", "52 to 56", sz[2], sz[3]),
+    size_label="52 to 56 pt on the phones STATED F12 (LR-U16); F12 names the phones only, so the iPad and the computer figures are as before, MEASURED by eye on UI71-3_m1_c, plus or minus 20%. Touch floor 48 pt STATED LR223.")
+ch31("`node`: drawn 52 to 56 pt on the phones (was 48 to 56). The iPad and computer figures are as they were. Paint size unchanged: the largest use is still 56 pt at 3x, 168 px, against 340 px painted.", "F12 (LR-U16)")
+PARTS["ribbon.caption"].update(sizes=("up to 361 x 36 or more", "up to 520 x 36 or more", "up to 560 x 36 or more", "up to 720 x 50 or more"),
+    size_label="Height STATED F12: at least 36 pt, and it grows to keep 8 pt above and below its words (two lines, or a larger text size); this replaces LR-U18's 36 pt for one line or two. Computer 1.40 times (LR-K4 (1)). Widths PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). MEASURED by arithmetic: two lines of 12 pt at 1.2 need 44.8 pt; at text size 150% they need 59.2 pt, inside the 72 pt side edge the run figure rests on. Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).")
+ch31("`ribbon.caption`: at least 36 pt high; it grows to keep 8 pt above and below its words (was 36 to 64 and the like, by eye). Paint size unchanged: it is a hollow border, its side edge is repeated (way 4), and the tallest case worked out (two lines at 150%, 59.2 pt) is inside the 72 pt the run figure already used.", "F12")
+PARTS["scroll"].update(sizes=("6 pt wide", "6 pt wide", "8 pt wide", "12 px wide"),
+    size_label="STATED LR-K3 (8) and I11: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer. 12 and not 1.40 times, because with a mouse the bar itself is dragged; on touch the list is dragged and the bar only shows the place. Lengths PROPOSAL.")
+ch31("`scroll`: widths now carry their units and cite I11 (6 pt phones, 8 pt iPad, 12 px computer; 12 is on purpose, not 1.40 times). The numbers were already these; paint size unchanged.", "I11")
+ch31("`button.danger` (by code): the test is now the mean of the face within CIE76 dE 2 of `#CC2C16` (was dE 5).", "I3 (amends G8)")
+ch31("Icons on buttons: a worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word, the same drawing as the stat's icon on Pause. All six icons were already in the Button icons list, so no icon is added and no count changes.", "I2 (amends G17)")
+ch31("The spare of a run is now one figure, worked out once by the script and written to one decimal in every place (`spare_percent` in `kit_parts.json`); `run over widest use` is written to three decimals. Before, section 1 cut the figure down to a whole number and section 8 rounded it, so a piece could show two figures. Each piece with under 10% spare, the two figures version 3 showed, and the figure now: {SPARE}. No run, paint size or way changed.", "the lead's 2:05 AM mail, item (e); found by the reference chat")
 WAY3 = ("bar.xp.track", "bar.escape.track", "bar.boss.track", "bar.groove.track", "bar.boss.dread", "scroll", "divider")   # named in G22 (3)
 FIELD_OF = {"divider": "fill.goldleaf", "scroll:thumb": "fill.goldleaf", "bar.escape.track": "fill.goldleaf"}                 # the matching field; the rest floor.iron
 EXTRA = {"divider": (540, "; also the centre diamond, cut as its own piece and set at the middle, with a plain run on each side of it")}
@@ -745,11 +762,12 @@ for pid, p in PARTS.items():
                        2: "two end caps that match and %d px of plain run with its rim lines, from which code reads the rim lines and the tone of the face" % run,
                        3: "two end caps that match and %d px of plain run, from which code reads the cross-section" % run}[way] + extra_text
             d.update(kind="upright strip" if up else "plate", paint_px=[H, L] if up else [L, H],
-                     run_asked_at_6_px_per_pt=c["asked"], run_ordered_px=run, px_per_pt=round(H / float(c["tall_pt"]), 1), run_over_widest_use=round(cover, 2),
+                     run_asked_at_6_px_per_pt=c["asked"], run_ordered_px=run, px_per_pt=round(H / float(c["tall_pt"]), 1), run_over_widest_use=round(cover, 3),
                      plain_run=("plain run %d px, top to bottom; each end about %d px" if up else "plain run %d px; each end cap about %d px") % (run, cap),
                      way=way, made=WAYTEXT[way] % field if way in (2, 3) else WAYTEXT[way], cutter_delivers=deliver,
                      run_rule=c["verdict"] if way == 0 else "G22 way %d" % way)
             if way == 0 and c["cover"] < 1.0995:
+                d["spare_percent"] = round((cover - 1) * 100, 1)      # the one figure every line uses (3.1)
                 RUNS_SHORT_SPARE.append((pid, name, c["verdict"]))
         else:
             (w, h), dev = FIXED[pid][name]
@@ -943,7 +961,7 @@ ICONS = [
  dict(cls="Roast Haunch (the healing pickup and the Heal card's picture)", count=1, label="STATED G21, G6", own=True, names=["Roast Haunch"],
       source="none. The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours).",
       order="one new drawing, alone on its own picture (PROPOSAL; G21 allows alone or a picture of fewer cells): warm brown meat on a bone, no red. It is drawn at pickup paint size, in a cell at least 512 px (MEASURED: the vial cut from PA4 is 283 x 375 px, so the haunch is no smaller than a passed pickup), in the view and style of the passed pickup sheet PA4, which is handed in as the look picture (PROPOSAL). This one drawing is the pickup's reference on the field and the Heal card's picture. It is not one of twelve on an icon picture."),
- dict(cls="Button icons", count=20, label="PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR-K5; worded buttons carry no icon (G17)", small=True,
+ dict(cls="Button icons", count=20, label="PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR-K5. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)", small=True,
       names=["left arrow (Back)", "X (Close)", "gear", "pause mark", "info mark", "resume", "restart", "quit door", "stats", "reroll (also the Extra Reroll stat)", "hold", "banish", "skip", "redraw (also the Chest redraw stat)", "refund", "turn left", "turn right", "step left", "step right (also the mark at the end of a row that opens)", "retry"],
       source="none (the pilot cut gear, restart, door, play and pause, rough)"),
  dict(cls="Marks", count=15, label="PROPOSAL list; padlock STATED LR-K2 (2), LR-K6 (1); chest mark and controller lost STATED G3 and the run gap list (SCREENS-run lines 1238, 1103)", small=True,
@@ -963,6 +981,8 @@ MEDALS = sum(i["count"] for i in ICONS if i.get("medal"))
 OWN = sum(i["count"] for i in ICONS if i.get("own"))
 ICON_PICS = int(math.ceil(SMALL / 12.0)) + int(math.ceil(MEDALS / 6.0)) + OWN
 ch3("The Roast Haunch leaves the small icons and gets its own picture: one drawing, cell at least 512 px, warm brown meat on a bone, no red; it is the pickup's reference and the Heal card's picture. Small icons 84 to %d; icon pictures 9 to %d (%d of twelve, %d of medals, 1 for the haunch). The PA4 vial is withdrawn." % (SMALL, ICON_PICS, int(math.ceil(SMALL / 12.0)), int(math.ceil(MEDALS / 6.0))), "G21")
+for need in ("skip", "reroll", "hold", "banish", "redraw", "retry"):          # I2: the run's six tools each have an icon
+    assert any(any(nm.split(" (")[0] == need for nm in i.get("names", [])) for i in ICONS), need
 for need in ("left arrow (Back)", "X (Close)", "padlock", "gear", "pause mark", "info mark", "retry", "warning"):
     assert any(need in i.get("names", []) for i in ICONS), need
 ch("Icons: base weapons (18) and relics (12) are cut from the passed Round 3 sheets first; only a failed cut is painted again, as an edit with the passed sheet handed in. Icon pictures fall from 14 to %d (%d small icons, twelve to a picture, and %d medals, six to a picture)." % (ICON_PICS, SMALL, MEDALS), "LR-K1 (7)")
@@ -991,7 +1011,7 @@ summary = dict(parts=len(PARTS), states=sum(len(p["states"]) for p in PARTS.valu
 summary["states_by_code"] = summary["states"] - summary["states_painted"]
 summary["generator_pictures"] = summary["kit_pictures"] + summary["icon_pictures"]
 out = dict(
-    note="Kit parts order, version 3: in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20 and G21, G22. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+    note="Kit parts order, version 3.1 (labels and words only since version 3): in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
     shapes=dict(upright_phone="393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818", sideways_phone="852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
                 ipad="1024 x 768 pt at 2x; design box x 10 to 1014, y 32 to 743", computer="1920 x 1080 px at 1 px per pt; every LR223 and LR-K3 number times 1.40"),
     key_colours=dict(default="magenta #FF00FF for iron, gold, parchment and cyan pieces", red_pieces="green #00FF00 for red, crimson and orange-red pieces",
@@ -1014,7 +1034,7 @@ BUILT = [
  ("Confirm prompt", "`panel.frame` + `floor.iron` + two worded buttons", "Main: `button.gold`. Second: `button.iron`. Delete save step two: `button.danger`. End the run and Restart: `button.warn`. The dim layer behind is by code."),
  ("Lock tip", "`tooltip` (plate and pointer) + the `padlock` icon", "Only where the screen has no detail area: lands on the World map, levels on the Land view, rows of the Main menu. The pointer faces the locked thing. No dim, no button (LR-K6 (3))."),
  ("Settings group picker", "`tab` (unselected, selected)", "Three by two on the upright phone, one row of six on the sideways phone, a rail on the iPad and the computer. The label is always a word (LR-K7 (2), (3))."),
- ("Level-up tools and chest tools", "`button.iron` + an icon + `bubble.count`", "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR-K3 (9))."),
+ ("Level-up tools and chest tools", "`button.iron` + an icon + `bubble.count`", "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR-K3 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."),
  ("Storage banner and the extra-tab notice", "`plate.row` + the `warning` icon + two `button.small.iron`", "Retry save and Export code; Take over. The words sit above the buttons on the upright phone. It stays up; it is not a passing notice (G9)."),
  ("Passing notice", "`ribbon.caption`", "Teaching captions, the found-weapon banner, Level clear, `{boss} got away.`. The plan has no toast."),
  ("Level badge", "`seal` + `pill.dark`", "The number is text by code."),
@@ -1045,7 +1065,7 @@ BYCODE = [
  ("Selected glow", CODE_STATES["selected glow"]),
  ("Dim layer", CODE_STATES["dim layer"]),
  ("No state by colour alone", "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR-K2 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color))."),
- ("`button.danger` (Delete save, step two only)", "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 5 of `#CC2C16`; white label. Never in a run (G8, LR-U4)."),
+ ("`button.danger` (Delete save, step two only)", "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR-U4)."),
  ("`button.warn` (End the run, Restart)", "The `button.iron` piece with its face tinted inside its mask to a muted crimson-iron; the mean of the face within CIE76 dE 6 of `#5D2B28`, the painted light and shade kept; cream label at 4.5 to 1 or more; `Cancel` or `Keep riding` focused by default (G7)."),
  ("Touch steering ring", "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%; the inside black at 10%. Diameters 116, 145 and 174 pt. No red, no gold (LR-K8)."),
  ("Touch steering knob", "A dark iron disc at about 75% with a pale cream rim 2 pt wide; 40% of the ring: 46, 58 and 70 pt (LR-K8)."),
@@ -1093,6 +1113,13 @@ for p in PARTS.values():
     p["how_cut"] = "; ".join(HOW[k] for k in kinds) + (". " + "; ".join(m[0].upper() + m[1:] for m in mades) if mades else "")
     del p["stretch"]
 json.dump(out, open(os.path.join(HERE, "kit_parts.json"), "w"), indent=1)
+V3F = os.path.join(HERE, "kit_parts_v3.json")
+if os.path.exists(V3F):                 # 3.1 is labels and words only: same pictures, numbers, paint sizes, piece names, counts
+    v3 = json.load(open(V3F))
+    assert [(x["picture"], x["canvas_px"], x["pieces"]) for x in v3["pictures"]] == [(x["picture"], x["canvas_px"], x["pieces"]) for x in out["pictures"]]
+    flat = lambda d_: [(p_["id"], pc_["piece"], pc_["paint_px"], pc_["picture"], pc_["way"], pc_.get("run_ordered_px")) for p_ in d_["parts"] for pc_ in p_["pieces"]]
+    assert flat(v3) == flat(json.load(open(os.path.join(HERE, "kit_parts.json"))))
+    assert v3["summary"] == out["summary"] and [(i_["cls"], i_["count"], i_.get("names")) for i_ in v3["icons"]] == [(i_["cls"], i_["count"], i_.get("names")) for i_ in out["icons"]]
 
 # ======================= KIT-PARTS.md and CHANGES.md, written from kit_parts.json =======================
 import subprocess
@@ -1106,8 +1133,8 @@ assert set(p["family"] for p in D["parts"]) == set(FAM)
 L = []
 w = L.append
 pics = [x["picture"] for x in D["pictures"]]
-w("# Kit parts: the order for the blank parts (version 3)\n")
-w("Written by the kit parts lister for Project Planner. This version: %s. It follows the lead's rulings LR-K1 to LR-K9 (`lead/KIT-RULINGS.md`, final LR238 to LR246), G1 to G20 (`lead/KIT-GAP-RULINGS.md`) and G21, G22 (`lead/RULINGS-3.md`). Every table and every count below is written by `build_kit.py` from `kit_parts.json`. What changed since version 2, and before that since version 1: `CHANGES.md`.\n" % NOW)
+w("# Kit parts: the order for the blank parts (version 3.1)\n")
+w("Written by the kit parts lister for Project Planner. This version: %s. It follows the lead's rulings LR-K1 to LR-K9 (`lead/KIT-RULINGS.md`, final LR238 to LR246), G1 to G20 (`lead/KIT-GAP-RULINGS.md`) and G21, G22 (`lead/RULINGS-3.md`). Every table and every count below is written by `build_kit.py` from `kit_parts.json`. Revision 3.1 changes labels and words only (F12, I2, I3, I11 of `lead/RULINGS-3.md`): no picture, K number, paint size or piece name differs from version 3 (checked by script against `kit_parts_v3.json`). What changed, version by version: `CHANGES.md`.\n" % NOW)
 w("Labels: MEASURED (by a script or on a picture named), STATED (a file says it), UNKNOWN, PROPOSAL (my choice; the lead rules). Sizes drawn are in pt; on the computer in px at 1 px per pt. Paint sizes are in px.\n")
 w("## The short of it\n")
 w("- Parts: **%d**. States: %d (%d painted, %d made by code). Painted pieces: %d." % (S["parts"], S["states"], S["states_painted"], S["states_by_code"], S["painted_pieces"]))
@@ -1123,7 +1150,7 @@ w("2. No grained surface is stretched. A plate is scaled whole to its height, it
 w("3. Paint size: about 6 px per pt of the largest drawn size, never under 180 px on the short side. Code measures each piece after the cut and sets its slice lines from the piece (STATED LR-K1 (4)).")
 w("4. One painted piece per control. Two painted pieces only where shape or material differs: tab, chip, toggle track, the four map nodes, pips, section strips, badges. Pressed, disabled, locked, focused, the glow and the dim layer are made by code (STATED LR-K2).")
 w("5. Every word and number is set by code. No part carries a letter (STATED LR-K9, LR229 (5)).")
-w("6. The computer is drawn at 1.40 times the pt sizes, at 1 px per pt. The script checks that no piece is painted smaller than its largest use on any shape (STATED LR-K4 (1)).")
+w("6. The computer is drawn at 1.40 times the pt sizes, at 1 px per pt (one exception: the scroll bar is 12 px wide, STATED I11). The script checks that no piece is painted smaller than its largest use on any shape (STATED LR-K4 (1)).")
 w("7. Key colour: magenta `#FF00FF` for iron, gold, parchment and cyan pieces; green `#00FF00` for red, crimson and orange-red pieces; floors and the gold-leaf field are painted edge to edge (STATED LR-K1 (5), (8)).")
 w("")
 w("How the run is worked out (MEASURED by `build_kit.py`): `run asked` is the widest drawn use on any shape in pt (computer px over 1.40), times 6, plus 10%. A piece is scaled whole, so what matters is shape: the run ordered must be 1.10 times the widest use's length for the piece's painted height. Where that fits a picture at 6 px per pt the line says `met`. Where it fits only at a smaller paint size (never under the largest use on a screen, never under 180 px) the line gives the px per pt. Where it does not fit at all the line names the way of G22 by which the centre is made, and the run ordered is what that way needs. The widest uses on the iPad and the computer are my PROPOSAL numbers until those layouts exist; they are in `build_kit.py` (`PLATE`, `FRAME`).\n")
@@ -1187,7 +1214,7 @@ w("| class | count | how the count is known | names | what exists | what is orde
 for i in D["icons"]:
     w("| %s | %d | %s | %s | %s | %s |" % (i["cls"], i["count"], i["label"], ", ".join(i.get("names", [])) or "as their names", i["source"], i.get("order", "new drawings, twelve to a picture" if i["cls"] != "Achievement medals" else "new drawings, six to a picture")))
 w("")
-w("The six icons the rulings name are in the list (checked by script): `left arrow (Back)`, `X (Close)`, `padlock`, `gear`, `pause mark`, `info mark` (LR-K5; the lead's order update, item 7). Worded buttons carry no icon (G17).\n")
+w("The six icons the rulings name are in the list (checked by script): `left arrow (Back)`, `X (Close)`, `padlock`, `gear`, `pause mark`, `info mark` (LR-K5; the lead's order update, item 7). A worded button in a menu carries no icon. In a run the choice tools used again and again (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word, the same drawing as the stat's icon on Pause (G17 as amended by I2; G5). All six are in the Button icons list (checked by script).\n")
 w("Base weapons and relics, step by step (LR-K1 (7)): 1. cut each icon from its passed Round 3 sheet (`WE1 Icons` to `WE5 Icons`, `PA1`, `PA2`); 2. run the fringe test of section 6 on each cut; 3. only an icon that fails is painted again, as an edit with the passed sheet handed in, so the passed look does not drift. I did not open those seven sheets: how many cuts pass is UNKNOWN until the cut is run.\n")
 w("## 4. What stays painted art and is only placed\n")
 for t in [
@@ -1270,6 +1297,7 @@ for t in [
  "Lock tip: the detail area, else the `tooltip` (LR-K6).", "Toggle, slider, stepper, small button, chip, text box sizes (LR-K3).",
  "Computer sizes: 1.40 times the pt sizes (LR-K4 (1)).", "Touch ring and knob: by code (LR-K8).", "Big gold words: the typeface (LR-K9).",
  "Destroying red: by code (G8). End the run and Restart: `button.warn` by code (G7).", "Upgrades ranks: squares (G10).", "Storage banner: built from `plate.row` (G9).",
+ "Node size on the phones, the caption ribbon's height, the scroll bar's widths, the icon on a run's choice tools, the destroying red's test (F12, I11, I2, I3).",
  "Long runs: five ways, in order of choice (G22). The five pieces with under 10% spare are accepted. The locked map node stays painted (G22, last lines).",
  "The healing pickup and the Heal card: the Roast Haunch, drawn once; the PA4 vial is withdrawn (G21).",
  "Status marks, controller lost, chest mark, hits taken, Critical chance, Chest luck: ordered (G1, G3, G5). No shrine mark, no expand icon, no question mark (G4, G12, G16)."]:
@@ -1305,7 +1333,7 @@ for pid, pc in sorted(rows, key=lambda t: (t[1]["way"] == 0, t[1]["way"])):
     if pc["kind"] == "hollow border":
         runs = "%d (top, bottom), %d (sides)" % tuple(pc["edge_run_px"]); over = "%.2f (top), %.2f (sides)" % (1 / max(1, pc["repeats"][0]), 1 / max(1, pc["repeats"][1]))
     elif pc["kind"] in ("plate", "upright strip"):
-        runs = "%d" % pc["run_ordered_px"]; over = "%.2f" % pc["run_over_widest_use"]
+        runs = "%d" % pc["run_ordered_px"]; over = "%.3f" % pc["run_over_widest_use"]
     else:
         runs = "none"; over = "not a run"
     way = WAYNAME[pc["way"]] if pc["kind"] in ("plate", "upright strip", "hollow border") else {"fixed": "scaled whole", "floor": "cropped"}[pc["kind"]]
@@ -1313,14 +1341,14 @@ for pid, pc in sorted(rows, key=lambda t: (t[1]["way"] == 0, t[1]["way"])):
 assert not any("not met" in pc["run_rule"] for pid, pc in rows)
 w("")
 ss = [(pid, pc) for pid, pc in rows if pc["run_rule"].startswith("run covers")]
-w("Own run with under 10%% spare, accepted (G22): %s.\n" % "; ".join("`%s` %s (%d%% spare)" % (pid, pc["piece"], int((pc["run_over_widest_use"] - 1) * 100 + 0.5)) for pid, pc in ss))
+w("Own run with under 10%% spare, accepted (G22): %s.\n" % "; ".join("`%s` %s (%.1f%% spare)" % (pid, pc["piece"], pc["spare_percent"]) for pid, pc in ss))
 w("Also said plainly:\n")
 w("- The locked map node is a painted piece, with the other three nodes (LR-K2 (1); G22 accepts it).")
 w("- Whether way 3 looks machined beside the painted caps is UNKNOWN until the pilot shows it. Way 2 and way 4 are proved, or not, by the two proofs in section 6.")
 w("- The widest uses on the iPad and the computer are my PROPOSAL; a wider use in a layout can move a piece from own run to way 1, or from way 1 to way 2. The script decides again each time it runs.")
 w("")
 w("## What I read and what I did not\n")
-w("Read whole for this version: `lead/KIT-ORDER-UPDATE.md`, `lead/KIT-RULINGS.md`, `lead/KIT-GAP-RULINGS.md`, `lead/RULINGS-3.md` (G21, G22), `dk_compose/kit/gaps_run.md`, `dk_compose/kit/gaps_menus.md`, row LR-U4 of `rulings_drafter_screens/rows.md`. Opened: the Round 3 PA4 clean picture and its prompt. Checked on the plan: SCREENS-menus lines 477 and 519, SCREENS-run lines 1047 and 1048, GAME-PLAN-systems lines 121 to 124.\n")
+w("Read whole for this version: `lead/KIT-ORDER-UPDATE.md`, `lead/KIT-RULINGS.md`, `lead/KIT-GAP-RULINGS.md`, `lead/RULINGS-3.md` (G21, G22; for 3.1 the lines F12, I2, I3, I11), `dk_compose/kit/gaps_run.md`, `dk_compose/kit/gaps_menus.md`, row LR-U4 of `rulings_drafter_screens/rows.md`. Opened: the Round 3 PA4 clean picture and its prompt. Checked on the plan: SCREENS-menus lines 477 and 519, SCREENS-run lines 1047 and 1048, GAME-PLAN-systems lines 121 to 124.\n")
 w("From version 1 (unchanged): read whole BRIEF.md, the pilot's notes, LR223, LR229, GAME-PLAN-settings sections 1 and 4; SCREENS-run, SCREENS-menus and GAME-PLAN-text in part with word sweeps, not line by line (the two gap readers have since read them line by line). Look boxes were measured only on UI17-1 and the pilot's cuts; sizes marked by eye are within 20 to 30%. Not opened: CO7, the Round 3 weapon and relic sheets, the MU sheets, UI60, UI74, most sideways and iPad takes.\n")
 w("Not done: no prompt was tried and no picture was generated. The plain runs rest on widest uses that are partly my PROPOSAL.\n")
 w("Files: `KIT-PARTS.md` (this file), `kit_parts.json` (the data), `build_kit.py` (holds the list and the rulings' numbers; run it and it writes the other three), `CHANGES.md`. Copies of all four are in `dk_compose/kit/`. Version 2 is kept in my folder as `KIT-PARTS_v2.md`, `kit_parts_v2.json`, `build_kit_v2.py`, `CHANGES_v2.md`.")
@@ -1328,8 +1356,14 @@ md = "\n".join(L) + "\n"
 assert "!" not in md.replace("![", ""), [l for l in md.split("\n") if "!" in l][:3]
 open(os.path.join(HERE, "KIT-PARTS.md"), "w").write(md)
 
+V3_SHOWN = {"header.plate": (2, 3), "button.iron": (6, 7), "chip": (8, 9), "plate.stat": (8, 8)}   # read from KIT-PARTS_v3.md, sections 1 and 8
+SPARE_LINE = "; ".join("`%s` %s %d%% and %d%%, now %.1f%%" % (p_["id"], pc_["piece"], V3_SHOWN[p_["id"]][0], V3_SHOWN[p_["id"]][1], pc_["spare_percent"])
+                       for p_ in D["parts"] for pc_ in p_["pieces"] if "spare_percent" in pc_)
 C = ["# Changes to the kit order\n",
-     "Kit parts lister, %s. Version 2 to version 3 first; version 1 to version 2 below, as it was sent. One line per change, with the ruling it follows. G21 and G22 are in `lead/RULINGS-3.md`. The version 3 lines are written by `build_kit.py`.\n" % NOW,
+     "Kit parts lister, %s. Newest first: version 3 to 3.1, then version 2 to version 3, then version 1 to version 2 as it was sent. One line per change, with the ruling it follows. F12, I2, I3, I11, G21 and G22 are in `lead/RULINGS-3.md`. The lines are written by `build_kit.py`.\n" % NOW,
+     "## Version 3 to 3.1\n",
+     "Labels and words only. No picture, K number, paint size or piece name changed (checked by script against `kit_parts_v3.json`). Counts are those of version 3.\n",
+     "| # | change | ruling |", "|---|---|---|"] + ["| %d | %s | %s |" % (n, t.replace("{SPARE}", SPARE_LINE), r) for n, (t, r) in enumerate(CH31, 1)] + ["",
      "## Version 2 to version 3\n",
      "Counts, version 2 then version 3 (version 3 read from `kit_parts.json`): parts 67, %d; states 171, %d (painted 82, %d; by code 89, %d); painted pieces 89, %d; kit pictures 30, %d; icon pictures 9, %d; generator pictures 39, %d. Pieces left `not met`: 34, 0.\n" % (S["parts"], S["states"], S["states_painted"], S["states_by_code"], S["painted_pieces"], S["kit_pictures"], S["icon_pictures"], S["generator_pictures"]),
      "Pictures in the order: %s. Numbers left empty: %s. First pilot, unchanged: %s.\n" % (", ".join(pics), ", ".join(S["freed_picture_numbers"]), ", ".join(D["pilot_pictures"])),

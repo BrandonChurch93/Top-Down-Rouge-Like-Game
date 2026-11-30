@@ -1,0 +1,208 @@
+{
+ "screen": "Kit pilot proof 2 (G22 way 2): button.iron, own run beside centre from floor.iron",
+ "screen_id": "KIT-PILOT-2",
+ "shape": "computer",
+ "notes": [
+  "Each pair is the same piece at the same size: above with its own painted run, below with the face cropped from floor.iron and brought to its tone.",
+  "If the two cannot be told apart at full size, way 2 is proved for the whole kit (RULINGS-3 G22)."
+ ],
+ "elements": [
+  {
+   "name": "plain ground",
+   "part": "floor.iron",
+   "box": [
+    0,
+    0,
+    1920,
+    1080
+   ],
+   "bleed": true
+  },
+  {
+   "name": "caption button.iron 616",
+   "text": "616 wide: its own painted run",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    652.0,
+    22.4,
+    616,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron 616",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    652.0,
+    53.4,
+    616,
+    73
+   ]
+  },
+  {
+   "name": "caption button.iron.way2 616",
+   "text": "616 wide: centre from floor.iron (way 2)",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    652.0,
+    146.0,
+    616,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron.way2 616",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    652.0,
+    177.0,
+    616,
+    73
+   ]
+  },
+  {
+   "name": "caption button.iron 505",
+   "text": "505 wide: its own painted run",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    707.5,
+    289.20000000000005,
+    505,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron 505",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    707.5,
+    320.2,
+    505,
+    73
+   ]
+  },
+  {
+   "name": "caption button.iron.way2 505",
+   "text": "505 wide: centre from floor.iron (way 2)",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    707.5,
+    412.80000000000007,
+    505,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron.way2 505",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    707.5,
+    443.8,
+    505,
+    73
+   ]
+  },
+  {
+   "name": "caption button.iron 168",
+   "text": "168 wide: its own painted run",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    876.0,
+    556.0000000000001,
+    420.0,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron 168",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    876.0,
+    587.0,
+    168,
+    73
+   ]
+  },
+  {
+   "name": "caption button.iron.way2 168",
+   "text": "168 wide: centre from floor.iron (way 2)",
+   "free": true,
+   "style": "small",
+   "size": 18,
+   "align": "left",
+   "box": [
+    876.0,
+    679.6000000000001,
+    420.0,
+    27.0
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron.way2 168",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    876.0,
+    710.6,
+    168,
+    73
+   ]
+  },
+  {
+   "name": "labelled button.iron",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    16,
+    822.8,
+    246,
+    73
+   ],
+   "text": "RESTART",
+   "free": true,
+   "style": "button_on_iron",
+   "size": 27
+  },
+  {
+   "name": "labelled button.iron.way2",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    284.4,
+    822.8,
+    246,
+    73
+   ],
+   "text": "RESTART",
+   "free": true,
+   "style": "button_on_iron",
+   "size": 27
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""parts_json.py: write the parts.json that compose.py needs into a folder of cut kit parts.
+
+  python3 parts_json.py references/kit/parts [--kit references/kit/kit_parts.json] [--caps button.iron=50,50] [--slice panel.frame=108] [--map panel.frame=K01_frame.png]
+
+A cut part is a picture named by its kit id: button.iron.png, panel.frame.webp, floor.iron.jpg; a painted state is
+<id>.<state>: tab.selected.png, pips.diamond.filled.png (spaces in a state are written as dots). --map names a file
+that is called something else. For every id of parts.template.json (how each part is fitted: plate, frame, piece or
+floor, its glow, its label colour) whose picture is in the folder, an entry is written with the picture's real size.
+  plate: the two end caps are MEASURED on the picture (where the columns stop changing), or given with --caps in px.
+  frame: the corner is taken from the kit list (corner_px, scaled to the picture), or given with --slice in px.
+  floor: px per pt is kept in step with the picture's width.
+Ids with no picture are left out and listed; a layout that uses one stops with "part ... is not in parts.json".
+Nothing here is a stand-in: no entry is written without its picture. Exit 0 written; 2 no picture found."""
+import argparse, json, os, sys
+import numpy as np
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); EXT = ('.png', '.webp', '.jpg', '.jpeg')
+DROP = ('file', 'size', 'placeholder', 'made', 'run', 'caps', 'slice', 'by_code')
+
+
+def measure_caps(im):
+    """-> (left, right) px: where the plate's columns stop changing towards the middle (outline and colour)."""
+    a = np.asarray(im.convert('RGBA')).astype(float); h, w = a.shape[:2]; op = a[..., 3] > 128
+    top = np.where(op.any(0), op.argmax(0), h); bot = np.where(op.any(0), h - 1 - op[::-1].argmax(0), -1)
+    c0, c1 = w // 4, w - w // 4; mt, mb = int(np.median(top[c0:c1])), int(np.median(bot[c0:c1]))
+    rgb = a[..., :3] * op[..., None]; ref = np.median(rgb[:, c0:c1], axis=1)                    # the middle's column
+    d = np.abs(rgb - ref[:, None, :]).mean(axis=(0, 2)); k = max(3, h // 12); d = np.convolve(d, np.ones(k) / k, 'same'); lim = 3 * float(np.median(d[c0:c1])) + 6
+    odd = (np.abs(top - mt) > 1) | (np.abs(bot - mb) > 1) | (d > lim)
+    L = int(np.max(np.where(odd[:w // 2])[0])) + 3 if odd[:w // 2].any() else 1
+    Rr = w - int(np.min(np.where(odd[w // 2:])[0]) + w // 2) + 2 if odd[w // 2:].any() else 1
+    return max(1, min(L, w // 2 - 1)), max(1, min(Rr, w // 2 - 1))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Write parts.json into a folder of cut kit parts.')
+    ap.add_argument('folder'); ap.add_argument('--kit', default=None, help='kit_parts.json (default: beside the folder, ../kit_parts.json)')
+    ap.add_argument('--template', default=os.path.join(HERE, 'parts.template.json'))
+    ap.add_argument('--caps', action='append', default=[], help='id=left,right in px of the picture'); ap.add_argument('--slice', action='append', default=[], help='id=corner in px of the picture')
+    ap.add_argument('--map', action='append', default=[], help='id=file name in the folder')
+    ap.add_argument('--write-template', default=None, help='(tool builder) write the template from this parts.json and stop')
+    a = ap.parse_args(argv)
+    if a.write_template:
+        P = json.load(open(a.write_template)); T = {}
+        for pid, e in P.items():
+            t = {k: v for k, v in e.items() if k not in DROP}
+            if e.get('kind') == 'plate' and e.get('caps'): t['caps_of_height'] = [round(c / e['size'][1], 3) for c in e['caps']]
+            if e.get('kind') == 'frame' and e.get('slice'): t['corner_of_width'] = round(e['slice']['left'] / e['size'][0], 4)
+            if e.get('kind') == 'floor': t['px_per_pt_at_width'] = [e.get('px_per_pt', 2), e['size'][0]]
+            T[pid] = t
+        json.dump(T, open(a.template, 'w'), indent=1); print(f'{a.template}: {len(T)} ids'); return 0
+    T = json.load(open(a.template)); folder = os.path.abspath(a.folder)
+    if not os.path.isdir(folder): print(f'ERROR no such folder: {folder}', file=sys.stderr); return 2
+    kp = a.kit or os.path.join(os.path.dirname(folder), 'kit_parts.json'); kit = {}
+    if os.path.exists(kp):
+        for p in json.load(open(kp))['parts']:
+            for pc in p['pieces']: kit.setdefault(p['id'], pc)
+    opt = lambda rows: dict(r.split('=', 1) for r in rows)
+    caps, slc, fmap = opt(a.caps), opt(a.slice), opt(a.map); files = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(folder)) if f.lower().endswith(EXT)}
+    out = {}; said = []; missing = []
+    for pid, t in T.items():
+        if 'states' in t or 'copy_of' in t: continue
+        f = fmap.get(pid) or files.get(pid)
+        if not f or not os.path.exists(os.path.join(folder, f)): missing.append(pid); continue
+        with Image.open(os.path.join(folder, f)) as im:
+            w, h = im.size; e = {k: v for k, v in t.items() if k not in ('caps_of_height', 'corner_of_width', 'px_per_pt_at_width')}; e.update(file=f, size=[w, h]); kind = t.get('kind')
+            if kind == 'plate':
+                if pid in caps: l, r = (int(v) for v in caps[pid].split(',')); how = 'given with --caps'
+                else: l, r = measure_caps(im); how = 'MEASURED on the picture'
+                e['caps'] = [l, r]; e['run'] = w - l - r; said.append(f'{pid}: plate {w} by {h} px, caps {l} and {r} px ({how}), plain run {w - l - r} px' + (f'; the kit list: {kit[pid].get("plain_run")}' if pid in kit and kit[pid].get('plain_run') else ''))
+            elif kind == 'frame':
+                if pid in slc: c = int(slc[pid]); how = 'given with --slice'
+                elif pid in kit and kit[pid].get('corner_px') and kit[pid].get('paint_px'): c = round(kit[pid]['corner_px'] * w / kit[pid]['paint_px'][0]); how = f'the kit list\'s corner_px {kit[pid]["corner_px"]} scaled to this picture; not measured'
+                else: c = round(t.get('corner_of_width', 0.07) * w); how = 'UNKNOWN, a guess from the template; give --slice'
+                e['slice'] = dict(left=c, top=c, right=c, bottom=c); e['run'] = [w - 2 * c, h - 2 * c]; said.append(f'{pid}: frame {w} by {h} px, corner {c} px ({how}), edge runs {w - 2 * c} and {h - 2 * c} px')
+            elif kind == 'floor':
+                pp, w0 = t.get('px_per_pt_at_width', [2, w]); e['px_per_pt'] = round(pp * w / w0, 3); said.append(f'{pid}: floor {w} by {h} px at {e["px_per_pt"]} px per pt')
+            else: said.append(f'{pid}: piece {w} by {h} px')
+        out[pid] = e
+    for pid, t in T.items():
+        if 'states' in t:
+            st = {s: c for s, c in t['states'].items() if c in out}
+            if st: out[pid] = dict(t, states=st, default_state=t.get('default_state') if t.get('default_state') in st else next(iter(st)))
+        elif 'copy_of' in t and t['copy_of'] in out and (not t.get('face_from') or t['face_from'] in out): out[pid] = dict(t)
+    if not out: print(f'ERROR no picture in {folder} is named by a kit id (for example button.iron.png). Ids: see parts.template.json', file=sys.stderr); return 2
+    json.dump(dict(sorted(out.items())), open(os.path.join(folder, 'parts.json'), 'w'), indent=1)
+    print('\n'.join(said)); print(f'{os.path.join(folder, "parts.json")}: {len(out)} ids written; {len(missing)} ids of the kit have no picture yet')
+    extra = sorted(set(files) - set(T)); 
+    if extra: print('pictures not named by a kit id (not used): ' + ', '.join(extra[:40]))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

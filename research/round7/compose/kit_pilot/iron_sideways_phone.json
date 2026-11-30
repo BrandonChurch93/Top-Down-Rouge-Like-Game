@@ -1,0 +1,104 @@
+{
+ "screen": "Kit pilot proof 2 (G22 way 2): button.iron, own run beside centre from floor.iron",
+ "screen_id": "KIT-PILOT-2",
+ "shape": "sideways_phone",
+ "notes": [
+  "Each pair is the same piece at the same size: above with its own painted run, below with the face cropped from floor.iron and brought to its tone.",
+  "If the two cannot be told apart at full size, way 2 is proved for the whole kit (RULINGS-3 G22)."
+ ],
+ "elements": [
+  {
+   "name": "plain ground",
+   "part": "floor.iron",
+   "box": [
+    0,
+    0,
+    852,
+    393
+   ],
+   "bleed": true
+  },
+  {
+   "name": "caption button.iron 272",
+   "text": "272 wide: its own painted run",
+   "free": true,
+   "style": "small",
+   "size": 11,
+   "align": "left",
+   "box": [
+    290.0,
+    28,
+    300,
+    16.5
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron 272",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    290.0,
+    48.5,
+    272,
+    52
+   ]
+  },
+  {
+   "name": "caption button.iron.way2 272",
+   "text": "272 wide: centre from floor.iron (way 2)",
+   "free": true,
+   "style": "small",
+   "size": 11,
+   "align": "left",
+   "box": [
+    290.0,
+    114.5,
+    300,
+    16.5
+   ],
+   "scales": false
+  },
+  {
+   "name": "button.iron.way2 272",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    290.0,
+    135.0,
+    272,
+    52
+   ]
+  },
+  {
+   "name": "labelled button.iron",
+   "part": "button.iron",
+   "role": "secondary",
+   "box": [
+    75,
+    215.0,
+    272,
+    52
+   ],
+   "text": "RESTART",
+   "free": true,
+   "style": "button_on_iron",
+   "size": 19
+  },
+  {
+   "name": "labelled button.iron.way2",
+   "part": "button.iron.way2",
+   "role": "secondary",
+   "box": [
+    363,
+    215.0,
+    272,
+    52
+   ],
+   "text": "RESTART",
+   "free": true,
+   "style": "button_on_iron",
+   "size": 19
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "note": "Kit parts order, version 3: in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20 and G21, G22. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+ "note": "Kit parts order, version 3.1 (labels and words only since version 3): in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
  "shapes": {
   "upright_phone": "393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818",
   "sideways_phone": "852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
@@ -514,7 +514,7 @@
   {
    "cls": "Button icons",
    "count": 20,
-   "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR-K5; worded buttons carry no icon (G17)",
+   "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR-K5. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)",
    "names": [
     "left arrow (Back)",
     "X (Close)",
@@ -607,27 +607,27 @@
   {
    "part": "header.plate",
    "piece": "plate",
-   "what": "run covers the widest use with 2% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+   "what": "run covers the widest use with 2.6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
   },
   {
    "part": "button.iron",
    "piece": "normal",
-   "what": "run covers the widest use with 6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+   "what": "run covers the widest use with 6.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
   },
   {
    "part": "chip",
    "piece": "unselected",
-   "what": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+   "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
   },
   {
    "part": "chip",
    "piece": "selected",
-   "what": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+   "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
   },
   {
    "part": "plate.stat",
    "piece": "plate",
-   "what": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+   "what": "run covers the widest use with 8.1% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
   }
  ],
  "parts": [
@@ -918,7 +918,7 @@
      "run_asked_at_6_px_per_pt": 3168,
      "run_ordered_px": 360,
      "px_per_pt": 9.0,
-     "run_over_widest_use": 0.08,
+     "run_over_widest_use": 0.083,
      "plain_run": "plain run 360 px; each end cap about 90 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
@@ -961,12 +961,13 @@
      "run_asked_at_6_px_per_pt": 3168,
      "run_ordered_px": 1385,
      "px_per_pt": 2.5,
-     "run_over_widest_use": 1.03,
+     "run_over_widest_use": 1.026,
      "plain_run": "plain run 1385 px; each end cap about 95 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
      "cutter_delivers": "two end caps that match and a plain run of 1385 px",
-     "run_rule": "run covers the widest use with 2% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "run_rule": "run covers the widest use with 2.6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 2.6,
      "picture": "K02"
     }
    ],
@@ -1004,7 +1005,7 @@
      "run_asked_at_6_px_per_pt": 9051,
      "run_ordered_px": 407,
      "px_per_pt": 6.1,
-     "run_over_widest_use": 0.05,
+     "run_over_widest_use": 0.049,
      "plain_run": "plain run 407 px; each end cap about 136 px",
      "way": 2,
      "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
@@ -1196,7 +1197,7 @@
      "run_asked_at_6_px_per_pt": 2640,
      "run_ordered_px": 1465,
      "px_per_pt": 3.3,
-     "run_over_widest_use": 1.1,
+     "run_over_widest_use": 1.103,
      "plain_run": "plain run 1465 px; each end cap about 55 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -1259,12 +1260,13 @@
      "run_asked_at_6_px_per_pt": 2640,
      "run_ordered_px": 1475,
      "px_per_pt": 3.5,
-     "run_over_widest_use": 1.07,
+     "run_over_widest_use": 1.065,
      "plain_run": "plain run 1475 px; each end cap about 50 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
      "cutter_delivers": "two end caps that match and a plain run of 1475 px",
-     "run_rule": "run covers the widest use with 6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "run_rule": "run covers the widest use with 6.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 6.5,
      "picture": "K13"
     }
    ],
@@ -1480,7 +1482,7 @@
      "run_asked_at_6_px_per_pt": 1452,
      "run_ordered_px": 1369,
      "px_per_pt": 5.6,
-     "run_over_widest_use": 1.1,
+     "run_over_widest_use": 1.101,
      "plain_run": "plain run 1369 px; each end cap about 35 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -1498,7 +1500,7 @@
      "run_asked_at_6_px_per_pt": 1452,
      "run_ordered_px": 1369,
      "px_per_pt": 5.6,
-     "run_over_widest_use": 1.1,
+     "run_over_widest_use": 1.101,
      "plain_run": "plain run 1369 px; each end cap about 35 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -1557,12 +1559,13 @@
      "run_asked_at_6_px_per_pt": 924,
      "run_ordered_px": 1040,
      "px_per_pt": 6.1,
-     "run_over_widest_use": 1.09,
+     "run_over_widest_use": 1.085,
      "plain_run": "plain run 1040 px; each end cap about 110 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
      "cutter_delivers": "two end caps that match and a plain run of 1040 px",
-     "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "run_rule": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.5,
      "picture": "K09"
     },
     {
@@ -1575,12 +1578,13 @@
      "run_asked_at_6_px_per_pt": 924,
      "run_ordered_px": 1040,
      "px_per_pt": 6.1,
-     "run_over_widest_use": 1.09,
+     "run_over_widest_use": 1.085,
      "plain_run": "plain run 1040 px; each end cap about 110 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
      "cutter_delivers": "two end caps that match and a plain run of 1040 px",
-     "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "run_rule": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.5,
      "picture": "K09"
     }
    ],
@@ -1661,7 +1665,7 @@
      "run_asked_at_6_px_per_pt": 8957,
      "run_ordered_px": 362,
      "px_per_pt": 11.5,
-     "run_over_widest_use": 0.02,
+     "run_over_widest_use": 0.023,
      "plain_run": "plain run 362 px; each end cap about 144 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
@@ -1704,7 +1708,7 @@
      "run_asked_at_6_px_per_pt": 3583,
      "run_ordered_px": 366,
      "px_per_pt": 9.0,
-     "run_over_widest_use": 0.07,
+     "run_over_widest_use": 0.075,
      "plain_run": "plain run 366 px; each end cap about 117 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
@@ -1787,7 +1791,7 @@
      "run_asked_at_6_px_per_pt": 3724,
      "run_ordered_px": 420,
      "px_per_pt": 6.1,
-     "run_over_widest_use": 0.12,
+     "run_over_widest_use": 0.122,
      "plain_run": "plain run 420 px; each end cap about 105 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
@@ -1870,7 +1874,7 @@
      "run_asked_at_6_px_per_pt": 3583,
      "run_ordered_px": 366,
      "px_per_pt": 18.0,
-     "run_over_widest_use": 0.04,
+     "run_over_widest_use": 0.037,
      "plain_run": "plain run 366 px; each end cap about 117 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
@@ -1917,7 +1921,7 @@
      "run_asked_at_6_px_per_pt": 2112,
      "run_ordered_px": 360,
      "px_per_pt": 22.5,
-     "run_over_widest_use": 0.05,
+     "run_over_widest_use": 0.049,
      "plain_run": "plain run 360 px; each end cap about 90 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
@@ -2304,7 +2308,7 @@
      "run_asked_at_6_px_per_pt": 1452,
      "run_ordered_px": 1434,
      "px_per_pt": 5.4,
-     "run_over_widest_use": 1.1,
+     "run_over_widest_use": 1.105,
      "plain_run": "plain run 1434 px; each end cap about 70 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -2339,7 +2343,7 @@
     }
    ],
    "screens": "every list that scrolls: Settings, Store, Outfitter, Codex, Level detail, Victory damage list, Pause list",
-   "size_label": "STATED LR-K3 (8) and the lead's order update, item 6. Lengths PROPOSAL.",
+   "size_label": "STATED LR-K3 (8) and I11: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer. 12 and not 1.40 times, because with a mouse the bar itself is dragged; on touch the list is dragged and the bar only shows the place. Lengths PROPOSAL.",
    "pieces": [
     {
      "piece": "track",
@@ -2351,7 +2355,7 @@
      "run_asked_at_6_px_per_pt": 4243,
      "run_ordered_px": 360,
      "px_per_pt": 21.0,
-     "run_over_widest_use": 0.02,
+     "run_over_widest_use": 0.019,
      "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
@@ -2369,7 +2373,7 @@
      "run_asked_at_6_px_per_pt": 2121,
      "run_ordered_px": 360,
      "px_per_pt": 21.0,
-     "run_over_widest_use": 0.04,
+     "run_over_widest_use": 0.037,
      "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
      "way": 3,
      "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
@@ -2382,10 +2386,10 @@
    "look": "Round 6 UI69-2_m6 take 2 (no caps)",
    "exists": "exists without words; the Store picture's arrow caps are retired (LR-K3 (8))",
    "drawn_pt": {
-    "upright_phone": "6 wide",
-    "sideways_phone": "6 wide",
-    "ipad": "8 wide",
-    "computer_px": "12 wide"
+    "upright_phone": "6 pt wide",
+    "sideways_phone": "6 pt wide",
+    "ipad": "8 pt wide",
+    "computer_px": "12 px wide"
    },
    "how_cut": "scaled whole to its width; the ends keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept; G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
   },
@@ -2477,7 +2481,7 @@
      "run_asked_at_6_px_per_pt": 943,
      "run_ordered_px": 947,
      "px_per_pt": 5.9,
-     "run_over_widest_use": 1.12,
+     "run_over_widest_use": 1.121,
      "plain_run": "plain run 947 px; each end cap about 91 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -2524,7 +2528,7 @@
      "run_asked_at_6_px_per_pt": 924,
      "run_ordered_px": 1196,
      "px_per_pt": 7.4,
-     "run_over_widest_use": 1.11,
+     "run_over_widest_use": 1.107,
      "plain_run": "plain run 1196 px; each end cap about 72 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -2542,7 +2546,7 @@
      "run_asked_at_6_px_per_pt": 924,
      "run_ordered_px": 1196,
      "px_per_pt": 7.4,
-     "run_over_widest_use": 1.11,
+     "run_over_widest_use": 1.107,
      "plain_run": "plain run 1196 px; each end cap about 72 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
@@ -2585,7 +2589,7 @@
      "run_asked_at_6_px_per_pt": 3432,
      "run_ordered_px": 1301,
      "px_per_pt": 3.9,
-     "run_over_widest_use": 0.55,
+     "run_over_widest_use": 0.552,
      "plain_run": "plain run 1301 px; each end cap about 137 px",
      "way": 1,
      "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
@@ -2628,7 +2632,7 @@
      "run_asked_at_6_px_per_pt": 3583,
      "run_ordered_px": 402,
      "px_per_pt": 6.0,
-     "run_over_widest_use": 0.12,
+     "run_over_widest_use": 0.123,
      "plain_run": "plain run 402 px; each end cap about 99 px",
      "way": 2,
      "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
@@ -2659,7 +2663,7 @@
     }
    ],
    "screens": "Teaching captions, Found-weapon banner, Level clear, boss got away, chest guide plate, pick-mode lines, helper lines",
-   "size_label": "PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
+   "size_label": "Height STATED F12: at least 36 pt, and it grows to keep 8 pt above and below its words (two lines, or a larger text size); this replaces LR-U18's 36 pt for one line or two. Computer 1.40 times (LR-K4 (1)). Widths PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). MEASURED by arithmetic: two lines of 12 pt at 1.2 need 44.8 pt; at text size 150% they need 59.2 pt, inside the 72 pt side edge the run figure rests on. Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
    "pieces": [
     {
      "piece": "ribbon",
@@ -2694,10 +2698,10 @@
    "look": "Round 6 UI86-3_m2 (Hits can leave pools...); UI64-1_m2 found banner; UI85-3_m1_c",
    "exists": "only with words",
    "drawn_pt": {
-    "upright_phone": "up to 361 x 36 to 64",
-    "sideways_phone": "up to 520 x 36 to 52",
-    "ipad": "up to 560 x 44 to 72",
-    "computer_px": "up to 720 x 48 to 80"
+    "upright_phone": "up to 361 x 36 or more",
+    "sideways_phone": "up to 520 x 36 or more",
+    "ipad": "up to 560 x 36 or more",
+    "computer_px": "up to 720 x 50 or more"
    },
    "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
@@ -2724,7 +2728,7 @@
      "run_asked_at_6_px_per_pt": 3960,
      "run_ordered_px": 1305,
      "px_per_pt": 3.4,
-     "run_over_widest_use": 0.55,
+     "run_over_widest_use": 0.551,
      "plain_run": "plain run 1305 px; each end cap about 135 px",
      "way": 1,
      "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
@@ -3532,12 +3536,13 @@
      "run_asked_at_6_px_per_pt": 2772,
      "run_ordered_px": 1460,
      "px_per_pt": 3.0,
-     "run_over_widest_use": 1.08,
+     "run_over_widest_use": 1.081,
      "plain_run": "plain run 1460 px; each end cap about 57 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
      "cutter_delivers": "two end caps that match and a plain run of 1460 px",
-     "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "run_rule": "run covers the widest use with 8.1% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.1,
      "picture": "K09"
     }
    ],
@@ -3627,7 +3632,7 @@
     }
    ],
    "screens": "Land view (80 levels over 8 lands)",
-   "size_label": "48 pt floor STATED LR223; sizes MEASURED by eye on UI71-3_m1_c, plus or minus 20%",
+   "size_label": "52 to 56 pt on the phones STATED F12 (LR-U16); F12 names the phones only, so the iPad and the computer figures are as before, MEASURED by eye on UI71-3_m1_c, plus or minus 20%. Touch floor 48 pt STATED LR223.",
    "pieces": [
     {
      "piece": "cleared",
@@ -3694,8 +3699,8 @@
    "look": "Round 6 UI71-1_m2; UI71-3_m1_c; UI81-3_m2_c",
    "exists": "only with numbers, ticks and padlocks",
    "drawn_pt": {
-    "upright_phone": "48 to 56",
-    "sideways_phone": "48 to 56",
+    "upright_phone": "52 to 56",
+    "sideways_phone": "52 to 56",
     "ipad": "52 to 64",
     "computer_px": "67 to 90"
    },
@@ -4264,7 +4269,7 @@
   {
    "thing": "Level-up tools and chest tools",
    "built_from": "`button.iron` + an icon + `bubble.count`",
-   "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR-K3 (9))."
+   "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR-K3 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."
   },
   {
    "thing": "Storage banner and the extra-tab notice",
@@ -4401,7 +4406,7 @@
   },
   {
    "thing": "`button.danger` (Delete save, step two only)",
-   "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 5 of `#CC2C16`; white label. Never in a run (G8, LR-U4)."
+   "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR-U4)."
   },
   {
    "thing": "`button.warn` (End the run, Restart)",

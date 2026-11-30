@@ -1,0 +1,956 @@
+#!/usr/bin/env python3
+"""Compose a game screen by code from painted blank kit parts, a real typeface and painted art, then check it.
+
+  python3 compose.py layouts/pause_upright_phone.json [more ...] [--out out] [--repo ROOT] [--format webp|jpg|png]
+                     [--text-scale 1.25] [--touch] [--keep-metal] [--keep-html]
+
+Input   one layout file per screen and shape (SCHEMA.md), parts/parts.json + the part pictures, styles.json
+        (typeface files, text styles, lettering treatments, states), rules.json (shapes, design boxes, sizes).
+Output  <out>/<name>.webp            the screen at the shape's exact pixels
+        <out>/<name>_measures.json   every measure, check and note
+        <out>/<name>_measures.md     the same as tables
+        <out>/<name>_touch.webp      with --touch: the touch rectangles drawn over the screen
+        <out>/<name>_metal*.png      with --keep-metal: the plates alone on flat magenta (what the sizes are read from)
+Exit    0 every check passed, 1 at least one miss, 2 a layout could not be read.
+1 CSS px = 1 pt. The page is drawn by headless Chromium at the shape's px per pt. One browser for the whole run."""
+import argparse, glob, html, io, json, math, os, shutil, sys, tempfile, time
+import numpy as np
+from PIL import Image, ImageDraw, ImageOps
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+ROLES = ('primary', 'secondary', 'small', 'tab', 'row', 'chip', 'pause', 'iconbox', 'icon', 'toggle', 'slider', 'stepper', 'field', 'seal', 'read')
+CONTROL_ROLES = tuple(r for r in ROLES if r != 'read')
+LABEL_ROLES = ('primary', 'secondary', 'tab', 'small')
+PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')
+SHAPES = ('rect', 'ellipse', 'ring', 'line')
+TOP_KEYS = {'screen', 'screen_id', 'shape', 'ref', 'proposals', 'elements', 'text_scale', 'state', 'notes', 'source'}
+EL_KEYS = {'box', 'name', 'role', 'bleed', 'opacity', 'rotate', 'flip', 'effect', 'source', 'children',
+           'fill', 'shape', 'radius', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
+           'picture', 'crop', 'fit', 'anchor', 'darken',
+           'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'padlock',
+           'icon', 'icon_h', 'icon_side', 'icon_color', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines',
+           'line_height', 'pad', 'gap', 'weight', 'color', 'tracking_em', 'hl', 'hl_color', 'fixed_size', 'scales',
+           'clip', 'content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar',
+           'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note'}
+LANCZOS = Image.LANCZOS
+
+
+class LayoutError(Exception):
+    pass
+
+
+def jload(path):
+    try:
+        return json.load(open(path, encoding='utf-8'))
+    except Exception as e:
+        raise LayoutError(f'cannot read {path}: {e}')
+
+
+def g(v): return f'{v:g}' if isinstance(v, (int, float)) else str(v)
+
+
+# =====================================================================================================================
+class Kit:
+    """The kit parts: looks a part up, and draws a plate or a frame at a size without stretching anything."""
+
+    def __init__(self, parts_dir, tmp):
+        self.dir = os.path.abspath(parts_dir); self.P = jload(os.path.join(self.dir, 'parts.json')); self.tmp = tmp
+        ip = next((p for p in (os.path.join(self.dir, 'icons.json'), os.path.join(ROOT, 'icons.json'), os.path.join(ROOT, 'parts', 'icons.json')) if os.path.exists(p)), None)
+        self.icons = jload(ip) if ip else dict(aliases={}, glyphs={})
+        for pid, e in list(self.P.items()):     # "copy_of": the same piece under a second name, with other fitting (a proof of another way to make its centre)
+            if isinstance(e, dict) and e.get('copy_of'):
+                if e['copy_of'] not in self.P: raise LayoutError(f'parts.json: "{pid}" is a copy of "{e["copy_of"]}", which is not there')
+                self.P[pid] = dict(self.P[e['copy_of']], **{a: b for a, b in e.items() if a != 'copy_of'})
+        self.im = {}; self.cache = {}; self.n = 0
+
+    def resolve(self, part, states, who):
+        """-> (part id with a picture, its entry, the states left to be made by code)"""
+        if part not in self.P: raise LayoutError(f'{who}: part "{part}" is not in parts.json')
+        e = self.P[part]; left = [s for s in states if s != 'normal']
+        if 'states' in e:
+            hit = [s for s in left if s in e['states']]
+            if len(hit) > 1: raise LayoutError(f'{who}: part "{part}" was given two painted states: {hit}')
+            st = hit[0] if hit else e.get('default_state')
+            if st is None: raise LayoutError(f'{who}: part "{part}" needs a state, one of {list(e["states"])}')
+            left = [s for s in left if s != st]; part = e['states'][st]; e = self.P[part]
+        return part, e, left
+
+    def image(self, pid):
+        if pid not in self.im: self.im[pid] = Image.open(os.path.join(self.dir, self.P[pid]['file'])).convert('RGBA')
+        return self.im[pid]
+
+    def path(self, pid): return os.path.join(self.dir, self.P[pid]['file'])
+
+    def _save(self, key, im):
+        self.n += 1; p = os.path.join(self.tmp, f'p{self.n}.png'); im.save(p, compress_level=1); self.cache[key] = p; return p
+
+    @staticmethod
+    def run_piece(region, need, axis, out_size):
+        """A piece `need` source px long cut from the plain run `region`, drawn at out_size. Never stretched:
+        a use longer than the run gets the run mirrored and repeated. -> (picture, was it repeated)"""
+        L = region.width if axis == 0 else region.height; rep = False
+        if need > L + 0.5:
+            n = int(math.ceil(need / L)); rep = True
+            big = Image.new('RGBA', (L * n, region.height) if axis == 0 else (region.width, L * n))
+            for i in range(n):
+                t = region if i % 2 == 0 else (ImageOps.mirror(region) if axis == 0 else ImageOps.flip(region))
+                big.paste(t, (i * L, 0) if axis == 0 else (0, i * L))
+            region = big; L *= n
+        a = max(0.0, (L - need) / 2); box = (a, 0, min(L, a + need), region.height) if axis == 0 else (0, a, region.width, min(L, a + need))
+        return region.resize((max(1, out_size[0]), max(1, out_size[1])), LANCZOS, box=box), rep
+
+    def plate(self, pid, w, h, k):
+        """A plate w x h pt: scaled whole to its height; the caps keep their shape; the middle is cropped from the run."""
+        W, H = max(1, round(w * k)), max(1, round(h * k)); key = ('p', pid, W, H)
+        if key in self.cache: return self.cache[key]
+        e = self.P[pid]; src = self.image(pid); sw, sh = src.size; s = H / sh; cl, cr = e['caps']; notes = []
+        fl, fr = max(1, round(cl * s)), max(1, round(cr * s)); lw, rw = fl, fr
+        if lw + rw > W: lw = W // 2; rw = W - lw          # narrower than its two caps: each cap is cut at the middle
+        out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        out.paste(src.resize((fl, H), LANCZOS, box=(0, 0, cl, sh)).crop((0, 0, lw, H)), (0, 0))
+        out.paste(src.resize((fr, H), LANCZOS, box=(sw - cr, 0, sw, sh)).crop((fr - rw, 0, fr, H)), (W - rw, 0))
+        mw = W - lw - rw
+        if mw > 0:
+            mid, rep = self.run_piece(src.crop((cl, 0, sw - cr, sh)), mw / s, 0, (mw, H))
+            if e.get('face_from'):   # RULINGS-3 G22 way 2: the face is cropped from the painted field, matched to the tone of the piece's own face; caps and rim lines kept
+                mid, n2 = self.face_from_field(pid, e, src.crop((cl, 0, sw - cr, sh)), mid, k); notes.append(n2)
+            out.paste(mid, (lw, 0))
+            if rep: notes.append(f'{pid}: its plain run is {(sw - cl - cr) * s / k:.0f} pt long at this height and this use needs {mw / k:.0f} pt; the run is mirrored and repeated')
+        self.cache[key] = (self._save(key, out), notes); return self.cache[key]
+
+    def face_from_field(self, pid, e, run, mid, k):
+        """G22 way 2. run: the piece's own painted plain run (source px). mid: the middle already drawn from it (output px).
+        The rows between the rim lines are replaced by a crop of the field e['face_from'], brought to the mean, the
+        spread and the top-to-bottom shading of the piece's own face. The rim lines stay the piece's own. -> (picture, note)"""
+        R = np.asarray(run.convert('RGBA')).astype(float); sh = R.shape[0]; a = R[..., 3] > 128
+        prof = np.array([np.median(R[y][a[y]][:, :3], axis=0) if a[y].sum() > 4 else [np.nan] * 3 for y in range(sh)])      # the colour of each row of the run
+        if 'rim' in e: rt, rb = (e['rim'], e['rim']) if isinstance(e['rim'], (int, float)) else e['rim']
+        else:      # the rim ends at the last strong step in colour, looked for in the outer 40% of the height
+            step = np.nan_to_num(np.abs(np.diff(prof, axis=0)).max(axis=1), nan=255.0); lim = int(sh * 0.4)
+            top = [y for y in range(lim) if step[y] > 6]; bot = [y for y in range(sh - 2, sh - 2 - lim, -1) if step[y] > 6]
+            rt = (max(top) + 3) if top else round(sh * 0.15); rb = (sh - 1 - min(bot) + 2) if bot else round(sh * 0.15)
+        W, H = mid.size; s = H / sh; y0, y1 = int(math.ceil(rt * s)), H - int(math.ceil(rb * s))
+        if y1 - y0 < 4: return mid, f'{pid}: way 2 not used: no face found between the rim lines (rim {rt} and {rb} px of {sh})'
+        face = R[rt:sh - rb][a[rt:sh - rb]][:, :3]; fm, fs = face.mean(axis=0), face.std(axis=0)
+        fid = e['face_from']; fe = self.P[fid]; fl = self.image(fid).convert('RGB'); fpp = fe.get('px_per_pt', 2)
+        cw, chh = max(1, round(W / k * fpp)), max(1, round((y1 - y0) / k * fpp)); tile, tw, th = self.floor_tile(fid); big = Image.open(tile)
+        cx, cy = ((fl.width - cw) // 2 if cw <= fl.width else 0), ((fl.height - chh) // 2 if chh <= fl.height else 0)   # from the floor's middle; a longer piece runs on into its mirror picture
+        scaled = cw > big.width or chh > big.height     # longer than the floor and its mirror: not met by any use in the kit list
+        crop = np.asarray(big.crop((cx, cy, min(big.width, cx + cw), min(big.height, cy + chh))).resize((W, y1 - y0), LANCZOS)).astype(float)
+        cm, cs_ = crop.reshape(-1, 3).mean(axis=0), crop.reshape(-1, 3).std(axis=0)
+        new = (crop - cm) / np.maximum(cs_, 1e-3) * np.clip(fs, 0.5 * cs_, 2 * cs_) + fm
+        # the piece's own shading from top to bottom, read from its rows and laid over the crop
+        rows = np.nan_to_num(prof[rt:sh - rb], nan=float(fm.mean())); shade = np.array([np.interp(np.linspace(0, len(rows) - 1, y1 - y0), np.arange(len(rows)), rows[:, c]) for c in range(3)]).T
+        from scipy.ndimage import uniform_filter1d
+        shade = uniform_filter1d(shade, size=max(3, (y1 - y0) // 6), axis=0, mode='nearest'); new = new + (shade[:, None, :] - new.mean(axis=1, keepdims=True))
+        M = np.asarray(mid).astype(float).copy(); f = min(3, (y1 - y0) // 4); wgt = np.ones(y1 - y0)
+        if f > 0: ramp = (np.arange(f) + 1) / (f + 1); wgt[:f] = ramp; wgt[-f:] = ramp[::-1]
+        M[y0:y1, :, :3] = M[y0:y1, :, :3] * (1 - wgt[:, None, None]) + np.clip(new, 0, 255) * wgt[:, None, None]
+        note = (f'{pid}: way 2: face between rim lines ({rt} px top, {rb} px bottom of {sh}) cropped from {fid} ({cw} by {chh} px of it), brought to the face\'s mean '
+                f'#%02x%02x%02x' % tuple(int(round(v)) for v in fm)) + ('; the field was too small and was scaled' if scaled else '')
+        return Image.fromarray(np.clip(M, 0, 255).astype('uint8'), 'RGBA'), note
+
+    def frame(self, pid, w, h, k, slice_pt=None):
+        """A frame w x h pt: corners at their own shape, the band slice_pt thick, edges cropped from the runs, centre clear."""
+        e = self.P[pid]; src = self.image(pid); sw, sh = src.size; sl = e['slice']; l, t, r, b = sl['left'], sl['top'], sl['right'], sl['bottom']
+        W, H = max(1, round(w * k)), max(1, round(h * k)); sp = slice_pt or e.get('slice_pt') or 8
+        s = min(sp * k / t, W / (l + r), H / (t + b)); key = ('f', pid, W, H, round(s, 4))
+        if key in self.cache: return self.cache[key]
+        lw, rw, th, bh = round(l * s), round(r * s), round(t * s), round(b * s); notes = []; out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        def put(box, size, at):
+            if size[0] > 0 and size[1] > 0: out.paste(src.resize(size, LANCZOS, box=box), at)
+        put((0, 0, l, t), (lw, th), (0, 0)); put((sw - r, 0, sw, t), (rw, th), (W - rw, 0))
+        put((0, sh - b, l, sh), (lw, bh), (0, H - bh)); put((sw - r, sh - b, sw, sh), (rw, bh), (W - rw, H - bh))
+        mw, mh = W - lw - rw, H - th - bh; rep = False
+        if mw > 0:
+            for box, hh, y in (((l, 0, sw - r, t), th, 0), ((l, sh - b, sw - r, sh), bh, H - bh)):
+                if hh > 0: p, q = self.run_piece(src.crop(box), mw / s, 0, (mw, hh)); out.paste(p, (lw, y)); rep |= q
+        if mh > 0:
+            for box, ww, x in (((0, t, l, sh - b), lw, 0), ((sw - r, t, sw, sh - b), rw, W - rw)):
+                if ww > 0: p, q = self.run_piece(src.crop(box), mh / s, 1, (ww, mh)); out.paste(p, (x, th)); rep |= q
+        if rep: notes.append(f'{pid}: an edge run ({(sw - l - r) * s / k:.0f} pt across, {(sh - t - b) * s / k:.0f} pt down at this band) is shorter than this use ({mw / k:.0f} by {mh / k:.0f} pt); it is mirrored and repeated')
+        self.cache[key] = (self._save(key, out), th / k, notes); return self.cache[key]
+
+    def floor_tile(self, pid):
+        """the floor and its three mirror pictures as one tile, so a field larger than the floor repeats without a seam"""
+        key = ('fl', pid)
+        if key not in self.cache:
+            src = self.image(pid).convert('RGB'); w, h = src.size; t = Image.new('RGB', (2 * w, 2 * h))
+            t.paste(src, (0, 0)); t.paste(ImageOps.mirror(src), (w, 0)); t.paste(ImageOps.flip(src), (0, h)); t.paste(ImageOps.flip(ImageOps.mirror(src)), (w, h))
+            self.n += 1; p = os.path.join(self.tmp, f'floor{self.n}.jpg'); t.save(p, quality=93); self.cache[key] = (p, w, h)
+        return self.cache[key]
+
+
+# =====================================================================================================================
+class Composer:
+    def __init__(self, layout_path, args, kit, env):
+        self.path = os.path.abspath(layout_path); self.dir = os.path.dirname(self.path); self.args = args; self.kit = kit
+        self.name = os.path.splitext(os.path.basename(self.path))[0]
+        self.L = jload(self.path); self.P = kit.P; self.S = env['S']; self.R = env['R']; self.styles_dir = env['styles_dir']; self.caps = env['caps']
+        bad = set(self.L) - TOP_KEYS
+        if bad: raise LayoutError(f'{self.name}: unknown key(s) at the top of the file: {sorted(bad)}')
+        if self.L.get('shape') not in self.R['shapes']: raise LayoutError(f'{self.name}: "shape" must be one of {list(self.R["shapes"])}')
+        self.shape = self.R['shapes'][self.L['shape']]; self.W, self.H = self.shape['pt']; self.k = self.shape['px_per_pt']; self.sz = self.shape['sizes']
+        self.ts = float(args.text_scale if args.text_scale else self.L.get('text_scale', 1))
+        if self.ts != 1: self.name += f'_t{round(self.ts * 100)}'
+        self.flat = []; self.byid = {}; self.notes = []; self.pre = []     # pre: misses found while the page is built
+        self.used = {}; self.mid = 0; self.sizes = {}
+
+    # ---------- small helpers
+    def note(self, what, where, text):
+        n = dict(note=what, element=where, text=text)
+        if n not in self.notes: self.notes.append(n)
+
+    def grows(self, el):
+        """RULINGS-3 T1: does this text grow with Text size? The element's "scales" wins, then the old "fixed_size", then the style's "scales" (absent: true)"""
+        if 'scales' in el: return bool(el['scales'])
+        if el.get('fixed_size'): return False
+        return bool(self.S['styles'][el['style']].get('scales', True))
+
+    def file(self, rel, who=''):
+        if os.path.isabs(rel) and os.path.exists(rel): return rel
+        for base in (self.dir, ROOT, os.getcwd(), self.args.repo):
+            if base and os.path.exists(os.path.join(base, rel)): return os.path.abspath(os.path.join(base, rel))
+        raise LayoutError(f'{self.name}: {who}: picture file not found: {rel} (looked in the layout\'s folder, the tool\'s folder, here, and --repo {self.args.repo})')
+
+    def imsize(self, path):
+        if path not in self.sizes:
+            with Image.open(path) as im: self.sizes[path] = im.size
+        return self.sizes[path]
+
+    def use(self, pid):
+        e = self.P.get(pid, {})
+        self.used[pid] = bool(e.get('placeholder'))
+
+    # ---------- words
+    def words(self, el, who):
+        """-> the words to draw, or None. Words by key come from dk/strings.py; a text that differs is a miss."""
+        vars_ = el.get('vars') or {}
+        if 'text_key' in el or 'name_id' in el:
+            try:
+                from dk import strings
+            except Exception as e:
+                raise LayoutError(f'{self.name}: {who} gives a text_key but dk/strings.py cannot be loaded: {e}')
+            try:
+                if 'text_key' in el: w = strings.fill(el['text_key'], **vars_); src = f'key {el["text_key"]}'
+                else: w = strings.names.name(el['name_id']); src = f'name {el["name_id"]}'
+            except strings.UnknownKey as e:
+                self.pre.append(('words by key', who, f'unknown: {e}', 'a key of GAME-PLAN-text.md or an id of GAME-PLAN-catalogue.md')); return str(el.get('text', el.get('text_key', el.get('name_id'))))
+            except strings.Unfilled as e:
+                self.pre.append(('words by key', who, f'a blank is left unfilled: {e}', 'every {blank} filled by "vars"')); return str(el.get('text', strings.text(el['text_key'])))
+            except Exception as e:
+                self.pre.append(('words by key', who, f'{type(e).__name__}: {e}', 'words from the plan')); return str(el.get('text', ''))
+            if 'text' in el and str(el['text']) != w:
+                self.pre.append(('words equal their key', who, f'the layout says "{el["text"]}"', f'{src} says "{w}"'))
+            return w
+        if 'text' in el:
+            if not el.get('free'): self.note('words without a key', who, f'"{el["text"]}" has neither text_key nor "free": true')
+            return str(el['text'])
+        return None
+
+    # ---------- icons
+    def icon_html(self, name, h, color, who, extra=''):
+        if name.startswith('icon.'):
+            short = name[5:]; short = self.kit.icons['aliases'].get(short, short); pid = 'icon.' + short
+            if pid in self.P:
+                self.use(pid); return f'<img class="ic" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
+            gl = self.kit.icons['glyphs'].get(short); self.used[pid] = True
+            if gl is None:
+                self.note('icon not in the kit yet', who, f'{name} is drawn as a marked disc')
+                lab = html.escape(short.split('.')[-1][:2].upper())
+                gl = f"<circle cx='12' cy='12' r='10' fill='none' stroke-width='2'/><text x='12' y='16' text-anchor='middle' font-size='10' font-family='F_text' font-weight='700' stroke='none'>{lab}</text>"
+            return (f'<svg class="ic" viewBox="0 0 24 24" style="height:{h}px;width:{h}px;color:{color};{extra}" fill="currentColor" stroke="currentColor" '
+                    f'stroke-linecap="round" stroke-linejoin="round">{gl}</svg>')
+        if name in self.P:
+            pid, e, _ = self.kit.resolve(name, [], who); self.use(pid); return f'<img class="ic" src="file://{self.kit.path(pid)}" style="height:{h}px;{extra}">'
+        return f'<img class="ic" src="file://{self.file(name, who)}" style="height:{h}px;{extra}">'
+
+    # ---------- text
+    def text_html(self, el, eid, who, txt, treat=None):
+        st = self.S['styles'].get(el.get('style'))
+        if st is None: raise LayoutError(f'{self.name}: {who} has words but no known "style" (styles.json): {el.get("style")}')
+        if 'size' not in el: raise LayoutError(f'{self.name}: {who} has words but no "size" (pt)')
+        tr = treat or st['treatment']; t = self.S['treatments'][tr]; size = el['size'] * (self.ts if self.grows(el) else 1)
+        lines = el.get('lines', 1); wrap = lines > 1 or (self.ts > 1 and self.grows(el)); esc = html.escape(txt)
+        css = (f"font-family:F_{st['font']};font-weight:{el.get('weight', st['weight'])};font-size:{size:g}px;"
+               f"letter-spacing:{el.get('tracking_em', st.get('tracking_em', 0))}em;line-height:{el.get('line_height', 1.2)};")
+        ml = ' ml' if wrap else ''
+        if wrap: css += f"text-align:{el.get('align', 'center')};"
+        if 'fill' in t:
+            if el.get('hl') or el.get('color'): self.note('colour not applied', who, '"color" and "hl" work on the plain treatments only; this style is drawn in layers')
+            return f'<span class="fx t-{tr}{ml}" data-t="{eid}" style="{css}"><i class="b">{esc}</i><i class="e">{esc}</i><i class="f">{esc}</i></span>'
+        if el.get('color') and not treat: css += f"color:{el['color']};"
+        for wd in el.get('hl', []):
+            esc = esc.replace(html.escape(str(wd)), f'<b style="font-weight:inherit;color:{el.get("hl_color", self.S.get("hl_color", "#f6c95a"))}">{html.escape(str(wd))}</b>')
+        return f'<span class="tx t-{tr}{ml}" data-t="{eid}" style="{css}">{esc}</span>'
+
+    # ---------- pieces of an element
+    def skin_img(self, path, style, mdepth=None, sub=None, cls=''):
+        m = ''
+        if mdepth is not None:
+            self.mid += 1; m = f' data-m="{mdepth}" data-mid="{self.mid}"'; self.cur['measured'].append(dict(mid=str(self.mid), depth=mdepth, sub=sub))
+        return f'<img class="v skin {cls}"{m} src="file://{path}" style="{style}">'
+
+    def part_html(self, part, states, w, h, who, el=None, mdepth=None, sub=None, pos='left:0;top:0;', glow=True, effect=None, ax=0, ay=0):
+        """html of one kit part drawn at w x h pt at `pos`; -> (html, part id, entry)"""
+        el = el or {}; pid, e, left = self.kit.resolve(part, states, who); self.use(pid); k = self.k; kind = e.get('kind', 'piece'); out = ''
+        eff_name = effect if effect is not None else (e.get('effect') if glow else None)
+        eff = self.S['effects'].get(eff_name, '') if eff_name else ''
+        if not eff and e.get('effect_shadow'): eff = self.S['effects']['plate_shadow']
+        if eff_name and eff_name not in self.S['effects']: raise LayoutError(f'{self.name}: {who}: unknown effect "{eff_name}" (styles.json effects)')
+        fcss = f'filter:{eff};' if eff else ''
+        flipcss = {'h': 'transform:scaleX(-1);', 'v': 'transform:scaleY(-1);'}.get(el.get('flip'), '')
+        if kind == 'plate':
+            amt = el.get('amount'); dw = w * amt if amt is not None else w
+            if dw * k >= 1:
+                path, notes = self.kit.plate(pid, dw, h, k)
+                for n in notes: self.note('centre made the second way (G22)' if ': way 2' in n else 'run mirrored and repeated', who, n)
+                out += self.skin_img(path, f'{pos}width:{dw:g}px;height:{h:g}px;{fcss}{flipcss}', mdepth, sub)
+        elif kind == 'frame':
+            if e.get('fixed') and abs(w - h) > 0.01:   # a fixed square piece is scaled whole: never longer one way than the other
+                sd = min(w, h); self.note('fixed piece in a box that is not square', who, f'{pid} is a fixed square piece; it is drawn {sd:g} by {sd:g} centred in its {w:g} by {h:g} box')
+                hh, pid, e, left = self.part_html(part, states, sd, sd, who, el, mdepth, sub, 'left:0;top:0;', glow, effect, ax + (w - sd) / 2, ay + (h - sd) / 2)
+                return f'<div style="position:absolute;left:{(w - sd) / 2:g}px;top:{(h - sd) / 2:g}px;width:{sd:g}px;height:{sd:g}px">{hh}</div>', pid, e, left
+            path, band, notes = self.kit.frame(pid, w, h, k, el.get('slice_pt'))
+            for n in notes: self.note('run mirrored and repeated', who, n)
+            fl = el.get('floor', e.get('floor')); ff = e.get('floor_fill') if 'floor' not in el else None
+            if fl is False: fl = None; ff = None
+            inset = band * e.get('floor_inset', 0.4); iw, ih = w - 2 * inset, h - 2 * inset
+            if (fl or ff) and iw > 0 and ih > 0:
+                sh = f'box-shadow:inset 0 0 {max(2, band * 0.9):.2f}px {self.S.get("inner_shadow", "rgba(0,0,0,.6)")};'
+                if fl:
+                    fid, fe, _ = self.kit.resolve(fl, [], who)
+                    if fe.get('kind') != 'floor': raise LayoutError(f'{self.name}: {who}: "floor": "{fl}" is not a floor part')
+                    self.use(fid); out += self.floor_html(fid, fe, iw, ih, f'left:{inset:.3f}px;top:{inset:.3f}px;', ax + inset, ay + inset, who, sh)
+                else:
+                    out += f'<div class="v" style="position:absolute;left:{inset:.3f}px;top:{inset:.3f}px;width:{iw:.3f}px;height:{ih:.3f}px;background:{ff};border-radius:2px;{sh}"></div>'
+            clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
+            out += self.skin_img(path, f'{pos}width:{w:g}px;height:{h:g}px;{fcss}{flipcss}{clipcss}', mdepth, sub)
+        elif kind == 'floor':
+            out += self.floor_html(pid, e, w, h, pos, ax, ay, who, '')
+        else:   # piece: scaled whole, centred
+            clipcss = f'clip-path:inset(0 {100 * (1 - el["amount"]):.2f}% 0 0);' if el.get('amount') is not None else ''
+            out += self.skin_img(self.kit.path(pid), f'{pos}width:{w:g}px;height:{h:g}px;object-fit:contain;{fcss}{flipcss}{clipcss}', mdepth, sub, 'piece')
+        if eff_name in ('glow_gold', 'glow_gold_soft') and kind == 'plate': out += f'<div class="v lit" style="{pos}width:{w:g}px;height:{h:g}px"></div>'
+        return out, pid, e, left
+
+    def floor_html(self, fid, fe, w, h, pos, ax, ay, who, extra):
+        path, sw, sh = self.kit.floor_tile(fid); ppp = fe.get('px_per_pt', 2) / self.shape.get('scale', 1); fw, fh = sw / ppp, sh / ppp
+        if w > fw + 0.5 or h > fh + 0.5:
+            self.note('run mirrored and repeated', who, f'{fid}: the floor covers {fw:.0f} by {fh:.0f} pt at its scale and this field is {w:.0f} by {h:.0f} pt; it is mirrored and repeated')
+        ox = (ax % max(1.0, fw - w)) if w <= fw else 0; oy = (ay % max(1.0, fh - h)) if h <= fh else 0
+        return (f'<div class="v" style="position:absolute;{pos}width:{w:.3f}px;height:{h:.3f}px;background:url(file://{path}) {-ox:.2f}px {-oy:.2f}px / '
+                f'{2 * fw:.3f}px {2 * fh:.3f}px repeat;border-radius:1.5px;{extra}"></div>')
+
+    def pic_html(self, el, w, h, who):
+        path = self.file(el['picture'], who); iw, ih = self.imsize(path); cx, cy, cw, ch = el.get('crop', (0, 0, iw, ih)); fit = el.get('fit', 'cover')
+        if fit not in ('cover', 'contain', 'stretch'): raise LayoutError(f'{self.name}: {who}: "fit" must be cover, contain or stretch')
+        if cw <= 0 or ch <= 0: raise LayoutError(f'{self.name}: {who}: "crop" needs a width and a height')
+        dx = dy = ox = oy = 0; vw, vh = w, h
+        if fit == 'stretch': sx, sy = w / cw, h / ch
+        elif fit == 'contain': sx = sy = min(w / cw, h / ch); vw, vh = cw * sx, ch * sy; ox, oy = (w - vw) / 2, (h - vh) / 2
+        else:
+            sx = sy = max(w / cw, h / ch); a = el.get('anchor', (0.5, 0.5)); dx, dy = (cw * sx - w) * a[0], (ch * sy - h) * a[1]
+        css = f'left:{ox:.3f}px;top:{oy:.3f}px;width:{vw:.3f}px;height:{vh:.3f}px;'
+        if el.get('radius'): css += f'border-radius:{el["radius"]}px;'
+        css += {'h': 'transform:scaleX(-1);', 'v': 'transform:scaleY(-1);'}.get(el.get('flip'), '')
+        f = f'filter:brightness({1 - float(el["darken"]):.3f});' if el.get('darken') else ''
+        return (f'<div class="v picw" style="{css}"><img src="file://{path}" style="position:absolute;left:{-cx * sx - dx:.3f}px;top:{-cy * sy - dy:.3f}px;'
+                f'width:{iw * sx:.3f}px;height:{ih * sy:.3f}px;{f}"></div>')
+
+    def shape_html(self, el, w, h, who):
+        sh = el.get('shape', 'rect'); css = 'position:absolute;inset:0;'
+        if sh not in SHAPES: raise LayoutError(f'{self.name}: {who}: "shape" must be one of {SHAPES}')
+        if sh == 'line':
+            x1, y1, x2, y2 = el['_pts']; sw = el.get('stroke_w', 1); dash = el.get('dash')
+            return (f'<svg class="v" style="position:absolute;left:0;top:0;overflow:visible" width="{w:g}" height="{h:g}"><line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
+                    f'stroke="{el.get("stroke", el.get("fill", "#fff"))}" stroke-width="{sw:g}" stroke-linecap="{el.get("cap", "butt")}"'
+                    + (f' stroke-dasharray="{dash[0]:g} {dash[1]:g}"' if dash else '') + '/></svg>')
+        if 'fill' in el: css += f'background:{el["fill"]};'
+        if 'stroke' in el: css += f'border:{el.get("stroke_w", 1):g}px solid {el["stroke"]};'
+        if sh in ('ellipse', 'ring'): css += 'border-radius:50%;'
+        elif el.get('radius'): css += f'border-radius:{el["radius"]:g}px;'
+        if el.get('inner_shadow'):
+            n = 4 if el['inner_shadow'] is True else el['inner_shadow']; css += f'box-shadow:inset 0 0 {n:g}px {self.S.get("inner_shadow", "rgba(0,0,0,.6)")};'
+        return f'<div class="v" style="{css}"></div>'
+
+    # ---------- one element
+    def el_html(self, el, eid, parent, cd, bleed, clip, ax, ay):
+        if not isinstance(el, dict): raise LayoutError(f'{self.name}: element {eid} is not an object')
+        name = el.get('name', f'element {eid}'); who = f'element "{name}"'
+        bad = set(el) - EL_KEYS
+        if bad: raise LayoutError(f'{self.name}: {who}: unknown key(s) {sorted(bad)} (see SCHEMA.md)')
+        if el.get('shape') == 'line' or ('points' in el and 'box' not in el):
+            if len(el.get('points', [])) != 4: raise LayoutError(f'{self.name}: {who}: a line needs "points": [x1, y1, x2, y2]')
+            x1, y1, x2, y2 = el['points']; sw = el.get('stroke_w', 1); rnd = el.get('cap') == 'round'
+            px_ = sw / 2 if (rnd or y1 != y2) else 0; py_ = sw / 2 if (rnd or x1 != x2) else 0   # a level line with flat ends is as long as its points say
+            if y1 == y2 and not rnd: py_ = sw / 2
+            if x1 == x2 and not rnd: px_ = sw / 2
+            bx, by = min(x1, x2) - px_, min(y1, y2) - py_
+            el = dict(el, shape='line', box=[bx, by, abs(x2 - x1) + 2 * px_, abs(y2 - y1) + 2 * py_], _pts=[x1 - bx, y1 - by, x2 - bx, y2 - by])
+        if 'box' not in el or len(el['box']) != 4: raise LayoutError(f'{self.name}: {who} needs "box": [x, y, w, h] in pt')
+        x, y, w, h = el['box']; role = el.get('role')
+        if role not in ROLES + (None,): raise LayoutError(f'{self.name}: {who}: unknown role "{role}" (one of {ROLES})')
+        if isinstance(el.get('dim'), (int, float)) and not isinstance(el.get('dim'), bool):
+            raise LayoutError(f'{self.name}: {who}: "dim" is now the dim layer ("dim": true). To darken a picture use "darken": {el["dim"]}')
+        is_ctl = role in CONTROL_ROLES; states = el.get('state', []); states = [states] if isinstance(states, str) else list(states)
+        if el.get('focus') and 'focused' not in states: states.append('focused')
+        is_deco = role is None; eff_bleed = bool(el.get('bleed')) or (bleed and is_deco)
+        rec = dict(id=eid, name=name, el=el, parent=parent, role=role, cd=cd if is_ctl else None, bleed=eff_bleed, clip=clip, measured=[], states=states,
+                   order=len(self.flat), abs=[ax + x, ay + y, w, h])
+        self.flat.append(rec); self.byid[eid] = rec; prev = getattr(self, 'cur', None); self.cur = rec
+        style = f'left:{x:g}px;top:{y:g}px;width:{w:g}px;height:{h:g}px;'
+        if 'opacity' in el: style += f'opacity:{el["opacity"]};'
+        if el.get('rotate'): style += f'transform:rotate({el["rotate"]:g}deg);'
+        md = cd if is_ctl else None; visual = ''; label = ''; over = ''; part_e = None; code_states = states
+        # ---- what it draws
+        if el.get('dim') is True:
+            d = self.S['dim_layer']; visual += f'<div class="v dimlayer" style="position:absolute;inset:0;background:{d["color"]};backdrop-filter:blur({d["blur"]}px);-webkit-backdrop-filter:blur({d["blur"]}px)"></div>'
+        if any(q in el for q in ('fill', 'stroke', 'shape', 'inner_shadow')) or el.get('shape') == 'line':
+            if not ('picture' in el and not any(q in el for q in ('fill', 'stroke', 'shape'))): visual += self.shape_html(el, w, h, who)
+        if 'picture' in el: visual += self.pic_html(el, w, h, who)
+        st_css = []; glow = True; st_eff = None; lab_treat = None; whole = False; ring = False; padlock = False; dy = 0
+        known = self.S['states']
+        if role == 'toggle':
+            tk = self.sz['toggle']['knob']; on = bool(el.get('on')); kx = (w - tk - (h - tk) / 2) if on else (h - tk) / 2
+            hh, _, _, code_states = self.part_html('toggle.track', states + ['on' if on else 'off'], w, h, who, None, md, 'track'); visual += hh
+            visual += self.part_html('knob.round', [], tk, tk, who, None, md + 1, 'knob', f'left:{kx:g}px;top:{(h - tk) / 2:g}px;')[0]
+        elif role == 'slider':
+            gv = self.sz['slider']['groove']; tk = self.sz['slider']['knob']; v = min(1.0, max(0.0, float(el.get('value', 0)))); gy = (h - gv) / 2
+            hh, _, _, code_states = self.part_html('bar.groove.track', states, w, gv, who, None, md, 'groove', f'left:0;top:{gy:g}px;'); visual += hh
+            cxk = tk / 2 + v * (w - tk)
+            if cxk > 2: visual += self.part_html('bar.fill.gold', [], cxk, max(1, gv - 2), who, None, None, None, f'left:0;top:{gy + 1:g}px;')[0]
+            visual += self.part_html('knob.round', [], tk, tk, who, None, md + 1, 'knob', f'left:{cxk - tk / 2:g}px;top:{(h - tk) / 2:g}px;')[0]
+        elif role == 'stepper':
+            hh, _, part_e, code_states = self.part_html(el.get('part', 'stepper.plate'), states, w, h, who, el, md, None, ax=ax + x, ay=ay + y); visual += hh
+            ah = round(h * 0.4, 2); col = self.S['icon_colors']['light']
+            for side, ic, end in (('left', 'icon.step_left', el.get('at_start')), ('right', 'icon.step_right', el.get('at_end'))):
+                op = f'opacity:{self.S["states"]["at end"]["opacity"]};' if end else ''
+                over += f'<div class="v" style="position:absolute;{side}:0;top:0;width:{h:g}px;height:{h:g}px;display:flex;align-items:center;justify-content:center;{op}">{self.icon_html(ic, ah, col, who)}</div>'
+        elif 'part' in el:
+            hh, _, part_e, code_states = self.part_html(el['part'], states, w, h, who, el, md, None, ax=ax + x, ay=ay + y,
+                                                         glow=not any(known.get(s, {}).get('glow') is False for s in states), effect=el.get('effect'))
+            # states by code may ask for another effect; the part is then drawn again with it
+            for s in code_states:
+                if known.get(s, {}).get('effect') and 'effect' not in el:
+                    self.cur['measured'] = [m for m in self.cur['measured'] if False]
+                    hh = self.part_html(el['part'], states, w, h, who, el, md, None, ax=ax + x, ay=ay + y, effect=known[s]['effect'])[0]
+            visual += hh
+        elif el.get('effect'):
+            if el['effect'] not in self.S['effects']: raise LayoutError(f'{self.name}: {who}: unknown effect "{el["effect"]}" (styles.json effects)')
+            if self.S['effects'][el['effect']]: st_css.append(self.S['effects'][el['effect']])
+        for s in code_states:
+            if s not in known or s.startswith('_'): raise LayoutError(f'{self.name}: {who}: unknown state "{s}" (a painted state of the part, or one of {[q for q in known if not q.startswith("_")]})')
+            sd = known[s]
+            if sd.get('filter'): st_css.append(sd['filter'])
+            if sd.get('label'): lab_treat = sd['label']
+            if sd.get('whole'): whole = True
+            if sd.get('ring'): ring = True
+            if sd.get('padlock'): padlock = True
+            if sd.get('opacity') is not None: style += f'opacity:{sd["opacity"]};'
+            if sd.get('stripes'): over += '<div class="v" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.45) 0 4px,rgba(0,0,0,0) 4px 8px)"></div>'
+            dy += sd.get('dy', 0)
+        rec['disabled'] = lab_treat == 'disabled'
+        # ---- label: icon and words
+        txt = self.words(el, who); rec['words'] = txt; icon = el.get('icon'); dark = bool(part_e and part_e.get('label') == 'dark') and not rec['disabled']
+        icol = el.get('icon_color', self.S['icon_colors']['dark' if dark else 'light'])
+        if padlock and el.get('padlock', True) is not False:
+            if txt is not None or icon: icon = 'icon.padlock'
+            else:
+                ph = min(28 * self.shape.get('scale', 1), min(w, h) * 0.42)
+                pos = f'right:{6 * self.shape.get("scale", 1):g}px;top:{6 * self.shape.get("scale", 1):g}px;' if el.get('children') else f'left:{(w - ph) / 2:g}px;top:{(h - ph) / 2:g}px;'
+                over += f'<div class="v" style="position:absolute;{pos}width:{ph:g}px;height:{ph:g}px;display:flex">{self.icon_html("icon.padlock", ph, self.S["icon_colors"]["light"], who)}</div>'
+        if icon or txt is not None:
+            pad = el.get('pad', self.R['label_inset_pt'] if (role in PAD_ROLES and ('part' in el)) else (h if role == 'stepper' else 0))
+            pl, pr = (pad, pad) if isinstance(pad, (int, float)) else pad
+            al = el.get('align', 'left' if role == 'field' else 'center')
+            try:
+                jc = {'left': 'flex-start', 'right': 'flex-end', 'center': 'center'}[al]; ai = {'top': 'flex-start', 'bottom': 'flex-end', 'center': 'center'}[el.get('valign', 'center')]
+            except KeyError as e:
+                raise LayoutError(f'{self.name}: {who}: "align" is left, center or right; "valign" is top, center or bottom')
+            side = el.get('icon_side', 'left'); c = ''
+            if side not in ('left', 'right', 'top'): raise LayoutError(f'{self.name}: {who}: "icon_side" is left, right or top')
+            ic = self.icon_html(icon, el.get('icon_h', round(h * 0.5, 2)), icol, who) if icon else ''
+            tx = self.text_html(el, eid, who, txt, lab_treat) if txt is not None else ''
+            c = (tx + ic) if side == 'right' else (ic + tx)
+            fd = 'flex-direction:column;' if side == 'top' else ''
+            if side == 'top': jc, ai = ai, jc
+            label = (f'<div class="in" data-pad="{pl:g},{pr:g}" style="padding:0 {pr:g}px 0 {pl:g}px;{fd}justify-content:{jc};align-items:{ai};gap:{el.get("gap", 8):g}px">{c}</div>')
+            rec['has_label'] = txt is not None
+        if ring:
+            fr = self.S['focus_ring']; off = fr['offset'] + fr['gold_w']; rad = '50%' if (role == 'seal' or el.get('shape') in ('ellipse', 'ring')) else f'{fr["radius"] + off:g}px'
+            over += f'<div class="ring" style="inset:{-off:g}px;border:{fr["gold_w"]:g}px solid {fr["gold"]};border-radius:{rad};box-shadow:0 0 0 {fr["dark_w"]:g}px {fr["dark"]}"></div>'
+        # ---- children
+        kids = ''; ncd = cd + (1 if is_ctl else 0)
+        if el.get('clip'):
+            bh, bw = h, w; ch = float(el.get('content_h', bh)); cw = float(el.get('content_w', bw)); sc = float(el.get('scroll', 0)); scx = float(el.get('scroll_x', 0))
+            sc = max(0.0, min(sc, max(0.0, ch - bh))); scx = max(0.0, min(scx, max(0.0, cw - bw)))
+            inner = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, eid, ax + x - scx, ay + y - sc) for i, c in enumerate(el.get('children', [])))
+            kids = f'<div class="clipbox" style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;left:{-scx:g}px;top:{-sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div>'
+            if ch > bh + 0.01 and el.get('scrollbar', True):
+                sbw = self.shape['scrollbar_w']; sb = self.S['scrollbar']; th = max(min(bh, sb['min_thumb'] * self.shape.get('scale', 1)), bh * bh / ch); ty = (bh - th) * (sc / (ch - bh))
+                kids += (f'<div class="v sb" style="position:absolute;right:0;top:0;width:{sbw}px;height:{bh:g}px;background:{sb["track"]};border-radius:{sbw / 2}px">'
+                         f'<div style="position:absolute;left:0;top:{ty:.2f}px;width:{sbw}px;height:{th:.2f}px;background:{sb["thumb"]};border-radius:{sbw / 2}px"></div></div>')
+                rec['scrollbar'] = dict(w=sbw, track_h=bh, thumb_h=round(th, 2), thumb_y=round(ty, 2), content_h=ch, scroll=sc)
+        else:
+            for q in ('content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar'):
+                if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true')
+            kids = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, clip, ax + x, ay + y) for i, c in enumerate(el.get('children', [])))
+        self.cur = prev
+        f = f'filter:{" ".join(st_css)};' if st_css else ''; mv = f'transform:translateY({dy:g}px);' if dy else ''
+        if st_css or dy:
+            if whole: body = f'<div class="stw" style="{f}{mv}">{visual}{label}{kids}</div>{over}'
+            elif any(known.get(s, {}).get('label') for s in code_states): body = f'<div class="stw" style="{f}{mv}">{visual}{kids}</div>{label}{over}'
+            else: body = f'<div class="stw" style="{f}{mv}">{visual}</div>{label}{kids}{over}'
+        else: body = visual + label + kids + over
+        return f'<div class="el" data-id="{eid}" style="{style}">{body}</div>'
+
+    def page(self):
+        S = self.S; css = ''
+        for fam, f in S['fonts'].items():
+            css += f"@font-face {{ font-family: F_{fam}; src: url('file://{os.path.join(self.styles_dir, f['file'])}'); font-weight: {f.get('weights', '400')}; }}\n"
+        css += f"""* {{ box-sizing:border-box; margin:0; padding:0; }}
+body {{ width:{self.W}px; height:{self.H}px; overflow:hidden; background:#000; font-feature-settings:{S.get('features', 'normal')}; -webkit-font-smoothing:antialiased; }}
+.el {{ position:absolute; }} .stw {{ position:absolute; inset:0; }}
+img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; overflow:hidden; }}
+.in {{ position:absolute; inset:0; display:flex; white-space:nowrap; }} .ic {{ flex:none; display:block; }}
+.fx {{ display:inline-grid; isolation:isolate; }} .fx i {{ grid-area:1/1; font-style:normal; position:relative; }}
+.fx .b {{ z-index:0; }} .fx .e {{ z-index:1; }} .fx .f {{ z-index:2; -webkit-background-clip:text; background-clip:text; color:transparent; }}
+.ml {{ white-space:normal; flex:1 1 auto; min-width:0; }} .tx.ml {{ display:block; }} .fx.ml {{ display:grid; }}
+.lit {{ position:absolute; border-radius:40%; background:radial-gradient(ellipse at 50% 35%, rgba(255,236,160,.30), rgba(255,200,90,.08) 55%, transparent 75%); mix-blend-mode:screen; pointer-events:none; clip-path:inset(9% 5%); }}
+.ring {{ position:absolute; pointer-events:none; }}
+"""
+        for n, t in S['treatments'].items():
+            if 'fill' in t:
+                b = f"color:{t['base']};transform:translateY({t.get('base_dy_em', 0)}em);"
+                if t.get('base_stroke_em'): b += f"-webkit-text-stroke:{t['base_stroke_em']}em {t['base']};"
+                if t.get('base_shadow'): b += f"filter:drop-shadow({t['base_shadow']});"
+                css += f".t-{n} .b {{ {b} }} .t-{n} .e {{ color:{t['edge']};transform:translateY({t.get('edge_dy_em', 0)}em); }} .t-{n} .f {{ background-image:{t['fill']}; }}\n"
+            else:
+                css += f".t-{n} {{ color:{t['color']};" + (f"text-shadow:{t['shadow']};" if t.get('shadow') else '') + " }\n"
+        els = self.L.get('elements')
+        if not isinstance(els, list): raise LayoutError(f'{self.name}: "elements" must be a list')
+        body = ''.join(self.el_html(el, str(i), None, 0, False, None, 0, 0) for i, el in enumerate(els))
+        return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
+
+    JS = """() => { const R = v => Math.round(v*1000)/1000; const rect = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(R) };
+      const vis = e => { const b = e.getBoundingClientRect(); let l = b.left, t = b.top, r = b.right, bt = b.bottom, p = e.parentElement;
+        while (p) { if (p.classList.contains('clipbox')) { const c = p.getBoundingClientRect(); l = Math.max(l, c.left); t = Math.max(t, c.top); r = Math.min(r, c.right); bt = Math.min(bt, c.bottom) } p = p.parentElement }
+        return [l, t, Math.max(0, r-l), Math.max(0, bt-t)].map(R) };
+      const els = {}, vs = {}, ms = {}; document.querySelectorAll('[data-id]').forEach(e => { els[e.dataset.id] = rect(e); vs[e.dataset.id] = vis(e) });
+      document.querySelectorAll('[data-mid]').forEach(e => { ms[e.dataset.mid] = [rect(e), vis(e)] });
+      const texts = [...document.querySelectorAll('[data-t]')].map(e => { const room = e.closest('.in'), cs = getComputedStyle(e), pad = room.dataset.pad.split(',').map(parseFloat);
+        const rb = room.getBoundingClientRect(); let l = 1e9, t = 1e9, rr = -1e9, bb = -1e9;
+        for (const c of room.children) { const b = c.getBoundingClientRect(); l = Math.min(l, b.left); t = Math.min(t, b.top); rr = Math.max(rr, b.right); bb = Math.max(bb, b.bottom) }
+        return { id: e.dataset.t, pt: parseFloat(cs.fontSize), family: cs.fontFamily, weight: cs.fontWeight, line_h: parseFloat(cs.lineHeight),
+                 box: rect(e), vis: vis(e), room: [rb.left+pad[0], rb.top, rb.width-pad[0]-pad[1], rb.height].map(R),
+                 content: [l, t, rr-l, bb-t].map(R), scroll_w: e.scrollWidth, client_w: e.clientWidth } });
+      return { els, vs, ms, texts, fonts: [...document.fonts].map(f => [f.family, f.status]) } }"""
+
+    CSS_METAL = """body{background:#f0f!important} *{filter:none!important;box-shadow:none!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;clip-path:none}
+      .el{background:none!important} .v,.in,.ring{visibility:hidden!important} [data-m="%d"]{visibility:visible!important}"""
+    CSS_NOTEXT = "[data-t]{visibility:hidden!important}"
+    CSS_MASK = """body{background:#000!important} *{filter:none!important;box-shadow:none!important;opacity:1!important;text-shadow:none!important;backdrop-filter:none!important}
+      .v,.ring,.ic{visibility:hidden!important} .fx .b,.fx .e{visibility:hidden!important}
+      .fx .f{background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important} .tx,.tx *{color:#fff!important}"""
+
+    @staticmethod
+    def shot(pg):
+        return np.asarray(Image.open(io.BytesIO(pg.screenshot(type='png'))).convert('RGB'))
+
+    # ---------- draw and measure
+    def run(self, browser, out):
+        t0 = time.time(); os.makedirs(out, exist_ok=True); k = self.k; args = self.args
+        hp = os.path.join(self.kit.tmp, self.name + '.html'); open(hp, 'w', encoding='utf-8').write(self.page())
+        pg = browser.new_page(viewport=dict(width=self.W, height=self.H), device_scale_factor=k)
+        pg.goto('file://' + hp, wait_until='load'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(80)
+        A = self.shot(pg); m = pg.evaluate(self.JS)
+        for f in self.flat: f['box'] = m['els'][f['id']]; f['vis'] = m['vs'][f['id']]
+        has_text = bool(m['texts']); B = M = None
+        if has_text:
+            tag = pg.add_style_tag(content=self.CSS_NOTEXT); B = self.shot(pg); tag.evaluate('e => e.remove()')
+            tag = pg.add_style_tag(content=self.CSS_MASK); M = self.shot(pg)[..., 1].astype(np.float32) / 255
+            # a text that lies over another text (a prompt over a dimmed panel): its own letters alone, so the other's are not read as its own
+            def hit(a, b): return a[2] > 0 and a[3] > 0 and b[2] > 0 and b[3] > 0 and a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+            self.own = {}
+            for t in m['texts']:
+                if any(u is not t and hit(t['vis'], u['vis']) for u in m['texts']):
+                    x, y, w, h = t['vis']; cl = dict(x=max(0, math.floor(x) - 1), y=max(0, math.floor(y) - 1)); cl['width'] = min(self.W, math.ceil(x + w) + 1) - cl['x']; cl['height'] = min(self.H, math.ceil(y + h) + 1) - cl['y']
+                    if cl['width'] <= 0 or cl['height'] <= 0: continue
+                    t2 = pg.add_style_tag(content='[data-t]{visibility:hidden!important} [data-t="%s"],[data-t="%s"] *{visibility:visible!important}' % (t['id'], t['id']))
+                    own = np.asarray(Image.open(io.BytesIO(pg.screenshot(type='png', clip=cl))).convert('RGB'))[..., 1].astype(np.float32) / 255; t2.evaluate('e => e.remove()')
+                    self.own[t['id']] = (round(cl['x'] * k), round(cl['y'] * k), own)
+            tag.evaluate('e => e.remove()')
+        depths = sorted({q['depth'] for f in self.flat for q in f['measured']})
+        for d in depths:
+            tag = pg.add_style_tag(content=self.CSS_METAL % d); a = self.shot(pg).astype(int); tag.evaluate('e => e.remove()')
+            if args.keep_metal: Image.fromarray(a.astype('uint8')).save(os.path.join(out, self.name + ('_metal.png' if d == 0 else f'_metal_d{d}.png')))
+            notmag = ~((a[..., 0] > 200) & (a[..., 1] < 90) & (a[..., 2] > 200))
+            for f in self.flat:
+                for q in f['measured']:
+                    if q['depth'] != d: continue
+                    full, vis = m['ms'][q['mid']]; q['full'] = full; q['vis'] = vis; x, y, w, h = vis; mg = 2
+                    if w <= 0 or h <= 0: q['drawn'] = None; continue
+                    x0, y0 = max(0, int(round(x * k)) - mg), max(0, int(round(y * k)) - mg)
+                    ys, xs = np.nonzero(notmag[y0:int(round((y + h) * k)) + mg, x0:int(round((x + w) * k)) + mg])
+                    if not len(xs): q['drawn'] = None; continue
+                    dw, dh = (xs.max() - xs.min() + 1) / k, (ys.max() - ys.min() + 1) / k
+                    q['drawn'] = [round(dw + (full[2] - w), 3), round(dh + (full[3] - h), 3)]     # what a clip cut off is added back
+        pg.close()
+        if args.keep_html: shutil.copy(hp, os.path.join(out, self.name + '.html'))
+        os.remove(hp)
+        res = self.check(m, A, B, M)
+        ext = {'webp': 'webp', 'jpg': 'jpg', 'png': 'png'}[args.format]; pic = os.path.join(out, f'{self.name}.{ext}')
+        def save(im, p):
+            if ext == 'webp': im.save(p, 'WEBP', quality=92, method=4)
+            elif ext == 'jpg': im.save(p, 'JPEG', quality=92)
+            else: im.save(p)
+        save(Image.fromarray(A), pic); res['picture'] = os.path.basename(pic)
+        if args.touch and self.shape['touch']:
+            im = Image.fromarray(A).copy(); d = ImageDraw.Draw(im)
+            for c in res['touch']:
+                x, y, w, h = c['rect']; d.rectangle([x * k, y * k, (x + w) * k - 1, (y + h) * k - 1], outline=(0, 255, 255), width=max(2, k))
+            x0, y0, x1, y1 = self.shape['design_box']; d.rectangle([x0 * k, y0 * k, x1 * k - 1, y1 * k - 1], outline=(255, 0, 255), width=max(1, k - 1))
+            save(im, os.path.join(out, f'{self.name}_touch.{ext}'))
+        res['seconds'] = round(time.time() - t0, 2)
+        json.dump(res, open(os.path.join(out, self.name + '_measures.json'), 'w'), indent=1)
+        open(os.path.join(out, self.name + '_measures.md'), 'w').write(self.report(res))
+        return res
+
+    # ---------- contrast, on the render
+    @staticmethod
+    def lum(rgb):
+        c = np.asarray(rgb, float) / 255; c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        return c[..., 0] * 0.2126 + c[..., 1] * 0.7152 + c[..., 2] * 0.0722
+
+    def contrast(self, vis, A, B, M):
+        """letters' face colour against what lies under them. -> dict or a string saying why it was not measured"""
+        k = self.k; x, y, w, h = vis
+        if w <= 0 or h <= 0: return 'not in view'
+        x0, y0 = max(0, int(x * k) - 2), max(0, int(y * k) - 2); x1, y1 = min(A.shape[1], int(math.ceil((x + w) * k)) + 2), min(A.shape[0], int(math.ceil((y + h) * k)) + 2)
+        mk = M[y0:y1, x0:x1]; a = A[y0:y1, x0:x1].astype(float); b = B[y0:y1, x0:x1].astype(float); letters = mk > 0.5
+        if letters.sum() < 12: return 'not in view'
+        core = mk > 0.92
+        if core.sum() < 24:
+            thr = np.quantile(mk[letters], 0.6); core = mk >= max(0.5, thr)
+        mm = mk[core][:, None]; face = np.clip((a[core] - (1 - mm) * b[core]) / mm, 0, 255)
+        same = float(np.mean(np.abs(a[core] - b[core]))) < 3.0   # the letters cannot be told from the ground: hidden under something, or as good as the same colour
+        frgb = np.median(face, axis=0); fl = float(self.lum(frgb)); gl = self.lum(b[letters]); gm = float(np.median(gl))
+        gw = float(np.percentile(gl, 90 if fl > gm else 10)); ratio = lambda p, q: (max(p, q) + 0.05) / (min(p, q) + 0.05)
+        grgb = np.median(b[letters], axis=0)
+        return dict(same=same, ratio=round(ratio(fl, gm), 2), worst=round(ratio(fl, gw), 2), face='#%02x%02x%02x' % tuple(int(round(v)) for v in frgb),
+                    ground='#%02x%02x%02x' % tuple(int(round(v)) for v in grgb))
+
+    # ---------- checks
+    def check(self, m, A, B, M):
+        R, k, W, H, sh, sz = self.R, self.k, self.W, self.H, self.shape, self.sz; tol = R['tolerance_px'] / k; unit = 'px' if sh.get('scale', 1) != 1 else 'pt'
+        px = [A.shape[1], A.shape[0]]; checks = []
+        def add(what, where, measured, asked, ok): checks.append(dict(check=what, element=where, measured=measured, asked=asked, ok=bool(ok)))
+        add('picture size, px', 'screen', px, [W * k, H * k], px == [W * k, H * k])
+        for what, where, measured, asked in self.pre: add(what, where, measured, asked, False)
+        byid = self.byid
+        def chain(f):
+            while f: yield f; f = byid.get(f['parent'])
+        def cut_share(f):
+            x, y, w, h = f['box']; return 1 - (f['vis'][2] * f['vis'][3]) / (w * h) if w * h > 0 else 0
+        dims = [f for f in self.flat if f['el'].get('dim') is True]
+        def under_dim(f):
+            vx, vy, vw, vh = f['vis']; cx, cy = vx + vw / 2, vy + vh / 2
+            anc = {q['id'] for q in chain(f)}
+            return any(d['order'] > f['order'] and d['id'] not in anc and d['box'][0] <= cx <= d['box'][0] + d['box'][2] and d['box'][1] <= cy <= d['box'][1] + d['box'][3] for d in dims)
+        # ---- text
+        texts = []; cmin = R['contrast']
+        for t in m['texts']:
+            f = byid[t['id']]; el = f['el']; st = self.S['styles'][el['style']]; cap = self.caps[st['font']] * t['pt']
+            scaled = self.ts > 1 and self.grows(el); lines = el.get('lines', 1); allowed = lines + (1 if scaled else 0)
+            rx, ry, rw, rh = t['room']; cx, cy, cw_, ch_ = t['content']; wrap = lines > 1 or scaled
+            over_x = max(0, rx - cx, (cx + cw_) - (rx + rw)); over_y = 0; used = 1
+            if wrap:
+                over_x = max(0, t['scroll_w'] - t['client_w']); used = max(1, round(t['box'][3] / t['line_h']))
+                over_y = max(0, t['box'][3] - min(rh, allowed * t['line_h']) - 0.5)
+            else: over_y = max(0, t['line_h'] - rh - 0.5)   # one line: its line box must fit the height of its box
+            owner = f
+            while owner and owner['cd'] is None: owner = byid.get(owner['parent'])
+            dim_under = under_dim(f); Mt = M
+            if B is not None and not dim_under and t['id'] in getattr(self, 'own', {}):
+                ox, oy, own = self.own[t['id']]; Mt = np.zeros_like(M); hh, ww = min(own.shape[0], M.shape[0] - oy), min(own.shape[1], M.shape[1] - ox); Mt[oy:oy + hh, ox:ox + ww] = own[:hh, :ww]
+            con = 'under the dim layer' if dim_under else (self.contrast(t['vis'], A, B, Mt) if B is not None else 'not measured')
+            if isinstance(con, dict) and con.pop('same'):
+                vx, vy, vw, vh = t['vis']; mx, my = vx + vw / 2, vy + vh / 2; mine = {q['id'] for q in chain(f)}
+                top = [q for q in self.flat if q['order'] > f['order'] and q['id'] not in mine and f['id'] not in {z['id'] for z in chain(q)}
+                       and q['vis'][0] <= mx <= q['vis'][0] + q['vis'][2] and q['vis'][1] <= my <= q['vis'][1] + q['vis'][3]]
+                if top: con = f'covered by "{top[-1]["name"]}", drawn later'
+            pe = self.kit.P.get(el.get('part') or '') if owner is f else None
+            if pe and pe.get('caps') and not pe.get('fixed') and el.get('lines', 1) == 1:   # a label that runs onto the shaped ends of its plate: told, not failed
+                capw = [c * f['box'][3] / pe['size'][1] for c in pe['caps']]; on = max((f['box'][0] + capw[0]) - cx, (cx + cw_) - (f['box'][0] + f['box'][2] - capw[1]))
+                if on > 0.5: self.note('label runs onto the ends of its plate', f['name'], f'"{t.get("text") or f.get("words")}" is {cw_:.1f} wide; the plain run between the ends is {f["box"][2] - sum(capw):.1f}; over an end by {on:.1f}')
+            large = t['pt'] >= sh['large_text']; dis = any(q.get('disabled') for q in chain(f))   # words inside a disabled control are its label too
+            need = cmin['disabled'] if dis else (cmin['large'] if large else cmin['normal'])
+            texts.append(dict(id=t['id'], name=f['name'], text=f['words'], key=el.get('text_key') or el.get('name_id'), free=bool(el.get('free')), style=el['style'], pt=round(t['pt'], 3),
+                              face=st['font'], font=os.path.basename(self.S['fonts'][st['font']]['file']), weight=t['weight'], cap=round(cap, 2), cap_px=round(cap * k, 1),
+                              box=t['box'], room_w=round(rw, 2), width=round(cw_, 2), lines_used=used, lines_allowed=allowed, over_x=round(over_x, 2), over_y=round(over_y, 2),
+                              label_of=owner['name'] if owner and owner is f else None, label_role=owner['el'].get('role') if owner and owner is f else None,
+                              contrast=con if isinstance(con, dict) else None, contrast_note=con if isinstance(con, str) else None, contrast_asked=need, disabled=dis,
+                              cut=round(1 - (t['vis'][2] * t['vis'][3]) / max(1e-6, t['box'][2] * t['box'][3]), 2), vis=t['vis'], scales=self.grows(el)))
+        for t in texts:
+            nm = t['name']
+            if t['pt'] < sh['text_min'] - 0.001: add(f'text size, {unit}', nm, t['pt'], f'>= {sh["text_min"]}', False)
+            if t['cap'] < sh['cap_min'] - 0.001: add('capital height', nm, f'{t["cap"]} {unit} = {t["cap_px"]} px', f'>= {sh["cap_min"]} {unit}', False)
+            if t['face'] == 'display' and t['pt'] < sh['display_face_min'] - 0.001:
+                add('small text is Noto Sans', nm, f'{t["pt"]:g} {unit} in {t["font"]}', f'under {sh["display_face_min"]} {unit} the face is Noto Sans (LR-K4 (5))', False)
+            if t['over_x'] > 0.05 or t['over_y'] > 0.05:
+                add('text inside its box', nm, f'"{t["text"]}" is {t["width"]} wide in {t["room_w"]} of room; over by {t["over_x"]} sideways, {t["over_y"]} down ({t["lines_used"]} lines, {t["lines_allowed"]} allowed)', 'no overflow', False)
+            if t['label_role'] in LABEL_ROLES and t['pt'] < sh['label_min'] - 0.001: add(f'label size, {unit}', nm, t['pt'], f'>= {sh["label_min"]} on a {t["label_role"]}', False)
+            c = t['contrast']
+            if c:
+                if c['ratio'] < t['contrast_asked'] - 0.005:
+                    add('contrast of text', nm, f'{c["ratio"]} to 1 (letters {c["face"]} on {c["ground"]})', f'>= {t["contrast_asked"]} to 1' + (' (disabled label)' if t['disabled'] else (' (large text)' if t['contrast_asked'] == cmin['large'] else '')), False)
+                elif c['worst'] < t['contrast_asked'] - 0.005:
+                    self.note('uneven ground under text', nm, f'contrast is {c["ratio"]} to 1 on the middle of the ground but {c["worst"]} to 1 on its nearest tenth; asked {t["contrast_asked"]}')
+            elif t['contrast_note'] and t['contrast_note'] not in ('not in view', 'under the dim layer'):
+                self.note('contrast not measured', nm, t['contrast_note'])
+        ud = [t['name'] for t in texts if t['contrast_note'] == 'under the dim layer']
+        if ud: self.note('contrast not measured', 'screen', f'{len(ud)} texts lie under a dim layer drawn after them; their contrast is not measured: ' + ', '.join(ud)[:300])
+        if texts:
+            sm = min(texts, key=lambda t: (t['pt'], t['cap']))
+            add('smallest text', sm['name'], f'{sm["pt"]:g} {unit}, capitals {sm["cap"]} {unit} ({sm["font"]})', f'>= {sh["text_min"]} {unit} and capitals >= {sh["cap_min"]} {unit}',
+                sm['pt'] >= sh['text_min'] - 0.001 and sm['cap'] >= sh['cap_min'] - 0.001)
+            cs = [t['contrast']['ratio'] for t in texts if t['contrast']]
+            lowest = min((t for t in texts if t['contrast']), key=lambda t: t['contrast']['ratio'] / t['contrast_asked'], default=None)
+            if lowest: add('lowest contrast against its floor', lowest['name'], f'{lowest["contrast"]["ratio"]} to 1', f'>= {lowest["contrast_asked"]} to 1', lowest['contrast']['ratio'] >= lowest['contrast_asked'] - 0.005)
+        fonts = dict((a, b) for a, b in m['fonts'])
+        for fam in sorted({'F_' + t['face'] for t in texts}): add('typeface loaded', fam, fonts.get(fam), 'loaded', fonts.get(fam) == 'loaded')
+        # ---- design box
+        x0, y0, x1, y1 = sh['design_box']; outs = []; tmap = {t['id']: t for t in texts}
+        def inside(b): return b[0] >= x0 - 0.01 and b[1] >= y0 - 0.01 and b[0] + b[2] <= x1 + 0.01 and b[1] + b[3] <= y1 + 0.01
+        for f in self.flat:
+            v = f['vis']
+            if v[2] <= 0 or v[3] <= 0: continue
+            if f['role'] is not None or not f['bleed']:
+                if not inside(v): outs.append(f['name']); add('inside the design box', f['name'], [round(q, 2) for q in v], f'x {x0} to {x1}, y {y0} to {y1}' + ('' if f['role'] else ' (or "bleed": true on art and decoration)'), False)
+            elif f['id'] in tmap and tmap[f['id']]['vis'][2] > 0 and not inside(tmap[f['id']]['vis']):
+                outs.append(f['name']); add('words inside the design box', f['name'], [round(q, 2) for q in tmap[f['id']]['vis']], f'x {x0} to {x1}, y {y0} to {y1}', False)
+        add('everything inside the design box', 'screen', f'{len(outs)} element(s) outside', f'x {x0} to {x1}, y {y0} to {y1} {unit}; art and decoration may bleed', not outs)
+        # ---- controls
+        controls = []; touch = []
+        for f in self.flat:
+            if f['cd'] is None: continue
+            el = f['el']; role = f['role']; x, y, w, h = f['box']; std = sz[role]; cs = cut_share(f); nm = f['name']
+            ms = {q['sub']: q for q in f['measured']}; main = ms.get(None) or ms.get('track') or ms.get('groove')
+            c = dict(id=f['id'], name=nm, role=role, box=[round(v, 2) for v in f['box']], states=f['states'], cut=round(cs, 2))
+            controls.append(c)
+            if cs > 0.5:
+                c['measured'] = False; self.note('control cut by a clip', nm, f'{cs * 100:.0f}% of it is cut off by its list; it is not measured'); continue
+            if cs > 0.001: self.note('control cut by a clip', nm, f'{cs * 100:.0f}% of it is cut off by its list; it is measured whole and its touch rectangle is the part in view')
+            dw, dh = main['drawn'] if main and main.get('drawn') else (w, h)
+            c['drawn'] = [round(dw, 2), round(dh, 2)]; c['drawn_from'] = 'pixels of the metal render' if main and main.get('drawn') else 'layout box (no plate to measure)'
+            asked = []; ok = True; odd = []
+            def need(val, minv, what, exact_std=True):
+                nonlocal ok
+                asked.append(f'{what} {minv:g} or more')
+                if val < minv - tol: ok = False
+                elif exact_std and abs(val - minv) > tol + 0.01: odd.append(f'{what} {val:g} (standard {minv:g})')
+            if role in ('primary', 'small', 'tab', 'chip'): need(dh, std['h'], 'high'); need(dw, std['min_w'], 'wide', False)
+            elif role in ('secondary',): need(dh, std['h'], 'high')
+            elif role in ('row', 'field'): need(dh, std['h'], 'high', False)
+            elif role in ('pause', 'iconbox', 'icon'): need(dw, std['w'], 'wide'); need(dh, std['h'], 'high')
+            elif role == 'seal': need(dw, std['w'], 'across', False); need(dh, std['h'], 'down', False)
+            elif role == 'toggle':
+                need(dw, std['w'], 'track wide'); need(dh, std['h'], 'track high'); kn = ms.get('knob', {}).get('drawn') or [0, 0]; need(min(kn), std['knob'], 'knob'); c['knob'] = kn
+            elif role == 'slider':
+                need(dh, std['groove'], 'groove high'); kn = ms.get('knob', {}).get('drawn') or [0, 0]; need(min(kn), std['knob'], 'knob'); c['knob'] = kn
+            elif role == 'stepper':
+                need(dh, std['h'], 'high'); need(dw, std['min_w'], 'wide', False)
+                if dw > std['std_max_w'] + tol: odd.append(f'wide {dw:g} (standard {std["min_w"]} to {std["std_max_w"]})')
+            c['asked'] = ', '.join(asked)
+            add(f'drawn size, {unit}', nm, f'{dw:.2f} x {dh:.2f}' + ('' if main and main.get('drawn') else ' (layout box, no plate)') + (f', knob {c["knob"][0]:g}' if 'knob' in c else ''), f'{role}: {c["asked"]}', ok)
+            if odd and ok: self.note('control not at the standard size', nm, f'{role} drawn ' + '; '.join(odd))
+            if role == 'pause':
+                pb = sh['pause_box']; okp = all(abs(a - b) <= 0.5 for a, b in zip(f['box'], pb))
+                add('Pause at its box', nm, [round(v, 2) for v in f['box']], f'x {pb[0]} to {pb[0] + pb[2]}, y {pb[1]} to {pb[1] + pb[3]}', okp)
+            if role == 'toggle':
+                row = next((q for q in list(chain(f))[1:] if q['role'] == 'row'), None)
+                add('toggle sits in a row that is tapped', nm, f'row "{row["name"]}", {row["box"][3]:g} high' if row else 'no "row" above it', f'a "row" {std["row_h"]} or more high (LR-K3 (1))', bool(row) and row['box'][3] >= std['row_h'] - tol)
+            # touch rectangles
+            tp = el.get('touch_pad', 0); tp = [tp] * 4 if isinstance(tp, (int, float)) else tp; tm = sh['touch_min']
+            bx, by, bw, bh = x - tp[0], y - tp[1], w + tp[0] + tp[2], h + tp[1] + tp[3]; rects = []
+            def grow(r, mw, mh):
+                gx, gy = max(0, mw - r[2]), max(0, mh - r[3]); return [r[0] - gx / 2, r[1] - gy / 2, r[2] + gx, r[3] + gy]
+            if role in ('small', 'chip', 'icon'): rects.append((nm, grow([bx, by, bw, bh], tm[0], tm[1])))
+            elif role == 'slider': rects.append((nm, grow([bx, y + h / 2 - sz['slider']['touch_h'] / 2, bw, sz['slider']['touch_h']], tm[0], tm[1])))
+            elif role == 'stepper':
+                at = sz['stepper']['arrow_touch']
+                rects.append((nm + ', left arrow', [x + h / 2 - at / 2, y + h / 2 - at / 2, at, at])); rects.append((nm + ', right arrow', [x + w - h / 2 - at / 2, y + h / 2 - at / 2, at, at]))
+            elif role != 'toggle': rects.append((nm, [bx, by, bw, bh]))
+            vx, vy, vw, vh = f['vis']; cutr = cs > 0.001
+            for tn, r in rects:
+                if cutr:   # only the part of the list in view takes a tap
+                    cb = byid[f['clip']]['vis'] if f['clip'] else [0, 0, W, H]
+                    l, t_, rr, bb = max(r[0], cb[0]), max(r[1], cb[1]), min(r[0] + r[2], cb[0] + cb[2]), min(r[1] + r[3], cb[1] + cb[3]); r = [l, t_, max(0, rr - l), max(0, bb - t_)]
+                touch.append(dict(name=tn, control=f['id'], rect=[round(v, 2) for v in r], cut=cutr, plate=[round(v, 2) for v in f['vis']]))
+            c['touch'] = [q['rect'] for q in touch if q['control'] == f['id']]
+        anc = {f['id']: {q['id'] for q in chain(f)} for f in self.flat}
+        def nested(a, b): return a in anc[b] or b in anc[a]
+        key = 'rect' if sh['touch'] else 'plate'; gmin = sh['gap_min']; tm = sh['touch_min']
+        if sh['touch']:
+            for t in touch:
+                tw, th = t['rect'][2], t['rect'][3]
+                if not t['cut']:
+                    add('touch rectangle, pt', t['name'], f'{tw:.2f} x {th:.2f}', f'>= {tm[0]} x {tm[1]}', tw >= tm[0] - 0.01 and th >= tm[1] - 0.01)
+                    r = t['rect']
+                    if r[0] < -0.01 or r[1] < -0.01 or r[0] + r[2] > W + 0.01 or r[1] + r[3] > H + 0.01: add('touch rectangle on the screen', t['name'], t['rect'], f'inside 0,0,{W},{H}', False)
+        def sep(a, b):
+            ax, ay, aw, ah = a; bx, by, bw, bh = b
+            return max(max(bx - (ax + aw), ax - (bx + bw)), max(by - (ay + ah), ay - (by + bh)))
+        def not_live(f):     # wholly under a dim layer drawn later (a prompt over a screen): it cannot be tapped, so it is held against nothing
+            v = f['vis']; mine = {q['id'] for q in chain(f)}
+            return any(d['order'] > f['order'] and d['id'] not in mine and d['vis'][0] <= v[0] + 0.01 and d['vis'][1] <= v[1] + 0.01 and d['vis'][0] + d['vis'][2] >= v[0] + v[2] - 0.01
+                       and d['vis'][1] + d['vis'][3] >= v[1] + v[3] - 0.01 for d in dims)
+        dead = {f['id'] for f in self.flat if f['cd'] is not None and not_live(f)}
+        for c in controls: c['live'] = c['id'] not in dead
+        if dead: self.note('controls under a dim layer', 'screen', f'{len(dead)} controls lie wholly under a dim layer drawn after them; they are not live and are not tested for gaps or overlap: ' + ', '.join(sorted(byid[i]['name'] for i in dead))[:300])
+        # a picture, part or fill laid over a live control by an element that is neither inside it nor around it
+        for f in self.flat:
+            if f['cd'] is None or f['id'] in dead: continue
+            v = f['vis']; mine = {q['id'] for q in chain(f)}
+            if v[2] <= 0 or v[3] <= 0: continue
+            for q in self.flat:
+                e2 = q['el']
+                if q['order'] <= f['order'] or q['id'] in mine or f['id'] in {z['id'] for z in chain(q)} or e2.get('dim') or not (e2.get('picture') or e2.get('part') or e2.get('fill')): continue
+                u = q['vis']; ow = min(v[0] + v[2], u[0] + u[2]) - max(v[0], u[0]); oh = min(v[1] + v[3], u[1] + u[3]) - max(v[1], u[1])
+                if ow > 0 and oh > 0 and ow * oh >= 0.2 * v[2] * v[3]:
+                    self.note('drawn over a control', f['name'], f'"{q["name"]}", drawn later, covers {round(100 * ow * oh / (v[2] * v[3]))}% of it'); break
+        live = [t for t in touch if t[key][2] > 0 and t[key][3] > 0 and t['control'] not in dead]
+        if not sh['touch']:   # one entry per control on the computer
+            seen = set(); live = [t for t in live if not (t['control'] in seen or seen.add(t['control']))]
+        gaps = []
+        for i, a in enumerate(live):
+            best = None
+            for j, b in enumerate(live):
+                if i == j: continue
+                if a['control'] != b['control'] and nested(a['control'], b['control']):
+                    if j > i: self.note('control inside a control', f'{a["name"]} / {b["name"]}', 'one lies inside the other; the inner one\'s touch rectangle is taken out of the outer one\'s and the gap is not tested')
+                    continue
+                gp = round(sep(a[key], b[key]), 2)
+                if best is None or gp < best[1]: best = (b['name'], gp)
+                if j > i and gp < gmin - 0.01:
+                    add('touch rectangles overlap' if (gp < 0 and sh['touch']) else ('gap between touch rectangles, pt' if sh['touch'] else 'gap between controls, px'),
+                        f'{a["name"]} / {b["name"]}', gp, f'>= {gmin}', False)
+            a['nearest'] = list(best) if best else None
+            if best: gaps.append(best[1])
+        if gaps: add('smallest gap between ' + ('touch rectangles, pt' if sh['touch'] else 'controls, px'), 'screen', min(gaps), f'>= {gmin}', min(gaps) >= gmin - 0.01)
+        # ---- notes on placeholders and scroll bars
+        ph = sorted(p for p, v in self.used.items() if v)
+        if ph: self.note('placeholder parts used', 'screen', f'{len(ph)}: ' + ', '.join(ph))
+        bars = [dict(name=f['name'], **f['scrollbar']) for f in self.flat if f.get('scrollbar')]
+        misses = [c for c in checks if not c['ok']]
+        return dict(layout=self.name, file=os.path.relpath(self.path, ROOT), screen=self.L.get('screen'), screen_id=self.L.get('screen_id'), shape=self.L['shape'], pt=[W, H], px=px, px_per_pt=k,
+                    text_scale=self.ts, design_box=sh['design_box'], touch_checked=sh['touch'], result='PASS' if not misses else 'MISS', misses=len(misses),
+                    checks=checks, notes=self.notes, proposals=self.L.get('proposals', []), controls=controls, touch=touch, texts=texts, scrollbars=bars,
+                    parts_used=sorted(self.used), placeholders_used=ph)
+
+    def report(self, r):
+        u = 'px' if r['shape'] == 'computer' else 'pt'; db = r['design_box']
+        o = [f'# {r["layout"]}: {r["result"]}' + (f' ({r["misses"]} miss(es))' if r['misses'] else ''), '',
+             f'Screen `{r["screen"]}`, shape `{r["shape"]}`: {r["pt"][0]} x {r["pt"][1]} pt at {r["px_per_pt"]} px per pt; picture `{r.get("picture")}` {r["px"][0]} x {r["px"][1]} px. '
+             f'Design box: x {db[0]} to {db[2]}, y {db[1]} to {db[3]}. Text scale {r["text_scale"]:g}. Touch rectangles checked: {"yes" if r["touch_checked"] else "no (not a touch shape)"}. '
+             f'Drawn in {r.get("seconds", "?")} s.', '']
+        if r['misses']:
+            o += ['## Misses', '', '| check | element | measured | asked |', '|---|---|---|---|']
+            o += [f'| {c["check"]} | {c["element"]} | {c["measured"]} | {c["asked"]} |' for c in r['checks'] if not c['ok']] + ['']
+        if r['notes']:
+            o += ['## Notes (not misses)', '', '| note | element | what |', '|---|---|---|'] + [f'| {n["note"]} | {n["element"]} | {n["text"]} |' for n in r['notes']] + ['']
+        if r['proposals']: o += ['## Proposals of the layout writer', ''] + [f'- {p}' for p in r['proposals']] + ['']
+        o += ['## Controls', '', f'| control | role | layout box x, y, w, h | drawn w x h ({u}), measured on | asked | touch rectangle(s) x, y, w, h | cut by its list |', '|---|---|---|---|---|---|---|']
+        for c in r['controls']:
+            if c.get('measured') is False:
+                o.append(f'| {c["name"]} | {c["role"]} | {", ".join(g(v) for v in c["box"])} | not measured | | | {c["cut"] * 100:.0f}% |'); continue
+            tr = '; '.join(', '.join(g(v) for v in t) for t in c.get('touch', [])) if r['touch_checked'] else 'not checked'
+            o.append(f'| {c["name"]} | {c["role"]} | {", ".join(g(v) for v in c["box"])} | {c["drawn"][0]:.2f} x {c["drawn"][1]:.2f}, {c["drawn_from"]} | {c["asked"]} | {tr or "the row it sits in"} | {c["cut"] * 100:.0f}% |')
+        o += ['', '## Text', '', f'| element | words | key | style | size ({u}) | capital height | typeface file, weight | width used / room | lines | overflow | contrast (asked) |', '|---|---|---|---|---|---|---|---|---|---|---|']
+        for t in r['texts']:
+            c = t['contrast']; cc = f'{c["ratio"]} to 1, {c["face"]} on {c["ground"]} ({t["contrast_asked"]})' if c else (t['contrast_note'] or '')
+            o.append(f'| {t["name"]} | {t["text"]} | {t["key"] or ("free" if t["free"] else "none")} | {t["style"]} | {t["pt"]:g} | {t["cap"]} | {t["font"]}, {t["weight"]} | {t["width"]} / {t["room_w"]} | '
+                     f'{t["lines_used"]} of {t["lines_allowed"]} | {max(t["over_x"], t["over_y"]):g} | {cc} |')
+        if r['scrollbars']:
+            o += ['', '## Scroll bars (drawn by rule)', '', '| list | bar width | track | thumb length | thumb from top | content height | scrolled |', '|---|---|---|---|---|---|---|']
+            o += [f'| {b["name"]} | {b["w"]} | {b["track_h"]:g} | {b["thumb_h"]:g} | {b["thumb_y"]:g} | {b["content_h"]:g} | {b["scroll"]:g} |' for b in r['scrollbars']]
+        o += ['', '## All checks', '', '| check | element | measured | asked | ok |', '|---|---|---|---|---|']
+        o += [f'| {c["check"]} | {c["element"]} | {c["measured"]} | {c["asked"]} | {"yes" if c["ok"] else "NO"} |' for c in r['checks']]
+        return '\n'.join(o) + '\n'
+
+
+def find_chrome(arg):
+    if arg: return arg
+    if os.environ.get('COMPOSE_CHROME'): return os.environ['COMPOSE_CHROME']
+    c = sorted(glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome')))
+    return c[-1] if c else None      # None: let Playwright use the browser it installed
+
+
+def load_env(args):
+    S = jload(os.path.abspath(args.styles)); R = jload(os.path.abspath(args.rules)); sd = os.path.dirname(os.path.abspath(args.styles)); caps = {}
+    from fontTools.ttLib import TTFont
+    for fam, f in S['fonts'].items():
+        fp = os.path.join(sd, f['file'])
+        if not os.path.exists(fp): raise LayoutError(f'font file missing: {fp}')
+        t = TTFont(fp); caps[fam] = t['OS/2'].sCapHeight / t['head'].unitsPerEm
+    return dict(S=S, R=R, styles_dir=sd, caps=caps)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='Compose screens from kit parts, a typeface and painted art; check them against the size rules.')
+    ap.add_argument('layouts', nargs='+'); ap.add_argument('--out', default=os.path.join(ROOT, 'out'))
+    ap.add_argument('--parts', default=os.path.join(ROOT, 'parts')); ap.add_argument('--styles', default=os.path.join(ROOT, 'styles.json'))
+    ap.add_argument('--rules', default=os.path.join(ROOT, 'rules.json')); ap.add_argument('--chrome', default=None)
+    ap.add_argument('--repo', default=None, help='the repo root: a picture path may be given from it (references/...). Default: $DK_REPO, else /home/user/workspace/tdr_r6')
+    ap.add_argument('--format', default='webp', choices=('webp', 'jpg', 'png'), help='picture format (default webp, quality 92)')
+    ap.add_argument('--text-scale', type=float, default=None, help='1.25 or 1.5: every text drawn larger by that factor, same checks')
+    ap.add_argument('--touch', action='store_true', help='also write <name>_touch.<format> with the touch rectangles and the design box drawn')
+    ap.add_argument('--keep-metal', action='store_true', help='keep the metal renders the sizes are read from')
+    ap.add_argument('--keep-html', action='store_true', help='keep the page that was drawn, to open in a browser')
+    ap.add_argument('--quiet', action='store_true', help='print misses only, not notes')
+    args = ap.parse_args(argv)
+    if args.repo is None:
+        up = ROOT; found = None       # the tool inside the repo (research/round7/compose): the nearest folder above it that holds game-plan/
+        for _ in range(6):
+            up = os.path.dirname(up)
+            if os.path.exists(os.path.join(up, 'game-plan', 'GAME-PLAN-text.md')): found = up; break
+        args.repo = os.environ.get('DK_REPO') or found or ('/home/user/workspace/tdr_r6' if os.path.isdir('/home/user/workspace/tdr_r6') else None)
+    if args.repo: os.environ['DK_REPO'] = os.path.abspath(args.repo)
+    if ROOT not in sys.path: sys.path.insert(0, ROOT)
+    tmp = tempfile.mkdtemp(prefix='dkcompose_'); bad = 0; errors = 0; t0 = time.time(); n = 0
+    try:
+        env = load_env(args); kit = Kit(args.parts, tmp)
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            exe = find_chrome(args.chrome); la = ['--allow-file-access-from-files']
+            br = pw.chromium.launch(executable_path=exe, args=la) if exe else pw.chromium.launch(args=la)
+            for p in args.layouts:
+                try:
+                    c = Composer(p, args, kit, env); r = c.run(br, args.out)
+                except LayoutError as e:
+                    print('ERROR', e, file=sys.stderr); errors += 1; continue
+                n += 1
+                print(f'{r["result"]}  {r["layout"]}  {r["px"][0]}x{r["px"][1]} px  {len(r["controls"])} controls, {len(r["texts"])} texts, {len(r["checks"])} checks, {len(r["notes"])} notes, {r["seconds"]} s')
+                for ch in r['checks']:
+                    if not ch['ok']: print(f'   MISS  {ch["check"]}: {ch["element"]}: {ch["measured"]} (asked {ch["asked"]})')
+                if not args.quiet:
+                    for nt in r['notes']: print(f'   NOTE  {nt["note"]}: {nt["element"]}: {nt["text"]}')
+                bad += r['misses']
+                # the plates drawn for this layout are dropped, so a long run does not fill the disk
+                for key, v in list(kit.cache.items()):
+                    if key[0] in ('p', 'f'):
+                        try: os.remove(v[0])
+                        except OSError: pass
+                        del kit.cache[key]
+            br.close()
+        if n > 1: print(f'{n} layouts in {time.time() - t0:.1f} s ({(time.time() - t0) / n:.1f} s each, browser start included)')
+    except LayoutError as e:
+        print('ERROR', e, file=sys.stderr); errors += 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return 2 if errors else (1 if bad else 0)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

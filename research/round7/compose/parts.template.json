@@ -1,0 +1,676 @@
+{
+ "badge": {
+  "states": {
+   "iron": "badge.iron",
+   "gold": "badge.gold"
+  },
+  "default_state": "iron"
+ },
+ "badge.gold": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.604,
+   0.604
+  ]
+ },
+ "badge.iron": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.604,
+   0.604
+  ]
+ },
+ "banner.danger": {
+  "kind": "plate",
+  "effect": "plate_shadow",
+  "caps_of_height": [
+   0.602,
+   0.602
+  ]
+ },
+ "bar.boss.dread": {
+  "kind": "frame",
+  "band": 14,
+  "slice_pt": 6,
+  "corner_of_width": 0.0225
+ },
+ "bar.boss.notch": {
+  "kind": "piece"
+ },
+ "bar.boss.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.288,
+   0.288
+  ]
+ },
+ "bar.boss.twin": {
+  "kind": "piece"
+ },
+ "bar.escape.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.208,
+   0.208
+  ]
+ },
+ "bar.fill.cyan": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.167,
+   0.167
+  ]
+ },
+ "bar.fill.gold": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.167,
+   0.167
+  ]
+ },
+ "bar.fill.red": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.167,
+   0.167
+  ]
+ },
+ "bar.groove.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "bar.health.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.231,
+   0.231
+  ]
+ },
+ "bar.xp.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.25,
+   0.25
+  ]
+ },
+ "bubble.count": {
+  "kind": "piece"
+ },
+ "button.danger": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.302,
+   0.302
+  ]
+ },
+ "button.gold": {
+  "kind": "plate",
+  "effect": "glow_gold",
+  "effect_shadow": true,
+  "label": "dark",
+  "caps_of_height": [
+   0.374,
+   0.374
+  ]
+ },
+ "button.iconbox": {
+  "kind": "frame",
+  "slice_pt": 10,
+  "floor_fill": "#17130f",
+  "floor_inset": 0.5,
+  "effect": "plate_shadow",
+  "fixed": true,
+  "corner_of_width": 0.064
+ },
+ "button.iron": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.302,
+   0.302
+  ]
+ },
+ "button.iron.way2": {
+  "copy_of": "button.iron",
+  "face_from": "floor.iron"
+ },
+ "button.small": {
+  "states": {
+   "iron": "button.small.iron",
+   "gold": "button.small.gold"
+  },
+  "default_state": "iron"
+ },
+ "button.small.gold": {
+  "kind": "plate",
+  "effect": "glow_gold_soft",
+  "effect_shadow": true,
+  "label": "dark",
+  "caps_of_height": [
+   0.374,
+   0.374
+  ]
+ },
+ "button.small.iron": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.302,
+   0.302
+  ]
+ },
+ "button.warn": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.302,
+   0.302
+  ]
+ },
+ "cap.bumper": {
+  "kind": "piece"
+ },
+ "cap.dpad": {
+  "kind": "piece"
+ },
+ "cap.round": {
+  "kind": "piece"
+ },
+ "cap.small": {
+  "kind": "piece"
+ },
+ "cap.stick": {
+  "kind": "piece"
+ },
+ "cap.trigger": {
+  "kind": "piece"
+ },
+ "card.frame.cosmetic": {
+  "states": {
+   "frame 1": "card.frame.cosmetic.1",
+   "frame 2": "card.frame.cosmetic.2",
+   "frame 3": "card.frame.cosmetic.3",
+   "frame 4": "card.frame.cosmetic.4",
+   "frame 5": "card.frame.cosmetic.5",
+   "frame 6": "card.frame.cosmetic.6"
+  },
+  "default_state": "frame 1"
+ },
+ "card.frame.cosmetic.1": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.cosmetic.2": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.cosmetic.3": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.cosmetic.4": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.cosmetic.5": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.cosmetic.6": {
+  "kind": "frame",
+  "band": 18,
+  "floor": "floor.parchment",
+  "slice_pt": 9,
+  "corner_of_width": 0.0401
+ },
+ "card.frame.dark": {
+  "kind": "frame",
+  "slice_pt": 5.04,
+  "floor": "floor.iron",
+  "floor_inset": 0.5,
+  "corner_of_width": 0.0092
+ },
+ "card.frame.default": {
+  "kind": "frame",
+  "slice_pt": 11,
+  "floor": "floor.parchment",
+  "floor_inset": 0.3,
+  "effect": "plate_shadow",
+  "corner_of_width": 0.0259
+ },
+ "card.frame.evolved": {
+  "kind": "frame",
+  "band": 22,
+  "effect": "glow_gold",
+  "floor": "floor.iron",
+  "slice_pt": 11,
+  "corner_of_width": 0.0427
+ },
+ "card.frame.gold": {
+  "kind": "frame",
+  "band": 18,
+  "effect": "glow_gold_soft",
+  "floor": "floor.iron",
+  "slice_pt": 9,
+  "corner_of_width": 0.024
+ },
+ "chip": {
+  "states": {
+   "selected": "chip.selected",
+   "unselected": "chip.unselected"
+  },
+  "default_state": "unselected"
+ },
+ "chip.selected": {
+  "kind": "plate",
+  "effect": "glow_gold_soft",
+  "label": "dark",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "chip.unselected": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "divider": {
+  "kind": "piece"
+ },
+ "field.text": {
+  "kind": "frame",
+  "band": 12,
+  "floor_fill": "#0d0b09",
+  "slice_pt": 7,
+  "corner_of_width": 0.0203
+ },
+ "fill.goldleaf": {
+  "kind": "floor",
+  "px_per_pt": 2,
+  "px_per_pt_at_width": [
+   2,
+   1536
+  ]
+ },
+ "floor.iron": {
+  "kind": "floor",
+  "px_per_pt": 2,
+  "px_per_pt_at_width": [
+   2,
+   1536
+  ]
+ },
+ "floor.parchment": {
+  "kind": "floor",
+  "px_per_pt": 2,
+  "px_per_pt_at_width": [
+   2,
+   1536
+  ]
+ },
+ "frame.ready": {
+  "kind": "frame",
+  "band": 14,
+  "effect": "glow_gold",
+  "fixed": true,
+  "slice_pt": 4,
+  "corner_of_width": 0.1053
+ },
+ "header.bar": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.179,
+   0.179
+  ]
+ },
+ "header.plate": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.296,
+   0.296
+  ]
+ },
+ "icon.boss_skull": {
+  "kind": "piece"
+ },
+ "icon.coin": {
+  "kind": "piece"
+ },
+ "icon.gear": {
+  "kind": "piece"
+ },
+ "icon.pause": {
+  "kind": "piece"
+ },
+ "icon.quit": {
+  "kind": "piece"
+ },
+ "icon.restart": {
+  "kind": "piece"
+ },
+ "icon.resume": {
+  "kind": "piece"
+ },
+ "key.square": {
+  "kind": "piece"
+ },
+ "key.wide": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.312,
+   0.312
+  ]
+ },
+ "knob.round": {
+  "kind": "piece",
+  "effect": "plate_shadow"
+ },
+ "node": {
+  "states": {
+   "cleared": "node.cleared",
+   "current": "node.current",
+   "open": "node.open",
+   "locked": "node.locked"
+  },
+  "default_state": "open"
+ },
+ "node.badge": {
+  "kind": "piece"
+ },
+ "node.cleared": {
+  "kind": "piece",
+  "effect": "plate_shadow"
+ },
+ "node.current": {
+  "kind": "piece",
+  "effect": "glow_gold"
+ },
+ "node.locked": {
+  "kind": "piece",
+  "effect": "plate_shadow"
+ },
+ "node.open": {
+  "kind": "piece",
+  "effect": "plate_shadow"
+ },
+ "panel.crest": {
+  "kind": "piece"
+ },
+ "panel.frame": {
+  "kind": "frame",
+  "slice_pt": 35,
+  "floor": "floor.iron",
+  "floor_inset": 0.3,
+  "effect": "panel_shadow",
+  "corner_of_width": 0.066
+ },
+ "panel.parchment.frame": {
+  "kind": "frame",
+  "slice_pt": 11,
+  "floor": "floor.parchment",
+  "floor_inset": 0.3,
+  "effect": "plate_shadow",
+  "corner_of_width": 0.0259
+ },
+ "path.dash": {
+  "states": {
+   "travelled": "path.dash.travelled",
+   "ahead": "path.dash.ahead"
+  },
+  "default_state": "ahead"
+ },
+ "path.dash.ahead": {
+  "kind": "piece"
+ },
+ "path.dash.travelled": {
+  "kind": "piece"
+ },
+ "pill.dark": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "pips": {
+  "states": {
+   "diamond filled": "pips.diamond.filled",
+   "diamond empty": "pips.diamond.empty",
+   "star filled": "pips.star.filled",
+   "star empty": "pips.star.empty",
+   "dot filled": "pips.dot.filled",
+   "dot empty": "pips.dot.empty",
+   "square filled": "pips.square.filled",
+   "square empty": "pips.square.empty"
+  },
+  "default_state": "diamond filled"
+ },
+ "pips.diamond.empty": {
+  "kind": "piece"
+ },
+ "pips.diamond.filled": {
+  "kind": "piece"
+ },
+ "pips.dot.empty": {
+  "kind": "piece"
+ },
+ "pips.dot.filled": {
+  "kind": "piece"
+ },
+ "pips.square.empty": {
+  "kind": "piece"
+ },
+ "pips.square.filled": {
+  "kind": "piece"
+ },
+ "pips.star.empty": {
+  "kind": "piece"
+ },
+ "pips.star.filled": {
+  "kind": "piece"
+ },
+ "plaque.land": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.296,
+   0.296
+  ]
+ },
+ "plate.pointed": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "plate.row": {
+  "kind": "frame",
+  "slice_pt": 5.04,
+  "floor": "floor.iron",
+  "floor_inset": 0.5,
+  "corner_of_width": 0.0058
+ },
+ "plate.stat": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.296,
+   0.296
+  ]
+ },
+ "ribbon.caption": {
+  "kind": "frame",
+  "band": 10,
+  "floor_fill": "rgba(12,10,8,.82)",
+  "slice_pt": 6,
+  "corner_of_width": 0.0175
+ },
+ "ribbon.red": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.312,
+   0.312
+  ]
+ },
+ "ring.medallion": {
+  "kind": "piece"
+ },
+ "scroll": {
+  "states": {
+   "track": "scroll.track",
+   "thumb": "scroll.thumb"
+  },
+  "default_state": "track"
+ },
+ "scroll.thumb": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "scroll.track": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "seal": {
+  "kind": "piece"
+ },
+ "section.strip": {
+  "states": {
+   "iron": "section.strip.iron",
+   "gold": "section.strip.gold"
+  },
+  "default_state": "iron"
+ },
+ "section.strip.gold": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.602,
+   0.602
+  ]
+ },
+ "section.strip.iron": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.602,
+   0.602
+  ]
+ },
+ "slot": {
+  "kind": "frame",
+  "slice_pt": 4.48,
+  "floor_fill": "#15110d",
+  "floor_inset": 0.5,
+  "fixed": true,
+  "corner_of_width": 0.0427
+ },
+ "stepper.plate": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.6,
+   0.6
+  ]
+ },
+ "stick.knob": {
+  "kind": "piece"
+ },
+ "stick.ring": {
+  "kind": "piece"
+ },
+ "tab": {
+  "states": {
+   "selected": "tab.selected",
+   "unselected": "tab.unselected"
+  },
+  "default_state": "unselected"
+ },
+ "tab.selected": {
+  "kind": "plate",
+  "effect": "glow_gold_soft",
+  "effect_shadow": true,
+  "label": "dark",
+  "caps_of_height": [
+   0.39,
+   0.468
+  ]
+ },
+ "tab.unselected": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "caps_of_height": [
+   0.253,
+   0.253
+  ]
+ },
+ "timer.flourish": {
+  "kind": "piece"
+ },
+ "toggle.track": {
+  "states": {
+   "off": "toggle.track.off",
+   "on": "toggle.track.on"
+  },
+  "default_state": "off"
+ },
+ "toggle.track.off": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "toggle.track.on": {
+  "kind": "plate",
+  "caps_of_height": [
+   0.5,
+   0.5
+  ]
+ },
+ "tooltip": {
+  "kind": "frame",
+  "band": 16,
+  "effect": "plate_shadow",
+  "floor_fill": "#16120d",
+  "slice_pt": 8,
+  "corner_of_width": 0.0408
+ },
+ "tooltip.pointer": {
+  "kind": "piece"
+ },
+ "well.art": {
+  "kind": "frame",
+  "band": 12,
+  "fixed": true,
+  "floor_fill": "#0f0c0a",
+  "slice_pt": 6,
+  "corner_of_width": 0.0536
+ }
+}
