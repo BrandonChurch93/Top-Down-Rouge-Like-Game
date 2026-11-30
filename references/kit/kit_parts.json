@@ -1,5 +1,5 @@
 {
- "note": "Kit parts order, version 2: in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246). Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+ "note": "Kit parts order, version 3: in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20 and G21, G22. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
  "shapes": {
   "upright_phone": "393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818",
   "sideways_phone": "852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
@@ -21,20 +21,36 @@
   "dim layer": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR-K2 (4))."
  },
  "summary": {
-  "parts": 67,
-  "states": 171,
-  "states_painted": 82,
-  "painted_pieces": 89,
-  "kit_pictures": 30,
-  "icon_pictures": 9,
-  "small_icons": 84,
+  "parts": 64,
+  "states": 164,
+  "states_painted": 79,
+  "painted_pieces": 86,
+  "kit_pictures": 25,
+  "icon_pictures": 10,
+  "small_icons": 83,
   "medals": 9,
   "icons_cut_from_passed_sheets": 30,
   "icons_standing_cut_outs": 24,
-  "pieces_whose_run_cannot_fit_one_picture": 34,
+  "pickup_reference_drawings": 1,
+  "freed_picture_numbers": [
+   "K10",
+   "K11",
+   "K12",
+   "K16",
+   "K25",
+   "K27"
+  ],
+  "pieces_by_way": {
+   "own run, fixed or floor": 55,
+   "G22 way 1": 5,
+   "G22 way 2": 2,
+   "G22 way 3": 8,
+   "G22 way 4": 16
+  },
+  "pieces_left_not_met": 0,
   "pieces_whose_run_has_under_10_percent_spare": 5,
-  "states_by_code": 89,
-  "generator_pictures": 39
+  "states_by_code": 85,
+  "generator_pictures": 35
  },
  "pictures": [
   {
@@ -56,11 +72,12 @@
     1672,
     941
    ],
-   "filled": 0.54,
+   "filled": 0.48,
    "pieces": [
-    "divider:divider 1576x180",
+    "divider:divider 1080x180",
     "header.plate:plate 1576x180",
-    "header.bar:bar 1576x180"
+    "tooltip:plate 760x320",
+    "tooltip:pointer 200x180"
    ]
   },
   {
@@ -72,8 +89,8 @@
    ],
    "filled": 0.48,
    "pieces": [
-    "section.strip:iron 1576x180",
-    "section.strip:gold 1576x180",
+    "section.strip:iron 1576x182",
+    "section.strip:gold 1576x182",
     "node.badge:badge 230x230",
     "bar.boss.notch:notch 180x340",
     "timer.flourish:flourish 340x200"
@@ -136,11 +153,14 @@
     1672,
     941
    ],
-   "filled": 0.5,
+   "filled": 0.58,
    "pieces": [
     "slot:slot 400x400",
     "well.art:well 580x580",
-    "bar.boss.track:track 1576x180"
+    "bar.boss.track:track 600x180",
+    "scroll:track 180x540",
+    "scroll:thumb 180x540",
+    "bar.xp.track:track 650x180"
    ]
   },
   {
@@ -150,60 +170,12 @@
     1672,
     941
    ],
-   "filled": 0.53,
+   "filled": 0.57,
    "pieces": [
     "plate.stat:plate 1576x180",
     "chip:unselected 1260x220",
-    "chip:selected 1260x220"
-   ]
-  },
-  {
-   "picture": "K10",
-   "key_colour": "green #00FF00",
-   "canvas_px": [
-    1536,
-    1024
-   ],
-   "filled": 0.4,
-   "pieces": [
-    "panel.crest:crest 1400x380",
-    "seal:seal 320x320"
-   ]
-  },
-  {
-   "picture": "K11",
-   "key_colour": "magenta #FF00FF",
-   "canvas_px": [
-    1672,
-    941
-   ],
-   "filled": 0.46,
-   "pieces": [
-    "tooltip:plate 760x320",
-    "tooltip:pointer 200x180",
-    "pill.dark:pill 1130x190",
-    "pips:diamond_filled 180x180",
-    "pips:diamond_empty 180x180",
-    "pips:star_filled 180x180",
-    "pips:star_empty 180x180",
-    "pips:dot_filled 180x180",
-    "pips:dot_empty 180x180",
-    "path.dash:travelled 240x180"
-   ]
-  },
-  {
-   "picture": "K12",
-   "key_colour": "magenta #FF00FF",
-   "canvas_px": [
-    1672,
-    941
-   ],
-   "filled": 0.4,
-   "pieces": [
-    "plate.pointed:plate 1576x180",
-    "frame.ready:frame 400x400",
-    "bubble.count:bubble 230x230",
-    "key.wide:cap 720x190"
+    "chip:selected 1260x220",
+    "bubble.count:bubble 230x230"
    ]
   },
   {
@@ -250,32 +222,19 @@
    ]
   },
   {
-   "picture": "K16",
-   "key_colour": "magenta #FF00FF",
-   "canvas_px": [
-    1672,
-    941
-   ],
-   "filled": 0.54,
-   "pieces": [
-    "bar.health.track:track 1576x180",
-    "bar.xp.track:track 1576x180",
-    "bar.fill.cyan:fill 1576x180"
-   ]
-  },
-  {
    "picture": "K17",
    "key_colour": "magenta #FF00FF",
    "canvas_px": [
-    1672,
-    941
+    1536,
+    1024
    ],
-   "filled": 0.66,
+   "filled": 0.54,
    "pieces": [
-    "bar.boss.dread:band 1576x180",
+    "bar.boss.dread:band 630x210",
     "bar.boss.twin:divider 230x290",
-    "bar.escape.track:track 1576x180",
-    "plate.row:row 1200x340"
+    "bar.escape.track:track 600x180",
+    "plate.row:row 1200x340",
+    "key.wide:cap 720x190"
    ]
   },
   {
@@ -285,13 +244,14 @@
     1672,
     941
    ],
-   "filled": 0.61,
+   "filled": 0.63,
    "pieces": [
     "knob.round:knob 180x180",
     "toggle.track:off 390x204",
     "toggle.track:on 390x204",
     "stepper.plate:plate 1576x236",
-    "ribbon.caption:ribbon 1300x300"
+    "ribbon.caption:ribbon 1300x300",
+    "path.dash:travelled 240x180"
    ]
   },
   {
@@ -301,11 +261,10 @@
     1672,
     941
    ],
-   "filled": 0.55,
+   "filled": 0.46,
    "pieces": [
-    "ribbon.red:ribbon 1576x180",
-    "banner.danger:banner 1576x192",
-    "bar.fill.red:fill 1576x180"
+    "ribbon.red:ribbon 1576x202",
+    "banner.danger:banner 1576x255"
    ]
   },
   {
@@ -315,9 +274,10 @@
     1536,
     1024
    ],
-   "filled": 0.33,
+   "filled": 0.39,
    "pieces": [
-    "card.frame.evolved:frame 720x720"
+    "card.frame.evolved:frame 720x720",
+    "seal:seal 320x320"
    ]
   },
   {
@@ -363,25 +323,26 @@
    "picture": "K24",
    "key_colour": "green #00FF00",
    "canvas_px": [
-    1536,
-    1024
+    1672,
+    941
    ],
-   "filled": 0.29,
+   "filled": 0.63,
    "pieces": [
     "node:cleared 340x340",
     "node:current 340x340",
     "node:open 340x340",
-    "node:locked 340x340"
+    "node:locked 340x340",
+    "panel.crest:crest 1400x380"
    ]
   },
   {
    "picture": "K26",
    "key_colour": "magenta #FF00FF",
    "canvas_px": [
-    1536,
-    1024
+    1672,
+    941
    ],
-   "filled": 0.44,
+   "filled": 0.54,
    "pieces": [
     "cap.round:cap 300x300",
     "cap.bumper:cap 440x250",
@@ -389,20 +350,8 @@
     "cap.small:cap 320x220",
     "cap.stick:cap 320x320",
     "cap.dpad:cap 320x320",
-    "key.square:cap 300x300"
-   ]
-  },
-  {
-   "picture": "K27",
-   "key_colour": "magenta #FF00FF",
-   "canvas_px": [
-    1024,
-    1536
-   ],
-   "filled": 0.33,
-   "pieces": [
-    "scroll:track 180x1440",
-    "scroll:thumb 180x1440"
+    "key.square:cap 300x300",
+    "frame.ready:frame 400x400"
    ]
   },
   {
@@ -424,11 +373,12 @@
     1672,
     941
    ],
-   "filled": 0.63,
+   "filled": 0.52,
    "pieces": [
-    "bar.fill.gold:fill 1576x180",
-    "bar.groove.track:track 1576x180",
-    "plaque.land:plaque 1576x268"
+    "bar.groove.track:track 540x180",
+    "plaque.land:plaque 1576x268",
+    "bar.health.track:track 1090x180",
+    "plate.pointed:plate 600x180"
    ]
   },
   {
@@ -438,22 +388,30 @@
     1536,
     1024
    ],
-   "filled": 0.31,
+   "filled": 0.57,
    "pieces": [
     "badge:iron 1340x180",
-    "badge:gold 1340x180"
+    "badge:gold 1340x180",
+    "pill.dark:pill 1130x190",
+    "pips:diamond_filled 180x180",
+    "pips:diamond_empty 180x180",
+    "pips:star_filled 180x180",
+    "pips:star_empty 180x180",
+    "pips:dot_filled 180x180",
+    "pips:dot_empty 180x180"
    ]
   },
   {
    "picture": "K31",
    "key_colour": "magenta #FF00FF",
    "canvas_px": [
-    1536,
-    1024
+    1024,
+    1536
    ],
-   "filled": 0.51,
+   "filled": 0.68,
    "pieces": [
-    "ring.medallion:ring 900x900"
+    "ring.medallion:ring 900x900",
+    "header.bar:bar 680x390"
    ]
   }
  ],
@@ -544,13 +502,14 @@
    "source": "none (STATED GAME-PLAN-systems line 181: no status icon is drawn on any sheet so far). Each in its element's hue and bold enough for the small size over a foe; not the element icon made small. Told apart by shape. No icon for Smite or Freeze (G2)"
   },
   {
-   "cls": "Supplies card picture",
+   "cls": "Roast Haunch (the healing pickup and the Heal card's picture)",
    "count": 1,
-   "label": "STATED G6. MEASURED by me on the Round 3 PA4 picture: it holds no Roast Haunch",
+   "label": "STATED G21, G6",
    "names": [
-    "Roast Haunch (drawn as an item icon, with PA4 passed in)"
+    "Roast Haunch"
    ],
-   "source": "G6 asks: cut from PA4 if it cuts clean at icon size, else drawn again as an item icon with PA4 passed in. MEASURED (I opened `Round 3 PA4 - Clean`, 1672 x 941): PA4's healing pickup is a red heart-shaped glass vial with a cork, not a haunch; the other four are a magnet, a bomb and two chests. The vial is a clean cut-out already (283 x 375 px, clear background). So a Roast Haunch must be drawn; it is counted here. If the Heal card may show the vial, it is cut from PA4 and this icon is not ordered. The Gold card uses `coin stack`."
+   "source": "none. The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours).",
+   "order": "one new drawing, alone on its own picture (PROPOSAL; G21 allows alone or a picture of fewer cells): warm brown meat on a bone, no red. It is drawn at pickup paint size, in a cell at least 512 px (MEASURED: the vial cut from PA4 is 283 x 375 px, so the haunch is no smaller than a passed pickup), in the view and style of the passed pickup sheet PA4, which is handed in as the look picture (PROPOSAL). This one drawing is the pickup's reference on the field and the Heal card's picture. It is not one of twelve on an icon picture."
   },
   {
    "cls": "Button icons",
@@ -644,178 +603,6 @@
    "source": "none (seen only inside UI79-1_m1)"
   }
  ],
- "runs_not_met": [
-  {
-   "part": "panel.frame",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 4.0 times (sides) on the largest use"
-  },
-  {
-   "part": "panel.parchment.frame",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.8 times (top and bottom) and 3.5 times (sides) on the largest use"
-  },
-  {
-   "part": "divider",
-   "piece": "divider",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 3.1 times on the widest use"
-  },
-  {
-   "part": "header.bar",
-   "piece": "bar",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.6 times on the widest use"
-  },
-  {
-   "part": "section.strip",
-   "piece": "iron",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.8 times on the widest use"
-  },
-  {
-   "part": "section.strip",
-   "piece": "gold",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.8 times on the widest use"
-  },
-  {
-   "part": "tooltip",
-   "piece": "plate",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.6 times (top and bottom) and 1.8 times (sides) on the largest use"
-  },
-  {
-   "part": "bar.health.track",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.2 times on the widest use"
-  },
-  {
-   "part": "bar.fill.red",
-   "piece": "fill",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 5.1 times on the widest use"
-  },
-  {
-   "part": "bar.xp.track",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 12.1 times on the widest use"
-  },
-  {
-   "part": "bar.fill.cyan",
-   "piece": "fill",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 17.8 times on the widest use"
-  },
-  {
-   "part": "bar.boss.track",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 3.6 times on the widest use"
-  },
-  {
-   "part": "bar.boss.dread",
-   "piece": "band",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.1 times on the widest use"
-  },
-  {
-   "part": "bar.escape.track",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 7.3 times on the widest use"
-  },
-  {
-   "part": "bar.fill.gold",
-   "piece": "fill",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 11.6 times on the widest use"
-  },
-  {
-   "part": "bar.groove.track",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 5.3 times on the widest use"
-  },
-  {
-   "part": "scroll",
-   "piece": "track",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 15.2 times on the widest use"
-  },
-  {
-   "part": "scroll",
-   "piece": "thumb",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 7.6 times on the widest use"
-  },
-  {
-   "part": "field.text",
-   "piece": "field",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.5 times (top and bottom) and 5.4 times (sides) on the largest use"
-  },
-  {
-   "part": "ribbon.red",
-   "piece": "ribbon",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.6 times on the widest use"
-  },
-  {
-   "part": "plate.pointed",
-   "piece": "plate",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.4 times on the widest use"
-  },
-  {
-   "part": "ribbon.caption",
-   "piece": "ribbon",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.3 times (top and bottom) and 1.3 times (sides) on the largest use"
-  },
-  {
-   "part": "banner.danger",
-   "piece": "banner",
-   "what": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.3 times on the widest use"
-  },
-  {
-   "part": "card.frame.default",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.dark",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.8 times (top and bottom) and 2.8 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.gold",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.5 times (top and bottom) and 1.2 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.evolved",
-   "piece": "frame",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_1",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_2",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_3",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_4",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_5",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "card.frame.cosmetic",
-   "piece": "frame_6",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use"
-  },
-  {
-   "part": "plate.row",
-   "piece": "row",
-   "what": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.4 times (top and bottom) and 1.6 times (sides) on the largest use"
-  }
- ],
  "runs_with_short_spare": [
   {
    "part": "header.plate",
@@ -879,7 +666,10 @@
       4.0
      ],
      "plain_run": "corners about 108 px; plain top and bottom edges 1224 px long, plain side edges 712 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 4.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 4.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1224 px (top, bottom) and 712 px (sides)",
      "picture": "K01"
     }
    ],
@@ -892,7 +682,7 @@
     "ipad": "up to 720 x 640",
     "computer_px": "up to 1100 x 900"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "floor.iron",
@@ -916,6 +706,9 @@
      ],
      "plain_run": "the whole picture is plain field",
      "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
      "picture": "K04"
     }
    ],
@@ -952,6 +745,9 @@
      ],
      "plain_run": "the whole picture is plain field",
      "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
      "picture": "K05"
     }
    ],
@@ -1001,7 +797,10 @@
       3.5
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.8 times (top and bottom) and 3.5 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.8 times (top and bottom) and 3.5 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
      "picture": "K06"
     }
    ],
@@ -1014,7 +813,7 @@
     "ipad": "up to 420 x 520",
     "computer_px": "up to 520 x 640"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "panel.crest",
@@ -1039,7 +838,10 @@
      "largest_use_px": 765,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K10"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
     }
    ],
    "key_colour": "green #00FF00",
@@ -1076,7 +878,10 @@
      "largest_use_px": 132,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K10"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K20"
     }
    ],
    "key_colour": "green #00FF00",
@@ -1107,15 +912,18 @@
      "piece": "divider",
      "kind": "plate",
      "paint_px": [
-      1576,
+      1080,
       180
      ],
      "run_asked_at_6_px_per_pt": 3168,
-     "run_ordered_px": 1396,
+     "run_ordered_px": 360,
      "px_per_pt": 9.0,
-     "run_over_widest_use": 0.32,
-     "plain_run": "plain run 1396 px; each end cap about 90 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 3.1 times on the widest use",
+     "run_over_widest_use": 0.08,
+     "plain_run": "plain run 360 px; each end cap about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section; also the centre diamond, cut as its own piece and set at the middle, with a plain run on each side of it",
+     "run_rule": "G22 way 3",
      "picture": "K02"
     }
    ],
@@ -1128,7 +936,7 @@
     "ipad": "up to 480 x 20",
     "computer_px": "up to 640 x 24"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "header.plate",
@@ -1155,6 +963,9 @@
      "px_per_pt": 2.5,
      "run_over_widest_use": 1.03,
      "plain_run": "plain run 1385 px; each end cap about 95 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1385 px",
      "run_rule": "run covers the widest use with 2% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
      "picture": "K02"
     }
@@ -1168,7 +979,7 @@
     "ipad": "up to 480 x 72",
     "computer_px": "up to 560 x 88"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "header.bar",
@@ -1187,16 +998,19 @@
      "piece": "bar",
      "kind": "plate",
      "paint_px": [
-      1576,
-      180
+      680,
+      390
      ],
      "run_asked_at_6_px_per_pt": 9051,
-     "run_ordered_px": 1450,
-     "px_per_pt": 2.8,
-     "run_over_widest_use": 0.38,
-     "plain_run": "plain run 1450 px; each end cap about 62 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.6 times on the widest use",
-     "picture": "K02"
+     "run_ordered_px": 407,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 0.05,
+     "plain_run": "plain run 407 px; each end cap about 136 px",
+     "way": 2,
+     "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
+     "cutter_delivers": "two end caps that match and 407 px of plain run with its rim lines, from which code reads the rim lines and the tone of the face",
+     "run_rule": "G22 way 2",
+     "picture": "K31"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -1208,7 +1022,7 @@
     "ipad": "1024 x 64",
     "computer_px": "1920 x 72"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept"
   },
   {
    "id": "section.strip",
@@ -1232,14 +1046,17 @@
      "kind": "plate",
      "paint_px": [
       1576,
-      180
+      182
      ],
      "run_asked_at_6_px_per_pt": 3168,
-     "run_ordered_px": 1432,
-     "px_per_pt": 5.0,
-     "run_over_widest_use": 0.56,
-     "plain_run": "plain run 1432 px; each end cap about 72 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.8 times on the widest use",
+     "run_ordered_px": 1430,
+     "px_per_pt": 5.1,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1430 px; each end cap about 72 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1430 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
      "picture": "K03"
     },
     {
@@ -1247,14 +1064,17 @@
      "kind": "plate",
      "paint_px": [
       1576,
-      180
+      182
      ],
      "run_asked_at_6_px_per_pt": 3168,
-     "run_ordered_px": 1432,
-     "px_per_pt": 5.0,
-     "run_over_widest_use": 0.56,
-     "plain_run": "plain run 1432 px; each end cap about 72 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.8 times on the widest use",
+     "run_ordered_px": 1430,
+     "px_per_pt": 5.1,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1430 px; each end cap about 72 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1430 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
      "picture": "K03"
     }
    ],
@@ -1267,7 +1087,7 @@
     "ipad": "up to 480 x 36",
     "computer_px": "up to 560 x 40"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
   },
   {
    "id": "tooltip",
@@ -1304,8 +1124,11 @@
       1.8
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 640 px long, plain side edges 200 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.6 times (top and bottom) and 1.8 times (sides) on the largest use",
-     "picture": "K11"
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.6 times (top and bottom) and 1.8 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 640 px (top, bottom) and 200 px (sides)",
+     "picture": "K02"
     },
     {
      "piece": "pointer",
@@ -1317,7 +1140,10 @@
      "largest_use_px": 60,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K02"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -1329,7 +1155,7 @@
     "ipad": "up to 360 x 44 to 96",
     "computer_px": "up to 420 x 48 to 110"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind; fixed piece, scaled whole"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind; fixed piece, scaled whole. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "button.gold",
@@ -1372,6 +1198,9 @@
      "px_per_pt": 3.3,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1465 px; each end cap about 55 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1465 px",
      "run_rule": "met, painted at 3.3 px per pt, not 6, so the run fits one picture",
      "picture": "K13"
     }
@@ -1385,7 +1214,7 @@
     "ipad": "120 or more x 56",
     "computer_px": "168 or more x 78"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "button.iron",
@@ -1432,6 +1261,9 @@
      "px_per_pt": 3.5,
      "run_over_widest_use": 1.07,
      "plain_run": "plain run 1475 px; each end cap about 50 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1475 px",
      "run_rule": "run covers the widest use with 6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
      "picture": "K13"
     }
@@ -1445,7 +1277,7 @@
     "ipad": "120 or more x 52",
     "computer_px": "168 or more x 73"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "button.small.iron",
@@ -1484,6 +1316,9 @@
      "px_per_pt": 6.0,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1320 px; each end cap about 60 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1320 px",
      "run_rule": "met",
      "picture": "K14"
     }
@@ -1497,7 +1332,7 @@
     "ipad": "64 to 200 x 40, touch 48 high",
     "computer_px": "90 to 280 x 56"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "button.small.gold",
@@ -1536,6 +1371,9 @@
      "px_per_pt": 6.0,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1320 px; each end cap about 60 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1320 px",
      "run_rule": "met",
      "picture": "K14"
     }
@@ -1549,7 +1387,7 @@
     "ipad": "64 to 200 x 40, touch 48 high",
     "computer_px": "90 to 280 x 56"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "button.iconbox",
@@ -1586,6 +1424,9 @@
      "largest_use_px": 144,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K14"
     }
    ],
@@ -1641,6 +1482,9 @@
      "px_per_pt": 5.6,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1369 px; each end cap about 35 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1369 px",
      "run_rule": "met, painted at 5.6 px per pt, not 6, so the run fits one picture",
      "picture": "K15"
     },
@@ -1656,6 +1500,9 @@
      "px_per_pt": 5.6,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1369 px; each end cap about 35 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1369 px",
      "run_rule": "met, painted at 5.6 px per pt, not 6, so the run fits one picture",
      "picture": "K15"
     }
@@ -1669,7 +1516,7 @@
     "ipad": "88 or more x 52",
     "computer_px": "123 or more x 73"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "chip",
@@ -1712,6 +1559,9 @@
      "px_per_pt": 6.1,
      "run_over_widest_use": 1.09,
      "plain_run": "plain run 1040 px; each end cap about 110 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1040 px",
      "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
      "picture": "K09"
     },
@@ -1727,6 +1577,9 @@
      "px_per_pt": 6.1,
      "run_over_widest_use": 1.09,
      "plain_run": "plain run 1040 px; each end cap about 110 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1040 px",
      "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
      "picture": "K09"
     }
@@ -1740,7 +1593,7 @@
     "ipad": "56 or more x 36, touch 48 high",
     "computer_px": "78 or more x 45"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "bar.health.track",
@@ -1759,16 +1612,19 @@
      "piece": "track",
      "kind": "plate",
      "paint_px": [
-      1576,
+      1090,
       180
      ],
      "run_asked_at_6_px_per_pt": 1414,
-     "run_ordered_px": 1360,
+     "run_ordered_px": 874,
      "px_per_pt": 6.9,
-     "run_over_widest_use": 0.86,
-     "plain_run": "plain run 1360 px; each end cap about 108 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.2 times on the widest use",
-     "picture": "K16"
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 874 px; each end cap about 108 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 874 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K29"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -1780,55 +1636,7 @@
     "ipad": "about 200 x 26",
     "computer_px": "about 300 x 34"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
-  },
-  {
-   "id": "bar.fill.red",
-   "family": "bars",
-   "what": "Red fill strip with a soft gloss line and a bright leading edge. One strip serves health, boss and best-lord bars.",
-   "states": [
-    {
-     "state": "full",
-     "how": "painted"
-    },
-    {
-     "state": "lag ghost",
-     "how": "by code"
-    },
-    {
-     "state": "low pulse",
-     "how": "by code"
-    }
-   ],
-   "screens": "HUD health, boss bar and every variant, Defeat snapshot, Level detail best-lord bar",
-   "size_label": "PROPOSAL",
-   "pieces": [
-    {
-     "piece": "fill",
-     "kind": "plate",
-     "paint_px": [
-      1576,
-      180
-     ],
-     "run_asked_at_6_px_per_pt": 3507,
-     "run_ordered_px": 1468,
-     "px_per_pt": 13.8,
-     "run_over_widest_use": 0.2,
-     "plain_run": "plain run 1468 px; each end cap about 54 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 5.1 times on the widest use",
-     "picture": "K19"
-    }
-   ],
-   "key_colour": "green #00FF00",
-   "look": "UI17-1 inside box (785,45,1625,118)",
-   "exists": "only inside a frame",
-   "drawn_pt": {
-    "upright_phone": "cut to the well",
-    "sideways_phone": "cut to the well",
-    "ipad": "cut to the well",
-    "computer_px": "cut to the well"
-   },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
   },
   {
    "id": "bar.xp.track",
@@ -1847,16 +1655,19 @@
      "piece": "track",
      "kind": "plate",
      "paint_px": [
-      1576,
+      650,
       180
      ],
      "run_asked_at_6_px_per_pt": 8957,
-     "run_ordered_px": 1288,
+     "run_ordered_px": 362,
      "px_per_pt": 11.5,
-     "run_over_widest_use": 0.08,
-     "plain_run": "plain run 1288 px; each end cap about 144 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 12.1 times on the widest use",
-     "picture": "K16"
+     "run_over_widest_use": 0.02,
+     "plain_run": "plain run 362 px; each end cap about 144 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 362 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -1868,51 +1679,7 @@
     "ipad": "about 1008 x 14",
     "computer_px": "about 1900 x 16"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
-  },
-  {
-   "id": "bar.fill.cyan",
-   "family": "bars",
-   "what": "Cyan experience fill strip.",
-   "states": [
-    {
-     "state": "full",
-     "how": "painted"
-    },
-    {
-     "state": "gain flash",
-     "how": "by code"
-    }
-   ],
-   "screens": "HUD",
-   "size_label": "PROPOSAL",
-   "pieces": [
-    {
-     "piece": "fill",
-     "kind": "plate",
-     "paint_px": [
-      1576,
-      180
-     ],
-     "run_asked_at_6_px_per_pt": 8910,
-     "run_ordered_px": 1468,
-     "px_per_pt": 19.4,
-     "run_over_widest_use": 0.06,
-     "plain_run": "plain run 1468 px; each end cap about 54 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 17.8 times on the widest use",
-     "picture": "K16"
-    }
-   ],
-   "key_colour": "magenta #FF00FF",
-   "look": "UI17-1 inside box (785,140,1420,175)",
-   "exists": "only inside a frame",
-   "drawn_pt": {
-    "upright_phone": "cut to the channel",
-    "sideways_phone": "cut to the channel",
-    "ipad": "cut to the channel",
-    "computer_px": "cut to the channel"
-   },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "bar.boss.track",
@@ -1931,15 +1698,18 @@
      "piece": "track",
      "kind": "plate",
      "paint_px": [
-      1576,
+      600,
       180
      ],
      "run_asked_at_6_px_per_pt": 3583,
-     "run_ordered_px": 1342,
+     "run_ordered_px": 366,
      "px_per_pt": 9.0,
-     "run_over_widest_use": 0.27,
-     "plain_run": "plain run 1342 px; each end cap about 117 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 3.6 times on the widest use",
+     "run_over_widest_use": 0.07,
+     "plain_run": "plain run 366 px; each end cap about 117 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 366 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
      "picture": "K08"
     }
    ],
@@ -1952,7 +1722,7 @@
     "ipad": "about 420 x 20",
     "computer_px": "about 760 x 26"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "bar.boss.notch",
@@ -1977,6 +1747,9 @@
      "largest_use_px": 78,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K03"
     }
    ],
@@ -2008,15 +1781,18 @@
      "piece": "band",
      "kind": "plate",
      "paint_px": [
-      1576,
-      180
+      630,
+      210
      ],
      "run_asked_at_6_px_per_pt": 3724,
-     "run_ordered_px": 1396,
-     "px_per_pt": 5.2,
-     "run_over_widest_use": 0.47,
-     "plain_run": "plain run 1396 px; each end cap about 90 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.1 times on the widest use",
+     "run_ordered_px": 420,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 0.12,
+     "plain_run": "plain run 420 px; each end cap about 105 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 420 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
      "picture": "K17"
     }
    ],
@@ -2029,7 +1805,7 @@
     "ipad": "about 440 x 34",
     "computer_px": "about 790 x 44"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "bar.boss.twin",
@@ -2054,6 +1830,9 @@
      "largest_use_px": 72,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K17"
     }
    ],
@@ -2085,15 +1864,18 @@
      "piece": "track",
      "kind": "plate",
      "paint_px": [
-      1576,
+      600,
       180
      ],
      "run_asked_at_6_px_per_pt": 3583,
-     "run_ordered_px": 1342,
+     "run_ordered_px": 366,
      "px_per_pt": 18.0,
-     "run_over_widest_use": 0.14,
-     "plain_run": "plain run 1342 px; each end cap about 117 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 7.3 times on the widest use",
+     "run_over_widest_use": 0.04,
+     "plain_run": "plain run 366 px; each end cap about 117 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 366 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
      "picture": "K17"
     }
    ],
@@ -2106,51 +1888,7 @@
     "ipad": "about 420 x 10",
     "computer_px": "about 760 x 12"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
-  },
-  {
-   "id": "bar.fill.gold",
-   "family": "bars",
-   "what": "Gold fill strip. One strip serves the escape bar, progress bars and sliders.",
-   "states": [
-    {
-     "state": "full",
-     "how": "painted"
-    },
-    {
-     "state": "paused stripes",
-     "how": "by code"
-    }
-   ],
-   "screens": "HUD Runner fight, Achievements, Settings sliders, Level detail",
-   "size_label": "PROPOSAL",
-   "pieces": [
-    {
-     "piece": "fill",
-     "kind": "plate",
-     "paint_px": [
-      1576,
-      180
-     ],
-     "run_asked_at_6_px_per_pt": 3583,
-     "run_ordered_px": 1468,
-     "px_per_pt": 30.0,
-     "run_over_widest_use": 0.09,
-     "plain_run": "plain run 1468 px; each end cap about 54 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 11.6 times on the widest use",
-     "picture": "K29"
-    }
-   ],
-   "key_colour": "magenta #FF00FF",
-   "look": "Round 6 UI57-1_m4; UI69-2_m6 take 2 slider",
-   "exists": "only inside a frame",
-   "drawn_pt": {
-    "upright_phone": "cut to the channel",
-    "sideways_phone": "cut to the channel",
-    "ipad": "cut to the channel",
-    "computer_px": "cut to the channel"
-   },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "bar.groove.track",
@@ -2173,15 +1911,18 @@
      "piece": "track",
      "kind": "plate",
      "paint_px": [
-      1576,
+      540,
       180
      ],
      "run_asked_at_6_px_per_pt": 2112,
-     "run_ordered_px": 1396,
+     "run_ordered_px": 360,
      "px_per_pt": 22.5,
-     "run_over_widest_use": 0.19,
-     "plain_run": "plain run 1396 px; each end cap about 90 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 5.3 times on the widest use",
+     "run_over_widest_use": 0.05,
+     "plain_run": "plain run 360 px; each end cap about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
      "picture": "K29"
     }
    ],
@@ -2194,7 +1935,7 @@
     "ipad": "up to 320 x 8",
     "computer_px": "up to 448 x 11"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "timer.flourish",
@@ -2219,6 +1960,9 @@
      "largest_use_px": 62,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K03"
     }
    ],
@@ -2284,7 +2028,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "diamond_empty",
@@ -2296,7 +2043,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "star_filled",
@@ -2308,7 +2058,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "star_empty",
@@ -2320,7 +2073,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "dot_filled",
@@ -2332,7 +2088,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "dot_empty",
@@ -2344,7 +2103,10 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
     },
     {
      "piece": "square_filled",
@@ -2356,6 +2118,9 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K15"
     },
     {
@@ -2368,6 +2133,9 @@
      "largest_use_px": 36,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K15"
     }
    ],
@@ -2417,6 +2185,9 @@
      "largest_use_px": 84,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K18"
     }
    ],
@@ -2466,6 +2237,9 @@
      "largest_use_px": 180,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K18"
     },
     {
@@ -2478,6 +2252,9 @@
      "largest_use_px": 180,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K18"
     }
    ],
@@ -2529,6 +2306,9 @@
      "px_per_pt": 5.4,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1434 px; each end cap about 70 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1434 px",
      "run_rule": "met, painted at 5.4 px per pt, not 6, so the run fits one picture",
      "picture": "K18"
     }
@@ -2542,7 +2322,7 @@
     "ipad": "150 to 220 x 44",
     "computer_px": "210 to 308 x 56"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "scroll",
@@ -2566,30 +2346,36 @@
      "kind": "upright strip",
      "paint_px": [
       180,
-      1440
+      540
      ],
      "run_asked_at_6_px_per_pt": 4243,
-     "run_ordered_px": 1260,
+     "run_ordered_px": 360,
      "px_per_pt": 21.0,
-     "run_over_widest_use": 0.07,
-     "plain_run": "plain run 1260 px, top to bottom; each end about 90 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 15.2 times on the widest use",
-     "picture": "K27"
+     "run_over_widest_use": 0.02,
+     "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
     },
     {
      "piece": "thumb",
      "kind": "upright strip",
      "paint_px": [
       180,
-      1440
+      540
      ],
      "run_asked_at_6_px_per_pt": 2121,
-     "run_ordered_px": 1260,
+     "run_ordered_px": 360,
      "px_per_pt": 21.0,
-     "run_over_widest_use": 0.13,
-     "plain_run": "plain run 1260 px, top to bottom; each end about 90 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 7.6 times on the widest use",
-     "picture": "K27"
+     "run_over_widest_use": 0.04,
+     "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -2601,7 +2387,7 @@
     "ipad": "8 wide",
     "computer_px": "12 wide"
    },
-   "how_cut": "scaled whole to its width; the ends keep their shape; the middle is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its width; the ends keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept; G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
   },
   {
    "id": "field.text",
@@ -2650,7 +2436,10 @@
       5.4
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 780 px long, plain side edges 200 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.5 times (top and bottom) and 5.4 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.5 times (top and bottom) and 5.4 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 780 px (top, bottom) and 200 px (sides)",
      "picture": "K14"
     }
    ],
@@ -2663,7 +2452,7 @@
     "ipad": "up to 480 x 52 or more",
     "computer_px": "up to 672 x 73 or more"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "pill.dark",
@@ -2690,8 +2479,11 @@
      "px_per_pt": 5.9,
      "run_over_widest_use": 1.12,
      "plain_run": "plain run 947 px; each end cap about 91 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 947 px",
      "run_rule": "met",
-     "picture": "K11"
+     "picture": "K30"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -2703,7 +2495,7 @@
     "ipad": "up to 140 x 32",
     "computer_px": "up to 200 x 40"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "badge",
@@ -2734,6 +2526,9 @@
      "px_per_pt": 7.4,
      "run_over_widest_use": 1.11,
      "plain_run": "plain run 1196 px; each end cap about 72 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1196 px",
      "run_rule": "met",
      "picture": "K30"
     },
@@ -2749,6 +2544,9 @@
      "px_per_pt": 7.4,
      "run_over_widest_use": 1.11,
      "plain_run": "plain run 1196 px; each end cap about 72 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1196 px",
      "run_rule": "met",
      "picture": "K30"
     }
@@ -2762,7 +2560,7 @@
     "ipad": "52 to 140 x 24",
     "computer_px": "56 to 160 x 28"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "ribbon.red",
@@ -2782,14 +2580,17 @@
      "kind": "plate",
      "paint_px": [
       1576,
-      180
+      202
      ],
      "run_asked_at_6_px_per_pt": 3432,
-     "run_ordered_px": 1331,
-     "px_per_pt": 3.5,
-     "run_over_widest_use": 0.63,
-     "plain_run": "plain run 1331 px; each end cap about 122 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.6 times on the widest use",
+     "run_ordered_px": 1301,
+     "px_per_pt": 3.9,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1301 px; each end cap about 137 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1301 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
      "picture": "K19"
     }
    ],
@@ -2802,7 +2603,7 @@
     "ipad": "up to 520 x 52",
     "computer_px": "up to 600 x 64"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
   },
   {
    "id": "plate.pointed",
@@ -2821,16 +2622,19 @@
      "piece": "plate",
      "kind": "plate",
      "paint_px": [
-      1576,
+      600,
       180
      ],
      "run_asked_at_6_px_per_pt": 3583,
-     "run_ordered_px": 1378,
+     "run_ordered_px": 402,
      "px_per_pt": 6.0,
-     "run_over_widest_use": 0.42,
-     "plain_run": "plain run 1378 px; each end cap about 99 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 2.4 times on the widest use",
-     "picture": "K12"
+     "run_over_widest_use": 0.12,
+     "plain_run": "plain run 402 px; each end cap about 99 px",
+     "way": 2,
+     "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
+     "cutter_delivers": "two end caps that match and 402 px of plain run with its rim lines, from which code reads the rim lines and the tone of the face",
+     "run_rule": "G22 way 2",
+     "picture": "K29"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -2842,7 +2646,7 @@
     "ipad": "up to 420 x 30",
     "computer_px": "up to 760 x 36"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept"
   },
   {
    "id": "ribbon.caption",
@@ -2879,7 +2683,10 @@
       1.3
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 1180 px long, plain side edges 180 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.3 times (top and bottom) and 1.3 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.3 times (top and bottom) and 1.3 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1180 px (top, bottom) and 180 px (sides)",
      "picture": "K18"
     }
    ],
@@ -2892,7 +2699,7 @@
     "ipad": "up to 560 x 44 to 72",
     "computer_px": "up to 720 x 48 to 80"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "banner.danger",
@@ -2912,14 +2719,17 @@
      "kind": "plate",
      "paint_px": [
       1576,
-      192
+      255
      ],
      "run_asked_at_6_px_per_pt": 3960,
-     "run_ordered_px": 1372,
-     "px_per_pt": 2.5,
-     "run_over_widest_use": 0.77,
-     "plain_run": "plain run 1372 px; each end cap about 101 px",
-     "run_rule": "not met: one picture cannot hold the run; the run is mirror-repeated up to 1.3 times on the widest use",
+     "run_ordered_px": 1305,
+     "px_per_pt": 3.4,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1305 px; each end cap about 135 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1305 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
      "picture": "K19"
     }
    ],
@@ -2932,7 +2742,7 @@
     "ipad": "up to 600 x 76",
     "computer_px": "up to 800 x 96"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
   },
   {
    "id": "plaque.land",
@@ -2975,6 +2785,9 @@
      "px_per_pt": 5.1,
      "run_over_widest_use": 1.1,
      "plain_run": "plain run 1361 px; each end cap about 107 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1361 px",
      "run_rule": "met, painted at 5.1 px per pt, not 6, so the run fits one picture",
      "picture": "K29"
     }
@@ -2988,7 +2801,7 @@
     "ipad": "140 or more x 52",
     "computer_px": "168 or more x 73"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "frame.ready",
@@ -3013,7 +2826,10 @@
      "largest_use_px": 192,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K12"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -3050,7 +2866,10 @@
      "largest_use_px": 66,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K12"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K09"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -3115,7 +2934,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K06"
     }
    ],
@@ -3128,7 +2950,7 @@
     "ipad": "about 300 x 480",
     "computer_px": "about 340 x 520"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "card.frame.dark",
@@ -3185,7 +3007,10 @@
       2.8
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.8 times (top and bottom) and 2.8 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.8 times (top and bottom) and 2.8 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
      "picture": "K07"
     }
    ],
@@ -3198,7 +3023,7 @@
     "ipad": "any",
     "computer_px": "any"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "card.frame.gold",
@@ -3243,7 +3068,10 @@
       1.2
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.5 times (top and bottom) and 1.2 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.5 times (top and bottom) and 1.2 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
      "picture": "K07"
     }
    ],
@@ -3256,7 +3084,7 @@
     "ipad": "up to 520 x 200",
     "computer_px": "up to 640 x 220"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "card.frame.evolved",
@@ -3293,7 +3121,10 @@
       3.0
      ],
      "plain_run": "corners about 96 px; plain top and bottom edges 528 px long, plain side edges 528 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 528 px (top, bottom) and 528 px (sides)",
      "picture": "K20"
     }
    ],
@@ -3306,7 +3137,7 @@
     "ipad": "about 340 x 440",
     "computer_px": "about 380 x 480"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "card.frame.cosmetic",
@@ -3359,7 +3190,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K21"
     },
     {
@@ -3384,7 +3218,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K21"
     },
     {
@@ -3409,7 +3246,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K22"
     },
     {
@@ -3434,7 +3274,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K22"
     },
     {
@@ -3459,7 +3302,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K23"
     },
     {
@@ -3484,7 +3330,10 @@
       3.0
      ],
      "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
      "picture": "K23"
     }
    ],
@@ -3497,7 +3346,7 @@
     "ipad": "as card.frame.default",
     "computer_px": "as card.frame.default"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "slot",
@@ -3534,6 +3383,9 @@
      "largest_use_px": 192,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K08"
     }
    ],
@@ -3571,6 +3423,9 @@
      "largest_use_px": 288,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K08"
     }
    ],
@@ -3636,7 +3491,10 @@
       1.6
      ],
      "plain_run": "corners about 60 px; plain top and bottom edges 1080 px long, plain side edges 220 px long; the middle is key colour",
-     "run_rule": "not met: one picture cannot hold the edges; an edge is mirror-repeated up to 3.4 times (top and bottom) and 1.6 times (sides) on the largest use",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.4 times (top and bottom) and 1.6 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1080 px (top, bottom) and 220 px (sides)",
      "picture": "K17"
     }
    ],
@@ -3649,7 +3507,7 @@
     "ipad": "up to 640 x 52 to 80",
     "computer_px": "up to 896 x 73 to 112"
    },
-   "how_cut": "hollow border: the corners keep their shape, each straight edge is cropped from its plain run; the floor is cropped in behind"
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
   },
   {
    "id": "plate.stat",
@@ -3676,6 +3534,9 @@
      "px_per_pt": 3.0,
      "run_over_widest_use": 1.08,
      "plain_run": "plain run 1460 px; each end cap about 57 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1460 px",
      "run_rule": "run covers the widest use with 8% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
      "picture": "K09"
     }
@@ -3689,7 +3550,7 @@
     "ipad": "up to 420 x 60",
     "computer_px": "up to 520 x 72"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "ring.medallion",
@@ -3718,6 +3579,9 @@
      "largest_use_px": 480,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K31"
     }
    ],
@@ -3775,6 +3639,9 @@
      "largest_use_px": 168,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K24"
     },
     {
@@ -3787,6 +3654,9 @@
      "largest_use_px": 168,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K24"
     },
     {
@@ -3799,6 +3669,9 @@
      "largest_use_px": 168,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K24"
     },
     {
@@ -3811,6 +3684,9 @@
      "largest_use_px": 168,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K24"
     }
    ],
@@ -3848,6 +3724,9 @@
      "largest_use_px": 66,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K03"
     }
    ],
@@ -3889,7 +3768,10 @@
      "largest_use_px": 30,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
-     "picture": "K11"
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K18"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -3934,6 +3816,9 @@
      "largest_use_px": 84,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -3979,6 +3864,9 @@
      "largest_use_px": 126,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4024,6 +3912,9 @@
      "largest_use_px": 100,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4069,6 +3960,9 @@
      "largest_use_px": 100,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4114,6 +4008,9 @@
      "largest_use_px": 84,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4159,6 +4056,9 @@
      "largest_use_px": 84,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4208,6 +4108,9 @@
      "largest_use_px": 84,
      "plain_run": "none needed: scaled whole",
      "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
      "picture": "K26"
     }
    ],
@@ -4259,8 +4162,11 @@
      "px_per_pt": 5.9,
      "run_over_widest_use": 1.13,
      "plain_run": "plain run 644 px; each end cap about 38 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 644 px",
      "run_rule": "met",
-     "picture": "K12"
+     "picture": "K17"
     }
    ],
    "key_colour": "magenta #FF00FF",
@@ -4272,7 +4178,7 @@
     "ipad": "24 to 32 high",
     "computer_px": "24 to 40 high"
    },
-   "how_cut": "scaled whole to its height; the end caps keep their shape; the centre is cropped from the plain run, never stretched"
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
   {
    "id": "fill.goldleaf",
@@ -4296,6 +4202,9 @@
      ],
      "plain_run": "the whole picture is plain field",
      "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
      "picture": "K28"
     }
    ],
@@ -4314,7 +4223,7 @@
  "built_from_parts": [
   {
    "thing": "Slider",
-   "built_from": "`bar.groove.track` + `bar.fill.gold` + `knob.round`",
+   "built_from": "`bar.groove.track` + the gold fill by code + `knob.round`",
    "note": "8 slider rows (STATED GAME-PLAN-settings). Groove 8 high, knob 28; the touch rectangle is the groove's length by 48 high (LR-K3 (2)). The value is text by code."
   },
   {
@@ -4439,12 +4348,12 @@
   },
   {
    "thing": "Supplies cards",
-   "built_from": "the card frame + the Roast Haunch picture (Heal) or the `coin stack` icon (Gold)",
-   "note": "G6."
+   "built_from": "the card frame + the Roast Haunch drawing (Heal) or the `coin stack` icon (Gold)",
+   "note": "G6, G21. The haunch is the one drawing that is also the pickup's reference (section 3)."
   },
   {
    "thing": "Best-lord bar",
-   "built_from": "`bar.boss.track` + `bar.fill.red` + `bar.boss.notch`",
+   "built_from": "`bar.boss.track` + the red fill by code + `bar.boss.notch`",
    "note": "Level detail."
   },
   {
@@ -4454,6 +4363,14 @@
   }
  ],
  "made_by_code": [
+  {
+   "thing": "The three bar fills: red (health, boss, best-lord), cyan (experience), gold (escape, progress, sliders)",
+   "how": "Not painted (G22 (5)). Each is a ramp from top to bottom with a gloss line in the top third; code reads the colours from the passed kit sheet `UI17-1`. The look does not depend on the fill's length. The colour values are UNKNOWN here: I did not read them from the sheet."
+  },
+  {
+   "thing": "Centres too long for one picture",
+   "how": "Made one of four ways from the painted piece (G22 (1) to (4)); section 8 says which, piece by piece. No grained surface is stretched (LR-K1 (3))."
+  },
   {
    "thing": "Pressed",
    "how": "the piece moved down 1 pt and darkened 12%, its glow off (LR-K2 (2)). How a press feels is a build check (LR-K2 (6))."
@@ -4528,7 +4445,7 @@
   },
   {
    "thing": "Lagging health, low-health pulse, experience gain flash",
-   "how": "Tints of the painted fills."
+   "how": "Tints of the fills, by code."
   },
   {
    "thing": "Mount health bar under the mount",

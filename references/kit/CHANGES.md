@@ -1,4 +1,56 @@
-# Changes to the kit order, version 1 to version 2
+# Changes to the kit order
+
+Kit parts lister, 1:55 AM Mountain Time, Mon Nov 30, 2026. Version 2 to version 3 first; version 1 to version 2 below, as it was sent. One line per change, with the ruling it follows. G21 and G22 are in `lead/RULINGS-3.md`. The version 3 lines are written by `build_kit.py`.
+
+## Version 2 to version 3
+
+Counts, version 2 then version 3 (version 3 read from `kit_parts.json`): parts 67, 64; states 171, 164 (painted 82, 79; by code 89, 85); painted pieces 89, 86; kit pictures 30, 25; icon pictures 9, 10; generator pictures 39, 35. Pieces left `not met`: 34, 0.
+
+Pictures in the order: K01, K02, K03, K04, K05, K06, K07, K08, K09, K13, K14, K15, K17, K18, K19, K20, K21, K22, K23, K24, K26, K28, K29, K30, K31. Numbers left empty: K10, K11, K12, K16, K25, K27. First pilot, unchanged: K01, K04, K05, K13, K15.
+
+| # | change | ruling |
+|---|---|---|
+| 1 | Removed the painted parts `bar.fill.red`, `bar.fill.cyan` and `bar.fill.gold`. The three fills are made by code: a ramp from top to bottom and a gloss line in the top third, colours read from UI17-1 (section 1b). | G22 (5) |
+| 2 | Every painted piece now says how its centre is made and what the cutter must deliver (section 8, a table; `way`, `made` and `cutter_delivers` in `kit_parts.json`). Own run, fixed or cropped floor: 55 pieces. Way 1 (mirrored once at the centre): 5. Way 2 (face cropped from the field): 2. Way 3 (laid from the cross-section): 8. Way 4 (hollow borders): 16. No piece is left `not met` (version 2 had 34). | G22 |
+| 3 | `banner.danger:banner`: paint size 1576 x 192 to 1576 x 255 px (way 1; 3.4 px per pt; plain run 1305 px). | G22 (1) |
+| 4 | `bar.boss.dread:band`: paint size 1576 x 180 to 630 x 210 px (way 3; 6.1 px per pt; plain run 420 px). | G22 (3) |
+| 5 | `bar.boss.track:track`: paint size 1576 x 180 to 600 x 180 px (way 3; 9.0 px per pt; plain run 366 px). | G22 (3) |
+| 6 | `bar.escape.track:track`: paint size 1576 x 180 to 600 x 180 px (way 3; 18.0 px per pt; plain run 366 px). | G22 (3) |
+| 7 | `bar.groove.track:track`: paint size 1576 x 180 to 540 x 180 px (way 3; 22.5 px per pt; plain run 360 px). | G22 (3) |
+| 8 | `bar.health.track:track`: paint size 1576 x 180 to 1090 x 180 px (way 1; 6.9 px per pt; plain run 874 px). | G22 (1) |
+| 9 | `bar.xp.track:track`: paint size 1576 x 180 to 650 x 180 px (way 3; 11.5 px per pt; plain run 362 px). | G22 (3) |
+| 10 | `divider:divider`: paint size 1576 x 180 to 1080 x 180 px (way 3; 9.0 px per pt; plain run 360 px). | G22 (3) |
+| 11 | `header.bar:bar`: paint size 1576 x 180 to 680 x 390 px (way 2; 6.1 px per pt; plain run 407 px). | G22 (2) |
+| 12 | `plate.pointed:plate`: paint size 1576 x 180 to 600 x 180 px (way 2; 6.0 px per pt; plain run 402 px). | G22 (2) |
+| 13 | `ribbon.red:ribbon`: paint size 1576 x 180 to 1576 x 202 px (way 1; 3.9 px per pt; plain run 1301 px). | G22 (1) |
+| 14 | `scroll:thumb`: paint size 180 x 1440 to 180 x 540 px (way 3; 21.0 px per pt; plain run 360 px). | G22 (3) |
+| 15 | `scroll:track`: paint size 180 x 1440 to 180 x 540 px (way 3; 21.0 px per pt; plain run 360 px). | G22 (3) |
+| 16 | `section.strip:gold`: paint size 1576 x 180 to 1576 x 182 px (way 1; 5.1 px per pt; plain run 1430 px). | G22 (1) |
+| 17 | `section.strip:iron`: paint size 1576 x 180 to 1576 x 182 px (way 1; 5.1 px per pt; plain run 1430 px). | G22 (1) |
+| 18 | Moved from K11 to K02: `tooltip:plate`, `tooltip:pointer`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 19 | Moved from K27 to K08: `scroll:track`, `scroll:thumb`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 20 | Moved from K16 to K08: `bar.xp.track:track`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 21 | Moved from K12 to K09: `bubble.count:bubble`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 22 | Moved from K12 to K17: `key.wide:cap`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 23 | Moved from K11 to K18: `path.dash:travelled`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 24 | Moved from K10 to K20: `seal:seal`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 25 | Moved from K10 to K24: `panel.crest:crest`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 26 | Moved from K12 to K26: `frame.ready:frame`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 27 | Moved from K16 to K29: `bar.health.track:track`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 28 | Moved from K12 to K29: `plate.pointed:plate`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 29 | Moved from K11 to K30: `pill.dark:pill`, `pips:diamond_filled`, `pips:diamond_empty`, `pips:star_filled`, `pips:star_empty`, `pips:dot_filled`, `pips:dot_empty`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 30 | Moved from K02 to K31: `header.bar:bar`. | RULINGS-3, task 2 (pack again where it saves pictures) |
+| 31 | Numbers freed and left empty: K10, K11, K12, K16, K25, K27. No number was given a new meaning. K01, K04, K05, K13 and K15 are as version 2 sent them (checked by script: same pieces, same paint sizes). | RULINGS-3, task 2 |
+| 32 | The Roast Haunch leaves the small icons and gets its own picture: one drawing, cell at least 512 px, warm brown meat on a bone, no red; it is the pickup's reference and the Heal card's picture. Small icons 84 to 83; icon pictures 9 to 10 (7 of twelve, 2 of medals, 1 for the haunch). The PA4 vial is withdrawn. | G21 |
+| 33 | Section 1b: the three fills and `centres too long for one picture` are new by-code lines; the Slider and the Best-lord bar name the fill by code; the Supplies cards line names the one haunch drawing. | G22 (5), G21 |
+| 34 | Section 6: the painter's line for fills is gone; lines for short-run pieces and for the Roast Haunch are new. The cutter's checks gain what to deliver per way, a join check for way 1, a row check for way 3, and the first pilot's two proofs by code (`button.iron` rebuilt from `floor.iron` beside its own run; the K01 panel at its largest use on the iPad and the computer). | G22, RULINGS-3 task 5 |
+| 35 | Section 7: the Heal card question is closed (G21). New open lines: whether way 3 looks machined; the computer size shown for 14 plates; where the haunch's picture sits. | G21, G22 |
+| 36 | Section 8 is now a table of every painted piece: way, run, what the cutter delivers, how code makes the centre. The `three ways out` text is gone; the lead ruled it. | G22 |
+| 37 | Kept as they were: the locked map node painted; the five pieces with under 10% spare. | G22, last lines |
+
+Version 2 is kept in my folder as `KIT-PARTS_v2.md`, `kit_parts_v2.json`, `build_kit_v2.py` and `CHANGES_v2.md`.
+
+## Version 1 to version 2 (as sent, not rewritten)
 
 Kit parts lister, 1:41 AM Mountain Time, Mon Nov 30, 2026. One line per change, with the ruling it follows. LR-K numbers are in `lead/KIT-RULINGS.md` (final LR238 to LR246); G numbers are in `lead/KIT-GAP-RULINGS.md`. The lines are written by `build_kit.py`.
 

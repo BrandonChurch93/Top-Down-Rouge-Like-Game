@@ -2,7 +2,7 @@
 
 Written by Project Planner. Each is a PROPOSAL made for Brandon under his words of Nov 30, 2026, about 12:30 AM MT ("any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision") and is his to change. Labels: MEASURED, STATED, UNKNOWN, PROPOSAL.
 
-These rows are the lead's own. Final numbers: LR238 to LR246 (placeholders `LR-K1` to `LR-K9` in helper files). Bodies rows start at LR247.
+These rows are the lead's own. Final numbers: LR238 to LR247 (placeholders `LR-K1` to `LR-K10` in helper files; `LR-K10` is the row of the gap rulings G1 to G20). Bodies rows start at LR248. (Corrected Nov 30, RULINGS-3 I14.)
 
 Evidence read for these rulings:
 - The kit order: `kit_parts_lister/KIT-PARTS.md` (68 parts, 27 kit pictures, 14 icon pictures).

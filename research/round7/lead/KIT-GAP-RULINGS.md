@@ -1,6 +1,6 @@
 # Rulings on the two kit gap lists
 
-Project Planner, Nov 30, 2026, 1:36 AM, Mountain Time. Each line is a PROPOSAL of Project Planner under Brandon's words of about 12:30 AM MT, Nov 30; Brandon can change any of them. Lists read: `dk_compose/kit/gaps_run.md`, `dk_compose/kit/gaps_menus.md`. This file adds to `KIT-RULINGS.md` (LR-K1 to LR-K9); where the two differ, this file is later and governs. Final number: one row, LR-K10, after LR-K9.
+Project Planner, Nov 30, 2026, about 1:35 AM, Mountain Time. Each line is a PROPOSAL of Project Planner under Brandon's words of about 12:30 AM MT, Nov 30; Brandon can change any of them. Lists read: `dk_compose/kit/gaps_run.md`, `dk_compose/kit/gaps_menus.md`. This file adds to `KIT-RULINGS.md` (LR-K1 to LR-K9); where the two differ, this file is later and governs. Final number: one row, LR-K10, after LR-K9.
 
 ## Run half
 
