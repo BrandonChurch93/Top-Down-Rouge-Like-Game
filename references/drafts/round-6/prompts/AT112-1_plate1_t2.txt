@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/hb_rev2_plates.py AT112-1 --take 2
+Script: r6/code/hb_rev2_plates.py, lay6 revision 2 released recipe
+Input: r5/refs/cut3/EN3-1.png
+Input: r5/refs/cut3/EN1-1.png
+Input: r3/refs/LA1_pick.jpg

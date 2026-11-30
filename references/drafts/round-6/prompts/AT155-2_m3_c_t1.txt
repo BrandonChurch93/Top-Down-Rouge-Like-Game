@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT155-2
+STATED: cutoff 1.25 s; 0 live mask, retain the neutral shatter. MEASURED: legacy_source=AT65-2_m3_t2; live_mask_pixels=0

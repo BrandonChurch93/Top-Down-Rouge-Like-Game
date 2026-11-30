@@ -1,0 +1,2 @@
+Targeted edit of r6/clean/UI84-4_m2_t1.webp (exact 1846x852 sideways smartphone screen) with r6/code/UI84_cutouts_land.png.
+Fix ONLY the mount-gain text size on the right Unbroken Charge card: make 'Your mount gains Radiant Glory and Ironclad.' larger and bolder (>= 12.5 pt) beside the two compact distinct cut-outs (Radiant Glory halo+wings and Ironclad barding+mail), keeping every other line verbatim and >= 14 pt on both lockout rules and Not now >= 54 pt.

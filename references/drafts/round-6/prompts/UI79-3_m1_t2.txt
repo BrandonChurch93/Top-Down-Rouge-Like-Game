@@ -1,0 +1,16 @@
+EDIT of Image 1 (UI44-3 m1, Codex: Achievements on upright smartphone) using Image 2 (3x3 board of 9 distinct knight armour/dye looks). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed 852x1846 / 1179x2556 proportions of Image 1 with zero borders, zero black bars, and zero cropping.
+
+Keep the exact CODEX header, ACHIEVEMENTS active tab, dark iron + gold style, icons, and 9 stacked achievement rows of Image 1, making ONLY these exact changes:
+1. BIG BACK ARROW: Make the top-left gold Back arrow button at least 115 px tall (~6.2% of image height = >= 53 pt).
+2. ZERO SLASHES IN ANY COUNT: Header pill reads "0 of 9" (NOT "0/9"). All 9 row progress counts use "of": "3 of 80", "0 of 9", "0 of 8", "0 of 18", "0 of 6", "0 of 1", "0 of 6", "0 of 250,000", "0 of 176".
+3. BIGGER CRISP TASK, PROGRESS & REWARD TEXT: Make EVERY task sentence — especially multi-line tasks like "Beat a lord riding each of the 9 mounts, your first horse too." — LARGE crisp bright white serif at least 15 pt (cap height >= 22 px on 852x1846, comfortably beating the 13 pt floor!). Make every progress count and reward label crisp white/gold serif at least 16 pt (beating the 14 pt floor!).
+4. NINE DISTINCT CATALOGUE LOOK PREVIEWS (from Image 2, top-left to bottom-right, 9 of 9 distinct):
+   - Row 1 Dawnbringer -> Crowned Marshal (gold coronet, huge double crimson plume)
+   - Row 2 Rider of Every Beast -> Gravewarden (dark hooded knight + glowing yellow box lantern on crooked pole)
+   - Row 3 Unbroken Oath -> Obsidian Ember dye (charcoal-black plate with amber-orange glowing seams + matching dark charcoal/amber swatch chip)
+   - Row 4 Forge Master -> Crown of Swords (spiked blade crown + two swords on back)
+   - Row 5 Bound in Union -> Sunward Paladin (broad gilded sun-ray fan halo)
+   - Row 6 Unscathed -> Winged Helm (winged silver helm + crimson pennant)
+   - Row 7 All Six Ablaze -> Dragonslayer (ivory dragon jawbone on shoulder)
+   - Row 8 Slayer of Hosts -> Galaxy dye (starry royal-blue/violet enamel plate + matching starry blue swatch chip)
+   - Row 9 Keeper of the Bestiary -> Many-coloured dye (emerald, cobalt, gold & ruby jewel plates + matching rainbow swatch chip)

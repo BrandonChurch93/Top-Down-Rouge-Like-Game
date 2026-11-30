@@ -1,0 +1,1 @@
+Edit of Round 5 UI30-3_m1 take 2 using UI30-3_m2 (852x1846 upright phone) clear battlefield: move FALLEN revive iron modal below the central frozen rider and red ground danger circle (lower third, zero overlap); stacked >=48 pt touch buttons 'Rise again' and 'Fall'; keep 0/150 HP HUD.

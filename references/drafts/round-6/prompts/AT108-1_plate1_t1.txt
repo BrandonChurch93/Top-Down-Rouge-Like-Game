@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/AT_plates_rev2_knight.py AT108-1
+M4 120° fan with 12 evenly spaced slots and ten 0.25 L releases. Slots 5 and 8 are left empty. Safe slots physically empty; named gap labels are plate metadata, not additional marks on the art.
+Panels read left to right, top to bottom. Sources and repeatable numeric results in notes and tests. No generator call.

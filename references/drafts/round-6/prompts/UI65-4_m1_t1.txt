@@ -1,0 +1,1 @@
+Edit of Round 5 UI30-4_m1 using UI30-4_m2 (1846x852 sideways phone) clear battlefield: move FALLEN revive iron modal to clear right side with zero overlap on central frozen rider or red ground circle; >=48 pt touch buttons 'Rise again' and 'Fall'; keep 0/150 HP HUD.

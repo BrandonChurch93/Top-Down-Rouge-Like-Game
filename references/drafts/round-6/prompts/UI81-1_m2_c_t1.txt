@@ -1,0 +1,1 @@
+BY-CODE EXACT-BOX COMPOSITE via r6/code/UI81_plaque_mask.py: composites generated HIGHDAWN TERRACE lettering from r6/clean/UI81-1_m2_t1.webp strictly inside spec box (1302, 525, 1620, 562) onto Round 5 Rouge lite Game - Round 5 UI46-1_m2 - Clean - 1672x941.webp so outside-box MAD is 1.53/255 (<= 4/255 required; raw full-frame edit MAD was 9.09/255).

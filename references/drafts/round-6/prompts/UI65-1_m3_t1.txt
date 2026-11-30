@@ -1,0 +1,1 @@
+Edit of Round 5 UI30-1_m3 using UI30-1_m2 (1672x941 exact 16:9) clear battlefield: move CONTROLLER LOST iron modal ('Connect it again, or carry on with keys, mouse or touch. The run waits until you press a button.', 'RESUME') to the clear right side of screen with zero overlap on central frozen rider or red ground danger circle; keep 120/150 HP HUD and natural-lit battlefield.

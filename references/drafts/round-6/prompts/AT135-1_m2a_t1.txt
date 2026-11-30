@@ -1,0 +1,9 @@
+A frame of a boss attack strip for a 2D top-down action video game: the Giant Hellhound, G2 Pounce Chain, pounce 2 of 3. Wide 16:9 picture, the game's camera seen slightly from above.
+
+IMAGE 1 is moment 2 of this strip (the Giant Hellhound's first pounce): keep its camera, framing and whole ground (the Ashen Citadel basalt floor, the lava chasm at the top left, the battlements and chains at the right) exactly, every piece in the same place. IMAGE 2 is moment 3 of this strip, for the same ground. IMAGE 3 is the Giant Hellhound's body design: draw exactly this hound, its parts and colours; ignore its pose and background.
+
+THE FLOOR IS CLEAN: remove every painted pink or magenta lane, band, chevron and arrow from the floor; there are no marks on the ground at all, only the bare stone floor (the game lays its marks afterwards).
+
+THE POSE: the hound in the air in a full-stretch leap, foreclaws reaching forward, jaws wide, hind legs kicked out behind, leaping toward the lower right of the picture (down and to the right, about 25 degrees below horizontal), its head and outstretched foreclaws pointing that way and its tail streaming back toward the upper left. Place it with its body centred at about 58% of the picture's width from the left and 51% of its height from the top, the same size as in IMAGE 1, with its soft shadow on the floor just under it.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or crimson. No gore, no blood, no gems, no rider, no other figures.

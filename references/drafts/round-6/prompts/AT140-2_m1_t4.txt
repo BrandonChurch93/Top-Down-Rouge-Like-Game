@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/kbb_lay_r3.py AT140-2_m1
+script: r6/code/kbb_lay_r3.py (r6/tools/ground6.py over lay6 revision 2; r6/code/kbb_fill.py; body masks r6/code/kbb_bodymask.py)
+input: Round 5 AT50-3_m1 - Clean - 1672x941 clean original
+mark projected onto the strip's ground: px per L 115.00, squash 0.58; px per L from entry AT140-2 Cause: 115 px/L
+per shape:
+  python3 r6/tools/ground6.py lay r6/tmp/lane/AT140-2_m1_r3bg.png --out r6/tmp/lane/AT140-2_m1_r3s1.png --mask-out r6/tmp/lane/AT140-2_m1_r3s1_mask.png --json --scale 115.00 --squash 0.58 --heading 0.00 --center 1320,517 --shape circle --motion fill --progress 0.5 --palette default --radius 2.0
+  python3 r6/tools/ground6.py lay r6/tmp/lane/AT140-2_m1_r3s1.png --out r6/tmp/lane/AT140-2_m1_r3s0.png --mask-out r6/tmp/lane/AT140-2_m1_r3s0_mask.png --json --scale 115.00 --squash 0.58 --heading 0.00 --center 634,519 --shape lane --motion sweep --progress 0.5 --palette default --length 7.939 --width 1.9

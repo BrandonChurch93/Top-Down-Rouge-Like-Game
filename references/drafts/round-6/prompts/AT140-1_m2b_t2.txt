@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/kbb_lay_r4.py AT140-1_m2b
+script: r6/code/kbb_lay_r4.py (r6/tools/ground6.py over lay6 revision 2; body masks r6/code/kbb_bodymask.py)
+input: r6/clean/AT140-1_m2b_t1.webp (the generator's take 1 of this moment)
+mark projected onto the strip's ground: px per L 149.73, squash 0.58; px per L from entry AT140-1 Cause: wheel ~277 px = 1.85 L
+per shape:
+  python3 r6/tools/ground6.py lay r6/tmp/lane/AT140-1_m2b_r4bg.png --out r6/tmp/lane/AT140-1_m2b_r4s3.png --mask-out r6/tmp/lane/AT140-1_m2b_r4s3_mask.png --json --scale 149.73 --squash 0.58 --heading -27.12 --center 1015,621 --shape lane --motion chevrons --progress 1.0 --palette default --length 2.25 --width 1.3

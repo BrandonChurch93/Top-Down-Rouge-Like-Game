@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/AT_plates_rev2_knight.py AT109-1
+Behind-cart cone, 3.00 L and 120°, then strike. 
+Panels read left to right, top to bottom. Sources and repeatable numeric results in notes and tests. No generator call.

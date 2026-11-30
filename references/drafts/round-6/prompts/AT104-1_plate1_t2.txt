@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/AT_plates_rev2_knight.py AT104-1
+Three equal 1.4 L rings; plates show start, middle, complete, burst along each independent 1.0 s tell. Pose captions m3–m8. 
+Panels read left to right, top to bottom. Sources and repeatable numeric results in notes and tests. No generator call.

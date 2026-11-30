@@ -1,0 +1,15 @@
+An edit of one game-art cut-out for a 2D top-down action video game: The Horned Warden, a lord, Phase III, seen from behind. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: The Horned Warden in Phase III from behind as drawn in take 1. Keep it exactly except for the one change.
+IMAGE 2 is The Horned Warden in Phase III from the front: the authority for the pose: the head and antler base sunk below the top of the shoulders (a buried crown).
+
+CHANGE ONLY THIS: sink the head and the base of the antlers lower, down between the shoulders, so the antler base sits clearly BELOW the top line of the higher shoulder (a buried crown); the antlers themselves stay their size and shape, only lower.
+
+KEEP: everything else exactly as in IMAGE 1: the shorn bare shoulder, the shorn mantle and bark plate, both hands on the poleaxe haft with the blade low near the floor, no face showing, the size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

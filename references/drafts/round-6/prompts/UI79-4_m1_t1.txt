@@ -1,0 +1,15 @@
+Edit Image 1 (sideways phone 1846x852 Codex: Achievements screen, keep exact 1846x852 dimensions and dark-iron/gold kit). Because 9 single-column rows cannot each be 144 px tall (48 pt) inside 1179 px height, arrange the 9 achievement cards in a clean TWO-COLUMN 5-ROW GRID filling the main panel (5 cards on left column, 4 cards on right column, Dawnbringer highlighted gold at top-left — exactly matching the clean card style of the computer/iPad Achievements screen), so EVERY SINGLE ONE of the 9 achievement cards is visibly TALL and CHUNKY — at least 14% of the full image height (~125 px tall on 852h, well above 144 px at 2556w)!
+Apply ALL of these exact changes:
+1. Top header bar: make the Back arrow button and the 3 tabs (ARMOURY, BESTIARY, ACHIEVEMENTS) LARGE and TALL — at least 13.5% (over one-eighth) of the full image height (~118 px tall on 852h, comfortably >= 144 px at 2556w). Header count pill reads '0 of 9' (no '/').
+2. Replace EVERY '/' in EVERY card progress counter with ' of ': '3 of 80', '0 of 9', '0 of 8', '0 of 18', '0 of 6', '0 of 1', '0 of 6', '0 of 250,000', '0 of 176'. ZERO '/' anywhere.
+3. Make ALL text inside every card LARGE and crisp: task lines >= 15 pt, progress counts >= 16 pt, and 'Reward: ...' >= 16 pt.
+4. Give EVERY SINGLE ONE of the 9 cards its OWN distinct catalogue look preview from Image 2 (match 9 of 9, no two cards alike):
+- Dawnbringer -> Crowned Marshal (CO2-3: gold coronet, double red plume, fur collar, gold armour)
+- Rider of Every Beast -> Gravewarden (CO10-3: black hood + glowing yellow lantern on crooked back pole)
+- Unbroken Oath -> Obsidian Ember dye (CO13-5: charcoal-obsidian plate with amber seams) + square charcoal-amber swatch chip in preview corner
+- Forge Master -> Crown of Swords (CO2-2: sword-blade crown + two crossed swords on back)
+- Bound in Union -> Sunward Paladin (CO10-2: wide gilded sun-ray fan behind silver helm)
+- Unscathed -> Winged Helm (CO2-1: steel helmet wings + tall waving crimson sun pennant)
+- All Six Ablaze -> Dragonslayer (CO10-1: ivory dragon jawbone with 3 teeth over dark shoulder)
+- Slayer of Hosts -> Galaxy dye (CO13-1: starry midnight-blue & turquoise enamel armour) + square midnight-blue starry swatch chip in preview corner
+- Keeper of the Bestiary -> Many-coloured dye (CO13-3: jewel-toned green/blue/gold plate blocks) + square multi-colour jewel swatch chip in preview corner.

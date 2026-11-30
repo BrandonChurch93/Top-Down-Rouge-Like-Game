@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/hb_vet_marks.py AT180-5
+Script: r6/code/hb_vet_marks.py, lay6 rev2 and ground6
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN92-5 - Clean - 1433x1098.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-7_c - Clean - 2358x1470.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-4_m2_c - Clean - 1179x2208.webp
+Input: r3/refs/LA3_pick.jpg

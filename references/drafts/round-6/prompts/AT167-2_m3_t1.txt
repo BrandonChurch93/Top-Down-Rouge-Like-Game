@@ -1,0 +1,4 @@
+Edit only one requested game picture, full-bleed and opaque.
+Subject: Mammoth Bull, stronger: W4 Muster Line, painted lane taken out.
+PRECISION EDIT OF IMAGE 1, not a redesign. Erase only the faint painted hazard traces and pale spectral residue at right and below the body. In those local footprints alone restore the matching snow texture from their immediate surroundings. Preserve the fixed subject, shadow, held items, footprints, vegetation, architecture, camera, crop and all pixels outside the replaced floor patch. Do not repaint the whole floor or body. There must be no new lines, labels, ghosts, creatures, or hazard graphics.
+Keep the established painterly in-game three-quarter view. No extra bodies, title, captions or borders; no #CD2449 or #E63962 on any body, clothing, harmless prop or floor cue.

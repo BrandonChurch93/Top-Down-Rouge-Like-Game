@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT155-2
+STATED: tell 1.55 s; full fixed 1 L warning, running tip. MEASURED: mark projected onto the strip's ground: px per L 163, squash 0.6; ground inverse spans [5.975337746790405, 1.006130510064723] L, edges 10+5 px; p10 color/grey 3.225/3.240, paired 1.000; overflow 0; touches frame False. legacy_source=AT65-2_m1_t2; ghost_overlap_px=0; removed_old_mark_pixel_count=28830; outside_removed_or_new_rgb_changed=0

@@ -1,0 +1,15 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Winged Sentinel in its tougher form, a regular enemy of the land Highdawn Terrace. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the Winged Sentinel as drawn: keep exactly its banking flight pose, its blindfold halo and its downward-angled executioner spear, and its outline.
+IMAGE 2 is the land Highdawn Terrace: pale marble, for the ground the figure must cut sharply against. Do not draw it.
+
+CHANGE ONLY THIS: repaint for the tougher form: the inner wing feathers and the cuirass become stark chalk-white alabaster, framed inside a bold pitch-black outer rim along each wing blade, and the greaves become dark obsidian, so it cuts sharply against the pale marble. Add one spiked black-iron crest above the blindfold halo.
+
+KEEP: the exact pose, the blindfold halo and the spear of IMAGE 1; size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

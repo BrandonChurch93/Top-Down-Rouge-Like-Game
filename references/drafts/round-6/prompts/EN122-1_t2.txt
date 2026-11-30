@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Avalanche Ettin, the stronger form of a two-headed giant boss of the land Frostpeak Pass. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the stronger form as drawn in the last take. Keep it exactly except for the one change.
+IMAGE 2 is the plain form of this enemy, for its design and outline only. Do not draw it.
+IMAGE 3 is a crop of this enemy's land floor, for light and the ground colour only. Do not draw the floor.
+
+CHANGE ONLY THIS: move the pine-trunk club up and back, away from both heads, so a wide clear gap of transparent background runs between the club and each head's cluster of ragged ice horns; no part of the club touches or crosses either horn cluster.
+
+KEEP: both skulls, their horns and eye lines, the club's wood and its one dark iron chain, the grip hand, the body and the icy trim.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

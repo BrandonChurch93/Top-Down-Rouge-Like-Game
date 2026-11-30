@@ -1,0 +1,9 @@
+BY CODE
+python3 r6/code/hb_w4_plate.py AT165-2
+Script: r6/code/hb_w4_plate.py, FX13-1 and FX6-5 procedural paint; preserved R5 cut-outs, with permitted pale regular copies.
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN69-2 - Clean - 1280x1229.webp
+Input: r4/refs/cut/KN1-1.png
+Input: r5/refs/cut3/EN16-2.png
+Input: r5/refs/cut3/EN16-3.png
+Input: r3/refs/LA4_pick.jpg
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX13-1_m1_c - Clean - 1179x2208.webp

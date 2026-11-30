@@ -1,0 +1,9 @@
+A frame of a boss attack strip for a 2D top-down action video game: the Giant Brazen Eye-Wheel, G2 Pounce Chain, roll 3 of 3. Wide 16:9 picture, the game's camera seen slightly from above.
+
+IMAGE 1 is moment 2 of this strip (the Giant Brazen Eye-Wheel's first roll): keep its camera, framing and whole ground (the Dawnreach Terrace marble floor with its gold inlay circles and stars, the pools, columns and gold-leaf trees) exactly, every piece in the same place. IMAGE 2 is moment 3 of this strip, for the same ground. IMAGE 3 is the Giant Brazen Eye-Wheel's body design: draw exactly this wheel, its parts and colours; ignore its pose and background.
+
+THE FLOOR IS CLEAN: remove every painted pink or magenta lane, band, chevron and arrow from the floor; there are no marks on the ground at all, only the bare stone floor (the game lays its marks afterwards).
+
+THE POSE: the wheel upright on its rim, spinning, rolling fast toward the upper right of the picture (up and to the right, about 17 degrees above horizontal); its trail of golden sparks streams straight back from it toward the lower left along that same line. Place it with its hub centred at about 61% of the picture's width from the left and 62% of its height from the top, the same size as in IMAGE 1, its blades and central eye as in IMAGE 3, the eye looking the way it rolls.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, pink, rose or crimson. No gore, no blood, no gems, no rider, no other figures.

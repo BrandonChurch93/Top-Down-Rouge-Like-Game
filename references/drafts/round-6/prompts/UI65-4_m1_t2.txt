@@ -1,0 +1,2 @@
+Targeted edit of r6/clean/UI65-4_m1_t1.webp (exact 1846x852 sideways smartphone screen).
+Expand the right-side FALLEN iron modal slightly vertically and enlarge both side-by-side buttons 'Rise again' and 'Fall' to >= 145 px tall (~75 pt touch height), keeping exact meadow lighting, unobstructed central fallen rider and red danger circle, 0 / 150 HP HUD, and verbatim 'FALLEN' / 'Rise with 50% health. Revives left this run: 1'.

@@ -1,0 +1,2 @@
+BY CODE: written-fault retake with Round 5 originals unchanged outside manually tagged lane and guard footprint and the first take's floor repair clipped strictly to that footprint. No new generation and no repaint on characters.
+python3 r6/code/w4_exact_floor_retake.py AT171-2

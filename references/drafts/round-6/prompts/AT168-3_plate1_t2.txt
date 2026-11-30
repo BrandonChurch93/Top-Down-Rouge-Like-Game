@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/hb_rev2_plates.py AT168-3 --take 2
+Script: r6/code/hb_rev2_plates.py, lay6 revision 2 released recipe
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT78-3_m1 - Clean - 1672x941.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT78-3_m2 - Clean - 1671x941.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN72-3 - Clean - 1429x1101.webp
+Input: r3/refs/LA6_pick.jpg

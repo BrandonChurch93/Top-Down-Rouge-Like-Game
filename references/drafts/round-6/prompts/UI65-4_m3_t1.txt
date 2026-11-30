@@ -1,0 +1,1 @@
+Edit of Round 5 UI30-4_m3 using UI30-4_m2 (1846x852 sideways phone) clear battlefield: move CONTROLLER LOST iron modal to clear right side with zero overlap on central frozen rider or red ground circle; >=48 pt touch button 'RESUME'; keep 120/150 HP HUD.

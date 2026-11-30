@@ -1,0 +1,16 @@
+A single game-art cut-out for a 2D top-down action video game: the Giant Dune Scorpion, the stronger form of a boss of the land Scorched Wastes. One figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the plain Giant Dune Scorpion: the body to draw: copy exactly its dark-slate carapace geometry and colours, its claw count, pincer shape, legs, the small tower on its back, the curled stinger and the separately painted drip at the stinger.
+IMAGE 2 is a crop of the old stronger form's brazier on the back tower: what the upgrade adds. Do not copy its gold wash.
+IMAGE 3 is a crop of this enemy's land floor, for light and the ground colour only. Do not draw the floor.
+
+DRAW: the plain scorpion of IMAGE 1 with one upgrade: one wide black-iron brazier seated on top of the tower on its back, with a thick dark lip and a tall amber flame rising well above the lip, and clear transparent space between the flame and the curled stinger. Any molten fissures on the shell are only fine thin lines. The whole scorpion is drawn SMALLER in the picture, filling at most four fifths of its width and height, with wide empty transparent margins on all four sides, so the stinger tip, the flame tip, every claw tip and every leg tip are whole and far from every edge.
+
+KEEP: IMAGE 1's dark carapace, claws, legs, tower, stinger and its venom drip in IMAGE 1's own colour, unchanged; facing as in IMAGE 1.
+
+COLOUR RULE: keep IMAGE 1's colours, the stinger venom drip included; no new pink or magenta elsewhere; the brazier flame is amber and orange.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

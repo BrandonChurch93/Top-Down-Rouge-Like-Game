@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/AT_plates_rev2_knight.py AT105-1
+S1 1.8 L wall-to-wall lane, four samples anchored to AT13-1 key order and a 1.8 L leading strike. 
+Panels read left to right, top to bottom. Sources and repeatable numeric results in notes and tests. No generator call.

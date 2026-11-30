@@ -1,0 +1,8 @@
+EDIT of Image 1 (UI44-4 m1, Codex: Achievements on sideways smartphone 1846x852) using Image 2 (3x3 board of 9 distinct knight armour/dye looks). Keep the EXACT 1846x852 (2.168:1) full-bleed proportions, dark iron + gold style, two-column 5-row achievement card layout, and fantasy art of Image 1.
+
+CRITICAL SIZE & CONTENT FIXES:
+1. EXTRA-TALL BACK ARROW: Make the top-left gold Back arrow button noticeably TALLER — at least 118 to 128 px tall (~14.5% of image height = 54 to 59 pt, crushing the 48 pt floor!).
+2. ZERO SLASHES IN ANY COUNT + LARGE PROGRESS TEXT: Header pill reads "0 of 9" (NOT "0/9"). All 9 progress pills use "of" in BIG BOLD crisp bright white serif at least 16 pt (cap height at least 24 to 28 px on 852h — especially "0 of 250,000" and "0 of 176", make the pill wide enough so "0 of 250,000" sits HUGE and crystal clear, well over 14 pt!). Make every task line >= 14 pt and every reward label >= 15 pt, and keep every achievement card >= 130 px tall (>= 60 pt).
+3. NINE DISTINCT CATALOGUE LOOK PREVIEWS (from Image 2, 9 of 9 distinct):
+   - Left col: Dawnbringer -> Crowned Marshal (gold coronet, double red plume); Rider of Every Beast -> Gravewarden (dark hood + glowing lantern); Unbroken Oath -> Obsidian Ember dye (black/amber plate + swatch chip); Forge Master -> Crown of Swords (spiked crown + twin back swords); Bound in Union -> Sunward Paladin (gilded sun-ray fan halo).
+   - Right col: Unscathed -> Winged Helm (winged silver helm); All Six Ablaze -> Dragonslayer (ivory dragon jawbone); Slayer of Hosts -> Galaxy dye (starry blue enamel + starry blue swatch chip); Keeper of the Bestiary -> Many-coloured dye (emerald/cobalt/gold jewel plate + rainbow swatch chip).

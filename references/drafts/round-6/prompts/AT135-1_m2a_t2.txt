@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/kbb_lay_r4.py AT135-1_m2a
+script: r6/code/kbb_lay_r4.py (r6/tools/ground6.py over lay6 revision 2; body masks r6/code/kbb_bodymask.py)
+input: r6/clean/AT135-1_m2a_t1.webp (the generator's take 1 of this moment)
+mark projected onto the strip's ground: px per L 183.78, squash 0.58; px per L from entry AT135-1 Cause: hound 340 px long = 1.85 L
+per shape:
+  python3 r6/tools/ground6.py lay r6/tmp/lane/AT135-1_m2a_r4bg.png --out r6/tmp/lane/AT135-1_m2a_r4s3.png --mask-out r6/tmp/lane/AT135-1_m2a_r4s3_mask.png --json --scale 183.78 --squash 0.58 --heading -34.08 --center 1299,488 --shape lane --motion chevrons --progress 0.67 --palette default --length 2.25 --width 1.3
+  python3 r6/tools/ground6.py lay r6/tmp/lane/AT135-1_m2a_r4s3.png --out r6/tmp/lane/AT135-1_m2a_r4s2.png --mask-out r6/tmp/lane/AT135-1_m2a_r4s2_mask.png --json --scale 183.78 --squash 0.58 --heading 37.46 --center 964,483 --shape lane --motion chevrons --progress 1.0 --palette default --length 2.25 --width 1.3

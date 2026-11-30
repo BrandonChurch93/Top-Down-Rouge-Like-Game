@@ -1,0 +1,15 @@
+A single game-art cut-out for a 2D top-down action video game: the Giant Dawn Lancer, a giant of the land Highdawn Terrace. One figure only, whole and centred, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the Dawn Lancer, the plain regular this giant grows from: copy its lance hold and its outline: the lance braced level across the chest, point forward to the right.
+IMAGE 2 is the giant as drawn before, for its armour, colours, helm and heavier build only. Its upright lance was wrong.
+
+DRAW: the Giant Dawn Lancer facing right in three-quarter view, seen slightly from above, holding its lance exactly as IMAGE 1 does: braced across the chest with its long axis level and the point forward to the right, so the whole figure is clearly wider than it is tall (about one and a half times as wide as tall). At giant size the wings of its faceless helm sweep back past the shoulders; its navy tabard carries a large gold sun; the lance head is a long squared bronze spike, more than half the length of the whole figure.
+
+KEEP: from IMAGE 2: the obsidian and bronze armour, navy tabard with gold detail, the faceless winged helm, the giant's heavier build. From IMAGE 1: the lance hold and the outline.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

@@ -1,0 +1,1 @@
+By-code edit of Rouge lite Game - Round 5 UI52-1_m1 - Clean - 1717x916.webp: removed the false lockout line 'Knight's Lance can no longer be fused this run.' inside clean interior box [615,655,1105,697] filled with matched dark-iron interior color+grain sampled from [700,699,1020,707]. All other pixels unchanged.

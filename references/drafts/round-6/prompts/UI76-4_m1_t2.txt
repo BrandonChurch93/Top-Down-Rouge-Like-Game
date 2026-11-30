@@ -1,0 +1,14 @@
+EDIT of Image 1 (UI41-4 m1, Stable on sideways smartphone 1846x852) using Image 2 (MO15-1 White Hart) for slot 9. Keep the EXACT 1846x852 (2.168:1) full-bleed proportions, 3-column sideways layout (left Destrier stall + Horse Cloth, middle 3x3 mount grid + helper line + Giant Boar lock card, right MUTATION PREVIEW), and dark forged-iron + gold art of Image 1.
+
+CRITICAL SIZE & TEXT REQUIREMENTS — MAKE MUTATION ROWS & MOUNT LABELS NOTICEABLY LARGER THAN IMAGE 1:
+1. TALL BACK ARROW: Top-left gold Back arrow button at least 115 px tall (~13.5% of image height = >= 53 pt).
+2. EXTRA-TALL MUTATION ROWS (EACH >= 112 px TALL on 852h = >= 52 pt!): In the right-hand MUTATION PREVIEW column, keep the heading compact at the top and stretch the 6 horizontal mutation bars down to the very bottom edge of the panel (no wasted space below Blight!) so that EVERY SINGLE ONE of the 6 rows is at least 112 px tall (~13.2% of full image height EACH = >= 52 pt!):
+   - "Fire: Blazing Hooves" (2 lit gold orbs, 1 empty)
+   - "Storm: Stormcrest" (2 lit gold orbs, 1 empty)
+   - "Steel: Forged Plate" (3 empty orbs)
+   - "Frost: Frost Breath" (3 empty orbs)
+   - "Holy: Halo" (3 empty orbs)
+   - "Blight: Blight Veins" (3 empty orbs)
+   All 6 labels in big crisp white serif (>= 16 pt).
+3. HUGE CRISP MOUNT NAMES & EQUIPPED CHIPS (>= 18 pt!): In the center 3x3 mount grid, put the White Hart from Image 2 in slot 9 labelled "White Hart" with padlock. Make ALL 9 mount names ("Destrier", "Giant Boar", "War Wolf", "Aurochs", "Sabre Cat", "War Bear", "Wingless Drake", "White Hart", "Gryphon") AND every "Equipped" label (including inside the Destrier tile, Destrier header, and Horse Cloth bar) MUCH LARGER, BOLD, bright white serif text at least 18 to 19 pt (cap height at least 26 to 30 px on 852h, comfortably crushing the 16 pt floor!).
+4. Put "Mounts change how you look, not how strong you are." ONCE cleanly under the 3x3 mount grid above the Giant Boar lock card ("Giant Boar / Beat Castellan Vane / Borderland Keep • Level 10").

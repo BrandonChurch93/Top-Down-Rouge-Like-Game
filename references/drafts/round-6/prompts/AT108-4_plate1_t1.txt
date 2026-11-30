@@ -1,0 +1,5 @@
+By code, no generator. Named legacy floor and guard/body cut-outs, passed FX13-1 stage 0. Native 1179 px panels, 96.4 px/L, squash 1. Fixed circular floor mask, empty 193 px aisle and 116 px neutral row. First pale front hugs start wall, 1.2 s complete, mid row clears swept path, late fade removes mark.
+state 1: 828768 mark pixels, overflow 0; p10 colour/grey 3.604/3.609, paired 1.0000
+state 2: 828768 mark pixels, overflow 0; p10 colour/grey 3.604/3.609, paired 1.0000
+state 3: 470656 mark pixels, overflow 0; p10 colour/grey 3.629/3.621, paired 1.0000
+state 4: 0 mark pixels, overflow 0; no active edge in fade state

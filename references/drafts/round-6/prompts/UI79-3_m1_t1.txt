@@ -1,0 +1,14 @@
+Edit Image 1 (upright phone 852x1846 Codex: Achievements screen, keep exact 852x1846 dimensions, 9 stacked cards, icons, dark-iron/gold kit). Apply ALL of these exact changes:
+1. Change the header count pill from '0/9' to '0 of 9'. Keep all 9 progress counts using ' of ' ('3 of 80', '0 of 9', '0 of 8', '0 of 18', '0 of 6', '0 of 1', '0 of 6', '0 of 250,000', '0 of 176'). ZERO '/' characters anywhere.
+2. Enlarge the top-left Back arrow button frame so it is LARGE and chunky — at least 7.5% of the full image height (~138 px tall on 1846h, comfortably >= 144x144 px at 1179w) and keep the 3 Codex tabs tall (~6.5% of height).
+3. Enlarge ALL text inside every achievement card so task descriptions are crisp 15 pt, progress counts ('3 of 80' etc.) are bold 16 pt, and 'Reward: ...' labels are bold 16 pt (wrapping cleanly to 2-3 lines so nothing shrinks below 15 pt).
+4. Replace all 9 knight prize preview thumbnails so EVERY SINGLE ROW clearly displays its OWN distinct look from Image 2 (match 9 of 9, no two rows alike):
+- Dawnbringer -> Crowned Marshal (CO2-3: gold coronet, huge double crimson plume, fur collar, gold armour)
+- Rider of Every Beast -> Gravewarden (CO10-3: dark black hood + glowing yellow box lantern on crooked back pole)
+- Unbroken Oath -> Obsidian Ember dye (CO13-5: charcoal-obsidian plate with glowing amber seams) + small square charcoal-amber swatch chip in preview corner
+- Forge Master -> Crown of Swords (CO2-2: sword-blade crown + two crossed swords on back)
+- Bound in Union -> Sunward Paladin (CO10-2: wide gilded sun-ray fan behind silver helm)
+- Unscathed -> Winged Helm (CO2-1: steel helmet wings + tall waving crimson sun pennant)
+- All Six Ablaze -> Dragonslayer (CO10-1: ivory dragon jawbone with 3 teeth over dark shoulder)
+- Slayer of Hosts -> Galaxy dye (CO13-1: starry midnight-blue & turquoise enamel armour) + small square midnight-blue starry swatch chip in preview corner
+- Keeper of the Bestiary -> Many-coloured dye (CO13-3: jewel-toned green/blue/gold plate blocks) + small square emerald/cobalt/gold swatch chip in preview corner.
