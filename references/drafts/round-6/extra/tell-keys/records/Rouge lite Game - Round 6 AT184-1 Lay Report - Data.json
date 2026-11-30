@@ -1,0 +1,261 @@
+{
+  "tile": "AT184-1",
+  "m1_source": "r6/tk/recolour/Rouge lite Game - Round 6 AT22-5 m1 Head Recolour - 1672x941.png",
+  "m2_source": "r6/tk/recolour/Rouge lite Game - Round 6 AT22-5 m2 Head Recolour - 1671x941.png",
+  "tk13_body_scale": {
+    "drawn_length_L": 0.7,
+    "px_per_L": 290.0,
+    "method": "STATED in RULINGS-5 TK13 & AT114-3 plate row (~203 px tall / 0.70 L = 290.0 px/L); squash 0.55."
+  },
+  "javelin_piece": {
+    "bbox_on_m2": [
+      905,
+      422,
+      1214,
+      460
+    ],
+    "path": "AT184-1/AT184-1_javelin_piece.png",
+    "source": "r6/tk/recolour/Rouge lite Game - Round 6 AT22-5 m2 Head Recolour - 1671x941.png"
+  },
+  "laid_tell_keys": {
+    "W1": {
+      "src": "r6/tk/in/AT184-1/t2/AT184-1_W1_t2.png",
+      "lay_src_tk17": "AT184-1/_tk17_W1_floor.png",
+      "status": "laid on take 2",
+      "is_new_key": true,
+      "out": "AT184-1/AT184-1_W1_c.png",
+      "caption": "W1 0.00 s",
+      "progress_target_pct": 0.0,
+      "c1_mark_size": {
+        "x_min": 398,
+        "x_max": 1237,
+        "screen_width_px": 36.0,
+        "ground_width_L": 0.2257,
+        "width_err_pct": 2.59,
+        "start_off_L": 0.11,
+        "end_off_L": 0.11,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W2": {
+      "src": "r6/tk/in/AT184-1/AT184-1_W2_t1.png",
+      "lay_src_tk17": "AT184-1/_tk17_W2_floor.png",
+      "status": "laid on take 1",
+      "is_new_key": true,
+      "out": "AT184-1/AT184-1_W2_c.png",
+      "caption": "W2 0.30 s",
+      "progress_target_pct": 40.0,
+      "c1_mark_size": {
+        "x_min": 398,
+        "x_max": 1237,
+        "screen_width_px": 36.0,
+        "ground_width_L": 0.2257,
+        "width_err_pct": 2.59,
+        "start_off_L": 0.11,
+        "end_off_L": 0.11,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W3": {
+      "src": "AT184-1/AT184-1_m1_bare_snow.png",
+      "lay_src_tk17": "AT184-1/AT184-1_m1_bare_snow.png",
+      "status": "laid on existing AT22-5_m1 bare-snow copy",
+      "is_new_key": false,
+      "out": "AT184-1/AT184-1_W3_c.png",
+      "caption": "W3 0.60 s, held to 0.75 s",
+      "progress_target_pct": 80.0,
+      "c1_mark_size": {
+        "x_min": 398,
+        "x_max": 1237,
+        "screen_width_px": 36.0,
+        "ground_width_L": 0.2257,
+        "width_err_pct": 2.59,
+        "start_off_L": 0.11,
+        "end_off_L": 0.11,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W3_hold": {
+      "src": "AT184-1/AT184-1_m1_bare_snow.png",
+      "lay_src_tk17": "AT184-1/AT184-1_m1_bare_snow.png",
+      "status": "laid on existing AT22-5_m1 bare-snow copy",
+      "is_new_key": false,
+      "out": "AT184-1/AT184-1_W3_hold_c.png",
+      "caption": "W3 0.75 s, held to release",
+      "progress_target_pct": 100.0,
+      "c1_mark_size": {
+        "x_min": 398,
+        "x_max": 1237,
+        "screen_width_px": 36.0,
+        "ground_width_L": 0.2257,
+        "width_err_pct": 2.59,
+        "start_off_L": 0.11,
+        "end_off_L": 0.11,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    }
+  },
+  "laid_flight_keys": [
+    {
+      "time_s": 0.75,
+      "dt_s": 0.0,
+      "dist_L": 0.0,
+      "tail_x_px": 480,
+      "tip_x_px": 789,
+      "out": "AT184-1/AT184-1_S1_c.png",
+      "key": "S1",
+      "src": "r6/tk/in/AT184-1/AT184-1_S1_t1.png",
+      "status": "laid on take 1",
+      "is_new_key": true,
+      "caption": "S1 0.750 s"
+    },
+    {
+      "time_s": 0.797,
+      "dt_s": 0.047,
+      "dist_L": 0.3614,
+      "tail_x_px": 585,
+      "tip_x_px": 894,
+      "out": "AT184-1/AT184-1_S2_c.png",
+      "key": "S2",
+      "src": "AT184-1/AT184-1_m2_bare_snow.png",
+      "status": "laid on Rouge lite Game - Round 6 AT22-5 m2 Head Recolour - 1671x941.png (TK12 recolour + TK20 bare snow)",
+      "is_new_key": false,
+      "caption": "S2 0.797 s"
+    },
+    {
+      "time_s": 0.843,
+      "dt_s": 0.093,
+      "dist_L": 0.7152,
+      "tail_x_px": 687,
+      "tip_x_px": 996,
+      "out": "AT184-1/AT184-1_S3_c.png",
+      "key": "S3",
+      "src": "r6/tk/in/AT184-1/AT184-1_S3_t1.png",
+      "status": "laid on take 1",
+      "is_new_key": true,
+      "caption": "S3 0.843 s"
+    },
+    {
+      "time_s": 0.89,
+      "dt_s": 0.14,
+      "dist_L": 1.0766,
+      "tail_x_px": 792,
+      "tip_x_px": 1101,
+      "out": "AT184-1/AT184-1_R1_c.png",
+      "key": "R1",
+      "src": "r6/tk/in/AT184-1/AT184-1_R1_t1.png",
+      "status": "laid on take 1",
+      "is_new_key": true,
+      "caption": "R1 0.89 s"
+    },
+    {
+      "time_s": 1.07,
+      "dt_s": 0.32,
+      "dist_L": 2.4608,
+      "tail_x_px": 896,
+      "tip_x_px": 1205,
+      "out": "AT184-1/AT184-1_R2_c.png",
+      "key": "R2",
+      "src": "r6/tk/in/AT184-1/AT184-1_R2_t1.png",
+      "status": "laid on take 1",
+      "is_new_key": true,
+      "caption": "R2 1.07 s"
+    },
+    {
+      "time_s": 1.25,
+      "dt_s": 0.5,
+      "dist_L": 2.5,
+      "tail_x_px": 896,
+      "tip_x_px": 1205,
+      "out": "AT184-1/AT184-1_R3_c.png",
+      "key": "R3",
+      "src": "r6/tk/in/AT184-1/t2/AT184-1_R3_t2.png",
+      "status": "laid on take 2",
+      "is_new_key": true,
+      "caption": "R3 1.25 s, ends 1.43 s"
+    }
+  ],
+  "proofs": {
+    "C2_laid_tip_share": {
+      "W1": {
+        "expected_pct": 0.0,
+        "measured_pct": 0.0,
+        "diff_pts": 0.0,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W2": {
+        "expected_pct": 40.0,
+        "measured_pct": 40.0,
+        "diff_pts": 0.0,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W3": {
+        "expected_pct": 80.0,
+        "measured_pct": 80.0,
+        "diff_pts": 0.0,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W3_hold": {
+        "expected_pct": 100.0,
+        "measured_pct": 99.23,
+        "diff_pts": -0.77,
+        "passed_5pt_PROPOSAL": true
+      }
+    },
+    "C1_laid_W2": {
+      "x_min": 398,
+      "x_max": 1237,
+      "screen_width_px": 36.0,
+      "ground_width_L": 0.2257,
+      "width_err_pct": 2.59,
+      "start_off_L": 0.11,
+      "end_off_L": 0.11,
+      "passed_5pct_PROPOSAL": true
+    },
+    "C1_existing_AT22-5_m1_painted_bolt": {
+      "x_min": 430,
+      "x_max": 1086,
+      "screen_width_px": 18.0,
+      "ground_width_L": 0.1129,
+      "width_err_pct": -48.7,
+      "start_off_L": 0.0,
+      "end_off_L": 0.41,
+      "passed_5pct_PROPOSAL": false
+    },
+    "C3_valid": {
+      "passed": true
+    },
+    "C3_dummy_missing_W1_W2": {
+      "passed": false,
+      "errors": {
+        "W1": "missing",
+        "W2": "missing"
+      }
+    },
+    "C4_valid": {
+      "passed": true,
+      "at114_m3_caption": "AT114-3 m3 (stop still): the body at this time is R2 or later by the clock"
+    },
+    "C4_old_r5_captions_fail": {
+      "passed": false,
+      "measured_r5_tell": "0.00 to 0.25 s",
+      "card_tell": "0.75 s"
+    },
+    "C5_valid": {
+      "passed": true,
+      "errors": []
+    },
+    "C5_dummy_painted_S2_at_2_4L_fail": {
+      "passed": false,
+      "errors": [
+        "S2: got 2.4 L, expected 0.3614 L at t=0.797"
+      ]
+    }
+  },
+  "tk20_compare": "AT184-1/AT184-1_S2_tk20_compare.jpg",
+  "preview_sheet": "AT184-1/AT184-1_marks_preview_sheet.jpg"
+}

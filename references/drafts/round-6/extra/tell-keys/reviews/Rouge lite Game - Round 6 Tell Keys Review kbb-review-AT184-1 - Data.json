@@ -1,0 +1,836 @@
+{
+ "reviewer": "knight_builder_b",
+ "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+ "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a.",
+ "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'.",
+ "tile": "AT184-1",
+ "records": [
+  {
+   "key": "proofs",
+   "test": "T1 torso",
+   "clause": "AT22-5 m1 vs another passed moment",
+   "verdict": "run and did not hold",
+   "px_marks": {
+    "m1": 98.3,
+    "m2": 81.8,
+    "AT114-3_m3": 81.8
+   },
+   "words": "-16.8% against both."
+  },
+  {
+   "key": "proofs",
+   "test": "T1 torso",
+   "clause": "m1 scaled 115% by code (about the feet)",
+   "verdict": "run and did not hold",
+   "px_marks": {
+    "shoulders": [
+     [
+      226,
+      383
+     ],
+     [
+      364,
+      397
+     ]
+    ],
+    "hips": [
+     [
+      220,
+      506
+     ],
+     [
+      353,
+      489
+     ]
+    ],
+    "torso": 107.8,
+    "expected_by_scale": 113
+   },
+   "words": "+9.7%, inside the line, so the copy does not fail. The torso line is record only (TK6) on all seven keys."
+  },
+  {
+   "key": "proofs",
+   "test": "T3",
+   "clause": "m1 beside EN18-4; the frost ghoul swordsman (top-left body of the EN18 sheet) beside EN18-4",
+   "verdict": "run and held",
+   "px_marks": {},
+   "words": "m1 shows the fur hood, furs, wraps, boots, stocky build and the javelin (its ice-blue head is the pass-in's own and is not charged); the ghoul has a sword and no hood and fails. Common factor 0.55."
+  },
+  {
+   "key": "proofs",
+   "test": "T4",
+   "clause": "first half: my marks on m1, m2, AT114-3_m3; dummies",
+   "verdict": "run and held except feet and (d)",
+   "px_marks": {
+    "m1_javelin_deg": 14.2,
+    "m1_bolt_line": "level at y about 434"
+   },
+   "words": "(b),(c) W: m1's javelin is above and behind the shoulder and fails both. S (a): m2 has a javelin in the frame and fails. R (a)-(e): AT114-3_m3 passes (a), fails (b), (d), (e). Feet: dummy = m1 marks moved 40 px, depends on the UNKNOWN tolerance. (d) angle: m1's javelin read twice gives 14.2 deg; see the W keys for the ruling."
+  },
+  {
+   "key": "proofs",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "cannot be run by a reviewer",
+   "px_marks": {},
+   "words": "Tolerance UNKNOWN: record only on R1-R3."
+  },
+  {
+   "key": "all",
+   "test": "T2",
+   "clause": "danger pixels outside the javelin head, located",
+   "verdict": "no pixel on open snow or on the body",
+   "px_marks": {
+    "top_right_banner": [
+     1574,
+     83,
+     1614,
+     129
+    ],
+    "top_bush": [
+     359,
+     0,
+     531,
+     116
+    ],
+    "top_left_bush": [
+     80,
+     144,
+     173,
+     266
+    ],
+    "left_edge_bush": [
+     0,
+     195,
+     57,
+     289
+    ],
+    "bottom_left_bush": [
+     44,
+     764,
+     137,
+     867
+    ],
+    "right_banner_and_bush": [
+     1468,
+     635,
+     1614,
+     747
+    ],
+    "bottom_bush": [
+     435,
+     834,
+     533,
+     920
+    ],
+    "R3_head": [
+     380,
+     546,
+     408,
+     566
+    ]
+   },
+   "words": "My whole-frame counts: W1 363 outside the head, W2 324, S1 144, S3 208, R1 198, R2 288, R3 388 (101 in the body box, all but 8 in the javelin head; the 8 are the top-left bush). Every excess pixel is on the berry bushes and banners at the floor's edge. Against AT22-5 m1 at 2x: the same bushes and banners stand at the same places; the berries are slightly redrawn and brighter, which raises the count. I agree with root's reading: floor drift at the edge, not a mark."
+  },
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulders": [
+     [
+      206,
+      381
+     ],
+     [
+      325,
+      437
+     ]
+    ],
+    "hips": [
+     [
+      215,
+      490
+     ],
+     [
+      330,
+      487
+     ]
+    ],
+    "torso": 79
+   },
+   "words": "-20% against m1; line not proved."
+  },
+  {
+   "key": "W1",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Snow where AT114-3_m3 has its spent javelin (790-1340, 380-490) is bare at 2x; nothing on open snow."
+  },
+  {
+   "key": "W1",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Wooden shaft, crimson-crystal head as EN18-4; banners stay."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(a) feet within tolerance of m1",
+   "verdict": "pending tolerance",
+   "px_marks": {
+    "rear": [
+     176,
+     618
+    ],
+    "front": [
+     339,
+     598
+    ],
+    "m1_rear": [
+     157,
+     619
+    ],
+    "m1_front": [
+     345,
+     585
+    ]
+   },
+   "words": "Rear boot 19 px right of m1's; front boot 13 px lower."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(b) throwing hand and whole javelin below the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     184,
+     491
+    ],
+    "javelin": [
+     [
+      92,
+      495
+     ],
+     [
+      466,
+      491
+     ]
+    ],
+    "shoulders": [
+     [
+      206,
+      381
+     ],
+     [
+      325,
+      437
+     ]
+    ]
+   },
+   "words": "The javelin (y 491-495) is 46 px or more below the lower shoulder point. Extended past x 325 the slanted shoulder line would cross the javelin head; I read the line as the shoulders' height."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's javelin bearing",
+   "verdict": "ruling asked: fail against the painted javelin, pass against the Bolt line",
+   "px_marks": {
+    "W1_deg": 0.6,
+    "m1_painted_javelin_deg": 14.2,
+    "m1_bolt_line_deg": 0
+   },
+   "words": "The shaft is level. m1's painted javelin is tilted 14.2 deg up, 13.6 deg away; m1's Bolt line, the aim, is level. The entry's Change says `level, point forward` and `points along the bearing of m1`. My pick: bearing means the aim, so pass."
+  },
+  {
+   "key": "W1",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `spreads feet and finds the shoulder line`. Wide stance, javelin at hip height, level, point forward, off arm low, head to the target."
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Line not proved."
+  },
+  {
+   "key": "W2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "As W1; nothing I see beyond what root found."
+  },
+  {
+   "key": "W2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(a) feet",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     158,
+     618
+    ],
+    "front": [
+     342,
+     590
+    ]
+   },
+   "words": "Within 5 px."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(c) throwing hand at or above the shoulder line, not behind the rear shoulder; off hand inside the outline",
+   "verdict": "tick, near the line on 'behind'",
+   "px_marks": {
+    "hand": [
+     182,
+     355
+    ],
+    "rear_shoulder": [
+     162,
+     400
+    ],
+    "off_fist": [
+     265,
+     425
+    ]
+   },
+   "words": "Hand 45 px above the shoulders and about 20 px forward of the rear shoulder."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's bearing",
+   "verdict": "ruling asked, as W1",
+   "px_marks": {
+    "javelin": [
+     [
+      75,
+      362
+     ],
+     [
+      437,
+      357
+     ]
+    ],
+    "deg": 0.8
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs",
+   "px_marks": {
+    "fist": [
+     [
+      165,
+      345
+     ],
+     [
+      200,
+      375
+     ]
+    ],
+    "back_of_head_x": 240
+   },
+   "words": "Card: `the hand beside the head and not yet behind it`. The fist is 40-75 px behind the back of the head, over the rear shoulder, and the shaft runs behind the head at eye height."
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "No javelin."
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(a) no javelin in hand or frame",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(b) throwing hand ahead of the head, at or above the shoulder line",
+   "verdict": "tick on ahead; tie on height",
+   "px_marks": {
+    "hand": [
+     452,
+     388
+    ],
+    "head_front_x": 367,
+    "front_shoulder": [
+     378,
+     393
+    ]
+   },
+   "words": "The hand is level with the shoulder, 2-7 px above it."
+  },
+  {
+   "key": "S1",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs slightly",
+   "px_marks": {
+    "off_fist": [
+     336,
+     457
+    ]
+   },
+   "words": "Card: `The off arm is pulled in to the chest`. The off fist is at the belt."
+  },
+  {
+   "key": "S3",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(a) no javelin",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(c) throwing hand below the shoulder line; fur behind the back higher than in m2",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     380,
+     455
+    ],
+    "front_shoulder": [
+     355,
+     411
+    ],
+    "fur_top_S3": [
+     230,
+     317
+    ],
+    "fur_top_m2": [
+     235,
+     340
+    ]
+   },
+   "words": "Hood tail flicks 23 px higher."
+  },
+  {
+   "key": "S3",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs slightly",
+   "px_marks": {},
+   "words": "Card: `The throwing arm has come down to chest height`. The hand is at belt height (y 455)."
+  },
+  {
+   "key": "R1",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T1/T2",
+   "clause": "spent-javelin ground at 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "zone": [
+     780,
+     330,
+     1340,
+     480
+    ]
+   },
+   "words": "Bare snow with small stones as AT22-5 m1 has them; it runs on from the snow around it; no javelin, no burst, no seam."
+  },
+  {
+   "key": "R1",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {
+    "front_foot": [
+     344,
+     585
+    ]
+   },
+   "words": "Front foot as AT114-3_m3."
+  },
+  {
+   "key": "R1",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulders; no javelin",
+   "verdict": "tick",
+   "px_marks": {
+    "hands": [
+     [
+      190,
+      495
+     ],
+     [
+      355,
+      476
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T4",
+   "clause": "(e) no spent javelin or burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T1/T2",
+   "clause": "spent-javelin ground at 200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "As R1."
+  },
+  {
+   "key": "R2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulders; no javelin",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(b) throwing hand at the fur quiver at the rear hip, below the belt line",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     [
+      160,
+      450
+     ],
+     [
+      190,
+      480
+     ]
+    ],
+    "fur_bundle": [
+     [
+      173,
+      440
+     ],
+     [
+      207,
+      490
+     ]
+    ],
+    "belt_y": 440,
+    "R1_hand": [
+     [
+      180,
+      470
+     ],
+     [
+      208,
+      503
+     ]
+    ]
+   },
+   "words": "At 3x the fingers rest on a dark fur bundle at the rear hip, 10-40 px below the belt. It is close to R1: the hand is only 20-25 px higher and further back than R1's hanging hand. The blind order (T5) will show whether R1 and R2 read apart."
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(e) no spent javelin or burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T1/T2",
+   "clause": "spent-javelin ground at 200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "As R1."
+  },
+  {
+   "key": "R3",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Head count not scored (root's TIE)."
+  },
+  {
+   "key": "R3",
+   "test": "T3",
+   "clause": "Keep: the place of his front foot as in AT114-3_m3",
+   "verdict": "fail",
+   "px_marks": {
+    "front_foot": [
+     277,
+     580
+    ],
+    "rear_foot": [
+     189,
+     607
+    ],
+    "AT114-3_m3_front": [
+     344,
+     585
+    ],
+    "AT114-3_m3_rear": [
+     155,
+     612
+    ]
+   },
+   "words": "Keep: `the place of his front foot as in AT114-3_m3 (the rear foot steps in at R3)`. The front foot is 67 px back from its place, and the rear foot only 34 px in. Other Keep parts tick: one fresh javelin, wooden shaft, crimson-crystal head."
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulders",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(c) whole javelin below the belt; head ahead of and lower than the hand",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     140,
+     472
+    ],
+    "hand": [
+     205,
+     488
+    ],
+    "head_tip": [
+     417,
+     568
+    ],
+    "belt_y": 438,
+    "deg_below_level": 19
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(d) feet nearer together than in m2; body upright",
+   "verdict": "tick",
+   "px_marks": {
+    "R3_spacing": 92,
+    "m2_spacing": 193
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(e) no spent javelin or burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs",
+   "px_marks": {},
+   "words": "Card: `R3 shifts its rear foot back to the moving stance`; the entry says the rear foot is stepped in. The picture closes the stance mostly by bringing the front foot back 67 px."
+  }
+ ]
+}

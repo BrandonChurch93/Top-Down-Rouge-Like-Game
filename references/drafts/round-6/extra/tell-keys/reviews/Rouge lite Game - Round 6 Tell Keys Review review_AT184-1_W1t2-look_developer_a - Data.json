@@ -1,0 +1,177 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT184-1",
+ "key": "W1 take 2",
+ "md5": "9b7380fc",
+ "pass_in": "AT22-5 m1 (Round 5 clean, md5 f4245f3c, same as the copy horse_builder_b attached)",
+ "method": "MEASURED by eye, fresh marks on 10 px grids at 2x and 3x of the full-size key (1671x941) and of AT22-5 m1 on the same crop; foot = toe tip and heel back of each boot plus the sole midpoint, as in my TK16 noise marks. Diff map against m1 after a 3 px blur; danger clusters located by my own run of the entry's dE76<20 rule.",
+ "lines": [
+  {
+   "key": "W1t2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against m1: change only on the body, shadow and m1's painted Bolt line, now bare snow."
+  },
+  {
+   "key": "W1t2",
+   "test": "T2",
+   "clause": "danger pixels located; 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 748,
+    "head_box": [
+     [
+      420,
+      467
+     ],
+     [
+      490,
+      491
+     ]
+    ],
+    "head_px": 303,
+    "rest_px": 445,
+    "rest_in": "edge banners (1568-1625,77-155) and berry bushes (453-520,21-36 and 461-520,859-894; 1508-1530,700-721); none elsewhere"
+   },
+   "words": "No pixel on open snow, none on the body outside the head. The lane of m1's line is bare snow at 200%; no line, glint, letter or number."
+  },
+  {
+   "key": "W1t2",
+   "test": "head count",
+   "clause": "at least half of EN18-4's head at the same scale",
+   "verdict": "record only",
+   "px_marks": {
+    "head_px_native": 303
+   },
+   "words": "Over the floor root states; not scored by me."
+  },
+  {
+   "key": "W1t2",
+   "test": "T3",
+   "clause": "Keep parts beside EN18-4",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Goggles, furs, wraps, boots, stocky; one javelin, wooden shaft, crimson-crystal head."
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(a) feet at m1's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear_box_centre": [
+     157,
+     595
+    ],
+    "m1_rear_box_centre": [
+     156,
+     596
+    ],
+    "rear_sole_bottom": [
+     155,
+     618
+    ],
+    "m1_rear_sole_bottom": [
+     155,
+     618.5
+    ],
+    "front_toe": [
+     378,
+     582
+    ],
+    "front_heel": [
+     310,
+     565
+    ],
+    "m1_front_toe": [
+     378,
+     580
+    ],
+    "m1_front_heel": [
+     310,
+     562
+    ],
+    "front_sole_mid": [
+     344,
+     573.5
+    ],
+    "m1_front_sole_mid": [
+     344,
+     571
+    ]
+   },
+   "words": "Rear 1 px, front 2-3 px: inside the 7-17 px reviewer spread. Take 1 was 18-21 px."
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(b) throwing hand and whole javelin below the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "grip": [
+     200,
+     482
+    ],
+    "javelin": [
+     [
+      112,
+      484
+     ],
+     [
+      479,
+      475
+     ]
+    ],
+    "javelin_top_y": 465,
+    "shoulder_line_y": [
+     405,
+     410
+    ]
+   },
+   "words": "Hand at hip height, javelin level, point forward."
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's javelin",
+   "verdict": "fail",
+   "px_marks": {
+    "W1t2_deg": 1.4,
+    "m1_deg": 14.35
+   },
+   "words": "13 deg off on the clause's words; the Change asks 'level', which the picture shows. Same entry conflict as take 1; my pick: entry fault."
+  },
+  {
+   "key": "W1t2",
+   "test": "card",
+   "clause": "spreads feet and finds the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "off_hand": [
+     [
+      375,
+      500
+     ],
+     [
+      400,
+      535
+     ]
+    ]
+   },
+   "words": "Wide stance as m1; off arm hangs by the side below the chest; head to the target; nothing raised."
+  },
+  {
+   "key": "W1t2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px_est": 87,
+    "ratio_to_m1": 0.87
+   },
+   "words": "Proof did not hold."
+  }
+ ]
+}

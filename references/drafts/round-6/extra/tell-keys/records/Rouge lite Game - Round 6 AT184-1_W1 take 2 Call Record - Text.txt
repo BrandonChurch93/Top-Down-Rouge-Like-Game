@@ -1,0 +1,7 @@
+STATED root ordered one W1 retake for shifted boots against AT22-5 m1, not for a change in the accepted pose or colour. Both actual AT22-5 m1 boots stay on their prints; no other take authorized.
+MEASURED 2026-11-30 04:48:13 MST start. The first generate_image call returned one PNG; zero failed calls. Default model (model unset), aspect_ratio 16:9, background unset. filename=/home/user/workspace/r6/tmp/hb_AT184/raw/AT184-1_W1_t2. Prompt verbatim including final newline: ../prompts/AT184-1_W1_t2.txt, SHA-256 83c094796713200f161d6639c923f82c1ae73c951588beb4c23116070b2c0118.
+Inputs in supplied order, relative to /home/user/workspace/r6/tmp/hb_AT184:
+1. refs/r5_AT22-5_m1.webp  33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4
+2. refs/r6_AT114-3_m3.webp  407d0d903b7bdaa98f2f7df1abe33f6da6bded8ec46d861a9c32eb9
+3. refs/EN18-4.png  d17caa72ba6298f84bf82d06363308b3503862edcf2d3ddcce8beedfaf93fcd0
+MEASURED at 04:49:01 MST unchanged 1671 x 941 output AT184-1_W1_t2.png SHA-256 5927c942c65062588ef0cdb1a0018d585168aad59268ff81d4de89e558a2131a. W1 t1 was not passed in and is retained as evidence, unchanged, SHA-256 dcbfedecfe644ffe31c3d9b93486a66fc29053a4f96e3c65ee3bce0b12831fb0. Independent review UNKNOWN. No take 3.

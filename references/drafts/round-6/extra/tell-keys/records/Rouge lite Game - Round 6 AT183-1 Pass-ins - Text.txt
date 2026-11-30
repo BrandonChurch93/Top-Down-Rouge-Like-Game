@@ -1,0 +1,4 @@
+Pass-ins (as the entry lists them; read from game repo origin/main 90f4974):
+W1, W2, W3: (1) references/drafts/round-6/clean/Rouge lite Game - Round 6 AT93-3_m5 - Clean - 1672x941.webp (sent as image 1, the picture edited); (2) references/drafts/round-5/clean/Rouge lite Game - Round 5 AT1-3_m1 - Clean - 1672x941.webp (pose only; its Cone is not copied); (3) EN12-1 body cut-out: references/drafts/round-3/clean/Rouge lite Game - Round 3 EN12 - Clean - 1672x941.png, box 62,50,500,456 (passin/EN12-1_cutout.png); (4) W2 also takes the passed W1, and W3 takes the passed W2.
+S2, S3: (1) AT1-3 m1 clean, Round 5 (image 1, the picture edited); (2) AT93-3_m5 clean, Round 6 (the bare floor under the Cone); (3) the EN12-1 cut-out; (4) S3 also takes the passed S2.
+The image order of each call is in jobs.json.

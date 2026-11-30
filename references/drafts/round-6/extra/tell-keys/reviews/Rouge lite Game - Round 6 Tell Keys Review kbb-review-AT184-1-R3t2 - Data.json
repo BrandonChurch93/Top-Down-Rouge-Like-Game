@@ -1,0 +1,208 @@
+{
+ "tile": "AT184-1",
+ "key": "R3 take 2",
+ "file": "AT184-1_R3_t2.png",
+ "common": {
+  "reviewer": "knight_builder_b",
+  "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+  "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a. For this take: the maker's .txt and the supplemental JSON, call log, record and foot-mark picture were not opened.",
+  "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'."
+ },
+ "records": [
+  {
+   "key": "R3 take 2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same snow, paving, rocks, icicles, berry bushes and both banners as AT114-3_m3.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Line not proved for this tile (see AT184-1 proofs).",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T1/T2",
+   "clause": "spent-javelin ground at 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "m3_spent_javelin_and_burst": [
+     795,
+     395,
+     1290,
+     475
+    ]
+   },
+   "words": "Where AT114-3_m3 has the spent javelin and ice burst, the take shows bare snow and stones with no seam or ghost at 200%.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T2",
+   "clause": "danger pixels located",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count": 644,
+    "on_javelin_head": [
+     341,
+     527,
+     416,
+     562
+    ],
+    "head_px": 356,
+    "edge_clusters": [
+     [
+      384,
+      0,
+      508,
+      95
+     ],
+     [
+      100,
+      177,
+      152,
+      270
+     ],
+     [
+      1560,
+      17,
+      1615,
+      159
+     ],
+     [
+      63,
+      775,
+      123,
+      850
+     ],
+     [
+      1488,
+      665,
+      1581,
+      723
+     ]
+    ]
+   },
+   "words": "356 px are on the crimson-crystal javelin head (body, scored by the tool). The rest lie on the edge berry bushes and the two banners, as in R1 and R2; none is on open snow or on the body outside the head.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T3",
+   "clause": "Keep parts, incl. the place of his front foot as in AT114-3_m3",
+   "verdict": "tick on parts; front foot pending tolerance",
+   "px_marks": {
+    "front_foot": [
+     327,
+     597
+    ],
+    "front_toe_x": 363,
+    "rear_foot": [
+     221,
+     617
+    ],
+    "AT114-3_m3_front": [
+     344,
+     585
+    ],
+    "AT114-3_m3_front_toe_x": 379,
+    "AT114-3_m3_rear": [
+     154,
+     612
+    ],
+    "height_hood_to_sole": 325,
+    "t1_height": 314
+   },
+   "words": "Front foot 17 px back and 12 px lower than m3's (about 21 px; toe 16 px back), down from 67 px in take 1. That is beyond my +-5 px spread and under the 40 px dummy shift, so it waits on TK16. The rear foot is stepped in 67 px, as the Keep says. Fur hood, furs, wraps, boots, stocky build, one fresh javelin with wooden shaft and crimson-crystal head, shadow, facing right, one figure, banners stay. Size within 4% of take 1 by height.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "throwing_hand": [
+     210,
+     506
+    ],
+    "off_hand": [
+     365,
+     480
+    ]
+   },
+   "words": "",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(c) whole javelin below the belt; head ahead of and lower than the hand",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     99,
+     483
+    ],
+    "hand": [
+     210,
+     506
+    ],
+    "head_tip": [
+     424,
+     558
+    ],
+    "belt_y": 428,
+    "deg_below_level": 13
+   },
+   "words": "Butt 55 px under the belt; head 214 px ahead of and 52 px lower than the hand; neither level nor raised.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(d) feet nearer together than in m2; body upright",
+   "verdict": "tick",
+   "px_marks": {
+    "R3_spacing": 106,
+    "m2_spacing": 193
+   },
+   "words": "",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(e) no spent javelin or burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `R3 shifts its rear foot back to the moving stance`; entry: rear foot stepped in. The rear foot now closes the stance; the front foot stays near its place.",
+   "tile": "AT184-1"
+  }
+ ]
+}

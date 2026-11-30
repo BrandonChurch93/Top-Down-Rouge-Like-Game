@@ -1,0 +1,22 @@
+PASS  panel_ipad  2048x1536 px  0 controls, 0 texts, 2 checks, 2 notes, 1.44 s
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (650 by 570 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 699 by 619 pt; it is mirrored and repeated
+PASS  panel_computer  1920x1080 px  0 controls, 0 texts, 2 checks, 2 notes, 0.79 s
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (1030 by 830 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "panel": floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1079 by 879 pt; it is mirrored and repeated
+PASS  panel_upright_phone  1179x2556 px  0 controls, 0 texts, 2 checks, 2 notes, 1.78 s
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (291 by 688 pt); it is mirrored and repeated
+   NOTE  run mirrored and repeated: element "panel": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 340 by 737 pt; it is mirrored and repeated
+PASS  panel_sideways_phone  2556x1179 px  0 controls, 0 texts, 2 checks, 1 notes, 1.59 s
+   NOTE  run mirrored and repeated: element "panel": panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (664 by 287 pt); it is mirrored and repeated
+PASS  iron_sideways_phone  2556x1179 px  4 controls, 4 texts, 15 checks, 3 notes, 3.4 s
+   NOTE  run mirrored and repeated: element "plain ground": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  centre made the second way (G22): element "button.iron.way2 272": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (453 by 69 px of it), brought to the face's mean #403d3b
+   NOTE  centre made the second way (G22): element "labelled button.iron.way2": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (453 by 69 px of it), brought to the face's mean #403d3b
+PASS  iron_computer  1920x1080 px  8 controls, 8 texts, 15 checks, 5 notes, 2.52 s
+   NOTE  run mirrored and repeated: element "plain ground": floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1920 by 1080 pt; it is mirrored and repeated
+   NOTE  centre made the second way (G22): element "button.iron.way2 616": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (1104 by 94 px of it), brought to the face's mean #403d3b
+   NOTE  centre made the second way (G22): element "button.iron.way2 505": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (882 by 94 px of it), brought to the face's mean #403d3b
+   NOTE  centre made the second way (G22): element "button.iron.way2 168": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (208 by 94 px of it), brought to the face's mean #403d3b
+   NOTE  centre made the second way (G22): element "labelled button.iron.way2": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (364 by 94 px of it), brought to the face's mean #403d3b
+6 layouts in 12.2 s (2.0 s each, browser start included)

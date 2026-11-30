@@ -1,0 +1,72 @@
+{
+ "layout": "panel_upright_phone",
+ "file": "kit_pilot/panel_upright_phone.json",
+ "screen": "Kit pilot proof 1 (G22 way 4): panel.frame at its largest use, 361 by 758",
+ "screen_id": "KIT-PILOT-1",
+ "shape": "upright_phone",
+ "pt": [
+  393,
+  852
+ ],
+ "px": [
+  1179,
+  2556
+ ],
+ "px_per_pt": 3,
+ "text_scale": 1.0,
+ "design_box": [
+  16,
+  60,
+  377,
+  818
+ ],
+ "touch_checked": true,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1179,
+    2556
+   ],
+   "asked": [
+    1179,
+    2556
+   ],
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 16 to 377, y 60 to 818 pt; art and decoration may bleed",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"panel\"",
+   "text": "panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (291 by 688 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"panel\"",
+   "text": "floor.iron: the floor covers 768 by 512 pt at its scale and this field is 340 by 737 pt; it is mirrored and repeated"
+  }
+ ],
+ "proposals": [],
+ "controls": [],
+ "touch": [],
+ "texts": [],
+ "scrollbars": [],
+ "parts_used": [
+  "floor.iron",
+  "panel.frame"
+ ],
+ "placeholders_used": [],
+ "picture": "panel_upright_phone.webp",
+ "seconds": 1.78
+}

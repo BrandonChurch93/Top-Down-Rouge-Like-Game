@@ -1,0 +1,216 @@
+{
+  "tile": "AT183-1",
+  "tk13_body_scale": {
+    "drawn_length_L": 0.55,
+    "measured_crown_to_sole_px": 446,
+    "measured_twig_to_sole_px": 509,
+    "px_per_L": 810.91,
+    "method": "MEASURED on upright AT93-3_m5_t1.webp (1672x941): skull crown y=148 to sole y=594 = 446 px / 0.55 L = 810.91 px/L (full twig-crown y=85..594 = 509 px -> 925.45 px/L). Squash 0.55 MEASURED on AT1-3 m5 ring."
+  },
+  "apex_px": [
+    695,
+    570
+  ],
+  "heading_deg": -2.8,
+  "laid_keys": {
+    "W1": {
+      "src": "r6/tk/in/AT183-1/hba/at183/takes/AT183-1_W1_t1.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_W1_c.png",
+      "caption": "W1 0.00 s",
+      "progress_target_pct": 0.0,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": {
+        "crescent_px": 0,
+        "measured_share_pct": 0.0
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W2": {
+      "src": "r6/tk/in/AT183-1/t2/AT183-1_W2_t2.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_W2_c.png",
+      "caption": "W2 0.28 s",
+      "progress_target_pct": 40.0,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": {
+        "crescent_px": 1203,
+        "measured_share_pct": 39.49
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W3": {
+      "src": "r6/tk/in/AT183-1/t2/AT183-1_W3_t2.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_W3_c.png",
+      "caption": "W3 0.56 s, held to 0.70 s",
+      "progress_target_pct": 80.0,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": {
+        "crescent_px": 2955,
+        "measured_share_pct": 79.43
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W3_hold": {
+      "src": "r6/tk/in/AT183-1/t2/AT183-1_W3_t2.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_W3_hold_c.png",
+      "caption": "W3 0.70 s, held to release",
+      "progress_target_pct": 96.2,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": {
+        "crescent_px": 2922,
+        "measured_share_pct": 95.44
+      },
+      "outside_mask_changed_px": 0
+    },
+    "S2": {
+      "src": "r6/tk/in/AT183-1/hba/at183/takes/AT183-1_S2_t1.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_S2_c.png",
+      "caption": "S2 0.733 s",
+      "progress_target_pct": 100.0,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": null,
+      "outside_mask_changed_px": 0
+    },
+    "S3": {
+      "src": "r6/tk/in/AT183-1/hba/at183/takes/AT183-1_S3_t1.png",
+      "is_new_key": true,
+      "out": "AT183-1/AT183-1_S3_c.png",
+      "caption": "S3 0.767 s",
+      "progress_target_pct": 100.0,
+      "c1_mark_size": {
+        "reach_px": 607.68,
+        "reach_L": 0.7494,
+        "reach_err_pct": -0.08,
+        "angle_deg": 54.83,
+        "angle_err_pct": -0.3,
+        "bearing_deg": -2.89,
+        "passed_5pct_PROPOSAL": true
+      },
+      "c2_crescent": null,
+      "outside_mask_changed_px": 0
+    }
+  },
+  "proofs": {
+    "C1_laid_W3": {
+      "reach_px": 607.68,
+      "reach_L": 0.7494,
+      "reach_err_pct": -0.08,
+      "angle_deg": 54.83,
+      "angle_err_pct": -0.3,
+      "bearing_deg": -2.89,
+      "passed_5pct_PROPOSAL": true
+    },
+    "C1_existing_AT1-3_m1_painted_cone": {
+      "reach_px": 507.2,
+      "reach_L": 0.6255,
+      "reach_err_pct": -16.6,
+      "angle_deg": 99.99,
+      "angle_err_pct": 81.81,
+      "bearing_deg": -2.51,
+      "passed_5pct_PROPOSAL": false
+    },
+    "C2_laid_crescent": {
+      "W1": {
+        "expected_pct": 0.0,
+        "measured_pct": 0.0,
+        "diff_pts": 0.0,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W2": {
+        "expected_pct": 40.0,
+        "measured_pct": 39.49,
+        "diff_pts": -0.51,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W3": {
+        "expected_pct": 80.0,
+        "measured_pct": 79.43,
+        "diff_pts": -0.57,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W3_hold": {
+        "expected_pct": 100.0,
+        "measured_pct": 95.44,
+        "diff_pts": -4.56,
+        "passed_5pt_PROPOSAL": true
+      }
+    },
+    "C3_valid": {
+      "passed": true,
+      "errors": {}
+    },
+    "C3_dummy_missing_W1_W3": {
+      "passed": false,
+      "errors": {
+        "W1": "missing",
+        "W2": "missing",
+        "W3": "missing"
+      }
+    },
+    "C3_dummy_shifted_W2_by_3f": {
+      "passed": false,
+      "errors": {
+        "W2": "got 20, expected 17 +-1"
+      }
+    },
+    "C4_valid": {
+      "passed": true,
+      "errors": []
+    },
+    "C4_old_even_thirds_fail": {
+      "passed": false,
+      "errors": [
+        "AT1-3 m2 root: 'Root 1 0.80 s'",
+        "AT1-3 m3 root: 'Root 2 1.00 s'",
+        "AT1-3 m3 body: '1.00 s'",
+        "AT1-3 m4 root: 'Root 3 1.20 s'",
+        "AT1-3 m4 body: '1.20 s'"
+      ]
+    }
+  },
+  "preview_sheet": "AT183-1/AT183-1_marks_preview_sheet.jpg"
+}

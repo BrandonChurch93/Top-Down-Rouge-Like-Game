@@ -1,0 +1,934 @@
+{
+ "layout": "iron_computer",
+ "file": "kit_pilot/iron_computer.json",
+ "screen": "Kit pilot proof 2 (G22 way 2): button.iron, own run beside centre from floor.iron",
+ "screen_id": "KIT-PILOT-2",
+ "shape": "computer",
+ "pt": [
+  1920,
+  1080
+ ],
+ "px": [
+  1920,
+  1080
+ ],
+ "px_per_pt": 1,
+ "text_scale": 1.0,
+ "design_box": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "touch_checked": false,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1920,
+    1080
+   ],
+   "asked": [
+    1920,
+    1080
+   ],
+   "ok": true
+  },
+  {
+   "check": "smallest text",
+   "element": "caption button.iron 616",
+   "measured": "18 px, capitals 12.85 px (NotoSans-var.ttf)",
+   "asked": ">= 18 px and capitals >= 10.5 px",
+   "ok": true
+  },
+  {
+   "check": "lowest contrast against its floor",
+   "element": "labelled button.iron.way2",
+   "measured": "8.84 to 1",
+   "asked": ">= 3.0 to 1",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_display",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "typeface loaded",
+   "element": "F_text",
+   "measured": "loaded",
+   "asked": "loaded",
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1920, y 0 to 1080 px; art and decoration may bleed",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron 616",
+   "measured": "616.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron.way2 616",
+   "measured": "616.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron 505",
+   "measured": "505.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron.way2 505",
+   "measured": "505.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron 168",
+   "measured": "168.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "button.iron.way2 168",
+   "measured": "168.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "labelled button.iron",
+   "measured": "246.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "drawn size, px",
+   "element": "labelled button.iron.way2",
+   "measured": "246.00 x 73.00",
+   "asked": "secondary: high 73 or more",
+   "ok": true
+  },
+  {
+   "check": "smallest gap between controls, px",
+   "element": "screen",
+   "measured": 22.39,
+   "asked": ">= 11",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"plain ground\"",
+   "text": "floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1920 by 1080 pt; it is mirrored and repeated"
+  },
+  {
+   "note": "centre made the second way (G22)",
+   "element": "element \"button.iron.way2 616\"",
+   "text": "button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (1104 by 94 px of it), brought to the face's mean #403d3b"
+  },
+  {
+   "note": "centre made the second way (G22)",
+   "element": "element \"button.iron.way2 505\"",
+   "text": "button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (882 by 94 px of it), brought to the face's mean #403d3b"
+  },
+  {
+   "note": "centre made the second way (G22)",
+   "element": "element \"button.iron.way2 168\"",
+   "text": "button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (208 by 94 px of it), brought to the face's mean #403d3b"
+  },
+  {
+   "note": "centre made the second way (G22)",
+   "element": "element \"labelled button.iron.way2\"",
+   "text": "button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (364 by 94 px of it), brought to the face's mean #403d3b"
+  }
+ ],
+ "proposals": [],
+ "controls": [
+  {
+   "id": "2",
+   "name": "button.iron 616",
+   "role": "secondary",
+   "box": [
+    652,
+    53.39,
+    616,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    616.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     652,
+     53.39,
+     616,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "4",
+   "name": "button.iron.way2 616",
+   "role": "secondary",
+   "box": [
+    652,
+    177,
+    616,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    616.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     652,
+     177,
+     616,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "6",
+   "name": "button.iron 505",
+   "role": "secondary",
+   "box": [
+    707.5,
+    320.19,
+    505,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    505.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     707.5,
+     320.19,
+     505,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "8",
+   "name": "button.iron.way2 505",
+   "role": "secondary",
+   "box": [
+    707.5,
+    443.8,
+    505,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    505.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     707.5,
+     443.8,
+     505,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "10",
+   "name": "button.iron 168",
+   "role": "secondary",
+   "box": [
+    876,
+    587,
+    168,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    168.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     876,
+     587,
+     168,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "12",
+   "name": "button.iron.way2 168",
+   "role": "secondary",
+   "box": [
+    876,
+    710.59,
+    168,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    168.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     876,
+     710.59,
+     168,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "13",
+   "name": "labelled button.iron",
+   "role": "secondary",
+   "box": [
+    16,
+    822.8,
+    246,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    246.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     16,
+     822.8,
+     246,
+     73
+    ]
+   ],
+   "live": true
+  },
+  {
+   "id": "14",
+   "name": "labelled button.iron.way2",
+   "role": "secondary",
+   "box": [
+    284.39,
+    822.8,
+    246,
+    73
+   ],
+   "states": [],
+   "cut": 0.0,
+   "drawn": [
+    246.0,
+    73.0
+   ],
+   "drawn_from": "pixels of the metal render",
+   "asked": "high 73 or more",
+   "touch": [
+    [
+     284.39,
+     822.8,
+     246,
+     73
+    ]
+   ],
+   "live": true
+  }
+ ],
+ "touch": [
+  {
+   "name": "button.iron 616",
+   "control": "2",
+   "rect": [
+    652,
+    53.39,
+    616,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    652,
+    53.39,
+    616,
+    73
+   ],
+   "nearest": [
+    "button.iron.way2 616",
+    50.61
+   ]
+  },
+  {
+   "name": "button.iron.way2 616",
+   "control": "4",
+   "rect": [
+    652,
+    177,
+    616,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    652,
+    177,
+    616,
+    73
+   ],
+   "nearest": [
+    "button.iron 616",
+    50.61
+   ]
+  },
+  {
+   "name": "button.iron 505",
+   "control": "6",
+   "rect": [
+    707.5,
+    320.19,
+    505,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    707.5,
+    320.19,
+    505,
+    73
+   ],
+   "nearest": [
+    "button.iron.way2 505",
+    50.61
+   ]
+  },
+  {
+   "name": "button.iron.way2 505",
+   "control": "8",
+   "rect": [
+    707.5,
+    443.8,
+    505,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    707.5,
+    443.8,
+    505,
+    73
+   ],
+   "nearest": [
+    "button.iron 505",
+    50.61
+   ]
+  },
+  {
+   "name": "button.iron 168",
+   "control": "10",
+   "rect": [
+    876,
+    587,
+    168,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    876,
+    587,
+    168,
+    73
+   ],
+   "nearest": [
+    "button.iron.way2 168",
+    50.59
+   ]
+  },
+  {
+   "name": "button.iron.way2 168",
+   "control": "12",
+   "rect": [
+    876,
+    710.59,
+    168,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    876,
+    710.59,
+    168,
+    73
+   ],
+   "nearest": [
+    "button.iron 168",
+    50.59
+   ]
+  },
+  {
+   "name": "labelled button.iron",
+   "control": "13",
+   "rect": [
+    16,
+    822.8,
+    246,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    16,
+    822.8,
+    246,
+    73
+   ],
+   "nearest": [
+    "labelled button.iron.way2",
+    22.39
+   ]
+  },
+  {
+   "name": "labelled button.iron.way2",
+   "control": "14",
+   "rect": [
+    284.39,
+    822.8,
+    246,
+    73
+   ],
+   "cut": false,
+   "plate": [
+    284.39,
+    822.8,
+    246,
+    73
+   ],
+   "nearest": [
+    "labelled button.iron",
+    22.39
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "id": "1",
+   "name": "caption button.iron 616",
+   "text": "616 wide: its own painted run",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    652,
+    25.094,
+    249.031,
+    21.594
+   ],
+   "room_w": 616,
+   "width": 249.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.63,
+    "worst": 12.65,
+    "face": "#f2ecd1",
+    "ground": "#24201c"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    652,
+    25.094,
+    249.031,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "3",
+   "name": "caption button.iron.way2 616",
+   "text": "616 wide: centre from floor.iron (way 2)",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    652,
+    148.703,
+    328.688,
+    21.594
+   ],
+   "room_w": 616,
+   "width": 328.69,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.64,
+    "worst": 12.83,
+    "face": "#ececd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    652,
+    148.703,
+    328.688,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "5",
+   "name": "caption button.iron 505",
+   "text": "505 wide: its own painted run",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    707.5,
+    291.891,
+    249.031,
+    21.594
+   ],
+   "room_w": 505,
+   "width": 249.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.66,
+    "worst": 13.0,
+    "face": "#ececd8",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    707.5,
+    291.891,
+    249.031,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "7",
+   "name": "caption button.iron.way2 505",
+   "text": "505 wide: centre from floor.iron (way 2)",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    707.5,
+    415.5,
+    328.688,
+    21.594
+   ],
+   "room_w": 505,
+   "width": 328.69,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.81,
+    "worst": 12.99,
+    "face": "#f4ecd1",
+    "ground": "#241f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    707.5,
+    415.5,
+    328.688,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "9",
+   "name": "caption button.iron 168",
+   "text": "168 wide: its own painted run",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    876,
+    558.703,
+    249.031,
+    21.594
+   ],
+   "room_w": 420,
+   "width": 249.03,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.7,
+    "worst": 12.81,
+    "face": "#edecd1",
+    "ground": "#231f1b"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    876,
+    558.703,
+    249.031,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "11",
+   "name": "caption button.iron.way2 168",
+   "text": "168 wide: centre from floor.iron (way 2)",
+   "key": null,
+   "free": true,
+   "style": "small",
+   "pt": 18,
+   "face": "text",
+   "font": "NotoSans-var.ttf",
+   "weight": "400",
+   "cap": 12.85,
+   "cap_px": 12.9,
+   "box": [
+    876,
+    682.297,
+    328.688,
+    21.594
+   ],
+   "room_w": 420,
+   "width": 328.69,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": null,
+   "label_role": null,
+   "contrast": {
+    "ratio": 13.79,
+    "worst": 13.0,
+    "face": "#ececd8",
+    "ground": "#221e1a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 4.5,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    876,
+    682.297,
+    328.688,
+    21.594
+   ],
+   "scales": false
+  },
+  {
+   "id": "13",
+   "name": "labelled button.iron",
+   "text": "RESTART",
+   "key": null,
+   "free": true,
+   "style": "button_on_iron",
+   "pt": 27,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.25,
+   "cap_px": 18.3,
+   "box": [
+    76.906,
+    843.094,
+    124.188,
+    32.391
+   ],
+   "room_w": 230,
+   "width": 124.19,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "labelled button.iron",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 8.86,
+    "worst": 7.53,
+    "face": "#f1e4c3",
+    "ground": "#3d3b3a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    76.906,
+    843.094,
+    124.188,
+    32.391
+   ],
+   "scales": false
+  },
+  {
+   "id": "14",
+   "name": "labelled button.iron.way2",
+   "text": "RESTART",
+   "key": null,
+   "free": true,
+   "style": "button_on_iron",
+   "pt": 27,
+   "face": "display",
+   "font": "Vollkorn-wght.ttf",
+   "weight": "700",
+   "cap": 18.25,
+   "cap_px": 18.3,
+   "box": [
+    345.297,
+    843.094,
+    124.188,
+    32.391
+   ],
+   "room_w": 230,
+   "width": 124.19,
+   "lines_used": 1,
+   "lines_allowed": 1,
+   "over_x": 0,
+   "over_y": 0,
+   "label_of": "labelled button.iron.way2",
+   "label_role": "secondary",
+   "contrast": {
+    "ratio": 8.84,
+    "worst": 7.76,
+    "face": "#f1e4c3",
+    "ground": "#3d3b3a"
+   },
+   "contrast_note": null,
+   "contrast_asked": 3.0,
+   "disabled": false,
+   "cut": 0.0,
+   "vis": [
+    345.297,
+    843.094,
+    124.188,
+    32.391
+   ],
+   "scales": false
+  }
+ ],
+ "scrollbars": [],
+ "parts_used": [
+  "button.iron",
+  "button.iron.way2",
+  "floor.iron"
+ ],
+ "placeholders_used": [],
+ "picture": "iron_computer.webp",
+ "seconds": 2.52
+}

@@ -1,0 +1,8 @@
+MEASURED 2026-11-30 04:04:11 MST start; output copied and byte-compared by 04:04:57 MST. One successful generate_image call, one PNG, no failed calls. Default model (model unset), aspect_ratio 16:9, background unset. filename=/home/user/workspace/r6/tmp/hb_AT184/raw/AT184-1_R3_t2. Prompt verbatim including final newline: ../prompts/AT184-1_R3_t2.txt, SHA-256 0f1a84b29bffdd55d6ecd59cf1ee5d9d7393ee1773b2081af290707f8afdb7f1.
+Inputs in supplied order, relative to /home/user/workspace/r6/tmp/hb_AT184:
+1. refs/r6_AT114-3_m3.webp  407d0d903b7bdaa98f2f7df1abe33f6da6bded8ec46d861a9c32eb9
+2. refs/r5_AT22-5_m1.webp  33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4
+3. refs/EN18-4.png  d17caa72ba6298f84bf82d06363308b3503862edcf2d3ddcce8beedfaf93fcd0
+4. packet/takes/AT184-1_R2_t1.png  6f044b5fd2db597234cfd9c8119e9ac792af5f83a6d2b6cbf22d61a9a479e7bb
+STATED root authorized pass-in 4 as R2 take 1 and specified the hand on the left of the picture; R2 clause (b) stays a blind-reader tie. R3 t1 and retake_check_3.jpg were not passed in.
+MEASURED unchanged 1670 x 942 output AT184-1_R3_t2.png SHA-256 fb0e67e82d0d9a49710d2268cc48286e09adf381019cfd6366c77e71789180d8. Picture and prompt sent to root and both named reviewers in the 04:05 MST minute, with clock reading 04:05:02 MST.

@@ -1,0 +1,298 @@
+{
+ "tile": "AT183-1",
+ "keys": [
+  "W2 take 2",
+  "W3 take 2"
+ ],
+ "files": [
+  "AT183-1_W2_t2.png",
+  "AT183-1_W3_t2.png"
+ ],
+ "common": {
+  "reviewer": "knight_builder_b",
+  "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+  "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a. For these takes: the maker's .txt and .tests.json were not opened; the maker's mail body carried its own foot marks and code test numbers, which I read before marking, so my foot marks are not blind to them.",
+  "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'."
+ },
+ "records": [
+  {
+   "key": "W2 take 2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same paving, roots, mist, lupins and light as AT93-3_m5.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie",
+   "px_marks": {
+    "shoulders": [
+     [
+      440,
+      250
+     ],
+     [
+      635,
+      270
+     ]
+    ],
+    "hips": [
+     [
+      440,
+      470
+     ],
+     [
+      620,
+      435
+     ]
+    ],
+    "torso": 192,
+    "pass_in": 170
+   },
+   "words": "+13%, over the line by 3 points and inside my +-10-13% noise on this body: a tie. The striking arm lifts the rear arm root, which raises my shoulder mark.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "T2",
+   "clause": "count and 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_my_count": 0
+   },
+   "words": "Nothing flagged off the body against m5; the floor where m5's body stood is bare floor at 200% (one fallen leaf at about (760,445), a leaf, as in W3).",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Twig crown, amber eye sockets, wood and root body, autumn leaves, two knotted claw-hands, shadow, facing right, one figure; crown top y about 102 against m5's 91 with the feet at the same place, so size as m5.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "T4",
+   "clause": "(a) feet as m5 / W1",
+   "verdict": "tick (the take-1 fault is gone)",
+   "px_marks": {
+    "rear": [
+     466,
+     588
+    ],
+    "near": [
+     643,
+     588
+    ],
+    "m5": [
+     [
+      470,
+      596
+     ],
+     [
+      638,
+      596
+     ]
+    ]
+   },
+   "words": "Rear foot 4 px from m5's (75 px in take 1); near foot 5 px.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "T4",
+   "clause": "(c) striking claw tip away from the mark of the centre line, below the shoulder line; off hand on the ribs",
+   "verdict": "tick",
+   "px_marks": {
+    "striking_hand": [
+     [
+      293,
+      291
+     ],
+     [
+      399,
+      424
+     ]
+    ],
+    "striking_tip_lowest": [
+     360,
+     424
+    ],
+    "centre_line_x": 548,
+    "shoulder_line_y": "250-270",
+    "off_hand": [
+     [
+      549,
+      280
+     ],
+     [
+      660,
+      347
+     ]
+    ]
+   },
+   "words": "Striking hand 150-250 px on the side away from the mark, below the shoulders, about waist height; off hand curled against the ribs.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W2 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "mostly agrees",
+   "px_marks": {},
+   "words": "Head turned to the mark, striking hand swung back at waist height, off hand tucked. 'The back of the near shoulder shows': I do not plainly see the back of the near shoulder; the chest knot still shows. No clause reads it.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "fail on the line's words (marks UNSURE)",
+   "px_marks": {
+    "shoulders": [
+     [
+      455,
+      175
+     ],
+     [
+      600,
+      255
+     ]
+    ],
+    "hips": [
+     [
+      440,
+      463
+     ],
+     [
+      625,
+      441
+     ]
+    ],
+    "torso": 240,
+    "pass_in": 170
+   },
+   "words": "About +40%. The card's high elbow and bowed spine lift the striking shoulder, so, as with W1, this is a test-against-card conflict; I would not send W3 back on the torso alone. Take 1 read +6%.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T2",
+   "clause": "count and 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_my_count": 0
+   },
+   "words": "Nothing flagged off the body; the edges at 200% show floor, a fallen leaf, the oak and lupins as in m5.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T4",
+   "clause": "(a) feet as m5 / W1",
+   "verdict": "tick (the take-1 fault is gone)",
+   "px_marks": {
+    "rear": [
+     468,
+     588
+    ],
+    "near": [
+     643,
+     588
+    ],
+    "m5": [
+     [
+      470,
+      596
+     ],
+     [
+      638,
+      596
+     ]
+    ]
+   },
+   "words": "Within 2-5 px.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "T4",
+   "clause": "(d) striking claw tip away from the mark, at or above the shoulder line",
+   "verdict": "fail, pending tolerance (new in this take)",
+   "px_marks": {
+    "striking_knuckles": [
+     [
+      300,
+      140
+     ],
+     [
+      340,
+      150
+     ]
+    ],
+    "striking_claw_tips": [
+     [
+      262,
+      230
+     ],
+     [
+      285,
+      240
+     ],
+     [
+      300,
+      225
+     ],
+     [
+      310,
+      270
+     ]
+    ],
+    "striking_shoulder": [
+     455,
+     175
+    ],
+    "near_shoulder": [
+     600,
+     255
+    ],
+    "shoulder_line_y_mid": 215
+   },
+   "words": "The hand is well back on the side away from the mark, and its knuckles at y 140-150 are at the striking shoulder's height, but the claws hook down and every tip is at y 225-270: 10-55 px below the mid shoulder line and 50-95 px below the striking shoulder. The clause reads the tip. Take 1's tips were at y 165-265, with the upper tips above. If 'tip' is meant as the hand, it ticks; that is a ruling.",
+   "tile": "AT183-1"
+  },
+  {
+   "key": "W3 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "mostly agrees",
+   "px_marks": {},
+   "words": "Jaw open and thrust to the mark, off hand at the ribs, elbow high, fingers spread, spine bowed. 'Drawn back ... at or above shoulder height': the hand is, its claw tips are not (T4 d). 'The whole outline leans away from the mark': the head is thrust well forward to x 690, so the outline leans less than the card says.",
+   "tile": "AT183-1"
+  }
+ ]
+}

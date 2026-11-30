@@ -1,0 +1,10 @@
+Blind look.
+
+Look at each picture at 100%. Answer in a few words, from what you see.
+Before your answer, write one line saying what you already know of these pictures, this figure or this move, or 'nothing'.
+Work alone. Do not talk to anyone about these pictures until all answers are in.
+
+Each pair is two pictures of the same figure on the same floor: pair N first.png and pair N second.png.
+Question, for each pair: Is the figure in the second picture larger, smaller or the same size as in the first? If it is not the same, by about how much?
+
+Files: pair 1 first.png, pair 1 second.png, pair 2 first.png, pair 2 second.png, pair 3 first.png, pair 3 second.png

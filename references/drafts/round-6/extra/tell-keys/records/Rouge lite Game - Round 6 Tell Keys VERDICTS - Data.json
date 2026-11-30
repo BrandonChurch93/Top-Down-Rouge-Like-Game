@@ -1,0 +1,303 @@
+{
+ "what": "The run's verdict sheet for the twenty tell keys of AT183-1, AT184-1 and AT185-1. One row per key. The page's lines for the three tiles are rendered from this file. 'tie' means two reviewers differ or a mark lies inside the reviewers' own spread; ties go to three blind readers at game size (LR229 (2)) and the row changes when their answers are in. No key has a third take.",
+ "written": "2026-11-30 4:53 AM MT (first written 4:14 AM MT), from r6/tk/reviews/ and r6/tk/reviews/t2/ (reviewers knight_builder_b and look_developer_a), r6/tk/noise/tk16_noise.json, the run's own looks in r6/tk/root_look/, and the blind readers' forms as scored in r6/tk/t5/T5_results.json",
+ "tolerance_reading": "Working reading of RULINGS-5 TK16 (a working pick, not a ruling): T is the distance between the two reviewers' marks of the same point on the pass-in; a point within T of its place passes, between T and twice T is a tie, beyond twice T fails.",
+ "tiles": {
+  "AT183-1": {
+   "name": "Briar Thrall, Hook under Briar Snags",
+   "keys": [
+    {
+     "key": "W1",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers.",
+      "Note: the torso line reads 35% shorter than the pass-in because the card asks for dropped, rounded shoulders; the line cannot judge a folded pose, so it is not charged (listed as a gap)."
+     ]
+    },
+    {
+     "key": "W2",
+     "shown": "take 2",
+     "kept": [
+      "take 1",
+      "take 2"
+     ],
+     "state": "pass",
+     "lines": [
+      "Take 1 failed: the rear foot stood 75 px behind its place. Take 2 puts it back (4 to 9 px) and passes by both reviewers.",
+      "Note: the turn of the upper body away from the mark is not plainly shown; no clause of the test reads it."
+     ]
+    },
+    {
+     "key": "W3",
+     "shown": "take 2",
+     "kept": [
+      "take 1",
+      "take 2"
+     ],
+     "state": "tie",
+     "lines": [
+      "Take 1 failed: the rear foot stood 70 to 75 px behind its place. Take 2 puts it back (2 to 5 px).",
+      "Tie on the raised claw: the hand is at shoulder height but its claw tips hook down below the shoulder line; one reviewer ticks, one fails. The entry says claw-hand in one place and claw tip in another. Goes to blind readers.",
+      "Note: the torso leans toward the mark where the entry says the outline leans away.",
+      "Blind readers so far: one of one says the claw reads above the shoulder. A second reader, who had read the entry and so is record only, says the same. Two blind seats are still open."
+     ]
+    },
+    {
+     "key": "S2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "tie",
+     "lines": [
+      "Tie: whether the reaching claw lies on the fan's centre line cannot be marked on the picture, since the claw is in the air and the line is on the floor. Goes to blind readers with the by-code fan laid.",
+      "Blind readers so far: one says the claw lies along the middle of the fan and hovers just above its upper edge. A second reader, who had read the entry and so is record only, says toward the upper edge. Two blind seats are still open."
+     ]
+    },
+    {
+     "key": "S3",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "question",
+     "lines": [
+      "Question to Project Planner: the test says the claw ends on the far side of the body's centre line. Read as the fan's centre line it passes (the claw ends low and near, where the moment before has it high and far); read as an upright line through the body it fails. Working pick: the fan's centre line, so the key stands.",
+      "The two reviewers differ on the card's words, crosses beyond the near shoulder: a tie."
+     ]
+    }
+   ]
+  },
+  "AT184-1": {
+   "name": "Rime Javelineer, Single Bolt under Shatter Shards",
+   "keys": [
+    {
+     "key": "W1",
+     "shown": "take 2",
+     "kept": [
+      "take 1",
+      "take 2"
+     ],
+     "state": "pass",
+     "lines": [
+      "Take 1 failed: three readers at game size saw both feet shift by about a quarter of a boot (rear boot 19 to 21 px and front boot 13 to 18 px from their place). Take 2 puts both boots on the prints of the moment it leads into (within 3 px) and passes by both reviewers.",
+      "Entry fault, not charged: the test asks the shaft within 5 degrees of the painted javelin of the next moment, which is tilted 14 degrees, while the entry's words ask for a level shaft along the aim. The key is level. Working pick: the aim."
+     ]
+    },
+    {
+     "key": "W2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test; the same entry fault as W1 on the shaft's angle, not charged.",
+      "Note: the fist is 40 to 75 px behind the back of the head, where the entry says beside the head and not yet behind it. The test's own clause (not behind the rear shoulder) passes."
+     ]
+    },
+    {
+     "key": "S1",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "tie",
+     "lines": [
+      "Tie on the throwing hand's height: it is level with the shoulder line (2 to 7 px above by one reviewer, 3 px below by the other). Goes to blind readers.",
+      "No blind reader has answered on this yet; a blind look for it is being made.",
+      "Note: the rear heel is not visibly lifting."
+     ]
+    },
+    {
+     "key": "S3",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers.",
+      "Note: the throwing hand is at belt height where the card says chest height."
+     ]
+    },
+    {
+     "key": "R1",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers."
+     ]
+    },
+    {
+     "key": "R2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "question",
+     "lines": [
+      "Question to Project Planner on which hand reaches for the quiver. The hand at the fur bundle is the one that holds the javelin in the four moments around it, so the working pick is that it is the throwing hand and the key stands; the entry's words on R1 read the other way.",
+      "Readers at game size say R2 barely differs from R1: the one blind reader sees the feet unmoved and the rear arm lift a little off the hip. No clause of the test asks for a larger change, so it is not charged; it is told to Project Planner."
+     ]
+    },
+    {
+     "key": "R3",
+     "shown": "take 2",
+     "kept": [
+      "take 1",
+      "take 2"
+     ],
+     "state": "fault",
+     "lines": [
+      "Take 1 failed: the front foot stood 66 to 67 px back from its place. Take 2 brings it to 21 to 22 px and steps the rear foot in, as the entry asks.",
+      "Shown with its fault: the front foot still stands about a third to half of a boot from its place. Three readers at game size see it, one of them blind. The key has been drawn again once, so there is no third take. Working pick, open to Project Planner's ruling.",
+      "The danger-colour count outside the javelin's head reads 288 to 298 px against a line of 74; the reviewers found every one on the edge banners and berry bushes, none on the snow or the body. Question to Project Planner; working pick: keep."
+     ]
+    }
+   ]
+  },
+  "AT185-1": {
+   "name": "Huntsman of the Glade, Glamour Spear-Vault",
+   "keys": [
+    {
+     "key": "W1",
+     "shown": "take 2",
+     "kept": [
+      "take 1",
+      "take 2"
+     ],
+     "state": "question",
+     "lines": [
+      "Take 1 failed: the front boot stood 38 to 40 px ahead of its place. Take 2 puts it back (1 to 5 px).",
+      "Question to Project Planner on the chains. The reviewers differ: their highest link is at the hip line by one and 15 to 35 px above it by the other. Two blind readers at game size both say the chains read as lifted and trailing back, not slack. The moment this key leads into, kept from Round 5, has its chains higher still, so the working pick is that this is not charged to the new key. The key has been drawn again once, so there is no third take."
+     ]
+    },
+    {
+     "key": "W2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "tie",
+     "lines": [
+      "The chains pass: one reviewer finds a chain 18 to 36 px above the hip line and the other ticks, and two blind readers at game size both say the chains read as slack on the ground.",
+      "Tie on the torso line: 11% against a line of 10%, inside the reviewer's own spread."
+     ]
+    },
+    {
+     "key": "W3",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "tie",
+     "lines": [
+      "Passes its pose test by both reviewers.",
+      "Tie on the torso line: 11.5% against a line of 10%, inside the reviewer's own spread."
+     ]
+    },
+    {
+     "key": "S1",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers.",
+      "Note by one reviewer: the torso is more upright than the entry's words (torso and spear on one straight line); no clause of the test reads it."
+     ]
+    },
+    {
+     "key": "S2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "question",
+     "lines": [
+      "Question to Project Planner on the rearmost point. A chain end reaches 5 to 7 px further back than the mantle's tip, inside the reviewers' spread, and two blind readers at game size both name the chain end, each saying the margin is small. The test asks that the mantle's tip be the rearmost point; the change asks that the chains stream back with the feathers. Working pick: the key stands and is not drawn again, since the two lines of the entry pull against each other and the picture does what the change asks.",
+      "Note: the rear boot's toe touches the moss line and reads as pushing off."
+     ]
+    },
+    {
+     "key": "S4",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers."
+     ]
+    },
+    {
+     "key": "R2",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "pass",
+     "lines": [
+      "Passes its test by both reviewers.",
+      "Note by one reviewer: he stands about 90 px taller than in the moment before, where the entry says he stands as there."
+     ]
+    },
+    {
+     "key": "R3",
+     "shown": "take 1",
+     "kept": [
+      "take 1"
+     ],
+     "state": "tie",
+     "lines": [
+      "Passes its pose test by both reviewers.",
+      "Tie on the torso line: 10% against a line of 10%."
+     ]
+    }
+   ]
+  }
+ },
+ "order_readings": {
+  "what": "The blind order test (T5): readers who have not seen the move put the cut bodies in order of time.",
+  "results": [
+   {
+    "set": "wind-up proof on a passed strip (Boar Raider, AT94-1)",
+    "result": "3 of 3 readers gave the card's order: the wind-up line holds its proof for a body that strikes by hand."
+   },
+   {
+    "set": "strike proof on a passed strip (Boar Raider, AT94-1)",
+    "result": "1 of 3 readers gave the card's order: the strike line fails its proof, so it judges nothing until Project Planner corrects it."
+   },
+   {
+    "set": "wind-up proof on a passed strip of a body that shoots (AT4-1)",
+    "result": "The first packet was void: the cut had taken the bolt off the bow in one picture. In the packet made again with the bolt kept, the first blind reader still put the first two moments the other way round. The test passes only if every blind reader gives the card's order, so this proof has failed, and the order test judges nothing for AT184-1 until Project Planner corrects it."
+   },
+   {
+    "set": "AT183-1 wind-up set",
+    "result": "One of one blind reader gave the card's order; a second reader, record only, gave it too. Two blind seats are still open."
+   },
+   {
+    "set": "AT184-1 wind-up set",
+    "result": "Record only, since its proof failed: the one blind reader and two record-only readers all gave the card's order. One cut body in this packet had lost the javelin's head."
+   },
+   {
+    "set": "AT185-1 wind-up set",
+    "result": "Void and being made again: the cut had torn the blade of the kept moment W4 and shortened the chains of W1. As read, one blind reader gave the card's order and one put W4 second."
+   },
+   {
+    "set": "AT185-1 strike set",
+    "result": "Record only, since its line failed proof: of two blind readers, one gave the exact reverse of the card's order and one placed the kept skid moment second. The same torn cut of W4 was in this packet."
+   }
+  ],
+  "file": "r6/tk/t5/T5_results.json"
+ }
+}

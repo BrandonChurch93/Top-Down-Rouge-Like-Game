@@ -1,0 +1,12 @@
+PASS  iron_sideways_phone  2556x1179 px  4 controls, 4 texts, 15 checks, 3 notes, 3.86 s
+   NOTE  run mirrored and repeated: element "plain ground": floor.iron: the floor covers 768 by 512 pt at its scale and this field is 852 by 393 pt; it is mirrored and repeated
+   NOTE  centre made the second way (G22): element "button.iron.way2 272": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (473 by 69 px of it), brought to the face's mean #403d3a
+   NOTE  centre made the second way (G22): element "labelled button.iron.way2": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (473 by 69 px of it), brought to the face's mean #403d3a
+PASS  iron_computer  1920x1080 px  8 controls, 8 texts, 15 checks, 5 notes, 2.54 s
+   NOTE  run mirrored and repeated: element "plain ground": floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1920 by 1080 pt; it is mirrored and repeated
+   NOTE  centre made the second way (G22): element "button.iron.way2 616": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (1132 by 94 px of it), brought to the face's mean #403d3a
+   NOTE  centre made the second way (G22): element "button.iron.way2 505": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (910 by 94 px of it), brought to the face's mean #403d3a
+   NOTE  centre made the second way (G22): element "button.iron.way2 168": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (236 by 94 px of it), brought to the face's mean #403d3a
+   NOTE  centre made the second way (G22): element "labelled button.iron.way2": button.iron.way2: way 2: face between rim lines (30 px top, 30 px bottom of 180) cropped from floor.iron (392 by 94 px of it), brought to the face's mean #403d3a
+2 layouts in 7.1 s (3.6 s each, browser start included)
+EXIT 0

@@ -1,0 +1,148 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT185-1",
+ "key": "W1 take 2",
+ "md5": "8e55d80c",
+ "method": "MEASURED by eye on 10 px grids (2x-4x) of the full-size key; diff map against the pass-in after a 3 px blur; danger count re-run by me. Drawer's .txt not opened.",
+ "lines": [
+  {
+   "key": "W1t2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against AT28-3 m1: change only on the body, shadow and the painted-out lane."
+  },
+  {
+   "key": "W1t2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px": 0
+   },
+   "words": "Lane ground bare moss at 200%; no glint, letter or number."
+  },
+  {
+   "key": "W1t2",
+   "test": "T3",
+   "clause": "Keep parts beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Antlered helm, feather mantle, armour, chains, spear as take 1."
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(a) both boots at m1's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     155,
+     575
+    ],
+    "front": [
+     365,
+     577
+    ],
+    "m1": [
+     [
+      155,
+      570
+     ],
+     [
+      365,
+      570
+     ]
+    ]
+   },
+   "words": "5-7 px. Take 1's 40 px front-boot fault is gone."
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(b) shaft more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     212,
+     460
+    ],
+    "tip": [
+     562,
+     615
+    ],
+    "angle_deg": 23.9
+   },
+   "words": ""
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(c) highest antler tip above the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler_top": [
+     455,
+     280
+    ],
+    "helm_top": [
+     495,
+     332
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W1t2",
+   "test": "T4",
+   "clause": "(e) no chain link above the hip line; butt off the ground",
+   "verdict": "tie",
+   "px_marks": {
+    "chain_highest": [
+     190,
+     486
+    ],
+    "upper_chain_top_y": [
+     494,
+     499
+    ],
+    "hip_line_y_est": [
+     485,
+     495
+    ]
+   },
+   "words": "Highest link within a few px of the hip line, inside any reviewer spread: tie (three blind readers) unless root rules it not charged under LR229 (3), m1 having chains at y 392. Lower than take 1 (y 478). Butt off the ground: tick."
+  },
+  {
+   "key": "W1t2",
+   "test": "card",
+   "clause": "long runner's crouch; spear low, point down and forward; left hand toward the ground; head up, antlers upright",
+   "verdict": "tick",
+   "px_marks": {
+    "left_hand": [
+     [
+      525,
+      520
+     ],
+     [
+      580,
+      555
+     ]
+    ]
+   },
+   "words": "All shown."
+  },
+  {
+   "key": "W1t2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px_est": 100,
+    "ratio_to_m1": 0.78
+   },
+   "words": "Proof did not hold."
+  }
+ ]
+}

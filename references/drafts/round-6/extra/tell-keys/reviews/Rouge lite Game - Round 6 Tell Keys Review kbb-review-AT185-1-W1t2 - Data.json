@@ -1,0 +1,215 @@
+{
+ "tile": "AT185-1",
+ "key": "W1 take 2",
+ "file": "AT185-1_W1_t2.png",
+ "common": {
+  "reviewer": "knight_builder_b",
+  "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+  "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a.",
+  "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'."
+ },
+ "note": "Drawer's .txt sent with the take was not opened.",
+ "records": [
+  {
+   "key": "W1 take 2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same moss, root tree, bluebells, standing stones and light as AT28-3 m1; same view.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie (marks UNSURE)",
+   "px_marks": {
+    "shoulders": [
+     [
+      322,
+      404
+     ],
+     [
+      440,
+      425
+     ]
+    ],
+    "hips": [
+     [
+      265,
+      510
+     ],
+     [
+      390,
+      495
+     ]
+    ],
+    "torso": 103,
+    "pass_in": 113.9
+   },
+   "words": "-9.6%, on the 10% line and inside my +-10% mark noise. The rear shoulder is hidden under the mantle and is a guess.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T2",
+   "clause": "count and 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_my_count": 0
+   },
+   "words": "No pixel in the danger window. Off-body floor diffs against m1 (lane masked) and m3 are four small spots at (778-900, 547-576): moss sprigs. The zone no pass-in shows bare (900-1589, 500-604) is plain moss with one clover at 200%.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Antlered bronze great-helm with wide tines, charcoal raven mantle, brigandine, curved bronze spear in the right hand, two broken chains, moss floor, shadow, facing right, one figure, no teal ribbon. Body size by eye as m1. The chains leave the body by the rear thigh, as in m1, not plainly at a left-wrist bracer; that is as the pass-in, so LR229 (3).",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(a) both boots within tolerance of m1",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     152,
+     582
+    ],
+    "front": [
+     365,
+     582
+    ],
+    "front_toe_x": 400,
+    "m1_rear": [
+     152,
+     585
+    ],
+    "m1_front": [
+     365,
+     583
+    ],
+    "m1_front_toe_x": 401
+   },
+   "words": "The take-1 fault is gone: at 4x the front boot outline lies on m1's within 1-3 px (heel x 330, toe x 400-401, sole y 583). Rear boot within 3 px.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(b) shaft more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     213,
+     462
+    ],
+    "shaft_read_1": [
+     406,
+     534
+    ],
+    "shaft_read_2": [
+     427,
+     543
+    ],
+    "deg": [
+     20.5,
+     20.7
+    ]
+   },
+   "words": "About 20.6 deg, 5.6 deg over the line.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(c) highest antler tip above the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler": [
+     447,
+     280
+    ],
+    "helm_top": [
+     500,
+     330
+    ]
+   },
+   "words": "50 px above.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(e) no chain link above the hip line; butt not on the ground",
+   "verdict": "fail, pending tolerance (new in this take)",
+   "px_marks": {
+    "upper_chain_top": [
+     [
+      120,
+      494
+     ],
+     [
+      195,
+      488
+     ]
+    ],
+    "upper_chain_end": [
+     88,
+     520
+    ],
+    "lower_chain": [
+     [
+      60,
+      520
+     ],
+     [
+      190,
+      525
+     ]
+    ],
+    "hip_line": [
+     [
+      265,
+      510
+     ],
+     [
+      390,
+      495
+     ]
+    ],
+    "hip_line_y_at_x120": 527,
+    "butt": [
+     213,
+     462
+    ],
+    "ground_y": 583
+   },
+   "words": "The upper chain runs out behind at y 488-500, 15-35 px above the hip line on the same reading I used for W2 (hip at y 516 near x 170). Take 1 passed this clause (highest link y 520); the retake raised the chains. In the three-quarter view they may read as lying on the moss further back, but the clause reads height in the frame. The butt is 120 px off the ground: tick.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Tolerance UNKNOWN (TK15).",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "mostly agrees",
+   "px_marks": {},
+   "words": "Long runner's crouch with the boots at m1's place; spear low in the right hand, point down and forward; left hand reaching to the ground; mantle loose and wide; head up, antlers upright. The entry's 'chains ... lie on the moss behind him' is arguable in depth but not in frame height (see T4 e).",
+   "tile": "AT185-1"
+  }
+ ]
+}

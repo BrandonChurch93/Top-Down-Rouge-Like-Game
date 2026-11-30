@@ -1,0 +1,748 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT185-1",
+ "method": "MEASURED by eye on 10 px grids at 1x-2x of the full-size clean key (1672x941); diff maps against the pass-in after a 3 px blur; danger-window masks by the entry's dE76<20 rule re-run by me. Tolerance for T4 is UNKNOWN (TK16 pending the other reviewer); my own two reads of a pass-in point differ by about 5 px.",
+ "proofs": {
+  "T3": "run and held: AT185 pass-in m1 beside the EN32-1 cut-out shows every Keep part; EN32-2 (robed sorceress with armillary sphere, same Round 5 sheet) beside EN32-1 fails it.",
+  "torso": "run and did not hold: m1 torso 128.7 px against m2 100.6 (0.78) and m3 96.2 (0.75), outside 10%. 115% half not run. Torso line record only (TK6).",
+  "T4_feet_dummy": "run and held: dummy = m1 shifted 40 px right by code; my re-marked boots (195,567),(405,565) against (155,570),(365,570) fail as they must.",
+  "T4_angle_spread": "run: m1 spear read twice, 1.6 and 1.64 deg; spread about 0.1 deg.",
+  "T6": "cannot be run by a reviewer: tolerance UNKNOWN; record only (TK6)."
+ },
+ "lines": [
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "W1",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "W1",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "W2",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "W2",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "W3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "W3",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "W3",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "S1",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "S1",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "S2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "S2",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "S2",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "S4",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "S4",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "S4",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "R2",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "R2",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in shows change only on the body and its shadow."
+  },
+  {
+   "key": "R3",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Nothing added on the floor; no glint spark; no letters."
+  },
+  {
+   "key": "R3",
+   "test": "T3",
+   "clause": "each Keep part beside EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present at 1x-2x."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(a) feet at m1's place",
+   "verdict": "fail",
+   "px_marks": {
+    "front_boot": [
+     404,
+     584
+    ],
+    "m1_front_boot": [
+     364,
+     582
+    ],
+    "rear_boot_x": 154,
+    "m1_rear_boot_x": 155
+   },
+   "words": "Front boot about 40 px forward of m1; rear boot in place. Fail unless the agreed tolerance is 40 px or more."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(b) spear point down and forward, more than 15 deg",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      200,
+      455
+     ],
+     [
+      675,
+      617
+     ]
+    ],
+    "angle_deg": 18.8
+   },
+   "words": "18.8 deg below level, 3.8 deg margin."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(c) antler above helm top",
+   "verdict": "tick",
+   "px_marks": {
+    "antler_top": [
+     475,
+     295
+    ],
+    "helm_top": [
+     525,
+     367
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(e) chains below the hip line, spear butt off the ground",
+   "verdict": "fail",
+   "px_marks": {
+    "chain_highest": [
+     null,
+     478
+    ],
+    "hip_line_y": 505,
+    "m1_chain_highest_y": 392
+   },
+   "words": "Chain links at the left-wrist bracer reach y 478, above the hip line y 505: fails on the entry's words. The pass-in m1 also has chains above the hip (y 392): LR229 (3) question for root. Butt off the ground: tick."
+  },
+  {
+   "key": "W1",
+   "test": "torso",
+   "clause": "within 10% of pass-in",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 144,
+    "ratio_to_m1": 1.12
+   },
+   "words": "Proof did not hold."
+  },
+  {
+   "key": "W1",
+   "test": "card",
+   "clause": "crouch, spear point down and forward, left hand to the ground",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All shown."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(a) feet",
+   "verdict": "tick",
+   "px_marks": {
+    "boots": [
+     [
+      155,
+      575
+     ],
+     [
+      365,
+      575
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(b) spear bearing within 5 deg of m1",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      267,
+      549
+     ],
+     [
+      942,
+      571
+     ]
+    ],
+    "angle_deg": 1.9,
+    "m1_deg": 1.6
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(c) antler above helm top",
+   "verdict": "tick",
+   "px_marks": {
+    "antler_top": [
+     445,
+     327
+    ],
+    "helm_top": [
+     510,
+     395
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(e) chains",
+   "verdict": "tick",
+   "px_marks": {
+    "chain_highest": [
+     165,
+     500
+    ],
+    "hip_y": 520
+   },
+   "words": "Marginal (20 px). One chain clearly visible, lying behind, not visibly from the left wrist; pass-in similar, not charged."
+  },
+  {
+   "key": "W2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 131,
+    "ratio": 1.02
+   },
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(a) feet; (b) spear",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "As W2."
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(c) antler tips ahead of helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler_foremost": [
+     640,
+     447
+    ],
+    "helm_front": [
+     520,
+     460
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(d) mantle narrower than W2",
+   "verdict": "tick",
+   "px_marks": {
+    "W3_mantle_x": [
+     180,
+     460
+    ],
+    "W2_mantle_x": [
+     150,
+     485
+    ]
+   },
+   "words": "280 px against 335 px."
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(e) chains on the moss",
+   "verdict": "tick",
+   "px_marks": {
+    "chain_y_min": 540
+   },
+   "words": "Spearhead has a white edge highlight, no orange glint spark (m1 has one at (910,548))."
+  },
+  {
+   "key": "W3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 128.6,
+    "ratio": 1.0
+   },
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(a) spearhead foremost, spear level",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     620,
+     435
+    ],
+    "tip": [
+     1170,
+     445
+    ],
+    "angle_deg": 1.0
+   },
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "entry words",
+   "clause": "torso and spear on one straight line along the lane",
+   "verdict": "fail",
+   "px_marks": {
+    "boots": [
+     [
+      150,
+      570
+     ],
+     [
+      480,
+      570
+     ]
+    ],
+    "outline_x": [
+     135,
+     735
+    ]
+   },
+   "words": "Entry: 'torso and spear on one straight line along the lane'; card: 'drives forward like an arrow spear-point first'. Picture: torso upright, helm above the hips, arm and spear level at shoulder height; the torso is not on the spear's line."
+  },
+  {
+   "key": "S1",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 80,
+    "ratio": 0.62
+   },
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "(b) outline longer than S1",
+   "verdict": "tick",
+   "px_marks": {
+    "outline_x": [
+     75,
+     995
+    ]
+   },
+   "words": "920 px against 600."
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "rearmost point",
+   "verdict": "tie",
+   "px_marks": {
+    "mantle_tip": [
+     75,
+     400
+    ],
+    "chain_end": [
+     70,
+     470
+    ]
+   },
+   "words": "5 px apart, within noise: three blind readers if the clause turns on it."
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "spear within 5 deg; no boot planted; feathers and chains stream back",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      995,
+      470
+     ],
+     [
+      1478,
+      483
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 102.6,
+    "ratio": 0.8
+   },
+   "words": ""
+  },
+  {
+   "key": "S4",
+   "test": "T4",
+   "clause": "(c) spear upright, butt on the moss beside the front boot",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      1425,
+      80
+     ],
+     [
+      1408,
+      580
+     ]
+    ],
+    "off_upright_deg": 1.9,
+    "front_boot": [
+     1510,
+     570
+    ]
+   },
+   "words": "Butt about 100 px from the front boot: 'beside' loosely."
+  },
+  {
+   "key": "S4",
+   "test": "T4",
+   "clause": "mantle ahead of helm front",
+   "verdict": "tick",
+   "px_marks": {
+    "mantle_x": 1650,
+    "helm_front_x": 1460
+   },
+   "words": ""
+  },
+  {
+   "key": "S4",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 77.6,
+    "ratio_to_m2": 0.77
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(a) spear upright; chains from left wrist to the moss by the left boot",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      1425,
+      65
+     ],
+     [
+      1395,
+      590
+     ]
+    ],
+    "off_upright_deg": 3.3,
+    "chains": [
+     [
+      1510,
+      530
+     ],
+     [
+      1590,
+      580
+     ]
+    ],
+    "left_boot": [
+     1450,
+     580
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(c)",
+   "verdict": "tick",
+   "px_marks": {
+    "boots": [
+     [
+      1260,
+      580
+     ],
+     [
+      1450,
+      580
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "entry words",
+   "clause": "He stands as in m3, back still rounded",
+   "verdict": "note",
+   "px_marks": {
+    "helm_top": [
+     1490,
+     255
+    ],
+    "m3_helm_top": [
+     1470,
+     345
+    ]
+   },
+   "words": "Back is rounded, but R2 stands about 90 px taller than m3. Not a lettered clause."
+  },
+  {
+   "key": "R2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 127.5,
+    "ratio_to_m3": 1.33
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(b) helm higher than R2; butt off the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_top": [
+     1455,
+     95
+    ],
+    "butt": [
+     1115,
+     295
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(c) low diagonal carry as EN32-1",
+   "verdict": "tick",
+   "px_marks": {
+    "spear": [
+     [
+      1115,
+      295
+     ],
+     [
+      1615,
+      545
+     ]
+    ],
+    "angle_deg": 26.6
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Blue bellflower and sparkles at the top of the frame; diff map shows no floor change there, so they are the pass-in floor's."
+  },
+  {
+   "key": "R3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 147.8,
+    "ratio": 1.54
+   },
+   "words": ""
+  },
+  {
+   "key": "m3/R2/R3",
+   "test": "T6",
+   "clause": "spearhead distance from W4 tip (940,568)",
+   "verdict": "record only",
+   "px_marks": {
+    "m3": 684,
+    "R2": 698,
+    "R3": 675
+   },
+   "words": "Tolerance UNKNOWN."
+  }
+ ]
+}

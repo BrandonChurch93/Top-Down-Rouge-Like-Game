@@ -1,0 +1,496 @@
+{
+ "readers": [
+  "knight_builder_b",
+  "look_developer_a",
+  "painter_ab"
+ ],
+ "line1": {
+  "pass_": 180,
+  "of": 180,
+  "lowest": 3.976
+ },
+ "void": {
+  "painter_ef": {
+   "reason": "Void under line (3): control cell(s) [185] read wrong, so the reader is replaced and the sheet read again.",
+   "control_wrong": [
+    185
+   ],
+   "wrong": 33,
+   "north_rim_read_clear": [
+    5,
+    6,
+    12,
+    22,
+    27,
+    51,
+    68,
+    72,
+    78,
+    83,
+    88,
+    98,
+    99,
+    102,
+    106,
+    115,
+    119,
+    125,
+    131,
+    139,
+    146,
+    147,
+    154,
+    170,
+    172,
+    177,
+    190,
+    192,
+    196,
+    200,
+    208,
+    224
+   ]
+  }
+ },
+ "missing": {
+  "knight_builder_b": [],
+  "look_developer_a": [],
+  "painter_ab": []
+ },
+ "control_wrong": {
+  "knight_builder_b": [],
+  "look_developer_a": [],
+  "painter_ab": []
+ },
+ "cells_wrong": {
+  "5": {
+   "n": 5,
+   "page": 1,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX8-4",
+   "mark_name": "Striped lingering patch",
+   "floor": "LA2",
+   "rig": "MO14-2",
+   "point": "onN",
+   "anchor_depth_px": 4.0,
+   "plate_cell": true,
+   "mark_px": 7516,
+   "mark_px_visible": 7513,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "6": {
+   "n": 6,
+   "page": 1,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA8",
+   "rig": "KN1-1",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27875,
+   "mark_px_visible": 27626,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "23": {
+   "n": 23,
+   "page": 2,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA1",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 22006,
+   "mark_px_visible": 17769,
+   "wrong": [
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "49": {
+   "n": 49,
+   "page": 3,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA2",
+   "rig": "KN1-1",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 22707,
+   "mark_px_visible": 18557,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "78": {
+   "n": 78,
+   "page": 4,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA2",
+   "rig": "MO14-2",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27174,
+   "mark_px_visible": 26854,
+   "wrong": [
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "88": {
+   "n": 88,
+   "page": 5,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-8",
+   "mark_name": "Shockwave path, moving ticks",
+   "floor": "LA8",
+   "rig": "KN1-1",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27875,
+   "mark_px_visible": 27626,
+   "wrong": [
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "90": {
+   "n": 90,
+   "page": 5,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-8",
+   "mark_name": "Shockwave path, moving ticks",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 22006,
+   "mark_px_visible": 17769,
+   "wrong": [
+    "look_developer_a"
+   ],
+   "said": {
+    "look_developer_a": "clear"
+   }
+  },
+  "112": {
+   "n": 112,
+   "page": 6,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-4",
+   "mark_name": "Stampede lane, travelling chevrons",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 4.0,
+   "plate_cell": true,
+   "mark_px": 30600,
+   "mark_px_visible": 25698,
+   "wrong": [
+    "knight_builder_b"
+   ],
+   "said": {
+    "knight_builder_b": "clear"
+   }
+  },
+  "113": {
+   "n": 113,
+   "page": 6,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX8-1",
+   "mark_name": "Cone",
+   "floor": "LA2",
+   "rig": "MO14-2",
+   "point": "onN",
+   "anchor_depth_px": 3.2,
+   "plate_cell": true,
+   "mark_px": 2564,
+   "mark_px_visible": 2557,
+   "wrong": [
+    "knight_builder_b",
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "knight_builder_b": "clear",
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "115": {
+   "n": 115,
+   "page": 6,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-7",
+   "mark_name": "Airdrop ring, growing fill",
+   "floor": "LA2",
+   "rig": "MO14-2",
+   "point": "onN",
+   "anchor_depth_px": 4.0,
+   "plate_cell": true,
+   "mark_px": 7516,
+   "mark_px_visible": 7513,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "137": {
+   "n": 137,
+   "page": 7,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX8-1",
+   "mark_name": "Cone",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 2564,
+   "mark_px_visible": 809,
+   "wrong": [
+    "knight_builder_b"
+   ],
+   "said": {
+    "knight_builder_b": "clear"
+   }
+  },
+  "142": {
+   "n": 142,
+   "page": 8,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-8",
+   "mark_name": "Shockwave path, moving ticks",
+   "floor": "LA1",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 22006,
+   "mark_px_visible": 17769,
+   "wrong": [
+    "look_developer_a"
+   ],
+   "said": {
+    "look_developer_a": "clear"
+   }
+  },
+  "165": {
+   "n": 165,
+   "page": 9,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-5",
+   "mark_name": "Stampede lane, sweeping band",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 4.0,
+   "plate_cell": true,
+   "mark_px": 30600,
+   "mark_px_visible": 25698,
+   "wrong": [
+    "knight_builder_b"
+   ],
+   "said": {
+    "knight_builder_b": "clear"
+   }
+  },
+  "170": {
+   "n": 170,
+   "page": 9,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA1",
+   "rig": "KN1-1",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27875,
+   "mark_px_visible": 27626,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "177": {
+   "n": 177,
+   "page": 9,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-8",
+   "mark_name": "Shockwave path, moving ticks",
+   "floor": "LA2",
+   "rig": "MO14-2",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27174,
+   "mark_px_visible": 26854,
+   "wrong": [
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "186": {
+   "n": 186,
+   "page": 10,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX8-1",
+   "mark_name": "Cone",
+   "floor": "LA8",
+   "rig": "KN1-1",
+   "point": "onN",
+   "anchor_depth_px": 3.2,
+   "plate_cell": true,
+   "mark_px": 2564,
+   "mark_px_visible": 2468,
+   "wrong": [
+    "painter_ab"
+   ],
+   "said": {
+    "painter_ab": "clear"
+   }
+  },
+  "195": {
+   "n": 195,
+   "page": 10,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-9",
+   "mark_name": "Shockwave path, radial sweep",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 22006,
+   "mark_px_visible": 17769,
+   "wrong": [
+    "knight_builder_b",
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "knight_builder_b": "clear",
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "200": {
+   "n": 200,
+   "page": 10,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-8",
+   "mark_name": "Shockwave path, moving ticks",
+   "floor": "LA1",
+   "rig": "KN1-1",
+   "point": "onN",
+   "anchor_depth_px": 3.6,
+   "plate_cell": true,
+   "mark_px": 27875,
+   "mark_px_visible": 27626,
+   "wrong": [
+    "look_developer_a",
+    "painter_ab"
+   ],
+   "said": {
+    "look_developer_a": "clear",
+    "painter_ab": "clear"
+   }
+  },
+  "219": {
+   "n": 219,
+   "page": 11,
+   "answer": "in danger",
+   "place": "on",
+   "mark": "FX6-2",
+   "mark_name": "Charge lane, travelling chevrons",
+   "floor": "LA8",
+   "rig": "MO14-2",
+   "point": "onS",
+   "anchor_depth_px": 4.0,
+   "plate_cell": true,
+   "mark_px": 7592,
+   "mark_px_visible": 4588,
+   "wrong": [
+    "knight_builder_b"
+   ],
+   "said": {
+    "knight_builder_b": "clear"
+   }
+  }
+ },
+ "line2_miss": [
+  23,
+  78,
+  88,
+  113,
+  177,
+  195,
+  200
+ ],
+ "line2": "MISS",
+ "line3": "PASS",
+ "all_three_right": 206
+}

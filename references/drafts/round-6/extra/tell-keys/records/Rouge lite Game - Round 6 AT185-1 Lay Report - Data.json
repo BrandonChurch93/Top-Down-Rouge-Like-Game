@@ -1,0 +1,289 @@
+{
+  "tile": "AT185-1",
+  "tk13_body_scale": {
+    "drawn_length_L": 1.35,
+    "glade_camera_px_per_L": 253.0,
+    "squash": 0.58,
+    "at28_5_m1_measured_helm_crown_px": 389,
+    "at28_5_m1_helm_px_per_L_PROPOSAL": 288.15,
+    "at28_5_m1_measured_antler_tip_px": 434,
+    "at28_5_m1_antler_px_per_L": 321.48,
+    "method": "AT28-3 glade camera uses approved AT119-1_plate1 scale 253.0 px/L, squash 0.58, anchor [365, 553] (4.20 L = 1062.6 px, landing at x=1428 matching AT28-3_m3). Upright AT28-5_m1 MEASURED: helm crown y=285..674 = 389 px (288.15 px/L PROPOSAL) vs antler tip y=240..674 = 434 px (321.48 px/L, +11.6%)."
+  },
+  "laid_keys": {
+    "W1": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_W1_t2.png",
+      "status": "laid on take 2",
+      "out": "AT185-1/AT185-1_W1_c.png",
+      "caption": "W1 0.00 s",
+      "c1_lane": {
+        "x_min": 364,
+        "x_max": 1427,
+        "len_px": 1064.0,
+        "len_L": 4.2055,
+        "len_err_pct": 0.13,
+        "screen_w_px": 88.0,
+        "wid_L": 0.5997,
+        "wid_err_pct": -0.05,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W2": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_W2_t1.png",
+      "status": "laid on take 1, review pending",
+      "out": "AT185-1/AT185-1_W2_c.png",
+      "caption": "W2 0.253 s",
+      "c1_lane": {
+        "x_min": 364,
+        "x_max": 1427,
+        "len_px": 1064.0,
+        "len_L": 4.2055,
+        "len_err_pct": 0.13,
+        "screen_w_px": 88.0,
+        "wid_L": 0.5997,
+        "wid_err_pct": -0.05,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W3": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_W3_t1.png",
+      "status": "laid on take 1, review pending",
+      "out": "AT185-1/AT185-1_W3_c.png",
+      "caption": "W3 0.507 s",
+      "c1_lane": {
+        "x_min": 364,
+        "x_max": 1427,
+        "len_px": 1064.0,
+        "len_L": 4.2055,
+        "len_err_pct": 0.13,
+        "screen_w_px": 88.0,
+        "wid_L": 0.5997,
+        "wid_err_pct": -0.05,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W4": {
+      "src": "r5/clean/AT28-3_m1_t1.webp",
+      "status": "existing AT28-3_m1 (painted lane cleared to bare moss)",
+      "out": "AT185-1/AT185-1_W4_c.png",
+      "caption": "W4 0.76 s, held to 0.95 s",
+      "c1_lane": {
+        "x_min": 364,
+        "x_max": 1427,
+        "len_px": 1064.0,
+        "len_L": 4.2055,
+        "len_err_pct": 0.13,
+        "screen_w_px": 88.0,
+        "wid_L": 0.5997,
+        "wid_err_pct": -0.05,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "W4_hold": {
+      "src": "r5/clean/AT28-3_m1_t1.webp",
+      "status": "existing AT28-3_m1 (painted lane cleared to bare moss)",
+      "out": "AT185-1/AT185-1_W4_hold_c.png",
+      "caption": "W4 0.95 s, held to release",
+      "c1_lane": {
+        "x_min": 364,
+        "x_max": 1427,
+        "len_px": 1064.0,
+        "len_L": 4.2055,
+        "len_err_pct": 0.13,
+        "screen_w_px": 88.0,
+        "wid_L": 0.5997,
+        "wid_err_pct": -0.05,
+        "passed_5pct_PROPOSAL": true
+      },
+      "outside_mask_changed_px": 0
+    },
+    "S1": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_S1_t1.png",
+      "status": "laid on take 1, review pending",
+      "out": "AT185-1/AT185-1_S1_c.png",
+      "caption": "S1 0.950 s",
+      "clock_dist_L": 0.0,
+      "remaining_lane_x": [
+        365,
+        1428
+      ]
+    },
+    "S2": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_S2_t1.png",
+      "status": "laid on take 1, review pending",
+      "out": "AT185-1/AT185-1_S2_c.png",
+      "caption": "S2 1.065 s",
+      "clock_dist_L": 1.05,
+      "remaining_lane_x": [
+        631,
+        1428
+      ]
+    },
+    "S3": {
+      "src": "r5/clean/AT28-3_m2_t1.webp",
+      "status": "existing AT28-3_m2",
+      "out": "AT185-1/AT185-1_S3_c.png",
+      "caption": "S3 1.180 s",
+      "clock_dist_L": 2.1,
+      "remaining_lane_x": [
+        896,
+        1428
+      ]
+    },
+    "S4": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_S4_t1.png",
+      "status": "laid on take 1, review pending",
+      "out": "AT185-1/AT185-1_S4_c.png",
+      "caption": "S4 1.295 s",
+      "clock_dist_L": 3.15,
+      "remaining_lane_x": [
+        1162,
+        1428
+      ]
+    },
+    "R1": {
+      "src": "r5/clean/AT28-3_m3_t1.webp",
+      "status": "existing AT28-3_m3 (no lane)",
+      "out": "AT185-1/AT185-1_R1_c.png",
+      "caption": "R1 1.41 s"
+    },
+    "R2": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_R2_t1.png",
+      "status": "laid on take 1, review pending (no lane)",
+      "out": "AT185-1/AT185-1_R2_c.png",
+      "caption": "R2 1.63 s"
+    },
+    "R3": {
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_R3_t1.png",
+      "status": "laid on take 1, review pending (no lane)",
+      "out": "AT185-1/AT185-1_R3_c.png",
+      "caption": "R3 1.85 s, ends 2.07 s"
+    }
+  },
+  "mirrored_left_keys": {
+    "W1": "AT185-1/left/AT185-1_W1_left_c.png",
+    "W2": "AT185-1/left/AT185-1_W2_left_c.png",
+    "W3": "AT185-1/left/AT185-1_W3_left_c.png",
+    "W4": "AT185-1/left/AT185-1_W4_left_c.png",
+    "W4_hold": "AT185-1/left/AT185-1_W4_hold_left_c.png",
+    "S1": "AT185-1/left/AT185-1_S1_left_c.png",
+    "S2": "AT185-1/left/AT185-1_S2_left_c.png",
+    "S3": "AT185-1/left/AT185-1_S3_left_c.png",
+    "S4": "AT185-1/left/AT185-1_S4_left_c.png",
+    "R1": "AT185-1/left/AT185-1_R1_left_c.png",
+    "R2": "AT185-1/left/AT185-1_R2_left_c.png",
+    "R3": "AT185-1/left/AT185-1_R3_left_c.png"
+  },
+  "proofs": {
+    "C2_laid_chevron_share": {
+      "W1": {
+        "expected_pct": 0.0,
+        "measured_pct": 0.0,
+        "diff_pts": 0.0,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W2": {
+        "expected_pct": 26.7,
+        "measured_pct": 29.07,
+        "diff_pts": 2.37,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W3": {
+        "expected_pct": 53.3,
+        "measured_pct": 55.69,
+        "diff_pts": 2.39,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W4": {
+        "expected_pct": 80.0,
+        "measured_pct": 82.31,
+        "diff_pts": 2.31,
+        "passed_5pt_PROPOSAL": true
+      },
+      "W4_hold": {
+        "expected_pct": 100.0,
+        "measured_pct": 98.68,
+        "diff_pts": -1.32,
+        "passed_5pt_PROPOSAL": true
+      }
+    },
+    "C1_laid_W2": {
+      "x_min": 364,
+      "x_max": 1427,
+      "len_px": 1064.0,
+      "len_L": 4.2055,
+      "len_err_pct": 0.13,
+      "screen_w_px": 88.0,
+      "wid_L": 0.5997,
+      "wid_err_pct": -0.05,
+      "passed_5pct_PROPOSAL": true
+    },
+    "C1_existing_AT119-1_plate1": {
+      "len_L": 4.1976,
+      "len_err_pct": -0.06,
+      "wid_L": 0.5861,
+      "wid_err_pct": -2.32,
+      "passed_5pct_PROPOSAL": true
+    },
+    "C1_existing_AT28-3_m1_painted_lane": {
+      "x_min": 350,
+      "x_max": 1549,
+      "len_px": 1200.0,
+      "len_L": 4.7431,
+      "len_err_pct": 12.93,
+      "screen_w_px": 78.0,
+      "wid_L": 0.5316,
+      "wid_err_pct": -11.41,
+      "passed_5pct_PROPOSAL": false
+    },
+    "C3_valid_AT28_3": {
+      "passed": true
+    },
+    "C3_valid_AT28_5_offset_13f": {
+      "passed": true,
+      "P3_frame": 13,
+      "W1_left_frame": 13,
+      "S1_left_frame": 70
+    },
+    "C3_dummy_missing_W1_W3": {
+      "passed": false,
+      "errors": {
+        "W1": "missing",
+        "W2": "missing",
+        "W3": "missing"
+      }
+    },
+    "C4_valid": {
+      "passed": true,
+      "at28_3_count": 12,
+      "at28_5_count": 15
+    },
+    "C4_old_r5_captions_fail": {
+      "passed": false,
+      "reason": "R5 omitted W1-W3 and +0.22 s AT28-5 offset"
+    },
+    "C5_facing_AT28_5": {
+      "P3_facing": "left",
+      "W1_left_facing": "left",
+      "passed_mirrored": true,
+      "unmirrored_W1_right_facing_fails": true,
+      "side_by_side_proof": "AT185-1/AT185-1_C5_facing_P3_vs_W1_left.jpg"
+    },
+    "T7_strike_travel_speed": {
+      "segment_speeds_L_per_s": [
+        9.1304,
+        9.1304,
+        9.1304,
+        9.1304
+      ],
+      "target_speed_L_per_s": 9.1304,
+      "max_dev_pct": 0.0,
+      "passed_5pct_STATED": true
+    }
+  },
+  "preview_sheet": "AT185-1/AT185-1_marks_preview_sheet.jpg"
+}

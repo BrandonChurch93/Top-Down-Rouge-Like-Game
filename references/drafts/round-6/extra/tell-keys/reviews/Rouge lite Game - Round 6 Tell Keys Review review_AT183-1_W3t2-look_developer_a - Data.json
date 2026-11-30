@@ -1,0 +1,152 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT183-1",
+ "key": "W3 take 2",
+ "md5": "ee23d5d3",
+ "method": "MEASURED by eye on a 10 px grid of the full-size key; diff map against AT93-3_m5 after a 3 px blur; danger count re-run by me. Drawer's .txt not opened; the drawer's foot marks were in the mail body, mine read on my own grid.",
+ "lines": [
+  {
+   "key": "W3t2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff: change only on the body and shadow."
+  },
+  {
+   "key": "W3t2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px": 0
+   },
+   "words": ""
+  },
+  {
+   "key": "W3t2",
+   "test": "T3",
+   "clause": "Keep parts beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Leaf ridge as take 1, not charged (LR229 (3))."
+  },
+  {
+   "key": "W3t2",
+   "test": "T4",
+   "clause": "(a) feet at AT93-3_m5's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     468,
+     585
+    ],
+    "near": [
+     645,
+     588
+    ],
+    "m5": [
+     [
+      470,
+      590
+     ],
+     [
+      640,
+      587
+     ]
+    ]
+   },
+   "words": "2-5 px. Take 1's 70 px fault is gone."
+  },
+  {
+   "key": "W3t2",
+   "test": "T4",
+   "clause": "(d) striking tip away from the mark, at or above the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "claw_hand": [
+     [
+      230,
+      90
+     ],
+     [
+      400,
+      270
+     ]
+    ],
+    "elbow": [
+     330,
+     100
+    ],
+    "highest_tip": [
+     260,
+     90
+    ],
+    "lowest_fingertip": [
+     240,
+     270
+    ],
+    "shoulder_points": [
+     [
+      440,
+      210
+     ],
+     [
+      600,
+      300
+     ]
+    ],
+    "centre_x": 540
+   },
+   "words": "Hand and highest tip well above the shoulder line, elbow high, fingers spread. The lowest fingertip hangs to about y 270, near the line; if the clause is read on that tip it is a tie."
+  },
+  {
+   "key": "W3t2",
+   "test": "entry words",
+   "clause": "off hand tucked at the ribs; jaw open toward the mark",
+   "verdict": "tick",
+   "px_marks": {
+    "off_hand": [
+     [
+      540,
+      280
+     ],
+     [
+      630,
+      360
+     ]
+    ],
+    "jaw": [
+     670,
+     210
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W3t2",
+   "test": "entry words",
+   "clause": "spine bows away from the mark; the whole outline leans away",
+   "verdict": "note",
+   "px_marks": {
+    "head_x": [
+     660,
+     700
+    ],
+    "hip_mid_x": 550
+   },
+   "words": "Head and shoulders stand right of the hips: the torso leans toward the mark; only the drawn arm puts mass away. No lettered clause."
+  },
+  {
+   "key": "W3t2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px_est": 192,
+    "ratio_to_m5": 1.34
+   },
+   "words": ""
+  }
+ ]
+}

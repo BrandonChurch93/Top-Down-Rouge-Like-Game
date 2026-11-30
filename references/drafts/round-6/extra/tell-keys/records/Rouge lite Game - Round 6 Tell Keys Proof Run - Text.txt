@@ -1,0 +1,22 @@
+AT1-3  T1 AT93-3_m5 vs m1 6.01 vs m4 2.87 vs AT1-1 m1 54.97 dummy grey box 0.0 shift 1 px 0.14 shift 40 px 3.68
+AT1-3  T2 m1 3638 m2 0 AT93-3_m5 0 dummy 20 px #CD2449 square 400
+AT22-5 T1 m1 vs m2 1.69 vs AT114-3_m3 2.13 vs AT1-3 m1 95.97 dummy grey box 0.01 shift 1 px 0.22 shift 40 px 6.95
+AT22-5 T2 m1 3024 m2 657 AT114-3_m3 74 dummy square on AT114-3_m3 474
+AT28-3 T1 m1 vs m2 2.0 vs m3 1.8 vs AT28-5 m1 8.45 vs AT1-3 m1 18.94 dummy grey box 0.07 shift 1 px 0.17 shift 40 px 4.86
+AT28-3 T2 m1 9943 m2 49 m3 0 dummy square on m3 400 AT28-5 m3 take 2 4571
+T1b: (shift in px at 1100 wide, dx, dy, peak)
+AT1-3  r6_AT93-3_m5.webp unshifted (0.0, 0.0, 0.0, 1.0) | 1 px (1.0, 1.0, 0.0, 0.999) | 3 px (3.0, 3.0, 0.0, 0.995) | 5 px (5.0, 5.0, 0.0, 0.987) | 40 px (40.0, 40.0, 0.0, 0.807) | 40 px down (39.99, 0.0, 39.99, 0.711)
+   against r5_AT1-3_m1.webp (0.18, 0.13, 0.12, 0.946)
+   against r5_AT1-3_m4.webp (0.08, 0.05, 0.06, 0.946)
+AT22-5 r5_AT22-5_m1.webp unshifted (0.0, 0.0, 0.0, 1.0) | 1 px (1.0, 1.0, 0.0, 0.999) | 3 px (3.0, 3.0, 0.0, 0.996) | 5 px (5.0, 5.0, 0.0, 0.991) | 40 px (40.0, 40.0, 0.0, 0.864) | 40 px down (40.0, 0.01, 40.0, 0.712)
+   against r5_AT22-5_m2.webp (0.08, -0.07, 0.03, 0.994)
+   against r6_AT114-3_m3.webp (0.21, -0.17, 0.13, 0.971)
+AT28-3 r5_AT28-3_m1.webp unshifted (0.0, 0.0, 0.0, 1.0) | 1 px (1.0, 1.0, 0.0, 0.999) | 3 px (3.0, 3.0, 0.0, 0.996) | 5 px (5.0, 5.0, -0.0, 0.991) | 40 px (40.0, 40.0, -0.0, 0.882) | 40 px down (40.0, -0.0, 40.0, 0.65)
+   against r5_AT28-3_m2.webp (0.11, -0.11, -0.02, 1.014)
+   against r5_AT28-3_m3.webp (0.18, -0.18, 0.01, 1.011)
+other floors: AT28-3 m1 against AT28-5 m1 (another patch of the same land) (103.26, -102.86, -9.06, 0.016) | AT22-5 m1 against AT1-3 m1 (another land) (264.69, -222.22, 143.8, 0.01) | AT93-3_m5 against AT1-1 m1 (another land) (146.61, 20.13, 145.22, -0.003)
+EN18-4 head box 429,484,506,522 on the Round 3 sheet (cut-out 432 px tall): 238 px; rest of the cut-out 0 | cut-out scaled to 203 px tall: 48 px
+AT22-5 m1 head box (345, 280, 450, 320) 0 px; frame with the box left out 3024 | m2 head box (1085, 410, 1185, 450) 0 px; frame with the box left out 657
+T1b AT93-3_m5 against itself 5% larger (24.76, 22.33, 10.7, 0.08) | T1 of the same 2.32
+T1b AT22-5 m1 against itself 5% larger (27.21, 23.84, -13.11, 0.039) | T1 of the same 4.36
+T1b AT28-3 m1 against itself 5% larger (36.12, -35.83, 4.54, 0.003) | T1 of the same 3.22

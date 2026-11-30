@@ -1,0 +1,216 @@
+{
+ "tile": "AT184-1",
+ "key": "W1 take 2",
+ "file": "AT184-1_W1_t2.png",
+ "common": {
+  "reviewer": "knight_builder_b",
+  "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+  "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a. For this take: horse_builder_b sent no maker verdict or notes; only the take and an exact copy of AT22-5 m1 (byte-identical to the repo file). Feet marked afresh by the rule root was sent: sole line, midpoint between toe tip and heel back (front boot); midpoint of the outline's left and right edges at the sole (rear boot, seen front-on).",
+  "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'."
+ },
+ "records": [
+  {
+   "key": "W1 take 2",
+   "test": "T1",
+   "clause": "same floor, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same snow, paving patches, rocks, icicles, berry bushes and both banners as AT22-5 m1.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulders": [
+     [
+      199,
+      431
+     ],
+     [
+      346,
+      436
+     ]
+    ],
+    "hips": [
+     [
+      199,
+      501
+     ],
+     [
+      369,
+      501
+     ]
+    ],
+    "torso": 68
+   },
+   "words": "Line not proved for this tile (see AT184-1 proofs).",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T2",
+   "clause": "danger pixels located and 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count": 748,
+    "on_javelin_head": [
+     416,
+     463,
+     495,
+     496
+    ],
+    "head_px": 303,
+    "edge_clusters": [
+     [
+      417,
+      5,
+      510,
+      95
+     ],
+     [
+      100,
+      176,
+      152,
+      270
+     ],
+     [
+      2,
+      218,
+      14,
+      229
+     ],
+     [
+      1552,
+      73,
+      1630,
+      160
+     ],
+     [
+      1492,
+      664,
+      1593,
+      726
+     ],
+     [
+      57,
+      832,
+      78,
+      876
+     ]
+    ]
+   },
+   "words": "303 px on the crimson-crystal head; the other 445 lie on the edge berry bushes and the two banners, the same places as take 1 (363 there); none on open snow or on the body outside the head. Off-body diffs against m1 (Bolt line masked) and AT114-3_m3 (spent javelin masked) are two specks, a rock edge at (1173-1184, 893-905) and pebbles at (923-930, 99-106). The zone neither pass-in shows bare (780-1349, 395-474) is plain snow and stones at 200%.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {
+    "height_hair_top_to_ground_line": 266
+   },
+   "words": "Fur hood, furs, wraps, boots, stocky build; one javelin, wooden shaft, crimson-crystal head as EN18-4; shadow; facing right; one figure; both banners stay. Drawn height 266 px (hair top (314,322) to the sole line), between m1's 247 and W2 take 1's 274, so size as m1.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(a) feet within tolerance of m1",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     155,
+     620
+    ],
+    "front": [
+     344,
+     585
+    ],
+    "front_heel_toe_x": [
+     309,
+     380
+    ],
+    "m1_rear": [
+     155,
+     620
+    ],
+    "m1_front": [
+     344,
+     585
+    ],
+    "m1_front_heel_toe_x": [
+     308,
+     380
+    ]
+   },
+   "words": "Both boots lie on m1's within 1 px at 4x (rear outline x 134-176, sole y 620 in both; front heel 309 against 308, toe 380 in both, sole y 585). Take 1's rear boot was 19 px off.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(b) throwing hand and whole javelin below the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     202,
+     484
+    ],
+    "javelin": [
+     [
+      112,
+      484
+     ],
+     [
+      505,
+      478
+     ]
+    ],
+    "head_top_y": 463,
+    "shoulders": [
+     [
+      199,
+      431
+     ],
+     [
+      346,
+      436
+     ]
+    ]
+   },
+   "words": "The highest point of the javelin (the head's upper edge, y 463) is 27 px below the lower shoulder point.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's javelin bearing",
+   "verdict": "ruling asked, as take 1: fail against the painted javelin, pass against the Bolt line",
+   "px_marks": {
+    "W1t2_deg": 0.9,
+    "m1_painted_javelin_deg": 14.2,
+    "m1_bolt_line_deg": 0
+   },
+   "words": "Level, rising 0.9 deg to the point. 13.3 deg from m1's painted javelin; 0.9 deg from m1's Bolt line. My pick is unchanged: bearing means the aim, so pass.",
+   "tile": "AT184-1"
+  },
+  {
+   "key": "W1 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {
+    "off_hand": [
+     387,
+     519
+    ]
+   },
+   "words": "Card: `spreads feet and finds the shoulder line`. Wide stance, the shoulders' line level toward the target, javelin at hip height, level, point forward, off arm hanging by the side below the chest, head to the target. The knees are bent deeper than 'knees soft'; no clause reads it.",
+   "tile": "AT184-1"
+  }
+ ]
+}

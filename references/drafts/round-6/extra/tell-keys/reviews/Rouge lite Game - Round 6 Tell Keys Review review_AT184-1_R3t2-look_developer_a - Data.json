@@ -1,0 +1,181 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT184-1",
+ "key": "R3 take 2",
+ "md5": "06b153ab",
+ "method": "MEASURED by eye on a 10 px grid at 2x of the full-size key (1670x942); diff against AT114-3_m3 after a 3 px blur; danger clusters located by my own run of the entry's dE76<20 rule. Drawer's .txt not opened.",
+ "lines": [
+  {
+   "key": "R3t2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff: change only on the body, shadow and the painted-out spent javelin and burst."
+  },
+  {
+   "key": "R3t2",
+   "test": "T1 painted-new snow",
+   "clause": "bare, runs on, no seam",
+   "verdict": "tick",
+   "px_marks": {
+    "area": [
+     [
+      540,
+      300
+     ],
+     [
+      1290,
+      470
+     ]
+    ]
+   },
+   "words": "At 200%: bare snow, stones as AT22-5 m1, no javelin, no burst, no seam."
+  },
+  {
+   "key": "R3t2",
+   "test": "T2",
+   "clause": "danger pixels located; 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 644,
+    "head_box": [
+     [
+      345,
+      531
+     ],
+     [
+      411,
+      557
+     ]
+    ],
+    "head_px": 356,
+    "rest_px": 288,
+    "rest_in": "edge banners and berry bushes only (largest 65 px, top-right banner fold 1600-1610,103-121); 1 px at (507,895) on the bottom berry bush"
+   },
+   "words": "No pixel on open snow, none on the body outside the head. No mark, letter or number at 200%."
+  },
+  {
+   "key": "R3t2",
+   "test": "head count",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "head_px_native": 356,
+    "min_range_root": [
+     74,
+     90
+    ]
+   },
+   "words": "Root's tie pick was for take 1 (my count 93). Take 2's head holds 356 px by my count, well over the range; not scored by me."
+  },
+  {
+   "key": "R3t2",
+   "test": "T3",
+   "clause": "Keep: front foot as in AT114-3_m3",
+   "verdict": "tie",
+   "px_marks": {
+    "R3t2_front": [
+     327,
+     583
+    ],
+    "m3_front": [
+     343,
+     568
+    ]
+   },
+   "words": "22 px off (take 1: 66 px). Fail at my 5 px spread; tie if the agreed tolerance is 22 px or more. Other Keep parts tick: goggles, furs, wraps, boots, stocky; fresh javelin wooden shaft, crimson-crystal head."
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "shoulder_line_y": [
+     360,
+     370
+    ],
+    "grip": [
+     210,
+     500
+    ],
+    "other_hand": [
+     [
+      355,
+      455
+     ],
+     [
+      380,
+      495
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(c) whole javelin below the belt line; head forward of and lower than the hand",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     100,
+     482
+    ],
+    "head_tip": [
+     422,
+     557
+    ],
+    "grip": [
+     210,
+     500
+    ],
+    "belt_line_y": [
+     420,
+     440
+    ],
+    "angle_deg_down": 13.1
+   },
+   "words": "Highest shaft point about y 479, about 40 px below the belt."
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(d) feet nearer together than in m2; upright",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     222,
+     595
+    ],
+    "front": [
+     327,
+     583
+    ],
+    "gap_px": 105,
+    "m2_gap_px": 193
+   },
+   "words": ""
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(e) no spent javelin, no ice burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3t2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px_est": 135,
+    "ratio_to_m3": 1.31
+   },
+   "words": ""
+  }
+ ]
+}

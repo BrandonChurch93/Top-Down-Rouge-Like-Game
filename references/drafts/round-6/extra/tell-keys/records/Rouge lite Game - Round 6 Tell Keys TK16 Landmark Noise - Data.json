@@ -1,0 +1,1512 @@
+{
+ "what": "TK16 noise: difference between two reviewers' independent marks of the same point on the same pass-in (px at full size, 1672 wide)",
+ "reviewers": [
+  "knight_builder_b",
+  "look_developer_a"
+ ],
+ "rows": [
+  {
+   "cls": "foot",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "rear (left) foot",
+   "kbb": [
+    470,
+    596
+   ],
+   "lda": [
+    470,
+    590
+   ],
+   "dx": 0,
+   "dy": -6,
+   "d": 6.0
+  },
+  {
+   "cls": "foot",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "near (right) foot",
+   "kbb": [
+    638,
+    596
+   ],
+   "lda": [
+    640,
+    587
+   ],
+   "dx": 2,
+   "dy": -9,
+   "d": 9.2
+  },
+  {
+   "cls": "foot",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "rear (left) foot",
+   "kbb": [
+    437,
+    583
+   ],
+   "lda": [
+    435,
+    575
+   ],
+   "dx": -2,
+   "dy": -8,
+   "d": 8.2
+  },
+  {
+   "cls": "foot",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "lead (right) foot",
+   "kbb": [
+    680,
+    598
+   ],
+   "lda": [
+    690,
+    590
+   ],
+   "dx": 10,
+   "dy": -8,
+   "d": 12.8
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "rear foot",
+   "kbb": [
+    152,
+    610
+   ],
+   "lda": [
+    155,
+    600
+   ],
+   "dx": 3,
+   "dy": -10,
+   "d": 10.4
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "front foot",
+   "kbb": [
+    347,
+    580
+   ],
+   "lda": [
+    345,
+    570
+   ],
+   "dx": -2,
+   "dy": -10,
+   "d": 10.2
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "rear foot",
+   "kbb": [
+    152,
+    605
+   ],
+   "lda": [
+    155,
+    600
+   ],
+   "dx": 3,
+   "dy": -5,
+   "d": 5.8
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "front foot",
+   "kbb": [
+    345,
+    577
+   ],
+   "lda": [
+    345,
+    570
+   ],
+   "dx": 0,
+   "dy": -7,
+   "d": 7.0
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "rear foot",
+   "kbb": [
+    152,
+    607
+   ],
+   "lda": [
+    155,
+    605
+   ],
+   "dx": 3,
+   "dy": -2,
+   "d": 3.6
+  },
+  {
+   "cls": "foot",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "front foot",
+   "kbb": [
+    345,
+    577
+   ],
+   "lda": [
+    345,
+    570
+   ],
+   "dx": 0,
+   "dy": -7,
+   "d": 7.0
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "rear boot",
+   "kbb": [
+    147,
+    582
+   ],
+   "lda": [
+    155,
+    570
+   ],
+   "dx": 8,
+   "dy": -12,
+   "d": 14.4
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "front boot",
+   "kbb": [
+    366,
+    582
+   ],
+   "lda": [
+    365,
+    570
+   ],
+   "dx": -1,
+   "dy": -12,
+   "d": 12.0
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "rear boot",
+   "kbb": [
+    1150,
+    560
+   ],
+   "lda": [
+    1130,
+    555
+   ],
+   "dx": -20,
+   "dy": -5,
+   "d": 20.6
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "front boot",
+   "kbb": [
+    1532,
+    573
+   ],
+   "lda": [
+    1530,
+    575
+   ],
+   "dx": -2,
+   "dy": 2,
+   "d": 2.8
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "rear (left) boot",
+   "kbb": [
+    1131,
+    556
+   ],
+   "lda": [
+    1130,
+    560
+   ],
+   "dx": -1,
+   "dy": 4,
+   "d": 4.1
+  },
+  {
+   "cls": "foot",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "front (right) boot",
+   "kbb": [
+    1539,
+    570
+   ],
+   "lda": [
+    1520,
+    570
+   ],
+   "dx": -19,
+   "dy": 0,
+   "d": 19.0
+  },
+  {
+   "cls": "hand",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "left claw lowest tip",
+   "kbb": [
+    439,
+    506
+   ],
+   "lda": [
+    450,
+    495
+   ],
+   "dx": 11,
+   "dy": -11,
+   "d": 15.6
+  },
+  {
+   "cls": "hand",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "right claw lowest tip",
+   "kbb": [
+    675,
+    495
+   ],
+   "lda": [
+    687,
+    465
+   ],
+   "dx": 12,
+   "dy": -30,
+   "d": 32.3
+  },
+  {
+   "cls": "hand",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "striking claw farthest tip",
+   "kbb": [
+    998,
+    320
+   ],
+   "lda": [
+    1002,
+    343
+   ],
+   "dx": 4,
+   "dy": 23,
+   "d": 23.3
+  },
+  {
+   "cls": "hand",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "off claw lowest tip",
+   "kbb": [
+    417,
+    507
+   ],
+   "lda": [
+    405,
+    505
+   ],
+   "dx": -12,
+   "dy": -2,
+   "d": 12.2
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "throwing hand",
+   "kbb": [
+    212,
+    345
+   ],
+   "lda": [
+    210,
+    348
+   ],
+   "dx": -2,
+   "dy": 3,
+   "d": 3.6
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "off hand fingertips",
+   "kbb": [
+    475,
+    435
+   ],
+   "lda": [
+    460,
+    438
+   ],
+   "dx": -15,
+   "dy": 3,
+   "d": 15.3
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "throwing hand",
+   "kbb": [
+    455,
+    405
+   ],
+   "lda": [
+    460,
+    402
+   ],
+   "dx": 5,
+   "dy": -3,
+   "d": 5.8
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "off hand fist",
+   "kbb": [
+    185,
+    447
+   ],
+   "lda": [
+    185,
+    450
+   ],
+   "dx": 0,
+   "dy": 3,
+   "d": 3.0
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "throwing hand",
+   "kbb": [
+    455,
+    407
+   ],
+   "lda": [
+    470,
+    402
+   ],
+   "dx": 15,
+   "dy": -5,
+   "d": 15.8
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "off hand fist",
+   "kbb": [
+    185,
+    452
+   ],
+   "lda": [
+    182,
+    450
+   ],
+   "dx": -3,
+   "dy": -2,
+   "d": 3.6
+  },
+  {
+   "cls": "hand",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "fur quiver at rear hip (both unsure)",
+   "kbb": [
+    205,
+    492
+   ],
+   "lda": [
+    220,
+    485
+   ],
+   "dx": 15,
+   "dy": -7,
+   "d": 16.6
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    468,
+    300
+   ],
+   "lda": [
+    475,
+    305
+   ],
+   "dx": 7,
+   "dy": 5,
+   "d": 8.6
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    632,
+    305
+   ],
+   "lda": [
+    625,
+    300
+   ],
+   "dx": -7,
+   "dy": -5,
+   "d": 8.6
+  },
+  {
+   "cls": "hip",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "hip line rear/left end",
+   "kbb": [
+    490,
+    475
+   ],
+   "lda": [
+    520,
+    445
+   ],
+   "dx": 30,
+   "dy": -30,
+   "d": 42.4
+  },
+  {
+   "cls": "hip",
+   "tile": "AT183-1",
+   "picture": "AT93-3_m5",
+   "point": "hip line front/right end",
+   "kbb": [
+    605,
+    470
+   ],
+   "lda": [
+    605,
+    445
+   ],
+   "dx": 0,
+   "dy": -25,
+   "d": 25.0
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    575,
+    330
+   ],
+   "lda": [
+    570,
+    325
+   ],
+   "dx": -5,
+   "dy": -5,
+   "d": 7.1
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    830,
+    315
+   ],
+   "lda": [
+    735,
+    345
+   ],
+   "dx": -95,
+   "dy": 30,
+   "d": 99.6
+  },
+  {
+   "cls": "hip",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "hip line rear/left end",
+   "kbb": [
+    565,
+    445
+   ],
+   "lda": [
+    560,
+    435
+   ],
+   "dx": -5,
+   "dy": -10,
+   "d": 11.2
+  },
+  {
+   "cls": "hip",
+   "tile": "AT183-1",
+   "picture": "AT1-3_m1",
+   "point": "hip line front/right end",
+   "kbb": [
+    660,
+    450
+   ],
+   "lda": [
+    630,
+    435
+   ],
+   "dx": -30,
+   "dy": -15,
+   "d": 33.5
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    230,
+    377
+   ],
+   "lda": [
+    230,
+    393
+   ],
+   "dx": 0,
+   "dy": 16,
+   "d": 16.0
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    355,
+    407
+   ],
+   "lda": [
+    360,
+    405
+   ],
+   "dx": 5,
+   "dy": -2,
+   "d": 5.4
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "hip line rear/left end",
+   "kbb": [
+    220,
+    495
+   ],
+   "lda": [
+    225,
+    502
+   ],
+   "dx": 5,
+   "dy": 7,
+   "d": 8.6
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "hip line front/right end",
+   "kbb": [
+    350,
+    485
+   ],
+   "lda": [
+    355,
+    495
+   ],
+   "dx": 5,
+   "dy": 10,
+   "d": 11.2
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    230,
+    402
+   ],
+   "lda": [
+    235,
+    412
+   ],
+   "dx": 5,
+   "dy": 10,
+   "d": 11.2
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    325,
+    400
+   ],
+   "lda": [
+    360,
+    402
+   ],
+   "dx": 35,
+   "dy": 2,
+   "d": 35.1
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "hip line rear/left end",
+   "kbb": [
+    225,
+    485
+   ],
+   "lda": [
+    245,
+    500
+   ],
+   "dx": 20,
+   "dy": 15,
+   "d": 25.0
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "hip line front/right end",
+   "kbb": [
+    345,
+    480
+   ],
+   "lda": [
+    345,
+    495
+   ],
+   "dx": 0,
+   "dy": 15,
+   "d": 15.0
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    230,
+    405
+   ],
+   "lda": [
+    235,
+    415
+   ],
+   "dx": 5,
+   "dy": 10,
+   "d": 11.2
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    325,
+    400
+   ],
+   "lda": [
+    370,
+    407
+   ],
+   "dx": 45,
+   "dy": 7,
+   "d": 45.5
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "hip line rear/left end",
+   "kbb": [
+    225,
+    487
+   ],
+   "lda": [
+    245,
+    495
+   ],
+   "dx": 20,
+   "dy": 8,
+   "d": 21.5
+  },
+  {
+   "cls": "hip",
+   "tile": "AT184-1",
+   "picture": "AT114-3_m3",
+   "point": "hip line front/right end",
+   "kbb": [
+    345,
+    482
+   ],
+   "lda": [
+    340,
+    490
+   ],
+   "dx": -5,
+   "dy": 8,
+   "d": 9.4
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    255,
+    415
+   ],
+   "lda": [
+    300,
+    440
+   ],
+   "dx": 45,
+   "dy": 25,
+   "d": 51.5
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    455,
+    468
+   ],
+   "lda": [
+    455,
+    470
+   ],
+   "dx": 0,
+   "dy": 2,
+   "d": 2.0
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "hip line rear/left end",
+   "kbb": [
+    229,
+    520
+   ],
+   "lda": [
+    230,
+    520
+   ],
+   "dx": 1,
+   "dy": 0,
+   "d": 1.0
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "hip line front/right end",
+   "kbb": [
+    322,
+    526
+   ],
+   "lda": [
+    300,
+    515
+   ],
+   "dx": -22,
+   "dy": -11,
+   "d": 24.6
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    1257,
+    402
+   ],
+   "lda": [
+    1290,
+    400
+   ],
+   "dx": 33,
+   "dy": -2,
+   "d": 33.1
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    1423,
+    452
+   ],
+   "lda": [
+    1470,
+    430
+   ],
+   "dx": 47,
+   "dy": -22,
+   "d": 51.9
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "hip line rear/left end",
+   "kbb": [
+    1257,
+    502
+   ],
+   "lda": [
+    1280,
+    500
+   ],
+   "dx": 23,
+   "dy": -2,
+   "d": 23.1
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "hip line front/right end",
+   "kbb": [
+    1373,
+    502
+   ],
+   "lda": [
+    1390,
+    510
+   ],
+   "dx": 17,
+   "dy": 8,
+   "d": 18.8
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "shoulder line rear/left end",
+   "kbb": [
+    1331,
+    391
+   ],
+   "lda": [
+    1360,
+    410
+   ],
+   "dx": 29,
+   "dy": 19,
+   "d": 34.7
+  },
+  {
+   "cls": "shoulder",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "shoulder line front/right end",
+   "kbb": [
+    1474,
+    441
+   ],
+   "lda": [
+    1480,
+    450
+   ],
+   "dx": 6,
+   "dy": 9,
+   "d": 10.8
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "hip line rear/left end",
+   "kbb": [
+    1224,
+    491
+   ],
+   "lda": [
+    1330,
+    510
+   ],
+   "dx": 106,
+   "dy": 19,
+   "d": 107.7
+  },
+  {
+   "cls": "hip",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "hip line front/right end",
+   "kbb": [
+    1410,
+    499
+   ],
+   "lda": [
+    1420,
+    520
+   ],
+   "dx": 10,
+   "dy": 21,
+   "d": 23.3
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "javelin butt tip",
+   "kbb": [
+    82,
+    377
+   ],
+   "lda": [
+    82,
+    378
+   ],
+   "dx": 0,
+   "dy": 1,
+   "d": 1.0
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m1",
+   "point": "javelin head tip",
+   "kbb": [
+    445,
+    285
+   ],
+   "lda": [
+    442,
+    286
+   ],
+   "dx": -3,
+   "dy": 1,
+   "d": 3.2
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "spearhead tip",
+   "kbb": [
+    942,
+    568
+   ],
+   "lda": [
+    940,
+    568
+   ],
+   "dx": -2,
+   "dy": 0,
+   "d": 2.0
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "spear shaft rear visible point",
+   "kbb": [
+    400,
+    553
+   ],
+   "lda": [
+    390,
+    553
+   ],
+   "dx": -10,
+   "dy": 0,
+   "d": 10.0
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "spearhead tip",
+   "kbb": [
+    802,
+    518
+   ],
+   "lda": [
+    802,
+    522
+   ],
+   "dx": 0,
+   "dy": 4,
+   "d": 4.0
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "spear shaft rear end",
+   "kbb": [
+    1225,
+    410
+   ],
+   "lda": [
+    1200,
+    418
+   ],
+   "dx": -25,
+   "dy": 8,
+   "d": 26.2
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "spear top tip",
+   "kbb": [
+    1421,
+    83
+   ],
+   "lda": [
+    1425,
+    85
+   ],
+   "dx": 4,
+   "dy": 2,
+   "d": 4.5
+  },
+  {
+   "cls": "weapon",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "spear butt on ground",
+   "kbb": [
+    1406,
+    577
+   ],
+   "lda": [
+    1408,
+    575
+   ],
+   "dx": 2,
+   "dy": -2,
+   "d": 2.8
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "highest antler tip",
+   "kbb": [
+    472,
+    331
+   ],
+   "lda": [
+    445,
+    332
+   ],
+   "dx": -27,
+   "dy": 1,
+   "d": 27.0
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "helm top",
+   "kbb": [
+    497,
+    395
+   ],
+   "lda": [
+    500,
+    390
+   ],
+   "dx": 3,
+   "dy": -5,
+   "d": 5.8
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "helm front",
+   "kbb": [
+    532,
+    430
+   ],
+   "lda": [
+    530,
+    440
+   ],
+   "dx": -2,
+   "dy": 10,
+   "d": 10.2
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "helm top",
+   "kbb": [
+    1423,
+    343
+   ],
+   "lda": [
+    1445,
+    355
+   ],
+   "dx": 22,
+   "dy": 12,
+   "d": 25.1
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "helm front",
+   "kbb": [
+    1457,
+    402
+   ],
+   "lda": [
+    1470,
+    410
+   ],
+   "dx": 13,
+   "dy": 8,
+   "d": 15.3
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "helm top",
+   "kbb": [
+    1467,
+    352
+   ],
+   "lda": [
+    1470,
+    345
+   ],
+   "dx": 3,
+   "dy": -7,
+   "d": 7.6
+  },
+  {
+   "cls": "head",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "highest antler tip",
+   "kbb": [
+    1440,
+    290
+   ],
+   "lda": [
+    1440,
+    290
+   ],
+   "dx": 0,
+   "dy": 0,
+   "d": 0.0
+  },
+  {
+   "cls": "mantle",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "mantle rear edge at shoulders",
+   "kbb": [
+    219,
+    395
+   ],
+   "lda": [
+    220,
+    395
+   ],
+   "dx": 1,
+   "dy": 0,
+   "d": 1.0
+  },
+  {
+   "cls": "mantle",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "mantle front edge at shoulders",
+   "kbb": [
+    455,
+    385
+   ],
+   "lda": [
+    490,
+    405
+   ],
+   "dx": 35,
+   "dy": 20,
+   "d": 40.3
+  },
+  {
+   "cls": "mantle",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m2",
+   "point": "mantle rearmost tip",
+   "kbb": [
+    1025,
+    475
+   ],
+   "lda": [
+    1030,
+    460
+   ],
+   "dx": 5,
+   "dy": -15,
+   "d": 15.8
+  },
+  {
+   "cls": "chain",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m1",
+   "point": "highest chain link",
+   "kbb": [
+    179,
+    397
+   ],
+   "lda": [
+    185,
+    392
+   ],
+   "dx": 6,
+   "dy": -5,
+   "d": 7.8
+  },
+  {
+   "cls": "chain",
+   "tile": "AT185-1",
+   "picture": "AT28-3_m3",
+   "point": "lowest chain end",
+   "kbb": [
+    1031,
+    499
+   ],
+   "lda": [
+    1035,
+    500
+   ],
+   "dx": 4,
+   "dy": 1,
+   "d": 4.1
+  },
+  {
+   "cls": "other",
+   "tile": "AT184-1",
+   "picture": "AT22-5_m2",
+   "point": "fur behind the back, top point",
+   "kbb": [
+    265,
+    345
+   ],
+   "lda": [
+    245,
+    355
+   ],
+   "dx": -20,
+   "dy": 10,
+   "d": 22.4
+  }
+ ],
+ "by_class": {
+  "chain": {
+   "n": 2,
+   "median": 5.9,
+   "max": 7.8,
+   "min": 4.1
+  },
+  "foot": {
+   "n": 16,
+   "median": 8.7,
+   "max": 20.6,
+   "min": 2.8
+  },
+  "hand": {
+   "n": 11,
+   "median": 15.3,
+   "max": 32.3,
+   "min": 3.0
+  },
+  "head": {
+   "n": 7,
+   "median": 10.2,
+   "max": 27.0,
+   "min": 0.0
+  },
+  "hip": {
+   "n": 16,
+   "median": 22.3,
+   "max": 107.7,
+   "min": 1.0
+  },
+  "mantle": {
+   "n": 3,
+   "median": 15.8,
+   "max": 40.3,
+   "min": 1.0
+  },
+  "other": {
+   "n": 1,
+   "median": 22.4,
+   "max": 22.4,
+   "min": 22.4
+  },
+  "shoulder": {
+   "n": 16,
+   "median": 13.6,
+   "max": 99.6,
+   "min": 2.0
+  },
+  "weapon": {
+   "n": 8,
+   "median": 3.6,
+   "max": 26.2,
+   "min": 1.0
+  }
+ },
+ "by_tile_class": {
+  "AT183-1 foot": {
+   "n": 4,
+   "median": 8.7,
+   "max": 12.8
+  },
+  "AT183-1 hand": {
+   "n": 4,
+   "median": 19.4,
+   "max": 32.3
+  },
+  "AT183-1 hip": {
+   "n": 4,
+   "median": 29.2,
+   "max": 42.4
+  },
+  "AT183-1 shoulder": {
+   "n": 4,
+   "median": 8.6,
+   "max": 99.6
+  },
+  "AT184-1 foot": {
+   "n": 6,
+   "median": 7.0,
+   "max": 10.4
+  },
+  "AT184-1 hand": {
+   "n": 7,
+   "median": 5.8,
+   "max": 16.6
+  },
+  "AT184-1 hip": {
+   "n": 6,
+   "median": 13.1,
+   "max": 25.0
+  },
+  "AT184-1 other": {
+   "n": 1,
+   "median": 22.4,
+   "max": 22.4
+  },
+  "AT184-1 shoulder": {
+   "n": 6,
+   "median": 13.6,
+   "max": 45.5
+  },
+  "AT184-1 weapon": {
+   "n": 2,
+   "median": 2.1,
+   "max": 3.2
+  },
+  "AT185-1 chain": {
+   "n": 2,
+   "median": 5.9,
+   "max": 7.8
+  },
+  "AT185-1 foot": {
+   "n": 6,
+   "median": 13.2,
+   "max": 20.6
+  },
+  "AT185-1 head": {
+   "n": 7,
+   "median": 10.2,
+   "max": 27.0
+  },
+  "AT185-1 hip": {
+   "n": 6,
+   "median": 23.2,
+   "max": 107.7
+  },
+  "AT185-1 mantle": {
+   "n": 3,
+   "median": 15.8,
+   "max": 40.3
+  },
+  "AT185-1 shoulder": {
+   "n": 6,
+   "median": 33.9,
+   "max": 51.9
+  },
+  "AT185-1 weapon": {
+   "n": 6,
+   "median": 4.2,
+   "max": 26.2
+  }
+ }
+}

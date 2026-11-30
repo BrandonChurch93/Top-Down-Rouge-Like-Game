@@ -1,0 +1,783 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT184-1 (all seven keys)",
+ "method": "MEASURED by eye on 10 px grids at 1x-2x of the full-size clean key (1672x941); diff maps against the pass-in after a 3 px blur; danger-window masks by the entry's dE76<20 rule re-run by me. Tolerance for T4 is UNKNOWN (TK16 pending the other reviewer); my own two reads of a pass-in point differ by about 5 px.",
+ "proofs": {
+  "T3": "run and held: AT22-5 m1 beside EN18-4 shows goggles, furs, wraps, boots, stocky build (its ice-blue head is the pass-in's own fault, not charged); the bearded axe-and-shield warrior on the same Round 3 EN18 sheet fails (helm, beard, axe, shield, no javelin).",
+  "torso": "run and did not hold: m1 99.6 px against m2 90.5 px (0.91, inside 10% by 0.9 points). On the 115% copy made by code my two re-marks read 95 and 120 px where 114.5 is expected: my own spread on the torso is about 15 px, more than the 10% band. Record only (TK6).",
+  "T4_d_spread": "run and held: m1 javelin read twice, 14.3 and 14.4 deg; spread 0.1 deg.",
+  "T4_feet": "my two reads of m1's rear boot differ by 5 px ((155,600) and (160,600)). Dummy: not re-run here; same 40 px code shift as on AT183 and AT185 would read 40 px.",
+  "T6": "not run on these keys.",
+  "T4_S_R": "Pass-in marks used: m2 shoulder line (235,412)-(360,402), hip line (245,500)-(345,495), throwing hand (460,402), head front (355,380), fur top (245,355). AT114-3_m3 marked now on the same grid: shoulder line about (210,395)-(320,400), hip line y 500, belt line y 435-447, feet (155,605),(343,568). Torso of m3 103 px."
+ },
+ "lines": [
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against m1 and AT114-3_m3: change only on the body, his shadow and where m1's Bolt line was."
+  },
+  {
+   "key": "W1",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_frame": 514,
+    "head_box_px": 140,
+    "excess_clusters": "berry bushes (385-506,4-90),(1494-1589,660-721),(105-147,169-265); banners (1558-1626,77-155),(69-111,789-841)"
+   },
+   "words": "At 200% beside AT22-5 m1 the berry bushes and banners are the same painting, a little brighter and redder, a few berries redrawn in new places; no mark. Open snow under m1's line (500-1050, 400-480) bare. Nothing else seen."
+  },
+  {
+   "key": "W1",
+   "test": "T3",
+   "clause": "Keep parts beside EN18-4",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Crimson-crystal head on a wooden shaft as EN18-4."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(a) feet at m1's place",
+   "verdict": "tie",
+   "px_marks": {
+    "rear": [
+     176,
+     600
+    ],
+    "front": [
+     335,
+     585
+    ],
+    "m1": [
+     [
+      155,
+      600
+     ],
+     [
+      345,
+      570
+     ]
+    ]
+   },
+   "words": "Rear 21 px, front 18 px. Fail at my 5 px spread; tie if the agreed tolerance is 20 px or more. Stance 160 px against m1's 190: narrower than 'the wide stance of m1'."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(b) throwing hand and whole javelin below the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     183,
+     495
+    ],
+    "javelin": [
+     [
+      92,
+      496
+     ],
+     [
+      467,
+      490
+     ]
+    ],
+    "shoulder_line_y": 390
+   },
+   "words": ""
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's javelin",
+   "verdict": "fail",
+   "px_marks": {
+    "W1_deg": 0.9,
+    "m1_deg": 14.35
+   },
+   "words": "13.4 deg off on the clause's words. The Change asks 'level'; the entry contradicts itself (question to root)."
+  },
+  {
+   "key": "W1",
+   "test": "card",
+   "clause": "spreads feet and finds the shoulder line",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Off arm hangs by the side (330-350, 450-480); head to the target."
+  },
+  {
+   "key": "W1",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 97,
+    "ratio_to_m1": 0.97
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_frame": 498,
+    "head_box_px": 161
+   },
+   "words": "Same as W1: berry bushes and banners are the pass-in's, slightly redder; open snow bare; nothing else seen."
+  },
+  {
+   "key": "W2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(a) feet",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     160,
+     605
+    ],
+    "front": [
+     340,
+     585
+    ]
+   },
+   "words": "5 px and 15 px."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(c) hand at or above the shoulder line, not behind the rear shoulder; off hand inside the outline",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     185,
+     362
+    ],
+    "shoulder_line": [
+     [
+      155,
+      400
+     ],
+     [
+      320,
+      410
+     ]
+    ],
+    "rear_shoulder_outer_x": 147,
+    "off_hand": [
+     [
+      235,
+      425
+     ],
+     [
+      285,
+      455
+     ]
+    ]
+   },
+   "words": "Hand about 30 px ahead of the rear shoulder's outer edge: close to the line."
+  },
+  {
+   "key": "W2",
+   "test": "entry words",
+   "clause": "the hand beside the head and not yet behind it",
+   "verdict": "note",
+   "px_marks": {
+    "hand": [
+     185,
+     362
+    ],
+    "head_x": [
+     250,
+     305
+    ]
+   },
+   "words": "The hand is 65 px behind the head's back edge, over the rear shoulder."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(d) shaft within 5 deg of m1's javelin",
+   "verdict": "fail",
+   "px_marks": {
+    "W2_deg": 0.5,
+    "m1_deg": 14.35
+   },
+   "words": "13.8 deg off on the clause's words; the Change asks 'shaft level'. Same conflict as W1."
+  },
+  {
+   "key": "W2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 103,
+    "ratio_to_m1": 1.03
+   },
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against the pass-in (AT22-5 m2): change only on the body, his shadow and the painted-out javelin in flight, its shadow and fading line."
+  },
+  {
+   "key": "S1",
+   "test": "T2",
+   "clause": "danger pixels located; 200% tick",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 144,
+    "clusters": "top-right banner fold (1600-1614,103-123) 56 px largest",
+    "all_clusters_in": "edge banners (1554-1626,77-152),(6-18,222-263),(61-117,779-868); berry bushes (384-507,4-90),(105-147,181-265),(1492-1587,661-722),(507,895)"
+   },
+   "words": "Every pixel outside the javelin head sits on the edge banners and berry bushes the pass-ins have at the same places. None on open snow, none on the body. At 200%: no cone, lane, line, ring, glow patch, letter or number; the lane of m2's line is bare snow."
+  },
+  {
+   "key": "S3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against the pass-in (AT22-5 m2): change only on the body, his shadow and the painted-out javelin in flight, its shadow and fading line."
+  },
+  {
+   "key": "S3",
+   "test": "T2",
+   "clause": "danger pixels located; 200% tick",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 208,
+    "clusters": "top-right banner (1581-1606,83-125) 73 px largest",
+    "all_clusters_in": "edge banners (1554-1626,77-152),(6-18,222-263),(61-117,779-868); berry bushes (384-507,4-90),(105-147,181-265),(1492-1587,661-722),(507,895)"
+   },
+   "words": "Every pixel outside the javelin head sits on the edge banners and berry bushes the pass-ins have at the same places. None on open snow, none on the body. At 200%: no cone, lane, line, ring, glow patch, letter or number; the lane of m2's line is bare snow."
+  },
+  {
+   "key": "R1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against the pass-in (AT114-3_m3): change only on the body, his shadow and the painted-out spent javelin and ice burst."
+  },
+  {
+   "key": "R1",
+   "test": "T2",
+   "clause": "danger pixels located; 200% tick",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 197,
+    "clusters": "top-right banner (1599-1611,104-122) 56 px largest",
+    "all_clusters_in": "edge banners (1554-1626,77-152),(6-18,222-263),(61-117,779-868); berry bushes (384-507,4-90),(105-147,181-265),(1492-1587,661-722),(507,895)"
+   },
+   "words": "Every pixel outside the javelin head sits on the edge banners and berry bushes the pass-ins have at the same places. None on open snow, none on the body. At 200%: no cone, lane, line, ring, glow patch, letter or number; the lane of m2's line is bare snow."
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against the pass-in (AT114-3_m3): change only on the body, his shadow and the painted-out spent javelin and ice burst."
+  },
+  {
+   "key": "R2",
+   "test": "T2",
+   "clause": "danger pixels located; 200% tick",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 287,
+    "clusters": "top-right banner (1599-1613,104-123) 79 px largest; banner (1567-1580,124-152) 38",
+    "all_clusters_in": "edge banners (1554-1626,77-152),(6-18,222-263),(61-117,779-868); berry bushes (384-507,4-90),(105-147,181-265),(1492-1587,661-722),(507,895)"
+   },
+   "words": "Every pixel outside the javelin head sits on the edge banners and berry bushes the pass-ins have at the same places. None on open snow, none on the body. At 200%: no cone, lane, line, ring, glow patch, letter or number; the lane of m2's line is bare snow."
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against the pass-in (AT114-3_m3): change only on the body, his shadow and the painted-out spent javelin and ice burst."
+  },
+  {
+   "key": "R3",
+   "test": "T2",
+   "clause": "danger pixels located; 200% tick",
+   "verdict": "tick",
+   "px_marks": {
+    "my_count_native": 388,
+    "clusters": "javelin head (360-408,545-566) 93 px; then top-right banner fold (1600-1612,94-124) 80 px",
+    "all_clusters_in": "edge banners (1554-1626,77-152),(6-18,222-263),(61-117,779-868); berry bushes (384-507,4-90),(105-147,181-265),(1492-1587,661-722),(507,895)"
+   },
+   "words": "Every pixel outside the javelin head sits on the edge banners and berry bushes the pass-ins have at the same places. None on open snow, none on the body outside the head. At 200%: no cone, lane, line, ring, glow patch, letter or number; the lane of m2's line is bare snow."
+  },
+  {
+   "key": "S1",
+   "test": "T3",
+   "clause": "Keep parts; no javelin in either hand",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Goggles, furs, wraps, boots, stocky build; hands empty."
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(a) no javelin in either hand or in the frame",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(b) throwing hand ahead of the head and at or above the shoulder line",
+   "verdict": "tie",
+   "px_marks": {
+    "hand": [
+     [
+      430,
+      375
+     ],
+     [
+      475,
+      412
+     ]
+    ],
+    "hand_centre": [
+     455,
+     393
+    ],
+    "head_front": [
+     367,
+     370
+    ],
+    "shoulder_line_y": 390,
+    "m2_hand_centre": [
+     452,
+     407
+    ]
+   },
+   "words": "Ahead of the head: tick (about 65 px). Height: the hand centre is 3 px below the shoulder line and the fingertips 15 px above it, inside any reviewer spread: tie, three blind readers."
+  },
+  {
+   "key": "S1",
+   "test": "entry words",
+   "clause": "snapped over the top ... at head height; differs from m2: the hand is still high, the shoulders have not pulled back",
+   "verdict": "note",
+   "px_marks": {
+    "hand_centre": [
+     455,
+     393
+    ],
+    "m2_hand_centre": [
+     452,
+     407
+    ],
+    "off_fist": [
+     330,
+     445
+    ],
+    "rear_boot": [
+     150,
+     600
+    ]
+   },
+   "words": "The arm is level and straight, as in m2; the hand is about 14 px higher than m2's, at chin and shoulder height, not head height. The off fist is at the chest (tick). The rear boot is down, not visibly lifting."
+  },
+  {
+   "key": "S1",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 110,
+    "ratio_to_m2": 1.22
+   },
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T3",
+   "clause": "Keep parts; no javelin",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(a)",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "No javelin anywhere."
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(c) throwing hand below the shoulder line; fur behind the back higher than in m2",
+   "verdict": "tick",
+   "px_marks": {
+    "hand": [
+     [
+      380,
+      450
+     ],
+     [
+      425,
+      485
+     ]
+    ],
+    "shoulder_line_y": [
+     410,
+     420
+    ],
+    "fur_top": [
+     235,
+     320
+    ],
+    "m2_fur_top": [
+     245,
+     342
+    ]
+   },
+   "words": "Hand about 35 px below; hood tail and fur flick up about 22 px above m2's (my m2 mark at y 355 was uncertain; read again at 342)."
+  },
+  {
+   "key": "S3",
+   "test": "entry words",
+   "clause": "Feet as m2",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     155,
+     605
+    ],
+    "front": [
+     344,
+     565
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 85,
+    "ratio_to_m2": 0.94
+   },
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T3",
+   "clause": "Keep parts; no javelin in either hand; front foot as AT114-3_m3",
+   "verdict": "tick",
+   "px_marks": {
+    "front": [
+     344,
+     566
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R1",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulder line; no javelin in either hand",
+   "verdict": "tick",
+   "px_marks": {
+    "throwing_hand": [
+     [
+      340,
+      450
+     ],
+     [
+      370,
+      485
+     ]
+    ],
+    "off_hand": [
+     [
+      175,
+      465
+     ],
+     [
+      210,
+      510
+     ]
+    ],
+    "shoulder_line_y": [
+     375,
+     385
+    ]
+   },
+   "words": "Throwing hand open, by the hip. Body up out of the lean."
+  },
+  {
+   "key": "R1",
+   "test": "T4",
+   "clause": "(e) no spent javelin, no ice burst",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "At 200% the painted-new snow (x 795-1290, y 300-490, wider than root's box: the spent shaft ran from about x 795) is bare, runs on from the snow around it, no seam; the stones are redrawn where AT22-5 m1 has stones."
+  },
+  {
+   "key": "R1",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 120,
+    "ratio_to_m3": 1.17
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T3",
+   "clause": "Keep parts; no javelin in either hand",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(a)",
+   "verdict": "tick",
+   "px_marks": {
+    "shoulder_line_y": [
+     375,
+     380
+    ]
+   },
+   "words": "Neither hand above the shoulder line; no javelin."
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(b) throwing hand at the fur quiver at the rear hip, below the belt line",
+   "verdict": "fail",
+   "px_marks": {
+    "throwing_hand": [
+     [
+      340,
+      450
+     ],
+     [
+      370,
+      492
+     ]
+    ],
+    "other_hand": [
+     [
+      160,
+      440
+     ],
+     [
+      192,
+      480
+     ]
+    ],
+    "fur_bundle_est": [
+     [
+      195,
+      405
+     ],
+     [
+      225,
+      440
+     ]
+    ],
+    "belt_line_y": [
+     432,
+     447
+    ],
+    "diff_R1_R2": "front hand 9.3, head 9.0 (noise), rear hand 59.2"
+   },
+   "words": "By the entry's reading (R1: 'the throwing arm falls from the reach of m2'; m2 reaches with the right-of-picture arm) the throwing hand is the right-of-picture one, and it hangs at the front hip unchanged from R1 (diff at noise level). Only the left-of-picture hand moved: it is beside the rear-hip bundle, its top at the belt line. The fail does not rest on the estimated quiver point. Question to root on which arm throws (m1 holds the javelin in the left-of-picture hand)."
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(e)",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same bare snow as R1 at 200%."
+  },
+  {
+   "key": "R2",
+   "test": "card",
+   "clause": "reaches for the next bolt or swallows",
+   "verdict": "note",
+   "px_marks": {},
+   "words": "Reads close to R1: both arms down, one hand moved back by about 30 px."
+  },
+  {
+   "key": "R2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 123,
+    "ratio_to_m3": 1.19
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T3",
+   "clause": "Keep: the place of his front foot as in AT114-3_m3 (the rear foot steps in at R3)",
+   "verdict": "fail",
+   "px_marks": {
+    "R3_front": [
+     277,
+     578
+    ],
+    "m3_front": [
+     343,
+     568
+    ],
+    "R3_rear": [
+     188,
+     600
+    ],
+    "m3_rear": [
+     155,
+     605
+    ]
+   },
+   "words": "Keep: 'the place of his front foot as in AT114-3_m3 (the rear foot steps in at R3)'. The front boot is 66 px back from m3's; the rear boot came in 33 px. Other Keep parts tick; fresh javelin wooden shaft, crimson-crystal head."
+  },
+  {
+   "key": "R3",
+   "test": "T2 head",
+   "clause": "head count",
+   "verdict": "not scored",
+   "px_marks": {},
+   "words": "Root's working pick: tie, three blind readers at game size."
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(a) no hand above the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "shoulder_line_y": [
+     360,
+     365
+    ],
+    "grip": [
+     210,
+     490
+    ],
+    "other_hand": [
+     [
+      330,
+      455
+     ],
+     [
+      350,
+      500
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(c) every part of the javelin below the belt line; head forward of and lower than the hand",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     140,
+     472
+    ],
+    "head_tip": [
+     420,
+     567
+    ],
+    "grip": [
+     210,
+     490
+    ],
+    "belt_line_y": [
+     430,
+     447
+    ],
+    "angle_deg_down": 18.7
+   },
+   "words": "Highest point of the shaft (butt end) about y 462, 15 px below the belt's lower edge."
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(d) feet nearer together than in m2; body upright",
+   "verdict": "tick",
+   "px_marks": {
+    "R3_feet": [
+     [
+      188,
+      600
+     ],
+     [
+      277,
+      578
+     ]
+    ],
+    "gap_px": 92,
+    "m2_gap_px": 193
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(e)",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "No spent javelin, no burst; bare snow as R1."
+  },
+  {
+   "key": "R3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 138,
+    "ratio_to_m3": 1.34
+   },
+   "words": ""
+  }
+ ]
+}

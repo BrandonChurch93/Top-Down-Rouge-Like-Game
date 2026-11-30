@@ -1,0 +1,6 @@
+button.gold: plate 2024 by 258 px, caps 90 and 96 px (MEASURED on the picture), plain run 1838 px; the kit list: plain run 1465 px; each end cap about 55 px
+button.iron: plate 1985 by 180 px, caps 62 and 61 px (MEASURED on the picture), plain run 1862 px; the kit list: plain run 1475 px; each end cap about 50 px
+floor.iron: floor 1536 by 1024 px at 2.0 px per pt
+floor.parchment: floor 1536 by 1024 px at 2.0 px per pt
+panel.frame: frame 1440 by 918 px, corner 108 px (the kit list's corner_px 108 scaled to this picture; not measured), edge runs 1224 and 702 px
+/tmp/cdr/references/kit/parts_rev3/parts.json: 6 ids written; 96 ids of the kit have no picture yet

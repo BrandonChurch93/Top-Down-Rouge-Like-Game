@@ -1,0 +1,598 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT183-1",
+ "method": "MEASURED by eye on 10 px grids at 1x-2x of the full-size clean key (1672x941); diff maps against the pass-in after a 3 px blur; danger-window masks by the entry's dE76<20 rule re-run by me. Tolerance for T4 is UNKNOWN (TK16 pending the other reviewer); my own two reads of a pass-in point differ by about 5 px.",
+ "proofs": {
+  "T3": "run and held: AT93-3_m5 beside the EN12-1 cut-out shows twig crown, amber eye sockets, wood and root body, tattered leaves, two knotted claw-hands; the bark-armoured shield brute on the same Round 3 EN12 sheet fails (orange fungus, no tattered leaves, shield, not two long claw-hands).",
+  "torso": "run and did not hold: AT93-3_m5 143 px against AT1-3 m1 115.4 px (0.81). 115% half not run. Torso line record only (TK6).",
+  "T4_feet_dummy": "run and held: AT93-3_m5 shifted 40 px by code; re-marked feet (512,590),(682,588) against (470,590),(640,587), +42 px both, a fail as it must be.",
+  "T4_note": "My two reads of a foot on one pass-in differ by about 5 px; tolerance stays UNKNOWN until the other reviewer's marks are compared.",
+  "T6": "cannot be run by a reviewer: tolerance UNKNOWN; record only. Not measured on AT1-3 m2 to m4."
+ },
+ "lines": [
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in: change only on the body and shadow (and, on S2/S3, where m1's Cone was painted out)."
+  },
+  {
+   "key": "W1",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "S2 and S3: the ground under m1's Cone viewed at 200%, bare moss and flags, no remnant. Whole frames at 50% and diff map: nothing added."
+  },
+  {
+   "key": "W1",
+   "test": "T3",
+   "clause": "each Keep part beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All five parts present. Leaf ridge over shoulders and back: EN12-1 has the leaf mass over the shoulders and back and AT1-3 m1 has the orange ridge there; the bright orange is m5's and m1's colour. Not charged (LR229 (3))."
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in: change only on the body and shadow (and, on S2/S3, where m1's Cone was painted out)."
+  },
+  {
+   "key": "W2",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "S2 and S3: the ground under m1's Cone viewed at 200%, bare moss and flags, no remnant. Whole frames at 50% and diff map: nothing added."
+  },
+  {
+   "key": "W2",
+   "test": "T3",
+   "clause": "each Keep part beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All five parts present. Leaf ridge over shoulders and back: EN12-1 has the leaf mass over the shoulders and back and AT1-3 m1 has the orange ridge there; the bright orange is m5's and m1's colour. Not charged (LR229 (3))."
+  },
+  {
+   "key": "W3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in: change only on the body and shadow (and, on S2/S3, where m1's Cone was painted out)."
+  },
+  {
+   "key": "W3",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "S2 and S3: the ground under m1's Cone viewed at 200%, bare moss and flags, no remnant. Whole frames at 50% and diff map: nothing added."
+  },
+  {
+   "key": "W3",
+   "test": "T3",
+   "clause": "each Keep part beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All five parts present. Leaf ridge over shoulders and back: EN12-1 has the leaf mass over the shoulders and back and AT1-3 m1 has the orange ridge there; the bright orange is m5's and m1's colour. Not charged (LR229 (3))."
+  },
+  {
+   "key": "S2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in: change only on the body and shadow (and, on S2/S3, where m1's Cone was painted out)."
+  },
+  {
+   "key": "S2",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "S2 and S3: the ground under m1's Cone viewed at 200%, bare moss and flags, no remnant. Whole frames at 50% and diff map: nothing added."
+  },
+  {
+   "key": "S2",
+   "test": "T3",
+   "clause": "each Keep part beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All five parts present. Leaf ridge over shoulders and back: EN12-1 has the leaf mass over the shoulders and back and AT1-3 m1 has the orange ridge there; the bright orange is m5's and m1's colour. Not charged (LR229 (3))."
+  },
+  {
+   "key": "S3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff map against the pass-in: change only on the body and shadow (and, on S2/S3, where m1's Cone was painted out)."
+  },
+  {
+   "key": "S3",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "S2 and S3: the ground under m1's Cone viewed at 200%, bare moss and flags, no remnant. Whole frames at 50% and diff map: nothing added."
+  },
+  {
+   "key": "S3",
+   "test": "T3",
+   "clause": "each Keep part beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All five parts present. Leaf ridge over shoulders and back: EN12-1 has the leaf mass over the shoulders and back and AT1-3 m1 has the orange ridge there; the bright orange is m5's and m1's colour. Not charged (LR229 (3))."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(a) feet at AT93-3_m5's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     470,
+     588
+    ],
+    "near": [
+     650,
+     585
+    ],
+    "m5_rear": [
+     470,
+     590
+    ],
+    "m5_near": [
+     640,
+     587
+    ]
+   },
+   "words": "Rear 2 px, near 10 px."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(b) both claw tips at or below the hip line",
+   "verdict": "tick",
+   "px_marks": {
+    "left_tip": [
+     410,
+     530
+    ],
+    "right_tip": [
+     725,
+     545
+    ],
+    "hip_line_y": 430
+   },
+   "words": ""
+  },
+  {
+   "key": "W1",
+   "test": "entry words",
+   "clause": "Differs from the rest pose: feet one before the other, shoulders lower",
+   "verdict": "note",
+   "px_marks": {
+    "shoulder_line": [
+     [
+      490,
+      300
+     ],
+     [
+      660,
+      315
+     ]
+    ],
+    "m5_shoulder_line": [
+     [
+      475,
+      305
+     ],
+     [
+      625,
+      300
+     ]
+    ],
+    "head_y": [
+     260,
+     330
+    ],
+    "m5_head_y": [
+     140,
+     230
+    ]
+   },
+   "words": "Entry asks both 'feet stay where pass-in (1) has them' and 'feet one before the other'; the feet are side by side as m5. Shoulders only about 5-10 px lower; head about 100 px lower and rounded forward. Card 'lowers the shoulders' is shown mainly by the head and hunch."
+  },
+  {
+   "key": "W1",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulder_mid": [
+     575,
+     307
+    ],
+    "hip_mid": [
+     567,
+     430
+    ],
+    "torso_px": 123,
+    "ratio_to_m5": 0.86
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(a) feet at AT93-3_m5's place",
+   "verdict": "fail",
+   "px_marks": {
+    "rear": [
+     395,
+     580
+    ],
+    "near": [
+     650,
+     580
+    ],
+    "m5_rear": [
+     470,
+     590
+    ]
+   },
+   "words": "Rear foot 75 px behind m5's and behind W1's. Also not 'Feet as W1'."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(c) striking tip away from the mark and below the shoulder line; off hand at the ribs",
+   "verdict": "tick",
+   "px_marks": {
+    "striking_claw_box": [
+     [
+      295,
+      325
+     ],
+     [
+      390,
+      420
+     ]
+    ],
+    "highest_tip": [
+     335,
+     327
+    ],
+    "shoulder_line": [
+     [
+      435,
+      290
+     ],
+     [
+      595,
+      320
+     ]
+    ],
+    "off_hand": [
+     [
+      590,
+      310
+     ],
+     [
+      640,
+      385
+     ]
+    ],
+    "centre_x": 520
+   },
+   "words": "Highest tip about 35 px below the rear shoulder."
+  },
+  {
+   "key": "W2",
+   "test": "entry words",
+   "clause": "striking claw-hand ... at waist height, elbow bent",
+   "verdict": "note",
+   "px_marks": {
+    "hand_centre": [
+     340,
+     370
+    ],
+    "hip_line_y": 430
+   },
+   "words": "Hand is at lower-chest height, elbow high at shoulder level (390-420, 290-320), not at the waist."
+  },
+  {
+   "key": "W2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 133,
+    "ratio_to_m5": 0.93
+   },
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(a) feet",
+   "verdict": "fail",
+   "px_marks": {
+    "rear": [
+     400,
+     580
+    ],
+    "near": [
+     650,
+     580
+    ],
+    "m5_rear": [
+     470,
+     590
+    ]
+   },
+   "words": "Rear foot 70 px behind m5's."
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(d) striking tip away from the mark and at or above the shoulder line",
+   "verdict": "tick",
+   "px_marks": {
+    "claw_box": [
+     [
+      235,
+      140
+     ],
+     [
+      320,
+      240
+     ]
+    ],
+    "shoulder_line_y": [
+     235,
+     270
+    ]
+   },
+   "words": "Fingers spread, jaw open toward the mark, off hand tucked."
+  },
+  {
+   "key": "W3",
+   "test": "entry words",
+   "clause": "The whole outline leans away from the mark",
+   "verdict": "note",
+   "px_marks": {
+    "shoulder_mid_x": 535,
+    "hip_mid_x": 510
+   },
+   "words": "Torso about upright to slightly toward the mark, head forward; only the drawn arm puts mass away. No lettered clause."
+  },
+  {
+   "key": "W3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 183,
+    "ratio_to_m5": 1.28
+   },
+   "words": "Low confidence: leaf mantle hides the shoulders."
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "(a) feet at m1's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     440,
+     585
+    ],
+    "lead": [
+     685,
+     590
+    ],
+    "m1": [
+     [
+      435,
+      575
+     ],
+     [
+      690,
+      590
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "(b) striking tip on the fan's centre line",
+   "verdict": "tie",
+   "px_marks": {
+    "tip": [
+     1095,
+     365
+    ],
+    "shoulder": [
+     720,
+     335
+    ],
+    "m1_cone_axis": [
+     [
+      690,
+      590
+     ],
+     [
+      1025,
+      571
+     ]
+    ],
+    "axis_y_at_tip_x": 567
+   },
+   "words": "The tip is at chest height, about 200 px above the floor line the Cone draws; a screen mark cannot put it on a floor line. Dropped straight down it lands on the axis within about 10 px, but that is an assumption. Goes to three blind readers."
+  },
+  {
+   "key": "S2",
+   "test": "entry words",
+   "clause": "off claw-hand trails behind the hip",
+   "verdict": "tick",
+   "px_marks": {
+    "off_hand": [
+     [
+      360,
+      400
+     ],
+     [
+      430,
+      520
+     ]
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulder_mid": [
+     655,
+     333
+    ],
+    "hip_mid": [
+     575,
+     465
+    ],
+    "torso_px": 154,
+    "ratio_to_m1": 1.33
+   },
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(a) feet",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     440,
+     580
+    ],
+    "lead": [
+     680,
+     590
+    ]
+   },
+   "words": "Lead foot partly behind the claw-hand."
+  },
+  {
+   "key": "S3",
+   "test": "T4",
+   "clause": "(c) striking tip on the far side of the centre line from m1, at or below the shoulder line",
+   "verdict": "fail",
+   "px_marks": {
+    "striking_hand": [
+     [
+      660,
+      445
+     ],
+     [
+      780,
+      605
+     ]
+    ],
+    "lowest_tip": [
+     720,
+     600
+    ],
+    "centre_line": [
+     [
+      622,
+      355
+     ],
+     [
+      630,
+      450
+     ]
+    ],
+    "m1_tip": [
+     1002,
+     343
+    ]
+   },
+   "words": "Tip is 70-100 px on the mark's side of the centre line, the same side as m1. Low: tick on height."
+  },
+  {
+   "key": "S3",
+   "test": "card",
+   "clause": "crosses beyond the near shoulder",
+   "verdict": "fail",
+   "px_marks": {
+    "striking_hand": [
+     [
+      660,
+      445
+     ],
+     [
+      780,
+      605
+     ]
+    ],
+    "near_shoulder": [
+     700,
+     395
+    ],
+    "off_hand": [
+     [
+      380,
+      295
+     ],
+     [
+      480,
+      470
+     ]
+    ]
+   },
+   "words": "Card: 'crosses beyond the near shoulder'. Picture: the striking claw-hand hangs low in front of the lead leg, below and a little forward of the right-of-picture shoulder; it does not cross the body. The off hand is out behind at shoulder-to-hip height, not above the shoulder."
+  },
+  {
+   "key": "S3",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px": 95,
+    "ratio_to_m1": 0.82
+   },
+   "words": ""
+  },
+  {
+   "key": "S3",
+   "test": "T6",
+   "clause": "against the new W3",
+   "verdict": "record only",
+   "px_marks": {
+    "W3_tip": [
+     238,
+     200
+    ],
+    "S3_tip": [
+     720,
+     600
+    ],
+    "distance_px": 626
+   },
+   "words": "Tolerance UNKNOWN."
+  }
+ ]
+}

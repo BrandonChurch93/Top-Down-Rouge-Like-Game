@@ -1,0 +1,13 @@
+Edit image 1 to show the first wind-up key of this enemy's claw attack (W1). Wide 16:9 picture.
+
+HOLD STILL (image 1): keep the camera, the framing and the whole ground exactly as in image 1: every stone, flagstone, tuft, fallen leaf, crack, root, ruin and shadow of the floor in the same place, the same misty blue-green light. The Briar Thrall is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture, standing on the same spot of ground with his feet where image 1 has them. Only his pose changes, as described below. No other figures.
+
+BODY (image 2): image 2 is the Briar Thrall's design (twig crown, glowing amber eye sockets, wood and root body, tattered autumn leaves, two long knotted claw-hands), given only so that its parts and colours stay exactly the same. Ignore its white background, its pose and its size.
+
+LATER POSE (image 3): image 3 shows the strike that comes after this wind-up, given only so the body reads as the same creature about to strike to the right. Do not copy its pose, its position or anything on its ground: ignore the red fan shape in image 3 completely; it must not appear.
+
+THE POSE, W1 (halts lead foot and lowers the shoulders): he faces right. His right-hand foot (the one nearer the right side of the picture) is set down flat with its toes pointing right; the other foot is a short step behind it, so the feet are one before the other, both still on the same spot of ground as in image 1. Weight even on both feet, knees a little bent. Both shoulders dropped low and rounded forward, head lowered, glowing eye sockets looking toward the right. Both claw-hands hang loose at or below his hips; neither is lifted, neither reaches forward, neither is pulled back. He is braced and still, not yet twisting, not lunging. His body's shadow lies under him as in image 1.
+
+THE GROUND: plain, as in image 1. No mark of any kind on the floor: no fan, no cone, no ring, no roots ring, no trail, no glow patch, no line.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose.

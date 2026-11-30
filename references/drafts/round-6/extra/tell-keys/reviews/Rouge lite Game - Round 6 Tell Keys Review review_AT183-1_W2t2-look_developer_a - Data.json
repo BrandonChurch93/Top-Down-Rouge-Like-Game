@@ -1,0 +1,122 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT183-1",
+ "key": "W2 take 2",
+ "md5": "f3e5396f",
+ "method": "MEASURED by eye on 10 px grids (2x-4x) of the full-size key; diff map against the pass-in after a 3 px blur; danger count re-run by me. Drawer's .txt not opened. The drawer's own foot marks were in the mail body; mine were read before comparing.",
+ "lines": [
+  {
+   "key": "W2t2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diff against AT93-3_m5: change only on the body and shadow."
+  },
+  {
+   "key": "W2t2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px": 0
+   },
+   "words": ""
+  },
+  {
+   "key": "W2t2",
+   "test": "T3",
+   "clause": "Keep parts beside EN12-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Leaf ridge as take 1, not charged (LR229 (3))."
+  },
+  {
+   "key": "W2t2",
+   "test": "T4",
+   "clause": "(a) feet at AT93-3_m5's place",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     462,
+     585
+    ],
+    "near": [
+     640,
+     585
+    ],
+    "m5": [
+     [
+      470,
+      590
+     ],
+     [
+      640,
+      587
+     ]
+    ]
+   },
+   "words": "Rear 8-9 px, near 2 px. Take 1's 75 px fault is gone."
+  },
+  {
+   "key": "W2t2",
+   "test": "T4",
+   "clause": "(c) striking tip away from the mark, below the shoulder line; off hand at the ribs",
+   "verdict": "tick",
+   "px_marks": {
+    "striking_claw": [
+     [
+      290,
+      340
+     ],
+     [
+      400,
+      420
+     ]
+    ],
+    "highest_tip_y": 340,
+    "shoulder_line_y": [
+     260,
+     290
+    ],
+    "centre_x": 545,
+    "off_hand": [
+     [
+      550,
+      280
+     ],
+     [
+      660,
+      340
+     ]
+    ]
+   },
+   "words": "About 50 px below the shoulder line; off claw curled at the chest."
+  },
+  {
+   "key": "W2t2",
+   "test": "entry words",
+   "clause": "striking hand at waist height; upper body turns away so the back of the near shoulder shows",
+   "verdict": "note",
+   "px_marks": {
+    "hand_centre": [
+     345,
+     380
+    ],
+    "hip_line_y": 445
+   },
+   "words": "Hand between chest and waist, as take 1. Chest still about square to the picture; the turn away is not plainly shown. No lettered clause."
+  },
+  {
+   "key": "W2t2",
+   "test": "torso",
+   "clause": "",
+   "verdict": "record only",
+   "px_marks": {
+    "torso_px_est": 160,
+    "ratio_to_m5": 1.12
+   },
+   "words": ""
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "layout": "panel_computer",
+ "file": "kit_pilot/panel_computer.json",
+ "screen": "Kit pilot proof 1 (G22 way 4): panel.frame at its largest use, 1100 by 900",
+ "screen_id": "KIT-PILOT-1",
+ "shape": "computer",
+ "pt": [
+  1920,
+  1080
+ ],
+ "px": [
+  1920,
+  1080
+ ],
+ "px_per_pt": 1,
+ "text_scale": 1.0,
+ "design_box": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "touch_checked": false,
+ "result": "PASS",
+ "misses": 0,
+ "checks": [
+  {
+   "check": "picture size, px",
+   "element": "screen",
+   "measured": [
+    1920,
+    1080
+   ],
+   "asked": [
+    1920,
+    1080
+   ],
+   "ok": true
+  },
+  {
+   "check": "everything inside the design box",
+   "element": "screen",
+   "measured": "0 element(s) outside",
+   "asked": "x 0 to 1920, y 0 to 1080 px; art and decoration may bleed",
+   "ok": true
+  }
+ ],
+ "notes": [
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"panel\"",
+   "text": "panel.frame: an edge run (415 pt across, 239 pt down at this band) is shorter than this use (1030 by 830 pt); it is mirrored and repeated"
+  },
+  {
+   "note": "run mirrored and repeated",
+   "element": "element \"panel\"",
+   "text": "floor.iron: the floor covers 1075 by 717 pt at its scale and this field is 1079 by 879 pt; it is mirrored and repeated"
+  }
+ ],
+ "proposals": [],
+ "controls": [],
+ "touch": [],
+ "texts": [],
+ "scrollbars": [],
+ "parts_used": [
+  "floor.iron",
+  "panel.frame"
+ ],
+ "placeholders_used": [],
+ "picture": "panel_computer.webp",
+ "seconds": 0.79
+}

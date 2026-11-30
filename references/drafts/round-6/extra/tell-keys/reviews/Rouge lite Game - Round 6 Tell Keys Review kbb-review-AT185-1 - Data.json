@@ -1,0 +1,1041 @@
+{
+ "reviewer": "knight_builder_b",
+ "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+ "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a.",
+ "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'.",
+ "tile": "AT185-1",
+ "records": [
+  {
+   "key": "proofs",
+   "test": "T1 torso",
+   "clause": "pass-in vs other passed moment",
+   "verdict": "run and held (W, R keys); run and did not hold (S keys)",
+   "px_marks": {
+    "AT28-3 m1": 113.9,
+    "AT28-3 m3": 116.4,
+    "AT28-3 m2": 79.1
+   },
+   "words": "m1 against m3 agrees (+2.2%). m2, a passed moment of the same body at the same size, reads -31% against m1: the line reads pose as well as size. So for S1, S2 (pass-in m1, strike poses) and S4 (pass-in m2) the line is not proved: record only (TK6)."
+  },
+  {
+   "key": "proofs",
+   "test": "T1 torso",
+   "clause": "copy of m1 scaled 115% by code (scaled about the boots)",
+   "verdict": "run and held",
+   "px_marks": {
+    "shoulders": [
+     [
+      252,
+      394
+     ],
+     [
+      486,
+      467
+     ]
+    ],
+    "hips": [
+     [
+      213,
+      522
+     ],
+     [
+      313,
+      533
+     ]
+    ],
+    "torso": 143.7,
+    "expected_by_scale": 131.0
+   },
+   "words": "Reads +26%, a fail as it must be. My reading is 10% over what the scale predicts, so my torso marks on this hunched body carry about +-10% noise, as large as the line."
+  },
+  {
+   "key": "proofs",
+   "test": "T3",
+   "clause": "pass-in m1 beside EN32-1; another body of the set (EN32-2) beside EN32-1",
+   "verdict": "run and held",
+   "px_marks": {},
+   "words": "m1 shows every Keep part (antlered bronze great-helm, raven mantle, brigandine, curved bronze spear in the right hand, two broken chains from the left bracer); EN32-2 (a robed figure with an orb) has none of them and fails. Scale: the Huntsman's px per L is UNKNOWN to me, so the bodies were set at one common factor (0.45) with the cut-out at the same body height, not at exactly 96.4 px per L."
+  },
+  {
+   "key": "proofs",
+   "test": "T4",
+   "clause": "first half: my marks on m1 (W4), m2 (S3), m3 (R1); dummies",
+   "verdict": "run and held, except (a) feet",
+   "px_marks": {
+    "m1 shaft read twice (deg off level)": [
+     0.4,
+     0.5
+    ],
+    "W1 shaft read twice": [
+     16.6,
+     16.3
+    ]
+   },
+   "words": "W (b): m1's level spear (0.4 deg) fails as W1 and passes as W2/W3; angle spread 0.1-0.3 deg. W (e): m3's butt on the ground fails it; note m1 itself has a chain link at (179,397), above its own hip line. S (a): m2's spearhead (802,518) trails the body (to x1540) and fails; S (c): m3 is 1.7 deg from upright, butt on the ground, but its mantle front (1420,340) is behind the helm front (1503,395), so it fails the second half. R (a): m3's chain ends (1031,499),(1064,535) are off the ground (boots at y556-570), fails; R (c): m1 at 0.4 deg fails. Feet (a): dummy = my m1 boot marks moved 40 px by code; whether it fails depends on the tolerance, UNKNOWN; cannot be closed yet."
+  },
+  {
+   "key": "proofs",
+   "test": "T6",
+   "clause": "line-7 tick",
+   "verdict": "cannot be run by a reviewer",
+   "px_marks": {},
+   "words": "Its tolerance is UNKNOWN (TK15): record only on W1-W3 and R2, R3."
+  },
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same moss, stones, clover sprigs and light as AT28-3; same view."
+  },
+  {
+   "key": "W1",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tick (marks UNSURE)",
+   "px_marks": {
+    "shoulders": [
+     [
+      370,
+      437
+     ],
+     [
+      490,
+      450
+     ]
+    ],
+    "hips": [
+     [
+      240,
+      515
+     ],
+     [
+      430,
+      480
+     ]
+    ],
+    "torso": 110,
+    "pass_in": 113.9
+   },
+   "words": "-3.4%. The crouch hides the rear shoulder under the mantle and swaps the arm order; with my +-10% noise this is a weak tick."
+  },
+  {
+   "key": "W1",
+   "test": "T2",
+   "clause": "200%: no cone, lane, line, ring, glow patch, letter or number",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "The floor right of the body (990-1600, 495-615), where no pass-in is bare, is plain moss at 200%. Four small flagged spots (747-990, 537-606) are moss sprigs and a stone."
+  },
+  {
+   "key": "W1",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Antlered bronze great-helm with wide tines, charcoal raven mantle, brigandine, long curved bronze spear in the right hand, two broken chains from the left bracer, moss floor, shadow, facing right, one figure, no teal ribbon. Helm size matches m1 (about 60 px tall)."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(a) both boots within tolerance of m1",
+   "verdict": "fail, pending tolerance",
+   "px_marks": {
+    "rear": [
+     153,
+     587
+    ],
+    "front": [
+     403,
+     590
+    ],
+    "m1_rear": [
+     152,
+     585
+    ],
+    "m1_front": [
+     365,
+     583
+    ]
+   },
+   "words": "The front boot stands 38 px ahead of m1's (toe 443 against 402); the rear boot agrees within 1 px. 38 px is about eight times my mark spread and near the 40 px dummy shift."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(b) shaft more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     200,
+     456
+    ],
+    "shaft_at_socket": [
+     523,
+     553
+    ],
+    "tip": [
+     677,
+     617
+    ],
+    "deg": 16.6
+   },
+   "words": "1.6 deg over the line, more than my spread of 0.3 deg."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(c) highest antler tip above the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler": [
+     467,
+     295
+    ],
+    "helm_top": [
+     520,
+     353
+    ]
+   },
+   "words": "58 px above."
+  },
+  {
+   "key": "W1",
+   "test": "T4",
+   "clause": "(e) no chain link above the hip line; butt not on the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "chain_highest": [
+     545,
+     520
+    ],
+    "hip_line_y": "about 500-515",
+    "butt": [
+     200,
+     456
+    ],
+    "ground_y": 587
+   },
+   "words": "Rear chain lies on the moss (y 528-580); the wrist chain starts just under the bracer, below the hips. Butt is 130 px off the ground."
+  },
+  {
+   "key": "W1",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Tolerance UNKNOWN (TK15)."
+  },
+  {
+   "key": "W1",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs",
+   "px_marks": {},
+   "words": "Card: `drops into a long runner's crouch at the true locked origin`. The picture's crouch puts the front boot 38 px ahead of the origin of m1 (see T4 a). Spear low, point down and forward, left hand toward the ground, mantle loose, head up, antlers upright: as the entry says."
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same moss and view; lane gone, moss under it plain."
+  },
+  {
+   "key": "W2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie",
+   "px_marks": {
+    "shoulders": [
+     [
+      307,
+      446
+     ],
+     [
+      466,
+      478
+     ]
+    ],
+    "hips": [
+     [
+      229,
+      520
+     ],
+     [
+      322,
+      526
+     ]
+    ],
+    "torso": 126.7,
+    "pass_in": 113.9
+   },
+   "words": "+11%, just over the line and inside my +-10% mark noise: a tie for three blind readers. The torso is repainted (about 40% of its pixels differ from m1)."
+  },
+  {
+   "key": "W2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "No lane, chevron, line or glow; floor right of the body plain moss at 200%."
+  },
+  {
+   "key": "W2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "All Keep parts present, size as m1."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(a) boots",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     157,
+     585
+    ],
+    "front": [
+     367,
+     583
+    ]
+   },
+   "words": "Within 5 px of m1's."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(b) shaft within 5 deg of m1's level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     267,
+     551
+    ],
+    "socket": [
+     697,
+     548
+    ],
+    "deg": 0.4
+   },
+   "words": "Dead flat, as the card says."
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(c) highest antler tip above the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler": [
+     451,
+     332
+    ],
+    "helm_top": [
+     505,
+     397
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "T4",
+   "clause": "(e) no chain link above the hip line; butt off the ground",
+   "verdict": "fail (LR229 (3) question)",
+   "px_marks": {
+    "chain_links": [
+     [
+      160,
+      498
+     ],
+     [
+      177,
+      480
+     ]
+    ],
+    "hip_line_y_at_x170": 516,
+    "butt": [
+     267,
+     551
+    ]
+   },
+   "words": "The rear chain climbs from the moss up behind the rear thigh to y 480-498, 18-36 px above the hip line. The pass-in m1 has its chain higher still (179,397), so the fault comes down from the pass-in, though here it is repainted lower. On the clause's own words W2 fails; whether LR229 (3) excuses it is root's ruling. Butt is off the ground."
+  },
+  {
+   "key": "W2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `levels the long curved bronze spear dead-flat along the real crimson lane`. Spear is flat (0.4 deg); the lane is by code."
+  },
+  {
+   "key": "W3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie",
+   "px_marks": {
+    "shoulders": [
+     [
+      307,
+      446
+     ],
+     [
+      466,
+      480
+     ]
+    ],
+    "hips": [
+     [
+      229,
+      520
+     ],
+     [
+      322,
+      526
+     ]
+    ],
+    "torso": 127,
+    "pass_in": 113.9
+   },
+   "words": "+11.5%, inside my mark noise: a tie."
+  },
+  {
+   "key": "W3",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(a) boots",
+   "verdict": "tick",
+   "px_marks": {
+    "rear": [
+     156,
+     585
+    ],
+    "front": [
+     368,
+     583
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(b) shaft within 5 deg of m1's level",
+   "verdict": "tick",
+   "px_marks": {
+    "deg": 0.4
+   },
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(c) antler tips ahead of the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "antler_front_tip": [
+     642,
+     455
+    ],
+    "helm_front": [
+     522,
+     447
+    ]
+   },
+   "words": "Tines tilted forward 120 px ahead of the helm front."
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(d) mantle narrower across the shoulders than in W2",
+   "verdict": "tick",
+   "px_marks": {
+    "W3_mantle_at_y420": [
+     285,
+     462
+    ],
+    "W2_mantle_at_y420": [
+     170,
+     484
+    ]
+   },
+   "words": "About 177 px against about 314 px."
+  },
+  {
+   "key": "W3",
+   "test": "T4",
+   "clause": "(e) no chain above the hips; butt off the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "chain_highest": [
+     287,
+     543
+    ],
+    "hip_line_y": 523
+   },
+   "words": "Rear chain lies on the moss; the wrist chain hangs from y 543 down."
+  },
+  {
+   "key": "W3",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "W3",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Mantle gathered, antlers tilted forward, chin to chest, rear boot flat, no glint."
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulders": [
+     [
+      413,
+      411
+     ],
+     [
+      541,
+      411
+     ]
+    ],
+    "hips": [
+     [
+      380,
+      470
+     ],
+     [
+      480,
+      475
+     ]
+    ],
+    "torso": 77,
+    "pass_in_m1": 113.9,
+    "m2": 79.1
+   },
+   "words": "Reads -32% against m1 but within 3% of m2, a passed strike moment of the same body; the line is not proved for strike poses."
+  },
+  {
+   "key": "S1",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "One flagged speck at (1600-1609, 576-584) is a moss sprig."
+  },
+  {
+   "key": "S1",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Helm reads about 70 px tall against m1's 60-65; the helm is seen nearer front-on. Size by eye as the pass-in."
+  },
+  {
+   "key": "S1",
+   "test": "T4",
+   "clause": "(a) spearhead foremost; shaft within 5 deg of level",
+   "verdict": "tick",
+   "px_marks": {
+    "spearhead_tip": [
+     1172,
+     450
+    ],
+    "shaft": [
+     [
+      722,
+      430
+     ],
+     [
+      950,
+      428
+     ]
+    ],
+    "deg": 0.5
+   },
+   "words": ""
+  },
+  {
+   "key": "S1",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Rear leg straight, front knee driving, spear at full reach, mantle lifting. The chains stream behind at mid height (y 411-472); no S clause covers chains."
+  },
+  {
+   "key": "S2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Not proved for strike poses (see proofs); the near-level body hides both hip points."
+  },
+  {
+   "key": "S2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "No zone left unreferenced; nothing flagged."
+  },
+  {
+   "key": "S2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "(a) spearhead foremost; shaft within 5 deg of level",
+   "verdict": "tick",
+   "px_marks": {
+    "spearhead_tip": [
+     1475,
+     482
+    ],
+    "shaft": [
+     [
+      968,
+      454
+     ],
+     [
+      1229,
+      462
+     ]
+    ],
+    "deg": 1.0
+   },
+   "words": ""
+  },
+  {
+   "key": "S2",
+   "test": "T4",
+   "clause": "(b) outline longer than S1; mantle tip the rearmost point",
+   "verdict": "tick on the first half; tie on the second",
+   "px_marks": {
+    "S2_extent_x": [
+     71,
+     1475
+    ],
+    "S1_extent_x": [
+     128,
+     1172
+    ],
+    "mantle_tip": [
+     78,
+     412
+    ],
+    "chain_end": [
+     71,
+     475
+    ]
+   },
+   "words": "Longer by about 360 px. The chain end reaches 7 px further back than the mantle tip, inside my +-5 px spread plus a little: a tie for three readers."
+  },
+  {
+   "key": "S2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "differs slightly",
+   "px_marks": {
+    "rear_boot_toe": [
+     128,
+     578
+    ]
+   },
+   "words": "Card: `no boot is planted and nothing skids`. The rear boot's toe reaches the moss line (y 578 against the ground at 582-587) as a toe-off; it reads as pushing off, not planted."
+  },
+  {
+   "key": "S4",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "S4",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "record only",
+   "px_marks": {
+    "shoulders": [
+     [
+      1346,
+      379
+     ],
+     [
+      1460,
+      400
+     ]
+    ],
+    "hips": [
+     [
+      1317,
+      500
+     ],
+     [
+      1417,
+      493
+     ]
+    ],
+    "torso": 113,
+    "pass_in_m2": 79.1
+   },
+   "words": "+43% against m2 but equal to m1 and m3; the line is not proved on m2 (see proofs)."
+  },
+  {
+   "key": "S4",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "The flagged area (1388-1427, 79-190) is the spear's top, part of the body."
+  },
+  {
+   "key": "S4",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "The body turns nearer front-on for the brake; helm and antlers face right."
+  },
+  {
+   "key": "S4",
+   "test": "T4",
+   "clause": "(c) shaft within 15 deg of upright, butt on the ground, mantle ahead of the helm",
+   "verdict": "tick",
+   "px_marks": {
+    "spear_top": [
+     1410,
+     200
+    ],
+    "butt": [
+     1409,
+     579
+    ],
+    "deg_from_upright": 0.2,
+    "front_boot": [
+     1524,
+     571
+    ],
+    "mantle_front": [
+     1642,
+     343
+    ],
+    "helm_front": [
+     1453,
+     329
+    ]
+   },
+   "words": "Butt in the moss about 70 px behind the front boot's heel; mantle reaches 190 px past the helm."
+  },
+  {
+   "key": "S4",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `spins spear butt upright into brake`. Legs wide, mantle swinging forward."
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tick (marks UNSURE)",
+   "px_marks": {
+    "shoulders": [
+     [
+      1365,
+      330
+     ],
+     [
+      1470,
+      335
+     ]
+    ],
+    "hips": [
+     [
+      1335,
+      440
+     ],
+     [
+      1440,
+      440
+     ]
+    ],
+    "torso": 111.6,
+    "pass_in_m3": 116.4
+   },
+   "words": "-4%."
+  },
+  {
+   "key": "R2",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "The flagged spots at (1076-1150, 404-498) are the mantle's rear feathers; floor (990-1600, 495-615) plain moss."
+  },
+  {
+   "key": "R2",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Standing taller than hunched m3; helm size as m3 by eye. Boots stand lower on the picture (y 587-590 against 556-570) and the rear boot 129 px further in; no R clause covers feet."
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(a) a chain end on the ground beside the left boot; spear within 15 deg of upright",
+   "verdict": "tick",
+   "px_marks": {
+    "chain_ends": [
+     [
+      1560,
+      567
+     ],
+     [
+      1593,
+      587
+     ]
+    ],
+    "left_front_boot": [
+     1447,
+     590
+    ],
+    "spear": [
+     [
+      1427,
+      60
+     ],
+     [
+      1393,
+      593
+     ]
+    ],
+    "deg_from_upright": 3.6
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T4",
+   "clause": "(c) spear more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "deg_off_level": 86.4
+   },
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `trailing wrist-chains slap moss`."
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie",
+   "px_marks": {
+    "shoulders": [
+     [
+      1367,
+      256
+     ],
+     [
+      1481,
+      270
+     ]
+    ],
+    "hips": [
+     [
+      1367,
+      391
+     ],
+     [
+      1460,
+      391
+     ]
+    ],
+    "torso": 128,
+    "pass_in_m3": 116.4
+   },
+   "words": "+10%, on the line: a tie."
+  },
+  {
+   "key": "R3",
+   "test": "T2",
+   "clause": "200%",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T3",
+   "clause": "Keep parts",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Carry matches EN32-1: butt high behind, head low ahead. The chains hang in the air from the wrist (ends near y 406-434), as on EN32-1."
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(b) helm top higher than m3 and R2; butt off the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_top": [
+     1439,
+     99
+    ],
+    "m3_helm_top": 352,
+    "R2_helm_top": 240,
+    "butt": [
+     1117,
+     291
+    ]
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T4",
+   "clause": "(c) spear more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     1117,
+     291
+    ],
+    "head_tip": [
+     1617,
+     545
+    ],
+    "deg_off_level": 27
+   },
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": ""
+  },
+  {
+   "key": "R3",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {
+    "feet": [
+     [
+      1214,
+      549
+     ],
+     [
+      1417,
+      577
+     ]
+    ]
+   },
+   "words": "Card: `rises into Run hunter stance`: full height, head up, spear low as EN32-1, feet a stride apart. Not the W4 crouch, not level."
+  }
+ ]
+}

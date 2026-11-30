@@ -1,0 +1,2 @@
+AT185-1 W1 t2 | one GPT Image 2.6 Sunburst call, 16:9 opaque edit | inputs in order: AT28-3 m1 clean, AT28-3 m3 clean, EN32-1 cut-out | 1 output: AT185-1_W1_t2.png, 1671×941 native, unmodified | no take 1 or board passed in | SHA-256 d30a08c3ef3250e200ebf8672667ab4aa153ddb1edc510da83a3a5d6cc906bcd
+MEASURED by author, record only: visual sole-contact estimates on native canvas front (367,585), rear (151,587); against pass-in locations from the order, approximately (365,583) and (151,583). Independent T4 verdict is the reviewers'.
