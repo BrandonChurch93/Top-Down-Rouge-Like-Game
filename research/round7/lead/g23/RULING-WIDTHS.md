@@ -312,3 +312,14 @@ Closed 4:00 PM MT, Mon Nov 30, 2026 (clock read).
 10. Corrected today: `RULING-D.md` point 2 said the lords' corridors were 2.1 L already. MEASURED by the lords checker, that holds for D7 alone (D1 1.8 L, V3 2.0 L, R3 2.75 L). D1 and V3 are raised by WD11; R3 is wider and stands. A note is added there.
 
 Why all of this is worth its cost, in one place: before today a way out was a number the game checked and the player could not see (0 of 20 readers saw the 1.25 L gap, 2 of 20 the 1.5 L one, `RULING-D.md`). After WD1 to WD14 every card's own answer ("ride to the gap", "dive inside", "hold your line", "align into a wedge") points at floor that is drawn clear and is wider than the rider, or the sentence no longer promises it. No attack was made easier by being emptied: where the old words let a rider stand still (M4, W4, the Bombardier's middle), the card now asks for a ride.
+
+## WD2a. The preview's dashes, as start values (added 4:45 PM MT, Mon Nov 30, 2026, clock read)
+
+WD2 said what a preview is and gave its dashes no size. No card or setting gives one either (MEASURED: no "dash" size in `GAME-PLAN-settings.md`, `BALANCE-feel.md` or `ENEMIES-behaviours.md`; R6's card says only "outline the later opposite pair with separate dashes"). So that the painter does not guess:
+
+1. Each dash is a piece of the mark's own edge: the dark outer line and the pale inner line at their usual widths, in the colours of `danger_mark_palette` (it is a danger to come, so it is not drawn in the neutral colours of harmless cues). This is the form the settings already use for a cue that must not close into a rim: "dual edges on their individual segments" (`GAME-PLAN-settings.md`, Section 3).
+2. `mark_preview_dash_L` = 0.30 L, `mark_preview_gap_L` = 0.20 L, measured along the outline of the live footprint (28.9 px and 19.3 px at 96.4 px per L). The run of dashes is fitted to each side so that a dash sits on every corner; on an arc the dashes follow the arc.
+3. No wash, no front, no solid line anywhere; ticks hollow (WD2 point 2). Where a preview's dash would lie on the wash of a live mark, it is drawn over that wash at full strength.
+4. When the preview turns live the dashes close into the full edge over `mark_preview_close_s` = 0.15 s and the wash begins; nothing flashes.
+
+These are start values. They are judged on R6's sheet and on S4's second lane before the build, and I change them if the dashes do not read at the phone's size.

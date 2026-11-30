@@ -154,3 +154,46 @@ Proposals (21, full text in the layout files; chief): 1. Pause has no X; RESUME 
 Placeholders: icon.hits_taken, ten icon.stat.*, icon.controller_lost. Library asked: per-moment shapes, side panel, page margin, crest (all in); covered-text contrast (fixed in compose.py, workaround removed). Plan lines moved: GAME-PLAN-text.md pause keys +3 (222 to 267); SCREENS-run.md Screens 22, 24 +5.
 
 For me: SCREENS-run.md 1053 says Cancel gold, G7 draws iron. List names leave_prompt as end_run_confirm's parent; built over Pause per R33. FALLEN and CONTROLLER LOST may stand in different places.
+
+## upgrades_layout_writer: DONE (mail stamped 4:42 PM MT by the writer; logged 4:42 PM MT)
+
+STATED by the writer as MEASURED:
+- upgrades: 8 of 8 moments, 30 pictures (list_scrolled on two phones, as listed). make.py exit 0; --longest exit 0, 0 misses. Opened 1:1: all 30 (11 whole, 19 in list and pane pieces), 8 boards.
+- refund_confirm: 2 of 2, 8 pictures. Both exit 0, 0 misses. 8 prompts 1:1, 2 boards.
+- Library changed after the renders (4:35, 4:37 PM); layouts rebuilt identical.
+
+Proposals to rule: 1. Forge art: backdrop behind the panel; iPad adds a window above the card. 2. One purchase pane on every shape; computer's REFUND moves into it. 3. Card one height for all 13 things, so nothing jumps. 4. Reason stands in the blocked button's place (Need 803 more gold; No upgrades to refund). 5. iPad: kinds two abreast, no scroll. 6. Singles' description in rows on computer only; in the card elsewhere. 7. Refund prompt: CANCEL holds focus.
+
+Placeholders (orders): forge painting per shape; iPad crop 614 x 402 px; icon.stat.* (10 kinds, revive); kit parts. Library asked, all in: square pips, prompt body lines, focus, parent, w.L tone, icon_color, wordless backdrop. Plan lines moved +3/+4: first_buy_hint 303; short 455; refund keys 456 to 460.
+
+Not done, to rule or order:
+- maxed_and_owned upright: selected row cut 8 pt at top; sideways it is out of view. List kept at its end so Owned shows. (Lead: a selected row may not be cut or out of view; rule the scroll position.)
+- REFUND focus has no still. No arrow between Now and Next.
+- Boards have no reference picture.
+- `refund` uses Save B (9,060) per M59; the list says Save A 2,260. (Lead: settle which save the list names.)
+- STATED: "spent." orphan is the words.
+
+## saves_layout_writer: DONE (mail stamped 4:46 PM MT by the writer; logged 4:46 PM MT)
+
+STATED by the writer as MEASURED (moments built of listed; shapes; make.py exit; fit exit; pictures opened 1:1):
+- remap_keys: 6 of 6, plus 2 extra; iPad, computer; 0; 0; 16 of 16.
+- import_save: 6 of 6; four shapes; 0; 0; 24 of 24.
+- delete_save: 2 of 2; four; 0; 0; 8 of 8.
+- save_notices: 6 of 6; four; 0; 0; 24 of 24 (13 again after the last render).
+- Boards: 13 of 22 opened, shrunk. One 150% browser crash on save_notices; run again, pass.
+
+Proposals to rule: 1. Import: two panels, CANCEL and no X; paste line labels the box; refusal room kept so buttons hold still. 2. Import: CONTINUE live while a code is held (painted m3 dims it); preview opens on CANCEL. 3. Import sideways: facts two by two; lower plan scrolls at 125%, 150%. 4. Remap: list 720 pt centred; arrow marks drawn, not menu.glyph.arrows; Reset under the list. 5. Remap capture: action, then slot, one button, no ring; swapped rows marked. 6. Remap Controller tab with read-only Button prompts row; two extra moments (PlayStation, Nintendo). 7. Notices: recovery view is one panel, no title, three stacked buttons, Export code in focus. 8. Controller lost: ring stays; legend goes on touch, names keys on computer. 9. Computer banner could stand within the rows' width (rule BN, lead's call).
+
+Placeholders: none of its own. Library asked and done: banner, parent, prompt focus, one button, text_box lines, word caps on key.wide (stand-in). Text file owed: sentence for a broken save; menu.remap.* rooms. Plan lines moved: GAME-PLAN-text import 337-349 to 341-353, delete 354-358, notices 359-364. STATED: sideways read-only Main cuts its foot line at the scroll edge (title writer's). Not done: nothing.
+
+For the reviewer: proposal 2 differs from the painted m3 (CONTINUE dimmed there); proposal 8 touches the pause writer's controller_lost (two writers, one screen family: check they agree); 9 boards unopened.
+
+## layout_library_builder: note (mail stamped 4:48 PM MT; logged 4:49 PM MT)
+
+STATED by the builder as MEASURED: every `screens/*.py` moment, four shapes, three text sizes, builds in memory (3477 layouts, 0 errors); its three examples lint PASS with `--no-render`; nothing rendered by it.
+
+To rule:
+1. `chrome.header(within=)`: where the bar stops inside the page, Back, title and wallet keep `S.pad` from that end (Land view writer measured 0 pt between wallet pill and bar end). PROPOSAL of the builder.
+2. `w.card`: on a tall card the name stands at the foot of its box (MEANING CHANGE, small: every tall card whose name is laid for more lines than drawn); optional `words_h=` with `w.card_words_h()` so a grid's pictures are one size at one height (Store writer's finding).
+3. `w.toggle_w(S)`: the toggle takes the width of its painted track at the ruled height: 60 pt today, 64 (iPad 68) once the kit's 395 by 198 track is loaded. PROPOSAL against LR-K3 (1)'s 60: mine to rule. `w.card(well=True)`, `w.own_shape(part, box)`. Told: hud writer (`frame.ready` clipped to 0.962 at the design box edge) and title writer (thumbnail well 1.333 to 1); both would MISS when the kit is loaded.
+4. Findings passed up: (a) Store: a lock line breaks before its last number ("9 of / 80"); (b) Results: `Gold lost` has a dim label and a plain amount (a number has only two styles; a whole dim row needs a new style); (c) Results: a focused button's ring grazes the panel frame's inner line on iPad and computer (ring 7 pt, `panel_in` 20, floor inset 10.5); (d) Store: NEW badge over the picture's corner on a small tall card; (e) Settings: at 150% a stacked slider row beside one with the number over the groove.
