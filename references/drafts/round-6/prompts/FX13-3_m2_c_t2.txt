@@ -1,0 +1,10 @@
+BY CODE
+command: python3 r6/code/FX13_3_t2.py
+script: r6/code/FX13_3_t2.py (calls game/research/round6/tools/mark_paint.py draw_one('FX9-3', stage=1))
+tile: FX13-3 moment 2 (Midway (50%)) (follows FX9-3: Sand Ridges open corner bracket)
+layout: 4 stacked native upright-phone bands (LA4 sand top, LA1, LA8, LA2), 1179x736 each (1179x2944) at 96.4 px/L; no amber root circle
+inputs:
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA1 - Clean - 1672x941.png
+  - game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png

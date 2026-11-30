@@ -14,17 +14,17 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 | Group | Entries done / listed | Tiles complete / listed | Pictures landed | Faults shown | Archived takes |
 |---|---:|---:|---:|---:|---:|
-| 1 Made by code | 43 / 50 | 42 / 50 | 79 | 0 | 90 |
+| 1 Made by code | 44 / 50 | 43 / 50 | 82 | 0 | 96 |
 | 2 The bodies | 110 / 124 | 109 / 123 | 118 | 37 | 173 |
-| 3 The attack strips | 169 / 390 | 87 / 259 | 205 | 15 | 256 |
-| 4 The screens | 87 / 278 | 23 / 104 | 109 | 12 | 147 |
+| 3 The attack strips | 170 / 390 | 88 / 259 | 207 | 16 | 260 |
+| 4 The screens | 93 / 278 | 25 / 104 | 115 | 12 | 153 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 110 | 150 |
-| edit | 109 | 92 |
+| draw again | 111 | 152 |
+| edit | 114 | 97 |
 | add moment | 9 | 11 |
-| by code | 181 | 252 |
+| by code | 183 | 256 |
 | unknown | 0 | 6 |
 
 ## Working picks, not approvals
@@ -271,6 +271,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT136-1_m1 take 2: fails-test: MEASURED face/body ≈0.424, below 0.729 (target 0.81). Approx. 105 px face at native scale.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At pose scale 1.5 L projects to approx. 200 px against approx. 105 px of drawn face. No fitted lee applied; the card proof belongs on a separate plate.
 - AT136-1_m2 take 2: fails-test: MEASURED face/body ≈0.179, below 0.729 (target 0.81). Approx. 63 px face at native scale.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At pose scale 1.5 L projects to approx. 284 px against approx. 63 px of drawn face. No fitted lee applied; the card proof belongs on a separate plate.
 - AT136-1_m3 take 2: fails-test: MEASURED face/body ≈0.333, below 0.729 (target 0.81). Approx. 113 px face at native scale.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At pose scale 1.5 L projects to approx. 274 px against approx. 113 px of drawn face. No fitted lee applied; the card proof belongs on a separate plate.
+- AT136-1_m4 take 2: fails-test: MEASURED by hand in the 500 px view: approx. 76 px carved face against 104–109 px rear-bark-to-forward-head projection, giving 0.697–0.731. The lower plausible values miss 0.729; the head-on body does not establish a pass across the full plausible range.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At this pose scale the 1.5 L card width projects to approx. 282–295 native px against approx. 254 px of drawn face. No fitted lee; the card proof is separate.
 - AT156-2_m3 take 2: Visible veil hem remains joined at the jewel; separate plane ends do not read.
 - AT162-3_m1 take 1: fails-test: Common-centre test fails: cage base (m1), burst centre (m2), and debris centre (m3) drift 50.3 px, 57.0 px, and 5.0 px from the locked floor centre instead of matching one fixed dot.
 - AT162-3_m2 take 2: fails-test: m2_t2 burst centre is 23.41 px from locked floor centre (improved from 57.0 px in t1; 0 intact cages). Take 2 is better; closed after 1 retake.
@@ -292,6 +293,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI63-2 #1 (label): Layout fixture: values not modelled (LR102)
 - UI63-3 #2 (label): Layout fixture: values not modelled (LR102)
 - UI63-4 #1 (label): Layout fixture: values not modelled (LR102)
+- UI80-3 #1 (moments): PASS: UI80-3_m1_t1 — boxes6 fails=[], lossless crop 794x1722 (shape 0.4611 PASS), touch 51.5 pt, type 20.2 pt.
 - UI83-1 #1 (moments): Pass on UI83-1_m1_t2: Guarded 487.1, Phase 2 of 3 1161.0, 15.8-15.9 pt, 101/9.7 px clear.
 - UI83-1 #2 (moments): Pass on UI83-1_m2_t1: Level clear centred 824.1, 15.8 pt, 9.7 px clear, no phase tag.
 - UI84-1 #1 (moments): PASS (UI84-1_m1_t1): false lockout line removed cleanly.
@@ -319,6 +321,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - FX12-6 #1 (moments): Pass on FX12-6_m1_c_t1, FX12-6_m2_c_t1, FX12-6_m3_c_t1.
 - FX13-1 #1 (moments): Pass on FX13-1_m1_c_t1, FX13-1_m2_c_t1, FX13-1_m3_c_t1.
 - FX13-2 #1 (moments): Pass on FX13-2_m1_c_t1, FX13-2_m2_c_t1, FX13-2_m3_c_t1.
+- FX13-3 #1 (moments): Pass on take 2 (FX13-3_m1_c_t2, FX13-3_m2_c_t2, FX13-3_m3_c_t2): the bracket on LA4 sand, LA1, LA8 and LA2. Take 1 (FX13-3_m1_c_t1, FX13-3_m2_c_t1, FX13-3_m3_c_t1) faulted on the entry's Test: it showed LA1, LA8 and LA2 only, and the Test says to repeat on LA4 sand; it is kept.
 - FX13-4 #1 (moments): Pass on FX13-4_m1_c_t1, FX13-4_m2_c_t1, FX13-4_m3_c_t1.
 - FX13-5 #1 (moments): Pass on FX13-5_m1_c_t1, FX13-5_m2_c_t1, FX13-5_m3_c_t1.
 - FX13-6 #1 (moments): Pass on FX13-6_m1_c_t1, FX13-6_m2_c_t1, FX13-6_m3_c_t1.
@@ -489,6 +492,6 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 ## Generator calls
 
-MEASURED from 6 received log files: 355 logged jobs, 353 succeeded, 2 failed; 357 attempts, 4 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
+MEASURED from 6 received log files: 356 logged jobs, 354 succeeded, 2 failed; 358 attempts, 4 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
 - EN145-2 take 2: no reason filed (gen_knight_builder_b.jsonl).
 - AT179-3_m4 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_erro (gen_knight_builder_b.jsonl).

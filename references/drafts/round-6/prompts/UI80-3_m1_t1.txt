@@ -1,0 +1,1 @@
+By-code lossless crop of Round 5 UI45-3_m1 (794x1981) to y 130..1852 (794x1722, ratio 0.4611) preserving the entire 'ABANDON THIS RUN?' prompt and top title intact.
