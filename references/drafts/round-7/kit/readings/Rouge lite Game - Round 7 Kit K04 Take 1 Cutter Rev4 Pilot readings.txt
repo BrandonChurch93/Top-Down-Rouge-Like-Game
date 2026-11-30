@@ -1,0 +1,35 @@
+K04 take 1: PASS [kitcut7-r4]
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K04 Take 1 Raw - 1536x1024.png; actual 1536 x 1024; asked [1536, 1024]; box coordinates are half-open.
+Cutter SHA-256: c8c8868c1acdb7ebf740d9ac36a84ecb7bf86b3a5a2e6085069ac8dd4f5f61f4.
+STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.
+Rev 1 finder values use these same extracted pixels; this is not a recut with the literal key.
+
+1 Background key: not applicable; reading None; line None; tolerance None
+2 Cut: whole floor stays whole: pass; reading 1; line 1; tolerance 0 piece
+
+floor.iron.webp [1536, 1024], source box [0, 0, 1536, 1024]; pass
+3 Fringe: not applicable; reading None; line None; tolerance None
+4 Floor: maximum cell-tone deviation (8x6): pass; reading 0.367; line 5.000; tolerance 0.400 delta E; threshold PROPOSAL by cutter
+4 Floor: deepest edge/corner darkening: pass; reading 0.244; line 4.000; tolerance 0.400 L* levels; threshold PROPOSAL by cutter
+4 Floor: broad seam: pass; reading 0.193; line 1.200; tolerance 0.120 delta E per px; threshold PROPOSAL by cutter
+4 Floor: largest salient coherent region: pass; reading 0.000; line 0.500; tolerance 0.100 percent of canvas; threshold PROPOSAL by cutter
+5 Floor: far-apart crop tone: pass; reading 0.225; line 4.000; tolerance 0.400 delta E; threshold PROPOSAL by cutter
+5 Floor: far-apart crop grain: pass; reading 7.537; line 28.000; tolerance 2.000 percent relative difference; threshold PROPOSAL by cutter
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 confirmed hits; OCR took 5.999 s; rev 1: {'verdict': 'UNKNOWN', 'value': 3, 'legacy_label': 'tie', 'symmetric_small_end_marks': [], 'timeout_each_s': 12}
+  PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12–66% of height with min 14 px, 0.25–1.35 aspect, 13–72% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'floor', 'source_crop': [0, 0, 1536, 1024], 'floor_even_edge_proposal': {'line_Lstar': 1.0, 'strip_px': 16, 'reference': 'mean L* of middle 40% of raw picture on each axis', 'reference_mean_Lstar': 12.583765017936102, 'full_box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'edge_insets_delta_Lstar': {'0': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, '16': {'top': -0.0547, 'bottom': -0.3988, 'left': -0.0986, 'right': -0.1192}, '32': {'top': 0.1795, 'bottom': -0.367, 'left': -0.3007, 'right': -0.0581}, '48': {'top': 0.4142, 'bottom': -0.3062, 'left': -0.0962, 'right': 0.0013}, '64': {'top': 0.3303, 'bottom': -0.3562, 'left': 0.0801, 'right': -0.1058}, '80': {'top': 0.377, 'bottom': -0.1854, 'left': 0.0728, 'right': 0.0073}, '96': {'top': 0.2802, 'bottom': -0.2253, 'left': 0.0151, 'right': -0.0033}, '112': {'top': 0.0948, 'bottom': -0.2283, 'left': -0.0754, 'right': -0.0165}, '128': {'top': 0.1415, 'bottom': -0.1063, 'left': 0.1166, 'right': 0.0321}}, 'top_only_insets_delta_Lstar': {'0': -0.07726041272230155, '16': -0.05545703366346366, '32': 0.16060831353120797, '48': 0.3877042452996253, '64': 0.2904448628927554, '80': 0.3587371329968452, '96': 0.259405247420597, '112': 0.08060373072875393, '128': 0.11574315235071175}, 'criterion': 'PROPOSAL by root; absolute difference from common centre mean', 'box': [0, 0, 1536, 1024], 'box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'status': 'measured', 'search': 'full native canvas qualifies; global optimum'}}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+8 Slice set: not applicable; reading None; line None; tolerance None
+9 Way 1: not applicable; reading None; line None; tolerance None
+10 Way 3: not applicable; reading None; line None; tolerance None
+11 Phone join: not applicable; reading None; line None; tolerance None
+12 Selected tab: not applicable; reading None; line None; tolerance None
+
+PROPOSAL by root, 16 px edge strips against raw centre L*: {'line_Lstar': 1.0, 'strip_px': 16, 'reference': 'mean L* of middle 40% of raw picture on each axis', 'reference_mean_Lstar': 12.583765017936102, 'full_box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'edge_insets_delta_Lstar': {'0': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, '16': {'top': -0.0547, 'bottom': -0.3988, 'left': -0.0986, 'right': -0.1192}, '32': {'top': 0.1795, 'bottom': -0.367, 'left': -0.3007, 'right': -0.0581}, '48': {'top': 0.4142, 'bottom': -0.3062, 'left': -0.0962, 'right': 0.0013}, '64': {'top': 0.3303, 'bottom': -0.3562, 'left': 0.0801, 'right': -0.1058}, '80': {'top': 0.377, 'bottom': -0.1854, 'left': 0.0728, 'right': 0.0073}, '96': {'top': 0.2802, 'bottom': -0.2253, 'left': 0.0151, 'right': -0.0033}, '112': {'top': 0.0948, 'bottom': -0.2283, 'left': -0.0754, 'right': -0.0165}, '128': {'top': 0.1415, 'bottom': -0.1063, 'left': 0.1166, 'right': 0.0321}}, 'top_only_insets_delta_Lstar': {'0': -0.07726041272230155, '16': -0.05545703366346366, '32': 0.16060831353120797, '48': 0.3877042452996253, '64': 0.2904448628927554, '80': 0.3587371329968452, '96': 0.259405247420597, '112': 0.08060373072875393, '128': 0.11574315235071175}, 'criterion': 'PROPOSAL by root; absolute difference from common centre mean', 'box': [0, 0, 1536, 1024], 'box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'status': 'measured', 'search': 'full native canvas qualifies; global optimum'}
+Cutter floor thresholds are PROPOSALS, not order numbers.
+- 4 L*: detect pooled dark edges against the centre without clipping fine grain.
+- 5 delta E: allow small spatial texture differences between the 8 by 6 cell medians.
+- 1.2 delta E per px: catch broad straight jumps after modest blur and row or column pooling.
+- 0.5 percent: catch coherent departures above 9 delta E after a 7 px blur, not speckles.
+- 4 delta E: keep the two far-apart crop medians close enough to exchange.
+- 28 percent: compare relative high-pass L* spread of the same two crop sizes.

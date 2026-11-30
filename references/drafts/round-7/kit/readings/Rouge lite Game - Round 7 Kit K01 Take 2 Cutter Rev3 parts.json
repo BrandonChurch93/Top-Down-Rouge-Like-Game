@@ -1,0 +1,1103 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K01",
+    "source": "Rouge lite Game - Round 7 Kit K01 Take 2 Raw - 1536x1024.png",
+    "take": 2,
+    "size": [
+      1536,
+      1024
+    ],
+    "asked_canvas": [
+      1536,
+      1024
+    ],
+    "key": [
+      251,
+      4,
+      251
+    ],
+    "asked_key": [
+      255,
+      0,
+      255
+    ],
+    "verdict": "UNKNOWN",
+    "checks": [
+      {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 3.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            251,
+            4,
+            251
+          ],
+          "corner_medians": [
+            [
+              250,
+              4,
+              252
+            ],
+            [
+              252,
+              5,
+              251
+            ],
+            [
+              251,
+              3,
+              249
+            ],
+            [
+              252,
+              6,
+              252
+            ]
+          ],
+          "corner_pair_max": 3.0,
+          "corner_to_frame_max": 2.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      {
+        "check": "1 Background (a) one colour: 16px frame p99 spread",
+        "value": 9.0,
+        "line": 12.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            251,
+            4,
+            251
+          ],
+          "frame_px": 16,
+          "frame_p99": 9.0,
+          "frame_max": 32.0,
+          "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+        }
+      },
+      {
+        "check": "1 Background (b) key asked for: measured key in asked hue band",
+        "value": "rgb(251, 4, 251) (dist from literal 4.0 RGB, reading only)",
+        "line": "asked (255, 0, 255) hue band",
+        "tolerance": 0,
+        "unit": "",
+        "verdict": "pass",
+        "details": {
+          "asked_rgb": [
+            255,
+            0,
+            255
+          ],
+          "measured_key_rgb": [
+            251,
+            4,
+            251
+          ],
+          "distance_from_literal_rgb": 4.0,
+          "hue_band": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3
+          },
+          "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+        }
+      },
+      {
+        "check": "2 Cut: connected pieces",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "pieces",
+        "verdict": "pass",
+        "details": {
+          "tiny_component_sizes": [],
+          "min_piece_area_px": 9,
+          "measured_key_rgb": [
+            251,
+            4,
+            251
+          ],
+          "mask_band_rgb": 35,
+          "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 35 RGB around measured key (251, 4, 251) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        }
+      },
+      {
+        "check": "2 Cut: piece touches canvas",
+        "value": 48,
+        "line": ">0",
+        "tolerance": 0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": {
+          "asked_clear_px": 48,
+          "minimum_bbox_gap_px": null
+        }
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "plate_shape": 3.0,
+      "edge_shape": 13.0,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    },
+    "version": "kitcut7-r3",
+    "cutter_sha256": "6e11bcb9eb9e7aa5d069cd5f76ee3b124d91afafe78b4d5142fed913c60e9260",
+    "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+    "diagnostic_source_alpha": false
+  },
+  "parts": [
+    {
+      "piece": "panel.frame",
+      "state": "frame",
+      "file": "panel.frame.webp",
+      "picture": "K01",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K01 Take 2 Raw - 1536x1024.png",
+      "source_sha256": "ae71a3d4bcd5d93a5bcf7cd1c96a4d6fa80c0270f6c19a268256473c78f450e5",
+      "source_box": [
+        48,
+        52,
+        1488,
+        970
+      ],
+      "size": [
+        1440,
+        918
+      ],
+      "asked_size": [
+        1440,
+        928
+      ],
+      "slices": {
+        "kind": "hollow",
+        "hole": [
+          49,
+          48,
+          1392,
+          870
+        ],
+        "run": {
+          "top": [
+            343,
+            1316
+          ],
+          "bottom": [
+            112,
+            1316
+          ],
+          "left": [
+            340,
+            821
+          ],
+          "right": [
+            100,
+            819
+          ]
+        },
+        "rail_interruptions": {
+          "top": [],
+          "bottom": [],
+          "left": [],
+          "right": []
+        },
+        "band_widths": {
+          "top": 48,
+          "bottom": 48,
+          "left": 49,
+          "right": 48
+        },
+        "corners": {
+          "TL": [
+            86,
+            85
+          ],
+          "TR": [
+            86,
+            87
+          ],
+          "BL": [
+            88,
+            87
+          ],
+          "BR": [
+            88,
+            104
+          ]
+        },
+        "corner_sample": [
+          86,
+          85
+        ]
+      },
+      "key": [
+        251,
+        4,
+        251
+      ],
+      "asked_key": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "pass",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 8337,
+            "ambiguous": 0,
+            "alpha_px": 8337,
+            "max_recompose_channel_error": 8.992,
+            "measured_key_rgb": [
+              251,
+              4,
+              251
+            ],
+            "edge_residual_tol": 30.5,
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "4 Hollow middle: key coverage",
+          "value": 99.66049063994072,
+          "line": 99.0,
+          "tolerance": 0.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": {
+            "hole_box": [
+              49,
+              48,
+              1392,
+              870
+            ]
+          }
+        },
+        {
+          "check": "4 Plain run: top",
+          "value": 20.270833333333332,
+          "line": 11.333333333333334,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "run": [
+              343,
+              1316
+            ],
+            "pooled_run": [
+              343,
+              1316
+            ],
+            "mark_probe": {
+              "status": "measured",
+              "box_coordinates": "piece-local xywh",
+              "marks": [],
+              "sampled_interval": [
+                343,
+                1316
+              ],
+              "grain_hot_Lab": 48.423370361328125,
+              "grain_component_peak_areas_px": [
+                0.0,
+                0.0,
+                0.0,
+                2.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                3.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "compact_area_line_px": 0.0,
+              "compact_p90_Lab_line": 68.35762596130371,
+              "dark_residual_Lstar_line": 9.972285270690918,
+              "dark_row_coverage_line": 0.72
+            },
+            "reading": 973,
+            "solid_depth": 49,
+            "broad_median": 3.849966049194336,
+            "broad_max": 20.717802047729492,
+            "point_limit_Lab": 9.0,
+            "alpha_mismatch_limit": 0.025,
+            "ornament_candidate_columns": 176,
+            "central_p95_unsmoothed_Lab": 19.217763900756836,
+            "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+            "observed_perturbation_px": 13.0,
+            "measured_run_px": 973,
+            "measured_depth_px": 48,
+            "ordered_run_px": 1224,
+            "ordered_depth_px": 108
+          }
+        },
+        {
+          "check": "4 Rail marks: top",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed interruptions",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              343,
+              1316
+            ],
+            "grain_hot_Lab": 48.423370361328125,
+            "grain_component_peak_areas_px": [
+              0.0,
+              0.0,
+              0.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              3.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "compact_area_line_px": 0.0,
+            "compact_p90_Lab_line": 68.35762596130371,
+            "dark_residual_Lstar_line": 9.972285270690918,
+            "dark_row_coverage_line": 0.72
+          }
+        },
+        {
+          "check": "4 Plain run: bottom",
+          "value": 25.083333333333332,
+          "line": 11.333333333333334,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "run": [
+              112,
+              1316
+            ],
+            "pooled_run": [
+              112,
+              1316
+            ],
+            "mark_probe": {
+              "status": "measured",
+              "box_coordinates": "piece-local xywh",
+              "marks": [],
+              "sampled_interval": [
+                112,
+                1316
+              ],
+              "grain_hot_Lab": 39.34833908081055,
+              "grain_component_peak_areas_px": [
+                80.0,
+                0.0,
+                0.0,
+                5.0,
+                9.0,
+                4.0,
+                0.0,
+                27.0,
+                26.0,
+                6.0,
+                4.0,
+                14.0,
+                4.0,
+                3.0,
+                6.0,
+                6.0,
+                4.0,
+                6.0,
+                13.0,
+                18.0,
+                0.0,
+                0.0,
+                4.0,
+                4.0,
+                51.0
+              ],
+              "compact_area_line_px": 39.0,
+              "compact_p90_Lab_line": 69.22217178344727,
+              "dark_residual_Lstar_line": 8.512646675109863,
+              "dark_row_coverage_line": 0.72
+            },
+            "reading": 1204,
+            "solid_depth": 48,
+            "broad_median": 3.3762855529785156,
+            "broad_max": 20.706106185913086,
+            "point_limit_Lab": 9.0,
+            "alpha_mismatch_limit": 0.025,
+            "ornament_candidate_columns": 137,
+            "central_p95_unsmoothed_Lab": 17.81993293762207,
+            "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+            "observed_perturbation_px": 13.0,
+            "measured_run_px": 1204,
+            "measured_depth_px": 48,
+            "ordered_run_px": 1224,
+            "ordered_depth_px": 108
+          }
+        },
+        {
+          "check": "4 Rail marks: bottom",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed interruptions",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              112,
+              1316
+            ],
+            "grain_hot_Lab": 39.34833908081055,
+            "grain_component_peak_areas_px": [
+              80.0,
+              0.0,
+              0.0,
+              5.0,
+              9.0,
+              4.0,
+              0.0,
+              27.0,
+              26.0,
+              6.0,
+              4.0,
+              14.0,
+              4.0,
+              3.0,
+              6.0,
+              6.0,
+              4.0,
+              6.0,
+              13.0,
+              18.0,
+              0.0,
+              0.0,
+              4.0,
+              4.0,
+              51.0
+            ],
+            "compact_area_line_px": 39.0,
+            "compact_p90_Lab_line": 69.22217178344727,
+            "dark_residual_Lstar_line": 8.512646675109863,
+            "dark_row_coverage_line": 0.72
+          }
+        },
+        {
+          "check": "4 Plain run: left",
+          "value": 9.816326530612244,
+          "line": 6.592592592592593,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "run": [
+              340,
+              821
+            ],
+            "pooled_run": [
+              340,
+              821
+            ],
+            "mark_probe": {
+              "status": "measured",
+              "box_coordinates": "piece-local xywh",
+              "marks": [],
+              "sampled_interval": [
+                340,
+                821
+              ],
+              "grain_hot_Lab": 40.7513313293457,
+              "grain_component_peak_areas_px": [
+                3.0,
+                0.0,
+                5.0,
+                7.0,
+                4.0,
+                30.0,
+                9.0,
+                9.0,
+                4.0,
+                18.0
+              ],
+              "compact_area_line_px": 27.0,
+              "compact_p90_Lab_line": 71.52742719650269,
+              "dark_residual_Lstar_line": 10.105241775512695,
+              "dark_row_coverage_line": 0.72
+            },
+            "reading": 481,
+            "solid_depth": 50,
+            "broad_median": 4.383350372314453,
+            "broad_max": 28.881149291992188,
+            "point_limit_Lab": 9.0,
+            "alpha_mismatch_limit": 0.025,
+            "ornament_candidate_columns": 103,
+            "central_p95_unsmoothed_Lab": 22.061267852783203,
+            "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+            "observed_perturbation_px": 13.0,
+            "measured_run_px": 481,
+            "measured_depth_px": 49,
+            "ordered_run_px": 712,
+            "ordered_depth_px": 108
+          }
+        },
+        {
+          "check": "4 Rail marks: left",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed interruptions",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              340,
+              821
+            ],
+            "grain_hot_Lab": 40.7513313293457,
+            "grain_component_peak_areas_px": [
+              3.0,
+              0.0,
+              5.0,
+              7.0,
+              4.0,
+              30.0,
+              9.0,
+              9.0,
+              4.0,
+              18.0
+            ],
+            "compact_area_line_px": 27.0,
+            "compact_p90_Lab_line": 71.52742719650269,
+            "dark_residual_Lstar_line": 10.105241775512695,
+            "dark_row_coverage_line": 0.72
+          }
+        },
+        {
+          "check": "4 Plain run: right",
+          "value": 14.979166666666666,
+          "line": 6.592592592592593,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "run": [
+              100,
+              819
+            ],
+            "pooled_run": [
+              100,
+              819
+            ],
+            "mark_probe": {
+              "status": "measured",
+              "box_coordinates": "piece-local xywh",
+              "marks": [],
+              "sampled_interval": [
+                100,
+                819
+              ],
+              "grain_hot_Lab": 42.69705581665039,
+              "grain_component_peak_areas_px": [
+                5.0,
+                0.0,
+                3.0,
+                0.0,
+                11.0,
+                3.0,
+                0.0,
+                8.0,
+                5.0,
+                3.0,
+                5.0,
+                3.0,
+                0.0,
+                3.0,
+                5.0
+              ],
+              "compact_area_line_px": 15.0,
+              "compact_p90_Lab_line": 72.38632011413574,
+              "dark_residual_Lstar_line": 10.92976188659668,
+              "dark_row_coverage_line": 0.72
+            },
+            "reading": 719,
+            "solid_depth": 49,
+            "broad_median": 3.6373953819274902,
+            "broad_max": 29.861614227294922,
+            "point_limit_Lab": 9.0,
+            "alpha_mismatch_limit": 0.025,
+            "ornament_candidate_columns": 87,
+            "central_p95_unsmoothed_Lab": 20.349533081054688,
+            "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+            "observed_perturbation_px": 13.0,
+            "measured_run_px": 719,
+            "measured_depth_px": 48,
+            "ordered_run_px": 712,
+            "ordered_depth_px": 108
+          }
+        },
+        {
+          "check": "4 Rail marks: right",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed interruptions",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              100,
+              819
+            ],
+            "grain_hot_Lab": 42.69705581665039,
+            "grain_component_peak_areas_px": [
+              5.0,
+              0.0,
+              3.0,
+              0.0,
+              11.0,
+              3.0,
+              0.0,
+              8.0,
+              5.0,
+              3.0,
+              5.0,
+              3.0,
+              0.0,
+              3.0,
+              5.0
+            ],
+            "compact_area_line_px": 15.0,
+            "compact_p90_Lab_line": 72.38632011413574,
+            "dark_residual_Lstar_line": 10.92976188659668,
+            "dark_row_coverage_line": 0.72
+          }
+        },
+        {
+          "check": "5 Mirror: painted corner acceptance",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "UNKNOWN",
+          "details": {
+            "proposal": "PROPOSAL: read four true corner crops at 1:1 using the inner-hole bevel endpoints; do not treat rails in the inferred cap crops as parts of the corner. Record shape, low-pass p90 and depth delta. The cap line is not a validated colour threshold for four differently lit corners. On painted frames the acceptance verdict remains UNKNOWN pending the lead and Planner's 1:1 look and a real known-bad corner comparator.",
+            "corner_dimensions": [
+              [
+                86,
+                85
+              ],
+              [
+                86,
+                87
+              ],
+              [
+                88,
+                87
+              ],
+              [
+                88,
+                104
+              ]
+            ],
+            "common_crop_px": [
+              86,
+              85
+            ],
+            "endpoint_method": "first three consecutive open pixels at each inner-hole extreme",
+            "measured_lowpass_p90_Lab": 49.139862060546875,
+            "measured_alpha_mismatch_pct": 2.738489316882335,
+            "measured_endpoint_delta_over_band": 0.3958333333333333
+          }
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed hits",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "EY.",
+                "confidence": 34.5,
+                "contrast": 55.89999999999998,
+                "box": [
+                  562,
+                  24,
+                  32,
+                  11
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ee",
+                "confidence": 49.8,
+                "contrast": 57.5,
+                "box": [
+                  703,
+                  23,
+                  38,
+                  12
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "1",
+                "confidence": 44.4,
+                "contrast": 67.14999999999995,
+                "box": [
+                  22,
+                  759,
+                  14,
+                  10
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ry",
+                "confidence": 59.4,
+                "contrast": 85.94999999999996,
+                "box": [
+                  1405,
+                  776,
+                  12,
+                  7
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ai",
+                "confidence": 37.5,
+                "contrast": 93.94999999999999,
+                "box": [
+                  26,
+                  894,
+                  33,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "JN",
+                "confidence": 53.0,
+                "contrast": 157.0,
+                "box": [
+                  17,
+                  231,
+                  7,
+                  13
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ik:",
+                "confidence": 39.5,
+                "contrast": 144.0,
+                "box": [
+                  16,
+                  269,
+                  12,
+                  17
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "if",
+                "confidence": 43.1,
+                "contrast": 146.0,
+                "box": [
+                  1415,
+                  419,
+                  9,
+                  23
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "es",
+                "confidence": 68.1,
+                "contrast": 113.5,
+                "box": [
+                  13,
+                  299,
+                  23,
+                  12
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "lsd",
+                "confidence": 49.3,
+                "contrast": 88.29999999999995,
+                "box": [
+                  1404,
+                  300,
+                  22,
+                  14
+                ]
+              }
+            ],
+            "confirmed_recurrences": [],
+            "confirmed_compact": [],
+            "probe_seconds": {
+              "gray": 0.414,
+              "contrast": 1.325,
+              "block": 0.863
+            },
+            "elapsed_s": 3.682,
+            "timeout_per_probe_s": 59,
+            "rev1": {
+              "verdict": "fail",
+              "value": 2,
+              "legacy_label": null,
+              "symmetric_small_end_marks": [],
+              "timeout_each_s": 12
+            },
+            "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+            "box_space": "piece-local"
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "hollow",
+            "hole": [
+              49,
+              48,
+              1392,
+              870
+            ],
+            "run": {
+              "top": [
+                343,
+                1316
+              ],
+              "bottom": [
+                112,
+                1316
+              ],
+              "left": [
+                340,
+                821
+              ],
+              "right": [
+                100,
+                819
+              ]
+            },
+            "rail_interruptions": {
+              "top": [],
+              "bottom": [],
+              "left": [],
+              "right": []
+            },
+            "band_widths": {
+              "top": 48,
+              "bottom": 48,
+              "left": 49,
+              "right": 48
+            },
+            "corners": {
+              "TL": [
+                86,
+                85
+              ],
+              "TR": [
+                86,
+                87
+              ],
+              "BL": [
+                88,
+                87
+              ],
+              "BR": [
+                88,
+                104
+              ]
+            },
+            "corner_sample": [
+              86,
+              85
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 918.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "UNKNOWN",
+      "finder_rev1_same_extracted_pixels": [
+        {
+          "check": "4 Hollow middle: key coverage",
+          "value": 99.66049063994072,
+          "line": 99.0,
+          "tolerance": 0.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": {
+            "hole_box": [
+              49,
+              48,
+              1392,
+              870
+            ]
+          }
+        },
+        {
+          "check": "4 Plain run: top",
+          "value": 0.0,
+          "line": 1224.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 1406
+          }
+        },
+        {
+          "check": "4 Plain run: bottom",
+          "value": 0.0,
+          "line": 1224.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 1418
+          }
+        },
+        {
+          "check": "4 Plain run: left",
+          "value": 0.0,
+          "line": 712.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 917
+          }
+        },
+        {
+          "check": "4 Plain run: right",
+          "value": 0.0,
+          "line": 712.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 889
+          }
+        },
+        {
+          "check": "5 Mirror: four corners (worst p90 CIE76)",
+          "value": 61.62070846557617,
+          "line": 10.0,
+          "tolerance": 1.0,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: four corners (alpha mismatch)",
+          "value": 1.5022603454271473,
+          "line": 6.0,
+          "tolerance": 1.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: corner dimensions",
+          "value": 0.0,
+          "line": 6.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+      "review_unknown": [
+        "5 Mirror: painted corner acceptance"
+      ],
+      "fallback_if_short": null
+    }
+  ]
+}

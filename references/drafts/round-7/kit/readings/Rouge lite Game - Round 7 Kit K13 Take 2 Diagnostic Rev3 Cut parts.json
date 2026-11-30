@@ -1,0 +1,1230 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K13",
+    "source": "Rouge lite Game - Round 7 Kit K13 Take 2 Raw - 2752x1536.png",
+    "take": 2,
+    "size": [
+      2752,
+      1536
+    ],
+    "asked_canvas": [
+      1672,
+      941
+    ],
+    "key": [
+      252,
+      3,
+      249
+    ],
+    "asked_key": [
+      255,
+      0,
+      255
+    ],
+    "verdict": "fail",
+    "checks": [
+      {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 18.5,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "fail",
+        "details": {
+          "measured_key_rgb": [
+            252,
+            3,
+            249
+          ],
+          "corner_medians": [
+            [
+              254,
+              0,
+              251
+            ],
+            [
+              249,
+              8,
+              246
+            ],
+            [
+              248,
+              6,
+              246
+            ],
+            [
+              245,
+              18,
+              238
+            ]
+          ],
+          "corner_pair_max": 18.5,
+          "corner_to_frame_max": 15.5,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      {
+        "check": "1 Background (a) one colour: 16px frame p99 spread",
+        "value": 17.0,
+        "line": 12.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "fail",
+        "details": {
+          "measured_key_rgb": [
+            252,
+            3,
+            249
+          ],
+          "frame_px": 16,
+          "frame_p99": 17.0,
+          "frame_max": 53.0,
+          "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+        }
+      },
+      {
+        "check": "1 Background (b) key asked for: measured key in asked hue band",
+        "value": "rgb(252, 3, 249) (dist from literal 6.0 RGB, reading only)",
+        "line": "asked (255, 0, 255) hue band",
+        "tolerance": 0,
+        "unit": "",
+        "verdict": "pass",
+        "details": {
+          "asked_rgb": [
+            255,
+            0,
+            255
+          ],
+          "measured_key_rgb": [
+            252,
+            3,
+            249
+          ],
+          "distance_from_literal_rgb": 6.0,
+          "hue_band": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3
+          },
+          "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+        }
+      },
+      {
+        "check": "2 Cut: connected pieces",
+        "value": 4,
+        "line": 2,
+        "tolerance": 0,
+        "unit": "pieces",
+        "verdict": "fail",
+        "details": {
+          "tiny_component_sizes": [
+            6,
+            1,
+            1,
+            1,
+            5,
+            1,
+            1,
+            1,
+            4,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            1,
+            1,
+            1
+          ],
+          "min_piece_area_px": 9,
+          "measured_key_rgb": [
+            252,
+            3,
+            249
+          ],
+          "mask_band_rgb": 48,
+          "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 48 RGB around measured key (252, 3, 249) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        }
+      },
+      {
+        "check": "2 Cut: tiny non-key islands",
+        "value": 19,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "islands",
+        "verdict": "fail",
+        "details": null
+      },
+      {
+        "check": "2 Cut: piece touches canvas",
+        "value": 62,
+        "line": ">0",
+        "tolerance": 0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": {
+          "asked_clear_px": 48,
+          "minimum_bbox_gap_px": 0.0
+        }
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "plate_shape": 2,
+      "edge_shape": 13.0,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    },
+    "version": "kitcut7-r3",
+    "diagnostic_source_alpha": false
+  },
+  "parts": [
+    {
+      "piece": "button.gold",
+      "state": "normal",
+      "file": "unassigned.01.webp",
+      "picture": "K13",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K13 Take 2 Raw - 2752x1536.png",
+      "source_sha256": "3f433df57a46c740ff0f819ec932c714312204049d3b91f421b9c9bec5f8a01f",
+      "source_box": [
+        120,
+        391,
+        2632,
+        675
+      ],
+      "size": [
+        2512,
+        284
+      ],
+      "asked_size": [
+        1576,
+        185
+      ],
+      "slices": {
+        "axis": "x",
+        "plain": [
+          1144,
+          1286
+        ],
+        "cap_widths": [
+          1144,
+          1226
+        ]
+      },
+      "key": [
+        252,
+        3,
+        249
+      ],
+      "asked_key": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 40304,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "fail",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 3118,
+            "ambiguous": 40303,
+            "alpha_px": 3118,
+            "max_recompose_channel_error": 5.2,
+            "measured_key_rgb": [
+              252,
+              3,
+              249
+            ],
+            "edge_residual_tol": 32.0,
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "4 Plain run",
+          "value": 0.5017667844522968,
+          "line": 7.918918918918919,
+          "tolerance": 0.010810810810810811,
+          "unit": "run per height or band",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 2087,
+            "alpha50_height_definition": "rows at least 1% solid",
+            "extracted_bbox_height_px": 284,
+            "measured_run_px": 142,
+            "measured_depth_px": 283,
+            "ordered_run_px": 1465,
+            "ordered_depth_px": 185
+          }
+        },
+        {
+          "check": "5 Mirror: end caps (p90 CIE76)",
+          "value": 11.203393936157227,
+          "line": 10.0,
+          "tolerance": 1.0,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: end caps (alpha mismatch)",
+          "value": 0.09083640040920476,
+          "line": 5.0,
+          "tolerance": 1.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: cap widths",
+          "value": 82.0,
+          "line": 6.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 3,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "fail",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "VN",
+                "confidence": 65.9,
+                "contrast": 56.0,
+                "box": [
+                  112,
+                  34,
+                  54,
+                  23
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Bi",
+                "confidence": 50.3,
+                "contrast": 96.84999999999991,
+                "box": [
+                  2329,
+                  30,
+                  36,
+                  39
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Net",
+                "confidence": 63.9,
+                "contrast": 81.0,
+                "box": [
+                  78,
+                  220,
+                  57,
+                  14
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Dy",
+                "confidence": 54.3,
+                "contrast": 44.64999999999999,
+                "box": [
+                  345,
+                  218,
+                  30,
+                  13
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "mi",
+                "confidence": 40.4,
+                "contrast": 37.0,
+                "box": [
+                  115,
+                  106,
+                  20,
+                  28
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "2",
+                "confidence": 55.8,
+                "contrast": 48.0,
+                "box": [
+                  180,
+                  120,
+                  8,
+                  6
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "UR",
+                "confidence": 40.3,
+                "contrast": 92.0,
+                "box": [
+                  59,
+                  203,
+                  62,
+                  20
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ee",
+                "confidence": 40.1,
+                "contrast": 39.0,
+                "box": [
+                  144,
+                  205,
+                  24,
+                  21
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ae",
+                "confidence": 32.5,
+                "contrast": 37.0,
+                "box": [
+                  193,
+                  205,
+                  38,
+                  19
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "oP",
+                "confidence": 31.4,
+                "contrast": 27.0,
+                "box": [
+                  464,
+                  211,
+                  46,
+                  20
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "axis": "x",
+            "plain": [
+              1144,
+              1286
+            ],
+            "cap_widths": [
+              1144,
+              1226
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 284.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "piece": null,
+      "state": null,
+      "file": "unassigned.02.webp",
+      "picture": "K13",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K13 Take 2 Raw - 2752x1536.png",
+      "source_sha256": "3f433df57a46c740ff0f819ec932c714312204049d3b91f421b9c9bec5f8a01f",
+      "source_box": [
+        71,
+        888,
+        2632,
+        1474
+      ],
+      "size": [
+        2561,
+        586
+      ],
+      "asked_size": null,
+      "slices": {
+        "kind": "fixed"
+      },
+      "key": [
+        252,
+        3,
+        249
+      ],
+      "asked_key": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 66069,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "fail",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 3438,
+            "ambiguous": 65923,
+            "alpha_px": 3438,
+            "max_recompose_channel_error": 3.153,
+            "measured_key_rgb": [
+              252,
+              3,
+              249
+            ],
+            "edge_residual_tol": 32.0,
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "4 Plain run",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "fixed piece"
+        },
+        {
+          "check": "5 Mirror",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "fixed piece"
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 21,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "fail",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "SW",
+                "confidence": 45.9,
+                "contrast": 136.0,
+                "box": [
+                  326,
+                  183,
+                  456,
+                  102
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Blackwood",
+                "confidence": 95.8,
+                "contrast": 176.0,
+                "box": [
+                  166,
+                  227,
+                  538,
+                  143
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Weald",
+                "confidence": 96.7,
+                "contrast": 175.0,
+                "box": [
+                  729,
+                  257,
+                  308,
+                  126
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Greatsword",
+                "confidence": 92.2,
+                "contrast": 149.0,
+                "box": [
+                  1298,
+                  337,
+                  398,
+                  56
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Ride",
+                "confidence": 96.5,
+                "contrast": 151.0,
+                "box": [
+                  315,
+                  444,
+                  127,
+                  41
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "into",
+                "confidence": 96.4,
+                "contrast": 154.0,
+                "box": [
+                  467,
+                  449,
+                  114,
+                  36
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "darkness",
+                "confidence": 96.2,
+                "contrast": 156.0,
+                "box": [
+                  607,
+                  444,
+                  277,
+                  41
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Damage",
+                "confidence": 93.2,
+                "contrast": 131.0,
+                "box": [
+                  1318,
+                  433,
+                  204,
+                  51
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "+15%",
+                "confidence": 92.6,
+                "contrast": 127.0,
+                "box": [
+                  1543,
+                  432,
+                  129,
+                  39
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "iS",
+                "confidence": 31.5,
+                "contrast": 147.04999999999995,
+                "box": [
+                  20,
+                  497,
+                  36,
+                  35
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ME",
+                "confidence": 34.4,
+                "contrast": 91.0,
+                "box": [
+                  692,
+                  536,
+                  28,
+                  28
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ci",
+                "confidence": 33.8,
+                "contrast": 90.84999999999991,
+                "box": [
+                  1019,
+                  537,
+                  38,
+                  28
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "SSN",
+                "confidence": 59.5,
+                "contrast": 127.0,
+                "box": [
+                  195,
+                  198,
+                  314,
+                  92
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Cee",
+                "confidence": 52.9,
+                "contrast": 123.0,
+                "box": [
+                  550,
+                  186,
+                  377,
+                  103
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "B",
+                "confidence": 90.9,
+                "contrast": 193.0,
+                "box": [
+                  165,
+                  302,
+                  70,
+                  69
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Wea",
+                "confidence": 76.5,
+                "contrast": 174.0,
+                "box": [
+                  730,
+                  232,
+                  209,
+                  140
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Greatsword",
+                "confidence": 85.8,
+                "contrast": 145.0,
+                "box": [
+                  1295,
+                  334,
+                  402,
+                  62
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Damage",
+                "confidence": 95.7,
+                "contrast": 130.0,
+                "box": [
+                  1314,
+                  429,
+                  210,
+                  58
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ie",
+                "confidence": 42.0,
+                "contrast": 179.0,
+                "box": [
+                  2433,
+                  89,
+                  73,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Blackwood",
+                "confidence": 96.7,
+                "contrast": 180.0,
+                "box": [
+                  166,
+                  296,
+                  538,
+                  140
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Weald",
+                "confidence": 95.9,
+                "contrast": 182.0,
+                "box": [
+                  729,
+                  296,
+                  308,
+                  74
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Bl",
+                "confidence": 45.0,
+                "contrast": 119.0,
+                "box": [
+                  1151,
+                  324,
+                  90,
+                  86
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Greatsword",
+                "confidence": 83.4,
+                "contrast": 149.0,
+                "box": [
+                  1298,
+                  337,
+                  398,
+                  56
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ride",
+                "confidence": 95.0,
+                "contrast": 151.0,
+                "box": [
+                  315,
+                  444,
+                  127,
+                  41
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "into",
+                "confidence": 95.0,
+                "contrast": 155.0,
+                "box": [
+                  467,
+                  445,
+                  114,
+                  40
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "darkness.",
+                "confidence": 96.8,
+                "contrast": 156.0,
+                "box": [
+                  607,
+                  444,
+                  293,
+                  41
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Damage",
+                "confidence": 72.1,
+                "contrast": 131.0,
+                "box": [
+                  1318,
+                  433,
+                  204,
+                  51
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "+15%",
+                "confidence": 87.1,
+                "contrast": 127.0,
+                "box": [
+                  1543,
+                  432,
+                  129,
+                  39
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "fixed"
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 586.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "piece": "button.iron",
+      "state": "normal",
+      "file": "unassigned.03.webp",
+      "picture": "K13",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K13 Take 2 Raw - 2752x1536.png",
+      "source_sha256": "3f433df57a46c740ff0f819ec932c714312204049d3b91f421b9c9bec5f8a01f",
+      "source_box": [
+        1878,
+        1271,
+        2302,
+        1443
+      ],
+      "size": [
+        424,
+        172
+      ],
+      "asked_size": [
+        1576,
+        180
+      ],
+      "slices": {
+        "axis": "x",
+        "plain": [
+          187,
+          213
+        ],
+        "cap_widths": [
+          187,
+          211
+        ]
+      },
+      "key": [
+        252,
+        3,
+        249
+      ],
+      "asked_key": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 8332,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "fail",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 962,
+            "ambiguous": 8327,
+            "alpha_px": 962,
+            "max_recompose_channel_error": 2.424,
+            "measured_key_rgb": [
+              252,
+              3,
+              249
+            ],
+            "edge_residual_tol": 32.0,
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "4 Plain run",
+          "value": 0.15204678362573099,
+          "line": 8.194444444444445,
+          "tolerance": 0.011111111111111112,
+          "unit": "run per height or band",
+          "verdict": "fail",
+          "details": {
+            "lab_cutoff": 8,
+            "alpha_cutoff": 0.025,
+            "defects": 366,
+            "alpha50_height_definition": "rows at least 1% solid",
+            "extracted_bbox_height_px": 172,
+            "measured_run_px": 26,
+            "measured_depth_px": 171,
+            "ordered_run_px": 1475,
+            "ordered_depth_px": 180
+          }
+        },
+        {
+          "check": "5 Mirror: end caps (p90 CIE76)",
+          "value": 53.8150520324707,
+          "line": 10.0,
+          "tolerance": 1.0,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: end caps (alpha mismatch)",
+          "value": 0.8961197146337219,
+          "line": 5.0,
+          "tolerance": 1.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Mirror: cap widths",
+          "value": 24.0,
+          "line": 6.0,
+          "tolerance": 2.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 1,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "fail",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [
+              {
+                "probe": "contrast",
+                "text": "Ss",
+                "confidence": 43.8,
+                "contrast": 185.0,
+                "box": [
+                  56,
+                  60,
+                  62,
+                  36
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "1284)",
+                "confidence": 56.8,
+                "contrast": 155.0,
+                "box": [
+                  44,
+                  36,
+                  380,
+                  136
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "axis": "x",
+            "plain": [
+              187,
+              213
+            ],
+            "cap_widths": [
+              187,
+              211
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 172.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "piece": null,
+      "state": null,
+      "file": "unassigned.04.webp",
+      "picture": "K13",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K13 Take 2 Raw - 2752x1536.png",
+      "source_sha256": "3f433df57a46c740ff0f819ec932c714312204049d3b91f421b9c9bec5f8a01f",
+      "source_box": [
+        2312,
+        1271,
+        2663,
+        1443
+      ],
+      "size": [
+        351,
+        172
+      ],
+      "asked_size": null,
+      "slices": {
+        "kind": "fixed"
+      },
+      "key": [
+        252,
+        3,
+        249
+      ],
+      "asked_key": [
+        255,
+        0,
+        255
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 7017,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "fail",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 804,
+            "ambiguous": 7009,
+            "alpha_px": 804,
+            "max_recompose_channel_error": 2.341,
+            "measured_key_rgb": [
+              252,
+              3,
+              249
+            ],
+            "edge_residual_tol": 32.0,
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "4 Plain run",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "fixed piece"
+        },
+        {
+          "check": "5 Mirror",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "fixed piece"
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "pass",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "fixed"
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 172.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "fail",
+          "details": null
+        }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

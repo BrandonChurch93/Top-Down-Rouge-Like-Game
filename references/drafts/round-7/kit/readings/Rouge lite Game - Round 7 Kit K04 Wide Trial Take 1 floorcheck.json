@@ -1,0 +1,64 @@
+{
+ "size": [
+  2752,
+  1536
+ ],
+ "grid_L": [
+  [
+   14.47,
+   15.33,
+   14.73,
+   11.91
+  ],
+  [
+   16.64,
+   16.84,
+   15.78,
+   15.54
+  ],
+  [
+   15.15,
+   15.57,
+   15.22,
+   15.93
+  ],
+  [
+   12.74,
+   12.76,
+   13.48,
+   13.38
+  ]
+ ],
+ "grid_spread_L": 4.93,
+ "grid_sd_L": 1.41,
+ "mean_L": 14.72,
+ "edge_minus_centre_L": {
+  "top": -4.09,
+  "bottom": -4.86,
+  "left": -6.04,
+  "right": -4.44
+ },
+ "corner_minus_centre_L": {
+  "tl": -9.55,
+  "tr": -9.43,
+  "bl": -8.95,
+  "br": -6.49
+ },
+ "plane_L_change_across_W_and_H": [
+  -0.66,
+  -1.49
+ ],
+ "block32_spread_L": 16.52,
+ "col_profile_maxjump_L": 0.324,
+ "col_profile_maxjump_at": 10,
+ "col_profile_median_jump_L": 0.069,
+ "row_profile_maxjump_L": 2.028,
+ "row_profile_maxjump_at": 1534,
+ "row_profile_median_jump_L": 0.048,
+ "blocks32_beyond_3sd": 24,
+ "blocks32_total": 4128,
+ "mean_a_b": [
+  2.7,
+  2.65
+ ]
+}

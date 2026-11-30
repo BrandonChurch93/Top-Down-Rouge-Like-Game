@@ -1,0 +1,11 @@
+UI17-1 bare iron field, drawn size (crop x84-152,y280-560): median band sigma 2-3 px, interpolated 2.75 px, tiles 4, band energy [np.float64(0.092), np.float64(0.05), np.float64(0.06), np.float64(0.047), np.float64(0.075), np.float64(0.054)]
+UI17-1 empty slot interior (x1095-1175,y228-306): median band sigma 2-3 px, interpolated 2.23 px, tiles 1, band energy [np.float64(0.036), np.float64(0.017), np.float64(0.017), np.float64(0.013), np.float64(0.019), np.float64(0.013)]
+K04 take 1 (1536x1024): median band sigma 1.5-2 px, interpolated 1.62 px, tiles 96, band energy [np.float64(0.221), np.float64(0.095), np.float64(0.079), np.float64(0.037), np.float64(0.04), np.float64(0.022)]
+K04 wide take 1 (2752x1536): median band sigma 2-3 px, interpolated 2.27 px, tiles 264, band energy [np.float64(0.103), np.float64(0.053), np.float64(0.056), np.float64(0.038), np.float64(0.056), np.float64(0.04)]
+K04 wide take 2 (2752x1536): median band sigma 1.5-2 px, interpolated 1.84 px, tiles 264, band energy [np.float64(0.32), np.float64(0.146), np.float64(0.134), np.float64(0.077), np.float64(0.101), np.float64(0.069)]
+K04 wide take 3 (1672x941): median band sigma 1.5-2 px, interpolated 1.91 px, tiles 91, band energy [np.float64(0.14), np.float64(0.086), np.float64(0.088), np.float64(0.043), np.float64(0.043), np.float64(0.023)]
+Method A (centre 896 px square, sigma 1-24, includes broad mottling):
+  K04 take 1: median band 1.5-2 px, interpolated 1.82 px
+  K04 wide take 1: median band 4-6 px, interpolated 4.33 px
+  K04 wide take 2: median band 3-4 px, interpolated 3.48 px
+  K04 wide take 3: median band 2-3 px, interpolated 2.23 px

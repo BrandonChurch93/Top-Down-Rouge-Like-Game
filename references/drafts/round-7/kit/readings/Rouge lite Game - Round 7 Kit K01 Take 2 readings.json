@@ -1,0 +1,155 @@
+{
+ "size": [
+  1536,
+  1024
+ ],
+ "corner_means": [
+  [
+   250.0,
+   4.8,
+   251.0
+  ],
+  [
+   251.9,
+   5.5,
+   250.8
+  ],
+  [
+   250.0,
+   4.9,
+   249.1
+  ],
+  [
+   251.7,
+   6.5,
+   251.3
+  ]
+ ],
+ "corner_max_dev_from_FF00FF": 36,
+ "key_fraction": 0.8906,
+ "pieces_over_2000px": 1,
+ "specks_under_2000px": 0,
+ "pieces": [
+  {
+   "bbox": [
+    48,
+    52,
+    1487,
+    968
+   ],
+   "w": 1440,
+   "h": 917,
+   "px": 172069,
+   "margin_l_t_r_b": [
+    48,
+    52,
+    48,
+    55
+   ]
+  }
+ ],
+ "inner_hole_bbox": [
+  97,
+  100,
+  1438,
+  921
+ ],
+ "inner_hole_key_fraction": 1.0,
+ "band_widths_l_t_r_b": [
+  49,
+  48,
+  49,
+  47
+ ],
+ "piece_px_pinkish": 2729,
+ "note": "quick check by look_developer_a; key = r>150,b>150,g<110,|r-b|<70"
+}
+{
+"size": [
+1536,
+1024
+],
+"alpha_hist": {
+"0": 1400795,
+"1-127": 0,
+"128-253": 0,
+"254-255": 172069
+},
+"pieces_over_2000px": 1,
+"specks": 0,
+"speck_px": 0,
+"frame_bbox": [
+48,
+52,
+1487,
+968
+],
+"frame_wh": [
+1440,
+917
+],
+"margins_l_t_r_b": [
+48,
+52,
+48,
+55
+],
+"inner_opening_bbox": [
+97,
+100,
+1438,
+921
+],
+"band_at_middle_l_t_r_b": [
+38,
+34,
+38,
+35
+],
+"top_band_plain_thickness": 34.0,
+"left_band_plain_thickness": 38.0,
+"top_thickness_run_x": [
+154,
+1382,
+1229
+],
+"side_thickness_run_y": [
+152,
+872,
+721
+],
+"corner_extent_from_outline_x_left_right": [
+106,
+105
+],
+"corner_extent_y_top_bottom": [
+100,
+96
+],
+"top_edge_profile_sd": 10.5,
+"top_edge_max_local_dev": 23.5,
+"top_edge_slow_range": 18.4,
+"bottom_edge_profile_sd": 6.82,
+"bottom_edge_max_local_dev": 16.7,
+"bottom_edge_slow_range": 12.2,
+"left_edge_profile_sd": 9.1,
+"left_edge_max_local_dev": 20.5,
+"left_edge_slow_range": 17.7,
+"right_edge_profile_sd": 6.78,
+"right_edge_max_local_dev": 13.7,
+"right_edge_slow_range": 8.6,
+"corner_box": 106,
+"corner_shape_IoU_vs_TL_TR_BL_BR": [
+0.996,
+0.969,
+0.973
+],
+"corner_lum_corr_vs_TL": [
+0.881,
+-0.036,
+-0.048
+],
+"edge_px": 0,
+"edge_px_pinkish": 0,
+"piece_px_pinkish": 2729
+}

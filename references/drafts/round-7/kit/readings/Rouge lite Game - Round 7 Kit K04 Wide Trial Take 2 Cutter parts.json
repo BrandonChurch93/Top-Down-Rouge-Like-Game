@@ -1,0 +1,1800 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K04",
+    "source": "Rouge lite Game - Round 7 Kit K04 Wide Trial Take 2 Raw - 2752x1536.png",
+    "take": 2,
+    "size": [
+      2752,
+      1536
+    ],
+    "asked_canvas": [
+      1536,
+      1024
+    ],
+    "key": null,
+    "verdict": "fail",
+    "checks": [
+      {
+        "check": "1 Background key",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "not applicable",
+        "details": "floor painted edge to edge"
+      },
+      {
+        "check": "2 Cut: whole floor stays whole",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "piece",
+        "verdict": "pass",
+        "details": null
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    }
+  },
+  "parts": [
+    {
+      "piece": "floor.iron",
+      "state": "floor",
+      "file": "floor.iron.webp",
+      "picture": "K04",
+      "take": 2,
+      "source": "Rouge lite Game - Round 7 Kit K04 Wide Trial Take 2 Raw - 2752x1536.png",
+      "source_sha256": "def626f490d3daefcc97feb9a6e106b8a4c98445f5b965e4369dc695cab9a3b2",
+      "source_box": [
+        0,
+        0,
+        2752,
+        1536
+      ],
+      "size": [
+        2752,
+        1536
+      ],
+      "asked_size": [
+        1536,
+        1024
+      ],
+      "slices": {
+        "kind": "floor",
+        "source_crop": [
+          0,
+          0,
+          2752,
+          1536
+        ]
+      },
+      "key": null,
+      "checks": [
+        {
+          "check": "3 Fringe",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "no key colour"
+        },
+        {
+          "check": "4 Floor: maximum cell-tone deviation (8x6)",
+          "value": 16.277833938598633,
+          "line": 5.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": {
+            "cell_delta_E": [
+              [
+                16.277999877929688,
+                11.781000137329102,
+                7.051000118255615,
+                3.2160000801086426,
+                1.559000015258789,
+                1.1009999513626099,
+                2.6500000953674316,
+                3.617000102996826
+              ],
+              [
+                14.618000030517578,
+                9.90999984741211,
+                5.677999973297119,
+                2.9000000953674316,
+                0.7080000042915344,
+                2.0380001068115234,
+                2.9779999256134033,
+                3.944000005722046
+              ],
+              [
+                9.53600025177002,
+                7.589000225067139,
+                4.860000133514404,
+                2.2320001125335693,
+                0.5509999990463257,
+                2.371000051498413,
+                3.0450000762939453,
+                4.051000118255615
+              ],
+              [
+                5.184000015258789,
+                4.546999931335449,
+                2.4079999923706055,
+                0.9879999756813049,
+                1.3619999885559082,
+                2.697000026702881,
+                2.1410000324249268,
+                3.7739999294281006
+              ],
+              [
+                0.7239999771118164,
+                0.3400000035762787,
+                0.16899999976158142,
+                1.9559999704360962,
+                2.9059998989105225,
+                4.363999843597412,
+                2.5460000038146973,
+                3.931999921798706
+              ],
+              [
+                3.0859999656677246,
+                3.0829999446868896,
+                3.499000072479248,
+                4.111000061035156,
+                4.168000221252441,
+                4.932000160217285,
+                4.853000164031982,
+                4.557000160217285
+              ]
+            ],
+            "reference_lab": [
+              17.510986328125,
+              2.15625,
+              2.75
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: deepest edge/corner darkening",
+          "value": 4.925537109375,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "L* levels",
+          "verdict": "fail",
+          "details": {
+            "corner_Lstar": [
+              33.7646484375,
+              14.00146484375,
+              14.447021484375,
+              13.006591796875
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: broad seam",
+          "value": 0.3311769962310791,
+          "line": 1.2,
+          "tolerance": 0.12,
+          "unit": "delta E per px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "4 Floor: largest salient coherent region",
+          "value": 9.455765125363373,
+          "line": 0.5,
+          "tolerance": 0.1,
+          "unit": "percent of canvas",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop tone",
+          "value": 13.986845016479492,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop grain",
+          "value": 39.024150877423764,
+          "line": 28.0,
+          "tolerance": 2.0,
+          "unit": "percent relative difference",
+          "verdict": "fail",
+          "details": {
+            "crop_highpass_Lstar_std": [
+              2.5338284969329834,
+              1.5450234413146973
+            ]
+          }
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 1,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "fail",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "Bak",
+                "confidence": 30.1,
+                "contrast": 25.0,
+                "box": [
+                  1389,
+                  0,
+                  25,
+                  24
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Be",
+                "confidence": 47.3,
+                "contrast": 22.94999999999999,
+                "box": [
+                  1454,
+                  0,
+                  21,
+                  22
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "3",
+                "confidence": 39.8,
+                "contrast": 22.0,
+                "box": [
+                  1477,
+                  23,
+                  11,
+                  11
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "es",
+                "confidence": 39.1,
+                "contrast": 21.0,
+                "box": [
+                  1186,
+                  163,
+                  15,
+                  11
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "a",
+                "confidence": 42.8,
+                "contrast": 23.05000000000001,
+                "box": [
+                  1059,
+                  165,
+                  17,
+                  20
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "fe",
+                "confidence": 52.6,
+                "contrast": 28.44999999999999,
+                "box": [
+                  1175,
+                  177,
+                  24,
+                  13
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Be",
+                "confidence": 34.8,
+                "contrast": 21.0,
+                "box": [
+                  1214,
+                  180,
+                  14,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "oe",
+                "confidence": 33.7,
+                "contrast": 20.0,
+                "box": [
+                  1404,
+                  206,
+                  41,
+                  21
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "2",
+                "confidence": 32.1,
+                "contrast": 20.549999999999997,
+                "box": [
+                  1377,
+                  273,
+                  8,
+                  8
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ee",
+                "confidence": 38.1,
+                "contrast": 20.0,
+                "box": [
+                  102,
+                  629,
+                  20,
+                  12
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "et",
+                "confidence": 32.0,
+                "contrast": 27.299999999999955,
+                "box": [
+                  44,
+                  748,
+                  25,
+                  23
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Be",
+                "confidence": 54.5,
+                "contrast": 20.0,
+                "box": [
+                  1183,
+                  831,
+                  12,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "We",
+                "confidence": 47.5,
+                "contrast": 21.0,
+                "box": [
+                  580,
+                  848,
+                  30,
+                  12
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ay",
+                "confidence": 41.3,
+                "contrast": 21.29999999999999,
+                "box": [
+                  874,
+                  844,
+                  12,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ee",
+                "confidence": 35.4,
+                "contrast": 23.0,
+                "box": [
+                  33,
+                  904,
+                  36,
+                  18
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ie",
+                "confidence": 39.1,
+                "contrast": 20.0,
+                "box": [
+                  827,
+                  932,
+                  20,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "a,",
+                "confidence": 36.4,
+                "contrast": 26.0,
+                "box": [
+                  953,
+                  930,
+                  14,
+                  6
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "as",
+                "confidence": 32.7,
+                "contrast": 22.299999999999997,
+                "box": [
+                  1921,
+                  920,
+                  15,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ay",
+                "confidence": 32.0,
+                "contrast": 21.0,
+                "box": [
+                  277,
+                  957,
+                  16,
+                  12
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ie",
+                "confidence": 41.9,
+                "contrast": 21.799999999999976,
+                "box": [
+                  965,
+                  956,
+                  5,
+                  5
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ae",
+                "confidence": 39.8,
+                "contrast": 22.0,
+                "box": [
+                  1243,
+                  998,
+                  20,
+                  10
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "a",
+                "confidence": 41.1,
+                "contrast": 25.0,
+                "box": [
+                  71,
+                  981,
+                  43,
+                  30
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ax",
+                "confidence": 41.3,
+                "contrast": 22.0,
+                "box": [
+                  1031,
+                  992,
+                  27,
+                  17
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ae",
+                "confidence": 33.8,
+                "contrast": 20.949999999999996,
+                "box": [
+                  399,
+                  1003,
+                  26,
+                  27
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Ae",
+                "confidence": 42.3,
+                "contrast": 23.0,
+                "box": [
+                  885,
+                  1034,
+                  11,
+                  9
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Oe",
+                "confidence": 46.6,
+                "contrast": 21.800000000000004,
+                "box": [
+                  276,
+                  1057,
+                  12,
+                  6
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ey,",
+                "confidence": 30.1,
+                "contrast": 26.0,
+                "box": [
+                  1058,
+                  1057,
+                  37,
+                  14
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Le",
+                "confidence": 39.1,
+                "contrast": 22.0,
+                "box": [
+                  224,
+                  1087,
+                  38,
+                  13
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ae",
+                "confidence": 39.8,
+                "contrast": 27.849999999999994,
+                "box": [
+                  1027,
+                  1094,
+                  13,
+                  8
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ee",
+                "confidence": 53.5,
+                "contrast": 25.649999999999977,
+                "box": [
+                  956,
+                  1101,
+                  22,
+                  14
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "fy:",
+                "confidence": 41.6,
+                "contrast": 28.44999999999999,
+                "box": [
+                  64,
+                  1140,
+                  16,
+                  7
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ie",
+                "confidence": 39.5,
+                "contrast": 21.0,
+                "box": [
+                  1108,
+                  1136,
+                  33,
+                  8
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "8",
+                "confidence": 35.5,
+                "contrast": 31.0,
+                "box": [
+                  1140,
+                  1151,
+                  26,
+                  15
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ik",
+                "confidence": 38.8,
+                "contrast": 20.89999999999999,
+                "box": [
+                  975,
+                  1165,
+                  14,
+                  8
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Se",
+                "confidence": 46.3,
+                "contrast": 21.89999999999999,
+                "box": [
+                  1103,
+                  1224,
+                  22,
+                  6
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "i",
+                "confidence": 44.0,
+                "contrast": 27.0,
+                "box": [
+                  0,
+                  1222,
+                  12,
+                  14
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "by",
+                "confidence": 36.3,
+                "contrast": 21.0,
+                "box": [
+                  1120,
+                  1231,
+                  20,
+                  7
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Wie",
+                "confidence": 31.7,
+                "contrast": 23.14999999999999,
+                "box": [
+                  1132,
+                  1376,
+                  24,
+                  5
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "ea",
+                "confidence": 32.5,
+                "contrast": 23.9,
+                "box": [
+                  101,
+                  1412,
+                  14,
+                  8
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "oe",
+                "confidence": 43.3,
+                "contrast": 38.0,
+                "box": [
+                  0,
+                  0,
+                  28,
+                  19
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "pont",
+                "confidence": 40.1,
+                "contrast": 36.0,
+                "box": [
+                  67,
+                  0,
+                  24,
+                  12
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Phe",
+                "confidence": 31.1,
+                "contrast": 27.049999999999997,
+                "box": [
+                  263,
+                  0,
+                  10,
+                  16
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "arte",
+                "confidence": 37.3,
+                "contrast": 32.4,
+                "box": [
+                  416,
+                  0,
+                  15,
+                  7
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "a",
+                "confidence": 39.5,
+                "contrast": 27.64999999999999,
+                "box": [
+                  687,
+                  8,
+                  12,
+                  9
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "x",
+                "confidence": 74.6,
+                "contrast": 23.75,
+                "box": [
+                  1407,
+                  16,
+                  7,
+                  8
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "the",
+                "confidence": 45.3,
+                "contrast": 22.0,
+                "box": [
+                  1514,
+                  0,
+                  9,
+                  17
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Gis",
+                "confidence": 30.3,
+                "contrast": 20.0,
+                "box": [
+                  1526,
+                  0,
+                  13,
+                  17
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Ge",
+                "confidence": 32.1,
+                "contrast": 20.0,
+                "box": [
+                  1915,
+                  2,
+                  16,
+                  18
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Be",
+                "confidence": 36.2,
+                "contrast": 26.199999999999996,
+                "box": [
+                  442,
+                  25,
+                  11,
+                  9
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "tee",
+                "confidence": 42.0,
+                "contrast": 28.0,
+                "box": [
+                  1189,
+                  21,
+                  16,
+                  8
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "aye",
+                "confidence": 39.6,
+                "contrast": 30.450000000000003,
+                "box": [
+                  508,
+                  32,
+                  21,
+                  12
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 38.4,
+                "contrast": 35.0,
+                "box": [
+                  535,
+                  33,
+                  24,
+                  25
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "os",
+                "confidence": 30.9,
+                "contrast": 22.0,
+                "box": [
+                  748,
+                  59,
+                  11,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "eee",
+                "confidence": 32.4,
+                "contrast": 22.0,
+                "box": [
+                  1817,
+                  39,
+                  23,
+                  26
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "BY",
+                "confidence": 43.4,
+                "contrast": 33.0,
+                "box": [
+                  61,
+                  67,
+                  14,
+                  15
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "oS",
+                "confidence": 47.1,
+                "contrast": 35.0,
+                "box": [
+                  200,
+                  56,
+                  26,
+                  23
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Pe",
+                "confidence": 47.9,
+                "contrast": 23.549999999999983,
+                "box": [
+                  1431,
+                  80,
+                  15,
+                  10
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 32.0,
+                "contrast": 37.0,
+                "box": [
+                  85,
+                  55,
+                  39,
+                  46
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "a",
+                "confidence": 35.7,
+                "contrast": 24.800000000000004,
+                "box": [
+                  1231,
+                  96,
+                  13,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 30.3,
+                "contrast": 21.0,
+                "box": [
+                  1584,
+                  84,
+                  18,
+                  15
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "oe",
+                "confidence": 39.7,
+                "contrast": 37.44999999999999,
+                "box": [
+                  107,
+                  92,
+                  36,
+                  32
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Sp",
+                "confidence": 34.5,
+                "contrast": 32.0,
+                "box": [
+                  250,
+                  112,
+                  19,
+                  19
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Ris",
+                "confidence": 38.2,
+                "contrast": 23.75,
+                "box": [
+                  655,
+                  108,
+                  22,
+                  13
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "eae",
+                "confidence": 34.9,
+                "contrast": 37.0,
+                "box": [
+                  107,
+                  129,
+                  30,
+                  13
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "oh",
+                "confidence": 36.8,
+                "contrast": 25.849999999999994,
+                "box": [
+                  199,
+                  128,
+                  24,
+                  21
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "os",
+                "confidence": 47.8,
+                "contrast": 21.0,
+                "box": [
+                  621,
+                  141,
+                  29,
+                  26
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "rae",
+                "confidence": 33.5,
+                "contrast": 20.85,
+                "box": [
+                  1494,
+                  139,
+                  17,
+                  12
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Sa",
+                "confidence": 32.3,
+                "contrast": 20.0,
+                "box": [
+                  1389,
+                  167,
+                  24,
+                  9
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "es:",
+                "confidence": 44.8,
+                "contrast": 34.39999999999998,
+                "box": [
+                  129,
+                  201,
+                  23,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ay",
+                "confidence": 34.8,
+                "contrast": 26.0,
+                "box": [
+                  169,
+                  214,
+                  10,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ag",
+                "confidence": 43.8,
+                "contrast": 32.0,
+                "box": [
+                  305,
+                  222,
+                  19,
+                  9
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "is",
+                "confidence": 41.6,
+                "contrast": 26.39999999999999,
+                "box": [
+                  232,
+                  247,
+                  13,
+                  9
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Te:",
+                "confidence": 32.2,
+                "contrast": 30.0,
+                "box": [
+                  248,
+                  240,
+                  25,
+                  6
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "un",
+                "confidence": 32.6,
+                "contrast": 31.69999999999999,
+                "box": [
+                  71,
+                  265,
+                  14,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "eu",
+                "confidence": 37.2,
+                "contrast": 37.0,
+                "box": [
+                  183,
+                  280,
+                  36,
+                  23
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "BSS",
+                "confidence": 31.5,
+                "contrast": 35.35000000000002,
+                "box": [
+                  105,
+                  305,
+                  34,
+                  21
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 36.3,
+                "contrast": 20.35,
+                "box": [
+                  575,
+                  320,
+                  22,
+                  7
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 44.6,
+                "contrast": 20.0,
+                "box": [
+                  1234,
+                  320,
+                  25,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Si",
+                "confidence": 35.5,
+                "contrast": 21.25,
+                "box": [
+                  543,
+                  385,
+                  14,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "G",
+                "confidence": 36.4,
+                "contrast": 34.849999999999966,
+                "box": [
+                  150,
+                  428,
+                  16,
+                  24
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "5",
+                "confidence": 37.8,
+                "contrast": 33.39999999999998,
+                "box": [
+                  0,
+                  475,
+                  9,
+                  13
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "of",
+                "confidence": 35.0,
+                "contrast": 25.549999999999997,
+                "box": [
+                  251,
+                  555,
+                  30,
+                  21
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "toy",
+                "confidence": 40.3,
+                "contrast": 24.0,
+                "box": [
+                  76,
+                  669,
+                  16,
+                  11
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 37.0,
+                "contrast": 26.549999999999983,
+                "box": [
+                  13,
+                  759,
+                  15,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "(4",
+                "confidence": 38.4,
+                "contrast": 31.0,
+                "box": [
+                  93,
+                  811,
+                  18,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "as",
+                "confidence": 35.6,
+                "contrast": 25.34999999999991,
+                "box": [
+                  415,
+                  805,
+                  38,
+                  23
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "as",
+                "confidence": 39.1,
+                "contrast": 25.0,
+                "box": [
+                  53,
+                  835,
+                  39,
+                  30
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Pe",
+                "confidence": 38.0,
+                "contrast": 20.0,
+                "box": [
+                  252,
+                  889,
+                  23,
+                  18
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ae",
+                "confidence": 48.2,
+                "contrast": 25.0,
+                "box": [
+                  25,
+                  919,
+                  24,
+                  23
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ee",
+                "confidence": 30.2,
+                "contrast": 24.0,
+                "box": [
+                  87,
+                  922,
+                  17,
+                  19
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "a",
+                "confidence": 50.9,
+                "contrast": 38.0,
+                "box": [
+                  147,
+                  923,
+                  32,
+                  27
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ee",
+                "confidence": 32.0,
+                "contrast": 21.450000000000003,
+                "box": [
+                  479,
+                  978,
+                  28,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ne",
+                "confidence": 35.5,
+                "contrast": 24.0,
+                "box": [
+                  1007,
+                  1064,
+                  24,
+                  24
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "is",
+                "confidence": 31.1,
+                "contrast": 27.049999999999997,
+                "box": [
+                  77,
+                  1205,
+                  10,
+                  8
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "aN",
+                "confidence": 30.4,
+                "contrast": 22.75,
+                "box": [
+                  118,
+                  1241,
+                  18,
+                  17
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ie,",
+                "confidence": 30.7,
+                "contrast": 22.0,
+                "box": [
+                  2707,
+                  1376,
+                  26,
+                  20
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "as",
+                "confidence": 43.2,
+                "contrast": 21.0,
+                "box": [
+                  402,
+                  1423,
+                  14,
+                  13
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "By",
+                "confidence": 37.9,
+                "contrast": 20.0,
+                "box": [
+                  2683,
+                  1483,
+                  19,
+                  20
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "NCR",
+                "confidence": 36.4,
+                "contrast": 29.0,
+                "box": [
+                  1223,
+                  0,
+                  64,
+                  15
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "NAC",
+                "confidence": 33.7,
+                "contrast": 26.0,
+                "box": [
+                  1274,
+                  0,
+                  26,
+                  25
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "RON",
+                "confidence": 31.7,
+                "contrast": 22.0,
+                "box": [
+                  1439,
+                  0,
+                  90,
+                  28
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ee",
+                "confidence": 42.0,
+                "contrast": 22.0,
+                "box": [
+                  1381,
+                  53,
+                  266,
+                  43
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ee",
+                "confidence": 30.8,
+                "contrast": 24.0,
+                "box": [
+                  689,
+                  49,
+                  331,
+                  33
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "a",
+                "confidence": 33.5,
+                "contrast": 20.0,
+                "box": [
+                  1646,
+                  96,
+                  269,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Aa",
+                "confidence": 38.7,
+                "contrast": 22.0,
+                "box": [
+                  1125,
+                  183,
+                  74,
+                  25
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "pee",
+                "confidence": 33.4,
+                "contrast": 20.799999999999997,
+                "box": [
+                  2044,
+                  226,
+                  39,
+                  15
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "a",
+                "confidence": 50.3,
+                "contrast": 20.0,
+                "box": [
+                  1165,
+                  201,
+                  72,
+                  16
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ON",
+                "confidence": 30.5,
+                "contrast": 20.0,
+                "box": [
+                  1339,
+                  207,
+                  56,
+                  20
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Va",
+                "confidence": 48.2,
+                "contrast": 21.89999999999999,
+                "box": [
+                  1824,
+                  266,
+                  14,
+                  13
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "toe",
+                "confidence": 35.7,
+                "contrast": 35.34999999999991,
+                "box": [
+                  5,
+                  460,
+                  78,
+                  13
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "es",
+                "confidence": 36.4,
+                "contrast": 23.399999999999977,
+                "box": [
+                  2497,
+                  585,
+                  21,
+                  13
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "eee",
+                "confidence": 41.2,
+                "contrast": 32.05,
+                "box": [
+                  81,
+                  495,
+                  58,
+                  20
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "oe",
+                "confidence": 40.0,
+                "contrast": 28.0,
+                "box": [
+                  33,
+                  533,
+                  47,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "age",
+                "confidence": 44.5,
+                "contrast": 22.0,
+                "box": [
+                  339,
+                  554,
+                  36,
+                  15
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "eee",
+                "confidence": 30.6,
+                "contrast": 28.0,
+                "box": [
+                  3,
+                  701,
+                  88,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ae",
+                "confidence": 39.3,
+                "contrast": 33.0,
+                "box": [
+                  138,
+                  808,
+                  80,
+                  13
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "eG",
+                "confidence": 38.4,
+                "contrast": 22.0,
+                "box": [
+                  294,
+                  810,
+                  137,
+                  32
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "we",
+                "confidence": 49.5,
+                "contrast": 20.599999999999994,
+                "box": [
+                  1893,
+                  898,
+                  21,
+                  9
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ge",
+                "confidence": 32.9,
+                "contrast": 20.0,
+                "box": [
+                  280,
+                  889,
+                  57,
+                  45
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "a",
+                "confidence": 38.6,
+                "contrast": 24.049999999999955,
+                "box": [
+                  164,
+                  913,
+                  30,
+                  14
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "i",
+                "confidence": 30.9,
+                "contrast": 21.049999999999997,
+                "box": [
+                  1833,
+                  993,
+                  6,
+                  20
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "je:",
+                "confidence": 34.8,
+                "contrast": 27.0,
+                "box": [
+                  116,
+                  934,
+                  39,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ae",
+                "confidence": 30.2,
+                "contrast": 27.0,
+                "box": [
+                  115,
+                  963,
+                  55,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ui",
+                "confidence": 46.3,
+                "contrast": 20.0,
+                "box": [
+                  133,
+                  993,
+                  58,
+                  22
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "pea",
+                "confidence": 32.2,
+                "contrast": 20.0,
+                "box": [
+                  384,
+                  1003,
+                  60,
+                  31
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ge",
+                "confidence": 39.9,
+                "contrast": 20.0,
+                "box": [
+                  920,
+                  1070,
+                  79,
+                  22
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "a",
+                "confidence": 41.4,
+                "contrast": 21.0,
+                "box": [
+                  1117,
+                  1107,
+                  17,
+                  12
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "ee",
+                "confidence": 46.1,
+                "contrast": 21.0,
+                "box": [
+                  1223,
+                  1114,
+                  21,
+                  14
+                ]
+              }
+            ],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "floor",
+            "source_crop": [
+              0,
+              0,
+              2752,
+              1536
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

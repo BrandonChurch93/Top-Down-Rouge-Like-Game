@@ -1,0 +1,26 @@
+K04 wide trial take 3 (crop handed in, default model): quick readings, look_developer_a. The cutter's readings count.
+CUTTER (kitcut7 proved pack): PASS on every line.
+- Cell tone 0.385 against 5.000.
+- Edge/corner darkening 0.214 against 4.000.
+- Seam 0.203 against 1.200.
+- Salient region 0.000.
+- Far-apart tone 0.136.
+- Far-apart grain 5.139% against 28%.
+- OCR 0 tokens.
+- Slices pass.
+MINE (floorcheck): grid L* 10.44-10.71, spread 0.27, mean 10.57. Edges are within 0.20 of the centre and corners within 0.54. No seam or object seen.
+Colour: L* 10.57, a* 1.36, b* 3.16. The UI17-1 iron patch reads L* 12.07, a* 1.96, b* 3.20, so about 1.6 dE darker.
+SIZE: 1672 x 941 came back, not the 2172 px-wide shape. It is narrower than the 2202 px a 734 pt button needs at 3 px per pt.
+GRAIN (MEASURED; grain2.py is in this tar). Method B uses 64 px tiles and sigma 1-8, so UI17-1's small field can be measured too. Median band sigma:
+- UI17-1 bare iron field, at its drawn size: 2.75 px (4 tiles only; small sample). UI17-1 empty slot interior: 2.23 px (1 tile).
+- K04 take 1: 1.62 px.
+- K04 wide take 1: 2.27 px.
+- K04 wide take 2: 1.84 px.
+- K04 wide take 3: 1.91 px.
+Method A uses the centre 896 px square and sigma 1-24, which includes the broad mottling; UI17-1's field is too small for it:
+- K04 take 1: 1.82 px.
+- Wide take 1: 4.33 px.
+- Wide take 2: 3.48 px.
+- Wide take 3: 2.23 px.
+CORRECTION to my 2:16 grain line: the "2.5-3 times" was method A, which is driven by the broad blotches. At crackle scale (method B), wide take 1 is 1.4 times take 1 (2.27 against 1.62 px). The wide canvas is coarser at both scales, but by 1.4 times at the crackle and 2.4 times at the mottling.
+SEEN (1:1 strip attached, brightened 3x; left to right UI17-1 field, K04 t1, wide t3): take 3 has a fine curling-hair grain close to UI17-1's field. K04 take 1's crackle is denser and more leather-like.

@@ -1,0 +1,32 @@
+K15 Take 1 log (all 4 pieces on one picture)
+Time (America/Boise): Mon Nov 30 02:11:00 MST 2026
+Picture: K15 (tab:unselected, tab:selected, pips:square_filled, pips:square_empty on flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K15 Take 1 Raw - 1536x1024.png
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: default model (model unset), aspect_ratio=4:3, background=opaque, 1 reference image
+Size asked: 1536 x 1024 (tabs 1440 x 294, square pips 180 x 180)
+Size returned: 1536 x 1024 (untouched raw PNG)
+Failed calls: 0
+
+Full words sent:
+A brand-new standalone 2D fantasy-RPG UI asset sprite sheet on a completely flat, solid pure magenta (#FF00FF) landscape canvas (target 1536 x 1024 px), containing EXACTLY FOUR separate, completely blank metallic UI kit pieces arranged in three clean rows with wide flat magenta space around every piece. Use image 1 strictly as a material and metal-craft style reference: match the exact hammered dark charcoal-iron, warm burnished gold, crisp beveled rims, thin gold accent lines, and subtle wear of image 1; change nothing about the style, and keep every piece 100% blank with zero text. EXACT LAYOUT OF THE 4 PIECES (well separated by at least 60 pixels of solid #FF00FF magenta on every side and between pieces; nothing touches another piece or the canvas edge): 1. Top row — unselected tab plate (horizontal bar about 1440 x 294 px, width-to-height ratio about 4.9:1, spanning about 90% of canvas width): dark weathered hammered charcoal-iron face, beveled dark steel outer rim with a thin warm gold inner accent line, small crisp 45-degree chamfered corners at the left and right ends, NO rivets, perfectly straight level parallel top and bottom edges, and one long completely plain, empty unbroken middle run (over 92% of the bar length) between compact symmetric mirror-image end caps. 2. Middle row — selected tab plate (EXACT SAME SIZE, WIDTH, HEIGHT, AND OUTER SILHOUETTE as the top unselected tab plate, about 1440 x 294 px, aligned directly beneath it): warm hammered burnished gold metallic face, dark beveled iron-and-gold outer rim with crisp thin inner border line, matching small 45-degree chamfered corners, NO rivets, perfectly straight level parallel top and bottom edges, and one long completely plain, empty unbroken middle run between compact symmetric mirror-image end caps. 3. Bottom row, left — filled square rank pip (small crisp square icon, about 180 x 180 px, roughly 1/8 the width of the tabs): a flat front-facing square beveled dark iron bezel framing a bright warm burnished gold hammered square center. 4. Bottom row, right (separated from the filled square by generous flat magenta) — empty square rank pip (EXACT SAME SIZE AND OUTER BEZEL OUTLINE as the filled square, about 180 x 180 px): matching square beveled dark iron bezel framing a dark recessed empty charcoal-iron square center. ORTHOGRAPHIC CUTOUT: Flat straight-on front view like a flatbed scan, perfectly level and square to the frame: no tilt, no curve, no perspective, no depth of field. Soft light from the upper left matching image 1. Every piece ends cleanly in a crisp hard dark outer outline directly against pure flat #FF00FF magenta, with ZERO drop shadow, ZERO cast shadow, ZERO glow, ZERO sparkles, ZERO dust, ZERO text, ZERO letters, ZERO numbers, ZERO icons, and ZERO extra objects anywhere.
+
+Official kitcut7.py run (MEASURED):
+- kitcut7.py returned FAIL on Check 1: "four 8x8 key corners: reading 34.000; line 2.000 RGB levels" (corner medians [249,2,251], [252,3,251], [250,3,250], [251,3,251] against literal [255,0,255]).
+- Because kitcut7.py uses a 3-RGB-level key band, the entire flat magenta background stayed foreground (source box [0, 0, 1536, 1024], 1 connected component, 926,374 key-hue pixels), causing cascading fails on checks 2, 3, 4, and 6. The exact same Check 1 failure (35-37 RGB levels) occurred when running kitcut7.py on K13a Take 1 and K13b Take 2.
+
+Independent chroma-key readings at tol=50 from #FF00FF (MEASURED):
+1. Four corners (20x20 mean RGB): TL (249.4, 3.1, 250.1), TR (250.7, 3.4, 250.5), BL (248.8, 3.2, 249.4), BR (250.4, 3.2, 250.0); uniform within 1.9 RGB units across all four corners, zero watermark.
+2. Piece count: exactly 4 clean pieces (0 tiny specks at tol=50 and tol=80).
+   - tab:unselected (dark iron): bbox (61,127)-(1474,319), 1414 x 193 px (ratio 7.33:1), margins L=61 R=61 T=127.
+   - tab:selected (gold): bbox (61,413)-(1474,605), 1414 x 193 px (ratio 7.33:1), identical bbox width/height/x to the pixel, aligned silhouette IoU 0.9972 vs unselected tab.
+   - pips:square_filled (gold): bbox (339,700)-(576,938), 238 x 239 px (ratio 1.00:1), margin B=85.
+   - pips:square_empty (dark iron): bbox (959,700)-(1196,938), 238 x 239 px (ratio 1.00:1), identical size/y and mirrored x margins L=339/R=339, aligned silhouette IoU 0.9999 vs filled pip.
+   - Gaps: tab-to-tab 93 px, tab2-to-pips 94 px, pip-to-pip 382 px (all well above 48 px floor).
+3. Fringe test (kitcut7 hue band +-18 deg around 300, S>=0.22, V>=0.20, after 2 px / 3 px erosion): tab:unselected 0/0 px, tab:selected 3/3 px, pips:square_filled 4/4 px, pips:square_empty 0/0 px.
+4. Plain run and edges: middle 70% top/bottom span 1/0 px on both tabs and 0/0 px on both pips. Each tab chamfer is 46 px on each side -> plain middle run = 1302 px at 193 px height, ratio run/height = 6.75 (exceeds ordered ratio 1369/294 = 4.66 by 45%; covers 351 pt at 52 pt height against 220 pt iPad / 308 px computer).
+5. Mirror caps (left vs flipped right): tab:unselected IoU 0.9994 (MAE 11.29), tab:selected IoU 0.9975 (MAE 22.35), pips:square_filled IoU 0.9994 (MAE 16.65), pips:square_empty IoU 0.9995 (MAE 12.16).
+6. Reading check (visual): 0 letters, numbers, words, symbols, icons, glow, shadows, or marks anywhere.
+
+Face comparison note (per root 2:12 AM note):
+Both K13a Take 1 and K15 Take 1 were generated with the word "hammered" before root's 2:12 AM note arrived, so their gold faces (K13a plate, K15 selected tab, K15 filled square pip) show slightly stronger hammered-metal facets than UI17-1's smoother fine-speckled Begin Run gold face. Not retaking for taste; ready to paint a smoother-gold take without "hammered" if root asks.

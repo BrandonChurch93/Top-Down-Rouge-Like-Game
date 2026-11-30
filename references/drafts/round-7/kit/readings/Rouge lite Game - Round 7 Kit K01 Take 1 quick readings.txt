@@ -1,0 +1,13 @@
+K01 take 1, quick readings by look_developer_a (framecheck_a.py, cut on alpha > 128 because the raw has no key colour). The cutter's readings are the ones that count.
+MEASURED:
+- Check 1 (background corners one flat colour, the key): FAIL as written. The corners are see-through (alpha 0); the colour stored under them is brown (79,63,51), not #FF00FF.
+- Alpha: 0 on 1,205,301 px; 1-127 on 176,253; 128-253 on 191,284; 254-255 on 26. No pixel is fully opaque (max 254).
+- Faint ghost in the middle: 12.1% of the opening's pixels have alpha 1 to 19 (max 19). Invisible on magenta (see the viewing copy), but present in the raw.
+- Pieces (alpha > 128): 1, no specks. Frame box x 80-1455, y 65-957, so 1376 x 893 against 1440 x 928 asked. Margins 80, 65, 80, 66 px (48 needed): pass.
+- Band at the middle of each side: 42, 41, 42, 41 px. Opening x 133-1403, y 119-903.
+- Plain straight edge (band thickness steady within 2 px): top x 206-1330 = 1125 px against 1224 asked; sides y 174-851 = 678 px against 712 asked. So on my proxy, check 4 falls short by 99 px and 34 px. The cutter's low-change reading may differ.
+- Corner pieces: 125-126 px along the top, 106-109 px down the sides (about 108 asked).
+- Corner mirror (outline, flipped to the top-left): IoU 0.985 (TR), 0.984 (BL), 0.988 (BR). Shading is lit from the upper left, so flipped brightness matches only TR (r 0.82; BL -0.15, BR -0.10). That is expected from the light, not a different shape.
+- Edge plainness: brightness profile along each band, sd 6.5 to 8.8 (0-255); largest local deviation 14.7 to 18.5; no rivet, gem or ornament on any straight edge (by eye too).
+- Pink: 0 pixels with alpha > 128 in the magenta hue band.
+- By eye: four alike corner blocks, each with one brass rivet; a thin gold inner line with chamfered inner corners; no letters, seal, laurel, glow or tilt. The iron reads lighter grey than UI17-1's iron (reading only).

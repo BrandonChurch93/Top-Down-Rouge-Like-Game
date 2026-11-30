@@ -1,0 +1,11 @@
+K04 take 1, quick readings by look_developer_a (floorcheck.py, CIE L* 0-100). The cutter's readings are the ones that count.
+MEASURED:
+- 4 x 4 grid of cells, mean L*: spread 0.44 (min 12.40, max 12.84), sd 0.12. Whole-picture mean L* 12.60.
+  row 1: 12.79 12.69 12.84 12.70 / row 2: 12.54 12.59 12.68 12.57 / row 3: 12.55 12.60 12.65 12.67 / row 4: 12.47 12.50 12.41 12.40
+- Edges and corners (64 px bands) minus the centre half: top +0.09, bottom -0.37, left -0.18, right -0.16; corners TL -0.21, TR -0.09, BL -0.46, BR -0.62. No band is more than 0.62 L* darker than the centre.
+- Best-fit plane over 32 px blocks: +0.01 L* across the width, -0.37 L* top to bottom (slightly darker at the bottom).
+- Seam search: largest jump between adjacent column means 0.72 L* (median 0.48); between adjacent row means 0.79 (median 0.45). No step stands out from the grain.
+- 32 px blocks beyond 3 sd of the block means: 5 of 1536, each within 1.7 L* of the mean (13.9 to 14.3, one 11.3). Looked at by eye at 1:1: grain, not objects.
+- Colour: mean a* 1.30, b* 3.44. The UI17-1 field (plain patch x 88-146, y 327-655): L* 12.07, a* 1.96, b* 3.20.
+- By eye (MEASURED by looking, full picture and the top-left quarter at 1:1): even dark brown-black surface with fine hairline crackle like leather; no frame, rivet, seam, object, letter-like mark, glow or vignette.
+UNKNOWN: whether the crackle reads as "iron and leather" rather than leather only; that is a look question for root, not a cutter check.

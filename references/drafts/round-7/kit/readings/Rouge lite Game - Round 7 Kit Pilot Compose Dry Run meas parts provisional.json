@@ -1,0 +1,76 @@
+{
+ "button.gold": {
+  "kind": "plate",
+  "effect": "glow_gold",
+  "effect_shadow": true,
+  "label": "dark",
+  "file": "button.gold.png",
+  "size": [
+   2024,
+   258
+  ],
+  "caps": [
+   90,
+   96
+  ],
+  "run": 1838
+ },
+ "button.iron": {
+  "kind": "plate",
+  "effect_shadow": true,
+  "file": "button.iron.png",
+  "size": [
+   1985,
+   180
+  ],
+  "caps": [
+   62,
+   61
+  ],
+  "run": 1862
+ },
+ "button.iron.way2": {
+  "copy_of": "button.iron",
+  "face_from": "floor.iron"
+ },
+ "floor.iron": {
+  "kind": "floor",
+  "px_per_pt": 2.0,
+  "file": "floor.iron.png",
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ "floor.parchment": {
+  "kind": "floor",
+  "px_per_pt": 2.0,
+  "file": "floor.parchment.png",
+  "size": [
+   1536,
+   1024
+  ]
+ },
+ "panel.frame": {
+  "kind": "frame",
+  "slice_pt": 35,
+  "floor": "floor.iron",
+  "floor_inset": 0.3,
+  "effect": "panel_shadow",
+  "file": "panel.frame.png",
+  "size": [
+   1440,
+   918
+  ],
+  "slice": {
+   "left": 108,
+   "top": 108,
+   "right": 108,
+   "bottom": 108
+  },
+  "run": [
+   1224,
+   702
+  ]
+ }
+}

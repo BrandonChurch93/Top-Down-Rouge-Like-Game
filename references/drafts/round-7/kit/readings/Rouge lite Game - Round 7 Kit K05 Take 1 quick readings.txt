@@ -1,0 +1,10 @@
+K05 take 1, quick readings by look_developer_a (floorcheck.py, CIE L* 0-100). The cutter's readings are the ones that count.
+MEASURED:
+- 4 x 4 grid of cells, mean L*: spread 1.09 (min 74.55, max 75.64), sd 0.32. Whole-picture mean L* 75.27. The top row of cells is the darkest.
+  row 1: 74.87 74.55 74.72 75.03 / row 2: 75.47 75.58 75.45 75.13 / row 3: 75.59 75.52 75.64 75.58 / row 4: 75.37 75.34 75.24 75.28
+- Darker top edge: in 16 px strips from the top, minus the centre: -2.60, -1.93, -1.55, -1.18, -0.73, then within 1.0 L*. The left edge's first 16 px are -1.12, and the bottom and right stay within 0.91. The corners in 64 px squares: TL -2.39, TR -1.33, BL -0.73, BR -0.45. The 10 of 1536 32 px blocks beyond 3 sd are all in the top 64 px.
+- Best-fit plane: -0.04 L* across the width, +0.77 L* top to bottom (lighter toward the bottom).
+- Seam search: largest jump between adjacent column means 0.85 L* (median 0.49); between adjacent row means 0.98 at row 7 (the darker top band; median 0.53). No seam elsewhere.
+- Colour: mean a* 11.74, b* 43.35. The UI17-1 parchment (plain patch x 830-900, y 560-640): L* 71.71, a* 10.24, b* 33.23. So this take is about 3.6 L* lighter and about 10 b* more yellow-orange than the reference patch (dE76 about 10.8). Reading only.
+- By eye (MEASURED by looking, full picture): even mottled parchment, no fold, stain, object, frame, letter-like mark or glow. The darker top strip is faint at full view.
+Open: whether the top 64 px fails "no darker edges". There is no tolerance in the order. If it fails, code can crop the top 64 px away (1536 x 960 left), or I paint take 2 the same way.

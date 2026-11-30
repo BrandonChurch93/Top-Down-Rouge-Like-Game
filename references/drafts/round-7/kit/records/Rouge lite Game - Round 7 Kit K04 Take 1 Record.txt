@@ -1,0 +1,13 @@
+K04 floor.iron, take 1. look_developer_a.
+Time: called 01:59:40 MT, returned about 02:00:40 MT, Mon Nov 30, 2026 (TZ=America/Boise date).
+Generator: generate_image with the model left to the tool's default (the model's name is not reported: UNKNOWN). No other settings. Aspect asked 4:3 (the tool offers no 3:2). Size asked in the words 1536 x 1024. Size returned 1536 x 1024 RGB (MEASURED).
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" from the pack. Nothing else.
+Failed calls: none. Takes so far: 1.
+Words sent, exactly:
+----
+Image 1 is the look reference, a game interface kit sheet: match this metal, gold line, rivets and wear; change nothing about the style. The material to paint is only its dark field: the plain dark iron and leather surface inside the large panel at the upper left, between the words.
+
+Paint one game interface surface texture. Fill the whole picture, edge to edge, with that plain dark iron and leather surface. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no bright patch. No seams, no objects, no frame, no border, no rivets, no gold line, no panel edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Landscape picture, 1536 x 1024 pixels.
+----
+Built from: section 6 lines 1, 5 (no writing), 7, 8, 11 and 13. Lines 2, 3, 4, 6, 9, 10, 12 do not apply to a floor. Added by me: "the material to paint is only its dark field ... inside the large panel at the upper left, between the words"; "no vignette, no bright patch"; "no border, no gold line, no panel edge"; "a crop from any part of the picture looks like a crop from any other part"; and the light line was turned into "fine surface relief lit softly from the upper left", so the brief's upper-left light does not become a lighting gradient across the floor.
+What did not work in the order's words: nothing failed on this take. One possible conflict, flagged: "light from the upper left" (brief) against "even light, no darker edges or corners" (line 11). I kept the light as relief only.

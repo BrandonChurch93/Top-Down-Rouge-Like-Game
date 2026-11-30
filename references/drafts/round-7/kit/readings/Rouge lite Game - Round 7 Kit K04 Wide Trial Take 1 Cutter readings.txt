@@ -1,0 +1,17 @@
+K04 take 1: FAIL
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K04 Wide Trial Take 1 Raw - 2752x1536.png; actual 2752 x 1536; asked [1536, 1024]; box coordinates are half-open.
+
+1 Background key: not applicable; reading None; line None; tolerance None
+2 Cut: whole floor stays whole: pass; reading 1; line 1; tolerance 0 piece
+
+floor.iron.webp [2752, 1536], source box [0, 0, 2752, 1536]; fail
+3 Fringe: not applicable; reading None; line None; tolerance None
+4 Floor: maximum cell-tone deviation (8x6): fail; reading 5.746; line 5.000; tolerance 0.400 delta E
+4 Floor: deepest edge/corner darkening: fail; reading 5.621; line 4.000; tolerance 0.400 L* levels
+4 Floor: broad seam: pass; reading 0.205; line 1.200; tolerance 0.120 delta E per px
+4 Floor: largest salient coherent region: pass; reading 0.113; line 0.500; tolerance 0.100 percent of canvas
+5 Floor: far-apart crop tone: pass; reading 2.020; line 4.000; tolerance 0.400 delta E
+5 Floor: far-apart crop grain: pass; reading 1.526; line 28.000; tolerance 2.000 percent relative difference
+6 Reading: OCR: tie; reading 1; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'floor', 'source_crop': [0, 0, 2752, 1536]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px

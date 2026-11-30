@@ -1,0 +1,13 @@
+K04 wide trial take 1: quick readings (look_developer_a). The cutter's readings are the ones that count; they are included here as cutter_K04W_t1/.
+CUTTER (kitcut7 proved pack, run here; calibration from its --controls, all controls behaved): K04 take 1 wide FAIL.
+- 4 maximum cell-tone deviation (8x6): 5.746 against line 5.000, tolerance 0.400 dE. FAIL.
+- 4 deepest edge/corner darkening: 5.621 against line 4.000, tolerance 0.400 L*. FAIL.
+- seam 0.205 pass; salient region 0.113 pass; far-apart tone 2.020 pass; far-apart grain 1.526 pass.
+- 6 OCR: tie (1 token). Slices pass.
+- For comparison, the same cutter on my K04 take 1 (1536x1024) gave TIE, with OCR 3 tokens and every floor line a pass.
+MINE (floorcheck, MEASURED): 4x4 grid L* 11.91-16.84, spread 4.93, mean 14.72. Edges against the centre: top -4.09, bottom -4.86, left -6.04, right -4.44. Corners -6.5 to -9.6. This is a vignette.
+MEASURED: colour mean L* 14.72, a* 2.70, b* 2.65. The UI17-1 iron patch reads L* 12.07, a* 1.96, b* 3.20.
+SCREEN COPY: partial, MEASURED plus seen. A faint lighter panel shape sits at the upper left, x about 240-1100 and y 150-1300, reading L* 16.79 against 15.66 on the right. A darker vertical band at x 1120-1220 reads L* 14.74. It echoes UI17-1's large upper-left panel and its edge. No words, buttons, gold lines or rivets were copied.
+GRAIN SIZE against take 1 (MEASURED, centre 960 px square, difference-of-Gaussian band energy): take 1's median band is sigma 1.5-2 px; the wide take's is sigma 4-6 px. The wide crackle is about 2.5-3 times larger in pixels, more than the 1.79 times canvas growth (2752/1536). Fine pixel energy fell from 0.218 to 0.094.
+SEEN: take 1 crackle cells are about 10-20 px; wide cells are about 40-80 px with soft blotches (side-by-side crop attached, 1:1, brightened 3x). The wide crackle is larger with the canvas, not the same size.
+NEXT: take 2, the last try. Same floor words plus "no lighter or darker rectangles or panel shapes; edges and corners as light as the middle".

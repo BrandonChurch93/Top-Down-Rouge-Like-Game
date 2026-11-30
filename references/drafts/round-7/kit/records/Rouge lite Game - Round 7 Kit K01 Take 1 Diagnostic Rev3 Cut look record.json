@@ -1,0 +1,2750 @@
+[
+  {
+    "piece": "panel.frame",
+    "state": "frame",
+    "file": "unassigned.01.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reference_UI17_1_box": [
+      48,
+      48,
+      750,
+      632
+    ],
+    "reference_swatch_px": [
+      90,
+      53,
+      230,
+      63
+    ],
+    "reason": "piece does not supply the same size drawn swatch"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.02.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.03.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.04.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.05.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.06.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.07.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.08.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.09.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.10.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.11.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.12.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.13.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.14.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.15.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.16.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.17.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.18.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.19.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.20.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.21.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.22.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.23.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.24.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.25.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.26.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.27.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.28.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.29.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.30.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.31.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.32.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.33.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.34.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.35.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.36.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.37.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.38.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.39.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.40.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.41.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.42.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.43.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.44.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.45.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.46.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.47.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.48.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.49.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.50.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.51.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.52.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.53.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.54.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.55.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.56.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.57.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.58.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.59.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.60.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.61.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.62.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.63.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.64.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.65.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.66.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.67.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.68.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.69.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.70.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.71.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.72.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.73.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.74.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.75.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.76.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.77.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.78.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.79.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.80.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.81.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.82.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.83.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.84.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.85.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.86.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.87.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.88.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.89.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.90.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.91.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.92.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.93.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.94.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.95.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.96.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.97.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.98.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.99.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.100.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.101.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.102.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.103.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.104.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.105.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.106.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.107.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.108.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.109.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.110.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.111.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.112.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.113.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.114.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.115.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.116.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.117.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.118.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.119.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.120.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.121.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.122.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.123.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.124.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.125.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.126.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.127.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.128.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.129.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.130.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.131.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.132.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.133.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.134.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.135.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.136.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.137.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.138.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.139.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.140.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.141.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.142.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.143.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.144.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.145.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.146.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.147.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.148.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.149.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.150.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.151.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.152.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.153.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.154.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.155.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.156.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.157.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.158.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.159.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.160.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.161.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.162.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.163.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.164.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.165.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.166.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.167.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.168.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.169.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.170.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.171.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.172.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.173.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.174.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.175.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.176.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.177.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.178.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.179.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.180.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.181.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.182.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.183.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.184.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.185.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.186.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.187.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.188.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.189.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.190.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.191.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.192.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.193.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.194.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.195.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.196.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.197.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.198.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.199.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.200.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.201.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.202.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.203.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.204.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.205.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.206.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.207.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.208.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.209.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.210.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.211.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.212.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.213.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.214.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.215.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.216.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.217.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.218.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.219.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.220.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.221.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.222.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.223.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.224.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.225.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.226.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.227.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.228.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.229.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.230.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.231.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.232.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.233.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.234.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.235.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.236.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.237.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.238.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.239.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.240.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.241.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.242.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.243.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.244.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.245.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.246.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.247.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.248.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.249.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.250.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.251.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.252.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.253.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.254.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.255.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.256.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.257.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.258.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.259.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.260.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.261.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.262.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.263.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.264.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.265.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.266.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.267.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.268.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.269.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.270.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.271.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.272.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.273.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.274.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.275.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.276.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.277.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.278.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.279.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.280.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.281.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.282.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.283.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.284.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.285.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.286.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.287.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.288.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.289.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.290.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.291.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.292.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.293.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.294.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.295.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.296.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.297.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.298.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.299.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.300.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.301.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.302.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.303.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.304.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  }
+]

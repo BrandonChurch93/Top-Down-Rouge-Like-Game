@@ -1,0 +1,21 @@
+K04 wide trial take 4 (nano_banana_pro, crop handed in, take 3's words): quick readings, look_developer_a. The cutter's readings count.
+CUTTER (kitcut7 proved pack): FAIL.
+- Cell tone (8x6): 10.021 against a line of 5.000. FAIL.
+- Edge/corner darkening: 7.117 against 4.000. FAIL.
+- Salient region: 2.227% against 0.5%. FAIL.
+- Seam: 0.603 against 1.200. Pass.
+- Far-apart crop tone: 0.338 against 4.0. Pass.
+- Far-apart crop grain: 0.586% against 28%. Pass.
+- Slices: pass. Cut: whole.
+- OCR: UNKNOWN. The cutter's tesseract call timed out at 12 s on the 2752 px canvas.
+MINE, not the cutter's: a single tesseract psm 11 pass without the time limit gave about 20 junk tokens. Only one is at 30 or above ("HY", 35.7) and none is at 55 or above. The cutter's probes and amplitude gate were not repeated, so this is not a cutter verdict.
+MINE (floorcheck): mean L* 15.32. The 4x4 grid runs from 10.62 to 23.07, a spread of 12.45. Light runs from dark on the left and bottom to bright at the upper right: the fitted plane rises 10.1 L* across the width and falls 7.0 L* down the height. Corners relative to the centre: top left -8.59, top right +8.82, bottom left -7.15, bottom right -1.88. Left edge -6.82. No 32 px block lies beyond 3 sd.
+Colour: L* 15.32, a* 1.71, b* 2.36. UI17-1's iron patch reads L* 12.07, a* 1.96, b* 3.20.
+SIZE: 2752 x 1536, so the model returned the wide shape with the crop handed in.
+GRAIN (MEASURED, grain2.py method B, median band sigma). Drawn-size reference: UI17-1 bare iron field 2.75 px (4 tiles; UI17-1 slot 2.23 px).
+- K04 wide take 4: 1.53 px.
+- K04 take 1: 1.62 px.
+- Wide take 1: 2.27 px. Wide take 2: 1.84 px. Wide take 3: 1.91 px.
+The band energy at the finest band is 3.09, against 0.14 for take 3 and 0.09 for the UI17-1 field. The relief contrast is many times stronger than the reference's (MEASURED energy; "many times" is my reading of it).
+SEEN (preview): a dark pebbled-leather hide with crease lines. It has a broad bright patch toward the upper right and a darker left band with faint reddish blotches near the left edge. There are no letters, objects, frame or panel ghost.
+Answer to the question the trial isolates: nano_banana_pro with only the crop does return 2752 x 1536, but this take fails the floor lines on light evenness (cell tone, edge darkening, salient region). It does not show that a passing wide floor exists. No second try, as ruled.

@@ -1,0 +1,21 @@
+K13b Take 1 log (split method: button.iron alone)
+Time (America/Boise): Mon Nov 30 02:07:30 MST 2026
+Picture: K13b (button.iron normal alone, flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K13b Take 1 Raw - 2752x1536.png
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: nano_banana_pro, aspect_ratio=16:9, 1 reference image
+Size asked: 1672 x 941 (iron bar 1576 x 180)
+Size returned: 2752 x 1536 (untouched raw PNG)
+Failed calls: 0
+
+Full words sent:
+ONLY ONE SINGLE OBJECT in the entire image: one long, slim, completely blank horizontal dark-iron fantasy-RPG button plate centered vertically and horizontally on a completely flat, solid pure magenta (#FF00FF) 16:9 canvas (target 1672 x 941 px). Image 1 is the style reference ONLY for the dark-iron 'Armoury' button: match its exact dark weathered charcoal-iron hammered metal face, chamfered 45-degree clipped octagonal corners, beveled steel rim with thin warm gold accent edge, crisp inner dark border line, and one small round domed gold rivet centered inside each end cap. Change nothing about that metal style, remove all text, and OMIT every other widget, card, banner, seal, coin, gem, and gold button from image 1. EXACT SHAPE AND PROPORTION: One long slender horizontal bar spanning about 92% of the canvas width and about 18% to 20% of the canvas height (bar width-to-height ratio about 8.5:1 to 9.0:1, like a slim horizontal menu button plate at 1576 x 180 px). The bar sits strictly centered in the middle of the frame surrounded on all four sides by wide, completely empty solid #FF00FF magenta. SYMMETRY AND PLAIN MIDDLE: The left and right end caps (each about 50 px wide at target scale, under 5% of bar length) are exact horizontal mirror images, with the 45-degree corner bevels and the single round domed gold rivet sitting strictly inside each end cap. Between the two end caps is one long completely plain, empty, unbroken middle run (over 90% of bar length) with perfectly straight, level, parallel top and bottom edges and an even dark hammered iron surface: no extra rivets, no gems, no cracks, no seams, no notches, no emblems, no scratches that look like writing, and zero letters, numbers, words, symbols, or icons anywhere. FLAT ORTHOGRAPHIC CUTOUT: Straight front orthographic view like a flatbed scan, perfectly level and square to the image edges: no tilt, no curve, no perspective, no depth of field. Soft light from the upper left matching image 1. The plate ends in a crisp, hard dark-black outer outline meeting pure flat #FF00FF magenta directly with ZERO drop shadow, ZERO cast shadow, ZERO dark halo, ZERO glow, ZERO sparkles, and ZERO dust outside the outline. The entire background is one completely flat, even solid #FF00FF magenta right into all four corners with no gradient, no vignette, no floor, no labels, and no other objects anywhere.
+
+Quick readings (MEASURED by script and visual inspection):
+1. Four corners: FAIL. Bottom corners BL (22.7, 16.7, 18.6) and BR (23.6, 17.4, 19.3) are dark charcoal from UI17-1 instead of #FF00FF.
+2. Piece count & reading: FAIL. Because nano_banana_pro received a 16:9 reference and generated 16:9, it treated the call as an in-place edit of UI17-1 and copied back the top ("ROUGELITE", health bar, "Level 12") and bottom ("Blackwood Weald", "Greatsword", coin/gem pills) of UI17-1.
+3. Fringe test: FAIL (dark gradient shading bled across the magenta bands).
+4. Root cause diagnosis: nano_banana_pro at matching 16:9 aspect ratio pixel-locks empty top/bottom zones to image 1's layout, and naming excluded widgets ("card, banner, seal, coin, gem") reinforced them.
+
+Order words and generator change for K13b Take 2:
+Switching generator to the default model (model unset, opaque background, 3:2 landscape) so it paints a brand-new standalone sprite sheet using image 1 strictly as a material/style reference without copying image 1's header/footer, and removing all names of other UI17-1 widgets from the prompt.

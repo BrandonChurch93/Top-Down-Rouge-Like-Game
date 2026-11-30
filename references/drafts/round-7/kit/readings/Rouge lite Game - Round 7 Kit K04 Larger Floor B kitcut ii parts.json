@@ -1,0 +1,255 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K04",
+    "source": "K04_floor_b_ii_model_2274x1422.png",
+    "take": 102,
+    "size": [
+      2274,
+      1422
+    ],
+    "asked_canvas": [
+      1536,
+      1024
+    ],
+    "key": null,
+    "verdict": "UNKNOWN",
+    "checks": [
+      {
+        "check": "1 Background key",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "not applicable",
+        "details": "floor painted edge to edge"
+      },
+      {
+        "check": "2 Cut: whole floor stays whole",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "piece",
+        "verdict": "pass",
+        "details": null
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    }
+  },
+  "parts": [
+    {
+      "piece": "floor.iron",
+      "state": "floor",
+      "file": "floor.iron.webp",
+      "picture": "K04",
+      "take": 102,
+      "source": "K04_floor_b_ii_model_2274x1422.png",
+      "source_sha256": "87acb504a2d1e555d076a8b01d308407a93e30b3c2c33bd2db50a19896855d72",
+      "source_box": [
+        0,
+        0,
+        2274,
+        1422
+      ],
+      "size": [
+        2274,
+        1422
+      ],
+      "asked_size": [
+        1536,
+        1024
+      ],
+      "slices": {
+        "kind": "floor",
+        "source_crop": [
+          0,
+          0,
+          2274,
+          1422
+        ]
+      },
+      "key": null,
+      "checks": [
+        {
+          "check": "3 Fringe",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "no key colour"
+        },
+        {
+          "check": "4 Floor: maximum cell-tone deviation (8x6)",
+          "value": 0.6059104204177856,
+          "line": 5.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": {
+            "cell_delta_E": [
+              [
+                0.2160000056028366,
+                0.1979999989271164,
+                0.10000000149011612,
+                0.26600000262260437,
+                0.2199999988079071,
+                0.16099999845027924,
+                0.421999990940094,
+                0.22200000286102295
+              ],
+              [
+                0.07599999755620956,
+                0.16599999368190765,
+                0.2370000034570694,
+                0.13899999856948853,
+                0.12700000405311584,
+                0.08399999886751175,
+                0.3160000145435333,
+                0.22100000083446503
+              ],
+              [
+                0.1340000033378601,
+                0.15700000524520874,
+                0.2240000069141388,
+                0.16500000655651093,
+                0.2849999964237213,
+                0.2720000147819519,
+                0.30300000309944153,
+                0.21699999272823334
+              ],
+              [
+                0.1979999989271164,
+                0.16500000655651093,
+                0.27399998903274536,
+                0.09399999678134918,
+                0.1469999998807907,
+                0.13699999451637268,
+                0.12700000405311584,
+                0.21299999952316284
+              ],
+              [
+                0.0989999994635582,
+                0.11999999731779099,
+                0.1979999989271164,
+                0.20000000298023224,
+                0.13699999451637268,
+                0.382999986410141,
+                0.18799999356269836,
+                0.20999999344348907
+              ],
+              [
+                0.3720000088214874,
+                0.2540000081062317,
+                0.6060000061988831,
+                0.47699999809265137,
+                0.367000013589859,
+                0.39899998903274536,
+                0.3409999907016754,
+                0.3319999873638153
+              ]
+            ],
+            "reference_lab": [
+              14.27001953125,
+              2.8125,
+              3.25
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: deepest edge/corner darkening",
+          "value": 0.250244140625,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "L* levels",
+          "verdict": "pass",
+          "details": {
+            "corner_Lstar": [
+              14.202880859375,
+              14.105224609375,
+              14.105224609375,
+              14.306640625
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: broad seam",
+          "value": 0.2144358903169632,
+          "line": 1.2,
+          "tolerance": 0.12,
+          "unit": "delta E per px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "4 Floor: largest salient coherent region",
+          "value": 0.0,
+          "line": 0.5,
+          "tolerance": 0.1,
+          "unit": "percent of canvas",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop tone",
+          "value": 0.25695332884788513,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop grain",
+          "value": 0.9777747272083198,
+          "line": 28.0,
+          "tolerance": 2.0,
+          "unit": "percent relative difference",
+          "verdict": "pass",
+          "details": {
+            "crop_highpass_Lstar_std": [
+              2.0494091510772705,
+              2.0293705463409424
+            ]
+          }
+        },
+        {
+          "check": "6 Reading: OCR",
+          "verdict": "UNKNOWN",
+          "value": null,
+          "line": 0,
+          "tolerance": null,
+          "unit": "recognized tokens",
+          "details": "Command '['/usr/bin/tesseract', 'stdin', 'stdout', '-l', 'eng', '--psm', '11', 'tsv']' timed out after 12 seconds"
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "floor",
+            "source_crop": [
+              0,
+              0,
+              2274,
+              1422
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "UNKNOWN"
+    }
+  ]
+}

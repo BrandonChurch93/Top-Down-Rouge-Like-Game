@@ -1,0 +1,49 @@
+[
+  {
+    "piece": "floor.iron",
+    "state": "floor",
+    "file": "floor.iron.webp",
+    "cut_verdict": "pass",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      48,
+      48,
+      750,
+      632
+    ],
+    "reference_swatch_px": [
+      107,
+      321,
+      207,
+      351
+    ],
+    "reference": {
+      "mean_Lab": [
+        12.132029215494791,
+        1.9219479166666666,
+        2.8030104166666665
+      ],
+      "grain_highpass_Lstar_sd": 0.8651312818056184,
+      "opaque_samples": 3000,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        12.298488362630208,
+        1.388046875,
+        3.495380208333333
+      ],
+      "grain_highpass_Lstar_sd": 1.5383665046639328,
+      "opaque_samples": 3000,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 1.0,
+    "image": "floor.iron.look.png",
+    "delta_cut_minus_reference": [
+      0.16645914713541643,
+      -0.5339010416666667,
+      0.6923697916666667
+    ]
+  }
+]

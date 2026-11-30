@@ -1,0 +1,12 @@
+K04 wide trial take 2: quick readings (look_developer_a). The cutter's readings count; see cutter_K04W_t2/.
+CUTTER (kitcut7 proved pack): FAIL, worse than take 1.
+- Cell-tone deviation 16.278 against line 5.000. FAIL.
+- Edge/corner darkening 4.926 against line 4.000. FAIL.
+- Salient region 9.456% against 0.500. FAIL.
+- Far-apart tone 13.987 against 4.000. FAIL.
+- Far-apart grain 39.0% against 28%. FAIL.
+- OCR FAIL: 1 token, "Bak", confidence 30.1 at box x1389 y0 25x24 on the top edge. I read it as weak; the cutter's verdict stands.
+- Seam 0.331 passes.
+MINE (floorcheck, MEASURED): grid L* 13.45-31.64, spread 18.19. The top-left corner is +19.62 L* over the centre. A light falloff runs from the upper left to the lower right (plane -12.87 across W, -9.92 across H). The words "lit softly from the upper left" came back as a hot spot, not as relief light.
+SCREEN COPY: none clear. There is no panel rectangle or vertical edge band like take 1's; column means fall smoothly from x 128 to the right (27.2 to 13.6). There are no words, buttons, gold lines or rivets. A few soft rectangular blotches sit at the upper left inside the hot spot, which I would not call a copy.
+GRAIN against my 1536x1024 take 1 (MEASURED, same method): median band sigma 3-4 px against 1.5-2 px, about 2 times larger, against 1.79 times canvas growth. SEEN: larger soft mottling, with the crackle less defined than take 1's. A 1:1 comparison is attached.

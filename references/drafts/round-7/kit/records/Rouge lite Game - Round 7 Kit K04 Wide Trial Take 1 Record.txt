@@ -1,0 +1,11 @@
+K04 wide trial, take 1 (floor.iron, wide). look_developer_a. Every detail is Project Planner's proposal, not Brandon's rule.
+Time: generated 02:12-02:13 MT, Nov 30, 2026; tar 02:16 MT.
+Generator: generate_image, model "nano_banana_pro", aspect_ratio "16:9", background "opaque".
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" (style reference only).
+Size asked: 16:9 (no pixel size in the words). Size returned: 2752 x 1536, RGB, md5 115f0a15f18b9b0c2d67eddd28ee4a7c.
+Failed calls: none.
+Words sent (full, verbatim, also in K04W_t1_prompt.txt): take 1's K04 words with two changes. (1) The opening now reads "Image 1 is a style reference only, a game interface kit sheet; nothing of its layout, words, frames, panels or buttons may appear in the picture. From image 1, match this metal..." (2) The size line "Landscape picture, 1536 x 1024 pixels." became "Wide landscape picture, 16:9."
+---
+Image 1 is a style reference only, a game interface kit sheet; nothing of its layout, words, frames, panels or buttons may appear in the picture. From image 1, match this metal, gold line, rivets and wear; change nothing about the style. The material to paint is only its dark field: the plain dark iron and leather surface inside the large panel at the upper left, between the words.
+
+Paint one game interface surface texture. Fill the whole picture, edge to edge, with that plain dark iron and leather surface. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no bright patch. No seams, no objects, no frame, no border, no rivets, no gold line, no panel edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Wide landscape picture, 16:9.

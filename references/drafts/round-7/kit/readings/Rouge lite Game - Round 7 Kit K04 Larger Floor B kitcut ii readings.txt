@@ -1,0 +1,17 @@
+K04 take 102: UNKNOWN
+MEASURED unless a row says UNKNOWN.
+Source: K04_floor_b_ii_model_2274x1422.png; actual 2274 x 1422; asked [1536, 1024]; box coordinates are half-open.
+
+1 Background key: not applicable; reading None; line None; tolerance None
+2 Cut: whole floor stays whole: pass; reading 1; line 1; tolerance 0 piece
+
+floor.iron.webp [2274, 1422], source box [0, 0, 2274, 1422]; UNKNOWN
+3 Fringe: not applicable; reading None; line None; tolerance None
+4 Floor: maximum cell-tone deviation (8x6): pass; reading 0.606; line 5.000; tolerance 0.400 delta E
+4 Floor: deepest edge/corner darkening: pass; reading 0.250; line 4.000; tolerance 0.400 L* levels
+4 Floor: broad seam: pass; reading 0.214; line 1.200; tolerance 0.120 delta E per px
+4 Floor: largest salient coherent region: pass; reading 0.000; line 0.500; tolerance 0.100 percent of canvas
+5 Floor: far-apart crop tone: pass; reading 0.257; line 4.000; tolerance 0.400 delta E
+5 Floor: far-apart crop grain: pass; reading 0.978; line 28.000; tolerance 2.000 percent relative difference
+6 Reading: OCR: UNKNOWN; reading None; line 0; tolerance None recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'floor', 'source_crop': [0, 0, 2274, 1422]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px

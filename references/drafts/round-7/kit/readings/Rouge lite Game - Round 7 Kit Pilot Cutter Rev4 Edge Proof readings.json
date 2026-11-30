@@ -1,0 +1,34 @@
+{
+  "K13b_t2": {
+    "part": "button.iron",
+    "box": [
+      1875,
+      97,
+      1985,
+      135
+    ],
+    "dark_candidates_before": 238,
+    "dark_candidates_after": 0,
+    "within_5_per_RGB_channel_of_56_5_57_before": 14,
+    "within_5_per_RGB_channel_of_56_5_57_after": 0,
+    "pilot_lossless_output_matches_proof": true,
+    "alpha_identical": true,
+    "all_unflagged_RGBA_identical": true
+  },
+  "K01_t2": {
+    "part": "panel.frame",
+    "box": [
+      1329,
+      880,
+      1439,
+      918
+    ],
+    "dark_candidates_before": 2465,
+    "dark_candidates_after": 0,
+    "within_5_per_RGB_channel_of_56_5_57_before": 58,
+    "within_5_per_RGB_channel_of_56_5_57_after": 0,
+    "pilot_lossless_output_matches_proof": true,
+    "alpha_identical": true,
+    "all_unflagged_RGBA_identical": true
+  }
+}

@@ -1,0 +1,12 @@
+K04 wide trial, take 2 (floor.iron, wide); this is the last try. look_developer_a. Every detail is Project Planner's proposal, not Brandon's rule.
+Time: generated 02:17 MT, Nov 30, 2026.
+Generator: generate_image, model "nano_banana_pro", aspect_ratio "16:9", background "opaque".
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" (style reference only).
+Size asked: 16:9. Size returned: 2752 x 1536, RGB, md5 8e609a931c9538052cc3a0afdba34b7f.
+Failed calls: none.
+Words: take 1's wide words with one sentence widened and one added after "no bright patch": "; the edges and corners are as light as the middle. No lighter or darker rectangles, bands or panel shapes anywhere."
+Full words sent (also in K04W_t2_prompt.txt):
+---
+Image 1 is a style reference only, a game interface kit sheet; nothing of its layout, words, frames, panels or buttons may appear in the picture. From image 1, match this metal, gold line, rivets and wear; change nothing about the style. The material to paint is only its dark field: the plain dark iron and leather surface inside the large panel at the upper left, between the words.
+
+Paint one game interface surface texture. Fill the whole picture, edge to edge, with that plain dark iron and leather surface. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no bright patch; the edges and corners are as light as the middle. No lighter or darker rectangles, bands or panel shapes anywhere. No seams, no objects, no frame, no border, no rivets, no gold line, no panel edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Wide landscape picture, 16:9.

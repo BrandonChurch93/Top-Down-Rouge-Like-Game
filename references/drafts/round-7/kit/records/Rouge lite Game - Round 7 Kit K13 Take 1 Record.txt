@@ -1,0 +1,26 @@
+K13 Take 1 log
+Time (America/Boise): Mon Nov 30 02:01:03 MST 2026
+Picture: K13 (button.gold normal above button.iron normal, flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K13 Take 1 Raw - 2752x1536.png
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: nano_banana_pro, aspect_ratio=16:9, 1 reference image
+Size asked: 1672 x 941 (gold 1576 x 185, iron 1576 x 180)
+Size returned: 2752 x 1536 (untouched raw PNG)
+Failed calls: 0
+
+Full words sent:
+Two completely blank horizontal fantasy-RPG interface button plates stacked vertically on a completely flat, even solid pure magenta (#FF00FF) background, 16:9 wide canvas (target 1672 x 941 px). Image 1 is the style reference: match the exact metal finish, hammered surface grain, beveled chamfered octagonal outline, thin gold line, domed brass rivets, and subtle wear of the 'Begin Run' gold button and the 'Armoury' dark iron button in image 1; change nothing about the style, but remove all text so both plates are 100% blank. Top piece (gold main button plate, about 1576 x 185 px, wide bar about 8.5:1): hammered burnished gold metallic face, beveled dark iron-and-gold rim with thin crisp inner edge line, chamfered 45-degree clipped corners, and one round domed gold rivet centered on the left end cap and one matching rivet on the right end cap. Bottom piece (dark iron secondary button plate, about 1576 x 180 px, wide bar about 8.75:1): dark weathered charcoal-iron metallic face with the same chamfered 45-degree clipped corners, beveled dark steel rim with thin warm gold accent edge, and one round domed gold rivet centered on the left end cap and one matching rivet on the right end cap. On both plates, the left and right end caps (each about 50 to 55 px wide) are exact horizontal mirror images, and all rivets and corner bevels stay strictly inside the two end caps. Between the end caps, each plate is one long plain, empty, unbroken middle run (about 1465 px long on the gold plate, 1475 px long on the iron plate) with perfectly straight, level, parallel top and bottom edges and an even metallic surface: no extra rivets, no gems, no cracks, no notches, no emblems, no scratches that look like writing, and completely blank with zero letters, numbers, words, icons, symbols, or heraldry anywhere. Flat orthographic front view, like a direct flatbed scan, square to the image frame: no tilt, no curve, no perspective, no depth of field. Light from the upper left matching image 1. Shading stays strictly inside each plate's crisp dark outer outline. The entire background is one completely flat, uniform solid #FF00FF magenta with no gradient, no texture, no vignette, no floor, no cast shadow, no drop shadow, no glow, no light rays, no sparkles, and no dust. Keep at least 48 pixels of flat solid magenta around all four outer edges of the canvas and a wide band of flat solid magenta separating the top gold plate from the bottom iron plate so no piece touches another or the canvas edge. No labels, captions, guides, or extra marks anywhere.
+
+Quick readings (MEASURED by script and visual inspection):
+1. Four corners: TL mean RGB (254.5, 0.3, 251.0), TR (250.9, 7.3, 249.2), BL (251.0, 5.1, 248.1), BR (248.2, 15.9, 243.9); a tiny 18-pixel speck sits at the extreme bottom-right corner (2744,1530)-(2751,1535) with max distance 66.2 from #FF00FF (0 specks elsewhere at tol=30).
+2. Piece count: 2 clean pieces after key removal (tol 15 to 80; at tol 80, 0 tiny specks).
+   - Top (button.gold): bbox (102,219)-(2649,699), 2548 x 481 px, ratio 5.30:1, margins L=102 R=102 T=219.
+   - Bottom (button.iron): bbox (113,827)-(2638,1300), 2526 x 474 px, ratio 5.33:1, margins L=113 R=113 B=235.
+   - Vertical gap between pieces: 127 px of solid magenta.
+3. Fringe test: 0 magenta-band pixels inside 3-pixel eroded interior on both pieces (only 1-2 px antialiased outer border against key colour).
+4. Plain run and edge straightness: top/bottom edge span across middle 70% is 0 px / 0 px (gold) and 0 px / 1 px (iron). Raw plain middle between rivets (~200 px end caps each side) is ~2148 px (gold) and ~2126 px (iron). HOWEVER, because each bar came back ~480 px tall (~5.3:1 instead of ~8.5:1 / ~8.8:1), scaled whole to drawn height (56 pt gold, 52 pt iron) the plain run covers only ~250 pt (gold, needs 400 pt + 10% = 440 pt) and ~233 pt (iron, needs 400 pt + 7% = 428 pt). Fails check 4 at true drawn ratio unless centre is rebuilt or bars are painted slimmer.
+5. Mirror caps: silhouette IoU (left cap vs horizontally flipped right cap) = 0.9996 (gold) and 0.9994 (iron); raw RGB MAE 16.15 (gold) and 13.24 (iron) (upper-left light difference only).
+6. Reading check (visual): 0 letters, numbers, words, symbols, icons, or letter-like marks on either plate; style matches UI17-1 closely.
+
+Order words note (what did not work and what I am changing for Take 2):
+Stating pixel sizes and "about 8.5:1" alone still led the generator to paint two thick bars filling half the canvas height (5.3:1); for Take 2 I am keeping the same style words and adding explicit slim-ribbon proportions (each bar thin, about one-eighth of the canvas height, about 9 times wider than tall, with large empty magenta bands above, between, and below).

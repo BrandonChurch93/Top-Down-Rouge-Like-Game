@@ -1,0 +1,685 @@
+[
+  {
+    "take": "K01_t2",
+    "piece": "panel.frame.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "frame_runs": {
+      "top": {
+        "run": [
+          343,
+          1316
+        ],
+        "reading": 973,
+        "solid_depth": 49,
+        "broad_median": 3.849966049194336,
+        "broad_max": 20.717802047729492,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 176,
+        "central_p95_unsmoothed_Lab": 19.217763900756836
+      },
+      "bottom": {
+        "run": [
+          112,
+          1316
+        ],
+        "reading": 1204,
+        "solid_depth": 48,
+        "broad_median": 3.3762855529785156,
+        "broad_max": 20.706106185913086,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 137,
+        "central_p95_unsmoothed_Lab": 17.81993293762207
+      },
+      "left": {
+        "run": [
+          340,
+          821
+        ],
+        "reading": 481,
+        "solid_depth": 50,
+        "broad_median": 4.383350372314453,
+        "broad_max": 28.881149291992188,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 103,
+        "central_p95_unsmoothed_Lab": 22.061267852783203
+      },
+      "right": {
+        "run": [
+          100,
+          819
+        ],
+        "reading": 719,
+        "solid_depth": 49,
+        "broad_median": 3.6373953819274902,
+        "broad_max": 29.861614227294922,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 87,
+        "central_p95_unsmoothed_Lab": 20.349533081054688
+      }
+    }
+  },
+  {
+    "take": "K04_t1",
+    "piece": "floor.iron.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  },
+  {
+    "take": "K05_t1",
+    "piece": "floor.parchment.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  },
+  {
+    "take": "K13_t1",
+    "piece": "button.gold.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        453,
+        1914
+      ],
+      "reading": 1461,
+      "solid_depth": 478,
+      "broad_median": 7.786251068115234,
+      "broad_max": 45.92052459716797,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 395,
+      "central_p95_unsmoothed_Lab": 11.38637638092041
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.03348543383628121,
+      "cap_width_delta_over_height": 0.3762993762993763,
+      "lowpass_p90_Lab": 7.280996322631836,
+      "raw_cap_px": [
+        453,
+        634
+      ],
+      "common_crop_px": 453
+    }
+  },
+  {
+    "take": "K13_t1",
+    "piece": "button.iron.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        198,
+        2319
+      ],
+      "reading": 2121,
+      "solid_depth": 472,
+      "broad_median": 1.4602880477905273,
+      "broad_max": 9.489751815795898,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 357,
+      "central_p95_unsmoothed_Lab": 12.724868774414062
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.15382924953301835,
+      "cap_width_delta_over_height": 0.019027484143763214,
+      "lowpass_p90_Lab": 8.660487174987793,
+      "raw_cap_px": [
+        198,
+        207
+      ],
+      "common_crop_px": 198
+    }
+  },
+  {
+    "take": "K13_t2",
+    "piece": "unassigned.01.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        301,
+        2116
+      ],
+      "reading": 1815,
+      "solid_depth": 283,
+      "broad_median": 3.333108425140381,
+      "broad_max": 48.330955505371094,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 198,
+      "central_p95_unsmoothed_Lab": 6.7572455406188965
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.22719240672489524,
+      "cap_width_delta_over_height": 0.3345070422535211,
+      "lowpass_p90_Lab": 6.729803562164307,
+      "raw_cap_px": [
+        301,
+        396
+      ],
+      "common_crop_px": 301
+    }
+  },
+  {
+    "take": "K13_t2",
+    "piece": "unassigned.03.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [
+      {
+        "text": "1",
+        "confidence": 96.382568,
+        "box": [
+          213,
+          49,
+          25,
+          45
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "2",
+        "confidence": 96.997833,
+        "box": [
+          259,
+          49,
+          29,
+          45
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "8",
+        "confidence": 96.745361,
+        "box": [
+          294,
+          49,
+          31,
+          46
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "4",
+        "confidence": 97.016495,
+        "box": [
+          329,
+          48,
+          34,
+          46
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "4",
+        "confidence": 89.157135,
+        "box": [
+          281,
+          49,
+          21,
+          39
+        ],
+        "polarity": -1
+      }
+    ],
+    "run": {
+      "run": [
+        153,
+        382
+      ],
+      "reading": 229,
+      "solid_depth": 171,
+      "broad_median": 5.982418537139893,
+      "broad_max": 36.77053451538086,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 64,
+      "central_p95_unsmoothed_Lab": 26.151721954345703
+    },
+    "cap": {
+      "alpha_mismatch_percent": 4.294803817603393,
+      "cap_width_delta_over_height": 0.6453488372093024,
+      "lowpass_p90_Lab": 8.791086196899414,
+      "raw_cap_px": [
+        153,
+        42
+      ],
+      "common_crop_px": 42
+    }
+  },
+  {
+    "take": "K13a_t1",
+    "piece": "button.gold.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        132,
+        1792
+      ],
+      "reading": 1660,
+      "solid_depth": 202,
+      "broad_median": 2.0388875007629395,
+      "broad_max": 46.37053298950195,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 170,
+      "central_p95_unsmoothed_Lab": 13.857732772827148
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.12205900921755967,
+      "cap_width_delta_over_height": 0.4803921568627451,
+      "lowpass_p90_Lab": 7.332083702087402,
+      "raw_cap_px": [
+        132,
+        230
+      ],
+      "common_crop_px": 132
+    }
+  },
+  {
+    "take": "K13a_t2",
+    "piece": "button.gold.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        156,
+        1834
+      ],
+      "reading": 1678,
+      "solid_depth": 257,
+      "broad_median": 2.9133503437042236,
+      "broad_max": 47.671775817871094,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 216,
+      "central_p95_unsmoothed_Lab": 15.034939765930176
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.12794995735001422,
+      "cap_width_delta_over_height": 0.13178294573643412,
+      "lowpass_p90_Lab": 8.308225631713867,
+      "raw_cap_px": [
+        156,
+        190
+      ],
+      "common_crop_px": 156
+    }
+  },
+  {
+    "take": "K13b_t1",
+    "piece": "unassigned.01.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [
+      {
+        "text": "y",
+        "confidence": 71.759995,
+        "box": [
+          343,
+          215,
+          51,
+          100
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "T",
+        "confidence": 64.937782,
+        "box": [
+          404,
+          217,
+          53,
+          87
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "T",
+        "confidence": 85.213745,
+        "box": [
+          476,
+          217,
+          41,
+          93
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "F",
+        "confidence": 89.624268,
+        "box": [
+          634,
+          216,
+          78,
+          99
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "T",
+        "confidence": 61.751884,
+        "box": [
+          726,
+          217,
+          51,
+          93
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "T",
+        "confidence": 82.370537,
+        "box": [
+          815,
+          217,
+          51,
+          96
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "T",
+        "confidence": 87.615372,
+        "box": [
+          875,
+          216,
+          95,
+          95
+        ],
+        "polarity": 1
+      },
+      {
+        "text": "Y",
+        "confidence": 63.18531,
+        "box": [
+          355,
+          215,
+          61,
+          84
+        ],
+        "polarity": -1
+      },
+      {
+        "text": "4",
+        "confidence": 93.420601,
+        "box": [
+          875,
+          229,
+          34,
+          72
+        ],
+        "polarity": -1
+      }
+    ],
+    "run": {
+      "run": [
+        1316,
+        1316
+      ],
+      "reading": 0,
+      "solid_depth": 372,
+      "broad_median": 20.402477264404297,
+      "broad_max": 43.21512222290039,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 288,
+      "central_p95_unsmoothed_Lab": 60.550392150878906
+    },
+    "cap": null
+  },
+  {
+    "take": "K13b_t2",
+    "piece": "button.iron.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        79,
+        1906
+      ],
+      "reading": 1827,
+      "solid_depth": 180,
+      "broad_median": 1.212414264678955,
+      "broad_max": 14.93089485168457,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 158,
+      "central_p95_unsmoothed_Lab": 15.143628120422363
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.2959830866807611,
+      "cap_width_delta_over_height": 0.0,
+      "lowpass_p90_Lab": 7.488326549530029,
+      "raw_cap_px": [
+        79,
+        79
+      ],
+      "common_crop_px": 79
+    },
+    "letter_control": {
+      "control": {
+        "check": "6 Reading: OCR",
+        "value": 1,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "recognized tokens",
+        "verdict": "tie",
+        "details": {
+          "strong_confidence": 55,
+          "tie_confidence": 30,
+          "findings": [
+            {
+              "probe": "gray",
+              "text": "A",
+              "confidence": 43.8,
+              "contrast": 221.0,
+              "box": [
+                0,
+                0,
+                60,
+                58
+              ]
+            }
+          ],
+          "probe_count": 3,
+          "symmetric_small_end_marks": [],
+          "min_p95_minus_p5_gray": 20,
+          "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+        }
+      },
+      "recurring": [],
+      "compact_glyph_readings": [
+        {
+          "text": "A",
+          "confidence": 96.76606,
+          "box": [
+            953,
+            50,
+            79,
+            76
+          ],
+          "polarity": 1
+        },
+        {
+          "text": "A",
+          "confidence": 95.919937,
+          "box": [
+            982,
+            69,
+            20,
+            29
+          ],
+          "polarity": -1
+        }
+      ]
+    }
+  },
+  {
+    "take": "K15_t1",
+    "piece": "tab.unselected.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        43,
+        1371
+      ],
+      "reading": 1328,
+      "solid_depth": 192,
+      "broad_median": 0.7680299282073975,
+      "broad_max": 14.948624610900879,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 81,
+      "central_p95_unsmoothed_Lab": 11.491437911987305
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.9670545812161941,
+      "cap_width_delta_over_height": 0.0,
+      "lowpass_p90_Lab": 8.33906364440918,
+      "raw_cap_px": [
+        43,
+        43
+      ],
+      "common_crop_px": 43
+    }
+  },
+  {
+    "take": "K15_t1",
+    "piece": "tab.selected.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        113,
+        1144
+      ],
+      "reading": 1031,
+      "solid_depth": 192,
+      "broad_median": 4.63041353225708,
+      "broad_max": 59.892120361328125,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 127,
+      "central_p95_unsmoothed_Lab": 17.263809204101562
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.20577190184680283,
+      "cap_width_delta_over_height": 0.8134715025906736,
+      "lowpass_p90_Lab": 12.812772750854492,
+      "raw_cap_px": [
+        113,
+        270
+      ],
+      "common_crop_px": 113
+    }
+  },
+  {
+    "take": "K15_t1",
+    "piece": "pips.square_filled.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  },
+  {
+    "take": "K15_t1",
+    "piece": "pips.square_empty.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  },
+  {
+    "take": "K15_t2",
+    "piece": "tab.unselected.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        112,
+        1457
+      ],
+      "reading": 1345,
+      "solid_depth": 165,
+      "broad_median": 0.8776838183403015,
+      "broad_max": 30.414093017578125,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 174,
+      "central_p95_unsmoothed_Lab": 12.0880126953125
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.531613269067196,
+      "cap_width_delta_over_height": 0.006024096385542169,
+      "lowpass_p90_Lab": 7.6151323318481445,
+      "raw_cap_px": [
+        112,
+        111
+      ],
+      "common_crop_px": 111
+    }
+  },
+  {
+    "take": "K15_t2",
+    "piece": "tab.selected.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": [],
+    "run": {
+      "run": [
+        455,
+        1274
+      ],
+      "reading": 819,
+      "solid_depth": 165,
+      "broad_median": 6.039703369140625,
+      "broad_max": 61.60453796386719,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 205,
+      "central_p95_unsmoothed_Lab": 15.758514404296875
+    },
+    "cap": {
+      "alpha_mismatch_percent": 0.09934949733885275,
+      "cap_width_delta_over_height": 0.9698795180722891,
+      "lowpass_p90_Lab": 11.37366771697998,
+      "raw_cap_px": [
+        455,
+        294
+      ],
+      "common_crop_px": 294
+    }
+  },
+  {
+    "take": "K15_t2",
+    "piece": "pips.square_filled.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  },
+  {
+    "take": "K15_t2",
+    "piece": "pips.square_empty.webp",
+    "classification": "PROPOSAL only",
+    "recurring_readings": [],
+    "compact_glyph_readings": []
+  }
+]

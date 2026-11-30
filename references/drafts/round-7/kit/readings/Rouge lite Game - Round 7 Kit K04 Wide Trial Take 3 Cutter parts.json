@@ -1,0 +1,263 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K04",
+    "source": "Rouge lite Game - Round 7 Kit K04 Wide Trial Take 3 Raw - 1672x941.png",
+    "take": 3,
+    "size": [
+      1672,
+      941
+    ],
+    "asked_canvas": [
+      1536,
+      1024
+    ],
+    "key": null,
+    "verdict": "pass",
+    "checks": [
+      {
+        "check": "1 Background key",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "not applicable",
+        "details": "floor painted edge to edge"
+      },
+      {
+        "check": "2 Cut: whole floor stays whole",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "piece",
+        "verdict": "pass",
+        "details": null
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    }
+  },
+  "parts": [
+    {
+      "piece": "floor.iron",
+      "state": "floor",
+      "file": "floor.iron.webp",
+      "picture": "K04",
+      "take": 3,
+      "source": "Rouge lite Game - Round 7 Kit K04 Wide Trial Take 3 Raw - 1672x941.png",
+      "source_sha256": "5f2434ebec3fedf394eeaa2fd8158b00b08ce778f92509cde22526afd7579ec0",
+      "source_box": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "size": [
+        1672,
+        941
+      ],
+      "asked_size": [
+        1536,
+        1024
+      ],
+      "slices": {
+        "kind": "floor",
+        "source_crop": [
+          0,
+          0,
+          1672,
+          941
+        ]
+      },
+      "key": null,
+      "checks": [
+        {
+          "check": "3 Fringe",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "not applicable",
+          "details": "no key colour"
+        },
+        {
+          "check": "4 Floor: maximum cell-tone deviation (8x6)",
+          "value": 0.3848313093185425,
+          "line": 5.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": {
+            "cell_delta_E": [
+              [
+                0.16899999976158142,
+                0.24799999594688416,
+                0.32899999618530273,
+                0.07400000095367432,
+                0.21199999749660492,
+                0.28999999165534973,
+                0.1420000046491623,
+                0.2849999964237213
+              ],
+              [
+                0.14300000667572021,
+                0.14399999380111694,
+                0.2460000067949295,
+                0.1809999942779541,
+                0.21699999272823334,
+                0.2460000067949295,
+                0.17499999701976776,
+                0.3089999854564667
+              ],
+              [
+                0.12999999523162842,
+                0.24799999594688416,
+                0.12800000607967377,
+                0.16200000047683716,
+                0.0,
+                0.27399998903274536,
+                0.16200000047683716,
+                0.13500000536441803
+              ],
+              [
+                0.38499999046325684,
+                0.23999999463558197,
+                0.16200000047683716,
+                0.07800000160932541,
+                0.10300000011920929,
+                0.25600001215934753,
+                0.04399999976158142,
+                0.1289999932050705
+              ],
+              [
+                0.20499999821186066,
+                0.24799999594688416,
+                0.16200000047683716,
+                0.257999986410141,
+                0.2840000092983246,
+                0.25600001215934753,
+                0.15600000321865082,
+                0.22599999606609344
+              ],
+              [
+                0.04399999976158142,
+                0.24799999594688416,
+                0.21699999272823334,
+                0.2329999953508377,
+                0.17499999701976776,
+                0.26899999380111694,
+                0.1289999932050705,
+                0.17499999701976776
+              ]
+            ],
+            "reference_lab": [
+              10.302734375,
+              1.34375,
+              3.109375
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: deepest edge/corner darkening",
+          "value": 0.213623046875,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "L* levels",
+          "verdict": "pass",
+          "details": {
+            "corner_Lstar": [
+              10.41259765625,
+              10.089111328125,
+              10.272216796875,
+              10.198974609375
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: broad seam",
+          "value": 0.2030945122241974,
+          "line": 1.2,
+          "tolerance": 0.12,
+          "unit": "delta E per px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "4 Floor: largest salient coherent region",
+          "value": 0.0,
+          "line": 0.5,
+          "tolerance": 0.1,
+          "unit": "percent of canvas",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop tone",
+          "value": 0.13608337938785553,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop grain",
+          "value": 5.139283413250944,
+          "line": 28.0,
+          "tolerance": 2.0,
+          "unit": "percent relative difference",
+          "verdict": "pass",
+          "details": {
+            "crop_highpass_Lstar_std": [
+              1.1417852640151978,
+              1.0831056833267212
+            ]
+          }
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "recognized tokens",
+          "verdict": "pass",
+          "details": {
+            "strong_confidence": 55,
+            "tie_confidence": 30,
+            "findings": [],
+            "probe_count": 3,
+            "symmetric_small_end_marks": [],
+            "min_p95_minus_p5_gray": 20,
+            "caution": "No detection is not a guarantee that decorative marks cannot resemble text."
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "floor",
+            "source_crop": [
+              0,
+              0,
+              1672,
+              941
+            ]
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "pass"
+    }
+  ]
+}

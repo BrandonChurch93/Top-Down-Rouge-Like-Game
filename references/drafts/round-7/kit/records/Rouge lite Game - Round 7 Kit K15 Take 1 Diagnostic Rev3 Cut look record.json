@@ -1,0 +1,90 @@
+[
+  {
+    "piece": "tab",
+    "state": "unselected",
+    "file": "tab.unselected.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "the order names a separate pilot parts.json with two tab boxes, not a UI17-1 box",
+    "cut": {
+      "mean_Lab": [
+        16.756271685242023,
+        1.3354052992724867,
+        5.81948578042328
+      ],
+      "grain_highpass_Lstar_sd": 8.456554761556463,
+      "opaque_samples": 3024,
+      "blur_sigma_drawn_px": 2
+    },
+    "image": "tab.unselected.look.png",
+    "drawn_height_px": 52,
+    "cut_uniform_scale_to_drawn_height": 0.2694300518134715
+  },
+  {
+    "piece": "tab",
+    "state": "selected",
+    "file": "tab.selected.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "the order names a separate pilot parts.json with two tab boxes, not a UI17-1 box",
+    "cut": {
+      "mean_Lab": [
+        65.01260333591037,
+        22.130164930555555,
+        67.44373372395833
+      ],
+      "grain_highpass_Lstar_sd": 7.964227168928387,
+      "opaque_samples": 2880,
+      "blur_sigma_drawn_px": 2
+    },
+    "image": "tab.selected.look.png",
+    "drawn_height_px": 52,
+    "cut_uniform_scale_to_drawn_height": 0.2694300518134715
+  },
+  {
+    "piece": "pips",
+    "state": "square_filled",
+    "file": "pips.square_filled.webp",
+    "cut_verdict": "tie",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "the order names a separate pilot pip box and other shape references, not a UI17-1 square pip pair",
+    "cut": {
+      "mean_Lab": [
+        70.9716796875,
+        22.12890625,
+        73.75390625
+      ],
+      "grain_highpass_Lstar_sd": 1.7586911401513914,
+      "opaque_samples": 4,
+      "blur_sigma_drawn_px": 2
+    },
+    "image": "pips.square_filled.look.png",
+    "drawn_height_px": 10,
+    "cut_uniform_scale_to_drawn_height": 0.04184100418410042
+  },
+  {
+    "piece": "pips",
+    "state": "square_empty",
+    "file": "pips.square_empty.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "the order names a separate pilot pip box and other shape references, not a UI17-1 square pip pair",
+    "cut": {
+      "mean_Lab": [
+        16.4398193359375,
+        0.8984375,
+        3.2578125
+      ],
+      "grain_highpass_Lstar_sd": 0.8081245840103638,
+      "opaque_samples": 4,
+      "blur_sigma_drawn_px": 2
+    },
+    "image": "pips.square_empty.look.png",
+    "drawn_height_px": 10,
+    "cut_uniform_scale_to_drawn_height": 0.04184100418410042
+  }
+]

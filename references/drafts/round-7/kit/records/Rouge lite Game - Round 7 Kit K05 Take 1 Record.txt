@@ -1,0 +1,13 @@
+K05 floor.parchment, take 1. look_developer_a.
+Time: called 02:01:40 MT, returned about 02:02:20 MT, Mon Nov 30, 2026 (TZ=America/Boise date).
+Generator: generate_image, model left to the tool's default (its name is not reported: UNKNOWN). No other settings. Aspect asked 4:3 (the tool offers no 3:2). Size asked in the words 1536 x 1024. Size returned 1536 x 1024 RGB (MEASURED).
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" from the pack. Nothing else.
+Failed calls: none. Takes so far: 1.
+Words sent, exactly:
+----
+Image 1 is the look reference, a game interface kit sheet: match this metal, gold line, rivets and wear; change nothing about the style. The material to paint is only its parchment: the plain warm parchment surface inside the gold-framed card at the bottom centre, above the sword's point and away from the card's darker rim.
+
+Paint one game interface surface texture. Fill the whole picture, edge to edge, with that plain parchment surface, the same tone and fine mottled grain all over. Even light across the whole picture, with the fine surface grain lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no burnt or stained edges, no bright patch. No seams, no folds, no objects, no frame, no border, no rivets, no gold line, no card edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Landscape picture, 1536 x 1024 pixels.
+----
+Built from: section 6 lines 1, 5, 7, 8, 11 and 13, with the same changes as K04 take 1. Added for parchment: it names the card's parchment "above the sword's point and away from the card's darker rim" (the UI17-1 card has a darker vignette), and adds "no burnt or stained edges", "no folds".
+What did not work: see the readings. The top edge came back slightly darker despite "no darker edges or corners, no vignette".

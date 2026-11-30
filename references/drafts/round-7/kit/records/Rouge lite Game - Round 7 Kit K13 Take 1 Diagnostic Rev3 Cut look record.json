@@ -1,0 +1,96 @@
+[
+  {
+    "piece": "button.gold",
+    "state": "normal",
+    "file": "button.gold.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      157,
+      361,
+      650,
+      468
+    ],
+    "reference_swatch_px": [
+      205,
+      396,
+      257,
+      432
+    ],
+    "reference": {
+      "mean_Lab": [
+        61.262163341554825,
+        23.34476829594017,
+        60.785498464209404
+      ],
+      "grain_highpass_Lstar_sd": 3.190585934576788,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        72.81530331342648,
+        14.949711204594017,
+        63.13855502136752
+      ],
+      "grain_highpass_Lstar_sd": 1.2034153180813665,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.22245322245322247,
+    "image": "button.gold.look.png",
+    "delta_cut_minus_reference": [
+      11.553139971871659,
+      -8.395057091346153,
+      2.3530565571581192
+    ]
+  },
+  {
+    "piece": "button.iron",
+    "state": "normal",
+    "file": "button.iron.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      182,
+      488,
+      622,
+      572
+    ],
+    "reference_swatch_px": [
+      225,
+      510,
+      288,
+      543
+    ],
+    "reference": {
+      "mean_Lab": [
+        23.236398114327802,
+        0.9057314213564214,
+        0.5245385401635402
+      ],
+      "grain_highpass_Lstar_sd": 1.8284941946242506,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        24.410472023997414,
+        2.3492063492063493,
+        2.8871377465127464
+      ],
+      "grain_highpass_Lstar_sd": 1.3107447716920275,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.17758985200845667,
+    "image": "button.iron.look.png",
+    "delta_cut_minus_reference": [
+      1.1740739096696124,
+      1.443474927849928,
+      2.362599206349206
+    ]
+  }
+]

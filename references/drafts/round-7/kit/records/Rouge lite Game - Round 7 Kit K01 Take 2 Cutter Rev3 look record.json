@@ -1,0 +1,49 @@
+[
+  {
+    "piece": "panel.frame",
+    "state": "frame",
+    "file": "panel.frame.webp",
+    "cut_verdict": "UNKNOWN",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      48,
+      48,
+      750,
+      632
+    ],
+    "reference_swatch_px": [
+      90,
+      53,
+      230,
+      63
+    ],
+    "reference": {
+      "mean_Lab": [
+        35.34946986607143,
+        2.53109375,
+        1.6041964285714285
+      ],
+      "grain_highpass_Lstar_sd": 15.521793999162199,
+      "opaque_samples": 1400,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        36.0533687046596,
+        7.907672991071428,
+        13.110267857142857
+      ],
+      "grain_highpass_Lstar_sd": 5.205369985348101,
+      "opaque_samples": 560,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.4791666666666667,
+    "image": "panel.frame.look.png",
+    "delta_cut_minus_reference": [
+      0.7038988385881666,
+      5.376579241071428,
+      11.506071428571428
+    ]
+  }
+]

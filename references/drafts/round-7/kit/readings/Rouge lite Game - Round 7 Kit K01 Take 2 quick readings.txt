@@ -1,0 +1,13 @@
+K01 take 2, quick readings by look_developer_a (framecheck.py and framecheck_a.py, key = r>150, b>150, g<110, |r-b|<70). The cutter's readings are the ones that count.
+MEASURED:
+- Check 1 (corners one flat key colour): pass on my reading. Corner 8x8 means are (250,5,251), (252,6,251), (250,5,249) and (252,7,251). The whole background (1,400,795 px) has mean (251.1, 3.3, 250.0) and sd (2.3, 1.3, 2.6), with no difference between the outside and the middle. It is near #FF00FF, not exact: 4 below on red, 3 above on green, 5 below on blue.
+- Check 2 (pieces): 1 piece, no specks. The middle is 100% key.
+- Margins: 48, 52, 48, 55 px (left, top, right, bottom); 48 needed: pass. Frame box x 48-1487, y 52-968, so 1440 x 917 against 1440 x 928 asked.
+- Band at the middle of each side: 38, 34, 38, 35 px.
+- Check 4 on my proxy (band thickness steady within 2 px): top plain run x 154-1382 = 1229 px (1224 asked): pass. Sides y 152-872 = 721 px (712 asked): pass.
+- Corners: 105-106 px along the top, 96-100 px down the sides.
+- Check 5 (mirror, outline flipped to the top-left): IoU 0.996 (TR), 0.969 (BL), 0.973 (BR). Flipped brightness matches TR (r 0.88) but not the bottom two (r -0.04 and -0.05), because the light falls from the upper left.
+- Straight edges: brightness profile sd 6.8 to 10.5 (0-255); largest local deviation 13.7 to 23.5. By eye: no rivet, gem or ornament on any straight edge.
+- Check 3 (fringe), quick: 2,729 piece pixels in the magenta hue band. Every one lies within 1 px of the key, so it is an antialiased rim; none lies deeper. Whether the cutter's fringe test passes after its own edge handling is UNKNOWN.
+- Check 6 (reading), by eye: no letters, numbers, seal or laurel.
+- By eye: four alike corner blocks, each with one brass rivet; a thin gold inner line with chamfered inner corners; flat front view. The iron reads lighter grey than UI17-1's (reading only).

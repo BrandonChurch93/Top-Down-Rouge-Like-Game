@@ -1,0 +1,55 @@
+K15 Take 3 log (selected tab in-place edit of K15 Take 1)
+Time (America/Boise): Mon Nov 30 05:49:43 MST 2026
+Picture: K15 take 3 (tab:selected repainted in place on K15 take 1; tab:unselected and both square pips to be kept from take 1 if cutter cuts selectively)
+Raw file: Rouge lite Game - Round 7 Kit K15 Take 3 Raw - 1536x1024.png
+Raw file sha256 (MEASURED): 220f7eea18bdf593174a440664a277b7165de461ef633365dce9ecc00e519bba (1,865,985 bytes, untouched raw PNG as returned)
+1:1 side-by-side crop: Rouge lite Game - Round 7 Kit K15 Take 3 Plates 1to1 Side by Side - 2940x333.png
+1:1 crop sha256 (MEASURED): aacbbd811072f637174d3100341425590bfd73fe5512c70da3f5309d27fa4b1e
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Model: default image-generation model (model argument omitted, same default as K15 Take 1) [STATED]
+- Aspect ratio: 4:3 [STATED]
+- Background: opaque [STATED]
+- Size asked: 4:3 matching input 1536 x 1024 [STATED]
+- Size returned: 1536 x 1024 PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Pictures handed in (1): r7/outbox/k15_t1/Rouge lite Game - Round 7 Kit K15 Take 1 Raw - 1536x1024.png (sha256 6d74d3a70c1d1840963fc0fa6e2b32c4190d97bc283346bb40006fc22b068a11) [MEASURED]
+- Failed calls: 0; total takes used for this changed way: 1 (Take 3 only; Take 4 not needed) [STATED]
+- Prompt in full (verbatim):
+Edit image 1 in place: repaint ONLY the middle horizontal gold-faced tab plate, leaving the top dark-iron plate, both bottom square pips, and the completely flat solid pure magenta (#FF00FF) background untouched and identical to image 1. Keep the middle plate in the exact same position, exact same width and height, exact same straight horizontal outline, and exact same plain 45-degree cut corners as both its original outline in image 1 and the dark-iron plate directly above it. Give the middle plate the same clean beveled dark-iron outer rim and thin crisp inner gold rim line as the dark-iron plate above it, with no seam or dark band where the face meets the rim line. Paint the interior gold face as a completely plain, smooth, flat-lit, even warm burnished gold surface from the far left end all the way to the far right end: uniform brightness and uniform warm gold colour across the entire length with only very fine, subtle, even metallic grain — NO bright specular hotspot, NO dark shadowing at the ends, NO left-to-right lighting gradient, NO hammered blotches or coarse facets, NO rivets, NO studs, NO gems, NO notches, NO bevel bands inside the face, NO icons, NO symbols, and NO text or words anywhere. Keep the background completely flat solid magenta (#FF00FF) with zero shadows or glow outside the plates.
+
+Measurements (all MEASURED on untouched K15 Take 3 Raw PNG vs K15 Take 1 Raw PNG):
+
+1. Outside selected plate's box (Take 3 vs Take 1):
+- The model repainted / re-encoded the rest of the picture (mainly shifting the flat magenta background from rgb(250, 3, 250) to rgb(249, 15, 250) and subtly re-encoding the other three pieces).
+- Outside the selected plate union box [61, 413, 1475, 606]: greatest pixel difference = 159 RGB levels (p99 = 33.0, mean = 5.30; 1,105,123 of 1,299,962 outside pixels differ by > 5 RGB).
+- By other piece (Take 3 vs Take 1): unselected tab [61, 127, 1475, 320] max abs diff 147 (p99 45.0, mean 5.99); filled pip [339, 700, 577, 939] max abs diff 141 (p99 62.0, mean 10.13); empty pip [959, 700, 1197, 939] max abs diff 159 (p99 66.0, mean 8.30).
+- Cutter action: take ONLY the selected plate from K15 Take 3 and keep the unselected plate and both pips from K15 Take 1.
+
+2. Selected plate box vs unselected plate box:
+- Take 3 selected plate box (half-open): [61, 413, 1474, 606] -> 1,413 x 193 px (short side 193 px >= 180 px floor).
+- Take 1 unselected plate box (half-open): [61, 127, 1475, 320] -> 1,414 x 193 px.
+- Take 3 unselected plate box (half-open): [61, 127, 1474, 320] -> 1,413 x 193 px.
+- Take 3 selected vs Take 1 unselected: max width/height diff = 1 px (pass <= 5 px); aligned alpha silhouette mismatch = 0.470% (pass <= 3%); cut-corner mismatch (first/last 60 px) = 1.207%.
+- Take 3 selected vs Take 3 unselected: max width/height diff = 0 px (pass <= 5 px); aligned alpha silhouette mismatch = 0.518% in kitcut7 rev 2 / 0.420% direct mask (pass <= 3%); cut-corner mismatch = 0.442%.
+- Take 3 selected vs Take 1 selected: max width/height diff = 1 px; aligned alpha silhouette mismatch = 0.184%.
+
+3. Longest plain stretch of inner face (Check 12 approximation, > 68 px from every edge at 1440 x 294 scaled to 1413 x 193):
+- Margin scaling: 68 * (193 / 294) = 44.64 -> 45 px inset on all four sides, giving an inner face window of 1,323 x 103 px (matching Take 1's 1,414 - 2*45 = 1,324 px reference length). Anisotropic check (45 px top/bottom, 67 px left/right from 68 * 1413 / 1440) gives 1,279 x 103 px.
+- Method: converted inner window to CIE Lab with GaussianBlur (3x3, sigma 0.65), took row-wise median across the middle 20% columns (40%..60%) as the reference profile (same formula as kitcut7 rev 2 run_profile), computed per-column 96th-percentile CIE76 deviation (dev96) and per-column median CIE76 deviation (dev_med), plus per-column median CIE76 against global inner-face median (col_med_dE), with 3-px binary opening.
+- Take 3 selected (1,323 x 103 inner window):
+  - dev96 <= 8.0 (strict kitcut7 rev 2 run_profile cutoff): longest plain stretch = 1,263 / 1,323 px [0, 1263] (3 bad columns at x = 1263..1265 with dev96 = 8.22, 8.78, 9.24; overall dev96 median 4.76, p90 6.24, max 9.24). For comparison, Take 1 selected scored 0 / 1,324 px under this same cutoff (dev96 median 17.04, p90 28.03, max 50.20) and 778 / 1,324 px in rev 4.
+  - dev96 <= 10.0: 1,323 / 1,323 px (0 bad columns; 1,279 / 1,279 px anisotropic).
+  - dev_med <= 6.0: 1,323 / 1,323 px (0 bad columns).
+  - col_med_dE <= 4.0: 1,323 / 1,323 px (median 0.71, p90 2.16, max 3.98 CIE76; 0 bad columns).
+  - 10-slice RGB mean L->R across the 1,323 px inner face: [233,158,6] | [235,160,7] | [236,161,6] | [235,161,6] | [235,160,6] | [235,160,7] | [234,160,6] | [233,158,6] | [232,156,6] | [230,154,6] (within +/-3 RGB end to end).
+- Stud / rivet check inside inner face: local 25x25 median CIE76 diff p99 = 10.32, max = 20.47 (1 px > 20 vs 1,626 px > 20 on Take 1 selected and 3 px > 20 on Take 1 unselected); 0 studs, 0 rivets, 0 gems, 0 icons, 0 text by eye at 1:1.
+
+4. Additional kitcut7 rev 2 checks on Take 3 Raw (MEASURED):
+- Background corners spread: 4.000 RGB (pass <= 4.0); 16 px frame p99 spread: 9.000 RGB (pass <= 12.0); key rgb(249, 15, 250) in asked magenta hue band (pass).
+- Connected pieces: 4 (pass); piece margin to canvas: 61 px (pass > 0).
+- Selected tab fringe in key hue: 0 px (pass).
+- Selected tab mirror end caps: p90 CIE76 = 10.847 (tie, down from 20.948 fail on Take 1), alpha mismatch = 0.135% (pass <= 5%), cap width diff = 1.000 px (pass <= 6 px).
+
+5. 1:1 seam inspection (visual at native 1:1 on left end, middle, and right end):
+- No seam, halo, dark band, or break where the new even gold face meets the thin inner gold rim line and dark-iron beveled outer rim; both 45-degree cut corners and top/bottom edges match Take 1's rim cleanly.

@@ -1,0 +1,49 @@
+[
+  {
+    "piece": "button.gold",
+    "state": "normal",
+    "file": "button.gold.webp",
+    "cut_verdict": "UNKNOWN",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      157,
+      361,
+      650,
+      468
+    ],
+    "reference_swatch_px": [
+      205,
+      396,
+      257,
+      432
+    ],
+    "reference": {
+      "mean_Lab": [
+        61.262163341554825,
+        23.34476829594017,
+        60.785498464209404
+      ],
+      "grain_highpass_Lstar_sd": 3.190585934576788,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        71.26278021396735,
+        21.115443042200855,
+        70.79033119658119
+      ],
+      "grain_highpass_Lstar_sd": 3.0503852142247108,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.5245098039215687,
+    "image": "button.gold.look.png",
+    "delta_cut_minus_reference": [
+      10.000616872412522,
+      -2.229325253739315,
+      10.004832732371788
+    ]
+  }
+]

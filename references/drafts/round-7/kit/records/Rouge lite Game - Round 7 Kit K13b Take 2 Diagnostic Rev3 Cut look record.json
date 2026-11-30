@@ -1,0 +1,49 @@
+[
+  {
+    "piece": "button.iron",
+    "state": "normal",
+    "file": "button.iron.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      182,
+      488,
+      622,
+      572
+    ],
+    "reference_swatch_px": [
+      225,
+      510,
+      288,
+      543
+    ],
+    "reference": {
+      "mean_Lab": [
+        23.236398114327802,
+        0.9057314213564214,
+        0.5245385401635402
+      ],
+      "grain_highpass_Lstar_sd": 1.8284941946242506,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        25.451213915569383,
+        0.8199028980278981,
+        1.6954440235690236
+      ],
+      "grain_highpass_Lstar_sd": 2.815908203780107,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.4666666666666667,
+    "image": "button.iron.look.png",
+    "delta_cut_minus_reference": [
+      2.2148158012415813,
+      -0.08582852332852331,
+      1.1709054834054835
+    ]
+  }
+]

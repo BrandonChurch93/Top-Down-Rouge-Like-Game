@@ -1,0 +1,23 @@
+[
+  {
+    "piece": "panel.frame",
+    "state": "frame",
+    "file": "panel.frame.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reference_UI17_1_box": [
+      48,
+      48,
+      750,
+      632
+    ],
+    "reference_swatch_px": [
+      90,
+      53,
+      230,
+      63
+    ],
+    "reason": "no valid measured top edge from which to take a face swatch"
+  }
+]

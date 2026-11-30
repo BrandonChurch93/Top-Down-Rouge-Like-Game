@@ -1,0 +1,28 @@
+K13a Take 2 log (order-strict wording without "hammered" — second and last try the same way)
+Time (America/Boise): Mon Nov 30 02:32 MST 2026
+Picture: K13a (button.gold normal alone, flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K13a Take 2 Raw - 2172x724.png
+SHA-256: bb7b28dd040cd8d2b2a9a7353bf1b97efe534c47254dac1fc78965694eec41b5
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: default model (model unset), aspect_ratio=16:9, background=opaque, 1 reference image
+Size asked: 1672 x 941 (gold bar 1576 x 185)
+Size returned: 2172 x 724 (untouched raw PNG)
+Failed calls: 0
+
+Reason for take 2 (logged per /root):
+Take 1's words added a word outside the order ("hammered"), so take 1 does not test the order as written. This is not a failed check and not a taste retake; both takes are kept and both go to the cutter, and Planner rules on the side-by-sides. This is the second and last try the same way for K13a.
+
+Full words sent (strictly section 6 and section 1 order wording, without "hammered" or any extra word outside the order):
+One game interface part on a flat, even magenta (#FF00FF) background with no gradient, no texture, no vignette, no floor, no cast shadow, and no glow on it: a blank main button plate in the exact style of the reference picture (image 1): match this metal, gold line, rivets and wear; change nothing about the style. Gold face, dark iron rim, a rivet at each end. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. The plate is a long bar about 1576 px wide and 185 px high. The ornament and rivets are only on the two end caps, each about 55 px, which are mirror images. Between the two end caps the plate is one long plain middle, 1465 px long, with straight, parallel edges and an even surface; no rivet, gem, crack or mark in it. The face is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Light from the upper left, as in image 1. No glow, no light rays, no sparkles, no dust; shading stays inside the piece's outline. At least 48 px of the flat magenta colour on every side; the piece does not touch the edge.
+
+Readings under kitcut7.py rev 2 (MEASURED):
+- Check 1a corner medians spread: PASS; 4.000 RGB levels (PROPOSAL line <= 4.000).
+- Check 1a 16px frame p99 spread: PASS; 10.000 RGB levels (PROPOSAL line <= 12.000).
+- Check 1b measured key in asked hue band: PASS; rgb(251, 4, 250) (distance from literal 5.0 RGB, reading only).
+- Check 2 Cut: 1 clean connected piece, 0 debris islands (mask_band = 35 RGB around measured key; note unmodified combined K13 order expects 2 pieces, while K13a is the accepted single-picture split for button.gold). Clear margin to canvas edge = 74 px (>= 48 px).
+- Extracted piece box [74, 232, 2098, 490], size 2024 x 258 px (short side 258 px >= 180 px, Check 7 size floor PASS).
+- Check 3 Fringe: PASS; 0 visible pixels in key hue (4550 edge pixels un-mixed, 0 ambiguous).
+- Non-key checks under unchanged rev 1 geometry/OCR code (for completeness): Check 4 Plain run = 0.000 px (unchanged rev 1 lab cutoff 8 fails on painted gold grain; awaits knight_builder_a's Check 4 update); Check 5 Mirror alpha mismatch = 0.068% (PASS), cap widths delta = 0.0 px (PASS), end caps p90 CIE76 = 17.118 delta E (FAIL, driven by plain run = 0 comparing whole half-bar grain); Check 6 OCR = 3 tokens (FAIL on painted gold metal texture; visual inspection at 1:1 confirms zero letters, numbers, symbols, or marks).
+
+Visual 1:1 inspection (MEASURED):
+Single clean blank gold-faced main button plate with chamfered dark iron rim, inner gold line, and single gold rivet on each mirrored end cap. Completely blank face with no letters, numbers, symbols, or marks. Clean flat magenta backing with wide even margins on all sides.

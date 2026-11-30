@@ -1,0 +1,11 @@
+K04 wide trial, take 3: the method changed once, as root ruled at 2:21. look_developer_a. Every detail is Project Planner's proposal, not Brandon's rule.
+Time: generated 02:20 MT, Nov 30, 2026.
+Generator: generate_image, default model (name UNKNOWN), aspect_ratio "16:9" (the widest shape the tool offers), background "opaque".
+Handed in: one picture only, a 68 x 280 px crop of UI17-1's bare iron field at x 84-152, y 280-560 of "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png". It has no widget, no panel edge and no gold, and is included in this tar.
+Size asked: 16:9. Size returned: 1672 x 941, RGB, md5 8273aad41fe83047d77ad4d59750a643. That is about UI17-1's own size, not wider than K04 take 1's 1536 px.
+Failed calls: none.
+Words: K04 take 1's floor paragraph unchanged, with the size line "Wide landscape picture, 16:9." The first paragraph was rewritten for the crop. Take 2's added sentences were not used. Full words (also K04W_t3_prompt.txt):
+---
+Image 1 is a small crop of the look reference: only the plain dark iron and leather field of a game interface panel, with no widget, no panel edge and no gold. Match its material, colour, fine relief and wear; change nothing about the style.
+
+Paint one game interface surface texture. Fill the whole picture, edge to edge, with that plain dark iron and leather surface. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no bright patch. No seams, no objects, no frame, no border, no rivets, no gold line, no panel edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Wide landscape picture, 16:9.

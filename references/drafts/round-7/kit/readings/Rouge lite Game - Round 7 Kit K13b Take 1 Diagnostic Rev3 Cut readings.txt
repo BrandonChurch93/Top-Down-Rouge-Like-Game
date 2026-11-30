@@ -1,0 +1,79 @@
+K13b take 1: FAIL [kitcut7-r3]
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K13b Take 1 Raw - 2752x1536.png; actual 2752 x 1536; asked [1672, 941]; box coordinates are half-open.
+
+1 Background (a) one colour: corner medians spread: fail; reading 230.000; line 4.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners.
+1 Background (a) one colour: 16px frame p99 spread: fail; reading 230.000; line 12.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening.
+1 Background (b) key asked for: measured key in asked hue band: pass; reading rgb(250, 6, 247) (dist from literal 8.0 RGB, reading only); line asked (255, 0, 255) hue band; tolerance 0
+  PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail.
+2 Cut: connected pieces: fail; reading 7; line 1; tolerance 0 pieces
+  PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 48 RGB around measured key (250, 6, 247) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground).
+2 Cut: tiny non-key islands: fail; reading 216; line 0; tolerance 0 islands
+2 Cut: piece touches canvas: fail; reading 0; line >0; tolerance 0 px
+
+unassigned.01.webp [2632, 383], source box [59, 27, 2691, 410]; fail
+3 Fringe: visible pixels in key hue: fail; reading 67570; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: fail; reading 0.000; line 8.194; tolerance 0.011 run per height or band; raw 0 px / 372 px; ordered 1475 px / 180 px
+5 Mirror: end caps (p90 CIE76): fail; reading 77.134; line 10.000; tolerance 1.000 delta E
+5 Mirror: end caps (alpha mismatch): fail; reading 14.772; line 5.000; tolerance 1.000 percent
+5 Mirror: cap widths: pass; reading 0.000; line 6.000; tolerance 2.000 px
+6 Reading: OCR: fail; reading 2; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'axis': 'x', 'plain': [1316, 1316], 'cap_widths': [1316, 1316]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 383.000; line 180.000; tolerance 0.000 px
+
+unassigned.02.webp [7, 6], source box [2566, 349, 2573, 355]; fail
+3 Fringe: visible pixels in key hue: fail; reading 17; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: fail; reading 6.000; line 180.000; tolerance 0.000 px
+
+unassigned.03.webp [6, 4], source box [1309, 354, 1315, 358]; fail
+3 Fringe: visible pixels in key hue: fail; reading 14; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: fail; reading 4.000; line 180.000; tolerance 0.000 px
+
+unassigned.04.webp [5, 2], source box [1707, 356, 1712, 358]; fail
+3 Fringe: visible pixels in key hue: fail; reading 9; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: fail; reading 2.000; line 180.000; tolerance 0.000 px
+
+unassigned.05.webp [8, 3], source box [2446, 360, 2454, 363]; fail
+3 Fringe: visible pixels in key hue: fail; reading 12; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: fail; reading 3.000; line 180.000; tolerance 0.000 px
+
+unassigned.06.webp [4, 4], source box [902, 372, 906, 376]; fail
+3 Fringe: visible pixels in key hue: fail; reading 10; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: fail; reading 4.000; line 180.000; tolerance 0.000 px
+
+unassigned.07.webp [2752, 997], source box [0, 539, 2752, 1536]; fail
+3 Fringe: visible pixels in key hue: fail; reading 36011; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: fail; reading 24; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 997.000; line 180.000; tolerance 0.000 px

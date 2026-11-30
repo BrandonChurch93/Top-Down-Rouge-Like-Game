@@ -1,0 +1,515 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K04",
+    "source": "Rouge lite Game - Round 7 Kit K04 Take 1 Raw - 1536x1024.png",
+    "take": 1,
+    "size": [
+      1536,
+      1024
+    ],
+    "asked_canvas": [
+      1536,
+      1024
+    ],
+    "key": null,
+    "asked_key": null,
+    "verdict": "pass",
+    "checks": [
+      {
+        "check": "1 Background key",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": null,
+        "applicable": false,
+        "details": "floor painted edge to edge"
+      },
+      {
+        "check": "2 Cut: whole floor stays whole",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "piece",
+        "verdict": "pass",
+        "details": null
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "plate_shape": 3.0,
+      "edge_shape": 13.0,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    },
+    "version": "kitcut7-r3",
+    "cutter_sha256": "6e11bcb9eb9e7aa5d069cd5f76ee3b124d91afafe78b4d5142fed913c60e9260",
+    "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+    "diagnostic_source_alpha": false
+  },
+  "parts": [
+    {
+      "piece": "floor.iron",
+      "state": "floor",
+      "file": "floor.iron.webp",
+      "picture": "K04",
+      "take": 1,
+      "source": "Rouge lite Game - Round 7 Kit K04 Take 1 Raw - 1536x1024.png",
+      "source_sha256": "d7efd9a9d47e23f010905f1a8b4e4607824e33decd61b51f87f3838a8509de6c",
+      "source_box": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "asked_size": [
+        1536,
+        1024
+      ],
+      "slices": {
+        "kind": "floor",
+        "source_crop": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "floor_even_edge_proposal": {
+          "line_Lstar": 1.0,
+          "strip_px": 16,
+          "reference": "mean L* of middle 40% of raw picture on each axis",
+          "reference_mean_Lstar": 12.583765017936102,
+          "full_box_edges_delta_Lstar": {
+            "top": -0.0773,
+            "bottom": -0.3456,
+            "left": -0.0804,
+            "right": -0.3024
+          },
+          "edge_insets_delta_Lstar": {
+            "0": {
+              "top": -0.0773,
+              "bottom": -0.3456,
+              "left": -0.0804,
+              "right": -0.3024
+            },
+            "16": {
+              "top": -0.0547,
+              "bottom": -0.3988,
+              "left": -0.0986,
+              "right": -0.1192
+            },
+            "32": {
+              "top": 0.1795,
+              "bottom": -0.367,
+              "left": -0.3007,
+              "right": -0.0581
+            },
+            "48": {
+              "top": 0.4142,
+              "bottom": -0.3062,
+              "left": -0.0962,
+              "right": 0.0013
+            },
+            "64": {
+              "top": 0.3303,
+              "bottom": -0.3562,
+              "left": 0.0801,
+              "right": -0.1058
+            },
+            "80": {
+              "top": 0.377,
+              "bottom": -0.1854,
+              "left": 0.0728,
+              "right": 0.0073
+            },
+            "96": {
+              "top": 0.2802,
+              "bottom": -0.2253,
+              "left": 0.0151,
+              "right": -0.0033
+            },
+            "112": {
+              "top": 0.0948,
+              "bottom": -0.2283,
+              "left": -0.0754,
+              "right": -0.0165
+            },
+            "128": {
+              "top": 0.1415,
+              "bottom": -0.1063,
+              "left": 0.1166,
+              "right": 0.0321
+            }
+          },
+          "top_only_insets_delta_Lstar": {
+            "0": -0.07726041272230155,
+            "16": -0.05545703366346366,
+            "32": 0.16060831353120797,
+            "48": 0.3877042452996253,
+            "64": 0.2904448628927554,
+            "80": 0.3587371329968452,
+            "96": 0.259405247420597,
+            "112": 0.08060373072875393,
+            "128": 0.11574315235071175
+          },
+          "criterion": "PROPOSAL by root; absolute difference from common centre mean",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ],
+          "box_edges_delta_Lstar": {
+            "top": -0.0773,
+            "bottom": -0.3456,
+            "left": -0.0804,
+            "right": -0.3024
+          },
+          "status": "measured",
+          "search": "full native canvas qualifies; global optimum"
+        }
+      },
+      "key": null,
+      "asked_key": null,
+      "checks": [
+        {
+          "check": "3 Fringe",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "no key colour"
+        },
+        {
+          "check": "4 Floor: maximum cell-tone deviation (8x6)",
+          "value": 0.36654412746429443,
+          "line": 5.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": {
+            "cell_delta_E": [
+              [
+                0.21199999749660492,
+                0.2199999988079071,
+                0.1899999976158142,
+                0.03799999877810478,
+                0.2199999988079071,
+                0.367000013589859,
+                0.335999995470047,
+                0.125
+              ],
+              [
+                0.03400000184774399,
+                0.09099999815225601,
+                0.1899999976158142,
+                0.10400000214576721,
+                0.08500000089406967,
+                0.03099999949336052,
+                0.1899999976158142,
+                0.0689999982714653
+              ],
+              [
+                0.11599999666213989,
+                0.03099999949336052,
+                0.061000000685453415,
+                0.08699999749660492,
+                0.11999999731779099,
+                0.05900000035762787,
+                0.04399999976158142,
+                0.0560000017285347
+              ],
+              [
+                0.11699999868869781,
+                0.11999999731779099,
+                0.03099999949336052,
+                0.03400000184774399,
+                0.024000000208616257,
+                0.04699999839067459,
+                0.01600000075995922,
+                0.22499999403953552
+              ],
+              [
+                0.1899999976158142,
+                0.0,
+                0.054999999701976776,
+                0.03099999949336052,
+                0.22200000286102295,
+                0.03400000184774399,
+                0.0560000017285347,
+                0.04699999839067459
+              ],
+              [
+                0.1469999998807907,
+                0.1589999943971634,
+                0.03099999949336052,
+                0.1459999978542328,
+                0.24500000476837158,
+                0.13199999928474426,
+                0.15000000596046448,
+                0.2709999978542328
+              ]
+            ],
+            "reference_lab": [
+              12.188720703125,
+              1.3125,
+              3.4375
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: deepest edge/corner darkening",
+          "value": 0.244140625,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "L* levels",
+          "verdict": "pass",
+          "details": {
+            "corner_Lstar": [
+              12.396240234375,
+              12.07275390625,
+              12.042236328125,
+              11.956787109375
+            ]
+          }
+        },
+        {
+          "check": "4 Floor: broad seam",
+          "value": 0.19264976680278778,
+          "line": 1.2,
+          "tolerance": 0.12,
+          "unit": "delta E per px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "4 Floor: largest salient coherent region",
+          "value": 0.0,
+          "line": 0.5,
+          "tolerance": 0.1,
+          "unit": "percent of canvas",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop tone",
+          "value": 0.22467093169689178,
+          "line": 4.0,
+          "tolerance": 0.4,
+          "unit": "delta E",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Floor: far-apart crop grain",
+          "value": 7.5367088659781185,
+          "line": 28.0,
+          "tolerance": 2.0,
+          "unit": "percent relative difference",
+          "verdict": "pass",
+          "details": {
+            "crop_highpass_Lstar_std": [
+              1.908406138420105,
+              1.7645751237869263
+            ]
+          }
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed hits",
+          "verdict": "pass",
+          "details": {
+            "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "ve",
+                "confidence": 46.8,
+                "contrast": 20.0,
+                "box": [
+                  596,
+                  180,
+                  12,
+                  14
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ea",
+                "confidence": 31.2,
+                "contrast": 21.0,
+                "box": [
+                  456,
+                  0,
+                  30,
+                  24
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ie",
+                "confidence": 44.3,
+                "contrast": 21.59999999999998,
+                "box": [
+                  956,
+                  600,
+                  15,
+                  11
+                ]
+              }
+            ],
+            "confirmed_recurrences": [],
+            "confirmed_compact": [],
+            "probe_seconds": {
+              "gray": 1.128,
+              "contrast": 6.297,
+              "block": 9.006
+            },
+            "elapsed_s": 17.054,
+            "timeout_per_probe_s": 63,
+            "rev1": {
+              "verdict": "UNKNOWN",
+              "value": 3,
+              "legacy_label": "tie",
+              "symmetric_small_end_marks": [],
+              "timeout_each_s": 12
+            },
+            "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+            "box_space": "raw floor-local"
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "floor",
+            "source_crop": [
+              0,
+              0,
+              1536,
+              1024
+            ],
+            "floor_even_edge_proposal": {
+              "line_Lstar": 1.0,
+              "strip_px": 16,
+              "reference": "mean L* of middle 40% of raw picture on each axis",
+              "reference_mean_Lstar": 12.583765017936102,
+              "full_box_edges_delta_Lstar": {
+                "top": -0.0773,
+                "bottom": -0.3456,
+                "left": -0.0804,
+                "right": -0.3024
+              },
+              "edge_insets_delta_Lstar": {
+                "0": {
+                  "top": -0.0773,
+                  "bottom": -0.3456,
+                  "left": -0.0804,
+                  "right": -0.3024
+                },
+                "16": {
+                  "top": -0.0547,
+                  "bottom": -0.3988,
+                  "left": -0.0986,
+                  "right": -0.1192
+                },
+                "32": {
+                  "top": 0.1795,
+                  "bottom": -0.367,
+                  "left": -0.3007,
+                  "right": -0.0581
+                },
+                "48": {
+                  "top": 0.4142,
+                  "bottom": -0.3062,
+                  "left": -0.0962,
+                  "right": 0.0013
+                },
+                "64": {
+                  "top": 0.3303,
+                  "bottom": -0.3562,
+                  "left": 0.0801,
+                  "right": -0.1058
+                },
+                "80": {
+                  "top": 0.377,
+                  "bottom": -0.1854,
+                  "left": 0.0728,
+                  "right": 0.0073
+                },
+                "96": {
+                  "top": 0.2802,
+                  "bottom": -0.2253,
+                  "left": 0.0151,
+                  "right": -0.0033
+                },
+                "112": {
+                  "top": 0.0948,
+                  "bottom": -0.2283,
+                  "left": -0.0754,
+                  "right": -0.0165
+                },
+                "128": {
+                  "top": 0.1415,
+                  "bottom": -0.1063,
+                  "left": 0.1166,
+                  "right": 0.0321
+                }
+              },
+              "top_only_insets_delta_Lstar": {
+                "0": -0.07726041272230155,
+                "16": -0.05545703366346366,
+                "32": 0.16060831353120797,
+                "48": 0.3877042452996253,
+                "64": 0.2904448628927554,
+                "80": 0.3587371329968452,
+                "96": 0.259405247420597,
+                "112": 0.08060373072875393,
+                "128": 0.11574315235071175
+              },
+              "criterion": "PROPOSAL by root; absolute difference from common centre mean",
+              "box": [
+                0,
+                0,
+                1536,
+                1024
+              ],
+              "box_edges_delta_Lstar": {
+                "top": -0.0773,
+                "bottom": -0.3456,
+                "left": -0.0804,
+                "right": -0.3024
+              },
+              "status": "measured",
+              "search": "full native canvas qualifies; global optimum"
+            }
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "verdict": "pass",
+      "finder_rev1_same_extracted_pixels": [],
+      "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+      "review_unknown": [],
+      "fallback_if_short": null
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "piece": "floor.parchment",
+    "state": "floor",
+    "file": "floor.parchment.webp",
+    "cut_verdict": "pass",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      790,
+      490,
+      1110,
+      880
+    ],
+    "reference_swatch_px": [
+      817,
+      557,
+      877,
+      617
+    ],
+    "reference": {
+      "mean_Lab": [
+        68.73453436957465,
+        11.674887152777778,
+        34.50142795138889
+      ],
+      "grain_highpass_Lstar_sd": 2.608964361055576,
+      "opaque_samples": 3600,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        75.34062194824219,
+        11.553932291666667,
+        43.46176215277778
+      ],
+      "grain_highpass_Lstar_sd": 1.5230550298553047,
+      "opaque_samples": 3600,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 1.0,
+    "image": "floor.parchment.look.png",
+    "delta_cut_minus_reference": [
+      6.606087578667541,
+      -0.12095486111111065,
+      8.96033420138889
+    ]
+  }
+]

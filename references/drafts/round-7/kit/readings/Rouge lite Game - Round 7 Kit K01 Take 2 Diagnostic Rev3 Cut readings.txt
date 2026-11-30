@@ -1,0 +1,28 @@
+K01 take 2: FAIL [kitcut7-r3]
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K01 Take 2 Raw - 1536x1024.png; actual 1536 x 1024; asked [1536, 1024]; box coordinates are half-open.
+
+1 Background (a) one colour: corner medians spread: pass; reading 3.000; line 4.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners.
+1 Background (a) one colour: 16px frame p99 spread: pass; reading 9.000; line 12.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening.
+1 Background (b) key asked for: measured key in asked hue band: pass; reading rgb(251, 4, 251) (dist from literal 4.0 RGB, reading only); line asked (255, 0, 255) hue band; tolerance 0
+  PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail.
+2 Cut: connected pieces: pass; reading 1; line 1; tolerance 0 pieces
+  PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 35 RGB around measured key (251, 4, 251) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground).
+2 Cut: piece touches canvas: pass; reading 48; line >0; tolerance 0 px
+
+panel.frame.webp [1440, 918], source box [48, 52, 1488, 970]; fail
+3 Fringe: visible pixels in key hue: pass; reading 0; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+4 Hollow middle: key coverage: pass; reading 99.660; line 99.000; tolerance 0.000 percent
+4 Plain run: top: fail; reading 0.000; line 11.333; tolerance 0.120 run per height or band; raw 0 px / 48 px; ordered 1224 px / 108 px
+4 Plain run: bottom: fail; reading 0.000; line 11.333; tolerance 0.120 run per height or band; raw 0 px / 48 px; ordered 1224 px / 108 px
+4 Plain run: left: fail; reading 0.000; line 6.593; tolerance 0.120 run per height or band; raw 0 px / 49 px; ordered 712 px / 108 px
+4 Plain run: right: fail; reading 0.000; line 6.593; tolerance 0.120 run per height or band; raw 0 px / 48 px; ordered 712 px / 108 px
+5 Mirror: four corners (worst p90 CIE76): fail; reading 61.621; line 10.000; tolerance 1.000 delta E
+5 Mirror: four corners (alpha mismatch): pass; reading 1.502; line 6.000; tolerance 1.000 percent
+5 Mirror: corner dimensions: pass; reading 0.000; line 6.000; tolerance 2.000 px
+6 Reading: OCR: fail; reading 2; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'hollow', 'hole': [49, 48, 1392, 870], 'run': {'top': [720, 720], 'bottom': [720, 720], 'left': [459, 459], 'right': [459, 459]}, 'corners': {'TL': (720, 459), 'TR': (720, 459), 'BL': (720, 459), 'BR': (720, 459)}, 'band_widths': {'top': 48, 'bottom': 48, 'left': 49, 'right': 48}}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 918.000; line 180.000; tolerance 0.000 px

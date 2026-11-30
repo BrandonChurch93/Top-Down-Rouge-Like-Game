@@ -1,0 +1,33 @@
+K15 Take 2 log (order-strict wording without "hammered" — second and last try the same way)
+Time (America/Boise): Mon Nov 30 02:32 MST 2026
+Picture: K15 (tab unselected, tab selected, pip filled, pip empty on flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K15 Take 2 Raw - 1670x941.png
+SHA-256: 6d21182699534325ba4cb95465c9176c7f24234dcc95a02900e3cd8c4f7218f3
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: default model (model unset), aspect_ratio=4:3, background=opaque, 1 reference image
+Size asked: 1536 x 1024 (tab 1440 x 294 x2; pip 180 x 180 x2)
+Size returned: 1670 x 941 (untouched raw PNG; generator followed reference 16:9 aspect despite aspect_ratio=4:3)
+Failed calls: 0
+
+Reason for take 2 (logged per /root):
+Take 1's words added a word outside the order ("hammered"), so take 1 does not test the order as written. This is not a failed check and not a taste retake; both takes are kept and both go to the cutter, and Planner rules on the side-by-sides. This is the second and last try the same way for K15.
+
+Full words sent (strictly section 6 and section 1 order wording, without "hammered" or any extra word outside the order):
+Four game interface parts on a flat, even magenta (#FF00FF) background with no gradient, no texture, no vignette, no floor, no cast shadow, and no glow on it, in the exact style of the reference picture (image 1): match this metal, gold line, rivets and wear; change nothing about the style. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. At least 48 px of the flat magenta colour between pieces and at the picture's edge; no piece touches another or the edge. Top two rows: the tab plate pair, the same piece twice, same size and outline, stacked one above the other, each about 1440 px wide and 294 px high: the top unselected tab is dark iron, the second selected tab is gold-faced. Both ends of each tab are mirror images, each end cap about 35 px. Between the two end caps each tab is one long plain middle, 1369 px long, with straight, parallel edges and an even surface; no rivet, gem, crack or mark in it. Bottom row: two small square rank pips side by side, each about 180 px by 180 px, the same square shape twice: the left filled (gold-faced inside a dark iron rim), the right empty (dark iron, empty well). Every face is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Light from the upper left, as in image 1. No glow, no light rays, no sparkles, no dust; shading stays inside each piece's outline.
+
+Readings under kitcut7.py rev 2 (MEASURED):
+- Check 1a corner medians spread: PASS; 3.000 RGB levels (PROPOSAL line <= 4.000).
+- Check 1a 16px frame p99 spread: PASS; 10.000 RGB levels (PROPOSAL line <= 12.000).
+- Check 1b measured key in asked hue band: PASS; rgb(251, 3, 251) (distance from literal 4.0 RGB, reading only).
+- Check 2 Cut: PASS; 4 of 4 connected pieces, 0 debris islands (mask_band = 35 RGB around measured key). Minimum canvas margin = 51 px (>= 48 px).
+- Check 3 Fringe: PASS on all 4 pieces (0 visible pixels in key hue across all 4 pieces; 0 ambiguous pixels).
+- Check 5 Tab pair: PASS; width/height diff = 0.000 px (line <= 5 px), aligned alpha silhouette mismatch = 0.020% (line <= 3.0%).
+- Extracted piece sizes:
+  - tab.unselected: 1568 x 166 px, box [51, 92, 1619, 258] — Check 7 size floor FAIL (166 px < 180 px short-side floor).
+  - tab.selected: 1568 x 166 px, box [51, 343, 1619, 509] — Check 7 size floor FAIL (166 px < 180 px short-side floor).
+  - pips.square_filled: 247 x 247 px, box [521, 599, 768, 846] — Check 7 size floor PASS (247 px >= 180 px).
+  - pips.square_empty: 247 x 247 px, box [903, 599, 1150, 846] — Check 7 size floor PASS (247 px >= 180 px).
+- Non-key checks under unchanged rev 1 geometry/OCR code (for completeness): Check 4 Plain run = 0.000 px on both tabs (unchanged rev 1 lab cutoff 8 fails on painted metal grain; awaits knight_builder_a's Check 4 update); Check 5 Mirror alpha mismatch = 0.065% / 0.036% (PASS), cap widths delta = 0.0 px (PASS), end caps p90 CIE76 = 10.225 (tie) on unselected tab and 14.588 (fail) on selected tab; Check 6 OCR = tie (2) unselected tab, fail (4) selected tab, fail (1) filled pip, tie (1) empty pip (visual 1:1 inspection confirms zero letters, numbers, symbols, or marks on all four pieces).
+
+Visual 1:1 inspection (MEASURED):
+All 4 pieces clean, sharp, matching UI17-1 metal style with identical tab silhouettes (0.020% mismatch), smoother gold finish than take 1, identical square chamfered pips, zero text/marks, wide clean magenta separation. Note the generator returned a 1670 x 941 (16:9) frame instead of 1536 x 1024 (4:3), making both tab plates 166 px tall (14 px under the 180 px short-side floor). Both K15 take 1 (193 px tall, passes Check 7) and K15 take 2 (166 px tall, fails Check 7) are delivered for the cutter and Planner side-by-side ruling.

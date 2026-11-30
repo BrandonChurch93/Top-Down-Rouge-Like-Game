@@ -1,0 +1,114 @@
+[
+  {
+    "piece": "button.gold",
+    "state": "normal",
+    "file": "unassigned.01.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      157,
+      361,
+      650,
+      468
+    ],
+    "reference_swatch_px": [
+      205,
+      396,
+      257,
+      432
+    ],
+    "reference": {
+      "mean_Lab": [
+        61.262163341554825,
+        23.34476829594017,
+        60.785498464209404
+      ],
+      "grain_highpass_Lstar_sd": 3.190585934576788,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        71.87771267361111,
+        15.764147636217949,
+        60.57117220886752
+      ],
+      "grain_highpass_Lstar_sd": 0.46299244354071406,
+      "opaque_samples": 1872,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.3767605633802817,
+    "image": "unassigned.01.look.png",
+    "delta_cut_minus_reference": [
+      10.61554933205629,
+      -7.580620659722221,
+      -0.21432625534188077
+    ]
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.02.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  },
+  {
+    "piece": "button.iron",
+    "state": "normal",
+    "file": "unassigned.03.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "MEASURED",
+    "reference_UI17_1_box": [
+      182,
+      488,
+      622,
+      572
+    ],
+    "reference_swatch_px": [
+      225,
+      510,
+      288,
+      543
+    ],
+    "reference": {
+      "mean_Lab": [
+        23.236398114327802,
+        0.9057314213564214,
+        0.5245385401635402
+      ],
+      "grain_highpass_Lstar_sd": 1.8284941946242506,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut": {
+      "mean_Lab": [
+        22.382948133680557,
+        4.930585618085618,
+        5.072255291005291
+      ],
+      "grain_highpass_Lstar_sd": 7.923052499198644,
+      "opaque_samples": 2079,
+      "blur_sigma_drawn_px": 2
+    },
+    "cut_uniform_scale_to_drawn_height": 0.4883720930232558,
+    "image": "unassigned.03.look.png",
+    "delta_cut_minus_reference": [
+      -0.8534499806472446,
+      4.024854196729197,
+      4.547716750841751
+    ]
+  },
+  {
+    "piece": null,
+    "state": null,
+    "file": "unassigned.04.webp",
+    "cut_verdict": "fail",
+    "gate": false,
+    "classification": "UNKNOWN",
+    "reason": "no cut piece matched an ordered UI17-1 reference"
+  }
+]

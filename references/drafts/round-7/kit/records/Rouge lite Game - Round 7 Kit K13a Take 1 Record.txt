@@ -1,0 +1,24 @@
+K13a Take 1 log (split method: button.gold alone — ALL 7 CHECKS PASS)
+Time (America/Boise): Mon Nov 30 02:10:00 MST 2026
+Picture: K13a (button.gold normal alone, flat magenta #FF00FF)
+Raw file: Rouge lite Game - Round 7 Kit K13a Take 1 Raw - 2172x724.png
+Reference handed in: Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (image 1)
+Generator and settings: default model (model unset), aspect_ratio=16:9, background=opaque, 1 reference image
+Size asked: 1672 x 941 (gold bar 1576 x 185)
+Size returned: 2172 x 724 (untouched raw PNG)
+Failed calls: 0
+
+Full words sent:
+A brand-new standalone 2D fantasy-RPG UI asset sprite sheet on a completely flat, solid pure magenta (#FF00FF) background, showing ONLY ONE single long, slim, completely blank horizontal burnished-gold button plate centered in the middle of the wide landscape frame. Use image 1 strictly as a material and metal-craft style reference for the gold 'Begin Run' button: match its exact warm hammered burnished gold metallic face, chamfered 45-degree clipped octagonal corners, beveled dark iron-and-gold outer rim with crisp thin inner border line, and one small round domed gold rivet centered on each end cap. Change nothing about the metal style, and keep the plate 100% blank and empty. EXACT PROPORTION AND PLACEMENT: Paint ONLY this one single slim horizontal bar centered horizontally and vertically on the solid #FF00FF magenta canvas. The bar spans about 92% of the canvas width and about 16% to 18% of the canvas height (slender bar about 8.5 to 9 times wider than tall). Leave generous empty solid #FF00FF magenta on all four sides. END CAPS AND LONG PLAIN MIDDLE: The left and right end caps are compact (about 5% of the bar length each) and are exact horizontal mirror images, with the 45-degree clipped corners and the single round domed gold rivet sitting strictly inside each end cap. Between the two end caps is one long completely plain, unbroken, empty middle run (about 90% of the bar length) with perfectly straight, level, parallel top and bottom edges and an even warm hammered gold surface: no extra rivets, no cracks, no seams, no notches, no marks, and zero text, letters, numbers, or icons anywhere. ORTHOGRAPHIC CUTOUT: Flat straight-on front view like a flatbed scan, perfectly level and square to the frame (no tilt, no curve, no perspective, no depth of field). Soft light from the upper left matching image 1. The plate ends cleanly at a crisp dark outer outline directly against pure flat #FF00FF magenta, with zero drop shadow, zero cast shadow, zero glow, zero gradient, and zero other objects anywhere on the canvas.
+
+Quick readings (MEASURED by script and visual inspection):
+1. Four corners: PASS. TL mean RGB (249.8, 3.9, 249.9), TR (251.3, 4.7, 250.0), BL (250.6, 4.4, 249.5), BR (251.1, 3.9, 249.5); uniform within 1.5 RGB units, zero corner watermark.
+2. Piece count: PASS. Exactly 1 piece at tol 30, 50, and 80 (0 tiny specks at tol=50 and tol=80).
+   - button.gold bbox (75,260)-(2096,463), exact size 2022 x 204 px (ratio 9.91:1), margins L=75 R=75 T=260 B=260 (centered to the exact pixel on both axes, all >= 75 px).
+3. Fringe test: PASS. 0 magenta-band pixels inside 2-pixel and 3-pixel eroded interior.
+4. Plain run and edges: PASS. Middle 70% top edge span = 0 px, bottom edge span = 0 px. Both rivets sit strictly inside the outer ~90 px end caps, leaving an unbroken plain middle run of ~1842 px at 204 px height (3.64 px/pt at 56 pt -> covers ~506 pt, exceeding both 1465 px ordered and 400 pt + 10% = 440 pt widest use).
+5. Mirror caps: PASS. Silhouette IoU (left 204 px cap vs flipped right 204 px cap) = 0.9971, raw RGB MAE = 17.82.
+6. Reading check (visual): PASS. Zero letters, numbers, words, icons, symbols, or letter-like marks anywhere; exact UI17-1 burnished hammered gold finish, chamfered corners, iron-and-gold rim, and brass rivets.
+
+Order words note (what worked):
+Same standalone default-model prompt as K13b Take 2 adapted for the gold 'Begin Run' metal finish passed all 7 checks on the very first take. K13 is now complete across K13a (gold) and K13b (iron).

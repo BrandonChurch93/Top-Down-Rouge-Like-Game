@@ -1,0 +1,89 @@
+{
+"size": [
+1536,
+1024
+],
+"alpha_hist": {
+"0": 1205301,
+"1-127": 176253,
+"128-253": 191284,
+"254-255": 26
+},
+"pieces_over_2000px": 1,
+"specks": 0,
+"speck_px": 0,
+"frame_bbox": [
+80,
+65,
+1455,
+957
+],
+"frame_wh": [
+1376,
+893
+],
+"margins_l_t_r_b": [
+80,
+65,
+80,
+66
+],
+"inner_opening_bbox": [
+133,
+119,
+1403,
+903
+],
+"band_at_middle_l_t_r_b": [
+42,
+41,
+42,
+41
+],
+"top_band_plain_thickness": 41.0,
+"left_band_plain_thickness": 42.0,
+"top_thickness_run_x": [
+206,
+1330,
+1125
+],
+"side_thickness_run_y": [
+174,
+851,
+678
+],
+"corner_extent_from_outline_x_left_right": [
+126,
+125
+],
+"corner_extent_y_top_bottom": [
+109,
+106
+],
+"top_edge_profile_sd": 8.54,
+"top_edge_max_local_dev": 18.5,
+"top_edge_slow_range": 15.2,
+"bottom_edge_profile_sd": 6.9,
+"bottom_edge_max_local_dev": 15.0,
+"bottom_edge_slow_range": 12.9,
+"left_edge_profile_sd": 8.76,
+"left_edge_max_local_dev": 14.8,
+"left_edge_slow_range": 16.5,
+"right_edge_profile_sd": 6.5,
+"right_edge_max_local_dev": 14.7,
+"right_edge_slow_range": 9.4,
+"corner_box": 126,
+"corner_shape_IoU_vs_TL_TR_BL_BR": [
+0.985,
+0.984,
+0.988
+],
+"corner_lum_corr_vs_TL": [
+0.816,
+-0.15,
+-0.102
+],
+"edge_px": 367537,
+"edge_px_pinkish": 102964,
+"piece_px_pinkish": 0
+}

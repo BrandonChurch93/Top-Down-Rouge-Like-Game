@@ -1,0 +1,17 @@
+K04 take 1: TIE
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K04 Take 1 Raw - 1536x1024.png; actual 1536 x 1024; asked [1536, 1024]; box coordinates are half-open.
+
+1 Background key: not applicable; reading None; line None; tolerance None
+2 Cut: whole floor stays whole: pass; reading 1; line 1; tolerance 0 piece
+
+floor.iron.webp [1536, 1024], source box [0, 0, 1536, 1024]; tie
+3 Fringe: not applicable; reading None; line None; tolerance None
+4 Floor: maximum cell-tone deviation (8x6): pass; reading 0.367; line 5.000; tolerance 0.400 delta E
+4 Floor: deepest edge/corner darkening: pass; reading 0.244; line 4.000; tolerance 0.400 L* levels
+4 Floor: broad seam: pass; reading 0.193; line 1.200; tolerance 0.120 delta E per px
+4 Floor: largest salient coherent region: pass; reading 0.000; line 0.500; tolerance 0.100 percent of canvas
+5 Floor: far-apart crop tone: pass; reading 0.225; line 4.000; tolerance 0.400 delta E
+5 Floor: far-apart crop grain: pass; reading 7.537; line 28.000; tolerance 2.000 percent relative difference
+6 Reading: OCR: tie; reading 3; line 0; tolerance 0 recognized tokens
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'floor', 'source_crop': [0, 0, 1536, 1024]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
