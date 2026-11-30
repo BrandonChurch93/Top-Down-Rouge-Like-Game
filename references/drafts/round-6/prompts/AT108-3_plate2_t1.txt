@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/AT108_m7_knight.py
+m7: second lane, 0% fill at bank. Complete 1.8 L outline, no active core; first lane neutral. Original m8 and m9 samples stay at 50% and 100%.
+MEASURED: second 1.8 L lane inverse spans [12.000276908933525, 1.8044426158909839] L, 0 changed core pixels vs floor, mask 202170 px, edge 6+3 px, reach 12 px, zero overflow.

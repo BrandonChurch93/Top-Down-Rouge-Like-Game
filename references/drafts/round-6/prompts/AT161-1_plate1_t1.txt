@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/hb_stronger_masks.py AT161 --tile AT161-1
+Script: hb_stronger_masks.py with ground6 + lay6 rev3
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT71-1_m2 - Clean - 1671x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-4_c - Clean - 2358x1470.webp
+Input: r3/refs/LA2_pick.jpg

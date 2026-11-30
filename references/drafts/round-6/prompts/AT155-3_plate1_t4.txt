@@ -1,0 +1,3 @@
+BY CODE: python3 r6/code/glade_mark_faults_knight.py AT155-3
+Written desk fault; no generator. Earlier immutable pictures kept.
+{'phase': 'Conditional G1 branch, fixed heel disk after strike through 1.10 s; foreground restored literally from AT65-3 m3 alpha mask', 'foreground_diff_pixels': 0, 'body_pixels_preserved': 38621, 'visible_live_px': 22411, 'locked_disk': {'bounds_L': [[-1.1042944785276074, 1.098159509202454], [-1.1042944785276074, 1.0940695296523517]], 'span_L': [2.2024539877300615, 2.198364008179959], 'touches_frame': False}, 'edge': {'p10_color': 3.322463035583496, 'p10_grey': 3.311992883682251, 'paired': 1.0, 'paired_reach': 18.0, 'n': 8824, 'overflow': 0, 'passed': True}, 'overflow': 0}

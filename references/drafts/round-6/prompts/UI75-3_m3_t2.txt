@@ -1,0 +1,1 @@
+Take 2 redraw of UI75-3_m3 (upright phone 852x1846, DYES) anchored to passed UI75-3_m2_t1.webp + UI75-3_m3_art852.png to fix t1 934x1684 shape fault and align all chrome & controls >= 48 pt.

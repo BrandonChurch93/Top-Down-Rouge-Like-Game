@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/AT180-3_charge.py
+Script: r6/code/AT180-3_charge.py; ground6 and lay6 revision 3.
+Input: r6/clean/AT180-3_m1_t1.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT90-3_m2 - Clean - 1671x941.webp
+Input: r6/clean/AT180-3_m3_t1.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-2_c - Clean - 2358x1470.webp
+Input: r3/refs/LA2_pick.jpg

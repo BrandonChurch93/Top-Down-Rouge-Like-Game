@@ -1,0 +1,1 @@
+Take 2 redraw of UI75-4_m2 (sideways phone 1846x852, tab ARMOUR, Tourney Champion, BUY 700). Anchored to enlarged-chrome layout guide UI75-4_m2_canvas_t2.png so Back (>=51 pt), all 6 tabs (>=48.9 pt), and BUY (>=55 pt) pass mobile 48 pt touch floor and all text passes >= 11 pt.

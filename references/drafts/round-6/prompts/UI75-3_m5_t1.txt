@@ -1,0 +1,4 @@
+Draw again (upright phone 9:19.5 (852x1846)) — Store layout B, tab CARD FRAMES (Riveted Iron, BUY 400).
+References: UI75-3_m2_canvas + UI40-3, Armour/Weapons/Dyes cut-outs; m1/m3-m6 anchored to UI75-3_m2_t1.webp for pixel-locked header, tabs, and BUY dock.
+Layout: Layout B portrait: top header + 3x2 tab grid (48pt rows), compact preview plinth, 2x2 stock grid, fixed bottom BUY dock.
+Content: Standard Frame (OWNED), Riveted Iron (selected, 400), Carved Oak (400), Gold Filigree (400).

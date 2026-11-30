@@ -1,0 +1,4 @@
+Draw again (sideways phone 19.5:9 (1846x852)) — Store layout B, tab ARMOUR (Tourney Champion, BUY 700).
+References: UI75-4_m2_canvas + UI40-4, Armour/Weapons/Dyes cut-outs; m1/m3-m6 anchored to UI75-4_m2_t1.webp for pixel-locked header, tabs, and BUY dock.
+Layout: Layout B sideways: top header + 6-tab row, left preview plinth + fixed bottom BUY button, right 2x2 stock grid.
+Content: Tourney Champion (selected, 700), Old Legion (800), Borderland Keep (Beat Castellan Vane), Crowned Marshal (ACHIEVEMENT Win all 80 levels. 9 of 80).

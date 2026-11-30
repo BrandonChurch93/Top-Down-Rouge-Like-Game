@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT155-3
+STATED: ON at 0.00 s; 1.10 L radius centered at original planted heel disk. MEASURED: mark projected onto the strip's ground: px per L 163, squash 0.6; ground inverse spans [2.2024539877300615, 2.198364008179959] L, edges 10+5 px; p10 color/grey 3.295/3.290, paired 1.000; overflow 0; touches frame False. body_occlusion_px=26109; legacy_source=AT65-3_m2_t1; removed_old_mark_pixel_count=54541; outside_removed_or_new_rgb_changed=0

@@ -1,0 +1,1 @@
+By-code lossless crop of Round 5 UI24-3_m1 take 2 (794x1981) to y 0..1722 (794x1722, ratio 0.4611) keeping the entire top HUD intact before editing.

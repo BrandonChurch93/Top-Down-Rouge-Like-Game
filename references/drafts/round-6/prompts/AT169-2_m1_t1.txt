@@ -1,0 +1,4 @@
+Edit only one requested game picture, full-bleed and opaque.
+Subject: Marshal of Ruin, stronger: W4 Muster Line, painted lane taken out.
+From image 1 remove both long flat pink arrow pieces and their chevrons on the foreground, and both groups of three white spectral knights along the rear wall, restoring only their local black-stone ground and wall. Leave the Marshal of Ruin, the hand-carried burning banner, its existing ordinary ember flame, sword, dark armour, foot shadow and their pixel positions as drawn. Camera, framing and all unedited corners and wall details stay fixed. No new figures, graphics, or effects.
+Keep the established painterly in-game three-quarter view. No extra bodies, title, captions or borders; no #CD2449 or #E63962 on any body, clothing, harmless prop or floor cue.

@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT154-2
+STATED: 1.55 s tell; .90 L floor band with the true running tip. MEASURED: mark projected onto the strip's ground: px per L 163, squash 0.6; ground inverse spans [4.46536421169823, 0.9079659736748114] L, edges 10+5 px; p10 color/grey 3.261/3.263, paired 1.000; overflow 0; touches frame False. legacy_source=AT64-2_m1_t1; copy_coverage_px=0; stop=Working pick: far visible floor stop; the arena rim is not outlined in the reference; removed_old_mark_pixel_count=10027; outside_removed_or_new_rgb_changed=0

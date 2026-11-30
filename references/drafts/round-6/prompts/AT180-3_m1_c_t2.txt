@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/AT180-3_charge.py --take 2
+Script: r6/code/AT180-3_charge.py; ground6 and lay6 revision 3. Desk-authorized repaired occlusion matte only.
+Input: r6/clean/AT180-3_m1_t1.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-2_c - Clean - 2358x1470.webp
+Input: r6/gen/AT180-3_m1_c_t1.png

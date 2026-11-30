@@ -1,0 +1,1 @@
+Take 2 redraw of UI75-4_m6 (sideways phone 1846x852, tab HORSE CLOTH, Midnight Chevrons, BUY 300). Anchored to passed-size UI75-4_m2_t2.webp so Back (>=51 pt), all 6 tabs (>=48.9 pt), and BUY (>=55 pt) pass mobile 48 pt touch floor and all text passes >= 11 pt.

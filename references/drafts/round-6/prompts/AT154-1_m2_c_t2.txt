@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT154-1
+STATED: 110° live edge .55 L thick; strike 0.850 s, leading radius 2.600 L. MEASURED: mark projected onto the strip's ground: px per L 163, squash 0.6; ground inverse spans [1.4171779141104295, 4.263803680981595] L, edges 10+5 px; p10 color/grey 3.254/3.263, paired 0.993; overflow 0; touches frame False. legacy_source=AT64-1_m2_t1; active_behind_band_px=0; radius_limit_L=2.6; removed_old_mark_pixel_count=117747; outside_removed_or_new_rgb_changed=0

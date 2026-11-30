@@ -1,0 +1,4 @@
+Draw again (upright phone 9:19.5 (852x1846)) — Store layout B, tab DYES (Azure and gold, BUY 250).
+References: UI75-3_m2_canvas + UI40-3, Armour/Weapons/Dyes cut-outs; m1/m3-m6 anchored to UI75-3_m2_t1.webp for pixel-locked header, tabs, and BUY dock.
+Layout: Layout B portrait: top header + 3x2 tab grid (48pt rows), compact preview plinth, 2x2 stock grid, fixed bottom BUY dock.
+Content: Same knight armour/pose across all 4 cards & plinth: Original Colours (OWNED), Azure and gold (selected, 250), Patterned Damascus steel (400), Obsidian Ember dye (ACHIEVEMENT Beat each of the 8 lords without a revive. 0 of 8).

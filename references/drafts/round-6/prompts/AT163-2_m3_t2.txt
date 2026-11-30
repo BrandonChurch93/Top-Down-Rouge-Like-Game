@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/hb_join_w4.py AT163 --pic AT163-2_m3
+Script: r6/code/hb_join_w4.py (applies the recorded binary floor mask and inside feather; no generator call on take 2).
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT73-2_m3 - Clean - 1671x941.webp
+Input: r6/gen/AT163-2_m3_t1.png
+Input: r6/code/AT163-2_m3_t2_join_mask.png

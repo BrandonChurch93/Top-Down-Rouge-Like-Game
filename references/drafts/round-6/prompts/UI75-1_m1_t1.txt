@@ -1,0 +1,4 @@
+Draw again (computer 16:9 (1672x941)) — Store layout B, tab WEAPONS (Pyre Nova, BUY 400).
+References: UI47-1 layout B + UI40-1, Armour/Weapons/Dyes cut-outs; m1/m3-m6 anchored to UI75-1_m2_t1.webp for pixel-locked header, tabs, and BUY dock.
+Layout: Layout B: top header + 6-tab bar, left 2x2 stock grid, right preview plinth + fixed bottom BUY button.
+Content: Greatsword (OWNED), Knight's Lance (200), Found weapons divider, Pyre Nova (selected, 400), Rune Stones (single shard, 400); helper note verbatim.

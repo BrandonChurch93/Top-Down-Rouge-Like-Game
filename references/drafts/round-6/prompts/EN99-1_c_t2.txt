@@ -1,0 +1,1 @@
+By code: literal crop from the single immutable EN99-1 take 2, split within alpha-empty gutter. No redraw, rescale, layers painted or new take.

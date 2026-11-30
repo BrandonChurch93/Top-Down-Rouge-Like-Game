@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/last_court_knight.py AT156-1
+G8 native LA7 timing plate: first crescent vs two; 110° each, axes 145° apart; 5.5 L rim, 1.65 L refuge, .70 L live fronts. Rows in reading order. This plate does not replace pending lead and recovery body moments.

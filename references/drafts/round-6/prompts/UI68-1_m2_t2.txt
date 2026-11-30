@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/UI68-1_patch_t2.py
+script: r6/code/UI68-1_patch_t2.py
+inputs: r6/refs/r5/UI33-1/m2.jpg (Round 5, 1672x941), r6/gen/UI68-1_m2_t1.png, r6/gen/UI68-1_m3_t1.png
+retake of UI68-1_m2_t1 after painter_cd's fault: Round 5 kept pixel for pixel outside the keyed edits.

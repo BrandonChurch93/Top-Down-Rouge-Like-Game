@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/glade_projected_knight.py AT155-3
+STATED: plain branch 1.25 s cutoff; no live mask. MEASURED: legacy_source=AT65-3_m3_t1; live_mask_pixels=0

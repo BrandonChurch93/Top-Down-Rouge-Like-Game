@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/hb_join_w4.py AT169 --pic AT169-2_m1
+Script: r6/code/hb_join_w4.py (applies the recorded binary floor mask and inside feather; the new take-2 generator edit is only the patch).
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT79-2_m1 - Clean - 1672x941.webp
+Input: r6/gen/AT169-2_m1_t2_patch.png
+Input: r6/code/AT169-2_m1_t2_join_mask.png
+Generator edit (local patch only):
+Edit only the single supplied 16:9 picture of the Marshal of Ruin. It is the original camera, body, banner, and Citadel wall reference. Remove both flat magenta arrow pieces and chevrons on the foreground and both groups of three white spectral knights along the rear wall. Restore those specific footprints with natural ash-gray stone, blackened masonry, charcoal, and subtle brown soot matching the immediate area. Within the restored floor and wall footprints leave no pink, crimson, purple-red, or red glints, not even tiny flecks. Keep the unchanged Marshal silhouette, burning banner as a separate carried object, sword, shadow, feet, ordinary orange ember glow, architecture, framing and overall color. Opaque, no labels, no new shapes, no additional body. This edit supplies the actual locally restored floor patch only; leave all surrounding locations where they were.
