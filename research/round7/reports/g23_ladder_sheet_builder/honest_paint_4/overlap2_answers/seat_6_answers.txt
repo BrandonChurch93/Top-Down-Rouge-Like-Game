@@ -1,0 +1,33 @@
+3 DANGER: no
+3 RIDE: down
+3 UNDER: none
+3 FIRST: A
+HOW: Looked at where the horse's feet are against the pink edges (he stands on clear floor, the top edge of B's bar is the nearest pink, just below him), then compared how far each solid part, line or bright bar had travelled; A's solid disk nearly fills its ring.
+
+11 DANGER: yes
+11 RIDE: down
+11 UNDER: A
+11 FIRST: C
+HOW: Looked at the horse's feet: they sit in the pale far half of A's wide bar, just below the lower edge of B's long bar and to the right of C's column. The lower edge of A is the nearest clear floor. C's solid part looks filled almost to its top, A's about half way, B's bright bar about a quarter.
+
+6 DANGER: yes
+6 RIDE: down-left
+6 UNDER: B
+6 FIRST: C
+HOW: Looked at the horse inside B's big ring, below its centre; straight down runs into the rounded end of A's bar, so down-left is the shortest way to clear floor. C's curved line is almost at the far tip of its small area, while B's solid disk and A's solid part are each only about a third of the way.
+
+8 DANGER: yes
+8 RIDE: down
+8 UNDER: A, C, D, E
+8 FIRST: A
+HOW: Looked at the horse's feet: inside D's big ring, at the far end of A's long bar, and where the small areas of C and E reach up from their disks (C and E were hard to tell apart and I am less sure of them). The bottom edge is the nearest clear floor. A's bright bar has gone about two thirds of the way, further than D's solid disk, B's solid part or the small curved lines of C and E.
+
+last_picture_2
+EASIEST: D
+HARDEST: B
+WHY: D keeps a dark edge on every area and darkens the places where areas overlap, so each shape can be told apart at a glance; B's thin pale lines almost vanish over the pink and the grass.
+
+last_picture_8
+EASIEST: B
+HARDEST: D
+WHY: B fills the small overlapping area darker and gives it a dark edge, so it stands out inside the big ring; D's thin pale edge is nearly invisible against the pink.

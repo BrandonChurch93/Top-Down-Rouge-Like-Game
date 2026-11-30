@@ -1,0 +1,33 @@
+3 DANGER: no
+3 RIDE: down
+3 UNDER: none
+3 FIRST: A
+HOW: The rider stands on bare floor between the shapes; the nearest danger edge is the top of B's long band just below his feet. A's solid red disc has grown almost to its rim, far further along than B's solid part, D's bright bar or C's small arc.
+
+8 DANGER: yes
+8 RIDE: down
+8 UNDER: A, C, D
+8 FIRST: A
+HOW: The rider sits inside D's big circle, inside the small pink blob around C, and at the very tip of A's bright bar where A's band ends. A's bright bar has run nearly the full length of its band, while D's solid disc and B's solid part are still small. Straight down is the shortest way past the bottom rim of the stacked shapes; I was least sure whether E's small blob also reaches him and left it out.
+
+6 DANGER: yes
+6 RIDE: down-left
+6 UNDER: B
+6 FIRST: C
+HOW: The rider is in the lower part of B's big circle, just above the rounded end of A's band and below C's small blob. Straight down is the shortest way out of the circle but leads into A's band, so down-left is the nearest clear floor. C's thin arc line is almost at the far tip of its blob, while B's solid disc and A's solid part are each only about a third of the way.
+
+11 DANGER: yes
+11 RIDE: down
+11 UNDER: A
+11 FIRST: C
+HOW: The rider's feet are in the lighter far end of A's band; B's band passes just above his feet and only brushes his upper body, so I did not count B. Up leads into B, so down across A's lower edge is the nearest clear floor. C's solid red seems to fill most of its band and A's somewhat less, with B's bright bar only about a quarter along; A and C overlap, so FIRST between those two is my least sure answer.
+
+LAST PICTURE 2
+EASIEST: A
+HARDEST: B
+WHY: In A every shape keeps a full dark edge even where shapes cross, so each one can be traced at a glance; in B the edges inside the crossings are thin pale lines that vanish against the pink fill around the rider.
+
+LAST PICTURE 8
+EASIEST: B
+HARDEST: D
+WHY: In B the small blob is both darker and dark-edged, so it pops out from the big circle straight away; in D its edge is a thin pale line that almost disappears into the circle's fill.

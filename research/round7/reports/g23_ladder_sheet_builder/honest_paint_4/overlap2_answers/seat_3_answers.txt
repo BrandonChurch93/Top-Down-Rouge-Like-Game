@@ -1,0 +1,33 @@
+14 DANGER: yes
+14 RIDE: down
+14 UNDER: B, C, D, E
+14 FIRST: C
+HOW: Looked at where the horse's feet sit. He is inside the big ring around E and inside the long strip from C; the small shapes from B and D also seem to cover him but they are crowded together and I could not separate them with certainty. C's bright bar has run almost the whole strip, so C goes first. The nearest clear grass is straight below the cluster.
+
+4 DANGER: yes
+4 RIDE: down
+4 UNDER: B
+4 FIRST: C
+HOW: Looked at the horse's feet against the edges. He is inside the wide strip from B (its pale outline runs past him on the right). His feet are just below the lower edge of A's long strip, so I counted A as a near miss, not a hit; C's strip stops to his left. C's solid part has climbed almost to its far end, further than B's solid or A's short bar, so C goes first. The lower edge of B's strip is the closest way out.
+
+1 DANGER: no
+1 RIDE: down
+1 UNDER: none
+1 FIRST: B
+HOW: Looked at the bare floor around the horse: no area touches him. The strip from C lies closest, just below his feet; B's ring, A's small shape and D's strip are all further. B's solid disk fills most of its ring, far more than C's solid part, D's bar or A's small arc, so B goes first.
+
+12 DANGER: yes
+12 RIDE: down-left
+12 UNDER: A
+12 FIRST: B
+HOW: Looked at the horse's feet inside the big ring around A; the small shape by B sits above-left of him and C's strip ends just below-right of him, so only A covers him. The line in B's small shape is almost at its far edge, while A's solid disk and C's solid part are still small, so B goes first. Straight down is the shortest way out of the ring but lands in the end of C's strip, so down-left reaches clear floor soonest.
+
+last_picture_3
+EASIEST: C
+HARDEST: B
+WHY: In C every shape keeps its own dark edge and the overlaps look stacked, so the small shapes at the rider's feet read as separate things. In B the bright pink inner lines look like the bright timing bar and tangle around the rider.
+
+last_picture_5
+EASIEST: A
+HARDEST: C
+WHY: In A the small shape and the ring both have firm dark edges that stand out on the stone floor. In C the small shape's edge is a thin pale line that nearly disappears at phone size.

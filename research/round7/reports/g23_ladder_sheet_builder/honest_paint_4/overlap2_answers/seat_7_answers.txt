@@ -1,0 +1,33 @@
+4 DANGER: yes
+4 RIDE: down
+4 UNDER: B
+4 FIRST: C
+HOW: Looked at where the horse's feet sit against each outline. He is inside the wide pink band coming from B; the long band from A passes just above his feet (close call, I read him as just below its lower edge); C's band stops to his left. C's solid red fill has nearly reached its far end, B's is a bit past half, A's bright bar is about a quarter along. Lower edge of B's band is the nearest clear floor.
+
+14 DANGER: yes
+14 RIDE: down
+14 UNDER: B C D E
+14 FIRST: C
+HOW: Rider stands inside the big circle from E and in the long band from C; the two short shapes from B and D also seem to reach up under his feet, but that knot of overlapping outlines is hard to read, so B and D are less sure. C's bright bar has travelled most of the way to its far end; E's solid disc is under half; A's solid part is about a quarter. Clear floor looked closest straight down, between and just below B and D.
+
+12 DANGER: yes
+12 RIDE: down-left
+12 UNDER: A
+12 FIRST: B
+HOW: Rider is inside the big circle from A, below its solid centre disc. B's small shape points up and away from him; C's band ends just below-right of his feet without reaching him (close). B's line is almost at its far end, A's solid disc is a bit over a third, C's solid part about a quarter. Straight down is the shortest way out of the circle but lands on the tip of C's band, so down-left is the nearest clean floor.
+
+1 DANGER: no
+1 RIDE: down
+1 UNDER: none
+1 FIRST: B
+HOW: Rider stands on open floor between all four shapes. The top edge of C's band is the closest danger, a short step below his feet; B's circle and A's small shape are further left, D's band further right. B's solid disc fills most of its circle; D's bright bar is under half way; C's solid part about a third; A's line under half.
+
+Last picture 3
+EASIEST: D
+HARDEST: A
+WHY: In D every shape keeps a dark, crisp outline even where shapes cross, so the two short shapes under the rider can be traced without extra fill darkening the spot; in A the crossing edges turn into thin pale lines that vanish against the pink and the grass.
+
+Last picture 5
+EASIEST: A
+HARDEST: C
+WHY: In A all edges are the same dark line, so the small shape over the centre disc and the tip of the lower band inside the circle are plain at a glance; in C those crossing edges are thin and pale and nearly disappear on the pink circle.

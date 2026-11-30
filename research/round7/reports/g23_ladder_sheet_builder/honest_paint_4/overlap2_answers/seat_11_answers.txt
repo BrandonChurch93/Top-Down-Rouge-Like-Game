@@ -1,0 +1,33 @@
+1 DANGER: no
+1 RIDE: down
+1 UNDER: none
+1 FIRST: B
+HOW: Rider stands on clear floor between the four areas; the wide strip from C is the closest edge, just below his horse's feet. B's solid disc has almost filled its ring, far further along than C's solid part, D's bright bar or A's small arc.
+
+4 DANGER: yes
+4 RIDE: down
+4 UNDER: B
+4 FIRST: C
+HOW: The horse's feet are inside the lighter far half of B's slanted box, just below the lower edge of A's long strip (his head and body overlap A, his feet look just outside it, so I left A out but it is close). C's strip is to his left and does not reach him. The lower edge of B's box is the nearest edge and the floor below it is clear. C's solid part has nearly reached its far end; B's is about half way; A's bar is about a third.
+
+14 DANGER: yes
+14 RIDE: down
+14 UNDER: C E
+14 FIRST: C
+HOW: Rider is well inside E's big circle and inside the left end of C's long strip. I could not tell for sure whether the small shapes at B and D also cover him; their edges are tangled together right under the horse. C's bright bar has travelled most of the strip and is nearly at the rider; E's solid centre is small, A's solid part is short. Down is the shortest way out of both the circle and the strip, though it passes between B and D.
+
+12 DANGER: yes
+12 RIDE: down-left
+12 UNDER: A
+12 FIRST: B
+HOW: Rider is inside A's big circle, below its solid centre. B's small wedge points up and away from him, and the end of C's strip stops just below and right of his feet. Straight down leaves the circle but lands in the end of C's strip, so down-left to the bottom-left rim is the nearest clear floor. B's thin arc is right at the far end of its wedge, so I took it as nearly done; A's solid centre and C's solid part are each only about a third.
+
+LAST PICTURE 3
+EASIEST: C
+HARDEST: A
+WHY: In C every shape keeps a dark edge and reads as one whole piece, so I can see where the strip and the two small shapes end around the rider. In A the edges inside the overlaps turn into thin pale lines that vanish against the pink, so the small shapes under the horse are nearly impossible to pick out.
+
+LAST PICTURE 5
+EASIEST: A
+HARDEST: C
+WHY: In A the wedge and the strip keep clean dark edges all the way round and sit clearly on top of the circle, so it is obvious the strip's end stops short of the rider. In C the overlapping edges are thin and pale and fade into the fill, so the wedge and the tip of the strip are hard to see at a glance.

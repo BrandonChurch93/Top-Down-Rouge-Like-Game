@@ -1,0 +1,33 @@
+5 DANGER: yes
+5 RIDE: down-right
+5 UNDER: C
+5 FIRST: A
+HOW: Looked at where the horse's feet sit against the edges of each area. He is well inside C's wide area near its far end; his feet are just below the lower edge of B's long strip (head touches it, so B is a near miss, not counted); he is to the right of A's narrow strip. A's solid red reaches almost to its far end, C's solid is a bit over half, B's bright bar is only about a quarter along. Down-right leaves C by its far corner and moves away from B.
+
+9 DANGER: no
+9 RIDE: down
+9 UNDER: none
+9 FIRST: C
+HOW: The rider stands on open floor between the big circle C, the bar from A below him, and the tall strip from B to the right. The top edge of A's bar is the closest edge, straight below him. C's solid disk almost fills its outer ring; A's solid is about a third, B's bright bar about a third, D's arc has barely left D.
+
+2 DANGER: yes
+2 RIDE: down
+2 UNDER: A B D E
+2 FIRST: E
+HOW: The rider is inside B's big outer circle and right on E's bright bar. The two small areas from D and A both point up at him and their thin outlines appear to close around his feet (these two are the least certain, the thin lines are hard to see). E's bright bar has run most of the way and its tip is at the rider; B's solid disk is under half of its ring, C's solid is about a quarter, D and A arcs are still near their disks. Straight down gets past the bottom of everything soonest; right stays in E's bar and up-right runs into C.
+
+16 DANGER: yes
+16 RIDE: down-left
+16 UNDER: A
+16 FIRST: B
+HOW: The rider is inside A's big circle, just below its solid centre disk. He is below B's small area and above the rounded far end of C's bar, so neither covers him. B's arc is right at the far end of its small area, A's solid disk is well under half of its ring, C's solid is about a quarter. Straight down is the shortest way out of the circle but lands in the end of C's bar, so down-left is the soonest way to clear floor.
+
+last_picture_1
+EASIEST: A
+HARDEST: C
+WHY: In A every area keeps its own full dark-and-pink edge, so I can count the small areas piled up at the rider at a glance; in C the edges inside the pile are thin pale lines that vanish against the grass and the pink, so the pile reads as one blob.
+
+last_picture_7
+EASIEST: D
+HARDEST: A
+WHY: In D the small area and the end of the bar each have a full dark edge inside the big circle, so it is clear what covers the rider and what does not; in A those inner edges are thin pale lines that almost disappear on the pink circle.

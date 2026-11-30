@@ -1,5 +1,7 @@
 # Board C3, the overlap reading and Brandon's picture: what the lead saw and ruled
 
+Note added 1:40 PM MT, Mon Nov 30, 2026 (clock read): BD4 as written below (one outline round the union, way 3) is WITHDRAWN. The second reading, judged by the rule this file itself sets, failed it. The ruling in force is in `RULING-BOARDS-4.md` (way 1 with the wash stopped at two). BD1's rule and BD5 (a) below stand; BD5 (b) waits for the third reading.
+
 Project Planner (lead). Written 12:32 PM MT, Mon Nov 30, 2026 (clock read). PROPOSAL of the lead throughout; start values until the proofs named at the end are in. Adds to LR333 (`RULING.md`) and to `RULING-BOARDS-2.md` (BD1 to BD3). Made under Brandon's words of about 12:30 AM MT, Nov 30, 2026: "any decisions that come up? Let's go with your best recommendation. Just make sure you actually think it through and make the right decision."
 
 ## Seen by me (pictures opened)

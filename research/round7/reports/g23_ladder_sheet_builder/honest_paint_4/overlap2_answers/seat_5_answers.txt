@@ -1,0 +1,33 @@
+9 DANGER: no
+9 RIDE: down
+9 UNDER: none
+9 FIRST: C
+HOW: Looked at where the horse's feet sit against the pink edges: he is on clear floor between the big circle, the small D blob, the flat A band below him and the B beam to his right. The top edge of the A band is the nearest pink, just under his feet. C's solid red disk fills most of its ring, far more than A's solid end, B's bright bar or D's little arc line have travelled.
+
+16 DANGER: yes
+16 RIDE: down-left
+16 UNDER: A
+16 FIRST: B
+HOW: The rider is inside A's big circle, just below its small solid middle. He is outside B's wedge (which fans up and away from him) and his feet look just short of the rounded tip of C's band. Straight down leaves the circle but lands on the tip of C's band, so down-left is the shortest way to floor that is clear of everything. B's arc line is almost at the far end of its wedge; A's solid middle and C's solid end are both still small.
+
+5 DANGER: yes
+5 RIDE: down
+5 UNDER: C
+5 FIRST: A
+HOW: His feet are inside the right-hand end of C's band. His head and upper body overlap the lower edge of B's long beam but his feet look just below it, so I did not count B; that one is a close call. He is right of A's band. The lower edge of C's band is the closest clear floor and nothing else lies below it there. A looks solid red almost all the way to its top end; C's solid part is about half way; B's bright bar has gone only a short way.
+
+2 DANGER: yes
+2 RIDE: down
+2 UNDER: B E A
+2 FIRST: E
+HOW: He is inside B's big circle and E's bright bar runs right onto him, so B and E are sure. A's small arc line points up-left toward him, so I counted A, but that is a guess: the thin pale edges of the two small attacks (D and A) under him are very hard to see inside the pink, and I could not tell whether D reaches him. Down is the shortest way out, between the D and A markers and past the bottom edge. E's bar has covered most of its beam; B's solid middle, C's solid end and the D and A arc lines are all much less far along.
+
+last_picture_1
+EASIEST: A
+HARDEST: C
+WHY: In A each attack is its own filled shape with a dark edge, so the two small ones under the rider stand out as separate bodies. In C the edges inside the overlap are thin pale lines that vanish into the pink, so the small attacks are nearly invisible.
+
+last_picture_7
+EASIEST: C
+HARDEST: A
+WHY: In C the wedge inside the circle has a dark edge and its own fill, so it reads as a separate attack at a glance. In A that wedge is only a faint thin pale line and is easy to miss.

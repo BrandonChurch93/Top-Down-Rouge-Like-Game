@@ -1,0 +1,64 @@
+PROOF OF THE TRACK MEASURE (Board C3's, run again) {"flat_floor_colours_in_cell": 5, "track_L": 57.97, "beside_L": 48.24, "dL": 9.73, "dE00": 9.92, "track_L_sd": 0.0, "beside_L_sd": 0.0, "hand_track_rgb": [188, 120, 137], "hand_wash_rgb": [152, 100, 113], "hand_dL": 9.73, "must_fail_8px_slide_reads_dL": 1.47, "must_fail_track_L_sd": 4.69, "Lstar_of_white": 100.0, "Lstar_of_black": 0.0, "dE00_same_colour": 0.0, "dE00_L50_to_L51_grey": 0.9992}
+  LA1 search: strength 0.50 -> dL* +11.49
+  LA1 search: strength 0.25 -> dL* +5.96
+  LA1 search: strength 0.37 -> dL* +8.62
+  LA1 search: strength 0.31 -> dL* +7.28
+  LA1 search: strength 0.34 -> dL* +7.96
+  LA1 search: strength 0.35 -> dL* +8.17
+  LA1 search: strength 0.33 -> dL* +7.73
+  LA1 search: strength 0.36 -> dL* +8.40
+  LA1: kept 0.34 (+7.96); neighbours 0.33 +7.73, 0.35 +8.17, 0.36 +8.40
+  LA2 search: strength 0.50 -> dL* +20.14
+  LA2 search: strength 0.25 -> dL* +10.84
+  LA2 search: strength 0.13 -> dL* +6.25
+  LA2 search: strength 0.19 -> dL* +8.56
+  LA2 search: strength 0.16 -> dL* +7.41
+  LA2 search: strength 0.17 -> dL* +7.78
+  LA2 search: strength 0.18 -> dL* +8.16
+  LA2: kept 0.18 (+8.16); neighbours 0.16 +7.41, 0.17 +7.78, 0.19 +8.56
+  LA3 search: strength 0.50 -> dL* +18.56
+  LA3 search: strength 0.25 -> dL* +9.19
+  LA3 search: strength 0.13 -> dL* +4.58
+  LA3 search: strength 0.19 -> dL* +6.90
+  LA3 search: strength 0.22 -> dL* +8.04
+  LA3 search: strength 0.20 -> dL* +7.29
+  LA3 search: strength 0.21 -> dL* +7.68
+  LA3 search: strength 0.23 -> dL* +8.43
+  LA3: kept 0.22 (+8.04); neighbours 0.20 +7.29, 0.21 +7.68, 0.23 +8.43
+  LA4 search: strength 0.50 -> dL* +6.23
+  LA4: at the cap 0.50 the track reads +6.23, short of 8.0; the cap holds
+  LA4 search: strength 0.49 -> dL* +6.12
+  LA5 search: strength 0.50 -> dL* +6.74
+  LA5: at the cap 0.50 the track reads +6.74, short of 8.0; the cap holds
+  LA5 search: strength 0.49 -> dL* +6.58
+  LA6 search: strength 0.50 -> dL* +18.30
+  LA6 search: strength 0.25 -> dL* +9.11
+  LA6 search: strength 0.13 -> dL* +4.58
+  LA6 search: strength 0.19 -> dL* +6.86
+  LA6 search: strength 0.22 -> dL* +7.97
+  LA6 search: strength 0.23 -> dL* +8.36
+  LA6 search: strength 0.21 -> dL* +7.62
+  LA6 search: strength 0.24 -> dL* +8.74
+  LA6: kept 0.22 (+7.97); neighbours 0.21 +7.62, 0.23 +8.36, 0.24 +8.74
+  LA7 search: strength 0.50 -> dL* +18.47
+  LA7 search: strength 0.25 -> dL* +9.70
+  LA7 search: strength 0.13 -> dL* +5.44
+  LA7 search: strength 0.19 -> dL* +7.58
+  LA7 search: strength 0.22 -> dL* +8.63
+  LA7 search: strength 0.20 -> dL* +7.93
+  LA7 search: strength 0.21 -> dL* +8.30
+  LA7: kept 0.20 (+7.93); neighbours 0.19 +7.58, 0.21 +8.30, 0.22 +8.63
+  LA8 search: strength 0.50 -> dL* +7.08
+  LA8: at the cap 0.50 the track reads +7.08, short of 8.0; the cap holds
+  LA8 search: strength 0.49 -> dL* +6.94
+Board C3's 12 cells built again here read C3's dL* and wash L* (to 0.005)
+TABLE
+  {"land": "LA1", "floor_crop_mean_Lstar": 55.68, "wash_Lstar_beside": 53.06, "strength": 0.34, "held_by_cap": false, "dL_first_frame": 7.96, "dL_half_way": 8.27, "dE00_first_frame": 11.56, "dE00_half_way": 11.9, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 14.95, "wash_L_sd_beside_first_frame": 5.43, "track_L_sd_first_frame": 3.83, "dL_over_wash_sd": 1.47, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA2", "floor_crop_mean_Lstar": 35.05, "wash_Lstar_beside": 37.55, "strength": 0.18, "held_by_cap": false, "dL_first_frame": 8.16, "dL_half_way": 7.46, "dE00_first_frame": 7.42, "dE00_half_way": 6.98, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 28.58, "wash_L_sd_beside_first_frame": 5.93, "track_L_sd_first_frame": 4.81, "dL_over_wash_sd": 1.38, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA3", "floor_crop_mean_Lstar": 37.35, "wash_Lstar_beside": 39.0, "strength": 0.22, "held_by_cap": false, "dL_first_frame": 8.04, "dL_half_way": 8.09, "dE00_first_frame": 7.98, "dE00_half_way": 8.04, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 28.51, "wash_L_sd_beside_first_frame": 6.5, "track_L_sd_first_frame": 4.69, "dL_over_wash_sd": 1.24, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA4", "floor_crop_mean_Lstar": 68.17, "wash_Lstar_beside": 62.69, "strength": 0.5, "held_by_cap": true, "dL_first_frame": 6.23, "dL_half_way": 6.27, "dE00_first_frame": 10.23, "dE00_half_way": 10.32, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 6.62, "wash_L_sd_beside_first_frame": 3.28, "track_L_sd_first_frame": 1.7, "dL_over_wash_sd": 1.9, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA5", "floor_crop_mean_Lstar": 66.98, "wash_Lstar_beside": 60.64, "strength": 0.5, "held_by_cap": true, "dL_first_frame": 6.74, "dL_half_way": 6.36, "dE00_first_frame": 8.39, "dE00_half_way": 8.15, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 8.54, "wash_L_sd_beside_first_frame": 6.3, "track_L_sd_first_frame": 3.62, "dL_over_wash_sd": 1.07, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA6", "floor_crop_mean_Lstar": 37.09, "wash_Lstar_beside": 39.58, "strength": 0.22, "held_by_cap": false, "dL_first_frame": 7.97, "dL_half_way": 8.0, "dE00_first_frame": 7.5, "dE00_half_way": 7.45, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 28.53, "wash_L_sd_beside_first_frame": 4.27, "track_L_sd_first_frame": 2.82, "dL_over_wash_sd": 1.87, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA7", "floor_crop_mean_Lstar": 43.43, "wash_Lstar_beside": 39.96, "strength": 0.2, "held_by_cap": false, "dL_first_frame": 7.93, "dL_half_way": 7.31, "dE00_first_frame": 9.8, "dE00_half_way": 9.13, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 27.58, "wash_L_sd_beside_first_frame": 5.54, "track_L_sd_first_frame": 3.82, "dL_over_wash_sd": 1.43, "track_px": 10795, "beside_px": 6288}
+  {"land": "LA8", "floor_crop_mean_Lstar": 68.23, "wash_Lstar_beside": 61.06, "strength": 0.5, "held_by_cap": true, "dL_first_frame": 7.08, "dL_half_way": 7.56, "dE00_first_frame": 8.04, "dE00_half_way": 8.41, "lit_Lstar_half_way": 75.49, "lit_less_faint_half_way": 7.83, "wash_L_sd_beside_first_frame": 3.45, "track_L_sd_first_frame": 1.6, "dL_over_wash_sd": 2.05, "track_px": 10795, "beside_px": 6288}
+BOARDS {"first": {"file": "boardC4_first_frame.png", "size_px": [1352, 1398], "cell_origins": {"LA1   faint stretch 0.34": [12, 84], "LA2   faint stretch 0.18": [680, 84], "LA3   faint stretch 0.22": [12, 416], "LA4   faint stretch 0.50  (the cap; reads +6.23)": [680, 416], "LA5   faint stretch 0.50  (the cap; reads +6.74)": [12, 748], "LA6   faint stretch 0.22": [680, 748], "LA7   faint stretch 0.20": [12, 1080], "LA8   faint stretch 0.50  (the cap; reads +7.08)": [680, 1080]}}, "half": {"file": "boardC4_half_way.png", "size_px": [1352, 1398], "cell_origins": {"LA1   faint stretch 0.34": [12, 84], "LA2   faint stretch 0.18": [680, 84], "LA3   faint stretch 0.22": [12, 416], "LA4   faint stretch 0.50  (the cap; reads +6.23)": [680, 416], "LA5   faint stretch 0.50  (the cap; reads +6.74)": [12, 748], "LA6   faint stretch 0.22": [680, 748], "LA7   faint stretch 0.20": [12, 1080], "LA8   faint stretch 0.50  (the cap; reads +7.08)": [680, 1080]}}, "raised": {"file": "boardC4_raised_by_eye.png", "size_px": [1352, 1066], "cell_origins": {"LA2   RAISED BY EYE to 0.24 (rule gives 0.18)   first frame   dL* +10.46": [12, 84], "LA2   RAISED BY EYE to 0.24 (rule gives 0.18)   half way   dL* +9.65": [680, 84], "LA3   RAISED BY EYE to 0.30 (rule gives 0.22)   first frame   dL* +11.08": [12, 416], "LA3   RAISED BY EYE to 0.30 (rule gives 0.22)   half way   dL* +11.14": [680, 416], "LA7   RAISED BY EYE to 0.28 (rule gives 0.20)   first frame   dL* +10.78": [12, 748], "LA7   RAISED BY EYE to 0.28 (rule gives 0.20)   half way   dL* +10.16": [680, 748]}}}

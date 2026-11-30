@@ -1,0 +1,33 @@
+10 DANGER: yes
+10 RIDE: down-left
+10 UNDER: C
+10 FIRST: A
+HOW: Rider sits well inside the big ring around C, clear of A's small lobe above and just short of the rounded end of B's lane. A's arc line is almost at the far tip of its lobe, C's solid disc is about a third of the way out, B's solid part about a quarter. Straight down is the shortest way out of the ring but lands in the end of B's lane, so down-left is the soonest clean floor.
+
+15 DANGER: no
+15 RIDE: down
+15 UNDER: none
+15 FIRST: D
+HOW: Rider stands on open floor in the pocket between D's ring, C's lane below and B's lane to the right; none of the outlines reach him. The top edge of C's lane is the nearest edge, just below his feet. D's solid disc fills most of its ring, well ahead of the bars and lines on A, B and C.
+
+13 DANGER: yes
+13 RIDE: down
+13 UNDER: C
+13 FIRST: B
+HOW: Rider's feet are inside C's lane, just below the lower edge of A's lane (close call on A) and to the right of B's lane. B's lane looks solid nearly all the way to its far end; A's bright bar is only about a quarter along; I could not see a solid part on C. The lower edge of C's lane is the nearest way out.
+
+7 DANGER: yes
+7 RIDE: down
+7 UNDER: C E D
+7 FIRST: E
+HOW: Rider is inside C's ring and inside E's lane for certain. The two small lobes from D and B crowd together under his feet and I could not cleanly separate them; D's looked like it reaches him, B's I judged just short, both uncertain. E's bright bar is most of the way to its far end; C's disc is about a third out, A's solid part about a quarter. Down is the shortest way out of the ring and the lane, though it passes through the small lobes.
+
+last_picture_4
+EASIEST: B
+HARDEST: D
+WHY: In B the stacked areas go darker and every shape keeps a dark edge, so I can see both where attacks pile up and where each one ends; in D the inner edges are thin pale lines that vanish against the pink, so the small attacks near the rider are nearly lost.
+
+last_picture_6
+EASIEST: D
+HARDEST: B
+WHY: In D the small lobe has a dark edge and a darker fill and the lane's end inside the ring is still visible, so each attack reads as its own shape; in B the lobe and the lane's end are faint pale lines that blend into the ring.

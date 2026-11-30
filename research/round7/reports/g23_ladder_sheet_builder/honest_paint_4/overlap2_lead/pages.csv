@@ -1,0 +1,17 @@
+page,scene,way,file,letters,letter_names,under_letters,first_letter
+1,S2,2,picture_01.png,C=0 B=1 D=2 A=3,A Hook cone; B Lit Fuse disk; C Ram lane; D Single Bolt line,none,B
+2,S1,3,picture_02.png,B=0 C=1 E=2 D=3 A=4,A Hook cone; B Lit Fuse disk; C Ram lane; D Hook cone; E Single Bolt line,ABDE,E
+3,S2,1,picture_03.png,B=0 A=1 D=2 C=3,A Lit Fuse disk; B Ram lane; C Hook cone; D Single Bolt line,none,A
+4,S4,4,picture_04.png,B=0 C=1 A=2,A Single Bolt line; B Ram lane; C Ram lane,B,C
+5,S4,2,picture_05.png,C=0 A=1 B=2,A Ram lane; B Single Bolt line; C Ram lane,C,A
+6,S3,2,picture_06.png,B=0 C=1 A=2,A Ram lane; B Lit Fuse disk; C Hook cone,B,C
+7,S1,2,picture_07.png,C=0 A=1 E=2 D=3 B=4,A Ram lane; B Hook cone; C Lit Fuse disk; D Hook cone; E Single Bolt line,BCDE,E
+8,S1,4,picture_08.png,D=0 B=1 A=2 C=3 E=4,A Single Bolt line; B Ram lane; C Hook cone; D Lit Fuse disk; E Hook cone,ACDE,A
+9,S2,4,picture_09.png,A=0 C=1 B=2 D=3,A Ram lane; B Single Bolt line; C Lit Fuse disk; D Hook cone,none,C
+10,S3,4,picture_10.png,C=0 A=1 B=2,A Hook cone; B Ram lane; C Lit Fuse disk,C,A
+11,S4,3,picture_11.png,A=0 C=1 B=2,A Ram lane; B Single Bolt line; C Ram lane,A,C
+12,S3,3,picture_12.png,A=0 B=1 C=2,A Lit Fuse disk; B Hook cone; C Ram lane,A,B
+13,S4,1,picture_13.png,C=0 B=1 A=2,A Single Bolt line; B Ram lane; C Ram lane,C,B
+14,S1,1,picture_14.png,E=0 A=1 C=2 B=3 D=4,A Ram lane; B Hook cone; C Single Bolt line; D Hook cone; E Lit Fuse disk,BCDE,C
+15,S2,3,picture_15.png,C=0 D=1 B=2 A=3,A Hook cone; B Single Bolt line; C Ram lane; D Lit Fuse disk,none,D
+16,S3,1,picture_16.png,A=0 B=1 C=2,A Lit Fuse disk; B Hook cone; C Ram lane,A,B

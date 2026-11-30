@@ -1,0 +1,33 @@
+6 DANGER: yes
+6 RIDE: down-left
+6 UNDER: B
+6 FIRST: C
+HOW: Rider's feet sit inside the big ring around B, just below its solid middle, and just short of the rounded end of A's strip. C's small lobe has its line almost at the far tip, so C goes first. Straight down is the shortest way out of the ring but lands in A's strip, so down-left is the nearest clean floor.
+
+8 DANGER: yes
+8 RIDE: down
+8 UNDER: A, C, D, E
+8 FIRST: A
+HOW: Rider is inside the big ring around D and where the two small lobes from C and E cross. A's bright bar runs almost the whole strip and its tip touches the horse, so I count A as covering him (least sure of that one) and as going off first. Down is the shortest way past the bottom edge of everything; down-right runs along A's strip, down-left stays in C's lobe longer.
+
+3 DANGER: no
+3 RIDE: down
+3 UNDER: none
+3 FIRST: A
+HOW: Rider stands on clear floor between the ring around A, C's small lobe, D's tall strip and B's strip below. The top edge of B's strip is the closest edge to his feet, so down. A's solid middle fills most of its ring, far more than the others, so A goes first.
+
+11 DANGER: yes
+11 RIDE: down
+11 UNDER: A
+11 FIRST: C
+HOW: Rider's feet are in the pale far end of A's strip. His upper body overlaps the lower edge of B's strip but his feet look just below it, and he is just right of C's strip, so I count only A (B is a close call). C's solid part reaches nearly to its far end, more than A's and far more than B's bar, so C first. The bottom edge of A's strip is the nearest edge and the floor below it is clear.
+
+LAST PICTURE 2
+EASIEST: D
+HARDEST: B
+WHY: D keeps a full dark edge on every area and darkens where they stack, so I can see both each shape and how many cover the rider; B's inside edges are thin pale lines that vanish against the pink and the grass, so the small lobes near the rider are nearly lost.
+
+LAST PICTURE 8
+EASIEST: B
+HARDEST: D
+WHY: B gives every area its own dark edge and a darker fill where they overlap, so the small lobe and the strip end read at a glance; D draws the inside edges as thin pale lines that blend into the ring, so the lobe and the strip's end are hard to pick out.

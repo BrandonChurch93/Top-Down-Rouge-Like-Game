@@ -1,0 +1,33 @@
+13 DANGER: yes
+13 RIDE: down
+13 UNDER: C
+13 FIRST: B
+HOW: Looked at where the rider's feet sit against each edge. He is on the middle of C's band, just right of B's edge, and A's lower edge passes at his head, not his feet (A is a near miss, not sure). B is solid red almost all the way to its far end, A's bright bar is only about a third along, C looks pale past the middle. Up leads into A, so down across C's width is the shortest way out.
+
+10 DANGER: yes
+10 RIDE: down-left
+10 UNDER: C
+10 FIRST: A
+HOW: Rider stands inside C's big circle, below its centre, clear of A's small shape (upper left) and just above the top end of B's band. A's thin line is already near the far end of its small shape, C's solid core is about a third of the way out, B's line about a quarter along. Straight down is the nearest rim but it lands on the top end of B, so down-left is the nearest clean floor.
+
+7 DANGER: yes
+7 RIDE: down
+7 UNDER: C, E, D, B
+7 FIRST: E
+HOW: Rider is inside C's circle, at the left end of E's band, and on top of the far ends of the two small shapes from D and B (those two are hard to tell apart under him, less sure). E's bright bar has almost reached its far end; C's core is about a third out, A's line about a third along, D and B look about half. Up-right runs into A's end, right stays in E, so down past the small shapes is the shortest way to clear floor.
+
+15 DANGER: no
+15 RIDE: down
+15 UNDER: none
+15 FIRST: D
+HOW: Rider stands on open floor in the pocket between D's circle and A (left), B's band (right) and C's band (below). C's upper edge is the nearest edge, just under his feet. D's solid core has nearly filled its circle; B's bright bar is about a third down, C's line a bit over a third along, A's small arc is still near its disk.
+
+last_picture_4
+EASIEST: C
+HARDEST: D
+WHY: In C every attack keeps its own full dark edge, so I can trace each small shape around the rider one by one; in D the inner edges are thin pale lines that vanish against the pink and the rider, so the pile of shapes reads as one blob. B's darker stacking gets muddy where four overlap.
+
+last_picture_6
+EASIEST: D
+HARDEST: B
+WHY: In D the small attack inside the circle has a dark edge and a darker fill, so it jumps out as a separate attack at a glance; in B its edge is a thin pale line that is almost lost in the circle's pink.

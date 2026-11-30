@@ -1,0 +1,26 @@
+2 DANGER: yes
+2 RIDE: down
+2 UNDER: A, B, D, E
+2 FIRST: E
+HOW: Looked at where the horse's feet sit against the pink edges. He is plainly inside the big round B area and on E's bright bar lane; A and D are small fans by his feet whose thin pale edges seem to reach him, but those two were hard to be sure of. E's bright bar has run almost to the far end, further along than B's solid middle, C's solid end or the short dark arcs by A and D. Bottom edge of the pink looked nearest, straight down.
+16 DANGER: yes
+16 RIDE: down-left
+16 UNDER: A
+16 FIRST: B
+HOW: Looked at the horse's feet against the big round A area: he is inside it, below its solid middle. B's small fan points up and away from him and C's long lane ends just below him, so I counted neither. B's thin line is almost at the far tip of its fan, well ahead of A's solid middle and C's solid end. Straight down is the nearest edge of A but C's lane end sits right there, so down-left looked like the shortest way onto clear floor.
+9 DANGER: no
+9 RIDE: down
+9 UNDER: none
+9 FIRST: C
+HOW: The horse stands on plain blue floor with a clear gap to every pink edge. The nearest pink is the top edge of A's lane right below him; D's small fan, the big C ring and B's lane are all further off. C's solid middle has grown nearly out to its outer ring, well ahead of A's solid end, B's bright bar and the short arc by D.
+5 DANGER: yes
+5 RIDE: down
+5 UNDER: C
+5 FIRST: A
+HOW: Looked at the horse's feet: they sit inside C's lane, just below the lower edge of B's lane and to the right of A's lane. B's edge runs through the horse's body so B was a close call, but his feet looked clear of it. A's lane looked filled solid nearly all the way to its far tip, ahead of C's solid part (a bit past halfway, ending at a dark line left of the horse) and B's bright bar (about a third). The lower edge of C's lane is the nearest way out, with clear floor below it.
+LAST 1 EASIEST: B
+LAST 1 HARDEST: C
+LAST 1 WHY: In B every attack has its own firm dark edge, so the two small areas by the horse's feet show as separate shapes at a glance. In C the edges inside the pink are thin pale lines that fade into the fill and the grass, so the small areas near the horse nearly vanish and I can only trust the outer edge.
+LAST 7 EASIEST: C
+LAST 7 HARDEST: A
+LAST 7 WHY: In C the small fan inside the big circle has a dark edge with a pale rim, so it stands out from the pink fill and I can see at once that it stops short of the horse; D is close behind. In A that fan is drawn only with a thin pale line that almost melts into the big circle, and where the lane meets the circle the edge is faint too.

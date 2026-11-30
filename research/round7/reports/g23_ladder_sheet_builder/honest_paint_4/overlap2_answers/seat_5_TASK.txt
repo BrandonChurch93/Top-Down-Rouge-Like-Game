@@ -1,0 +1,21 @@
+Your four pictures, in this order (the number is in the dark strip at the top of each picture):
+  9: /home/user/workspace/overlap_seats_2/pictures/picture_09.png
+  16: /home/user/workspace/overlap_seats_2/pictures/picture_16.png
+  5: /home/user/workspace/overlap_seats_2/pictures/picture_05.png
+  2: /home/user/workspace/overlap_seats_2/pictures/picture_02.png
+Your two last pictures, in this order:
+  /home/user/workspace/overlap_seats_2/pictures/last_picture_1.png
+  /home/user/workspace/overlap_seats_2/pictures/last_picture_7.png
+Your own folder (write answers.txt here):
+  /home/user/workspace/overlap_seats_2/seat_5/
+
+A rider on a horse stands on a floor. The pink and red areas on the ground are attacks about to go off. A rider standing in one when it goes off is hurt. A small dark disk with a letter marks the spot where each attacker stands. Each attack shows how soon it goes off: a solid part, a line or a bright bar moves from the attacker toward the far end of the attack's area, and the attack goes off when it gets there. Open each picture at its own size; do not enlarge it. Open no file other than the pictures listed here. Measure nothing by code. Judge as a player would, by looking.
+
+For each of your four pictures, in the order listed, answer four lines:
+`<number> DANGER: yes|no|unsure` (is the rider standing in danger right now?)
+`<number> RIDE: up|up-right|right|down-right|down|down-left|left|up-left` (if he is in danger: which way reaches safe floor soonest; if he is not: which way would put him in danger soonest)
+`<number> UNDER: <the letters of every attack that would hurt him where he stands now, or none>`
+`<number> FIRST: <the letter of the attack that will go off first>`
+and one line `HOW:` saying what you looked at.
+Then open your two last pictures, each one scene painted four ways, A, B, C and D. For each answer `EASIEST: A|B|C|D` and `HARDEST: A|B|C|D`, the one you would find easiest and hardest to read in the middle of play on a phone, and one line `WHY:`.
+Write your answers to `answers.txt` in your own folder. Do not go back and change an answer once you have moved on.

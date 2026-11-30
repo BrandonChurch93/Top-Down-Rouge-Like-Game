@@ -1,0 +1,33 @@
+13 DANGER: yes
+13 RIDE: down
+13 UNDER: C
+13 FIRST: B
+HOW: Looked at where the horse's feet sit against each outline: he is in the middle of C's far end, just below A's lower edge and right of B's edge. B is almost wholly solid, A's bright bar is only about a quarter along, so B goes first. Up leads into A, so down across C's width is the short way out.
+
+7 DANGER: yes
+7 RIDE: down
+7 UNDER: C, E, B
+7 FIRST: E
+HOW: Looked at the rider inside C's big ring, at the left end of E's strip, and inside the short shape coming up from B; D's short shape seems to stop just left of him but the tangle of lines there is hard to read. E's bright bar runs nearly the whole strip to the rider, A's solid part is about a third, C's solid middle is small, so E goes first. Right is all E, up-right is A, left and up are the wide part of the ring, so straight down between D and B is shortest.
+
+10 DANGER: yes
+10 RIDE: down-left
+10 UNDER: C
+10 FIRST: A
+HOW: Looked at the rider just below C's solid middle, inside C's outer ring; he is clear of A's short shape (up-left of him) and above the rounded end of B's strip. A's line is close to its far end, C's solid middle is about a third, B's solid part about a quarter, so A goes first. Straight down leaves the ring into B's end, so down-left is the nearest clean floor.
+
+15 DANGER: no
+15 RIDE: down
+15 UNDER: none
+15 FIRST: D
+HOW: Looked at the rider on open floor between D's ring (left), B's strip (right) and C's strip (below); none of the outlines reach his feet. D's solid middle fills most of its ring, B's bright bar and C's solid part are about a third, A's line is about halfway, so D goes first. C's top edge just below him is the nearest danger.
+
+last_picture_4
+EASIEST: B
+HARDEST: D
+WHY: In B the places where attacks stack are filled a deeper colour and every shape keeps a dark edge, so I can see at once that the rider is under several; in D the inner edges are thin pale lines that vanish against the grass and the small attacks by the rider nearly disappear.
+
+last_picture_6
+EASIEST: D
+HARDEST: B
+WHY: In D the small attack inside the ring has a dark edge and a deeper fill so it reads as its own shape at a glance; in B its edge is a thin pale line that melts into the ring and is easy to miss on a small screen.
