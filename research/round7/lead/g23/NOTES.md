@@ -33,3 +33,25 @@ Written 3:24 AM MT, Nov 30, 2026.
 - Reader b's answers; the ladder sheet and three fresh readers; then the grace in px and in L.
 - Measure the chest height above the pivot on KN1-1 and the bolt-to-shadow offset on FX6-1 for the shot lift.
 - Check what in `BALANCE-feel.md` and the model uses the overlap rule for marks (lines 159, 186 to 189) and what a kinder test changes there.
+
+## Ladder sheet read (added 10:40 AM MT, Nov 30, 2026)
+
+MEASURED by `python3 g23_ladder_sheet_builder/score.py /tmp/g23s/answers_a.txt /tmp/g23s/answers_b.txt /tmp/g23s/answers_c.txt --key g23_ladder_sheet_builder/key.csv` (copies of `g23_ladder_reader_a|b|c/answers.txt`). Three fresh readers, 144 cells each (128 ladder, 16 catch), all answered, catch cells 8/8 for each reader.
+
+Share "hurt", pooled, by depth of the ground pivot inside (+) or outside (-) the mark's outer drawn edge, at 96.4 px per L:
+
+| depth px | all | N | S | E | W |
+|---|---|---|---|---|---|
+| +12 | 48/48 100% | 100% | 100% | 100% | 100% |
+| +6 | 39/48 81% | 50% | 100% | 100% | 75% |
+| 0 | 31/48 65% | 8% | 100% | 83% | 67% |
+| -6 | 27/48 56% | 0% | 100% | 67% | 58% |
+| -12 | 13/48 27% | 0% | 8% | 50% | 50% |
+| -18 | 8/48 17% | 0% | 0% | 33% | 33% |
+| -24 | 4/48 8% | 0% | 0% | 25% | 8% |
+| -30 | 3/48 6% | 0% | 0% | 25% | 0% |
+
+- All three HOW lines: judged by the mount's feet and the shadow under them; head, cloak, lance over the paint did not count. Reader a called a foot that only touched the dark outline safe; reader c wanted about half the feet on the pink.
+- The plan's rule (the 0.32 L circle, 30.8 px, touching the mark) starts hurting at -30.8 px. At -30 px 94% of answers say safe; at -18 px 83% say safe. So the plan's rule, with the mark painted at the card's size, hurts a rider most people see as outside.
+- +12 px (0.1245 L) is the shallowest depth at which every answer on every side says hurt.
+- Why the sides differ (MEASURED on the rigs' masks, `src/ladder_cells.py`): the pivot sits at 0.945 of the rig's height, at the bottom of the hooves; KN1-1's hooves reach about 9 px above and 4 px below it, 15 px west and 20 px east; MO14-2's fore feet reach 33 px east. Readers follow the feet.

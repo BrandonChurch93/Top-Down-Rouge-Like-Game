@@ -1,0 +1,1 @@
+freed at 10:21 AM MT: /tmp/blender-5.3.0-linux-x64 (1.3G, the Blender program of the Nov 27 test) and /tmp/pipetest/venv (1.8G, its Python packages); both can be downloaded again; the test's outputs A to D are kept
