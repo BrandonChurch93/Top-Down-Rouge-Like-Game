@@ -68,6 +68,22 @@ Recorded as shape faults that order nothing. Screens are composed by code (LR231
 2. `button.iron`'s spare: 6.5% in both places from revision 3.1 (labels only).
 3. Names: accepted as the chat proposes. Parts keep the names of `kit_parts.json` inside `references/kit/parts/` because the compose tool reads them by name; every raw picture and proof takes the house form. In `HOUSE-RULES.md` as read at 2:14 AM MT the form is rule 12 and rule 11 is "No two exported files ever share a name". MEASURED by the lead on `kit_parts.json`: 64 parts, 164 states, no name twice.
 
+## Text fit (the text tools builder's report of 2:10 AM MT, `dk_compose/list/text_fit.md`)
+
+Ruled 2:23 AM MT. MEASURED by the text tools builder (HarfBuzz on the two real typefaces): 781 keys; 645 grow with Text size and 136 do not; misses at 100%, 125% and 150%: 0, 4 and 10.
+
+- TF1. HUD text is every key under `run.hud.` and `run.boss.` that is not a sentence. The sentences there (land rule lines, `run.boss.escaped`) are captions and grow. (The builder's proposal 1.)
+- TF2. Mixed-case badges grow; a card widens a badge before it wraps it, where the card has room. (The builder's proposal 2.)
+- TF3. `{class}`: `Hit and Run` is not a class word; `SPINE.md` lines 121 to 123 hold the fifteen. The table's value in `GAME-PLAN-text.md` section 2 becomes the widest of the fifteen by the measure.
+- TF4. The placeholder table follows the measure for `{element}`, `{item}` and `{look}`. `{upgrade}` stands inside a sentence (`run.defeat.first_buy_hint`) and is filled with the name in mixed case, as `{land}` stands beside `{land_caps}`.
+- TF5. `{rule}`, `{class}` and `{element}` have no table in the catalogue; that is not a gap. Their homes are the text file's own keys and `SPINE.md`.
+- TF6. A room that holds one word is as wide as that word at 150%. The nine one-word misses are widths the layout writers must give. `card.weapon.knight_lance.rank3` (5 tag rows at 150% in a room of 3) goes to the level-up layout writer, who must show three whole cards at 150% (T1).
+- TF7. The fit check of record is the real measure (`dk/measure.py`). The plan's `check_text.py` counts a capital as 0.66 of the size; a corrected copy with real widths is made as a new file (I5), and until it lands the Codex tab rooms keep the screens drafter's working numbers (79, 89, 128), marked as such; the real rooms are 85, 81 and 129.
+
+## The screens drafter's final pass (its mail of 2:20 AM MT)
+
+Accepted as it stands: 23 rows, 107 plan edits, 152 entry changes, 35 verdict changes (MEASURED by the drafter on a scratch copy). Its flag 1 is answered by TF7. Its flag 6 is done: `KIT-RULINGS.md` LR-K6 (2) and (3) now carry F3's wording (commit 4d950f2).
+
 ## What the reference chat does next, in order, without waiting
 
 1. Land build 14 after its fresh eye check; deliver the Group 3 and 4 sheets.
@@ -83,3 +99,5 @@ Recorded as shape faults that order nothing. Screens are composed by code (LR231
 - R4-3: G23 as an open gap with its working rule.
 - R4-4: LR229 gains the way of Q1 as its worked example of point 5 (a body painted alone, the mark by code).
 - R4-5: second pass items: the seven of Q1, the list of Q7, C1 take 2.
+- R4-6: `GAME-PLAN-text.md` section 2, the values of TF3 and TF4 (edits listed by the text tools builder).
+- R4-7: the cue list, `RULINGS-CUES.md`: one row from the strips drafter (the forms P1 to P6, the Roar's gust, the edits it lists).
