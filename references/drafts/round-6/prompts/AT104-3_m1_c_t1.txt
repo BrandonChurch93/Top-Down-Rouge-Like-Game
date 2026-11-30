@@ -1,0 +1,277 @@
+BY CODE: python3 r6/code/at104_at107_overlay_knight.py AT104-3
+{
+  "source": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT12-3_m1 - Clean - 1672x941.webp",
+  "source_RGB_sha256": "8252776374adc6960343e19fc6fc6b89671823e6a2b9480670cb551a7a5a07b0",
+  "registration": "126 px/L at entry's 1100-reference width (the source 400 px review is x2.75); native scale uses actual width. Ground Y squash .60 from existing circle height/width. Pivot from fixed preserved left/right/front/rear orbit in Round 5 m6/m7, not the elevated centre of the Badger sprite.",
+  "ground_origin_px": [
+    825.9680000000001,
+    463.3828571428572
+  ],
+  "body_anchor_status": "Working aim: old ground-mark orbit reused; cannot independently equate ground origin to the front drawn boot silhouette.",
+  "authored_progress": 0,
+  "stage": "2.0 s warning; indexed samples, not runtime timestamps",
+  "kept_old_mark_coverage": {},
+  "shape": "four full procedural Landing discs; locked safe centre; original marks/props masked from new paint",
+  "active": false,
+  "overlay_area_px": 625232,
+  "rendered_px": 537192,
+  "occluded_px": 88040,
+  "changed_protected_px": 0,
+  "changed_outside_mask_px": 0,
+  "exact_danger_added_outside_mask_px": 0,
+  "exact_danger_added_inside_mask_px": 0,
+  "marks": [
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 191.52,
+      "dark_px": 12,
+      "light_px": 6,
+      "palette": "default",
+      "mask_px": 156308,
+      "outer_px": 16840,
+      "pale_px": 8396,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.3031792640686035,
+        "p10_grey": 3.311992883682251,
+        "paired": 1.0,
+        "paired_reach": 21.0,
+        "n": 16840,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        347,
+        463
+      ],
+      "heading_deg": 0.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.5037593984962405,
+            1.4985380116959064
+          ],
+          [
+            -1.5054998607630186,
+            1.4967975494291283
+          ]
+        ],
+        "span_L": [
+          3.002297410192147,
+          3.002297410192147
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 191.52, squash 0.6",
+      "paired_sample_reach_px": 21.0,
+      "name": "left",
+      "center_offset_L": 2.5008794123037843,
+      "inverse_radii_L": [
+        1.5011487050960735,
+        1.5011487050960735
+      ],
+      "frame_margin_px": [
+        59,
+        290,
+        1037,
+        305
+      ]
+    },
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 191.52,
+      "dark_px": 12,
+      "light_px": 6,
+      "palette": "default",
+      "mask_px": 156308,
+      "outer_px": 16840,
+      "pale_px": 8396,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.318316698074341,
+        "p10_grey": 3.311992883682251,
+        "paired": 1.0,
+        "paired_reach": 21.0,
+        "n": 16840,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        1305,
+        463
+      ],
+      "heading_deg": 0.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.5037593984962405,
+            1.4985380116959064
+          ],
+          [
+            -1.5054998607630186,
+            1.4967975494291283
+          ]
+        ],
+        "span_L": [
+          3.002297410192147,
+          3.002297410192147
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 191.52, squash 0.6",
+      "paired_sample_reach_px": 21.0,
+      "name": "right",
+      "center_offset_L": 2.5012135807624976,
+      "inverse_radii_L": [
+        1.5011487050960735,
+        1.5011487050960735
+      ],
+      "frame_margin_px": [
+        1017,
+        290,
+        79,
+        305
+      ]
+    },
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 191.52,
+      "dark_px": 12,
+      "light_px": 6,
+      "palette": "default",
+      "mask_px": 156308,
+      "outer_px": 16840,
+      "pale_px": 8396,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.2746095657348633,
+        "p10_grey": 3.2626607418060303,
+        "paired": 1.0,
+        "paired_reach": 21.0,
+        "n": 16840,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        826,
+        176
+      ],
+      "heading_deg": 0.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.5037593984962405,
+            1.4985380116959064
+          ],
+          [
+            -1.5054998607630186,
+            1.4967975494291283
+          ]
+        ],
+        "span_L": [
+          3.002297410192147,
+          3.002297410192147
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 191.52, squash 0.6",
+      "paired_sample_reach_px": 21.0,
+      "name": "rear",
+      "center_offset_L": 2.5008951004614968,
+      "inverse_radii_L": [
+        1.5011487050960735,
+        1.5011487050960735
+      ],
+      "frame_margin_px": [
+        538,
+        3,
+        558,
+        592
+      ]
+    },
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 191.52,
+      "dark_px": 12,
+      "light_px": 6,
+      "palette": "default",
+      "mask_px": 156308,
+      "outer_px": 16840,
+      "pale_px": 8396,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.2954554557800293,
+        "p10_grey": 3.290173053741455,
+        "paired": 1.0,
+        "paired_reach": 21.0,
+        "n": 16840,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        826,
+        751
+      ],
+      "heading_deg": 0.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.5037593984962405,
+            1.4985380116959064
+          ],
+          [
+            -1.5054998607630186,
+            1.4967975494291283
+          ]
+        ],
+        "span_L": [
+          3.002297410192147,
+          3.002297410192147
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 191.52, squash 0.6",
+      "paired_sample_reach_px": 21.0,
+      "name": "front",
+      "center_offset_L": 2.5029339276837472,
+      "inverse_radii_L": [
+        1.5011487050960735,
+        1.5011487050960735
+      ],
+      "frame_margin_px": [
+        538,
+        578,
+        558,
+        17
+      ]
+    }
+  ],
+  "decoded_RGB_mismatch_px": 0,
+  "flags": [
+    "lossless-exact-palette"
+  ]
+}

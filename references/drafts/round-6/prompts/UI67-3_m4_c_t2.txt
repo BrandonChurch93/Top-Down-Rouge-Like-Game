@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/tools/crop6.py r6/clean/UI67-3_m4_t2.webp UI67-3_m4_c_t2 0 1685 78 855
+script: r6/tools/crop6.py
+input: r6/clean/UI67-3_m4_t2.webp (934x1685)

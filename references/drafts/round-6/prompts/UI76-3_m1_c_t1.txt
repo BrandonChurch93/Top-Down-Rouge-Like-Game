@@ -1,0 +1,1 @@
+BY-CODE CROP of r6/clean/UI76-3_m1_t1.webp (902x1744) to x 49..853, y 0..1744 -> r6/clean/UI76-3_m1_c_t1.webp (804x1744, ratio 0.4610). Entire UI panel lies strictly inside x 80..822; trimmed outer left/right bands are pure background only.

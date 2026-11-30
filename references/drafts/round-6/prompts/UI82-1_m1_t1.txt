@@ -1,0 +1,11 @@
+REDRAW of Image 1 (UI48-3 m1, Resume Run saved mid-wave on upright smartphone) at TRUE 9:19.5 upright smartphone proportions (1179x2556 / 852x1846, ratio 0.461 — wider and less skinny than Image 1, full-bleed with zero borders). IMPORTANT SAFE-MARGIN RULE: keep the entire forged-iron RESUME RUN modal frame cleanly within the middle 84% of vertical height (from 8% to 92% of image height), with pure painted Borderland Keep dusk castle sunset sky above it and pure painted grass-and-cobblestone road below it.
+
+Keep the exact subject, painted dusk keep backdrop, crimson wax seal, RESUME RUN banner, Borderland Keep card, 6 Weapons (Greatsword 3 pips, Spiked Flail 3 pips, Fireball 3 pips, Longbow 2 pips, Frost Horn 2 pips, Thunder Bell 1 pip), 4 Relics + 2 empty slots (Fletching 2 pips, Barding 2 pips, Grimoire 1 pip, Whetstone 1 pip), NO boss warning strip on this moment, and RESUME (gold) + ABANDON (iron) buttons.
+
+Make these exact size and typography upgrades:
+1. TALL BACK BUTTON (>= 144x144 px on 1179w / 48x48 pt): Make the top-left "← BACK" button MUCH TALLER — a chunky forged-iron button at least 155 px tall (nearly twice as tall as in Image 1) with bold >= 16 pt lettering.
+2. LARGE >= 16 PT LAND / LEVEL / SAVED TIME LINES: Inside the gold-bordered Borderland Keep card, render "Borderland Keep", "Level 4", and "Saved time 04:30" in LARGE, crisp, bold warm-white serif type at least 18-20 pt (comfortably above 16 pt!).
+3. CRISP >= 11 PT BUILD-STRIP CAPTIONS: Render every weapon and relic caption ("Greatsword", "Spiked Flail", "Fireball", "Longbow", "Frost Horn", "Thunder Bell", "Fletching", "Barding", "Grimoire", "Whetstone") in clear, tall serif type at least 12-13 pt (wrap two-word names onto 2 crisp lines like "Spiked\nFlail", "Frost\nHorn", "Thunder\nBell" so every single letter is tall and cleanly readable!).
+4. TALL RESUME & ABANDON BUTTONS: Keep both bottom buttons ("RESUME" gold, "ABANDON" iron) chunky and at least 160 px tall on 1179w with bold serif lettering.
+
+Match the exact painterly dark medieval aesthetic of Image 1; zero borders, zero spelling errors.

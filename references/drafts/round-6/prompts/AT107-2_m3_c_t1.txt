@@ -1,0 +1,228 @@
+BY CODE: python3 r6/code/at104_at107_overlay_knight.py AT107-2
+{
+  "source": "r6/clean/AT107-2_m3_t1.webp",
+  "source_RGB_sha256": "ad4db05654fbad26acc63485ed6f18c335c50707dece1d600a4795a11faffbd0",
+  "registration": "Rear fan from hand's screen x projected to same hoof-ground line. Body core tagged 154 px at review width 700; STATED boss 1.85 L -> authored native scale. Ground squash .60 from matched Borderland Keep ground review.",
+  "angle_total_deg": 30,
+  "source_hand_screen_700": [
+    351,
+    106
+  ],
+  "ground_pivot_px": [
+    838.3885714285715,
+    685.5200000000001
+  ],
+  "width_basis": "Working .22 L common three-Bolt hurt width under LR96; R2 no explicit separate width. 3.50 L working displayed extent to fit each view; R2's 6 L is a trigger range, not a stated projectile travel.",
+  "time": "STATED 0.9 s tell, .25 s strike; actual replay UNKNOWN.",
+  "exact_early_fill_pct": 100,
+  "masked_body_props_including_loose_knives": true,
+  "r5_pose_or_drawing_unchanged": true,
+  "overlay_area_px": 51373,
+  "rendered_px": 51373,
+  "occluded_px": 0,
+  "changed_protected_px": 0,
+  "changed_outside_mask_px": 0,
+  "exact_danger_added_outside_mask_px": 0,
+  "exact_danger_added_inside_mask_px": 9977,
+  "marks": [
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 198.83243243243246,
+      "dark_px": 7,
+      "light_px": 4,
+      "palette": "default",
+      "mask_px": 18519,
+      "outer_px": 9437,
+      "pale_px": 5267,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.3474538326263428,
+        "p10_grey": 3.3410286903381348,
+        "paired": 1.0,
+        "paired_reach": 14.0,
+        "n": 9437,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        502,
+        740
+      ],
+      "heading_deg": 165.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.7472673968078196,
+            1.7499558955832892
+          ],
+          [
+            -0.1059350791743352,
+            0.12037892577430795
+          ]
+        ],
+        "span_L": [
+          3.4972232923911086,
+          0.22631400494864315
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": 26.82724754888238,
+      "flags": [
+        "edge-scaled-by-squash"
+      ],
+      "projection": "mark projected onto the strip's ground: px per L 198.832, squash 0.6",
+      "paired_sample_reach_px": 14.0,
+      "lane_width_inverse_L": 0.22631400494864307,
+      "length_inverse_L": 3.497223292391108,
+      "start_floor_px": [
+        838.3885714285715,
+        685.5200000000001
+      ],
+      "source_hand_px": [
+        838.3885714285715,
+        253.18857142857146
+      ],
+      "cue_fill_directed_fraction": 1,
+      "exact_deep_fill_fraction_of_full_lane_core": 1.0,
+      "cue_note": "moving tip with exact deep leading-fill region"
+    },
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 198.83243243243246,
+      "dark_px": 7,
+      "light_px": 4,
+      "palette": "default",
+      "mask_px": 18514,
+      "outer_px": 9748,
+      "pale_px": 5444,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.3467016220092773,
+        "p10_grey": 3.3410286903381348,
+        "paired": 1.0,
+        "paired_reach": 14.0,
+        "n": 9748,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        490,
+        686
+      ],
+      "heading_deg": 180.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.745188125271857,
+            1.7502174858634187
+          ],
+          [
+            -0.10058721183123116,
+            0.11735174713643633
+          ]
+        ],
+        "span_L": [
+          3.4954056111352756,
+          0.2179389589676675
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": 26.245881081081084,
+      "flags": [
+        "edge-scaled-by-squash"
+      ],
+      "projection": "mark projected onto the strip's ground: px per L 198.832, squash 0.6",
+      "paired_sample_reach_px": 14.0,
+      "lane_width_inverse_L": 0.2179389589676675,
+      "length_inverse_L": 3.4954056111352756,
+      "start_floor_px": [
+        838.3885714285715,
+        685.5200000000001
+      ],
+      "source_hand_px": [
+        838.3885714285715,
+        253.18857142857146
+      ],
+      "cue_fill_directed_fraction": 1,
+      "exact_deep_fill_fraction_of_full_lane_core": 1.0,
+      "cue_note": "moving tip with exact deep leading-fill region"
+    },
+    {
+      "size": [
+        1672,
+        941
+      ],
+      "scale": 198.83243243243246,
+      "dark_px": 7,
+      "light_px": 4,
+      "palette": "default",
+      "mask_px": 18519,
+      "outer_px": 9437,
+      "pale_px": 5267,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.3399736881256104,
+        "p10_grey": 3.3410286903381348,
+        "paired": 1.0,
+        "paired_reach": 14.0,
+        "n": 9437,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        502,
+        631
+      ],
+      "heading_deg": 195.0,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -1.7450979062981793,
+            1.7521253860929293
+          ],
+          [
+            -0.10723677348011953,
+            0.1190772314685235
+          ]
+        ],
+        "span_L": [
+          3.4972232923911086,
+          0.22631400494864304
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": 26.827247548882376,
+      "flags": [
+        "edge-scaled-by-squash"
+      ],
+      "projection": "mark projected onto the strip's ground: px per L 198.832, squash 0.6",
+      "paired_sample_reach_px": 14.0,
+      "lane_width_inverse_L": 0.22631400494864304,
+      "length_inverse_L": 3.4972232923911086,
+      "start_floor_px": [
+        838.3885714285715,
+        685.5200000000001
+      ],
+      "source_hand_px": [
+        838.3885714285715,
+        253.18857142857146
+      ],
+      "cue_fill_directed_fraction": 1,
+      "exact_deep_fill_fraction_of_full_lane_core": 1.0,
+      "cue_note": "moving tip with exact deep leading-fill region"
+    }
+  ],
+  "decoded_RGB_mismatch_px": 0,
+  "flags": [
+    "lossless-exact-palette"
+  ]
+}

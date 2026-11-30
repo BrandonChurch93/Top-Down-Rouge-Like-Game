@@ -1,0 +1,4 @@
+BY CODE (take 1) — UI61-4 m1b (follows UI26-4 m1): Pause / Build selected focus (sideways phone, 1846x852)
+Script: r6/code/make_ui61_and_guides.py
+Inputs: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI26-4_m1 - Clean - 1846x852.webp
+Action: Removed baked outer focus glow around RESUME while keeping RESUME idle gold face intact; drew detached warm-gold outer focus outline (>= 2 logical px ring, clear dark charcoal gap, >= 3:1 grayscale contrast) around active BUILD tab. Header, rows, four actions, and battle frame untouched.

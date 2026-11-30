@@ -1,0 +1,8 @@
+DRAW AGAIN from Image 1 (UI48-3 m2, Pause screen with expanded weapon/relic captions on upright smartphone). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed 852x1846 / 1179x2556 proportions with zero borders, zero black bars, and zero cropping (and keep the entire Pause panel cleanly centered with generous dark blurred battlefield background above and below so nothing touches the very top or bottom edge).
+
+Keep the EXACT frozen blurred battlefield background, dark forged-iron PAUSED modal panel with red wax seal, the weapon/relic build summary with captions, the gold RESUME button, the dark iron ABANDON RUN button, and the dark iron BACK button of Image 1 — with these EXACT size guarantees:
+1. ALL THREE BUTTONS EXTRA TALL (>= 8.5% OF IMAGE HEIGHT EACH):
+   - Gold "RESUME" button: large and chunky, at least 8.5% of image height tall (~155 px tall on 1846h = ~71 pt).
+   - Dark-iron "ABANDON RUN" button: large and chunky, at least 8.5% of image height tall (~155 px tall on 1846h = ~71 pt).
+   - Bottom "BACK" button: MAKE IT JUST AS TALL AND CHUNKY as RESUME and ABANDON RUN — at least 8.5% of image height tall (~155 px tall on 1846h = ~71 pt, comfortably crushing the 48 pt / 144 px touch floor! DO NOT make BACK a thin strip!).
+2. LARGE CRISP CAPTIONS: Make EVERY weapon and relic caption (including "Grimoire" and every other item name) crisp bright white serif text at least 13 to 14 pt (cap height at least 20 to 24 px on 852x1846, comfortably above the 11 pt floor). Keep all wording identical to Image 1.

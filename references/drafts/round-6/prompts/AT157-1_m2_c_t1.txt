@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/hb_hung_justiciar.py AT157-1 --moment 2
+Projected ground/lay6 rev3; closed body and prop pixels held exactly.
+mark projected onto the strip's ground: px per L 205.45, squash 0.58; Retained Archon height from top of halo to planted boot 452 px / 2.20 L, excluding held spear; squat .580 from the far/near spans of the central gold ground ellipse. East heading set by locked spear axis.
+Test: Check fixed 1.1 L width, maximum 5.2 L, start on the locked front foot and short step no more than 0.65 L; animate only the head as live during the 0.45 s strike.
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 5 AT67-1_m2 - Clean - 1672x941.webp
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 6 FX11-1_c - Clean - 2358x1470.webp
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png

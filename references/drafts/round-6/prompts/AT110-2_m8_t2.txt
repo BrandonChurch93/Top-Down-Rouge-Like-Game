@@ -1,0 +1,41 @@
+BY CODE: python3 r6/code/at_border_written_join_knight.py AT110-2
+{
+  "picture": "AT110-2_m8_t2",
+  "sect": 2,
+  "source": "r6/clean/AT110-2_m8_t1.webp",
+  "original_raw": "r6/gen/AT110-2_m8_t1.png",
+  "donor": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT18-2_m1 - Clean - 1672x941.webp",
+  "raw_t1_kept": true,
+  "source_sha256": "770e4887a0f22d428b4e4bf6f7546b3b60e58796348d64805d559d994efa7604",
+  "raw_sha256": "0c2f358b28cf8663c96e4369a1c2a1d83aec6c425c9dc6141b1a7acb85f0af7f",
+  "donor_sha256": "4872880440fd15350c5d3dd4c64e0251d4aec0ee742f8a29d44bd77619234969",
+  "raw_size_px": [
+    1672,
+    941
+  ],
+  "donor_size_px": [
+    1672,
+    941
+  ],
+  "registration": "Unshifted x/y; donor width 1672 is cropped by its rightmost 1 pixel where needed; no resampling, copied bodies, or object repaint.",
+  "working_pick": "Written single strip-drift floor-only JOIN; 32 px donor perimeter, smooth 92 px inward handoff, sink feather 21 px to protected regions. No treatment inside protected shapes. The clear native outer 8 follows the donor; pike-strip endcaps + compression collar are excluded, with shorter edge-facing taper.",
+  "cited_desk_border_mad": 17.33,
+  "replayed_shipped_t1_border_mad": 16.52103092274254,
+  "t2_normalized_border_mad": 0.4141412270302312,
+  "t2_outer8_mad_against_corresponding_donor": 0.0,
+  "t2_outer8_on_full_weight_pixels_mad": 0.0,
+  "exact_donor_pixels": 159806,
+  "unmodified_delivered_t1_interior_pixels": 1024992,
+  "changed_px": 511806,
+  "protected_px": 378630,
+  "guard_incursion_px": 0,
+  "changed_outside_declared_mask_px": 0,
+  "new_exact_danger_px": 0,
+  "guard_veto_on_outer8_px": 0,
+  "visual_status": "Numerics only. Desk 200% seam/ghost check and game-size art read still pending.",
+  "flags": [
+    "join-by-code",
+    "lossless-join"
+  ],
+  "lossless_decode_RGB_diff_px": 0
+}

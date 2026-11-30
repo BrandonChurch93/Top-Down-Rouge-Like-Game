@@ -1,0 +1,30 @@
+Finished game screen for DUSK KNIGHT, a painted medieval fantasy rider game: first ride, moment 1 of 2: the very first level-up hand of a fresh run in Borderland Keep, level 1, at 00:11. A sideways phone screen, exactly 2556 by 1179 pixels, landscape. Touch.
+
+Image 1 is the placement frame: the play field, the LEVEL UP heading, the build strip, the caption ribbon at the top of the cards and the ribbon at the bottom stay where they are. Every flat grey block in image 1 is a hole to fill with new art as described below; nothing grey remains. Image 2 shows only how cards and tool buttons look (their faces, frames, badges and button shapes); its words, names, numbers and items are not to be copied. Image 3 is the kit swatch: copy its iron, gold and slot frames; it has no words to copy.
+
+The field behind, through the grey HUD holes: an early fight on the dark grass of Borderland Keep, about 15 small foes scattered, the knight on a dark Destrier in plain forged steel plate barding (Forged Plate), no glow or extra effects.
+
+HUD, small and quiet, in the top corners where the grey blocks are: top left a round crimson seal emblem, then "Level 2", then a red health bar reading "100 / 100"; under it two rows of six small slot frames: the first slot of the top row holds a Greatsword icon, the other eleven are empty. Top centre the clock "00:11". Top right a small gold coin with "12" and a small skull with "9", and a pause button.
+
+Heading "LEVEL UP" with no counter beside it. Build strip: twelve slots, six weapon slots then six relic slots; only the first weapon slot holds a Greatsword icon; all other slots empty. Caption ribbon: "Choose a weapon or relic".
+
+Layout for this sideways screen: the three cards stand side by side in the three wide grey card holes (not stacked), each card a tall parchment card with its icon, badges, name, tag, rank line, pips and lines inside it; the four tool buttons fill the four grey button holes under the cards, each button the full height of its hole; each helper line sits in two short lines directly under its button; the long grey strip at the bottom is the ribbon that carries the tools line.
+
+The three cards, none picked, none glowing:
+Card 1: badges "Weapon" and "New"; a longbow icon; name "Longbow"; element tag "Frost"; rank line "New" with one gold pip of five; text "Shoots the nearest foe and pierces one. Chills."; then "Your mount gains Frost Breath."; foot line "Evolves with Fletching".
+Card 2: badge "Weapon"; a greatsword icon; name "Greatsword"; element tag "Steel"; rank line "Rank 1 to 2" with two gold pips of five; text "Damage +33%"; foot line "Evolves with Whetstone".
+Card 3: badges "Relic" and "New"; a whetstone icon; name "Whetstone"; rank line "New" with one gold pip of five; text "Sharpens every weapon you carry."; then "Damage +8%"; foot line "Evolves Greatsword or Spiked Flail".
+
+A row of four large tool buttons in the grey tool hole, each with its helper line under it: gold button "Reroll 1", helper "Redraw unheld choices. Guarantees stay."; gold button "Hold 1", helper "Save an item for the next hand."; gold button "Banish 1", helper "Remove an item for this run. You still choose."; dark iron button "Skip" with no number, helper "Pass and regain part of this level's experience."
+
+Bottom ribbon, one line, exactly: "Reroll, Banish and Hold use charges. Skip is free."
+
+Every word, exactly as written and nothing else: "Level 2", "100 / 100", "00:11", "12", "9", "LEVEL UP", "Choose a weapon or relic", "Weapon", "New", "Longbow", "Frost", "Shoots the nearest foe and pierces one. Chills.", "Your mount gains Frost Breath.", "Evolves with Fletching", "Greatsword", "Steel", "Rank 1 to 2", "Damage +33%", "Evolves with Whetstone", "Relic", "Whetstone", "Sharpens every weapon you carry.", "Damage +8%", "Evolves Greatsword or Spiked Flail", "Reroll 1", "Hold 1", "Banish 1", "Skip", "Redraw unheld choices. Guarantees stay.", "Save an item for the next hand.", "Remove an item for this run. You still choose.", "Pass and regain part of this level's experience.", "Reroll, Banish and Hold use charges. Skip is free." No "XP", no "Found", no "1 of 3", no "07:42", no "Level 21".
+
+Size floors, which come before any likeness to image 1: every button you can press is at least 110 pixels tall and 110 pixels wide in this picture (more than one eighth of its height): the four tool buttons, the Collect button and the pause button. The pause button is a square at least 110 by 110 pixels in the top right corner. Every word, the small helper lines included, is at least 18 pixels tall in capital letters.
+
+No zoom, no new camera, no vignette, no painted border. The play field, the knight and every body stay exactly the size and place they are in image 1; nothing is drawn larger or closer. The picture keeps image 1's proportions exactly, edge to edge.
+
+Style of everything new: painted, finished game interface art matching image 3 and the facings of image 2: dark riveted iron panels with worn steel edges and warm gold trim, gold-leaf serif capitals with a dark outline for headings, cream serif type for body lines, parchment card faces, gold primary buttons, dark iron secondary buttons, crimson wax seals with a gold sunburst, small gold laurel leaves, rank pips as small gold diamonds. Every word is crisp, level, fully legible and spelled exactly as given, letter for letter.
+
+No pink or magenta anywhere; nothing new uses the red-pink of the enemy danger marks. The knight's crimson stays a deep blood crimson. No frame around the picture, no device bezel, no browser bar, no signature, no watermark, no logo. Draw no other text of any kind: no extra labels, letters, numbers, captions, tooltips or placeholder words. Icons carry no letters.

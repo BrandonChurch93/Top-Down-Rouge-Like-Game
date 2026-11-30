@@ -1,0 +1,11 @@
+Edit image 1 to show the last moment of this enemy's death (moment 15, death 4, the 1.0 s fade). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 5 of the same strip, with the open grass floor. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, ruin, path, water and shadow of the grass floor in the same place, the same light and colour. Change NOTHING of image 1 except the small patch described below.
+
+PLACE (image 2): image 2 is moment 14, the moment just before: the Powder-Badger slumped beside his kegs. Given only for WHERE he lay; do not copy anything else from it.
+
+BODY (image 3): image 3 is the Powder-Badger's design, given only for what his gear is made of. Ignore its grey background, its pose and its size. Here he is gone.
+
+THE MOMENT, moment 15 (the fade): the badger has vanished. On the spot where he lay in image 2, and only there, lies a small low patch: a short fading spray of dark brownish-red, a thin puff of black powder smoke thinning out, and crumbling wood splinters and a few broken barrel staves and hoops settling FLAT on the grass. Nothing stands upright: no rack, no standing barrel, no standing keg, no body part. Everything left lies flat and broken on the ground and is fading. All of the rest of the picture is image 1, unchanged.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

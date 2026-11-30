@@ -1,0 +1,10 @@
+Redraw the upright-phone Mount Won (Giant Boar) screen from Image 1.
+CRITICAL FRAMING FOR TRUE 0.461 SHAPE: Place the ENTIRE riveted dark-iron panel frame — including all four brass corner rivets, top edge, and bottom edge — cleanly INSIDE the central vertical safe band between y=8% and y=92% of the canvas, surrounded by dark dusk vignette/stone border background with NO frame or UI elements in the top 8% and bottom 8% bands (so if output is 794x1981 it crops cleanly at y 130..1852 to 794x1722 = 0.4611 with the panel frame 100% whole on all four sides!).
+Keep EVERY element and word identical to Image 1 in top-to-bottom order:
+- Top-left Back arrow button INSIDE the panel frame, ENLARGED so its bevelled iron frame is big and chunky — at least 7.5% of the full image height and 19% of the image width (comfortably >= 144x144 px at 1179w, never clipped).
+- Red sunburst wax seal with golden laurel branches.
+- Gold serif heading 'MOUNT WON' with gold diamond divider.
+- The exact same rich painted scene of the silver-armoured knight with flowing crimson sunburst cape and lance riding the charging furry Giant Boar with ivory tusks and crimson-gold barding in front of Borderland Keep's sunrise gate.
+- Gold serif mount name 'GIANT BOAR' with gold diamond divider.
+- Large glowing gold 'CONTINUE' button with rivets (at least 8% of full height).
+Nothing added, no word changed.

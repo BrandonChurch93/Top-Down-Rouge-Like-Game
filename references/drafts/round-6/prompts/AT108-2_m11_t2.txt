@@ -1,0 +1,41 @@
+BY CODE: python3 r6/code/at_border_written_join_knight.py AT108-2
+{
+  "picture": "AT108-2_m11_t2",
+  "sect": 2,
+  "source": "r6/clean/AT108-2_m11_t1.webp",
+  "original_raw": "r6/gen/AT108-2_m11_t1.png",
+  "donor": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT16-2_m1 - Clean - 1672x941.webp",
+  "raw_t1_kept": true,
+  "source_sha256": "282f59199ceb084d44e7641f9f8f7daa4e894cd9aba453a30f429b5d6daa2411",
+  "raw_sha256": "a4f311811c287a7f0bc1234ae99dc1fc01314fea8c34434b87a89830e65cada0",
+  "donor_sha256": "fc50707193e2077060f08d5ae278440e612e65bfdb949ba4428b1f90ef280efe",
+  "raw_size_px": [
+    1671,
+    941
+  ],
+  "donor_size_px": [
+    1672,
+    941
+  ],
+  "registration": "Unshifted x/y; donor width 1672 is cropped by its rightmost 1 pixel where needed; no resampling, copied bodies, or object repaint.",
+  "working_pick": "Written single strip-drift floor-only JOIN; 32 px donor perimeter, smooth 92 px inward handoff, sink feather 21 px to protected regions. No treatment inside protected shapes.",
+  "cited_desk_border_mad": 12.73,
+  "replayed_shipped_t1_border_mad": 11.901489330171902,
+  "t2_normalized_border_mad": 3.6323910788381744,
+  "t2_outer8_mad_against_corresponding_donor": 0.0,
+  "t2_outer8_on_full_weight_pixels_mad": 0.0,
+  "exact_donor_pixels": 164202,
+  "unmodified_delivered_t1_interior_pixels": 1011347,
+  "changed_px": 518813,
+  "protected_px": 487162,
+  "guard_incursion_px": 0,
+  "changed_outside_declared_mask_px": 0,
+  "new_exact_danger_px": 0,
+  "guard_veto_on_outer8_px": 0,
+  "visual_status": "Numerics only. Desk 200% seam/ghost check and game-size art read still pending.",
+  "flags": [
+    "join-by-code",
+    "lossless-join"
+  ],
+  "lossless_decode_RGB_diff_px": 0
+}

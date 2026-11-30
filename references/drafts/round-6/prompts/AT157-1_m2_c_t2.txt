@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/hb_hung_justiciar.py AT157-1 --take 2 --moment 2
+Sole desk-authorized visual Test correction of inherited mark remnants.
+Test: Check fixed 1.1 L width, maximum 5.2 L, start on the locked front foot and short step no more than 0.65 L; animate only the head as live during the 0.45 s strike.
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 5 AT67-1_m2 - Clean - 1672x941.webp
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 6 FX11-1_c - Clean - 2358x1470.webp
+Input: r6/inputs/hb_third_handover/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png

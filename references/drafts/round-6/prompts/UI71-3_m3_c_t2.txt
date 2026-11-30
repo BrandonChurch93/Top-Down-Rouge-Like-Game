@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/tools/crop6.py r6/gen/UI71-3_m3_t2.png UI71-3_m3_c_t2 68 1809
+script: r6/tools/crop6.py
+input: r6/gen/UI71-3_m3_t2.png (794x1981)

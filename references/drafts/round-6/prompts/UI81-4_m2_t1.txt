@@ -1,0 +1,5 @@
+MINIMAL PIXEL-EXACT TEXT EDIT of Image 1 (World Map, 1844x853 (sideways smartphone 2.168:1)). Keep the EXACT full-bleed pixel dimensions and proportions of Image 1 with zero borders, zero scaling, and zero shifting.
+
+MAKE ONLY ONE TINY TEXT REPLACEMENT — DO NOT ALTER A SINGLE OTHER PIXEL ANYWHERE IN THE IMAGE:
+- On the rightmost land plaque of the second row, replace ONLY the painted gold capital words "DAWNREACH TERRACE" with "HIGHDAWN TERRACE", on ONE single straight horizontal line, centered in the exact same position, using the EXACT same ornate medieval serif gold-gradient capital lettering, stroke weight, dark drop shadow, colour, and cap height (17 px) as the original "DAWNREACH TERRACE" text and the other seven land plaques.
+- Keep the dark forged-iron plaque plate, its rivets, borders, padlock (if present), the "0/10" counter beneath it, ALL SEVEN other land plaques (BORDERLAND KEEP, BLACKWOOD WEALD, BLIGHTED MIRE, SCORCHED WASTES, FROSTPEAK PASS, ASHEN CITADEL, GLOAMING GLADE), the WORLD MAP header, Back arrow, map artwork, roads, clouds/fog, and flags 100% IDENTICAL to Image 1.

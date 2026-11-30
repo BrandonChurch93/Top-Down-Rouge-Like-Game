@@ -1,0 +1,3 @@
+Authorized retake t2 of UI67-3_m4 (upright phone, follows UI32-3 m4 Title Reduce Motion cross-fade into Borderland Keep Level 1 at 00:00).
+Passed in (5 images): UI67-3_m4_t2_guide.webp (934x1684 side-safe-margin guide), UI67-3_m4_t1.webp, UI56-1_t2.webp (restsOn UI56-1 take 2), UI19-3_m1.jpg, UI32-3_m1_1179.png.
+Generated at 9:16 (934x1685) with pure Borderland Keep meadow in outer side margins (HUD spans x=93..839). Pure-background side crop by code via r6/tools/crop6.py (0 1685 78 855) -> UI67-3_m4_c_t2.webp (777x1685, ratio 0.4611 PASS; 15-16 px grass margin preserved on both sides of HUD; raw UI67-3_m4_t2.webp preserved untouched).

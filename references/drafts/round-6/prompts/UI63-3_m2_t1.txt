@@ -1,0 +1,1 @@
+By code (exact byte-for-byte copy of game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI28-3_m2 - Clean - 852x1846.webp, SHA-256 505c2f1c2a371924...). Layout fixture: values not modelled.

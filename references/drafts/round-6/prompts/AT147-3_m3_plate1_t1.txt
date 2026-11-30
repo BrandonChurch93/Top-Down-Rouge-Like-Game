@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT147-3_plate.py (full arena plate 1680x1680, 16 L arena at 96.4 px per L on the LA4 Round 4 clean, toned inside the rim; cut-out r6/refs/r5c/EN61-2/m1.png at 2.20 L with its funnel tip at the centre; two bone-gold axes, 3 px core #FFF4A5 with a 6 px #F0B45A glow, crossing 0.30 L ahead, each clipped inside the 8 L rim). Record r6/tmp/pc/AT147-3_plate_record.json.

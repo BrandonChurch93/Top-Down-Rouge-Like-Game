@@ -1,0 +1,42 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-2_m1 - Clean - 1448x1086.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 1448,
+  "r5_source_rgb_sha256": "7c895181180943db80f8a17ff6cd4d4767e0ebe11a0fc59149665028c8aba863",
+  "announced_copy": "Root patches slow your horse. They do not hurt. Ride a clean path.",
+  "box": [
+    369,
+    103,
+    1079,
+    212
+  ],
+  "drawn_font_px": 23,
+  "baseline_y_px": [
+    144,
+    172
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      402,
+      135,
+      1045,
+      157
+    ],
+    [
+      659,
+      163,
+      789,
+      185
+    ]
+  ],
+  "text_lines": [
+    "Root patches slow your horse. They do not hurt. Ride a",
+    "clean path."
+  ],
+  "changed_px": 78074,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

@@ -1,0 +1,188 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-4_m3 - Clean - 1844x853.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 1844,
+  "r5_source_rgb_sha256": "f8943571d168e729290ae5c771ed82dd727730f5b85d78acda2d1de68f286f44",
+  "sand_bracket": {
+    "removal": {
+      "method": "Same-frame translated donor. Retained source untouched; four-pixel inward feather.",
+      "source_window_px": [
+        1307,
+        465,
+        1389,
+        628
+      ],
+      "donor_window_px": [
+        1157,
+        592,
+        1239,
+        755
+      ],
+      "old_bracket_polygon_px": [
+        [
+          1312,
+          470
+        ],
+        [
+          1366,
+          470
+        ],
+        [
+          1367,
+          498
+        ],
+        [
+          1358,
+          505
+        ],
+        [
+          1356,
+          530
+        ],
+        [
+          1362,
+          561
+        ],
+        [
+          1373,
+          585
+        ],
+        [
+          1383,
+          615
+        ],
+        [
+          1383,
+          622
+        ],
+        [
+          1324,
+          622
+        ],
+        [
+          1324,
+          595
+        ],
+        [
+          1338,
+          578
+        ],
+        [
+          1339,
+          553
+        ],
+        [
+          1338,
+          529
+        ],
+        [
+          1326,
+          502
+        ],
+        [
+          1313,
+          504
+        ]
+      ],
+      "mask_px": 5992,
+      "unrelated_body_overlap_px": 0,
+      "hud_text_overlap_px": 0,
+      "changed_outside_mask_px": 0,
+      "raw_exterior_boundary_source_vs_donor_MAE": 14.731586940015186,
+      "seam_MAE_masked_copy_vs_donor": 2.118936359590565,
+      "seam_limit": 9,
+      "seam_200pct_read": "UNKNOWN pending direct preview and desk inspection",
+      "authored_new_mask_hits_body_px": 9
+    },
+    "replace_screen": false,
+    "mark": {
+      "size": [
+        260,
+        192
+      ],
+      "scale": 69.54679186228482,
+      "dark_px": 4,
+      "light_px": 2,
+      "palette": "neutral",
+      "mask_px": 646,
+      "outer_px": 564,
+      "pale_px": 82,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.468432903289795,
+        "p10_grey": 3.4655184745788574,
+        "paired": 1.0,
+        "paired_reach": 12.0,
+        "n": 564,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        130,
+        96
+      ],
+      "heading_deg": 84,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -0.774478233960399,
+            0.7491418394501057
+          ],
+          [
+            -0.22410592338154559,
+            0.23590097198057433
+          ]
+        ],
+        "span_L": [
+          1.5236200734105048,
+          0.4600068953621199
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 69.5468, squash 0.6",
+      "ground_anchor_px": [
+        130,
+        96
+      ],
+      "changed_outside_mask_px": 0,
+      "paired_sample_reach_px": 12.0,
+      "dark_colour_on_neutral_mark_px": 0
+    },
+    "requested_dims_L": [
+      1.5,
+      0.45
+    ],
+    "scale_P": 69.54679186228482
+  },
+  "announced_copy": "Ride around the sand ridge. Use it to block bolts.",
+  "box": [
+    513,
+    99,
+    1331,
+    186
+  ],
+  "drawn_font_px": 28,
+  "baseline_y_px": [
+    142
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      572,
+      131,
+      1272,
+      158
+    ]
+  ],
+  "text_lines": [
+    "Ride around the sand ridge. Use it to block bolts."
+  ],
+  "changed_px": 71860,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}
