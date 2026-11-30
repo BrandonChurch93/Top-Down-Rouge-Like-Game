@@ -21,6 +21,8 @@ Status: PROPOSAL of Project Planner, part of recommendation 8 (attack strips), w
 
 Each clip is made in five copies: alone; in the crowd above; in a stress crowd of 200 bodies with gems and weapon effects (at or under the phone's cap during an event, 220, `game-plan/BALANCE.md`, `### On-screen caps`); a grey copy; and a Reduce Motion copy. One more run skips every fourth frame.
 
+The clips of `AT1-2` and `AT1-4` show a loop after the first: the tell is the card's own time, without the 0.2 s that LR79 adds to a boss's first loop (PROPOSAL of Project Planner), and line 3 of `game-plan/ENEMIES-animation.md`, section 11, is ticked on its `otherwise` clause.
+
 ## Screen
 
 - The upright phone, 1179 by 2556 px, shown scaled to fit the viewer's screen with the scale written in a corner. 60 frames a second.

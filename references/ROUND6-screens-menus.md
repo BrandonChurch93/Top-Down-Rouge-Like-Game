@@ -1,6 +1,6 @@
 # Dusk Knight - Round 6 entries: the screens outside a run
 
-Made by code for Project Planner at about 7:48 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the menus: the Round 5 sheets `UI32` to `UI48`, and the app icon `UI9-4`: 17 sheets, 61 tiles, 122 entries, 160 pictures to draw (MEASURED by code from the list).
+Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the menus: the Round 5 sheets `UI32` to `UI48`, and the app icon `UI9-4`: 17 sheets, 61 tiles, 122 entries, 160 pictures to draw (MEASURED by code from the list).
 
 How to read it:
 
@@ -80,7 +80,7 @@ Change 1 of 4. Follows `UI32-3`, m1: Title. Way: draw again, 1 picture to draw. 
 - Keep: UI17-1 DUSK KNIGHT lettering, sunrise Keep artwork, crimson rider with Greatsword on Destrier, primary RIDE button.
 - Test: Width/height = 0.461 within 0.005. Gear and RIDE buttons >= 48x48 pt (144x144 px at 1179 px width, or 97x97 px at 794 px width); text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
-- Cause and evidence: shape or size. MEASURED on UI32-3_m1 clean (794x1981): ratio 0.401 fails 0.461, and top-right gear outer box is 33.2x27.7 pt (67x56 px vs 97x97 px needed for 48 pt).
+- Cause and evidence: shape or size. MEASURED on UI32-3_m1 clean (794x1981): ratio 0.401 fails 0.461. The gear's outer frame is 110 by 96 px (54 by 47.5 pt at 1179 px width), 1 px under the 97 px floor in height, and it lies across the band line at y 130, so a crop to the band would cut it (measured again by a second checker, Nov 29, 2026; a first reading of 67 by 56 px is withdrawn).
 
 Change 2 of 4. Follows `UI32-3`, m2: Title. Way: draw again, 1 picture to draw. Device: upright phone.
 
@@ -89,7 +89,7 @@ Change 2 of 4. Follows `UI32-3`, m2: Title. Way: draw again, 1 picture to draw. 
 - Keep: UI17-1 DUSK KNIGHT lettering, sunrise Keep artwork, crimson rider with Greatsword, primary MAIN MENU button.
 - Test: Width/height = 0.461 within 0.005. Gear and MAIN MENU buttons >= 48x48 pt (144x144 px at 1179 px width, scaled by width); text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
-- Cause and evidence: shape or size. MEASURED on UI32-3_m2 clean (794x1981): ratio 0.401 fails 0.461, and gear outer box is ~33x28 pt (< 48x48 pt).
+- Cause and evidence: shape or size. MEASURED on UI32-3_m2 clean (794x1981): ratio 0.401 fails 0.461. The gear is drawn as in moment 1, where its outer frame is 110 by 96 px (54 by 47.5 pt) and lies across the band line at y 130 (a second checker's reading, Nov 29, 2026; a first reading of about 33 by 28 pt is withdrawn).
 
 Change 3 of 4. Follows `UI32-3`, m3: Title. Way: draw again, 1 picture to draw. Device: upright phone.
 
@@ -98,7 +98,7 @@ Change 3 of 4. Follows `UI32-3`, m3: Title. Way: draw again, 1 picture to draw. 
 - Keep: UI17-1 DUSK KNIGHT lettering, crimson rider on Destrier, Borderland Keep Level 4 04:30 RESUME summary.
 - Test: Width/height = 0.461 within 0.005. Gear, RESUME and MAIN MENU >= 48x48 pt (144x144 px at 1179 px width, scaled by width); smallest text >= 11 pt (33 px at 1179 px width); Save A ranked strip visible.
 - Source: game-plan/SCREENS-menus.md, ### Which save each proof uses.
-- Cause and evidence: shape or size. MEASURED on UI32-3_m3 clean (794x1981): ratio 0.401 fails 0.461, gear is ~33x28 pt (< 48 pt), and RESUME omits Save A's ranked build strip.
+- Cause and evidence: shape or size. MEASURED on UI32-3_m3 clean (794x1981): ratio 0.401 fails 0.461, and RESUME omits Save A's ranked build strip. The gear is drawn as in moment 1, where its outer frame is 110 by 96 px (54 by 47.5 pt) and lies across the band line at y 130 (a second checker's reading, Nov 29, 2026; a first reading of about 33 by 28 pt is withdrawn).
 
 Change 4 of 4. Follows `UI32-3`, m4: Title. Way: draw again, 1 picture to draw. Device: upright phone.
 
@@ -150,8 +150,8 @@ Follows `UI33-3`, m1-m4: Main menu B, upright phone, reshape and fixes. Way: dra
 
 - Pass in: (1) UI33-3 m1 to m4 clean originals; (2) UI33-1 Store coin, Stable horse head and Codex book icons; (3) UI17-1 kit: NEW badge part.
 - Change: Refit the screen to 1179 by 2556 px (0.461), remove the drawn Back arrow and make the bottom row and the gear at least 144 px tall. Put coin, horse head and book icons on Store, Stable and Codex, add the NEW badge, move the m2 abandoned line out of the plaque, and set lock tips in a full panel at the plan's 16 pt. Make the Resume card one target with its build slots unframed. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
-- Keep: Painting, title, B order, coin then gear at top right, lock wording 'Trigger your first mutation' and 'Defeat your first boss'. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation).
-- Test: Width over height 0.461 within 0.005. Each control's drawn frame at least 144 by 144 px at 1179 px width. Lock tip cap height at least 34 px (16 pt at 3x). Store, Stable and Codex each show their icon. No Back arrow drawn. Build slots carry no frame of their own. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip.
+- Keep: Painting, title, B order, coin then gear at top right, lock wording 'Trigger your first mutation' and 'Defeat your first boss'. Moment 3 fixture (LR102): first ride ended from Pause with End the run before any gold was collected; wallet 0, no saved run, no Resume card, Codex and Stable visible and locked (no boss kill, no mutation). In m1, m2 and m4 every word, number and control of the Round 5 moment that this entry does not change, among them the Resume card's land, level and saved time, the wallet numbers 1,997, 2,263 and 6,533, the lines that name the land and the level, and m4's View victory button.
+- Test: Width over height 0.461 within 0.005. Each control's drawn frame at least 144 by 144 px at 1179 px width. Lock tip cap height at least 34 px (16 pt at 3x). Store, Stable and Codex each show their icon. No Back arrow drawn. Build slots carry no frame of their own. In m3: the coin balance reads 0, no Resume card is drawn, no 'Run abandoned' line is drawn, and Codex and Stable both show their lock and tip. A reviewer reads m1, m2 and m4 against the Round 5 moments: no word or number differs except those this entry changes.
 - Source: game-plan/SCREENS-menus.md, Screen tests in row A1 (LR125); Upright-phone painter budget; Back table row Main menu; game-plan/SCREENS-menus.md, Main menu, approved B brief row (early menu fixture)
 - Cause and evidence: shape or size. MEASURED on the clean originals (1100 by 2744, ratio 0.401) with a pixel threshold: m1 row 140 px tall = 50 pt, m3 row 125 px = 45 pt, gear 95 px = 34 pt tall, lock tip cap height 22 px = 23.6 px at 1179 width (about 11 pt, under the plan's 16 pt).
 
@@ -188,7 +188,7 @@ Change 2 of 2. Follows `UI34-1`, m5: Settings. Way: edit, 1 picture to draw. Dev
 - Keep: DELETE THIS SAVE FOR GOOD? heading, body warning copy, CANCEL button on left, dimmed Settings behind.
 - Test: Frame as passed in (1717 by 916). DELETE SAVE button fill has CIE76 dE >= 28 against the header wax seal and >= 4.5:1 contrast behind its label; CANCEL carries the default focus highlight; text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
-- Cause and evidence: picture fault. MEASURED on UI34-1_m5 clean (1717x916): DELETE SAVE fill RGB(107,12,11) is only CIE76 dE 16.0 from the header wax seal RGB(155,38,32), and the frame is 1.874 instead of 1.777.
+- Cause and evidence: picture fault. MEASURED on UI34-1_m5 clean (1717x916): DELETE SAVE fill RGB(107,12,11) is only CIE76 dE 16.0 from the header wax seal RGB(155,38,32). The frame is 1.874 and is kept: the computer has no shape test.
 
 ### `UI69-2`, follows `UI34-2`: Settings and save controls, iPad
 
@@ -236,64 +236,64 @@ Follows `UI34-3`: Settings. Way: draw again, 8 pictures to draw. Device: upright
 
 7 changes, 8 pictures to draw; every moment not named below is kept as drawn and joined by code.
 
-Change 1 of 7. Follows `UI34-4`, m1: Settings. Way: edit, 2 pictures to draw. Device: sideways phone.
+Change 1 of 7. Follows `UI34-4`, m1: Settings. Way: draw again, 2 pictures to draw. Device: sideways phone.
 
 - Pass in: (1) UI34-4 m1 clean original; (2) UI26-4 m1 paused Keep backdrop.
-- Change: Output at the true sideways-phone 2.168 ratio (2556x1179 or 1846x852) and make both the left category rail and right Save action list scroll vertically so every visible tab and button is at least 48x48 pt. Produce two moments from this base: Save opened from Title/Main (all four buttons enabled) and Save opened from Pause (Import save code and Delete save disabled).
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and make both the left category rail and right Save action list scroll vertically so every visible tab and button is at least 48x48 pt. Produce two moments from this base: Save opened from Title/Main (all four buttons enabled) and Save opened from Pause (Import save code and Delete save disabled). Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: UI17-1 Settings header and BACK, six English categories, Save status: Saved on this device, Export/Import/Delete/Credits order.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. BACK, visible category tabs and visible Save buttons >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (16 pt on labels); second moment disables Import and Delete.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
 - Cause and evidence: shape or size. MEASURED on UI34-4_m1 clean (1844x853): ratio 2.1618 is inside the sideways band of 2.146 to 2.193, 6 stacked left tabs and 4 right buttons sit below 48 pt (~32-38 pt), and the Pause-disabled Save state is missing.
 
-Change 2 of 7. Follows `UI34-4`, m2: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 2 of 7. Follows `UI34-4`, m2: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m2 clean original.
-- Change: Frame at 2.168 (2556x1179 or 1846x852), let the IMPORT SAVE preview rows scroll if needed, and enlarge CANCEL and IMPORT at the bottom of the modal to at least 48x48 pt with >= 11 pt text.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), let the IMPORT SAVE preview rows scroll if needed, and enlarge CANCEL and IMPORT at the bottom of the modal to at least 48x48 pt with >= 11 pt text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: IMPORT SAVE heading, Save version 1, Borderland Keep 9/10, Gold 4,825, Destrier, Greatsword and replacement warning.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and IMPORT >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt (33 px at 2556 px width).
 - Source: game-plan/SCREENS-menus.md, ### Copy for new screens and states.
 - Cause and evidence: shape or size. MEASURED on UI34-4_m2 clean (1844x853): ratio 2.1618 is inside the sideways band of 2.146 to 2.193, and modal IMPORT button is 22.6 pt tall (49 px vs 104 px needed for 48 pt).
 
-Change 3 of 7. Follows `UI34-4`, m3: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 3 of 7. Follows `UI34-4`, m3: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m3 clean original.
-- Change: Frame at 2.168 and enlarge the code input box, CANCEL button and disabled IMPORT button to at least 48x48 pt with >= 11 pt error copy.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and enlarge the code input box, CANCEL button and disabled IMPORT button to at least 48x48 pt with >= 11 pt error copy. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: IMPORT SAVE heading, sample invalid code string, This code could not be read. Your save has not changed., disabled IMPORT.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. Code field, CANCEL and disabled IMPORT >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ### Copy for new screens and states.
 - Cause and evidence: shape or size. MEASURED on UI34-4_m3 clean (1844x853): ratio 2.1618 is inside the sideways band of 2.146 to 2.193, and modal buttons are ~23 pt tall (< 48 pt).
 
-Change 4 of 7. Follows `UI34-4`, m4: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 4 of 7. Follows `UI34-4`, m4: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m4 clean original.
-- Change: Frame at 2.168 and enlarge CANCEL and CONTINUE in the DELETE LOCAL SAVE? modal to at least 48x48 pt with >= 11 pt body text.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and enlarge CANCEL and CONTINUE in the DELETE LOCAL SAVE? modal to at least 48x48 pt with >= 11 pt body text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: DELETE LOCAL SAVE? heading, This removes progress and any saved run on this device only., dimmed Settings behind.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and CONTINUE >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ### Copy for new screens and states.
 - Cause and evidence: shape or size. MEASURED on UI34-4_m4 clean (1844x853): ratio 2.1618 is inside the sideways band of 2.146 to 2.193, and modal buttons sit under 30 pt tall (< 48 pt).
 
-Change 5 of 7. Follows `UI34-4`, m5: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 5 of 7. Follows `UI34-4`, m5: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m5 clean original.
-- Change: Frame at 2.168, enlarge CANCEL and DELETE SAVE to at least 48x48 pt, keep CANCEL focused by default, and repaint DELETE SAVE in a high-contrast destructive red distinct from the header wax seal.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), enlarge CANCEL and DELETE SAVE to at least 48x48 pt, keep CANCEL focused by default, and repaint DELETE SAVE in a high-contrast destructive red distinct from the header wax seal. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: DELETE THIS SAVE FOR GOOD? heading and body warning copy over dimmed Settings.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. CANCEL and DELETE SAVE >= 48x48 pt (144x144 px at 2556 px width, scaled by width); DELETE SAVE CIE76 dE >= 28 from wax seal and contrast >= 4.5:1; text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
 - Cause and evidence: picture fault. MEASURED on UI34-4_m5 clean (1844x853): DELETE SAVE RGB(125,24,22) is CIE76 dE 10.3 from header wax seal RGB(153,38,30), buttons are < 30 pt tall, and ratio is 2.1618.
 
-Change 6 of 7. Follows `UI34-4`, m6: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 6 of 7. Follows `UI34-4`, m6: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m6 clean original.
-- Change: Frame at 2.168 and make both the left category rail and right Display list scroll vertically (showing scrollbars) so every visible row, toggle/stepper pill and banner button is at least 48x48 pt and Guide arrows help text meets 13 pt.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and make both the left category rail and right Display list scroll vertically (showing scrollbars) so every visible row, toggle/stepper pill and banner button is at least 48x48 pt and Guide arrows help text meets 13 pt. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: Progress cannot be saved top banner with Retry save and Export code, Display active, Guide arrows toggle and help copy.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. BACK, Retry save, Export code, visible tabs and visible Display rows/controls >= 48x48 pt (144x144 px at 2556 px width, scaled by width); Guide arrows help text >= 13 pt (>= 11 pt floor).
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
 - Cause and evidence: shape or size. MEASURED on UI34-4_m6 clean (1844x853): ratio 2.1618 is inside the sideways band of 2.146 to 2.193, and 10+ Display rows crammed into 529 px average 23.3 pt row pitch (< 48 pt) with sub-11 pt help text.
 
-Change 7 of 7. Follows `UI34-4`, m7: Settings. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 7 of 7. Follows `UI34-4`, m7: Settings. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI34-4 m7 clean original.
-- Change: Frame at 2.168 and scroll the left category rail and right Save pane so BACK, Take over, visible category tabs and disabled Export/Import/Delete rows each meet 48x48 pt with >= 11 pt text.
+- Change: Draw the moment again in the sideways-phone frame, 2556 by 1179 (2.168; the Round 5 frame, 1844 by 853 = 2.162, already passes the band), and scroll the left category rail and right Save pane so BACK, Take over, visible category tabs and disabled Export/Import/Delete rows each meet 48x48 pt with >= 11 pt text. Drawn again, not edited (LR104): the layout is set out again with larger controls and the rest scrolled, and the Round 5 picture is passed in for its look and its words.
 - Keep: Dusk Knight is open in another tab notice with active Take over button, disabled Export/Import/Delete rows, enabled Credits.
 - Test: Width/height = 2.168, passing between 2.146 and 2.193. BACK, Take over, visible tabs and Save rows >= 48x48 pt (144x144 px at 2556 px width, scaled by width); smallest text >= 11 pt.
 - Source: game-plan/SCREENS-menus.md, ## Brief for the painter.
@@ -950,23 +950,23 @@ Change 2 of 2. Follows `UI42-3`, m2: Codex: Armoury. Way: edit, 1 picture to dra
 
 2 changes, 2 pictures to draw; every moment not named below is kept as drawn and joined by code.
 
-Change 1 of 2. Follows `UI42-4`, m1: Codex: Armoury. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 1 of 2. Follows `UI42-4`, m1: Codex: Armoury. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI42-4 m1 clean original.
-- Change: Raise the recipe, found and Revealed lines to 16 pt, wrapping to two lines where the room allows; enlarge the back arrow to 144 px. The frame keeps its shape.
-- Keep: Layout, icons, wording, colours.
+- Change: Draw the moment again in the same frame (2556 by 1179, 2.168). The header bar grows so that the back arrow and the three top tabs are each at least 144 px tall; the four sub-tabs are at least 144 px tall; the recipe, found and Revealed lines are 16 pt, wrapping to two lines where the room allows. The grid and the detail panel give up the height. Drawn again, not edited (LR104): the layout is set out again, and the Round 5 picture is passed in for its look and its words.
+- Keep: The frame's shape; the two panels side by side; every icon, word and colour as drawn.
 - Test: recipe, found and Revealed lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 2.168 (2556x1179), passing between 2.146 and 2.193; every control >=144x144 px on the 2556-wide picture.
 - Source: game-plan/GAME-PLAN-text.md, menu.codex keys (recipe_evolve, found_where, found_on_sale: 312/16; `tab_*`: 100/14 and 120/14); game-plan/SCREENS-menus.md, Layouts by device, Armoury row.
-- Cause and evidence: shape or size. MEASURED clean UI42-4 m1 1100x509 = 2.161 (inside the sideways band of 2.146 to 2.193, pass); recipe 13.3 pt and found line 15.5 pt (plan 16, fail); tabs 15.5 pt (pass); back arrow 144x86 px at 2556 (fail)
+- Cause and evidence: shape or size. MEASURED clean UI42-4 m1 1100x509 = 2.161 (inside the sideways band of 2.146 to 2.193, pass); recipe 13.3 pt and found line 15.5 pt (plan 16, fail); tabs 15.5 pt (pass); back arrow 144x86 px at 2556 (fail). The three top tabs are about 85 px tall and the four sub-tabs about 97 px tall at 2556 (fail), and the header bar is about 119 px tall inside its rails, so a 144 px arrow does not fit in it (MEASURED by a second checker on the full-size clean original of moment 1, Nov 29, 2026).
 
-Change 2 of 2. Follows `UI42-4`, m2: Codex: Armoury. Way: edit, 1 picture to draw. Device: sideways phone.
+Change 2 of 2. Follows `UI42-4`, m2: Codex: Armoury. Way: draw again, 1 picture to draw. Device: sideways phone.
 
 - Pass in: UI42-4 m2 clean original.
-- Change: Raise the recipe, found and Revealed lines to 16 pt, wrapping to two lines where the room allows; enlarge the back arrow to 144 px. The frame keeps its shape.
-- Keep: Layout, icons, wording, colours.
+- Change: Draw the moment again in the same frame (2556 by 1179, 2.168). The header bar grows so that the back arrow and the three top tabs are each at least 144 px tall; the four sub-tabs are at least 144 px tall; the recipe, found and Revealed lines are 16 pt, wrapping to two lines where the room allows. The grid and the detail panel give up the height. Drawn again, not edited (LR104): the layout is set out again, and the Round 5 picture is passed in for its look and its words.
+- Keep: The frame's shape; the two panels side by side; every icon, word and colour as drawn.
 - Test: recipe, found and Revealed lines cap >=33.6 px (16 pt); all other text cap >=23.1 px (11 pt), cap height by connected components (`research/round6/tools/cap_height.py`) or dark-row band on gold tabs, on the clean picture scaled to the device width; shape 2.168 (2556x1179), passing between 2.146 and 2.193; every control >=144x144 px on the 2556-wide picture.
 - Source: game-plan/GAME-PLAN-text.md, menu.codex keys (recipe_evolve, found_where, found_on_sale: 312/16; `tab_*`: 100/14 and 120/14); game-plan/SCREENS-menus.md, Layouts by device, Armoury row.
-- Cause and evidence: shape or size. MEASURED clean UI42-4 m2 1100x509 = 2.161 (inside the sideways band of 2.146 to 2.193, pass); recipe and Revealed lines 11.1 pt (plan 16, fail); tabs 15.5 pt (pass); back arrow 139x81 px at 2556 (fail)
+- Cause and evidence: shape or size. MEASURED clean UI42-4 m2 1100x509 = 2.161 (inside the sideways band of 2.146 to 2.193, pass); recipe and Revealed lines 11.1 pt (plan 16, fail); tabs 15.5 pt (pass); back arrow 139x81 px at 2556 (fail). The three top tabs are about 85 px tall and the four sub-tabs about 97 px tall at 2556 (fail), and the header bar is about 119 px tall inside its rails, so a 144 px arrow does not fit in it (MEASURED by a second checker on the full-size clean original of moment 1, Nov 29, 2026; moment 2 has the same header and tab rows, by looking).
 
 ## `UI78`, follows `UI43`: Bestiary of 176 entries (LR65) (4 tiles, 4 pictures to draw)
 
@@ -1137,9 +1137,9 @@ Change 3 of 4. Follows `UI45-3`, m3: Prompts: Refund upgrades, upright phone, tr
 - Source: game-plan/LEAD-RULINGS.md, LR125 (the three screen tests) and LR104; references/drafts/round-5/README.md, UI34-3 (the central band of an upright-phone picture)
 - Cause and evidence: shape or size. MEASURED by Project Planner, Nov 29, 2026, on the clean original of UI45-3 m3 (794 by 1981, ratio 0.401) with a pixel ruler: the wallet plaque spans about y 75 to 150, across the band line at y 130, so the crop to the true shape would cut it in two. No entry covered this moment.
 
-Change 4 of 4. Follows `UI45-3`, m4: Prompts: Giant Boar lock tip. Way: draw again, 1 picture to draw. Device: upright phone.
+Change 4 of 4. Follows `UI45-3`, m4: Prompts: Giant Boar lock tip. Way: draw again, 1 picture to draw. Device: upright phone. Drawn after `UI76-3` has passed.
 
-- Pass in: (1) UI45-3 m4 single clean original for modal shell only; (2) UI41-3 Giant Boar-focused Stable art only; use its true-shape revision if available, otherwise reframe the background rather than cropping controls.
+- Pass in: (1) UI45-3 m4 single clean original for modal shell only; (2) UI41-3 m1, the Stable with the Giant Boar in focus, as the parent only: the Round 6 take, drawn again at the true shape (the Round 6 tile `UI76-3`).
 - Change: Put Giant Boar as the heading above Beat Castellan Vane and Borderland Keep • Level 10. Keep the Stable parent and size the existing Back action to the touch floor where applicable. Refit the parent art to the true upright canvas without cropping any active control. Drawn again, not edited (LR104: a change of shape is never an edit): the Round 5 picture is passed in for its look and its words, and the whole layout is set out again inside the true shape.
 - Keep: Forged padlock, Vane requirement, exact stage, dimmed Stable, no price, and Back only.
 - Test: Use 1179×2556 content (0.461±0.005), not the surround. On a proof layer measure all touch rectangles ≥144×144 px and gaps ≥24 px; type ≥33 px nominal (about 23 px cap height) or larger keyed size. Read back Giant Boar, Beat Castellan Vane, Borderland Keep • Level 10 and BACK; no Buy or price. On a build, Back restores focus to the Giant Boar tile.

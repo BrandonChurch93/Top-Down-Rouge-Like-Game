@@ -10,7 +10,7 @@ Stage: (Planning). Five reference rounds are done, and the game is still at the 
 - The plan for the game was written on Nov 28, 2026, between about 5:20 and 9:11 PM MT, and is in `game-plan/`. It is Project Planner's recommendation.
 - Round 5, which drew the plan (`prompts/07-round-5-the-plan-drawn.md`), is closed: 811 of 811 tiles on 216 sheets, 2,545 of 2,545 pictures (STATED by its README), drafts only.
 - On Nov 29, 2026, Brandon asked Project Planner for its recommendations on the decisions Round 5 left. Project Planner wrote nine (`research/round6/ROUND5-DECISIONS.md`), and at about 3:48 PM MT he approved them as a whole. His words are in `PLAN.md`. He chose no detail: every detail is a PROPOSAL of Project Planner's, in rulings LR95 to LR221 of `game-plan/LEAD-RULINGS.md`. The rulings now run LR1 to LR221.
-- Round 6, the fixes, is written: section 11 of `references/SHEETS-PLAN.md`, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json` (842 entries; 185 sheets, 513 tiles, 606 pictures). Its prompt is `prompts/08-round-6-the-fixes.md`.
+- Round 6, the fixes, is written: section 11 of `references/SHEETS-PLAN.md`, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json` (842 entries; 185 sheets, 513 tiles, 607 pictures). Its prompt is `prompts/08-round-6-the-fixes.md`.
 
 ## Read in this order
 

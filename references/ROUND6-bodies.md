@@ -1,6 +1,6 @@
 # Dusk Knight - Round 6 entries: bodies
 
-Made by code for Project Planner at about 7:48 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the bodies: enemies, bosses, giants, lords, harder versions (`EN`), the ninth mount (`MO`), the lords from behind (`LB`) and the finished view (`SC`): 58 sheets, 123 tiles, 124 entries, 118 pictures to draw (MEASURED by code from the list).
+Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the bodies: enemies, bosses, giants, lords, harder versions (`EN`), the ninth mount (`MO`), the lords from behind (`LB`) and the finished view (`SC`): 58 sheets, 123 tiles, 124 entries, 118 pictures to draw (MEASURED by code from the list).
 
 How to read it:
 
@@ -199,14 +199,14 @@ Follows `EN43-3`. Way: draw again, 1 picture to draw.
 
 ### `EN105-2`, follows `EN43-4`: Elite Ring-Weaver
 
-Follows `EN43-4`. Way: edit, 1 picture to draw.
+Follows `EN43-4`. Way: draw again, 1 picture to draw.
 
 - Pass in: (1) EN43-4 clean cut-out; (2) EN31-2 Ring-Weaver cut-out; (3) LA7 floor.
-- Change: Restore the clipped extended left hand and add padding above the raised hoop so zero pixels touch any canvas border. Repaint the tan wooden hoop into a thin gleaming silver-wire armillary hoop held aloft, thin the thick white rope threads into fine translucent silver strands, and shift pink-violet hem pixels to deep plum-charcoal.
+- Change: Restore the clipped extended left hand and add padding above the raised hoop so zero pixels touch any canvas border. Repaint the tan wooden hoop into a thin gleaming silver-wire armillary hoop held aloft, thin the thick white rope threads into fine translucent silver strands, and shift pink-violet hem pixels to deep plum-charcoal. Drawn again, not edited (LR104: a change of framing is never an edit): `EN43-4` is passed in for its look.
 - Keep: Keep the hovering veiled fae caster posture, pale mask, dark plum-indigo robes, three-quarter right-facing angle, and the thin steady gold LR70 elite rim round the body, drawn by code as LR202 gives it.
 - Test: 0 px foreground within 6 px of all four cut-out borders; hoop pixels measure neutral silver (mean chroma `C*` <= 12, luminance >= 0.60); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`) and 0 magenta-crimson pixels; height 1.35 L (130 px at 96.4 px/L).
 - Source: game-plan/ENEMIES-behaviours.md, #### Fairy-ring Rank Raise, LA7 elite Summoner.
-- Cause and evidence: picture fault. MEASURED on EN43-4: 14 px vertical fingertip slice on left border x=0, 71 px top hoop graze on y=0, tan willow hoop instead of silver armillary hoop, thick rope strands, and 12 magenta-crimson pixels.
+- Cause and evidence: picture fault. MEASURED on EN43-4: 14 px vertical fingertip slice on left border x=0, 71 px top hoop graze on y=0, tan willow hoop instead of silver armillary hoop, thick rope strands, and 12 magenta-crimson pixels. MEASURED again by Project Planner, Nov 29, 2026, on the clean cut-out (1029 by 1528, alpha over 127): 58 px lie on the top edge and 17 rows lie within 6 px of the left border.
 
 ## `EN106`, follows `EN44`: Blackwood Weald bosses without a picture, part A (2 tiles, 2 pictures to draw)
 
@@ -299,14 +299,14 @@ Follows `EN50-3`. Way: draw again, 1 picture to draw.
 
 ### `EN111-1`, follows `EN52-3`: Giant Sandstone Golem
 
-Follows `EN52-3`. Way: edit, 1 picture to draw.
+Follows `EN52-3`. Way: draw again, 1 picture to draw.
 
 - Pass in: (1) EN52-3 clean cut-out; (2) EN16-3 Sandstone Golem cut-out; (3) LA4 floor.
-- Change: Extend the right canvas margin and complete the sliced outer curve and riveted iron rim of the domed sandstone shield on the right side so zero pixels touch any canvas border.
+- Change: Draw the giant again inside a padded frame, so that no pixel lies within 6 px of any border: the domed sandstone shield whole on the right, with its outer curve and riveted iron rim, and clear space above the head and left of the fist. Drawn again, not edited (LR104: a change of framing is never an edit): `EN52-3` is passed in for its look.
 - Keep: Keep the 1.85 L blocky rose-sandstone body, glowing teal eyes, bare left-side stone fist, indigo cloth wrap, and faithful 2.5x giant match to regular EN16-3.
 - Test: 0 px foreground within 6 px of all four cut-out borders (right border contact drops from 92 px to 0 px); by `research/round6/tools/boss_separation.py` against EN16-3 (both cut-outs at equal height, 178 px, as masks of alpha over 127, feet on one line; LR190), the silhouette non-overlap figure stays <= 0.25 so it still reads as the regular grown large.
 - Source: game-plan/boss-cards/LA4-scorched-wastes.md, ### Giant Sandstone Golem (giant of Heavy Shieldbearer, LR3)
-- Cause and evidence: picture fault. MEASURED on EN52-3: 92 px vertical cut along right art border x=1229 slices the domed sandstone shield flat.
+- Cause and evidence: picture fault. MEASURED on EN52-3: 92 px vertical cut along right art border x=1229 slices the domed sandstone shield flat. MEASURED again by Project Planner, Nov 29, 2026, on the clean cut-out (1315 by 1197, alpha over 127): 88 px lie on the right edge, and the body also lies within 6 px of the top border (the head, 64 columns) and of the left border (the fist, 25 rows).
 
 ## `EN112`, follows `EN53`: Frostpeak Pass bosses without a picture, part A (1 tile, 1 picture to draw)
 
@@ -1436,7 +1436,7 @@ Follows `LB2-2`. Way: draw again, 1 picture to draw.
 - Pass in: (1) EN59-1 cut-out; (2) LB2-2 clean original.
 - Change: Turn EN59-1's low hunter's stance to the back three-quarter view: the same wide-set bent legs and lowered body, and the poleaxe blade carried low near the feet as in EN59-1, not raised above the shoulder. Root mantle, antlers and plate as LB2-2 paints them from behind.
 - Keep: LB2-2's back parts: root trail, leaf mantle, antlers seen from behind, bark plate, no skull face; the two-handed grip.
-- Test: By code: passes the 5% height line of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185). Reviewer marks the blade's box; code checks its centre lies in the lowest third of the figure's height. Parts checklist ticked: antlers, root trail, mantle, poleaxe blade and haft, no face.
+- Test: By code: the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the blade's box; code checks its centre lies in the lowest third of the figure's height. Parts checklist ticked: antlers, root trail, mantle, poleaxe blade and haft, no face.
 - Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Warden, EN22 row; The Horned Warden card, Look and phases.
 - Cause and evidence: picture fault. MEASURED: height/width 1.02 for LB2-2 against 0.69 for EN59-1 (the figure mask of `research/round6/tools/outline_overlap.py`), and by looking: the blade sits above the left shoulder in LB2-2 but beside the right foot in EN59-1, so the 'rooted low mantle' stance (STATED, phase table) does not show.
 
@@ -1447,9 +1447,9 @@ Follows `LB2-3`. Way: draw again, 1 picture to draw.
 - Pass in: (1) EN59-2 cut-out; (2) LB2-3 clean original.
 - Change: Turn EN59-2's pose to the back three-quarter view: head and antler base sunk below the top of the shoulders (the buried crown), the shorn shoulder bare, and the poleaxe blade low near the floor as in EN59-2. Shorn mantle and plate as LB2-3 paints them from behind.
 - Keep: LB2-3's back parts: shorn mantle, bark plate, antlers seen from behind, no skull face; the two-handed grip.
-- Test: By code: passes the 5% height line of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185). Reviewer marks the antler base and the higher shoulder; code checks the antler base is lower on screen than the shoulder top. Reviewer marks the blade's box; its centre lies in the lowest third of the figure's height. Shorn shoulder ticked as visible.
+- Test: By code: the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the antler base and the higher shoulder; code checks the antler base is lower on screen than the shoulder top. Reviewer marks the blade's box; its centre lies in the lowest third of the figure's height. Shorn shoulder ticked as visible.
 - Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Warden, EN22 row; The Horned Warden card, Look and phases.
-- Cause and evidence: picture fault. MEASURED: height/width 0.96 for LB2-3 against 0.68 for EN59-2 (measure.py), and by looking: in LB2-3 the antlers rise straight above the head over the shoulders and the blade is at mid-height on screen right, while in EN59-2 the skull sits below the shoulder top and the blade is near the floor.
+- Cause and evidence: picture fault. MEASURED: height/width 0.96 for LB2-3 against 0.68 for EN59-2 (the figure mask of `research/round6/tools/outline_overlap.py`, which prints the same two figures), and by looking: in LB2-3 the antlers rise straight above the head over the shoulders and the blade is at mid-height on screen right, while in EN59-2 the skull sits below the shoulder top and the blade is near the floor.
 
 ## `LB11`, follows `LB6`: The Ashen Monarch from behind (1 tile, 1 picture to draw)
 
@@ -1460,9 +1460,9 @@ Follows `LB6-3`. Way: edit, 1 picture to draw.
 - Pass in: (1) LB6-3 clean original; (2) EN63-2 cut-out.
 - Change: Lower the lance and the arm holding it so that the lance is low, as in EN63-2: the tip points down toward the floor and sits in the lowest quarter of the figure. Nothing else moves.
 - Keep: Censer and chain on screen left, cloak, crown, the lit seams, body pose, paint and line.
-- Test: By code: the lance tip (the extreme pixel along the lance, marked by a reviewer) is in the lowest quarter of the figure's height on the cut-out mask; outline overlap with the LB6-3 clean original, with the lance arm masked out, at least 0.90 (iou.py). Reviewer ticks the censer still on screen left.
+- Test: By code: the lance tip (the extreme pixel along the lance, marked by a reviewer) is in the lowest quarter of the figure's height on the cut-out mask; outline overlap with the LB6-3 clean original, with the lance arm masked out, at least 0.90 (`research/round6/tools/outline_overlap.py`, the plain figure, with `--ignore` set to the lance arm's box). Reviewer ticks the censer still on screen left.
 - Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Monarch, EN26 passing take 2 row; The Ashen Monarch card, Look and phases.
-- Cause and evidence: picture fault. MEASURED on the figure mask (measure.py): in LB6-3 the lance tip is both the top and the rightmost pixel (y 0.00 of the figure's height); in EN63-2 the tip is the leftmost pixel at y 1.00, the lowest point. The plan's phase III is 'lit low grille' and its open recovery 'a low lance' (STATED).
+- Cause and evidence: picture fault. MEASURED on the figure mask by the entry's writer, with a script that is not in the repo: in LB6-3 the lance tip is both the top and the rightmost pixel (y 0.00 of the figure's height); in EN63-2 the tip is the leftmost pixel at y 1.00, the lowest point. The plan's phase III is 'lit low grille' and its open recovery 'a low lance' (STATED).
 
 ## `LB12`, follows `LB8`: The Dawn Archon from behind (1 tile, 1 picture to draw)
 
@@ -1473,9 +1473,9 @@ Follows `LB8-1`. Way: draw again, 1 picture to draw.
 - Pass in: (1) EN41-1 cut-out; (2) LB8-1 clean original; (3) LB8-2 clean original (wing roots and back plate from behind).
 - Change: Draw the Archon truly from behind: the spear in the hand on screen left, the folded wings rooted on the back plate so they overlap the back and upper arms, as LB8-2 shows them. Stacked halo rings, gold plate and stone wing blades as EN41-1.
 - Keep: EN41-1's parts and colours: two stacked halo rings, two folded stone-blade wings, gold and blue-grey plate, the straight execution spear; no visor face showing.
-- Test: By code: outline overlap with EN41-1, plain, at most 0.65 (iou.py; LB3, the strongest back set, measures 0.45 to 0.64); passes the 5% height line of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185). Reviewer marks the spear; code checks its shaft lies in the screen-left half of the figure box. Parts checklist ticked as in keep.
+- Test: By code: outline overlap with EN41-1, plain, at most 0.65 (`research/round6/tools/outline_overlap.py`, the plain figure; LB3, the strongest back set, measures 0.45 to 0.64); the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the spear; code checks its shaft lies in the screen-left half of the figure box. Parts checklist ticked as in keep.
 - Source: game-plan/ENEMIES-lords.md, ## What is to be drawn, Dawn Archon, to be drawn row; The Dawn Archon card, Look and phases.
-- Cause and evidence: picture fault. MEASURED: plain outline overlap with EN41-1 0.79 (iou.py), and by looking: the spear stays on screen right as in EN41-1 and the wings sit behind the body as in the front, so it is the front with the face hidden; a one-handed item must change screen side when the figure turns.
+- Cause and evidence: picture fault. MEASURED: plain outline overlap with EN41-1 0.79 (`research/round6/tools/outline_overlap.py` prints the same figure), and by looking: the spear stays on screen right as in EN41-1 and the wings sit behind the body as in the front, so it is the front with the face hidden; a one-handed item must change screen side when the figure turns.
 
 ## `SC9`, follows `SC8`: Finished game view of Highdawn Terrace (1 tile, 0 pictures to draw)
 

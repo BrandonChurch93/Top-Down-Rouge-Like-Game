@@ -1,6 +1,6 @@
 # Dusk Knight - Round 6 entries: attack strips, part one
 
-Made by code for Project Planner at about 7:48 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the attack strips that follow the Round 5 sheets `AT1` to `AT29`: 28 sheets, 98 tiles, 141 entries, 95 pictures to draw (MEASURED by code from the list).
+Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the attack strips that follow the Round 5 sheets `AT1` to `AT29`: 28 sheets, 98 tiles, 141 entries, 95 pictures to draw (MEASURED by code from the list).
 
 How to read it:
 
@@ -9,6 +9,7 @@ How to read it:
 - Every entry is a PROPOSAL of Project Planner, written by a helper who looked at the Round 5 picture and the plan. Brandon approved the nine recommendations as a whole on Nov 29, 2026; he chose no entry. MEASURED in an entry is its writer's measurement.
 - `Pass in` lists what the picture call is given, in order. `Keep` is what must not change. `Test` is how the new picture is passed or failed. `Source` is the plan line the entry rests on.
 - `picked` or `the pick` in an entry means the take that passed the reference chat's check, never a choice of Brandon's.
+- In the entries of `AT93` a letter at the head of a test names its kind, from the brief the strip checkers worked to (`research/round6/briefs/PACKAGES-update.md`, `Strip checkers`): A one body, B one view, C the mark, D the poses, E the frame.
 
 ## `AT93`, follows `AT1`: The pilot (4 tiles, 12 pictures to draw)
 
@@ -72,7 +73,7 @@ Change 1 of 4. Follows `AT1-4`, m1-m5: AT1-4 V2 lane footprint. Way: by code, no
 Change 2 of 4. Follows `AT1-4`, after m5: AT1-4 V2 strike keys. Way: draw again, 3 pictures to draw.
 
 - Pass in: (1) AT1-4 m4 clean original (W4 hold); (2) AT1-4 m5 clean original; (3) EN6-1 body cut-out.
-- Change: Fault: the strike shows one key (m5) where the card names four phrases. Add three moments, 0.075 s each: heel pushes (before m5), top hand slides (before m5), tip hangs low (after m5); m5 stays as tip extends, the full-reach key. Damage is live from the first strike key at 0.00 s (heel pushes, the moving steel head), as the card says; no key is a delayed impact.
+- Change: Fault: the strike shows one key (m5) where the card names four phrases. Add three moments, 0.075 s each: heel pushes (before m5), top hand slides (before m5), tip hangs low (after m5); m5 stays as tip extends, the full-reach key. Damage is live from the first strike key at 0.00 s (heel pushes, the moving steel head), as the card says; no key is a delayed impact. Where the new moments sit, in the card's order: two after m4 (first `heel pushes`, then `top hand slides`), then m5 (`tip extends`), which keeps its number, then one after m5 (`tip hangs low`).
 - Keep: floor, camera, lane, mantle and pennant.
 - Test: D: four strike moments in the card's order, each labelled with its phrase, times summing to 0.30 s (MEASURED from the captions)
 - Source: game-plan/ENEMIES-lords.md ### V2. Gate Thrust, Castellan Vane (Strike; Keys patched)

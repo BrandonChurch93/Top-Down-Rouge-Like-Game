@@ -29,9 +29,13 @@ the body and no tile. What it was used for has to be read from the line.
 
 What the script cannot see: a picture that shows a body whose cut-out was passed in on a board with
 another name (the scene boards of SC7 and SC8), or was not passed in at all.
+
+The Round 5 README is read with `git show` where the clone has not checked it out.
 """
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import defaultdict
 
@@ -78,9 +82,19 @@ def from_plan(path):
     return rows
 
 
+def read_lines(path):
+    """The file's lines from disk, or from git where the clone has not checked the file out."""
+    if os.path.exists(path):
+        return open(path, encoding='utf-8').read().split('\n')
+    out = subprocess.run(['git', 'show', 'HEAD:' + path], capture_output=True)
+    if out.returncode != 0:
+        raise SystemExit(f'{path} is neither on disk nor in git at HEAD')
+    return out.stdout.decode('utf-8').split('\n')
+
+
 def from_readme(path, uses, loose):
     sheet, tiles = None, 0
-    for line in open(path, encoding='utf-8'):
+    for line in read_lines(path):
         m = SHEET.match(line)
         if m:
             sheet, tiles = m.group(1), int(m.group(3))

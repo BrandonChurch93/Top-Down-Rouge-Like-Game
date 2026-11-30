@@ -1,6 +1,6 @@
 # Dusk Knight - Round 6 entries: attack strips, part two
 
-Made by code for Project Planner at about 7:48 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the attack strips that follow the Round 5 sheets `AT30` to `AT69`: 39 sheets, 91 tiles, 135 entries, 44 pictures to draw (MEASURED by code from the list).
+Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the attack strips that follow the Round 5 sheets `AT30` to `AT69`: 39 sheets, 91 tiles, 135 entries, 44 pictures to draw (MEASURED by code from the list).
 
 How to read it:
 

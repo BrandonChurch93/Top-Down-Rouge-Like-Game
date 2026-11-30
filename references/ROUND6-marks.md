@@ -1,6 +1,6 @@
 # Dusk Knight - Round 6 entries: danger marks and harmless cues
 
-Made by code for Project Planner at about 7:48 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the danger marks and harmless cues: the sheets `FX6`, `FX8`, `FX9` and `FX10`, and the two cues split from `FX9-3` and `FX9-6`: 5 sheets, 26 tiles, 26 entries, 0 pictures to draw (MEASURED by code from the list).
+Made by code for Project Planner at about 8:22 PM MT, Nov 29, 2026, from the Round 6 list. This file sets out the danger marks and harmless cues: the sheets `FX6`, `FX8`, `FX9` and `FX10`, and the two cues split from `FX9-3` and `FX9-6`: 5 sheets, 26 tiles, 26 entries, 0 pictures to draw (MEASURED by code from the list).
 
 How to read it:
 

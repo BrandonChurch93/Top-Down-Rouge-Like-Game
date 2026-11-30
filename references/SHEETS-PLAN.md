@@ -2702,7 +2702,7 @@ Lead ruling LR92 settled this list, so nothing is left for Project Planner to de
 - Sound. No ElevenLabs call: no budget has been stated.
 - `LA7` and `LA8` themselves, which are his picks as drawn; `LA9`, which was not picked; the Store and menu layout A (`UI10-1`, `UI10-2`, `UI16-1`), kept as the comparison; the app icon `UI9-4`, checked as exports only; `UI14-3`, kept as drawn with its text brought in line.
 
-## 11. Round 6: the fixes (added about 7:48 PM MT, Nov 29, 2026)
+## 11. Round 6: the fixes (added about 8:22 PM MT, Nov 29, 2026)
 
 Round 5 drew the plan: 216 sheets, 811 tiles and 2,545 pictures, with the lords seen from behind counted apart (8 sheets, 24 tiles, 24 pictures). MEASURED by the reference chat, `references/drafts/round-5/README.md`, Counts; the first three figures are reproduced from section 10 by `research/round5/audit-scripts/count10.py`. The reference chat's closing message of Nov 29, 2026 says that 2,509 of the 2,545 pictures passed its review, that 36 are shown with a written fault after a retake, and that the round left 179 plan gaps on 107 sheets (STATED by the reference chat; its file `Rouge lite Game - Round 5 Working Picks and Plan Gaps.md` is not in this repo; the 179 gaps are in the Round 5 README, where they were counted by code, MEASURED).
 
@@ -2726,7 +2726,7 @@ The nine recommendations, each a PROPOSAL of Project Planner, in the order of `r
 | 1 | Ninth mount: the White Hart, `MO15-1`, with one second take | One second take of the White Hart, an edit (`MO16-1`), with its game-size proof by code. The Relic Stag changes coat (`EN95-1`) so that white stays the mount's. The Reliquary Hart is drawn again in the same new coat (`EN107-1`, counted in row 6) | LR111 to LR117 | 3 | 2 |
 | 2 | Store layout: B, `UI40`; its two phone shapes drawn again | `UI75` follows `UI40` on all four shapes | LR118 to LR122 | 24 | 24 |
 | 3 | Main menu layout: B, `UI33`; it goes with Store B, and the phone row grows | `UI68` follows `UI33` on all four shapes | LR123 to LR125 | 4 | 16 |
-| 4 | Screens `UI19` to `UI54`: cut none | 31 of the 36 sheets go back with named fixes, rows 2 and 3 among them. `UI22`, `UI23`, `UI47`, `UI49` and `UI50` have no entry and stand as drawn | LR126 to LR158 | 250 beside rows 2 and 3 | 217 |
+| 4 | Screens `UI19` to `UI54`: cut none | 31 of the 36 sheets go back with named fixes, rows 2 and 3 among them. `UI22`, `UI23`, `UI47`, `UI49` and `UI50` have no entry and stand as drawn | LR126 to LR158 | 250 beside rows 2 and 3 | 218 |
 | 5 | Working names: both lords, Gloaming Glade and 29 of the 36 new names kept; Dawnreach Terrace and seven enemy names change | The eight new names are in every live plan file. A screen or a caption that goes back carries the new name. 8 of the screen entries of row 4 repaint the land's plaque on the World Map of `UI46` for the name alone | LR110 | 8, counted in row 4 | 8, counted in row 4 |
 | 6 | Bodies: the tiles with a fault go back for a redraw or a named edit; the rest are kept | 116 body tiles of the two new lands, the lords, the bosses and giants and the harder versions go back (the report counted 90 before the reviews) | LR170 to LR184, LR190 to LR203 | 116 | 111 |
 | 7 | Danger marks and harmless cues: shapes and meanings kept; the paint changes so that they show on pale floors; two cues split | All by code: the marks of `FX6`, `FX8`, `FX9` and `FX10` are laid again with a dark and a pale edge, and `FX9-3` and `FX9-6` are each split in two (`FX15`) | LR160 to LR164 | 26 | 0 |
@@ -2782,21 +2782,21 @@ MEASURED by code from the list; `python3 research/round6/tools/count11.py` count
 
 | Group | Sheets | Tiles | Entries | Pictures to draw | Draw again | Edit | Add moment | By code |
 |---|---|---|---|---|---|---|---|---|
-| Screens | 31 | 104 | 278 | 257 | 104 | 114 | 0 | 60 |
+| Screens | 31 | 104 | 278 | 258 | 114 | 105 | 0 | 59 |
 | Danger marks and harmless cues | 5 | 26 | 26 | 0 | 0 | 0 | 0 | 26 |
 | The ninth mount and the Relic Stag | 2 | 2 | 3 | 2 | 0 | 2 | 0 | 1 |
 | Gloaming Glade bodies | 5 | 7 | 7 | 5 | 3 | 2 | 0 | 2 |
 | Highdawn Terrace bodies | 5 | 6 | 6 | 3 | 0 | 3 | 0 | 3 |
 | Lords | 2 | 2 | 2 | 2 | 1 | 1 | 0 | 0 |
 | Lords from behind | 4 | 5 | 16 | 5 | 3 | 2 | 0 | 11 |
-| Bosses and giants | 11 | 18 | 18 | 18 | 12 | 6 | 0 | 0 |
+| Bosses and giants | 11 | 18 | 18 | 18 | 14 | 4 | 0 | 0 |
 | Stronger forms | 13 | 27 | 27 | 27 | 2 | 25 | 0 | 0 |
 | Tougher regulars | 13 | 42 | 42 | 42 | 33 | 9 | 0 | 0 |
 | Veteran elites | 3 | 14 | 14 | 14 | 0 | 14 | 0 | 0 |
 | Props (size plates) | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 12 |
 | Attack strips | 90 | 259 | 390 | 230 | 105 | 15 | 24 | 246 |
 | App icon | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 |
-| Total | 185 | 513 | 842 | 606 | 263 | 194 | 24 | 361 |
+| Total | 185 | 513 | 842 | 607 | 275 | 183 | 24 | 360 |
 
 By cause: picture fault 497, plan gap 200, shape or size 89, plan change 56. The four ways count entries, and one entry can cover several pictures.
 Screen entries by device: computer 64, iPad 65, upright phone 76, sideways phone 73.
@@ -2815,14 +2815,14 @@ One row for every Round 6 sheet, in the order of the codes. Tiles and Pictures c
 | UI59 | `UI24` | Evolution, four moments. Goes back: all four device shapes | 4 | 16 | edit 16, by code 1 | picture fault 16, shape or size 1 |
 | UI60 | `UI25` | Fusion, four moments. Goes back: upright phone | 1 | 0 | by code 1 | shape or size 1 |
 | UI61 | `UI26` | Pause with Resume, Settings, Restart and Leave. Goes back: all four device shapes | 4 | 4 | edit 4, by code 4 | plan gap 4, picture fault 4 |
-| UI62 | `UI27` | Victory. Goes back: upright phone | 1 | 0 | by code 1 | picture fault 1 |
+| UI62 | `UI27` | Victory. Goes back: upright phone | 1 | 1 | draw again 1 | picture fault 1 |
 | UI63 | `UI28` | Defeat. Goes back: all four device shapes | 4 | 1 | by code 8, draw again 1 | plan gap 4, picture fault 4, shape or size 1 |
 | UI64 | `UI29` | Run overlays, part one. Goes back: upright phone | 1 | 1 | by code 1, draw again 1 | picture fault 1, shape or size 1 |
 | UI65 | `UI30` | Run overlays, part two. Goes back: all four device shapes | 4 | 8 | edit 8 | picture fault 8 |
 | UI66 | `UI31` | Controller focus ring across the run modals. Goes back: computer, iPad, sideways phone | 3 | 0 | by code 15 | picture fault 15 |
 | UI67 | `UI32` | Title. Goes back: all four device shapes | 4 | 12 | draw again 5, edit 4 | picture fault 5, shape or size 4 |
 | UI68 | `UI33` | Main menu, layout B. Goes back: all four device shapes | 4 | 16 | edit 2, draw again 2 | picture fault 2, plan change 1, shape or size 1 |
-| UI69 | `UI34` | Settings and save controls. Goes back: all four device shapes | 4 | 21 | edit 12, draw again 1 | shape or size 8, picture fault 5 |
+| UI69 | `UI34` | Settings and save controls. Goes back: all four device shapes | 4 | 21 | draw again 8, edit 5 | shape or size 8, picture fault 5 |
 | UI70 | `UI35` | World map, idea A. Goes back: all four device shapes | 4 | 4 | draw again 4 | picture fault 2, shape or size 2 |
 | UI71 | `UI36` | Land view and level panel. Goes back: all four device shapes | 4 | 14 | edit 10, draw again 1 | picture fault 9, shape or size 2 |
 | UI72 | `UI37` | Upgrades and refund. Goes back: all four device shapes | 4 | 13 | draw again 3, edit 1 | plan gap 2, picture fault 1, shape or size 1 |
@@ -2830,7 +2830,7 @@ One row for every Round 6 sheet, in the order of the codes. Tiles and Pictures c
 | UI74 | `UI39` | Owned-looks Outfitter. Goes back: all four device shapes | 4 | 8 | draw again 4 | picture fault 3, shape or size 1 |
 | UI75 | `UI40` | Store, layout B. Goes back: all four device shapes | 4 | 24 | edit 12, draw again 12 | picture fault 12, shape or size 12 |
 | UI76 | `UI41` | Stable. Goes back: all four device shapes | 4 | 4 | edit 3, draw again 1 | plan gap 2, shape or size 2 |
-| UI77 | `UI42` | Armoury. Goes back: upright phone, sideways phone | 2 | 4 | edit 4 | shape or size 4 |
+| UI77 | `UI42` | Armoury. Goes back: upright phone, sideways phone | 2 | 4 | edit 2, draw again 2 | shape or size 4 |
 | UI78 | `UI43` | Bestiary of 176 entries (LR65). Goes back: all four device shapes | 4 | 4 | edit 4 | plan gap 4 |
 | UI79 | `UI44` | Achievements. Goes back: all four device shapes | 4 | 4 | edit 4 | picture fault 4 |
 | UI80 | `UI45` | Prompts. Goes back: all four device shapes | 4 | 9 | edit 6, draw again 3, by code 1 | picture fault 8, shape or size 2 |
@@ -2855,13 +2855,13 @@ One row for every Round 6 sheet, in the order of the codes. Tiles and Pictures c
 | EN102 | `EN38` | Highdawn Terrace named elites and giants. Goes back: Judicator Game Size plate; Chime Caller Game Size plate; Giant Dawn Lancer | 3 | 1 | by code 2, draw again 1 | shape or size 2, plan gap 1 |
 | EN103 | `EN40` | Highdawn Terrace bosses B. Goes back: Treasury Chariot | 1 | 1 | edit 1 | plan gap 1 |
 | EN104 | `EN41` | The Dawn Archon in its three phases. Goes back: The Dawn Archon: Phase III | 1 | 1 | edit 1 | picture fault 1 |
-| EN105 | `EN43` | Elite versions of four regulars that have none. Goes back: Elite Root Creeper; Elite Ring-Weaver | 2 | 2 | draw again 1, edit 1 | shape or size 1, picture fault 1 |
+| EN105 | `EN43` | Elite versions of four regulars that have none. Goes back: Elite Root Creeper; Elite Ring-Weaver | 2 | 2 | draw again 2 | shape or size 1, picture fault 1 |
 | EN106 | `EN44` | Blackwood Weald bosses without a picture, part A. Goes back: Briar Huntmistress; Hollowmoon Owl | 2 | 2 | edit 1, draw again 1 | picture fault 1, shape or size 1 |
 | EN107 | `EN45` | Blackwood Weald bosses without a picture, part B. Goes back: Reliquary Hart | 1 | 1 | draw again 1 | plan change 1 |
 | EN108 | `EN47` | Blighted Mire bosses without a picture, part A. Goes back: Bloodfen Mosquito Queen | 1 | 1 | draw again 1 | shape or size 1 |
 | EN109 | `EN48` | Blighted Mire bosses without a picture, part B. Goes back: Drowned Bell-Captain | 1 | 1 | edit 1 | picture fault 1 |
 | EN110 | `EN50` | Scorched Wastes bosses without a picture, part A. Goes back: Cinder Dung-Roller; Great Roc | 2 | 2 | edit 1, draw again 1 | picture fault 1, shape or size 1 |
-| EN111 | `EN52` | Scorched Wastes giants. Goes back: Giant Sandstone Golem | 1 | 1 | edit 1 | picture fault 1 |
+| EN111 | `EN52` | Scorched Wastes giants. Goes back: Giant Sandstone Golem | 1 | 1 | draw again 1 | picture fault 1 |
 | EN112 | `EN53` | Frostpeak Pass bosses without a picture, part A. Goes back: Frostbow Draugr | 1 | 1 | edit 1 | picture fault 1 |
 | EN113 | `EN54` | Frostpeak Pass bosses without a picture, part B. Goes back: Crag Wyvern Matriarch | 1 | 1 | draw again 1 | plan gap 1 |
 | EN114 | `EN56` | Ashen Citadel bosses without a picture, part A. Goes back: Basalt Behemoth; Ruin Arbalester; Ember Wyrm | 3 | 3 | draw again 3 | plan gap 3 |
@@ -3015,7 +3015,7 @@ LR110 changed eight working names on Nov 29, 2026. Each is a PROPOSAL of Project
 
 ### Order, and what is drawn after what
 
-MEASURED by code from the list: 183 entries name a Round 6 tile they are drawn after (`after` in the list; `Drawn after` in the detail): 174 entries on 144 tiles, and 9 of the plates. 369 tiles wait for nothing; 127 wait only for those; 15 wait for one of the 127; 2 (`AT161-3` and `AT170-1`) wait for one of the 15. No tile waits for itself. `python3 research/round6/tools/entry.py --after <code>` lists what is drawn after a tile.
+MEASURED by code from the list: 184 entries name a Round 6 tile they are drawn after (`after` in the list; `Drawn after` in the detail): 175 entries on 144 tiles, and 9 of the plates. 369 tiles wait for nothing; 127 wait only for those; 15 wait for one of the 127; 2 (`AT161-3` and `AT170-1`) wait for one of the 15. No tile waits for itself. `python3 research/round6/tools/entry.py --after <code>` lists what is drawn after a tile.
 
 The order is a PROPOSAL of Project Planner. Brandon has set none.
 
@@ -3024,7 +3024,7 @@ The order is a PROPOSAL of Project Planner. Brandon has set none.
 - With the first bodies: the pilot, `AT93`, and its moving preview, so that the animation rule is judged early.
 - Then the other attack strips and the screens, each after the tiles its entries name. A strip or a screen whose entries name no tile does not wait.
 - Then the six family previews. They do not wait for Brandon's answer on the pilot preview.
-- A tile that fails its test after its retakes is shown with the fault written on it, as in Round 5, and what is drawn after it uses the best take, named as such.
+- A tile that fails its test after its retake is shown with the fault written on it, as in Round 5, and what is drawn after it uses the better take, named as such.
 
 ### Plates
 
@@ -3062,7 +3062,7 @@ The four pilot clips (STATED: the cards named; the crowd of clip 3 is a PROPOSAL
 
 | File | What it holds | Sheets | Tiles | Entries | Pictures to draw |
 |---|---|---|---|---|---|
-| `references/ROUND6-screens-run.md` | The run screens: the Round 5 sheets `UI19` to `UI31` and `UI51` to `UI54` | 15 | 44 | 157 | 98 |
+| `references/ROUND6-screens-run.md` | The run screens: the Round 5 sheets `UI19` to `UI31` and `UI51` to `UI54` | 15 | 44 | 157 | 99 |
 | `references/ROUND6-screens-menus.md` | The menus: the Round 5 sheets `UI32` to `UI48`, and the app icon `UI9-4` | 17 | 61 | 122 | 160 |
 | `references/ROUND6-marks.md` | The danger marks and harmless cues: the sheets `FX6`, `FX8`, `FX9` and `FX10`, and the two cues split from `FX9-3` and `FX9-6` | 5 | 26 | 26 | 0 |
 | `references/ROUND6-bodies.md` | The bodies: enemies, bosses, giants, lords, harder versions (`EN`), the ninth mount (`MO`), the lords from behind (`LB`) and the finished view (`SC`) | 58 | 123 | 124 | 118 |

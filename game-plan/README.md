@@ -85,7 +85,7 @@ Outside this folder:
 - `references/SHEETS-PLAN.md`, section 10: the pictures the plan needed. Round 5 drew them: 216 sheets, 811 tiles, 2,545 pictures (STATED by the round's README), drafts only.
 - `prompts/07-round-5-the-plan-drawn.md`: the prompt for that round.
 - `research/round5/`: the reviewers' reports, their scripts and the briefs the helpers were given.
-- `references/SHEETS-PLAN.md`, section 11, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json`: Round 6, the fixes. It holds what goes back to be drawn again, edited, added to a strip or made by code: 185 sheets, 513 tiles, 606 pictures, from 842 entries.
+- `references/SHEETS-PLAN.md`, section 11, with the detail files `references/ROUND6-*.md` and the list `references/ROUND6-ENTRIES.json`: Round 6, the fixes. It holds what goes back to be drawn again, edited, added to a strip or made by code: 185 sheets, 513 tiles, 607 pictures, from 842 entries.
 - `prompts/08-round-6-the-fixes.md`: the prompt for that round.
 - `research/round6/`: the nine recommendations on Round 5 (`ROUND5-DECISIONS.md`), the reviewers' reports behind LR95 to LR221, the proofs and the tools.
 
