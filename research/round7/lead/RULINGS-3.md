@@ -1,0 +1,33 @@
+# Rulings of the lead, third file (after 1:40 AM MT, Nov 30, 2026)
+
+Project Planner. Each line is a PROPOSAL under Brandon's words of about 12:30 AM MT, Nov 30, and his to change. Written as decided, so nothing is lost; rows are made from this file later.
+
+## H1. Replaced heads of three veterans (goes into LR-B1), 1:46 AM MT
+
+- A replaced head is replaced: the old head is not kept under the new one; the staff is drawn longer and the new head stands on its top.
+- EN145-2: four-armed star 0.40 L across (0.35 to 0.45), staff 0.15 L longer. MEASURED (bodies drafter's grid, flat dummies): part 0.077 at 0.40, 0.054 at 0.35, 0.033 at 0.30; lost_old 0.005.
+- EN145-4: two crescents, each 0.30 L (to 0.35), staff 0.10 L longer. MEASURED: part 0.122; lost_old 0.011.
+- EN146-3: eight-point head 0.45 L (0.40 to 0.50), staff 0.15 L longer, points clear of the helm's horns. MEASURED: part 0.070 at 0.45, 0.047 at 0.40, 0.027 at 0.35; lost_old 0.005.
+- Why: the first dummies (0.65 to 0.80 L) were out of proportion (MEASURED by looking, `rulings_drafter_bodies/proof/head_dummies.jpg`); these sizes are the smallest that still read 0.045 if drawn one step small (MEASURED by looking at `lead/proof/head_targets.jpg` at game size). The test line stays 0.035 (LR201).
+
+## G21. The healing pickup (adds to KIT-GAP-RULINGS G6), 1:55 AM MT
+
+- The healing pickup is the Roast Haunch, as `game-plan/GAME-PLAN-systems.md` line 123 names it. It is drawn once (the kit's icon picture orders it), warm brown meat on a bone, no red, and that one drawing is the pickup's reference and the Heal card's picture.
+- The heart vial of sheet PA4 is withdrawn as the healing pickup.
+- Why. MEASURED by me on the PA4 clean cut-out: 4.69% of the vial's pixels lie within CIELAB dE76 20 of the danger colours `#CD2449` and `#E63962` (22.68% within 30); the other four objects on PA4 read 0.00%. A body may have 0.10% (LR184), and the danger colour is reserved (STATED `references/SHEETS-PLAN.md` line 183). A thing the knight should ride to must not wear the colour that says keep off. STATED: both competitors heal with food (Floor Chicken, [Vampire Survivors wiki, Pickups](https://vampire.survivors.wiki/w/Pickups); meat from crates, LevelWinner as cited in `game-plan/GAME-PLAN-systems.md` line 692). And the freeze pickup is a phial (line 126), so two bottles would differ by colour alone ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color)).
+- STATED `PLAN.md` line 342: Brandon said nothing of PA1 to PA4; the vial was never passed in words. The haunch goes on the list for his eye.
+- Not ruled now: PA4 draws a horseshoe magnet and a round bomb where the plan says Rallying Horn and Powder Keg (MEASURED by looking at PA4; found first by `undrawn_inventory_a/notes.md` line 82). The game also has a Lodestone (`game-plan/ENEMIES-bosses.md` line 70), so the magnet picture cannot simply take that name. Ruled in the player-side round with the Lodestone's icon beside the magnet.
+
+## G22. Long runs: how a centre is made when one picture cannot hold it (amends LR-K1 (3) and (4)), 2:00 AM MT
+
+MEASURED by the lister's script (`KIT-PARTS.md` section 8): one generator picture holds a piece 1576 px long at most, and no piece may be painted under 180 px on its short side, so for 34 pieces the plain run ordered is shorter than the widest drawn use. LR-K1 (3) stands in its first sentence: no grained surface is stretched. What changes is how the centre is made. In this order of choice:
+
+1. Mirrored once at the centre. Where the run ordered covers at least half the widest use, the centre is the run and its mirror image, joined at the piece's middle. The piece is symmetric by design (its caps are already checked as mirror images) and the join sits under the centred words. Pieces: both section strips, the red ribbon, the danger banner, the health track, and any other piece whose repeats figure in section 8 is 2.0 or less.
+2. Cropped from the painted field. A face in iron, parchment or gold leaf more than 28 pt high is cropped from `floor.iron`, `floor.parchment` or `fill.goldleaf`, matched by code to the tone of the piece's own face; the piece's end caps and rim lines are kept. Pieces: `header.bar`, `plate.pointed`, and any other such face whose repeats figure is over 2.0. This is the second method LR-K1 (6) already names.
+3. Laid from the piece's own cross-section. A track or band 28 pt high or less, with no ornament along its run, is laid along the run from the median colour of each row of its painted plain run, with the grain of the matching field multiplied in at low strength so it is not a flat ramp. Its painted end caps are kept. Pieces: `bar.xp.track`, `bar.escape.track`, `bar.boss.track`, `bar.groove.track`, `bar.boss.dread`, `scroll` (track and thumb), `divider`.
+4. Hollow borders (the two panel frames, the eleven card frames, `tooltip`, `field.text`, `plate.row`, `ribbon.caption`): the straight edge is the painted run, mirrored and repeated, as the lister ordered. The first pilot proves it: the panel of K01 is composed at its largest use on the iPad and on the computer and looked at at full size. If a repeat can be seen, edges go to way 3. Two tries at most (LR229).
+5. Fills are not painted. `bar.fill.red`, `bar.fill.cyan` and `bar.fill.gold` are made by code: a ramp from top to bottom and a gloss line in the top third, the colours read from the passed kit sheet `UI17-1`. They leave the painted order.
+
+Proof asked on the first pilot, by code, no new picture: `button.iron` with its centre rebuilt the second way from `floor.iron`, set beside the same plate with its own painted run, at the widest use on the sideways phone and the computer. If the two cannot be told apart at full size, way 2 is proved for the whole kit.
+
+Why. A fill changes length on every hit, so its look must not depend on its length; at 5 to 12 pt high no painted grain reads once it is scaled down from 180 px (STATED by the lister, section 8, first way out; UNKNOWN until seen on the pilot). The pilot's fault was a short strip tiled across a broad gold face (MEASURED by the compose pilot, `screen_compose_pilot/notes.md`); a rim, a thin track and a face cropped from a whole painted field are not that case. What Vampire Survivors and Survivor.io do for bars: UNKNOWN, not looked for. The case against: way 3 gives a cleaner, more even line than a hand-painted edge, and may look machined beside the painted caps; the field grain is there to answer that, and the pilot shows it. Accepted as they are: five pieces with under 10% spare (they cover the widest use); the locked map node stays a painted piece (LR-K2 (1) names the four nodes).
