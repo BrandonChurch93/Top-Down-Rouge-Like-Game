@@ -1,0 +1,1 @@
+EDIT of Image 1 (r6/clean/UI58-4_m5_t1.webp). Sideways smartphone 19.5:9 wide landscape (2556x1179 proportions). Keep EXACT 1846x852 full-bleed framing. Fix 'Knightlance' typo on Card 2 to 'Knight\'s Lance', enlarge Banish/Cancel modal buttons and bottom action buttons (>= 48 pt touch height), and keep all modal text >= 11 pt.

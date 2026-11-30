@@ -1,0 +1,11 @@
+Edit image 1 to show this elite enemy's recovery (moment 3, R1). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 1 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Frost Giant Jarl is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. He stands on the same spot of ground as in image 1. Only the pose change below differs.
+
+BODY (image 2): image 2 is the Frost Giant Jarl's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+THE GROUND: no danger mark; the pink cone of image 1 is gone and the snow is plain, with the banner where it is.
+
+THE POSE, moment 3 (R1, recovery): the weight of the battleaxe pulls him off balance: his right shoulder is dragged LOW, the axe hanging down in his hands with the axe HEAD at or below his hip, near the snow, below his belt. His rear boot is set back, catching the stagger. The axe is not raised and not over his shoulder or head: this is a recovery, not a wind-up.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

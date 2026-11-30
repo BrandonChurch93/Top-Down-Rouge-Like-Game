@@ -1,0 +1,11 @@
+Edit image 1 to show the next moment of this enemy's attack (moment 3). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 2 of this attack: the scorpion's Ram has just stopped. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Dune Scorpion is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. It stands on exactly the same spot of ground as in image 1, its claws where image 1 has them: it does not move back. Only the pose change below differs.
+
+BODY (image 2): image 2 is the Dune Scorpion's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+FLOOR (image 3): image 3 is the floor of this land (LA4), given only for the paint of the ground; the ground of image 1 stays exactly as it is.
+
+THE MOMENT, moment 3 (the body at its stop, recovery): the scorpion stays exactly where it stopped in image 1, at rest after the Ram: plates, claws and raised tail as in image 1, legs settled. The dust trail behind it has settled down to a faint low haze on the sand. No bracket, no mark, no outline on the ground anywhere.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

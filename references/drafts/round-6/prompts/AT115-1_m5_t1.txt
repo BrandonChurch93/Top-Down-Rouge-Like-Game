@@ -1,0 +1,11 @@
+Edit image 1 to show the next moment of this enemy's attack (moment 5). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 4 of this attack: the wisp has stepped to its copy's place. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Will-o'-Wisp (a floating iron lantern with a pale-gold core and indigo tatters) is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. It floats at exactly the same place in the picture as in image 1. Only the pose change below differs.
+
+BODY (image 2): image 2 is the Will-o'-Wisp's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+FLOOR (image 3): image 3 is the floor of this land (LA7), given only for the paint of the ground; the ground of image 1 stays exactly as it is.
+
+THE MOMENT, moment 5 (recovery): the lantern hangs at rest at the SAME place as in image 1, its core glowing a soft pale gold, its indigo tatters drifting down. It does not move back to the lower place it came from. No mark, no line, no outline, no streaks: the pink line and the gold sparks of image 1 are gone.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

@@ -16,16 +16,16 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 |---|---:|---:|---:|---:|---:|
 | 1 Made by code | 44 / 50 | 43 / 50 | 82 | 0 | 96 |
 | 2 The bodies | 122 / 124 | 121 / 123 | 131 | 42 | 197 |
-| 3 The attack strips | 206 / 390 | 109 / 259 | 277 | 25 | 343 |
-| 4 The screens | 122 / 278 | 33 / 104 | 144 | 23 | 197 |
+| 3 The attack strips | 253 / 390 | 142 / 259 | 363 | 31 | 437 |
+| 4 The screens | 152 / 278 | 35 / 104 | 177 | 28 | 239 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 141 | 194 |
+| draw again | 187 | 246 |
 | edit | 142 | 126 |
-| add moment | 17 | 17 |
-| by code | 194 | 291 |
-| unknown | 0 | 6 |
+| add moment | 23 | 25 |
+| by code | 219 | 346 |
+| unknown | 0 | 10 |
 
 ## Working picks, not approvals
 
@@ -98,12 +98,23 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93: AT93-3 edges, flag edge-scaled-by-squash (root ruling): LR160's 6 px and 3 px are widths on the ground at 96.4 px per L (0.062 L and 0.031 L). On ground squashed to 0.55, the full 37 and 18 px would swallow the arc on the squashed axis, so the edges are laid at 20 and 10 px, the ground widths as seen across that axis; along the wide axis they are thinner than the ground width would project (37 and 18). The edge test's numbers are MEASURED on the picture as delivered.
 - AT93: Leftovers of the old drawn lane are shown, not painted over: pink pixels left inside the old lane box outside the new lane and the body (MEASURED, pinkm rule R > 150, R - G > 55, R - B > 15, B > 50): AT93-2 m1-m5 499 / 483 / 388 / 465 / 481 px, mostly the floor's own pink flowers; AT93-4 m1-m5 138 / 141 / 132 / 129 / 411 px, thin pieces of the old outline next to Vane and, on m5, beside the blade.
 - AT93: Every mark laid and measured with lay6 revision 3 (md5 fbc5b674f33fd13621bfd99b89ca615a); edge measures count only the lane edge the body does not cover (r6/code/PILOT_measure.py).
+- AT97: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT98: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT100: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT101: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT102: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT103: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT106: STATED working code take: AT106-1 plate t2 restores all four independent rings; both takes kept.
 - AT108: fill-for-its-time: root’s working pick, referred to Project Planner. AT108-2 uses the four ordered states at 0/0.8/1.6/2.4 s; MEASURED decoded fill 1.7/35.2/68.4/100%. The burst is the end, not an extra held key.
 - AT108: fill-for-its-time: root’s working pick, referred to Project Planner. AT108-3 first tell MEASURED 0/33.3/66.7/100%; second m7/m8/m9 0/50/100%, with the complete unfilled 1.804 L m7 outline on the supplemental plate.
 - AT112: AT112-2: Fallback specified by entry: the existing bright hot arc lies in the new translucent core and would still be visible through it. Keep original bodies as pose references.
 - AT112: AT112-3: Fallback specified by entry: the original rings are about 55 px across, wholly in the interior of the larger broken rim, so they remain visible through an overlay. Ground geometry only; all original bodies remain pose references.
 - AT112: AT112-2: lead working pick, not Brandon’s: use one projected pale cue-width stroke from the tip to rim, angular bearing 40% or 60% measured from the falchion-side edge. Ground scale 156 px/L from ~210 px Captain crown-to-sole / 1.35 L in the entry; .61 squash from the inherited floor ellipse. Rev2 cone mask, ground6 projection, entry-defined motion.
+- AT114: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT114: AT114-3: parent Bolt line 5.00 L x 0.22 L (card Single Bolt, ENEMIES-behaviours.md line 240), shown with the shards for geometry; in play it fades from the tail (working pick)
+- AT115: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT116: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT120: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT122: AT122-2: the tested quantity is the lane ratio. The local 184 px/L working raster calibration at 1100 wide came from the inherited lane length, not a body measurement. Keep the independently measurable ratio separate from that calibration.
 - AT123: AT123-1: 118 px tail to muzzle at 450-wide from AT32-2 m1 / 1.85 L; squash .61 from the inherited paired round endpoints on fibre-textured ground. The old fork is not traced as valid series; first upper, then banking middle, then third right endpoint.
 - AT124: AT124-1: exterior lip width measured across its chord, not as a radial band. Centre and 142 px radius from the m1 dashed lock at 550 px wide. At this same width, separately measured helmet crown to footing on m3 (~115 px) and m4 (~121 px), divided by 1.85 L to get 62.16 and 65.41 px/L.
@@ -120,11 +131,25 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT143: AT143-3: Locked fluke origins from only named AT53-4 m1; scale 49.5 px/L at 450-wide from traced projected 5 L wake after allowing for .61 mire ground squash, using the same Mire camera calibration as G4. EN60-1 named body-look check only; no painted body was added. R5 m2 was viewed for diagnosis only, not used as compositing input.
 - AT143: AT143-1: 1280 px across the card's 16 L arena; squash .55 for the readable floor projection and locked rightward open bearing. The strip's painted body/camera do not change; the entry orders the mark plate.
 - AT144: AT144-1: mark projected onto the strip's ground: px per L 80.0, squash 0.55; 16 L arena ruler on the land floor; unchanged pose originals. The plate is the replacement mark layer, not a substitute redirected body.
+- AT145: AT145-1: Mark projected onto the strip's ground: px per L 80, squash 0.55; 16 L arena ruler and LA4 inner-floor ellipse. The named old poses remain body references and the plates supersede their old marks.
+- AT145: AT145-2: Mark projected onto the strip's ground: px per L 80, squash 0.55; 16 L arena ruler and LA4 inner-floor ellipse. The named old poses remain body references and the plates supersede their old marks.
+- AT146: AT146-1: Mark projected onto the strip's ground: px per L 80, squash 0.55; 16 L arena ruler and LA4 inner-floor ellipse. The named old poses remain body references and the plates supersede their old marks.
+- AT146: AT146-2: Mark projected onto the strip's ground: px per L 80, squash 0.55; 16 L arena ruler and LA4 inner-floor ellipse. The named old poses remain body references and the plates supersede their old marks.
+- AT147: AT147-1: Mark projected onto the strip's ground: px per L 96.4, squash 0.55; 16 L arena ruler and LA4 inner-floor ellipse. The named old poses remain body references and the plates supersede their old marks.
 - AT148: AT148-1: mark projected onto the strip's ground: px per L 80.0, squash 0.55; 16 L arena ruler on the land floor; unchanged pose originals. The plate is the replacement mark layer, not a substitute redirected body.
 - AT148: AT148-2: Mark projected onto the strip's ground: px per L 72, squash 0.55; 16 L usable snow arena width = 1,152 px within 1,280 px frame; .55 matches the established LA5 lord plates.
 - AT149: AT149-2: 1280 px across the card's 16 L arena; squash .55 for the readable floor projection and locked rightward open bearing. The strip's painted body/camera do not change; the entry orders the mark plate.
 - AT149: AT149-1: mark projected onto the strip's ground: px per L 80.0, squash 0.55; 16 L arena ruler on the land floor; unchanged pose originals. The plate is the replacement mark layer, not a substitute redirected body.
 - AT150: AT150-1: mark projected onto the strip's ground: px per L 80.0, squash 0.55; 12.5 L current ring (the Phase III rim) on the land floor; unchanged pose originals. The plate is the replacement mark layer, not a substitute redirected body.
+- AT151: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
+- AT151: AT151-1_plate1: lance front depth 0.50 L (the card gives the 1.60 L width only).
+- AT152: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
+- AT152: AT152-3_plate1: the lance head in the fan drawn as a 14-degree wedge (the card names the head, not its width).
+- AT153: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
+- AT157: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
+- AT157: AT157-1_plate1: the moving head drawn 0.60 L deep (the card names only the head).
+- AT158: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
+- AT159: Arena plates (kbb_arena.py): the gate line runs north-south on the plate with the gate at the bottom (south); each layout is one legal illustrative lock, not a new encounter anchor.
 - AT160: AT160-3: Lead approved using the kept AT70-3 m2 ring for the bulb-center comparison on the same floor and camera. Report image-space distance and elliptical ring radii, no invented tolerance.
 - AT160: AT160-1: mark projected onto the strip's ground: px per L 96, squash 0.59; 12 L ring from ENEMIES-bosses.md, Section 1 (boss_arena_radius_L 6). Lock positions are a floor-proof working pick; named held arts are unaltered and shown separately. Second bearing chosen 41° to preserve same directional bend.
 - AT160: AT160-2: mark projected onto the strip's ground: px per L 96, squash 0.59; 12 L ring from ENEMIES-bosses.md, Section 1 (boss_arena_radius_L 6). Lock positions are a floor-proof working pick; named held arts are unaltered and shown separately. Rider distance 5.35 L and nearest separate ±16.36° openings are proof choices, not canon rider/range restrictions.
@@ -152,10 +177,19 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT169: AT169-1: 89 px/L from fitting 9.90 L between the visible SW entry and NE travel on the LA6 floor; squash .35 from paired limb bearings corrected to 90° through one fixed center. The locked screen bearings also align with the desk-closed climb shadow and retained SE perch. LA6 card 1.0 s / 0.55 s at 18 L/s governs; generic kit 1.2 s / 10 L/s is not substituted.
 - AT169: AT169-3: 146.734 px/L from matching the actual desk-closed floor-projected iron-box swing to the 3 L perimeter; squash .45 from the aperture of the original rear ellipse and LA6 handed sweep. Rounded planted position below the tether is the rear sector pivot. The fill is a warning for .90 s; m2 2.75 L strike and no-mark 0.50 s m3 unchanged.
 - AT173: AT173-2_m1_t2: Painted back by the generator, joined by code inside the mask over the Round 5 picture (root's working pick: the generator takes no mask).
+- AT174: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT180: AT180-1: Passes desk-passed AT180-1 takes 1 without body alteration, including two gold rims. Scale measured from crown to sole / 1.35 L, .61 squash from the installed rings at feet. Pale released cone geometry with 80% crescent at tell and a clipped edge cue on strike.
 - AT180: AT180-5: Symmetric flank proof, 80 px/L and squash 1 as the plate explicitly calls for an 80 px diameter: two 80 px pools at x±160 px, same locked size in both phases, no body change.
 - AT180: AT180-2: Root's working pick: mark projected onto the strip's ground: px per L 207.4, squash 0.4773; median vertical/horizontal diagonal of three square LA1 pavers (excluding the inherited mark), 30 degrees from the first ground lash's horizontal reference axis. 664×114 px assumes no foreshortening. Chain pinned above the overlay. Same-strip recovery is the sole floor donor, only if ring match is within 6/255.
 - AT181: AT181-1: Entry gives screen-space minimum-area rectangle; use 1:1 screen calibration so directly stated pixel lengths and widths govern. Actual old red mask and coverage measured separately. Overlays do not overwrite actors, props, chains or sandy wake.
+- AT181: Visible extra: the card-named Stage 1 orb in the left palm is intrinsic to EN145-2 and excluded from the body-only color count.
+- AT181: Mark projected onto the strip's ground: px per L 80.0, squash 1; unsquashed calibrated proof plane for the entry’s literal pixel and angle Test; the named floor remains exact artwork.
+- AT181: Working pick: exact EN145-3 cut-out is the scale actor. The retained Round 5 action keys, not that neutral cut-out with raised axe, supply the buried-axe pose. The exact five-ray fan uses that action apex as its independent plate anchor.
+- AT181: Working pick: exact EN145-5 scale cut-out, unchanged. Original dying/kneeling and ash-pile poses remain in the adjacent retained strip; zero pool in phase 3.
+- AT181: Mark projected onto the strip's ground: px per L 80.0, squash 0.52; 0.52 measured from the same-floor 906 × 464 px Round 5 ring (0.512); width stays the entry’s exact literal pixel diameter.
+- AT181: Mark projected onto the strip's ground: px per L 80.0, squash 0.6; horizontal 416 px line and 160 px ring width are exact; use 0.60 as a working floor-view squash for the LA6 radial mark.
+- AT182: Mark projected onto the strip's ground: px per L 80.0, squash 0.57; 0.57 working projection for LA7; width is preserved for exact entry diameters.
+- AT182: Mark projected onto the strip's ground: px per L 80.0, squash 1; unsquashed calibrated proof plane for the entry’s literal pixel and angle Test; the named floor remains exact artwork.
 - PL-LB2-2: PL-LB2-2: body ruler rows 16-1126 marked by the author on the alpha of LB10-1: antler tip (row 16) to the planted right boot (last row 1125); the roots below are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
 - PL-LB6-3: PL-LB6-3: body ruler rows 16-1010 marked by the author on the alpha of LB11-1: crown top (row 16) to the boots (last row 1009); the lance tip and the censer are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
 - PL-LB8-1: PL-LB8-1: body ruler rows 145-1296 marked by the author on the alpha of LB12-1: helm top (row 145, the first body row under the two halo rings at rows 11-137) to the boots (last row 1295); halo, wings and spear are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
@@ -209,6 +243,17 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - LB12: LB12-1 Test (ROUND6-bodies.md, LB12-1): 'outline overlap with EN41-1, plain, at most 0.65' - outline_overlap.py prints plain 0.65 and mirrored 0.70; read 'plain' as the unmirrored score.
 - SC9: SC9-1: the proof plate is the repo tool's own output (13 gem tiles, as drawn above, with edge below); the tool writes JPEG, saved as PNG in r6/gen.
 - AT93: AT93-1 m6 danger_check (LR184): 0.260% inside the body box, all on the Boar Raider's red scarf and sash, which is the EN1-1 design itself (the Round 3 cut-out measures 0.971%, Round 5 m5 0.249%). EN1 is a body Brandon passed as drawn (LR184 clause c): not redrawn for it; measured when the build cuts its sprites. No recolour made here because the entry's Keep line keeps the colours.
+- AT100: AT100-4 by code (AT8-4 m1-m8): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The three lanes are drawn about 3.8 L long on the picture and about 0.44 L wide against the card's 2.25 by 1.30 L each, laid as a zigzag that fills the f
+- AT100: AT100-4: a by-code Test fails as measured (see tests/AT100-4.json); no retake by the author until the desk writes the fault.
+- AT101: AT101-1 by code (AT9-1 m1-m5): to come in a later pack; moments shown as Round 5 until then. Entry: Overlay. The lane is the right length (741 px, 4.78 L) and less than half the card's width. Lay the FX6-3 lane again by code on the same centre line and ends, 1
+- AT102: AT102-2 by code (AT10-2 m1-m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The safe disc round the Ogre is drawn about 2.25 L in radius against the card's 1 L, and the band ends at about 4.8 L against 6 L; the round's note that
+- AT102: AT102-2: a by-code Test fails as measured (see tests/AT102-2.json); no retake by the author until the desk writes the fault.
+- AT102: AT102-3 by code (AT10-5 m1-m11): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. Both lanes are drawn about 0.5 L wide on the picture (0.87 L with the 0.57 squash) against the card's 1.6 L, the body's own width; a lane of the card's 8
+- AT103: AT103-1 by code (AT11-2 m1-m8): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The Bolt lines are drawn as wedges that widen away from the bow (about 24 px across at mid picture, 0.38 L with the squash, and wider at the edge) agains
+- AT103: AT103-1: a by-code Test fails as measured (see tests/AT103-1.json); no retake by the author until the desk writes the fault.
+- AT114: AT114-1 by code (AT22-3 m3): to come in a later pack; moments shown as Round 5 until then. Entry: Plate: one by-code plate beside the strip at 96.4 px per L (the upright-phone game scale; STATED: game-plan/BALANCE-feel.md, device table), on the LA4 floor: th
+- AT115: AT115-1 by code (AT23-5 m3,m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate: one by-code plate beside the strip at 96.4 px per L (the upright-phone game scale; STATED: game-plan/BALANCE-feel.md, device table), on the LA7 floor: th
+- AT116: AT116-1: a by-code Test fails as measured (see tests/AT116-1.json); no retake by the author until the desk writes the fault.
 - AT125: plan gap: entry 1 names AT34-2 m3_t2 as the base, entry 2 draws that m3 again; the circle is laid on the Round 6 m3
 - AT135: AT135-1: the three lanes are laid at the card's 2.25 L each, chained along the painted bearings from the body (each from the end of the last, card G2); the Round 5 path ran longer (about 2.6, 1.9 and 3.3 L at this px per L), so its far end is now plain floor.
 - AT135: AT135-1: cue per SHEETS-PLAN (FX6-2, chevrons); LR217 reads the G2 words 'each fills in 0.9 s' as way B (FX6-3); the entry's Change asks for the same chevrons as Round 5, so chevrons are laid.
@@ -237,6 +282,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT172: AT172-1 m2a: border over 9/255 on both takes; the border line compares m1's marked border with a moment that has no mark: m1's own Twin Charge lane start, the Titan's torn cape and the spark burst at his front boot all reach into the left 8% border band (x < 133 px at 1672 wide), so a join over m1 cannot be honest (root ruling, point 3).
 - AT172: AT172-2 m3: border over 9/255 on both takes; the border line compares m1's marked border with a moment that has no mark: m1's fan of Bolt Wall lines runs out through the right, top and bottom border band, so a join over m1 cannot be honest (root ruling, point 3).
 - AT173: AT173-1 m2a: border over 9/255 on both takes; the border line compares m1's marked border with a moment that has no mark: m1's two painted Cross Swoop lanes run out through the left, right and top border band, so a join over m1 cannot be honest (root ruling, point 3).
+- AT174: AT174-3 by code (AT84-3 captions): to come in a later pack; moments shown as Round 5 until then. Entry: Captions. Under m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15 print the table's `Print` line in place of `Time not supplied`. A moment of thi
+- AT174: AT174-3: a by-code Test fails as measured (see tests/AT174-3.json); no retake by the author until the desk writes the fault.
 - AT178: AT178-3: the entry's Change puts the second pillar down in m3 (K3), the card's Death keys put 'the other stone comes down gently' at K5. Drawn as the entry says.
 - AT180: AT180-2: ENEMIES-elites.md, Chain-Collar Lash, Changes: Cross-Snap. Use card ground angle and ground aspect ratio. Old plan cause used screen-space ratio on foreshortened floor. Old sizes and match/leftover counts are in tests.
 - AT180: AT180-3: actual Round 5 strike footprint differs from the 523 px cited for old tell. MEASURED m2: old lane 634 × 57 px including its edge versus the card’s 612 × 166 px at 254.8 px/L. The exact footprint leaves 382 old pixels. The best same-strip donor fails the 6/255 seam gate on both ends (MAE 9.292 left, 14.493 right). The original m2 is preserved with the Wolf, chain, contact shadow and floor unchanged; exact 2.40 × 0.65 L geometry on the LA2 floor plate. Root ruling: a leftover is shown, not painted over. This goes to Project Planner with the AT180-2 gap.
@@ -247,6 +294,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 ## Faults shown at terminal review
 
+- UI58-3_m1 take 2: fails-test: Reroll sub-line 9.4 pt (< 11 pt); touch >= 48.4 pt PASS, shape 0.4615 PASS, card text >= 15.2 pt. Better than t1 (better: 2, closed).
+- UI58-3_m2 take 2: fails-test: 'Used this run.' 5.3 pt (< 11 pt); touch >= 48.4 pt PASS, shape 0.4615 PASS, card text >= 14.5 pt. Better than t1 (better: 2, closed).
+- UI58-3_m3 take 2: fails-test: Reroll sub-line 10.0 pt (< 11 pt); touch >= 51.7 pt PASS, shape 0.4615 PASS, single 1-row build strip fixed. Better than t1 (better: 2, closed).
+- UI58-3_m5 take 2: fails-test: Touch controls 44.7-47.5 pt (< 48 pt: Banish confirm, Cancel, Reroll 2, Hold 1, Banish 1, Skip); text >= 13.8 pt PASS, shape 0.4615 PASS. Better than t1 (better: 2, closed).
+- UI58-4_m1 take 2: fails-test: Bottom row buttons 46.1 pt (< 48 pt: Reroll 2, Hold 1, Banish 1, Skip); text >= 12.9 pt PASS, shape 2.1678 PASS. Better than t1 (better: 2, closed).
 - UI59-1_m2 take 1: fails-test: Skip button width 206 px is 11.6% narrower than UI22-1 (233 px), exceeding 10% width limit. boxes6 fails=[]; 1 retake authorized.
 - UI59-2_m3 take 1: fails-test: Skip button width 252 px is 16.7% wider than UI22-2 (216 px), exceeding 10% width limit (untouched R5 Pause kept:true, not faulted). 1 retake authorized.
 - UI59-3_m1 take 1: fails-test: boxes6: Skip button height < 48 pt (shape 0.4607 PASS, Skip width 4.1% PASS; untouched R5 Pause kept:true, not faulted). 1 retake authorized.
@@ -312,6 +364,12 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - EN146-4 take 2: fails-test: MEASURED: t2 part 0.000, added 0.051, lost 0.007. Retake adds a clearly separate lower staff bell, though it overlaps the silhouette enough for zero qualifying part. Retake still fails the outline Test; better t2, terminal.
 - MO16-1 take 1: fails-test: mount_proof.py check-shape measured 76px MO4-1 1-IoU = 0.3995 (< 0.400 limit). Per entry 1, no extra generator retry; MO15-1 stays.
 - LB10-2 take 1: fails-test: MEASURED: antler base reaches the mantle above the highest shoulder plate (≈0.17–0.18 H versus ≈0.20 H). Lower the antler base below that line. Blade centre ≈0.71 H and exposed shorn shoulder pass. Height screen +31.13%; 5% authored scale UNKNOWN and not a fault.
+- AT123-1_m1a take 2: fails-test: Blind sort t2 (true E, B, C, D, A): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: E, B, D, A, C). Verbatim answers saved in r6/blind/AT123-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
+- AT123-1_m1b take 2: fails-test: Blind sort t2 (true E, B, C, D, A): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: E, B, D, A, C). Verbatim answers saved in r6/blind/AT123-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
+- AT126-1_m1a take 2: fails-test: Blind sort t2 (true D, E, B, A, C): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: B, D, A, E, C). Verbatim answers saved in r6/blind/AT126-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
+- AT126-1_m1b take 2: fails-test: Blind sort t2 (true D, E, B, A, C): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: B, D, A, E, C). Verbatim answers saved in r6/blind/AT126-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
+- AT132-2_m1a take 2: fails-test: 2/3 relative impacts, 1/3 full order. The m1b lead paw is beyond the lane 2 endpoint and farther right and down than the lane 3 centerline. Better t2 shown, no third draw.
+- AT132-2_m1b take 2: fails-test: 2/3 relative impacts, 1/3 full order. The m1b lead paw is beyond the lane 2 endpoint and farther right and down than the lane 3 centerline. Better t2 shown, no third draw.
 - AT133-1_m4 take 2: fails-test: Blind placement line 2/3, required 3/3: two readers placed m4 between m2 and m3; one placed m4 after m3 because the pillar was whole in m3 and snapped in m4.
 - AT136-1_m1 take 2: fails-test: MEASURED face/body ≈0.424, below 0.729 (target 0.81). Approx. 105 px face at native scale.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At pose scale 1.5 L projects to approx. 200 px against approx. 105 px of drawn face. No fitted lee applied; the card proof belongs on a separate plate.
 - AT136-1_m2 take 2: fails-test: MEASURED face/body ≈0.179, below 0.729 (target 0.81). Approx. 63 px face at native scale.; fails-test: Lee overlay width equals stone face width within 5 px: NOT MET. At pose scale 1.5 L projects to approx. 284 px against approx. 63 px of drawn face. No fitted lee applied; the card proof belongs on a separate plate.
@@ -392,6 +450,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93-2 #1 (moments): PASS (PILOT-CODE): m1..m5_c_t1 5/5 PASS (1496x300 px, 1.605x8.005 L, lay6 rev 3 passed, 0 body px changed, old leftovers listed).
 - AT93-3 #2 (moments): PASS (PILOT-CODE): m5..m8_c_t1 4/4 PASS (0.90 L root circle, 0.01 px max drift, 0 danger px).
 - AT93-4 #1 (moments): PASS: AT93-4_m4a_c_t3, m4b_c_t3, m5a_c_t3 by-code lanes (0 body px changed, p10 3.40-3.57, paired 97.9-99.3%).
+- AT95-1 #1 (moments): MEASURED independent takeover_strip_knight.py AT95-1 replay with exact R1 floor crop. Fixed .90 L / 70° on S1/S2/S3. Delivered lossless decode equals fresh PNG exactly; RGB differences across all active panels 0, R1 vs source floor 0. Exact #E63962 live pixels 18340/18340/18340/0; active masks 46153 each, zero overflow/outside changes. Retained bodies, legacy fading fan, and original impact accent are untouched and named.
+- AT101-1 #1 (moments): PASS: AT101-1_m3_t1 (ram iron cap in front of chest pointing down lane).
 - AT104-1 #1 (moments): MEASURED: Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow.
 - AT104-2 #1 (moments): MEASURED: Lane 7.002 × 1.006 L and end ring radius 1.997 L, all within 3%. The plate contains no independent keg cut-out; original strip remains the pose reference.
 - AT105-1 #1 (moments): MEASURED: 12.002 × 1.795 L wall-to-wall lane, danger palette; four tells 0/33/67/100%, and live leading mask 1.795 × 1.795 L.
@@ -407,7 +467,17 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT110-2 #1 (moments): MEASURED: 16 L arena; each arm 7.002 × 0.799 L, ≈2.0 L central gap. Mirrored outward sweep with iron teeth, 0–100% across four tell keys, separate live strike.
 - AT110-3 #1 (moments): MEASURED: 16 L arena; 5.000 × 1.504 L charge lane, two visible pale chevron components in each of five tell keys 0–100%; separate 0.902 L stop.
 - AT110-4 #1 (moments): MEASURED: 16 L arena; far-side cone reach 2.513 L and sampled opening 144.924°, four 0–100% key fills with a reverse-sweeping crescent and separate strike.
+- AT114-3 #2 (moments): PASS: AT114-3_plate1_t1 (shards 221-222 px, +-35.01 deg, starts <=1.38 px).
+- AT115-1 #1 (moments): PASS: AT115-1_m5_t1 (lantern 4.2 px at 1100 vs <=40 px).
+- AT118-1 #1 (moments): Ground lengths 2.299–2.304 L; line/ring ratios 0.7655–0.7672. Three directions, −35°, 0°, +35°. Original double-notched cue remains on the old moment; geometry only here. Native spill zero, q92 delivery exact to replay.
+- AT118-3 #1 (moments): 1100 × 619 at 60 px/L; 81 px Caller; maximum angular error 0.00266°, five rays 312.00–312.69 px, none clipped; five disks, foreground delta 0. Exact fill 560 inside/0 outside, exact stroke 0 inside/outside; decoded RGB matches all native replay pixels.
+- AT118-4 #1 (moments): 3.5000 × 0.9526 L native inverse spans; ratio 3.6743 on both; leading strip clipped within the original mask. Zero overflow, both q92 decodes exact to replay.
+- AT118-5 #1 (moments): 45,535 source fire pixels survive, 48,617 clipped. Zero outside-cone fire overlay and zero changes to cone rims. Reserved fill 136,598 inside and 0 outside, exact stroke 0 on both; full native RGB equals lossless decode. Old swords and painted junction only on unchanged old frame.
+- AT119-1 #1 (moments): Independent in-memory replay: 4.2016 × 0.5929 L, ratio 7.0867, leading 0.70 L stays within the native lock. Both q92 decodes identical to replay, zero overflow.
 - AT119-2 #2 (moments): MEASURED corrected plate passes bearing and mask; old rightward chevron preserved and explicitly named in m3 caption.
+- AT119-3 #1 (moments): Independent in-memory replay: four straight 5.0040–5.0044 L shafts on ±18.000° and ±30.000°, inner opening 36.001°, 0 paste/overflow outside the masks and zero centerline mask after 0.50 L. Tell q92 decode and lossless live native replay both match exactly; live fill 400 exact pixels inside, zero outside.
+- AT120-1 #1 (moments): MEASURED 3.4020 × 1.1543 L; ratio 2.9473 and 0.95 L leading live span. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate. Diagnostic only: stock paired contrast 65.55% at 12 px, not the author's longer reach; not part of the named Test.
+- AT120-3 #1 (moments): MEASURED 2.60 L nominal radius; 120.0° clear entrance on both masks. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate. Diagnostic only: stock paired contrast 83.64% at 12 px, not the author's longer reach; not part of the named Test.
 - AT122-1 #1 (moments): PASS: Bare-Wing Volley static plate (60 px/L): 960 px arena, 110 px owl centered, six 15-16 px bolts to wall, 0 danger px in approach wedge; restsOn EN106-2_t2 recorded.
 - AT122-2 #1 (moments): PASS: Static lane overlays (rev1 motion none): ratios 2.864/2.877 vs 2.88, p10 >= 3.72, 100% paired, 0 overflow, paw ticks preserved.
 - AT123-1 #1 (moments): PASS: 3 connected Charge lanes (w/l 0.574-0.580) then live 3rd only, 155.916 px/L squash 0.61, p10>=3.48, paired>=99.0%, 0 overflow, body protected.
@@ -457,6 +527,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT140-2 #1 (moments): MEASURED: independent ground6 replay at 115 px/L and 0.58 squash: lane width 1.904–1.904 L; ring diameter (both inverse axes) 4–3.988 L; no frame clipping or overflow. Clean replay MAD 1.663 / 1.374/255.
 - AT142-2 #1 (moments): PASS (AT142-2_plate1_t1): 16 L Crown in the Oak proof: two 0.8x4.8 L branches at 45 deg, 0.65 L knot, 0.70 L simultaneous fronts, 1.702 L clear notch (0 intrusion), p10>=3.34 paired 100%.
 - AT143-3 #1 (moments): PASS: Two 0.66 L fronts on 1.16 L lanes from named fluke origins, 0 active red fill between, neutral tracks, 121.0 px/L squash 0.61, p10>=3.64, paired>=99.1%.
+- AT145-1 #1 (moments): PASS: AT145-1_plate1..2_t1 D3 plates.
+- AT145-2 #1 (moments): PASS: AT145-2_plate1..4_t1 D5 plates.
+- AT146-1 #1 (moments): PASS: AT146-1_plate1..4_t1 D4 plates.
+- AT146-2 #1 (moments): PASS: AT146-2_plate1..5_t1 D6 plates.
+- AT147-1 #1 (moments): PASS: AT147-1_plate1..4_t1 D7 plates.
 - AT148-1 #1 (moments): PASS (AT148-1_plate1_t1): LA5 proof at 0.00 s: single danger-edged 6.50x0.75 L beam at start edge of 80 deg fan, icy blue strictly inside beam, 0 live fill outside, p10>=4.06 paired 100%.
 - AT148-2 #1 (moments): PASS: AT148-2_plate1..3_t1 F3 Glacier Shrink (8.00->6.25 L, 7 hollow brackets 0.96->0.42->0, 0 danger px).
 - AT149-1 #1 (moments): PASS (AT149-1_plate1_t1): Glass Faults proof: connected 90 deg elbow (0.886/0.887 L widths, 4.00/3.98 L lengths, 2,880 shared px), tell + both live at 0.12 s + clear recovery + F2 1.30 s hold, p10>=4.87 paired 100%.
@@ -477,6 +552,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT156-1 #4 (captions): Printed 4 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT156-2 #2 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT156-3 #1 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
+- AT159-1 #1 (moments): MEASURED: native independent replay matches delivery and passes the paired footprint and timing Tests.
 - AT160-2 #1 (moments): PASS (AT160-2_plate1_t1): M4 Bolt Wall 12 L proof: 10/12 at 0.25 L over 120 deg, 1.832/1.810 L clear gaps at 5.35 L, 10 releases, grey p10 3.45.
 - AT161-2 #2 (plate): PASS (AT161-2_plate1_t1): W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 regular guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=4.10 paired 100%.
 - AT161-3 #2 (moments): PASS: AT161-3_m1_c_t1 & plate1_t1 Shrine Swing (3.018 L, 119.91 deg, 0 protected changed; kept R5 m2 55 legacy px logged).
@@ -517,6 +593,13 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT180-5 #1 (moments): PASS (AT180-5_plate1_t1): Two locks x+-160, 80x80 px in both states, no shrink, p10 3.34-3.41, paired 100%, 0 danger on troll.
 - AT180-6 #1 (moments): PASS: Three-Ring Snare plate1 (three 216 px rings at 96 px spacing / 120 px overlap, single hands cluster, contrast passed).
 - AT181-1 #1 (moments): PASS (m1_c/m2_c_t1): 467x175 & 466x175 px (ratios 2.669/2.663), 0 old-map px outside widened overlay, no clipping, scarab & sand wake untouched, p10>=4.30, paired>=98.8%.
+- AT181-2 #1 (moments): PASS: AT181-2_plate1..2_t1 Solar Cross 80 px/L plates.
+- AT181-3 #1 (moments): PASS: AT181-3_plate1..2_t1 Jarl 5×184 px + 5×14 px plates.
+- AT181-4 #1 (moments): PASS: AT181-4_plate1..3_t1 Caller 3→2 complementary 416 px + 14 px shard plates.
+- AT181-5 #1 (moments): PASS: AT181-5_plate1..3_t1 Dread 176 px then zero pool plates.
+- AT181-6 #1 (moments): PASS: AT181-6_plate1..2_t1 Cinder 416 px→160 px radial plates.
+- AT182-1 #1 (moments): PASS: AT182-1_plate1..2_t1 Countess 112→168 px hollow band plates.
+- AT182-2 #2 (moments): PASS: AT182-2_plate1..2_t1 four 192×48 px 45/135/225/315° diagonal plates.
 - PL-LB7-2 #1 (record): MEASURED: LB7-2 = Rouge lite Game - Round 5 LB7-2 take 2 - Clean - 1254x1254.webp. Take 1 is not used.
 - PL-EN42-1 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
 - PL-EN42-2 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
@@ -556,7 +639,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 ## Generator calls
 
-MEASURED from 6 received log files: 419 logged jobs, 416 succeeded, 3 failed; 422 attempts, 6 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
+MEASURED from 6 received log files: 435 logged jobs, 432 succeeded, 3 failed; 438 attempts, 6 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
 - AT169-2_m2 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_error_string = "UNKNOWN:Error received from peer ipv4: (gen_horse_builder_b.jsonl).
 - EN145-2 take 2: no reason filed (gen_knight_builder_b.jsonl).
 - AT179-3_m4 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_erro (gen_knight_builder_b.jsonl).

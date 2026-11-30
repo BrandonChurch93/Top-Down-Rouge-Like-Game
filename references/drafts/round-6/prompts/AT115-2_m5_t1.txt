@@ -1,0 +1,13 @@
+Edit image 1 to show this enemy's recovery (moment 5). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 3 of this attack: the Changeling has stepped to its copy's place at the upper left. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Glamour Changeling is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. Its feet stay on exactly the same spot of ground as in image 1. Only the pose change below differs.
+
+ALSO (image 2): image 2 is moment 4, the moment before this one; given only for the body, its size and place. The camera, ground and size are the same as in image 1.
+
+BODY (image 3): image 3 is the Glamour Changeling's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+FLOOR (image 4): image 4 is the floor of this land (LA7), given only for the paint of the ground; the ground of image 1 stays exactly as it is.
+
+THE MOMENT, moment 5 (recovery): the Changeling stands UPRIGHT at the same place as in image 1, at the upper left behind where the pink box was, feet on the same spot, its tatters settling. The bronze hand mirror is in the same hand as in image 1. It does not go back to the middle of the picture. No mark, no box, no outline and no glow on the ground: the pink box is gone.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

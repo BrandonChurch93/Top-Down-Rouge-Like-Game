@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/hb_desert_plates.py AT145-1
+Script: hb_desert_plates.py with lay6 rev3.
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-1_c - Clean - 2358x1470.webp
+Input: r5/refs/cut3/EN24-4.png
+Input: r3/refs/LA4_pick.jpg

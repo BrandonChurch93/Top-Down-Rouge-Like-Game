@@ -1,0 +1,1 @@
+EDIT of Image 1 (r6/clean/UI58-4_m1_t1.webp). Sideways smartphone 19.5:9 wide landscape (2556x1179 proportions). Keep EXACT 1846x852 full-bleed framing. Enlarge bottom 4 action buttons (>= 50 pt touch height, 110+ px tall) and enlarge card stats/title/footer text (>= 11 pt) with exact GAME-PLAN-text.md copy.

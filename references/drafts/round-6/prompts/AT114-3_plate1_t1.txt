@@ -1,0 +1,7 @@
+BY CODE
+Command: python3 r6/code/AT114-3_plate.py   (run in /home/user/workspace)
+Script: r6/code/AT114-3_plate.py (calls r6/tools/lay6.py rev 3, md5 fbc5b674f33fd13621bfd99b89ca615a, four times; record r6/tmp/pc/AT114-3_plate_record.json)
+Inputs: floor r3/refs/LA5_pick.jpg (1672 x 941, the LA5 floor pick); body cut-out r5/refs/cut3/EN18-4.png (Rime Javelineer), scaled so its opaque height is 0.70 L = 67 px at 96.4 px per L, feet at (420, 520), pasted last over the marks (no body pixel drawn).
+Marks, in order (all --scale 96.4 --progress 1.0 --palette default):
+1. Parent Bolt line: --shape bolt --length 5.0 --width 0.22 --angle 0 --center 661,520 (from the body's ground centre to the stop at 5.00 L; card Single Bolt: travel 5.00 L, disk 0.22 L, ENEMIES-behaviours.md line 240).
+2-4. Shard lines: --shape bolt --length 2.3 --width 0.18 --angle -35 / 0 / 35 from the stop (902, 520) (card Shatter Shards: three Bolt lines, bearing and 35 degrees to each side, 0.18 L disks up to 2.30 L, ENEMIES-behaviours.md lines 566 and 568).

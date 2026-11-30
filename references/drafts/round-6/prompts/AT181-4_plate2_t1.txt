@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/hb_elite_handover.py AT181-4
+Script: exact marks, lay6 rev3.
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 EN145-4 take 2 - Clean - 1446x1088.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-1_c - Clean - 2358x1470.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-5_m2_c - Clean - 1179x2208.webp
+Input: r3/refs/LA5_pick.jpg

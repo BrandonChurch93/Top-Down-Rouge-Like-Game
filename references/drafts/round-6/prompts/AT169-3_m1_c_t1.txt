@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/AT169_s4_r4.py AT169-3
+Script: AT169_s4_r4.py; ground6/lay6 rev3.
+Input: r6/clean/AT169-3_m1_t1.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT79-3_m2 - Clean - 1672x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-1_m1_c - Clean - 1179x2208.webp

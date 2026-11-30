@@ -1,0 +1,1 @@
+EDIT of Image 1 (r6/clean/UI58-4_m3_t1.webp). Sideways smartphone 19.5:9 wide landscape (2556x1179 proportions). Keep EXACT 1846x852 full-bleed framing. Change build strip under LEVEL UP to a single 1-ROW strip, enlarge bottom action buttons (>= 50 pt touch height), and enlarge card text (>= 11 pt). Keep Pyre Nova, Greatsword, Whetstone exact copy.

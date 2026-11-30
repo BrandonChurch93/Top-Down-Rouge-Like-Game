@@ -1,0 +1,13 @@
+Edit image 1 to show the moment before it in this elite enemy's attack (moment 1, the tell). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 2 of this attack: two bolts fly along two lines that cross, to the right of her. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Elder Briar Witch is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. She stands on the same spot of ground as in image 1, facing right. Only the pose change below differs.
+
+BODY (image 2): image 2 is the Elder Briar Witch's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+FLOOR (image 3): image 3 is the floor of this land (LA2), given only for the paint of the ground; the ground of image 1 stays exactly as it is.
+
+THE POSE, moment 1 (tell): she spreads her two wands to full shoulder span ACROSS her facing: one arm reaches up the picture (to her left, away from the viewer) and one reaches down the picture (to her right, toward the viewer), each wand held out about an arm's length from her torso, so one crimson wand stone is above her body and one below it in the picture. Branch crown, pale hair, bramble skirt and the two crimson wand stones as in image 1.
+
+THE LINES: two straight thin pink Bolt lines, one from EACH wand stone. The line from the upper stone runs down and to the right; the line from the lower stone runs up and to the right; they cross at exactly the place where the two bolts cross in image 1, and go on past it to about the same length as the lines in image 1. Each line starts at its own stone; no line starts on bare ground. No bolts on the lines yet.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

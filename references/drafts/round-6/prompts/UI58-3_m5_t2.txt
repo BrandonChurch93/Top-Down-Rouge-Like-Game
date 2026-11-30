@@ -1,0 +1,1 @@
+EDIT of Image 1 (r6/clean/UI58-3_m5_t1.webp). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep EXACT 852x1846 full-bleed framing. Enlarge Banish and Cancel modal buttons and bottom action buttons (>= 50 pt touch height) and enlarge background card text (>= 11 pt). Keep exact BANISH? modal copy.

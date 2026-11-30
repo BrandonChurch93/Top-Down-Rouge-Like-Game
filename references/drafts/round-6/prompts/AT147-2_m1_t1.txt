@@ -1,0 +1,13 @@
+Edit image 1 to show an earlier moment of this lord's phase change (moment 1, 0.00 s). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 3 of this phase change, the end of it. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Pharaoh of Dust is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. He hovers over the same spot of ground as in image 1. Only the pose change below differs.
+
+BODY (image 2): image 2 is the Pharaoh of Dust's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size. Image 2 also shows his two stone pillars standing upright beside him.
+
+BODY (image 3): image 3 is the Pharaoh of Dust's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size. Image 3 also shows his two stone pillars canted.
+
+THE POSE, moment 1 (0.00 s, the start): the two stone pillars float UPRIGHT, standing straight up and down, one on each side of his crown, SEPARATE with a clear gap between them and between each pillar and his head; they do not touch. The sand vortex under him is wide and loose.
+
+The faint gold swirls round him as in image 1. No mark on the ground.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.
