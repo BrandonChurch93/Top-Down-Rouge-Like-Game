@@ -12,7 +12,7 @@ floor, its glow, its label colour) whose picture is in the folder, an entry is w
   floor: px per pt is kept in step with the picture's width.
 Ids with no picture are left out and listed; a layout that uses one stops with "part ... is not in parts.json".
 Nothing here is a stand-in: no entry is written without its picture. Exit 0 written; 2 no picture found."""
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); EXT = ('.png', '.webp', '.jpg', '.jpeg')
@@ -43,7 +43,9 @@ def main(argv=None):
     if a.write_template:
         P = json.load(open(a.write_template)); T = {}
         for pid, e in P.items():
-            t = {k: v for k, v in e.items() if k not in DROP}
+            if pid.endswith('.wrong'): continue      # a piece made wrong on purpose for a proof
+            t = {k: v for k, v in e.items() if k not in DROP or (e.get('kind') == 'ramp' and k in ('made', 'by_code'))}
+            t.pop('way', None); t.pop('grain_from', None)       # the way a long run is made is read from the kit list, piece by piece
             if e.get('kind') == 'plate' and e.get('caps'): t['caps_of_height'] = [round(c / e['size'][1], 3) for c in e['caps']]
             if e.get('kind') == 'frame' and e.get('slice'): t['corner_of_width'] = round(e['slice']['left'] / e['size'][0], 4)
             if e.get('kind') == 'floor': t['px_per_pt_at_width'] = [e.get('px_per_pt', 2), e['size'][0]]
@@ -54,20 +56,31 @@ def main(argv=None):
     kp = a.kit or os.path.join(os.path.dirname(folder), 'kit_parts.json'); kit = {}
     if os.path.exists(kp):
         for p in json.load(open(kp))['parts']:
-            for pc in p['pieces']: kit.setdefault(p['id'], pc)
+            for pc in p['pieces']: kit.setdefault(p['id'], pc); kit.setdefault(p['id'] + '.' + str(pc.get('piece')), pc)
+    def kitpiece(pid):      # scroll.track is the kit's scroll, piece track; section.strip.gold is a state of the kit's section.strip
+        return kit.get(pid) or kit.get(pid.rsplit('.', 1)[0]) or {}
     opt = lambda rows: dict(r.split('=', 1) for r in rows)
     caps, slc, fmap = opt(a.caps), opt(a.slice), opt(a.map); files = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(folder)) if f.lower().endswith(EXT)}
     out = {}; said = []; missing = []
     for pid, t in T.items():
         if 'states' in t or 'copy_of' in t: continue
+        if t.get('kind') == 'ramp': out[pid] = dict(t); said.append(f'{pid}: a fill made by code (G22 way 5), no picture: ramp {t["top"]} to {t["bottom"]}, gloss {t["gloss"]}'); continue
         f = fmap.get(pid) or files.get(pid)
         if not f or not os.path.exists(os.path.join(folder, f)): missing.append(pid); continue
         with Image.open(os.path.join(folder, f)) as im:
             w, h = im.size; e = {k: v for k, v in t.items() if k not in ('caps_of_height', 'corner_of_width', 'px_per_pt_at_width')}; e.update(file=f, size=[w, h]); kind = t.get('kind')
+            if kind == 'plate' and h > w:      # an upright strip (the kit's scroll bar): compose.py reads it lying down, its top at the left
+                im = im.transpose(Image.ROTATE_90); w, h = im.size; e.update(size=[w, h], turned=True)
             if kind == 'plate':
                 if pid in caps: l, r = (int(v) for v in caps[pid].split(',')); how = 'given with --caps'
                 else: l, r = measure_caps(im); how = 'MEASURED on the picture'
-                e['caps'] = [l, r]; e['run'] = w - l - r; said.append(f'{pid}: plate {w} by {h} px, caps {l} and {r} px ({how}), plain run {w - l - r} px' + (f'; the kit list: {kit[pid].get("plain_run")}' if pid in kit and kit[pid].get('plain_run') else ''))
+                kpc = kitpiece(pid); way = kpc.get('way'); field = (re.findall(r'`([a-z.]+)`', str(kpc.get('made', ''))) or [None])[0]; hw = ''
+                if way in (1, 3): e['way'] = way; hw = f'; long runs made by G22 way {way}'
+                if way == 3 and field: e['grain_from'] = field; hw += f', grain from {field}' + ('' if (fmap.get(field) or files.get(field)) else ' (its picture is not in the folder yet: a flat ramp until it is)')
+                if way == 2 and field:
+                    if fmap.get(field) or files.get(field): e['face_from'] = field; hw = f'; long runs made by G22 way 2, the face cropped from {field}'
+                    else: hw = f'; G22 way 2 asks for {field}, whose picture is not in the folder: its own run is mirrored and repeated until it is'
+                e['caps'] = [l, r]; e['run'] = w - l - r; said.append(f'{pid}: plate {w} by {h} px, caps {l} and {r} px ({how}), plain run {w - l - r} px' + (f'; the kit list: {kit[pid].get("plain_run")}' if pid in kit and kit[pid].get('plain_run') else '')); said[-1] += hw
             elif kind == 'frame':
                 if pid in slc: c = int(slc[pid]); how = 'given with --slice'
                 elif pid in kit and kit[pid].get('corner_px') and kit[pid].get('paint_px'): c = round(kit[pid]['corner_px'] * w / kit[pid]['paint_px'][0]); how = f'the kit list\'s corner_px {kit[pid]["corner_px"]} scaled to this picture; not measured'
@@ -77,6 +90,7 @@ def main(argv=None):
                 pp, w0 = t.get('px_per_pt_at_width', [2, w]); e['px_per_pt'] = round(pp * w / w0, 3); said.append(f'{pid}: floor {w} by {h} px at {e["px_per_pt"]} px per pt')
             else: said.append(f'{pid}: piece {w} by {h} px')
         out[pid] = e
+    if all(e.get('kind') == 'ramp' for e in out.values()): out = {}
     for pid, t in T.items():
         if 'states' in t:
             st = {s: c for s, c in t['states'].items() if c in out}

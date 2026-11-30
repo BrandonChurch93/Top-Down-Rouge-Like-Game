@@ -73,7 +73,19 @@ def main(argv=None):
             p = os.path.join(outdir, f'{m["id"]}_{sn}.json')
             json.dump(lay, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); files.append(p)
     print(f'{len(files)} layout file(s) in layouts/{name}/' + (f', {bad} not built' if bad else '') + (f', {warns} warning(s)' if warns else ''))
-    if a.no_render or not files: return 2 if bad else 0
+    lint = 0
+    if files:           # the layout lint (text tools builder; the lead's rule for every G2 layout): each text in its own box
+        r = subprocess.run([sys.executable, '-m', 'dk.measure', '--fit-layout'] + files, cwd=ROOT, capture_output=True, text=True)
+        ll = (r.stdout + r.stderr).splitlines(); lint = 1 if r.returncode else 0
+        looks = sum(1 for l in ll if l.strip().startswith('LOOK'))
+        bad_l = [l for l in ll if l.strip().startswith('MISS')] if r.returncode else []
+        for l in bad_l[:12]: print('LINT  ' + l.strip()[:400])
+        if len(bad_l) > 12: print(f'LINT  and {len(bad_l) - 12} more: run the lint by hand to read them')
+        if r.returncode and not bad_l:
+            for l in ll[-6:]: print('LINT  ' + l[:400])
+        print(f'lint (python3 -m dk.measure --fit-layout): {"MISS, exit " + str(r.returncode) if r.returncode else "PASS"}'
+              + (f', {looks} to look at with the longest values (run the lint by hand to read them)' if looks else ''))
+    if a.no_render or not files: return 2 if bad else lint
     out = os.path.join(ROOT, 'out', name); os.makedirs(out, exist_ok=True)
     cmd = [sys.executable, os.path.join(ROOT, 'compose.py')] + files + ['--out', out, '--format', 'webp']
     if a.text_scale != 1: cmd += ['--text-scale', f'{a.text_scale:g}']
@@ -82,8 +94,11 @@ def main(argv=None):
     lines = (r.stdout + r.stderr).splitlines()
     shown = [l for l in lines if re.search(r'\b(PASS|MISS|ERROR|NOTE|Traceback|Error|not built yet)\b', l)] or lines[-15:]
     for l in shown: print(l)
-    misses = sum(1 for l in lines if 'MISS' in l)
     code = r.returncode
+    if 'Traceback (most recent call last)' in r.stderr:         # the tool itself stopped: show why, and do not call it a MISS
+        for l in r.stderr.strip().splitlines()[-8:]: print('   ' + l)
+        print('   the tool stopped before it finished (compose.py may be mid-edit): run again; if it stops again, tell /root/compose_tool_builder')
+        code = 2
     print(f'{"ERROR" if bad or code == 2 else "PASS" if code == 0 else "MISS"}: {name}, {len(files)} picture(s) in out/{name}/, '
           + (f'{bad} layout(s) not built, ' if bad else '') + f'tool exit {code}, {time.time() - t0:.0f} s')
     board = os.path.join(ROOT, 'board.py')
@@ -95,7 +110,7 @@ def main(argv=None):
             b = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             last = (b.stdout + b.stderr).strip().splitlines()[-1:] or ['']
             print(f'board {m["id"]}: {last[0][:200]}')
-    return 2 if bad or code == 2 else code
+    return 2 if bad or code == 2 else max(code, lint)
 
 
 if __name__ == '__main__':

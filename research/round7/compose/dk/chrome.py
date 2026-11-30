@@ -99,7 +99,7 @@ class Screen:
         d['shape'] = self.S.name
         if self.ref: d['ref'] = self.ref
         if self.proposals: d['proposals'] = self.proposals
-        if self.S.text_scale != 1: d['text_scale'] = self.S.text_scale
+        d['text_scale'] = self.S.text_scale      # always: the boxes are laid for this Text size, and the lint and the tool read it
         d['elements'] = self.elements
         ws = self.warnings()
         if ws: d['_warnings'] = ws          # make.py prints these and takes them out before the file is written
@@ -193,7 +193,7 @@ def lock_line(S, within, line, *, name='lock line'):
     h = max(S.main_h, line.h(S, within.w))
     b = Box(within.x, within.y1 - pad_b - h, within.w, h)
     if b.y < within.y - TOL: raise LayoutError(f'the lock line needs {h:g} pt and the pane given is {within.h:g} pt high')
-    out = Els([w.lines(S, b, [line], align='center', name=name)])
+    out = Els([w.lines(S, b, [line], name=name)])        # left, under the name, as the price is
     out.b = b; out.rest = Box(within.x, within.y, within.w, max(0, b.y - S.gap - within.y))
     return out
 

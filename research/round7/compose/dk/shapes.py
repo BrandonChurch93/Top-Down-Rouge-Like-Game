@@ -57,6 +57,7 @@ _SIZES = {
  'node_badge':    (20,  20,  24,  28),       # kit list, node.badge (18 to 22; 22 to 26; 24 to 30), MEASURED by eye there
  'ribbon_h':      (36,  36,  36,  50),       # RULINGS-3 F12, LR-U18: ribbon.caption, at least; it grows with its words
  'ribbon_pad':    (8,   8,   8,   11),       # RULINGS-3 F12: kept free above and below the ribbon's words
+ 'tab_pad':       (16,  16,  16,  23),       # RULINGS-5 L15 (1): from a tab's left and right edges to its label, at least
  'pad_min':       (8,   8,   8,   11),       # RULINGS-3 T1 (3): padding is given up down to this
  'art_min':       (48,  48,  48,  67),       # RULINGS-3 T1 (3): then a card's picture down to this
  'stat_h':        (56,  48,  60,  84),       # plate.stat. Upright and iPad MEASURED by the pilot; sideways kit order; computer iPad times 1.40
@@ -102,10 +103,10 @@ _TYPE = {
 }
 
 # RULINGS-3 T1 (1): reading text grows with the Text size setting; these roles do not. Named by T1: buttons, tabs,
-# header titles, badges, the title lettering, the HUD. `mark`: SCHEMA.md section 2.2 (words that are part of a picture).
-# PROPOSAL (T1 does not name them): `head` is fixed (panel and prompt titles are set in capitals, as header titles);
+# header titles, the title lettering, the HUD. A badge grows, and its plate with it (RULINGS-5 L2). `mark`: SCHEMA.md section 2.2 (words that are part of a picture).
+# Ruled as proposed (RULINGS-5 L2): `head` is fixed (panel and prompt titles are set in capitals, as header titles);
 # `chip`, `value`, `heading`, `count`, `number` and a section strip's `label` grow (mixed case, or a value).
-FIXED = ('display', 'title', 'head', 'button', 'button2', 'button_s', 'tab', 'badge', 'mark', 'hud')
+FIXED = ('display', 'title', 'head', 'button', 'button2', 'button_s', 'tab', 'mark', 'hud')       # ruled: RULINGS-5 L2 (a badge grows)
 
 _R = json.load(open(os.path.join(ROOT, 'rules.json')))     # design boxes (LR-K4 (2), (3)), px per pt, Pause boxes
 

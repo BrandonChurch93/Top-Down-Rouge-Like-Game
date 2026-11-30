@@ -54,7 +54,14 @@ class L:
     def h(self, S, width): return S.line_h(self.role, self.n(S, width))
 
     def make(self, S, box, on='dark', align='left', name=None):
-        return text(S, box, self.w, self.role, on=on, tone=self.tone, style=self.style, align=align, lines=max(self.lines, self.n(S, box.w)),
+        n = self.n(S, box.w)
+        if self.icon and align == 'center':
+            # the icon stands beside its words, not at the box's edge: the box is drawn as wide as icon and words
+            # are, centred in the room, and the words start at its left
+            st = _ms(self.style or (_rs(self.role) if self.tone is None else style_for(self.role, on, self.tone)))
+            tw = measure.widest(self.w.text, st, S.drawn(self.role), self.room(S, box.w))
+            box = box.centre(w=min(box.w, r05(math.ceil(tw) + 2 + box.w - self.room(S, box.w) + 0.249))); align = 'left'
+        return text(S, box, self.w, self.role, on=on, tone=self.tone, style=self.style, align=align, lines=max(self.lines, n),
                     icon=icon_id(self.icon), icon_h=self.icon_h(S) if self.icon else None, gap=r05(S.pad_s / 2) if self.icon else None, name=name)
 
 
@@ -165,33 +172,54 @@ def close(S, box): return icon_control(S, box, 'close', name='Close')   # LR-K5 
 
 
 # ------------------------------------------------------------------ tabs and chips
-def _tab_need(S, w, lines):
-    """The least inner width a tab's label needs on that many lines (15 pt, RULINGS-3 F1)."""
-    one = width_of(S, w, 'tab', 'tab_selected')
+TAB_SELECTED = ('tab', 'selected')      # the selected tab's part and state. RULINGS-5 L15 (2): its plate has no rivets; the
+                                        # tool draws it so (a stand-in until the kit's piece lands). One place for the name.
+TAB_SMALLER = (14, 13)                  # RULINGS-5 L15 (3)(c): the sizes a whole row's labels may step down to, in pt
+_TAB_STYLES = ('tab_selected', 'tab_unselected')
+
+
+def _tab_size(S, pt=None):
+    """A tab label's size on this shape: the role's (15 pt), or a step of TAB_SMALLER as this shape draws it."""
+    return S.type_size('tab') if pt is None else S.pt(pt)
+
+
+def _tab_w(S, w, size):
+    """A tab label's width on one line: the wider of its two states, so that selecting a tab never changes its
+    width or moves its label (RULINGS-5 L15 (4))."""
+    return max(measure.width(w.text, st, size) for st in _TAB_STYLES)
+
+
+def _tab_word(S, w, size):
+    return max(measure.widest(w.text, st, size, 1) for st in _TAB_STYLES)
+
+
+def _tab_fits(S, w, inner, size, lines=2):
+    return all(measure.lines(w.text, st, size, inner) <= lines for st in _TAB_STYLES) and _tab_word(S, w, size) <= inner + TOL
+
+
+def _tab_need(S, w, lines, size):
+    """The least inner width a tab's label needs on that many lines."""
+    one = _tab_w(S, w, size)
     if lines == 1: return one
-    lo = measure.widest(w.text, 'tab_selected', S.drawn('tab'), 1)            # its widest word
-    if lines_of(S, w, 'tab', lo + 0.01, 'tab_selected') <= lines: return lo
+    lo = _tab_word(S, w, size)
+    if _tab_fits(S, w, lo + 0.01, size, lines): return lo
     hi = one
     for _ in range(12):
         mid = (lo + hi) / 2
-        if lines_of(S, w, 'tab', mid, 'tab_selected') <= lines: hi = mid
+        if _tab_fits(S, w, mid, size, lines): hi = mid
         else: lo = mid
     return hi
 
 
-def _tab_row(S, box, items):
-    """RULINGS-3 F2. Tabs in one row are equal in width where every label fits (one or two lines, 8 pt each side).
-    Where one does not, each tab is as wide as its label plus the same padding, never under S.tab_min_w, and the
-    row still fills its box. Returns the cells, or None when the labels cannot all be in view in one row."""
-    n = len(items); room = box.w - S.gap * (n - 1); eq = room / n
-    if eq < S.tab_min_w - TOL: return None
-    if all(fits(S, w, 'tab', 'tab_selected', eq - 2 * S.pad_s, 10000, 2) for w in items):
-        return box.across(n, S.gap)
+def _tab_padded(S, box, items, size):
+    """Each tab its label plus the same padding (S.tab_pad or more), none under S.tab_min_w, the row filling its
+    box. Returns (cells, padding) or None."""
+    n = len(items); room = box.w - S.gap * (n - 1)
     for lines in (1, 2):
-        needs = [_tab_need(S, w, lines) for w in items]
+        needs = [_tab_need(S, w, lines, size) for w in items]
         width = lambda p: sum(max(S.tab_min_w, nd + 2 * p) for nd in needs)
-        if width(S.pad_s) > room + TOL: continue
-        lo, hi = S.pad_s, room
+        if width(S.tab_pad) > room + TOL: continue
+        lo, hi = S.tab_pad, room
         for _ in range(40):
             mid = (lo + hi) / 2
             if width(mid) > room: hi = mid
@@ -201,55 +229,76 @@ def _tab_row(S, box, items):
         for i, cw in enumerate(ws):
             x1 = box.x1 if i == n - 1 else r05(x + cw)
             cells.append(Box(x, box.y, x1 - x, S.tab_h)); x = x1 + S.gap
-        return cells
+        return cells, lo
     return None
 
 
-def _tab_cells(S, box, items, layout, cols):
-    n = len(items)
-    if layout not in ('row', 'grid', 'rail'): raise LayoutError(f'tab layout must be row, grid or rail, not {layout!r}')
-    if layout == 'row':
-        cells = _tab_row(S, box, items)
-        if cells is None:
-            raise LayoutError(f'{n} tabs do not fit one row of {box.w:g} pt with 8 pt beside each label and {S.tab_min_w:g} pt or more '
-                              f'each (LR-K7, RULINGS-3 F2): use layout="grid" on this shape')
-        return [Box(c.x, c.y, c.w, S.tab_h) for c in cells]
-    ncols = cols if layout == 'grid' else 1
-    while True:                         # a label that does not fit on two lines: fewer tabs across, more rows
-        cw = (box.w - S.gap * (ncols - 1)) / ncols
-        ok = cw >= S.tab_min_w - TOL and all(fits(S, w, 'tab', 'tab_selected', cw - 2 * S.pad_s, 10000, 2) for w in items)
-        if ok or ncols == 1: break
-        ncols = math.ceil(n / (math.ceil(n / ncols) + 1))
-    if cw < S.tab_min_w - TOL:
-        raise LayoutError(f'{n} tabs in a {layout} of {box.w:g} pt are {cw:.1f} pt wide; a tab is {S.tab_min_w:g} or more (LR-K7)')
-    return box.grid(ncols, cell_h=S.tab_h, gap=S.gap, n=n)
+def _tab_plan(S, box, items, layout):
+    """RULINGS-5 L15 (3), in its order; the first that gives every label S.tab_pad (16 pt) at each side wins:
+    (a) one row, equal widths, 15 pt; (b) one row, each tab its label plus the same padding, 15 pt, none under
+    S.tab_min_w, the row filling its box; (c) as (b) with every label of the row at 14 pt, then 13 pt; (d) rows of
+    fewer tabs at 15 pt, each row filling the width with equal tabs (five are three over two).
+    layout='rail': one under the other. Returns (cells, size, step, sentence)."""
+    n = len(items); s15 = _tab_size(S)
+    if layout not in ('auto', 'rail'):
+        raise LayoutError(f'tab layout is "auto" or "rail", not {layout!r}: the order of RULINGS-5 L15 (3) picks row or grid, not the module')
+    if layout == 'rail':
+        if box.w < S.tab_min_w - TOL or not all(_tab_fits(S, w, box.w - 2 * S.tab_pad, s15) for w in items):
+            raise LayoutError(f'a rail of {box.w:g} pt does not hold its labels with {S.tab_pad:g} pt at each side: give the rail more width')
+        return box.grid(1, cell_h=S.tab_h, gap=S.gap, n=n), s15, 'rail', 'a rail: one tab under the other'
+    room = box.w - S.gap * (n - 1); eq = room / n
+    if eq >= S.tab_min_w - TOL:
+        if all(_tab_fits(S, w, eq - 2 * S.tab_pad, s15) for w in items):
+            return [Box(c.x, c.y, c.w, S.tab_h) for c in box.across(n, S.gap)], s15, 'a', f'step (a): one row, equal widths, {eq:.1f} each'
+        for pt in (None,) + TAB_SMALLER:
+            size = _tab_size(S, pt); got = _tab_padded(S, box, items, size)
+            if got:
+                step = 'b' if pt is None else 'c'
+                return got[0], size, step, (f'step ({step}): one row, each tab its label plus {got[1]:.1f} at each side'
+                                            + (f', every label at {pt} pt' if pt else ''))
+    for rows in range(2, n + 1):                    # (d) fewer across: the first rows take the odd tab (three over two)
+        per = [n // rows + (1 if r < n % rows else 0) for r in range(rows)]
+        cells = []; ok = True; y = box.y
+        for k in per:
+            cw = (box.w - S.gap * (k - 1)) / k
+            row_items = items[len(cells):len(cells) + k]
+            ok = ok and cw >= S.tab_min_w - TOL and all(_tab_fits(S, w, cw - 2 * S.tab_pad, s15) for w in row_items)
+            cells += [Box(c.x, y, c.w, S.tab_h) for c in Box(box.x, y, box.w, S.tab_h).across(k, S.gap)]; y += S.tab_h + S.gap
+        if ok: return cells, s15, 'd', f'step (d): {rows} rows of ' + ', '.join(str(k) for k in per) + ' tabs, each row filling the width'
+    raise LayoutError(f'{n} tabs cannot be laid in {box.w:g} pt with {S.tab_pad:g} pt at each side of each label, by any step of '
+                      f'RULINGS-5 L15 (3): give the tabs a wider box, and report the labels to the lead')
 
 
-def tabs_h(S, items, width, layout='row', cols=3):
+def tabs_h(S, items, width, layout='auto'):
     """The height a tab group needs in that width: S.tab_h for each row of tabs."""
-    return union(_tab_cells(S, Box(0, 0, width, 0), [words(i) for i in items], layout, cols)).h
+    return union(_tab_plan(S, Box(0, 0, width, 0), [words(i) for i in items], layout)[0]).h
 
 
-def tabs(S, box, items, selected=0, *, layout='row', cols=3, focus=None, locked=(), name='tabs'):
-    """A tab group (LR-K7). items: the tabs' words. layout: 'row' (side by side), 'grid' (cols across: the Store's
-    3 by 2 on the upright phone), 'rail' (one under the other: iPad and computer). Every tab is in view and S.tab_h
-    high; no row of tabs scrolls sideways (LR-K7 (3)). A label is 15 pt on one or two lines with 8 pt beside it and
-    does not grow with the Text size setting (RULINGS-3 F1, T1). In a row the tabs are equal in width where every
-    label fits; where one does not, each is as wide as its label plus the same padding, none under S.tab_min_w, and
-    the row fills its box (F2). Cut the box with tabs_h(). .cells are the tabs' boxes."""
+def tabs(S, box, items, selected=0, *, layout='auto', focus=None, locked=(), name='tabs'):
+    """A tab group (LR-K7). items: the tabs' words. Every tab is in view and S.tab_h high; no row of tabs scrolls
+    sideways. A label stands S.tab_pad (16 pt) or more from its plate's left and right edges in both states, on one
+    or two lines, and does not grow with the Text size setting. The widget lays the tabs itself, by the first step
+    of RULINGS-5 L15 (3) that gives every label that room; a module does not pick:
+      (a) one row, equal widths, 15 pt;
+      (b) one row, each tab its label plus the same padding, none under S.tab_min_w, the row filling its box;
+      (c) as (b) with every label of the row at 14 pt, then 13 pt (the Codex on the upright phone: 13 pt);
+      (d) rows of fewer tabs at 15 pt, each row filling the width (six are three by two; five are three over two).
+    layout='rail' is the one choice left to a module: one tab under the other, where the plan gives a shape a rail.
+    Selecting a tab never changes its width or moves its label. Cut the box with tabs_h(). .cells are the tabs'
+    boxes; .step is the step taken, and it is written into the measures file."""
     items = [words(i) for i in items]
-    cells = _tab_cells(S, box, items, layout, cols)
+    cells, size, step, said = _tab_plan(S, box, items, layout)
     if union(cells).h > box.h + TOL:
         raise LayoutError(f'the tab group needs {union(cells).h:g} pt of height and its box has {box.h:g}: cut the box with tabs_h()')
     kids = []
     for i, (w, c) in enumerate(zip(items, cells)):
         sel = i == selected
-        e = el(c, f'tab {w.text}', role='tab', part='tab', state=_states('selected' if sel else 'unselected', 'locked' if i in locked else None),
-               focus=(focus == i), style='tab_selected' if sel else 'tab_unselected', lines=2, pad=S.pad_s, **S.type('tab'))
-        w.put(e)
-        if not fits(S, w, 'tab', e['style'], c.w - 2 * S.pad_s, c.h, 2): e.warn = f'tab label "{w.text}" does not fit {c.w:g} by {c.h:g} pt on two lines'
-        kids.append(e)
-    g = group(union(cells), kids, name); g.cells = cells
+        e = el(c, f'tab {w.text}', role='tab', part=TAB_SELECTED[0] if sel else 'tab',
+               state=_states(TAB_SELECTED[1] if sel else 'unselected', 'locked' if i in locked else None),
+               focus=(focus == i), style='tab_selected' if sel else 'tab_unselected', lines=2, pad=S.tab_pad, size=size, scales=False)
+        w.put(e); kids.append(e)
+    kids[0]['note'] = f'tabs laid by RULINGS-5 L15 (3), {said}; labels {size:g} {"px" if S.name == "computer" else "pt"}'
+    g = group(union(cells), kids, name); g.cells = cells; g.step = step; g.size = size
     return g
 
 
@@ -263,7 +312,7 @@ def _chip_cells(S, items, width):
     for w in items:
         cw = chip_w(S, w)
         if cw > width + TOL: raise LayoutError(f'chip "{w.text}" is {cw:g} pt wide and its row {width:g}')
-        if x and x + cw > width + TOL: x = 0; y += rh + (S.gap if not S.is_touch else 0)
+        if x and x + cw > width + TOL: x = 0; y += rh + S.gap          # S.gap between the rows' touch rectangles
         cells.append(Box(x, y + (rh - ch) / 2, cw, ch)); x += cw + S.gap
     return cells, y + rh
 
@@ -441,18 +490,28 @@ def coin_pill(S, box, amount, *, align='right', valign='center'):
     return pill(S, box, Words('free', num(amount), what='gold in the wallet'), icon='coin', tone='gold', align=align, valign=valign)
 
 
+def badge_h(S):
+    """A badge's height: S.badge_h, and as much more as its word grows with the Text size (RULINGS-5 L2)."""
+    return r05(S.badge_h * S.text_scale + 0.249)
+
+
 def badge(S, box, w, *, gold=False, align='left', valign='top', name=None):
     """A small label tab on a card (New, Owned, Weapon). As wide as its word; the box is its room."""
-    w = words(w); bh = S.badge_h; st = 'ink_tag' if gold else 'small_bold'       # T1: a badge's word does not grow
+    w = words(w); bh = badge_h(S); st = 'ink_tag' if gold else 'small_bold'      # RULINGS-5 L2: the word grows, and the plate with it
     bw = max(S.pt(44), math.ceil(width_of(S, w, 'badge', st)) + 2 * S.pad_s)
     e = el(_sized(S, box, bw, bh, align, valign), name or f'badge {w.text}', part='badge', state='gold' if gold else 'iron',
            style=st, **S.type('badge'))
     return w.put(e)
 
 
+def strip_h(S):
+    """The height of a section strip: S.strip_h, and as much more as its words grow with the Text size."""
+    return r05(S.strip_h * (S.text_scale if S.scales('label') else 1) + 0.249)
+
+
 def section_strip(S, box, w, *, gold=False, name=None):
-    """A heading strip inside a list. Its height is S.strip_h (more at a large text size); it takes the box's top."""
-    w = words(w); b = box.top(S.grown(S.strip_h, 'label'))
+    """A heading strip inside a list. Its height is strip_h(S); it takes the box's top."""
+    w = words(w); b = box.top(strip_h(S))
     e = el(b, name or f'strip {w.text}', part='section.strip', state='gold' if gold else 'iron',
            style='button_on_gold' if gold else 'heading', align='left', pad=S.pad, **S.type('label'))
     return w.put(e)
@@ -516,7 +575,7 @@ def stat_plate_h(S, stats, width):
     """The height a stat plate needs: S.stat_h, or more when a label takes two lines or the numbers take two rows
     (a larger text size)."""
     rows = _stat_rows(S, width, stats)
-    return r05(max(S.stat_h, sum(_stat_row_h(S, r) for r in rows) + S.pad_s * len(rows)))
+    return r05(max(S.stat_h, sum(_stat_row_h(S, r) for r in rows) + S.pad_s * (len(rows) + (1 if len(rows) > 1 else 0))))
 
 
 def stat_plate(S, box, stats, *, name='stat plate'):
@@ -525,7 +584,8 @@ def stat_plate(S, box, stats, *, name='stat plate'):
     inner = box.inset(S.pad_s, 0); kids = []; rows = _stat_rows(S, box.w, stats)
     if stat_plate_h(S, stats, box.w) > box.h + 0.5:
         raise LayoutError(f'{name} needs {stat_plate_h(S, stats, box.w):g} pt and its box is {box.h:g} pt high: cut its box with w.stat_plate_h()')
-    hs = [_stat_row_h(S, r) for r in rows]; spare = (box.h - sum(hs)) / len(rows); y = box.y
+    hs = [_stat_row_h(S, r) for r in rows]; edge = S.pad_s / 2 if len(rows) > 1 else 0     # clear of the frame's band
+    spare = (box.h - 2 * edge - sum(hs)) / len(rows); y = box.y + edge
     for row, h in zip(rows, hs):
         band = Box(inner.x, y, inner.w, h + spare); y += h + spare
         for i, (c, (cw, lab, v)) in enumerate(zip(band.across([cw for cw, _, _ in row], 0), row)):
@@ -547,11 +607,31 @@ _FRAMES = {'dark': ('card.frame.dark', 'dark'), 'default': ('card.frame.default'
            'gold': ('card.frame.gold', 'dark'), 'evolved': ('card.frame.evolved', 'parchment')}
 
 
+def _badge_w(S, w, gold=False):
+    return max(S.pt(44), math.ceil(width_of(S, words(w), 'badge', 'ink_tag' if gold else 'small_bold')) + 2 * S.pad_s)
+
+
+def _badge_flow(S, badges, width):
+    """Badges in a row from the left, onto a new row when the row is full. Returns ([(x, y)], height)."""
+    x = y = 0; at = []; g = S.pad_s / 2
+    for bw, gold in badges:
+        wd = _badge_w(S, bw, gold)
+        if x and x + wd > width + TOL: x = 0; y += badge_h(S) + g
+        at.append((x, y)); x += wd + g
+    return at, (y + badge_h(S) if badges else 0)
+
+
+def _badges(S, box, badges, title):
+    at, _ = _badge_flow(S, badges, box.w)
+    return [badge(S, Box(box.x + x, box.y + y, box.w - x, badge_h(S)), bw, gold=g) for (x, y), (bw, g) in zip(at, badges)]
+
+
 def card(S, box, *, frame='dark', art=None, name=None, lines=(), badges=(), state=None, focus=False, tapped=True,
          wide=None, well=False, label=None, art_size=None):
     """A card: frame, art, name, lines of words, badges. frame: dark (stock cards, tiles), default (the parchment
     level-up card), gold (the one card that leads a screen), evolved. wide=True is the row card (art left, words
-    right); else the art is on top. name: words; lines: a list of L(...) or words; badges: a list of (words, gold).
+    right); else the art is on top. name: words; lines: a list of L(...) or words; badges: a list of (words, gold):
+    on a row card they stand in a row over the name, on a tall card over the top of the picture (PROPOSAL).
     A tapped card has the role `row` (S.row_h high or more). .inner is the room inside the frame.
     art_size: the picture's size (its side when wide, its height when on top), as choice_fit() gives it; left out,
     the picture takes the room the words leave."""
@@ -563,6 +643,9 @@ def card(S, box, *, frame='dark', art=None, name=None, lines=(), badges=(), stat
 
     def rows(width):
         r = []
+        if wide and badges:         # a row card: the badges stand over the name, in the words' column, clear of the picture
+            bh = _badge_flow(S, badges, width)[1]
+            r.append((bh + S.pad_s / 2, lambda b: group(b.top(bh), _badges(S, b.top(bh), badges, title), f'{title} badges')))
         if nm: r.append((nm.h(S, width), lambda b: nm.make(S, b, on=on, align='left' if wide else 'center', name=f'{title} name')))
         for i, ln in enumerate(ls):
             r.append((ln.h(S, width), lambda b, ln=ln, i=i: ln.make(S, b, on=on, align='left' if wide else 'center', name=f'{title} line {i + 1}')))
@@ -584,29 +667,42 @@ def card(S, box, *, frame='dark', art=None, name=None, lines=(), badges=(), stat
             if well: kids.append(part(a, 'well.art', name=f'{title} well'))
             kids.append(picture(a.inset(2 if well else 0), art, name=f'{title} art', fit='contain'))
         kids += _stack(S, tb, rs, valign='bottom')
-    x = inner.x
-    for bw, g in badges:
-        bd = badge(S, Box(x, inner.y, inner.x1 - x, S.badge_h), bw, gold=g); kids.append(bd); x = bd.b.x1 + S.pad_s / 2
+    if badges and not wide: kids += _badges(S, inner, badges, title)       # a tall card: over the top of the picture
     e = el(box, f'card {title}', role='row' if tapped else None, part=pid, state=_states(state), focus=focus, children=kids)
     e.inner = inner
     return e
 
 
-def card_h(S, width, cols=1, *, lines=1, name_lines=2, art=0.55):
+def card_h(S, width, cols=1, *, cards=None, lines=1, name_lines=2, art=0.55):
     """The height of a card with its art on top, one of `cols` across a room `width` wide: the art (`art` times as
-    high as it is wide), the name and `lines` lines under it. Use it as the cell height of a grid of cards."""
+    high as it is wide), the name and the lines under it. Use it as the cell height of a grid of cards.
+    cards: one dict per card of what card() takes (name, lines); their words are measured, so the cards grow at a
+    larger text size. Or give lines= and name_lines= alone."""
     cw = (width - S.gap * (cols - 1)) / cols - 2 * S.card_in
-    return r05(2 * S.card_in + art * cw + S.pad_s / 2 + S.line_h('name', name_lines) + (S.line_h('small', lines) if lines else 0))
+    wh = max(_card_words_h(S, c, cw) for c in cards) if cards else S.line_h('name', name_lines) + (S.line_h('small', lines) if lines else 0)
+    return r05(2 * S.card_in + art * cw + S.pad_s / 2 + wh + 0.249)
 
 
-def grid_cols(S, width, least, most=None):
-    """How many cells fit side by side across `width` when a cell must be `least` pt wide at the 100% text size
-    (and that much wider at a larger one). So a grid drops a column at 125% instead of crushing its words."""
-    n = max(1, int((width + S.gap) // (least * S.text_scale + S.gap)))
-    return min(n, most) if most else n
+def grid_cols(S, width, least, most=None, cards=None):
+    """How many cards stand side by side across `width`: as many as are `least` pt wide or more, `most` at most.
+    cards (dicts of what card() takes): a column is given up while a word of a card is wider than its cell, so a
+    grid loses a column at a larger text size only when its words need it (T1 (2)). Without cards, a cell must be
+    `least` times the text scale wide."""
+    n = max(1, int((width + S.gap) // (least * (1 if cards else S.text_scale) + S.gap)))
+    if most: n = min(n, most)
+    while cards and n > 1:
+        cw = (width - S.gap * (n - 1)) / n - 2 * S.card_in
+        ok = True
+        for c in cards:
+            nm = c.get('name'); ls = [_line(x) for x in c.get('lines', ())]
+            if nm is not None: ls.append(nm if isinstance(nm, L) else L(nm, 'name', lines=2))
+            ok = ok and all(x.word_fits(S, cw) for x in ls)
+        if ok: break
+        n -= 1
+    return n
 
 
-def _row_plan(S, width, r):
+def _plate_plan(S, width, r):
     """How a row plate lays its words in that width. r: a dict of what row_plate takes. The price or state stands at
     the right end; where a word of the name or of the effect is then wider than its room (a larger text size), it
     goes under the words (T1 (2): the row grows). Returns a dict: under, room, rw, nm, ef, rt, name_h, eff_h, right_h, h."""
@@ -630,7 +726,7 @@ def row_plate_h(S, width=None, rows=None, *, lines=2, name_lines=1):
     of what row_plate takes (name, effect, right, marks, art or icon): the words are measured, so the rows grow at a
     larger text size. Or give lines= and name_lines= alone. Let the list scroll (Scroll) when the rows do not all
     fit; do not squeeze rows into the room that is left."""
-    if rows: return max(_row_plan(S, width, r)['h'] for r in rows)
+    if rows: return max(_plate_plan(S, width, r)['h'] for r in rows)
     return r05(max(S.row_h, S.pad_s + S.line_h('name', name_lines) + (S.line_h('small', lines) if lines else 0)))
 
 
@@ -642,7 +738,7 @@ def row_plate(S, box, name, *, art=None, icon=None, effect=None, right=None, rig
     marks=(filled, total) or (filled, total, kind) draws pips over the words at the right end (a rank).
     The name may take two lines and the effect three, more at a larger text size; where a word is then too wide
     for its room the price or state goes under the words. row_plate_h() gives the height all that needs."""
-    p = _row_plan(S, box.w, dict(name=name, art=art, icon=icon, effect=effect, right=right, right_w=right_w, marks=marks))
+    p = _plate_plan(S, box.w, dict(name=name, art=art, icon=icon, effect=effect, right=right, right_w=right_w, marks=marks))
     nm, ef, rt, rw = p['nm'], p['ef'], p['rt'], p['rw']
     need(S, box, f'row "{nm.w.text}"', h=S.row_h if tapped else None)
     title = label or nm.w.text
@@ -680,9 +776,10 @@ class Fit:
     """What choice_fit() found: .cells (the cards' boxes), .art (the picture's size), .gap, .h (a card's height)."""
 
 
-def _card_words_h(S, c, width):
+def _card_words_h(S, c, width, wide=False):
     nm = c.get('name'); nm = L(nm, 'name', lines=2) if nm is not None and not isinstance(nm, L) else nm
-    return (nm.h(S, width) if nm else 0) + sum(_line(x).h(S, width) for x in c.get('lines', ()))
+    bh = _badge_flow(S, c['badges'], width)[1] + S.pad_s / 2 if wide and c.get('badges') else 0
+    return bh + (nm.h(S, width) if nm else 0) + sum(_line(x).h(S, width) for x in c.get('lines', ()))
 
 
 def choice_fit(S, box, cards, *, across=False, art=None, valign='center'):
@@ -704,7 +801,7 @@ def choice_fit(S, box, cards, *, across=False, art=None, valign='center'):
             h = max(2 * S.card_in + a + S.pad_s / 2 + _card_words_h(S, c, cw - 2 * S.card_in) for c in cards)
             return max(h, S.row_h), max(h, S.row_h)
         iw = box.w - 2 * S.card_in - a - S.pad_s
-        h = max(max(S.row_h, 2 * S.card_in + max(a, _card_words_h(S, c, iw))) for c in cards)
+        h = max(max(S.row_h, 2 * S.card_in + max(a, _card_words_h(S, c, iw, wide=True))) for c in cards)
         return h, n * h + gap * (n - 1)
     tries = [(g, art0) for g in _steps(S.pad, S.pad_min, 1)] + [(S.pad_min, a) for a in _steps(art0, S.art_min, 2)][1:]
     for gap, a in tries:
@@ -732,16 +829,18 @@ def node(S, box, state='open', number=None, *, focus=False, mark=None, name=None
     """A level node on a land view: a tapped round control (LR-U16). The box is the node: square, S.seal (52 pt) across
     or more and S.node_max at most (56 pt on the phones: RULINGS-3 F12). state: cleared, current, open, locked.
     number: its number, F('3', 'level number'); it is part of the node and does not grow with the Text size.
-    mark: an icon on a small round plate at its upper right (found weapon, lord crown, boss): not a control."""
+    mark: an icon on a small round plate in its upper right corner, inside its box (found weapon, lord crown, boss):
+    not a control."""
     if state not in ('cleared', 'current', 'open', 'locked'): raise LayoutError(f'node state: cleared, current, open or locked, not {state!r}')
     need(S, box, 'node', square=S.seal)
     if abs(box.w - box.h) > TOL or box.w > S.node_max + TOL:
         raise LayoutError(f'a node is square and {S.seal:g} to {S.node_max:g} across on {S.name} (RULINGS-3 F12), not {box.w:g} by {box.h:g}')
     e = el(box, name or f'node {words(number).text if number is not None else state}', role='seal', part='node', state=_states(state), focus=focus)
     if number is not None:
-        words(number).put(e); e.update(style='number', **S.type('mark'))
+        # PROPOSAL: dark ink on the two gold faces, cream on the two dark ones (4.5 to 1 against either).
+        words(number).put(e); e.update(style='number_ink' if state in ('cleared', 'current') else 'number', **S.type('mark'))
     if mark:
-        m = Box(box.x1 - S.node_badge * 0.75, box.y - S.node_badge * 0.25, S.node_badge, S.node_badge)
+        m = Box(box.x1 - S.node_badge, box.y, S.node_badge, S.node_badge)       # inside the node's own box: a node at the page edge stays in the design box
         nest(e, [part(m, 'node.badge', name=f'{e["name"]} mark', icon=icon_id(mark), icon_h=r05(S.node_badge * 0.6))])
     return e
 

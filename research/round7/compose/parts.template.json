@@ -55,25 +55,28 @@
   ]
  },
  "bar.fill.cyan": {
-  "kind": "plate",
-  "caps_of_height": [
-   0.167,
-   0.167
-  ]
+  "kind": "ramp",
+  "top": "#0B91D4",
+  "bottom": "#0B7AB5",
+  "gloss": "#8AE0FE",
+  "by_code": true,
+  "made": "by code (G22 way 5). Colours: MEASURED by the compose tool builder on UI17-1_clean.png, experience bar, x 785 to 1420: rows 160, 165 and 154"
  },
  "bar.fill.gold": {
-  "kind": "plate",
-  "caps_of_height": [
-   0.167,
-   0.167
-  ]
+  "kind": "ramp",
+  "top": "#F6AD35",
+  "bottom": "#D18019",
+  "gloss": "#FFDE78",
+  "by_code": true,
+  "made": "by code (G22 way 5). Colours: PROPOSAL: UI17-1 shows no gold fill. Top and bottom are the gold button face of that sheet (rows 377 and 449, MEASURED by the compose tool builder); the gloss is a guess"
  },
  "bar.fill.red": {
-  "kind": "plate",
-  "caps_of_height": [
-   0.167,
-   0.167
-  ]
+  "kind": "ramp",
+  "top": "#C11A17",
+  "bottom": "#870F0E",
+  "gloss": "#D11F1B",
+  "by_code": true,
+  "made": "by code (G22 way 5). Colours: MEASURED by the compose tool builder on UI17-1_clean.png, health bar, x 785 to 1625: median of rows 66 to 78, of rows 84 to 98, and the lightest row (80)"
  },
  "bar.groove.track": {
   "kind": "plate",
@@ -100,12 +103,8 @@
   "kind": "piece"
  },
  "button.danger": {
-  "kind": "plate",
-  "effect_shadow": true,
-  "caps_of_height": [
-   0.302,
-   0.302
-  ]
+  "copy_of": "button.iron",
+  "tint": "#CC2C16"
  },
  "button.gold": {
   "kind": "plate",
@@ -164,12 +163,8 @@
   ]
  },
  "button.warn": {
-  "kind": "plate",
-  "effect_shadow": true,
-  "caps_of_height": [
-   0.302,
-   0.302
-  ]
+  "copy_of": "button.iron",
+  "tint": "#5D2B28"
  },
  "cap.bumper": {
   "kind": "piece"

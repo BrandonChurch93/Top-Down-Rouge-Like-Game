@@ -1,7 +1,8 @@
 """dk.strings: every word a screen shows comes from the plan.
 
 Source: game-plan/GAME-PLAN-text.md (words by key) and game-plan/GAME-PLAN-catalogue.md (names by id) in the
-repo. Repo root: environment variable DK_REPO, default /home/user/workspace/tdr_r6. Read only.
+repo. Repo root: environment variable DK_REPO; if it is not set, the first folder above this file that holds
+game-plan/GAME-PLAN-text.md, else /home/user/workspace/tdr_r6. Read only.
 
 The interface (names fixed Nov 30, 2026):
 
@@ -43,7 +44,19 @@ Command line (run in dk_compose/):  python3 -m dk.strings            counts and 
 """
 import os, re
 
-REPO = os.environ.get('DK_REPO', '/home/user/workspace/tdr_r6')
+def _find_repo():
+    """The plan's root: DK_REPO if set; else the first folder above this file that holds game-plan/GAME-PLAN-text.md
+    (so a copy kept in the repo, under research/round7/compose/, reads the plan it lies in); else the workspace clone."""
+    if os.environ.get('DK_REPO'): return os.environ['DK_REPO']
+    d = os.path.dirname(os.path.abspath(__file__))
+    while True:
+        if os.path.isfile(os.path.join(d, 'game-plan', 'GAME-PLAN-text.md')): return d
+        up = os.path.dirname(d)
+        if up == d: return '/home/user/workspace/tdr_r6'
+        d = up
+
+
+REPO = _find_repo()
 TEXT_FILE = os.path.join(REPO, 'game-plan', 'GAME-PLAN-text.md')
 CATALOGUE_FILE = os.path.join(REPO, 'game-plan', 'GAME-PLAN-catalogue.md')
 BUILD_FILE = os.path.join(REPO, 'game-plan', 'BALANCE-build.md')
@@ -324,6 +337,8 @@ def _values(placeholder):
     {boss}, {upgrade}, {rule}, {class}, {element} the lists the placeholder table points at (ruled by the lead,
     2:05 AM MT, Nov 30, 2026: these five are checked against the plan's names)."""
     _load(); names._load(); p = placeholder
+    if p.endswith('_caps') and p not in ('land_caps', 'mount_caps'):      # RULINGS-5 TT5: {item_caps}, {class_caps} are the base words in capitals
+        w, src = _values(p[:-5]); return [x.upper() for x in w], src + ', set in capitals (RULINGS-5 TT5)'
     txt = lambda pre, skip=(): [_rows[k]['text'] for k in _order if k.startswith(pre) and not k.endswith(skip) and _rows[k].get('kind', 'text') == 'text']
     if p == 'boss':
         kind = lambda *w: [names.name(i) for i in names.ids() if names.get(i)['row'].get('kind and role', '').split(':')[0] in w]
@@ -331,8 +346,9 @@ def _values(placeholder):
             'the boss, giant and lord names of `GAME-PLAN-catalogue.md`, and each boss name with Dread in front (`ENEMIES-bosses.md` line 96)'
     if p == 'upgrade':
         st = [names.name(i) for i in names.ids() if names.get(i)['table'] == 'Weapons' and 'starter' in names.get(i)['row'].get('opened by', '').lower()]
-        return st + txt('menu.upgrades.up_', ('_desc',)) + txt('menu.upgrades.single_', ('_desc', '_note')), \
-            'the starter weapons of `GAME-PLAN-catalogue.md` (Opened by: starter) and the upgrade names `menu.upgrades.up_*` and `menu.upgrades.single_*` of the text file, as written there'
+        # ruled by the lead, 2:23 AM MT, Nov 30: {upgrade} stands inside a sentence, so the capitals names are set in mixed case
+        return st + [w.title() for w in txt('menu.upgrades.up_', ('_desc',)) + txt('menu.upgrades.single_', ('_desc', '_note'))], \
+            'the starter weapons of `GAME-PLAN-catalogue.md` (Opened by: starter) and the upgrade names `menu.upgrades.up_*` and `menu.upgrades.single_*` of the text file, set in mixed case (ruled by the lead, 2:23 AM MT, Nov 30)'
     if p == 'rule': return txt('menu.codex.rule_la'), 'the text file\'s keys `menu.codex.rule_la2` to `_la8` (the catalogue has no land rule names)'
     if p == 'element': return txt('card.element.'), 'the text file\'s keys `card.element.*` (the catalogue has no table of elements)'
     if p == 'class':

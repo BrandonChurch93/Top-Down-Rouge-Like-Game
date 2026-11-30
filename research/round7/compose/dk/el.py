@@ -313,7 +313,7 @@ def tap_h(S, drawn):
 KEYS = set('''box name role bleed opacity rotate flip effect source children fill shape radius stroke stroke_w points dash
 cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
-clip content_h scroll content_w scroll_x scrollbar on value at_start at_end'''.split())
+clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note'''.split())
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
 _kit = None

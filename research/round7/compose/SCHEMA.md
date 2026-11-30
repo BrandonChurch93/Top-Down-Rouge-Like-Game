@@ -388,4 +388,47 @@ Added 2:10 to 2:20 AM MT (RULINGS-3, and the layout library builder's findings o
 | `icons.json` | looked for in the parts folder, then beside the tool |
 | default `--repo` | `DK_REPO`, else the nearest folder above the tool that holds `game-plan/` |
 
+Added 2:23 to 2:31 AM MT (RULINGS-3 G22 ways 1, 3 and 5). Nothing in a layout changes: a layout names the part, and `parts.json` says how its long run is made.
+
+| what, in `parts.json` | meaning |
+|---|---|
+| `"way": 1` on a plate | G22 way 1. Where the use is longer than the painted plain run and at most twice it, the centre is the run and its mirror image, joined at the middle. NOTE `centre mirrored once (G22 way 1)`. Over twice the run: mirrored and repeated, and the note says way 1 does not cover it |
+| `"way": 3` on a plate, with `"grain_from": "floor.iron"` | G22 way 3. The run is laid from the median colour of each row of the painted plain run; the grain of the named field is multiplied in at `"grain"` (0.35 if absent; PROPOSAL). The painted caps are kept. NOTE `run laid from its cross-section (G22 way 3)` |
+| `"kind": "ramp"` with `"top"`, `"bottom"`, `"gloss"` (`#RRGGBB`) | G22 way 5: a bar fill made by code, no picture. A ramp from top to bottom and a gloss line in the top third (`gloss_at` 0.22, `gloss_h` 0.12 of the height, `gloss_strength` 0.85; PROPOSAL). `"amount"` on the element is its share of the box from the left, as before |
+| `"turned": true` on a plate | the picture is an upright strip (the scroll bar) and is read lying down, its top at the left |
+
+`parts_json.py` reads each piece's way from `kit_parts.json` (`way`, and the field named in `made`) and writes these keys; the three fills are written with no picture. Colours of the fills: red and cyan MEASURED by the compose tool builder on `UI17-1_clean.png` (rows named in `parts.template.json`); gold is a PROPOSAL (the sheet shows no gold fill).
+
+Added 2:31 to 2:36 AM MT (RULINGS-3 I3). Nothing in a layout changes.
+
+| what | meaning |
+|---|---|
+| `"tint": "#CC2C16"` in `parts.json`, beside `"copy_of": "button.iron"` | the piece with its face recoloured by code inside its mask; the painted light and shade are kept level for level; the colour is moved until the mean of the face lands on the tint. The face is found by code: the solid region of one colour round the piece's centre, ending at its rim line. `button.danger` (`#CC2C16`) and `button.warn` (`#5D2B28`) are made so; `parts_json.py` writes both when `button.iron` is in the folder |
+| `face_colour` in `rules.json` | part id, `hex`, `dE_max`: `button.danger` `#CC2C16` 2 (I3); `button.warn` `#5D2B28` 6 (kit list, G7) |
+| check `face colour of a piece` | on every screen that uses such a piece: the mean of its face (sRGB mean over the face, then CIE76) against the hex. Measured on the piece as the tool makes it, in its normal state, not on the screen picture |
+| `"checked_as": "<id>"` in `parts.json` | this piece is held to the `face_colour` rule of that id (used by the wrong-on-purpose proof `wrong_danger_colour`) |
+
+Added 2:37 to 2:43 AM MT (RULINGS-3 F2). Nothing in a layout changes.
+
+| check | what it holds |
+|---|---|
+| `tab widths in one row` | tabs (`"role": "tab"`) that share a parent and a top edge are one row. Equal widths pass. Unequal widths miss where every label, as drawn, with 8 beside it, fits the equal width. Else each tab must be its label plus the same padding (within 1), a tab at the least width may have more, and none is under the least width (88 pt) |
+| `tab row fills its box` | where the tabs' parent is a plain group (a box and children, nothing drawn, no role) holding one row of tabs, the row runs from the group's left edge to its right edge. A row with no such group is not tested for this (the tool cannot know its box) |
+
 Scroll bar widths are as I11 rules: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer (`rules.json` `scrollbar_w`; they were so from the start).
+
+Added 3:04 to 3:18 AM MT, Nov 30 (RULINGS-5 L14 to L17, and L15 (3) as amended at 3:12 AM MT). No layout key is new and none is gone. What changes for a layout already written: a tab with no `pad` has 16 beside its label (was 8); the selected tab has no rivets; a name on two lines is the same gold on both; a wrapped label with an icon is one group.
+
+| what | meaning |
+|---|---|
+| check `tab label stands clear of its plate ends` (L15 (1)) | on every tab with a part and a label, in every state: the label (its icon too), as drawn, stands at least 16 pt from the plate's left edge and from its right edge. MISS under that. `rules.json` `tab_label_inset_pt`: 16; on the computer times the shape's scale, 22.4 px (PROPOSAL). The same 16 is the default `pad` of a tab and the room used by `tab widths in one row` when it asks whether every label fits an equal width (it was 8) |
+| a tab row at 14 or 13 pt (L15 (3c)) | a tab's label is 15 pt or more, or the whole row is at 14 pt, or at 13 pt: one size on every tab of the row, never one tab alone, never under 13. `rules.json` `tab_label_sizes_pt`: [15, 14, 13] (computer: times the scale, 21, 19.6, 18.2 px, PROPOSAL). A row at 14 or 13 passes, gets the note `tab row at a smaller label size`, and is listed in the measures. Checks: `tab label size in one row` (mixed sizes, or one tab alone) and `label size` (under 13). The tool does not test that 15 pt was tried first: that order is the library's |
+| `tab_rows` in the measures file | one entry for each row of tabs: `tabs` (names, left to right), `label_size`, `widths` |
+| STAND-IN: the selected tab without rivets (L15 (2)) | the layout still says `"part": "tab", "state": "selected"`. The tool takes the rivets off by code: the face inside each cap (all that lies inside the dark line of the frame, less the rim line) is replaced, row for row, by the plate's own plain run; frame, rim line and chamfers are the painted ones. Named in `rules.json` `stand_ins` (`"how": "no_rivets"`). Each screen that draws it gets the note `STAND-IN` and `stand_ins_used` in the measures file; the command line prints a `STAND-IN` line (not with `--quiet`). When the kit's plate without rivets is in `parts/`, take the line out of `rules.json`, or give the piece `"rivets": false` in `parts.json` |
+| `plate_run_from` in `rules.json` (L16 (b)) | `"ends"` (now): a plate shorter than its run takes the run's two ends, so each cap meets the pixels it was painted beside; the two pieces meet at the middle of the plate, faded into each other over a quarter of the plate's height. `"centre"`: the way before (the middle of the run), which put a hard edge at each cap where the run is not plain to its very ends. Nothing is stretched either way. A use longer than the run is laid as before (G22 ways) |
+| each line takes the whole gradient (L16 (a)) | a layered text (gold, red, cream, grey, cut-in, white) on two lines or more: every line takes the whole gradient of its treatment (the fill is one line high and repeats down the block). One line is drawn as before. Check `each line takes the whole gradient`: the face colour of the first line against the last, at most 30 of 255 apart in one channel (`rules.json` `line_face_max_step`, PROPOSAL; MEASURED 8 at most the new way, 56 at least the old). `"fill_per_line": false` on a treatment in `styles.json` gives the old way (used by the proof only). `line_faces` in the measures file holds the two colours |
+| `LOOK` (L14) | a picture (`"picture"`) drawn at more than 1.00 times its own pixels (the piece shown, at the picture's px per pt) gets the note `LOOK: picture drawn above its own pixels` with the file, its size, the size drawn and the factor. The command line prints it as a `LOOK` line, with `--quiet` too. It is not a miss |
+| an icon beside words that may wrap (L17) | icon and words are one group: the words' box is drawn in to its widest line, and the row's `align` (centre, left, right) places icon and words together. It holds for one line too where `lines` is 2 or more (or the text grows with Text size). `width` of such a text in the measures file is now the width of the group, not of the room |
+| `ink`, `group` on each text in the measures file | left and right edge (pt from the screen's left) of the letters, and of the letters with the icon beside them |
+| a badge (L2a) | every badge grows with Text size, and its plate with it: give its words a style that grows, or `"scales": true`. The tool does not grow a plate by itself; the layout gives the box at each Text size |
+| `note` on an element, `notes` at the top of the file | now copied into the measures file and its `Notes (not misses)` table as the note `note of the layout`, with the element's name (or `screen`). They were taken but not copied before 3:30 AM MT (found by `/root/layout_library_builder`) |
