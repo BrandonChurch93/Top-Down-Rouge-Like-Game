@@ -1,0 +1,3 @@
+Paint one opaque 16:9 painted game key, Battlement Gargoyle, entry, rest, opening, flinch, death. No words, text, panel, title, frame border, wrong-layer markers, hero or unlisted extras.
+Entry 3, one gargoyle just inside the stake ring hovering after two strong beats, wings contracting up at an angle rather than horizontal drop. The old chunky rectangular masonry block is lifted off the grass visibly pinched and supported by both rear talons, with visible digit contact and a separate compact shadow under it. Keep m1 staked-wall scene and fixed camera. No other body or floor graphic.
+Keep the exact named arena camera and floor framing, light and fixed environment. Painted bodies and carried things use neither #CD2449 nor #E63962.

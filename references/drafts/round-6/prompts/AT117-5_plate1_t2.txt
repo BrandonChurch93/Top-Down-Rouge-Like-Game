@@ -1,0 +1,4 @@
+BY CODE: python3 r6/code/takeover_strip_knight.py AT117-5
+Stage 2: two 2.20 L Bolt arms, perpendicular to the 3.00 L Stage 1 flight and meeting at the stopped orb.
+game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png
+{"rays": [{"heading_deg": -90.0, "span_L": [2.200066467264872, 0.18039215686274523], "start_px": [979, 422]}, {"heading_deg": 90.0, "span_L": [2.200066467264872, 0.18039215686274523], "start_px": [979, 422]}], "projected": "paint_ground", "projection": "mark projected onto the strip's ground: px per L 255, squash 0.59", "edge_px": [[9, 5], [9, 5]], "flags": ["edge-scaled-by-squash"], "overflow": 0, "outside_mask_changes": 0, "disks": [], "shard_diameter_L": null, "pairing_reach_px": [17.0, 17.0], "inverse_shard_spans_L": [], "original_orb_sample_px": 1653, "comparison_stage1_span_L": 3.0, "split_over_stage1": [0.7333554890882907, 0.7333554890882907]}

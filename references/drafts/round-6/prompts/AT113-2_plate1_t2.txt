@@ -1,0 +1,5 @@
+BY CODE: python3 r6/code/takeover_strip_knight.py AT113-2
+One olive patch 1.00 L across at the .70 L leech's Cut-in landing point.
+r5/refs/cut3/EN14-2.png
+game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA3 - Clean - 1672x941.png
+{"size": [1100, 619], "scale": 96.4, "dark_px": 6, "light_px": 3, "palette": "default", "mask_px": 7516, "outer_px": 1688, "pale_px": 796, "overflow": 0, "contrast": {"p10_color": 3.2873127460479736, "p10_grey": 3.290173053741455, "paired": 1.0, "paired_reach": 12.0, "n": 1688, "overflow": 0, "passed": true}, "center_px": [550, 354], "heading_deg": 0, "squash": 1.0, "ground": {"bounds_L": [[-0.508298755186722, 0.49792531120331945], [-0.508298755186722, 0.49792531120331945]], "span_L": [1.0062240663900415, 1.0062240663900415], "touches_frame": false}, "projected_nominal_width_px": null, "flags": ["lossless-exact-palette"], "projection": "mark projected onto the strip's ground: px per L 96.4, squash 1", "ground_anchor_px": [550, 354], "changed_outside_mask_px": 0, "liquid_reserved_rgb_px": 0, "liquid_pixels": 4556, "diameter_px": 97, "exact_rim_px": 476, "decode_exact": 0, "leech_length_px": 67}

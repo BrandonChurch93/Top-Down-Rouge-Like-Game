@@ -1,0 +1,5 @@
+BY CODE: python3 r6/code/takeover_strip_knight.py AT114-2
+At .70 L body scale, three 2.30 L paths start at the same stopped muzzle, at 0° and ±35°.
+r5/refs/cut3/EN18-2.png
+game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png
+{"rays": [{"heading_deg": -34.99479678757637, "span_L": [2.3004847415945697, 0.1863881811532206], "start_px": [550, 318]}, {"heading_deg": 0.0, "span_L": [2.29253112033195, 0.1763485477178423], "start_px": [550, 318]}, {"heading_deg": 34.99479678757637, "span_L": [2.30048474159457, 0.1863881811532206], "start_px": [550, 318]}], "projected": "paint_ground", "projection": "mark projected onto the strip's ground: px per L 96.4, squash 1", "edge_px": [[6, 3], [6, 3], [6, 3]], "flags": [], "overflow": 0, "outside_mask_changes": 0, "disks": [], "shard_diameter_L": null, "pairing_reach_px": [12.0, 12.0, 12.0], "inverse_shard_spans_L": [], "lengths_px": [221.76672908971653, 221.0, 221.7667290897166], "wolf_length_px": 67}

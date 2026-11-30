@@ -14,23 +14,28 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 | Group | Entries done / listed | Tiles complete / listed | Pictures landed | Faults shown | Archived takes |
 |---|---:|---:|---:|---:|---:|
-| 1 Made by code | 44 / 50 | 43 / 50 | 82 | 0 | 96 |
-| 2 The bodies | 122 / 124 | 121 / 123 | 131 | 42 | 197 |
-| 3 The attack strips | 253 / 390 | 142 / 259 | 363 | 31 | 437 |
-| 4 The screens | 152 / 278 | 35 / 104 | 177 | 28 | 239 |
+| 1 Made by code | 45 / 50 | 44 / 50 | 83 | 0 | 97 |
+| 2 The bodies | 124 / 124 | 123 / 123 | 131 | 42 | 197 |
+| 3 The attack strips | 285 / 390 | 167 / 259 | 412 | 37 | 502 |
+| 4 The screens | 162 / 278 | 39 / 104 | 196 | 41 | 277 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 187 | 246 |
-| edit | 142 | 126 |
+| draw again | 198 | 262 |
+| edit | 146 | 129 |
 | add moment | 23 | 25 |
-| by code | 219 | 346 |
-| unknown | 0 | 10 |
+| by code | 249 | 391 |
+| unknown | 0 | 15 |
 
 ## Working picks, not approvals
 
 - UI65: Combined Round 5 UI30-X_m2 (unblocked central rider & meadow arena, exact 16:9 1672x941 on computer) with UI30-X_m1 / UI30-X_m3 (FALLEN / CONTROLLER LOST iron modals and 0/150 / 120/150 HUD) so the moved panel has zero overlap with the central rider or crimson ground danger circle.
 - UI65: On computer, iPad, and sideways phone the panel sits on the clear right side; on upright phone (852x1846) the panel sits below the central rider in the lower third.
+- UI66: Focus outline colour #F0C35A (warm gold from the UI17-1 kit, not a danger colour); gap and keyline #120E0A (kit dark iron).
+- UI66: Outline/gap: computer 4/3 px (4.59/3.44 logical px at 1920 wide); iPad 5/4 px (3.54/2.83 pt), card 4/3 px (2.83/2.12 pt) because card 2 sits 7 px away; sideways 6/4 px (2.77/1.85 pt), card row 5/3 px (2.31/1.38 pt) because the next card sits 7 px away.
+- UI66: Outline corners cut at 45 degrees to follow the plates' chamfer; a 1 px dark keyline outside the outline keeps it a separate line against the Round 5 glow.
+- UI66: Weight cue = the Round 5 size step the focused control already has (drawn larger than its idle siblings); kept, not redrawn.
+- UI66: Off picture for the off/on test = the Round 5 picture with the old marks removed by inpainting; its leftover outer glow is Round 5's and is left.
 - UI68: NEW badge on STORE in all four moments: an unseen Store item exists in each (on the early menu every item is unseen; Save A and the later saves have not opened the Store in the plan's fixtures). Source: SCREENS-menus.md Main menu rows 83 and 98 (NEW badge), rows 111 and 126.
 - UI68: Moment 3 'Longest survived —': the early-menu fixture (LR102) ended a ride on Borderland Keep Level 1, so the plan shows the line (menu.main.longest, 'left off until a run on that level has ended'), but no checked sample gives its clock; the Round 5 06:39 belongs to seed 21329 and is not this save. A dash per LR102; the tile should carry the label 'Layout fixture: values not modelled' laid by the pipeline.
 - UI68: Lock tips on the iPad, upright phone and sideways phone (m3) sit in one dark iron panel under the bottom row, two lines led by a padlock, Stable's tip first: at 16 pt the tips are wider than their buttons. The computer keeps its Round 5 tips under each button (its entry changes nothing there).
@@ -98,10 +103,6 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93: AT93-3 edges, flag edge-scaled-by-squash (root ruling): LR160's 6 px and 3 px are widths on the ground at 96.4 px per L (0.062 L and 0.031 L). On ground squashed to 0.55, the full 37 and 18 px would swallow the arc on the squashed axis, so the edges are laid at 20 and 10 px, the ground widths as seen across that axis; along the wide axis they are thinner than the ground width would project (37 and 18). The edge test's numbers are MEASURED on the picture as delivered.
 - AT93: Leftovers of the old drawn lane are shown, not painted over: pink pixels left inside the old lane box outside the new lane and the body (MEASURED, pinkm rule R > 150, R - G > 55, R - B > 15, B > 50): AT93-2 m1-m5 499 / 483 / 388 / 465 / 481 px, mostly the floor's own pink flowers; AT93-4 m1-m5 138 / 141 / 132 / 129 / 411 px, thin pieces of the old outline next to Vane and, on m5, beside the blade.
 - AT93: Every mark laid and measured with lay6 revision 3 (md5 fbc5b674f33fd13621bfd99b89ca615a); edge measures count only the lane edge the body does not cover (r6/code/PILOT_measure.py).
-- AT97: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
-- AT98: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
-- AT100: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
-- AT101: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT102: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT103: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT106: STATED working code take: AT106-1 plate t2 restores all four independent rings; both takes kept.
@@ -110,8 +111,6 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT112: AT112-2: Fallback specified by entry: the existing bright hot arc lies in the new translucent core and would still be visible through it. Keep original bodies as pose references.
 - AT112: AT112-3: Fallback specified by entry: the original rings are about 55 px across, wholly in the interior of the larger broken rim, so they remain visible through an overlay. Ground geometry only; all original bodies remain pose references.
 - AT112: AT112-2: lead working pick, not Brandon’s: use one projected pale cue-width stroke from the tip to rim, angular bearing 40% or 60% measured from the falchion-side edge. Ground scale 156 px/L from ~210 px Captain crown-to-sole / 1.35 L in the entry; .61 squash from the inherited floor ellipse. Rev2 cone mask, ground6 projection, entry-defined motion.
-- AT114: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
-- AT114: AT114-3: parent Bolt line 5.00 L x 0.22 L (card Single Bolt, ENEMIES-behaviours.md line 240), shown with the shards for geometry; in play it fades from the tail (working pick)
 - AT115: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT116: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
 - AT120: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
@@ -190,6 +189,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT181: Mark projected onto the strip's ground: px per L 80.0, squash 0.6; horizontal 416 px line and 160 px ring width are exact; use 0.60 as a working floor-view squash for the LA6 radial mark.
 - AT182: Mark projected onto the strip's ground: px per L 80.0, squash 0.57; 0.57 working projection for LA7; width is preserved for exact entry diameters.
 - AT182: Mark projected onto the strip's ground: px per L 80.0, squash 1; unsquashed calibrated proof plane for the entry’s literal pixel and angle Test; the named floor remains exact artwork.
+- AT182: Art source for empty palms and independently planted two-bell staff: exact desk pick AT182-3_m1_t1, segmented and placed without repaint. EN146-4 remains the inherited identity reference, no extra handheld staff in the proof.
+- AT182: Mark projected onto the strip's ground: px per L 80.0, squash 0.56; LA8 ground-view projection; ellipse profile of the marble inlay is approximately 0.56, and the undistorted cone is measured in that floor plane.
 - PL-LB2-2: PL-LB2-2: body ruler rows 16-1126 marked by the author on the alpha of LB10-1: antler tip (row 16) to the planted right boot (last row 1125); the roots below are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
 - PL-LB6-3: PL-LB6-3: body ruler rows 16-1010 marked by the author on the alpha of LB11-1: crown top (row 16) to the boots (last row 1009); the lance tip and the censer are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
 - PL-LB8-1: PL-LB8-1: body ruler rows 145-1296 marked by the author on the alpha of LB12-1: helm top (row 145, the first body row under the two halo rings at rows 11-137) to the boots (last row 1295); halo, wings and spear are not the ruler. KN1 from r4/refs/cut/KN1-1.png (the rounds mode takes the Round 3 KN1 clean from Git; both come out 165x91).
@@ -205,6 +206,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 - UI55: UI55-1: the entry's test (1) asks every PNG export to be opaque, but an Android adaptive monochrome layer is read by its alpha. Given opaque white on black; the build makes the alpha from it. Source: game-plan/SCREENS-menus.md, ### UI9-4: chosen app icon.
 - UI55: UI55-1: the web manifest maskable and any entries are separate files, as LR159 asks, but the same pixels: the master already keeps helmet, visor, eye slit and clasp inside r 0.40 W, so no separate safe-zone scale was needed. Source: LR159.
+- UI66: The Test line asks every touch rectangle to be at least 48 by 48 pt; the Keep line forbids altering the button hitbox. The focused iPad BUILD tab (42.4 pt high) and the sideways Collect, BUILD, NEXT LEVEL and RETRY (29 to 37 pt high) are under 48 pt in Round 5 and are kept at that size (LR141, kept: true).
 - UI67: UI67-3 m1 and m2: the generator returned 794x1981 and drew the gear at y 65 to 190, above the y 130 band; both are cropped by code to rows 40 to 1762 instead (the bottom 219 rows are plain grass, std 8.0 and 7.3), so the gear stays whole. Source: r6/CONTRACT.md section 6, upright phone.
 - UI67: UI67-3 m3: the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) with the gear above it, so no 1722-row band holds all of it. By code (r6/code/UI67-3_m3_c_t2.py) the crop takes rows 181 to 1903 (the seal loses 10 px of its top rim, the MAIN MENU frame 10 px of its bottom rim) and lays the gear, cut from the same picture, enlarged 1.12x, into the crop's top right at y 11 to 110; it sits inside a real phone's status-bar strip. Take 1 of this by-code picture (gear moved unscaled, frame 49.5 x 45.0 pt) failed its own touch measure before delivery and is kept (CONTRACT section 9). A retake of UI67-3_m3 is the desk's call.
 - UI67: UI67-4 m2 to m4: the drawn UI67-4 m1 is passed in beside the entry's pictures so the four moments keep one scene; the entry does not name it. Source: r6/tools/RUNNER6.md (later moments with moment 1 passed in).
@@ -222,6 +224,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI69: UI69-3: every return was 794x1981; each is cut by code (crop6.py, rows 130 to 1852) to 794x1722, rows only removed: crop revision 1 of drawn take 1.
 - UI69: Touch boxes are the outer visible edge of each button's frame including its lower bevel lip, without the focus glow; rows without a frame (iPad m6 Display list) are measured on their row pitch.
 - UI69: Label contrast for DELETE SAVE is taken on the fill right behind the letters (the median of the label box), the darkest 12% of its pixels as the label colour.
+- UI69: UI69 retake 1 (Nov 29, after painter_cd's faults): 18 pictures drawn as take 2. Terminal (fails the same test again, no third take, fault on the tile): UI69-2 m6; UI69-3 m1, m2, m4, m6, m7, m8; UI69-4 m1, m2, m3, m6, m7, m8. Passing now: UI69-1 m5, UI69-3 m3, m5, UI69-4 m4, m5. The generator keeps drawing BACK, category tabs, steppers and toggles 20 to 30 percent under the asked size.
+- UI69: UI69-3 take 2: every return 794x1981, cut by code to rows 120 to 1861 (794x1741, ratio 0.4561, inside 0.461 within 0.005; the crop ruling's 1741-row cap at 794 wide).
 - FX11: references/ROUND6-marks.md, FX11-1: the Change asks both to double-edge the shot's visible tail and to remove the tail behind it; the tool's streak is kept.
 - FX12: references/ROUND6-marks.md, FX12-4: the Test's first safe key is not among the three states the tool draws; it is proved empty by code and no picture of it exists.
 - FX13: research/round6/tools/mark_paint.py: FX9-2 to FX9-6 are drawn the same at all three stages and FX9-1 stage 2 equals stage 3; the grain movement of FX13-3 and the arrival motion of FX13-4 are not drawn.
@@ -243,18 +247,15 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - LB12: LB12-1 Test (ROUND6-bodies.md, LB12-1): 'outline overlap with EN41-1, plain, at most 0.65' - outline_overlap.py prints plain 0.65 and mirrored 0.70; read 'plain' as the unmirrored score.
 - SC9: SC9-1: the proof plate is the repo tool's own output (13 gem tiles, as drawn above, with edge below); the tool writes JPEG, saved as PNG in r6/gen.
 - AT93: AT93-1 m6 danger_check (LR184): 0.260% inside the body box, all on the Boar Raider's red scarf and sash, which is the EN1-1 design itself (the Round 3 cut-out measures 0.971%, Round 5 m5 0.249%). EN1 is a body Brandon passed as drawn (LR184 clause c): not redrawn for it; measured when the build cuts its sprites. No recolour made here because the entry's Keep line keeps the colours.
-- AT100: AT100-4 by code (AT8-4 m1-m8): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The three lanes are drawn about 3.8 L long on the picture and about 0.44 L wide against the card's 2.25 by 1.30 L each, laid as a zigzag that fills the f
-- AT100: AT100-4: a by-code Test fails as measured (see tests/AT100-4.json); no retake by the author until the desk writes the fault.
-- AT101: AT101-1 by code (AT9-1 m1-m5): to come in a later pack; moments shown as Round 5 until then. Entry: Overlay. The lane is the right length (741 px, 4.78 L) and less than half the card's width. Lay the FX6-3 lane again by code on the same centre line and ends, 1
 - AT102: AT102-2 by code (AT10-2 m1-m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The safe disc round the Ogre is drawn about 2.25 L in radius against the card's 1 L, and the band ends at about 4.8 L against 6 L; the round's note that
 - AT102: AT102-2: a by-code Test fails as measured (see tests/AT102-2.json); no retake by the author until the desk writes the fault.
 - AT102: AT102-3 by code (AT10-5 m1-m11): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. Both lanes are drawn about 0.5 L wide on the picture (0.87 L with the 0.57 squash) against the card's 1.6 L, the body's own width; a lane of the card's 8
 - AT103: AT103-1 by code (AT11-2 m1-m8): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The Bolt lines are drawn as wedges that widen away from the bow (about 24 px across at mid picture, 0.38 L with the squash, and wider at the edge) agains
 - AT103: AT103-1: a by-code Test fails as measured (see tests/AT103-1.json); no retake by the author until the desk writes the fault.
-- AT114: AT114-1 by code (AT22-3 m3): to come in a later pack; moments shown as Round 5 until then. Entry: Plate: one by-code plate beside the strip at 96.4 px per L (the upright-phone game scale; STATED: game-plan/BALANCE-feel.md, device table), on the LA4 floor: th
 - AT115: AT115-1 by code (AT23-5 m3,m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate: one by-code plate beside the strip at 96.4 px per L (the upright-phone game scale; STATED: game-plan/BALANCE-feel.md, device table), on the LA7 floor: th
 - AT116: AT116-1: a by-code Test fails as measured (see tests/AT116-1.json); no retake by the author until the desk writes the fault.
 - AT125: plan gap: entry 1 names AT34-2 m3_t2 as the base, entry 2 draws that m3 again; the circle is laid on the Round 6 m3
+- AT134: AT134-1: rifts 2 and 3 are partly behind m2's minions, so neither has a whole drawn copy in m2. Each is m2's whole rift 4, fitted by affine to its own m2 ellipse (the matrices are in the records).
 - AT135: AT135-1: the three lanes are laid at the card's 2.25 L each, chained along the painted bearings from the body (each from the end of the last, card G2); the Round 5 path ran longer (about 2.6, 1.9 and 3.3 L at this px per L), so its far end is now plain floor.
 - AT135: AT135-1: cue per SHEETS-PLAN (FX6-2, chevrons); LR217 reads the G2 words 'each fills in 0.9 s' as way B (FX6-3); the entry's Change asks for the same chevrons as Round 5, so chevrons are laid.
 - AT135: AT135-1: progress from the card's timing: lanes 0.45 s apart, 0.9 s each; m1 at 0.90 s (1.0, 0.5, 0.0), m2 mid pounce 1 at 1.05 s (1.0, 0.67, 0.17).
@@ -284,9 +285,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT173: AT173-1 m2a: border over 9/255 on both takes; the border line compares m1's marked border with a moment that has no mark: m1's two painted Cross Swoop lanes run out through the left, right and top border band, so a join over m1 cannot be honest (root ruling, point 3).
 - AT174: AT174-3 by code (AT84-3 captions): to come in a later pack; moments shown as Round 5 until then. Entry: Captions. Under m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15 print the table's `Print` line in place of `Time not supplied`. A moment of thi
 - AT174: AT174-3: a by-code Test fails as measured (see tests/AT174-3.json); no retake by the author until the desk writes the fault.
+- AT175: ROUND6-strips-AT70-AT92.md, AT175-1, Test: the border line for m1 measures against old AT85-1 m1, whose top border carries the wingtip the same entry removes.
 - AT178: AT178-3: the entry's Change puts the second pillar down in m3 (K3), the card's Death keys put 'the other stone comes down gently' at K5. Drawn as the entry says.
 - AT180: AT180-2: ENEMIES-elites.md, Chain-Collar Lash, Changes: Cross-Snap. Use card ground angle and ground aspect ratio. Old plan cause used screen-space ratio on foreshortened floor. Old sizes and match/leftover counts are in tests.
 - AT180: AT180-3: actual Round 5 strike footprint differs from the 523 px cited for old tell. MEASURED m2: old lane 634 × 57 px including its edge versus the card’s 612 × 166 px at 254.8 px/L. The exact footprint leaves 382 old pixels. The best same-strip donor fails the 6/255 seam gate on both ends (MAE 9.292 left, 14.493 right). The original m2 is preserved with the Wolf, chain, contact shadow and floor unchanged; exact 2.40 × 0.65 L geometry on the LA2 floor plate. Root ruling: a leftover is shown, not painted over. This goes to Project Planner with the AT180-2 gap.
+- PL-LB1-3: Rear ruler kept from back_plate.py's stored LB1-3 ruler (full alpha box); LB9-1's box is 1206 px tall against LB1-3's, so the source scale differs slightly (0.17579 vs 0.17306) while the body stays 212 px.
 - PL-PR8: MEASURED: the old birch art at the specified 2.50 L height has an approximately 110 px planter lip versus 96 px target; preserve art rather than warp pot separately. Secondary discrepancy retained.
 - PL-PR11: STATED: keep the old painted crack; test finds it physically shorter than its table envelope.
 - PL-PR16: The 0.18 L narrow projected warning cannot hold a two-sided 6 px dark plus 3 px pale edge; no approved separate recipe.
@@ -311,6 +314,19 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI59-4_m4 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1846x852 shape PASS, single bottom-left Skip, width 7.9% PASS vs 21.1% on t1). Closed.
 - UI68-3_m3_c take 2: fails-test: Pure 72:1794 rows and ratio 0.4611. Store, Stable and Codex are 47.0 pt (about 141 px at 1179) versus 48 pt/144 px; wallet, empty state, lock icons and tips pass.
 - UI68-4_m1 take 2: fails-test: Level Select 43.8 pt, Upgrades 39.7 pt, Store/Stable/Codex 46.2 pt each; minimum is 48 pt. Gear, geometry, connected crest and no Back pass.
+- UI69-2_m6 take 2: fails-test: 48×48 pt touch floor: Effect slider 182.5×37.5 pt, Shake slider 182.5×37.5 pt, Flashing toggle 142.9×41.0 pt, Auto stepper 207.2×44.6 pt, Big hits stepper 207.2×44.6 pt, Guide toggle 142.9×41.7 pt.
+- UI69-3_m1_c take 1: fails-test: LR125 width-normalized 48×48 pt touch floor: BACK 98.5×36.6 pt; Sound 107.9×46 pt; Display 105.9×46 pt; Danger Marks 109.4×46 pt; Controls 108.4×46 pt; Gameplay 107.9×46 pt. Enlarge the drawn frames in one retake.
+- UI69-3_m2_c take 2: fails-test: 48×48 pt touch floor: CANCEL 162.8×47.5 pt.
+- UI69-3_m4_c take 2: fails-test: 48×48 pt touch floor: CONTINUE 154.9×47.0 pt.
+- UI69-3_m6_c take 2: fails-test: 48×48 pt touch floor: BACK 99.0×32.7 pt, Retry save 159.9×38.1 pt, Export code 161.9×38.1 pt, Sound 108.4×44.5 pt, Display 110.9×44.5 pt, Danger Marks 109.4×44.5 pt, Controls 109.4×46.5 pt, Gameplay 109.4×46.5 pt, Save 109.4×46.5 pt, Big hits stepper 148.5×39.6 pt, On toggle 103.9×38.6 pt, 100 stepper 150.0×39.6 pt.
+- UI69-3_m7_c take 2: fails-test: 48×48 pt touch floor: BACK 99.0×35.1 pt, Sound 108.4×41.1 pt, Display 107.9×41.1 pt, Danger Marks 109.9×41.1 pt, Controls 107.4×39.1 pt, Gameplay 107.9×39.1 pt, Save 110.4×41.1 pt.
+- UI69-3_m8_c take 1: fails-test: LR125 width-normalized 48×48 pt touch floor: BACK 98.5×36.6 pt; Sound 107.9×46 pt; Display 105.9×46 pt; Danger Marks 109.4×46 pt; Controls 108.4×46 pt; Gameplay 107.9×46 pt. Enlarge the drawn frames in one retake.
+- UI69-4_m1 take 2: fails-test: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.
+- UI69-4_m2 take 2: fails-test: 48×48 pt touch floor: CANCEL 182.3×41.5 pt.
+- UI69-4_m3 take 2: fails-test: 48×48 pt touch floor: IMPORT disabled 202.6×45.2 pt.
+- UI69-4_m6 take 2: fails-test: 48×48 pt touch floor: BACK 145.4×40.2 pt, Retry save 149.1×32.3 pt, Export code 154.6×32.3 pt, Danger Marks 168.5×45.7 pt, Big hits stepper 189.7×39.7 pt, On toggle 89.5×28.2 pt, 100 stepper 189.7×40.2 pt.
+- UI69-4_m7 take 2: fails-test: 48×48 pt touch floor: BACK 140.3×38.3 pt, Danger Marks 163.8×46.6 pt, Controls 163.8×44.3 pt, Gameplay 163.8×45.2 pt, Take over 121.8×46.6 pt.
+- UI69-4_m8 take 2: fails-test: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.
 - UI75-3_m3 take 2: fails-test: boxes6: Achievement line 1 measured 10.5 pt (< 11 pt limit). Shape 0.4615 PASS, smallest touch 48.0 pt PASS, copy & alignment clean; clearly better than t1 (shape/touch/7.6 pt).
 - UI76-4_m1 take 2: fails-test: Back 41.5 pt and mutation rows 46.2-47.1 pt (< 48 pt); 2 Equipped labels 13.1 pt (< 16 pt).
 - UI77-1_m2 take 2: fails-test: Back 46.1 pt (< 48 pt); Fire chip text 10.3 pt. Shape 0.4615 & Revealed/Fusions/recipes pass.
@@ -364,6 +380,10 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - EN146-4 take 2: fails-test: MEASURED: t2 part 0.000, added 0.051, lost 0.007. Retake adds a clearly separate lower staff bell, though it overlaps the silhouette enough for zero qualifying part. Retake still fails the outline Test; better t2, terminal.
 - MO16-1 take 1: fails-test: mount_proof.py check-shape measured 76px MO4-1 1-IoU = 0.3995 (< 0.400 limit). Per entry 1, no extra generator retry; MO15-1 stays.
 - LB10-2 take 1: fails-test: MEASURED: antler base reaches the mantle above the highest shoulder plate (≈0.17–0.18 H versus ≈0.20 H). Lower the antler base below that line. Blade centre ≈0.71 H and exposed shorn shoulder pass. Height screen +31.13%; 5% authored scale UNKNOWN and not a fault.
+- AT96-2_plate1 take 3: fails-test: Upper −18° projectile is clipped at the frame top; only two complete flying bolts are countable in R1.
+- AT100-4_m8 take 2: fails-test: Hound is cleanly ON the third lane (centre inside lane outline, lane ends 0.7/0.0 px PASS), but sits low on the lane at f = 0.06 (limit 0.35-0.65). Closed terminal better: 2.
+- AT116-1_m2 take 1: fails-test: Lane angle PASS (within 0.7 deg), but second forepaw is 67 px from m1 far-tip centre at 1100 px (> 60 px limit). 1 retake (t2) authorized.
+- AT116-1_m3 take 2: fails-test: Root patch PASS (0.89 L in 0.60-1.20 L), but forepaws measured 73.7/113 px at 1100 (limit <= 60 px). Closed terminal better: 2.
 - AT123-1_m1a take 2: fails-test: Blind sort t2 (true E, B, C, D, A): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: E, B, D, A, C). Verbatim answers saved in r6/blind/AT123-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
 - AT123-1_m1b take 2: fails-test: Blind sort t2 (true E, B, C, D, A): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: E, B, D, A, C). Verbatim answers saved in r6/blind/AT123-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
 - AT126-1_m1a take 2: fails-test: Blind sort t2 (true D, E, B, A, C): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: B, D, A, E, C). Verbatim answers saved in r6/blind/AT126-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
@@ -395,6 +415,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT172-1_m2a take 2: fails-test: Border MAD 14.92/255 against AT82-1 m1 exceeds 9/255 (t1 16.11).
 - AT172-2_m3 take 2: fails-test: Border MAD 13.03/255 against AT82-2 m1 exceeds 9/255 (t1 15.18).
 - AT173-1_m2a take 2: fails-test: Border MAD 16.80/255 against AT83-1 m1 exceeds 9/255 (t1 17.30).
+- AT175-1_m1 take 1: fails-test: Visual shadow-only inside palisade ring is clean, but Published Strip Tests border vs AT85-1_m1 failed (> 9/255). 1 retake (t2) authorized (eligible for /root's floor-join working pick).
+- AT175-1_m4 take 2: fails-test: Published Strip Tests border vs AT85-1_m1 measured 9.4120/255 (> 9). Visual subject (single gargoyle lifting stone block with open beak) is cleanly fixed over t1's 8-panel grid; closed terminal better: 2.
 
 ## Work done by code
 
@@ -450,8 +472,20 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93-2 #1 (moments): PASS (PILOT-CODE): m1..m5_c_t1 5/5 PASS (1496x300 px, 1.605x8.005 L, lay6 rev 3 passed, 0 body px changed, old leftovers listed).
 - AT93-3 #2 (moments): PASS (PILOT-CODE): m5..m8_c_t1 4/4 PASS (0.90 L root circle, 0.01 px max drift, 0 danger px).
 - AT93-4 #1 (moments): PASS: AT93-4_m4a_c_t3, m4b_c_t3, m5a_c_t3 by-code lanes (0 body px changed, p10 3.40-3.57, paired 97.9-99.3%).
+- AT94-4 #1 (moments): Three S keys have pixel-identical native footprints on one floor, anchored at (405,145), rear 180°, 0.75 L and 60°. Each changes 13,039 px including transparent wash with no exact fill, and R1 equals bare floor. The painted fox, chest and old fading mark are unchanged. Clean decode equals independent q92 replay (zero differing RGB pixels).
 - AT95-1 #1 (moments): MEASURED independent takeover_strip_knight.py AT95-1 replay with exact R1 floor crop. Fixed .90 L / 70° on S1/S2/S3. Delivered lossless decode equals fresh PNG exactly; RGB differences across all active panels 0, R1 vs source floor 0. Exact #E63962 live pixels 18340/18340/18340/0; active masks 46153 each, zero overflow/outside changes. Retained bodies, legacy fading fan, and original impact accent are untouched and named.
+- AT95-2 #1 (moments): Four S keys have pixel-identical footprints, 43,944 changed pixels each, 26,923 exact live fill pixels each. R1 equals bare floor and has zero exact fill. Kept shield poses are not redrawn. Lossless clean decode equals native (zero differing RGB pixels).
+- AT95-3 #1 (moments): Only one .75 L lead per sample. Fronts 1.472, 2.112 and 3.20 L match the retained drive/travel/brake progression by visual registration, each with 11,520 exact fill pixels on its active box and zero off it. Rear = max(0, front−.75 L); none of these sampled fronts straddles the start. Lossless clean decode equals native (zero differing RGB pixels).
+- AT95-4 #1 (moments): All four outward fronts and one return front inspected against the retained bodies. Outward front progress 1.40, 2.31, 3.29, 3.50 L; return 1.25 L. Endpoints remain (835,129) and (533.16,58.30) px respectively; only the .95 L box is active and exact danger fill off it is zero in each panel. Retained S4 hand reaches the fixed outward endpoint (source edge about 10 px farther). Lossless RGB decode equals independent native replay (0 differing pixels).
+- AT96-1 #1 (moments): One fully enclosed isolated m8 projectile (914 nontransparent source pixels) above each single .22 L live disk in all three frames; zero clipped sprite pixels, no travelling tell tip or weapon-to-projectile line. 1,048 exact active disk pixels per sample; short tails are cosmetic. Lossless RGB decode equals independent native replay (0 differing pixels).
+- AT96-2 #1 (moments): Three .22 L disks on −18°, 0°, +18°, zero exact danger fill outside. Two complete isolated flight sprites; upper sprite anchor (671,−16), size 67×25 px, 487/723 opaque source pixels outside the frame (236 visible). No strong source fan. Prefer code t3 to t2's zero flight sprites but retain the failed count. Lossless RGB decode equals independent native replay (0 differing pixels). Upper −18° projectile is clipped at the frame top; only two complete flying bolts are countable in R1.
+- AT96-4 #1 (moments): Kept W3 is paired with a separate S1 sample: one 1.35 L radius live disk with no body or warning ring/bead. 27,207 source-blast pixels clipped to its inside at the center; 21,375 exact danger-fill pixels on mask and zero outside. Exact danger-stroke RGB zero inside/outside. Lossless clean decode equals native (zero differing RGB pixels).
+- AT96-5 #1 (moments): Fixed 1.80 L outer and .75 L inner outlines. Mask MAD against floor falls 75.4271 → 30.1704 → 12.0681 → 0; exact fill 53,296 → 0 → 0 → 0, all inside the S1 outer disk. Strike record schedules [1,0,0,0] hits. Lossless clean decode equals native (zero differing RGB pixels).
+- AT100-4 #1 (moments): CLOSED terminal better: 2 — AT100-4_m8_t2 hound cleanly ON third lane (ends 0.7/0.0 px PASS), but low on lane (f=0.06 vs 0.35-0.65).
 - AT101-1 #1 (moments): PASS: AT101-1_m3_t1 (ram iron cap in front of chest pointing down lane).
+- AT102-2 #1 (moments): PASS: AT102-2_m4_t2 boots level (2.0 px <= 6 px at 1100).
+- AT102-3 #1 (moments): PASS (blind-sort-as-worded): exact 4-tell-crop blind sort (board-10.jpg) by 3 fresh readers (horse_builder_b, look_developer_a, painter_ab) all replied C->A->D->B (m1 first 3/3, exact order 3/3).
+- AT103-1 #1 (moments): PASS: AT103-1_m4/m6/m8_t2 boots level (0.7 / 2.6 / 0.0 px <= 6 px at 1100), lines parallel.
 - AT104-1 #1 (moments): MEASURED: Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow.
 - AT104-2 #1 (moments): MEASURED: Lane 7.002 × 1.006 L and end ring radius 1.997 L, all within 3%. The plate contains no independent keg cut-out; original strip remains the pose reference.
 - AT105-1 #1 (moments): MEASURED: 12.002 × 1.795 L wall-to-wall lane, danger palette; four tells 0/33/67/100%, and live leading mask 1.795 × 1.795 L.
@@ -467,8 +501,18 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT110-2 #1 (moments): MEASURED: 16 L arena; each arm 7.002 × 0.799 L, ≈2.0 L central gap. Mirrored outward sweep with iron teeth, 0–100% across four tell keys, separate live strike.
 - AT110-3 #1 (moments): MEASURED: 16 L arena; 5.000 × 1.504 L charge lane, two visible pale chevron components in each of five tell keys 0–100%; separate 0.902 L stop.
 - AT110-4 #1 (moments): MEASURED: 16 L arena; far-side cone reach 2.513 L and sampled opening 144.924°, four 0–100% key fills with a reverse-sweeping crescent and separate strike.
+- AT113-1 #1 (moments): Native replay and q92 decode agree; broken circle 264 px across, whole inside the separate plate, neutral amber, zero Lab danger-window pixels on the delivered mask.
+- AT113-2 #1 (moments): Lossless native replay matches; patch 97 px, leech 67 px. No danger-window pixels in 4,556 pool-core pixels; exact RGB #CD2449 count 383 on plate mask, zero outside, #E63962 zero both. Exact m3 caption verified in note source.
+- AT113-3 #1 (moments): Lossless native replay matches; patch 301 px, whole within separate plate; zero danger-window pixels in 20,938 liquid pixels. Exact RGB #CD2449 count 2,326 inside mask, zero outside; #E63962 zero both.
+- AT114-2 #1 (moments): Native replay and q92 decode agree. Lines 221.00–221.77 px and side bearings ±34.995°, with no frame clipping. Exact m3 caption verified in note source.
 - AT114-3 #2 (moments): PASS: AT114-3_plate1_t1 (shards 221-222 px, +-35.01 deg, starts <=1.38 px).
 - AT115-1 #1 (moments): PASS: AT115-1_m5_t1 (lantern 4.2 px at 1100 vs <=40 px).
+- AT116-2 #1 (moments): Native replay and q92 decode agree. Ring 615 px, Alpha 130 px, and both pack wolves fit. Exact m1 and m2 captions verified in note source.
+- AT116-4 #1 (moments): Lossless native replay matches. Pool 97 px, lane 347×91 px, Troll 130 px; exact m2 and m3 captions in note source. Exact #CD2449 count 1,044 inside combined lane/pool masks, zero outside; #E63962 zero both; 7 of 3,752 pixels in the pre-composite liquid mask read within Lab danger window after the troll composite, not a dimension or caption failure.
+- AT117-2 #1 (moments): Both native replays decode exactly to deliveries at their respective encodes. Centre distance/radius 0.8913; overlap 66,256 px; second strike has 20,949 copied hand pixels inside Ring 2 and zero outside. Exact #E63962 count 99,545 inside strike ring union, zero outside; #CD2449 zero both.
+- AT117-3 #1 (moments): Both native replays and q92 decodes agree. Independent minimum-area rectangle on deprojected mask: 4.26165 length/width on both; 0 active leading pixels outside lock.
+- AT117-4 #1 (moments): Both native replays decode exactly to deliveries at their respective encodes. Strip ratio 3.0781; 8,837 source-plume pixels copied inside, zero outside; source effect selection clips 18,510 and original posed plume remains intact. Exact #E63962 count 42,495 inside strike fissure, zero outside; #CD2449 zero both.
+- AT117-5 #1 (moments): Native replay and q92 decode agree. Each perpendicular 2.20007 L arm / 3.00 L first-stage comparison = 0.73336; no mark overflow.
 - AT118-1 #1 (moments): Ground lengths 2.299–2.304 L; line/ring ratios 0.7655–0.7672. Three directions, −35°, 0°, +35°. Original double-notched cue remains on the old moment; geometry only here. Native spill zero, q92 delivery exact to replay.
 - AT118-3 #1 (moments): 1100 × 619 at 60 px/L; 81 px Caller; maximum angular error 0.00266°, five rays 312.00–312.69 px, none clipped; five disks, foreground delta 0. Exact fill 560 inside/0 outside, exact stroke 0 inside/outside; decoded RGB matches all native replay pixels.
 - AT118-4 #1 (moments): 3.5000 × 0.9526 L native inverse spans; ratio 3.6743 on both; leading strip clipped within the original mask. Zero overflow, both q92 decodes exact to replay.
@@ -537,6 +581,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT149-1 #1 (moments): PASS (AT149-1_plate1_t1): Glass Faults proof: connected 90 deg elbow (0.886/0.887 L widths, 4.00/3.98 L lengths, 2,880 shared px), tell + both live at 0.12 s + clear recovery + F2 1.30 s hold, p10>=4.87 paired 100%.
 - AT149-2 #1 (moments): PASS (AT149-2_plate1_t1): 16 L Avalanche Gate proof: 120 deg footprint, fixed 36 deg gate, 6.0->3.2 L, 0.70 L fronts at onset/halfway/cutoff, 0 live px outside/in gate, p10>=4.49 paired 100%.
 - AT150-1 #1 (moments): PASS (AT150-1_plate1_t1): Crown of Rime proof: 12.5 L Phase III rim, 75 deg wedge, 1.8/4.05/6.25 L radii, 0 refuge/wedge live px, ordered tell/outer/neither/inner/m4-off, p10>=5.42 paired 100%.
+- AT151-1 #3 (plate): Lock from (−2.50,0) to (2.50,0) L, with separate 8 L rim-stop example. Front 1.60 L nominal (mask 1.618 L including raster edges). Rear cone shares the applicable stop vertex; radius 1.65 L and 110° sweep centered at 180° against lane heading 0°. Only rear fan live 0.60–0.82 s (0.22 s); no spark layer outside it. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
+- AT152-1 #2 (plate): Fixed nominal 2.00×0.70 L gash. At onset, mid-drag and final endpoint only the 0.65 L head is live on the gash, no trail. Carry-over is one 0.95 L disk only in the named scenario and clears by mid-drag. Marked route samples at 500 positions per segment have zero footprint hits and stay at least 3.61 L inside the rim. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
 - AT154-1 #1 (moments): MEASURED: corrected 110° fronts at radii 0.55/1.575/2.60 L; 0.55 L moving band with zero live behind, zero retired crimson in the replacement region outside the new mask, zero protected foreground differences. Original figure and neutral thorn drawing remain.
 - AT154-1 #2 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT154-2 #1 (moments): MEASURED: 0.908 L plan width with fixed origin, no forward live pixels or copy-ground coverage, two zero-pixel mask XORs with copies omitted. STATED: traversed band stays live through the 0.45 s recovery window, then zero in the cutoff plate. Actual rim beyond the visible floor stop is UNKNOWN; the packed notes identify the working stop.
@@ -552,6 +598,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT156-1 #4 (captions): Printed 4 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT156-2 #2 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT156-3 #1 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
+- AT157-1 #2 (plate): Nominal 5.20×1.10 L bolt line; raster projection 5.207×1.120 L. Tell labels locked foot; retained m1/m2 visual check shows front boot shifts only a few preview pixels relative to fixed tiles (less than .65 L) and body remains behind the path. Two head-only live states, 6,372 px each, move from midline to the same stop. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
+- AT157-2 #1 (moments): Each orientation plots four continuous nominal .85 L rays, from shared center to 8 L rim; second axis set rotated 45°. Diagonal interstices are dry in phase I/II, cardinal interstices dry in III. Each strike plate has all four and only four live rays at 0.25–0.50 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
+- AT157-3 #1 (moments): Chord centerlines offset ±2.00 L, width 1.25 L, clear aisle 2.75 L. Each .80 L active head advances in opposite direction; rest outline only. Analytic chord endpoints have radius 8.00 L; painted masks clip to the same raster rim. Separate diagonal tell uses same dimensions. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
+- AT157-4 #1 (moments): Four 2.25 L nominal squares (2.261 L raster mask), opposite numbered bars, no rim spill. First pair .00–.65 s, gap .65–.78 s with zero live px, second pair .78–1.45 s. At 500 samples per segment the exterior route has zero footprint hits, minimum rim clearance 1.77 L. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
+- AT158-1 #1 (moments): Each vertex radius 4.80 L; nominal equilateral side 8.314 L, width .85 L, ends at vertices. Three preview sides with one/two/three directional cues and bare interior/offside. Live side counts [0,1,0,1,1] across tell, 0.00, 0.25, 0.45, 0.90 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
 - AT159-1 #1 (moments): MEASURED: native independent replay matches delivery and passes the paired footprint and timing Tests.
 - AT160-2 #1 (moments): PASS (AT160-2_plate1_t1): M4 Bolt Wall 12 L proof: 10/12 at 0.25 L over 120 deg, 1.832/1.810 L clear gaps at 5.35 L, 10 releases, grey p10 3.45.
 - AT161-2 #2 (plate): PASS (AT161-2_plate1_t1): W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 regular guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=4.10 paired 100%.
@@ -603,6 +654,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - PL-LB7-2 #1 (record): MEASURED: LB7-2 = Rouge lite Game - Round 5 LB7-2 take 2 - Clean - 1254x1254.webp. Take 1 is not used.
 - PL-EN42-1 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
 - PL-EN42-2 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
+- PL-LB1-3 #1 (plate): MEASURED 212 px body, 165×91 KN1, exact grayscale WebP equal to native; closer boot, head and weapon intact. Explicit LR104 pass-in uses LB9-1; old plate is unchanged.
 - PL-LB2-2 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
 - PL-LB3-1 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
 - PL-LB4-1 #1 (plate): MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew.
@@ -639,7 +691,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 ## Generator calls
 
-MEASURED from 6 received log files: 435 logged jobs, 432 succeeded, 3 failed; 438 attempts, 6 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
+MEASURED from 6 received log files: 490 logged jobs, 487 succeeded, 3 failed; 494 attempts, 7 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
 - AT169-2_m2 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_error_string = "UNKNOWN:Error received from peer ipv4: (gen_horse_builder_b.jsonl).
 - EN145-2 take 2: no reason filed (gen_knight_builder_b.jsonl).
 - AT179-3_m4 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_erro (gen_knight_builder_b.jsonl).

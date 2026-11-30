@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/kbb_PL-LB1-3.py
+script: r6/code/kbb_PL-LB1-3.py (imports game/research/round6/tools/back_plate.py and uses its own Sources, cutout, render and body_pixels, exactly as rounds mode renders LB1-3-phone-grey.png; only the rear source changes)
+inputs (Git HEAD of game/, b71fd41): references/drafts/round-6/clean/Rouge lite Game - Round 6 LB9-1 - Clean - 1254x1254.webp (the Phase III rear, Round 6 take LB9-1, landed: the entry's pass-in LR104); references/drafts/round-3/clean/Rouge lite Game - Round 3 KN1 - Clean - 1672x941.png (KN1 cut-out, selector KN1); references/drafts/round-3/clean/Rouge lite Game - Round 3 LA1 - Clean - 1672x941.png
+body ruler: back_plate.py's stored LB1-3 ruler BODY[0][1][2] = (0,1000),(0,1000), the full alpha box (rows 4 to 1210 of LB9-1's canvas)
+clean: r6/clean/PL-LB1-3_t1.webp is written by the script lossless and neutral (L replicated to RGB), the export the desk asked for on the other plates; clean6.py then finds it present.
+check: python3 r6/code/kbb_plate_check.py r6/gen/PL-LB1-3_t1.png

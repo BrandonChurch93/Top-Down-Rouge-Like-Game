@@ -1,0 +1,6 @@
+BY CODE
+Command: python3 r6/code/AT174-3_join.py   (run in /home/user/workspace/r6)
+Script: r6/code/AT174-3_join.py (record r6/tmp/pc/AT174-3_m15_c_t2.json, mask r6/tmp/pc/AT174-3_m15_c_t2_mask.png)
+Inputs: the drawn take r6/gen/AT174-3_m15_t2.png (prompt AT174-3_m15_t2.txt; 1671 x 941, resized to 1672 x 941 with LANCZOS) and the Round 5 base AT84-3 m5 clean (r6/refs/r5c/AT84-3/m5.jpg, 1672 x 941).
+Join: the remains mask (take differs from base by more than 22 on the 3 px blurred channel mean inside 420,280,1000,725; closed 15, filled, parts under 300 px dropped, grown 14 px) joined with the box 375,60,1065,805 with rounded corners (radius 60), which holds all of m5's badger, rack, kegs and torch with 40 px to spare. Inside: the take, blended to the base over the region's inner 40 px; outside: the base pixel exactly. Written as PNG and as lossless WebP (clean/AT174-3_m15_c_t2.webp, written by the script, not by clean6.py).
+Flags: join-by-code, lossless-join.

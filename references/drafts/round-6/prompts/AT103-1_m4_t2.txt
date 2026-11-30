@@ -1,0 +1,13 @@
+Edit image 1 to show a later moment of this boss's attack (moment 4). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 2 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack, ruin and shadow of the floor in the same place, the same light. The Brigand Quarrelmaster is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture. He stands on the same spot of ground as in image 1. Only the pose change below differs.
+
+RECOIL (image 2): image 2 is another attack of the same body, given only for how the bow recoils as a bolt leaves it: the bow jumps up a little in his hands, his feet stay down.
+
+BODY (image 3): image 3 is the Brigand Quarrelmaster's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+THE LINES: three straight pink Bolt lines leave the bow's mouth and run to the right edge of the picture. Each line is a narrow straight band with PARALLEL sides, the same width all the way along (about as wide as his hand), not a widening wedge. The upper line rises gently to the right edge at about a third of the way down the picture, with one bolt flying on it near the right edge; the middle line runs level to the right edge; the lower line falls gently to the right edge at a little below the middle of the picture.
+
+THE POSE, moment 4 (a release): one bolt has just left the bow; the bow kicks up a little in his hands with the recoil, as in image 2. His aim is as in image 1. His FEET: his two boots stand SIDE BY SIDE, apart to his left and right, LEVEL ACROSS THE PICTURE: the bottoms of both boots touch the ground on the same horizontal line of the picture, at the same height. Neither boot is nearer to us or further back than the other; neither leg is stepped forward, lifted or kicked. A square, braced stance, both soles flat on the ground.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

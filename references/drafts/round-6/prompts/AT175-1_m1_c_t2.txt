@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/hb_closed_handover_overlays.py AT175-1_m1r_t2 --verdict pass
+Input: AT175-1_m1r_t2
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX13-6_m1_c - Clean - 1179x2208.webp

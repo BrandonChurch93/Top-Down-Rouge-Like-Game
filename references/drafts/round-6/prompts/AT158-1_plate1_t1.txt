@@ -1,0 +1,5 @@
+BY CODE: python3 r6/code/kbb_arena_specs.py AT158-1
+script: r6/code/kbb_arena.py (library) and r6/code/kbb_arena_specs.py (card numbers)
+inputs: the LA8 clean floor via mark_paint floor_source/prepare_floor (r)
+what: top-down arena plate of the whole 16.00 L floor at 96.4 px per L, 5 panels in time order, marks painted with lay6.paint (danger colour on the mark layer only, no bodies), dashed 1179 x 2556 upright-phone box, 1 L scale bar.
+measured: rim 1544 px (16.017 L); every layer measured back from its own mask (record r6/tests/boxes/AT158-1_plate1_record.json).

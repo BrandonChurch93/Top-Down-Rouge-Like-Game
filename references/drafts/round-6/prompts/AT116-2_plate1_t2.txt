@@ -1,0 +1,6 @@
+BY CODE: python3 r6/code/takeover_strip_knight.py AT116-2
+Warm-ivory 3.20 L broken ring at upright-phone scale, Alpha 1.35 L, two Dire Wolves fully inside.
+r5/refs/cut3/EN22-1.png
+r5/refs/cut3/EN12-2.png
+game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png
+{"size": [1100, 760], "scale": 96.4, "dark_px": 6, "light_px": 3, "palette": "neutral", "mask_px": 18590, "outer_px": 12394, "pale_px": 6003, "overflow": 0, "contrast": {"p10_color": 4.81131649017334, "p10_grey": 4.797421455383301, "paired": 1.0, "paired_reach": 12.0, "n": 12394, "overflow": 0, "passed": true}, "center_px": [550, 375], "heading_deg": 0, "squash": 1.0, "ground": {"bounds_L": [[-3.205394190871369, 3.163900414937759], [-3.205394190871369, 3.1224066390041494]], "span_L": [6.369294605809128, 6.327800829875518], "touches_frame": false}, "projected_nominal_width_px": null, "flags": ["cue-not-in-tool"], "projection": "mark projected onto the strip's ground: px per L 96.4, squash 1", "ground_anchor_px": [550, 375], "changed_outside_mask_px": 0, "outer_ring_width_px": 615, "alpha_length_px": 130, "pack_lengths_px": [67, 67], "all_pack_extreme_corners_inside": true}
