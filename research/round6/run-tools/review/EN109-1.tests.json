@@ -1,0 +1,40 @@
+{
+  "tile": "EN109-1",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "body_value.py on LA3 (t2)",
+          "value": "body_grey 0.318, camo 13.5%",
+          "limit": "body_grey >= 0.40, camo <= 10%",
+          "pass": false
+        },
+        {
+          "what": "boathook height at nominal 1.70 L body (t2)",
+          "value": "2.156 L",
+          "limit": "2.20 L to 2.40 L",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py (t2)",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Rusted open pot-helm, single tall curved boathook, caged green lantern hung well above head",
+          "tick": true,
+          "note": "All 3 parts clean on t2 (better: 2)."
+        }
+      ],
+      "build": [],
+      "line": "Fault on EN109-1_t2 (grey 0.318, camo 13.5%, hook 2.156 L); take 2 is better (closed)."
+    }
+  ]
+}

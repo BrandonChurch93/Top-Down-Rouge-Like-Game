@@ -1,0 +1,28 @@
+{
+  "tile": "AT168-2",
+  "by": "painter_ef",
+  "at": "10:45 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "AT168-2_bolt_wall.py --preview",
+          "value": "12 slots (10 lit 20px, empty 5 & 8 = 1.7691L at 5.25L), body_danger=0, edges p10 3.28/3.29 paired 1.0",
+          "limit": "pass_local=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "10 strokes reach ring wall, 2 safe gaps clean, EN124-2 t2 body untouched",
+          "tick": true,
+          "note": "Verified on plate1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT168-2_plate1_t1 M4 Bolt Wall (pass_local=True, 10 strokes + 2 gaps 1.769L, 0 body danger)."
+    }
+  ]
+}

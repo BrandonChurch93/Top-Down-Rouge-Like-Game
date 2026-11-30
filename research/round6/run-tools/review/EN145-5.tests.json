@@ -1,0 +1,54 @@
+{
+  "tile": "EN145-5",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.013,
+            0.135,
+            0.063
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.023,
+            0.167,
+            0.082
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Two chimneys clearly spaced with separate vents."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.023, added 0.167, lost 0.082. Two chimneys clearly spaced with separate vents. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

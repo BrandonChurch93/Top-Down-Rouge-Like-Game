@@ -1,0 +1,24 @@
+{
+  "tile": "PL-LB1-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:16:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent back_plate.render, native dimensions and clean decode",
+          "value": "MEASURED 293−81 = 212 px; KN1 165×91; all 191,730 plate pixels neutral RGB (channel spread 0), zero differing RGB pixels versus lossless native replay.",
+          "limit": "212 px, 165×91, grey",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {"item": "Closer boot, bare head and full weapon inside crop; the older plate is retained separately.", "tick": true}
+      ],
+      "build": [],
+      "line": "MEASURED 212 px body, 165×91 KN1, exact grayscale WebP equal to native; closer boot, head and weapon intact. Explicit LR104 pass-in uses LB9-1; old plate is unchanged."
+    }
+  ]
+}

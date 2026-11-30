@@ -1,0 +1,196 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI25-2_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Continue",
+   "box": [
+    507,
+    951,
+    926,
+    1036
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1356,
+    52,
+    1414,
+    106
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "One weapon slot freed",
+   "box": [
+    477,
+    831,
+    613,
+    882
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    83,
+    67,
+    171,
+    93
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "desc line",
+   "box": [
+    553,
+    668,
+    880,
+    694
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Spiked Flail + Fireball",
+   "box": [
+    593,
+    760,
+    839,
+    789
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion summary with Continue",
+ "marked_on": "grid view at scale 0.864",
+ "measured": {
+  "pic": "UI25-2_m4",
+  "tile": "UI25-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI25-2_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Continue",
+    "box": [
+     507,
+     951,
+     926,
+     1036
+    ],
+    "px": [
+     419,
+     85
+    ],
+    "pt": [
+     296.3,
+     60.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1356,
+     52,
+     1414,
+     106
+    ],
+    "px": [
+     58,
+     54
+    ],
+    "pt": [
+     41.0,
+     38.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "One weapon slot freed",
+    "box": [
+     477,
+     831,
+     613,
+     882
+    ],
+    "cap_pt": 11.0,
+    "type_pt": 15.8,
+    "cap_px": 15.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     83,
+     67,
+     171,
+     93
+    ],
+    "cap_pt": 12.2,
+    "type_pt": 17.5,
+    "cap_px": 17.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "desc line",
+    "box": [
+     553,
+     668,
+     880,
+     694
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Spiked Flail + Fireball",
+    "box": [
+     593,
+     760,
+     839,
+     789
+    ],
+    "cap_pt": 12.0,
+    "type_pt": 17.2,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause"
+  ],
+  "pass": false,
+  "notes": "fusion summary with Continue"
+ }
+}

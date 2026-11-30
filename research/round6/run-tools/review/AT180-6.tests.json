@@ -1,0 +1,28 @@
+{
+  "tile": "AT180-6",
+  "by": "painter_ef",
+  "at": "11:55 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "hb_veteran_pair.py AT180-6 --preview",
+          "value": "3x 216x138px rings, 96px spacing, 120px overlap, p10 3.27-3.35/3.29-3.34 paired 1.0, hands=4600px, body_danger=0",
+          "limit": "passed=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Three 216 px overlapping landing rings, single drowned-hands cluster in first ring, pose keys untouched",
+          "tick": true,
+          "note": "All verified on plate1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: Three-Ring Snare plate1 (three 216 px rings at 96 px spacing / 120 px overlap, single hands cluster, contrast passed)."
+    }
+  ]
+}

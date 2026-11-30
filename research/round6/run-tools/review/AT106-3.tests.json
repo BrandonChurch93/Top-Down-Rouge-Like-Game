@@ -1,0 +1,30 @@
+{
+  "tile": "AT106-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "One forward warning opening 130.25° to 2.490 L; measured fill .041/.361/1.0, then live; no exact danger pixels outside the mask. Original cues remain shown unchanged.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT106-3_plate1_t1: lossless native RGB exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "One forward warning opening 130.25° to 2.490 L; measured fill .041/.361/1.0, then live; no exact danger pixels outside the mask. Original cues remain shown unchanged."
+    }
+  ]
+}

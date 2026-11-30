@@ -1,0 +1,74 @@
+{
+  "tile": "AT134-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:35:33-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m3 revision 1: four centre offsets vs m2 only",
+          "value": {
+            "literal": [
+              0.46,
+              10.23,
+              3.13,
+              0.1
+            ],
+            "occlusion_aware": [
+              0.45,
+              12.25,
+              7.42,
+              0.11
+            ]
+          },
+          "limit": "Each ≤10 px",
+          "pass": false,
+          "historical": true
+        },
+        {
+          "what": "m4 revision 1: four centre offsets vs m2 only",
+          "value": {
+            "literal": [
+              0.46,
+              6.87,
+              2.78,
+              0.1
+            ],
+            "occlusion_aware": [
+              0.45,
+              8.27,
+              7.42,
+              0.11
+            ]
+          },
+          "limit": "Each ≤10 px",
+          "pass": true
+        },
+        {
+          "what": "m3 revision 2: four centre offsets vs m2 only",
+          "value": {
+            "literal": [
+              0.46,
+              2.19,
+              3.13,
+              0.1
+            ],
+            "occlusion_aware": [
+              0.45,
+              0.42,
+              7.42,
+              0.11
+            ]
+          },
+          "limit": "Each ≤10 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Pass on selected code versions: m3 t2 and m4 t1 both have four rifts within 10 px against m2 alone, exact q92 replay, and zero outside-mask or kept-body changes. Historical m3 t1 fault retained; t2 is a code revision, not a generator call."
+    }
+  ]
+}

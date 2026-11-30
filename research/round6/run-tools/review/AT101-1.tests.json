@@ -1,0 +1,48 @@
+{
+  "tile": "AT101-1",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Laid lane width across lane (unsquashed /0.57)",
+          "value": "1.907 L (+0.4%)",
+          "limit": "1.90 L +/-5%",
+          "pass": true
+        },
+        {
+          "what": "Old drawn-lane danger px outside laid mask",
+          "value": "0 on m1-m5",
+          "limit": "0 px",
+          "pass": true
+        },
+        {
+          "what": "Body pixels changed",
+          "value": "0 on m1-m5",
+          "limit": "0 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Laid FX6-3 lane crisp and progressive on m1-m5, body untouched",
+          "tick": true,
+          "note": "All 5 pass; faint old pale inner rim under fill noted as named leftover"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT101-1_m1..m5_c_t1 width 1.907 L (+0.4%), 0 old danger px outside mask, 0 body px changed."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT101-1_m3_t1 (ram iron cap in front of chest pointing down lane)."
+    }
+  ]
+}

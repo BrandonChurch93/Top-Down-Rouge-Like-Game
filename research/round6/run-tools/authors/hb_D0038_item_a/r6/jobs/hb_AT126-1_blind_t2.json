@@ -1,0 +1,28 @@
+[
+  {
+    "pic": "AT126-1_m1a",
+    "take": 2,
+    "prompt_file": "r6/prompts/AT126-1_m1a_t2.txt",
+    "filename": "r6/gen/AT126-1_m1a_t2",
+    "images": [
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp",
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp",
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp"
+    ],
+    "aspect_ratio": "16:9",
+    "background": "opaque"
+  },
+  {
+    "pic": "AT126-1_m1b",
+    "take": 2,
+    "prompt_file": "r6/prompts/AT126-1_m1b_t2.txt",
+    "filename": "r6/gen/AT126-1_m1b_t2",
+    "images": [
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp",
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp",
+      "/home/user/workspace/game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp"
+    ],
+    "aspect_ratio": "16:9",
+    "background": "opaque"
+  }
+]

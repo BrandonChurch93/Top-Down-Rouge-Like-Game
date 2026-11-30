@@ -1,0 +1,46 @@
+{
+  "tile": "EN108-1",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "boss_separation.py XOR vs EN15-3 (t2)",
+          "value": "0.579",
+          "limit": ">= 0.45",
+          "pass": true
+        },
+        {
+          "what": "body_value.py on LA3 (t2)",
+          "value": "camo 2.8%",
+          "limit": "<= 10%",
+          "pass": true
+        },
+        {
+          "what": "wingspan / torso geometry (t2)",
+          "value": "swept-back projection unsubstantiated",
+          "limit": "2.30-2.50 L span / 1.50-1.70 L torso",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py (t2)",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Spiked thorax crown, lance proboscis, plum-black sac with clasped peat clot",
+          "tick": true,
+          "note": "All 3 boss parts crisp on t2 (better: 2)."
+        }
+      ],
+      "build": [],
+      "line": "Fault on EN108-1_t2 (XOR 0.579 & camo 2.8% pass; swept-wing span unsubstantiated); take 2 is better (closed)."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "tile": "AT155-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:06:15-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Warning/live inverse dimensions L (length × width)",
+          "value": [
+            5.975,
+            1.006
+          ],
+          "limit": "<=6 L length; 1 L nominal width",
+          "pass": true
+        },
+        {
+          "what": "Warning/live overlap with copy envelope",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Recovery active mark pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "True mirror origin and live mark under glass; neutral recovery",
+          "tick": true,
+          "note": "Compared with AT65-2 m1/m3 and passed bare AT155-2 m2. Live mark visually starts at mirror mouth, remains well away from the off-axis copy and disappears in the recovery."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: warning and live masks each 92,354 px and 5.975 × 1.006 L at 163 px/L, squat 0.60; ghost overlap 0; no clipping/overflow. Live begins at the real mirror and reads behind preserved glass; neutral shatter only in recovery. STATED times: live at 0.00 s, clear at 1.25 s."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "One held mirror; opposite hand aims wand across it; no vertical wand behind true shoulder or clipping",
+          "tick": true,
+          "note": "Low mirror supported by opposite hand; bright wand tip crosses its near rim and visible glass. Both props intact and fully inside frame; only the true Queen aims. The separately laid Bolt is not part of this picture tick."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Masked/mark-free strike key passes the wand-across-glass test. #1 Bolt remains for code."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "tile": "UI69-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-3_m1_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 18.2 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-3_m2_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 15.3 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-3_m3_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 20.5 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": true
+        },
+        {
+          "what": "UI69-3_m4_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 19.8 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-3_m5_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 19.1 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": true
+        },
+        {
+          "what": "UI69-3_m5_c t2: verm.py replay",
+          "value": {
+            "dE76": [
+              44.2,
+              51.9
+            ],
+            "contrast": 6.87
+          },
+          "limit": "dE76 ≥28 and label contrast ≥4.5",
+          "pass": true
+        },
+        {
+          "what": "UI69-3_m6_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 17.0 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-3_m7_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 17.7 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-3_m8_c t2: independent boxes6.py replay",
+          "value": "MEASURED 794×1741, ratio 0.4561; minimum measured type 17.4 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-3_m5_c: CANCEL is visibly focused.",
+          "tick": true
+        },
+        {
+          "item": "UI69-3_m8_c: Import/Delete disabled.",
+          "tick": true
+        },
+        {
+          "item": "UI69-3_m1_c: 48×48 pt touch floor: BACK 101.5×36.6 pt, Sound 108.9×45.5 pt, Display 105.4×45.5 pt, Danger Marks 110.4×45.5 pt, Controls 108.9×45.5 pt, Gameplay 107.4×45.5 pt, Save 109.9×45.5 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-3_m2_c: 48×48 pt touch floor: CANCEL 162.8×47.5 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-3_m4_c: 48×48 pt touch floor: CONTINUE 154.9×47.0 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-3_m6_c: 48×48 pt touch floor: BACK 99.0×32.7 pt, Retry save 159.9×38.1 pt, Export code 161.9×38.1 pt, Sound 108.4×44.5 pt, Display 110.9×44.5 pt, Danger Marks 109.4×44.5 pt, Controls 109.4×46.5 pt, Gameplay 109.4×46.5 pt, Save 109.4×46.5 pt, Big hits stepper 148.5×39.6 pt, On toggle 103.9×38.6 pt, 100 stepper 150.0×39.6 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-3_m7_c: 48×48 pt touch floor: BACK 99.0×35.1 pt, Sound 108.4×41.1 pt, Display 107.9×41.1 pt, Danger Marks 109.9×41.1 pt, Controls 107.4×39.1 pt, Gameplay 107.9×39.1 pt, Save 110.4×41.1 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-3_m8_c: 48×48 pt touch floor: BACK 99.0×35.1 pt, Sound 108.4×41.1 pt, Display 107.9×41.1 pt, Danger Marks 109.9×41.1 pt, Controls 107.4×39.1 pt, Gameplay 107.9×39.1 pt, Save 110.4×41.1 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-3_m1_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 18.2 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.512/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Terminal after the one drawn retake; show draw 1 with its fault. UI69-3_m2_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 15.3 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.279/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Terminal after the one drawn retake; show draw 2 with its fault. UI69-3_m3_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 20.5 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.100/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). UI69-3_m4_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 19.8 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.039/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Terminal after the one drawn retake; show draw 2 with its fault. UI69-3_m5_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 19.1 pt. MEASURED dE76 44.2/51.9 versus reference/on-frame seal, 6.87:1 behind label. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.137/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). UI69-3_m6_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 17.0 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.560/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Terminal after the one drawn retake; show draw 2 with its fault. UI69-3_m7_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 17.7 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.519/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Terminal after the one drawn retake; show draw 2 with its fault. UI69-3_m8_c: MEASURED 794×1741, ratio 0.4561; minimum measured type 17.4 pt. STATED crop revision 1 of drawn take 2, source rows [120,1861); MEASURED decoded registration mean absolute RGB difference 1.427/255 after matching crop and q92 re-encode, removed bands are sky/ground only on inspection; exact native proof UNKNOWN (no raw PNG). Import and Delete are visibly disabled; Export and Credits stay active. Terminal after the one drawn retake; show draw 1 with its fault."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI43-1_m5_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    38,
+    27,
+    138,
+    93
+   ]
+  },
+  {
+   "name": "ARMOURY tab",
+   "box": [
+    668,
+    27,
+    960,
+    91
+   ]
+  },
+  {
+   "name": "BESTIARY tab",
+   "box": [
+    977,
+    27,
+    1280,
+    91
+   ]
+  },
+  {
+   "name": "ACHIEVEMENTS tab",
+   "box": [
+    1300,
+    27,
+    1640,
+    91
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ACHIEVEMENTS tab label",
+   "box": [
+    1339,
+    40,
+    1609,
+    76
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "BESTIARY tab label",
+   "box": [
+    1036,
+    40,
+    1226,
+    76
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 1 of 3 label",
+   "box": [
+    136,
+    770,
+    310,
+    806
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Banner Reversal phase name",
+   "box": [
+    800,
+    817,
+    1128,
+    853
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "BORDERLAND KEEP",
+   "box": [
+    1216,
+    441,
+    1579,
+    482
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "lore line 1",
+   "box": [
+    1205,
+    537,
+    1598,
+    576
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan: control sizes listed, not tested. Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate, and the three phase cards (read as display). Titles and CODEX are far larger than the boxed text and are not boxed. Lord entry, Castellan Vane, three phases.",
+ "marked_on": "grid view at 1x to 4x, rim edges checked by eye",
+ "measured": {
+  "pic": "UI43-1_m5",
+  "tile": "UI43-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI43-1_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     38,
+     27,
+     138,
+     93
+    ],
+    "px": [
+     100,
+     66
+    ],
+    "pt": [
+     114.9,
+     75.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "ARMOURY tab",
+    "box": [
+     668,
+     27,
+     960,
+     91
+    ],
+    "px": [
+     292,
+     64
+    ],
+    "pt": [
+     335.5,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "BESTIARY tab",
+    "box": [
+     977,
+     27,
+     1280,
+     91
+    ],
+    "px": [
+     303,
+     64
+    ],
+    "pt": [
+     348.2,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "ACHIEVEMENTS tab",
+    "box": [
+     1300,
+     27,
+     1640,
+     91
+    ],
+    "px": [
+     340,
+     64
+    ],
+    "pt": [
+     390.7,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "ACHIEVEMENTS tab label",
+    "box": [
+     1339,
+     40,
+     1609,
+     76
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BESTIARY tab label",
+    "box": [
+     1036,
+     40,
+     1226,
+     76
+    ],
+    "cap_pt": 29.9,
+    "type_pt": 42.7,
+    "cap_px": 26.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 1 of 3 label",
+    "box": [
+     136,
+     770,
+     310,
+     806
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Banner Reversal phase name",
+    "box": [
+     800,
+     817,
+     1128,
+     853
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BORDERLAND KEEP",
+    "box": [
+     1216,
+     441,
+     1579,
+     482
+    ],
+    "cap_pt": 32.2,
+    "type_pt": 46.0,
+    "cap_px": 28.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "lore line 1",
+    "box": [
+     1205,
+     537,
+     1598,
+     576
+    ],
+    "cap_pt": 26.4,
+    "type_pt": 37.8,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan: control sizes listed, not tested. Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate, and the three phase cards (read as display). Titles and CODEX are far larger than the boxed text and are not boxed. Lord entry, Castellan Vane, three phases."
+ }
+}

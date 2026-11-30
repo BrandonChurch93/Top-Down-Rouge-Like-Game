@@ -1,0 +1,15 @@
+{
+  "tile": "UI78-3",
+  "by": "painter_ef",
+  "at": "10:18 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (t2): shape 0.4615 PASS; Back/chips 46.1 pt, count 15.8 pt (better: 2)."
+    }
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "tile": "UI71-3",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:07:24-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "m1: Named touch controls",
+          "value": [
+            [
+              "BACK",
+              [
+                96.5,
+                35.1
+              ]
+            ],
+            [
+              "Seal 1",
+              [
+                43.6,
+                41.6
+              ]
+            ],
+            [
+              "Seal 2",
+              [
+                43.6,
+                41.6
+              ]
+            ],
+            [
+              "Seal 3",
+              [
+                43.6,
+                41.6
+              ]
+            ],
+            [
+              "Seal 4",
+              [
+                47.0,
+                45.5
+              ]
+            ],
+            [
+              "Seal 6",
+              [
+                47.0,
+                46.5
+              ]
+            ],
+            [
+              "Seal 7",
+              [
+                47.0,
+                45.5
+              ]
+            ],
+            [
+              "Seal 8",
+              [
+                47.5,
+                46.0
+              ]
+            ],
+            [
+              "Seal 9",
+              [
+                47.0,
+                47.0
+              ]
+            ],
+            [
+              "Seal 10",
+              [
+                50.5,
+                46.0
+              ]
+            ]
+          ],
+          "limit": "48×48 pt",
+          "pass": false
+        },
+        {
+          "what": "m1: Frame",
+          "value": [
+            794,
+            1741
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m1: Scored text",
+          "value": 14.1,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m1: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.168,
+            "contrast": 0.432,
+            "edges": 0.301,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-3_m1_t1.webp": false,
+            "UI36-3_m1_t2.webp": false,
+            "UI36-3_m1_t3.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m1: Two found-weapon badge contrast reads",
+          "value": [
+            17.03,
+            15.93
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        },
+        {
+          "what": "m2: Named touch controls",
+          "value": [
+            [
+              "BACK",
+              [
+                94.5,
+                31.7
+              ]
+            ],
+            [
+              "Seal 1",
+              [
+                43.6,
+                42.6
+              ]
+            ],
+            [
+              "Seal 2",
+              [
+                43.6,
+                41.1
+              ]
+            ],
+            [
+              "Seal 3",
+              [
+                46.5,
+                45.5
+              ]
+            ],
+            [
+              "Seal 4",
+              [
+                44.1,
+                43.1
+              ]
+            ],
+            [
+              "Seal 5",
+              [
+                46.0,
+                48.0
+              ]
+            ],
+            [
+              "Seal 6",
+              [
+                46.5,
+                45.5
+              ]
+            ],
+            [
+              "Seal 7",
+              [
+                47.0,
+                45.5
+              ]
+            ],
+            [
+              "Seal 8",
+              [
+                46.5,
+                45.5
+              ]
+            ],
+            [
+              "Seal 9",
+              [
+                44.5,
+                45.5
+              ]
+            ]
+          ],
+          "limit": "48×48 pt",
+          "pass": false
+        },
+        {
+          "what": "m2: Frame",
+          "value": [
+            794,
+            1741
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m2: Scored text",
+          "value": 16.0,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m2: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.19,
+            "contrast": 0.529,
+            "edges": 0.369,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-3_m2_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m2: Two found-weapon badge contrast reads",
+          "value": [
+            17.35,
+            16.61
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        },
+        {
+          "what": "m3: Named touch controls",
+          "value": [
+            [
+              "BACK",
+              [
+                94.5,
+                32.2
+              ]
+            ],
+            [
+              "Seal 1",
+              [
+                44.1,
+                42.6
+              ]
+            ],
+            [
+              "Seal 2",
+              [
+                44.5,
+                41.6
+              ]
+            ],
+            [
+              "Seal 3",
+              [
+                44.1,
+                42.1
+              ]
+            ],
+            [
+              "Seal 4",
+              [
+                47.0,
+                45.5
+              ]
+            ],
+            [
+              "Seal 6",
+              [
+                49.0,
+                46.0
+              ]
+            ],
+            [
+              "Seal 7",
+              [
+                48.0,
+                46.0
+              ]
+            ],
+            [
+              "Seal 9",
+              [
+                48.0,
+                46.5
+              ]
+            ]
+          ],
+          "limit": "48×48 pt",
+          "pass": false
+        },
+        {
+          "what": "m3: Frame",
+          "value": [
+            794,
+            1741
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m3: Scored text",
+          "value": 16.3,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m3: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.212,
+            "contrast": 0.542,
+            "edges": 0.359,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-3_m3_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m3: Two found-weapon badge contrast reads",
+          "value": [
+            16.55,
+            16.67
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        },
+        {
+          "what": "m4: Named touch controls",
+          "value": [
+            [
+              "BACK",
+              [
+                90.6,
+                29.7
+              ]
+            ],
+            [
+              "Seal 1",
+              [
+                46.0,
+                41.6
+              ]
+            ],
+            [
+              "Seal 2",
+              [
+                44.5,
+                40.6
+              ]
+            ],
+            [
+              "Seal 3",
+              [
+                45.0,
+                41.1
+              ]
+            ],
+            [
+              "Seal 4",
+              [
+                45.0,
+                42.1
+              ]
+            ],
+            [
+              "Seal 5",
+              [
+                45.5,
+                40.6
+              ]
+            ],
+            [
+              "Seal 6",
+              [
+                45.5,
+                41.6
+              ]
+            ],
+            [
+              "Seal 7",
+              [
+                44.5,
+                40.1
+              ]
+            ],
+            [
+              "Seal 8",
+              [
+                44.5,
+                41.1
+              ]
+            ],
+            [
+              "Seal 9",
+              [
+                45.0,
+                40.6
+              ]
+            ],
+            [
+              "Seal 10",
+              [
+                46.5,
+                47.5
+              ]
+            ]
+          ],
+          "limit": "48×48 pt",
+          "pass": false
+        },
+        {
+          "what": "m4: Frame",
+          "value": [
+            794,
+            1741
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m4: Scored text",
+          "value": 16.1,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Pure crop retains intact wax crest, controls and lower panel. Rows [114, 1855], decoded MAD 1.863/255. Native PNG was not delivered; exact native decode UNKNOWN.",
+          "tick": true
+        },
+        {
+          "item": "Pure crop retains intact wax crest, controls and lower panel. Rows [71, 1812], decoded MAD 2.066/255. Native PNG was not delivered; exact native decode UNKNOWN.",
+          "tick": true
+        },
+        {
+          "item": "Level 5 still locked; no START.",
+          "tick": true
+        },
+        {
+          "item": "Pure crop retains intact wax crest, controls and lower panel. Rows [68, 1809], decoded MAD 1.562/255. Native PNG was not delivered; exact native decode UNKNOWN.",
+          "tick": true
+        },
+        {
+          "item": "Pure crop retains intact wax crest, controls and lower panel. Rows [111, 1852], decoded MAD 2.415/255. Native PNG was not delivered; exact native decode UNKNOWN.",
+          "tick": true
+        },
+        {
+          "item": "Better t2 despite 11 undersize controls vs t1's 10: t2 fits the prescribed frame without cutting the wax crest or panel trim. Neither passed touch.",
+          "tick": true
+        },
+        {
+          "item": "Under-floor controls: BACK 96.5×35.1 pt, Seal 1 43.6×41.6 pt, Seal 2 43.6×41.6 pt, Seal 3 43.6×41.6 pt, Seal 4 47.0×45.5 pt, Seal 6 47.0×46.5 pt, Seal 7 47.0×45.5 pt, Seal 8 47.5×46.0 pt, Seal 9 47.0×47.0 pt, Seal 10 50.5×46.0 pt.",
+          "tick": false
+        },
+        {
+          "item": "Under-floor controls: BACK 94.5×31.7 pt, Seal 1 43.6×42.6 pt, Seal 2 43.6×41.1 pt, Seal 3 46.5×45.5 pt, Seal 4 44.1×43.1 pt, Seal 5 46.0×48.0 pt, Seal 6 46.5×45.5 pt, Seal 7 47.0×45.5 pt, Seal 8 46.5×45.5 pt, Seal 9 44.5×45.5 pt.",
+          "tick": false
+        },
+        {
+          "item": "Under-floor controls: BACK 94.5×32.2 pt, Seal 1 44.1×42.6 pt, Seal 2 44.5×41.6 pt, Seal 3 44.1×42.1 pt, Seal 4 47.0×45.5 pt, Seal 6 49.0×46.0 pt, Seal 7 48.0×46.0 pt, Seal 9 48.0×46.5 pt.",
+          "tick": false
+        },
+        {
+          "item": "Under-floor controls: BACK 90.6×29.7 pt, Seal 1 46.0×41.6 pt, Seal 2 44.5×40.6 pt, Seal 3 45.0×41.1 pt, Seal 4 45.0×42.1 pt, Seal 5 45.5×40.6 pt, Seal 6 45.5×41.6 pt, Seal 7 44.5×40.1 pt, Seal 8 44.5×41.1 pt, Seal 9 45.0×40.6 pt, Seal 10 46.5×47.5 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "All four pure retake crops fit the upright frame and keep the original layouts; touch remains terminal on all four. Scored crops are shown with their faults."
+    }
+  ]
+}

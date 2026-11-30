@@ -1,0 +1,22 @@
+{
+  "tile": "AT109-1",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "Rear cone reach 3.014 L, sampled opening 120.027°, fixed footprint and 0/50/100% tell keys with separate swing.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: Rear cone reach 3.014 L, sampled opening 120.027°, fixed footprint and 0/50/100% tell keys with separate swing."
+    }
+  ],
+  "at": "2026-11-29T22:09:03-07:00"
+}

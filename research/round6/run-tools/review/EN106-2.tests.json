@@ -1,0 +1,40 @@
+{
+  "tile": "EN106-2",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "boss_separation.py XOR vs EN13-3 (t2)",
+          "value": "0.501",
+          "limit": ">= 0.45",
+          "pass": true
+        },
+        {
+          "what": "body_value.py on LA2 (t2)",
+          "value": "body_grey 0.479, camo 17.4%",
+          "limit": "body_grey >= 0.50, camo <= 10%",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py (t2)",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Concave moon-pale face disc with broken-horn tufts, bark talon guards, deadfall log",
+          "tick": true,
+          "note": "All 3 boss parts clear on t2 (better: 2)."
+        }
+      ],
+      "build": [],
+      "line": "Fault on EN106-2_t2 (XOR 0.501 pass; grey 0.479 < 0.50, camo 17.4% > 10%); take 2 is better (closed)."
+    }
+  ]
+}

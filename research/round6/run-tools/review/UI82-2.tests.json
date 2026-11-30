@@ -1,0 +1,23 @@
+{
+  "tile": "UI82-2",
+  "by": "painter_ef",
+  "at": "10:18 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (m1_t1): 2.1667, BACK 48.5 pt, all 18 text boxes pass (kept ABANDON 46.6 pt)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (m2_t2): 2.1667, all captions >= 11.9 pt (kept BACK/RESUME/ABANDON per LR141)."
+    }
+  ]
+}

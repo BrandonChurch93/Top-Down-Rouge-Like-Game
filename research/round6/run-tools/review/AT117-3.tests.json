@@ -1,0 +1,22 @@
+{
+  "tile": "AT117-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Both native replays and q92 decodes agree. Independent minimum-area rectangle on deprojected mask: 4.26165 length/width on both; 0 active leading pixels outside lock.",
+          "limit": "Mask and minimum-area rectangle ratio 4.22 within a third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Both native replays and q92 decodes agree. Independent minimum-area rectangle on deprojected mask: 4.26165 length/width on both; 0 active leading pixels outside lock."
+    }
+  ]
+}

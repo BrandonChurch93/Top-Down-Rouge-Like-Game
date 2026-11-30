@@ -1,0 +1,61 @@
+{
+  "tile": "UI80-1",
+  "by": "painter_ef",
+  "at": "12:19 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.7768 (1672x941)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('CANCEL', [400.8, 88.4], None), ('BUY', [396.2, 88.4], None)]; text=[('Heading BUY Pyre Nova?', 70.2, True), ('Found weapon line', 34.4, True), ('No-refund line', 29.5, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "boxes6 fails=[], touch 88.4 pt, type 29.5 pt, copy/no-refund line clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI80-1_m2_t1 \u2014 boxes6 fails=[], touch 88.4 pt, type 29.5 pt, copy/no-refund line clean."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.7768 (1672x941)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('BACK', [388.1, 75.8], None)]; text=[('Heading Giant Boar', 58.2, True), ('Beat Castellan Vane', 42.0, True), ('Stage and level', 45.9, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "boxes6 fails=[], touch 75.8 pt, type 42.0 pt, copy/lock prompt clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI80-1_m4_t1 \u2014 boxes6 fails=[], touch 75.8 pt, type 42.0 pt, copy/lock prompt clean."
+    }
+  ]
+}

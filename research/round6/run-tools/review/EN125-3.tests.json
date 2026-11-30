@@ -1,0 +1,36 @@
+{
+  "tile": "EN125-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:40:01-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Rebuilt same-floor named cue check",
+          "value": [
+            171,
+            376
+          ],
+          "limit": "Patch at least 12 px",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "8/714026 (0.001%)",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "T2 has two distinct projecting chest cones at 148 px; bowl and separator clear. Grey 0.457. Minimum native margin 35 px, above 8.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED t2 passes the chest spikes, bowl, 2×6 dark separator, body grey and ≥8 px margins. Cue 171/376 and 8/714026 near-danger pass; t1 failure retained in history."
+    }
+  ]
+}

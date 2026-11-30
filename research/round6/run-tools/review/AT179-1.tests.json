@@ -1,0 +1,42 @@
+{
+  "tile": "AT179-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:26:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Orange-fire pixels inside x260..840/y140..470, clean m4 versus clean m3",
+          "value": [
+            0,
+            9
+          ],
+          "limit": "m4 <= m3",
+          "pass": true
+        },
+        {
+          "what": "Danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "zero re-ignited lance blade or visor glow",
+          "tick": true,
+          "note": "Both dark and no painted glow."
+        },
+        {
+          "item": "with dark ash smoke rising from the chest",
+          "tick": true,
+          "note": "Visible overlapping sternum and continuing upward."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: delivered clean m4 has 0 orange pixels within the prescribed box versus 9 in clean m3. Dark ash smoke rises from chest; visor and lance are unlit. Raw author PNG had 10 qualifying inherited wall pixels, none on the foreground. Delivery WebP is the reviewed take."
+    }
+  ]
+}

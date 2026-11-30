@@ -1,0 +1,91 @@
+{
+  "tile": "UI75-1",
+  "by": "painter_ef",
+  "at": "11:36 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m1_t1): boxes6 fails=[], clean Store Layout B."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m2_t1): boxes6 fails=[], clean Store Layout B."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m3_t1): boxes6 fails=[], clean Store Layout B."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m4_t1): boxes6 fails=[], clean Store Layout B."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m5_t1): boxes6 fails=[], clean Store Layout B."
+    },
+    {
+      "n": 6,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI75-1_m6_t1): boxes6 fails=[], clean Store Layout B."
+    }
+  ]
+}

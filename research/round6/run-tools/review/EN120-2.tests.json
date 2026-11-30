@@ -1,0 +1,36 @@
+{
+  "tile": "EN120-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "stronger_cue_check.py --phone exact same-floor masks",
+          "value": [
+            1768,
+            2656
+          ],
+          "limit": "Patch ≥12 px at both scales",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/843363",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Hand-tagged shell-relative image check at a common native scale estimates about 1.3–1.4× the selected sphere, below 2×. T2 does have four-plus corners and floor visible between the separate hind legs.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Hand-tagged shell-relative image check at a common native scale estimates about 1.3–1.4× the selected sphere, below 2×. T2 does have four-plus corners and floor visible between the separate hind legs. Palette replay 0/843363 near-danger."
+    }
+  ]
+}

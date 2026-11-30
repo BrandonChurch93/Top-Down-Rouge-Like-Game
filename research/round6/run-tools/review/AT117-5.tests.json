@@ -1,0 +1,22 @@
+{
+  "tile": "AT117-5",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Native replay and q92 decode agree. Each perpendicular 2.20007 L arm / 3.00 L first-stage comparison = 0.73336; no mark overflow.",
+          "limit": "Arm/Stage 1 span 0.73 within a third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Native replay and q92 decode agree. Each perpendicular 2.20007 L arm / 3.00 L first-stage comparison = 0.73336; no mark overflow."
+    }
+  ]
+}

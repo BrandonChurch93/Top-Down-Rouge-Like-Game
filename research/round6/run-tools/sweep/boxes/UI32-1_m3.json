@@ -1,0 +1,222 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI32-1_m3_t2.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Settings gear",
+   "box": [
+    1538,
+    26,
+    1646,
+    112
+   ]
+  },
+  {
+   "name": "RESUME card",
+   "box": [
+    86,
+    333,
+    686,
+    612
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    102,
+    642,
+    674,
+    746
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "DUSK KNIGHT title lettering",
+   "box": [
+    74,
+    168,
+    716,
+    246
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "MAIN MENU secondary action label",
+   "box": [
+    237,
+    666,
+    556,
+    714
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "RESUME primary action label",
+   "box": [
+    381,
+    370,
+    616,
+    422
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Level 4: smallest saved-ride metadata",
+   "box": [
+    382,
+    496,
+    492,
+    526
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Returning Title with a saved ride. The map thumbnail and metadata are inside the one RESUME control. Original marked as having a UI67-1 entry in the hand-out.",
+ "measured": {
+  "pic": "UI32-1_m3",
+  "tile": "UI32-1",
+  "entry_tag": "has an entry (UI67-1)",
+  "device": "computer",
+  "file": "r5/clean/UI32-1_m3_t2.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Settings gear",
+    "box": [
+     1538,
+     26,
+     1646,
+     112
+    ],
+    "px": [
+     108,
+     86
+    ],
+    "pt": [
+     124.0,
+     98.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "RESUME card",
+    "box": [
+     86,
+     333,
+     686,
+     612
+    ],
+    "px": [
+     600,
+     279
+    ],
+    "pt": [
+     689.0,
+     320.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     102,
+     642,
+     674,
+     746
+    ],
+    "px": [
+     572,
+     104
+    ],
+    "pt": [
+     656.8,
+     119.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "DUSK KNIGHT title lettering",
+    "box": [
+     74,
+     168,
+     716,
+     246
+    ],
+    "cap_pt": 75.3,
+    "type_pt": 107.6,
+    "cap_px": 65.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "MAIN MENU secondary action label",
+    "box": [
+     237,
+     666,
+     556,
+     714
+    ],
+    "cap_pt": 41.7,
+    "type_pt": 59.5,
+    "cap_px": 36.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "RESUME primary action label",
+    "box": [
+     381,
+     370,
+     616,
+     422
+    ],
+    "cap_pt": 45.9,
+    "type_pt": 65.6,
+    "cap_px": 40.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level 4: smallest saved-ride metadata",
+    "box": [
+     382,
+     496,
+     492,
+     526
+    ],
+    "cap_pt": 24.7,
+    "type_pt": 35.3,
+    "cap_px": 21.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Returning Title with a saved ride. The map thumbnail and metadata are inside the one RESUME control. Original marked as having a UI67-1 entry in the hand-out."
+ }
+}

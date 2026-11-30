@@ -1,0 +1,24 @@
+{
+  "tile": "EN98-2",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:07 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Near-danger source and game-scale count, exact pixel invariance",
+          "command": "python3 r6/code/EN98_proofs.py --only-redcap",
+          "value": "MEASURED source 126/671618 becomes 0/671618; 178 px is 0/15095. Alpha and all  pixels outside the source match mask byte-identical in PNG and lossless clean WebP.",
+          "limit": "0 matches at each scale; no pixels changed outside mask; no alpha changes",
+          "pass": true,
+          "notes": "Reran the procedure with output redirected to scratch, then checked the delivered WebP directly."
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Delivered WebP checked directly: 0/671,618 source and 0/15,095 at 178 px. Exactly 126 matched pixels repaired; alpha and every off-mask RGBA pixel identical. The recomputed lossless repair equals the delivered decoded RGBA."
+    }
+  ]
+}

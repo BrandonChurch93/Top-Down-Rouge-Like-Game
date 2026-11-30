@@ -1,0 +1,22 @@
+{
+  "tile": "AT117-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Both native replays decode exactly to deliveries at their respective encodes. Centre distance/radius 0.8913; overlap 66,256 px; second strike has 20,949 copied hand pixels inside Ring 2 and zero outside. Exact #E63962 count 99,545 inside strike ring union, zero outside; #CD2449 zero both.",
+          "limit": "Centre distance/radius 0.89 within a third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Both native replays decode exactly to deliveries at their respective encodes. Centre distance/radius 0.8913; overlap 66,256 px; second strike has 20,949 copied hand pixels inside Ring 2 and zero outside. Exact #E63962 count 99,545 inside strike ring union, zero outside; #CD2449 zero both."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "tile": "UI84-3",
+  "by": "painter_ef",
+  "at": "11:03 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Lockout line removed, 0 outside changes",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI84-3_m1_t1): false lockout line removed cleanly."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & two distinct mount cut-outs",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI84-3_m2_t1): All boxes6 checks and copy/cut-outs pass."
+    }
+  ]
+}

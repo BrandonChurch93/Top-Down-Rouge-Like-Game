@@ -1,0 +1,57 @@
+{
+  "tile": "PL-PR16",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:28:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Blind sector inner/outer/opening",
+          "value": [
+            144.6,
+            337.4,
+            120
+          ],
+          "limit": "±2 px and ±1°",
+          "pass": true
+        },
+        {
+          "what": "Arm ground length/width and angles",
+          "value": [
+            222.08635,
+            17.352,
+            "±35°"
+          ],
+          "limit": "±2 px and ±1°",
+          "pass": true
+        },
+        {
+          "what": "Frost lock and release ring guides",
+          "value": [
+            178,
+            178
+          ],
+          "limit": "178.34±2 px",
+          "pass": true
+        },
+        {
+          "what": "Neutral source near-danger",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 1:1 phone scale blind-sort all four and find/name each",
+          "tick": true,
+          "note": "Pale blind-side arc, dark two-arm rebound warning, closed bright frost lock, softer ring with trace/release break; latter three neutral except for the rebound warning."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: all four named and sorted; sizes and angle pass, neutral danger 0. Narrow mark edge diagnostic p10 5.49/5.50, 10.87 px projected, paired ~0.10; root ruled no extra gate, no glow or widening."
+    }
+  ]
+}

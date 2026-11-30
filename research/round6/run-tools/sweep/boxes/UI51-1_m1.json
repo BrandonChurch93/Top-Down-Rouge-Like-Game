@@ -1,0 +1,273 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI51-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1368,
+    48,
+    1433,
+    113
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1366,
+    532,
+    1444,
+    589
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 36",
+   "box": [
+    84,
+    66,
+    172,
+    92
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "112 / 120 health",
+   "box": [
+    241,
+    66,
+    353,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    96,
+    124,
+    132,
+    138
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118 gold",
+   "box": [
+    1134,
+    66,
+    1200,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "7,989 kills",
+   "box": [
+    1281,
+    66,
+    1344,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 2 of 3 tag",
+   "box": [
+    829,
+    119,
+    940,
+    143
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Guarded state tag",
+   "box": [
+    674,
+    195,
+    775,
+    221
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Boss fight HUD, Castellan Vane phase 2, Guarded. Item slots, health and boss bars, timer, counters and boss name plate are display only. The boss name is a larger line of the same face as the Phase tag, so it is not boxed.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI51-1_m1",
+  "tile": "UI51-1",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI51-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1368,
+     48,
+     1433,
+     113
+    ],
+    "px": [
+     65,
+     65
+    ],
+    "pt": [
+     46.0,
+     46.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1366,
+     532,
+     1444,
+     589
+    ],
+    "px": [
+     78,
+     57
+    ],
+    "pt": [
+     55.2,
+     40.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 36",
+    "box": [
+     84,
+     66,
+     172,
+     92
+    ],
+    "cap_pt": 11.6,
+    "type_pt": 16.6,
+    "cap_px": 16.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "112 / 120 health",
+    "box": [
+     241,
+     66,
+     353,
+     96
+    ],
+    "cap_pt": 13.6,
+    "type_pt": 19.4,
+    "cap_px": 19.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     96,
+     124,
+     132,
+     138
+    ],
+    "cap_pt": 5.4,
+    "type_pt": 7.7,
+    "cap_px": 7.6,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "1,118 gold",
+    "box": [
+     1134,
+     66,
+     1200,
+     96
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "7,989 kills",
+    "box": [
+     1281,
+     66,
+     1344,
+     96
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 2 of 3 tag",
+    "box": [
+     829,
+     119,
+     940,
+     143
+    ],
+    "cap_pt": 9.9,
+    "type_pt": 14.1,
+    "cap_px": 14.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Guarded state tag",
+    "box": [
+     674,
+     195,
+     775,
+     221
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Chest tab",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Boss fight HUD, Castellan Vane phase 2, Guarded. Item slots, health and boss bars, timer, counters and boss name plate are display only. The boss name is a larger line of the same face as the Phase tag, so it is not boxed."
+ }
+}

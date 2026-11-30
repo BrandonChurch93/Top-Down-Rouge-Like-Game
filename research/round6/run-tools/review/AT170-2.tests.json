@@ -1,0 +1,56 @@
+{
+  "tile": "AT170-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:07:10-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Decoded pixels differing from independently replayed PNG",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 inside live mask",
+          "value": 32729,
+          "limit": ">0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 outside live mask and warning red",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0 / 0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 per rim slot at design center (695,609)",
+          "value": [
+            559,
+            586,
+            575,
+            555,
+            0,
+            517,
+            515,
+            0,
+            553,
+            570,
+            584,
+            552
+          ],
+          "limit": "10 occupied, slots 5 and 8 empty",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: replayed PNG vs delivered lossless WebP has zero differing RGB pixels. Live panel has 32,729 exact #CD2449 pixels inside its Bolt union, 0 outside; warning has 0. Ten occupied 0.25 L Bolt slots over 120°, 5 and 8 empty at the rim; outer mask 480.3–481.4 px at the 480 px ring wall."
+    }
+  ]
+}

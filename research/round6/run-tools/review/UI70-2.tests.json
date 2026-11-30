@@ -1,0 +1,39 @@
+{
+  "tile": "UI70-2",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:07:24-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent touch, shape and contrast reads",
+          "value": {
+            "size": [
+              1448,
+              1086
+            ],
+            "BACK_pt": 50.2,
+            "plates_height_pt": [
+              94.1,
+              107.5
+            ],
+            "mean_fog_contrast_ratio": 0.3623,
+            "dark_iron_dE76": 2.4
+          },
+          "limit": "All named iPad controls, wide_8 fog, and iron pass",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Every name/count shares one visibly outlined plaque.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED 1448×1086, BACK 50.2 pt and each now visibly single name-and-count plate 94.1–107.5 pt. Exact wide_8 mean contrast .3623× / edge .3089× with all seven regions passing; literal HIGHDAWN TERRACE and two-row route. Exact Round 4 UI17-1 dark iron dE76 2.4."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "tile": "EN141-5",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:25:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Grey / outline / union at 53 px; added part option on",
+          "value": [
+            57.3,
+            39.6,
+            74.2
+          ],
+          "limit": ">=34.6% grey OR >=12.0% outline and >=38.5% union",
+          "pass": true
+        },
+        {
+          "what": "Floor separation",
+          "value": 23,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Reserved body colour",
+          "value": 0.041,
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: grey 57.3%, outline 39.6%, union 74.2%, floor 23%, reserved body colour 0.041%. Same hunched sprint and coffer carry; upward tax banner adds tall outline and shifts the tightly fit rendering."
+    }
+  ]
+}

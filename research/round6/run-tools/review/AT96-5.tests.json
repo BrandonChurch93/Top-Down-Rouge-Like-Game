@@ -1,0 +1,22 @@
+{
+  "tile": "AT96-5",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:10:31-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_c.py replay against delivered clean",
+          "value": "MEASURED Fixed 1.80 L outer and .75 L inner outlines. Mask MAD against floor falls 75.4271 → 30.1704 → 12.0681 → 0; exact fill 53,296 → 0 → 0 → 0, all inside the S1 outer disk. Strike record schedules [1,0,0,0] hits. Lossless clean decode equals native (zero differing RGB pixels).",
+          "limit": "S2–S4 never relight; no second hit on S3/S4",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Fixed 1.80 L outer and .75 L inner outlines. Mask MAD against floor falls 75.4271 → 30.1704 → 12.0681 → 0; exact fill 53,296 → 0 → 0 → 0, all inside the S1 outer disk. Strike record schedules [1,0,0,0] hits. Lossless clean decode equals native (zero differing RGB pixels)."
+    }
+  ]
+}

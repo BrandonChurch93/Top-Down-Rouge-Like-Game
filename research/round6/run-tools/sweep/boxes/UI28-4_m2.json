@@ -1,0 +1,177 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI28-4_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "RETRY",
+   "box": [
+    701,
+    663,
+    1028,
+    752
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    1057,
+    669,
+    1395,
+    745
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1424,
+    669,
+    1721,
+    745
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Gold lost",
+   "box": [
+    791,
+    440,
+    894,
+    465
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Already in your purse",
+   "box": [
+    732,
+    603,
+    960,
+    625
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "defeat summary, boss killer shown",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI28-4_m2",
+  "tile": "UI28-4",
+  "entry_tag": "label entry only (UI63-4), kept picture",
+  "device": "sideways",
+  "file": "r5/clean/UI28-4_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "RETRY",
+    "box": [
+     701,
+     663,
+     1028,
+     752
+    ],
+    "px": [
+     327,
+     89
+    ],
+    "pt": [
+     150.9,
+     41.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     1057,
+     669,
+     1395,
+     745
+    ],
+    "px": [
+     338,
+     76
+    ],
+    "pt": [
+     156.0,
+     35.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1424,
+     669,
+     1721,
+     745
+    ],
+    "px": [
+     297,
+     76
+    ],
+    "pt": [
+     137.1,
+     35.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Gold lost",
+    "box": [
+     791,
+     440,
+     894,
+     465
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Already in your purse",
+    "box": [
+     732,
+     603,
+     960,
+     625
+    ],
+    "cap_pt": 7.5,
+    "type_pt": 10.7,
+    "cap_px": 16.2,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "RETRY",
+   "UPGRADES",
+   "MAIN MENU",
+   "Already in your purse"
+  ],
+  "pass": false,
+  "notes": "defeat summary, boss killer shown"
+ }
+}

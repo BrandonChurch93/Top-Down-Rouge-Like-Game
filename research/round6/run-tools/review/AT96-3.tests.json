@@ -1,0 +1,23 @@
+{
+  "tile": "AT96-3",
+  "by": "painter_ef",
+  "at": "11:37 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 \u2014 AT96-3_m9_c/m10_c/m12_c PASS; AT96-3_m4_c_t2 removes continuous line & tip (7,869 px -> 212 px stub + 138 px faint strand where no donor qualified, better: 2)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT96-3_m8_t2 \u2014 R2 small hop, closed slack throat, zero downrange splatter/glob; floor MAD 5.87 <= 9."
+    }
+  ]
+}

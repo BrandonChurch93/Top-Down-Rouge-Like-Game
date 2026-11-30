@@ -1,0 +1,15 @@
+{
+  "tile": "AT138-3",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "FAULT (LR226(2) all-or-nothing): m3_c_t2 shows old narrow red lane and white arrow dot through lower strip of wider lane with notched left edge."
+    }
+  ]
+}

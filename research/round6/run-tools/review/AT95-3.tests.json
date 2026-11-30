@@ -1,0 +1,22 @@
+{
+  "tile": "AT95-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:10:31-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_c.py replay against delivered clean",
+          "value": "MEASURED Only one .75 L lead per sample. Fronts 1.472, 2.112 and 3.20 L match the retained drive/travel/brake progression by visual registration, each with 11,520 exact fill pixels on its active box and zero off it. Rear = max(0, front−.75 L); none of these sampled fronts straddles the start. Lossless clean decode equals native (zero differing RGB pixels).",
+          "limit": "S1–S3 only active lead, tracks body, rear clipped at start, no full active wake",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Only one .75 L lead per sample. Fronts 1.472, 2.112 and 3.20 L match the retained drive/travel/brake progression by visual registration, each with 11,520 exact fill pixels on its active box and zero off it. Rear = max(0, front−.75 L); none of these sampled fronts straddles the start. Lossless clean decode equals native (zero differing RGB pixels)."
+    }
+  ]
+}

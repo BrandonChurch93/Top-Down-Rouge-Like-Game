@@ -1,0 +1,39 @@
+{
+  "tile": "EN114-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:20:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Body grey / bright share / camouflage, delivered WebP",
+          "value": [
+            0.424,
+            39,
+            2.7
+          ],
+          "limit": ">=0.40 / >=25% / <=10%",
+          "pass": true
+        },
+        {
+          "what": "Body danger share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Core torso length at maximum permitted wing span",
+          "value": "~1.36 L (385 px torso incl. snout/neck/root-to-tail vs 708 px wings at 720 px review)",
+          "limit": "1.50–1.70 L at wings 2.30–2.50 L",
+          "pass": false
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: Terminal fault; better take 2: brighter clean read and more substantial torso, but even generous snout-to-tail-root endpoints give ~1.36 L at a 2.50 L wing span (<1.50).",
+      "test": "Core torso measures 1.50 L to 1.70 L long while full wingspan reaches 2.30 L to 2.50 L; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 with >= 25% of pixels >= 0.50 and camo_de12_pct <= 10% on LA6 floor (0.35); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`)."
+    }
+  ]
+}

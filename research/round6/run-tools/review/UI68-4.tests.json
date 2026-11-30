@@ -1,0 +1,22 @@
+{
+  "tile": "UI68-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:18:26-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent predecessor and target replay",
+          "value": "MEASURED: ratios pass. m2/m3 pass, m4 keeps its previous t1 pass; m1 t2 has five undersized controls and remains the terminal better take.",
+          "limit": "Named entry #1",
+          "pass": false
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: ratios pass. m2/m3 pass, m4 keeps its previous t1 pass; m1 t2 has five undersized controls and remains the terminal better take."
+    }
+  ]
+}

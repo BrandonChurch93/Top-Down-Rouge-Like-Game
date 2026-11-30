@@ -1,0 +1,21 @@
+{
+  "tile": "AT180-2",
+  "by": "painter_ef",
+  "at": "11:13 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Measured ground proof plate per root ruling: 3.201x0.559 L (ratio 5.724), 30 deg ground / 15.41 deg screen at 0.4773 squash, 207.4 px/L. Kept AT90-2 m1/m2 donor-ring refusal (26.10/29.73 MAE > 6, 144/1,595 old paint px uncovered) logged on tile.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT180-2_plate1_t1): Measured ground proof plate per root ruling: 3.201x0.559 L (ratio 5.724), 30 deg ground / 15.41 deg screen at 0.4773 squash, 207.4 px/L. Kept AT90-2 m1/m2 donor-ring refusal (26.10/29.73 MAE > 6, 144/1,595 old paint px uncovered) logged on tile."
+    }
+  ]
+}

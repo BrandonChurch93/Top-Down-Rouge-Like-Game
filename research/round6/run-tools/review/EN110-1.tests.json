@@ -1,0 +1,43 @@
+{
+  "tile": "EN110-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:14 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Take 2: Default danger",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN110-1_t2.webp",
+          "value": "MEASURED 2/807826; passes maximum 0.10%.",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Visible ball and base registration",
+          "command": "python3 r6/code/EN110_and_frost_rulers.py",
+          "value": "MEASURED with hand-tagged 640-px visual ruler: combined span/sphere diameter 2.17 passes 2.10–2.30; ball bottom 56 px above lowest near tarsus. Not a shared ground line.",
+          "limit": "span 2.10–2.30 L and shared ground",
+          "pass": false,
+          "notes": "Desk reran the command and inspected both takes."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Combined span 2.10 L to 2.30 L with a visible background/shadow pinch or hind-tarsi joint separating the 1.60 L carapace from the 1.00 L ground-resting sphere.",
+          "tick": false,
+          "note": "The ratio and joint now pass, but the ball still does not read as grounded."
+        },
+        {
+          "item": "reviewer ticks separate ground-resting smoking sphere and hind legs braced against it",
+          "tick": false,
+          "note": "Smoke and bracing pass. Sphere contact does not."
+        }
+      ],
+      "build": [],
+      "line": "Sphere remains above the planted feet by 56 px on the tagged 640 px view; no shared ground contact reads. Take 2 is better because span/sphere 2.17 is now within 2.10–2.30 and hind legs brace clearly against a distinct smoking ball."
+    }
+  ]
+}

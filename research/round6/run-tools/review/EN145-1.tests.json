@@ -1,0 +1,54 @@
+{
+  "tile": "EN145-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.005,
+            0.071,
+            0.015
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.024,
+            0.206,
+            0.206
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Rear-pointing gold horn projects off the shell."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.024, added 0.206, lost 0.206. Rear-pointing gold horn projects off the shell. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

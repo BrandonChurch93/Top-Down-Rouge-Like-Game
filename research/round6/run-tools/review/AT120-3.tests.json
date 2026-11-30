@@ -1,0 +1,22 @@
+{
+  "tile": "AT120-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:57:49-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight.py replay and q92 comparison",
+          "value": "MEASURED 2.60 L nominal radius; 120.0° clear entrance on both masks. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate.",
+          "limit": "Clear entrance 120° within one third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 2.60 L nominal radius; 120.0° clear entrance on both masks. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate. Diagnostic only: stock paired contrast 83.64% at 12 px, not the author's longer reach; not part of the named Test."
+    }
+  ]
+}

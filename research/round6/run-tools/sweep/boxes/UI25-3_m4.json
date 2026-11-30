@@ -1,0 +1,224 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI25-3_m4_t2.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Continue",
+   "box": [
+    178,
+    1408,
+    672,
+    1510
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    771,
+    59,
+    835,
+    119
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "desc line",
+   "box": [
+    224,
+    930,
+    630,
+    960
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Spiked Flail + Fireball",
+   "box": [
+    280,
+    1065,
+    578,
+    1098
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "One weapon slot freed",
+   "box": [
+    261,
+    1154,
+    593,
+    1187
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    73,
+    75,
+    148,
+    99
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 2 504",
+   "box": [
+    789,
+    134,
+    833,
+    156
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion summary with Continue",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI25-3_m4",
+  "tile": "UI25-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI25-3_m4_t2.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Continue",
+    "box": [
+     178,
+     1408,
+     672,
+     1510
+    ],
+    "px": [
+     494,
+     102
+    ],
+    "pt": [
+     227.9,
+     47.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     771,
+     59,
+     835,
+     119
+    ],
+    "px": [
+     64,
+     60
+    ],
+    "pt": [
+     29.5,
+     27.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "desc line",
+    "box": [
+     224,
+     930,
+     630,
+     960
+    ],
+    "cap_pt": 11.0,
+    "type_pt": 15.7,
+    "cap_px": 23.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Spiked Flail + Fireball",
+    "box": [
+     280,
+     1065,
+     578,
+     1098
+    ],
+    "cap_pt": 11.1,
+    "type_pt": 15.8,
+    "cap_px": 24.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "One weapon slot freed",
+    "box": [
+     261,
+     1154,
+     593,
+     1187
+    ],
+    "cap_pt": 11.5,
+    "type_pt": 16.5,
+    "cap_px": 24.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     73,
+     75,
+     148,
+     99
+    ],
+    "cap_pt": 7.1,
+    "type_pt": 10.1,
+    "cap_px": 15.4,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 2 504",
+    "box": [
+     789,
+     134,
+     833,
+     156
+    ],
+    "cap_pt": 5.1,
+    "type_pt": 7.2,
+    "cap_px": 11.1,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Continue",
+   "Pause",
+   "HUD Level 21",
+   "HUD kills 2 504"
+  ],
+  "pass": false,
+  "notes": "fusion summary with Continue"
+ }
+}

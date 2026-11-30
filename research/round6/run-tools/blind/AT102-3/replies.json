@@ -1,0 +1,29 @@
+{
+  "board": "r6/blind/AT102-3/board.jpg",
+  "letters": {
+    "A": "m2",
+    "B": "m4",
+    "C": "m1",
+    "D": "m3"
+  },
+  "replies": [
+    {
+      "reader": "knight_builder_a",
+      "order": "C, A, D, B",
+      "pass": true,
+      "verbatim": "AT102-3 C -> A -> D -> B. The bright band and chevrons advance down the lane as the raised hammer comes forward and the boots start kicking up dust."
+    },
+    {
+      "reader": "knight_builder_b",
+      "order": "C, A, D, B",
+      "pass": true,
+      "verbatim": "AT102-3: C, A, D, B. C is the wind-up, hammer overhead with the lane's front light near the start. In A the hammer is levelled and the front is about halfway, in D it is near the end with dust starting, and in B it is almost at the end with the most dust."
+    },
+    {
+      "reader": "look_developer_b",
+      "order": "C, A, D, B",
+      "pass": true,
+      "verbatim": "AT102-3 (board-1.jpg): C, A, D, B \u2014 the rammer lowers from overhead (C) to a deep braced crouch with increasing heel dust while the white >> fill line advances left-to-right across the bar (C ~25%, A ~50%, D ~75%, B ~92%)."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tile": "AT98-2",
+  "by": "painter_ef",
+  "at": "11:29 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT98-2_m1_c..m5_c_t1 495x288 overlays on accepted m3/m4_t1."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT98-2_m3_t1 & m4_t1 (3 aloft willow hoops >12 px top margin, golden threads, 0 shake-lines)."
+    }
+  ]
+}

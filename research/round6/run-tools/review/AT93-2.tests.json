@@ -1,0 +1,28 @@
+{
+  "tile": "AT93-2",
+  "by": "painter_ef",
+  "at": "10:33 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "PILOT_lay.py + PILOT_measure.py (lay6 rev 3) + independent delivered rim check",
+          "value": "PASS (PILOT-CODE): m1..m5_c_t1 5/5 PASS (1496x300 px, 1.605x8.005 L, lay6 rev 3 passed, 0 body px changed, old leftovers listed).",
+          "limit": "all PASS",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Body/gear/dust cleanly above mark; sweep/chevrons/proportions clean",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (PILOT-CODE): m1..m5_c_t1 5/5 PASS (1496x300 px, 1.605x8.005 L, lay6 rev 3 passed, 0 body px changed, old leftovers listed)."
+    }
+  ]
+}

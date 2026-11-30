@@ -1,0 +1,45 @@
+{
+  "tile": "EN134-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:17:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "53 px pair_grey_pct / outline_diff_pct / union_grey_or_outline_pct",
+          "value": [
+            43.9,
+            16.6,
+            53.2
+          ],
+          "limit": ">=34.6% grey OR added-part >=12.0% outline AND >=38.5% union",
+          "pass": true
+        },
+        {
+          "what": "floor_sep_pct",
+          "value": 79.2,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Body danger share",
+          "value": "0.000% (0/585853 px)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "a reviewer ticks that the pose is the first form's",
+          "tick": true,
+          "note": "Same diagonal beetle orientation and walking legs; head horn changes contour."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 53 px pair_grey_pct / outline_diff_pct / union_grey_or_outline_pct: [43.9, 16.6, 53.2]; floor_sep_pct: 79.2; Body danger share: 0.000% (0/585853 px); pose_drift_warn (16.6% > 15.0%) checked against first form",
+      "test": "Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%` (or `--added-part` with `outline_diff_pct >= 12.0%` and `union_grey_or_outline_pct >= 38.5%`), `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); and the cut-out passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`)."
+    }
+  ]
+}

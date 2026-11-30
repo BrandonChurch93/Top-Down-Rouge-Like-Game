@@ -1,0 +1,30 @@
+{
+  "tile": "AT108-3",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Progress fitted to rendered cue at each authored tell key",
+          "value": "First 0/33.3/66.7/100%; second 0/50/100%; m7 width 1.804 L with zero changed core pixels",
+          "limit": "m7 unfilled, full 1.8 L outline at 0%; m8 50%; m9 100%",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: first tell p 0/33.3/66.7/100%; second tell p 0/50/100%. Independent replay of AT108_m7_knight.py geometry and visible supplemental plate confirm a complete 1.804 L outline and zero changed interior pixels at m7. The original two fill keys and all kept poses are unchanged (root\u2019s working pick)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal class 3 (root ruling, keep t1): AT108-3_m5_t1 (MAD 33.10, audit 6.47) & AT108-3_m10_t1 (MAD 15.17, audit 4.23)."
+    }
+  ],
+  "at": "12:08 AM MT"
+}

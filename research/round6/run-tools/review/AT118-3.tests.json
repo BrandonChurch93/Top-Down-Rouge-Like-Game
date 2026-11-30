@@ -1,0 +1,22 @@
+{
+  "tile": "AT118-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:01:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native replay of takeover_strip_knight.py and independent decode comparison",
+          "value": "MEASURED 1100 × 619 at 60 px/L; 81 px Caller; maximum angular error 0.00266°, five rays 312.00–312.69 px, none clipped; five disks, foreground delta 0. Exact fill 560 inside/0 outside, exact stroke 0 inside/outside; decoded RGB matches all native replay pixels.",
+          "limit": "Bearings within 3°, 312 px ±5%, and Caller 81 px ±5%; none cropped.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "1100 × 619 at 60 px/L; 81 px Caller; maximum angular error 0.00266°, five rays 312.00–312.69 px, none clipped; five disks, foreground delta 0. Exact fill 560 inside/0 outside, exact stroke 0 inside/outside; decoded RGB matches all native replay pixels."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "tile": "UI75-3",
+  "by": "painter_ef",
+  "at": "11:58 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": false,
+          "note": "boxes6.py fails=['Back', 'Tab WEAPONS', 'Tab DYES', 'Tab BANNERS', 'Achievement line 1', 'Achievement line 2', 'shape'] (934x1684 = 0.5546 vs 0.4615)."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    },
+    {
+      "n": 6,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "boxes6.py & Store Layout B",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4/m5/m6 PASS; m3_t2 FAULT (better: 2 \u2014 shape 0.4615 & touch 48.0 pt PASS, Achievement line 1 = 10.5 pt)."
+    }
+  ]
+}

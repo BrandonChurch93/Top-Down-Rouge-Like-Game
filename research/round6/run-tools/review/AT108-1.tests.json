@@ -1,0 +1,31 @@
+{
+  "tile": "AT108-1",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Rendered Bolt widths",
+          "value": [
+            0.2489,
+            0.24897
+          ],
+          "limit": "0.2375–0.2625 L",
+          "pass": true
+        },
+        {
+          "what": "Arc and line/slot count",
+          "value": "120°; 10 / 12",
+          "limit": "120° ±5°, ten occupied; two empty",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: all ten rendered midline widths 0.24890–0.24897 L, within 0.25 ±5%; 120° across twelve slots, slots 5 and 8 empty with neutral rim markers beyond the danger footprint; independently replayed four tells from 0 to 100%, MAD 2.119/255 vs clean."
+    }
+  ],
+  "at": "2026-11-29T22:10:40-07:00"
+}

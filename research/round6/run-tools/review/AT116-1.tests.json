@@ -1,0 +1,15 @@
+{
+  "tile": "AT116-1",
+  "by": "painter_ef",
+  "at": "11:16 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal \u2014 AT116-1_m2 (better: 1, forepaws 58.9/86.9 px vs <= 60; lane 0.5 deg PASS) & m3 (better: 2, forepaws 73.7/113 px vs <= 60; root patch 0.89 L PASS)."
+    }
+  ]
+}

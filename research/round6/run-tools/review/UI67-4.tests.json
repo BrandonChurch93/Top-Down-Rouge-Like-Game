@@ -1,0 +1,104 @@
+{
+  "tile": "UI67-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:28:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m1 width/height",
+          "value": 2.1618,
+          "limit": "2.146–2.193",
+          "pass": true
+        },
+        {
+          "what": "m1 minimum text pt",
+          "value": 42.2,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m1 minimum touch side pt",
+          "value": 57.8,
+          "limit": ">=48",
+          "pass": true
+        },
+        {
+          "what": "m2 width/height",
+          "value": 2.1667,
+          "limit": "2.146–2.193",
+          "pass": true
+        },
+        {
+          "what": "m2 minimum text pt",
+          "value": 37.6,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m2 minimum touch side pt",
+          "value": 56.3,
+          "limit": ">=48",
+          "pass": true
+        },
+        {
+          "what": "m3 width/height",
+          "value": 2.1618,
+          "limit": "2.146–2.193",
+          "pass": true
+        },
+        {
+          "what": "m3 minimum text pt",
+          "value": 15.2,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m3 minimum touch side pt",
+          "value": 49,
+          "limit": ">=48",
+          "pass": true
+        },
+        {
+          "what": "m4 width/height",
+          "value": 2.1618,
+          "limit": "2.146–2.193",
+          "pass": true
+        },
+        {
+          "what": "m4 minimum text pt",
+          "value": 18.5,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m4 minimum touch side pt",
+          "value": 62.8,
+          "limit": ">=48",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "No rectangular modal panel behind DUSK KNIGHT",
+          "tick": true,
+          "note": "Title floats over open sunrise sky in its title moments."
+        },
+        {
+          "item": "Moment 3 shows 6 weapon + 4 relic rank badges",
+          "tick": true,
+          "note": "Each filled slot has a rank marker; two relic slots visibly empty."
+        },
+        {
+          "item": "Moment 4 shows Keep Level 1 at 00:00",
+          "tick": true,
+          "note": "Level 1 and timer readable, no idle RIDE."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m1: ratio 2.1618, smallest touch 57.8 pt, smallest measured type 42.2 pt; Test content ticks pass. MEASURED: m2: ratio 2.1667, smallest touch 56.3 pt, smallest measured type 37.6 pt; Test content ticks pass. MEASURED: m3: ratio 2.1618, smallest touch 49 pt, smallest measured type 15.2 pt; Test content ticks pass. MEASURED: m4: ratio 2.1618, smallest touch 62.8 pt, smallest measured type 18.5 pt; Test content ticks pass."
+    }
+  ]
+}

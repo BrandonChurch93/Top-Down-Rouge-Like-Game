@@ -1,0 +1,22 @@
+{
+  "tile": "AT113-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Native replay and q92 decode agree; broken circle 264 px across, whole inside the separate plate, neutral amber, zero Lab danger-window pixels on the delivered mask.",
+          "limit": "270 ±10 px, inside frame, neutral amber without danger colour",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Native replay and q92 decode agree; broken circle 264 px across, whole inside the separate plate, neutral amber, zero Lab danger-window pixels on the delivered mask."
+    }
+  ]
+}

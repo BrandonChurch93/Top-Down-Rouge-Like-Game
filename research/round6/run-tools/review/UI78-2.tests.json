@@ -1,0 +1,15 @@
+{
+  "tile": "UI78-2",
+  "by": "painter_ef",
+  "at": "10:18 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (t2): 1.3333, touch >= 59.4 pt, text >= 27.8 pt, 0 counts in chips."
+    }
+  ]
+}

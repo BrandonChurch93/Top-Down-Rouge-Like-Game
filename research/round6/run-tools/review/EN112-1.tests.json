@@ -1,0 +1,62 @@
+{
+  "tile": "EN112-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:14 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Snow-floor mean body grey and camouflage",
+          "command": "python3 game/research/round6/tools/body_value.py r6/clean/EN112-1_t1.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png' --len_px 178 --body_max 0.28 --camo_max 6",
+          "value": "MEASURED 0.240; camo 3.4%; floor 0.645",
+          "limit": "<=0.28; <=6%",
+          "pass": true,
+          "notes": "Shown take 1 result."
+        },
+        {
+          "what": "Danger palette",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN112-1_t1.webp",
+          "value": "MEASURED 0/744886",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Shown take 1 result."
+        },
+        {
+          "what": "Take 2: Mean value and camo",
+          "command": "python3 game/research/round6/tools/body_value.py r6/clean/EN112-1_t2.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png' --len_px 178 --body_max 0.28 --camo_max 6",
+          "value": "MEASURED mean grey .266 <=.28 and camo 5.0% <=6%.",
+          "limit": "<=0.28; <=6%",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Near-danger",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN112-1_t2.webp",
+          "value": "MEASURED 0/688638.",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Lower string landmarks",
+          "command": "python3 r6/code/EN110_and_frost_rulers.py",
+          "value": "MEASURED by hand tag: the isolated lower segment extends diagonally below the bow; it joins neither lower horn nor draw hand; gap >2 px.",
+          "limit": "No gap >2 px on either half",
+          "pass": false,
+          "notes": "Desk reran the command and inspected both takes."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Continuous bowstring line connects upper bow tip, drawing hand, and lower bow tip with zero gap > 2 px on either half.",
+          "tick": false,
+          "note": "Shown t1 lacks the lower line; t2's added line is not a connected replacement."
+        }
+      ],
+      "build": [],
+      "line": "Both takes fail the lower string continuity test. Take 1 is better: it has one clean upper string and no misleading second line. Take 2 adds a disconnected line on the wrong side of the bow, reaching neither draw hand nor the lower horn. Take 1 also provides better grey and camouflage margins."
+    }
+  ]
+}

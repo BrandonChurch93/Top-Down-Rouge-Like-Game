@@ -1,0 +1,168 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI46-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    60,
+    67,
+    183,
+    150
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    343,
+    897,
+    1102,
+    1026
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title MOUNT WON",
+   "box": [
+    473,
+    104,
+    983,
+    171
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "mount GIANT BOAR",
+   "box": [
+    442,
+    781,
+    1017,
+    847
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    517,
+    931,
+    940,
+    993
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Top MOUNT WON plaque and bottom GIANT BOAR plaque are display banners, not pressable controls.",
+ "measured": {
+  "pic": "UI46-2_m1",
+  "tile": "UI46-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI46-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     60,
+     67,
+     183,
+     150
+    ],
+    "px": [
+     123,
+     83
+    ],
+    "pt": [
+     87.0,
+     58.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "continue",
+    "box": [
+     343,
+     897,
+     1102,
+     1026
+    ],
+    "px": [
+     759,
+     129
+    ],
+    "pt": [
+     536.8,
+     91.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "title MOUNT WON",
+    "box": [
+     473,
+     104,
+     983,
+     171
+    ],
+    "cap_pt": 35.4,
+    "type_pt": 50.5,
+    "cap_px": 50.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "mount GIANT BOAR",
+    "box": [
+     442,
+     781,
+     1017,
+     847
+    ],
+    "cap_pt": 41.7,
+    "type_pt": 59.6,
+    "cap_px": 59.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     517,
+     931,
+     940,
+     993
+    ],
+    "cap_pt": 39.1,
+    "type_pt": 55.9,
+    "cap_px": 55.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Top MOUNT WON plaque and bottom GIANT BOAR plaque are display banners, not pressable controls."
+ }
+}

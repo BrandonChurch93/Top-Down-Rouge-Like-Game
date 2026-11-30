@@ -1,0 +1,122 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI26-3_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "End the run",
+   "box": [
+    95,
+    989,
+    758,
+    1084
+   ]
+  },
+  {
+   "name": "Cancel",
+   "box": [
+    90,
+    1110,
+    762,
+    1210
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "You keep 468 gold line",
+   "box": [
+    105,
+    926,
+    748,
+    956
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "end-run confirm",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI26-3_m3",
+  "tile": "UI26-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI26-3_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "End the run",
+    "box": [
+     95,
+     989,
+     758,
+     1084
+    ],
+    "px": [
+     663,
+     95
+    ],
+    "pt": [
+     305.8,
+     43.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Cancel",
+    "box": [
+     90,
+     1110,
+     762,
+     1210
+    ],
+    "px": [
+     672,
+     100
+    ],
+    "pt": [
+     310.0,
+     46.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "You keep 468 gold line",
+    "box": [
+     105,
+     926,
+     748,
+     956
+    ],
+    "cap_pt": 10.6,
+    "type_pt": 15.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "End the run",
+   "Cancel"
+  ],
+  "pass": false,
+  "notes": "end-run confirm"
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "tile": "EN111-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:10 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Foreground count in first/last six pixels of all four edges",
+          "command": "python3 r6/code/EN111-1_border.py r6/clean/EN111-1_t1.webp",
+          "value": "MEASURED 0 at all four sides; nearest foreground L/R/T/B 63/44/33/110 px",
+          "limit": "0",
+          "pass": true,
+          "notes": "Reran independently and reproduced value against the supplied clean inputs."
+        },
+        {
+          "what": "LR190 non-overlap vs EN16-3 at equal 178 px height",
+          "command": "python3 game/research/round6/tools/boss_separation.py r6/clean/EN111-1_t1.webp r5/refs/cut3/EN16-3.png --px 178",
+          "value": "MEASURED 0.079 (2037/25712); CLI FAIL string is for usual >=0.45, not this entry's reversed comparator",
+          "limit": "<=0.25",
+          "pass": true,
+          "notes": "Reran independently and reproduced value against the supplied clean inputs."
+        },
+        {
+          "what": "Near-danger body paint",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN111-1_t1.webp",
+          "value": "MEASURED 0/881133",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Reran independently and reproduced value against the supplied clean inputs."
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Every border is clear: 0 px in each 6 px margin, nearest L/R/T/B 63/44/33/110 px. XOR-to-union 0.079 is within this entry's reversed ≤0.25 threshold. The domed shield, head and fist are all complete."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI43-1_m2_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    38,
+    27,
+    138,
+    93
+   ]
+  },
+  {
+   "name": "ARMOURY tab",
+   "box": [
+    669,
+    27,
+    962,
+    91
+   ]
+  },
+  {
+   "name": "BESTIARY tab",
+   "box": [
+    975,
+    27,
+    1283,
+    91
+   ]
+  },
+  {
+   "name": "ACHIEVEMENTS tab",
+   "box": [
+    1300,
+    27,
+    1646,
+    91
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ACHIEVEMENTS tab label",
+   "box": [
+    1338,
+    41,
+    1608,
+    75
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "BESTIARY tab label",
+   "box": [
+    1036,
+    40,
+    1224,
+    76
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "BORDERLAND KEEP",
+   "box": [
+    1075,
+    346,
+    1470,
+    382
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "lore line 1",
+   "box": [
+    965,
+    405,
+    1590,
+    452
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HEALTH LIGHT",
+   "box": [
+    962,
+    768,
+    1162,
+    803
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan: control sizes listed, not tested. Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate. Titles and CODEX are far larger than the boxed text and are not boxed. Regular entry, Gargoyle Hound.",
+ "marked_on": "grid view at 1x to 4x, rim edges checked by eye",
+ "measured": {
+  "pic": "UI43-1_m2",
+  "tile": "UI43-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI43-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     38,
+     27,
+     138,
+     93
+    ],
+    "px": [
+     100,
+     66
+    ],
+    "pt": [
+     114.9,
+     75.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "ARMOURY tab",
+    "box": [
+     669,
+     27,
+     962,
+     91
+    ],
+    "px": [
+     293,
+     64
+    ],
+    "pt": [
+     336.7,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "BESTIARY tab",
+    "box": [
+     975,
+     27,
+     1283,
+     91
+    ],
+    "px": [
+     308,
+     64
+    ],
+    "pt": [
+     353.9,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "ACHIEVEMENTS tab",
+    "box": [
+     1300,
+     27,
+     1646,
+     91
+    ],
+    "px": [
+     346,
+     64
+    ],
+    "pt": [
+     397.6,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "ACHIEVEMENTS tab label",
+    "box": [
+     1338,
+     41,
+     1608,
+     75
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BESTIARY tab label",
+    "box": [
+     1036,
+     40,
+     1224,
+     76
+    ],
+    "cap_pt": 29.9,
+    "type_pt": 42.7,
+    "cap_px": 26.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BORDERLAND KEEP",
+    "box": [
+     1075,
+     346,
+     1470,
+     382
+    ],
+    "cap_pt": 27.6,
+    "type_pt": 39.4,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "lore line 1",
+    "box": [
+     965,
+     405,
+     1590,
+     452
+    ],
+    "cap_pt": 31.0,
+    "type_pt": 44.3,
+    "cap_px": 27.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HEALTH LIGHT",
+    "box": [
+     962,
+     768,
+     1162,
+     803
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan: control sizes listed, not tested. Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate. Titles and CODEX are far larger than the boxed text and are not boxed. Regular entry, Gargoyle Hound."
+ }
+}

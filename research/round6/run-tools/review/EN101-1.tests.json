@@ -1,0 +1,47 @@
+{
+  "tile": "EN101-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:18:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Halo outer width divided by robe widest row",
+          "value": 1.613,
+          "limit": ">=1.1",
+          "pass": true
+        },
+        {
+          "what": "terrace_plate.py pair against EN36-1",
+          "value": 0.586,
+          "limit": "<=0.60",
+          "pass": true
+        },
+        {
+          "what": "Fully enclosed floor pixels at 96.4 px/L",
+          "value": 0,
+          "limit": ">=1",
+          "pass": false
+        },
+        {
+          "what": "Clean delivered danger pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "the halo band shows as a ring with a hole on the 96.4 px per L plate (at least one floor pixel inside it)",
+          "tick": false,
+          "note": "A continuous two-pixel channel at the back joins the centre to the outside; alpha-mask flood fill gives zero enclosed floor pixels."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Terminal fault; better take 2. The two-pixel opening leaves no enclosed floor pixel, although the width ratio and outline IoU now pass.",
+      "test": "By code: (1) halo outer width divided by the robe's widest row, from the alpha mask, at least 1.1; (2) at upright-phone game size (96.4 px per L, Cantor 0.70 L, Acolyte 0.55 L, feet on one line), outline IoU against EN36-1 at most 0.60, measured with research/round6/tools/terrace_plate.py pair (now 0.69; a by-code mock of a 1.6x thickened halo gave 0.60); (3) the halo band shows as a ring with a hole on the 96.4 px per L plate (at least one floor pixel inside it). 0 danger-colour pixels."
+    }
+  ]
+}

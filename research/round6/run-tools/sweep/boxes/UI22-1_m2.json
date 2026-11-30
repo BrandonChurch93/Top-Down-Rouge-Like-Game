@@ -1,0 +1,117 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI22-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    64,
+    793,
+    299,
+    877
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    173,
+    809,
+    262,
+    858
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+0",
+   "box": [
+    1492,
+    809,
+    1560,
+    858
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan. Same layout as m1 (checked on the sheet view). HUD behind the dimmed overlay not live.",
+ "marked_on": "grid view at scale 0.85526",
+ "touched": false,
+ "measured": {
+  "pic": "UI22-1_m2",
+  "tile": "UI22-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI22-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     64,
+     793,
+     299,
+     877
+    ],
+    "px": [
+     235,
+     84
+    ],
+    "pt": [
+     269.9,
+     96.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     173,
+     809,
+     262,
+     858
+    ],
+    "cap_pt": 35.6,
+    "type_pt": 50.9,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+0",
+    "box": [
+     1492,
+     809,
+     1560,
+     858
+    ],
+    "cap_pt": 39.3,
+    "type_pt": 56.1,
+    "cap_px": 34.2,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan. Same layout as m1 (checked on the sheet view). HUD behind the dimmed overlay not live."
+ }
+}

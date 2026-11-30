@@ -1,0 +1,22 @@
+{
+  "tile": "UI68-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:18:26-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent predecessor and target replay",
+          "value": "MEASURED: full-width same-scale crop registration of all four source retakes at rows 97/69/72/67 (normalized correlations ≥0.99939 on independently decoded images); m1/m2/m4 pass. On m3 the 47.0 pt bottom row retains its terminal fault.",
+          "limit": "Named entry #1",
+          "pass": false
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: full-width same-scale crop registration of all four source retakes at rows 97/69/72/67 (normalized correlations ≥0.99939 on independently decoded images); m1/m2/m4 pass. On m3 the 47.0 pt bottom row retains its terminal fault."
+    }
+  ]
+}

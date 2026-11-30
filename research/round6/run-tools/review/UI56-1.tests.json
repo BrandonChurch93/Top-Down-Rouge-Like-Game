@@ -1,0 +1,73 @@
+{
+  "tile": "UI56-1",
+  "by": "painter_ef",
+  "at": "09:07 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame width/height ratio",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 +/- 0.005",
+          "pass": true
+        },
+        {
+          "what": "Pause touch box",
+          "value": "58.1 x 58.6 pt (174.4 x 175.7 px on 1179w)",
+          "limit": ">= 48x48 pt (144x144 px)",
+          "pass": true
+        },
+        {
+          "what": "smallest text type size (7 HUD labels)",
+          "value": "11.5 pt",
+          "limit": ">= 11 pt (33 px)",
+          "pass": true
+        },
+        {
+          "what": "Castellan Vane nameplate centre x (1179w)",
+          "value": "822.7 px",
+          "limit": "824 +/- 6 px",
+          "pass": true
+        },
+        {
+          "what": "Phase 1 of 3 right end x (1179w)",
+          "value": "1158.2 px",
+          "limit": "1161 +/- 6 px",
+          "pass": true
+        },
+        {
+          "what": "Phase 1 of 3 clearance from Guarded / boss bar (1179w)",
+          "value": "225 px horiz / 8.3 px vert to bar rim",
+          "limit": ">= 8 px clear of both",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Nameplate centred over boss bar, Phase 1 of 3 right-aligned under bar with clear gap",
+          "tick": true,
+          "note": "Verified on take 2 crop."
+        },
+        {
+          "item": "Pause enlarged, Gold shifted left, Kill right-aligned under Gold",
+          "tick": true,
+          "note": "Clean and legible."
+        },
+        {
+          "item": "READY removed from Slot 2, replaced with gold double frame + corner star",
+          "tick": true,
+          "note": "Verified on take 2 crop."
+        },
+        {
+          "item": "Bar, notches, slots, seal, timer, gold/kill values, fight and ring kept",
+          "tick": true,
+          "note": "Intact; chest shifted cleanly below Phase 1 of 3."
+        }
+      ],
+      "build": [],
+      "line": "Pass on UI56-1_t2: all HUD layout, clearance (>= 8.3 px), Pause (>= 58 pt), and text (>= 11.5 pt) tests pass."
+    }
+  ]
+}

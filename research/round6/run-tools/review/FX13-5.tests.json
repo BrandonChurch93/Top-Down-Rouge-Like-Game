@@ -1,0 +1,78 @@
+{
+ "tile": "FX13-5",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX13-5_m1_c_t1: 0 px differ; FX13-5_m2_c_t1: 0 px differ; FX13-5_m3_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.17 / 3.18 to 1 (weakest LA1 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "ring segments and the gap between them",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "12 separated segments in the band, nearest gap between segments 61 px (the 10 px figure is between the two pennants, which are not segments)",
+     "limit": "clear gaps of at least 12 px between segments",
+     "pass": true
+    },
+    {
+     "what": "ally pennants at the anchor",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "two, 34 x 30 and 33 x 32 px, centres [-0.192, -0.09] and [0.259, -0.278] L from the anchor, the same in all three states",
+     "limit": "visible; stays at the ally anchor",
+     "pass": true
+    },
+    {
+     "what": "neutral in all palettes",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "same pixels in the default, red-green and blue-yellow palettes",
+     "limit": "same in every palette",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Halo broken into short paired-edge segments; two small pennants at the centre",
+     "tick": true,
+     "note": "Looked at FX13-5_m1/_m2/_m3_c_t1, all three floors."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX13-5_m1_c_t1, FX13-5_m2_c_t1, FX13-5_m3_c_t1."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "tile": "AT110-2",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "16 L arena; each arm 7.002 \u00d7 0.799 L, \u22482.0 L central gap. Mirrored outward sweep with iron teeth, 0\u2013100% across four tell keys, separate live strike.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 16 L arena; each arm 7.002 \u00d7 0.799 L, \u22482.0 L central gap. Mirrored outward sweep with iron teeth, 0\u2013100% across four tell keys, separate live strike."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT110-2_m8_t2 (MAD 0.08) floor-join, 0 #CD2449, 0 pike fragments."
+    }
+  ],
+  "at": "12:08 AM MT"
+}

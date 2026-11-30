@@ -1,0 +1,28 @@
+{
+  "tile": "AT155-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:51:25-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Desk overlay at 800 px frame, same floor and registration",
+          "value": "True sole approximately (326,325) → (327,326); ghost hood axis x134 → x132 and similar ground station",
+          "limit": "true planted; retains original 2.5 L station",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Both identities separate; harmless folding fade; no masking",
+          "tick": true,
+          "note": "Faint copy folds on original left station, with at least ~12 px air even at closest hems. Real mirror is lowered and open. No danger ring. The 2.5 L world value is STATED; image shows locked original placement, not an independent world-scale calibration."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: True Queen remains planted and the ghost folds on its original side station with no overlap."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "board": "r6/blind/AT100-1/board.jpg",
+  "letters": {
+    "A": "m5",
+    "B": "m3",
+    "C": "m8",
+    "D": "m1",
+    "E": "m2"
+  },
+  "replies": [
+    {
+      "reader": "knight_builder_a",
+      "order": "D, E, B, A, C",
+      "pass": true,
+      "verbatim": "AT100-1 D -> E -> B -> A -> C. The crescent starts at the foot, sweeps through the cone and reaches the rim before the blade swings through, then the mark clears in recovery."
+    },
+    {
+      "reader": "knight_builder_b",
+      "order": "E, D, B, A, C",
+      "pass": true,
+      "verbatim": "AT100-1: E, D, B, A, C. In E the cleaver is raised and the fan's fill line is only halfway, and in D the fan is fully filled. In B the fan's edge flashes just before the swing, and in A the cleaver comes down through the lit fan. In C the mark is gone and he follows through low to recover. I'm least sure of E versus D."
+    },
+    {
+      "reader": "look_developer_b",
+      "order": "D, E, B, A, C",
+      "pass": true,
+      "verbatim": "AT100-1 (board.jpg): D, E, B, A, C \u2014 the white cone fill arc expands from the apex (D) to halfway (E) to the outer rim with a deep lunge (B), then the cone flashes bright red as the cleaver swings through (A), and clears on recovery (C)."
+    }
+  ]
+}

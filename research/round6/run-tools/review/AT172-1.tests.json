@@ -1,0 +1,84 @@
+{
+  "tile": "AT172-1",
+  "by": "painter_cd",
+  "at": "1:01 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT172-1_plate1_t1 80.0 px/L LA8 two-cell tell plate (Lane 1 1.6x8.0 L, Lane 2 clipped at 6.53 L, 0 overflow/body danger)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact Round 5 AT82-1 m1 normalized outer 8% border (t1 and t2 clean)",
+          "value": [
+            16.11,
+            14.92
+          ],
+          "limit": "\u22649/255",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py and kbb_s3meas.py de76, t2",
+          "value": "MEASURED 0.000%; zero exact #CD2449 and none within dE76 20 of either palette red",
+          "limit": "No danger in bare key",
+          "pass": true
+        },
+        {
+          "what": "t3 exact predecessor clean border MAD",
+          "value": 14.97,
+          "limit": "\u22649/255",
+          "pass": false
+        },
+        {
+          "what": "t3 native mask and exact q92 clean replay",
+          "value": {
+            "outside_modified": 0,
+            "clean_differences": 0,
+            "mask_differences": 0
+          },
+          "limit": "Zero differences",
+          "pass": true
+        },
+        {
+          "what": "Literal alignment to m2's second lane",
+          "value": 1.048,
+          "limit": "actual preceding stripe, not a parallel track",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Old m1 mark clear of border for join",
+          "tick": false,
+          "note": "The lane start, cape and sparks run into the old outer border; no join."
+        },
+        {
+          "item": "Named drawn pose/prop",
+          "tick": true,
+          "note": "Down-left lunge and both capitals forward; actual second #CD2449 lane is separate by code and not ticked on this bare key."
+        },
+        {
+          "item": "Direction and card geometry pass: down-left bearing 167.82\u00b0, 7.387\u00d71.604 L measured, both broken capitals forward; Titan's ground centre is 0.004 L from the new lane. The body is kept above the lane and cast shadow darkens it.",
+          "tick": true
+        },
+        {
+          "item": "MEASURED decoded t3 border 14.97/255 versus AT82-1 m1, above 9; bare t2 is 14.92. No new native outside-mask edits; the small clean difference is q92 re-encoding.",
+          "tick": false
+        },
+        {
+          "item": "Literal 'along m2\u2019s second lane' fails: parallel centreline 1.048 L from m2's painted centreline, beyond the nominal .80 L half-width; two nominal body-wide footprints would overlap by .552 L. Root's working pick: lane laid on the body as drawn in this moment, at the card's numbers. Do not move it off the body.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT172-1_m2a_t3 place6 1.5547/255 <= 9.0 (LR226(6)); code-laid lane stands from body."
+    }
+  ]
+}

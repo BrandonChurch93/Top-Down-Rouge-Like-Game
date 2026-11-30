@@ -1,0 +1,275 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI51-3_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1673,
+    46,
+    1737,
+    109
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1739,
+    372,
+    1837,
+    431
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 36",
+   "box": [
+    174,
+    64,
+    260,
+    91
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "112 / 120 health",
+   "box": [
+    329,
+    63,
+    440,
+    93
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    184,
+    116,
+    217,
+    132
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118 gold",
+   "box": [
+    1442,
+    64,
+    1508,
+    95
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "7,989 kills",
+   "box": [
+    1587,
+    64,
+    1652,
+    95
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 2 of 3 tag",
+   "box": [
+    1015,
+    123,
+    1126,
+    148
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Guarded state tag",
+   "box": [
+    873,
+    205,
+    972,
+    233
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Boss fight HUD on the sideways phone, Castellan Vane phase 2, Guarded. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Phase tag, so it is not boxed.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI51-3_m1",
+  "tile": "UI51-3",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI51-3_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1844,
+   853
+  ],
+  "shape": {
+   "ratio": 2.1618,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 103.9,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1673,
+     46,
+     1737,
+     109
+    ],
+    "px": [
+     64,
+     63
+    ],
+    "pt": [
+     29.6,
+     29.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1739,
+     372,
+     1837,
+     431
+    ],
+    "px": [
+     98,
+     59
+    ],
+    "pt": [
+     45.3,
+     27.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 36",
+    "box": [
+     174,
+     64,
+     260,
+     91
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.6,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "112 / 120 health",
+    "box": [
+     329,
+     63,
+     440,
+     93
+    ],
+    "cap_pt": 8.6,
+    "type_pt": 12.3,
+    "cap_px": 18.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     184,
+     116,
+     217,
+     132
+    ],
+    "cap_pt": 2.8,
+    "type_pt": 4.0,
+    "cap_px": 6.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "1,118 gold",
+    "box": [
+     1442,
+     64,
+     1508,
+     95
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "7,989 kills",
+    "box": [
+     1587,
+     64,
+     1652,
+     95
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 2 of 3 tag",
+    "box": [
+     1015,
+     123,
+     1126,
+     148
+    ],
+    "cap_pt": 6.5,
+    "type_pt": 9.3,
+    "cap_px": 14.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Guarded state tag",
+    "box": [
+     873,
+     205,
+     972,
+     233
+    ],
+    "cap_pt": 8.0,
+    "type_pt": 11.5,
+    "cap_px": 17.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Chest tab",
+   "Level 36",
+   "READY tag",
+   "Phase 2 of 3 tag"
+  ],
+  "pass": false,
+  "notes": "Boss fight HUD on the sideways phone, Castellan Vane phase 2, Guarded. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Phase tag, so it is not boxed."
+ }
+}

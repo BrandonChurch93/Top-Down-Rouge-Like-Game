@@ -1,0 +1,22 @@
+{
+  "tile": "AT118-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:01:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native replay of takeover_strip_knight.py and independent decode comparison",
+          "value": "MEASURED 3.5000 × 0.9526 L native inverse spans; ratio 3.6743 on both; leading strip clipped within the original mask. Zero overflow, both q92 decodes exact to replay.",
+          "limit": "Length/width 3.68 within one third on both.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "3.5000 × 0.9526 L native inverse spans; ratio 3.6743 on both; leading strip clipped within the original mask. Zero overflow, both q92 decodes exact to replay."
+    }
+  ]
+}

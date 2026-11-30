@@ -1,0 +1,27 @@
+{
+  "tile": "AT96-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:13:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent native and RGBA clip replay",
+          "value": "MEASURED Three .22 L disks on −18°, 0°, +18°, zero exact danger fill outside. Two complete isolated flight sprites; upper sprite anchor (671,−16), size 67×25 px, 487/723 opaque source pixels outside the frame (236 visible). No strong source fan. Prefer code t3 to t2's zero flight sprites but retain the failed count. Lossless RGB decode equals independent native replay (0 differing pixels).",
+          "limit": "R1 shows three countable flying bolts, locked routes, no source rays or live wake",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Upper −18° projectile is clipped at the frame top; only two complete flying bolts are countable in R1.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "Three .22 L disks on −18°, 0°, +18°, zero exact danger fill outside. Two complete isolated flight sprites; upper sprite anchor (671,−16), size 67×25 px, 487/723 opaque source pixels outside the frame (236 visible). No strong source fan. Prefer code t3 to t2's zero flight sprites but retain the failed count. Lossless RGB decode equals independent native replay (0 differing pixels). Upper −18° projectile is clipped at the frame top; only two complete flying bolts are countable in R1."
+    }
+  ]
+}

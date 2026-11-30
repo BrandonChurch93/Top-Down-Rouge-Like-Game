@@ -1,0 +1,66 @@
+{
+  "tile": "EN127-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:31:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Largest connected change patch at 148/178 px in named cue",
+          "value": [
+            375,
+            566
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0/597095 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest connected change patch at 148/178 px in named cue",
+          "value": [
+            359,
+            549
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0/510476 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 mean iris minus slit L* for contiguous 2×5 px tags",
+          "value": [
+            65.2,
+            79.19
+          ],
+          "limit": ">=15",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px count exactly two raised lid rims and two dark slits each at least 2 px wide by 5 px tall, with at least 15 L* lightness difference from their irises.",
+          "tick": true,
+          "note": "Exactly two raised wing lids. Upper slit x98–99/y92–96 and lower x125–126/y133–137; both 2×5 and >15 L* below iris. Crown sockets are rounded."
+        },
+        {
+          "item": "Both slits must remain visible in grayscale.",
+          "tick": true,
+          "note": "Both slit/rim pairs read at 148 and 178 px in grayscale."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Exactly two raised wing lids and dark slits, each meeting 2×5 px and ≥15 L* at 148 px. Both read in grayscale; round skull sockets are not extra slits."
+    }
+  ]
+}

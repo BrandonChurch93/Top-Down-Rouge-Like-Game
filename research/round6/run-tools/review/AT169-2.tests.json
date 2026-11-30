@@ -1,0 +1,63 @@
+{
+  "tile": "AT169-2",
+  "by": "painter_ef",
+  "at": "12:57 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "JOIN t2 lossless 0 outside MAE, 0 seam ring MAE, 0 inside danger, no floor seam at 200%",
+          "tick": true,
+          "note": "m3 PASS (0 protected overlap); m1 has 448 legacy danger pixels under protected boots/shadow edge per Ruling JOIN item 2 (better: 2, closed)."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2 JOIN, better: 2): m3 PASS; m1 lossless 0 outside/seam MAE, 448 px protected-edge legacy overlap logged; two pale knight fragments remain beside the top archway on AT169-2_m1_t2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT169-2_m2_t1",
+          "value": "58/427286 (0.014%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Burning banner in off hand, greatsword down, no lane/arrow/pale knight, matches m1",
+          "tick": true,
+          "note": "Verified on m2_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT169-2_m2_t1 Marshal body (0.014% danger, banner in off hand, sword down)."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "hb_w4_plate.py AT169-2 --preview",
+          "value": "1157px ring, 116px row, 193px aisle, 6 EN20-3 guards, wall p10 3.66/3.66 paired 1.0, state3 behind=0, state4 excl inherited=0",
+          "limit": "pass_local=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Four states crisp, wall contact both halves, no guard in aisle",
+          "tick": true,
+          "note": "Verified on plate1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT169-2_plate1_t1 W4 plate (pass_local=True)."
+    }
+  ]
+}

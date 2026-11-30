@@ -1,0 +1,15 @@
+{
+  "tile": "UI62-1",
+  "by": "painter_ef",
+  "at": "11:23 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI62-1_t1 boxes6.py PASS (ratio 0.4615, touch 50.7 pt, type 12.5 pt)."
+    }
+  ]
+}

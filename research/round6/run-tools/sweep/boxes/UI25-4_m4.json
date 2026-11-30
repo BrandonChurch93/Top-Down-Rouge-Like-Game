@@ -1,0 +1,175 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI25-4_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Continue",
+   "box": [
+    735,
+    760,
+    1109,
+    828
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1677,
+    50,
+    1738,
+    103
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "One weapon slot freed",
+   "box": [
+    698,
+    663,
+    817,
+    704
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "desc line",
+   "box": [
+    735,
+    534,
+    1109,
+    558
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    175,
+    63,
+    257,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion summary with Continue (marked on montage at 0.487)",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI25-4_m4",
+  "tile": "UI25-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI25-4_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Continue",
+    "box": [
+     735,
+     760,
+     1109,
+     828
+    ],
+    "px": [
+     374,
+     68
+    ],
+    "pt": [
+     172.6,
+     31.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1677,
+     50,
+     1738,
+     103
+    ],
+    "px": [
+     61,
+     53
+    ],
+    "pt": [
+     28.2,
+     24.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "One weapon slot freed",
+    "box": [
+     698,
+     663,
+     817,
+     704
+    ],
+    "cap_pt": 6.5,
+    "type_pt": 9.2,
+    "cap_px": 14.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "desc line",
+    "box": [
+     735,
+     534,
+     1109,
+     558
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     175,
+     63,
+     257,
+     90
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Continue",
+   "Pause",
+   "One weapon slot freed",
+   "desc line",
+   "HUD Level 21"
+  ],
+  "pass": false,
+  "notes": "fusion summary with Continue (marked on montage at 0.487)"
+ }
+}

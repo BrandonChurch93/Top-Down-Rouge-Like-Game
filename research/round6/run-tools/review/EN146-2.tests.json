@@ -1,0 +1,54 @@
+{
+  "tile": "EN146-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.005,
+            0.088,
+            0.037
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.039,
+            0.175,
+            0.086
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Outer armillary ring clearly separated."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.039, added 0.175, lost 0.086. Outer armillary ring clearly separated. Pass."
+    }
+  ]
+}

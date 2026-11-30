@@ -1,0 +1,160 @@
+{
+  "tile": "AT152-3",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:05:16-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "m1 independent native replay, lossless decode and registered masks",
+          "value": {
+            "decode_diff_px": 0,
+            "protected_changed_px": 0,
+            "outside_and_ring_MAE": 0,
+            "live_px": 0,
+            "timing": {
+              "phase": "tell 1.50 s: lock",
+              "active_s": null,
+              "active_window_s": [
+                null,
+                null
+              ]
+            },
+            "retained_gold_prop_px": 0,
+            "min_gray_pair_p10": 3.499
+          },
+          "limit": "Exact replay; untouched protected RGB; measured isolated live state",
+          "pass": true
+        },
+        {
+          "what": "m2 independent native replay, lossless decode and registered masks",
+          "value": {
+            "decode_diff_px": 0,
+            "protected_changed_px": 0,
+            "outside_and_ring_MAE": 0,
+            "live_px": 132317,
+            "timing": {
+              "phase": "Strike 0.00 s: censer contact",
+              "active_s": 0.0,
+              "active_window_s": [
+                0.0,
+                0.4
+              ]
+            },
+            "retained_gold_prop_px": 0,
+            "min_gray_pair_p10": 3.609
+          },
+          "limit": "Exact replay; untouched protected RGB; measured isolated live state",
+          "pass": true
+        },
+        {
+          "what": "m3 independent native replay, lossless decode and registered masks",
+          "value": {
+            "decode_diff_px": 0,
+            "protected_changed_px": 0,
+            "outside_and_ring_MAE": 0,
+            "live_px": 8276,
+            "timing": {
+              "phase": "Strike 1.245 s: lance head mid-sweep",
+              "active_s": 1.245,
+              "active_window_s": [
+                0.85,
+                1.35
+              ],
+              "head_angle_deg": 209,
+              "head_radial_L": [
+                2.55,
+                3.1
+              ]
+            },
+            "retained_gold_prop_px": 0,
+            "min_gray_pair_p10": 3.341
+          },
+          "limit": "Exact replay; untouched protected RGB; measured isolated live state",
+          "pass": true
+        },
+        {
+          "what": "m1 t2 exact replay plus named visual trail check",
+          "value": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 7,314 vs 15,830. The remaining thin prop-edge tint no longer reads as a floor mark.",
+          "limit": "No visible second active or ghost floor track",
+          "pass": true
+        },
+        {
+          "what": "m2 t2 exact replay plus named visual trail check",
+          "value": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 10,421 vs 16,240. A polygonal block of old magenta on exposed stone still extends outside the cape cloth into the warning cone. Underlying floor/tell remains visibly tinted during disk-only; terminal better t2.",
+          "limit": "No visible second active or ghost floor track",
+          "pass": false
+        },
+        {
+          "what": "m3 t2 exact replay plus named visual trail check",
+          "value": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 2,965 vs 9,050. A distinct red strip below the shaft remains tinted alongside the dark shadow behind the new head; the no-active-trail read still fails. Better t2 after reduction, terminal.",
+          "limit": "No visible second active or ghost floor track",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "A polygonal block of old magenta on exposed stone still extends outside the cape cloth into the warning cone. Underlying floor/tell remains visibly tinted during disk-only; terminal better t2.",
+          "tick": false
+        },
+        {
+          "item": "A distinct red strip below the shaft remains tinted alongside the dark shadow behind the new head; the no-active-trail read still fails. Better t2 after reduction, terminal.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 7,314 vs 15,830. The remaining thin prop-edge tint no longer reads as a floor mark. MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 10,421 vs 16,240. A polygonal block of old magenta on exposed stone still extends outside the cape cloth into the warning cone. Underlying floor/tell remains visibly tinted during disk-only; terminal better t2. MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 2,965 vs 9,050. A distinct red strip below the shaft remains tinted alongside the dark shadow behind the new head; the no-active-trail read still fails. Better t2 after reduction, terminal."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            159
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "T2 danger_check.py replay, in-window/full frame pixels",
+          "value": "139/1203315",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": false,
+          "note": "Visible slack loop and low lance pass; censer still hangs above a separate shadow, failing the named no-suspended-load tick. No baked attack glyph or frame clipping."
+        },
+        {
+          "item": "Censer contact/no suspension",
+          "tick": true,
+          "note": "MEASURED at full frame and contact crop: censer rests on basalt with contact shadow and no air gap, with the lowered chain loop running slack onto the floor. Lance stays low, no new wind-up, no clipped parts, no attack cue. T2 passes."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED at full frame and contact crop: censer rests on basalt with contact shadow and no air gap, with the lowered chain loop running slack onto the floor. Lance stays low, no new wind-up, no clipped parts, no attack cue. T2 passes."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent t2 arena replay and mask checks",
+          "value": "One-notch 1.40 L disk and two-notch 100°/3.10 L fan. Disk alone first, then zero in gap, and at exactly 0.85 s real 10,630-pixel fan front, no chain/trail damage. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay.",
+          "limit": "Named Test; zero clean decode differences",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "One-notch 1.40 L disk and two-notch 100°/3.10 L fan. Disk alone first, then zero in gap, and at exactly 0.85 s real 10,630-pixel fan front, no chain/trail damage. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay."
+    }
+  ]
+}

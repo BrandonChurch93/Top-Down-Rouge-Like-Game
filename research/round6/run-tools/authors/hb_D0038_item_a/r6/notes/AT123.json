@@ -1,0 +1,73 @@
+{
+  "sheet": "AT123",
+  "author": "horse_builder_b",
+  "workingPicks": [
+    "AT123-1: 118 px tail to muzzle at 450-wide from AT32-2 m1 / 1.85 L; squash .61 from the inherited paired round endpoints on fibre-textured ground. The old fork is not traced as valid series; first upper, then banking middle, then third right endpoint."
+  ],
+  "planGaps": [],
+  "passedIn": [
+    "AT123-1_m1a: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN46-2 - Clean - 1628x966.webp",
+    "AT123-1_m1b: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN46-2 - Clean - 1628x966.webp",
+    "AT123-1_m1_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp",
+    "AT123-1_m2_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp",
+    "AT123-1_m1a_t2: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN46-2 - Clean - 1628x966.webp",
+    "AT123-1_m1b_t2: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT32-2_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN46-2 - Clean - 1628x966.webp"
+  ],
+  "tiles": {
+    "AT123-1": {
+      "kind": "strip",
+      "name": "Giant Dire Wolf: G2 Pounce Chain",
+      "follows": "AT32-2",
+      "card": {
+        "name": "G2 Pounce Chain (giant move)",
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "heading": "### Giant Dire Wolf (giant of Pack Flanker)"
+      },
+      "sizeClass": "Giant",
+      "lengthL": 1.85,
+      "moments": [
+        {
+          "k": "1",
+          "name": "Tell: Three fixed bearings",
+          "time": "Tell 0.90 s per lane",
+          "show": "AT123-1_m1_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "1a",
+          "name": "Strike: First pounce impact",
+          "time": "Strike 0.30 s, first lunge",
+          "show": "AT123-1_m1a",
+          "from": "new moment"
+        },
+        {
+          "k": "1b",
+          "name": "Strike: Banked second impact",
+          "time": "Strike 0.30 s, second lunge",
+          "show": "AT123-1_m1b",
+          "from": "new moment"
+        },
+        {
+          "k": "2",
+          "name": "Strike: Third pounce landing",
+          "time": "Strike 0.30 s, third lunge",
+          "show": "AT123-1_m2_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "3",
+          "name": "Recovery: Rump sits at endpoint",
+          "time": "Opening 1.00 s",
+          "show": "r5:AT32-2_m3",
+          "from": "kept"
+        }
+      ],
+      "extra": [],
+      "visibleExtras": [],
+      "change": "Lay the three FX6-2 Charge lanes over the strip again by code at the inherited size, 2.25 L long by 1.30 L wide, in series (each starts at the last end), danger colour, tell fill in m1 and live fill on the struck lane in m2. Add the first and second lunge impacts the card gives as poses of their own (G2: three impacts, each different: first, second with the body canted to the new lane, third), each on its own lane of the three; m2 stays the third.",
+      "restsOn": [],
+      "captions": [],
+      "blindRetake": "Desk blind #2: both additions must read as successive pounces after the tell and before third hit; second t1 was read as a braking skid. One authorized t2 per added key, both t1s preserved. Marks and fixed anchors not regenerated."
+    }
+  }
+}

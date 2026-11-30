@@ -1,0 +1,197 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI28-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "RETRY",
+   "box": [
+    540,
+    833,
+    828,
+    930
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    842,
+    840,
+    1099,
+    918
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1117,
+    840,
+    1360,
+    918
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Gold lost",
+   "box": [
+    615,
+    530,
+    709,
+    557
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Already in your purse",
+   "box": [
+    608,
+    754,
+    813,
+    779
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Your gold can buy MIGHT",
+   "box": [
+    846,
+    929,
+    1105,
+    952
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "defeat summary",
+ "marked_on": "grid view at scale 0.855",
+ "measured": {
+  "pic": "UI28-2_m1",
+  "tile": "UI28-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI28-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "RETRY",
+    "box": [
+     540,
+     833,
+     828,
+     930
+    ],
+    "px": [
+     288,
+     97
+    ],
+    "pt": [
+     203.7,
+     68.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     842,
+     840,
+     1099,
+     918
+    ],
+    "px": [
+     257,
+     78
+    ],
+    "pt": [
+     181.7,
+     55.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1117,
+     840,
+     1360,
+     918
+    ],
+    "px": [
+     243,
+     78
+    ],
+    "pt": [
+     171.8,
+     55.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Gold lost",
+    "box": [
+     615,
+     530,
+     709,
+     557
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Already in your purse",
+    "box": [
+     608,
+     754,
+     813,
+     779
+    ],
+    "cap_pt": 11.5,
+    "type_pt": 16.4,
+    "cap_px": 16.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Your gold can buy MIGHT",
+    "box": [
+     846,
+     929,
+     1105,
+     952
+    ],
+    "cap_pt": 12.0,
+    "type_pt": 17.2,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "defeat summary"
+ }
+}

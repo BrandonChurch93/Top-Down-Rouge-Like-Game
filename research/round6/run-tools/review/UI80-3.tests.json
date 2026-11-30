@@ -1,0 +1,121 @@
+{
+  "tile": "UI80-3",
+  "by": "painter_ef",
+  "at": "10:35 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4611 (794x1722)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('CANCEL', [294.0, 51.5], True), ('CONFIRM', [294.0, 54.4], True)]; text=[('Heading ABANDON THIS RUN?', 20.2, True), ('Body copy', 24.7, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": true
+        },
+        {
+          "what": "pixel-for-pixel equality rows 130..1852",
+          "value": "True (lossless WebP, 0 diff px)",
+          "limit": "0 diff px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "boxes6 fails=[], lossless crop 794x1722 (shape 0.4611 PASS), touch 51.5 pt, type 20.2 pt."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI80-3_m1_t1 \u2014 boxes6 fails=[], lossless crop 794x1722 (shape 0.4611 PASS), touch 51.5 pt, type 20.2 pt."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.5546 (934x1684)",
+          "limit": "0.461 within 0.005",
+          "pass": false
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('CANCEL', [136.3, 43.3], False), ('BUY', [131.3, 43.3], False)]; text=[('Heading BUY Pyre Nova?', 27.7, True), ('Found weapon line', 16.2, True), ('No-refund line', 10.8, False)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "Copy clean; faulted on shape, touch, and No-refund line."
+        }
+      ],
+      "build": [],
+      "line": "FAULT: UI80-3_m2_t1 \u2014 Copy clean; faulted on shape, touch, and No-refund line."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.5546 (934x1684)",
+          "limit": "0.461 within 0.005",
+          "pass": false
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('CANCEL', [278.6, 47.5], False), ('REFUND', [278.6, 49.7], True)]; text=[('Heading REFUND UPGRADES?', 7.0, False), ('Body copy', 19.8, True), ('Saved run warning', 16.8, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "Copy clean; faulted on shape, CANCEL touch, and heading size."
+        }
+      ],
+      "build": [],
+      "line": "FAULT: UI80-3_m3_t1 \u2014 Copy clean; faulted on shape, CANCEL touch, and heading size."
+    },
+    {
+      "n": 4,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.5546 (934x1684)",
+          "limit": "0.461 within 0.005",
+          "pass": false
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('BACK', [199.9, 41.2], False)]; text=[('Heading Giant Boar', 9.5, False), ('Beat Castellan Vane', 18.0, True), ('Stage and level', 13.2, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "Copy clean; faulted on shape, BACK touch, and heading size."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1/m2/m4 PASS; m3_t2 FAULT (better: 2 \u2014 touch 69.3 pt & text 21.9 pt PASS, only shape 0.4008 retained)."
+    }
+  ]
+}

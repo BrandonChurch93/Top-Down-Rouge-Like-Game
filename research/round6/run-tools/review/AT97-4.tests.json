@@ -1,0 +1,15 @@
+{
+  "tile": "AT97-4",
+  "by": "painter_ef",
+  "at": "11:19 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT97-4_m4_t1 (0 detached white arcs) & m12_t1 (3 standing Briarlings + 1 empty dust spot)."
+    }
+  ]
+}

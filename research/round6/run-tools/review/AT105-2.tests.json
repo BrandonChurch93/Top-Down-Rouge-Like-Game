@@ -1,0 +1,30 @@
+{
+  "tile": "AT105-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "M1 measured radius 1.600 L, closing field 19.948%, no exterior RGB changes, visibly crimson tell; Round 5 m2/m3 unchanged and separate m3 visibly filled to the rim. Exact reserved RGB is not required for this translucent tell.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT105-2_m1_c_t1: q92/raster exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "M1 measured radius 1.600 L, closing field 19.948%, no exterior RGB changes, visibly crimson tell; Round 5 m2/m3 unchanged and separate m3 visibly filled to the rim. Exact reserved RGB is not required for this translucent tell."
+    }
+  ]
+}

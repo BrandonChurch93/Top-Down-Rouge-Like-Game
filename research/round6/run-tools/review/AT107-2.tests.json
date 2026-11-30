@@ -1,0 +1,23 @@
+{
+  "tile": "AT107-2",
+  "by": "painter_ef",
+  "at": "11:58 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT107-2_m1..m4_c_t1 backward fan 165/180/195 deg (0.218-0.227 L x 3.495-3.499 L), 18/55/100% tell & release, 0 guard changes."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT107-2_m2/m3/m4_t1 poses crisp, border MAD 8.89/8.22/8.17 <= 9.0."
+    }
+  ]
+}

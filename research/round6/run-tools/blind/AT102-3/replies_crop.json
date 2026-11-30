@@ -1,0 +1,20 @@
+{
+  "board": "r6/blind/AT102-3/board-10.jpg",
+  "key": {
+    "A": "m2",
+    "B": "m4",
+    "C": "m1",
+    "D": "m3"
+  },
+  "at": "2026-11-29 11:05 PM MT",
+  "flag": "blind-sort-as-worded",
+  "replies": {
+    "horse_builder_b": "AT102-3 C \u2192 A \u2192 D \u2192 B. The hammer drops from overhead into line as the chevrons advance, then the rear foot kicks up dust and the final crouch drives farther forward.",
+    "look_developer_a": "AT102-3: C, A, D, B. Why: the ram is lifted overhead while the lane fill edge is still part way along (C), then held level on the full lane with its chevrons (A), then the charge starts with a little dust (D), and it ends lunged low in heavy dust as the lane fades (B). I am least sure of the order of D and B.",
+    "painter_ab": "2. AT102-3: C, A, D, B. Why: in C the hammer is overhead and the lane fill is still sweeping across. In A the hammer is levelled and the lane is full with its chevrons, ready to charge. D shows the first kick of dust. In B the dust is heaviest and the lunge is lowest, so it is the charge in motion."
+  },
+  "score": {
+    "m1_first": "3/3 (PASS)",
+    "exact_order": "3/3 (PASS)"
+  }
+}

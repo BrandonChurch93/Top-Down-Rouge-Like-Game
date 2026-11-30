@@ -1,0 +1,118 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI22-3_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    33,
+    1677,
+    247,
+    1762
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    129,
+    1694,
+    218,
+    1744
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+90",
+   "box": [
+    690,
+    1692,
+    795,
+    1745
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item tiles display only. Skip at the m1 place (strip view).",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-3_m4",
+  "tile": "UI22-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI22-3_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     33,
+     1677,
+     247,
+     1762
+    ],
+    "px": [
+     214,
+     85
+    ],
+    "pt": [
+     98.7,
+     39.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     129,
+     1694,
+     218,
+     1744
+    ],
+    "cap_pt": 13.4,
+    "type_pt": 19.1,
+    "cap_px": 29.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+90",
+    "box": [
+     690,
+     1692,
+     795,
+     1745
+    ],
+    "cap_pt": 15.2,
+    "type_pt": 21.7,
+    "cap_px": 33.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip"
+  ],
+  "pass": false,
+  "notes": "Item tiles display only. Skip at the m1 place (strip view)."
+ }
+}

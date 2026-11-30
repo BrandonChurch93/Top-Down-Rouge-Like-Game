@@ -1,0 +1,35 @@
+{
+  "tile": "AT178-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:38:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Near-danger clean pixels by delivered moment",
+          "value": [
+            0
+          ],
+          "limit": "0 pixels",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "no crown, shoulder plate or raised arm stands above the water surface (nothing reads as standing or crouching)",
+          "tick": true,
+          "note": "Only cape folds and anchor remain above the mire surface; nothing reads as upright."
+        },
+        {
+          "item": "one neutral bubble ring sits over the sunken cape with 0 pixels within dE76 20 of #CD2449",
+          "tick": true,
+          "note": "Exactly one pale dotted ring above centre of the flattened cape."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: no anatomy stands above the water; a single pale bubble ring is on the flattened cape, with zero near-danger pixels."
+    }
+  ]
+}

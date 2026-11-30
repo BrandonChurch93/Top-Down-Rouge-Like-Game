@@ -1,0 +1,15 @@
+{
+  "tile": "UI72-1",
+  "by": "painter_ef",
+  "at": "11:41 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI72-1_m1_t1 computer owned/maxed Upgrades screen passes boxes6 and visual check (13,021, 5 pips, +50%, All ranks bought, grey BUY)."
+    }
+  ]
+}

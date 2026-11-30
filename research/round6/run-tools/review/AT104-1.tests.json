@@ -1,0 +1,36 @@
+{
+  "tile": "AT104-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:09:03-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "A reviewer counts kegs on the frame plus kegs in the paw: m1 3, m2 3, m3 3, m4 2, m5 2, m6 1, m7 1, m8 0, m9 to m11 0.",
+          "tick": true,
+          "note": "Revised keys: m5 two (one rack, one held above shoulder), m6 one (rack), m8 zero (empty rack and hands except match). Other keys inherit the Round 5 sequence."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: new keys have 2 / 1 / 0 kegs as required."
+    }
+  ]
+}

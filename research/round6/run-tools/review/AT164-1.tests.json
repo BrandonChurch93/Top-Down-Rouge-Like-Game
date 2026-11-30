@@ -1,0 +1,69 @@
+{
+  "tile": "AT164-1",
+  "by": "painter_ef",
+  "at": "12:19 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "B4 Twin Charge proof: 1.593-1.600 L widths, 7.990 / 2.774 L runs, 0.990-1.000 L front only, wall/no-route omit lane 2.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT164-1_plate1_t1): B4 Twin Charge proof: 1.593-1.600 L widths, 7.990 / 2.774 L runs, 0.990-1.000 L front only, wall/no-route omit lane 2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT164-1_m1a_t1 body crop",
+          "value": "1/207800 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Pincers and forebody aligned inside lane 1, full body inside frame",
+          "tick": true,
+          "note": "Verified on m1a_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT164-1_m1a_t1 clean lane-1 charge key (1 danger px, 0.000%)."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT164-1_m3_t2 full body crop",
+          "value": "0/262230 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py AT164-1_m3_t2 stinger box [720,255,795,360]",
+          "value": "0/4730 (0.000%)",
+          "limit": "0 localized reserved-red",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "No unlisted extra or reserved red on stinger/body; recovery pose clear",
+          "tick": true,
+          "note": "Verified clean on m3_t2."
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): AT164-1_m3_t2 0 danger hits on body and stinger box; AT164-1 CLOSED."
+    }
+  ]
+}

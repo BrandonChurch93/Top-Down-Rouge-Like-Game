@@ -1,0 +1,28 @@
+{
+  "tile": "PL-LB7-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:22:11-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Round 5 clean inputs",
+          "value": "Both files 1254 × 1254; back_plate sources take 2",
+          "limit": "take 2 only",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Reviewer ticks: the file named for LB7-2 in the crosswalk and section 11 is the take 2 file; in it the mirror is on screen left and the wand on screen right.",
+          "tick": true,
+          "note": "Crosswalk says take 2 only; section 11 records the take-2 choice; in the actual take-2 file the mirror is screen left and the wand screen right."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: LB7-2 = Rouge lite Game - Round 5 LB7-2 take 2 - Clean - 1254x1254.webp. Take 1 is not used."
+    }
+  ]
+}

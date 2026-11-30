@@ -1,0 +1,206 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI27-4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "NEXT LEVEL",
+   "box": [
+    386,
+    703,
+    688,
+    781
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    701,
+    708,
+    952,
+    778
+   ]
+  },
+  {
+   "name": "RETRY",
+   "box": [
+    972,
+    708,
+    1184,
+    778
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1203,
+    708,
+    1466,
+    778
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Already in your purse",
+   "box": [
+    501,
+    641,
+    708,
+    662
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Survival bonus line",
+   "box": [
+    394,
+    440,
+    672,
+    467
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "victory summary",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI27-4",
+  "tile": "UI27-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI27-4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "NEXT LEVEL",
+    "box": [
+     386,
+     703,
+     688,
+     781
+    ],
+    "px": [
+     302,
+     78
+    ],
+    "pt": [
+     139.4,
+     36.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     701,
+     708,
+     952,
+     778
+    ],
+    "px": [
+     251,
+     70
+    ],
+    "pt": [
+     115.8,
+     32.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "RETRY",
+    "box": [
+     972,
+     708,
+     1184,
+     778
+    ],
+    "px": [
+     212,
+     70
+    ],
+    "pt": [
+     97.8,
+     32.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1203,
+     708,
+     1466,
+     778
+    ],
+    "px": [
+     263,
+     70
+    ],
+    "pt": [
+     121.4,
+     32.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Already in your purse",
+    "box": [
+     501,
+     641,
+     708,
+     662
+    ],
+    "cap_pt": 6.9,
+    "type_pt": 9.8,
+    "cap_px": 15.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Survival bonus line",
+    "box": [
+     394,
+     440,
+     672,
+     467
+    ],
+    "cap_pt": 8.8,
+    "type_pt": 12.6,
+    "cap_px": 19.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "NEXT LEVEL",
+   "UPGRADES",
+   "RETRY",
+   "MAIN MENU",
+   "Already in your purse"
+  ],
+  "pass": false,
+  "notes": "victory summary"
+ }
+}

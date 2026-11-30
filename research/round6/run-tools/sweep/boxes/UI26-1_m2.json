@@ -1,0 +1,198 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI26-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Save and leave",
+   "box": [
+    595,
+    399,
+    1118,
+    478
+   ]
+  },
+  {
+   "name": "End the run",
+   "box": [
+    601,
+    537,
+    1116,
+    607
+   ]
+  },
+  {
+   "name": "Cancel",
+   "box": [
+    733,
+    662,
+    981,
+    711
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Your run is kept line",
+   "box": [
+    638,
+    491,
+    1082,
+    513
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "You keep 468 gold line",
+   "box": [
+    616,
+    622,
+    1104,
+    645
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Cancel label",
+   "box": [
+    809,
+    672,
+    908,
+    702
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "leave-run confirm over pause",
+ "marked_on": "grid view at scale 0.81538",
+ "touched": false,
+ "measured": {
+  "pic": "UI26-1_m2",
+  "tile": "UI26-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI26-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1717,
+   916
+  ],
+  "shape": {
+   "ratio": 1.8745,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 42.9,
+  "text_floor_cap_px": 6.9,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Save and leave",
+    "box": [
+     595,
+     399,
+     1118,
+     478
+    ],
+    "px": [
+     523,
+     79
+    ],
+    "pt": [
+     584.8,
+     88.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "End the run",
+    "box": [
+     601,
+     537,
+     1116,
+     607
+    ],
+    "px": [
+     515,
+     70
+    ],
+    "pt": [
+     575.9,
+     78.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Cancel",
+    "box": [
+     733,
+     662,
+     981,
+     711
+    ],
+    "px": [
+     248,
+     49
+    ],
+    "pt": [
+     277.3,
+     54.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Your run is kept line",
+    "box": [
+     638,
+     491,
+     1082,
+     513
+    ],
+    "cap_pt": 18.8,
+    "type_pt": 26.8,
+    "cap_px": 16.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "You keep 468 gold line",
+    "box": [
+     616,
+     622,
+     1104,
+     645
+    ],
+    "cap_pt": 19.0,
+    "type_pt": 27.2,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Cancel label",
+    "box": [
+     809,
+     672,
+     908,
+     702
+    ],
+    "cap_pt": 24.0,
+    "type_pt": 34.3,
+    "cap_px": 21.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "leave-run confirm over pause"
+ }
+}

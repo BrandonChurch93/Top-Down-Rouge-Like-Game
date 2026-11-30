@@ -1,0 +1,22 @@
+{
+  "tile": "AT155-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:17:09-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent renderer replay and delivered picture comparison",
+          "value": "MEASURED: fixed disk diameter 2.202 × 2.198 L at planted heel, conditional replay preserves 38,621 foreground pixels with zero differences and 22,411 visible live pixels. STATED: active at 0.00 s, ordinary cutoff 1.25 s; conditional G1 disk retained through 1.10 s after strike.",
+          "limit": "Named entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: fixed disk diameter 2.202 × 2.198 L at planted heel, conditional replay preserves 38,621 foreground pixels with zero differences and 22,411 visible live pixels. STATED: active at 0.00 s, ordinary cutoff 1.25 s; conditional G1 disk retained through 1.10 s after strike."
+    }
+  ]
+}

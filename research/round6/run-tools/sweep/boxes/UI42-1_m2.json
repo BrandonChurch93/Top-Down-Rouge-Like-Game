@@ -1,0 +1,1100 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI42-1_m2_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    37,
+    31,
+    135,
+    98
+   ]
+  },
+  {
+   "name": "Armoury",
+   "box": [
+    749,
+    28,
+    1050,
+    98
+   ]
+  },
+  {
+   "name": "Bestiary",
+   "box": [
+    1070,
+    31,
+    1341,
+    94
+   ]
+  },
+  {
+   "name": "Achievements",
+   "box": [
+    1359,
+    31,
+    1639,
+    94
+   ]
+  },
+  {
+   "name": "Weapons",
+   "box": [
+    44,
+    186,
+    241,
+    266
+   ]
+  },
+  {
+   "name": "Evolved Forms",
+   "box": [
+    250,
+    187,
+    479,
+    262
+   ]
+  },
+  {
+   "name": "Relics",
+   "box": [
+    488,
+    187,
+    653,
+    262
+   ]
+  },
+  {
+   "name": "Fusions",
+   "box": [
+    664,
+    187,
+    844,
+    262
+   ]
+  },
+  {
+   "name": "Weapon slot 1: Greatsword",
+   "box": [
+    48,
+    321,
+    198,
+    482
+   ]
+  },
+  {
+   "name": "Weapon slot 2: Knight's Lance",
+   "box": [
+    209,
+    321,
+    351,
+    482
+   ]
+  },
+  {
+   "name": "Weapon slot 3: Spiked Flail",
+   "box": [
+    362,
+    321,
+    503,
+    482
+   ]
+  },
+  {
+   "name": "Weapon slot 4: Longbow",
+   "box": [
+    514,
+    321,
+    656,
+    482
+   ]
+  },
+  {
+   "name": "Weapon slot 5: Fireball",
+   "box": [
+    669,
+    321,
+    809,
+    482
+   ]
+  },
+  {
+   "name": "Weapon slot 6: Frost Horn",
+   "box": [
+    48,
+    499,
+    198,
+    660
+   ]
+  },
+  {
+   "name": "Weapon slot 7: Iron Bulwark",
+   "box": [
+    209,
+    499,
+    351,
+    660
+   ]
+  },
+  {
+   "name": "Weapon slot 8: Thunder Bell",
+   "box": [
+    362,
+    499,
+    503,
+    660
+   ]
+  },
+  {
+   "name": "Weapon slot 9: Censer",
+   "box": [
+    514,
+    499,
+    656,
+    660
+   ]
+  },
+  {
+   "name": "Weapon slot 10: Vine Whip",
+   "box": [
+    669,
+    499,
+    809,
+    660
+   ]
+  },
+  {
+   "name": "Weapon slot 11: Pyre Nova",
+   "box": [
+    48,
+    678,
+    198,
+    848
+   ]
+  },
+  {
+   "name": "Weapon slot 12: Rune Stones",
+   "box": [
+    209,
+    678,
+    351,
+    848
+   ]
+  },
+  {
+   "name": "Weapon slot 13: unrevealed lock",
+   "box": [
+    362,
+    678,
+    503,
+    848
+   ]
+  },
+  {
+   "name": "Weapon slot 14: unrevealed lock",
+   "box": [
+    514,
+    678,
+    656,
+    848
+   ]
+  },
+  {
+   "name": "Weapon slot 15: unrevealed lock",
+   "box": [
+    669,
+    678,
+    809,
+    848
+   ]
+  },
+  {
+   "name": "Index scroll thumb",
+   "box": [
+    820,
+    330,
+    842,
+    478
+   ]
+  },
+  {
+   "name": "Hourglass recipe link",
+   "box": [
+    1198,
+    413,
+    1341,
+    520
+   ]
+  },
+  {
+   "name": "Pyre of Kings recipe link",
+   "box": [
+    1444,
+    413,
+    1584,
+    520
+   ]
+  },
+  {
+   "name": "Knight's Lance fusion parent link",
+   "box": [
+    969,
+    682,
+    1106,
+    791
+   ]
+  },
+  {
+   "name": "Iron Bulwark fusion parent link",
+   "box": [
+    1203,
+    683,
+    1339,
+    791
+   ]
+  },
+  {
+   "name": "Unbroken Charge fusion result link",
+   "box": [
+    1454,
+    683,
+    1590,
+    791
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ARMOURY tab label",
+   "box": [
+    814,
+    45,
+    986,
+    81
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolved Forms section tab label",
+   "box": [
+    268,
+    203,
+    466,
+    238
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon class tag",
+   "box": [
+    1342,
+    225,
+    1416,
+    254
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolution recipe heading",
+   "box": [
+    1194,
+    366,
+    1372,
+    398
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon description",
+   "box": [
+    1152,
+    265,
+    1644,
+    295
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Revealed guidance",
+   "box": [
+    1204,
+    311,
+    1601,
+    341
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Smallest evolution item caption (Hourglass)",
+   "box": [
+    1217,
+    519,
+    1325,
+    549
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Smallest fusion item caption (Iron Bulwark)",
+   "box": [
+    1199,
+    792,
+    1345,
+    821
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolution condition (Rank 5 and a chest)",
+   "box": [
+    1170,
+    592,
+    1373,
+    620
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Fusion requirement",
+   "box": [
+    1023,
+    835,
+    1538,
+    866
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Armoury, later reveal and two recipes. The selected-item portrait, lock/guidance plate and recipe operators are display only. Framed partner/results are linked targets; selected-item repeat is not a separate link. Index thumb measured; unframed end tip is an indicator.",
+ "measured": {
+  "pic": "UI42-1_m2",
+  "tile": "UI42-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI42-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     37,
+     31,
+     135,
+     98
+    ],
+    "px": [
+     98,
+     67
+    ],
+    "pt": [
+     112.6,
+     77.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Armoury",
+    "box": [
+     749,
+     28,
+     1050,
+     98
+    ],
+    "px": [
+     301,
+     70
+    ],
+    "pt": [
+     345.9,
+     80.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Bestiary",
+    "box": [
+     1070,
+     31,
+     1341,
+     94
+    ],
+    "px": [
+     271,
+     63
+    ],
+    "pt": [
+     311.4,
+     72.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Achievements",
+    "box": [
+     1359,
+     31,
+     1639,
+     94
+    ],
+    "px": [
+     280,
+     63
+    ],
+    "pt": [
+     321.7,
+     72.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapons",
+    "box": [
+     44,
+     186,
+     241,
+     266
+    ],
+    "px": [
+     197,
+     80
+    ],
+    "pt": [
+     226.4,
+     91.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Evolved Forms",
+    "box": [
+     250,
+     187,
+     479,
+     262
+    ],
+    "px": [
+     229,
+     75
+    ],
+    "pt": [
+     263.1,
+     86.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Relics",
+    "box": [
+     488,
+     187,
+     653,
+     262
+    ],
+    "px": [
+     165,
+     75
+    ],
+    "pt": [
+     189.6,
+     86.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Fusions",
+    "box": [
+     664,
+     187,
+     844,
+     262
+    ],
+    "px": [
+     180,
+     75
+    ],
+    "pt": [
+     206.8,
+     86.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 1: Greatsword",
+    "box": [
+     48,
+     321,
+     198,
+     482
+    ],
+    "px": [
+     150,
+     161
+    ],
+    "pt": [
+     172.4,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 2: Knight's Lance",
+    "box": [
+     209,
+     321,
+     351,
+     482
+    ],
+    "px": [
+     142,
+     161
+    ],
+    "pt": [
+     163.2,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 3: Spiked Flail",
+    "box": [
+     362,
+     321,
+     503,
+     482
+    ],
+    "px": [
+     141,
+     161
+    ],
+    "pt": [
+     162.0,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 4: Longbow",
+    "box": [
+     514,
+     321,
+     656,
+     482
+    ],
+    "px": [
+     142,
+     161
+    ],
+    "pt": [
+     163.2,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 5: Fireball",
+    "box": [
+     669,
+     321,
+     809,
+     482
+    ],
+    "px": [
+     140,
+     161
+    ],
+    "pt": [
+     160.9,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 6: Frost Horn",
+    "box": [
+     48,
+     499,
+     198,
+     660
+    ],
+    "px": [
+     150,
+     161
+    ],
+    "pt": [
+     172.4,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 7: Iron Bulwark",
+    "box": [
+     209,
+     499,
+     351,
+     660
+    ],
+    "px": [
+     142,
+     161
+    ],
+    "pt": [
+     163.2,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 8: Thunder Bell",
+    "box": [
+     362,
+     499,
+     503,
+     660
+    ],
+    "px": [
+     141,
+     161
+    ],
+    "pt": [
+     162.0,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 9: Censer",
+    "box": [
+     514,
+     499,
+     656,
+     660
+    ],
+    "px": [
+     142,
+     161
+    ],
+    "pt": [
+     163.2,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 10: Vine Whip",
+    "box": [
+     669,
+     499,
+     809,
+     660
+    ],
+    "px": [
+     140,
+     161
+    ],
+    "pt": [
+     160.9,
+     185.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 11: Pyre Nova",
+    "box": [
+     48,
+     678,
+     198,
+     848
+    ],
+    "px": [
+     150,
+     170
+    ],
+    "pt": [
+     172.4,
+     195.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 12: Rune Stones",
+    "box": [
+     209,
+     678,
+     351,
+     848
+    ],
+    "px": [
+     142,
+     170
+    ],
+    "pt": [
+     163.2,
+     195.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 13: unrevealed lock",
+    "box": [
+     362,
+     678,
+     503,
+     848
+    ],
+    "px": [
+     141,
+     170
+    ],
+    "pt": [
+     162.0,
+     195.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 14: unrevealed lock",
+    "box": [
+     514,
+     678,
+     656,
+     848
+    ],
+    "px": [
+     142,
+     170
+    ],
+    "pt": [
+     163.2,
+     195.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Weapon slot 15: unrevealed lock",
+    "box": [
+     669,
+     678,
+     809,
+     848
+    ],
+    "px": [
+     140,
+     170
+    ],
+    "pt": [
+     160.9,
+     195.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Index scroll thumb",
+    "box": [
+     820,
+     330,
+     842,
+     478
+    ],
+    "px": [
+     22,
+     148
+    ],
+    "pt": [
+     25.3,
+     170.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Hourglass recipe link",
+    "box": [
+     1198,
+     413,
+     1341,
+     520
+    ],
+    "px": [
+     143,
+     107
+    ],
+    "pt": [
+     164.3,
+     122.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Pyre of Kings recipe link",
+    "box": [
+     1444,
+     413,
+     1584,
+     520
+    ],
+    "px": [
+     140,
+     107
+    ],
+    "pt": [
+     160.9,
+     122.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Knight's Lance fusion parent link",
+    "box": [
+     969,
+     682,
+     1106,
+     791
+    ],
+    "px": [
+     137,
+     109
+    ],
+    "pt": [
+     157.4,
+     125.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Iron Bulwark fusion parent link",
+    "box": [
+     1203,
+     683,
+     1339,
+     791
+    ],
+    "px": [
+     136,
+     108
+    ],
+    "pt": [
+     156.3,
+     124.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Unbroken Charge fusion result link",
+    "box": [
+     1454,
+     683,
+     1590,
+     791
+    ],
+    "px": [
+     136,
+     108
+    ],
+    "pt": [
+     156.3,
+     124.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "ARMOURY tab label",
+    "box": [
+     814,
+     45,
+     986,
+     81
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolved Forms section tab label",
+    "box": [
+     268,
+     203,
+     466,
+     238
+    ],
+    "cap_pt": 27.1,
+    "type_pt": 38.7,
+    "cap_px": 23.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon class tag",
+    "box": [
+     1342,
+     225,
+     1416,
+     254
+    ],
+    "cap_pt": 19.5,
+    "type_pt": 27.9,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolution recipe heading",
+    "box": [
+     1194,
+     366,
+     1372,
+     398
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon description",
+    "box": [
+     1152,
+     265,
+     1644,
+     295
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Revealed guidance",
+    "box": [
+     1204,
+     311,
+     1601,
+     341
+    ],
+    "cap_pt": 22.4,
+    "type_pt": 32.0,
+    "cap_px": 19.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Smallest evolution item caption (Hourglass)",
+    "box": [
+     1217,
+     519,
+     1325,
+     549
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.5,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Smallest fusion item caption (Iron Bulwark)",
+    "box": [
+     1199,
+     792,
+     1345,
+     821
+    ],
+    "cap_pt": 21.7,
+    "type_pt": 31.0,
+    "cap_px": 18.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolution condition (Rank 5 and a chest)",
+    "box": [
+     1170,
+     592,
+     1373,
+     620
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.5,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Fusion requirement",
+    "box": [
+     1023,
+     835,
+     1538,
+     866
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.5,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Armoury, later reveal and two recipes. The selected-item portrait, lock/guidance plate and recipe operators are display only. Framed partner/results are linked targets; selected-item repeat is not a separate link. Index thumb measured; unframed end tip is an indicator."
+ }
+}

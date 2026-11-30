@@ -1,0 +1,38 @@
+{
+  "tile": "EN96-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:11 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Take 2: Dark support median",
+          "command": "python3 game/research/round6/tools/glade_check.py --source game --out r6/tmp/glade_second --candidate EN30-5 r6/clean/EN96-1_t2.webp",
+          "value": "MEASURED 20.0 px, up from 14.5.",
+          "limit": ">=23",
+          "pass": false,
+          "notes": "Reproduced by the desk."
+        },
+        {
+          "what": "Take 2 default near-danger",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN96-1_t2.webp",
+          "value": "MEASURED 0/480706",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Reproduced by the desk."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Tick four feet and three caps; image remains taller than wide.",
+          "tick": true,
+          "note": "All four hooked endings remain separated at their tips and all three ochre caps read; the image is taller than wide."
+        }
+      ],
+      "build": [],
+      "line": "20.0 px dark support (minimum 23), up from 14.5; take 2 is the better terminal take. Four feet, three caps and the taller-than-wide profile are intact; no near-danger pixels."
+    }
+  ]
+}

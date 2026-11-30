@@ -1,0 +1,32 @@
+{
+  "tile": "AT179-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:50:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "Aligned exact m2 crop shows same wand spot on the moss in all three. Torso bows progressively, body thins, m5 mirror and frame rest on moss."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED Aligned exact m2 crop shows same wand spot on the moss in all three. Torso bows progressively, body thins, m5 mirror and frame rest on moss."
+    }
+  ]
+}

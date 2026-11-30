@@ -1,0 +1,30 @@
+{
+  "tile": "AT110-4",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "16 L arena; far-side cone reach 2.513 L and sampled opening 144.924\u00b0, four 0\u2013100% key fills with a reverse-sweeping crescent and separate strike.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 16 L arena; far-side cone reach 2.513 L and sampled opening 144.924\u00b0, four 0\u2013100% key fills with a reverse-sweeping crescent and separate strike."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT110-4_m5_t2 (MAD 0.00) floor-join, 0 #CD2449."
+    }
+  ],
+  "at": "12:08 AM MT"
+}

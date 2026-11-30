@@ -1,0 +1,43 @@
+{
+  "tile": "AT108-2",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Progress fitted to rendered cue at each authored tell key",
+          "value": [
+            1.7,
+            35.2,
+            68.4,
+            100
+          ],
+          "limit": "0/33.3/66.7/100%, \u00b15 points",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: fitted progress on the decoded disk 1.7/35.2/68.4/100%; independent renderer 0/33.3/66.6/100%. All are within 5 points of each key\u2019s time over 2.4 s. Radius 3.501 L; 3/2/1 actual pale rim fuses and full burst. No extra held frame needed (root\u2019s working pick)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT108-2_m10_t2 (MAD 0.00) & AT108-2_m11_t2 (MAD 3.41) floor-joins, 0 #CD2449."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT108-2_m11a_t2 (MAD 3.41) floor-join, 0 #CD2449."
+    }
+  ],
+  "at": "12:08 AM MT"
+}

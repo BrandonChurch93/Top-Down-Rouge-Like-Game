@@ -1,0 +1,73 @@
+{
+  "tile": "UI61-4",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "BUILD/STATS tabs (kept from Round 5; this entry's Change does not name them)",
+          "value": "35.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1a_t2"
+        },
+        {
+          "what": "RESUME button (kept from Round 5; this entry's Change does not name it)",
+          "value": "38.8 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1a_t2"
+        },
+        {
+          "what": "SETTINGS button (kept from Round 5; this entry's Change does not name it)",
+          "value": "36.9 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1a_t2"
+        },
+        {
+          "what": "RESTART/LEAVE buttons (kept from Round 5; this entry's Change does not name them)",
+          "value": "36.0 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1a_t2"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Take 1 kept on file with its wrong word (1.08x vs 1.00x); take 2 passes the entry's Change (ratio 2.1667, all 14 STATS rows >= 11.2 pt). Kept controls measured under the floor."
+    },
+    {
+      "n": 2,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause action buttons (kept from Round 5; this entry's Change does not name them)",
+          "value": "28.6 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1b_t1"
+        },
+        {
+          "what": "Smallest Pause caption text (kept from Round 5; this entry's Change does not name it)",
+          "value": "5.3 pt",
+          "limit": "11 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-4_m1b_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (ratio 2.1667, detached BUILD focus). Kept controls and text measured under the floor."
+    }
+  ]
+}

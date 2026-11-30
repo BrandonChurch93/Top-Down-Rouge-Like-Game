@@ -1,0 +1,145 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI46-4_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    33,
+    21,
+    177,
+    118
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    992,
+    536,
+    1682,
+    676
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title DUSK KNIGHT",
+   "box": [
+    930,
+    365,
+    1755,
+    458
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    1108,
+    574,
+    1574,
+    641
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Wax seal and gold divider rule are display-only.",
+ "measured": {
+  "pic": "UI46-4_m4",
+  "tile": "UI46-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI46-4_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     33,
+     21,
+     177,
+     118
+    ],
+    "px": [
+     144,
+     97
+    ],
+    "pt": [
+     66.5,
+     44.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "continue",
+    "box": [
+     992,
+     536,
+     1682,
+     676
+    ],
+    "px": [
+     690,
+     140
+    ],
+    "pt": [
+     318.5,
+     64.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "title DUSK KNIGHT",
+    "box": [
+     930,
+     365,
+     1755,
+     458
+    ],
+    "cap_pt": 36.8,
+    "type_pt": 52.6,
+    "cap_px": 79.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     1108,
+     574,
+     1574,
+     641
+    ],
+    "cap_pt": 28.2,
+    "type_pt": 40.2,
+    "cap_px": 61.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "back"
+  ],
+  "pass": false,
+  "notes": "Wax seal and gold divider rule are display-only."
+ }
+}

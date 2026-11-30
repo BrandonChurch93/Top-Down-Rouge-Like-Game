@@ -1,0 +1,249 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI51-3_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1673,
+    46,
+    1737,
+    109
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1739,
+    372,
+    1837,
+    431
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 36",
+   "box": [
+    173,
+    63,
+    260,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "112 / 120 health",
+   "box": [
+    329,
+    63,
+    440,
+    92
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    184,
+    115,
+    218,
+    132
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118 gold",
+   "box": [
+    1442,
+    64,
+    1510,
+    95
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "7,989 kills",
+   "box": [
+    1587,
+    64,
+    1653,
+    95
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level clear tag",
+   "box": [
+    855,
+    207,
+    991,
+    238
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Boss defeated on the sideways phone, Castellan Vane kneels, boss bar empty, Level clear. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Level clear tag, so it is not boxed.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI51-3_m2",
+  "tile": "UI51-3",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI51-3_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1673,
+     46,
+     1737,
+     109
+    ],
+    "px": [
+     64,
+     63
+    ],
+    "pt": [
+     29.5,
+     29.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1739,
+     372,
+     1837,
+     431
+    ],
+    "px": [
+     98,
+     59
+    ],
+    "pt": [
+     45.2,
+     27.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 36",
+    "box": [
+     173,
+     63,
+     260,
+     90
+    ],
+    "cap_pt": 7.6,
+    "type_pt": 10.8,
+    "cap_px": 16.5,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "112 / 120 health",
+    "box": [
+     329,
+     63,
+     440,
+     92
+    ],
+    "cap_pt": 8.1,
+    "type_pt": 11.6,
+    "cap_px": 17.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     184,
+     115,
+     218,
+     132
+    ],
+    "cap_pt": 2.8,
+    "type_pt": 4.0,
+    "cap_px": 6.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "1,118 gold",
+    "box": [
+     1442,
+     64,
+     1510,
+     95
+    ],
+    "cap_pt": 8.1,
+    "type_pt": 11.6,
+    "cap_px": 17.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "7,989 kills",
+    "box": [
+     1587,
+     64,
+     1653,
+     95
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level clear tag",
+    "box": [
+     855,
+     207,
+     991,
+     238
+    ],
+    "cap_pt": 9.7,
+    "type_pt": 13.8,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Chest tab",
+   "Level 36",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Boss defeated on the sideways phone, Castellan Vane kneels, boss bar empty, Level clear. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Level clear tag, so it is not boxed."
+ }
+}

@@ -1,0 +1,272 @@
+{
+  "tile": "AT126-1",
+  "by": "horse_builder_b",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "AT35-2 m1,m2",
+      "way": "by code",
+      "pics": [
+        "AT126-1_m1_c_t1",
+        "AT126-1_m2_c_t1"
+      ],
+      "code": [
+        {
+          "what": "Giant Marsh Leech / moment 1",
+          "tool": "r6/code/hb_rev2_ground.py",
+          "command": "python3 r6/code/hb_rev2_ground.py AT126-1 --check",
+          "value": {
+            "lanes": [
+              {
+                "lane": 1,
+                "from_px": [
+                  372.0,
+                  210.0
+                ],
+                "to_px": [
+                  689.2269316165052,
+                  317.26347333136664
+                ],
+                "heading_deg": 29,
+                "length_L": 2.257561639095031,
+                "width_L": 1.3026281408959495,
+                "width_over_length": 0.5770066776197184,
+                "stage": 0.79,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.6182374954223633,
+                  "p10_grey": 3.6092419624328613,
+                  "paired": 0.9910655916321639,
+                  "n": 9178,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              },
+              {
+                "lane": 2,
+                "from_px": [
+                  689.2269316165052,
+                  317.26347333136664
+                ],
+                "to_px": [
+                  352.93484166282184,
+                  400.14467589951096
+                ],
+                "heading_deg": 158,
+                "length_L": 2.257960396789656,
+                "width_L": 1.3026995589802868,
+                "width_over_length": 0.5769364072250563,
+                "stage": 0.53,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.680696725845337,
+                  "p10_grey": 3.665766954421997,
+                  "paired": 0.9939024390243902,
+                  "n": 9184,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              },
+              {
+                "lane": 3,
+                "from_px": [
+                  352.93484166282184,
+                  400.14467589951096
+                ],
+                "to_px": [
+                  693.7638949316568,
+                  475.8161704209323
+                ],
+                "heading_deg": 20,
+                "length_L": 2.2579919109347975,
+                "width_L": 1.3027039052788498,
+                "width_over_length": 0.5769302799404347,
+                "stage": 0.29,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.513700008392334,
+                  "p10_grey": 3.499114990234375,
+                  "paired": 0.9932784041630529,
+                  "n": 9224,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              }
+            ],
+            "count": 3,
+            "projection": "mark projected onto the strip's ground: px per L 161.201, squash 0.61",
+            "old_mark_pixels_removed": 59258,
+            "changed_body_protection_px": 0,
+            "outside_registered_edit_px": 0,
+            "source_floor_unchanged_outside": true
+          },
+          "limit": "MEASURED by code on the overlay: lane width / lane length = 0.58 within 0.05; three lanes present in m1.",
+          "pass": true
+        },
+        {
+          "what": "Giant Marsh Leech / moment 2",
+          "tool": "r6/code/hb_rev2_ground.py",
+          "command": "python3 r6/code/hb_rev2_ground.py AT126-1 --check",
+          "value": {
+            "lanes": [
+              {
+                "lane": 3,
+                "from_px": [
+                  352.93484166282184,
+                  400.14467589951096
+                ],
+                "to_px": [
+                  693.7638949316568,
+                  475.8161704209323
+                ],
+                "heading_deg": 20,
+                "length_L": 2.2579919109347975,
+                "width_L": 1.3027039052788498,
+                "width_over_length": 0.5769302799404347,
+                "stage": 1.0,
+                "motion": "sweep",
+                "edges": {
+                  "p10_color": 3.6029210090637207,
+                  "p10_grey": 3.6092419624328613,
+                  "paired": 0.9932784041630529,
+                  "n": 9224,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              }
+            ],
+            "count": 1,
+            "projection": "mark projected onto the strip's ground: px per L 161.201, squash 0.61",
+            "old_mark_pixels_removed": 19172,
+            "changed_body_protection_px": 0,
+            "outside_registered_edit_px": 0,
+            "source_floor_unchanged_outside": true
+          },
+          "limit": "MEASURED by code on the overlay: lane width / lane length = 0.58 within 0.05; three lanes present in m1.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "note": "122 px from rear coil to projecting mouth in the tell/first old reach at 450-wide / 1.85 L; same mire arena .61 squash from ellipse calibration. Authored alternation follows right/down, back across, right/down in the named m1."
+    },
+    {
+      "n": 2,
+      "follows": "AT35-2 new after m1",
+      "way": "add moment",
+      "pics": [
+        "AT126-1_m1a_t1",
+        "AT126-1_m1b_t1",
+        "AT126-1_m1a_t2",
+        "AT126-1_m1b_t2"
+      ],
+      "code": [
+        {
+          "pic": "AT126-1_m1a_t2",
+          "what": "Full-frame palette diagnostic only; pose sequencing decided by blind Test",
+          "tool": "r6/code/hb_chain_blind_retake.py",
+          "command": "python3 r6/code/hb_chain_blind_retake.py AT126-1 --record",
+          "value": {
+            "exact_reserved_px": 0,
+            "danger_window_diagnostic_px": 0,
+            "border_diagnostic": {
+              "mae_255": 9.546,
+              "frame_px": [
+                1100,
+                619
+              ],
+              "bands_px": [
+                132,
+                74
+              ],
+              "danger_mask": "exclude either frame",
+              "bands_255": {
+                "top": 10.3515,
+                "bottom": 9.7715,
+                "left": 9.4334,
+                "right": 9.433
+              },
+              "least_changing_three": [
+                "right",
+                "left",
+                "bottom"
+              ],
+              "all_edge_31px_mae_diagnostic": 9.6492
+            }
+          },
+          "limit": "No exact reserved colors in clean take; check all body pixels visually",
+          "pass": true
+        },
+        {
+          "pic": "AT126-1_m1b_t2",
+          "what": "Full-frame palette diagnostic only; pose sequencing decided by blind Test",
+          "tool": "r6/code/hb_chain_blind_retake.py",
+          "command": "python3 r6/code/hb_chain_blind_retake.py AT126-1 --record",
+          "value": {
+            "exact_reserved_px": 0,
+            "danger_window_diagnostic_px": 0,
+            "border_diagnostic": {
+              "mae_255": 9.5951,
+              "frame_px": [
+                1100,
+                619
+              ],
+              "bands_px": [
+                132,
+                74
+              ],
+              "danger_mask": "exclude either frame",
+              "bands_255": {
+                "top": 10.4082,
+                "bottom": 9.8181,
+                "left": 9.5229,
+                "right": 9.4442
+              },
+              "least_changing_three": [
+                "right",
+                "left",
+                "bottom"
+              ],
+              "all_edge_31px_mae_diagnostic": 9.6695
+            }
+          },
+          "limit": "No exact reserved colors in clean take; check all body pixels visually",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        "moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2"
+      ],
+      "build": [],
+      "note": "Desk blind #2: all three swapped the intended first and second impacts; early coil read idle and thin line read setup. #3 recovery passed 3/3, IoU .24, unchanged. One authorized t2 per added key, both t1s preserved. Marks and fixed anchors not regenerated."
+    },
+    {
+      "n": 3,
+      "follows": "AT35-2 m3",
+      "way": "draw again",
+      "pics": [
+        "AT126-1_m3_t1"
+      ],
+      "code": [
+        {
+          "what": "Normalized old strike versus new recovery body silhouette IoU",
+          "tool": "game/research/round6/tools/outline_overlap.py",
+          "command": "python3 r6/code/hb_strip_geometry.py --case AT126-1:3",
+          "value": 0.24,
+          "limit": "< 0.70",
+          "pass": true,
+          "note": "Hand-traced visible body only, excludes mark, shadows and ground; desk reruns same polygon-mask inputs via this wrapper."
+        }
+      ],
+      "reviewer": [
+        "a reviewer shown m2 and m3 without labels says which is the recovery"
+      ],
+      "build": [],
+      "note": ""
+    }
+  ]
+}

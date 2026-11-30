@@ -1,0 +1,25 @@
+{
+  "letters": {
+    "A": {
+      "moment": "4",
+      "file": "r6/clean/AT126-1_m2_c_t1.webp"
+    },
+    "B": {
+      "moment": "3",
+      "file": "r6/clean/AT126-1_m1b_t2.webp"
+    },
+    "C": {
+      "moment": "5",
+      "file": "r6/clean/AT126-1_m3_t1.webp"
+    },
+    "D": {
+      "moment": "1",
+      "file": "r6/clean/AT126-1_m1_c_t1.webp"
+    },
+    "E": {
+      "moment": "2",
+      "file": "r6/clean/AT126-1_m1a_t2.webp"
+    }
+  },
+  "take": 2
+}

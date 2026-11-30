@@ -1,0 +1,112 @@
+{
+ "tile": "FX13-3",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX13-3_m1_c_t1: 0 px differ; FX13-3_m2_c_t1: 0 px differ; FX13-3_m3_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.21 / 3.20 to 1 (weakest LA1 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "elbows and centre",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "4 disconnected elbows; closest clear gap 12.0 px; 0 px in the centre; bounds 146 x 44 px",
+     "limit": "four elbows; centre empty",
+     "pass": true
+    },
+    {
+     "what": "the same on LA4 sand (drawn by root with the tool; NOT in the delivered pictures of take 1)",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "p10 4.78 colour / 4.76 grey, paired 100%, overflow 0",
+     "limit": "shown and measured on LA4 sand",
+     "pass": false
+    },
+    {
+     "what": "TAKE 2: delivered pictures against a fresh draw by the plan's tool on LA4, LA1, LA8, LA2",
+     "tool": "FX13_3_t2_review.py",
+     "command": "python3 -B r6/code/FX13_3_t2_review.py",
+     "value": "FX13-3_m1_c_t2: 0 px differ; FX13-3_m2_c_t2: 0 px differ; FX13-3_m3_c_t2: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "TAKE 2: on LA4 sand, paired-edge contrast (10th percentile, colour / grey), dark-edge samples paired, painted pixels outside the footprint",
+     "tool": "FX13_3_t2_review.py",
+     "command": "python3 -B r6/code/FX13_3_t2_review.py",
+     "value": "4.78 / 4.76 to 1; 100%; 0 px (the same at all three stages)",
+     "limit": "at least 3 to 1; at least 95%; 0",
+     "pass": true
+    },
+    {
+     "what": "TAKE 2: on the LA4 band of the delivered pictures, elbows, centre, pixels changed outside the footprint",
+     "tool": "FX13_3_t2_review.py",
+     "command": "python3 -B r6/code/FX13_3_t2_review.py",
+     "value": "4 separate elbows; 0 px changed in the centre box; 0 px changed outside the footprint; painted bounds 146 x 44 px",
+     "limit": "four elbows; centre empty; 0 outside (so no root circle)",
+     "pass": true
+    },
+    {
+     "what": "TAKE 2: weakest of 12 cases (four floors by three stages), and take 1's three bands carried unchanged",
+     "tool": "FX13_3_t2_review.py",
+     "command": "python3 -B r6/code/FX13_3_t2_review.py",
+     "value": "3.21 / 3.20 to 1, 100% paired, overflow 0; 12 of 12 pass; m1 0 px differ, m2 0 px differ, m3 0 px differ",
+     "limit": "all pass; 0 px differ",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Four open corners, no amber root circle",
+     "tick": true,
+     "note": "Looked at FX13-3_m1/_m2/_m3_c_t1 on LA1, LA8, LA2."
+    },
+    {
+     "item": "LA4 sand shown",
+     "tick": false,
+     "note": "Take 1 shows LA1, LA8 and LA2 only; the entry says to repeat on LA4 sand. Take 2 asked of the author."
+    },
+    {
+     "item": "TAKE 2: LA4 sand shown, with four open corners and no amber root circle",
+     "tick": true,
+     "note": "Looked at FX13-3_m1/_m2/_m3_c_t2: four bands, LA4 sand on top, then LA1, LA8, LA2; the bracket is four separate corner pieces on each, centre bare."
+    }
+   ],
+   "build": [],
+   "line": "Pass on take 2 (FX13-3_m1_c_t2, FX13-3_m2_c_t2, FX13-3_m3_c_t2): the bracket on LA4 sand, LA1, LA8 and LA2. Take 1 (FX13-3_m1_c_t1, FX13-3_m2_c_t1, FX13-3_m3_c_t1) faulted on the entry's Test: it showed LA1, LA8 and LA2 only, and the Test says to repeat on LA4 sand; it is kept."
+  }
+ ]
+}

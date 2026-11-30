@@ -1,0 +1,147 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI45-4_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Cancel",
+   "box": [
+    523,
+    478,
+    897,
+    572
+   ]
+  },
+  {
+   "name": "Confirm",
+   "box": [
+    925,
+    477,
+    1325,
+    573
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Abandon body copy",
+   "box": [
+    539,
+    407,
+    1312,
+    450
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Cancel label",
+   "box": [
+    614,
+    503,
+    817,
+    545
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Abandon confirmation. The dimmed Resume parent controls are inactive; its partial details are backdrop.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI45-4_m1",
+  "tile": "UI45-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI45-4_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Cancel",
+    "box": [
+     523,
+     478,
+     897,
+     572
+    ],
+    "px": [
+     374,
+     94
+    ],
+    "pt": [
+     172.6,
+     43.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Confirm",
+    "box": [
+     925,
+     477,
+     1325,
+     573
+    ],
+    "px": [
+     400,
+     96
+    ],
+    "pt": [
+     184.6,
+     44.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Abandon body copy",
+    "box": [
+     539,
+     407,
+     1312,
+     450
+    ],
+    "cap_pt": 12.5,
+    "type_pt": 17.8,
+    "cap_px": 27.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Cancel label",
+    "box": [
+     614,
+     503,
+     817,
+     545
+    ],
+    "cap_pt": 15.7,
+    "type_pt": 22.4,
+    "cap_px": 34.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Cancel",
+   "Confirm"
+  ],
+  "pass": false,
+  "notes": "Abandon confirmation. The dimmed Resume parent controls are inactive; its partial details are backdrop."
+ }
+}

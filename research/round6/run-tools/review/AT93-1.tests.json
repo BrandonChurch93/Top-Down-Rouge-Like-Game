@@ -1,0 +1,28 @@
+{
+  "tile": "AT93-1",
+  "by": "painter_ef",
+  "at": "04:06 MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "cleaver blade top vs shoulder line",
+          "value": "491 vs 328 (163 px below)",
+          "limit": "blade top below shoulder line",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Same parts and colours as m5 side by side, feet planted, faint cone",
+          "tick": true,
+          "note": "Verified against AT1-1 m5; EN1-1 scarf red is LR184 clause c."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT93-1_m6_t1: cleaver carried 163 px below shoulder line, parts/colours match m5."
+    }
+  ]
+}

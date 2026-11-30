@@ -1,0 +1,23 @@
+{
+  "tile": "AT144-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT144-1_plate1_t1): LA3 proof: ordered tell (solid outward + 2 dotted inward), outward start/travel, neutral pause, inward start/travel; 3.0 L / 75 deg notch, 0.60 L crest, 0 live leakage, p10>=3.31 paired 100%."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT144-1_m3_t1): Anchor eye points toward drain, shaft & shoulders rotated (distinct from fluke-bite pose), danger 0.0%."
+    }
+  ]
+}

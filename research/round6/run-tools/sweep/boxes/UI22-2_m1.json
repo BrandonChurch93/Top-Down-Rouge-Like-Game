@@ -1,0 +1,116 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI22-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    60,
+    957,
+    274,
+    1027
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    155,
+    966,
+    240,
+    1012
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+0",
+   "box": [
+    1270,
+    966,
+    1340,
+    1012
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "HUD behind the dimmed overlay not live. m2, m3 same layout as m1 (sheet view).",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-2_m1",
+  "tile": "UI22-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI22-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     60,
+     957,
+     274,
+     1027
+    ],
+    "px": [
+     214,
+     70
+    ],
+    "pt": [
+     151.3,
+     49.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     155,
+     966,
+     240,
+     1012
+    ],
+    "cap_pt": 19.8,
+    "type_pt": 28.3,
+    "cap_px": 28.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+0",
+    "box": [
+     1270,
+     966,
+     1340,
+     1012
+    ],
+    "cap_pt": 21.9,
+    "type_pt": 31.3,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "HUD behind the dimmed overlay not live. m2, m3 same layout as m1 (sheet view)."
+ }
+}

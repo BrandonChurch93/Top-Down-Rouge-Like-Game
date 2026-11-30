@@ -1,0 +1,53 @@
+{
+  "tile": "PL-PR17",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:29:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Registration and native neutral scan",
+          "value": "Wedge guide 578 px at 20°; slab 96×96 px and vent 29×29 px; 578/173 px aura/rift diameters vs 578/174 with zero cross-component alpha. All neutral scan counts are zero.",
+          "limit": "Named projected dimensions, angle, and neutral reserved palette",
+          "pass": true
+        },
+        {
+          "what": "PL-PR17 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "PL-PR17_plate1 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "T2 is better: two false positives instead of the earlier four clear plus three ambiguous. The test still fails the aura/rift separation and names.",
+      "blind": {
+        "t1": {
+          "reader": "look_developer_b",
+          "eligibility_exact": "Eligibility: Eligible — I did not make, see, or previously review this board.",
+          "reply_exact": "At 100% zoom, each lettered panel on the stone floor reads as:\n- A: Small circular ground zone with a heavy dark-and-light border and diagonal hatched lines across the interior (telegraphed or active ground hazard circle).\n- B: Very small bright round disc with a dark shadow edge (tiny ground drop, coin, or bead).\n- C: Small dark splattered puddle/pool with a ragged dark outline, pale speckled surface, and a couple of stray droplets to the left (ground hazard pool).\n- D: Thin bright circular outline with faint diagonal hatching and a bright jagged lightning/crack zig-zag across its center (ground danger/warning circle).\n- E: Small crisp glowing bright ring/ellipse with a clear interior on the flagstones (small ring cue — either an AoE telegraph or a small aura/range ring).\n- F: Small dark flat jagged object/debris (reads like a broken branch/bolt/spiked scrap or small dark drop; hard to identify cleanly in greyscale).\n- G: Large translucent pale triangular cone projecting rightward from a bright point with a dusty/bright front edge (directional cone attack warning or active sweep).\n- H: Small dark square cracked block/brazier on the ground with a pale vertical wisp of smoke rising from its top (smoking tile/trap or ember prop).\n- I: Small dark splattered puddle/pool with dark border and pale veined interior (ground hazard pool, very close to C).\n- J: Small compact dark round-oval puddle/pool with dark rim and pale surface (ground hazard pool, slightly tighter than C and I).\n- K: Large thin bright glowing ring/ellipse with faint bright ticks/sparkles along the rim (large ring cue — either a large AoE/nova telegraph or a benign aura/boundary ring).\n\nLetters that indicate damage (warning or active):\n- Clear damage cues (warning or active): A, C, D, G, I, J.\n- Ambiguous in greyscale (could be damage warning/active or benign aura/prop): E, H, K.\n- Do not read as damage: B, F.",
+          "key": "r6/blind/PL-PR17/key.json"
+        },
+        "t2": {
+          "reader": "horse_builder_b",
+          "eligibility_exact": "Eligible after your clarification: no other exposure to either set or its earlier versions. Native 100%, no lookup.",
+          "reply_exact": "`board-t2.jpg`: A = scalloped dark ground puddle with drops; B = circular hatched damage patch with a bold double rim; C = low horizontal launcher/barricade under a pale outlined bar; D = oval diagonally striped patch with a bright boundary and crack; E = small coin or token; F = dark cracked square block venting smoke; G = small bright empty halo; H = round shallow pool with a heavy dark lip; I = irregular spattered puddle; J = very faint broad fan/cone projecting right; K = broad thin ellipse with an outer glow. Damage read: B, D, J, K.",
+          "key": "r6/blind/PL-PR17/key-t2.json"
+        }
+      }
+    }
+  ]
+}

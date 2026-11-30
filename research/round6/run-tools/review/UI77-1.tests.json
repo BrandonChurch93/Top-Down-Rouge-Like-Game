@@ -1,0 +1,23 @@
+{
+  "tile": "UI77-1",
+  "by": "painter_ef",
+  "at": "10:18 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (m1_t2): 0.4615, Back >= 48 pt, all text pass (kept tabs per LR141)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (m2_t2): shape 0.4615 PASS; Back 46.1 pt, Fire chip 10.3 pt (better: 2)."
+    }
+  ]
+}

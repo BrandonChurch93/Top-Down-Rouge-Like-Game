@@ -1,0 +1,118 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI22-3_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    33,
+    1677,
+    247,
+    1762
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    129,
+    1694,
+    218,
+    1744
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+0",
+   "box": [
+    716,
+    1694,
+    781,
+    1744
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "HUD behind the dimmed overlay not live.",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI22-3_m1",
+  "tile": "UI22-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI22-3_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     33,
+     1677,
+     247,
+     1762
+    ],
+    "px": [
+     214,
+     85
+    ],
+    "pt": [
+     98.7,
+     39.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     129,
+     1694,
+     218,
+     1744
+    ],
+    "cap_pt": 12.9,
+    "type_pt": 18.5,
+    "cap_px": 28.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+0",
+    "box": [
+     716,
+     1694,
+     781,
+     1744
+    ],
+    "cap_pt": 14.3,
+    "type_pt": 20.5,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip"
+  ],
+  "pass": false,
+  "notes": "HUD behind the dimmed overlay not live."
+ }
+}

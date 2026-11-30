@@ -1,0 +1,67 @@
+{
+  "tile": "AT168-1",
+  "by": "painter_ef",
+  "at": "1:01 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT168-1_m1a_t2",
+          "value": "0/164722 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Strip outer-bands MAE vs R5 m1",
+          "value": "t2 9.3473/255 vs t1 9.7722/255",
+          "limit": "<= 9/255",
+          "pass": false
+        },
+        {
+          "what": "AT168-1_second_lock.py --preview (m1a_c_t1)",
+          "value": "5.816x1.600L SW->NE, 84.625 px/L squash 0.325, edge p10 3.55/3.55 paired 99.18%, 0 protected changed",
+          "limit": "pass_local=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Diagonal slam pose & clean arena",
+          "tick": true,
+          "note": "Pose clean; faulted on border MAE 9.7722 > 9/255; t2 authorized."
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT168-1_m1a_t2 place6 2.2236/255 <= 9.0 (LR226(6)); danger 0/164722 (0.000%); other lines ticked."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT168-1_m3_t1",
+          "value": "0/99361 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Strip outer-bands MAE vs R5 m1",
+          "value": "8.7593/255 (12% rubric)",
+          "limit": "<= 9/255",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Upright recovery pose holding pillar, #CD2449=0",
+          "tick": true,
+          "note": "Verified on m3_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT168-1_m1a_t2 place6 2.2236/255 <= 9.0 (LR226(6)); danger 0/164722 (0.000%); other lines ticked."
+    }
+  ]
+}

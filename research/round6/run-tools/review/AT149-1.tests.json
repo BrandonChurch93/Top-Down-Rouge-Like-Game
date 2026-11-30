@@ -1,0 +1,21 @@
+{
+  "tile": "AT149-1",
+  "by": "painter_ef",
+  "at": "11:13 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Glass Faults proof: connected 90 deg elbow (0.886/0.887 L widths, 4.00/3.98 L lengths, 2,880 shared px), tell + both live at 0.12 s + clear recovery + F2 1.30 s hold, p10>=4.87 paired 100%.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT149-1_plate1_t1): Glass Faults proof: connected 90 deg elbow (0.886/0.887 L widths, 4.00/3.98 L lengths, 2,880 shared px), tell + both live at 0.12 s + clear recovery + F2 1.30 s hold, p10>=4.87 paired 100%."
+    }
+  ]
+}

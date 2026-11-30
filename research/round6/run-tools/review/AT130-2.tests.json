@@ -1,0 +1,56 @@
+{
+  "tile": "AT130-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:52:14-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Unoccluded authored projected branch extents from rose sample; t2 m1/m2",
+          "value": [
+            2.218,
+            2.215
+          ],
+          "limit": "consistent with 2.30 L within a third",
+          "pass": true
+        },
+        {
+          "what": "Unclipped branch geometry from directly reprojected wall origins",
+          "value": [
+            2.3,
+            0.18,
+            -35,
+            35
+          ],
+          "limit": "2.30 L × 0.18 L, ±35° within a third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 2.30×0.18 L branch prep at both wall-hit points, ±35° after undoing squash. Both supplied takes match the geometry; t2 reduces the distracting old strokes. The boss silhouette occludes part of one branch."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact Print line parsed from caption-times.md and compared to notes",
+          "value": [
+            "Tell 0.90 s",
+            "Strike 0.50 s",
+            "Opening 1.6 s - key 1/2",
+            "Opening 1.6 s - key 2/2"
+          ],
+          "limit": "4/4; no Time not supplied",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 4/4 exact immediately against the named caption table."
+    }
+  ]
+}

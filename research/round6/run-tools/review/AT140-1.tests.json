@@ -1,0 +1,79 @@
+{
+  "tile": "AT140-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:06:15-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Ground-space lane width L (range)",
+          "value": [
+            1.309,
+            1.309
+          ],
+          "limit": "1.30 L ± 10%",
+          "pass": true
+        },
+        {
+          "what": "Ground-space lane length L (range)",
+          "value": [
+            2.257,
+            2.257
+          ],
+          "limit": "2.25 L ± 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Exact predecessor beside both code-laid moments",
+          "tick": true,
+          "note": "Both moments show three connected chevron lanes; the originals’ body/pose read is retained."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: independent ground6 replay at 149.73 px/L and 0.58 squash: lane width 1.309–1.309 L; lane length 2.257–2.257 L; no frame clipping or overflow. Clean replay MAD 1.452 / 1.485/255."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Pose axis difference vs its lane in m2a/m2b",
+          "value": [
+            3.9,
+            9.3
+          ],
+          "limit": "<=15°",
+          "pass": true
+        },
+        {
+          "what": "Number of progress-1 live lanes in m2a/m2b",
+          "value": [
+            1,
+            1
+          ],
+          "limit": "1 per moment",
+          "pass": true
+        },
+        {
+          "what": "Pixels changed outside lane union and inside body mask",
+          "value": "0 / 0",
+          "limit": "0 / 0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Two directions and one fully advanced lane per moment",
+          "tick": true,
+          "note": "Live lane 2 then live lane 3; both angles are backed by exact axis inputs. The wheel covers part of lane 2; exposed edges and the tip remain."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: unmarked pose axes 3.9° / 9.3°; painted replay widths 1.309 L and length 2.257 L. A: lane 2 live, 3 still telling at 0.67. B: lane 3 live only. No pixels changed outside the union or inside the protected body in the replay. Decode MAD 1.144 / 1.046/255 vs received t2."
+    }
+  ]
+}

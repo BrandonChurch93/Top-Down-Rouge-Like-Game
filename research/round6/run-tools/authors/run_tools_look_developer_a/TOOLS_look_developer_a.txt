@@ -1,0 +1,51 @@
+look_developer_a, Round 6: own run tools (paths from r6/ in my sandbox). One line per tool. No pictures.
+Blind readers: I used none in Round 6, so there are no questions or replies to send (STATED).
+
+badge.py - Found-weapon badge contrast (LR126): badge.py PIC x0 y0 x1 y1 [--inner F]
+bx.py - Write r6/tests/boxes/<PIC_tN>.json from a compact line and run boxes6.py.
+code/UI55-1_board.py - UI55-1_c board by code: UI9-4 clean original (left, 1254 px) beside the new square master and every PNG export at its
+code/UI55-1_exports.py - UI55-1 exports by script from the square master r6/gen/UI55-1_master_t1.png (LR159; SCREENS-menus.md, ### UI9-4: chosen app icon).
+code/UI55-1_master.py - UI55-1 square master by code: the UI9-4 clean original inside r 490 px of (627, 627), unchanged, joined to the generated
+code/UI55-1_test.py - UI55-1 test (entry 1, parts 1 to 4) on the square master and every PNG export.
+code/UI67-3_m3_c.py - BY CODE, UI67-3_m3_c_t1 from UI67-3_m3_t1 (794x1981): the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) and the gear above it (y 65 to 160),
+code/UI67-3_m3_c_t2.py - BY CODE, UI67-3_m3_c_t2 from UI67-3_m3_t1 (794x1981): the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) and the gear above it (y 65 to 160),
+code/UI68-1_patch_t2.py - BY CODE, UI68-1 m1-m4 take 2 (retake after the desk's fault: off-edit drift / geometry change in take 1).
+code/UI68-3_m1_c.py - BY CODE, UI68-3_m1_c_t3 from UI68-3_m1_t1 (794x1981): the generator drew the layout 1738 px tall (coin plate and gear frame top y 80 to the STORE, STABLE, CODEX frames' bottom y 1818),
+code/UI68-3_m1_c_t2.py - BY CODE, UI68-3_m1_c_t2 from UI68-3_m1_t1 (794x1981): the generator drew the layout 1738 px tall (coin plate and gear top y 80 to the STORE, STABLE, CODEX frames' bottom y 1818),
+code/UI70-2_boxes_t2.py - UI70-2 take 2 boxes: each name plate is one plate with its name and count; edges by vprof.py.
+code/UI71-12_boxes_t2.py - UI71-1 and UI71-2 take 2 control and text boxes, written for boxes6.py.
+code/UI71-4_boxes_t2.py - UI71-4 take 2 control and text boxes, written for boxes6.py.
+code/UI71_retake_prompts.py - Writes the UI71 retake prompts (take 2) from the desk's faults into r6/prompts.
+code/badge.py - Found-weapon badge contrast (LR126): badge.py PIC x0 y0 x1 y1 [--inner F]
+code/badgefind.py - Finds the found-weapon badge disc beside seals 5 and 8, for badge.py.
+code/fog_UI71_t2.py - Fog on the UI71 take-2 pictures, and on the R5 controls over the same boxes; adds to r6/fog/results_UI71.json.
+code/fogbox.py - look_developer_a, Round 6 (root ruling on UI71): fog_check.evaluate, imported unchanged, on marked boxes.
+code/ironde.py - Lock plate interior against UI17-1 dark iron, CIE76 dE (UI70 entries).
+code/ovl.py - Draw a boxes json (controls green, text magenta) on a picture for checking. usage: ovl.py BOXJSON PICTURE OUT [scale]
+code/seals.py - Find the numbered route seals by colour (dark iron discs and crimson wax discs) inside a region.
+code/sheets_tn_a.py - look_developer_a, Round 6: tests and notes data per sheet (read by r6/tn_a.py).
+code/sweep/mk.py - mk.py PIC : write sw/r6/sweep/boxes/PIC.json from specs.py and run sweepbox6 --no-merge; print the result.
+code/sweep/rows.py - Ink rows of a text line: rows.py PIC x0 x1 y0 y1 [d]; prints count per row of px over 200 (or under 55 with d).
+code/sweep/specs.py - The UI43 sweep boxes, one dict per picture (read by code/sweep/mk.py).
+code/sweep/stack.py - Stack several images into one sheet for checking: stack.py OUT IMG...
+code/sweep/tiles.py - Crop every box of the given pictures with the box drawn, onto one check sheet: tiles.py OUT PIC...
+code/verm.py - DELETE SAVE fill test: verm.py PIC fx0 fy0 fx1 fy1 lx0 ly0 lx1 ly1 (--seal R,G,B | --sealbox x0 y0 x1 y1) [--light]
+fogbox.py - look_developer_a, Round 6 (root ruling on UI71): fog_check.evaluate, imported unchanged, on marked boxes.
+frames6.py - Shape frames by code for look_developer_a's Round 6 calls (pass-ins only; never shown).
+grid6.py - Draw a labelled coordinate grid on a picture (author's measuring aid). usage: grid6.py SRC OUT [step] [x0 y0 x1 y1] [scale]
+grid7.py - grid7.py SRC OUT step x0 y0 x1 y1 scale : crop, upscale, then draw grid every step source px; labels readable.
+ironde.py - Lock plate interior against UI17-1 dark iron, CIE76 dE (UI70 entries).
+mk6.py - look_developer_a, Round 6: prompts and jobs from r6/specs_a.py.
+ovl.py - Draw a boxes json (controls green, text magenta) on a picture for checking. usage: ovl.py BOXJSON PICTURE OUT [scale]
+rows.py - Text-line bands: rows.py PIC x0 x1 y0 y1 [thr] [--dark]. Rows with >=3 px brighter than thr (or darker with --dark) in the x span, grouped into runs.
+sealat.py - Measure one seal around a given centre: largest near-round dark (iron) or crimson blob whose box holds the centre.
+sealedge.py - Seal box on bright fog by scanning inward from outside along the centre row and column (3-row band median) until 3 dark px (L < thr).
+sealhough.py - Seal finder: OpenCV Hough circles on the blurred luma inside a region; prints the circle's bounding box (2r square).
+seals.py - Find the numbered route seals by colour (dark iron discs and crimson wax discs) inside a region.
+seed.py - Box from a seed inside a framed button: seed.py PIC x y [dark=55] [run=4] [max=400] [x2 y2 ...].
+sheets_tn_a.py - look_developer_a, Round 6: tests and notes data per sheet (read by r6/tn_a.py).
+specs_a.py - look_developer_a, Round 6: what each picture is (read by r6/mk6.py).
+tn_a.py - look_developer_a, Round 6: tests/<TILE>.json and notes/<SHEET>.json from r6/sheets_tn_a.py and the boxes files.
+vedge.py - Outer edges of a framed button along one column (or row with --h):
+verm.py - DELETE SAVE fill test: verm.py PIC fx0 fy0 fx1 fy1 lx0 ly0 lx1 ly1 (--seal R,G,B | --sealbox x0 y0 x1 y1) [--light]
+vprof.py - Print bright-edge rows (or columns) along a line: vprof.py PIC x y0 y1 [--h y x0 x1]. Rows whose luminance (mean over 5 px) exceeds the 80th pct are grouped into runs.

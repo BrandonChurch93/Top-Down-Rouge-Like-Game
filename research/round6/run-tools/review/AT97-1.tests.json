@@ -1,0 +1,23 @@
+{
+  "tile": "AT97-1",
+  "by": "painter_ef",
+  "at": "11:29 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT97-1_m1_c..m6_c_t1 clamp overlays (m4 on accepted m4_t2)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT97-1_m4_t2 \u2014 Round spiny chestnut shell with 4 clearly separate root legs, zero explosion/flare, 0 edge touches; floor MAD 7.04 <= 9."
+    }
+  ]
+}

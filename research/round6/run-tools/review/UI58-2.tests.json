@@ -1,0 +1,172 @@
+{
+  "tile": "UI58-2",
+  "by": "painter_ef",
+  "at": "10:40 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "10.23:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.3333 (1448x1086)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [56.6, 55.2], True), ('Reroll', [216.4, 62.2], True), ('Hold', [213.6, 62.2], True), ('Banish', [215.0, 62.2], True), ('Skip', [216.4, 62.2], True)]; text=[('Card 1 title', 17.2, True), ('Card 1 stats', 14.1, True), ('Helper caption', 20.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 14.1 pt, copy clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-2_m1_t1 \u2014 boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 14.1 pt, copy clean."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "11.58:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.3333 (1448x1086)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [56.6, 55.2], True), ('Reroll', [216.4, 62.2], True), ('Hold', [213.6, 62.2], True), ('Banish', [215.0, 62.2], True), ('Skip', [216.4, 62.2], True)]; text=[('Card 1 title', 13.8, True), ('Card 1 stats', 13.3, True), ('Helper caption', 21.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 13.3 pt, copy clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-2_m2_t1 \u2014 boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 13.3 pt, copy clean."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "8.89:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.3333 (1448x1086)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [56.6, 55.2], True), ('Reroll', [216.4, 62.2], True), ('Hold', [213.6, 62.2], True), ('Banish', [215.0, 62.2], True), ('Skip', [216.4, 62.2], True)]; text=[('Card 1 title', 16.0, True), ('Card 1 stats', 11.9, True), ('Helper caption', 21.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 11.9 pt, 6+6 build strip & copy clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-2_m3_t1 \u2014 boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 11.9 pt, 6+6 build strip & copy clean."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "11.36:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.3333 (1448x1086)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [56.6, 55.2], True), ('Reroll', [215.0, 63.6], True), ('Hold', [212.2, 63.6], True), ('Banish', [213.6, 63.6], True), ('Skip', [215.0, 63.6], True)]; text=[('Card name Heal', 18.0, True), ('Card body Heal', 16.2, True), ('Helper caption', 20.8, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 16.2 pt, Supplies cards & 6+6 build strip clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-2_m4_t1 \u2014 boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 16.2 pt, Supplies cards & 6+6 build strip clean."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "9.7:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "1.3333 (1448x1086)",
+          "limit": "no shape test for this device in LR125",
+          "pass": null
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [56.6, 55.2], True), ('Reroll', [216.4, 62.2], True), ('Hold', [213.6, 62.2], True), ('Banish', [215.0, 62.2], True), ('Skip', [216.4, 62.2], True), ('Modal Banish', [182.5, 58.0], True), ('Modal Cancel', [182.5, 58.0], True)]; text=[('Card 1 title', 21.4, True), ('Card 1 stats', 14.4, True), ('Helper caption', 20.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 14.4 pt, Banish modal & copy clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-2_m5_t1 \u2014 boxes6 fails=[], Pause 55.2 pt, buttons >=62 pt, type 14.4 pt, Banish modal & copy clean."
+    }
+  ]
+}

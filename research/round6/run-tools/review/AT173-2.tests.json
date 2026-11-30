@@ -1,0 +1,60 @@
+{
+  "tile": "AT173-2",
+  "by": "painter_cd",
+  "at": "12:08 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact output lossless PNG/WebP and mask replay",
+          "value": "0 differing RGB pixels; mask byte-identical",
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Exterior MAD / 8-px ring MAD",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Inside danger pass",
+          "value": "0 whole RGB Lab danger-window pixels",
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED t1 fault 8.237; JOIN t2 overall pass, no pale figure; minor gold inlay repaint inside retained patch."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Whole-body near danger",
+          "value": "0/1259538",
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED reference m1 t2 and m2 t1: both original role props, match stance boot anchors and pose scale; no baked lane/ghost."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT173-2_plate1_t1 96.4 px/L LA8 2x2 four-state plate (1158 px ring, 192 px aisle, 6 guards, 0 behind-row/state-4 danger)."
+    }
+  ]
+}

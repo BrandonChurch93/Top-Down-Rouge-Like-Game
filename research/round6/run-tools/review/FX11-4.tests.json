@@ -1,0 +1,78 @@
+{
+ "tile": "FX11-4",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX11-4_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.29 / 3.29 to 1 (weakest LA2 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "chevrons inside the lane at 0%, 50%, 90%",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "2 / 2 / 2 visible, all inside the lane, all pointing to the stop",
+     "limit": "two in every state",
+     "pass": true
+    },
+    {
+     "what": "chevron travel from the entry end",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "apexes at 0.72/0.95 -> 3.91/4.15 -> 6.47/6.71 L",
+     "limit": "advances toward the fixed stop; sides never exchange",
+     "pass": true
+    },
+    {
+     "what": "lane size and ends",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "8.008 x 1.411 L (772 x 136 px rows touched), ends -4.004 and 4.004 L from centre; same footprint in all three states",
+     "limit": "card 8.00 x 1.40 L; within 2 px (edge pixels counted)",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Two light chevrons, separate from the edge, step toward the stop",
+     "tick": true,
+     "note": "Looked at all nine cells of FX11-4_c_t1."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX11-4_c_t1."
+  }
+ ]
+}

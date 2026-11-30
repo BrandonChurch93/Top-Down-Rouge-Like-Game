@@ -1,0 +1,83 @@
+# knight_builder_b run tools (Round 6), one line each. No pictures.
+
+Shared tools (r6/tools/*.py from root; game/research/round6/tools/*.py) are not included: they are not mine.
+
+- code/EN102_gamesize.py: EN102-1 / EN102-2 Game Size plates (Round 6, by code).
+- code/SC9-1_proof.py: SC9-1 gem dark edge proof (Round 6, by code): runs the repo's gem_edge_check.py on the
+- code/kbb_PL-LB1-3.py: PL-LB1-3 plate by code. Castellan Vane Phase III rear (the Round 6 take LB9-1, landed, per the entry's
+- code/kbb_arena.py: Round 6: arena plates by code (no generator call).
+- code/kbb_arena_specs.py: Round 6: arena plate specs (card numbers from game-plan/ENEMIES-lords.md, the A and R cards).
+- code/kbb_axis.py: Heading of the body against its lane (entry 2 of AT135-1 / AT140-1: head-tail axis within 15 degrees of the lane axis).
+- code/kbb_bodymask.py: Body masks for by-code strip lays (protect the painted body from the mark; the body is never painted).
+- code/kbb_box.py: box of a cut-out's body (alpha > 127): width, height, width:height, and the
+- code/kbb_boxgrey.py: mean grey (body_value.py's scale: (0.2126 R + 0.7152 G + 0.0722 B) / 255) of the body
+- code/kbb_compass173.py: Round 6: px per L and squash for AT83-1's camera (AT173-1 m2a, registered to AT83-1 m1), from the floor's Dawn
+- code/kbb_cue.py: set up and run research/round6/tools/stronger_cue_check.py for one stronger form.
+- code/kbb_fill.py: fill the removed Round 5 mark with floor copied from a shifted clean part of the same frame
+- code/kbb_grid.py: Gridded crop for reading pixel coordinates by eye: kbb_grid.py SRC OUT x0 y0 x1 y1 [step]
+- code/kbb_halo.py: halo outer width over the robe's widest row, from the alpha mask (alpha > 127).
+- code/kbb_halo2.py: halo width against the robe, and outline IoU at one height (alpha > 127).
+- code/kbb_join.py: JOIN by code (root's ruling, AT173-2 m1): paste the generator's inside-mask patch over the untouched Round 5 clean moment.
+- code/kbb_lay_r1.py: Round 6: by-code lane and end-ring lays for AT135-1, AT135-2, AT140-1 and AT140-2 (m1, m2).
+- code/kbb_lay_r2.py: Round 6: the same lays as kbb_lay_r1.py, re-run once on lay6.py REVISION 2 (root's rule).
+- code/kbb_lay_r3.py: Round 6: lane and end-ring lays for AT135-1, AT135-2, AT140-1, AT140-2 (m1, m2), on r6/tools/ground6.py
+- code/kbb_lay_r4.py: Round 6: lanes laid by code on the added pounce moments AT135-1_m2a/m2b and AT140-1_m2a/m2b
+- code/kbb_lay_r6lane.py: Round 6: the Charge lane laid by code on the better take 2 of an added moment (root ruling: lane laid on
+- code/kbb_plate_check.py: check a back_plate.py plate. usage: kbb_plate_check.py PLATE.png [STORED.png]
+- code/kbb_plate_t2.py: Plate take 2 = lossless neutral WebP export of the take-1 PNG (no draw). gen/<PL>_t2.png is a byte copy of gen/<PL>_t1.png;
+- code/kbb_recolour.py: danger_check.py's own --recolour, run with a wider target so the quality-92 WebP
+- code/kbb_rifts.py: Round 6 AT134-1 (follows AT43-2 m3,m4): lay m2's four fire rifts over m3 and m4 by code at the same places.
+- code/kbb_rifts_occfit.py: AT134-1: occlusion-aware centre fit of rift 2 with Round 5 m2 as the only predecessor (desk ask, painter_cd).
+- code/kbb_s1512meas.py: Round 6: AT151-2 (follows AT61-2 m2, Iron Thurible, card A2) camera from the Round 5 AT61-2 m1/m2 cleans.
+- code/kbb_s151cone.py: Round 6 strips5: measure the AT151-1 rear cone back from its painted mask (r6/tmp/s151/<k>_cone_mask.png).
+- code/kbb_s151meas.py: Round 6: AT151-1 (AT61-1) camera numbers from the locked m1 warning geometry (Round 5 AT61-1 m1 take 2 clean).
+- code/kbb_s3meas.py: Round 6 strip sheet S3 measurements (knight_builder_b).
+- code/kbb_strip151.py: Round 6: AT151-1 entry 1 (follows AT61-1 m2, m3), Furnace Lance (card A1), mark overlays by code.
+- code/kbb_strip1512.py: Round 6: AT151-2 entry 1 (follows AT61-2 m2), Iron Thurible (card A2, game-plan/ENEMIES-lords.md ### A2), by code.
+- code/kbb_strip1521.py: Round 6: AT152-1 entry 1 (follows AT62-1 m2), Rake the Furnace (card A4, game-plan/ENEMIES-lords.md ### A4), by code.
+- tools_b/b6.py: Round 6: pass-in resolver and body prompt builder.
+- tools_b/fixS3.py: Bring the S3 tiles' notes to CONTRACT section 7 form: k without 'm', kept moments show r5:<PIC>, card as {name, file, heading}.
+- tools_b/rec6.py: Write r6/tests/<TILE>.json and r6/notes/<SHEET>.json for knight_builder_b (merges into existing files).
+- tools_b/recA.py: records for EN104 and the first body sheet (danger check lines, pass-in list).
+- tools_b/recB.py: records for the stronger forms, built from entry.py text.
+- tools_b/recB2.py: records for bodies sheet 2 (EN142-1 and others), built from entry.py text.
+- tools_b/recB3.py: Records for the six body retakes (t2) on painter_cd's written faults.
+- tools_b/recB4.py: Records for the six body retakes (t2) on painter_cd's written faults.
+- tools_b/recD2.py: record helper: sets a tile's shown moment and the desk note in r6/notes and r6/tests.
+- tools_b/recL.py: records for the by-code lane and end-ring lays (AT135-1/-2, AT140-1/-2).
+- tools_b/recP.py: records for the PL-EN back-view size-check plates (card crosswalk numbers).
+- tools_b/recP2.py: records for the PL-LB plates (Round 3 land cleans, rear boxes).
+- tools_b/recPL.py: Record the 14 arena plate1 t1s (kbb_arena.py) into r6/tests, r6/notes, r6/prompts. Dry run unless --write.
+- tools_b/recPLn.py: records the arena plate picks (card gaps filled, written as STATED picks) into tests/notes.
+- tools_b/recR.py: records helper: adds a retake's checks and note to r6/tests/<TILE>.json.
+- tools_b/recR2.py: records for EN144/EN145 retakes with clean-WebP danger readings.
+- tools_b/recS1.py: records for strip sheet S1 (AT178-1 and others): moment times and danger lines.
+- tools_b/recS2.py: Record AT135-1 / AT140-1 entry 2 (added pounces 2 and 3): t1 = generator scene (bare floor), t2 = lanes by code on t1 (kbb_lay_r4.py).
+- tools_b/recS3.py: Records for strip sheet S3 (knight_builder_b): generator moments of r6/jobs/wS3.json and the AT173-2 m1 join by code.
+- tools_b/recS6.py: Record border retakes t2 (wS6): plain generator retakes, since root's join ruling point 3 bites on all three (m1's own marks/body reach the 8% border band).
+- tools_b/wA.py: generator jobs (prompts + pass-ins) for EN104-1 and the first body sheet.
+- tools_b/wA2.py: generator jobs for the Ashen Citadel bodies with the value-on-floor rule.
+- tools_b/wA3.py: generator jobs for the stronger forms (LA4/LA5/LA8 floor crops).
+- tools_b/wB2.py: Round 6 stronger-form edits on the picked Round 6 plain bodies (freed by root's first landing, 0750e05), and EN142-1.
+- tools_b/wB3.py: Round 6 body retakes (t2) on painter_cd's faults: EN124-2 and EN125-1 (lightness under 0.42), EN142-1 (halo geometry).
+- tools_b/wB4.py: Round 6 body retakes (t2) on painter_cd's second fault mail: EN122-2 (lower string), EN120-2 (boulder 2x area + floor slot), EN118-1 (two clean eye pairs + cleft). Same passed-in pictures as t1; only the CHANGE line is sharpened to the written fault.
+- tools_b/wB5.py: Round 6 body retakes (t2) on painter_cd's third fault mail: EN117-1 (two traceable strings), EN119-1 (second wing pair with slit), EN125-2 (banner opening, eight rays), EN129-2 (lid slit). Same passed-in pictures as t1; only the CHANGE line is sharpened to the written fault.
+- tools_b/wB6.py: Retake t2 of EN125-3 on the desk's fault (chest-band spikes read as rings/buckles at 148 px). IMAGE 1 is take 1 to edit (the desk asks to keep its bowl, body and clearance).
+- tools_b/wR1.py: generator retake jobs, fault mail 1 (EN104-1 halo rings and others).
+- tools_b/wR2.py: generator retake jobs, value faults (no mid-grey surfaces).
+- tools_b/wR3.py: generator retake jobs, stronger-form added parts standing out of the silhouette.
+- tools_b/wR4.py: generator retake jobs, EN102-3 helm wings.
+- tools_b/wR5.py: generator retake jobs, stronger forms (one change each, edit of last take).
+- tools_b/wR6.py: generator retake jobs, LB10-2 head sunk between the shoulders.
+- tools_b/wS1.py: generator jobs for strip sheet S1 (prompt files, at most five pass-ins).
+- tools_b/wS2.py: generator jobs for strip sheet S2 (AT135-1 hellhound added pounces).
+- tools_b/wS3.py: Round 6 strip pictures by the generator (draw again / add moment / the AT173-2 m1 edit), after the 0750e05 and 8b0fd5d landings.
+- tools_b/wS3_lib.py: Round 6 strip pictures by the generator (draw again / add moment / the AT173-2 m1 edit), after the 0750e05 and 8b0fd5d landings.
+- tools_b/wS4.py: Round 6 strip picture AT173-2 m2 (draw again), after the m1 join (t2) and EN129-1 take 2 (better take with its fault).
+- tools_b/wS5.py: Retake t2 of AT133-1 m4 on the desk's fault (column top 35 px above the head top). IMAGE 1 is the faulted take 1 to edit (the desk asks to keep its foot, floor and ember shower).
+- tools_b/wS6.py: Border retakes t2 (one generator call each) on the desk's border-MAD fault, root ruling 'YES to the join' (AT172-1 m2a joined by code if m1's body stays out of the border band; AT173-1 m2a and AT172-2 m3 plain retakes, since m1's lanes/bolts reach the border band).
+- tools_b/wS7.py: Retakes t2 on the desk's strips3 faults: AT151-1 m3 (heel ~60 px short of the locked m1 lane tip) and AT152-3 m4 (censer still suspended). Edits of take 1.
+
+## Blind readers
+
+I ran no blind readers of my own in Round 6 (I may not spawn agents), so there are no questions or replies to send. The one blind line in my records (AT133-1, 'blind sort: 3 of 3 readers') is the entry's Test text, judged by the desk, not a reading I ran. MEASURED: rg -i blind over r6/tests, r6/notes, r6/code, r6/tools_b finds no reader question or reply file.

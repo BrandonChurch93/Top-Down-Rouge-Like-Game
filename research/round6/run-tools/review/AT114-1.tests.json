@@ -1,0 +1,48 @@
+{
+  "tile": "AT114-1",
+  "by": "painter_ef",
+  "at": "11:50 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT114-1_m3_t1 (claw tip 5.3 px at 1100 vs <=40 px)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Bracket size",
+          "value": "146x44 px",
+          "limit": "145x43 px +/-4 px",
+          "pass": true
+        },
+        {
+          "what": "Near face clearance",
+          "value": "55 px (4.39 px beyond 0.525 L circle)",
+          "limit": "~0.05 L beyond body circle",
+          "pass": true
+        },
+        {
+          "what": "Danger colour",
+          "value": "0 px on body & plate",
+          "limit": "0 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Neutral bracket crisp ahead of stopped Ram",
+          "tick": true,
+          "note": "PASS"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT114-1_plate1_t1 bracket 146x44 px, near face 4.39 px beyond 0.525 L circle, 0 danger px."
+    }
+  ]
+}

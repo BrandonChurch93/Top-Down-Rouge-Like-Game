@@ -1,0 +1,410 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI35-3_t2.webp",
+ "shown_crop": [
+  0,
+  130,
+  794,
+  1852
+ ],
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    19,
+    16,
+    163,
+    78
+   ]
+  },
+  {
+   "name": "Land banner Borderland Keep",
+   "box": [
+    78,
+    110,
+    376,
+    157
+   ]
+  },
+  {
+   "name": "Land banner Blackwood Weald (locked, tip open)",
+   "box": [
+    83,
+    356,
+    456,
+    411
+   ]
+  },
+  {
+   "name": "Land banner Blighted Mire (locked)",
+   "box": [
+    82,
+    561,
+    393,
+    606
+   ]
+  },
+  {
+   "name": "Land banner Scorched Wastes (locked)",
+   "box": [
+    76,
+    721,
+    397,
+    771
+   ]
+  },
+  {
+   "name": "Land banner Frostpeak Pass (locked)",
+   "box": [
+    72,
+    883,
+    385,
+    931
+   ]
+  },
+  {
+   "name": "Land banner Ashen Citadel (locked)",
+   "box": [
+    79,
+    1049,
+    392,
+    1099
+   ]
+  },
+  {
+   "name": "Land banner Gloaming Glade (locked)",
+   "box": [
+    82,
+    1218,
+    415,
+    1268
+   ]
+  },
+  {
+   "name": "Land banner Dawnreach Terrace (locked)",
+   "box": [
+    80,
+    1419,
+    451,
+    1469
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Lock tip line 2 (Borderland Keep - Level 10)",
+   "box": [
+    139,
+    476,
+    399,
+    505
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Lock tip line 1 (Beat Castellan Vane)",
+   "box": [
+    160,
+    448,
+    375,
+    476
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Count plate (0/10)",
+   "box": [
+    230,
+    408,
+    293,
+    438
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Land banner label (BORDERLAND KEEP)",
+   "box": [
+    99,
+    119,
+    358,
+    150
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "World map, Blackwood Weald locked with its tip open (upright phone, shown crop y 130 to 1852). Each land's tap target is boxed as its drawn name banner: the land picture under it has no drawn frame. The count plates, the rider and the red flags are display only.",
+ "measured": {
+  "pic": "UI35-3",
+  "tile": "UI35-3",
+  "entry_tag": "has an entry (UI70-3)",
+  "device": "phone",
+  "file": "r5/clean/UI35-3_t2.webp",
+  "shown_crop": [
+   0,
+   130,
+   794,
+   1852
+  ],
+  "size": [
+   794,
+   1722
+  ],
+  "shape": {
+   "ratio": 0.4611,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 97.0,
+  "text_floor_cap_px": 15.6,
+  "touched": true,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     19,
+     16,
+     163,
+     78
+    ],
+    "px": [
+     144,
+     62
+    ],
+    "pt": [
+     71.3,
+     30.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Borderland Keep",
+    "box": [
+     78,
+     110,
+     376,
+     157
+    ],
+    "px": [
+     298,
+     47
+    ],
+    "pt": [
+     147.5,
+     23.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Blackwood Weald (locked, tip open)",
+    "box": [
+     83,
+     356,
+     456,
+     411
+    ],
+    "px": [
+     373,
+     55
+    ],
+    "pt": [
+     184.6,
+     27.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Blighted Mire (locked)",
+    "box": [
+     82,
+     561,
+     393,
+     606
+    ],
+    "px": [
+     311,
+     45
+    ],
+    "pt": [
+     153.9,
+     22.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Scorched Wastes (locked)",
+    "box": [
+     76,
+     721,
+     397,
+     771
+    ],
+    "px": [
+     321,
+     50
+    ],
+    "pt": [
+     158.9,
+     24.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Frostpeak Pass (locked)",
+    "box": [
+     72,
+     883,
+     385,
+     931
+    ],
+    "px": [
+     313,
+     48
+    ],
+    "pt": [
+     154.9,
+     23.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Ashen Citadel (locked)",
+    "box": [
+     79,
+     1049,
+     392,
+     1099
+    ],
+    "px": [
+     313,
+     50
+    ],
+    "pt": [
+     154.9,
+     24.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Gloaming Glade (locked)",
+    "box": [
+     82,
+     1218,
+     415,
+     1268
+    ],
+    "px": [
+     333,
+     50
+    ],
+    "pt": [
+     164.8,
+     24.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Land banner Dawnreach Terrace (locked)",
+    "box": [
+     80,
+     1419,
+     451,
+     1469
+    ],
+    "px": [
+     371,
+     50
+    ],
+    "pt": [
+     183.6,
+     24.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Lock tip line 2 (Borderland Keep - Level 10)",
+    "box": [
+     139,
+     476,
+     399,
+     505
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.6,
+    "cap_px": 15.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Lock tip line 1 (Beat Castellan Vane)",
+    "box": [
+     160,
+     448,
+     375,
+     476
+    ],
+    "cap_pt": 8.4,
+    "type_pt": 12.0,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Count plate (0/10)",
+    "box": [
+     230,
+     408,
+     293,
+     438
+    ],
+    "cap_pt": 10.8,
+    "type_pt": 15.4,
+    "cap_px": 21.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Land banner label (BORDERLAND KEEP)",
+    "box": [
+     99,
+     119,
+     358,
+     150
+    ],
+    "cap_pt": 9.4,
+    "type_pt": 13.4,
+    "cap_px": 19.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "BACK",
+   "Land banner Borderland Keep",
+   "Land banner Blackwood Weald (locked, tip open)",
+   "Land banner Blighted Mire (locked)",
+   "Land banner Scorched Wastes (locked)",
+   "Land banner Frostpeak Pass (locked)",
+   "Land banner Ashen Citadel (locked)",
+   "Land banner Gloaming Glade (locked)",
+   "Land banner Dawnreach Terrace (locked)",
+   "Lock tip line 2 (Borderland Keep - Level 10)"
+  ],
+  "pass": false,
+  "notes": "World map, Blackwood Weald locked with its tip open (upright phone, shown crop y 130 to 1852). Each land's tap target is boxed as its drawn name banner: the land picture under it has no drawn frame. The count plates, the rider and the red flags are display only."
+ }
+}

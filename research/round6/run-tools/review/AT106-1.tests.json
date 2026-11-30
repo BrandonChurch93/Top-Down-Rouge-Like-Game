@@ -1,0 +1,64 @@
+{
+  "tile": "AT106-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:40:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Take 1 visible closed dashed loops",
+          "value": 2,
+          "limit": 4,
+          "pass": false
+        },
+        {
+          "what": "Take 2 separately appearing grey dash loops",
+          "value": 4,
+          "limit": 4,
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger pixels in the four ring footprints",
+          "value": 0,
+          "limit": 0,
+          "pass": true
+        },
+        {
+          "what": "Take 2 guard ground distance vs right-rim radius in plan",
+          "value": [
+            0.109,
+            0.81
+          ],
+          "limit": "distance < radius",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "four separate closed dashed circles",
+          "tick": true,
+          "note": "All four t2; t1 only has two readable closed loops."
+        },
+        {
+          "item": "none centred on the Warchief",
+          "tick": true,
+          "note": "Four ring positions independent; no overlap through the Warchief centre."
+        },
+        {
+          "item": "all grey (no pixel in the danger-colour mask)",
+          "tick": true,
+          "note": "Zero pixels in the four measured annuli. Full plate has two near-danger samples in the inherited guard, outside those circles."
+        },
+        {
+          "item": "the guard of moment 4 stands inside one",
+          "tick": true,
+          "note": "Inside right loop as in m4."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 shows four separate grey dashed loops, none centred on Warchief; guard steps into the right loop. No danger-mask pixels in any loop. T1 lost two closed loops to occlusion."
+    }
+  ]
+}

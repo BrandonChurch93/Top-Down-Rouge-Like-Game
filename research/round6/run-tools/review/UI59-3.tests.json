@@ -1,0 +1,166 @@
+{
+  "tile": "UI59-3",
+  "by": "painter_ef",
+  "at": "10:35 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4611 (794x1722)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "pixel-for-pixel equality rows 0..1722",
+          "value": "True (lossless WebP, 0 diff px)",
+          "limit": "0 diff px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Sunderlance text, plated >> Skip bottom-left, clean HUD/copy",
+          "tick": true,
+          "note": "Lossless by-code crop 794x1722 (shape 0.4611 PASS, top HUD preserved, 0 diff px vs r5/clean/UI24-3_m1_t2.webp)."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI59-3_m1_c_t1 \u2014 Lossless by-code crop 794x1722 (shape 0.4611 PASS, top HUD preserved, 0 diff px vs r5/clean/UI24-3_m1_t2.webp)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4607 (851x1847)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "Skip button width vs UI22",
+          "value": "209x101 px (4.1% diff vs 218px)",
+          "limit": "<= 10% width diff",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Skip', [96.1, 46.2], False), ('Pause', [26.3, 30.5], False)]; text=[('Skip text', 20.6, 11.0, True), ('Sunderlance caption', 12.2, 11.0, True)]",
+          "limit": "48x48 pt on changed controls (untouched R5 Pause kept: true); >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Sunderlance text, plated >> Skip bottom-left, clean HUD/copy",
+          "tick": true,
+          "note": "Faulted on Skip touch height < 48 pt."
+        }
+      ],
+      "build": [],
+      "line": "FAULT: UI59-3_m1_t1 \u2014 Faulted on Skip touch height < 48 pt."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.5546 (934x1684)",
+          "limit": "0.461 within 0.005",
+          "pass": false
+        },
+        {
+          "what": "Skip button width vs UI22",
+          "value": "198x82 px (9.2% diff vs 218px)",
+          "limit": "<= 10% width diff",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Skip', [82.9, 34.1], False), ('Pause', [24.0, 25.2], False)]; text=[('Skip text', 15.1, 11.0, True), ('Sunderlance caption', 10.2, 11.0, False)]",
+          "limit": "48x48 pt on changed controls (untouched R5 Pause kept: true); >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Sunderlance text, plated >> Skip bottom-left, clean HUD/copy",
+          "tick": true,
+          "note": "Faulted on shape, Skip touch, and Sunderlance caption size."
+        }
+      ],
+      "build": [],
+      "line": "FAULT: UI59-3_m2_t1 \u2014 Faulted on shape, Skip touch, and Sunderlance caption size."
+    },
+    {
+      "n": 4,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "Skip button width vs UI22",
+          "value": "207x98 px (5.0% diff vs 218px)",
+          "limit": "<= 10% width diff",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Skip', [95.0, 44.7], False), ('Pause', [26.3, 30.4], False)]; text=[('Skip text', 19.9, 11.0, True), ('Sunderlance title', 26.8, 11.0, True)]",
+          "limit": "48x48 pt on changed controls (untouched R5 Pause kept: true); >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Sunderlance text, plated >> Skip bottom-left, clean HUD/copy",
+          "tick": true,
+          "note": "Faulted on Skip touch height < 48 pt."
+        }
+      ],
+      "build": [],
+      "line": "FAULT: UI59-3_m3_t1 \u2014 Faulted on Skip touch height < 48 pt."
+    },
+    {
+      "n": 5,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.5546 (934x1684)",
+          "limit": "0.461 within 0.005",
+          "pass": false
+        },
+        {
+          "what": "Skip button width vs UI22",
+          "value": "278x216 px (27.5% diff vs 218px)",
+          "limit": "<= 10% width diff",
+          "pass": false
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Skip', [116.6, 90.5], True), ('Pause', [24.0, 25.2], False)]; text=[('Skip text', 31.3, 11.0, True), ('Sunderlance title', 21.9, 11.0, True)]",
+          "limit": "48x48 pt on changed controls (untouched R5 Pause kept: true); >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Sunderlance text, plated >> Skip bottom-left, clean HUD/copy",
+          "tick": true,
+          "note": "Faulted on shape and Skip width."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2): m1_c PASS; m1/m2/m3 FAULT (better: 1 \u2014 duplicate top-right Skip + shape/height); m4 FAULT (better: 2 \u2014 single Skip, width/text PASS)."
+    }
+  ]
+}

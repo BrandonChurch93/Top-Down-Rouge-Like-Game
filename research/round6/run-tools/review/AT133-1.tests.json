@@ -1,0 +1,50 @@
+{
+  "tile": "AT133-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:43:48-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Column foot vs exact m2 (1100 px visual tag)",
+          "value": 9,
+          "limit": "≤40 px",
+          "pass": true
+        },
+        {
+          "what": "Column top t2 vs head",
+          "value": "-65 px approx.",
+          "limit": "≤0 px",
+          "pass": true
+        },
+        {
+          "what": "Independent blind readers; no order or expected cue supplied",
+          "value": "2/3 place C (m4) between D (m2) and A (m3) and not before B (m1); 3/3 avoid before m1.",
+          "limit": "3/3",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "horse_builder_b",
+          "tick": true,
+          "note": "B → D → C → A. The raised column and lit circle telegraph; the column strikes inside it, the circle clears while impact debris is still in the air, then the kneeling figure steams and settles."
+        },
+        {
+          "item": "horse_builder_a",
+          "tick": false,
+          "note": "B, D, A, C. B is the wind-up: the pillar is overhead and the ring tell is up. D is the slam: the pillar is driven into the ground, the ring is live and the floor is cracking. A comes after the hit: the ring is gone, the pillar is still whole and stuck in the floor, and the golem is kneeling and venting smoke. C is the end: the pillar snaps, its top lies on the floor, and sparks and debris burst out. The pillar can only be whole before it breaks, so A comes before C."
+        },
+        {
+          "item": "painter_ef",
+          "tick": true,
+          "note": "B, D, C, A — B lifts the pillar overhead with the telegraph ring on intact ground, D slams the pillar down into the ring cracking the stone, C erupts in sparks as the pillar snaps and the ring clears, and A kneels steaming in recovery over the cracked lane."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED geometry passes (9 px foot offset, stump ~65 px below the head); blind sort fails 2/3. horse_builder_a read the snapped pillar in t2 as later than m3. Show better take 2 with the fault; no third draw."
+    }
+  ]
+}

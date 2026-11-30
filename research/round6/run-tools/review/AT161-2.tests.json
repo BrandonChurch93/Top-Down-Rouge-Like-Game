@@ -1,0 +1,35 @@
+{
+  "tile": "AT161-2",
+  "by": "painter_ef",
+  "at": "11:05 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "JOIN t2 lossless 0 outside MAE, 0 seam ring MAE, 0 inside danger, no floor seam at 200%",
+          "tick": true,
+          "note": "All 3 moments clean."
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2 JOIN): lossless pixel-exact outside mask, 0 seam, 0 danger."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 regular guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=4.10 paired 100%.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT161-2_plate1_t1): W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 regular guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=4.10 paired 100%."
+    }
+  ]
+}

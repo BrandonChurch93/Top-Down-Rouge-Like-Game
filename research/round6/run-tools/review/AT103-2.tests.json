@@ -1,0 +1,23 @@
+{
+  "tile": "AT103-2",
+  "by": "painter_ef",
+  "at": "11:29 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT103-2_m1_c..m3_c_t1 four locked fitted rings (0 surviving white ticks)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT103-2_plate1..4_t1 four 0.70 L rings (1.4004 L apart) + landing 2.9979 L."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "tile": "AT154-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:17:09-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent renderer replay and delivered picture comparison",
+          "value": "MEASURED: 0.908 L plan width with fixed origin, no forward live pixels or copy-ground coverage, two zero-pixel mask XORs with copies omitted. STATED: traversed band stays live through the 0.45 s recovery window, then zero in the cutoff plate. Actual rim beyond the visible floor stop is UNKNOWN; the packed notes identify the working stop.",
+          "limit": "Named entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 0.908 L plan width with fixed origin, no forward live pixels or copy-ground coverage, two zero-pixel mask XORs with copies omitted. STATED: traversed band stays live through the 0.45 s recovery window, then zero in the cutoff plate. Actual rim beyond the visible floor stop is UNKNOWN; the packed notes identify the working stop."
+    }
+  ]
+}

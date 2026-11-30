@@ -1,0 +1,22 @@
+{
+  "tile": "AT107-3",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "Single rectangular four-corner danger mask 5.000 × 1.4004 L, 0/50/100% tells and active stop. Preserved strip remains the tusk pose reference.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: Single rectangular four-corner danger mask 5.000 × 1.4004 L, 0/50/100% tells and active stop. Preserved strip remains the tusk pose reference."
+    }
+  ],
+  "at": "2026-11-29T22:09:03-07:00"
+}

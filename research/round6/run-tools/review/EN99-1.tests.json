@@ -1,0 +1,86 @@
+{
+  "tile": "EN99-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:16:04-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Normalized dark-mask IoU against EN32-3",
+          "value": 0.4476,
+          "limit": "<=.58",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": "0/792474",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 detached unforeshortened stone span / tagged body length",
+          "value": 0.427,
+          "limit": ".76–.86",
+          "pass": false
+        },
+        {
+          "what": "T2 stone centre behind hip / below grip, phone px",
+          "value": [
+            79,
+            58.7
+          ],
+          "limit": ">=16 rear, positive below",
+          "pass": true
+        },
+        {
+          "what": "T2 actor-only silhouette IoU",
+          "value": 0.441,
+          "limit": "<=.58",
+          "pass": true
+        },
+        {
+          "what": "T2 near-danger",
+          "value": "0/661089",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Two feet, left foreknuckle and trailing stone are ground-tagged; stone centre x lies ≥16 px behind hip",
+          "tick": true,
+          "note": "On the 178 px whole-composite check, feet are approximately (49,99)/(107,97), left foreknuckle (135,100), trailing stone contact (20,96), hip (69,65), solid stone-box centre (29,58), right-hand grip (41,63). Centre x separation ~40 px."
+        },
+        {
+          "item": "Stone-box centre below right-hand grip",
+          "tick": false,
+          "note": "Screen tag: visible stone box center y≈58 and right-hand grip y≈63 at 178 px; the center sits slightly high. Mark and lower it on the standalone and on-pose stone proof."
+        },
+        {
+          "item": "Five caps and two stone spirals",
+          "tick": true,
+          "note": "Five distinct orange caps survive phone scale, including the small far-right cap; both spirals are visible."
+        },
+        {
+          "item": "Unforeshortened stone layer allows .81±.05 span, about .4 L depth and chest-high taper",
+          "tick": false,
+          "note": "No standalone layer arrived; width and thickness UNKNOWN. Screen shows a broad stone tapering into the root-bound grip; perspective does not measure its shape."
+        },
+        {
+          "item": "Five caps, two spirals, trailing ground-supported slab",
+          "tick": true,
+          "note": "Retake shows all five caps, two whorls, better trailing placement, and a separate stone view."
+        },
+        {
+          "item": "0.40 L plate thickness and taper",
+          "tick": null,
+          "note": "No calibrated side view; thickness UNKNOWN, taper appears in the stand-alone view."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: the isolated posed crop and detached proof both retain the source take's literal alpha crop. The posed crop passes as reference; it still includes the attached trailing slab. The detached face spans only .427 of body length versus .76–.86. Keep terminal better t2 with written fault, no t3. Use the downstream entry's stated stone scale."
+    }
+  ]
+}

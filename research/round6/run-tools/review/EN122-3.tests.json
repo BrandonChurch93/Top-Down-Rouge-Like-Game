@@ -1,0 +1,42 @@
+{
+  "tile": "EN122-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:34:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            354,
+            452
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px count exactly two dark bore holes on the held assembly, each at least 4 px across, divided by at least 2 px of visible bridge.",
+          "tick": true,
+          "note": "Two bores, both at least 5 dark pixels across through core; bright metal bridge at least 2 px thick."
+        },
+        {
+          "item": "Count zero shoulder bores and one sealed keg.",
+          "tick": true,
+          "note": "Shoulder pads are closed; one side-hung hooped keg has its top sealed."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: two dark bores with clear bridge, zero shoulder bores and one sealed keg."
+    }
+  ]
+}

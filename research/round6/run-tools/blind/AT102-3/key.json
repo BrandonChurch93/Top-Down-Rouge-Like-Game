@@ -1,0 +1,44 @@
+{
+  "letters": {
+    "A": {
+      "moment": 2,
+      "file": "r5/clean/AT10-5_m2_t1.webp",
+      "crop": [
+        50,
+        96,
+        760,
+        626
+      ]
+    },
+    "B": {
+      "moment": 4,
+      "file": "r6/clean/AT102-3_m4_t1.webp",
+      "crop": [
+        50,
+        96,
+        760,
+        626
+      ]
+    },
+    "C": {
+      "moment": 1,
+      "file": "r5/clean/AT10-5_m1_t1.webp",
+      "crop": [
+        50,
+        96,
+        760,
+        626
+      ]
+    },
+    "D": {
+      "moment": 3,
+      "file": "r6/clean/AT102-3_m3_t1.webp",
+      "crop": [
+        50,
+        96,
+        760,
+        626
+      ]
+    }
+  }
+}

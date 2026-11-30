@@ -1,0 +1,48 @@
+{
+  "tile": "AT102-3",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Lane 1 & 2 dims",
+          "value": "8.008x1.618 L, 8.020x1.607 L",
+          "limit": "8x1.6 L +/-3%",
+          "pass": true
+        },
+        {
+          "what": "Live slices & body danger",
+          "value": "1.017 L / 1.021 L; 0 px danger on body",
+          "limit": "1.0 L; 0 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 5 twin-charge plates crisp and geometrically accurate",
+          "tick": true,
+          "note": "5/5 PASS"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT102-3_plate1..5_t1 all within 3% (lane 1/2, 1 L live slices, 0 body danger)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "exact blind sort of four tell crops (board-10.jpg) puts m1 first by 3 fresh readers",
+          "tick": true,
+          "note": "3/3 exact C->A->D->B (m1 first): horse_builder_b, look_developer_a, painter_ab."
+        }
+      ],
+      "build": [],
+      "line": "PASS (blind-sort-as-worded): exact 4-tell-crop blind sort (board-10.jpg) by 3 fresh readers (horse_builder_b, look_developer_a, painter_ab) all replied C->A->D->B (m1 first 3/3, exact order 3/3)."
+    }
+  ]
+}

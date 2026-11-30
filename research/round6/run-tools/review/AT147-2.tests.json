@@ -1,0 +1,15 @@
+{
+  "tile": "AT147-2",
+  "by": "painter_ef",
+  "at": "10:58 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT147-2_m1_t1 & m2_t1 (upright separate pillars in m1, touching upper caps in m2)."
+    }
+  ]
+}

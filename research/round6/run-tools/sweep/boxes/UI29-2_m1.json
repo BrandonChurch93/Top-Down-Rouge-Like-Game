@@ -1,0 +1,118 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI29-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1368,
+    50,
+    1433,
+    111
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Hold to ride",
+   "box": [
+    599,
+    836,
+    865,
+    880
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 1",
+   "box": [
+    88,
+    68,
+    164,
+    94
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "tutorial hint move",
+ "marked_on": "grid view at scale 0.855",
+ "measured": {
+  "pic": "UI29-2_m1",
+  "tile": "UI29-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI29-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1368,
+     50,
+     1433,
+     111
+    ],
+    "px": [
+     65,
+     61
+    ],
+    "pt": [
+     46.0,
+     43.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Hold to ride",
+    "box": [
+     599,
+     836,
+     865,
+     880
+    ],
+    "cap_pt": 25.5,
+    "type_pt": 36.4,
+    "cap_px": 36.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 1",
+    "box": [
+     88,
+     68,
+     164,
+     94
+    ],
+    "cap_pt": 12.4,
+    "type_pt": 17.7,
+    "cap_px": 17.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause"
+  ],
+  "pass": false,
+  "notes": "tutorial hint move"
+ }
+}

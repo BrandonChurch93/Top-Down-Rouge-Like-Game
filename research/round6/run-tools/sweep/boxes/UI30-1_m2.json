@@ -1,0 +1,117 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI30-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1597,
+    54,
+    1658,
+    111
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "HUD Level 21",
+   "box": [
+    86,
+    69,
+    173,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    99,
+    127,
+    134,
+    137
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "in-run HUD, level-up glow",
+ "marked_on": "grid view at scale 0.83732",
+ "touched": false,
+ "measured": {
+  "pic": "UI30-1_m2",
+  "tile": "UI30-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI30-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1597,
+     54,
+     1658,
+     111
+    ],
+    "px": [
+     61,
+     57
+    ],
+    "pt": [
+     70.0,
+     65.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "HUD Level 21",
+    "box": [
+     86,
+     69,
+     173,
+     96
+    ],
+    "cap_pt": 18.8,
+    "type_pt": 26.9,
+    "cap_px": 16.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     99,
+     127,
+     134,
+     137
+    ],
+    "cap_pt": 8.0,
+    "type_pt": 11.5,
+    "cap_px": 7.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "in-run HUD, level-up glow"
+ }
+}

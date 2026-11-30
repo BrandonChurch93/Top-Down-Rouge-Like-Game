@@ -1,0 +1,168 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI46-2_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    270,
+    805,
+    566,
+    897
+   ]
+  },
+  {
+   "name": "world map",
+   "box": [
+    624,
+    798,
+    1174,
+    904
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title CREDITS",
+   "box": [
+    499,
+    174,
+    945,
+    245
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button BACK",
+   "box": [
+    351,
+    829,
+    495,
+    870
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button WORLD MAP",
+   "box": [
+    702,
+    826,
+    1099,
+    877
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "No top-left back arrow on this screen. Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated.",
+ "measured": {
+  "pic": "UI46-2_m5",
+  "tile": "UI46-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI46-2_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     270,
+     805,
+     566,
+     897
+    ],
+    "px": [
+     296,
+     92
+    ],
+    "pt": [
+     209.3,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "world map",
+    "box": [
+     624,
+     798,
+     1174,
+     904
+    ],
+    "px": [
+     550,
+     106
+    ],
+    "pt": [
+     389.0,
+     75.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "title CREDITS",
+    "box": [
+     499,
+     174,
+     945,
+     245
+    ],
+    "cap_pt": 46.0,
+    "type_pt": 65.7,
+    "cap_px": 65.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button BACK",
+    "box": [
+     351,
+     829,
+     495,
+     870
+    ],
+    "cap_pt": 24.8,
+    "type_pt": 35.4,
+    "cap_px": 35.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button WORLD MAP",
+    "box": [
+     702,
+     826,
+     1099,
+     877
+    ],
+    "cap_pt": 32.0,
+    "type_pt": 45.8,
+    "cap_px": 45.2,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "No top-left back arrow on this screen. Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated."
+ }
+}

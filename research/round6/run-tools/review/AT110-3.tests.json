@@ -1,0 +1,49 @@
+{
+  "tile": "AT110-3",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "16 L arena; 5.000 × 1.504 L charge lane, two visible pale chevron components in each of five tell keys 0–100%; separate 0.902 L stop.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 16 L arena; 5.000 × 1.504 L charge lane, two visible pale chevron components in each of five tell keys 0–100%; separate 0.902 L stop."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Hand-marked landmarks at 1100 px",
+          "value": {
+            "head_ahead_of_knee": 79.0,
+            "head_below_shoulder": 104.1,
+            "body_heights": [
+              173.0,
+              173.0
+            ]
+          },
+          "limit": "Head ahead of knee, below shoulder, body within 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Low short hook side-on; crouch, body, scale and floor kept; no lane.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Low two-handed hook stays at hip, turned side-on. MEASURED landmark blade centre about 79 px ahead of the front knee and 104 px below the shoulder at 1100 width. Bare head, mail, torn cloth and the m3 crouch stay; same body scale, floor and camera, no baked lane or clipping."
+    }
+  ],
+  "at": "2026-11-29T23:52:43-07:00"
+}

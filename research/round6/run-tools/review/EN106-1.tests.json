@@ -1,0 +1,34 @@
+{
+  "tile": "EN106-1",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "body_value.py on LA2 (t2)",
+          "value": "body_grey 0.384, camo 4.4%",
+          "limit": "body_grey >= 0.40",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py (t2)",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Taut unbroken straight bowstring in front of arm",
+          "tick": false,
+          "note": "Improved over t1 (better: 2) but still slightly oblique/discontinuous."
+        }
+      ],
+      "build": [],
+      "line": "Fault on EN106-1_t2 (body_grey 0.384 < 0.40; bowstring fit); take 2 is better (closed)."
+    }
+  ]
+}

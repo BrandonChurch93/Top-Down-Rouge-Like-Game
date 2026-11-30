@@ -1,0 +1,22 @@
+{
+  "tile": "AT153-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent t2 arena replay and mask checks",
+          "value": "Two axes 125° apart; tapered mouths 2.40 L at 8.00 and .90 L at 2.80. Both .80 L onsets sampled exactly 0.00/.95 s, clear .85–.95 gap, hub dry. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay.",
+          "limit": "Named Test; zero clean decode differences",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Two axes 125° apart; tapered mouths 2.40 L at 8.00 and .90 L at 2.80. Both .80 L onsets sampled exactly 0.00/.95 s, clear .85–.95 gap, hub dry. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay."
+    }
+  ]
+}

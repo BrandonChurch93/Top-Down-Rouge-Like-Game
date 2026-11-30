@@ -1,0 +1,54 @@
+{
+  "tile": "EN144-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.003,
+            0.06,
+            0.009
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.007,
+            0.146,
+            0.133
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Four raised back spikes clear the fur."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.007, added 0.146, lost 0.133. Four raised back spikes clear the fur. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "tile": "AT163-2",
+  "by": "painter_ef",
+  "at": "10:35 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "JOIN t2 lossless 0 outside MAE, 0 seam ring MAE, 0 inside danger, no floor seam at 200%",
+          "tick": true,
+          "note": "m3 PASS; m1/m2 have 225/6 legacy danger pixels under protected boots/shadow edge per Ruling JOIN item 2 (better: 2, closed)."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2 JOIN, better: 2): m3 PASS; m1/m2 lossless 0 outside/seam MAE, protected-edge legacy overlap (225/6 px) logged."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "hb_w4_plate.py AT163-2 --preview",
+          "value": "1157px ring, 116px row, 193px aisle, 6 guards, wall p10 3.50/3.51 paired 1.0, state3 behind=0, state4 excl inherited=0",
+          "limit": "pass_local=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Four states crisp, wall contact both halves, no guard in aisle",
+          "tick": true,
+          "note": "Verified on plate1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT163-2_plate1_t1 W4 plate (pass_local=True)."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "tile": "AT110-1",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "16 L arena; rear cone reach 2.607 L and sampled opening 115.477\u00b0, five pale crescent keys 0\u2013100% and separate strike.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 16 L arena; rear cone reach 2.607 L and sampled opening 115.477\u00b0, five pale crescent keys 0\u2013100% and separate strike."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Hand-marked pennant top and closest halberd head edge, 1100 px",
+          "value": 11.4,
+          "limit": "\u226440 px",
+          "pass": true
+        },
+        {
+          "what": "Hand-traced body heights on registered pair, 1100 px",
+          "value": [
+            332.4,
+            333.1
+          ],
+          "limit": "Within 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Low head behind hip; unchanged helm, plume, cloak and floor.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "The moved pennant hangs directly beneath the halberd head behind the hip, not on the belt. MEASURED closest edge landmarks less than 20 px apart at 1100 width; the cloth mount is on the metal head assembly. Body height matches within about 1%; pose, plume, cloak, floor, camera and inherited cone remain, with the whole silhouette inside."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT110-1_m4_t2 (MAD 0.00) floor-join, 0 #CD2449."
+    }
+  ],
+  "at": "12:08 AM MT"
+}

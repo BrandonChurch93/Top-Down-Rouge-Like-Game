@@ -1,0 +1,35 @@
+{
+  "tile": "UI65-4",
+  "by": "painter_ef",
+  "at": "11:19 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "FALLEN card on right off rider/danger circle, Rise again & Fall 74.9 pt >= 48 pt, boxes6 fails=[].",
+          "tick": true,
+          "note": "Verified on take 2."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI65-4_m1_t2): FALLEN card on right off rider/danger circle, Rise again & Fall 74.9 pt >= 48 pt, boxes6 fails=[]."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "CONTROLLER LOST off rider/danger circle, boxes6",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI65-4_m3_t1): CONTROLLER LOST off rider/danger circle, boxes6 fails=[]."
+    }
+  ]
+}

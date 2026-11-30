@@ -1,0 +1,117 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI29-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1640,
+    55,
+    1702,
+    114
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Weapon found banner",
+   "box": [
+    607,
+    153,
+    1208,
+    184
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 1",
+   "box": [
+    88,
+    71,
+    169,
+    98
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "level-start weapon hint",
+ "marked_on": "grid view at scale 0.81538",
+ "touched": false,
+ "measured": {
+  "pic": "UI29-1_m2",
+  "tile": "UI29-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI29-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1717,
+   916
+  ],
+  "shape": {
+   "ratio": 1.8745,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 42.9,
+  "text_floor_cap_px": 6.9,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1640,
+     55,
+     1702,
+     114
+    ],
+    "px": [
+     62,
+     59
+    ],
+    "pt": [
+     69.3,
+     66.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Weapon found banner",
+    "box": [
+     607,
+     153,
+     1208,
+     184
+    ],
+    "cap_pt": 24.6,
+    "type_pt": 35.1,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 1",
+    "box": [
+     88,
+     71,
+     169,
+     98
+    ],
+    "cap_pt": 21.2,
+    "type_pt": 30.4,
+    "cap_px": 19.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "level-start weapon hint"
+ }
+}

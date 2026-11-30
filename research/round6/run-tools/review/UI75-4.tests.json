@@ -1,0 +1,133 @@
+{
+  "tile": "UI75-4",
+  "by": "painter_ef",
+  "at": "11:58 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    },
+    {
+      "n": 6,
+      "result": "pass",
+      "code": [
+        {
+          "what": "boxes6.py UI75-4_m1..m6_t2",
+          "value": "shape 2.1618-2.1667, touch >= 48.9 pt, type >= 11.2 pt, fails=[] on all 6",
+          "limit": "shape 2.146-2.193, touch >= 48 pt, type >= 11 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 6 landscape phone tabs pixel-locked, clean copy, zero overlaps",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): all 6 landscape phone tabs pass boxes6 (fails=[]) and visual inspection."
+    }
+  ]
+}

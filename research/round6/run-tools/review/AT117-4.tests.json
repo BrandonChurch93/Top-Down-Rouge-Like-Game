@@ -1,0 +1,22 @@
+{
+  "tile": "AT117-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Both native replays decode exactly to deliveries at their respective encodes. Strip ratio 3.0781; 8,837 source-plume pixels copied inside, zero outside; source effect selection clips 18,510 and original posed plume remains intact. Exact #E63962 count 42,495 inside strike fissure, zero outside; #CD2449 zero both.",
+          "limit": "Mask length/width 3.06 within a third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Both native replays decode exactly to deliveries at their respective encodes. Strip ratio 3.0781; 8,837 source-plume pixels copied inside, zero outside; source effect selection clips 18,510 and original posed plume remains intact. Exact #E63962 count 42,495 inside strike fissure, zero outside; #CD2449 zero both."
+    }
+  ]
+}

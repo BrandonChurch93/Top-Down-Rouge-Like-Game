@@ -1,0 +1,120 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI29-1_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Restart",
+   "box": [
+    520,
+    577,
+    824,
+    654
+   ]
+  },
+  {
+   "name": "Cancel",
+   "box": [
+    846,
+    573,
+    1161,
+    657
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "You keep 468 gold line",
+   "box": [
+    534,
+    520,
+    1144,
+    547
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "restart confirm",
+ "marked_on": "grid view at scale 0.83732",
+ "touched": false,
+ "measured": {
+  "pic": "UI29-1_m4",
+  "tile": "UI29-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI29-1_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Restart",
+    "box": [
+     520,
+     577,
+     824,
+     654
+    ],
+    "px": [
+     304,
+     77
+    ],
+    "pt": [
+     349.1,
+     88.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Cancel",
+    "box": [
+     846,
+     573,
+     1161,
+     657
+    ],
+    "px": [
+     315,
+     84
+    ],
+    "pt": [
+     361.7,
+     96.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "You keep 468 gold line",
+    "box": [
+     534,
+     520,
+     1144,
+     547
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.4,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "restart confirm"
+ }
+}

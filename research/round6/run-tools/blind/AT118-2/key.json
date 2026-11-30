@@ -1,0 +1,17 @@
+{
+  "letters": {
+    "A": {
+      "moment": "AT118-2_m3",
+      "file": "r6/clean/AT118-2_m3_t1.webp"
+    },
+    "B": {
+      "moment": "AT27-1_m1",
+      "file": "r5/clean/AT27-1_m1_t1.webp"
+    },
+    "C": {
+      "moment": "AT27-2_m1",
+      "file": "r5/clean/AT27-2_m1_t1.webp"
+    }
+  },
+  "tile": "AT118-2"
+}

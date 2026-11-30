@@ -1,0 +1,47 @@
+{
+  "tile": "AT172-2",
+  "by": "painter_cd",
+  "at": "1:01 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Exact Round 5 AT82-2 m1 normalized outer 8% border (t1 and t2 clean)",
+          "value": [
+            15.18,
+            13.03
+          ],
+          "limit": "\u22649/255",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py and kbb_s3meas.py de76, t2",
+          "value": "MEASURED 0.000%; zero exact #CD2449 and none within dE76 20 of either palette red",
+          "limit": "No danger in bare key",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Old m1 mark clear of border for join",
+          "tick": false,
+          "note": "The old Bolt Wall fan enters the outer border; no join."
+        },
+        {
+          "item": "Named drawn pose/prop",
+          "tick": true,
+          "note": "Two concentric sun-disc halos now read together behind the head; sceptre remains in the far hand and lowers into recovery."
+        },
+        {
+          "item": "Two concentric sun-disc halos; sceptre in same far hand",
+          "tick": true,
+          "note": "Visual comparison with old m1/m2; both faults not repeated."
+        }
+      ],
+      "build": [],
+      "line": "FAULT (wrong-subject only): AT172-2_m3_t2 passes LR226(6) place6 (2.9099/255 <= 9.0) & danger (0 px), but sceptre is held in the other hand vs R5 AT82-2 m1."
+    }
+  ]
+}

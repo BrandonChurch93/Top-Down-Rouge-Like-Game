@@ -1,0 +1,22 @@
+{
+  "tile": "UI68-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:21:53-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Ratios and LR125 scale against same-shape reference",
+          "value": "1448 × 1086; ratio 1.3333. 96 px at 2048 scales to 67.9 px; 22 px cap scales to 15.6 px.",
+          "limit": "iPad 1.333, target and cap normalized to source width",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: m1/m2/m4 remain passes; m3 t2 now has both locks on the dimmed controls, both tips, wallet 0 and no Resume or abandoned line. No literal-raster fault under LR125, per root."
+    }
+  ]
+}

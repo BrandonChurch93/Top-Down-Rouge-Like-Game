@@ -1,0 +1,144 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI26-2_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "End the run",
+   "box": [
+    370,
+    648,
+    704,
+    738
+   ]
+  },
+  {
+   "name": "Cancel",
+   "box": [
+    727,
+    646,
+    1065,
+    741
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "You keep 468 gold line",
+   "box": [
+    385,
+    587,
+    1053,
+    616
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolves line (behind)",
+   "box": [
+    853,
+    876,
+    1200,
+    899
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "end-run confirm",
+ "marked_on": "grid view at scale 0.864",
+ "measured": {
+  "pic": "UI26-2_m3",
+  "tile": "UI26-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI26-2_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "End the run",
+    "box": [
+     370,
+     648,
+     704,
+     738
+    ],
+    "px": [
+     334,
+     90
+    ],
+    "pt": [
+     236.2,
+     63.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Cancel",
+    "box": [
+     727,
+     646,
+     1065,
+     741
+    ],
+    "px": [
+     338,
+     95
+    ],
+    "pt": [
+     239.0,
+     67.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "You keep 468 gold line",
+    "box": [
+     385,
+     587,
+     1053,
+     616
+    ],
+    "cap_pt": 15.6,
+    "type_pt": 22.2,
+    "cap_px": 22.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolves line (behind)",
+    "box": [
+     853,
+     876,
+     1200,
+     899
+    ],
+    "cap_pt": 9.9,
+    "type_pt": 14.1,
+    "cap_px": 14.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "end-run confirm"
+ }
+}

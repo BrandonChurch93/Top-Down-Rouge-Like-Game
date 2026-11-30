@@ -1,0 +1,206 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI50-2_m3_t1.webp",
+ "shown_crop": [
+  0,
+  104,
+  1179,
+  2660
+ ],
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1073,
+    82,
+    1159,
+    166
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 21",
+   "box": [
+    100,
+    103,
+    204,
+    130
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "79 / 100 health",
+   "box": [
+    298,
+    101,
+    414,
+    135
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    116,
+    188,
+    152,
+    200
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "624 gold",
+   "box": [
+    962,
+    103,
+    1026,
+    137
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "2,504 kills",
+   "box": [
+    1090,
+    190,
+    1148,
+    216
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Run HUD at 07:42, camera zoom option C Wide. The picture is 1179x2660: the top band (about 104 px, 'Option ... Upright phone 1179x2556') is a sheet caption, not game UI. Without it, the screen is 1179x2556 (0.461), so the shape fail here comes from the caption band. Boxes are in full-file px. Item slots, health bar, timer, counters and red marks are display only. No chest tab is shown. Shown copy: the 104 px caption band at the top is cropped off (painter_ab, set.json shown_crop [0,104,1179,2660]); boxes moved up 104 px.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI50-2_m3",
+  "tile": "UI50-2",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI50-2_m3_t1.webp",
+  "shown_crop": [
+   0,
+   104,
+   1179,
+   2660
+  ],
+  "size": [
+   1179,
+   2556
+  ],
+  "shape": {
+   "ratio": 0.4613,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 144.0,
+  "text_floor_cap_px": 23.1,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1073,
+     82,
+     1159,
+     166
+    ],
+    "px": [
+     86,
+     84
+    ],
+    "pt": [
+     28.7,
+     28.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 21",
+    "box": [
+     100,
+     103,
+     204,
+     130
+    ],
+    "cap_pt": 6.8,
+    "type_pt": 9.7,
+    "cap_px": 20.4,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "79 / 100 health",
+    "box": [
+     298,
+     101,
+     414,
+     135
+    ],
+    "cap_pt": 7.7,
+    "type_pt": 11.0,
+    "cap_px": 23.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     116,
+     188,
+     152,
+     200
+    ],
+    "cap_pt": 2.3,
+    "type_pt": 3.3,
+    "cap_px": 6.9,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "624 gold",
+    "box": [
+     962,
+     103,
+     1026,
+     137
+    ],
+    "cap_pt": 9.3,
+    "type_pt": 13.2,
+    "cap_px": 27.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "2,504 kills",
+    "box": [
+     1090,
+     190,
+     1148,
+     216
+    ],
+    "cap_pt": 5.7,
+    "type_pt": 8.1,
+    "cap_px": 17.1,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Level 21",
+   "READY tag",
+   "2,504 kills"
+  ],
+  "pass": false,
+  "notes": "Run HUD at 07:42, camera zoom option C Wide. The picture is 1179x2660: the top band (about 104 px, 'Option ... Upright phone 1179x2556') is a sheet caption, not game UI. Without it, the screen is 1179x2556 (0.461), so the shape fail here comes from the caption band. Boxes are in full-file px. Item slots, health bar, timer, counters and red marks are display only. No chest tab is shown. Shown copy: the 104 px caption band at the top is cropped off (painter_ab, set.json shown_crop [0,104,1179,2660]); boxes moved up 104 px."
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "tile": "EN146-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.019,
+            0.149,
+            0.104
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.029,
+            0.206,
+            0.242
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Enlarged star head present; gold foot-rim plate is a separate code entry."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.029, added 0.206, lost 0.242. Enlarged star head present; gold foot-rim plate is a separate code entry. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

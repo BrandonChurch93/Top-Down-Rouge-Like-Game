@@ -1,0 +1,40 @@
+{
+  "tile": "EN131-3",
+  "by": "painter_ef",
+  "at": "09:27 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "coat6.py --mask-from EN79-5 (fit IoU 0.952) contrast / dE00 Hart / dE00 EN13-5 / danger",
+          "value": "3.10 / 20.2 / 30.5 / 0 (coat share 0.215, Lab 63.0, 0.9, -8.9)",
+          "limit": ">=3.0 / >=14 / >=15 / 0",
+          "pass": true
+        },
+        {
+          "what": "named stag_coat.py measure (low-chroma slate-silver coat)",
+          "value": "3.11 / 20.2 / 0 (coat share 0.279)",
+          "limit": ">=3.0 / >=14 / 0",
+          "pass": true
+        },
+        {
+          "what": "antler median L* & whole-body danger_check.py",
+          "value": "L* 30.32, danger 0.000%",
+          "limit": "L* <= 35, danger <= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Cool pale slate-silver coat, blackened ironwood antlers, open iron-bound coffer with gold & chalice, amber eye, moss",
+          "tick": true,
+          "note": "Verified on EN131-3_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on EN131-3_t1 (coat6 --mask-from EN79-5 3.10:1 & stag_coat.py 3.11:1, dE00 20.2/30.5, antler L* 30.32, danger 0%)."
+    }
+  ]
+}

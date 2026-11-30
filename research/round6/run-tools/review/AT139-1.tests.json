@@ -1,0 +1,36 @@
+{
+  "tile": "AT139-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:50:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "Wing-tip y on 1100×619",
+          "value": 67,
+          "limit": "≥12 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "Highest wing tip manually tagged at about y67 on normalized 1100×619, clear of top 12; whole wing and tilt read, inner curve and camera consistent with old m3 t2."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED Highest wing tip manually tagged at about y67 on normalized 1100×619, clear of top 12; whole wing and tilt read, inner curve and camera consistent with old m3 t2."
+    }
+  ]
+}

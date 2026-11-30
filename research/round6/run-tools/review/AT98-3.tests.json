@@ -1,0 +1,30 @@
+{
+  "tile": "AT98-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "Outer ellipse 672×390 px with bounds x330–1002/y140–530, covers x416–916/y190–479, uncut at 1100×619. After subtraction of fixed bare Crimson rim, radial crimson reads as one continuous fill front (not extra rings), three neutral circles in every frame, zero spill.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT98-3_plate1_t1: lossless native RGB exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Outer ellipse 672×390 px with bounds x330–1002/y140–530, covers x416–916/y190–479, uncut at 1100×619. After subtraction of fixed bare Crimson rim, radial crimson reads as one continuous fill front (not extra rings), three neutral circles in every frame, zero spill."
+    }
+  ]
+}

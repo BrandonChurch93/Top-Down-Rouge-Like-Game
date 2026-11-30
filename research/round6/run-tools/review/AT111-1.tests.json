@@ -1,0 +1,15 @@
+{
+  "tile": "AT111-1",
+  "by": "painter_ef",
+  "at": "12:08 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal class 3 (root ruling, keep t1): AT111-1_m4_t1 (MAD 16.80, audit 7.97) & AT111-1_m5_t1 (MAD 17.13, audit 8.20)."
+    }
+  ]
+}

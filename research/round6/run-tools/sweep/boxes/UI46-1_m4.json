@@ -1,0 +1,144 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI46-1_m4_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    54,
+    53,
+    178,
+    129
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    525,
+    791,
+    1146,
+    898
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title DUSK KNIGHT",
+   "box": [
+    449,
+    136,
+    1245,
+    228
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    639,
+    813,
+    1033,
+    871
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer screen (touched false). Wax seal and gold divider rule are display-only.",
+ "measured": {
+  "pic": "UI46-1_m4",
+  "tile": "UI46-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI46-1_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     54,
+     53,
+     178,
+     129
+    ],
+    "px": [
+     124,
+     76
+    ],
+    "pt": [
+     142.4,
+     87.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "continue",
+    "box": [
+     525,
+     791,
+     1146,
+     898
+    ],
+    "px": [
+     621,
+     107
+    ],
+    "pt": [
+     713.1,
+     122.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "title DUSK KNIGHT",
+    "box": [
+     449,
+     136,
+     1245,
+     228
+    ],
+    "cap_pt": 82.7,
+    "type_pt": 118.1,
+    "cap_px": 72.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     639,
+     813,
+     1033,
+     871
+    ],
+    "cap_pt": 59.3,
+    "type_pt": 84.6,
+    "cap_px": 51.6,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer screen (touched false). Wax seal and gold divider rule are display-only."
+ }
+}

@@ -1,0 +1,87 @@
+{
+  "tile": "EN120-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Named cue grey patch at 148 and 178 px",
+          "value": [
+            65,
+            88
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Body near danger with named stinger venom excluded, draw and coded",
+          "value": [
+            "44/554237 (0.008%)",
+            "36/554237 (0.006%)"
+          ],
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Transparent top/right/bottom/left margins",
+          "value": [
+            3,
+            53,
+            79,
+            131
+          ],
+          "limit": "each >=8 px",
+          "pass": false
+        },
+        {
+          "what": "Take 2 near-danger body share (card-named venom excluded)",
+          "value": "0.012%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest named grey patch at 148/178 px",
+          "value": [
+            268,
+            404
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Take 2 alpha ≥128 source margins, top right bottom left",
+          "value": [
+            84,
+            132,
+            144,
+            239
+          ],
+          "limit": "each >=8 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px the black lip is at least 10 px wide and 2 px thick, flame rises at least 6 px above it, with a 2 px gap to the tail away from their roots.",
+          "tick": true,
+          "note": "MEASURED: black lip exceeds 10×2 px, flame rises >6 px, and floor separates flame from tail at both scales. Full tips intact; clear margins 84/132/144/239 at alpha ≥128 (83 px minimum at alpha >16). Stinger venom remains; body danger 0.012% with the named exclusion."
+        },
+        {
+          "item": "Transparent source has at least 8 px margin on every edge with full limb and claw tips.",
+          "tick": true,
+          "note": "MEASURED: black lip exceeds 10×2 px, flame rises >6 px, and floor separates flame from tail at both scales. Full tips intact; clear margins 84/132/144/239 at alpha ≥128 (83 px minimum at alpha >16). Stinger venom remains; body danger 0.012% with the named exclusion."
+        },
+        {
+          "item": "Exclude only a card-named danger source; tick that it is present.",
+          "tick": true,
+          "note": "MEASURED: black lip exceeds 10×2 px, flame rises >6 px, and floor separates flame from tail at both scales. Full tips intact; clear margins 84/132/144/239 at alpha ≥128 (83 px minimum at alpha >16). Stinger venom remains; body danger 0.012% with the named exclusion."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: black lip exceeds 10×2 px, flame rises >6 px, and floor separates flame from tail at both scales. Full tips intact; clear margins 84/132/144/239 at alpha ≥128 (83 px minimum at alpha >16). Stinger venom remains; body danger 0.012% with the named exclusion."
+    }
+  ]
+}

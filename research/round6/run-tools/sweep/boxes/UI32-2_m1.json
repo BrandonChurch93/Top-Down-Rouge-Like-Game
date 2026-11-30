@@ -1,0 +1,143 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI32-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Settings gear",
+   "box": [
+    1313,
+    28,
+    1426,
+    120
+   ]
+  },
+  {
+   "name": "RIDE",
+   "box": [
+    45,
+    532,
+    540,
+    684
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "DUSK KNIGHT title lettering",
+   "box": [
+    271,
+    139,
+    1178,
+    244
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "RIDE action label",
+   "box": [
+    193,
+    570,
+    408,
+    642
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "First launch, RIDE. Wax emblem and title lettering are not controls.",
+ "measured": {
+  "pic": "UI32-2_m1",
+  "tile": "UI32-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI32-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Settings gear",
+    "box": [
+     1313,
+     28,
+     1426,
+     120
+    ],
+    "px": [
+     113,
+     92
+    ],
+    "pt": [
+     79.9,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "RIDE",
+    "box": [
+     45,
+     532,
+     540,
+     684
+    ],
+    "px": [
+     495,
+     152
+    ],
+    "pt": [
+     350.1,
+     107.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "DUSK KNIGHT title lettering",
+    "box": [
+     271,
+     139,
+     1178,
+     244
+    ],
+    "cap_pt": 60.1,
+    "type_pt": 85.9,
+    "cap_px": 85.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "RIDE action label",
+    "box": [
+     193,
+     570,
+     408,
+     642
+    ],
+    "cap_pt": 41.0,
+    "type_pt": 58.6,
+    "cap_px": 58.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "First launch, RIDE. Wax emblem and title lettering are not controls."
+ }
+}

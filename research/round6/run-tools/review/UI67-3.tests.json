@@ -1,0 +1,142 @@
+{
+  "tile": "UI67-3",
+  "by": "painter_cd",
+  "at": "12:57 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m1_c width/height",
+          "value": 0.4611,
+          "limit": "0.461 \u00b10.005",
+          "pass": true
+        },
+        {
+          "what": "m1_c minimum text pt",
+          "value": 53.7,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m1_c minimum touch side pt",
+          "value": 54,
+          "limit": ">=48",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Gear and RIDE buttons >= 48x48 pt",
+          "tick": true,
+          "note": "Both visible within the delivered 1722-row crop; original and crop independently compared."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m1_c: ratio 0.4611, smallest touch 54 pt, smallest measured type 53.7 pt; Test content ticks pass."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m2_c width/height",
+          "value": 0.4611,
+          "limit": "0.461 \u00b10.005",
+          "pass": true
+        },
+        {
+          "what": "m2_c minimum text pt",
+          "value": 42.4,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m2_c minimum touch side pt",
+          "value": 51,
+          "limit": ">=48",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Gear and MAIN MENU buttons >= 48x48 pt",
+          "tick": true,
+          "note": "Both fully visible in the clean accepted portrait crop."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m2_c: ratio 0.4611, smallest touch 51 pt, smallest measured type 42.4 pt; Test content ticks pass."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "m3_c width/height",
+          "value": 0.4611,
+          "limit": "0.461 \u00b10.005",
+          "pass": true
+        },
+        {
+          "what": "m3_c minimum text pt",
+          "value": 18.4,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m3_c minimum touch side pt",
+          "value": 49,
+          "limit": ">=48",
+          "pass": true
+        },
+        {
+          "what": "m3_c_t1 Settings gear short edge (historical failed code crop, not shown)",
+          "value": 45,
+          "limit": "48 pt",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Save A ranked strip visible",
+          "tick": true,
+          "note": "Six top ranks plus four lower rank badges and two blanks. Decorative seal and lower bezel lose 10 px each; controls and text still test above threshold."
+        }
+      ],
+      "build": [],
+      "line": "FAULT (better: 2) on UI67-3_m3_c_t2: ratio 0.4611 & touch >= 49 pt PASS, but Settings Gear overlaps 'DUSK KNIGHT' T, MAIN MENU flush at bottom edge, and Save A strip lacks text captions."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent boxes6 replay of the pure grass crop",
+          "value": {
+            "shape": 0.4611,
+            "pause_pt": [
+              67.8,
+              67.8
+            ],
+            "text_min_pt": 12.6
+          },
+          "limit": ".461 \u00b1.005, controls \u226548\u00d748 and text \u226511",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Opening 00:00 without RIDE; still cross-fade; all HUD and art preserved by side crop.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Original generator t2 kept uncropped at 934\u00d71685; scored crop removes grass only at x[0,78) and x[855,934), preserving the HUD, title and both mounted figures. MEASURED 777\u00d71685 / .4611, Pause 67.8\u00d767.8 pt and type \u226512.6 pt. The mounted Greatsword rider is still in sunlit Keep Level 1 at 00:00, no unpressed RIDE. Independent decoded crop registration MAD 1.896/255; exact native replay UNKNOWN without raw PNG.",
+      "pics": [
+        "UI67-3_m4_c_t2"
+      ]
+    }
+  ]
+}

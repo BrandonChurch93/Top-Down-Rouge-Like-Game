@@ -1,0 +1,22 @@
+{
+  "board": "r6/blind/AT100-1/board-t2.jpg + comparison.jpg",
+  "key": {
+    "A": "m3",
+    "B": "m8",
+    "C": "m1",
+    "D": "m5_t2",
+    "E": "m2",
+    "comparison": "m4"
+  },
+  "at": "2026-11-29 11:21 PM MT",
+  "flag": "blind-sort-as-worded",
+  "replies": {
+    "knight_builder_b": "Blind sort, board-t2: before the comparison E, C, A; after it D, B. Full order E, C, A, [comparison], D, B. Why: the cleaver rises from cocked (E) to fully back (C, A) while the mark fills. The comparison is the low forward swing across the lane. D carries that swing on past the shield with the mark still live, and B has the mark gone and the blade hanging low, so it's the recovery.",
+    "knight_builder_a": "Blind read: E \u2192 C \u2192 A \u2192 comparison \u2192 D \u2192 B (E/C less certain). The raised cleaver and deepening plant precede the comparison\u2019s full extension; the tucked blade then drops to the side as the feet settle.",
+    "look_developer_b": "Blind sort answer (board-t2.jpg vs comparison.jpg): BEFORE comparison: C, A, E; AFTER comparison: D, B; Full order: C -> A -> E -> [comparison] -> D -> B. Why: C, A, and E show the cleaver cocked high behind the shoulder over the red telegraph zone (winding up and beginning to lean into the swing); the comparison shows the active forward slash extended out into the red zone; D shows the low follow-through tucked under the shield; B shows upright recovery with the cleaver lowered and the red danger zone gone."
+  },
+  "score": {
+    "m5_t2_after_m4": "3/3 (PASS)",
+    "m8_after_m4": "3/3 (PASS)"
+  }
+}

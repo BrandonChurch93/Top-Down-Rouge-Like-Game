@@ -1,0 +1,223 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI28-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "RETRY",
+   "box": [
+    665,
+    734,
+    961,
+    824
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    994,
+    740,
+    1272,
+    798
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1310,
+    743,
+    1568,
+    810
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Gold lost",
+   "box": [
+    743,
+    516,
+    829,
+    540
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Base pay",
+   "box": [
+    743,
+    583,
+    826,
+    604
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Already in your purse",
+   "box": [
+    752,
+    669,
+    949,
+    690
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Your gold can buy MIGHT",
+   "box": [
+    1006,
+    809,
+    1266,
+    832
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "defeat summary",
+ "marked_on": "grid view at scale 0.83732",
+ "touched": false,
+ "measured": {
+  "pic": "UI28-1_m1",
+  "tile": "UI28-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI28-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "RETRY",
+    "box": [
+     665,
+     734,
+     961,
+     824
+    ],
+    "px": [
+     296,
+     90
+    ],
+    "pt": [
+     339.9,
+     103.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     994,
+     740,
+     1272,
+     798
+    ],
+    "px": [
+     278,
+     58
+    ],
+    "pt": [
+     319.2,
+     66.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1310,
+     743,
+     1568,
+     810
+    ],
+    "px": [
+     258,
+     67
+    ],
+    "pt": [
+     296.3,
+     76.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Gold lost",
+    "box": [
+     743,
+     516,
+     829,
+     540
+    ],
+    "cap_pt": 19.5,
+    "type_pt": 27.9,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Base pay",
+    "box": [
+     743,
+     583,
+     826,
+     604
+    ],
+    "cap_pt": 17.2,
+    "type_pt": 24.6,
+    "cap_px": 15.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Already in your purse",
+    "box": [
+     752,
+     669,
+     949,
+     690
+    ],
+    "cap_pt": 17.2,
+    "type_pt": 24.6,
+    "cap_px": 15.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Your gold can buy MIGHT",
+    "box": [
+     1006,
+     809,
+     1266,
+     832
+    ],
+    "cap_pt": 19.5,
+    "type_pt": 27.9,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "defeat summary"
+ }
+}

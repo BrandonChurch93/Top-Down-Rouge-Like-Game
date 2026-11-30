@@ -1,0 +1,36 @@
+{
+  "tile": "EN118-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "stronger_cue_check.py --phone exact same-floor masks",
+          "value": [
+            440,
+            638
+          ],
+          "limit": "Patch ≥12 px at both scales",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/548380",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Two eyes per outlined half, dark central seam about 2 px across at least 6 px; both talons hold the log.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Two eyes per outlined half, dark central seam about 2 px across at least 6 px; both talons hold the log. Palette replay 0/548380 near-danger."
+    }
+  ]
+}

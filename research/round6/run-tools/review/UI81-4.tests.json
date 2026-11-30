@@ -1,0 +1,23 @@
+{
+  "tile": "UI81-4",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-4_m2_c_t1 (HIGHDAWN TERRACE plaque edit, boxes6.py fails=[])."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-4_m6_c_t1 (HIGHDAWN TERRACE plaque edit, boxes6.py fails=[])."
+    }
+  ]
+}

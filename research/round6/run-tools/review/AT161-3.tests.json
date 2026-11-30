@@ -1,0 +1,49 @@
+{
+  "tile": "AT161-3",
+  "by": "painter_ef",
+  "at": "10:42 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT161-3_m1_t1 body crop",
+          "value": "0/266384 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Planted forehoof, held-out shrine tell, attached rack, continuous carried shrine",
+          "tick": true,
+          "note": "Verified on m1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT161-3_m1_t1 body key (0 danger px, pose/rack/shrine clean)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "AT161-3_shrine.py --accepted-body-take 1 --preview",
+          "value": "3.018L, 119.91 deg, 103.447 px/L, squash 0.6653, edge p10 3.38/3.39 paired 1.0, protected_changed=0; kept R5 m2 55 protected legacy px logged",
+          "limit": "120 deg, 3 L, passed=True",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Stag hind leg/hoof/shadow/shrine cleanly above mark; full live sector clean on plate1",
+          "tick": true,
+          "note": "Verified on m1_c_t1 & plate1_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT161-3_m1_c_t1 & plate1_t1 Shrine Swing (3.018 L, 119.91 deg, 0 protected changed; kept R5 m2 55 legacy px logged)."
+    }
+  ]
+}

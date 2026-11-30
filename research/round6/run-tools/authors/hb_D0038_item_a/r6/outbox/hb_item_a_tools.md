@@ -1,0 +1,59 @@
+# Horse Builder B: owned tool index
+
+- `AT122-1_owl_plate.py`: AT122-1: full-arena Bare-Wing Volley plate, original owl pixels and static marks only.
+- `AT125-2_bell_records.py`: Record AT125-2 lantern firsts without silently choosing between the two m3 entries.
+- `AT125-2_clapper.py`: Neutral, static 1.2-L approach ring; old m3 is a measurement reference only.
+- `AT125-3_gem.py`: Patch only the named blue gem from the unmarked floor in the old m3.
+- `AT148-2_glacier.py`: F3 three individual neutral LA5 floor plates; R5 art untouched.
+- `AT161-3_shrine.py`: R4 Shrine Swing: one fixed ground sector per sampled pose; no body edit.
+- `AT168-1_second_lock.py`: Basalt Behemoth B4: measured second lock on terminal m1a, no body edit.
+- `AT168-2_bolt_wall.py`: Exact plan-scale M4 Bolt Wall layout on LA6. No generated body pose.
+- `AT169_s4_r4.py`: LA6 S4 crossed Stampedes and R4 Cart Fishtail on exact desk-closed art.
+- `AT180-3_charge.py`: Fourth Snapping Lunge: an exact strip overlay and a true-floor-only join.
+- `AT96-3_release_join.py`: Desk-authorized AT96-3 m4 code-only t2; copies registered pixels, no retint.
+- `UI74_outfitter_boxes.py`: UI74 boxes hand-marked against 50%-display images; output uses actual clean px.
+- `UI74_outfitter_records.py`: Read UI74 boxes (independently marked on the shown cleans), write desk records.
+- `UI74_outfitter_refs.py`: Placement-only input boards for UI74, never deliverable screen takes.
+- `hb_at112_fallbacks.py`: The exact AT112-2/-3 conditional plate fallbacks; old painted badges remain pose references.
+- `hb_at162_retake.py`: Stage only the desk-authorized t2 for the three AT162-3 pictures.
+- `hb_b5_join.py`: D0038 B5: lossless LR226 code joins and separately gated controls; no painting.
+- `hb_boss_follow_jobs.py`: Desk-directed boss t2s and the two newly cleared stag entries.
+- `hb_boss_geometry.py`: Reproduce the hand-annotated geometry checks on unmodified boss WebPs.
+- `hb_boss_records.py`: Write the notes and measured checks for the first four unblocked boss takes.
+- `hb_chain_blind_retake.py`: Authorized #2 blind-order repairs; leave warning, third hit and recovery alone.
+- `hb_closed_handover_overlays.py`: Marks on named, desk-closed body takes only. Never recolor a body.
+- `hb_cross_snap.py`: AT180-2: registered ground lane and exact cross-moment true-floor donor.
+- `hb_desert_plates.py`: Pharaoh D1/D2/D5/D6/D7; one neutral-floor proof per picture, no new pose.
+- `hb_desk_body_jobs.py`: Exact desk-closed inputs, one staged generation job per named body picture.
+- `hb_elite_handover.py`: Exact 80 px/L elite proof plates. Art is placed from named source pixels.
+- `hb_gargoyle_join.py`: AT175-1 special root JOIN ruling, exact named R5 base outside local masks.
+- `hb_gargoyle_reopen.py`: One ordinary root-authorized AT175 m1 redraw; preserve old JOIN ledger.
+- `hb_handover_draw.py`: Explicit Round 6 hand-over body jobs and captions; never draw ground marks.
+- `hb_handover_retake.py`: One written-fault retake per handover drawing. Never call the generator here.
+- `hb_hung_justiciar.py`: AT152-3 / AT157-1: five named mark-layer overlays on exact retained poses.
+- `hb_join_w4.py`: Desk-authorized JOIN retakes: keep old body and shadow, reuse only painted floor.
+- `hb_landed_draw.py`: Stage one named body key per image call after the referenced R6 marks land.
+- `hb_landed_records.py`: Record landed body keys and the W4 erase-patch tests without changing any image.
+- `hb_late_lord.py`: Separate photographed pose and timed ground marks for B5 and F1/F5/F7.
+- `hb_lord_plates.py`: Exact 16 L companion plates ordered for W6, B2 and F6. Code draws only marks.
+- `hb_r6_plates.py`: Mask geometry for the ordered Round 6 plates; paint adapter uses desk lay6.
+- `hb_r6_static_overlays.py`: Round 6 static mark overlays using released lay6 with no motion primitives.
+- `hb_rev2_ground.py`: Round 6 registered ground overlays for the two pounce chains, G4, and B4 wakes.
+- `hb_rev2_plates.py`: Revised ordered plates. No generated bodies or paint on existing body cut-outs.
+- `hb_shareout_draw.py`: Explicit untouched AT94–AT99 share-out firsts; AT102/103 are code only.
+- `hb_shareout_overlays.py`: R6 share-out overlays, anchored to named exact Round 5 or desk-closed moments.
+- `hb_shareout_plates.py`: Measured share-out mark plates, exact source cut-outs or solely geometry.
+- `hb_shot_count.py`: Measure LR199's shot boxes on equal-long-side cut-outs, without editing any original.
+- `hb_stag_records.py`: Round 6 stag measurements and sheet notes; keep both coat tool outputs.
+- `hb_strip_geometry.py`: Reproducible scratch-image geometry for numeric tests on the first strip takes.
+- `hb_strip_jobs.py`: Stage the named Round 6 keys; only entry-named pictures go to the generator.
+- `hb_strip_records.py`: Write first-draw notes, preserving old moments and explicitly pending overlays.
+- `hb_stronger_masks.py`: B4 and M4 fixed-mask plates, calibrated against the 12 L boss arena.
+- `hb_tougher_jobs.py`: Stage one take of each unblocked tougher regular, using exact entry pass-ins.
+- `hb_tougher_records.py`: Package the tougher-body preflight checks and per-sheet notes.
+- `hb_tougher_retakes.py`: Stage only the five authorized tougher body t2s with unchanged entry inputs.
+- `hb_vet_marks.py`: Veteran-only code overlays from named released marks and preserved pose keys.
+- `hb_veteran_pair.py`: AT180-4 and AT180-6: exact plate-scale marks, no new body painting.
+- `hb_w4_plate.py`: One 4-state, full-scale Muster Line proof plate on the named land floor.
+- `horse_b_boss_jobs.py`: Prepare independent body jobs from the first four unblocked Round 6 entries.
+- `hb_static_rev1_replay.sh`: Replay revision 1 static overlay scripts from the workspace root, never adding timing cues.

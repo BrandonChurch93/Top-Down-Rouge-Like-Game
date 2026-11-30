@@ -1,0 +1,49 @@
+{
+  "tile": "AT166-1",
+  "by": "painter_ef",
+  "at": "11:46 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "B4 Twin Charge 12 L LA5 proof: 1.593-1.600 L widths, 7.990 / 2.774 L runs, 0.990-1.000 L front only, no second warning on early wall/no-route.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT166-1_plate1_t1): B4 Twin Charge 12 L LA5 proof: 1.593-1.600 L widths, 7.990 / 2.774 L runs, 0.990-1.000 L front only, no second warning on early wall/no-route."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Avalanche Ettin first-run charge pose, clean snow floor, 0% danger.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT166-1_m1a_t1): Avalanche Ettin first-run charge pose, clean snow floor, 0% danger."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Avalanche Ettin upright recovery with club shouldered, clean snow floor, 0% danger.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT166-1_m3_t1): Avalanche Ettin upright recovery with club shouldered, clean snow floor, 0% danger."
+    }
+  ]
+}

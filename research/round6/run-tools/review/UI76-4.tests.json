@@ -1,0 +1,15 @@
+{
+  "tile": "UI76-4",
+  "by": "painter_ef",
+  "at": "10:28 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (t2): rows improved to 46.2-47.1 pt, Back 41.5 pt, 2 Equipped < 16 pt (better: 2)."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "tile": "EN122-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "stronger_cue_check.py --phone exact same-floor masks",
+          "value": [
+            353,
+            635
+          ],
+          "limit": "Patch ≥12 px at both scales",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/791332",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Lower string emerges from the hand but ends in clear air outside the lower horn at both scales. Crystal teeth visible; cloak 0.218 ≤0.28.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Lower string emerges from the hand but ends in clear air outside the lower horn at both scales. Crystal teeth visible; cloak 0.218 ≤0.28. Palette replay 0/791332 near-danger."
+    }
+  ]
+}

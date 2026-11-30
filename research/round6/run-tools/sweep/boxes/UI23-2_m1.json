@@ -1,0 +1,171 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI23-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    173,
+    936,
+    398,
+    1004
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1371,
+    53,
+    1429,
+    109
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Rank 3 to 4",
+   "box": [
+    655,
+    602,
+    795,
+    626
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    84,
+    70,
+    173,
+    94
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Skip label",
+   "box": [
+    285,
+    950,
+    360,
+    990
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "chest reveal, one item",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI23-2_m1",
+  "tile": "UI23-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI23-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     173,
+     936,
+     398,
+     1004
+    ],
+    "px": [
+     225,
+     68
+    ],
+    "pt": [
+     159.1,
+     48.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1371,
+     53,
+     1429,
+     109
+    ],
+    "px": [
+     58,
+     56
+    ],
+    "pt": [
+     41.0,
+     39.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Rank 3 to 4",
+    "box": [
+     655,
+     602,
+     795,
+     626
+    ],
+    "cap_pt": 12.9,
+    "type_pt": 18.5,
+    "cap_px": 18.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     84,
+     70,
+     173,
+     94
+    ],
+    "cap_pt": 11.5,
+    "type_pt": 16.5,
+    "cap_px": 16.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Skip label",
+    "box": [
+     285,
+     950,
+     360,
+     990
+    ],
+    "cap_pt": 18.8,
+    "type_pt": 26.9,
+    "cap_px": 26.6,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause"
+  ],
+  "pass": false,
+  "notes": "chest reveal, one item"
+ }
+}

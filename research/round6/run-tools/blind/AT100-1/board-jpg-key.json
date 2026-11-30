@@ -1,0 +1,31 @@
+{
+  "board": "board.jpg",
+  "letters": {
+    "A": {
+      "moment": 5,
+      "file": "r6/clean/AT100-1_m5_t1.webp",
+      "resized_rgb_mad": 1.18
+    },
+    "B": {
+      "moment": 3,
+      "file": "r5/clean/AT8-1_m3_t1.webp",
+      "resized_rgb_mad": 1.2
+    },
+    "C": {
+      "moment": 8,
+      "file": "r6/clean/AT100-1_m8_t1.webp",
+      "resized_rgb_mad": 1.15
+    },
+    "D": {
+      "moment": 1,
+      "file": "r5/clean/AT8-1_m1_t1.webp",
+      "resized_rgb_mad": 1.23
+    },
+    "E": {
+      "moment": 2,
+      "file": "r5/clean/AT8-1_m2_t1.webp",
+      "resized_rgb_mad": 1.17
+    }
+  },
+  "evidence": "Each board panel was compared at 120×68 against all candidate clean files; the border four pixels were excluded. Unique minimum by RGB MAD."
+}

@@ -1,0 +1,15 @@
+{
+  "tile": "AT132-3",
+  "by": "painter_ef",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 4.796x1.885 L charge + 2.0 L radius Landing on both stages, p10>=4.303, overflow 0."
+    }
+  ]
+}

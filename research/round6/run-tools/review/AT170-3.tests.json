@@ -1,0 +1,83 @@
+{
+  "tile": "AT170-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:10:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Lossless clean pixels differing from independently replayed PNG",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 inside live / outside and warnings",
+          "value": [
+            235377,
+            0
+          ],
+          "limit": ">0 / 0",
+          "pass": true
+        },
+        {
+          "what": "Disk radius and body size px",
+          "value": [
+            280,
+            148
+          ],
+          "limit": "280 / 148",
+          "pass": true
+        },
+        {
+          "what": "Pale rim fuse component counts",
+          "value": [
+            3,
+            2,
+            1
+          ],
+          "limit": "3 at start, then 2 and 1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: lossless clean is pixel-identical to the independent PNG replay; 235,377 exact #CD2449 pixels are inside the live ring, 0 outside and in every warning panel. Radius 280 px at 80 px/L; Duchess 148 px; direct lossless pale inner-rim components count 3/2/1."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Outer 16 px mean absolute difference against Round 5 m1",
+          "value": 7.671,
+          "limit": "<=9/255",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Scaled body height from brim to lowest hem, shadow excluded",
+          "value": 0.6075,
+          "limit": "<=0.72",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks skirts spread flat on moss and one glove fanning face.",
+          "tick": true,
+          "note": "Skirts lie flat on moss. The bent wrist holds an open, splayed glove off the cheek in a fanning pose; the palm does not bear against the face."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 226/372 px high (.6075); border MAD 7.671/255; zero reserved stroke pixels. Skirts lie flat on moss. The bent wrist holds an open, splayed glove off the cheek in a fanning pose; the palm does not bear against the face."
+    }
+  ]
+}

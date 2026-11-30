@@ -1,0 +1,29 @@
+{
+  "tile": "AT105-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:53:54-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Manually marked vertical extremes in native clean crops",
+          "value": {
+            "cube": 232,
+            "largest_chunks": [
+              72,
+              39,
+              45
+            ]
+          },
+          "limit": "Largest chunk ≤ one-third of m1 cube",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "All three poses, shadows and camera hold against the originals; m2 tumbles over a low bed of mossy rubble where the cube stood."
+    }
+  ]
+}

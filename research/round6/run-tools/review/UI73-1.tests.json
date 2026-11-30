@@ -1,0 +1,23 @@
+{
+  "tile": "UI73-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI73-1_m1_t1. Computer Loadout m1 PASS (boxes6 fails=[])."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI73-1_m2_t1. Computer Loadout m2 BUY Pyre Nova? PASS (boxes6 fails=[])."
+    }
+  ]
+}

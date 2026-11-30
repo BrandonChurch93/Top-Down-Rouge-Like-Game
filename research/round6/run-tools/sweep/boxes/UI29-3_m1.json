@@ -1,0 +1,145 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI29-3_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    771,
+    57,
+    839,
+    119
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Hold to ride",
+   "box": [
+    301,
+    475,
+    541,
+    517
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 1",
+   "box": [
+    74,
+    75,
+    145,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 0",
+   "box": [
+    798,
+    136,
+    814,
+    154
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "tutorial hint move",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI29-3_m1",
+  "tile": "UI29-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI29-3_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     771,
+     57,
+     839,
+     119
+    ],
+    "px": [
+     68,
+     62
+    ],
+    "pt": [
+     31.4,
+     28.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Hold to ride",
+    "box": [
+     301,
+     475,
+     541,
+     517
+    ],
+    "cap_pt": 14.8,
+    "type_pt": 21.1,
+    "cap_px": 32.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 1",
+    "box": [
+     74,
+     75,
+     145,
+     96
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 0",
+    "box": [
+     798,
+     136,
+     814,
+     154
+    ],
+    "cap_pt": 6.5,
+    "type_pt": 9.2,
+    "cap_px": 14.1,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Pause",
+   "HUD Level 1",
+   "HUD kills 0"
+  ],
+  "pass": false,
+  "notes": "tutorial hint move"
+ }
+}

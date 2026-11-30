@@ -1,0 +1,64 @@
+{
+  "letters": {
+    "A": {
+      "moment": 5,
+      "file": "r6/clean/AT100-1_m5_t1.webp",
+      "crop": [
+        249,
+        100,
+        1110,
+        718
+      ]
+    },
+    "B": {
+      "moment": 2,
+      "file": "r5/clean/AT8-1_m2_t1.webp",
+      "crop": [
+        249,
+        100,
+        1110,
+        718
+      ]
+    },
+    "C": {
+      "moment": 8,
+      "file": "r6/clean/AT100-1_m8_t1.webp",
+      "crop": [
+        249,
+        100,
+        1110,
+        718
+      ]
+    },
+    "D": {
+      "moment": 1,
+      "file": "r5/clean/AT8-1_m1_t1.webp",
+      "crop": [
+        249,
+        100,
+        1110,
+        718
+      ]
+    },
+    "E": {
+      "moment": 3,
+      "file": "r5/clean/AT8-1_m3_t1.webp",
+      "crop": [
+        249,
+        100,
+        1110,
+        718
+      ]
+    }
+  },
+  "reference": {
+    "moment": 4,
+    "file": "r5/clean/AT8-1_m4_t1.webp",
+    "crop": [
+      249,
+      100,
+      1110,
+      718
+    ]
+  }
+}

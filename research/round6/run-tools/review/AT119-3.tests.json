@@ -1,0 +1,27 @@
+{
+  "tile": "AT119-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:59:23-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native takeover_strip_knight.py replay and final decode",
+          "value": "MEASURED Independent in-memory replay: four straight 5.0040–5.0044 L shafts on ±18.000° and ±30.000°, inner opening 36.001°, 0 paste/overflow outside the masks and zero centerline mask after 0.50 L. Tell q92 decode and lossless live native replay both match exactly; live fill 400 exact pixels inside, zero outside.",
+          "limit": "Each line within 6° of the relevant 18° or 30° bearing.",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Old body, floor and baked cue remain in kept Round 5 art; measured mark on a companion plate",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Independent in-memory replay: four straight 5.0040–5.0044 L shafts on ±18.000° and ±30.000°, inner opening 36.001°, 0 paste/overflow outside the masks and zero centerline mask after 0.50 L. Tell q92 decode and lossless live native replay both match exactly; live fill 400 exact pixels inside, zero outside."
+    }
+  ]
+}

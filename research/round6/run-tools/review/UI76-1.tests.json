@@ -1,0 +1,15 @@
+{
+  "tile": "UI76-1",
+  "by": "painter_ef",
+  "at": "10:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 1.7758, touch 75.8 pt, text 28.4 pt, 6/6 prefixes, White Hart (MO15-1)."
+    }
+  ]
+}

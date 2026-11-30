@@ -1,0 +1,42 @@
+{
+  "tile": "AT130-1",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "independent_projected_knight.py AT130-1 (isolated replay)",
+          "value": "MEASURED independent replay AT130-1, 120° harmless pale-blue annulus sector, radii 1.5 and 3.5 L, P124/K.61, zero overflow or changes beyond remove/new masks, zero exact reserved red in displayed deliveries, q92 replay RGB identical on both. Start and fully held keys are separate; no live red.",
+          "limit": "120°, 1.5 to 3.5 L within a third, pale not danger",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED independent replay AT130-1, 120° harmless pale-blue annulus sector, radii 1.5 and 3.5 L, P124/K.61, zero overflow or changes beyond remove/new masks, zero exact reserved red in displayed deliveries, q92 replay RGB identical on both. Start and fully held keys are separate; no live red."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact Print line parsed from caption-times.md and compared to notes",
+          "value": [
+            "Tell 1.5 s",
+            "Opening 1.8 s - key 1/3",
+            "Opening 1.8 s - key 2/3",
+            "Opening 1.8 s - key 3/3"
+          ],
+          "limit": "4/4; no Time not supplied",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 4/4 exact immediately against the named caption table."
+    }
+  ],
+  "at": "2026-11-29T22:52:14-07:00"
+}

@@ -1,0 +1,119 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI29-4_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1675,
+    49,
+    1738,
+    108
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Hold to ride",
+   "box": [
+    791,
+    200,
+    1075,
+    251
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 1",
+   "box": [
+    178,
+    65,
+    251,
+    88
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "tutorial hint move",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI29-4_m1",
+  "tile": "UI29-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI29-4_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1675,
+     49,
+     1738,
+     108
+    ],
+    "px": [
+     63,
+     59
+    ],
+    "pt": [
+     29.1,
+     27.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Hold to ride",
+    "box": [
+     791,
+     200,
+     1075,
+     251
+    ],
+    "cap_pt": 17.5,
+    "type_pt": 25.1,
+    "cap_px": 37.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 1",
+    "box": [
+     178,
+     65,
+     251,
+     88
+    ],
+    "cap_pt": 7.6,
+    "type_pt": 10.9,
+    "cap_px": 16.5,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Pause",
+   "HUD Level 1"
+  ],
+  "pass": false,
+  "notes": "tutorial hint move"
+ }
+}

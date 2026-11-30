@@ -1,0 +1,46 @@
+{
+  "tile": "PL-LB3-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:24:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Body and KN1 rebuilt at native size",
+          "value": [
+            "212 px",
+            "165 × 91 px"
+          ],
+          "limit": "212 px and 165 × 91 px",
+          "pass": true
+        },
+        {
+          "what": "PNG reconstructed as L; exact stored source reference where applicable",
+          "value": "Mode L",
+          "limit": "Mode L",
+          "pass": true
+        },
+        {
+          "what": "Maximum difference across delivered RGB channels / difference from reproduced PNG",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0 / 0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Retain the anchor flukes and the raised arm above the crown.",
+          "tick": true,
+          "note": "Anchor flukes and raised arm above the crown are visible."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: lossless t2 WebP is pixel-identical to the independently reproduced 212 px body / 165×91 KN1 greyscale PNG; zero RGB channel skew."
+    }
+  ]
+}

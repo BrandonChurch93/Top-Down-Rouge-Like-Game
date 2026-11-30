@@ -1,0 +1,509 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI47-1_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "ride",
+   "box": [
+    158,
+    294,
+    645,
+    400
+   ]
+  },
+  {
+   "name": "upgrades",
+   "box": [
+    171,
+    422,
+    634,
+    505
+   ]
+  },
+  {
+   "name": "level select",
+   "box": [
+    47,
+    788,
+    292,
+    862
+   ]
+  },
+  {
+   "name": "confirm",
+   "box": [
+    310,
+    788,
+    513,
+    862
+   ]
+  },
+  {
+   "name": "codex",
+   "box": [
+    532,
+    788,
+    750,
+    862
+   ]
+  },
+  {
+   "name": "weapon card",
+   "box": [
+    788,
+    494,
+    1130,
+    892
+   ]
+  },
+  {
+   "name": "relic card",
+   "box": [
+    1159,
+    538,
+    1618,
+    724
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "caption Defeat your first boss",
+   "box": [
+    541,
+    868,
+    746,
+    894
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "card footer Evolves with Whetstone",
+   "box": [
+    870,
+    833,
+    1108,
+    857
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "card stat Attack speed +17%",
+   "box": [
+    852,
+    792,
+    1075,
+    824
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "badge Weapon",
+   "box": [
+    914,
+    504,
+    1007,
+    532
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "badge Relic",
+   "box": [
+    1395,
+    564,
+    1456,
+    593
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "hud Level 14",
+   "box": [
+    859,
+    68,
+    968,
+    95
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "relic stat Damage +8%",
+   "box": [
+    1352,
+    659,
+    1547,
+    694
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button LEVEL SELECT",
+   "box": [
+    71,
+    811,
+    273,
+    838
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONFIRM",
+   "box": [
+    338,
+    809,
+    486,
+    837
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CODEX",
+   "box": [
+    608,
+    808,
+    723,
+    836
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stage Level 4",
+   "box": [
+    333,
+    680,
+    476,
+    718
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer UI style kit sheet (touched false). Display-only HUD items left out of controls: Level 14 badge, 74 / 110 health bar, blue XP bar, 12 HUD item slots, Borderland Keep / Level 4 stage plaque, and 1,997 coin counter.",
+ "measured": {
+  "pic": "UI47-1",
+  "tile": "UI47-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI47-1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1670,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7747,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "ride",
+    "box": [
+     158,
+     294,
+     645,
+     400
+    ],
+    "px": [
+     487,
+     106
+    ],
+    "pt": [
+     559.9,
+     121.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "upgrades",
+    "box": [
+     171,
+     422,
+     634,
+     505
+    ],
+    "px": [
+     463,
+     83
+    ],
+    "pt": [
+     532.3,
+     95.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "level select",
+    "box": [
+     47,
+     788,
+     292,
+     862
+    ],
+    "px": [
+     245,
+     74
+    ],
+    "pt": [
+     281.7,
+     85.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "confirm",
+    "box": [
+     310,
+     788,
+     513,
+     862
+    ],
+    "px": [
+     203,
+     74
+    ],
+    "pt": [
+     233.4,
+     85.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "codex",
+    "box": [
+     532,
+     788,
+     750,
+     862
+    ],
+    "px": [
+     218,
+     74
+    ],
+    "pt": [
+     250.6,
+     85.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "weapon card",
+    "box": [
+     788,
+     494,
+     1130,
+     892
+    ],
+    "px": [
+     342,
+     398
+    ],
+    "pt": [
+     393.2,
+     457.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "relic card",
+    "box": [
+     1159,
+     538,
+     1618,
+     724
+    ],
+    "px": [
+     459,
+     186
+    ],
+    "pt": [
+     527.7,
+     213.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "caption Defeat your first boss",
+    "box": [
+     541,
+     868,
+     746,
+     894
+    ],
+    "cap_pt": 17.5,
+    "type_pt": 25.0,
+    "cap_px": 15.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "card footer Evolves with Whetstone",
+    "box": [
+     870,
+     833,
+     1108,
+     857
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.6,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "card stat Attack speed +17%",
+    "box": [
+     852,
+     792,
+     1075,
+     824
+    ],
+    "cap_pt": 21.2,
+    "type_pt": 30.2,
+    "cap_px": 18.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "badge Weapon",
+    "box": [
+     914,
+     504,
+     1007,
+     532
+    ],
+    "cap_pt": 19.0,
+    "type_pt": 27.1,
+    "cap_px": 16.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "badge Relic",
+    "box": [
+     1395,
+     564,
+     1456,
+     593
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.6,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "hud Level 14",
+    "box": [
+     859,
+     68,
+     968,
+     95
+    ],
+    "cap_pt": 23.9,
+    "type_pt": 34.2,
+    "cap_px": 20.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "relic stat Damage +8%",
+    "box": [
+     1352,
+     659,
+     1547,
+     694
+    ],
+    "cap_pt": 26.4,
+    "type_pt": 37.8,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button LEVEL SELECT",
+    "box": [
+     71,
+     811,
+     273,
+     838
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONFIRM",
+    "box": [
+     338,
+     809,
+     486,
+     837
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CODEX",
+    "box": [
+     608,
+     808,
+     723,
+     836
+    ],
+    "cap_pt": 25.3,
+    "type_pt": 36.1,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stage Level 4",
+    "box": [
+     333,
+     680,
+     476,
+     718
+    ],
+    "cap_pt": 35.1,
+    "type_pt": 50.1,
+    "cap_px": 30.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer UI style kit sheet (touched false). Display-only HUD items left out of controls: Level 14 badge, 74 / 110 health bar, blue XP bar, 12 HUD item slots, Borderland Keep / Level 4 stage plaque, and 1,997 coin counter."
+ }
+}

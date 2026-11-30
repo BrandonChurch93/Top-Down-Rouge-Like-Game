@@ -1,0 +1,193 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI19-1_t1.webp",
+ "touched": false,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1596,
+    50,
+    1658,
+    111
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1587,
+    430,
+    1666,
+    480
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "READY tag",
+   "box": [
+    99,
+    124,
+    136,
+    138
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level 36",
+   "box": [
+    82,
+    68,
+    174,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 1 of 3",
+   "box": [
+    958,
+    118,
+    1088,
+    146
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118",
+   "box": [
+    1352,
+    66,
+    1424,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan: control sizes listed, not tested.",
+ "measured": {
+  "pic": "UI19-1",
+  "tile": "UI19-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI19-1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1596,
+     50,
+     1658,
+     111
+    ],
+    "px": [
+     62,
+     61
+    ],
+    "pt": [
+     71.2,
+     70.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1587,
+     430,
+     1666,
+     480
+    ],
+    "px": [
+     79,
+     50
+    ],
+    "pt": [
+     90.7,
+     57.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "READY tag",
+    "box": [
+     99,
+     124,
+     136,
+     138
+    ],
+    "cap_pt": 8.0,
+    "type_pt": 11.5,
+    "cap_px": 7.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level 36",
+    "box": [
+     82,
+     68,
+     174,
+     96
+    ],
+    "cap_pt": 19.5,
+    "type_pt": 27.9,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 1 of 3",
+    "box": [
+     958,
+     118,
+     1088,
+     146
+    ],
+    "cap_pt": 18.4,
+    "type_pt": 26.2,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "1,118",
+    "box": [
+     1352,
+     66,
+     1424,
+     96
+    ],
+    "cap_pt": 21.8,
+    "type_pt": 31.2,
+    "cap_px": 19.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan: control sizes listed, not tested."
+ }
+}

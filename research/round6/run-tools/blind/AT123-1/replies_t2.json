@@ -1,0 +1,48 @@
+{
+  "key": {
+    "letters": {
+      "A": {
+        "moment": "5",
+        "file": "r5/clean/AT32-2_m3_t1.webp"
+      },
+      "B": {
+        "moment": "2",
+        "file": "r6/clean/AT123-1_m1a_t2.webp"
+      },
+      "C": {
+        "moment": "3",
+        "file": "r6/clean/AT123-1_m1b_t2.webp"
+      },
+      "D": {
+        "moment": "4",
+        "file": "r6/clean/AT123-1_m2_c_t1.webp"
+      },
+      "E": {
+        "moment": "1",
+        "file": "r6/clean/AT123-1_m1_c_t1.webp"
+      }
+    },
+    "take": 2
+  },
+  "true_order": "E, B, C, D, A",
+  "replies": [
+    {
+      "reader": "knight_builder_a",
+      "order": "E, B, C, D, A",
+      "match": true,
+      "verbatim": "AT123-1 E -> B -> C -> D -> A. The chevrons read as the tell, then a rightward leap and a down-left lunge, then the filled live lane, then the low settled crouch."
+    },
+    {
+      "reader": "look_developer_b",
+      "order": "E, B, C, D, A",
+      "match": true,
+      "verbatim": "AT123-1 (board_t2.jpg): E, B, C, D, A \u2014 E shows the full multi-leg chevron telegraph ahead of the wolf, B leaps upper-right along leg 1, C reverses down-left along leg 2, D strikes right across the bright-red filled final box, and A rests flat on its belly in recovery. (Disclosed prior blind sort of t1 board only; never drew or saw key.)"
+    },
+    {
+      "reader": "knight_builder_b",
+      "order": "E, B, D, A, C",
+      "match": false,
+      "verbatim": "Board 1 (the brown wolf in the forest ruin): E, B, D, A, C. In E the wolf crouches at the left and both lanes are only warned (the tell). In B it leaps, and in D it lands at the lane's far end, where the lane is now live. A shows it skidding low at the same spot to recover, and in C it wheels down-left toward the second, angled lane."
+    }
+  ]
+}

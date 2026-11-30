@@ -1,0 +1,28 @@
+{
+  "tile": "AT148-2",
+  "by": "painter_ef",
+  "at": "10:50 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "AT148-2_glacier.py --preview",
+          "value": "concentric 8.00/6.25 L (p10_grey 3.56/3.51), 7 hollow inward brackets opacity 0.96->0.42->0, open cast inward route gap (0 overlap), 0 danger-window px, 0 old rim px in recovery",
+          "limit": "all F3 checks pass",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Tell/Cast/Recovery progression clean, neutral phase only, open inward route gap, clean recovery border",
+          "tick": true,
+          "note": "Verified on plate1..3_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT148-2_plate1..3_t1 F3 Glacier Shrink (8.00->6.25 L, 7 hollow brackets 0.96->0.42->0, 0 danger px)."
+    }
+  ]
+}

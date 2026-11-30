@@ -1,0 +1,42 @@
+{
+  "tile": "EN128-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:34:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            125,
+            240
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px count two distinct censer cages and trace the new one back to the belt through one visible loop.",
+          "tick": true,
+          "note": "Two cages read; the shorter dark chain above the left/belt pot leads to the belt."
+        },
+        {
+          "item": "Require a 2 px by 6 px dark gap between pot and gold robe trim and a 2 px dark rim on the free-facing side of the belt pot.",
+          "tick": true,
+          "note": "At 148 px x67–68/y110–115 is a continuous dark channel (L* ≤44); dark left free facing edge remains legible, including x54–55 on the broad side. Checks hold again at 178."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: two cage bodies, a visible belt loop, and required dark separation and rim."
+    }
+  ]
+}

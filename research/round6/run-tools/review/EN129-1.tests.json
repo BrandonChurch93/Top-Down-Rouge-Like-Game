@@ -1,0 +1,57 @@
+{
+  "tile": "EN129-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            243,
+            451
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest named grey patch at 148/178 px",
+          "value": [
+            569,
+            852
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px trace four separate ring paths on the staff, count two new tabs and find a 2 px open crescent for at least 8 px of the new ring's arc, outside its tabs.",
+          "tick": false,
+          "note": "MEASURED: t2 enlarges the outer ring and opens its crescent, with no head halo; four distinct ring paths and two new tabs are not independently traceable where the diagonal rings cross. Terminal, better t2."
+        },
+        {
+          "item": "Count zero new head halos.",
+          "tick": true,
+          "note": "MEASURED: t2 enlarges the outer ring and opens its crescent, with no head halo; four distinct ring paths and two new tabs are not independently traceable where the diagonal rings cross. Terminal, better t2."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 enlarges the outer ring and opens its crescent, with no head halo; four distinct ring paths and two new tabs are not independently traceable where the diagonal rings cross. Terminal, better t2."
+    }
+  ]
+}

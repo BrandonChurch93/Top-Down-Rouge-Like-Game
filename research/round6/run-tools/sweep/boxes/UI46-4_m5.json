@@ -1,0 +1,171 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI46-4_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    425,
+    639,
+    829,
+    728
+   ]
+  },
+  {
+   "name": "world map",
+   "box": [
+    881,
+    639,
+    1412,
+    728
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title CREDITS",
+   "box": [
+    713,
+    141,
+    1132,
+    210
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button BACK",
+   "box": [
+    553,
+    663,
+    709,
+    707
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button WORLD MAP",
+   "box": [
+    985,
+    663,
+    1315,
+    708
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "No top-left back arrow on this screen. Vertical scrollbar track with decorative end arrows on right edge of empty credits pane is scroll chrome rather than a tap button; credits body text is not populated.",
+ "measured": {
+  "pic": "UI46-4_m5",
+  "tile": "UI46-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI46-4_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1844,
+   853
+  ],
+  "shape": {
+   "ratio": 2.1618,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 103.9,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     425,
+     639,
+     829,
+     728
+    ],
+    "px": [
+     404,
+     89
+    ],
+    "pt": [
+     186.7,
+     41.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "world map",
+    "box": [
+     881,
+     639,
+     1412,
+     728
+    ],
+    "px": [
+     531,
+     89
+    ],
+    "pt": [
+     245.3,
+     41.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "title CREDITS",
+    "box": [
+     713,
+     141,
+     1132,
+     210
+    ],
+    "cap_pt": 28.2,
+    "type_pt": 40.3,
+    "cap_px": 61.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button BACK",
+    "box": [
+     553,
+     663,
+     709,
+     707
+    ],
+    "cap_pt": 17.1,
+    "type_pt": 24.4,
+    "cap_px": 37.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button WORLD MAP",
+    "box": [
+     985,
+     663,
+     1315,
+     708
+    ],
+    "cap_pt": 18.0,
+    "type_pt": 25.7,
+    "cap_px": 39.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "back",
+   "world map"
+  ],
+  "pass": false,
+  "notes": "No top-left back arrow on this screen. Vertical scrollbar track with decorative end arrows on right edge of empty credits pane is scroll chrome rather than a tap button; credits body text is not populated."
+ }
+}

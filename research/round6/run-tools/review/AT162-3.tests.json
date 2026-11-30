@@ -1,0 +1,28 @@
+{
+  "tile": "AT162-3",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "floor-centre offsets at 1100w (m1/m2/m3 t2)",
+          "value": "72.28 / 23.41 / 2.00 px",
+          "limit": "all match the same fixed centre",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "1 attack cage in m1 and 0 intact cages in m2/m3",
+          "tick": false,
+          "note": "m3_t2 passes (0 intact cages, 2.00 px); m1_t2 adds a 2nd cage on back (better: 1); m2_t2 improves centre to 23.41 px (better: 2)."
+        }
+      ],
+      "build": [],
+      "line": "Closed after take 2: m3_t2 PASS; m1_t2 fault (better: 1); m2_t2 fault (better: 2, selected 23.41 px vs superseded t1 57.0 px)."
+    }
+  ]
+}

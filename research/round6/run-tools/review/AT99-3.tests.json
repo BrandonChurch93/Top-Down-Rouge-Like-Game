@@ -1,0 +1,23 @@
+{
+  "tile": "AT99-3",
+  "by": "painter_ef",
+  "at": "11:23 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT99-3_plate1..2_t1 Erupt 183x36 plates on LA2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT99-3_m5_t1 minimal exposed ridge <=35%, forearms buried."
+    }
+  ]
+}

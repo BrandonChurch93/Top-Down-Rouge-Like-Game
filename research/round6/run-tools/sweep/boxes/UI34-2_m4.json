@@ -1,0 +1,118 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI34-2_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "CANCEL",
+   "box": [
+    341,
+    639,
+    705,
+    739
+   ]
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    742,
+    639,
+    1110,
+    739
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Body line (This removes progress...)",
+   "box": [
+    313,
+    556,
+    1135,
+    596
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Delete local save confirm over Settings (iPad). Settings behind the modal is dimmed and not boxed.",
+ "measured": {
+  "pic": "UI34-2_m4",
+  "tile": "UI34-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI34-2_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "CANCEL",
+    "box": [
+     341,
+     639,
+     705,
+     739
+    ],
+    "px": [
+     364,
+     100
+    ],
+    "pt": [
+     257.4,
+     70.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "CONTINUE",
+    "box": [
+     742,
+     639,
+     1110,
+     739
+    ],
+    "px": [
+     368,
+     100
+    ],
+    "pt": [
+     260.2,
+     70.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Body line (This removes progress...)",
+    "box": [
+     313,
+     556,
+     1135,
+     596
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Delete local save confirm over Settings (iPad). Settings behind the modal is dimmed and not boxed."
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI30-2_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1368,
+    50,
+    1433,
+    111
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "HUD Level 21",
+   "box": [
+    91,
+    68,
+    181,
+    94
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    99,
+    125,
+    132,
+    136
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "in-run HUD, level-up glow",
+ "marked_on": "grid view at scale 0.855",
+ "measured": {
+  "pic": "UI30-2_m2",
+  "tile": "UI30-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI30-2_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1368,
+     50,
+     1433,
+     111
+    ],
+    "px": [
+     65,
+     61
+    ],
+    "pt": [
+     46.0,
+     43.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "HUD Level 21",
+    "box": [
+     91,
+     68,
+     181,
+     94
+    ],
+    "cap_pt": 13.0,
+    "type_pt": 18.6,
+    "cap_px": 18.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     99,
+     125,
+     132,
+     136
+    ],
+    "cap_pt": 5.0,
+    "type_pt": 7.1,
+    "cap_px": 7.1,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Pause",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "in-run HUD, level-up glow"
+ }
+}

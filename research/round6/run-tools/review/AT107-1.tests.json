@@ -1,0 +1,22 @@
+{
+  "tile": "AT107-1",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "Five equal Landing rings of radius 0.5965 L behind the body, countdown keys 0/50/100% and five final striped patches.",
+          "limit": "Named Test of entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: Five equal Landing rings of radius 0.5965 L behind the body, countdown keys 0/50/100% and five final striped patches."
+    }
+  ],
+  "at": "2026-11-29T22:09:03-07:00"
+}

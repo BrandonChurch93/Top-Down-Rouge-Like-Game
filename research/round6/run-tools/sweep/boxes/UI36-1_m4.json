@@ -1,0 +1,499 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI36-1_m4_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    66,
+    84,
+    268,
+    150
+   ]
+  },
+  {
+   "name": "Level stop 1",
+   "box": [
+    124,
+    766,
+    230,
+    867
+   ]
+  },
+  {
+   "name": "Level stop 2",
+   "box": [
+    330,
+    746,
+    438,
+    846
+   ]
+  },
+  {
+   "name": "Level stop 3",
+   "box": [
+    540,
+    744,
+    646,
+    843
+   ]
+  },
+  {
+   "name": "Level stop 4",
+   "box": [
+    690,
+    632,
+    796,
+    734
+   ]
+  },
+  {
+   "name": "Level stop 5",
+   "box": [
+    490,
+    578,
+    596,
+    676
+   ]
+  },
+  {
+   "name": "Level stop 6",
+   "box": [
+    237,
+    528,
+    343,
+    627
+   ]
+  },
+  {
+   "name": "Level stop 7",
+   "box": [
+    250,
+    383,
+    352,
+    479
+   ]
+  },
+  {
+   "name": "Level stop 8",
+   "box": [
+    477,
+    415,
+    580,
+    512
+   ]
+  },
+  {
+   "name": "Level stop 9",
+   "box": [
+    716,
+    377,
+    820,
+    474
+   ]
+  },
+  {
+   "name": "Level stop 10 (selected)",
+   "box": [
+    492,
+    265,
+    621,
+    399
+   ]
+  },
+  {
+   "name": "START",
+   "box": [
+    1145,
+    738,
+    1617,
+    864
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Boss row (The Horned Warden)",
+   "box": [
+    1153,
+    383,
+    1431,
+    416
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Boss time (15:00)",
+   "box": [
+    1530,
+    383,
+    1614,
+    416
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Record line (Longest survived 15:00)",
+   "box": [
+    1214,
+    484,
+    1550,
+    520
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Bar caption (Best lord fight)",
+   "box": [
+    1280,
+    528,
+    1486,
+    567
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level stop numeral (8)",
+   "box": [
+    506,
+    425,
+    552,
+    472
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Land map, Blackwood Weald, level 10 selected (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Level stop boxes are the wax seal edges, glow left out. The rider on the stand, the best lord fight bar and the reward coin are display only.",
+ "measured": {
+  "pic": "UI36-1_m4",
+  "tile": "UI36-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI36-1_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     66,
+     84,
+     268,
+     150
+    ],
+    "px": [
+     202,
+     66
+    ],
+    "pt": [
+     232.1,
+     75.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 1",
+    "box": [
+     124,
+     766,
+     230,
+     867
+    ],
+    "px": [
+     106,
+     101
+    ],
+    "pt": [
+     121.8,
+     116.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 2",
+    "box": [
+     330,
+     746,
+     438,
+     846
+    ],
+    "px": [
+     108,
+     100
+    ],
+    "pt": [
+     124.1,
+     114.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 3",
+    "box": [
+     540,
+     744,
+     646,
+     843
+    ],
+    "px": [
+     106,
+     99
+    ],
+    "pt": [
+     121.8,
+     113.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 4",
+    "box": [
+     690,
+     632,
+     796,
+     734
+    ],
+    "px": [
+     106,
+     102
+    ],
+    "pt": [
+     121.8,
+     117.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 5",
+    "box": [
+     490,
+     578,
+     596,
+     676
+    ],
+    "px": [
+     106,
+     98
+    ],
+    "pt": [
+     121.8,
+     112.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 6",
+    "box": [
+     237,
+     528,
+     343,
+     627
+    ],
+    "px": [
+     106,
+     99
+    ],
+    "pt": [
+     121.8,
+     113.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 7",
+    "box": [
+     250,
+     383,
+     352,
+     479
+    ],
+    "px": [
+     102,
+     96
+    ],
+    "pt": [
+     117.2,
+     110.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 8",
+    "box": [
+     477,
+     415,
+     580,
+     512
+    ],
+    "px": [
+     103,
+     97
+    ],
+    "pt": [
+     118.3,
+     111.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 9",
+    "box": [
+     716,
+     377,
+     820,
+     474
+    ],
+    "px": [
+     104,
+     97
+    ],
+    "pt": [
+     119.5,
+     111.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Level stop 10 (selected)",
+    "box": [
+     492,
+     265,
+     621,
+     399
+    ],
+    "px": [
+     129,
+     134
+    ],
+    "pt": [
+     148.2,
+     154.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "START",
+    "box": [
+     1145,
+     738,
+     1617,
+     864
+    ],
+    "px": [
+     472,
+     126
+    ],
+    "pt": [
+     542.3,
+     144.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Boss row (The Horned Warden)",
+    "box": [
+     1153,
+     383,
+     1431,
+     416
+    ],
+    "cap_pt": 24.8,
+    "type_pt": 35.5,
+    "cap_px": 21.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Boss time (15:00)",
+    "box": [
+     1530,
+     383,
+     1614,
+     416
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Record line (Longest survived 15:00)",
+    "box": [
+     1214,
+     484,
+     1550,
+     520
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Bar caption (Best lord fight)",
+    "box": [
+     1280,
+     528,
+     1486,
+     567
+    ],
+    "cap_pt": 25.3,
+    "type_pt": 36.1,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level stop numeral (8)",
+    "box": [
+     506,
+     425,
+     552,
+     472
+    ],
+    "cap_pt": 34.0,
+    "type_pt": 48.6,
+    "cap_px": 29.6,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Land map, Blackwood Weald, level 10 selected (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Level stop boxes are the wax seal edges, glow left out. The rider on the stand, the best lord fight bar and the reward coin are display only."
+ }
+}

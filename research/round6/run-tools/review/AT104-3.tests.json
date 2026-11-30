@@ -1,0 +1,36 @@
+{
+  "tile": "AT104-3",
+  "by": "painter_cd",
+  "at": "11:58 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT104-3_m1..m7_c_t1 4 Landing rings (1.501-1.502 L, offset ~2.50 L), 0 overflow/guard changes, 100% old harmful rims covered."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Default near-danger mask count at 1100 px",
+          "value": 0,
+          "limit": "<200",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "A reviewer ticks: the left keg in m2 stands on its end at the place m3 shows it; by code, no danger-colour pixels in m2 before the overlay (mask count under 200 at 1100 px width).",
+          "tick": true,
+          "note": "Upright on its end; full-resolution ground position matches m3 beside the left hand, with only a small perspective/outline variation."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: upright keg at the inherited location; no pre-overlay danger pixels."
+    }
+  ]
+}

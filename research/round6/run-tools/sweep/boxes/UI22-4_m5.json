@@ -1,0 +1,196 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI22-4_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Collect",
+   "box": [
+    618,
+    746,
+    1205,
+    820
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Knights Lance",
+   "box": [
+    526,
+    434,
+    694,
+    464
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    542,
+    487,
+    658,
+    515
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Mount speed +2.5%",
+   "box": [
+    1114,
+    516,
+    1317,
+    544
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Collect",
+   "box": [
+    813,
+    756,
+    1012,
+    807
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "+150",
+   "box": [
+    1634,
+    728,
+    1740,
+    773
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item cards display only.",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-4_m5",
+  "tile": "UI22-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI22-4_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Collect",
+    "box": [
+     618,
+     746,
+     1205,
+     820
+    ],
+    "px": [
+     587,
+     74
+    ],
+    "pt": [
+     270.9,
+     34.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Knights Lance",
+    "box": [
+     526,
+     434,
+     694,
+     464
+    ],
+    "cap_pt": 6.3,
+    "type_pt": 9.0,
+    "cap_px": 13.6,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     542,
+     487,
+     658,
+     515
+    ],
+    "cap_pt": 6.6,
+    "type_pt": 9.4,
+    "cap_px": 14.3,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "stat line Mount speed +2.5%",
+    "box": [
+     1114,
+     516,
+     1317,
+     544
+    ],
+    "cap_pt": 6.0,
+    "type_pt": 8.6,
+    "cap_px": 13.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Collect",
+    "box": [
+     813,
+     756,
+     1012,
+     807
+    ],
+    "cap_pt": 18.5,
+    "type_pt": 26.4,
+    "cap_px": 40.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+150",
+    "box": [
+     1634,
+     728,
+     1740,
+     773
+    ],
+    "cap_pt": 13.8,
+    "type_pt": 19.8,
+    "cap_px": 29.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Collect",
+   "card name Knights Lance",
+   "stat line Rank 4 to 5",
+   "stat line Mount speed +2.5%"
+  ],
+  "pass": false,
+  "notes": "Item cards display only."
+ }
+}

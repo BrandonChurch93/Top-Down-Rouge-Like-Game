@@ -1,0 +1,22 @@
+{
+  "tile": "AT96-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:13:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native and RGBA clip replay",
+          "value": "MEASURED One fully enclosed isolated m8 projectile (914 nontransparent source pixels) above each single .22 L live disk in all three frames; zero clipped sprite pixels, no travelling tell tip or weapon-to-projectile line. 1,048 exact active disk pixels per sample; short tails are cosmetic. Lossless RGB decode equals independent native replay (0 differing pixels).",
+          "limit": "One projectile and ground-following disk; no travel tip or strong source line",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "One fully enclosed isolated m8 projectile (914 nontransparent source pixels) above each single .22 L live disk in all three frames; zero clipped sprite pixels, no travelling tell tip or weapon-to-projectile line. 1,048 exact active disk pixels per sample; short tails are cosmetic. Lossless RGB decode equals independent native replay (0 differing pixels)."
+    }
+  ]
+}

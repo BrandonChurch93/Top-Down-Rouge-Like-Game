@@ -1,0 +1,83 @@
+{
+  "tile": "EN100-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:56:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "LR183 overlaps with Phase II and Phase I",
+          "value": [
+            0.65,
+            0.57
+          ],
+          "limit": "<=.64 and <=.72",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": "0/549233",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 outline overlaps with Phase I / II",
+          "value": [
+            0.61,
+            0.62
+          ],
+          "limit": "<=.72 / <=.64",
+          "pass": true
+        },
+        {
+          "what": "T2 landmark crown/base residual to I and II at common 212 px",
+          "value": [
+            [
+              9.88,
+              8.45
+            ],
+            [
+              11.69,
+              10.01
+            ]
+          ],
+          "limit": "all <=4 px",
+          "pass": false
+        },
+        {
+          "what": "T2 opaque pixels on visually unobstructed 10×12 glass patch",
+          "value": 120,
+          "limit": "120",
+          "pass": true
+        },
+        {
+          "what": "T2 near-danger",
+          "value": "0/542541",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "10×12 unbroken glass; both train tips below knee",
+          "tick": false,
+          "note": "Tips sit low and no veil or human features remain. In a 212 px crown-to-sole screen, the bark-free oval is under 10 px wide by 12 px high; common crown and base tags were not supplied."
+        },
+        {
+          "item": "Same crown, wand, mirror and solid foot shadow",
+          "tick": null,
+          "note": "Crown, wand and mirror are visible; common-scale registration and separate shadow footprint are UNKNOWN."
+        },
+        {
+          "item": "Clear glass pane, low train and retained crown/wand/mirror",
+          "tick": true,
+          "note": "Dark continuous pane reads clean, no veil or features. Both thorn tips below the knee line; props remain in their hands."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 passes both outline limits and the 10×12 glass patch. Crown/base after torso registration still drifts 8.45–11.69 px, beyond 4. Better t2 with written fault; no t3."
+    }
+  ]
+}

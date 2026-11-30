@@ -1,0 +1,46 @@
+{
+  "tile": "PL-PR11",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:26:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "First four guides and block footprint",
+          "value": [
+            "88×40 dust",
+            "96×53 hoof puffs",
+            "10×29 fuse, 21 rise",
+            "27×27 crank glint",
+            "96 block"
+          ],
+          "limit": "±2 px",
+          "pass": true
+        },
+        {
+          "what": "Bright crack branch",
+          "value": 58.240879,
+          "limit": "57.84 px nominal, ±2 px",
+          "pass": true
+        },
+        {
+          "what": "Neutral source danger pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Hide labels: the reviewer must point to and name all five, sort every one harmless in greyscale and find no reserved danger-palette colour on the source cues",
+          "tick": true,
+          "note": "Dust under ogre feet; hoof puffs; harmless smoke on keg fuse; crank glint; crack on near face of block."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: retake t2 passes; native block width 96 px, source crack resurfaced at 58.24 px, paint at endpoints, zero near-danger; four other source panel pixels are unchanged in both lossless rebuilds."
+    }
+  ]
+}

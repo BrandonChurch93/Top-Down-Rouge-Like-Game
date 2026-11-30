@@ -1,0 +1,137 @@
+{
+  "tile": "AT151-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:48:41-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "AT151-1_m2_t1 inverse projection from independently replayed native masks",
+          "value": {
+            "vertex_to_stop_px": 2.06,
+            "axis_deg": 180.12,
+            "sweep_deg": 110.09,
+            "radius_L": 1.655
+          },
+          "limit": "Locked endpoint; opposite lane; nominal 110° and 1.65 L",
+          "pass": true
+        },
+        {
+          "what": "AT151-1_m2_t1 active footprint, unchanged accepted body, and exact clean decode",
+          "value": {
+            "new_active_outside": 0,
+            "new_danger_outside_union": 0,
+            "changed_body": 0,
+            "q92_clean_difference": 0
+          },
+          "limit": "0 each",
+          "pass": true
+        },
+        {
+          "what": "AT151-1_m3_t3 inverse projection from independently replayed native masks",
+          "value": {
+            "vertex_to_stop_px": 2.06,
+            "axis_deg": 180.12,
+            "sweep_deg": 110.09,
+            "radius_L": 1.655
+          },
+          "limit": "Locked endpoint; opposite lane; nominal 110° and 1.65 L",
+          "pass": true
+        },
+        {
+          "what": "AT151-1_m3_t3 active footprint, unchanged accepted body, and exact clean decode",
+          "value": {
+            "new_active_outside": 0,
+            "new_danger_outside_union": 0,
+            "changed_body": 0,
+            "q92_clean_difference": 0
+          },
+          "limit": "0 each",
+          "pass": true
+        },
+        {
+          "what": "Actual stop and rear fan on/off",
+          "value": {
+            "m2": 0.289,
+            "stop": 0.404808,
+            "m3": 0.45,
+            "cutoff": 0.624808
+          },
+          "limit": "0.22 s live after actual stop, spent lane absent",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Heel-grind dust/sparks remain attached to the boot; live danger is the exact code cone.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED code #1: old lane/cone removed in the replacement region; 0 unfilled pixels. Legend: lane and cone outlines are not live, the lance front is 1.599×.499 L and live at 0.289 s, 2.407 L down the 3.373 L lane. Eighteen old pink pixels at the front knee are retained, not new. Faint floor tile joins / a little copied rubble remain under the old mark; no body recolor. MEASURED code #1: only the west rear cone is live at 0.450 s, no lane; stop 0.404808 s to cutoff 0.624808 s, exactly 0.22 s. Native replay has zero newly active spark pixels outside the cone. The 521 pre-existing boot sparks (393 outside the cone) are visibly friction from the planted heel, not a detached danger fan, and the surrounding ember floor is inherited. Five inherited lance pixels remain. Code t3 is on better drawn t2; no third draw."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            26
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "Heel-to-stop distance",
+          "value": "~60 px",
+          "limit": "Heel on locked stop",
+          "pass": false
+        },
+        {
+          "what": "T2 danger_check.py replay, in-window/full frame pixels",
+          "value": "120/924643",
+          "limit": "≤0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 heel-to-stop over exact AT61-1 m1 t2",
+          "value": "~21 px (t1 ~60 px)",
+          "limit": "Heel contact on locked stop",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": false,
+          "note": "Heel/spark contact about (939,389) misses old m1 locked lane apex about (995,369) on common 1100×619 canvas; forward lance, off-hand catching censer, no clipping pass. Rear fan and arena plate separate."
+        },
+        {
+          "item": "Heel contact on locked apex",
+          "tick": false,
+          "note": "MEASURED aligned 1100×619: t2 sole/spark contact about (975,363), ~21 px from locked lane apex (995,369), improved from t1 ~60 px; cyan apex still beyond the sole's contact in direct overlay. Heel-on-stop remains unticked. Forward lance and held censer read, no clipped body/prop, no baked rear fan. Better t2; no third draw."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED aligned 1100×619: t2 sole/spark contact about (975,363), ~21 px from locked lane apex (995,369), improved from t1 ~60 px; cyan apex still beyond the sole's contact in direct overlay. Heel-on-stop remains unticked. Forward lance and held censer read, no clipped body/prop, no baked rear fan. Better t2; no third draw. Entry #2 remains terminal: the retained heel is about 21 px from the locked endpoint in the matched 1100×619 crop, although forward lance/censer and complete silhouette read. The overlay did not move the body. Shown as code t3 on better drawn t2; both draws archived."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Lock from (−2.50,0) to (2.50,0) L, with separate 8 L rim-stop example. Front 1.60 L nominal (mask 1.618 L including raster edges). Rear cone shares the applicable stop vertex; radius 1.65 L and 110° sweep centered at 180° against lane heading 0°. Only rear fan live 0.60–0.82 s (0.22 s); no spark layer outside it. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Cone, lock, width, rear beat, scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Lock from (−2.50,0) to (2.50,0) L, with separate 8 L rim-stop example. Front 1.60 L nominal (mask 1.618 L including raster edges). Rear cone shares the applicable stop vertex; radius 1.65 L and 110° sweep centered at 180° against lane heading 0°. Only rear fan live 0.60–0.82 s (0.22 s); no spark layer outside it. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI22-1_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Collect",
+   "box": [
+    520,
+    840,
+    1152,
+    922
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Knights Lance",
+   "box": [
+    437,
+    509,
+    623,
+    543
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    457,
+    574,
+    600,
+    606
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Mount speed +2.5%",
+   "box": [
+    1041,
+    606,
+    1230,
+    638
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Collect",
+   "box": [
+    729,
+    852,
+    940,
+    910
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "+150",
+   "box": [
+    1469,
+    807,
+    1582,
+    860
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan. Item cards display only (no pick at this moment).",
+ "marked_on": "grid view at scale 0.83732",
+ "touched": false,
+ "measured": {
+  "pic": "UI22-1_m5",
+  "tile": "UI22-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI22-1_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Collect",
+    "box": [
+     520,
+     840,
+     1152,
+     922
+    ],
+    "px": [
+     632,
+     82
+    ],
+    "pt": [
+     725.7,
+     94.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Knights Lance",
+    "box": [
+     437,
+     509,
+     623,
+     543
+    ],
+    "cap_pt": 22.7,
+    "type_pt": 32.5,
+    "cap_px": 19.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     457,
+     574,
+     600,
+     606
+    ],
+    "cap_pt": 21.0,
+    "type_pt": 30.0,
+    "cap_px": 18.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Mount speed +2.5%",
+    "box": [
+     1041,
+     606,
+     1230,
+     638
+    ],
+    "cap_pt": 21.8,
+    "type_pt": 31.2,
+    "cap_px": 19.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Collect",
+    "box": [
+     729,
+     852,
+     940,
+     910
+    ],
+    "cap_pt": 48.2,
+    "type_pt": 68.9,
+    "cap_px": 42.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+150",
+    "box": [
+     1469,
+     807,
+     1582,
+     860
+    ],
+    "cap_pt": 40.2,
+    "type_pt": 57.4,
+    "cap_px": 35.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan. Item cards display only (no pick at this moment)."
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "tile": "PL-PR10",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:13 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Alpha height and isolated bar width/height and near-danger scan",
+          "value": "MEASURED 268 px standard; bar alpha bounds 77×10 px with 0/766 near-danger pixels. Source PR10-5 standard overall 20/318718 (0.0063%) near-danger; the entry palette test names the bar.",
+          "limit": "268 px and 77×10 px within 2 px; no reserved danger paint on bar",
+          "pass": true,
+          "notes": "Reran the author's module with output redirected to scratch; remeasured clean source alpha and danger pixels. The delivered plate matches the reconstructed layout apart from normal lossy WebP error."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "In a no-label no-zoom plate the reviewer must point separately to the skull standard and bar; the bar must sort as neutral in greyscale and use no reserved danger-palette colour.",
+          "tick": true,
+          "note": "The marker is a distinct compact bordered horizontal bar at the skull base; the staff, skull and crossbar remain legible, and the bar is neutral in grayscale."
+        }
+      ],
+      "build": [],
+      "line": "Recomputed 268 px standard and 77×10 px bar, zero near-danger on all 766 bar pixels. The bar and standard are separable at native no-label size."
+    }
+  ]
+}

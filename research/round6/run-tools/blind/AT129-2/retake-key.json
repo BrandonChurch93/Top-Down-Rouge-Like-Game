@@ -1,0 +1,26 @@
+{
+  "letters": {
+    "A": {
+      "moment": "4",
+      "file": "r6/clean/AT129-2_m2_c_t3.webp"
+    },
+    "B": {
+      "moment": "2",
+      "file": "r6/clean/AT129-2_m1a_t2.webp"
+    },
+    "C": {
+      "moment": "5",
+      "file": "r5/clean/AT38-2_m3_t1.webp"
+    },
+    "D": {
+      "moment": "1",
+      "file": "r6/clean/AT129-2_m1_c_t3.webp"
+    },
+    "E": {
+      "moment": "3",
+      "file": "r6/clean/AT129-2_m1b_t2.webp"
+    }
+  },
+  "old_m2": "r5/clean/AT38-2_m2_t1.webp",
+  "scoring": "Relative positions 2, 3 and 4; both additions after first tell and before last strike. Evaluate three distinct lanes separately."
+}

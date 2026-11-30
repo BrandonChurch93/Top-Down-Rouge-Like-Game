@@ -1,0 +1,70 @@
+{
+ "tile": "FX12-3",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX12-3_m1_c_t1: 0 px differ; FX12-3_m2_c_t1: 0 px differ; FX12-3_m3_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.28 / 3.29 to 1 (weakest LA2 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "ground mask size",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "184 x 64 px",
+     "limit": "183 x 63 px, plus or minus 1 px (the entry's own tolerance)",
+     "pass": true
+    },
+    {
+     "what": "same lane and a head inside it at every key",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "footprint equal in all three; head at 0.285 / 0.944 / 1.473 L, 0 px outside",
+     "limit": "same lane; 0 px of head outside",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Pale tip advances above the soil trace",
+     "tick": true,
+     "note": "Looked at FX12-3_m1/_m2/_m3_c_t1, all three floors."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX12-3_m1_c_t1, FX12-3_m2_c_t1, FX12-3_m3_c_t1."
+  }
+ ]
+}

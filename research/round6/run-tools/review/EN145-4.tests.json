@@ -1,0 +1,54 @@
+{
+  "tile": "EN145-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.004,
+            0.207,
+            0.067
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.005%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.001%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.002,
+            0.271,
+            0.079
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Two crescent blades visible on the staff head."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.002, added 0.271, lost 0.079. Two crescent blades visible on the staff head. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

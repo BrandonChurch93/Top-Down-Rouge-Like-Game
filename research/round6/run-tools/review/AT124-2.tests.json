@@ -1,0 +1,21 @@
+{
+  "tile": "AT124-2",
+  "by": "painter_ef",
+  "at": "10:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "verified visually and numerically",
+          "tick": true,
+          "note": "Pocket ring static overlays: radius 1.399/1.400 L, p10 >= 3.50, 100% paired, 0 overflow, body cleanly preserved."
+        }
+      ],
+      "build": [],
+      "line": "PASS: Pocket ring static overlays: radius 1.399/1.400 L, p10 >= 3.50, 100% paired, 0 overflow, body cleanly preserved."
+    }
+  ]
+}

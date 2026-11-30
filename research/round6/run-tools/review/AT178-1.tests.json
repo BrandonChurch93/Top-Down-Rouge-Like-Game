@@ -1,0 +1,40 @@
+{
+  "tile": "AT178-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:38:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Near-danger clean pixels by delivered moment",
+          "value": [
+            0
+          ],
+          "limit": "0 pixels",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "stag skull crown sits at or below its m1 pixel row (not raised skyward)",
+          "tick": true,
+          "note": "Same-scale full source crop: upper visible forehead below the antler bases shifts down roughly ten rows; not the antler tip."
+        },
+        {
+          "item": "antler tips match m1/m3 prong count without touching y < 15",
+          "tick": true,
+          "note": "Main and secondary tip structure matches; rack is curled lower in m3. No point approaches the top 15 px."
+        },
+        {
+          "item": "right pauldron has zero green moss patch",
+          "tick": true,
+          "note": "Pale bark plate remains exposed; isolated small flecks and dark scars, not a green moss patch."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: the skull top is lower in frame than m1, the same branched rack stays away from y<15, and the pale right pauldron has no continuous green moss patch."
+    }
+  ]
+}

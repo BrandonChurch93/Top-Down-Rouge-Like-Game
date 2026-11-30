@@ -1,0 +1,248 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI51-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1368,
+    48,
+    1433,
+    113
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1366,
+    532,
+    1444,
+    589
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 36",
+   "box": [
+    84,
+    66,
+    172,
+    92
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "112 / 120 health",
+   "box": [
+    241,
+    66,
+    353,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    96,
+    124,
+    132,
+    138
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118 gold",
+   "box": [
+    1134,
+    66,
+    1200,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "7,989 kills",
+   "box": [
+    1281,
+    66,
+    1344,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level clear tag",
+   "box": [
+    657,
+    202,
+    794,
+    229
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Boss defeated, Castellan Vane kneels, boss bar empty, Level clear. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Level clear tag, so it is not boxed.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI51-1_m2",
+  "tile": "UI51-1",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI51-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1368,
+     48,
+     1433,
+     113
+    ],
+    "px": [
+     65,
+     65
+    ],
+    "pt": [
+     46.0,
+     46.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1366,
+     532,
+     1444,
+     589
+    ],
+    "px": [
+     78,
+     57
+    ],
+    "pt": [
+     55.2,
+     40.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 36",
+    "box": [
+     84,
+     66,
+     172,
+     92
+    ],
+    "cap_pt": 12.3,
+    "type_pt": 17.6,
+    "cap_px": 17.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "112 / 120 health",
+    "box": [
+     241,
+     66,
+     353,
+     96
+    ],
+    "cap_pt": 13.4,
+    "type_pt": 19.1,
+    "cap_px": 18.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     96,
+     124,
+     132,
+     138
+    ],
+    "cap_pt": 5.0,
+    "type_pt": 7.1,
+    "cap_px": 7.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "1,118 gold",
+    "box": [
+     1134,
+     66,
+     1200,
+     96
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "7,989 kills",
+    "box": [
+     1281,
+     66,
+     1344,
+     96
+    ],
+    "cap_pt": 13.2,
+    "type_pt": 18.8,
+    "cap_px": 18.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level clear tag",
+    "box": [
+     657,
+     202,
+     794,
+     229
+    ],
+    "cap_pt": 13.5,
+    "type_pt": 19.3,
+    "cap_px": 19.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Chest tab",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Boss defeated, Castellan Vane kneels, boss bar empty, Level clear. Item slots, bars, timer, counters and the boss name plate are display only. The boss name is a larger line of the same face as the Level clear tag, so it is not boxed."
+ }
+}

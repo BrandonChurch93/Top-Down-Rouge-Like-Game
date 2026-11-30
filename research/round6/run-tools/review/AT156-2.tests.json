@@ -1,0 +1,26 @@
+{
+  "tile": "AT156-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:02:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Visible separate veil planes vs EN100-1 t2",
+          "tick": false,
+          "note": "Narrow crease, continuous trim around the central jewel."
+        },
+        {
+          "item": "Lifted thorn train, one solid crown, one foot shadow",
+          "tick": true,
+          "note": "Retained."
+        }
+      ],
+      "build": [],
+      "line": "Compare to picked EN100-1 t2: the retake improved the central crease, but the visible gold hem still joins both sides into one edge at the jewel rather than two separately ending planes. Train raised; one crown and one foot shadow. Better t2 with veil fault; no t3."
+    }
+  ]
+}

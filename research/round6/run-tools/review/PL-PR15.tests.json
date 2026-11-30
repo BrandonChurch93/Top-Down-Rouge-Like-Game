@@ -1,0 +1,53 @@
+{
+  "tile": "PL-PR15",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:29:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Registration and native neutral scan",
+          "value": "Mirrors 96 px wide with ±337 px offsets; tether 386 px; separate Landing 193 px and 0 overflow; swirl 289 px; 386 px/60° downdraft guide. Five native neutral regions have zero reserved pixels.",
+          "limit": "Named projected dimensions, angle, and neutral reserved palette",
+          "pass": true
+        },
+        {
+          "what": "PL-PR15 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "PL-PR15_plate1 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Actual Landing warning was not sorted as danger; neutral downdraft, dig swirl and tether all were, and the tether was named a tripwire.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "T1 is better: it correctly marks the actual Landing warning with the same three neutral false positives. Both rounds recognized the mirrors. No further pictures or code revisions.",
+      "blind": {
+        "t1": {
+          "reader": "horse_builder_b",
+          "eligibility_exact": "Eligible: I did not make, see, or previously review either attached board. Read at native 100% in grayscale, without lookup.",
+          "reply_exact": "`board.jpg`: A = round banded charge in concentric warning circles; B = inward-spiralling dust vortex; C = straight, narrow projectile/bolt ray from the small launcher; D = paired standing mirrors, one bright and one dark; E = spreading cone/fan sweep of wind and debris. Damage read: A, B, C, E.",
+          "key": "r6/blind/PL-PR15/key.json"
+        },
+        "t2": {
+          "reader": "painter_ab",
+          "eligibility_exact": "painter_ab blind answer for board-t2. I did not make, see or review this board or any earlier version, and I looked nothing up. Seen at 100%:",
+          "reply_exact": "A: a faint darker diamond patch on the ground; it reads as a warning shadow or footprint of something about to land.\nB: a swirling vortex or whirlpool in the sand, clearly formed.\nC: a rope or tripwire strung low between two small stakes.\nD: a round token with a dark orb inside a double ring and a heavy outer black ring; it reads as a pickup or a placed marker, not a hazard.\nE: two standing mirrors on tripod stands, the left bright and reflective and the right dark (spent or inactive).\nDamage: A (warning), B (active), C (active, contact). D and E are not damage.",
+          "key": "r6/blind/PL-PR15/key-t2.json"
+        }
+      }
+    }
+  ]
+}

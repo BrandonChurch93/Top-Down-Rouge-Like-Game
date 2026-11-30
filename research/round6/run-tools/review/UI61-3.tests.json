@@ -1,0 +1,32 @@
+{
+  "tile": "UI61-3",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 on UI61-3_m1 (delivered as UI61-3_m1a_t2, all 14 STATS rows, inherited-under-floor controls)."
+    },
+    {
+      "n": 2,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "BUILD/STATS tabs and RESUME/SETTINGS/RESTART/LEAVE buttons (kept from Round 5; this entry's Change does not name them)",
+          "value": "35.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI61-3_m1b_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (ratio 0.4615, detached BUILD focus). Kept controls measured under the floor."
+    }
+  ]
+}

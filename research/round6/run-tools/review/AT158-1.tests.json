@@ -1,0 +1,22 @@
+{
+  "tile": "AT158-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:11:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Each vertex radius 4.80 L; nominal equilateral side 8.314 L, width .85 L, ends at vertices. Three preview sides with one/two/three directional cues and bare interior/offside. Live side counts [0,1,0,1,1] across tell, 0.00, 0.25, 0.45, 0.90 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Triangle dimensions, tick order, and exact one/zero active-side counts",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Each vertex radius 4.80 L; nominal equilateral side 8.314 L, width .85 L, ends at vertices. Three preview sides with one/two/three directional cues and bare interior/offside. Live side counts [0,1,0,1,1] across tell, 0.00, 0.25, 0.45, 0.90 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

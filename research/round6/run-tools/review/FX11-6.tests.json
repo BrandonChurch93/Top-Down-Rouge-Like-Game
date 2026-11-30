@@ -1,0 +1,70 @@
+{
+ "tile": "FX11-6",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX11-6_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.60 / 3.61 to 1 (weakest LA2 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "disk radius at 0%, 50%, 90%",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "1.365 / 1.365 / 1.365 L",
+     "limit": "holds (card 1.35 L; edge pixels counted)",
+     "pass": true
+    },
+    {
+     "what": "tick angles against the fixed notch (notch arc 259 to 281 degrees, centre 270)",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0%: [253.0, 270.0, 287.0]; 50%: [73.0, 90.0, 107.0]; 90%: [217.0, 234.0, 251.0] degrees",
+     "limit": "ticks leave the notch, pass the far side and come back toward it; notch fixed",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Pale fixed notch at the top of the disk; three ticks orbit and return to it",
+     "tick": true,
+     "note": "Looked at all nine cells of FX11-6_c_t1."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX11-6_c_t1."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "tile": "AT154-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:17:09-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent renderer replay and delivered picture comparison",
+          "value": "MEASURED: corrected 110° fronts at radii 0.55/1.575/2.60 L; 0.55 L moving band with zero live behind, zero retired crimson in the replacement region outside the new mask, zero protected foreground differences. Original figure and neutral thorn drawing remain.",
+          "limit": "Named entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: corrected 110° fronts at radii 0.55/1.575/2.60 L; 0.55 L moving band with zero live behind, zero retired crimson in the replacement region outside the new mask, zero protected foreground differences. Original figure and neutral thorn drawing remain."
+    }
+  ]
+}

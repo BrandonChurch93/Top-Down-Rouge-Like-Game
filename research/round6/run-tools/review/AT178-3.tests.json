@@ -1,0 +1,41 @@
+{
+  "tile": "AT178-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:38:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Near-danger clean pixels by delivered moment",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0 pixels",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "zero horizontal stone pillars float in mid-air on the right half (x > 550, y < 340)",
+          "tick": true,
+          "note": "Both props are grounded and their ends match the sand contact line in both pictures."
+        },
+        {
+          "item": "gold collar slips in m3 and crook and flail cross low in m4",
+          "tick": true,
+          "note": "Gold collar is slanted along the nearer chest in m3 versus the Round 5 m2 crop. Low crossed implements visible in m4."
+        },
+        {
+          "item": "bottom-right scenery obelisk stays upright matching m2 take 2 and m5 take 2",
+          "tick": true,
+          "note": "Standing foreground obelisk is clearly separate from the two fallen short pillars."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: both pillars sit down in sand, collar shifts down/off-level at m3, crook and flail cross low in m4; foreground obelisk remains upright."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI37-1_m3_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    31,
+    26,
+    240,
+    95
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    490,
+    601,
+    800,
+    688
+   ]
+  },
+  {
+   "name": "REFUND",
+   "box": [
+    839,
+    603,
+    1195,
+    690
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Body line (single purchases reset. Weapons and looks stay owned.)",
+   "box": [
+    475,
+    417,
+    1213,
+    458
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Body line (Charges it has spent stay spent.)",
+   "box": [
+    622,
+    529,
+    1068,
+    571
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Gold counter (1,997)",
+   "box": [
+    1506,
+    37,
+    1614,
+    79
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Refund upgrades confirm over Upgrades (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The gold counter is display only; the Upgrades rows behind the modal are dimmed and not boxed.",
+ "measured": {
+  "pic": "UI37-1_m3",
+  "tile": "UI37-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI37-1_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     31,
+     26,
+     240,
+     95
+    ],
+    "px": [
+     209,
+     69
+    ],
+    "pt": [
+     240.0,
+     79.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "CANCEL",
+    "box": [
+     490,
+     601,
+     800,
+     688
+    ],
+    "px": [
+     310,
+     87
+    ],
+    "pt": [
+     356.0,
+     99.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "REFUND",
+    "box": [
+     839,
+     603,
+     1195,
+     690
+    ],
+    "px": [
+     356,
+     87
+    ],
+    "pt": [
+     408.8,
+     99.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Body line (single purchases reset. Weapons and looks stay owned.)",
+    "box": [
+     475,
+     417,
+     1213,
+     458
+    ],
+    "cap_pt": 27.6,
+    "type_pt": 39.4,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Body line (Charges it has spent stay spent.)",
+    "box": [
+     622,
+     529,
+     1068,
+     571
+    ],
+    "cap_pt": 27.9,
+    "type_pt": 39.9,
+    "cap_px": 24.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Gold counter (1,997)",
+    "box": [
+     1506,
+     37,
+     1614,
+     79
+    ],
+    "cap_pt": 33.3,
+    "type_pt": 47.6,
+    "cap_px": 29.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Refund upgrades confirm over Upgrades (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The gold counter is display only; the Upgrades rows behind the modal are dimmed and not boxed."
+ }
+}

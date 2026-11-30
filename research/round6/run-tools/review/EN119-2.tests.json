@@ -1,0 +1,22 @@
+{
+  "tile": "EN119-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:25:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent shared same-floor cue and named source checks",
+          "value": "MEASURED: one hooked pole, three separate green cages above/below on staggered branches with clear gaps, and no tricorn or off-hand lamp; both shared cue scales and zero near-danger pass.",
+          "limit": "Named entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: one hooked pole, three separate green cages above/below on staggered branches with clear gaps, and no tricorn or off-hand lamp; both shared cue scales and zero near-danger pass."
+    }
+  ]
+}

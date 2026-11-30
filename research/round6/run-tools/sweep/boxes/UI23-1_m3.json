@@ -1,0 +1,192 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI23-1_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    172,
+    800,
+    391,
+    873
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Greatsword",
+   "box": [
+    748,
+    441,
+    920,
+    479
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 3 to 4",
+   "box": [
+    766,
+    495,
+    905,
+    528
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    507,
+    504,
+    649,
+    538
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Skip",
+   "box": [
+    275,
+    815,
+    336,
+    855
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+250",
+   "box": [
+    1320,
+    800,
+    1460,
+    856
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan. Cards display only; tilted outer cards not measured.",
+ "marked_on": "grid view at scale 1.0",
+ "touched": false,
+ "measured": {
+  "pic": "UI23-1_m3",
+  "tile": "UI23-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI23-1_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     172,
+     800,
+     391,
+     873
+    ],
+    "px": [
+     219,
+     73
+    ],
+    "pt": [
+     251.6,
+     83.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Greatsword",
+    "box": [
+     748,
+     441,
+     920,
+     479
+    ],
+    "cap_pt": 26.4,
+    "type_pt": 37.8,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 3 to 4",
+    "box": [
+     766,
+     495,
+     905,
+     528
+    ],
+    "cap_pt": 24.1,
+    "type_pt": 34.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     507,
+     504,
+     649,
+     538
+    ],
+    "cap_pt": 25.9,
+    "type_pt": 36.9,
+    "cap_px": 22.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Skip",
+    "box": [
+     275,
+     815,
+     336,
+     855
+    ],
+    "cap_pt": 29.9,
+    "type_pt": 42.7,
+    "cap_px": 26.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+250",
+    "box": [
+     1320,
+     800,
+     1460,
+     856
+    ],
+    "cap_pt": 40.2,
+    "type_pt": 57.5,
+    "cap_px": 35.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan. Cards display only; tilted outer cards not measured."
+ }
+}

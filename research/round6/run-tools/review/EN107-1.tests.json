@@ -1,0 +1,40 @@
+{
+  "tile": "EN107-1",
+  "by": "painter_ef",
+  "at": "09:27 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "coat6.py contrast / dE00 Hart / dE00 gold / lost share / danger coat px",
+          "value": "3.75 / 16.2 / 18.2 / 0.224 / 0 (named stag_coat.py: 3.56 / 9.6 on low-chroma mask)",
+          "limit": ">=3.0 / >=14 / >=12 / <=0.26 / 0",
+          "pass": true
+        },
+        {
+          "what": "boss_separation.py XOR vs EN95-1_t1 (178 px)",
+          "value": "0.525",
+          "limit": ">= 0.45",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py whole body",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Moss-and-pod royal antlers, hinged gold antler-reliquary, strapped gaunt runner frame",
+          "tick": true,
+          "note": "All 3 boss-only parts crisp on EN107-1_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on EN107-1_t1 (XOR 0.525, coat6 contrast 3.75, dE00 16.2/18.2, lost 0.224, danger 0%)."
+    }
+  ]
+}

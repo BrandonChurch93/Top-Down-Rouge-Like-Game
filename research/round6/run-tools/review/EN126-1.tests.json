@@ -1,0 +1,28 @@
+{
+  "tile": "EN126-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:24:07-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent tagged broad-axis face/body spans",
+          "value": [0.785, 0.976],
+          "limit": "0.76–0.86 each",
+          "pass": false
+        },
+        {
+          "what": "Danger share",
+          "value": "0/485518 (0.000%), 0 exact",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: t2 faces 0.785 and 0.976; largest/smallest 1.243 exceeds 1.132, so both cannot pass at a common length. Clear floor runs of 24/31 px pass at 148/178, as do the paired comparison and palette. Better t2 terminal with lower face-width fault, no t3."
+    }
+  ]
+}

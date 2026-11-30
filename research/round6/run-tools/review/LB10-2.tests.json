@@ -1,0 +1,86 @@
+{
+  "tile": "LB10-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Height screen against EN59-2 at equal marked body length",
+          "value": "+31.13% (+19.59% to +43.57%)",
+          "limit": "STATED: informational; authored-scale 5% gate UNKNOWN",
+          "pass": true
+        },
+        {
+          "what": "Antler base and higher shoulder, normalized y from alpha-box top",
+          "value": [
+            0.175,
+            0.2
+          ],
+          "limit": "base y > shoulder y",
+          "pass": false
+        },
+        {
+          "what": "Blade box centre normalized y",
+          "value": 0.71,
+          "limit": ">=0.667",
+          "pass": true
+        },
+        {
+          "what": "Near-danger pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 height screen against EN59-2",
+          "value": "+31.44% (+20.14% to +43.72%)",
+          "limit": "Authored-scale gate UNKNOWN; not a fault",
+          "pass": true
+        },
+        {
+          "what": "Take 2 antler base and higher shoulder y",
+          "value": [
+            0.145,
+            0.2
+          ],
+          "limit": "base y > shoulder y",
+          "pass": false
+        },
+        {
+          "what": "Take 2 blade box centre normalized y",
+          "value": 0.689,
+          "limit": ">=0.667",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Reviewer marks the antler base and the higher shoulder; code checks the antler base is lower on screen than the shoulder top.",
+          "tick": false,
+          "note": "Both visibly rooted horns attach above the right upper plate's ridge."
+        },
+        {
+          "item": "Reviewer marks the blade's box; its centre lies in the lowest third of the figure's height.",
+          "tick": true,
+          "note": "Blade head approx x430–557, y331–411 on 560×520 alpha-box image."
+        },
+        {
+          "item": "Shorn shoulder ticked as visible.",
+          "tick": true,
+          "note": "Bare segmented plate visible on the near shoulder."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 antler base ~0.145 H is above higher shoulder top ~0.20 H. T1 base ~0.175 H is closer and remains selected with its fault. T2 blade centre ~0.689 H passes; bare shoulder present. Height screen +31.44%, authored scale UNKNOWN (not a fault)."
+    }
+  ]
+}

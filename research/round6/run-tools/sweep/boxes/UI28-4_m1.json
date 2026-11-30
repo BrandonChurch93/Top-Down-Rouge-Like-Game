@@ -1,0 +1,201 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI28-4_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "RETRY",
+   "box": [
+    701,
+    663,
+    1028,
+    752
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    1057,
+    669,
+    1395,
+    745
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1424,
+    669,
+    1721,
+    745
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Gold lost",
+   "box": [
+    787,
+    394,
+    891,
+    419
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Already in your purse",
+   "box": [
+    730,
+    596,
+    959,
+    620
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Your gold can buy MIGHT",
+   "box": [
+    1085,
+    752,
+    1371,
+    775
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "defeat summary",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI28-4_m1",
+  "tile": "UI28-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI28-4_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "RETRY",
+    "box": [
+     701,
+     663,
+     1028,
+     752
+    ],
+    "px": [
+     327,
+     89
+    ],
+    "pt": [
+     150.9,
+     41.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     1057,
+     669,
+     1395,
+     745
+    ],
+    "px": [
+     338,
+     76
+    ],
+    "pt": [
+     156.0,
+     35.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1424,
+     669,
+     1721,
+     745
+    ],
+    "px": [
+     297,
+     76
+    ],
+    "pt": [
+     137.1,
+     35.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Gold lost",
+    "box": [
+     787,
+     394,
+     891,
+     419
+    ],
+    "cap_pt": 8.8,
+    "type_pt": 12.5,
+    "cap_px": 19.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Already in your purse",
+    "box": [
+     730,
+     596,
+     959,
+     620
+    ],
+    "cap_pt": 7.8,
+    "type_pt": 11.2,
+    "cap_px": 16.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Your gold can buy MIGHT",
+    "box": [
+     1085,
+     752,
+     1371,
+     775
+    ],
+    "cap_pt": 7.9,
+    "type_pt": 11.3,
+    "cap_px": 17.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "RETRY",
+   "UPGRADES",
+   "MAIN MENU"
+  ],
+  "pass": false,
+  "notes": "defeat summary"
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI22-3_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Collect",
+   "box": [
+    64,
+    1675,
+    545,
+    1767
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Knights Lance",
+   "box": [
+    161,
+    695,
+    378,
+    730
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    190,
+    766,
+    340,
+    796
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Mount speed +2.5%",
+   "box": [
+    312,
+    1176,
+    541,
+    1205
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Collect",
+   "box": [
+    208,
+    1691,
+    404,
+    1750
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "+150",
+   "box": [
+    693,
+    1695,
+    797,
+    1745
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item cards display only. Card text is dark ink on parchment.",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-3_m5",
+  "tile": "UI22-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI22-3_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Collect",
+    "box": [
+     64,
+     1675,
+     545,
+     1767
+    ],
+    "px": [
+     481,
+     92
+    ],
+    "pt": [
+     221.9,
+     42.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Knights Lance",
+    "box": [
+     161,
+     695,
+     378,
+     730
+    ],
+    "cap_pt": 9.7,
+    "type_pt": 13.8,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     190,
+     766,
+     340,
+     796
+    ],
+    "cap_pt": 8.4,
+    "type_pt": 12.1,
+    "cap_px": 18.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Mount speed +2.5%",
+    "box": [
+     312,
+     1176,
+     541,
+     1205
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Collect",
+    "box": [
+     208,
+     1691,
+     404,
+     1750
+    ],
+    "cap_pt": 20.3,
+    "type_pt": 29.0,
+    "cap_px": 44.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+150",
+    "box": [
+     693,
+     1695,
+     797,
+     1745
+    ],
+    "cap_pt": 14.6,
+    "type_pt": 20.9,
+    "cap_px": 31.7,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Collect"
+  ],
+  "pass": false,
+  "notes": "Item cards display only. Card text is dark ink on parchment."
+ }
+}

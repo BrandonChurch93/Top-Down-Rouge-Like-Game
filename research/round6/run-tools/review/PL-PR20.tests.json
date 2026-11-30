@@ -1,0 +1,54 @@
+{
+  "tile": "PL-PR20",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:29:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Registration and native neutral scan",
+          "value": "Compass 675 px; Watch axis 1,156 px; registered Quake band nominal 58 px, four 40° gaps and eight 45° bearings. Raw Quake gaps are 4–6° per entry, not 40°; raw aspect retained, no distortion. All actual neutral cues scan zero reserved pixels.",
+          "limit": "Named projected dimensions, angle, and neutral reserved palette",
+          "pass": true
+        },
+        {
+          "what": "PL-PR20 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding). Lossless native RGB; 64,397 exact #E63962 and 0 #CD2449; none of the edited neutral cells contains either reserved RGB.",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "PL-PR20_plate1 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "The reader recognized the eight points and Quake, but also tagged both neutral Watch axis and Dawn Compass as danger; only Quake should be tagged.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "T2 is better: the same false alarms remain, but the eight-bearing cue is named much more closely. Original 4–6° gaps are logged separately from the 40° guide.",
+      "blind": {
+        "t1": {
+          "reader": "horse_builder_a",
+          "eligibility_exact": "Eligible: I did not make, see or review these boards before. Viewed at 100%, no look-ups. Answers below are my first reads.",
+          "reply_exact": "Board 1 (A-D):\nA: a small dark metal ring or token with four knobbed arms, like a gear or rune. I read it as an object or pickup set on the floor, not a cue.\nB: a thin bright ellipse on the floor with four star points at N/E/S/W. I read it as the outline of an area the attack will hit.\nC: four thick grey arcs, a big ring broken by four gaps. I read it as a ring or shockwave hurt area, with the gaps as the safe ways out.\nD: a long thin line or spear across the floor with an oval gem at its centre. I read it as a line or lane telegraph, though it could be a thrown spear.\nDamage letters: B (warning), C (active), D (warning). A: not damage.",
+          "uncertainty_exact": "I am least sure about A and D on Board 2 (aim cue or not) and about Board 1 D (lane or spear).",
+          "key": "r6/blind/PL-PR20/key.json"
+        },
+        "t2": {
+          "reader": "horse_builder_b",
+          "eligibility_exact": "Eligible after your clarification: no other exposure to either set or its earlier versions. Native 100%, no lookup.",
+          "reply_exact": "`board-t2-1.jpg`: A = straight horizontal beam/lane with a centre bead; B = thin circular boundary with four cardinal nodes; C = two broad outlined arc walls with open side gaps; D = small eight-point metal/rune wheel. Damage read: A, B, C.",
+          "key": "r6/blind/PL-PR20/key-t2.json"
+        }
+      }
+    }
+  ]
+}

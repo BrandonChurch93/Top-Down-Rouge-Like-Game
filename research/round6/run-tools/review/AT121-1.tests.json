@@ -1,0 +1,28 @@
+{
+  "tile": "AT121-1",
+  "by": "painter_ef",
+  "at": "09:15 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "stake offsets vs m3",
+          "value": "0.138 L and 0.240 L",
+          "limit": "<= 0.35 L",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Both stakes restored with hanging cut vine ends, knee-down pose kept",
+          "tick": true,
+          "note": "Verified on AT121-1_m4_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT121-1_m4_t1 (offsets 0.138 L, 0.240 L <= 0.35 L)."
+    }
+  ]
+}

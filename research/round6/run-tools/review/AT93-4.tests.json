@@ -1,0 +1,39 @@
+{
+  "tile": "AT93-4",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT93-4_m4a_c_t3, m4b_c_t3, m5a_c_t3 by-code lanes (0 body px changed)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT93-4_m4a_t1, m4b_t1, m5a_t1 drawn poses."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT93-4_m7_t1 drawn recovery pose."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT93-4_m10_t1, m11_t1, m12_t1 edited end poses."
+    }
+  ]
+}

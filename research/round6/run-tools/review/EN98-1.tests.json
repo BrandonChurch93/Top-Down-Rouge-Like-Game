@@ -1,0 +1,30 @@
+{
+  "tile": "EN98-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:07 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Pre-rim longest edge at both view scales and uniform source resize",
+          "command": "python3 r6/code/EN98_proofs.py --only-elites",
+          "value": "MEASURED 108 and 130 px for each of EN32-1 and EN32-2; alpha mask exactly source resized to uniform scaling.",
+          "limit": "108 and 130 px within 1 px",
+          "pass": true,
+          "notes": "Reran the procedure with output redirected to scratch, then checked the delivered WebP directly."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Check 1.35 L label and an unbroken thin gold rim with a dark line outside it round the whole body, as on EN11 (LR70, LR202).",
+          "tick": true,
+          "note": "Take 2 has the 1.35 L title and readable 108/130 px captions. Both silhouettes carry the thin continuous mapped rim; the darkest outer band blends into the floor in a few places visually but is present in the distance mask."
+        }
+      ],
+      "build": [],
+      "line": "Take 2 corrects the panel caption collision; 108/130 px prior to the two-pixel gold and one-pixel dark rim, both uniformly resized from the original cut-outs."
+    }
+  ]
+}

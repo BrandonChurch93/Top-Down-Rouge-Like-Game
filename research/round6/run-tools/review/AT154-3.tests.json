@@ -1,0 +1,15 @@
+{
+  "tile": "AT154-3",
+  "by": "painter_ef",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 2.40 L outer radius, 0.65 L band, 65 deg opening, active_gap 0 on m2, live 0 on m1/plate1, p10>=3.341."
+    }
+  ]
+}

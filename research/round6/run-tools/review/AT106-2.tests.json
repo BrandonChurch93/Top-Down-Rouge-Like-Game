@@ -1,0 +1,30 @@
+{
+  "tile": "AT106-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "Twelve visible rim gaps, 6.019 L peak radius, zero danger-color count, clear recovery with zero ring.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT106-2_plate1_t1: q92/raster exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Twelve visible rim gaps, 6.019 L peak radius, zero danger-color count, clear recovery with zero ring."
+    }
+  ]
+}

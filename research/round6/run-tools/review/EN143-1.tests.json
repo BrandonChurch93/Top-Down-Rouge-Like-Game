@@ -1,0 +1,55 @@
+{
+  "tile": "EN143-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Omitting the optional added-part flag, grey / outline / union separation",
+          "value": [
+            33.9,
+            5.5,
+            37.5
+          ],
+          "limit": ">=34.6 OR (>=12.0 AND >=38.5)",
+          "pass": false
+        },
+        {
+          "what": "Floor separation",
+          "value": 79.7,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body share",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 grey / floor / outline / union",
+          "value": [
+            57.7,
+            67.2,
+            14.5,
+            63.9
+          ],
+          "limit": "grey >=34.6, floor >=10",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: pair grey 57.7%, floor separation 67.2%, outline 14.5%, union 63.9%, zero danger. Tougher form now separates."
+    }
+  ]
+}

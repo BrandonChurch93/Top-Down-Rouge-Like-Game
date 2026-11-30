@@ -1,0 +1,75 @@
+{
+  "tile": "AT173-1",
+  "by": "painter_cd",
+  "at": "1:01 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Exact Round 5 AT83-1 m1 normalized outer 8% border (t1 and t2 clean)",
+          "value": [
+            17.3,
+            16.8
+          ],
+          "limit": "\u22649/255",
+          "pass": false
+        },
+        {
+          "what": "danger_check.py and kbb_s3meas.py de76, t2",
+          "value": "MEASURED 0.000%; zero exact #CD2449 and none within dE76 20 of either palette red",
+          "limit": "No danger in bare key",
+          "pass": true
+        },
+        {
+          "what": "t3 exact predecessor clean border MAD",
+          "value": 16.85,
+          "limit": "\u22649/255",
+          "pass": false
+        },
+        {
+          "what": "t3 native mask and exact q92 clean replay",
+          "value": {
+            "outside_modified": 0,
+            "clean_differences": 0,
+            "mask_differences": 0
+          },
+          "limit": "Zero differences",
+          "pass": true
+        },
+        {
+          "what": "W-to-E filled lane and eastward chevrons; N-to-S clear",
+          "value": [
+            11.997195688370871,
+            1.7844976974679216
+          ],
+          "limit": "Nominal 12.00\u00d71.80 L at the measured compass scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Old m1 mark clear of border for join",
+          "tick": false,
+          "note": "The two old lanes enter the outer border; no join."
+        },
+        {
+          "item": "Named drawn pose/prop",
+          "tick": true,
+          "note": "Figure travels W to E with wings tucked and clearly cradles the marble head. Wrong-axis lane is absent on bare key; live east chevrons await their code replay."
+        },
+        {
+          "item": "Visual tick: the filled W-to-E lane has eastward chevrons, with no N-to-S lane. The swept-back Seraph carries the marble head east. Nominal 12.00\u00d71.80 L; measured raster 11.997\u00d71.784 L on the independently replayed Dawn Compass scale of 114.11 px/L and .496 squash.",
+          "tick": true
+        },
+        {
+          "item": "MEASURED decoded t3 border 16.85/255 versus AT83-1 m1, above 9; bare t2 is 16.80. No new native outside-mask edits; the small clean difference is q92 re-encoding.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED decoded t3 border 16.85/255 versus AT83-1 m1, above 9; bare t2 is 16.80. No new native outside-mask edits; the small clean difference is q92 re-encoding. Visual tick: the filled W-to-E lane has eastward chevrons, with no N-to-S lane. The swept-back Seraph carries the marble head east. Nominal 12.00\u00d71.80 L; measured raster 11.997\u00d71.784 L on the independently replayed Dawn Compass scale of 114.11 px/L and .496 squash.  Exact q92 replay; 0 differing clean pixels, 0 mask differences and 0 native edits outside the lane. The authored FX11 default paint is a blended red/pale/dark composite, not a flat exact-reserved-RGB fixture. Select code revision t3 on better drawn t2; both original draws retained; no further generator call."
+    }
+  ]
+}

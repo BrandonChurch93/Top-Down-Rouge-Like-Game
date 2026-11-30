@@ -1,0 +1,85 @@
+{
+  "tile": "AT159-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:02:27-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native kbb_arena_specs.py AT159-1 and q92 WebP comparison",
+          "value": "Exact delivered bytes. Rim 1544 px at 96.4 px/L; phone box 1179 × 2556, unscaled. Opposed axes +90°/−90°; raster fans 75.24°/75.06°, inner 2.088/2.097 L, outer 7.804/7.813 L. 0/2/1/0 live masks across tell, strike, R7 follow or no-R7 cutoff; no outside-rim paint.",
+          "limit": "75°, 2.10–7.80 L from a shared center, 1542 px ±2 rim, two live at onset, dotted alone for 1.24 s only on R7 link.",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Both unmarked connecting quarters remain open; only the designated dotted sector carries on the R7 branch.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: native independent replay matches delivery and passes the paired footprint and timing Tests."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "Independent native kbb_arena_specs.py AT159-1 and q92 WebP comparison",
+          "value": "Exact delivered bytes. Rim 1544 px at 96.4 px/L; phone box 1179 × 2556, unscaled. Opposed axes +90°/−90°; raster fans 75.24°/75.06°, inner 2.088/2.097 L, outer 7.804/7.813 L. 0/2/1/0 live masks across tell, strike, R7 follow or no-R7 cutoff; no outside-rim paint.",
+          "limit": "75°, 2.10–7.80 L from a shared center, 1542 px ±2 rim, two live at onset, dotted alone for 1.24 s only on R7 link.",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "Mid-hold pose has spear planted, body leaned and both wing tips down; separate native strike panel keeps both sectors active through the 1.45 s cutoff."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Mid-hold pose has spear planted, body leaned and both wing tips down; separate native strike panel keeps both sectors active through the 1.45 s cutoff."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "Independent native kbb_arena_specs.py AT159-1 and q92 WebP comparison",
+          "value": "Exact delivered bytes. Rim 1544 px at 96.4 px/L; phone box 1179 × 2556, unscaled. Opposed axes +90°/−90°; raster fans 75.24°/75.06°, inner 2.088/2.097 L, outer 7.804/7.813 L. 0/2/1/0 live masks across tell, strike, R7 follow or no-R7 cutoff; no outside-rim paint.",
+          "limit": "75°, 2.10–7.80 L from a shared center, 1542 px ±2 rim, two live at onset, dotted alone for 1.24 s only on R7 link.",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "At cutoff the revised screen-left undotted wing lifts, and the screen-right dotted-side wing stays low, reversing old m3. Top-down plate shows that logical dotted side alone on the R7 link, for 1.24 s; normal cutoff leaves zero. The plate is top-down, not screen-space registration."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: At cutoff the revised screen-left undotted wing lifts, and the screen-right dotted-side wing stays low, reversing old m3. Top-down plate shows that logical dotted side alone on the R7 link, for 1.24 s; normal cutoff leaves zero. The plate is top-down, not screen-space registration."
+    }
+  ]
+}

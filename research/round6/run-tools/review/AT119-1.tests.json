@@ -1,0 +1,27 @@
+{
+  "tile": "AT119-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:59:23-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native takeover_strip_knight.py replay and final decode",
+          "value": "MEASURED Independent in-memory replay: 4.2016 × 0.5929 L, ratio 7.0867, leading 0.70 L stays within the native lock. Both q92 decodes identical to replay, zero overflow.",
+          "limit": "Length / width 7.0 within one third.",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Old body, floor and baked cue remain in kept Round 5 art; measured mark on a companion plate",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Independent in-memory replay: 4.2016 × 0.5929 L, ratio 7.0867, leading 0.70 L stays within the native lock. Both q92 decodes identical to replay, zero overflow."
+    }
+  ]
+}

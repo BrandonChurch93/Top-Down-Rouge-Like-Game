@@ -1,0 +1,30 @@
+{
+  "tile": "AT100-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "Three FX11-2 phases share one fixed 2.25×1.30 L footprint; originals remain unchanged and baked display marks are labelled not to scale.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT100-3_plate1_t1: q92/raster exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Three FX11-2 phases share one fixed 2.25×1.30 L footprint; originals remain unchanged and baked display marks are labelled not to scale."
+    }
+  ]
+}

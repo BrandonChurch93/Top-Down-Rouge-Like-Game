@@ -1,0 +1,46 @@
+{
+  "tile": "EN104-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:18:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Phase III / Phase I overlap",
+          "value": "0.92 / 0.48",
+          "limit": ">=0.95 / <=0.72",
+          "pass": false
+        },
+        {
+          "what": "Upper halo components (alpha >127 at y<190, ignoring lower halo intrusion)",
+          "value": 5,
+          "limit": "=3",
+          "pass": false
+        },
+        {
+          "what": "Clean delivered danger pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "the upper halo shows exactly three arcs, each with transparent ground visible in all three gaps at 2x zoom",
+          "tick": false,
+          "note": "Five substantial pieces, not three."
+        },
+        {
+          "item": "the lower halo is one closed ring",
+          "tick": true,
+          "note": "The lower oval encloses transparent ground."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Terminal fault; better take 1. Both takes show five arcs; take 2 also misses unchanged-body overlap (0.92 <0.95).",
+      "test": "MEASURED by research/round6/tools/lord_phase_check.py outline: overlap of the new picture with the old EN41-3 at least 0.95 (body unchanged) and with EN41-1 at most 0.72 (now 0.47); danger body share at most 0.10%. A reviewer ticks: the upper halo shows exactly three arcs, each with transparent ground visible in all three gaps at 2x zoom; the lower halo is one closed ring."
+    }
+  ]
+}

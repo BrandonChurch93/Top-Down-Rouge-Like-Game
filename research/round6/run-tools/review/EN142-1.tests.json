@@ -1,0 +1,27 @@
+{
+  "tile": "EN142-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "danger_check.py",
+          "value": "0/530237",
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Halo 519/457 = 1.136 passes. Same-body IoU 0.681 against EN101-1 misses ≥0.90. Distinct-body IoU 0.545 against EN36-1 passes ≤0.60. Exact EN90-4 outline IoU 0.865 is diagnostic only.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Halo 519/457 = 1.136 passes. Same-body IoU 0.681 against EN101-1 misses ≥0.90. Distinct-body IoU 0.545 against EN36-1 passes ≤0.60. Exact EN90-4 outline IoU 0.865 is diagnostic only. Palette replay 0/530237 near-danger."
+    }
+  ]
+}

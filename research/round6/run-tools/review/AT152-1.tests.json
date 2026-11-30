@@ -1,0 +1,92 @@
+{
+  "tile": "AT152-1",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:05:16-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native q92 replay and supplied registered mask/evidence agreement",
+          "value": {
+            "q92_diff": 0,
+            "mask_diffs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "raw_body_and_spark_changes": 0,
+            "new_core_outside_head": 0
+          },
+          "limit": "Exact; no trail",
+          "pass": true
+        },
+        {
+          "what": "Three measured projected sample masks",
+          "value": [
+            {
+              "sample": "onset",
+              "t_s": 0.0,
+              "head_L": [
+                0.0,
+                0.65
+              ],
+              "depth_L": 0.651,
+              "px": 30240,
+              "outside_gash_px": 0,
+              "live_trail_px": 0
+            },
+            {
+              "sample": "mid-drag",
+              "t_s": 0.36,
+              "head_L": [
+                0.675,
+                1.325
+              ],
+              "depth_L": 0.651,
+              "px": 30240,
+              "outside_gash_px": 0,
+              "live_trail_px": 0
+            },
+            {
+              "sample": "cutoff",
+              "t_s": 0.72,
+              "head_L": [
+                1.35,
+                2.0
+              ],
+              "depth_L": 0.651,
+              "px": 30240,
+              "outside_gash_px": 0,
+              "live_trail_px": 0
+            }
+          ],
+          "limit": "0.65 L at onset, mid-drag and cutoff inside legal basalt",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED native replay has exact q92 decode, six masks and sample image; 2.001 × .692 L fixed basalt footprint (385.3 px/L and .446 squash are working camera picks), .651 L active depth, .312 s head centered under the ball (988,639). 2,796 retained orange sparks read as friction, not a pink trail. No active core outside head; body/chain and sparks unchanged. Small basalt refill seams visible at 200%, no secondary danger."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Fixed nominal 2.00×0.70 L gash. At onset, mid-drag and final endpoint only the 0.65 L head is live on the gash, no trail. Carry-over is one 0.95 L disk only in the named scenario and clears by mid-drag. Marked route samples at 500 positions per segment have zero footprint hits and stay at least 3.61 L inside the rim. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Clipped gash, isolated lead, conditional disk and safe route",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Fixed nominal 2.00×0.70 L gash. At onset, mid-drag and final endpoint only the 0.65 L head is live on the gash, no trail. Carry-over is one 0.95 L disk only in the named scenario and clears by mid-drag. Marked route samples at 500 positions per segment have zero footprint hits and stay at least 3.61 L inside the rim. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

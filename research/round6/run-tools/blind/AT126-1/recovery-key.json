@@ -1,0 +1,13 @@
+{
+  "letters": {
+    "A": {
+      "moment": "5",
+      "file": "r6/clean/AT126-1_m3_t1.webp"
+    },
+    "B": {
+      "moment": "4",
+      "file": "r6/clean/AT126-1_m2_c_t1.webp"
+    }
+  },
+  "scoring": "A (recovery) must follow B (last strike)."
+}

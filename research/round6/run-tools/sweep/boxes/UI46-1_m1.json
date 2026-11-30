@@ -1,0 +1,169 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI46-1_m1_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    54,
+    53,
+    174,
+    134
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    546,
+    792,
+    1126,
+    896
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title MOUNT WON",
+   "box": [
+    525,
+    92,
+    1142,
+    164
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "mount GIANT BOAR",
+   "box": [
+    555,
+    682,
+    1118,
+    754
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    663,
+    818,
+    1010,
+    869
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer screen (touched false). Wax seal and gold divider rules are display-only.",
+ "measured": {
+  "pic": "UI46-1_m1",
+  "tile": "UI46-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI46-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     54,
+     53,
+     174,
+     134
+    ],
+    "px": [
+     120,
+     81
+    ],
+    "pt": [
+     137.8,
+     93.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "continue",
+    "box": [
+     546,
+     792,
+     1126,
+     896
+    ],
+    "px": [
+     580,
+     104
+    ],
+    "pt": [
+     666.0,
+     119.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "title MOUNT WON",
+    "box": [
+     525,
+     92,
+     1142,
+     164
+    ],
+    "cap_pt": 67.8,
+    "type_pt": 96.8,
+    "cap_px": 59.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "mount GIANT BOAR",
+    "box": [
+     555,
+     682,
+     1118,
+     754
+    ],
+    "cap_pt": 64.0,
+    "type_pt": 91.4,
+    "cap_px": 55.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     663,
+     818,
+     1010,
+     869
+    ],
+    "cap_pt": 49.7,
+    "type_pt": 71.0,
+    "cap_px": 43.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer screen (touched false). Wax seal and gold divider rules are display-only."
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "tile": "AT152-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent t2 arena replay and mask checks",
+          "value": "Four legal nominal .95 L disk centres with 2.30 L along/across offsets. 0.00–0.30 and .75–1.05 s windows. Same-timestamp 1.32 s branch: 26,347 live pixels only in A4 follow-on; no-A4 branch zero live and zero marks. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay.",
+          "limit": "Named Test; zero clean decode differences",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Four legal nominal .95 L disk centres with 2.30 L along/across offsets. 0.00–0.30 and .75–1.05 s windows. Same-timestamp 1.32 s branch: 26,347 live pixels only in A4 follow-on; no-A4 branch zero live and zero marks. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay."
+    }
+  ]
+}

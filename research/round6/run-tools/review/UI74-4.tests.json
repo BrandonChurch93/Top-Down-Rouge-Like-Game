@@ -1,0 +1,15 @@
+{
+  "tile": "UI74-4",
+  "by": "painter_ef",
+  "at": "12:08 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 on UI74-4_m1_t2 & UI74-4_m2_t2 (2.1667 & 51.7 pt touch PASS; minor catalogue/achievement type 11.9-13.8 pt)."
+    }
+  ]
+}

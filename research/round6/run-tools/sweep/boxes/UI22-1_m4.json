@@ -1,0 +1,117 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI22-1_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    62,
+    794,
+    298,
+    880
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    174,
+    809,
+    263,
+    857
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+90",
+   "box": [
+    1484,
+    802,
+    1578,
+    859
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan. Item tiles are display only at this moment.",
+ "marked_on": "grid view at scale 0.83782",
+ "touched": false,
+ "measured": {
+  "pic": "UI22-1_m4",
+  "tile": "UI22-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI22-1_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     62,
+     794,
+     298,
+     880
+    ],
+    "px": [
+     236,
+     86
+    ],
+    "pt": [
+     271.2,
+     98.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     174,
+     809,
+     263,
+     857
+    ],
+    "cap_pt": 35.2,
+    "type_pt": 50.2,
+    "cap_px": 30.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+90",
+    "box": [
+     1484,
+     802,
+     1578,
+     859
+    ],
+    "cap_pt": 42.5,
+    "type_pt": 60.7,
+    "cap_px": 37.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan. Item tiles are display only at this moment."
+ }
+}

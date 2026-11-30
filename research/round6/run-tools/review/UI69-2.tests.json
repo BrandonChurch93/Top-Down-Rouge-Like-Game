@@ -1,0 +1,69 @@
+{
+  "tile": "UI69-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-2_m8: independent boxes6.py replay",
+          "value": "1448×1086, ratio 1.3333; 0 touch-floor misses; minimum measured type 26.3 pt",
+          "limit": "LR125 shape, 48×48 pt, named text floors",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "UI69-2_m8: pass. MEASURED 1448×1086, ratio 1.3333, minimum measured type 26.3 pt. MEASURED Pause state: Import/Delete dim, Export/Credits active; arena backdrop visible. STATED LR125 normalizes the 96 px floor at width 2048 to 67.9 px on this 1448 px-width draw."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-2_m5: independent boxes6.py replay",
+          "value": "1448×1086, ratio 1.3333; 0 touch-floor misses; minimum measured type 21.2 pt",
+          "limit": "LR125 shape, 48×48 pt, named text floors",
+          "pass": true
+        },
+        {
+          "what": "UI69-2_m5: independent fill/label replay",
+          "value": {
+            "dE76": [
+              40.1,
+              53.2
+            ],
+            "contrast": 5.05
+          },
+          "limit": "dE76 ≥28 and label contrast ≥4.5",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "UI69-2_m5: pass. MEASURED 1448×1086, ratio 1.3333, minimum measured type 21.2 pt. MEASURED dE76 40.1/53.2 vs reference/drawn seal, label contrast 5.05:1. STATED LR125 normalizes the 96 px floor at width 2048 to 67.9 px on this 1448 px-width draw."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-2_m6 t2: independent boxes6.py replay",
+          "value": "MEASURED 1448×1086, ratio 1.3333; minimum measured type 20.2 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-2_m6: 48×48 pt touch floor: Effect slider 182.5×37.5 pt, Shake slider 182.5×37.5 pt, Flashing toggle 142.9×41.0 pt, Auto stepper 207.2×44.6 pt, Big hits stepper 207.2×44.6 pt, Guide toggle 142.9×41.7 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-2_m6: MEASURED 1448×1086, ratio 1.3333; minimum measured type 20.2 pt. Terminal after the one drawn retake; show draw 2 with its fault."
+    }
+  ]
+}

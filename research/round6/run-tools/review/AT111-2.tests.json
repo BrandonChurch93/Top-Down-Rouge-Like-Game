@@ -1,0 +1,71 @@
+{
+  "tile": "AT111-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:52:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Helm centre and banner upper cloth anchor vs the m2 floor, 1100 px",
+          "value": [
+            0.9,
+            0.9
+          ],
+          "limit": "Both within 60 px",
+          "pass": true
+        },
+        {
+          "what": "Hand-traced body heights, 1100 px",
+          "value": [
+            328.2,
+            325.3
+          ],
+          "limit": "Within 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Two separate ragged haft pieces visible in the two hands across the knee; grounded helm and banner match m2. The bare head, mail and torn cloth are kept in the same camera.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Two separate ragged haft pieces visible in the two hands across the knee; grounded helm and banner match m2. The bare head, mail and torn cloth are kept in the same camera. MEASURED: manually marked helm and banner anchors within 5 px at 1100 width; original/new body heights differ by about 1%; whole body and both props remain in the frame."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Helm centre and banner upper cloth anchor vs the m2 floor, 1100 px",
+          "value": [
+            4.7,
+            2.7
+          ],
+          "limit": "Both within 60 px",
+          "pass": true
+        },
+        {
+          "what": "Hand-traced body heights, 1100 px",
+          "value": [
+            328.2,
+            328.2
+          ],
+          "limit": "Within 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Grounded helm and banner moved to the right-hand m2 placement; low bent Phase III stance and short halberd are unchanged from original m4.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Grounded helm and banner moved to the right-hand m2 placement; low bent Phase III stance and short halberd are unchanged from original m4. MEASURED: manually marked helm and banner anchors within 5 px at 1100 width; original/new body heights differ by about 1%; whole body and both props remain in the frame."
+    }
+  ]
+}

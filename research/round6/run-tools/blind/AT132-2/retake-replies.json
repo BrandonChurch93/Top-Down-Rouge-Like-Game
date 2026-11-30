@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-29T22:58:25-07:00",
+  "key": "B E A C D",
+  "readers": [
+    {
+      "item": "look_developer_b",
+      "tick": true,
+      "note": "Confirming I have neither drawn nor previously reviewed either of these sheets before this request.\nB, E, A, C, D — B crouches at the left behind three translucent chevron telegraph boxes, E bounds horizontally forward mid-leap, A dives downward onto its front paws, C strikes over the bright-red filled third box, and D lies slumped flat in the snow with its tongue out in recovery."
+    },
+    {
+      "item": "look_developer_a",
+      "tick": false,
+      "note": "I confirm I have neither drawn nor reviewed boards 7 and 8; I draw only screens. I looked nothing up.\nE, A, B, C, D. Why: the wolf runs in (E), skids into a crouch (A), the three warning lanes show at its mouth (B), it dashes through as the end segment fills solid (C), and it lies spent with its tongue out (D)."
+    },
+    {
+      "item": "knight_builder_b",
+      "tick": false,
+      "note": "I confirm I have neither drawn nor reviewed either sheet before; I checked my own pounce takes (AT135-1, AT140-1), and these are other bodies.\nB, E, C, A, D. B is the crouch at the lane start with the lane only warned, and E is the stretched leap. C comes in over the lane with the far segment lit. A lands front paws down with the hind legs high, and D lies flat with its tongue out to recover. The body moves steadily right across these."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "tile": "FX11-3",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX11-3_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.35 / 3.34 to 1 (weakest LA2 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "pale head from the starting side at 0%, 50%, 90%",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0.327 / 1.613 / 2.63 L; band past the head 0 px",
+     "limit": "advances; outline fixed",
+     "pass": true
+    },
+    {
+     "what": "lane",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "3.216 x 0.768 L; head stops 0.586 L short of the far rim at 90%",
+     "limit": "boundary holds while the band advances; head inside the locked rim",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Sweeping band with one pale head; no extra arrows",
+     "tick": true,
+     "note": "Looked at all nine cells of FX11-3_c_t1."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX11-3_c_t1."
+  }
+ ]
+}

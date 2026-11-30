@@ -1,0 +1,22 @@
+{
+  "tile": "AT118-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:01:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native replay of takeover_strip_knight.py and independent decode comparison",
+          "value": "MEASURED Ground lengths 2.299–2.304 L; line/ring ratios 0.7655–0.7672. Three directions, −35°, 0°, +35°. Original double-notched cue remains on the old moment; geometry only here. Native spill zero, q92 delivery exact to replay.",
+          "limit": "Length/ring radius 0.77 within one third.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Ground lengths 2.299–2.304 L; line/ring ratios 0.7655–0.7672. Three directions, −35°, 0°, +35°. Original double-notched cue remains on the old moment; geometry only here. Native spill zero, q92 delivery exact to replay."
+    }
+  ]
+}

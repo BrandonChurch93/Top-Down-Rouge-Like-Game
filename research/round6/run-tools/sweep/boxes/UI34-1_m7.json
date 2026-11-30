@@ -1,0 +1,449 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI34-1_m7_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    251,
+    119,
+    452,
+    185
+   ]
+  },
+  {
+   "name": "Tab Sound",
+   "box": [
+    260,
+    278,
+    560,
+    349
+   ]
+  },
+  {
+   "name": "Tab Display",
+   "box": [
+    260,
+    367,
+    560,
+    440
+   ]
+  },
+  {
+   "name": "Tab Danger Marks",
+   "box": [
+    260,
+    456,
+    560,
+    529
+   ]
+  },
+  {
+   "name": "Tab Controls",
+   "box": [
+    260,
+    545,
+    560,
+    618
+   ]
+  },
+  {
+   "name": "Tab Gameplay",
+   "box": [
+    260,
+    633,
+    560,
+    707
+   ]
+  },
+  {
+   "name": "Tab Save",
+   "box": [
+    260,
+    726,
+    560,
+    807
+   ]
+  },
+  {
+   "name": "Take over",
+   "box": [
+    1216,
+    281,
+    1408,
+    345
+   ]
+  },
+  {
+   "name": "Export save code (greyed)",
+   "box": [
+    673,
+    388,
+    1348,
+    464
+   ]
+  },
+  {
+   "name": "Import save code (greyed)",
+   "box": [
+    673,
+    505,
+    1348,
+    582
+   ]
+  },
+  {
+   "name": "Delete save (greyed)",
+   "box": [
+    673,
+    624,
+    1348,
+    700
+   ]
+  },
+  {
+   "name": "Credits",
+   "box": [
+    673,
+    749,
+    1348,
+    824
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Status line (Dusk Knight is open in another tab)",
+   "box": [
+    829,
+    296,
+    1204,
+    332
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Take over label (dark on gold)",
+   "box": [
+    1252,
+    296,
+    1379,
+    332
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Row label (Save status)",
+   "box": [
+    609,
+    295,
+    793,
+    333
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Settings, Save tab, save open in another tab (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The three greyed save buttons are boxed as controls.",
+ "measured": {
+  "pic": "UI34-1_m7",
+  "tile": "UI34-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI34-1_m7_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     251,
+     119,
+     452,
+     185
+    ],
+    "px": [
+     201,
+     66
+    ],
+    "pt": [
+     230.8,
+     75.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Sound",
+    "box": [
+     260,
+     278,
+     560,
+     349
+    ],
+    "px": [
+     300,
+     71
+    ],
+    "pt": [
+     344.5,
+     81.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Display",
+    "box": [
+     260,
+     367,
+     560,
+     440
+    ],
+    "px": [
+     300,
+     73
+    ],
+    "pt": [
+     344.5,
+     83.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Danger Marks",
+    "box": [
+     260,
+     456,
+     560,
+     529
+    ],
+    "px": [
+     300,
+     73
+    ],
+    "pt": [
+     344.5,
+     83.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Controls",
+    "box": [
+     260,
+     545,
+     560,
+     618
+    ],
+    "px": [
+     300,
+     73
+    ],
+    "pt": [
+     344.5,
+     83.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Gameplay",
+    "box": [
+     260,
+     633,
+     560,
+     707
+    ],
+    "px": [
+     300,
+     74
+    ],
+    "pt": [
+     344.5,
+     85.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Tab Save",
+    "box": [
+     260,
+     726,
+     560,
+     807
+    ],
+    "px": [
+     300,
+     81
+    ],
+    "pt": [
+     344.5,
+     93.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Take over",
+    "box": [
+     1216,
+     281,
+     1408,
+     345
+    ],
+    "px": [
+     192,
+     64
+    ],
+    "pt": [
+     220.5,
+     73.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Export save code (greyed)",
+    "box": [
+     673,
+     388,
+     1348,
+     464
+    ],
+    "px": [
+     675,
+     76
+    ],
+    "pt": [
+     775.1,
+     87.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Import save code (greyed)",
+    "box": [
+     673,
+     505,
+     1348,
+     582
+    ],
+    "px": [
+     675,
+     77
+    ],
+    "pt": [
+     775.1,
+     88.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Delete save (greyed)",
+    "box": [
+     673,
+     624,
+     1348,
+     700
+    ],
+    "px": [
+     675,
+     76
+    ],
+    "pt": [
+     775.1,
+     87.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Credits",
+    "box": [
+     673,
+     749,
+     1348,
+     824
+    ],
+    "px": [
+     675,
+     75
+    ],
+    "pt": [
+     775.1,
+     86.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Status line (Dusk Knight is open in another tab)",
+    "box": [
+     829,
+     296,
+     1204,
+     332
+    ],
+    "cap_pt": 27.6,
+    "type_pt": 39.4,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Take over label (dark on gold)",
+    "box": [
+     1252,
+     296,
+     1379,
+     332
+    ],
+    "cap_pt": 26.9,
+    "type_pt": 38.4,
+    "cap_px": 23.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row label (Save status)",
+    "box": [
+     609,
+     295,
+     793,
+     333
+    ],
+    "cap_pt": 26.6,
+    "type_pt": 38.1,
+    "cap_px": 23.2,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Settings, Save tab, save open in another tab (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The three greyed save buttons are boxed as controls."
+ }
+}

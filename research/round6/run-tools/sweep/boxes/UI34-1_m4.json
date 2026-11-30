@@ -1,0 +1,119 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI34-1_m4_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "CANCEL",
+   "box": [
+    460,
+    541,
+    812,
+    628
+   ]
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    860,
+    541,
+    1216,
+    628
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Body line (This removes progress...)",
+   "box": [
+    433,
+    462,
+    1253,
+    502
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Delete local save confirm over Settings (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Settings behind the modal is dimmed and not boxed.",
+ "measured": {
+  "pic": "UI34-1_m4",
+  "tile": "UI34-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI34-1_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "CANCEL",
+    "box": [
+     460,
+     541,
+     812,
+     628
+    ],
+    "px": [
+     352,
+     87
+    ],
+    "pt": [
+     404.2,
+     99.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "CONTINUE",
+    "box": [
+     860,
+     541,
+     1216,
+     628
+    ],
+    "px": [
+     356,
+     87
+    ],
+    "pt": [
+     408.8,
+     99.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Body line (This removes progress...)",
+    "box": [
+     433,
+     462,
+     1253,
+     502
+    ],
+    "cap_pt": 25.3,
+    "type_pt": 36.1,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Delete local save confirm over Settings (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Settings behind the modal is dimmed and not boxed."
+ }
+}

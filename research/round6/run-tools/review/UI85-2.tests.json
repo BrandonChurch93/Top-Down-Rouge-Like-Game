@@ -1,0 +1,23 @@
+{
+  "tile": "UI85-2",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 1: UI85-2_m1_t2. Terminal better: 1 (t1 has exact words & 6-slot HUD rows)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 1: UI85-2_m2_t2. Terminal better: 1 (t1 has exact words & 6-slot HUD rows)."
+    }
+  ]
+}

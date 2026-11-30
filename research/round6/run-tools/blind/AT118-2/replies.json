@@ -1,0 +1,28 @@
+{
+  "board": "r6/blind/AT118-2/board.jpg",
+  "letters": {
+    "A": "AT118-2_m3",
+    "B": "AT27-1_m1",
+    "C": "AT27-2_m1"
+  },
+  "replies": [
+    {
+      "reader": "knight_builder_a",
+      "not_windup": "A",
+      "pass": true,
+      "verbatim": "AT118-2 A is not a wind-up: the axe has dropped low and the floor is clear, unlike the raised axe and marked ground in B or the projected cone in C."
+    },
+    {
+      "reader": "knight_builder_b",
+      "not_windup": "A",
+      "pass": true,
+      "verbatim": "AT118-2: A is NOT a wind-up. It is a heavy, low crouch with the axe hanging and no mark on the ground, which reads as recovery or idle. B (axe overhead with the ring) and C (axe drawn back low with the fan) both show their warning marks, so they are tells."
+    },
+    {
+      "reader": "painter_cd",
+      "not_windup": "A",
+      "pass": true,
+      "verbatim": "AT118-2 blind response: I confirm I did not draw it or review this board/its source order previously, and did not read its key. A is not a wind-up: the axe is resting on the ground with no active cue and the shoulders sag, while B has it cocked high and C looks braced behind the projected cone."
+    }
+  ]
+}

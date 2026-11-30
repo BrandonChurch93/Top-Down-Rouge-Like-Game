@@ -1,0 +1,78 @@
+{
+ "tile": "FX13-1",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX13-1_m1_c_t1: 0 px differ; FX13-1_m2_c_t1: 0 px differ; FX13-1_m3_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.17 / 3.18 to 1 (weakest LA1 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "playable and outer diameter before the phone crop (m1)",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "11.995 and 12.814 L",
+     "limit": "12.00 and 12.80 L, within 2 px (edge pixels counted)",
+     "pass": true
+    },
+    {
+     "what": "changed pixels in the playable centre, all nine cells",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0",
+     "limit": "0 (empty centre)",
+     "pass": true
+    },
+    {
+     "what": "painted pixels within dE00 10 of the danger stroke or fill",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 of 575388 px; nearest dE00 28.3",
+     "limit": "0",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Edges on the band only; centre untouched; band reads on grass, pale stone and dark soil",
+     "tick": true,
+     "note": "Looked at FX13-1_m1/_m2/_m3_c_t1, all three floors."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX13-1_m1_c_t1, FX13-1_m2_c_t1, FX13-1_m3_c_t1."
+  }
+ ]
+}

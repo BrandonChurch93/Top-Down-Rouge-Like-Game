@@ -1,0 +1,1050 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI42-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    49,
+    79,
+    142,
+    148
+   ]
+  },
+  {
+   "name": "Armoury",
+   "box": [
+    595,
+    69,
+    867,
+    154
+   ]
+  },
+  {
+   "name": "Bestiary",
+   "box": [
+    878,
+    72,
+    1120,
+    151
+   ]
+  },
+  {
+   "name": "Achievements",
+   "box": [
+    1133,
+    72,
+    1403,
+    152
+   ]
+  },
+  {
+   "name": "Weapons",
+   "box": [
+    39,
+    249,
+    221,
+    324
+   ]
+  },
+  {
+   "name": "Evolved Forms",
+   "box": [
+    225,
+    249,
+    423,
+    322
+   ]
+  },
+  {
+   "name": "Relics",
+   "box": [
+    430,
+    250,
+    577,
+    321
+   ]
+  },
+  {
+   "name": "Fusions",
+   "box": [
+    584,
+    250,
+    739,
+    321
+   ]
+  },
+  {
+   "name": "Weapon slot 1: Greatsword",
+   "box": [
+    38,
+    368,
+    176,
+    541
+   ]
+  },
+  {
+   "name": "Weapon slot 2: Knight's Lance",
+   "box": [
+    184,
+    368,
+    310,
+    541
+   ]
+  },
+  {
+   "name": "Weapon slot 3: Spiked Flail",
+   "box": [
+    317,
+    368,
+    445,
+    541
+   ]
+  },
+  {
+   "name": "Weapon slot 4: Longbow",
+   "box": [
+    453,
+    368,
+    580,
+    541
+   ]
+  },
+  {
+   "name": "Weapon slot 5: Fireball",
+   "box": [
+    588,
+    368,
+    715,
+    541
+   ]
+  },
+  {
+   "name": "Weapon slot 6: Frost Horn",
+   "box": [
+    38,
+    559,
+    176,
+    732
+   ]
+  },
+  {
+   "name": "Weapon slot 7: Iron Bulwark",
+   "box": [
+    184,
+    559,
+    310,
+    732
+   ]
+  },
+  {
+   "name": "Weapon slot 8: Thunder Bell",
+   "box": [
+    317,
+    559,
+    445,
+    732
+   ]
+  },
+  {
+   "name": "Weapon slot 9: Censer",
+   "box": [
+    453,
+    559,
+    580,
+    732
+   ]
+  },
+  {
+   "name": "Weapon slot 10: Vine Whip",
+   "box": [
+    588,
+    559,
+    715,
+    732
+   ]
+  },
+  {
+   "name": "Weapon slot 11: unrevealed lock",
+   "box": [
+    38,
+    750,
+    176,
+    932
+   ]
+  },
+  {
+   "name": "Weapon slot 12: unrevealed lock",
+   "box": [
+    184,
+    750,
+    310,
+    932
+   ]
+  },
+  {
+   "name": "Weapon slot 13: unrevealed lock",
+   "box": [
+    317,
+    750,
+    445,
+    932
+   ]
+  },
+  {
+   "name": "Weapon slot 14: unrevealed lock",
+   "box": [
+    453,
+    750,
+    580,
+    932
+   ]
+  },
+  {
+   "name": "Weapon slot 15: unrevealed lock",
+   "box": [
+    588,
+    750,
+    715,
+    932
+   ]
+  },
+  {
+   "name": "Index scroll up arrow",
+   "box": [
+    723,
+    354,
+    748,
+    382
+   ]
+  },
+  {
+   "name": "Index scroll thumb",
+   "box": [
+    726,
+    382,
+    746,
+    482
+   ]
+  },
+  {
+   "name": "Index scroll down arrow",
+   "box": [
+    723,
+    928,
+    748,
+    960
+   ]
+  },
+  {
+   "name": "Whetstone recipe link",
+   "box": [
+    1024,
+    536,
+    1155,
+    668
+   ]
+  },
+  {
+   "name": "Crimson Oath recipe link",
+   "box": [
+    1233,
+    536,
+    1382,
+    668
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ARMOURY tab label",
+   "box": [
+    646,
+    93,
+    816,
+    131
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolved Forms section tab label",
+   "box": [
+    236,
+    268,
+    414,
+    304
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon class tag",
+   "box": [
+    1176,
+    305,
+    1246,
+    338
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolution recipe heading",
+   "box": [
+    995,
+    472,
+    1221,
+    506
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Smallest body description line",
+   "box": [
+    1093,
+    405,
+    1340,
+    437
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Smallest evolution item caption (Whetstone)",
+   "box": [
+    1025,
+    671,
+    1160,
+    703
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Evolution condition (Rank 5 and a chest)",
+   "box": [
+    988,
+    772,
+    1228,
+    804
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Lock status caption",
+   "box": [
+    990,
+    885,
+    1170,
+    920
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Found on Borderland Keep condition",
+   "box": [
+    990,
+    929,
+    1398,
+    964
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Armoury, early save and an unrevealed weapon. The selected-item portrait, lock/guidance plate and recipe operators are display only. Framed partner/results are linked targets; selected-item repeat is not a separate link. Index thumb measured; framed up/down scroll arrows measured individually.",
+ "measured": {
+  "pic": "UI42-2_m1",
+  "tile": "UI42-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI42-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     49,
+     79,
+     142,
+     148
+    ],
+    "px": [
+     93,
+     69
+    ],
+    "pt": [
+     65.8,
+     48.8
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Armoury",
+    "box": [
+     595,
+     69,
+     867,
+     154
+    ],
+    "px": [
+     272,
+     85
+    ],
+    "pt": [
+     192.4,
+     60.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Bestiary",
+    "box": [
+     878,
+     72,
+     1120,
+     151
+    ],
+    "px": [
+     242,
+     79
+    ],
+    "pt": [
+     171.1,
+     55.9
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Achievements",
+    "box": [
+     1133,
+     72,
+     1403,
+     152
+    ],
+    "px": [
+     270,
+     80
+    ],
+    "pt": [
+     190.9,
+     56.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapons",
+    "box": [
+     39,
+     249,
+     221,
+     324
+    ],
+    "px": [
+     182,
+     75
+    ],
+    "pt": [
+     128.7,
+     53.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Evolved Forms",
+    "box": [
+     225,
+     249,
+     423,
+     322
+    ],
+    "px": [
+     198,
+     73
+    ],
+    "pt": [
+     140.0,
+     51.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Relics",
+    "box": [
+     430,
+     250,
+     577,
+     321
+    ],
+    "px": [
+     147,
+     71
+    ],
+    "pt": [
+     104.0,
+     50.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Fusions",
+    "box": [
+     584,
+     250,
+     739,
+     321
+    ],
+    "px": [
+     155,
+     71
+    ],
+    "pt": [
+     109.6,
+     50.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 1: Greatsword",
+    "box": [
+     38,
+     368,
+     176,
+     541
+    ],
+    "px": [
+     138,
+     173
+    ],
+    "pt": [
+     97.6,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 2: Knight's Lance",
+    "box": [
+     184,
+     368,
+     310,
+     541
+    ],
+    "px": [
+     126,
+     173
+    ],
+    "pt": [
+     89.1,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 3: Spiked Flail",
+    "box": [
+     317,
+     368,
+     445,
+     541
+    ],
+    "px": [
+     128,
+     173
+    ],
+    "pt": [
+     90.5,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 4: Longbow",
+    "box": [
+     453,
+     368,
+     580,
+     541
+    ],
+    "px": [
+     127,
+     173
+    ],
+    "pt": [
+     89.8,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 5: Fireball",
+    "box": [
+     588,
+     368,
+     715,
+     541
+    ],
+    "px": [
+     127,
+     173
+    ],
+    "pt": [
+     89.8,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 6: Frost Horn",
+    "box": [
+     38,
+     559,
+     176,
+     732
+    ],
+    "px": [
+     138,
+     173
+    ],
+    "pt": [
+     97.6,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 7: Iron Bulwark",
+    "box": [
+     184,
+     559,
+     310,
+     732
+    ],
+    "px": [
+     126,
+     173
+    ],
+    "pt": [
+     89.1,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 8: Thunder Bell",
+    "box": [
+     317,
+     559,
+     445,
+     732
+    ],
+    "px": [
+     128,
+     173
+    ],
+    "pt": [
+     90.5,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 9: Censer",
+    "box": [
+     453,
+     559,
+     580,
+     732
+    ],
+    "px": [
+     127,
+     173
+    ],
+    "pt": [
+     89.8,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 10: Vine Whip",
+    "box": [
+     588,
+     559,
+     715,
+     732
+    ],
+    "px": [
+     127,
+     173
+    ],
+    "pt": [
+     89.8,
+     122.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 11: unrevealed lock",
+    "box": [
+     38,
+     750,
+     176,
+     932
+    ],
+    "px": [
+     138,
+     182
+    ],
+    "pt": [
+     97.6,
+     128.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 12: unrevealed lock",
+    "box": [
+     184,
+     750,
+     310,
+     932
+    ],
+    "px": [
+     126,
+     182
+    ],
+    "pt": [
+     89.1,
+     128.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 13: unrevealed lock",
+    "box": [
+     317,
+     750,
+     445,
+     932
+    ],
+    "px": [
+     128,
+     182
+    ],
+    "pt": [
+     90.5,
+     128.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 14: unrevealed lock",
+    "box": [
+     453,
+     750,
+     580,
+     932
+    ],
+    "px": [
+     127,
+     182
+    ],
+    "pt": [
+     89.8,
+     128.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Weapon slot 15: unrevealed lock",
+    "box": [
+     588,
+     750,
+     715,
+     932
+    ],
+    "px": [
+     127,
+     182
+    ],
+    "pt": [
+     89.8,
+     128.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Index scroll up arrow",
+    "box": [
+     723,
+     354,
+     748,
+     382
+    ],
+    "px": [
+     25,
+     28
+    ],
+    "pt": [
+     17.7,
+     19.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Index scroll thumb",
+    "box": [
+     726,
+     382,
+     746,
+     482
+    ],
+    "px": [
+     20,
+     100
+    ],
+    "pt": [
+     14.1,
+     70.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Index scroll down arrow",
+    "box": [
+     723,
+     928,
+     748,
+     960
+    ],
+    "px": [
+     25,
+     32
+    ],
+    "pt": [
+     17.7,
+     22.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Whetstone recipe link",
+    "box": [
+     1024,
+     536,
+     1155,
+     668
+    ],
+    "px": [
+     131,
+     132
+    ],
+    "pt": [
+     92.6,
+     93.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Crimson Oath recipe link",
+    "box": [
+     1233,
+     536,
+     1382,
+     668
+    ],
+    "px": [
+     149,
+     132
+    ],
+    "pt": [
+     105.4,
+     93.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "ARMOURY tab label",
+    "box": [
+     646,
+     93,
+     816,
+     131
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolved Forms section tab label",
+    "box": [
+     236,
+     268,
+     414,
+     304
+    ],
+    "cap_pt": 15.4,
+    "type_pt": 22.0,
+    "cap_px": 21.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon class tag",
+    "box": [
+     1176,
+     305,
+     1246,
+     338
+    ],
+    "cap_pt": 14.3,
+    "type_pt": 20.4,
+    "cap_px": 20.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolution recipe heading",
+    "box": [
+     995,
+     472,
+     1221,
+     506
+    ],
+    "cap_pt": 15.4,
+    "type_pt": 22.0,
+    "cap_px": 21.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Smallest body description line",
+    "box": [
+     1093,
+     405,
+     1340,
+     437
+    ],
+    "cap_pt": 14.9,
+    "type_pt": 21.2,
+    "cap_px": 21.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Smallest evolution item caption (Whetstone)",
+    "box": [
+     1025,
+     671,
+     1160,
+     703
+    ],
+    "cap_pt": 13.7,
+    "type_pt": 19.6,
+    "cap_px": 19.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Evolution condition (Rank 5 and a chest)",
+    "box": [
+     988,
+     772,
+     1228,
+     804
+    ],
+    "cap_pt": 14.9,
+    "type_pt": 21.2,
+    "cap_px": 21.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Lock status caption",
+    "box": [
+     990,
+     885,
+     1170,
+     920
+    ],
+    "cap_pt": 15.6,
+    "type_pt": 22.2,
+    "cap_px": 22.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Found on Borderland Keep condition",
+    "box": [
+     990,
+     929,
+     1398,
+     964
+    ],
+    "cap_pt": 15.6,
+    "type_pt": 22.2,
+    "cap_px": 22.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Index scroll up arrow",
+   "Index scroll thumb",
+   "Index scroll down arrow"
+  ],
+  "pass": false,
+  "notes": "Armoury, early save and an unrevealed weapon. The selected-item portrait, lock/guidance plate and recipe operators are display only. Framed partner/results are linked targets; selected-item repeat is not a separate link. Index thumb measured; framed up/down scroll arrows measured individually."
+ }
+}

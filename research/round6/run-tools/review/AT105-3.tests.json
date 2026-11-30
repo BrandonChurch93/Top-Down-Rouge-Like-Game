@@ -1,0 +1,41 @@
+{
+  "tile": "AT105-3",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native plate replay at exact pixel scale",
+          "value": "Shockwave R 3.003 L, 0/50/100% tells and six pale neutral tangential dashes at three 5.78 L rim entry locations.",
+          "limit": "Shockwave R 3.0 L ±5%; correct fill; grey/pale marks at the three rim entries.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: the AT_plates_rev2_knight.py --written-fault replay and delivered t4 show two pale grey dashes at each of three inner rim locations. The R 3.003 L Shockwave and 0/50/100% tell stages pass."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Hand-marked stone width m5, m6, m7 in scale-matched pixel crops",
+          "value": [
+            140,
+            143,
+            128
+          ],
+          "limit": "Each within 15% of m5",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "One same-size mossy block under hind claws at m6 and gripped above floor at m7. No visible body, wing, camera, shadow or floor shift."
+    }
+  ],
+  "at": "2026-11-29T23:53:54-07:00"
+}

@@ -1,0 +1,36 @@
+{
+  "tile": "EN121-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:36:52-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Rebuilt same-floor named cue check",
+          "value": [
+            19,
+            124
+          ],
+          "limit": "Patch at least 12 px",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/648343",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px with the eye shared, strongest peak rises about 7–8 px above selected EN110-2. At least three separable golden peaks, two talon grips on the drum and both wing tips complete.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: At 148 px with the eye shared, strongest peak rises about 7–8 px above selected EN110-2. At least three separable golden peaks, two talon grips on the drum and both wing tips complete. Zero near-danger of 648343 body pixels."
+    }
+  ]
+}

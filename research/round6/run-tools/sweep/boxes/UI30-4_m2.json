@@ -1,0 +1,120 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI30-4_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1675,
+    49,
+    1738,
+    108
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "HUD Level 21",
+   "box": [
+    191,
+    65,
+    272,
+    88
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    181,
+    120,
+    215,
+    129
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "in-run HUD, level-up glow",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI30-4_m2",
+  "tile": "UI30-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI30-4_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1675,
+     49,
+     1738,
+     108
+    ],
+    "px": [
+     63,
+     59
+    ],
+    "pt": [
+     29.1,
+     27.2
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "HUD Level 21",
+    "box": [
+     191,
+     65,
+     272,
+     88
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     181,
+     120,
+     215,
+     129
+    ],
+    "cap_pt": 2.8,
+    "type_pt": 4.0,
+    "cap_px": 6.1,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Pause",
+   "HUD Level 21",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "in-run HUD, level-up glow"
+ }
+}

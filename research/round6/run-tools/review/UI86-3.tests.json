@@ -1,0 +1,89 @@
+{
+  "tile": "UI86-3",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-3_m1_t2 (PASS)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-3_m2_t2 (fault better: 2)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-3_m3_c_t2 (fault better: 2), UI86-3_plate2_t2 (fault better: 2)."
+    },
+    {
+      "n": 4,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "32.8 x 32.3 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-3_m4_c_t2"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Take 1 kept on file; take 2 passes the entry's Change (UI86-3_m4_c_t2 straight ribbon and three shard rays, ratio 0.4615). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 5,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "32.8 x 36.4 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-3_m5_c_t2"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Take 1 kept on file; take 2 passes the entry's Change (UI86-3_m5_c_t2 ribbon and open ring/embers, ratio 0.4615). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 6,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-3_m6_t2 (fault better: 2), UI86-3_plate1_t1 (PASS)."
+    },
+    {
+      "n": 7,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-3_m7_t2 (PASS)."
+    },
+    {
+      "n": 8,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-3 entry 8 label/caption (no new picture required)."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "tile": "PL-PR7",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:13 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Registered dimensions at native phone scale and near-danger source count",
+          "value": "MEASURED primary dimensions in tile order: 82, 43, 125, 193, 193 and 48 px. Alpha-tight W×H: 51×82, 43×33, 125×113, 193×118, 193×86, 48×55. No angles specified for these six primary axes. Source danger counts all zero.",
+          "limit": "Six 1179 × 2556 views, primary footprints within 2 px",
+          "pass": true,
+          "notes": "Reran the author's module with output redirected to scratch; remeasured clean source alpha and danger pixels. The delivered plate matches the reconstructed layout apart from normal lossy WebP error."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Hide labels and guides: all six must be found and named, with no neutral item sorted as danger in greyscale.",
+          "tick": true,
+          "note": "Identified standing stone, mushroom cluster, vine arch, lily pool edge, silver-barked root, and bluebell/moss decal at native scale. None reads as a danger mark."
+        }
+      ],
+      "build": [],
+      "line": "Six 1179×2556 views, recomputed exact primary extents 82/43/125/193/193/48 px and zero danger on each source. Native label-free crop keeps all six neutral."
+    }
+  ]
+}

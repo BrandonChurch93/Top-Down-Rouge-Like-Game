@@ -1,0 +1,199 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI25-3_m3_t2.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    703,
+    191,
+    833,
+    233
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    771,
+    59,
+    835,
+    119
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip label",
+   "box": [
+    729,
+    198,
+    811,
+    227
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    73,
+    75,
+    148,
+    99
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 2 504",
+   "box": [
+    789,
+    134,
+    833,
+    156
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Spiked Flail + Fireball",
+   "box": [
+    237,
+    854,
+    576,
+    899
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion result card",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI25-3_m3",
+  "tile": "UI25-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI25-3_m3_t2.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     703,
+     191,
+     833,
+     233
+    ],
+    "px": [
+     130,
+     42
+    ],
+    "pt": [
+     60.0,
+     19.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     771,
+     59,
+     835,
+     119
+    ],
+    "px": [
+     64,
+     60
+    ],
+    "pt": [
+     29.5,
+     27.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip label",
+    "box": [
+     729,
+     198,
+     811,
+     227
+    ],
+    "cap_pt": 8.0,
+    "type_pt": 11.4,
+    "cap_px": 17.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     73,
+     75,
+     148,
+     99
+    ],
+    "cap_pt": 7.0,
+    "type_pt": 10.0,
+    "cap_px": 15.2,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 2 504",
+    "box": [
+     789,
+     134,
+     833,
+     156
+    ],
+    "cap_pt": 5.4,
+    "type_pt": 7.7,
+    "cap_px": 11.7,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Spiked Flail + Fireball",
+    "box": [
+     237,
+     854,
+     576,
+     899
+    ],
+    "cap_pt": 11.1,
+    "type_pt": 15.8,
+    "cap_px": 24.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip",
+   "Pause",
+   "HUD Level 21",
+   "HUD kills 2 504"
+  ],
+  "pass": false,
+  "notes": "fusion result card"
+ }
+}

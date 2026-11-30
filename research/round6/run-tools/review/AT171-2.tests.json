@@ -1,0 +1,111 @@
+{
+  "tile": "AT171-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:56:08-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exterior mean RGB difference versus exact Round 5 clean moments",
+          "value": [
+            1.27,
+            5.975
+          ],
+          "limit": "each <=6 of 255",
+          "pass": true
+        },
+        {
+          "what": "Near-danger pixels inside lane-and-guards mask",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "all 0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "inside it no pixel is in the danger-colour mask (`research/round6/tools/danger_check.py`) and no pale see-through figure remains (a reviewer ticks).",
+          "tick": true,
+          "note": "Both cleared moments contain no pale see-through figure. Retake m1 passes against Round 5 m1 t1; m2 t1 remains the selected pass against Round 5 m2 t2."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: exterior MAD 1.27, 5.975 of 255 and zero mask danger. Both cleared moments contain no pale see-through figure. Retake m1 passes against Round 5 m1 t1; m2 t1 remains the selected pass against Round 5 m2 t2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Inclusive inner ring / guard row / clear aisle",
+          "value": [
+            1157,
+            116,
+            193
+          ],
+          "limit": "1157±2, 116±3%, 193±3%",
+          "pass": true
+        },
+        {
+          "what": "State 3 guards / guards in aisle / wall touches per state",
+          "value": [
+            6,
+            0,
+            2,
+            2,
+            2,
+            2
+          ],
+          "limit": "6, 0, 2 in each state",
+          "pass": true
+        },
+        {
+          "what": "Mark-layer near danger behind row (state 3) / anywhere in fade (state 4)",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "both 0",
+          "pass": true
+        },
+        {
+          "what": "Flattened clean near danger in same regions, excluding KN1-1 cut-out by its alpha",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "both 0",
+          "pass": true
+        },
+        {
+          "what": "KN1-1 inherited rider near-danger in clean fade and exact #CD2449",
+          "value": [
+            62,
+            0
+          ],
+          "limit": "report separately per root ruling",
+          "pass": true
+        },
+        {
+          "what": "Guard-layer near danger after measuring all painted alpha in all states",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "No guard uses a danger-colour or elite rim; the lane stays behind no marching guard and is absent in the last state.",
+          "tick": true,
+          "note": "Neutral guard source colours and fade. The row remains wall-to-wall on either side of an open centre aisle; mark clears in final state."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 1157 px inner ring, 116 px row, 193 px clear aisle, six guards and two wall contacts in all four states. Zero prohibited danger on the mark and flattened plate after excluding the unchanged KN1-1 rider by alpha (root’s ruling). Inherited rider: 62 near-danger pixels in fade, zero exact #CD2449; rider stays."
+    }
+  ]
+}

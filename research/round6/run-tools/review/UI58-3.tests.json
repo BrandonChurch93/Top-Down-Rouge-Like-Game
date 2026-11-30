@@ -1,0 +1,172 @@
+{
+  "tile": "UI58-3",
+  "by": "painter_ef",
+  "at": "10:55 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "12.43:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [52.6, 52.6], True), ('Reroll', [146.7, 44.3], False), ('Hold', [146.7, 44.3], False), ('Banish', [146.7, 44.3], False), ('Skip', [146.7, 44.3], False)]; text=[('Card 1 title', 9.0, False), ('Card 1 stats', 7.4, False), ('Helper caption', 11.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": false,
+          "note": "Faulted on tool button touch height and card text size."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2, better: 2): shape PASS, touch 48.4 pt PASS; Reroll sub-line 9.4 pt (< 11 pt)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "10.64:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [52.6, 52.6], True), ('Reroll', [146.7, 44.3], False), ('Hold', [146.7, 44.3], False), ('Banish', [146.7, 44.3], False), ('Skip', [146.7, 44.3], False)]; text=[('Card 1 title', 7.9, False), ('Card 1 stats', 8.1, False), ('Helper caption', 11.2, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": false,
+          "note": "Faulted on tool button touch height and card text size."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2, better: 2): shape PASS, touch 48.4 pt PASS; 'Used this run.' 5.3 pt (< 11 pt)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "11.33:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [52.6, 52.6], True), ('Reroll', [169.7, 41.5], False), ('Hold', [169.7, 41.5], False), ('Banish', [169.7, 41.5], False), ('Skip', [169.7, 41.5], False)]; text=[('Card 1 title', 9.4, False), ('Card 1 body', 8.4, False), ('Helper caption', 11.3, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": false,
+          "note": "Faulted on tool buttons, card text, and 1-row build strip."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2, better: 2): shape PASS, touch 51.7 pt PASS, 1-row build strip fixed; sub-line 10.0 pt (< 11 pt)."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "12.16:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [52.6, 52.6], True), ('Reroll', [164.2, 57.2], True), ('Hold', [164.2, 57.2], True), ('Banish', [164.2, 57.2], True), ('Skip', [164.2, 57.2], True)]; text=[('Card name Heal', 5.9, False), ('Card body Heal', 14.1, True), ('Helper caption', 12.5, True)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": true,
+          "note": "Shape 0.4615 PASS, Pause 52.6 pt PASS, buttons 57.2 pt PASS, WCAG 12.16:1 PASS, 6+6 build strip clean; visual 'Heal' title matches 'Gold' (~45 px / ~20 pt, boxes6 snapped thin badge border)."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI58-3_m4_t1 \u2014 Shape 0.4615 PASS, Pause 52.6 pt PASS, buttons 57.2 pt PASS, WCAG 12.16:1 PASS, 6+6 build strip clean; visual 'Heal' title matches 'Gold' (~45 px / ~20 pt, boxes6 snapped thin badge border)."
+    },
+    {
+      "n": 5,
+      "result": "fault",
+      "code": [
+        {
+          "what": "WCAG 1.4.3 item name fill vs card ground contrast",
+          "value": "10.86:1",
+          "limit": ">= 4.5:1",
+          "pass": true
+        },
+        {
+          "what": "frame shape (width/height)",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 within 0.005",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('Pause', [52.6, 52.6], True), ('Reroll', [146.7, 44.3], False), ('Hold', [146.7, 44.3], False), ('Banish', [146.7, 44.3], False), ('Skip', [146.7, 44.3], False), ('Modal Banish', [135.6, 41.5], False), ('Modal Cancel', [136.5, 41.5], False)]; text=[('Card 1 title', 11.6, True), ('Card 1 stats', 8.0, False), ('Helper caption', 10.5, False)]",
+          "limit": "48x48 pt mobile touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Dark-ink parchment cards, 6+6 build strip, clean copy",
+          "tick": false,
+          "note": "Faulted on tool/modal button touch height and small text."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2, better: 2): shape PASS, text 13.8 pt PASS; touch 44.7-47.5 pt (< 48 pt)."
+    }
+  ]
+}

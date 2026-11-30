@@ -1,0 +1,23 @@
+{
+  "tile": "AT174-3",
+  "by": "painter_ef",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (join-by-code, lossless-join): AT174-3_m15_c_t2 \u2014 border 0.00 by join: the floor outside the body is Round 5 m5's own pixels; the generator's own border measured 12.48. 200% check clean."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT174-3 captions verified by AT174-3_captions.py check (15/15 exact AT84-3 Print lines, 0 'Time not supplied')."
+    }
+  ]
+}

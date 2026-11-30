@@ -1,0 +1,22 @@
+{
+  "tile": "AT95-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:10:31-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_c.py replay against delivered clean",
+          "value": "MEASURED Four S keys have pixel-identical footprints, 43,944 changed pixels each, 26,923 exact live fill pixels each. R1 equals bare floor and has zero exact fill. Kept shield poses are not redrawn. Lossless clean decode equals native (zero differing RGB pixels).",
+          "limit": "Fixed visible 1.25 L/90° fan on S1–S4; none on R1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Four S keys have pixel-identical footprints, 43,944 changed pixels each, 26,923 exact live fill pixels each. R1 equals bare floor and has zero exact fill. Kept shield poses are not redrawn. Lossless clean decode equals native (zero differing RGB pixels)."
+    }
+  ]
+}

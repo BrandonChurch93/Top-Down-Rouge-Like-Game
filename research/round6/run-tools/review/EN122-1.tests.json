@@ -1,0 +1,52 @@
+{
+  "tile": "EN122-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            451,
+            603
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest named grey patch at 148/178 px",
+          "value": [
+            1491,
+            2613
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px tick a horn rooted at each skull and one continuous chain winding; require a 2 px wide by 6 px long gap between each horn cluster and the club.",
+          "tick": false,
+          "note": "MEASURED: t2 raises the club and improves clearance. Roots and continuous chain are visible. The nearer/right horn cluster pinches into the club underside; not a clear 2×6 channel for both clusters. Terminal, better t2."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 raises the club and improves clearance. Roots and continuous chain are visible. The nearer/right horn cluster pinches into the club underside; not a clear 2×6 channel for both clusters. Terminal, better t2."
+    }
+  ]
+}

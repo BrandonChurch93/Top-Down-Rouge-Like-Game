@@ -1,0 +1,118 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI22-4_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    78,
+    712,
+    306,
+    790
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip",
+   "box": [
+    183,
+    724,
+    265,
+    772
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+90",
+   "box": [
+    1634,
+    722,
+    1722,
+    772
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "HUD behind the dimmed overlay not live. Skip at the same place in m1 to m4 (strip view).",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-4_m4",
+  "tile": "UI22-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI22-4_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     78,
+     712,
+     306,
+     790
+    ],
+    "px": [
+     228,
+     78
+    ],
+    "pt": [
+     105.2,
+     36.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip",
+    "box": [
+     183,
+     724,
+     265,
+     772
+    ],
+    "cap_pt": 12.6,
+    "type_pt": 17.9,
+    "cap_px": 27.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+90",
+    "box": [
+     1634,
+     722,
+     1722,
+     772
+    ],
+    "cap_pt": 14.8,
+    "type_pt": 21.1,
+    "cap_px": 32.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip"
+  ],
+  "pass": false,
+  "notes": "HUD behind the dimmed overlay not live. Skip at the same place in m1 to m4 (strip view)."
+ }
+}

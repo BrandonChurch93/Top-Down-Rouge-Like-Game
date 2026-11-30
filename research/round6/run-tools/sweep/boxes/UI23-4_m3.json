@@ -1,0 +1,173 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI23-4_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    303,
+    725,
+    547,
+    798
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1677,
+    50,
+    1734,
+    105
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Rank 3 to 4",
+   "box": [
+    860,
+    419,
+    989,
+    446
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    175,
+    63,
+    257,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 2,504",
+   "box": [
+    1589,
+    63,
+    1648,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "chest reveal, five items",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI23-4_m3",
+  "tile": "UI23-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI23-4_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     303,
+     725,
+     547,
+     798
+    ],
+    "px": [
+     244,
+     73
+    ],
+    "pt": [
+     112.6,
+     33.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1677,
+     50,
+     1734,
+     105
+    ],
+    "px": [
+     57,
+     55
+    ],
+    "pt": [
+     26.3,
+     25.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Rank 3 to 4",
+    "box": [
+     860,
+     419,
+     989,
+     446
+    ],
+    "cap_pt": 8.6,
+    "type_pt": 12.3,
+    "cap_px": 18.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     175,
+     63,
+     257,
+     90
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 2,504",
+    "box": [
+     1589,
+     63,
+     1648,
+     90
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip",
+   "Pause",
+   "HUD Level 21"
+  ],
+  "pass": false,
+  "notes": "chest reveal, five items"
+ }
+}

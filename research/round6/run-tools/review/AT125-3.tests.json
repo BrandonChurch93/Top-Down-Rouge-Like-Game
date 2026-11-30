@@ -1,0 +1,34 @@
+{
+  "tile": "AT125-3",
+  "by": "painter_ef",
+  "at": "09:30 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "cyan gem pixels in edited ring patch (m1 / m2)",
+          "value": "0 / 0 (402 / 430 before)",
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "preserved end-ring horizontal radius (m1 / m2)",
+          "value": "0.914 L / 1.086 L",
+          "limit": "1.20 L within a third (0.80-1.60 L)",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Blue gem painted out seamlessly; body, floor and ring untouched",
+          "tick": true,
+          "note": "Verified on AT125-3_m1_c_t1 and AT125-3_m2_c_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT125-3_m1_c_t1 and AT125-3_m2_c_t1 (0 cyan gem px, ring 0.914/1.086 L)."
+    }
+  ]
+}

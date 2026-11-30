@@ -1,0 +1,77 @@
+{
+  "tile": "AT136-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:30:22-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent front-width/body estimates for m2/m3",
+          "value": [
+            1.06,
+            0.93
+          ],
+          "limit": "0.729–0.891",
+          "pass": false
+        },
+        {
+          "what": "Lee overlay",
+          "value": "MEASURED: no fitted overlay on terminal poses; 1.5 L documented only on the separate card plate.",
+          "limit": "width matches slab within 5 px",
+          "pass": false
+        },
+        {
+          "what": "m1 t2 front face / body length; native-equivalent hand tags",
+          "value": "MEASURED approx. 105 px face; 0.424 face/body. Card 1.5 L projects to approx. 200 px at this pose's scale (0.81 of body).",
+          "limit": "Face/body 0.729–0.891; lee overlay equals face within 5 px",
+          "pass": false
+        },
+        {
+          "what": "m2 t2 front face / body length; native-equivalent hand tags",
+          "value": "MEASURED approx. 63 px face; 0.179 face/body. Card 1.5 L projects to approx. 284 px at this pose's scale (0.81 of body).",
+          "limit": "Face/body 0.729–0.891; lee overlay equals face within 5 px",
+          "pass": false
+        },
+        {
+          "what": "m3 t2 front face / body length; native-equivalent hand tags",
+          "value": "MEASURED approx. 113 px face; 0.333 face/body. Card 1.5 L projects to approx. 274 px at this pose's scale (0.81 of body).",
+          "limit": "Face/body 0.729–0.891; lee overlay equals face within 5 px",
+          "pass": false
+        },
+        {"what":"m4 t2 front/body and card comparator at drawn scale", "value":"MEASURED at width 500 px: face 76 px / body 104–109 px = 0.697–0.731; native-equivalent face approx. 254 px vs 282–295 px (1.5 L).", "limit":"0.729–0.891 and matched lee within 5 px", "pass":false},
+        {"what":"Separate canonical card-size LA7 plate t2 (not a fit)", "value":"MEASURED: Round 4 LA7 Clean native crop (700,350)-(956,542) has zero RGB difference. BY CODE: python3 r6/code/AT136-1_lee_knight.py --canonical. Raw PNG matches byte-for-byte and q92 output decodes identically after matching encoder. 20 px at 40/3 px per L = 1.500 L; rail endpoints 0.37 px inside the 6 L wall. Zero changes outside the overlay mask or within dry core.", "limit":"Card geometry only, 1.5 L with one-pixel ivory rails to wall", "pass":true}
+      ],
+      "reviewer": [
+        {
+          "item": "m1 named B3 tell pose",
+          "tick": false,
+          "note": "Raised empty fists in AT45-1 m1; take crouches holding slab."
+        },
+        {
+          "item": "m3 kept band state",
+          "tick": false,
+          "note": "Exact AT45-1 m3 has no live ring; take paints one."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: all four poses better t2 terminal; t2 m4 restores both-fists reaction and clear moss. Face widths do not pass, nor does the matched-lee test. No new lee fitted; m1/m2 baked ivory strokes are shown as drawn and named under the moments. The separate 1.5 L card geometry plate passes only its own geometry replay. Flag lee-at-card-size."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Read table Print column for exact AT45-1 rows; diff against moments[].time in r6/notes/AT136.json",
+          "value": "MEASURED 4/4 exact: Tell 1.0 s; Strike 1.0 s; Recovery 0.8 s; Opening 1.5 s, reaction. No Time not supplied.",
+          "limit": "All four literal Print strings",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 4/4 read back exactly from research/round6/caption-times.md, rows 81–84."
+    }
+  ]
+}

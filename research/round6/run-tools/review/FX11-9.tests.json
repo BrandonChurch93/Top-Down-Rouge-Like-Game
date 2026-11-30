@@ -1,0 +1,86 @@
+{
+ "tile": "FX11-9",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX11-9_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.33 / 3.34 to 1 (weakest LA2 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "inner and outer limits",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0.987 to 6.013 L",
+     "limit": "card 1 to 6 L, within 2 px (edge pixels counted)",
+     "pass": true
+    },
+    {
+     "what": "safe wedge angle, by radius (1.5, 2.0, 2.5, 3.0, 3.5 L)",
+     "tool": "root, wedge by radius",
+     "command": "r6/tests/FX11-8_FX11-9_wedge_by_radius_root.json",
+     "value": "69.68 to 69.78 degrees; 68 whole one-degree bins empty (236 to 304)",
+     "limit": "card 70 degrees, within 1 px of edge at each side",
+     "pass": true
+    },
+    {
+     "what": "changed pixels inside the safe wedge, all nine cells",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 of 86076 px",
+     "limit": "0",
+     "pass": true
+    },
+    {
+     "what": "radial sweep radius at 0%, 50%, 90%",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "1.633 / 3.489 / 4.974 L (authored [1.644, 3.5, 4.985])",
+     "limit": "travels outward along the radial path",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Wedge sides carry the paired edge; the wedge itself is bare floor on all three keys",
+     "tick": true,
+     "note": "Looked at all nine cells of FX11-9_c_t1."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX11-9_c_t1."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI49-2_t1.webp",
+ "shown_crop": null,
+ "controls": [],
+ "text": [],
+ "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI49-2",
+  "tile": "UI49-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI49-2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   2048,
+   1536
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 96.0,
+  "text_floor_cap_px": 15.4,
+  "touched": true,
+  "controls": [],
+  "text": [],
+  "fails": [],
+  "pass": true,
+  "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls"
+ }
+}

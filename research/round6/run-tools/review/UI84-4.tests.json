@@ -1,0 +1,35 @@
+{
+  "tile": "UI84-4",
+  "by": "painter_ef",
+  "at": "11:19 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Lockout line removed, 0 outside changes",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI84-4_m1_t1): false lockout line removed cleanly."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Fusion mount gain lines enlarged, two distinct cut-outs, lockout rules >=14 pt, boxes6 fails=[].",
+          "tick": true,
+          "note": "Verified on take 2."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI84-4_m2_t2): Fusion mount gain lines enlarged, two distinct cut-outs, lockout rules >=14 pt, boxes6 fails=[]."
+    }
+  ]
+}

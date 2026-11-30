@@ -1,0 +1,54 @@
+{
+  "tile": "EN144-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.032,
+            0.235,
+            0.07
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.041,
+            0.226,
+            0.108
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Three chimes on one widened crossbar."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.041, added 0.226, lost 0.108. Three chimes on one widened crossbar. Pass."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI20-2_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1368,
+    50,
+    1429,
+    111
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1366,
+    533,
+    1441,
+    588
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "READY tag",
+   "box": [
+    96,
+    123,
+    137,
+    138
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level 36",
+   "box": [
+    82,
+    67,
+    175,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 2 of 3",
+   "box": [
+    826,
+    118,
+    943,
+    145
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Guarded",
+   "box": [
+    684,
+    196,
+    781,
+    222
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118",
+   "box": [
+    1132,
+    67,
+    1202,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item slots are display only.",
+ "marked_on": "grid view at scale 0.85497",
+ "measured": {
+  "pic": "UI20-2_m1",
+  "tile": "UI20-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI20-2_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1368,
+     50,
+     1429,
+     111
+    ],
+    "px": [
+     61,
+     61
+    ],
+    "pt": [
+     43.1,
+     43.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1366,
+     533,
+     1441,
+     588
+    ],
+    "px": [
+     75,
+     55
+    ],
+    "pt": [
+     53.0,
+     38.9
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "READY tag",
+    "box": [
+     96,
+     123,
+     137,
+     138
+    ],
+    "cap_pt": 5.7,
+    "type_pt": 8.1,
+    "cap_px": 8.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Level 36",
+    "box": [
+     82,
+     67,
+     175,
+     96
+    ],
+    "cap_pt": 11.5,
+    "type_pt": 16.5,
+    "cap_px": 16.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 2 of 3",
+    "box": [
+     826,
+     118,
+     943,
+     145
+    ],
+    "cap_pt": 9.9,
+    "type_pt": 14.1,
+    "cap_px": 14.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Guarded",
+    "box": [
+     684,
+     196,
+     781,
+     222
+    ],
+    "cap_pt": 12.0,
+    "type_pt": 17.2,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "1,118",
+    "box": [
+     1132,
+     67,
+     1202,
+     96
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Chest tab",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Item slots are display only."
+ }
+}

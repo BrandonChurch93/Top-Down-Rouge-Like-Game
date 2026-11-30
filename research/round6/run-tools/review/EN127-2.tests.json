@@ -1,0 +1,57 @@
+{
+  "tile": "EN127-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:31:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Largest connected change patch at 148/178 px in named cue",
+          "value": [
+            138,
+            189
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0/572810 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest connected change patch at 148/178 px in named cue",
+          "value": [
+            395,
+            522
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0/594424 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px count two coffer boxes; require 3 px of floor between the trailing coffer and tail for 8 px of the box edge.",
+          "tick": false,
+          "note": "True 7×8 px floor gap (alpha zero); on-saddle coffer is not identifiable as a separate box."
+        },
+        {
+          "item": "Trace one chain from saddle to box with its lowest point at least 3 px below its straight end-to-end chord.",
+          "tick": false,
+          "note": "Exposed lead sags 20.79 px below chord to intended tack; tail and horse obscure where it attaches."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 has true 7×8 px box-to-tail gap and visible sag. On-saddle coffer and continuous saddle-to-box chain are not verified. Better t2; no t3."
+    }
+  ]
+}

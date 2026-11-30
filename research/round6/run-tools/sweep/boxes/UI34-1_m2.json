@@ -1,0 +1,169 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI34-1_m2_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "CANCEL",
+   "box": [
+    548,
+    690,
+    831,
+    762
+   ]
+  },
+  {
+   "name": "IMPORT",
+   "box": [
+    878,
+    690,
+    1172,
+    762
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Warning line (This replaces this profile...)",
+   "box": [
+    563,
+    620,
+    1223,
+    650
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Row label (Unlocked weapons)",
+   "box": [
+    488,
+    537,
+    745,
+    570
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Row value (Borderland Keep 9/10)",
+   "box": [
+    917,
+    394,
+    1240,
+    426
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Import save confirm over Settings (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The Settings controls behind the dialog are dimmed under the modal and not boxed.",
+ "measured": {
+  "pic": "UI34-1_m2",
+  "tile": "UI34-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI34-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1717,
+   916
+  ],
+  "shape": {
+   "ratio": 1.8745,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 42.9,
+  "text_floor_cap_px": 6.9,
+  "touched": false,
+  "controls": [
+   {
+    "name": "CANCEL",
+    "box": [
+     548,
+     690,
+     831,
+     762
+    ],
+    "px": [
+     283,
+     72
+    ],
+    "pt": [
+     316.5,
+     80.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "IMPORT",
+    "box": [
+     878,
+     690,
+     1172,
+     762
+    ],
+    "px": [
+     294,
+     72
+    ],
+    "pt": [
+     328.8,
+     80.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Warning line (This replaces this profile...)",
+    "box": [
+     563,
+     620,
+     1223,
+     650
+    ],
+    "cap_pt": 22.4,
+    "type_pt": 31.9,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row label (Unlocked weapons)",
+    "box": [
+     488,
+     537,
+     745,
+     570
+    ],
+    "cap_pt": 25.2,
+    "type_pt": 35.9,
+    "cap_px": 22.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row value (Borderland Keep 9/10)",
+    "box": [
+     917,
+     394,
+     1240,
+     426
+    ],
+    "cap_pt": 24.6,
+    "type_pt": 35.1,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Import save confirm over Settings (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The Settings controls behind the dialog are dimmed under the modal and not boxed."
+ }
+}

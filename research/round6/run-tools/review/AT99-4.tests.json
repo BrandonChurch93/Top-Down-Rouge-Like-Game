@@ -1,0 +1,23 @@
+{
+  "tile": "AT99-4",
+  "by": "painter_ef",
+  "at": "11:24 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT99-4_plate1..4_t1 Double Break 0/90 deg plates on LA2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT99-4_m7_t2 \u2014 Low brow and curved back emerging from dirt mound (<=40% exposed area, forearms buried), zero fiery streams; floor MAD 7.18 <= 9."
+    }
+  ]
+}

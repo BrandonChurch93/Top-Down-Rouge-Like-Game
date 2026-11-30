@@ -1,0 +1,202 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI28-3_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "RETRY",
+   "box": [
+    90,
+    1512,
+    762,
+    1595
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    95,
+    1602,
+    754,
+    1672
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    95,
+    1685,
+    754,
+    1756
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Gold lost",
+   "box": [
+    235,
+    1007,
+    345,
+    1034
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Base pay",
+   "box": [
+    235,
+    1079,
+    340,
+    1105
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Already in your purse",
+   "box": [
+    235,
+    1174,
+    455,
+    1197
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "defeat summary, boss killer shown",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI28-3_m2",
+  "tile": "UI28-3",
+  "entry_tag": "label entry only (UI63-3), kept picture",
+  "device": "phone",
+  "file": "r5/clean/UI28-3_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "RETRY",
+    "box": [
+     90,
+     1512,
+     762,
+     1595
+    ],
+    "px": [
+     672,
+     83
+    ],
+    "pt": [
+     310.0,
+     38.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     95,
+     1602,
+     754,
+     1672
+    ],
+    "px": [
+     659,
+     70
+    ],
+    "pt": [
+     304.0,
+     32.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     95,
+     1685,
+     754,
+     1756
+    ],
+    "px": [
+     659,
+     71
+    ],
+    "pt": [
+     304.0,
+     32.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Gold lost",
+    "box": [
+     235,
+     1007,
+     345,
+     1034
+    ],
+    "cap_pt": 9.2,
+    "type_pt": 13.2,
+    "cap_px": 19.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Base pay",
+    "box": [
+     235,
+     1079,
+     340,
+     1105
+    ],
+    "cap_pt": 8.5,
+    "type_pt": 12.1,
+    "cap_px": 18.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Already in your purse",
+    "box": [
+     235,
+     1174,
+     455,
+     1197
+    ],
+    "cap_pt": 7.5,
+    "type_pt": 10.7,
+    "cap_px": 16.3,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "RETRY",
+   "UPGRADES",
+   "MAIN MENU",
+   "Already in your purse"
+  ],
+  "pass": false,
+  "notes": "defeat summary, boss killer shown"
+ }
+}

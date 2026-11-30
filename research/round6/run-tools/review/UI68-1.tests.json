@@ -1,0 +1,22 @@
+{
+  "tile": "UI68-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:18:26-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent predecessor and target replay",
+          "value": "MEASURED: the four replays against the exact checksum-verified 1672×941 Round 5 JPEGs reproduce all four supplied PNGs byte-for-byte. Visual comparison and lossless protected-region checks pass.",
+          "limit": "Named entry #1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: the four replays against the exact checksum-verified 1672×941 Round 5 JPEGs reproduce all four supplied PNGs byte-for-byte. Visual comparison and lossless protected-region checks pass."
+    }
+  ]
+}

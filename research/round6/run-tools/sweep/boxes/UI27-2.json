@@ -1,0 +1,200 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI27-2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "NEXT LEVEL",
+   "box": [
+    211,
+    865,
+    497,
+    953
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    515,
+    869,
+    746,
+    945
+   ]
+  },
+  {
+   "name": "RETRY",
+   "box": [
+    766,
+    869,
+    980,
+    945
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    1000,
+    869,
+    1242,
+    945
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Already in your purse",
+   "box": [
+    357,
+    787,
+    594,
+    813
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Survival bonus line",
+   "box": [
+    241,
+    564,
+    536,
+    592
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "victory summary",
+ "marked_on": "grid view at scale 0.855",
+ "measured": {
+  "pic": "UI27-2",
+  "tile": "UI27-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI27-2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "NEXT LEVEL",
+    "box": [
+     211,
+     865,
+     497,
+     953
+    ],
+    "px": [
+     286,
+     88
+    ],
+    "pt": [
+     202.3,
+     62.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "UPGRADES",
+    "box": [
+     515,
+     869,
+     746,
+     945
+    ],
+    "px": [
+     231,
+     76
+    ],
+    "pt": [
+     163.4,
+     53.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "RETRY",
+    "box": [
+     766,
+     869,
+     980,
+     945
+    ],
+    "px": [
+     214,
+     76
+    ],
+    "pt": [
+     151.3,
+     53.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     1000,
+     869,
+     1242,
+     945
+    ],
+    "px": [
+     242,
+     76
+    ],
+    "pt": [
+     171.1,
+     53.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Already in your purse",
+    "box": [
+     357,
+     787,
+     594,
+     813
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Survival bonus line",
+    "box": [
+     241,
+     564,
+     536,
+     592
+    ],
+    "cap_pt": 14.0,
+    "type_pt": 20.0,
+    "cap_px": 19.8,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "victory summary"
+ }
+}

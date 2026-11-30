@@ -1,0 +1,37 @@
+{
+  "tile": "AT109-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:52:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Hand-traced body outline on the matched 1100 px pair",
+          "value": {
+            "old_wh": [
+              345.7,
+              237.5
+            ],
+            "new_wh": [
+              335.4,
+              249.5
+            ],
+            "nearest_border": 94.5
+          },
+          "limit": "Both size ratios within 10%; 20 px floor at every border",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Tail raised in a wave; look back while going through gate; body, chest, colour, floor and camera preserved.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "The rider is turned back, no pointing arm, with the tail lifted in a wave while the mount passes through the gate. Chest, gold, cloak and running boar read against the matched floor and camera. MEASURED from the hand-traced body outlines: about 345 × 237 px on m2 to 335 × 249 px on m3 in the 1100 px frame; nearest border is the top, about 95 px. The whole silhouette is inside."
+    }
+  ]
+}

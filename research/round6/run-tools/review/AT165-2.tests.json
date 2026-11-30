@@ -1,0 +1,35 @@
+{
+  "tile": "AT165-2",
+  "by": "painter_ef",
+  "at": "11:05 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "JOIN t2 lossless 0 outside MAE, 0 seam ring MAE, 0 inside danger, no floor seam at 200%",
+          "tick": true,
+          "note": "m3 PASS; m1/m2 have legacy danger pixels under protected weapon/body/shadow edge per Ruling JOIN item 2 (better: 2, closed)."
+        }
+      ],
+      "build": [],
+      "line": "CLOSED (t2 JOIN, better: 2): m3 PASS; m1/m2 lossless 0 outside/seam MAE, legacy danger remains under protected body/weapon edge."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 alternating guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=3.65 paired 100%.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT165-2_plate1_t1): W4 proof: 1157 px ring, 116 px row, 193 px aisle, 6 alternating guards, both ends touch wall, state 3 0 danger behind, state 4 0 flattened excluding rider/floor, wall p10>=3.65 paired 100%."
+    }
+  ]
+}

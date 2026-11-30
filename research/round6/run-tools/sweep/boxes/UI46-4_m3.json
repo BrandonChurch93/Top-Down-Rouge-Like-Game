@@ -1,0 +1,170 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI46-4_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    55,
+    45,
+    205,
+    127
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    1152,
+    548,
+    1720,
+    678
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title MOUNT WON",
+   "box": [
+    1148,
+    223,
+    1735,
+    303
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "mount GRYPHON",
+   "box": [
+    1165,
+    402,
+    1715,
+    484
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    1251,
+    585,
+    1625,
+    644
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Wax seal and right-side display frame are not pressable controls.",
+ "measured": {
+  "pic": "UI46-4_m3",
+  "tile": "UI46-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI46-4_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     55,
+     45,
+     205,
+     127
+    ],
+    "px": [
+     150,
+     82
+    ],
+    "pt": [
+     69.2,
+     37.8
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "continue",
+    "box": [
+     1152,
+     548,
+     1720,
+     678
+    ],
+    "px": [
+     568,
+     130
+    ],
+    "pt": [
+     262.2,
+     60.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "title MOUNT WON",
+    "box": [
+     1148,
+     223,
+     1735,
+     303
+    ],
+    "cap_pt": 31.7,
+    "type_pt": 45.3,
+    "cap_px": 68.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "mount GRYPHON",
+    "box": [
+     1165,
+     402,
+     1715,
+     484
+    ],
+    "cap_pt": 33.3,
+    "type_pt": 47.6,
+    "cap_px": 72.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     1251,
+     585,
+     1625,
+     644
+    ],
+    "cap_pt": 24.5,
+    "type_pt": 34.9,
+    "cap_px": 53.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "back"
+  ],
+  "pass": false,
+  "notes": "Wax seal and right-side display frame are not pressable controls."
+ }
+}

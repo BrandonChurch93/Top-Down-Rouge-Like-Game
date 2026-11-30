@@ -1,0 +1,31 @@
+{
+  "tile": "AT95-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:54:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native mask and delivered lossless equality",
+          "value": "MEASURED independent takeover_strip_knight.py AT95-1 replay with exact R1 floor crop. Fixed .90 L / 70° on S1/S2/S3. Delivered lossless decode equals fresh PNG exactly; RGB differences across all active panels 0, R1 vs source floor 0. Exact #E63962 live pixels 18340/18340/18340/0; active masks 46153 each, zero overflow/outside changes. Retained bodies, legacy fading fan, and original impact accent are untouched and named.",
+          "limit": "Identical S1–S3 with one .90 L/70° fan; R1 off",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "One unchanged full fan across S1/S2/S3; no fan at R1",
+          "tick": true
+        },
+        {
+          "item": "Painted body and impact accent unmodified",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED independent takeover_strip_knight.py AT95-1 replay with exact R1 floor crop. Fixed .90 L / 70° on S1/S2/S3. Delivered lossless decode equals fresh PNG exactly; RGB differences across all active panels 0, R1 vs source floor 0. Exact #E63962 live pixels 18340/18340/18340/0; active masks 46153 each, zero overflow/outside changes. Retained bodies, legacy fading fan, and original impact accent are untouched and named."
+    }
+  ]
+}

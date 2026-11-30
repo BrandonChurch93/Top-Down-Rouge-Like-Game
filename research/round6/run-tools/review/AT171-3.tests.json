@@ -1,0 +1,76 @@
+{
+  "tile": "AT171-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:07:10-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Decoded pixels differing from independently replayed PNG",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 inside live mask",
+          "value": 54004,
+          "limit": ">0",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 outside live mask and warning red",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0 / 0",
+          "pass": true
+        },
+        {
+          "what": "Nominal cone and body dimensions",
+          "value": "120° / 240 px / 148 px",
+          "limit": "120° / 240 px / 148 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: replayed PNG vs delivered lossless WebP has zero differing RGB pixels. Live panel has 54,004 exact #CD2449 pixels inside the drawn cone, 0 outside; all three warnings contain 0. Nominal 120° and 240 px at 80 px/L, sampled raster span 119.686° and 241.35 px, body 148 px and outside the rear cone."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Outer 16 px border MAD at 1100x619 vs AT81-3 m1",
+          "value": 7.659,
+          "limit": "<=9/255",
+          "pass": true
+        },
+        {
+          "what": "Exact #CD2449 pixels at 1100x619",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "Horse-leg crop [408:974, 413:503], p99 absolute channel difference vs AT81-3 m2",
+          "value": 146,
+          "limit": ">100/255",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Two distinct coffers and spilling coins",
+          "tick": true,
+          "note": "Silver coffer remains strapped to the saddle and the second coffer hangs visibly from the chain against the flank; loose gold coins spill behind it."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: border 7.659/255; zero exact reserved danger pixels; leg p99 difference 146/255. Both coffers and spilling coins read."
+    }
+  ]
+}

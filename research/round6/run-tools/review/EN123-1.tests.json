@@ -1,0 +1,37 @@
+{
+  "tile": "EN123-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:36:52-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Rebuilt same-floor named cue check",
+          "value": [
+            63,
+            93
+          ],
+          "limit": "Patch at least 12 px",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/666920",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px each wing has at least three separate teeth with two gaps at least 2 px wide. Both dark inner membranes remain legible in grayscale on LA5.",
+          "tick": true,
+          "note": "Grayscale checked by painter_cd only, unlabelled on LA5; no independent reader panel was run."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: At 148 px each wing has at least three separate teeth with two gaps at least 2 px wide. Both dark inner membranes remain legible in grayscale on LA5 to painter_cd, the sole reviewer of this check. Zero near-danger of 666920 body pixels."
+    }
+  ]
+}

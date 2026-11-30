@@ -1,0 +1,107 @@
+{
+  "tile": "UI86-4",
+  "by": "painter_ef",
+  "at": "12:32 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "28.2 x 26.8 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-4_m1_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-4_m1_c_t1 ribbon and 0.90 L amber circle, ratio 2.1618). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-4_m2_t2 (fault better: 2)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal: UI86-4_m3_c (better: 1; t1 bracket not replaced due to 9 px carrier-guard overlap, t2 donor seam 12.77/255 > 9); UI86-4_plate2 (better: 2; logs exterior seam 12.77 > 9)."
+    },
+    {
+      "n": 4,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "29.6 x 29.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-4_m4_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-4_m4_c_t1 straight ribbon and three shard rays, ratio 2.1618). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 5,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "27.3 x 29.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-4_m5_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-4_m5_c_t1 ribbon and open ring/embers, ratio 2.1618). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 6,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-4_m6_t2 (fault better: 2), UI86-4_plate1_t1 (PASS)."
+    },
+    {
+      "n": 7,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "28.2 x 28.6 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-4_m7_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-4_m7_c_t1 ribbon and Marble Acolyte ivory bracket, ratio 2.1618). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 8,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-4 entry 8 label/caption (no new picture required)."
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI22-3_m7_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Redraw",
+   "box": [
+    27,
+    1679,
+    282,
+    1763
+   ]
+  },
+  {
+   "name": "Collect",
+   "box": [
+    305,
+    1675,
+    581,
+    1767
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Knights Lance",
+   "box": [
+    161,
+    695,
+    378,
+    730
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    190,
+    766,
+    340,
+    796
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Mount speed +2.5%",
+   "box": [
+    312,
+    1176,
+    541,
+    1205
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Redraw",
+   "box": [
+    103,
+    1695,
+    268,
+    1739
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Collect",
+   "box": [
+    367,
+    1691,
+    525,
+    1750
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "+150",
+   "box": [
+    706,
+    1695,
+    807,
+    1745
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item cards display only. Card text is dark ink on parchment. m7 Redraw (0) greyed.",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-3_m7",
+  "tile": "UI22-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI22-3_m7_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Redraw",
+    "box": [
+     27,
+     1679,
+     282,
+     1763
+    ],
+    "px": [
+     255,
+     84
+    ],
+    "pt": [
+     117.6,
+     38.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Collect",
+    "box": [
+     305,
+     1675,
+     581,
+     1767
+    ],
+    "px": [
+     276,
+     92
+    ],
+    "pt": [
+     127.3,
+     42.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Knights Lance",
+    "box": [
+     161,
+     695,
+     378,
+     730
+    ],
+    "cap_pt": 9.5,
+    "type_pt": 13.5,
+    "cap_px": 20.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     190,
+     766,
+     340,
+     796
+    ],
+    "cap_pt": 8.8,
+    "type_pt": 12.5,
+    "cap_px": 19.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Mount speed +2.5%",
+    "box": [
+     312,
+     1176,
+     541,
+     1205
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Redraw",
+    "box": [
+     103,
+     1695,
+     268,
+     1739
+    ],
+    "cap_pt": 14.3,
+    "type_pt": 20.4,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Collect",
+    "box": [
+     367,
+     1691,
+     525,
+     1750
+    ],
+    "cap_pt": 16.8,
+    "type_pt": 24.0,
+    "cap_px": 36.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+150",
+    "box": [
+     706,
+     1695,
+     807,
+     1745
+    ],
+    "cap_pt": 14.3,
+    "type_pt": 20.4,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Redraw",
+   "Collect"
+  ],
+  "pass": false,
+  "notes": "Item cards display only. Card text is dark ink on parchment. m7 Redraw (0) greyed."
+ }
+}

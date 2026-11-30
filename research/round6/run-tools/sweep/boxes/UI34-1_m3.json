@@ -1,0 +1,197 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI34-1_m3_t2.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Save code field",
+   "box": [
+    475,
+    416,
+    1198,
+    503
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    513,
+    600,
+    823,
+    683
+   ]
+  },
+  {
+   "name": "IMPORT (greyed)",
+   "box": [
+    862,
+    601,
+    1170,
+    683
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Error line (This code could not be read...)",
+   "box": [
+    543,
+    528,
+    1206,
+    562
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Save code in field",
+   "box": [
+    585,
+    437,
+    1095,
+    482
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "IMPORT label (greyed)",
+   "box": [
+    935,
+    620,
+    1100,
+    662
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Import save, code could not be read (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Settings behind the modal is dimmed and not boxed.",
+ "measured": {
+  "pic": "UI34-1_m3",
+  "tile": "UI34-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI34-1_m3_t2.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Save code field",
+    "box": [
+     475,
+     416,
+     1198,
+     503
+    ],
+    "px": [
+     723,
+     87
+    ],
+    "pt": [
+     830.2,
+     99.9
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "CANCEL",
+    "box": [
+     513,
+     600,
+     823,
+     683
+    ],
+    "px": [
+     310,
+     83
+    ],
+    "pt": [
+     356.0,
+     95.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "IMPORT (greyed)",
+    "box": [
+     862,
+     601,
+     1170,
+     683
+    ],
+    "px": [
+     308,
+     82
+    ],
+    "pt": [
+     353.7,
+     94.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Error line (This code could not be read...)",
+    "box": [
+     543,
+     528,
+     1206,
+     562
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Save code in field",
+    "box": [
+     585,
+     437,
+     1095,
+     482
+    ],
+    "cap_pt": 35.6,
+    "type_pt": 50.9,
+    "cap_px": 31.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "IMPORT label (greyed)",
+    "box": [
+     935,
+     620,
+     1100,
+     662
+    ],
+    "cap_pt": 31.0,
+    "type_pt": 44.3,
+    "cap_px": 27.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Import save, code could not be read (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). Settings behind the modal is dimmed and not boxed."
+ }
+}

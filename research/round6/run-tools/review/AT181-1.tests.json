@@ -1,0 +1,21 @@
+{
+  "tile": "AT181-1",
+  "by": "painter_ef",
+  "at": "11:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "467x175 & 466x175 px (ratios 2.669/2.663), 0 old-map px outside widened overlay, no clipping, scarab & sand wake untouched, p10>=4.30, paired>=98.8%.",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (m1_c/m2_c_t1): 467x175 & 466x175 px (ratios 2.669/2.663), 0 old-map px outside widened overlay, no clipping, scarab & sand wake untouched, p10>=4.30, paired>=98.8%."
+    }
+  ]
+}

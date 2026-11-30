@@ -1,0 +1,523 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI36-2_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    50,
+    87,
+    287,
+    159
+   ]
+  },
+  {
+   "name": "Level stop 1",
+   "box": [
+    66,
+    831,
+    177,
+    936
+   ]
+  },
+  {
+   "name": "Level stop 2",
+   "box": [
+    260,
+    795,
+    368,
+    896
+   ]
+  },
+  {
+   "name": "Level stop 3",
+   "box": [
+    475,
+    796,
+    585,
+    898
+   ]
+  },
+  {
+   "name": "Level stop 4",
+   "box": [
+    602,
+    698,
+    711,
+    803
+   ]
+  },
+  {
+   "name": "Level stop 5",
+   "box": [
+    420,
+    640,
+    527,
+    743
+   ]
+  },
+  {
+   "name": "Level stop 6",
+   "box": [
+    183,
+    579,
+    290,
+    680
+   ]
+  },
+  {
+   "name": "Level stop 7",
+   "box": [
+    171,
+    444,
+    274,
+    541
+   ]
+  },
+  {
+   "name": "Level stop 8",
+   "box": [
+    400,
+    457,
+    505,
+    557
+   ]
+  },
+  {
+   "name": "Level stop 9",
+   "box": [
+    609,
+    431,
+    712,
+    530
+   ]
+  },
+  {
+   "name": "Level stop 10 (selected)",
+   "box": [
+    445,
+    308,
+    567,
+    432
+   ]
+  },
+  {
+   "name": "START",
+   "box": [
+    958,
+    895,
+    1400,
+    1004
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Boss row (Dread Wolfmother Thane)",
+   "box": [
+    964,
+    478,
+    1294,
+    511
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Boss time (5:00)",
+   "box": [
+    1336,
+    478,
+    1402,
+    511
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Record line (Longest survived 15:00)",
+   "box": [
+    1019,
+    643,
+    1350,
+    680
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Bar caption (Best lord fight)",
+   "box": [
+    1071,
+    689,
+    1292,
+    728
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Section head (FIRST CLEAR REWARD)",
+   "box": [
+    992,
+    795,
+    1370,
+    830
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level stop numeral (8)",
+   "box": [
+    432,
+    476,
+    476,
+    527
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Land map, Blackwood Weald, level 10 selected (iPad). Level stop boxes are the wax seal edges, glow left out. The rider on the stand, the best lord fight bar and the reward coin are display only.",
+ "measured": {
+  "pic": "UI36-2_m4",
+  "tile": "UI36-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI36-2_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     50,
+     87,
+     287,
+     159
+    ],
+    "px": [
+     237,
+     72
+    ],
+    "pt": [
+     167.6,
+     50.9
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 1",
+    "box": [
+     66,
+     831,
+     177,
+     936
+    ],
+    "px": [
+     111,
+     105
+    ],
+    "pt": [
+     78.5,
+     74.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 2",
+    "box": [
+     260,
+     795,
+     368,
+     896
+    ],
+    "px": [
+     108,
+     101
+    ],
+    "pt": [
+     76.4,
+     71.4
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 3",
+    "box": [
+     475,
+     796,
+     585,
+     898
+    ],
+    "px": [
+     110,
+     102
+    ],
+    "pt": [
+     77.8,
+     72.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 4",
+    "box": [
+     602,
+     698,
+     711,
+     803
+    ],
+    "px": [
+     109,
+     105
+    ],
+    "pt": [
+     77.1,
+     74.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 5",
+    "box": [
+     420,
+     640,
+     527,
+     743
+    ],
+    "px": [
+     107,
+     103
+    ],
+    "pt": [
+     75.7,
+     72.8
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 6",
+    "box": [
+     183,
+     579,
+     290,
+     680
+    ],
+    "px": [
+     107,
+     101
+    ],
+    "pt": [
+     75.7,
+     71.4
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 7",
+    "box": [
+     171,
+     444,
+     274,
+     541
+    ],
+    "px": [
+     103,
+     97
+    ],
+    "pt": [
+     72.8,
+     68.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 8",
+    "box": [
+     400,
+     457,
+     505,
+     557
+    ],
+    "px": [
+     105,
+     100
+    ],
+    "pt": [
+     74.3,
+     70.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 9",
+    "box": [
+     609,
+     431,
+     712,
+     530
+    ],
+    "px": [
+     103,
+     99
+    ],
+    "pt": [
+     72.8,
+     70.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Level stop 10 (selected)",
+    "box": [
+     445,
+     308,
+     567,
+     432
+    ],
+    "px": [
+     122,
+     124
+    ],
+    "pt": [
+     86.3,
+     87.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "START",
+    "box": [
+     958,
+     895,
+     1400,
+     1004
+    ],
+    "px": [
+     442,
+     109
+    ],
+    "pt": [
+     312.6,
+     77.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Boss row (Dread Wolfmother Thane)",
+    "box": [
+     964,
+     478,
+     1294,
+     511
+    ],
+    "cap_pt": 14.9,
+    "type_pt": 21.2,
+    "cap_px": 21.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Boss time (5:00)",
+    "box": [
+     1336,
+     478,
+     1402,
+     511
+    ],
+    "cap_pt": 15.3,
+    "type_pt": 21.8,
+    "cap_px": 21.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Record line (Longest survived 15:00)",
+    "box": [
+     1019,
+     643,
+     1350,
+     680
+    ],
+    "cap_pt": 14.9,
+    "type_pt": 21.2,
+    "cap_px": 21.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Bar caption (Best lord fight)",
+    "box": [
+     1071,
+     689,
+     1292,
+     728
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Section head (FIRST CLEAR REWARD)",
+    "box": [
+     992,
+     795,
+     1370,
+     830
+    ],
+    "cap_pt": 15.6,
+    "type_pt": 22.2,
+    "cap_px": 22.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Level stop numeral (8)",
+    "box": [
+     432,
+     476,
+     476,
+     527
+    ],
+    "cap_pt": 25.7,
+    "type_pt": 36.8,
+    "cap_px": 36.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Land map, Blackwood Weald, level 10 selected (iPad). Level stop boxes are the wax seal edges, glow left out. The rider on the stand, the best lord fight bar and the reward coin are display only."
+ }
+}

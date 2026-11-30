@@ -1,0 +1,48 @@
+{
+  "tile": "UI63-4",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI63-4 fixture label entry (no new picture required)."
+    },
+    {
+      "n": 2,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "RETRY button (kept from Round 5; this entry's Change does not name it)",
+          "value": "41.5 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-4_m3_c_t1"
+        },
+        {
+          "what": "UPGRADES/MAIN MENU buttons (kept from Round 5; this entry's Change does not name them)",
+          "value": "34.6 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-4_m3_c_t1"
+        },
+        {
+          "what": "'Already in your purse' text (kept from Round 5; this entry's Change does not name it)",
+          "value": "10.6 pt",
+          "limit": "11 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-4_m3_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (ratio 2.1667, rail 0.6191/0.6203 and notches 0.3337/0.6666). Kept controls and text measured under the floor."
+    }
+  ]
+}

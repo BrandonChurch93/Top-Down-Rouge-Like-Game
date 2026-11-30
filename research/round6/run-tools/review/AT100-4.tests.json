@@ -1,0 +1,23 @@
+{
+  "tile": "AT100-4",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT100-4_plate1..7_t1 96.4 px/L three-lane sequence on LA1."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2: AT100-4_m8_t2 hound cleanly ON third lane."
+    }
+  ]
+}

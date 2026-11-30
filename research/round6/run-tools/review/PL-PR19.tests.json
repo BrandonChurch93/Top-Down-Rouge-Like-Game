@@ -1,0 +1,53 @@
+{
+  "tile": "PL-PR19",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:29:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Registration and native neutral scan",
+          "value": "Patches 115/135 px within 2 px of 116/135; neutral shadow 289 px long with 96 px head guide. Both hatch masks leave floor gaps; shadow scan has zero reserved pixels.",
+          "limit": "Named projected dimensions, angle, and neutral reserved palette",
+          "pass": true
+        },
+        {
+          "what": "PL-PR19 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "PL-PR19_plate1 t2 independent decode",
+          "value": "MEASURED independently reconstructed from original native cells and exact t2 transformations; clean decode matches (0 pixels different at its encoding).",
+          "limit": "Zero decode differences at the delivery encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Both danger patches identified as damage, but the neutral shadow was taken as an active projectile and neither patch was correctly named as burr or blackthorn.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "T1 is better: its reader correctly excludes the neutral shadow, while still missing the two material names. The terminal source record keeps both sets.",
+      "blind": {
+        "t1": {
+          "reader": "horse_builder_b",
+          "eligibility_exact": "Eligible: I did not make, see, or previously review either attached board. Read at native 100% in grayscale, without lookup.",
+          "reply_exact": "`board-1.jpg`: A = larger circular striped ground patch with a hard two-tone rim; B = smaller circular striped ground patch with the same rim; C = low teardrop-shaped smear or trail with a faint head edge. Damage read: A, B only; C reads as residue, not a live zone.",
+          "key": "r6/blind/PL-PR19/key.json"
+        },
+        "t2": {
+          "reader": "horse_builder_a",
+          "eligibility_exact": "Eligible: I did not make, see or review this board or an earlier version of this set. (Your earlier two boards were a different set: rings, lanes and hatched discs on a stone floor.) Viewed at 100%, no look-ups.",
+          "reply_exact": "- A: a small circle outlined in dark on the grass, with a faint scribble or crack texture inside. My read: a target circle, where something will land.\n- B: a dark, almost solid teardrop or comet: a round head on the left with a tapering tail to the right. My read: a shot or projectile in flight, or its trail.\n- C: a small circle outlined in dark with diagonal hatching inside. My read: a hurt patch on the ground.\nDamage letters: A (warning), B (active), C (active). Least sure: whether A is a warning or only a marker, and whether C is a warning or live.",
+          "key": "r6/blind/PL-PR19/key-t2.json"
+        }
+      }
+    }
+  ]
+}

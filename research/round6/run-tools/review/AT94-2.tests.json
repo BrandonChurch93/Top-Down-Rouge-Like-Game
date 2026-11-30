@@ -1,0 +1,23 @@
+{
+  "tile": "AT94-2",
+  "by": "painter_ef",
+  "at": "11:30 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT94-2_plate1_t1 Crow Sweep native viewport & timing plate (lossless diff 0)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT94-2_m9_t1, m10_t1, m11_t1 \u2014 R1 opens, R2 banks up-right, R3 disperses, all wing tips & bodies cleanly inside all four edges."
+    }
+  ]
+}

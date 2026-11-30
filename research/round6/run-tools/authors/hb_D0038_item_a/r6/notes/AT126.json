@@ -1,0 +1,115 @@
+{
+  "sheet": "AT126",
+  "author": "horse_builder_b",
+  "workingPicks": [
+    "AT126-1: 122 px from rear coil to projecting mouth in the tell/first old reach at 450-wide / 1.85 L; same mire arena .61 squash from ellipse calibration. Authored alternation follows right/down, back across, right/down in the named m1.",
+    "AT126-2: AT35-3 m1: approximately 94 px crown to the nearer planted foot at 450-wide / 1.85 L; squash .61 from the visible R5 projected floor ring. The shield sights right, so the open rear is 180\u00b0 in ground space."
+  ],
+  "planGaps": [],
+  "passedIn": [
+    "AT126-1_m1a: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp",
+    "AT126-1_m1b: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp",
+    "AT126-1_m3: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp",
+    "AT126-1_m1_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp",
+    "AT126-1_m2_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp",
+    "AT126-2_m1_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m3 - Clean - 1672x941.webp",
+    "AT126-2_m2_c: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m2 - Clean - 1671x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-3_m3 - Clean - 1672x941.webp",
+    "AT126-1_m1a_t2: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp",
+    "AT126-1_m1b_t2: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m1 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT35-2_m2 - Clean - 1672x941.webp | game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN49-2 - Clean - 1712x919.webp"
+  ],
+  "tiles": {
+    "AT126-1": {
+      "kind": "strip",
+      "name": "Giant Marsh Leech: G2 Pounce Chain",
+      "follows": "AT35-2",
+      "card": {
+        "name": "G2 Pounce Chain (giant move)",
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "heading": "### Giant Marsh Leech (giant of Pack Flanker)"
+      },
+      "sizeClass": "Giant",
+      "lengthL": 1.85,
+      "moments": [
+        {
+          "k": "1",
+          "name": "Tell: Coiled with three paths",
+          "time": "Tell 0.90 s per lane",
+          "show": "AT126-1_m1_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "1a",
+          "name": "Strike: First zigzag impact",
+          "time": "Strike 0.30 s, first lunge",
+          "show": "AT126-1_m1a",
+          "from": "new moment"
+        },
+        {
+          "k": "1b",
+          "name": "Strike: Canted second impact",
+          "time": "Strike 0.30 s, second lunge",
+          "show": "AT126-1_m1b",
+          "from": "new moment"
+        },
+        {
+          "k": "2",
+          "name": "Strike: Third path ends",
+          "time": "Strike 0.30 s, third lunge",
+          "show": "AT126-1_m2_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "3",
+          "name": "Recovery: Coil squashes at third stop",
+          "time": "Opening 1.00 s",
+          "show": "AT126-1_m3",
+          "from": "draw again"
+        }
+      ],
+      "extra": [],
+      "visibleExtras": [],
+      "change": "Lay the three FX6-2 Charge lanes over the strip again by code at the inherited size, 2.25 L long by 1.30 L wide, in series (each starts at the last end), danger colour, tell fill in m1 and live fill on the struck lane in m2. Add the first and second lunge impacts the card gives as poses of their own (G2: three impacts, each different: first, second with the body canted to the new lane, third), each on its own lane of the three; m2 stays the third. m3 repeats the m2 stretched travel pose without the mark. Draw the card's recovery: ring squashes, body drops across itself, mouth expands with breath, at the m2 endpoint.",
+      "restsOn": [],
+      "captions": [],
+      "blindRetake": "Desk blind #2: all three swapped the intended first and second impacts; early coil read idle and thin line read setup. #3 recovery passed 3/3, IoU .24, unchanged. One authorized t2 per added key, both t1s preserved. Marks and fixed anchors not regenerated."
+    },
+    "AT126-2": {
+      "kind": "strip",
+      "name": "Giant Mire Troll",
+      "follows": "AT35-3",
+      "card": {
+        "name": "G4 Bulwark Slam (giant move)",
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "heading": "### Giant Mire Troll (giant of Heavy Shieldbearer)"
+      },
+      "sizeClass": "Giant",
+      "lengthL": 1.85,
+      "extra": [],
+      "restsOn": [],
+      "moments": [
+        {
+          "k": "1",
+          "name": "Tell: Shield upright, gap behind",
+          "time": "1.00 s tell",
+          "show": "AT126-2_m1_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "2",
+          "name": "Strike: Plank slaps water",
+          "time": "0.80 s travel",
+          "show": "AT126-2_m2_c",
+          "from": "registered re-laid mark on named original"
+        },
+        {
+          "k": "3",
+          "name": "Recovery: Open at mossy back",
+          "time": "1.00 s open from rear",
+          "show": "r5:AT35-3_m3",
+          "from": "kept"
+        }
+      ],
+      "change": "Lay the Shockwave ring again by code from 1 L to 4 L with a 90 degree rear gap."
+    }
+  }
+}

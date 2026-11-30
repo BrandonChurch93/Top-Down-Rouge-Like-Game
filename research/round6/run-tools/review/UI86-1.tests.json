@@ -1,0 +1,71 @@
+{
+  "tile": "UI86-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m1_c_t1 (PASS)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m2_t2 (PASS)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-1_m3_c_t2 (fault better: 2), UI86-1_plate2_t2 (fault better: 2)."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m4_c_t1 (PASS)."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m5_c_t1 (PASS)."
+    },
+    {
+      "n": 6,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m6_t2 (PASS), UI86-1_plate1_t1 (PASS)."
+    },
+    {
+      "n": 7,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1_m7_c_t1 (PASS)."
+    },
+    {
+      "n": 8,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-1 entry 8 label/caption (no new picture required)."
+    }
+  ]
+}

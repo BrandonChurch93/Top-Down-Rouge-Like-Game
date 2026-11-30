@@ -1,0 +1,38 @@
+{
+  "tile": "EN140-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:25:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Grey / outline / union at 53 px; added part option on",
+          "value": [
+            91,
+            4.4,
+            91.4
+          ],
+          "limit": ">=34.6% grey OR >=12.0% outline and >=38.5% union",
+          "pass": true
+        },
+        {
+          "what": "Floor separation",
+          "value": 66,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Reserved body colour",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: grey 91%, outline 4.4%, union 91.4%, floor 66%, reserved body colour 0%. Hanging cage, skull motif and trailing shape match; pale crest added."
+    }
+  ]
+}

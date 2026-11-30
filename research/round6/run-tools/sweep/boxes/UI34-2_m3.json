@@ -1,0 +1,171 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI34-2_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Save code field",
+   "box": [
+    336,
+    455,
+    1112,
+    561
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    364,
+    670,
+    714,
+    759
+   ]
+  },
+  {
+   "name": "IMPORT (greyed)",
+   "box": [
+    740,
+    672,
+    1092,
+    758
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Error line (This code could not be read...)",
+   "box": [
+    405,
+    587,
+    1125,
+    625
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Save code in field",
+   "box": [
+    452,
+    482,
+    1006,
+    528
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Import save, code could not be read (iPad). Settings behind the modal is dimmed and not boxed.",
+ "measured": {
+  "pic": "UI34-2_m3",
+  "tile": "UI34-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI34-2_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Save code field",
+    "box": [
+     336,
+     455,
+     1112,
+     561
+    ],
+    "px": [
+     776,
+     106
+    ],
+    "pt": [
+     548.8,
+     75.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "CANCEL",
+    "box": [
+     364,
+     670,
+     714,
+     759
+    ],
+    "px": [
+     350,
+     89
+    ],
+    "pt": [
+     247.5,
+     62.9
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "IMPORT (greyed)",
+    "box": [
+     740,
+     672,
+     1092,
+     758
+    ],
+    "px": [
+     352,
+     86
+    ],
+    "pt": [
+     248.9,
+     60.8
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Error line (This code could not be read...)",
+    "box": [
+     405,
+     587,
+     1125,
+     625
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Save code in field",
+    "box": [
+     452,
+     482,
+     1006,
+     528
+    ],
+    "cap_pt": 24.5,
+    "type_pt": 35.1,
+    "cap_px": 34.6,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Import save, code could not be read (iPad). Settings behind the modal is dimmed and not boxed."
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "tile": "EN102-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:33:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Body’s longest side at 80 and 96.4 px/L",
+          "value": [
+            "75×108 px",
+            "91×130 px"
+          ],
+          "limit": "108 ±1 and 130 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: 75×108 px and 91×130 px at the two official plate scales."
+    }
+  ]
+}

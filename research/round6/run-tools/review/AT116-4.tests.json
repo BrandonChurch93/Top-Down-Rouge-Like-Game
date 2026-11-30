@@ -1,0 +1,22 @@
+{
+  "tile": "AT116-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Lossless native replay matches. Pool 97 px, lane 347×91 px, Troll 130 px; exact m2 and m3 captions in note source. Exact #CD2449 count 1,044 inside combined lane/pool masks, zero outside; #E63962 zero both; 7 of 3,752 pixels in the pre-composite liquid mask read within Lab danger window after the troll composite, not a dimension or caption failure.",
+          "limit": "96 ±3 px pool; 347×92 ±4 px lane; 130 ±4 px Troll; exact m2/m3 captions",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Lossless native replay matches. Pool 97 px, lane 347×91 px, Troll 130 px; exact m2 and m3 captions in note source. Exact #CD2449 count 1,044 inside combined lane/pool masks, zero outside; #E63962 zero both; 7 of 3,752 pixels in the pre-composite liquid mask read within Lab danger window after the troll composite, not a dimension or caption failure."
+    }
+  ]
+}

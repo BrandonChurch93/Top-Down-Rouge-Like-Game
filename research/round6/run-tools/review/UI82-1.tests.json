@@ -1,0 +1,23 @@
+{
+  "tile": "UI82-1",
+  "by": "painter_ef",
+  "at": "10:18 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (m1_c_t2): all controls PASS (BACK 51.5 pt); 2 captions < floor (better: 2)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (m2_c_t2): duplicate BACK button + Grimoire 10.5 pt (better: 1)."
+    }
+  ]
+}

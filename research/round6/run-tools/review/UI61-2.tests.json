@@ -1,0 +1,23 @@
+{
+  "tile": "UI61-2",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI61-2_m1 (delivered as UI61-2_m1a_t1, iPad STATS, boxes6.py fails=[])."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI61-2_m1_c (delivered as UI61-2_m1b_t1, iPad BUILD focus, boxes6.py fails=[])."
+    }
+  ]
+}

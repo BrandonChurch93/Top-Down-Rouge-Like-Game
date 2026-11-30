@@ -1,0 +1,364 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI43-3_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    41,
+    54,
+    141,
+    129
+   ]
+  },
+  {
+   "name": "ARMOURY tab",
+   "box": [
+    30,
+    190,
+    284,
+    257
+   ]
+  },
+  {
+   "name": "BESTIARY tab",
+   "box": [
+    295,
+    190,
+    547,
+    257
+   ]
+  },
+  {
+   "name": "ACHIEVEMENTS tab",
+   "box": [
+    558,
+    190,
+    822,
+    257
+   ]
+  },
+  {
+   "name": "Briar Thrall card",
+   "box": [
+    48,
+    1428,
+    292,
+    1695
+   ]
+  },
+  {
+   "name": "Thorn Archer card",
+   "box": [
+    305,
+    1428,
+    550,
+    1695
+   ]
+  },
+  {
+   "name": "Bramble Pod card",
+   "box": [
+    563,
+    1428,
+    808,
+    1695
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ACHIEVEMENTS tab label",
+   "box": [
+    585,
+    206,
+    807,
+    237
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "BESTIARY tab label",
+   "box": [
+    336,
+    206,
+    507,
+    238
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "LAND RULE label",
+   "box": [
+    297,
+    1161,
+    556,
+    1203
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "rule line 1",
+   "box": [
+    86,
+    1289,
+    773,
+    1337
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Briar Thrall caption",
+   "box": [
+    85,
+    1702,
+    261,
+    1744
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Codex Bestiary. Controls: Back mark and the three Codex tabs, and the three regular cards, read as tappable rows that open each entry. Display only, not controls: portrait, title, seal, lore and class-word plate. Titles and CODEX are far larger than the boxed text and are not boxed. Land page for Blackwood Weald, rule Briar Snags.",
+ "marked_on": "grid view at 1x to 4x, rim edges checked by eye",
+ "measured": {
+  "pic": "UI43-3_m3",
+  "tile": "UI43-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI43-3_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     41,
+     54,
+     141,
+     129
+    ],
+    "px": [
+     100,
+     75
+    ],
+    "pt": [
+     46.1,
+     34.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "ARMOURY tab",
+    "box": [
+     30,
+     190,
+     284,
+     257
+    ],
+    "px": [
+     254,
+     67
+    ],
+    "pt": [
+     117.2,
+     30.9
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "BESTIARY tab",
+    "box": [
+     295,
+     190,
+     547,
+     257
+    ],
+    "px": [
+     252,
+     67
+    ],
+    "pt": [
+     116.2,
+     30.9
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "ACHIEVEMENTS tab",
+    "box": [
+     558,
+     190,
+     822,
+     257
+    ],
+    "px": [
+     264,
+     67
+    ],
+    "pt": [
+     121.8,
+     30.9
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Briar Thrall card",
+    "box": [
+     48,
+     1428,
+     292,
+     1695
+    ],
+    "px": [
+     244,
+     267
+    ],
+    "pt": [
+     112.5,
+     123.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Thorn Archer card",
+    "box": [
+     305,
+     1428,
+     550,
+     1695
+    ],
+    "px": [
+     245,
+     267
+    ],
+    "pt": [
+     113.0,
+     123.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Bramble Pod card",
+    "box": [
+     563,
+     1428,
+     808,
+     1695
+    ],
+    "px": [
+     245,
+     267
+    ],
+    "pt": [
+     113.0,
+     123.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "ACHIEVEMENTS tab label",
+    "box": [
+     585,
+     206,
+     807,
+     237
+    ],
+    "cap_pt": 9.2,
+    "type_pt": 13.2,
+    "cap_px": 19.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BESTIARY tab label",
+    "box": [
+     336,
+     206,
+     507,
+     238
+    ],
+    "cap_pt": 11.1,
+    "type_pt": 15.8,
+    "cap_px": 24.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "LAND RULE label",
+    "box": [
+     297,
+     1161,
+     556,
+     1203
+    ],
+    "cap_pt": 14.4,
+    "type_pt": 20.6,
+    "cap_px": 31.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "rule line 1",
+    "box": [
+     86,
+     1289,
+     773,
+     1337
+    ],
+    "cap_pt": 13.8,
+    "type_pt": 19.8,
+    "cap_px": 29.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Briar Thrall caption",
+    "box": [
+     85,
+     1702,
+     261,
+     1744
+    ],
+    "cap_pt": 11.5,
+    "type_pt": 16.5,
+    "cap_px": 24.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Back",
+   "ARMOURY tab",
+   "BESTIARY tab",
+   "ACHIEVEMENTS tab"
+  ],
+  "pass": false,
+  "notes": "Codex Bestiary. Controls: Back mark and the three Codex tabs, and the three regular cards, read as tappable rows that open each entry. Display only, not controls: portrait, title, seal, lore and class-word plate. Titles and CODEX are far larger than the boxed text and are not boxed. Land page for Blackwood Weald, rule Briar Snags."
+ }
+}

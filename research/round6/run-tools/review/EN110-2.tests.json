@@ -1,0 +1,67 @@
+{
+  "tile": "EN110-2",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:14 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "LR190 non-overlap vs Desert Roc-Chick",
+          "command": "python3 game/research/round6/tools/boss_separation.py r6/clean/EN110-2_t1.webp r5/refs/cut3/EN17-4.png --px 178",
+          "value": "MEASURED 0.365 (8712/23841)",
+          "limit": ">=0.45",
+          "pass": false,
+          "notes": "Shown take 1 result."
+        },
+        {
+          "what": "LA4 camouflage share at card wingspan; danger palette",
+          "command": "python3 game/research/round6/tools/body_value.py r6/clean/EN110-2_t1.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png' --len_px 231 --camo_max 8; python3 game/research/round6/tools/danger_check.py r6/clean/EN110-2_t1.webp",
+          "value": "MEASURED 3.9%; danger 0/621009",
+          "limit": "<=8%; danger <=0.10%",
+          "pass": true,
+          "notes": "Shown take 1 result."
+        },
+        {
+          "what": "Take 2: Re-run boss separation",
+          "command": "python3 game/research/round6/tools/boss_separation.py r6/clean/EN110-2_t2.webp r5/refs/cut3/EN17-4.png --px 178",
+          "value": "MEASURED 11209/25082 = 0.4469 below 0.4500; t1 0.365.",
+          "limit": ">=0.45",
+          "pass": false,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Camo and danger",
+          "command": "python3 game/research/round6/tools/body_value.py r6/clean/EN110-2_t2.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png' --len_px 231 --camo_max 8; python3 game/research/round6/tools/danger_check.py r6/clean/EN110-2_t2.webp",
+          "value": "MEASURED 5.6% <=8%; danger 0/668005.",
+          "limit": "<=8%; danger <=0.10%",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Projected core size",
+          "command": "python3 r6/code/EN110_and_frost_rulers.py",
+          "value": "MEASURED ruler vertical crown to end of gripping talon 281 px, horizontal wing extent 609 px. At largest allowed span 2.50 L the core is 1.15 L (<1.50).",
+          "limit": "Core 1.50–1.70 L with wings 2.30–2.50 L",
+          "pass": false,
+          "notes": "Desk reran the command and inspected both takes."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core.",
+          "tick": true,
+          "note": "Shown t1 is compatible by projected beak-to-tail body axis versus spread; t2 has a much smaller core including in a generous projected height check."
+        },
+        {
+          "item": "reviewer ticks adult plume crown, 2.40 L layered primaries, and clutched sandstone column drum.",
+          "tick": true,
+          "note": "Adult crown, fanned primaries and clutched drum all remain clear in t1."
+        }
+      ],
+      "build": [],
+      "line": "Neither meets 0.45 minimum silhouette difference: t1 0.365 and t2 0.4469 (11209/25082). Better t1 retains a plausible core-to-spread dimension and separate crisp shadow. The second nearly passes XOR but substantially shortens the core and loses the separate shadow."
+    }
+  ]
+}

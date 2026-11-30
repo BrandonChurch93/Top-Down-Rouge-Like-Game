@@ -1,0 +1,22 @@
+{
+  "tile": "AT113-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_b.py replay and clean decode",
+          "value": "MEASURED Lossless native replay matches; patch 301 px, whole within separate plate; zero danger-window pixels in 20,938 liquid pixels. Exact RGB #CD2449 count 2,326 inside mask, zero outside; #E63962 zero both.",
+          "limit": "300 ±10 px, whole inside frame, no reserved colour in liquid",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Lossless native replay matches; patch 301 px, whole within separate plate; zero danger-window pixels in 20,938 liquid pixels. Exact RGB #CD2449 count 2,326 inside mask, zero outside; #E63962 zero both."
+    }
+  ]
+}

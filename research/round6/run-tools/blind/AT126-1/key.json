@@ -1,0 +1,26 @@
+{
+  "letters": {
+    "A": {
+      "moment": "4",
+      "file": "r6/clean/AT126-1_m2_c_t1.webp"
+    },
+    "B": {
+      "moment": "1",
+      "file": "r6/clean/AT126-1_m1_c_t1.webp"
+    },
+    "C": {
+      "moment": "3",
+      "file": "r6/clean/AT126-1_m1b_t1.webp"
+    },
+    "D": {
+      "moment": "5",
+      "file": "r6/clean/AT126-1_m3_t1.webp"
+    },
+    "E": {
+      "moment": "2",
+      "file": "r6/clean/AT126-1_m1a_t1.webp"
+    }
+  },
+  "old_m2_control": "r5/clean/AT35-2_m2_t1.webp",
+  "scoring": "Check reported ordering of strip positions 2, 3 and 4, and evidence of three distinct lanes. Old m2 comparison is separate, not shown during the blind order."
+}

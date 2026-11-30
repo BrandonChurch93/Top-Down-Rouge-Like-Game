@@ -1,0 +1,54 @@
+{
+  "tile": "EN130-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:17:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "53 px pair_grey_pct / outline_diff_pct / union_grey_or_outline_pct",
+          "value": [
+            38.5,
+            12.3,
+            46.1
+          ],
+          "limit": ">=34.6% grey",
+          "pass": true
+        },
+        {
+          "what": "floor_sep_pct",
+          "value": 28.8,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Off-shot danger share",
+          "value": "0.000% (0/502756 px)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Same 512px long side active shot pixels",
+          "value": [
+            257,
+            235
+          ],
+          "limit": "tougher >= half first",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "a reviewer ticking that the box holds the shot and nothing else",
+          "tick": true,
+          "note": "Both boxes isolate the active arrowhead, without bow or hands."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 53 px pair_grey_pct / outline_diff_pct / union_grey_or_outline_pct: [38.5, 12.3, 46.1]; floor_sep_pct: 28.8; Off-shot danger share: 0.000% (0/502756 px); Same 512px long side active shot pixels: [257, 235]",
+      "test": "Run `python3 research/round6/tools/tougher_check.py <first_cutout> <tougher_cutout> <floor_image>`: at 53 px upright-phone size in CIE L grey, `pair_grey_pct >= 34.6%`, `floor_sep_pct >= 10.0%`; without `--added-part`, `outline_diff_pct` over `15.0%` prints `pose_drift_warn` and a reviewer ticks that the pose is the first form's (a warning, not a gate, LR198); inside the box of the active shot or orb the tougher cut-out holds at least half as many pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962` as the first form's shot holds in its own box, both cut-outs scaled to the same long side (LR199; the count in a box is the count `research/round6/tools/danger_check.py` prints without the box, less the count it prints with the box given as `--exclude`); and the cut-out passes `research/round6/tools/danger_check.py` with that box given as `--exclude` (LR184: at most 0.10% of body pixels), a reviewer ticking that the box holds the shot and nothing else."
+    }
+  ]
+}

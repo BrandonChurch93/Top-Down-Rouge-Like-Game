@@ -1,0 +1,498 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI34-2_m7_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    103,
+    139,
+    338,
+    215
+   ]
+  },
+  {
+   "name": "Tile Sound",
+   "box": [
+    97,
+    280,
+    338,
+    496
+   ]
+  },
+  {
+   "name": "Tile Display",
+   "box": [
+    353,
+    280,
+    595,
+    496
+   ]
+  },
+  {
+   "name": "Tile Danger Marks",
+   "box": [
+    97,
+    516,
+    338,
+    733
+   ]
+  },
+  {
+   "name": "Tile Controls",
+   "box": [
+    353,
+    516,
+    595,
+    733
+   ]
+  },
+  {
+   "name": "Tile Gameplay",
+   "box": [
+    97,
+    752,
+    338,
+    974
+   ]
+  },
+  {
+   "name": "Tile Save (selected)",
+   "box": [
+    353,
+    752,
+    595,
+    974
+   ]
+  },
+  {
+   "name": "Take over",
+   "box": [
+    1133,
+    343,
+    1315,
+    422
+   ]
+  },
+  {
+   "name": "Export save code (greyed)",
+   "box": [
+    661,
+    472,
+    1314,
+    553
+   ]
+  },
+  {
+   "name": "Import save code (greyed)",
+   "box": [
+    661,
+    580,
+    1314,
+    662
+   ]
+  },
+  {
+   "name": "Delete save (greyed)",
+   "box": [
+    661,
+    689,
+    1314,
+    770
+   ]
+  },
+  {
+   "name": "Credits",
+   "box": [
+    661,
+    846,
+    1314,
+    933
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Status line 1 (Dusk Knight is open)",
+   "box": [
+    877,
+    348,
+    1118,
+    382
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Status line 2 (in another tab)",
+   "box": [
+    907,
+    382,
+    1088,
+    414
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Take over label (dark on gold)",
+   "box": [
+    1152,
+    358,
+    1298,
+    402
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Row label (Save status)",
+   "box": [
+    672,
+    358,
+    853,
+    401
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Tile label (Danger)",
+   "box": [
+    148,
+    636,
+    290,
+    672
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Settings, Save tab, save open in another tab (iPad). The three greyed save buttons are boxed as controls; the status plate is not a control.",
+ "measured": {
+  "pic": "UI34-2_m7",
+  "tile": "UI34-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI34-2_m7_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     103,
+     139,
+     338,
+     215
+    ],
+    "px": [
+     235,
+     76
+    ],
+    "pt": [
+     166.2,
+     53.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Sound",
+    "box": [
+     97,
+     280,
+     338,
+     496
+    ],
+    "px": [
+     241,
+     216
+    ],
+    "pt": [
+     170.4,
+     152.8
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Display",
+    "box": [
+     353,
+     280,
+     595,
+     496
+    ],
+    "px": [
+     242,
+     216
+    ],
+    "pt": [
+     171.1,
+     152.8
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Danger Marks",
+    "box": [
+     97,
+     516,
+     338,
+     733
+    ],
+    "px": [
+     241,
+     217
+    ],
+    "pt": [
+     170.4,
+     153.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Controls",
+    "box": [
+     353,
+     516,
+     595,
+     733
+    ],
+    "px": [
+     242,
+     217
+    ],
+    "pt": [
+     171.1,
+     153.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Gameplay",
+    "box": [
+     97,
+     752,
+     338,
+     974
+    ],
+    "px": [
+     241,
+     222
+    ],
+    "pt": [
+     170.4,
+     157.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Tile Save (selected)",
+    "box": [
+     353,
+     752,
+     595,
+     974
+    ],
+    "px": [
+     242,
+     222
+    ],
+    "pt": [
+     171.1,
+     157.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Take over",
+    "box": [
+     1133,
+     343,
+     1315,
+     422
+    ],
+    "px": [
+     182,
+     79
+    ],
+    "pt": [
+     128.7,
+     55.9
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Export save code (greyed)",
+    "box": [
+     661,
+     472,
+     1314,
+     553
+    ],
+    "px": [
+     653,
+     81
+    ],
+    "pt": [
+     461.8,
+     57.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Import save code (greyed)",
+    "box": [
+     661,
+     580,
+     1314,
+     662
+    ],
+    "px": [
+     653,
+     82
+    ],
+    "pt": [
+     461.8,
+     58.0
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Delete save (greyed)",
+    "box": [
+     661,
+     689,
+     1314,
+     770
+    ],
+    "px": [
+     653,
+     81
+    ],
+    "pt": [
+     461.8,
+     57.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Credits",
+    "box": [
+     661,
+     846,
+     1314,
+     933
+    ],
+    "px": [
+     653,
+     87
+    ],
+    "pt": [
+     461.8,
+     61.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Status line 1 (Dusk Knight is open)",
+    "box": [
+     877,
+     348,
+     1118,
+     382
+    ],
+    "cap_pt": 14.1,
+    "type_pt": 20.2,
+    "cap_px": 19.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Status line 2 (in another tab)",
+    "box": [
+     907,
+     382,
+     1088,
+     414
+    ],
+    "cap_pt": 13.3,
+    "type_pt": 19.0,
+    "cap_px": 18.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Take over label (dark on gold)",
+    "box": [
+     1152,
+     358,
+     1298,
+     402
+    ],
+    "cap_pt": 16.5,
+    "type_pt": 23.5,
+    "cap_px": 23.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row label (Save status)",
+    "box": [
+     672,
+     358,
+     853,
+     401
+    ],
+    "cap_pt": 15.8,
+    "type_pt": 22.5,
+    "cap_px": 22.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Tile label (Danger)",
+    "box": [
+     148,
+     636,
+     290,
+     672
+    ],
+    "cap_pt": 16.6,
+    "type_pt": 23.7,
+    "cap_px": 23.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Settings, Save tab, save open in another tab (iPad). The three greyed save buttons are boxed as controls; the status plate is not a control."
+ }
+}

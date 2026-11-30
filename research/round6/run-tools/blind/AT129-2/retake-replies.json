@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-29T22:58:25-07:00",
+  "key": "D B E A C",
+  "readers": [
+    {
+      "item": "look_developer_b",
+      "tick": true,
+      "note": "Confirming I have neither drawn nor previously reviewed either of these sheets before this request.\nD, B, E, A, C — D crouches at the left behind three translucent chevron telegraph boxes, B launches horizontally forward, E leaps mid-air into a downward pounce, A slashes across the bright-red filled third box, and C collapses flat on its belly in the sand in recovery."
+    },
+    {
+      "item": "look_developer_a",
+      "tick": false,
+      "note": "I confirm I have neither drawn nor reviewed boards 7 and 8; I draw only screens. I looked nothing up.\nB, E, D, A, C. Why: it runs in low (B), rears with its blades raised (E), crouches while the three warning lanes show (D), slashes down the lane as the end segment fills solid (A), and lies sprawled and spent (C). I am least sure of the order of B and E."
+    },
+    {
+      "item": "knight_builder_b",
+      "tick": true,
+      "note": "I confirm I have neither drawn nor reviewed either sheet before; I checked my own pounce takes (AT135-1, AT140-1), and these are other bodies.\nD, B, E, A, C. D is the crouched tell with the whole lane only warned. B pushes off low with the hind leg trailing, E is in the air, and A lands with the crossed blades at the lit far segment. C is the flat sprawl after it. I'm less sure of where A goes: A could come second as a strike start, because its lane hasn't moved and its body is near the lane start."
+    }
+  ]
+}

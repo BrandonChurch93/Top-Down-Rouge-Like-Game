@@ -1,0 +1,197 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI46-1_m5_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "back arrow",
+   "box": [
+    22,
+    22,
+    160,
+    91
+   ]
+  },
+  {
+   "name": "back",
+   "box": [
+    427,
+    755,
+    718,
+    838
+   ]
+  },
+  {
+   "name": "world map",
+   "box": [
+    751,
+    754,
+    1244,
+    840
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title CREDITS",
+   "box": [
+    639,
+    148,
+    1031,
+    213
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button BACK",
+   "box": [
+    510,
+    775,
+    644,
+    815
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button WORLD MAP",
+   "box": [
+    834,
+    774,
+    1170,
+    817
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer screen (touched false). Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated.",
+ "measured": {
+  "pic": "UI46-1_m5",
+  "tile": "UI46-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI46-1_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "back arrow",
+    "box": [
+     22,
+     22,
+     160,
+     91
+    ],
+    "px": [
+     138,
+     69
+    ],
+    "pt": [
+     158.5,
+     79.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "back",
+    "box": [
+     427,
+     755,
+     718,
+     838
+    ],
+    "px": [
+     291,
+     83
+    ],
+    "pt": [
+     334.2,
+     95.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "world map",
+    "box": [
+     751,
+     754,
+     1244,
+     840
+    ],
+    "px": [
+     493,
+     86
+    ],
+    "pt": [
+     566.1,
+     98.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "title CREDITS",
+    "box": [
+     639,
+     148,
+     1031,
+     213
+    ],
+    "cap_pt": 65.5,
+    "type_pt": 93.5,
+    "cap_px": 57.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button BACK",
+    "box": [
+     510,
+     775,
+     644,
+     815
+    ],
+    "cap_pt": 37.6,
+    "type_pt": 53.6,
+    "cap_px": 32.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button WORLD MAP",
+    "box": [
+     834,
+     774,
+     1170,
+     817
+    ],
+    "cap_pt": 41.7,
+    "type_pt": 59.5,
+    "cap_px": 36.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer screen (touched false). Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated."
+ }
+}

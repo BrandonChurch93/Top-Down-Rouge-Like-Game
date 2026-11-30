@@ -1,0 +1,22 @@
+{
+  "tile": "AT157-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:11:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Chord centerlines offset ±2.00 L, width 1.25 L, clear aisle 2.75 L. Each .80 L active head advances in opposite direction; rest outline only. Analytic chord endpoints have radius 8.00 L; painted masks clip to the same raster rim. Separate diagonal tell uses same dimensions. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Opposite legal chords and live heads, 2.75 L dry middle",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Chord centerlines offset ±2.00 L, width 1.25 L, clear aisle 2.75 L. Each .80 L active head advances in opposite direction; rest outline only. Analytic chord endpoints have radius 8.00 L; painted masks clip to the same raster rim. Separate diagonal tell uses same dimensions. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "tile": "EN105-1",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "foreground px within 6 px of T/B/L/R borders (EN105-1_c_t1)",
+          "value": "0 / 0 / 0 / 0",
+          "limit": "0 px on all 4 borders",
+          "pass": true
+        },
+        {
+          "what": "worm body width excluding loose soil clods",
+          "value": "1.268 L (122 px of 130 px)",
+          "limit": "1.25 L to 1.35 L",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0.000%",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Gold LR70 rim follows worm body outline only, mouth warm amber-gold",
+          "tick": true,
+          "note": "Verified on EN105-1_c_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on EN105-1_t1 and EN105-1_c_t1 (0 border px, 1.268 L worm width, 0.000% danger)."
+    }
+  ]
+}

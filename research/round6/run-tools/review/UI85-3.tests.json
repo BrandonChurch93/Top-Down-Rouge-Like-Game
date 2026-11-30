@@ -1,0 +1,23 @@
+{
+  "tile": "UI85-3",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2: UI85-3_m1_c_t2. Terminal better: 2 (t1 lost HUD to fixed crop; t2 keeps full HUD & exact words)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 3: UI85-3_m2_c_t3. Terminal better: 3 (by-code slot fix restores exact 3/6 & 2/6 slots; t1 lost HUD to fixed crop)."
+    }
+  ]
+}

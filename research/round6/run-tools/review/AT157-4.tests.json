@@ -1,0 +1,46 @@
+{
+  "tile": "AT157-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:11:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Four 2.25 L nominal squares (2.261 L raster mask), opposite numbered bars, no rim spill. First pair .00–.65 s, gap .65–.78 s with zero live px, second pair .78–1.45 s. At 500 samples per segment the exterior route has zero footprint hits, minimum rim clearance 1.77 L. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Four clear legal squares, separate beats, no gap damage, safe exterior route",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Four 2.25 L nominal squares (2.261 L raster mask), opposite numbered bars, no rim spill. First pair .00–.65 s, gap .65–.78 s with zero live px, second pair .78–1.45 s. At 500 samples per segment the exterior route has zero footprint hits, minimum rim clearance 1.77 L. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "Clean no-slab comparison: m2 lowers the screen-left wing into a braced tip; m3 reverses weight and low wing. Whole wings and shaft in frame, both spear grips continue."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED Clean no-slab comparison: m2 lowers the screen-left wing into a braced tip; m3 reverses weight and low wing. Whole wings and shaft in frame, both spear grips continue."
+    }
+  ]
+}

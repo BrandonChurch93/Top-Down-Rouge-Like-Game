@@ -1,0 +1,57 @@
+{
+  "tile": "AT131-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:52:14-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Uncropped command radius and cone angle",
+          "value": [
+            3,
+            90
+          ],
+          "limit": "card 3.0 L and 90° (± one third)",
+          "pass": true
+        },
+        {
+          "what": "Angle between retained raster colour bands, undoing squash",
+          "value": 85.1,
+          "limit": "card 90° (± one third; rose core, not outer footprint)",
+          "pass": true
+        },
+        {
+          "what": "Right-frame extent",
+          "value": "cropped; endpoint not visible",
+          "limit": "under-strip 3.00 L note present in source data",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: both takes carry a 90° jaw-anchored cone, radius 3.00 L before the right-frame crop. Raster paired sides corroborate the angle; the endcap is outside the delivered frame. T2 reduces old floor marks."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact Print line parsed from caption-times.md and compared to notes",
+          "value": [
+            "Tell 1.0 s",
+            "Interrupt 0.4 s",
+            "Opening 1.8 s - key 1/2",
+            "Opening 1.8 s - key 2/2"
+          ],
+          "limit": "4/4; no Time not supplied",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 4/4 exact immediately against the named caption table."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tile": "AT182-2",
+  "by": "painter_ef",
+  "at": "11:06 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT182-2_m1..3_t1 & m1_c..m3_c_t1 LR70+LR202 poses and coded overlays."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT182-2_plate1..2_t1 four 192\u00d748 px 45/135/225/315\u00b0 diagonal plates."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tile": "AT143-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT143-1_plate1_t1): 16 L Bog Gates proof: 5.5->2.0 L ring, shared 70 deg rightward wedge, 0.80 L fronts at onset/halfway/cutoff, 0 live px outside/in wedge, p10>=3.34 paired 100%."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT143-1_m3_t1): Anchor eye in front of grille, cape tucked, arm no longer reaching, 0 live red mark, danger 0.0%."
+    }
+  ]
+}

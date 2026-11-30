@@ -1,0 +1,48 @@
+{
+  "tile": "AT177-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:59:13-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "1100 px clean luma contrast in boot box x310..450,y320..460",
+          "value": {
+            "m4": [
+              39.84,
+              102
+            ],
+            "m5": [
+              38.44,
+              99
+            ],
+            "m6": [
+              37.45,
+              98
+            ]
+          },
+          "limit": "Each retake lower than exact m4; no fresh puff",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Curved single head matches original; no pennant or prong.",
+          "tick": true
+        },
+        {
+          "item": "Hands released; shaft below knee and visibly grounded.",
+          "tick": true
+        },
+        {
+          "item": "Floor stays clear, kneeling camera and armour kept.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED in matched native crops: curved single notched hook matches passed-in m4, no new spike, prong or pennant. Both hands read open with daylight to the shaft, which rests on flagstones below both knees. Same kneeling pose and camera; no new rear-foot dust."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tile": "AT180-5",
+  "by": "painter_ef",
+  "at": "11:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Two locks x+-160, 80x80 px in both states, no shrink, p10 3.34-3.41, paired 100%, 0 danger on troll.",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT180-5_plate1_t1): Two locks x+-160, 80x80 px in both states, no shrink, p10 3.34-3.41, paired 100%, 0 danger on troll."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "tile": "EN105-2",
+  "by": "painter_ef",
+  "at": "09:20 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "foreground px within 6 px of T/B/L/R borders (EN105-2_c_t1)",
+          "value": "0 / 0 / 0 / 0",
+          "limit": "0 px on all 4 borders",
+          "pass": true
+        },
+        {
+          "what": "silver armillary hoop colour (C* / L*/100)",
+          "value": "C* 4.49, L*/100 0.657",
+          "limit": "C* <= 12, luminance >= 0.60",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py & magenta-crimson px",
+          "value": "0.000%, 0 magenta-crimson",
+          "limit": "<= 0.10%, 0 magenta-crimson",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Left hand restored, silver armillary hoop & fine silver strands, steady LR70 gold rim on body only",
+          "tick": true,
+          "note": "Verified on EN105-2_c_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on EN105-2_t1 and EN105-2_c_t1 (0 border px, silver hoop C* 4.49 / L* 0.657, 0.000% danger)."
+    }
+  ]
+}

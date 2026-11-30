@@ -1,0 +1,45 @@
+{
+  "tile": "EN116-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:18:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Phase II / Phase I overlap",
+          "value": "0.77 / 0.70",
+          "limit": "<=0.64 / <=0.72",
+          "pass": false
+        },
+        {
+          "what": "Clean delivered danger pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "crown blades counted >= 3 with gaps",
+          "tick": true,
+          "note": "Three main crown blades separated at tips."
+        },
+        {
+          "item": "staff heel touches the bottom fifth of the body",
+          "tick": false,
+          "note": "It is the far blue blade, not the heel, that occupies the bottom fifth."
+        },
+        {
+          "item": "beard, staff and mantle colour present",
+          "tick": true,
+          "note": "White beard plus blue ice and blue-grey textile are visible."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Terminal fault; better take 1. Take 2 overlaps Phase II by 0.77 (limit 0.64), worse than take 1 at 0.71; it also puts the blade down rather than the staff heel.",
+      "test": "MEASURED by repo research/round6/tools/lord_phase_check.py outline on the clean cut-out: overlap with EN62-1 at most 0.64 (run with --vs II) and with EN25-4 at most 0.72 (--vs I; the overlap is rounded to two places before the test); danger body share at most 0.10% (danger). A reviewer ticks: crown blades counted >= 3 with gaps; staff heel touches the bottom fifth of the body; beard, staff and mantle colour present."
+    }
+  ]
+}

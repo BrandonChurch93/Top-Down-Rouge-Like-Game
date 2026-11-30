@@ -1,0 +1,47 @@
+{
+  "tile": "UI60-1",
+  "by": "painter_ef",
+  "at": "09:07 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame width/height ratio",
+          "value": "0.4611 (794x1722)",
+          "limit": "0.461 +/- 0.005",
+          "pass": true
+        },
+        {
+          "what": "rows 0..1722 unchanged pixel-for-pixel vs UI25-3_m1 t2",
+          "value": "max_diff = 0",
+          "limit": "0",
+          "pass": true
+        },
+        {
+          "what": "smallest measured text type size",
+          "value": "19.1 pt",
+          "limit": ">= 11 pt",
+          "pass": true
+        },
+        {
+          "what": "kept R5 controls (Pause, Skip) per LR141",
+          "value": "smallest touch 21.8 pt (kept)",
+          "limit": "measured only, not faulted on crop",
+          "pass": true,
+          "kept": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "HUD is whole in top 150 px (XP bar, level, health, timer, gold, Pause, kill count)",
+          "tick": true,
+          "note": "Verified visually on UI60-1_m1_c_t1.webp."
+        }
+      ],
+      "build": [],
+      "line": "Pass on UI60-1_m1_c_t1: ratio 0.4611, rows 0..1722 pixel-exact, top HUD intact."
+    }
+  ]
+}

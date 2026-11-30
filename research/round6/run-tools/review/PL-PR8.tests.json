@@ -1,0 +1,53 @@
+{
+  "tile": "PL-PR8",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:22:11-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native cells and first five primary measures",
+          "value": [
+            "1179 × 2556",
+            289,
+            289.02,
+            241,
+            386,
+            95.92
+          ],
+          "limit": "1179 × 2556 and ±2 px from table",
+          "pass": true
+        },
+        {
+          "what": "Inlay sizes, radius and guide error",
+          "value": [
+            "5 px stroke",
+            "24×23 star",
+            "48×29 constellation",
+            "337.4 px radius",
+            "1.41 px max fit error"
+          ],
+          "limit": "±2 px",
+          "pass": true
+        },
+        {
+          "what": "Neutral source danger pixels",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "In the no-label greyscale sort, all six must be named and stay neutral",
+          "tick": true,
+          "note": "Column, balustrade, potted birch, long pool, fallen drum, and faint central star/constellation with a fine arc below. The last three marks are distinguishable at native pixels from inherited floor inlay."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: primaries and all three inlay components pass. Secondary legacy planter lip ~110 px vs 96 nominal, not the entry’s primary dimension."
+    }
+  ]
+}

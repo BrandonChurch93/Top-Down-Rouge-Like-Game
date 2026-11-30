@@ -1,0 +1,30 @@
+{
+  "tile": "AT101-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "1.00 L inner/4.00 L outer geometry, rear gap 89.50–89.75°, two live widths .602 L and zero exact live outside. Fronts advance 1.525/2.334/3.143/3.994 L.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT101-3_plate1_t1: lossless native RGB exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "1.00 L inner/4.00 L outer geometry, rear gap 89.50–89.75°, two live widths .602 L and zero exact live outside. Fronts advance 1.525/2.334/3.143/3.994 L."
+    }
+  ]
+}

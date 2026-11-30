@@ -1,0 +1,23 @@
+{
+  "tile": "AT147-3",
+  "by": "painter_ef",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT147-3_m2_t1 (canted floating wrapped stones clean)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT147-3_m3_plate1_t1 16 L arena axes inside 771.2 px rim (769.5-770.03 px), 0 glow outside, 0 danger px."
+    }
+  ]
+}

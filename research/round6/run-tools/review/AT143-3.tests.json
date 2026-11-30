@@ -1,0 +1,21 @@
+{
+  "tile": "AT143-3",
+  "by": "painter_ef",
+  "at": "11:05 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Two 0.66 L fronts on 1.16 L lanes from named fluke origins, 0 active red fill between, neutral tracks, 121.0 px/L squash 0.61, p10>=3.64, paired>=99.1%.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS: Two 0.66 L fronts on 1.16 L lanes from named fluke origins, 0 active red fill between, neutral tracks, 121.0 px/L squash 0.61, p10>=3.64, paired>=99.1%."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "tile": "EN103-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:13 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "alpha masks of old and new outside the cargo's box",
+          "value": 0.98,
+          "limit": "at least 0.95",
+          "pass": true,
+          "notes": "Desk remeasured delivered immutable WebP rather than the generator PNG."
+        },
+        {
+          "what": "danger body share",
+          "value": "0/683847",
+          "limit": "at most 0.10%",
+          "pass": true,
+          "notes": "Desk remeasured delivered immutable WebP rather than the generator PNG."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "no figure, wing or carving on or above the cargo's lid",
+          "tick": true,
+          "note": "Plain flat wooden lid; wings remain on the horse, not the chest."
+        },
+        {
+          "item": "no pole and no ring on the cargo",
+          "tick": true,
+          "note": "Lock plate only, no hardware that doubles as a ring or pole."
+        },
+        {
+          "item": "the lid is shut",
+          "tick": true,
+          "note": "The lid meets the chest rim."
+        },
+        {
+          "item": "the cargo shows iron bands",
+          "tick": true,
+          "note": "Dark vertical and corner straps."
+        },
+        {
+          "item": "nothing outside the car's top edge has moved, checked by code",
+          "tick": true,
+          "note": "Outside-box silhouette IoU 0.98, above 0.95."
+        }
+      ],
+      "build": [],
+      "line": "Cargo is a closed plain wooden chest with an iron banded frame; no poles, rings or lid figures. The outline outside the cargo still matches at 0.98; zero danger."
+    }
+  ]
+}

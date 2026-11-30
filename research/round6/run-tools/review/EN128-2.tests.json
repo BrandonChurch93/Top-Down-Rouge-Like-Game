@@ -1,0 +1,57 @@
+{
+  "tile": "EN128-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            282,
+            407
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest named grey patch at 148/178 px",
+          "value": [
+            579,
+            730
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px trace two continuous halo bands, with two separated air crescents each at least 2 px wide through at least 8 px of arc.",
+          "tick": true,
+          "note": "MEASURED: two offset continuous bands. At 148 px the clear arc on the front band's left and the rear band's right both exceed 2 px through eight or more adjacent points. Grayscale sort passes on the same filigreed floor."
+        },
+        {
+          "item": "Do the grayscale sort on the same filigreed LA8 floor.",
+          "tick": true,
+          "note": "MEASURED: two offset continuous bands. At 148 px the clear arc on the front band's left and the rear band's right both exceed 2 px through eight or more adjacent points. Grayscale sort passes on the same filigreed floor."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: two offset continuous bands. At 148 px the clear arc on the front band's left and the rear band's right both exceed 2 px through eight or more adjacent points. Grayscale sort passes on the same filigreed floor."
+    }
+  ]
+}

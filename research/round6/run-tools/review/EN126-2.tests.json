@@ -1,0 +1,67 @@
+{
+  "tile": "EN126-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:31:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Largest connected change patch at 148/178 px in named cue",
+          "value": [
+            29,
+            43
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body share",
+          "value": "0/756312 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 largest connected change patch at 148/178 px in named cue",
+          "value": [
+            28,
+            45
+          ],
+          "limit": ">=12 at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share",
+          "value": "0/738902 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px point to two masks with at least 2 px floor between hair and the outer edge of the rear profile for at least 5 px away from its fastening.",
+          "tick": false,
+          "note": "Rear profile and hair touch. No continuous 2×5 floor space."
+        },
+        {
+          "item": "Trace two string paths; away from their anchors find at least a 2 px split for at least 8 px.",
+          "tick": false,
+          "note": "Upper diagonals read briefly, but the lower path collapses into dark silhouette and cannot be separated continuously."
+        },
+        {
+          "item": "At 148 px point to two masks with at least 2 px floor between hair and the outer edge of the rear profile for at least 5 px away from its fastening.",
+          "tick": true,
+          "note": "Take 2: Mask gap is 2×5 px, max alpha 57/255; 9/10 below 32."
+        },
+        {
+          "item": "Trace two string paths; away from their anchors find at least a 2 px split for at least 8 px.",
+          "tick": false,
+          "note": "Take 2: Second lower string merges into the dress; it cannot be followed from tip to tip."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 clears the mask gap but still fails the complete second string path and a verified 2×8 split. Author prefers t1; retain it with its original faults. No t3."
+    }
+  ]
+}

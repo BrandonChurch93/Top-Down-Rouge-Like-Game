@@ -1,0 +1,28 @@
+{
+  "tile": "AT117-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "pics": ["r5:AT26-1_m1", "r5:AT26-1_m2"],
+      "code": [
+        {
+          "what": "Exact caption source and page renderer path",
+          "value": "Spawn spots sit 1.05 L from the raft (here drawn about 2 L).",
+          "limit": "Exact line under the strip",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Spawn spots sit 1.05 L from the raft (here drawn about 2 L).",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "Exact line is in captionExtra and page code renders it under the strip; hosted display not rerun."
+    }
+  ]
+}

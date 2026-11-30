@@ -1,0 +1,47 @@
+{
+  "tile": "AT119-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:52:55-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "pics": ["r5:AT28-5_m1", "r5:AT28-5_m2", "r5:AT28-5_m3"],
+      "code": [
+        {
+          "what": "Read P1/P2/P3 from notes against Fae Glamour and compiled script",
+          "value": [
+            "P1 0.00 s",
+            "P2 0.11 s",
+            "P3 0.22 s"
+          ],
+          "limit": "3/3 card times",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 3/3 exact; accepted body keys unchanged."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight.py AT119-2 with exact old m3 t2 anchor",
+          "value": "4.200 × 0.598 L, ratio 7.019; zero outside change/overflow; q92 delivery exactly matches replay",
+          "limit": "ratio 7.0 within a third and correct bearing",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "One chevron points left, away from registered front boot along spear",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED corrected plate passes bearing and mask; old rightward chevron preserved and explicitly named in m3 caption."
+    }
+  ]
+}

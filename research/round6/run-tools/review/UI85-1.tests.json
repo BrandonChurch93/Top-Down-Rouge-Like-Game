@@ -1,0 +1,23 @@
+{
+  "tile": "UI85-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI85-1_m1_t1. Computer Level Up m1 PASS (boxes6 pass=True, smallest text >= 24.6 pt, slots 1/6 & 0/6, copy verbatim)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI85-1_m2_t1. Computer Treasure m2 PASS (boxes6 pass=True, slots 3/6 & 2/6, copy verbatim)."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "tile": "EN115-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:20:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Body grey / bright share / camouflage, delivered WebP",
+          "value": [
+            0.464,
+            46.3,
+            3.4
+          ],
+          "limit": ">=0.40 / >=25% / <=10%",
+          "pass": true
+        },
+        {
+          "what": "Body danger share",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "One scale across tight rig width and height",
+          "value": "1.95 × 1.64 L (1303 × 1096 px)",
+          "limit": "1.85–2.05 × 1.60–1.80 L",
+          "pass": true
+        },
+        {
+          "what": "Alpha >127 within 6 px at each border",
+          "value": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "limit": "=0 at every border",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer ticks plain rays, no arrowheads if any star appears",
+          "tick": true,
+          "note": "Cloth ornament has plain rays without arrowheads."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Zero alpha>127 pixels within 6 px of any border.",
+      "test": "0 px foreground within 6 px of all four cut-out borders; full rig measures 1.85 L to 2.05 L long by 1.60 L to 1.80 L tall; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 with >= 25% of pixels >= 0.50 and camo_de12_pct <= 10% on LA6 floor (0.35); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`); reviewer ticks plain rays, no arrowheads if any star appears."
+    }
+  ]
+}

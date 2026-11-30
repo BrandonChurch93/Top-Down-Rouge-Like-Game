@@ -1,0 +1,107 @@
+{
+  "tile": "UI86-2",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "38.2 x 44.6 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-2_m1_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-2_m1_c_t1 ribbon and 0.90 L amber circle). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-2_m2_t2 (fault better: 2)."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-2_m3_c_t2 (fault better: 2), UI86-2_plate2_t2 (fault better: 2)."
+    },
+    {
+      "n": 4,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "35.4 x 42.4 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-2_m4_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-2_m4_c_t1 straight ribbon and three shard rays). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 5,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "39.6 x 43.8 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-2_m5_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-2_m5_c_t1 ribbon and open ring/embers). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 6,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED: UI86-2_m6_t2 (fault better: 2), UI86-2_plate1_t1 (PASS)."
+    },
+    {
+      "n": 7,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "Pause button (kept from Round 5; this entry's Change does not name it)",
+          "value": "36.1 x 42.4 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI86-2_m7_c_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (UI86-2_m7_c_t1 ribbon and Marble Acolyte ivory bracket). Kept Pause button measured under the floor."
+    },
+    {
+      "n": 8,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI86-2 entry 8 label/caption (no new picture required)."
+    }
+  ]
+}

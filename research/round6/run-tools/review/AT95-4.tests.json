@@ -1,0 +1,22 @@
+{
+  "tile": "AT95-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:13:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent native and RGBA clip replay",
+          "value": "MEASURED All four outward fronts and one return front inspected against the retained bodies. Outward front progress 1.40, 2.31, 3.29, 3.50 L; return 1.25 L. Endpoints remain (835,129) and (533.16,58.30) px respectively; only the .95 L box is active and exact danger fill off it is zero in each panel. Retained S4 hand reaches the fixed outward endpoint (source edge about 10 px farther). Lossless RGB decode equals independent native replay (0 differing pixels).",
+          "limit": "Both locked endpoints and .95 L front at every S key",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "All four outward fronts and one return front inspected against the retained bodies. Outward front progress 1.40, 2.31, 3.29, 3.50 L; return 1.25 L. Endpoints remain (835,129) and (533.16,58.30) px respectively; only the .95 L box is active and exact danger fill off it is zero in each panel. Retained S4 hand reaches the fixed outward endpoint (source edge about 10 px farther). Lossless RGB decode equals independent native replay (0 differing pixels)."
+    }
+  ]
+}

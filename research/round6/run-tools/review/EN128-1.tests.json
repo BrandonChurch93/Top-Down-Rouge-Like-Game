@@ -1,0 +1,59 @@
+{
+  "tile": "EN128-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:34:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Largest connected grey/outline change patch at 148/178 px",
+          "value": [
+            1226,
+            1835
+          ],
+          "limit": ">=12 px at phone scale",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Median L* plain/left/right interior shaft at 148 and 178 px, gold excluded",
+          "value": [
+            [
+              48.82,
+              44.23,
+              44.83
+            ],
+            [
+              49.82,
+              43.08,
+              43.3
+            ]
+          ],
+          "limit": "each within 8 L* of plain",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 148 px count two dark matching shaft ends, with 3 px of background or dark backing between them through at least 8 px.",
+          "tick": true,
+          "note": "Two discrete ends. The interval between the shafts is wider than 3 px for over 8 px, with dark torso backing."
+        },
+        {
+          "item": "At equal scale compare median L* of the two shafts excluding gold/edges; each within 8 L* of the selected plain shaft and no white replacement shafts.",
+          "tick": true,
+          "note": "Both shafts remain dark and unpainted-white. Interior samples keep only opaque parts with Lab b* <12 to remove gold."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: two matching dark shafts separated by dark backing; no white replacement. Largest median L* difference from plain at 148/178 px is 6.74 <8."
+    }
+  ]
+}

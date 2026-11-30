@@ -1,0 +1,168 @@
+{
+  "tile": "UI69-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-4_m1 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 19.6 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        },
+        {
+          "what": "UI69-4_m8 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 19.8 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m8: Import/Delete disabled.",
+          "tick": true
+        },
+        {
+          "item": "UI69-4_m1: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.",
+          "tick": false
+        },
+        {
+          "item": "UI69-4_m8: 48×48 pt touch floor: BACK 135.7×37.4 pt, Danger Marks 169.8×45.7 pt, Controls 169.8×45.2 pt, Gameplay 169.8×46.6 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m1: MEASURED 1846×852, ratio 2.1667; minimum measured type 19.6 pt. Terminal after the one drawn retake; show draw 2 with its fault. UI69-4_m8: MEASURED 1846×852, ratio 2.1667; minimum measured type 19.8 pt. Import and Delete are visibly disabled; Export and Credits stay active. Terminal after the one drawn retake; show draw 2 with its fault."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-4_m2 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 14.6 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m2: 48×48 pt touch floor: CANCEL 182.3×41.5 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m2: MEASURED 1846×852, ratio 2.1667; minimum measured type 14.6 pt. Terminal after the one drawn retake; show draw 2 with its fault."
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-4_m3 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 16.1 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m3: 48×48 pt touch floor: IMPORT disabled 202.6×45.2 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m3: MEASURED 1846×852, ratio 2.1667; minimum measured type 16.1 pt. Terminal after the one drawn retake; show draw 2 with its fault."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-4_m4 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 18.5 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "UI69-4_m4: MEASURED 1846×852, ratio 2.1667; minimum measured type 18.5 pt."
+    },
+    {
+      "n": 5,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-4_m5 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 17.1 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": true
+        },
+        {
+          "what": "UI69-4_m5 t2: verm.py replay",
+          "value": {
+            "dE76": [
+              38.6,
+              50.5
+            ],
+            "contrast": 5.7
+          },
+          "limit": "dE76 ≥28 and label contrast ≥4.5",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m5: CANCEL is visibly focused.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m5: MEASURED 1846×852, ratio 2.1667; minimum measured type 17.1 pt. MEASURED dE76 38.6/50.5 versus reference/on-frame seal, 5.7:1 behind label."
+    },
+    {
+      "n": 6,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-4_m6 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 16.0 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m6: 48×48 pt touch floor: BACK 145.4×40.2 pt, Retry save 149.1×32.3 pt, Export code 154.6×32.3 pt, Danger Marks 168.5×45.7 pt, Big hits stepper 189.7×39.7 pt, On toggle 89.5×28.2 pt, 100 stepper 189.7×40.2 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m6: MEASURED 1846×852, ratio 2.1667; minimum measured type 16.0 pt. Terminal after the one drawn retake; show draw 2 with its fault."
+    },
+    {
+      "n": 7,
+      "result": "fault",
+      "code": [
+        {
+          "what": "UI69-4_m7 t2: independent boxes6.py replay",
+          "value": "MEASURED 1846×852, ratio 2.1667; minimum measured type 16.4 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-4_m7: 48×48 pt touch floor: BACK 140.3×38.3 pt, Danger Marks 163.8×46.6 pt, Controls 163.8×44.3 pt, Gameplay 163.8×45.2 pt, Take over 121.8×46.6 pt.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "UI69-4_m7: MEASURED 1846×852, ratio 2.1667; minimum measured type 16.4 pt. Terminal after the one drawn retake; show draw 2 with its fault."
+    }
+  ]
+}

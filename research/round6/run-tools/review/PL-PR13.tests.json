@@ -1,0 +1,29 @@
+{
+  "tile": "PL-PR13",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:13 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Registered dimensions at native phone scale and near-danger source count",
+          "value": "MEASURED both icons 34×34 px, gap 12 px; source near-danger 0/236297 and 0/237526.",
+          "limit": "34×34 px each, 12 px gap, all within 2 px",
+          "pass": true,
+          "notes": "Reran the author's module with output redirected to scratch; remeasured clean source alpha and danger pixels. The delivered plate matches the reconstructed layout apart from normal lossy WebP error."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "In a label-free greyscale comparison the reviewer must find and name both reserve states and sort both harmless.",
+          "tick": true,
+          "note": "At native size the bright filled reserve is on the left and the dim/spent husk on the right; neither reads as a hazard."
+        }
+      ],
+      "build": [],
+      "line": "Two 34×34 px reserve states, 12 px gap. Shared source scan returns zero near-danger pixels for both. The plate shows a comparison, not a gameplay count."
+    }
+  ]
+}

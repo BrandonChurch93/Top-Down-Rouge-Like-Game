@@ -1,0 +1,174 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI26-2_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Save and leave",
+   "box": [
+    461,
+    469,
+    972,
+    561
+   ]
+  },
+  {
+   "name": "End the run",
+   "box": [
+    463,
+    619,
+    970,
+    704
+   ]
+  },
+  {
+   "name": "Cancel",
+   "box": [
+    573,
+    760,
+    862,
+    819
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Your run is kept line",
+   "box": [
+    501,
+    571,
+    934,
+    596
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "You keep 468 gold line",
+   "box": [
+    477,
+    714,
+    961,
+    741
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "leave-run confirm",
+ "marked_on": "grid view at scale 0.864",
+ "measured": {
+  "pic": "UI26-2_m2",
+  "tile": "UI26-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI26-2_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Save and leave",
+    "box": [
+     461,
+     469,
+     972,
+     561
+    ],
+    "px": [
+     511,
+     92
+    ],
+    "pt": [
+     361.4,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "End the run",
+    "box": [
+     463,
+     619,
+     970,
+     704
+    ],
+    "px": [
+     507,
+     85
+    ],
+    "pt": [
+     358.5,
+     60.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Cancel",
+    "box": [
+     573,
+     760,
+     862,
+     819
+    ],
+    "px": [
+     289,
+     59
+    ],
+    "pt": [
+     204.4,
+     41.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Your run is kept line",
+    "box": [
+     501,
+     571,
+     934,
+     596
+    ],
+    "cap_pt": 11.3,
+    "type_pt": 16.2,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "You keep 468 gold line",
+    "box": [
+     477,
+     714,
+     961,
+     741
+    ],
+    "cap_pt": 13.4,
+    "type_pt": 19.2,
+    "cap_px": 18.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Cancel"
+  ],
+  "pass": false,
+  "notes": "leave-run confirm"
+ }
+}

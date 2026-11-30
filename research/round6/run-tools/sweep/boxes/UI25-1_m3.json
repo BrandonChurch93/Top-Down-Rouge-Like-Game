@@ -1,0 +1,170 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI25-1_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    1613,
+    844,
+    1686,
+    881
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1643,
+    55,
+    1692,
+    98
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip label",
+   "box": [
+    1616,
+    846,
+    1683,
+    878
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    86,
+    67,
+    172,
+    94
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Spiked Flail + Fireball",
+   "box": [
+    681,
+    760,
+    981,
+    800
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion result card",
+ "marked_on": "grid view at scale 0.81538",
+ "touched": false,
+ "measured": {
+  "pic": "UI25-1_m3",
+  "tile": "UI25-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI25-1_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1717,
+   916
+  ],
+  "shape": {
+   "ratio": 1.8745,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 42.9,
+  "text_floor_cap_px": 6.9,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     1613,
+     844,
+     1686,
+     881
+    ],
+    "px": [
+     73,
+     37
+    ],
+    "pt": [
+     81.6,
+     41.4
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1643,
+     55,
+     1692,
+     98
+    ],
+    "px": [
+     49,
+     43
+    ],
+    "pt": [
+     54.8,
+     48.1
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip label",
+    "box": [
+     1616,
+     846,
+     1683,
+     878
+    ],
+    "cap_pt": 28.5,
+    "type_pt": 40.7,
+    "cap_px": 25.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     86,
+     67,
+     172,
+     94
+    ],
+    "cap_pt": 18.1,
+    "type_pt": 25.9,
+    "cap_px": 16.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Spiked Flail + Fireball",
+    "box": [
+     681,
+     760,
+     981,
+     800
+    ],
+    "cap_pt": 23.5,
+    "type_pt": 33.5,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "fusion result card"
+ }
+}

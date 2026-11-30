@@ -1,0 +1,78 @@
+{
+ "tile": "FX15-1",
+ "by": "root",
+ "at": "09:39 PM MT",
+ "entries": [
+  {
+   "n": 1,
+   "result": "pass",
+   "code": [
+    {
+     "what": "delivered pictures against a fresh draw by the plan's tool",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "FX15-1_c_t1: 0 px differ",
+     "limit": "0 px differ",
+     "pass": true
+    },
+    {
+     "what": "paired-edge contrast, 10th percentile, weakest of 9 cases (colour / grey)",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "3.28 / 3.28 to 1 (weakest LA1 state 1)",
+     "limit": "at least 3 to 1",
+     "pass": true
+    },
+    {
+     "what": "dark-edge samples paired within 12 px, weakest case",
+     "tool": "mark_paint.py proof",
+     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+     "value": "100.00%",
+     "limit": "at least 95%",
+     "pass": true
+    },
+    {
+     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 and 0",
+     "limit": "0 and 0",
+     "pass": true
+    },
+    {
+     "what": "open rim, no wash",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "4 separate root pieces; rim painted on 232 of 360 degrees; 0 px painted inside 0.15 L of the centre",
+     "limit": "open, broken rim; no wash",
+     "pass": true
+    },
+    {
+     "what": "cue pixels near the danger core #CD2449 (dE00)",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "0 of 26523 px within 10; nearest 33.6; colours #30343C, #8C754D, #DEDFDD",
+     "limit": "0 within 10",
+     "pass": true
+    },
+    {
+     "what": "diameter before floor clipping",
+     "tool": "FX11_FX15_review.py",
+     "command": "python3 -B r6/code/FX11_FX15_review.py",
+     "value": "bounds 0.892 x 0.892 L (86 x 86 px); twice the farthest root tip from the centre 0.925 L",
+     "limit": "0.90 L (86.8 px), irregular rim",
+     "pass": true
+    }
+   ],
+   "reviewer": [
+    {
+     "item": "Irregular broken root circle in graphite, off-white and dull amber; reads as harmless next to the danger marks",
+     "tick": true,
+     "note": "Looked at all nine cells of FX15-1_c_t1."
+    }
+   ],
+   "build": [],
+   "line": "Pass on FX15-1_c_t1."
+  }
+ ]
+}

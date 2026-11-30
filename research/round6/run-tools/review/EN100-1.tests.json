@@ -1,0 +1,48 @@
+{
+  "tile": "EN100-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:11 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Take 2: LR183 overlap and anatomical rulers",
+          "command": "python3 r6/code/EN100-1_anchors.py 2; python3 game/research/round6/tools/lord_phase_check.py outline r6/clean/EN100-1_t2.webp r5/clean/EN35-1_t1.webp --vs I; python3 game/research/round6/tools/lord_phase_check.py outline r6/clean/EN100-1_t2.webp r5/clean/EN35-3_t1.webp --vs II",
+          "value": "MEASURED Phase I 0.51; old Phase III 0.77, new III waits on this pick. Annotated crown drift 2.28 px, ground drift 4.17 px (old feet inferred under cloth). Slot max 10.29 px, 29.84 consecutive rows >=6 px; opposing thorn delta 73.07 px.",
+          "limit": "I <=0.72; III <=0.64; drift each <=4 px; slot >=6 px in >=8 rows; train height difference >=40 px.",
+          "pass": false,
+          "notes": "Reproduced by the desk."
+        },
+        {
+          "what": "Take 2 default near-danger",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN100-1_t2.webp",
+          "value": "MEASURED 0/467844",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Reproduced by the desk."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "At 96.4 px/L register to EN35-1 by crown/ground and torso before adding cosmetic cloth: crown/base anchor drift <=4 px.",
+          "tick": false,
+          "note": "2.28 px crown passes; inferred ground at 4.17 px misses by 0.17 px. The previous foot sits beneath cloth, so the ground landmark is inferred, not directly visible."
+        },
+        {
+          "item": "Annotate a veil-tip gap >=6 px wide for >=8 successive rows; highest lifted thorn is at least 40 px above the highest opposite train thorn.",
+          "tick": true,
+          "note": "Independently reproduced 10.29 px maximum and 29.84 consecutive rows ≥6 px; thorn height delta 73.07 px."
+        },
+        {
+          "item": "tick same wand, mirror, solid crown and true foot shadow",
+          "tick": true,
+          "note": "Wand, mirror, solid two-branch crown and local dark foot contact read against both earlier takes."
+        }
+      ],
+      "build": [],
+      "line": "Take 2 is the better II: Phase I overlap is now 0.51 (≤0.72), the split and lift are measurable, and core parts stay. It still overlaps old III at 0.77 (>0.64); the inferred ground drift is 4.17 px (>4). New Phase III must be compared to this selected II."
+    }
+  ]
+}

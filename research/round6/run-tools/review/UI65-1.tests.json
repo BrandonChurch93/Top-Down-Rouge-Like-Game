@@ -1,0 +1,35 @@
+{
+  "tile": "UI65-1",
+  "by": "painter_ef",
+  "at": "11:03 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "FALLEN off rider/danger circle, boxes6",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI65-1_m1_t1): FALLEN off rider/danger circle, boxes6 fails=[]."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "CONTROLLER LOST off rider/danger circle, boxes6",
+          "tick": true,
+          "note": "Verified."
+        }
+      ],
+      "build": [],
+      "line": "PASS (UI65-1_m3_t1): CONTROLLER LOST off rider/danger circle, boxes6 fails=[]."
+    }
+  ]
+}

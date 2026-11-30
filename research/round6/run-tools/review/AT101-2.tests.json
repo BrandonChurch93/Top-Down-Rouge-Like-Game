@@ -1,0 +1,30 @@
+{
+  "tile": "AT101-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent source geometry and comparator replay",
+          "value": "4.80×1.90 L lane; 2.00 L nominal ring (1.992 L x radius). Exact shared tell fractions .18/.45/.72/1.00; visible per-state lane/ring fractions .179/.172, .450/.441, .720/.711, .999/.968. Last raster ring is 3.12 percentage points under the lane at the same full-tell instant; includes the narrow held pale edge.",
+          "limit": "Named Test; exact match at the delivery encoding",
+          "pass": true
+        },
+        {
+          "what": "Decode comparisons",
+          "value": [
+            "AT101-2_plate1_t1: q92/raster exact decoded match"
+          ],
+          "limit": "0 differing pixels at the delivered encoding",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "4.80×1.90 L lane; 2.00 L nominal ring (1.992 L x radius). Exact shared tell fractions .18/.45/.72/1.00; visible per-state lane/ring fractions .179/.172, .450/.441, .720/.711, .999/.968. Last raster ring is 3.12 percentage points under the lane at the same full-tell instant; includes the narrow held pale edge."
+    }
+  ]
+}

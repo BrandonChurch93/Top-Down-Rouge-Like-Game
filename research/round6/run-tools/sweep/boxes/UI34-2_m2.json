@@ -1,0 +1,168 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI34-2_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "CANCEL",
+   "box": [
+    341,
+    821,
+    693,
+    913
+   ]
+  },
+  {
+   "name": "IMPORT",
+   "box": [
+    723,
+    821,
+    1120,
+    917
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Warning line (This replaces this profile...)",
+   "box": [
+    424,
+    729,
+    1103,
+    763
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Row label (Unlocked mounts)",
+   "box": [
+    370,
+    569,
+    643,
+    612
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Row value (Destrier)",
+   "box": [
+    822,
+    566,
+    967,
+    609
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Import save confirm over Settings (iPad). The Settings controls behind the modal are dimmed and not boxed; the warning plate is not a control.",
+ "measured": {
+  "pic": "UI34-2_m2",
+  "tile": "UI34-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI34-2_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "CANCEL",
+    "box": [
+     341,
+     821,
+     693,
+     913
+    ],
+    "px": [
+     352,
+     92
+    ],
+    "pt": [
+     248.9,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "IMPORT",
+    "box": [
+     723,
+     821,
+     1120,
+     917
+    ],
+    "px": [
+     397,
+     96
+    ],
+    "pt": [
+     280.8,
+     67.9
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Warning line (This replaces this profile...)",
+    "box": [
+     424,
+     729,
+     1103,
+     763
+    ],
+    "cap_pt": 14.1,
+    "type_pt": 20.2,
+    "cap_px": 19.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row label (Unlocked mounts)",
+    "box": [
+     370,
+     569,
+     643,
+     612
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.2,
+    "cap_px": 23.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Row value (Destrier)",
+    "box": [
+     822,
+     566,
+     967,
+     609
+    ],
+    "cap_pt": 15.7,
+    "type_pt": 22.4,
+    "cap_px": 22.2,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Import save confirm over Settings (iPad). The Settings controls behind the modal are dimmed and not boxed; the warning plate is not a control."
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "tile": "AT120-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:57:49-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight.py replay and q92 comparison",
+          "value": "MEASURED 3.4020 × 1.1543 L; ratio 2.9473 and 0.95 L leading live span. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate.",
+          "limit": "Ratio 2.96 within one third",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 3.4020 × 1.1543 L; ratio 2.9473 and 0.95 L leading live span. Zero overflow or outside-mask edit in native replay; all delivered q92 decodes identical to replay. Original art and baked cues kept apart from plate. Diagnostic only: stock paired contrast 65.55% at 12 px, not the author's longer reach; not part of the named Test."
+    }
+  ]
+}

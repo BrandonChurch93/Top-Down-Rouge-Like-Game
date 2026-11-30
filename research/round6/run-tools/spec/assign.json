@@ -1,0 +1,2742 @@
+{
+"sheets": {
+"UI55": {
+"sheet": "UI55",
+"group": "other",
+"tiles": [
+"UI55-1"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI56": {
+"sheet": "UI56",
+"group": "screens",
+"tiles": [
+"UI56-1"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI57": {
+"sheet": "UI57",
+"group": "screens",
+"tiles": [
+"UI57-1",
+"UI57-2",
+"UI57-3",
+"UI57-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI58": {
+"sheet": "UI58",
+"group": "screens",
+"tiles": [
+"UI58-1",
+"UI58-2",
+"UI58-3",
+"UI58-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI59": {
+"sheet": "UI59",
+"group": "screens",
+"tiles": [
+"UI59-1",
+"UI59-2",
+"UI59-3",
+"UI59-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI60": {
+"sheet": "UI60",
+"group": "screens",
+"tiles": [
+"UI60-1"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI61": {
+"sheet": "UI61",
+"group": "screens",
+"tiles": [
+"UI61-1",
+"UI61-2",
+"UI61-3",
+"UI61-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI62": {
+"sheet": "UI62",
+"group": "screens",
+"tiles": [
+"UI62-1"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI63": {
+"sheet": "UI63",
+"group": "screens",
+"tiles": [
+"UI63-1",
+"UI63-2",
+"UI63-3",
+"UI63-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI64": {
+"sheet": "UI64",
+"group": "screens",
+"tiles": [
+"UI64-1"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI65": {
+"sheet": "UI65",
+"group": "screens",
+"tiles": [
+"UI65-1",
+"UI65-2",
+"UI65-3",
+"UI65-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI66": {
+"sheet": "UI66",
+"group": "screens",
+"tiles": [
+"UI66-1",
+"UI66-2",
+"UI66-3"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI67": {
+"sheet": "UI67",
+"group": "screens",
+"tiles": [
+"UI67-1",
+"UI67-2",
+"UI67-3",
+"UI67-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI68": {
+"sheet": "UI68",
+"group": "screens",
+"tiles": [
+"UI68-1",
+"UI68-2",
+"UI68-3",
+"UI68-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI69": {
+"sheet": "UI69",
+"group": "screens",
+"tiles": [
+"UI69-1",
+"UI69-2",
+"UI69-3",
+"UI69-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI70": {
+"sheet": "UI70",
+"group": "screens",
+"tiles": [
+"UI70-1",
+"UI70-2",
+"UI70-3",
+"UI70-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI71": {
+"sheet": "UI71",
+"group": "screens",
+"tiles": [
+"UI71-1",
+"UI71-2",
+"UI71-3",
+"UI71-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI72": {
+"sheet": "UI72",
+"group": "screens",
+"tiles": [
+"UI72-1",
+"UI72-2",
+"UI72-3",
+"UI72-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI73": {
+"sheet": "UI73",
+"group": "screens",
+"tiles": [
+"UI73-1",
+"UI73-2",
+"UI73-3",
+"UI73-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI74": {
+"sheet": "UI74",
+"group": "screens",
+"tiles": [
+"UI74-1",
+"UI74-2",
+"UI74-3",
+"UI74-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-menus.md"
+},
+"UI75": {
+"sheet": "UI75",
+"group": "screens",
+"tiles": [
+"UI75-1",
+"UI75-2",
+"UI75-3",
+"UI75-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI76": {
+"sheet": "UI76",
+"group": "screens",
+"tiles": [
+"UI76-1",
+"UI76-2",
+"UI76-3",
+"UI76-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI77": {
+"sheet": "UI77",
+"group": "screens",
+"tiles": [
+"UI77-1",
+"UI77-2"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI78": {
+"sheet": "UI78",
+"group": "screens",
+"tiles": [
+"UI78-1",
+"UI78-2",
+"UI78-3",
+"UI78-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI79": {
+"sheet": "UI79",
+"group": "screens",
+"tiles": [
+"UI79-1",
+"UI79-2",
+"UI79-3",
+"UI79-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI80": {
+"sheet": "UI80",
+"group": "screens",
+"tiles": [
+"UI80-1",
+"UI80-2",
+"UI80-3",
+"UI80-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI81": {
+"sheet": "UI81",
+"group": "screens",
+"tiles": [
+"UI81-1",
+"UI81-2",
+"UI81-3",
+"UI81-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI82": {
+"sheet": "UI82",
+"group": "screens",
+"tiles": [
+"UI82-1",
+"UI82-2"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-menus.md"
+},
+"UI83": {
+"sheet": "UI83",
+"group": "screens",
+"tiles": [
+"UI83-1"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI84": {
+"sheet": "UI84",
+"group": "screens",
+"tiles": [
+"UI84-1",
+"UI84-2",
+"UI84-3",
+"UI84-4"
+],
+"owner": "look_developer_b",
+"file": "ROUND6-screens-run.md"
+},
+"UI85": {
+"sheet": "UI85",
+"group": "screens",
+"tiles": [
+"UI85-1",
+"UI85-2",
+"UI85-3",
+"UI85-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"UI86": {
+"sheet": "UI86",
+"group": "screens",
+"tiles": [
+"UI86-1",
+"UI86-2",
+"UI86-3",
+"UI86-4"
+],
+"owner": "look_developer_a",
+"file": "ROUND6-screens-run.md"
+},
+"FX11": {
+"sheet": "FX11",
+"group": "marks",
+"tiles": [
+"FX11-1",
+"FX11-2",
+"FX11-3",
+"FX11-4",
+"FX11-5",
+"FX11-6",
+"FX11-7",
+"FX11-8",
+"FX11-9"
+],
+"owner": "painter_ef",
+"file": "ROUND6-marks.md"
+},
+"FX12": {
+"sheet": "FX12",
+"group": "marks",
+"tiles": [
+"FX12-1",
+"FX12-2",
+"FX12-3",
+"FX12-4",
+"FX12-5",
+"FX12-6"
+],
+"owner": "painter_ef",
+"file": "ROUND6-marks.md"
+},
+"FX13": {
+"sheet": "FX13",
+"group": "marks",
+"tiles": [
+"FX13-1",
+"FX13-2",
+"FX13-3",
+"FX13-4",
+"FX13-5",
+"FX13-6"
+],
+"owner": "painter_ef",
+"file": "ROUND6-marks.md"
+},
+"FX14": {
+"sheet": "FX14",
+"group": "marks",
+"tiles": [
+"FX14-1",
+"FX14-2",
+"FX14-3"
+],
+"owner": "painter_ef",
+"file": "ROUND6-marks.md"
+},
+"FX15": {
+"sheet": "FX15",
+"group": "marks",
+"tiles": [
+"FX15-1",
+"FX15-2"
+],
+"owner": "painter_ef",
+"file": "ROUND6-marks.md"
+},
+"EN95": {
+"sheet": "EN95",
+"group": "mount",
+"tiles": [
+"EN95-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN96": {
+"sheet": "EN96",
+"group": "glade",
+"tiles": [
+"EN96-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN97": {
+"sheet": "EN97",
+"group": "glade",
+"tiles": [
+"EN97-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN98": {
+"sheet": "EN98",
+"group": "glade",
+"tiles": [
+"EN98-1",
+"EN98-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN99": {
+"sheet": "EN99",
+"group": "glade",
+"tiles": [
+"EN99-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN100": {
+"sheet": "EN100",
+"group": "glade",
+"tiles": [
+"EN100-1",
+"EN100-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN101": {
+"sheet": "EN101",
+"group": "terrace",
+"tiles": [
+"EN101-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN102": {
+"sheet": "EN102",
+"group": "terrace",
+"tiles": [
+"EN102-1",
+"EN102-2",
+"EN102-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN103": {
+"sheet": "EN103",
+"group": "terrace",
+"tiles": [
+"EN103-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN104": {
+"sheet": "EN104",
+"group": "lords",
+"tiles": [
+"EN104-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN105": {
+"sheet": "EN105",
+"group": "bosses and giants",
+"tiles": [
+"EN105-1",
+"EN105-2"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN106": {
+"sheet": "EN106",
+"group": "bosses and giants",
+"tiles": [
+"EN106-1",
+"EN106-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN107": {
+"sheet": "EN107",
+"group": "bosses and giants",
+"tiles": [
+"EN107-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN108": {
+"sheet": "EN108",
+"group": "bosses and giants",
+"tiles": [
+"EN108-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN109": {
+"sheet": "EN109",
+"group": "bosses and giants",
+"tiles": [
+"EN109-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN110": {
+"sheet": "EN110",
+"group": "bosses and giants",
+"tiles": [
+"EN110-1",
+"EN110-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN111": {
+"sheet": "EN111",
+"group": "bosses and giants",
+"tiles": [
+"EN111-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN112": {
+"sheet": "EN112",
+"group": "bosses and giants",
+"tiles": [
+"EN112-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN113": {
+"sheet": "EN113",
+"group": "bosses and giants",
+"tiles": [
+"EN113-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN114": {
+"sheet": "EN114",
+"group": "bosses and giants",
+"tiles": [
+"EN114-1",
+"EN114-2",
+"EN114-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN115": {
+"sheet": "EN115",
+"group": "bosses and giants",
+"tiles": [
+"EN115-1",
+"EN115-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN116": {
+"sheet": "EN116",
+"group": "lords",
+"tiles": [
+"EN116-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN117": {
+"sheet": "EN117",
+"group": "stronger forms",
+"tiles": [
+"EN117-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN118": {
+"sheet": "EN118",
+"group": "stronger forms",
+"tiles": [
+"EN118-1",
+"EN118-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN119": {
+"sheet": "EN119",
+"group": "stronger forms",
+"tiles": [
+"EN119-1",
+"EN119-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN120": {
+"sheet": "EN120",
+"group": "stronger forms",
+"tiles": [
+"EN120-1",
+"EN120-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN121": {
+"sheet": "EN121",
+"group": "stronger forms",
+"tiles": [
+"EN121-1",
+"EN121-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN122": {
+"sheet": "EN122",
+"group": "stronger forms",
+"tiles": [
+"EN122-1",
+"EN122-2",
+"EN122-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN123": {
+"sheet": "EN123",
+"group": "stronger forms",
+"tiles": [
+"EN123-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN124": {
+"sheet": "EN124",
+"group": "stronger forms",
+"tiles": [
+"EN124-1",
+"EN124-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN125": {
+"sheet": "EN125",
+"group": "stronger forms",
+"tiles": [
+"EN125-1",
+"EN125-2",
+"EN125-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN126": {
+"sheet": "EN126",
+"group": "stronger forms",
+"tiles": [
+"EN126-1",
+"EN126-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN127": {
+"sheet": "EN127",
+"group": "stronger forms",
+"tiles": [
+"EN127-1",
+"EN127-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN128": {
+"sheet": "EN128",
+"group": "stronger forms",
+"tiles": [
+"EN128-1",
+"EN128-2",
+"EN128-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN129": {
+"sheet": "EN129",
+"group": "stronger forms",
+"tiles": [
+"EN129-1",
+"EN129-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN130": {
+"sheet": "EN130",
+"group": "tougher regulars",
+"tiles": [
+"EN130-1",
+"EN130-2",
+"EN130-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN131": {
+"sheet": "EN131",
+"group": "tougher regulars",
+"tiles": [
+"EN131-1",
+"EN131-2",
+"EN131-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN132": {
+"sheet": "EN132",
+"group": "tougher regulars",
+"tiles": [
+"EN132-1",
+"EN132-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN133": {
+"sheet": "EN133",
+"group": "tougher regulars",
+"tiles": [
+"EN133-1",
+"EN133-2",
+"EN133-3",
+"EN133-4"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN134": {
+"sheet": "EN134",
+"group": "tougher regulars",
+"tiles": [
+"EN134-1",
+"EN134-2",
+"EN134-3",
+"EN134-4"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN135": {
+"sheet": "EN135",
+"group": "tougher regulars",
+"tiles": [
+"EN135-1",
+"EN135-2",
+"EN135-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN136": {
+"sheet": "EN136",
+"group": "tougher regulars",
+"tiles": [
+"EN136-1",
+"EN136-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN137": {
+"sheet": "EN137",
+"group": "tougher regulars",
+"tiles": [
+"EN137-1",
+"EN137-2",
+"EN137-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN138": {
+"sheet": "EN138",
+"group": "tougher regulars",
+"tiles": [
+"EN138-1",
+"EN138-2",
+"EN138-3",
+"EN138-4",
+"EN138-5"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN139": {
+"sheet": "EN139",
+"group": "tougher regulars",
+"tiles": [
+"EN139-1",
+"EN139-2",
+"EN139-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN140": {
+"sheet": "EN140",
+"group": "tougher regulars",
+"tiles": [
+"EN140-1",
+"EN140-2",
+"EN140-3",
+"EN140-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN141": {
+"sheet": "EN141",
+"group": "tougher regulars",
+"tiles": [
+"EN141-1",
+"EN141-2",
+"EN141-3",
+"EN141-4",
+"EN141-5"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"EN142": {
+"sheet": "EN142",
+"group": "terrace",
+"tiles": [
+"EN142-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN143": {
+"sheet": "EN143",
+"group": "tougher regulars",
+"tiles": [
+"EN143-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN144": {
+"sheet": "EN144",
+"group": "veteran elites",
+"tiles": [
+"EN144-1",
+"EN144-2",
+"EN144-3",
+"EN144-4"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN145": {
+"sheet": "EN145",
+"group": "veteran elites",
+"tiles": [
+"EN145-1",
+"EN145-2",
+"EN145-3",
+"EN145-4",
+"EN145-5",
+"EN145-6"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"EN146": {
+"sheet": "EN146",
+"group": "veteran elites",
+"tiles": [
+"EN146-1",
+"EN146-2",
+"EN146-3",
+"EN146-4"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"MO16": {
+"sheet": "MO16",
+"group": "mount",
+"tiles": [
+"MO16-1"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"LB9": {
+"sheet": "LB9",
+"group": "lord backs",
+"tiles": [
+"LB9-1"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-bodies.md"
+},
+"LB10": {
+"sheet": "LB10",
+"group": "lord backs",
+"tiles": [
+"LB10-1",
+"LB10-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"LB11": {
+"sheet": "LB11",
+"group": "lord backs",
+"tiles": [
+"LB11-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"LB12": {
+"sheet": "LB12",
+"group": "lord backs",
+"tiles": [
+"LB12-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"SC9": {
+"sheet": "SC9",
+"group": "terrace",
+"tiles": [
+"SC9-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-bodies.md"
+},
+"AT93": {
+"sheet": "AT93",
+"group": "strips",
+"tiles": [
+"AT93-1",
+"AT93-2",
+"AT93-3",
+"AT93-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT94": {
+"sheet": "AT94",
+"group": "strips",
+"tiles": [
+"AT94-1",
+"AT94-2",
+"AT94-3",
+"AT94-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT95": {
+"sheet": "AT95",
+"group": "strips",
+"tiles": [
+"AT95-1",
+"AT95-2",
+"AT95-3",
+"AT95-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT96": {
+"sheet": "AT96",
+"group": "strips",
+"tiles": [
+"AT96-1",
+"AT96-2",
+"AT96-3",
+"AT96-4",
+"AT96-5"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT97": {
+"sheet": "AT97",
+"group": "strips",
+"tiles": [
+"AT97-1",
+"AT97-2",
+"AT97-3",
+"AT97-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT98": {
+"sheet": "AT98",
+"group": "strips",
+"tiles": [
+"AT98-1",
+"AT98-2",
+"AT98-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT99": {
+"sheet": "AT99",
+"group": "strips",
+"tiles": [
+"AT99-1",
+"AT99-2",
+"AT99-3",
+"AT99-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT100": {
+"sheet": "AT100",
+"group": "strips",
+"tiles": [
+"AT100-1",
+"AT100-2",
+"AT100-3",
+"AT100-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT101": {
+"sheet": "AT101",
+"group": "strips",
+"tiles": [
+"AT101-1",
+"AT101-2",
+"AT101-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT102": {
+"sheet": "AT102",
+"group": "strips",
+"tiles": [
+"AT102-1",
+"AT102-2",
+"AT102-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT103": {
+"sheet": "AT103",
+"group": "strips",
+"tiles": [
+"AT103-1",
+"AT103-2"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT104": {
+"sheet": "AT104",
+"group": "strips",
+"tiles": [
+"AT104-1",
+"AT104-2",
+"AT104-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT105": {
+"sheet": "AT105",
+"group": "strips",
+"tiles": [
+"AT105-1",
+"AT105-2",
+"AT105-3",
+"AT105-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT106": {
+"sheet": "AT106",
+"group": "strips",
+"tiles": [
+"AT106-1",
+"AT106-2",
+"AT106-3",
+"AT106-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT107": {
+"sheet": "AT107",
+"group": "strips",
+"tiles": [
+"AT107-1",
+"AT107-2",
+"AT107-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT108": {
+"sheet": "AT108",
+"group": "strips",
+"tiles": [
+"AT108-1",
+"AT108-2",
+"AT108-3",
+"AT108-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT109": {
+"sheet": "AT109",
+"group": "strips",
+"tiles": [
+"AT109-1",
+"AT109-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT110": {
+"sheet": "AT110",
+"group": "strips",
+"tiles": [
+"AT110-1",
+"AT110-2",
+"AT110-3",
+"AT110-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT111": {
+"sheet": "AT111",
+"group": "strips",
+"tiles": [
+"AT111-1",
+"AT111-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT112": {
+"sheet": "AT112",
+"group": "strips",
+"tiles": [
+"AT112-1",
+"AT112-2",
+"AT112-3",
+"AT112-4"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT113": {
+"sheet": "AT113",
+"group": "strips",
+"tiles": [
+"AT113-1",
+"AT113-2",
+"AT113-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT114": {
+"sheet": "AT114",
+"group": "strips",
+"tiles": [
+"AT114-1",
+"AT114-2",
+"AT114-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT115": {
+"sheet": "AT115",
+"group": "strips",
+"tiles": [
+"AT115-1",
+"AT115-2"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT116": {
+"sheet": "AT116",
+"group": "strips",
+"tiles": [
+"AT116-1",
+"AT116-2",
+"AT116-3",
+"AT116-4"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT117": {
+"sheet": "AT117",
+"group": "strips",
+"tiles": [
+"AT117-1",
+"AT117-2",
+"AT117-3",
+"AT117-4",
+"AT117-5"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT118": {
+"sheet": "AT118",
+"group": "strips",
+"tiles": [
+"AT118-1",
+"AT118-2",
+"AT118-3",
+"AT118-4",
+"AT118-5"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT119": {
+"sheet": "AT119",
+"group": "strips",
+"tiles": [
+"AT119-1",
+"AT119-2",
+"AT119-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT120": {
+"sheet": "AT120",
+"group": "strips",
+"tiles": [
+"AT120-1",
+"AT120-2",
+"AT120-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT1-AT29.md"
+},
+"AT121": {
+"sheet": "AT121",
+"group": "strips",
+"tiles": [
+"AT121-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT122": {
+"sheet": "AT122",
+"group": "strips",
+"tiles": [
+"AT122-1",
+"AT122-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT123": {
+"sheet": "AT123",
+"group": "strips",
+"tiles": [
+"AT123-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT124": {
+"sheet": "AT124",
+"group": "strips",
+"tiles": [
+"AT124-1",
+"AT124-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT125": {
+"sheet": "AT125",
+"group": "strips",
+"tiles": [
+"AT125-1",
+"AT125-2",
+"AT125-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT126": {
+"sheet": "AT126",
+"group": "strips",
+"tiles": [
+"AT126-1",
+"AT126-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT127": {
+"sheet": "AT127",
+"group": "strips",
+"tiles": [
+"AT127-1",
+"AT127-2",
+"AT127-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT128": {
+"sheet": "AT128",
+"group": "strips",
+"tiles": [
+"AT128-1",
+"AT128-2",
+"AT128-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT129": {
+"sheet": "AT129",
+"group": "strips",
+"tiles": [
+"AT129-1",
+"AT129-2",
+"AT129-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT130": {
+"sheet": "AT130",
+"group": "strips",
+"tiles": [
+"AT130-1",
+"AT130-2",
+"AT130-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT131": {
+"sheet": "AT131",
+"group": "strips",
+"tiles": [
+"AT131-1",
+"AT131-2",
+"AT131-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT132": {
+"sheet": "AT132",
+"group": "strips",
+"tiles": [
+"AT132-1",
+"AT132-2",
+"AT132-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT133": {
+"sheet": "AT133",
+"group": "strips",
+"tiles": [
+"AT133-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT134": {
+"sheet": "AT134",
+"group": "strips",
+"tiles": [
+"AT134-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT135": {
+"sheet": "AT135",
+"group": "strips",
+"tiles": [
+"AT135-1",
+"AT135-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT136": {
+"sheet": "AT136",
+"group": "strips",
+"tiles": [
+"AT136-1",
+"AT136-2",
+"AT136-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT137": {
+"sheet": "AT137",
+"group": "strips",
+"tiles": [
+"AT137-1",
+"AT137-2",
+"AT137-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT138": {
+"sheet": "AT138",
+"group": "strips",
+"tiles": [
+"AT138-1",
+"AT138-2",
+"AT138-3",
+"AT138-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT139": {
+"sheet": "AT139",
+"group": "strips",
+"tiles": [
+"AT139-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT140": {
+"sheet": "AT140",
+"group": "strips",
+"tiles": [
+"AT140-1",
+"AT140-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT141": {
+"sheet": "AT141",
+"group": "strips",
+"tiles": [
+"AT141-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT142": {
+"sheet": "AT142",
+"group": "strips",
+"tiles": [
+"AT142-1",
+"AT142-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT143": {
+"sheet": "AT143",
+"group": "strips",
+"tiles": [
+"AT143-1",
+"AT143-2",
+"AT143-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT144": {
+"sheet": "AT144",
+"group": "strips",
+"tiles": [
+"AT144-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT145": {
+"sheet": "AT145",
+"group": "strips",
+"tiles": [
+"AT145-1",
+"AT145-2"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT146": {
+"sheet": "AT146",
+"group": "strips",
+"tiles": [
+"AT146-1",
+"AT146-2"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT147": {
+"sheet": "AT147",
+"group": "strips",
+"tiles": [
+"AT147-1",
+"AT147-2",
+"AT147-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT148": {
+"sheet": "AT148",
+"group": "strips",
+"tiles": [
+"AT148-1",
+"AT148-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT149": {
+"sheet": "AT149",
+"group": "strips",
+"tiles": [
+"AT149-1",
+"AT149-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT150": {
+"sheet": "AT150",
+"group": "strips",
+"tiles": [
+"AT150-1"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT151": {
+"sheet": "AT151",
+"group": "strips",
+"tiles": [
+"AT151-1",
+"AT151-2",
+"AT151-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT152": {
+"sheet": "AT152",
+"group": "strips",
+"tiles": [
+"AT152-1",
+"AT152-2",
+"AT152-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT153": {
+"sheet": "AT153",
+"group": "strips",
+"tiles": [
+"AT153-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT154": {
+"sheet": "AT154",
+"group": "strips",
+"tiles": [
+"AT154-1",
+"AT154-2",
+"AT154-3",
+"AT154-4"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT155": {
+"sheet": "AT155",
+"group": "strips",
+"tiles": [
+"AT155-1",
+"AT155-2",
+"AT155-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT156": {
+"sheet": "AT156",
+"group": "strips",
+"tiles": [
+"AT156-1",
+"AT156-2",
+"AT156-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT157": {
+"sheet": "AT157",
+"group": "strips",
+"tiles": [
+"AT157-1",
+"AT157-2",
+"AT157-3",
+"AT157-4"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT158": {
+"sheet": "AT158",
+"group": "strips",
+"tiles": [
+"AT158-1",
+"AT158-2",
+"AT158-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT159": {
+"sheet": "AT159",
+"group": "strips",
+"tiles": [
+"AT159-1",
+"AT159-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT30-AT69.md"
+},
+"AT160": {
+"sheet": "AT160",
+"group": "strips",
+"tiles": [
+"AT160-1",
+"AT160-2",
+"AT160-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT161": {
+"sheet": "AT161",
+"group": "strips",
+"tiles": [
+"AT161-1",
+"AT161-2",
+"AT161-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT162": {
+"sheet": "AT162",
+"group": "strips",
+"tiles": [
+"AT162-1",
+"AT162-2",
+"AT162-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT163": {
+"sheet": "AT163",
+"group": "strips",
+"tiles": [
+"AT163-1",
+"AT163-2",
+"AT163-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT164": {
+"sheet": "AT164",
+"group": "strips",
+"tiles": [
+"AT164-1",
+"AT164-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT165": {
+"sheet": "AT165",
+"group": "strips",
+"tiles": [
+"AT165-1",
+"AT165-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT166": {
+"sheet": "AT166",
+"group": "strips",
+"tiles": [
+"AT166-1",
+"AT166-2"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT167": {
+"sheet": "AT167",
+"group": "strips",
+"tiles": [
+"AT167-1",
+"AT167-2",
+"AT167-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT168": {
+"sheet": "AT168",
+"group": "strips",
+"tiles": [
+"AT168-1",
+"AT168-2",
+"AT168-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT169": {
+"sheet": "AT169",
+"group": "strips",
+"tiles": [
+"AT169-1",
+"AT169-2",
+"AT169-3"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT170": {
+"sheet": "AT170",
+"group": "strips",
+"tiles": [
+"AT170-1",
+"AT170-2",
+"AT170-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT171": {
+"sheet": "AT171",
+"group": "strips",
+"tiles": [
+"AT171-1",
+"AT171-2",
+"AT171-3"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT172": {
+"sheet": "AT172",
+"group": "strips",
+"tiles": [
+"AT172-1",
+"AT172-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT173": {
+"sheet": "AT173",
+"group": "strips",
+"tiles": [
+"AT173-1",
+"AT173-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT174": {
+"sheet": "AT174",
+"group": "strips",
+"tiles": [
+"AT174-1",
+"AT174-2",
+"AT174-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT175": {
+"sheet": "AT175",
+"group": "strips",
+"tiles": [
+"AT175-1",
+"AT175-2",
+"AT175-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT176": {
+"sheet": "AT176",
+"group": "strips",
+"tiles": [
+"AT176-1",
+"AT176-2",
+"AT176-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT177": {
+"sheet": "AT177",
+"group": "strips",
+"tiles": [
+"AT177-1",
+"AT177-2"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT178": {
+"sheet": "AT178",
+"group": "strips",
+"tiles": [
+"AT178-1",
+"AT178-2",
+"AT178-3",
+"AT178-4"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT179": {
+"sheet": "AT179",
+"group": "strips",
+"tiles": [
+"AT179-1",
+"AT179-2",
+"AT179-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT180": {
+"sheet": "AT180",
+"group": "strips",
+"tiles": [
+"AT180-1",
+"AT180-2",
+"AT180-3",
+"AT180-4",
+"AT180-5",
+"AT180-6"
+],
+"owner": "horse_builder_b",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT181": {
+"sheet": "AT181",
+"group": "strips",
+"tiles": [
+"AT181-1",
+"AT181-2",
+"AT181-3",
+"AT181-4",
+"AT181-5",
+"AT181-6"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"AT182": {
+"sheet": "AT182",
+"group": "strips",
+"tiles": [
+"AT182-1",
+"AT182-2",
+"AT182-3"
+],
+"owner": "horse_builder_a",
+"file": "ROUND6-strips-AT70-AT92.md"
+},
+"PL-LB7-2": {
+"sheet": "PL-LB7-2",
+"group": "lord backs",
+"tiles": [
+"PL-LB7-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-EN42-1": {
+"sheet": "PL-EN42-1",
+"group": "lord backs",
+"tiles": [
+"PL-EN42-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-EN42-2": {
+"sheet": "PL-EN42-2",
+"group": "lord backs",
+"tiles": [
+"PL-EN42-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB1-3": {
+"sheet": "PL-LB1-3",
+"group": "lord backs",
+"tiles": [
+"PL-LB1-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB2-2": {
+"sheet": "PL-LB2-2",
+"group": "lord backs",
+"tiles": [
+"PL-LB2-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB3-1": {
+"sheet": "PL-LB3-1",
+"group": "lord backs",
+"tiles": [
+"PL-LB3-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB4-1": {
+"sheet": "PL-LB4-1",
+"group": "lord backs",
+"tiles": [
+"PL-LB4-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB5-2": {
+"sheet": "PL-LB5-2",
+"group": "lord backs",
+"tiles": [
+"PL-LB5-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB6-3": {
+"sheet": "PL-LB6-3",
+"group": "lord backs",
+"tiles": [
+"PL-LB6-3"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB7-2-take-2": {
+"sheet": "PL-LB7-2-take-2",
+"group": "lord backs",
+"tiles": [
+"PL-LB7-2-take-2"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-LB8-1": {
+"sheet": "PL-LB8-1",
+"group": "lord backs",
+"tiles": [
+"PL-LB8-1"
+],
+"owner": "knight_builder_b",
+"file": "ROUND6-plates.md"
+},
+"PL-PR7": {
+"sheet": "PL-PR7",
+"group": "props",
+"tiles": [
+"PL-PR7"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR8": {
+"sheet": "PL-PR8",
+"group": "props",
+"tiles": [
+"PL-PR8"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR10": {
+"sheet": "PL-PR10",
+"group": "props",
+"tiles": [
+"PL-PR10"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR11": {
+"sheet": "PL-PR11",
+"group": "props",
+"tiles": [
+"PL-PR11"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR13": {
+"sheet": "PL-PR13",
+"group": "props",
+"tiles": [
+"PL-PR13"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR15": {
+"sheet": "PL-PR15",
+"group": "props",
+"tiles": [
+"PL-PR15"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR16": {
+"sheet": "PL-PR16",
+"group": "props",
+"tiles": [
+"PL-PR16"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR17": {
+"sheet": "PL-PR17",
+"group": "props",
+"tiles": [
+"PL-PR17"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR18": {
+"sheet": "PL-PR18",
+"group": "props",
+"tiles": [
+"PL-PR18"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR19": {
+"sheet": "PL-PR19",
+"group": "props",
+"tiles": [
+"PL-PR19"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR20": {
+"sheet": "PL-PR20",
+"group": "props",
+"tiles": [
+"PL-PR20"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+},
+"PL-PR21": {
+"sheet": "PL-PR21",
+"group": "props",
+"tiles": [
+"PL-PR21"
+],
+"owner": "knight_builder_a",
+"file": "ROUND6-plates.md"
+}
+},
+"tileOwner": {
+"UI55-1": "look_developer_a",
+"UI56-1": "look_developer_b",
+"UI57-1": "look_developer_b",
+"UI57-2": "look_developer_b",
+"UI57-3": "look_developer_b",
+"UI57-4": "look_developer_b",
+"UI58-1": "look_developer_b",
+"UI58-2": "look_developer_b",
+"UI58-3": "look_developer_b",
+"UI58-4": "look_developer_b",
+"UI59-1": "look_developer_b",
+"UI59-2": "look_developer_b",
+"UI59-3": "look_developer_b",
+"UI59-4": "look_developer_b",
+"UI60-1": "look_developer_b",
+"UI61-1": "look_developer_b",
+"UI61-2": "look_developer_b",
+"UI61-3": "look_developer_b",
+"UI61-4": "look_developer_b",
+"UI62-1": "look_developer_b",
+"UI63-1": "painter_ab",
+"UI63-2": "painter_ab",
+"UI63-3": "look_developer_b",
+"UI63-4": "painter_ab",
+"UI64-1": "look_developer_b",
+"UI65-1": "look_developer_b",
+"UI65-2": "look_developer_b",
+"UI65-3": "look_developer_b",
+"UI65-4": "look_developer_b",
+"UI66-1": "painter_ab",
+"UI66-2": "painter_ab",
+"UI66-3": "painter_ab",
+"UI67-1": "look_developer_a",
+"UI67-2": "look_developer_a",
+"UI67-3": "look_developer_a",
+"UI67-4": "look_developer_a",
+"UI68-1": "look_developer_a",
+"UI68-2": "look_developer_a",
+"UI68-3": "look_developer_a",
+"UI68-4": "look_developer_a",
+"UI69-1": "look_developer_a",
+"UI69-2": "look_developer_a",
+"UI69-3": "look_developer_a",
+"UI69-4": "look_developer_a",
+"UI70-1": "look_developer_a",
+"UI70-2": "look_developer_a",
+"UI70-3": "look_developer_b",
+"UI70-4": "look_developer_b",
+"UI71-1": "look_developer_a",
+"UI71-2": "look_developer_a",
+"UI71-3": "look_developer_a",
+"UI71-4": "look_developer_a",
+"UI72-1": "knight_builder_a",
+"UI72-2": "knight_builder_a",
+"UI72-3": "knight_builder_a",
+"UI72-4": "knight_builder_a",
+"UI73-1": "look_developer_b",
+"UI73-2": "look_developer_b",
+"UI73-3": "look_developer_b",
+"UI73-4": "look_developer_b",
+"UI74-1": "horse_builder_b",
+"UI74-2": "horse_builder_b",
+"UI74-3": "horse_builder_b",
+"UI74-4": "horse_builder_b",
+"UI75-1": "look_developer_b",
+"UI75-2": "look_developer_b",
+"UI75-3": "look_developer_b",
+"UI75-4": "look_developer_b",
+"UI76-1": "look_developer_b",
+"UI76-2": "look_developer_b",
+"UI76-3": "look_developer_b",
+"UI76-4": "look_developer_b",
+"UI77-1": "look_developer_b",
+"UI77-2": "look_developer_b",
+"UI78-1": "look_developer_b",
+"UI78-2": "look_developer_b",
+"UI78-3": "look_developer_b",
+"UI78-4": "look_developer_b",
+"UI79-1": "look_developer_b",
+"UI79-2": "look_developer_b",
+"UI79-3": "look_developer_b",
+"UI79-4": "look_developer_b",
+"UI80-1": "look_developer_b",
+"UI80-2": "look_developer_b",
+"UI80-3": "look_developer_b",
+"UI80-4": "look_developer_b",
+"UI81-1": "look_developer_b",
+"UI81-2": "look_developer_b",
+"UI81-3": "look_developer_b",
+"UI81-4": "look_developer_b",
+"UI82-1": "look_developer_b",
+"UI82-2": "look_developer_b",
+"UI83-1": "look_developer_b",
+"UI84-1": "look_developer_b",
+"UI84-2": "look_developer_b",
+"UI84-3": "look_developer_b",
+"UI84-4": "look_developer_b",
+"UI85-1": "painter_ab",
+"UI85-2": "painter_ab",
+"UI85-3": "painter_ab",
+"UI85-4": "painter_ab",
+"UI86-1": "knight_builder_a",
+"UI86-2": "knight_builder_a",
+"UI86-3": "knight_builder_a",
+"UI86-4": "knight_builder_a",
+"FX11-1": "painter_ef",
+"FX11-2": "painter_ef",
+"FX11-3": "painter_ef",
+"FX11-4": "painter_ef",
+"FX11-5": "painter_ef",
+"FX11-6": "painter_ef",
+"FX11-7": "painter_ef",
+"FX11-8": "painter_ef",
+"FX11-9": "painter_ef",
+"FX12-1": "painter_ef",
+"FX12-2": "painter_ef",
+"FX12-3": "painter_ef",
+"FX12-4": "painter_ef",
+"FX12-5": "painter_ef",
+"FX12-6": "painter_ef",
+"FX13-1": "painter_ef",
+"FX13-2": "painter_ef",
+"FX13-3": "painter_ef",
+"FX13-4": "painter_ef",
+"FX13-5": "painter_ef",
+"FX13-6": "painter_ef",
+"FX14-1": "painter_ef",
+"FX14-2": "painter_ef",
+"FX14-3": "painter_ef",
+"FX15-1": "painter_ef",
+"FX15-2": "painter_ef",
+"EN95-1": "knight_builder_a",
+"EN96-1": "knight_builder_a",
+"EN97-1": "knight_builder_a",
+"EN98-1": "knight_builder_a",
+"EN98-2": "knight_builder_a",
+"EN99-1": "knight_builder_a",
+"EN100-1": "knight_builder_a",
+"EN100-2": "knight_builder_a",
+"EN101-1": "knight_builder_b",
+"EN102-1": "knight_builder_b",
+"EN102-2": "knight_builder_b",
+"EN102-3": "knight_builder_b",
+"EN103-1": "knight_builder_b",
+"EN104-1": "knight_builder_b",
+"EN105-1": "horse_builder_a",
+"EN105-2": "horse_builder_a",
+"EN106-1": "horse_builder_b",
+"EN106-2": "horse_builder_b",
+"EN107-1": "horse_builder_b",
+"EN108-1": "horse_builder_b",
+"EN109-1": "horse_builder_b",
+"EN110-1": "knight_builder_a",
+"EN110-2": "knight_builder_a",
+"EN111-1": "knight_builder_a",
+"EN112-1": "knight_builder_a",
+"EN113-1": "knight_builder_a",
+"EN114-1": "knight_builder_b",
+"EN114-2": "knight_builder_b",
+"EN114-3": "knight_builder_b",
+"EN115-1": "knight_builder_b",
+"EN115-2": "knight_builder_b",
+"EN116-1": "knight_builder_b",
+"EN117-1": "knight_builder_b",
+"EN118-1": "knight_builder_b",
+"EN118-2": "knight_builder_b",
+"EN119-1": "knight_builder_b",
+"EN119-2": "knight_builder_b",
+"EN120-1": "knight_builder_b",
+"EN120-2": "knight_builder_b",
+"EN121-1": "knight_builder_b",
+"EN121-2": "knight_builder_b",
+"EN122-1": "knight_builder_b",
+"EN122-2": "knight_builder_b",
+"EN122-3": "knight_builder_b",
+"EN123-1": "knight_builder_b",
+"EN124-1": "knight_builder_b",
+"EN124-2": "knight_builder_b",
+"EN125-1": "knight_builder_b",
+"EN125-2": "knight_builder_b",
+"EN125-3": "knight_builder_b",
+"EN126-1": "knight_builder_a",
+"EN126-2": "knight_builder_a",
+"EN127-1": "knight_builder_a",
+"EN127-2": "knight_builder_a",
+"EN128-1": "knight_builder_b",
+"EN128-2": "knight_builder_b",
+"EN128-3": "knight_builder_b",
+"EN129-1": "knight_builder_b",
+"EN129-2": "knight_builder_b",
+"EN130-1": "horse_builder_b",
+"EN130-2": "horse_builder_b",
+"EN130-3": "horse_builder_b",
+"EN131-1": "horse_builder_b",
+"EN131-2": "horse_builder_b",
+"EN131-3": "horse_builder_b",
+"EN132-1": "horse_builder_b",
+"EN132-2": "horse_builder_b",
+"EN133-1": "horse_builder_b",
+"EN133-2": "horse_builder_b",
+"EN133-3": "horse_builder_b",
+"EN133-4": "horse_builder_b",
+"EN134-1": "horse_builder_b",
+"EN134-2": "horse_builder_b",
+"EN134-3": "horse_builder_b",
+"EN134-4": "horse_builder_b",
+"EN135-1": "horse_builder_b",
+"EN135-2": "horse_builder_b",
+"EN135-3": "horse_builder_b",
+"EN136-1": "horse_builder_b",
+"EN136-2": "horse_builder_b",
+"EN137-1": "horse_builder_b",
+"EN137-2": "horse_builder_b",
+"EN137-3": "horse_builder_b",
+"EN138-1": "horse_builder_b",
+"EN138-2": "horse_builder_b",
+"EN138-3": "horse_builder_b",
+"EN138-4": "horse_builder_b",
+"EN138-5": "horse_builder_b",
+"EN139-1": "horse_builder_b",
+"EN139-2": "horse_builder_b",
+"EN139-3": "horse_builder_b",
+"EN140-1": "knight_builder_a",
+"EN140-2": "knight_builder_a",
+"EN140-3": "knight_builder_a",
+"EN140-4": "knight_builder_a",
+"EN141-1": "knight_builder_a",
+"EN141-2": "knight_builder_a",
+"EN141-3": "knight_builder_a",
+"EN141-4": "knight_builder_a",
+"EN141-5": "knight_builder_a",
+"EN142-1": "knight_builder_b",
+"EN143-1": "knight_builder_b",
+"EN144-1": "knight_builder_b",
+"EN144-2": "knight_builder_b",
+"EN144-3": "knight_builder_b",
+"EN144-4": "knight_builder_b",
+"EN145-1": "knight_builder_b",
+"EN145-2": "knight_builder_b",
+"EN145-3": "knight_builder_b",
+"EN145-4": "knight_builder_b",
+"EN145-5": "knight_builder_b",
+"EN145-6": "knight_builder_b",
+"EN146-1": "knight_builder_b",
+"EN146-2": "knight_builder_b",
+"EN146-3": "knight_builder_b",
+"EN146-4": "knight_builder_b",
+"MO16-1": "knight_builder_a",
+"LB9-1": "horse_builder_a",
+"LB10-1": "knight_builder_b",
+"LB10-2": "knight_builder_b",
+"LB11-1": "knight_builder_b",
+"LB12-1": "knight_builder_b",
+"SC9-1": "knight_builder_b",
+"AT93-1": "horse_builder_a",
+"AT93-2": "horse_builder_a",
+"AT93-3": "horse_builder_a",
+"AT93-4": "horse_builder_a",
+"AT94-1": "knight_builder_a",
+"AT94-2": "knight_builder_a",
+"AT94-3": "horse_builder_b",
+"AT94-4": "knight_builder_a",
+"AT95-1": "knight_builder_a",
+"AT95-2": "knight_builder_a",
+"AT95-3": "knight_builder_a",
+"AT95-4": "knight_builder_a",
+"AT96-1": "knight_builder_a",
+"AT96-2": "knight_builder_a",
+"AT96-3": "horse_builder_b",
+"AT96-4": "knight_builder_a",
+"AT96-5": "knight_builder_a",
+"AT97-1": "horse_builder_b",
+"AT97-2": "horse_builder_b",
+"AT97-3": "horse_builder_a",
+"AT97-4": "horse_builder_b",
+"AT98-1": "horse_builder_a",
+"AT98-2": "horse_builder_b",
+"AT98-3": "knight_builder_a",
+"AT99-1": "horse_builder_b",
+"AT99-2": "horse_builder_b",
+"AT99-3": "horse_builder_b",
+"AT99-4": "horse_builder_b",
+"AT100-1": "horse_builder_a",
+"AT100-2": "knight_builder_a",
+"AT100-3": "knight_builder_a",
+"AT100-4": "horse_builder_a",
+"AT101-1": "horse_builder_a",
+"AT101-2": "knight_builder_a",
+"AT101-3": "knight_builder_a",
+"AT102-1": "horse_builder_b",
+"AT102-2": "horse_builder_a",
+"AT102-3": "horse_builder_a",
+"AT103-1": "horse_builder_a",
+"AT103-2": "horse_builder_b",
+"AT104-1": "knight_builder_a",
+"AT104-2": "knight_builder_a",
+"AT104-3": "knight_builder_a",
+"AT105-1": "knight_builder_a",
+"AT105-2": "knight_builder_a",
+"AT105-3": "knight_builder_a",
+"AT105-4": "knight_builder_a",
+"AT106-1": "knight_builder_a",
+"AT106-2": "knight_builder_a",
+"AT106-3": "knight_builder_a",
+"AT106-4": "knight_builder_a",
+"AT107-1": "knight_builder_a",
+"AT107-2": "knight_builder_a",
+"AT107-3": "knight_builder_a",
+"AT108-1": "knight_builder_a",
+"AT108-2": "knight_builder_a",
+"AT108-3": "knight_builder_a",
+"AT108-4": "knight_builder_a",
+"AT109-1": "knight_builder_a",
+"AT109-2": "knight_builder_a",
+"AT110-1": "knight_builder_a",
+"AT110-2": "knight_builder_a",
+"AT110-3": "knight_builder_a",
+"AT110-4": "knight_builder_a",
+"AT111-1": "knight_builder_a",
+"AT111-2": "knight_builder_a",
+"AT112-1": "horse_builder_b",
+"AT112-2": "horse_builder_b",
+"AT112-3": "horse_builder_b",
+"AT112-4": "horse_builder_b",
+"AT113-1": "knight_builder_a",
+"AT113-2": "knight_builder_a",
+"AT113-3": "knight_builder_a",
+"AT114-1": "horse_builder_a",
+"AT114-2": "knight_builder_a",
+"AT114-3": "horse_builder_a",
+"AT115-1": "horse_builder_a",
+"AT115-2": "horse_builder_a",
+"AT116-1": "horse_builder_a",
+"AT116-2": "knight_builder_a",
+"AT116-3": "horse_builder_a",
+"AT116-4": "knight_builder_a",
+"AT117-1": "knight_builder_a",
+"AT117-2": "knight_builder_a",
+"AT117-3": "knight_builder_a",
+"AT117-4": "knight_builder_a",
+"AT117-5": "knight_builder_a",
+"AT118-1": "knight_builder_a",
+"AT118-2": "horse_builder_a",
+"AT118-3": "knight_builder_a",
+"AT118-4": "knight_builder_a",
+"AT118-5": "knight_builder_a",
+"AT119-1": "knight_builder_a",
+"AT119-2": "knight_builder_a",
+"AT119-3": "knight_builder_a",
+"AT120-1": "knight_builder_a",
+"AT120-2": "horse_builder_a",
+"AT120-3": "knight_builder_a",
+"AT121-1": "horse_builder_b",
+"AT122-1": "horse_builder_b",
+"AT122-2": "horse_builder_b",
+"AT123-1": "horse_builder_b",
+"AT124-1": "horse_builder_b",
+"AT124-2": "horse_builder_b",
+"AT125-1": "horse_builder_b",
+"AT125-2": "horse_builder_b",
+"AT125-3": "horse_builder_b",
+"AT126-1": "horse_builder_b",
+"AT126-2": "horse_builder_b",
+"AT127-1": "knight_builder_a",
+"AT127-2": "knight_builder_a",
+"AT127-3": "knight_builder_a",
+"AT128-1": "knight_builder_a",
+"AT128-2": "knight_builder_a",
+"AT128-3": "knight_builder_a",
+"AT129-1": "knight_builder_a",
+"AT129-2": "knight_builder_a",
+"AT129-3": "knight_builder_a",
+"AT130-1": "knight_builder_a",
+"AT130-2": "knight_builder_a",
+"AT130-3": "knight_builder_a",
+"AT131-1": "knight_builder_a",
+"AT131-2": "knight_builder_a",
+"AT131-3": "knight_builder_a",
+"AT132-1": "knight_builder_a",
+"AT132-2": "knight_builder_a",
+"AT132-3": "knight_builder_a",
+"AT133-1": "knight_builder_b",
+"AT134-1": "knight_builder_b",
+"AT135-1": "knight_builder_b",
+"AT135-2": "knight_builder_b",
+"AT136-1": "knight_builder_a",
+"AT136-2": "knight_builder_a",
+"AT136-3": "knight_builder_a",
+"AT137-1": "knight_builder_a",
+"AT137-2": "knight_builder_a",
+"AT137-3": "knight_builder_a",
+"AT138-1": "knight_builder_a",
+"AT138-2": "knight_builder_a",
+"AT138-3": "knight_builder_a",
+"AT138-4": "knight_builder_a",
+"AT139-1": "knight_builder_b",
+"AT140-1": "knight_builder_b",
+"AT140-2": "knight_builder_b",
+"AT141-1": "horse_builder_b",
+"AT142-1": "horse_builder_b",
+"AT142-2": "horse_builder_b",
+"AT143-1": "horse_builder_b",
+"AT143-2": "horse_builder_b",
+"AT143-3": "horse_builder_b",
+"AT144-1": "horse_builder_b",
+"AT145-1": "horse_builder_b",
+"AT145-2": "horse_builder_b",
+"AT146-1": "horse_builder_b",
+"AT146-2": "horse_builder_b",
+"AT147-1": "horse_builder_b",
+"AT147-2": "horse_builder_a",
+"AT147-3": "horse_builder_a",
+"AT148-1": "horse_builder_b",
+"AT148-2": "horse_builder_b",
+"AT149-1": "horse_builder_b",
+"AT149-2": "horse_builder_b",
+"AT150-1": "horse_builder_b",
+"AT151-1": "knight_builder_b",
+"AT151-2": "knight_builder_b",
+"AT151-3": "knight_builder_b",
+"AT152-1": "knight_builder_b",
+"AT152-2": "knight_builder_b",
+"AT152-3": "knight_builder_b",
+"AT153-1": "knight_builder_b",
+"AT154-1": "knight_builder_a",
+"AT154-2": "knight_builder_a",
+"AT154-3": "knight_builder_a",
+"AT154-4": "knight_builder_a",
+"AT155-1": "knight_builder_a",
+"AT155-2": "knight_builder_a",
+"AT155-3": "knight_builder_a",
+"AT156-1": "knight_builder_a",
+"AT156-2": "knight_builder_a",
+"AT156-3": "knight_builder_a",
+"AT157-1": "knight_builder_b",
+"AT157-2": "knight_builder_b",
+"AT157-3": "knight_builder_b",
+"AT157-4": "knight_builder_b",
+"AT158-1": "knight_builder_b",
+"AT158-2": "knight_builder_b",
+"AT158-3": "knight_builder_b",
+"AT159-1": "knight_builder_b",
+"AT159-2": "knight_builder_b",
+"AT160-1": "horse_builder_b",
+"AT160-2": "horse_builder_b",
+"AT160-3": "horse_builder_b",
+"AT161-1": "horse_builder_b",
+"AT161-2": "horse_builder_b",
+"AT161-3": "horse_builder_b",
+"AT162-1": "horse_builder_b",
+"AT162-2": "horse_builder_b",
+"AT162-3": "horse_builder_b",
+"AT163-1": "horse_builder_b",
+"AT163-2": "horse_builder_b",
+"AT163-3": "horse_builder_b",
+"AT164-1": "horse_builder_b",
+"AT164-2": "horse_builder_b",
+"AT165-1": "horse_builder_b",
+"AT165-2": "horse_builder_b",
+"AT166-1": "horse_builder_b",
+"AT166-2": "horse_builder_b",
+"AT167-1": "horse_builder_b",
+"AT167-2": "horse_builder_b",
+"AT167-3": "horse_builder_b",
+"AT168-1": "horse_builder_b",
+"AT168-2": "horse_builder_b",
+"AT168-3": "horse_builder_b",
+"AT169-1": "horse_builder_b",
+"AT169-2": "horse_builder_b",
+"AT169-3": "horse_builder_b",
+"AT170-1": "knight_builder_a",
+"AT170-2": "knight_builder_a",
+"AT170-3": "knight_builder_a",
+"AT171-1": "knight_builder_a",
+"AT171-2": "knight_builder_a",
+"AT171-3": "knight_builder_a",
+"AT172-1": "knight_builder_b",
+"AT172-2": "knight_builder_b",
+"AT173-1": "knight_builder_b",
+"AT173-2": "knight_builder_b",
+"AT174-1": "horse_builder_a",
+"AT174-2": "horse_builder_a",
+"AT174-3": "horse_builder_a",
+"AT175-1": "horse_builder_b",
+"AT175-2": "horse_builder_a",
+"AT175-3": "horse_builder_a",
+"AT176-1": "horse_builder_a",
+"AT176-2": "horse_builder_a",
+"AT176-3": "horse_builder_a",
+"AT177-1": "knight_builder_a",
+"AT177-2": "knight_builder_a",
+"AT178-1": "knight_builder_b",
+"AT178-2": "knight_builder_b",
+"AT178-3": "knight_builder_b",
+"AT178-4": "knight_builder_b",
+"AT179-1": "knight_builder_b",
+"AT179-2": "knight_builder_b",
+"AT179-3": "knight_builder_b",
+"AT180-1": "horse_builder_b",
+"AT180-2": "horse_builder_b",
+"AT180-3": "horse_builder_b",
+"AT180-4": "horse_builder_b",
+"AT180-5": "horse_builder_b",
+"AT180-6": "horse_builder_b",
+"AT181-1": "horse_builder_a",
+"AT181-2": "horse_builder_b",
+"AT181-3": "horse_builder_b",
+"AT181-4": "horse_builder_b",
+"AT181-5": "horse_builder_b",
+"AT181-6": "horse_builder_b",
+"AT182-1": "horse_builder_b",
+"AT182-2": "horse_builder_b",
+"AT182-3": "horse_builder_b",
+"PL-LB7-2": "knight_builder_b",
+"PL-EN42-1": "knight_builder_b",
+"PL-EN42-2": "knight_builder_b",
+"PL-LB1-3": "knight_builder_b",
+"PL-LB2-2": "knight_builder_b",
+"PL-LB3-1": "knight_builder_b",
+"PL-LB4-1": "knight_builder_b",
+"PL-LB5-2": "knight_builder_b",
+"PL-LB6-3": "knight_builder_b",
+"PL-LB7-2-take-2": "knight_builder_b",
+"PL-LB8-1": "knight_builder_b",
+"PL-PR7": "knight_builder_a",
+"PL-PR8": "knight_builder_a",
+"PL-PR10": "knight_builder_a",
+"PL-PR11": "knight_builder_a",
+"PL-PR13": "knight_builder_a",
+"PL-PR15": "knight_builder_a",
+"PL-PR16": "knight_builder_a",
+"PL-PR17": "knight_builder_a",
+"PL-PR18": "knight_builder_a",
+"PL-PR19": "knight_builder_a",
+"PL-PR20": "knight_builder_a",
+"PL-PR21": "knight_builder_a"
+}
+}

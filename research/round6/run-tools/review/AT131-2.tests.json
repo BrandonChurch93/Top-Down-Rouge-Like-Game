@@ -1,0 +1,27 @@
+{
+  "tile": "AT131-2",
+  "by": "painter_cd",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Exact Print line parsed from caption-times.md and compared to notes",
+          "value": [
+            "Tell 0.90 s",
+            "Strike 0.14 s release, flight up to 0.65 s, crew throw",
+            "Opening 1.5 s - key 1/2",
+            "Opening 1.5 s - key 2/2"
+          ],
+          "limit": "4/4; no Time not supplied",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED 4/4 exact immediately against the named caption table."
+    }
+  ],
+  "at": "2026-11-29T22:52:14-07:00"
+}

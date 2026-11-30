@@ -1,0 +1,42 @@
+{
+  "tile": "AT163-1",
+  "by": "painter_ef",
+  "at": "10:42 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "FX11-4 Cross Swoop proof: 29.79 deg screen / 44.14 deg ground, orthogonal first arm outlined, 1.800x1.800 L live lead only, grey p10 3.95.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT163-1_plate1_t1): FX11-4 Cross Swoop proof: 29.79 deg screen / 44.14 deg ground, orthogonal first arm outlined, 1.800x1.800 L live lead only, grey p10 3.95."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py AT163-1_m1a_t1",
+          "value": "0/184753 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Needle first-arm bearing, shadow, wing checks (inherited far wing in restsOn)",
+          "tick": true,
+          "note": "Verified on m1a_t1"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT163-1_m1a_t1 body key (0 danger px, bearing & shadow clean)."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tile": "AT167-3",
+  "by": "painter_ef",
+  "at": "09:15 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Sled axis twisted at strike (m2), aligned in recovery (m3), 1 axe, 2 wolves, connected traces, coin spray in m3 only",
+          "tick": true,
+          "note": "Verified on AT167-3_m2/m3_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT167-3_m2/m3_t1."
+    }
+  ]
+}

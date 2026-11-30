@@ -1,0 +1,15 @@
+{
+  "tile": "UI79-3",
+  "by": "painter_ef",
+  "at": "10:28 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (t2): shape 0.5546 + more text fails (better: 1)."
+    }
+  ]
+}

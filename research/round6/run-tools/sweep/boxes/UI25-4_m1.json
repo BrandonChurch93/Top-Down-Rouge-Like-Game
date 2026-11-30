@@ -1,0 +1,173 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI25-4_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    1721,
+    767,
+    1804,
+    807
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1677,
+    50,
+    1738,
+    103
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip label",
+   "box": [
+    1723,
+    770,
+    1801,
+    804
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    175,
+    63,
+    257,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Spiked Flail",
+   "box": [
+    541,
+    609,
+    762,
+    675
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion, two cards",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI25-4_m1",
+  "tile": "UI25-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI25-4_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     1721,
+     767,
+     1804,
+     807
+    ],
+    "px": [
+     83,
+     40
+    ],
+    "pt": [
+     38.3,
+     18.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     1677,
+     50,
+     1738,
+     103
+    ],
+    "px": [
+     61,
+     53
+    ],
+    "pt": [
+     28.2,
+     24.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip label",
+    "box": [
+     1723,
+     770,
+     1801,
+     804
+    ],
+    "cap_pt": 13.2,
+    "type_pt": 18.9,
+    "cap_px": 28.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     175,
+     63,
+     257,
+     90
+    ],
+    "cap_pt": 7.4,
+    "type_pt": 10.5,
+    "cap_px": 16.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Spiked Flail",
+    "box": [
+     541,
+     609,
+     762,
+     675
+    ],
+    "cap_pt": 19.2,
+    "type_pt": 27.4,
+    "cap_px": 41.6,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Skip",
+   "Pause",
+   "HUD Level 21"
+  ],
+  "pass": false,
+  "notes": "fusion, two cards"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "tile": "UI74-3",
+  "by": "painter_ef",
+  "at": "12:08 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 on UI74-3_m1_t2 & UI74-3_m2_t2 (touch 48.8/49.7 pt PASS; shape 0.5172 & type 11.8-14.9 pt remain)."
+    }
+  ]
+}

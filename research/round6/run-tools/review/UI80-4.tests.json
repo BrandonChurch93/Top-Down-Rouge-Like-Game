@@ -1,0 +1,61 @@
+{
+  "tile": "UI80-4",
+  "by": "painter_ef",
+  "at": "10:35 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "2.1667 (1846x852)",
+          "limit": "2.146 to 2.193",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('CANCEL', [195.7, 54.5], True), ('BUY', [192.5, 54.5], True)]; text=[('Heading BUY Pyre Nova?', 33.5, True), ('Found weapon line', 16.5, True), ('No-refund line', 13.8, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "boxes6 fails=[], exact 1846x852 (shape 2.1667 PASS), touch 54.5 pt, type 13.8 pt, clean over passed UI75-4_m1_t2 Store background."
+        }
+      ],
+      "build": [],
+      "line": "PASS: UI80-4_m2_t1 \u2014 boxes6 fails=[], exact 1846x852 (shape 2.1667 PASS), touch 54.5 pt, type 13.8 pt, clean over passed UI75-4_m1_t2 Store background."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "frame shape (width/height)",
+          "value": "2.1667 (1846x852)",
+          "limit": "2.146 to 2.193",
+          "pass": true
+        },
+        {
+          "what": "touch & text boxes (LR125)",
+          "value": "touch=[('BACK', [221.5, 43.4], False)]; text=[('Heading Giant Boar', 24.7, True), ('Beat Castellan Vane', 15.0, True), ('Stage and level', 21.1, True)]",
+          "limit": "48x48 pt touch; >=11 pt text",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Modal copy, no-refund/lock text, and background clean",
+          "tick": true,
+          "note": "Copy & shape clean; faulted only on BACK height 43.4 pt < 48 pt."
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): m2_t1 & m4_t2 2/2 PASS (boxes6 fails=[])."
+    }
+  ]
+}

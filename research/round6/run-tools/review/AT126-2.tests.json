@@ -1,0 +1,21 @@
+{
+  "tile": "AT126-2",
+  "by": "painter_ef",
+  "at": "11:05 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "G4 ring inner 0.99 L / outer 4.01 L, fixed 90 deg rear gap (0 px inside central 88 deg), 124.204 px/L squash 0.61, p10>=3.46, paired 99.9%, 0 overflow.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS: G4 ring inner 0.99 L / outer 4.01 L, fixed 90 deg rear gap (0 px inside central 88 deg), 124.204 px/L squash 0.61, p10>=3.46, paired 99.9%, 0 overflow."
+    }
+  ]
+}

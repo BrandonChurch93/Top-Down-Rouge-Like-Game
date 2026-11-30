@@ -1,0 +1,51 @@
+{
+  "tile": "AT127-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:55:22-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Hub offset, m1 and m2, both takes",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "<=0.05 L",
+          "pass": true
+        },
+        {
+          "what": "Preclip world geometry",
+          "value": {
+            "count": 8,
+            "length_L": 5,
+            "width_L": 0.25
+          },
+          "limit": "8 × 5 L × 0.25 L",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: stinger tags (953,416) and (952,416) coincide with newly laid-mask hubs; eight spokes on the full footprint, clipped by frame and occluded behind the boss. Both takes share this geometry; t1 is the working take."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Tick: the line is under the strip.",
+          "tick": true,
+          "note": "Exact plain-text caption immediately after the ordered moments: built tree passes the Playwright selector and text assertion on desktop and phone (root's reported run)."
+        }
+      ],
+      "build": [
+        "Built rr6-deploy tree; rr-src/test6.mjs exact text and adjacent DOM selector passed at desktop and phone widths (root run)"
+      ],
+      "line": "MEASURED on the built page: Eight Bolt lines are 5.00 L long and 0.25 L wide and continue past this frame; the build draws the full footprint."
+    }
+  ]
+}

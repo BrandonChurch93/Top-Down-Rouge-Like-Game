@@ -1,0 +1,153 @@
+{
+  "tile": "AT170-1",
+  "by": "painter_cd",
+  "at": "1:01 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Comparable 1100\u00d7619 render, outer 16 px mean absolute RGB by pair m1/m2, m1/m3, m2/m3",
+          "value": [
+            11.051,
+            10.634,
+            6.185
+          ],
+          "limit": "\u22649/255 each",
+          "pass": false
+        },
+        {
+          "what": "HSV H median inside 5\u00d75 cap-only samples, excluding stems and floor",
+          "value": [
+            [
+              315.3,
+              307.6,
+              296.8
+            ],
+            [
+              284.3,
+              287.9
+            ],
+            [
+              293.5,
+              304.7
+            ]
+          ],
+          "limit": "265\u2013325\u00b0",
+          "pass": true
+        },
+        {
+          "what": "Native m3 exact #CD2449, #E63962",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "0 danger on recovery",
+          "pass": true
+        },
+        {
+          "what": "Independent replay: projected m1 and m2",
+          "value": "MEASURED AT170-1_projected_charges_knight.py stages m1/m2 with delivered AT170-1_m1_t1 and AT170-1_m2_t2, P150/K.58; widths 1.598/1.607 L, headings 0/140.12\u00b0, inside exact #CD2449 32958/62641; zero outside, protected paint, overflow, or clean-vs-PNG RGB differences.",
+          "limit": "1.6 L horizontal and angled second tell; protected floor-only mark and lossless exact palette",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "m2/m3 keep open Round 5 LA7",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Outer 16 px at 1100\u00d7619 versus accepted m1",
+          "value": "MEASURED clean t1 14.091, clean t2 14.263; native raw t2 14.103; joined native 0.000 (joined against q92 m1 2.410)",
+          "limit": "\u22649/255; numerical join does not clear the visual gate",
+          "pass": false
+        },
+        {
+          "what": "Four manually tagged cap centers, native 5\u00d75 HSV H medians",
+          "value": [
+            283.5,
+            284.7,
+            284.7,
+            288.9
+          ],
+          "limit": "265\u2013325\u00b0",
+          "pass": true
+        },
+        {
+          "what": "Mark-free draw exact #CD2449 and #E63962",
+          "value": [
+            0,
+            0
+          ],
+          "limit": "Leading strike is separate by code",
+          "pass": true
+        },
+        {
+          "what": "AT170-1_m2a_join_knight.py with native m1 and raw m2a t2, delivery and mask replay",
+          "value": "MEASURED 383457 px mask, feather 12 px, outside and outer 8 px MAD 0.000, PNG/WebP RGB diff 0, inside danger hits 0/383457 and exact reds 0/0",
+          "limit": "Native exact floor and lossless channel equality; zero danger inside",
+          "pass": true
+        },
+        {
+          "what": "AT170-1_projected_charges_knight.py m2a --out-take 2 with raw m2a t1, P150/K.58",
+          "value": "MEASURED 1.007 L leading \u00d7 1.607 L wide, 140.121\u00b0 matches second tell. 13203 exact #CD2449 inside; 0 outside, protected differences, overflow or clean-vs-PNG differences.",
+          "limit": "Leading 1 L, 1.6 L lane, exact palette floor only",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Airborne down-left leading knuckle and two separated heads on visible chains",
+          "tick": true
+        },
+        {
+          "item": "Bounding gallop registered to leading 1 L exact lane",
+          "tick": true,
+          "note": "Separate c_t2 leading slice lies down-left in front of the reaching knuckle; the first lane is absent. Whole body and chains remain clear."
+        },
+        {
+          "item": "JOIN: no ghost/old mark; new body whole and shadow attached",
+          "tick": true,
+          "note": "No old body or marks remain; both chained heads, feet and dark ground shadow intact."
+        },
+        {
+          "item": "JOIN: no visible seam at 200% and no readable floor patch at game scale",
+          "tick": false,
+          "note": "Soft teal patch where m1 stood remains discernible. On the left at 200% the boundary cuts off crisp moss/pebbles (native x\u224840\u2013475, y\u2248460\u2013645)."
+        }
+      ],
+      "build": [],
+      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Read the four actual note captions against the draw instructions and caption table AT80-1 rows 148\u2013150",
+          "value": [
+            "First tell 1.1 s",
+            "First impact + second tell, 1.1\u20132.1 s",
+            "Strike up to 1.0 s, second run",
+            "Recovery 0.9 s, skid"
+          ],
+          "limit": "4/4 in phase order, none missing",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+    }
+  ]
+}

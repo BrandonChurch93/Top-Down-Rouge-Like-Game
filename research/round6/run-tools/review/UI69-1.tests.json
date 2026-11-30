@@ -1,0 +1,54 @@
+{
+  "tile": "UI69-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:08:38-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-1_m8: independent boxes6.py replay",
+          "value": "1672×941, ratio 1.7768; 0 touch-floor misses; minimum measured type 39.4 pt",
+          "limit": "Entry shape and text",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "UI69-1_m8: pass. MEASURED 1672×941, ratio 1.7768, minimum measured type 39.4 pt. MEASURED Pause state: Import/Delete dim, Export/Credits active; arena backdrop visible."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "UI69-1_m5 t2: independent boxes6.py replay",
+          "value": "MEASURED 1717×916, ratio 1.8745; minimum measured type 31.5 pt.",
+          "limit": "Named frame, touch and text floors",
+          "pass": true
+        },
+        {
+          "what": "UI69-1_m5 t2: verm.py replay",
+          "value": {
+            "dE76": [
+              46.3,
+              56.6
+            ],
+            "contrast": 7.13
+          },
+          "limit": "dE76 ≥28 and label contrast ≥4.5",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "UI69-1_m5: CANCEL is visibly focused.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "UI69-1_m5: MEASURED 1717×916, ratio 1.8745; minimum measured type 31.5 pt. MEASURED dE76 46.3/56.6 versus reference/on-frame seal, 7.13:1 behind label."
+    }
+  ]
+}

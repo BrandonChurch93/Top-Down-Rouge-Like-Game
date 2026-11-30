@@ -1,0 +1,38 @@
+{
+  "tile": "EN97-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:11 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Take 2: Upper-rear groups and silhouette",
+          "command": "python3 game/research/round6/tools/glade_check.py --source game --out r6/tmp/glade_second --candidate EN31-3 r6/clean/EN97-1_t2.webp",
+          "value": "MEASURED 56 eligible, top clusters 15,12,10,8,8; IoU 0.3288.",
+          "limit": "Two groups >=9; IoU <=0.53",
+          "pass": true,
+          "notes": "Reproduced by the desk."
+        },
+        {
+          "what": "Take 2 default near-danger",
+          "command": "python3 game/research/round6/tools/danger_check.py r6/clean/EN97-1_t2.webp",
+          "value": "MEASURED 0/529805",
+          "limit": "<=0.10%",
+          "pass": true,
+          "notes": "Reproduced by the desk."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Tick three rear chimes and pipe ends projecting ahead.",
+          "tick": true,
+          "note": "Three separated silver chimes on the rear carrier and bone pipe ends well ahead of the cloak."
+        }
+      ],
+      "build": [],
+      "line": "Three chimes and forward pipes read clearly. In the phone patch the largest groups are 15, 12 and 10 px (need two ≥9); outline IoU 0.3288 (maximum 0.53). Zero near-danger pixels."
+    }
+  ]
+}

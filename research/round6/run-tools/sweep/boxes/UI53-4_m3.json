@@ -1,0 +1,256 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI53-4_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1674,
+    46,
+    1737,
+    109
+   ]
+  },
+  {
+   "name": "Side tab at the right edge",
+   "box": null,
+   "unknown": "frame runs off the right edge of the picture; its right rim is not drawn (about x 1760 to 1844, y 363 to 487 show)"
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 21",
+   "box": [
+    174,
+    63,
+    260,
+    90
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "79 / 100 health",
+   "box": [
+    329,
+    63,
+    427,
+    92
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    184,
+    116,
+    217,
+    132
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "624 gold",
+   "box": [
+    1455,
+    64,
+    1508,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "2,504 kills",
+   "box": [
+    1589,
+    64,
+    1655,
+    97
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "GIANT subtitle",
+   "box": [
+    866,
+    167,
+    970,
+    198
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Boss hint line",
+   "box": [
+    489,
+    773,
+    1356,
+    812
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Boss warning on the sideways phone run HUD: Giant Boar Raider banner, hint plate 'A boss is coming...', field dimmed, red danger vignette. Banner, hint plate, item slots, bars, timer, counters and red marks are display only; the banner title is a larger line of the same face as the GIANT subtitle, so it is not boxed.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI53-4_m3",
+  "tile": "UI53-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI53-4_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1844,
+   853
+  ],
+  "shape": {
+   "ratio": 2.1618,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 103.9,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1674,
+     46,
+     1737,
+     109
+    ],
+    "px": [
+     63,
+     63
+    ],
+    "pt": [
+     29.1,
+     29.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Side tab at the right edge",
+    "box": null,
+    "pass": null,
+    "unknown": "frame runs off the right edge of the picture; its right rim is not drawn (about x 1760 to 1844, y 363 to 487 show)"
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 21",
+    "box": [
+     174,
+     63,
+     260,
+     90
+    ],
+    "cap_pt": 7.6,
+    "type_pt": 10.8,
+    "cap_px": 16.4,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "79 / 100 health",
+    "box": [
+     329,
+     63,
+     427,
+     92
+    ],
+    "cap_pt": 8.5,
+    "type_pt": 12.2,
+    "cap_px": 18.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     184,
+     116,
+     217,
+     132
+    ],
+    "cap_pt": 2.8,
+    "type_pt": 4.0,
+    "cap_px": 6.1,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "624 gold",
+    "box": [
+     1455,
+     64,
+     1508,
+     96
+    ],
+    "cap_pt": 8.8,
+    "type_pt": 12.5,
+    "cap_px": 19.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "2,504 kills",
+    "box": [
+     1589,
+     64,
+     1655,
+     97
+    ],
+    "cap_pt": 8.3,
+    "type_pt": 11.9,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "GIANT subtitle",
+    "box": [
+     866,
+     167,
+     970,
+     198
+    ],
+    "cap_pt": 9.7,
+    "type_pt": 13.9,
+    "cap_px": 21.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Boss hint line",
+    "box": [
+     489,
+     773,
+     1356,
+     812
+    ],
+    "cap_pt": 10.6,
+    "type_pt": 15.2,
+    "cap_px": 22.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Pause",
+   "Level 21",
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Boss warning on the sideways phone run HUD: Giant Boar Raider banner, hint plate 'A boss is coming...', field dimmed, red danger vignette. Banner, hint plate, item slots, bars, timer, counters and red marks are display only; the banner title is a larger line of the same face as the GIANT subtitle, so it is not boxed."
+ }
+}

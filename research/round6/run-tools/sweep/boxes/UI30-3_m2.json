@@ -1,0 +1,142 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI30-3_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    771,
+    57,
+    839,
+    119
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "HUD Level 21",
+   "box": [
+    74,
+    75,
+    149,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 2 504",
+   "box": [
+    789,
+    134,
+    828,
+    156
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    83,
+    134,
+    112,
+    142
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "in-run HUD, level-up glow",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI30-3_m2",
+  "tile": "UI30-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI30-3_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     771,
+     57,
+     839,
+     119
+    ],
+    "px": [
+     68,
+     62
+    ],
+    "pt": [
+     31.4,
+     28.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "HUD Level 21",
+    "box": [
+     74,
+     75,
+     149,
+     96
+    ],
+    "cap_pt": 7.1,
+    "type_pt": 10.1,
+    "cap_px": 15.4,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 2 504",
+    "box": [
+     789,
+     134,
+     828,
+     156
+    ],
+    "cap_pt": 5.5,
+    "type_pt": 7.9,
+    "cap_px": 11.9,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     83,
+     134,
+     112,
+     142
+    ],
+    "pass": null,
+    "unknown": "no letters found in the box"
+   }
+  ],
+  "fails": [
+   "Pause",
+   "HUD Level 21",
+   "HUD kills 2 504"
+  ],
+  "pass": false,
+  "notes": "in-run HUD, level-up glow"
+ }
+}

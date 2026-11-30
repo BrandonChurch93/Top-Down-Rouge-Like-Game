@@ -1,0 +1,23 @@
+{
+  "tile": "UI85-4",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 1: UI85-4_m1_t2. Terminal better: 1."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 1: UI85-4_m2_t2. Terminal better: 1."
+    }
+  ]
+}

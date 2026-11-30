@@ -1,0 +1,67 @@
+{
+  "tile": "AT156-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:42:03-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent renderer replay and delivered picture comparison",
+          "value": "MEASURED: native sectors ±55.14° about axes 145° apart, outer reach 5.512 L, inner radii ≈1.64 L, live front depths ≈0.73 L, zero refuge/out-of-sector live pixels in samples, one/two lock crescents. Timing replay gates first at [0,0.75) s and second at [1.10,1.85) s with zero at each cutoff. This passes the mark comparator only; poses are separate.",
+          "limit": "Named entry #1",
+          "pass": true
+        },
+        {
+          "what": "Optional projected lead, separate from full native strip",
+          "value": "MEASURED AT156-1_projected_lead_knight.py --close-body-scale with AT156-1_m2_t2; both delivered masks match, P257/K.58 working fit; 110.167° raw, radii 1.644–2.358 L, zero changed pixels in held foreground, refuge or outside footprint, q92 clean decode equals fresh encode.",
+          "limit": "0.00 s first front only, not full-window evidence; approximate pose registration",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: native sectors ±55.14° about axes 145° apart, outer reach 5.512 L, inner radii ≈1.64 L, live front depths ≈0.73 L, zero refuge/out-of-sector live pixels in samples, one/two lock crescents. Timing replay gates first at [0,0.75) s and second at [1.10,1.85) s with zero at each cutoff. This passes the mark comparator only; poses are separate."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Same-hand prop continuity across opposing strike keys",
+          "tick": true,
+          "note": "T2 has two grips. Anatomical right sleeve crosses the clasp to the first-sector hooked wand; left arm holds low mirror, as in exact m3. Opposite shoulders lead the two bows."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m2 t2 passes the named launch and two-hand continuity test against exact m3; the t1 third-hand fault remains in history."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Equal-camera train bounding box replay against exact AT66-1 m4",
+          "value": "293 vs 150 px (+95.33%)",
+          "limit": "at least 15% wider",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Mirror hanging low at the side",
+          "tick": true,
+          "note": "Full oval head hangs below the grip on retake."
+        },
+        {
+          "item": "Wand not folded across chest, solid Queen shadow, no copy shadows",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 clears the hanging-mirror fault and the train is 95.33% wider; low wand and shadow separation pass."
+    }
+  ]
+}

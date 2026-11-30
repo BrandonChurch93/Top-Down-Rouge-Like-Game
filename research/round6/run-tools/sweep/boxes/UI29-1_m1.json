@@ -1,0 +1,117 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI29-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1597,
+    54,
+    1658,
+    111
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Hold to ride",
+   "box": [
+    760,
+    752,
+    1051,
+    800
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 1",
+   "box": [
+    86,
+    69,
+    165,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "tutorial hint move",
+ "marked_on": "grid view at scale 0.83732",
+ "touched": false,
+ "measured": {
+  "pic": "UI29-1_m1",
+  "tile": "UI29-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI29-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1597,
+     54,
+     1658,
+     111
+    ],
+    "px": [
+     61,
+     57
+    ],
+    "pt": [
+     70.0,
+     65.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Hold to ride",
+    "box": [
+     760,
+     752,
+     1051,
+     800
+    ],
+    "cap_pt": 43.6,
+    "type_pt": 62.3,
+    "cap_px": 38.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 1",
+    "box": [
+     86,
+     69,
+     165,
+     96
+    ],
+    "cap_pt": 20.1,
+    "type_pt": 28.7,
+    "cap_px": 17.5,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "tutorial hint move"
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "tile": "UI55-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:10 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Opaque sRGB PNG and Play Store file limit",
+          "value": "0 alpha<255 across all 13 delivered PNGs; ICC profile independently opened as sRGB in every PNG; Play Store 507,283 bytes, 512x512 RGBA",
+          "limit": "0 alpha misses; <=1024 KB",
+          "pass": true
+        },
+        {
+          "what": "Neutral-review-grey components",
+          "value": "0 components >=16 px in master corner/edge test (12 unmatched isolated grey pixels); 0 in applicable derived exports",
+          "limit": "0 components",
+          "pass": true
+        },
+        {
+          "what": "Central RGB difference from original UI9-4",
+          "value": 0,
+          "limit": "<=4.0 inside r=490 px",
+          "pass": true
+        },
+        {
+          "what": "Helmet safe-circle radius",
+          "value": "0.31536 W on master, 0.26280 W on Android foreground",
+          "limit": "<=0.40 W and <=0.3056 W respectively",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "visual tick-check at 60x60 and 32x32 px on #0E0E10 and #F2F2F7 backgrounds.",
+          "tick": true,
+          "note": "Viewed independent true-size previews on both backdrops; gold visor, glowing eye, helmet silhouette and plume remain readable without a neutral mask."
+        }
+      ],
+      "build": [
+        {
+          "item": "Android monochrome as opaque raster",
+          "note": "Supplied luminance mask PNG meets the opaque-export check; the build must route luminance to mask alpha rather than use the opaque PNG directly as the Android monochrome vector/mask."
+        }
+      ],
+      "line": "Square master and all required exports pass. The generated corner painting is an input, not the square master; the exact intended centre pixels are retained on the master, and UI9-4 remains Brandon’s pick."
+    }
+  ]
+}

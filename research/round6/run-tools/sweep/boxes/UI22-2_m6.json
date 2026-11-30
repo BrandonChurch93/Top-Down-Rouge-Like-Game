@@ -1,0 +1,244 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI22-2_m6_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Redraw",
+   "box": [
+    321,
+    967,
+    654,
+    1059
+   ]
+  },
+  {
+   "name": "Collect",
+   "box": [
+    680,
+    972,
+    1109,
+    1062
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Knights Lance",
+   "box": [
+    321,
+    548,
+    502,
+    586
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 4 to 5",
+   "box": [
+    342,
+    617,
+    481,
+    650
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Mount speed +2.5%",
+   "box": [
+    933,
+    649,
+    1157,
+    681
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Redraw",
+   "box": [
+    441,
+    990,
+    631,
+    1035
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Collect",
+   "box": [
+    803,
+    987,
+    1003,
+    1048
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "+150",
+   "box": [
+    1255,
+    970,
+    1352,
+    1012
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Item cards display only. m7 same layout as m6 (pixel check of the button row); Redraw (0) greyed in m7.",
+ "marked_on": "grid view at scale 1.0",
+ "measured": {
+  "pic": "UI22-2_m6",
+  "tile": "UI22-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI22-2_m6_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Redraw",
+    "box": [
+     321,
+     967,
+     654,
+     1059
+    ],
+    "px": [
+     333,
+     92
+    ],
+    "pt": [
+     235.5,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Collect",
+    "box": [
+     680,
+     972,
+     1109,
+     1062
+    ],
+    "px": [
+     429,
+     90
+    ],
+    "pt": [
+     303.4,
+     63.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Knights Lance",
+    "box": [
+     321,
+     548,
+     502,
+     586
+    ],
+    "cap_pt": 14.3,
+    "type_pt": 20.4,
+    "cap_px": 20.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 4 to 5",
+    "box": [
+     342,
+     617,
+     481,
+     650
+    ],
+    "cap_pt": 12.9,
+    "type_pt": 18.5,
+    "cap_px": 18.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Mount speed +2.5%",
+    "box": [
+     933,
+     649,
+     1157,
+     681
+    ],
+    "cap_pt": 12.7,
+    "type_pt": 18.2,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Redraw",
+    "box": [
+     441,
+     990,
+     631,
+     1035
+    ],
+    "cap_pt": 25.5,
+    "type_pt": 36.4,
+    "cap_px": 36.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Collect",
+    "box": [
+     803,
+     987,
+     1003,
+     1048
+    ],
+    "cap_pt": 32.1,
+    "type_pt": 45.9,
+    "cap_px": 45.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+150",
+    "box": [
+     1255,
+     970,
+     1352,
+     1012
+    ],
+    "cap_pt": 21.2,
+    "type_pt": 30.3,
+    "cap_px": 30.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Item cards display only. m7 same layout as m6 (pixel check of the button row); Redraw (0) greyed in m7."
+ }
+}

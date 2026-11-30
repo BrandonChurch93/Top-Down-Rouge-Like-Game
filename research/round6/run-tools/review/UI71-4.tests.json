@@ -1,0 +1,231 @@
+{
+  "tile": "UI71-4",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:07:24-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m1: Named touch controls",
+          "value": "all visible pass",
+          "limit": "48×48 pt",
+          "pass": true
+        },
+        {
+          "what": "m1: Frame",
+          "value": [
+            1846,
+            852
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m1: Scored text",
+          "value": 13.8,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m1: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.17,
+            "contrast": 0.435,
+            "edges": 0.258,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-4_m1_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m1: Two found-weapon badge contrast reads",
+          "value": [
+            15.68,
+            15.92
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Ring or wall, no period.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED on the retake. Ring or wall, no period."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m2: Named touch controls",
+          "value": "all visible pass",
+          "limit": "48×48 pt",
+          "pass": true
+        },
+        {
+          "what": "m2: Frame",
+          "value": [
+            1846,
+            852
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m2: Scored text",
+          "value": 15.8,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m2: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.141,
+            "contrast": 0.529,
+            "edges": 0.343,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-4_m2_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m2: Two found-weapon badge contrast reads",
+          "value": [
+            14.92,
+            15.33
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED on the retake. "
+    },
+    {
+      "n": 3,
+      "result": "fault",
+      "code": [
+        {
+          "what": "m3: Named touch controls",
+          "value": "all visible pass",
+          "limit": "48×48 pt",
+          "pass": true
+        },
+        {
+          "what": "m3: Frame",
+          "value": [
+            1846,
+            852
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m3: Scored text",
+          "value": 14.5,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m3: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.3,
+            "contrast": 0.509,
+            "edges": 0.31,
+            "failed": [
+              "Level 5 ground"
+            ]
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": false
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-4_m3_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m3: Two found-weapon badge contrast reads",
+          "value": [
+            15.83,
+            15.57
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Level 5 still locked; no START.",
+          "tick": true
+        },
+        {
+          "item": "Better t2: frame and BACK meet spec; one terminal fog failure, vs two failures on t1.",
+          "tick": true
+        },
+        {
+          "item": "The Level 5 marked ground is .300 saturation at the gold glow/badge, exceeding .24. Same unshifted ground box; keep this better-shaped t2, terminal.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED on the retake. Level 5 still locked; no START. Better t2: frame and BACK meet spec; one terminal fog failure, vs two failures on t1. The Level 5 marked ground is .300 saturation at the gold glow/badge, exceeding .24. Same unshifted ground box; keep this better-shaped t2, terminal."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m4: Named touch controls",
+          "value": "all visible pass",
+          "limit": "48×48 pt",
+          "pass": true
+        },
+        {
+          "what": "m4: Frame",
+          "value": [
+            1846,
+            852
+          ],
+          "limit": "prescribed 4:3, upright, or wide-phone shape",
+          "pass": true
+        },
+        {
+          "what": "m4: Scored text",
+          "value": 13.1,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED on the retake. "
+    }
+  ]
+}

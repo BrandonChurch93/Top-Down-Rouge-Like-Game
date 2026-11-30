@@ -1,0 +1,51 @@
+{
+  "tile": "EN113-1",
+  "by": "painter_cd",
+  "at": "2026-11-29 21:14 MST",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Take 2: Silhouette XOR",
+          "command": "python3 game/research/round6/tools/boss_separation.py r6/clean/EN113-1_t2.webp r5/refs/cut3/EN19-4.png --px 178",
+          "value": "MEASURED 0.503 >=0.45.",
+          "limit": ">=0.45",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Value, camo and near-danger",
+          "command": "python3 game/research/round6/tools/body_value.py r6/clean/EN113-1_t2.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png' --len_px 231 --body_max 0.34 --camo_max 10; python3 game/research/round6/tools/danger_check.py r6/clean/EN113-1_t2.webp",
+          "value": "MEASURED 0.271 <=0.34; camo 3.9% <=10%; danger 0/599840.",
+          "limit": "<=0.34; <=10%; <=0.10%",
+          "pass": true,
+          "notes": "Desk reran the command and inspected both takes."
+        },
+        {
+          "what": "Take 2: Projected core size",
+          "command": "python3 r6/code/EN110_and_frost_rulers.py",
+          "value": "MEASURED ruler vertical horn crest to last gripping claw 330 px, horizontal wing extent 633 px; at the largest allowed 2.50 L the core is 1.30 L (<1.50).",
+          "limit": "Core 1.50–1.70 L with wings 2.30–2.50 L",
+          "pass": false,
+          "notes": "Desk reran the command and inspected both takes."
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core.",
+          "tick": false,
+          "note": "Even including the talon in the height bound, core comes up short."
+        },
+        {
+          "item": "reviewer ticks twin-horn ice crown, glowing throat sac, and spiked tail-mace with clutched ice boulder.",
+          "tick": true,
+          "note": "Twin spikes, bright blue throat, a separate icy tail mace and a boulder in the talons all read."
+        }
+      ],
+      "build": [],
+      "line": "Take 2 is better: clearer longer core and both painted cues, with silhouette XOR 0.503, grey 0.271 and camo 3.9% all within limits. The core is still too short relative to the wings: tagged generous height 330/633 gives 1.30 L at 2.50 L wingspan, below 1.50 L."
+    }
+  ]
+}

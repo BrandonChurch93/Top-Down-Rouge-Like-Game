@@ -1,0 +1,23 @@
+{
+  "tile": "AT97-2",
+  "by": "painter_ef",
+  "at": "11:24 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT97-2_plate1..2_t1 Elite Shell Snap 96x45 px plates on LA2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT97-2_m5_t2 \u2014 Round spiny chestnut shell closed cleanly with 4 clearly separate root legs, zero yellow flare, 0 edge touches; floor MAD 6.69 <= 9."
+    }
+  ]
+}

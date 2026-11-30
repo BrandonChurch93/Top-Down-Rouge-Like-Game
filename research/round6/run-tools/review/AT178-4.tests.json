@@ -1,0 +1,36 @@
+{
+  "tile": "AT178-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:50:02-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "danger_check.py: independent full-frame replay, in-window pixel counts",
+          "value": [
+            0
+          ],
+          "limit": "≤0.10% secondary screen; no attack mark inferred from a near hue on a prop",
+          "pass": true
+        },
+        {
+          "what": "kbb_s3meas.py de76 (#CD2449)",
+          "value": 0,
+          "limit": "0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Named drawn pose / fixed parts",
+          "tick": true,
+          "note": "No intact seated figure, head, beard or torso remains over circular frost and shards. Old LA5 camera and staff retained; the card has the fallen staff pin upright. Named dE76 both reds zero."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED No intact seated figure, head, beard or torso remains over circular frost and shards. Old LA5 camera and staff retained; the card has the fallen staff pin upright. Named dE76 both reds zero."
+    }
+  ]
+}

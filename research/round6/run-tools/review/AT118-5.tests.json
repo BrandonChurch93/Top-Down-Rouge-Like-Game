@@ -1,0 +1,22 @@
+{
+  "tile": "AT118-5",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:01:21-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Native replay of takeover_strip_knight.py and independent decode comparison",
+          "value": "MEASURED 45,535 source fire pixels survive, 48,617 clipped. Zero outside-cone fire overlay and zero changes to cone rims. Reserved fill 136,598 inside and 0 outside, exact stroke 0 on both; full native RGB equals lossless decode. Old swords and painted junction only on unchanged old frame.",
+          "limit": "No added fire outside the two cone masks.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "45,535 source fire pixels survive, 48,617 clipped. Zero outside-cone fire overlay and zero changes to cone rims. Reserved fill 136,598 inside and 0 outside, exact stroke 0 on both; full native RGB equals lossless decode. Old swords and painted junction only on unchanged old frame."
+    }
+  ]
+}

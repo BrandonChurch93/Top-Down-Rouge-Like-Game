@@ -1,0 +1,36 @@
+{
+  "tile": "AT100-1",
+  "by": "painter_ef",
+  "at": "11:21 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "direct ticks (cleaver below head, not behind head, m5 shield side)",
+          "tick": true,
+          "note": "PASS"
+        },
+        {
+          "item": "full-frame run, cone cues visible, not the entry's test",
+          "tick": false,
+          "note": "Logged only, not counted as the Test."
+        },
+        {
+          "item": "exact blind sort of five body crops + unlabelled m4 (board-9.jpg + comparison.jpg) by 3 fresh readers",
+          "tick": false,
+          "note": "horse_builder_b: B->D->E->comp->A->C (m5,m8 after); look_developer_a: D,E,B,A,comp,C (m5 before, m8 after); painter_ab: D,E,B,A,comp,C (m5 before, m8 after). Score: m8 3/3 PASS, m5 1/3 FAULT."
+        },
+        {
+          "item": "exact blind sort of five body crops + unlabelled m4 (board-t2.jpg + comparison.jpg) by 3 readers",
+          "tick": true,
+          "note": "3/3 PASS (knight_builder_b, knight_builder_a, look_developer_b all placed D=m5_t2 and B=m8 after comparison=m4)."
+        }
+      ],
+      "build": [],
+      "line": "PASS (blind-sort-as-worded): AT100-1_m5_t2 & m8_t1 \u2014 exact 5-body-crop + unlabelled m4 blind sort (board-t2.jpg + comparison.jpg) passed 3/3 (knight_builder_b, knight_builder_a, look_developer_b all placed m5_t2 and m8 after m4). Direct ticks PASS."
+    }
+  ]
+}

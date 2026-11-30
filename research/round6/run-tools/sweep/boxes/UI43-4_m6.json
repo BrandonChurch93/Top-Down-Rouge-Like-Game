@@ -1,0 +1,305 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI43-4_m6_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    31,
+    19,
+    146,
+    84
+   ]
+  },
+  {
+   "name": "ARMOURY tab",
+   "box": [
+    745,
+    20,
+    1089,
+    84
+   ]
+  },
+  {
+   "name": "BESTIARY tab",
+   "box": [
+    1095,
+    20,
+    1443,
+    84
+   ]
+  },
+  {
+   "name": "ACHIEVEMENTS tab",
+   "box": [
+    1457,
+    20,
+    1819,
+    84
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "ACHIEVEMENTS tab label",
+   "box": [
+    1504,
+    35,
+    1783,
+    66
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "BESTIARY tab label",
+   "box": [
+    1172,
+    35,
+    1375,
+    67
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "BORDERLAND KEEP",
+   "box": [
+    1072,
+    316,
+    1503,
+    346
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "lore line 1",
+   "box": [
+    892,
+    370,
+    1750,
+    410
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Shield-Wall Rally pill",
+   "box": [
+    950,
+    601,
+    1261,
+    636
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HEALTH ELITE",
+   "box": [
+    892,
+    721,
+    1133,
+    748
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate, and the two ability pills Shield-Wall Rally and Heavy Cleave (framed like buttons but read as attack names). Titles and CODEX are far larger than the boxed text and are not boxed. Named elite entry, Ironclad Captain.",
+ "marked_on": "grid view at 1x to 4x, rim edges checked by eye",
+ "measured": {
+  "pic": "UI43-4_m6",
+  "tile": "UI43-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI43-4_m6_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1846,
+   852
+  ],
+  "shape": {
+   "ratio": 2.1667,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 104.0,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     31,
+     19,
+     146,
+     84
+    ],
+    "px": [
+     115,
+     65
+    ],
+    "pt": [
+     53.1,
+     30.0
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "ARMOURY tab",
+    "box": [
+     745,
+     20,
+     1089,
+     84
+    ],
+    "px": [
+     344,
+     64
+    ],
+    "pt": [
+     158.8,
+     29.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "BESTIARY tab",
+    "box": [
+     1095,
+     20,
+     1443,
+     84
+    ],
+    "px": [
+     348,
+     64
+    ],
+    "pt": [
+     160.6,
+     29.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "ACHIEVEMENTS tab",
+    "box": [
+     1457,
+     20,
+     1819,
+     84
+    ],
+    "px": [
+     362,
+     64
+    ],
+    "pt": [
+     167.1,
+     29.5
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "ACHIEVEMENTS tab label",
+    "box": [
+     1504,
+     35,
+     1783,
+     66
+    ],
+    "cap_pt": 12.0,
+    "type_pt": 17.1,
+    "cap_px": 26.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BESTIARY tab label",
+    "box": [
+     1172,
+     35,
+     1375,
+     67
+    ],
+    "cap_pt": 12.5,
+    "type_pt": 17.8,
+    "cap_px": 27.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "BORDERLAND KEEP",
+    "box": [
+     1072,
+     316,
+     1503,
+     346
+    ],
+    "cap_pt": 11.1,
+    "type_pt": 15.8,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "lore line 1",
+    "box": [
+     892,
+     370,
+     1750,
+     410
+    ],
+    "cap_pt": 12.4,
+    "type_pt": 17.7,
+    "cap_px": 26.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Shield-Wall Rally pill",
+    "box": [
+     950,
+     601,
+     1261,
+     636
+    ],
+    "cap_pt": 13.8,
+    "type_pt": 19.8,
+    "cap_px": 29.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HEALTH ELITE",
+    "box": [
+     892,
+     721,
+     1133,
+     748
+    ],
+    "cap_pt": 10.2,
+    "type_pt": 14.5,
+    "cap_px": 22.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Back",
+   "ARMOURY tab",
+   "BESTIARY tab",
+   "ACHIEVEMENTS tab"
+  ],
+  "pass": false,
+  "notes": "Codex Bestiary. Controls: Back mark and the three Codex tabs. Display only, not controls: portrait, title, seal, lore and class-word plate, and the two ability pills Shield-Wall Rally and Heavy Cleave (framed like buttons but read as attack names). Titles and CODEX are far larger than the boxed text and are not boxed. Named elite entry, Ironclad Captain."
+ }
+}

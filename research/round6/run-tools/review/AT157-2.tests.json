@@ -1,0 +1,22 @@
+{
+  "tile": "AT157-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:11:43-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Each orientation plots four continuous nominal .85 L rays, from shared center to 8 L rim; second axis set rotated 45°. Diagonal interstices are dry in phase I/II, cardinal interstices dry in III. Each strike plate has all four and only four live rays at 0.25–0.50 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Four dry quadrants, legal stops, orientations and simultaneous onset",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Each orientation plots four continuous nominal .85 L rays, from shared center to 8 L rim; second axis set rotated 45°. Diagonal interstices are dry in phase I/II, cardinal interstices dry in III. Each strike plate has all four and only four live rays at 0.25–0.50 s. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

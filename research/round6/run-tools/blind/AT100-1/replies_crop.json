@@ -1,0 +1,22 @@
+{
+  "board": "r6/blind/AT100-1/board-9.jpg + comparison.jpg",
+  "key": {
+    "A": "m5",
+    "B": "m2",
+    "C": "m8",
+    "D": "m1",
+    "E": "m3",
+    "comparison": "m4"
+  },
+  "at": "2026-11-29 11:05 PM MT",
+  "flag": "blind-sort-as-worded",
+  "replies": {
+    "horse_builder_b": "Blind, images only: AT100-1 B \u2192 D \u2192 E \u2192 comparison \u2192 A \u2192 C. The shield stays forward as the cleaver winds farther back and the stance drops; the comparison is full reach, then A draws in and C lowers the blade with the ground wedge gone.",
+    "look_developer_a": "AT100-1: the full order is D, E, B, A, comparison, C. So D, E, B and A come before the comparison, and C comes after it. Why: the cleaver is raised in D and coils further back in E, then the white fill edge sweeps the zone in B. A is mid-swing at chest height, the comparison is the full extension low across the zone, and C has the cleaver dropped and the zone gone, which is the recovery.",
+    "painter_ab": "1. AT100-1: D, E, B, A come BEFORE the comparison, and C comes AFTER it. Full order: D, E, B, A, comparison, C. Why: in D, E and B the cleaver is raised behind the head; this is the wind-up, and B's lane already shows its end arc. In A the blade is mid-swing across the chest. The comparison has the arm fully out over the lane, which is the hit. In C the blade hangs low and the lane is gone, which is the recovery."
+  },
+  "score": {
+    "m5_after_m4": "1/3 (FAIL)",
+    "m8_after_m4": "3/3 (PASS)"
+  }
+}

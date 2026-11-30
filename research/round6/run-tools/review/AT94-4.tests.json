@@ -1,0 +1,22 @@
+{
+  "tile": "AT94-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:10:31-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_c.py replay against delivered clean",
+          "value": "MEASURED Three S keys have pixel-identical native footprints on one floor, anchored at (405,145), rear 180°, 0.75 L and 60°. Each changes 13,039 px including transparent wash with no exact fill, and R1 equals bare floor. The painted fox, chest and old fading mark are unchanged. Clean decode equals independent q92 replay (zero differing RGB pixels).",
+          "limit": "Identical origin and rim corners on S1–S3, transparent wash until R1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Three S keys have pixel-identical native footprints on one floor, anchored at (405,145), rear 180°, 0.75 L and 60°. Each changes 13,039 px including transparent wash with no exact fill, and R1 equals bare floor. The painted fox, chest and old fading mark are unchanged. Clean decode equals independent q92 replay (zero differing RGB pixels)."
+    }
+  ]
+}

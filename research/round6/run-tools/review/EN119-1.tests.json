@@ -1,0 +1,36 @@
+{
+  "tile": "EN119-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "stronger_cue_check.py --phone exact same-floor masks",
+          "value": [
+            1550,
+            2203
+          ],
+          "limit": "Patch ≥12 px at both scales",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/461415",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "T2 separates the smaller near wing with a 2×8 px floor slit, but the far smaller wing is not separately traceable. Warm glow stays in the sac.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 separates the smaller near wing with a 2×8 px floor slit, but the far smaller wing is not separately traceable. Warm glow stays in the sac. Palette replay 0/461415 near-danger."
+    }
+  ]
+}

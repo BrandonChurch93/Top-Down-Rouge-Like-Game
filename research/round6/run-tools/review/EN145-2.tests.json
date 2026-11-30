@@ -1,0 +1,59 @@
+{
+  "tile": "EN145-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:44:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Veteran part / added / lost at 130 px",
+          "value": [
+            0.004,
+            0.16,
+            0.095
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body share, palm orb excluded (box 897,380,1022,500)",
+          "value": "0.002% (13/604870)",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 near-danger body share (palm orb excluded)",
+          "value": "0.000%",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "Take 2 veteran part / added / lost at 130 px",
+          "value": [
+            0.003,
+            0.137,
+            0.115
+          ],
+          "limit": "part >=0.035 and added >=lost",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "a reviewer ticks that the orb is there, as on EN24-2",
+          "tick": true,
+          "note": "Palm orb retained and visible; tight box (900,395,1032,522)."
+        },
+        {
+          "item": "reviewer ticks that the named part is present",
+          "tick": true,
+          "note": "Ivory four-axis staff head and retained red palm orb."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: t2 part 0.003, added 0.137, lost 0.115. Ivory four-axis staff head and retained red palm orb. Retake still fails the outline Test; better t2, terminal."
+    }
+  ]
+}

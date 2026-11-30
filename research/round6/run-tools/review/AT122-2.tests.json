@@ -1,0 +1,21 @@
+{
+  "tile": "AT122-2",
+  "by": "painter_ef",
+  "at": "10:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "verified visually and numerically",
+          "tick": true,
+          "note": "Static lane overlays (rev1 motion none): ratios 2.864/2.877 vs 2.88, p10 >= 3.72, 100% paired, 0 overflow, paw ticks preserved."
+        }
+      ],
+      "build": [],
+      "line": "PASS: Static lane overlays (rev1 motion none): ratios 2.864/2.877 vs 2.88, p10 >= 3.72, 100% paired, 0 overflow, paw ticks preserved."
+    }
+  ]
+}

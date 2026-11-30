@@ -1,0 +1,145 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI45-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Cancel",
+   "box": [
+    457,
+    529,
+    811,
+    615
+   ]
+  },
+  {
+   "name": "Confirm",
+   "box": [
+    859,
+    529,
+    1217,
+    615
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Abandon body copy",
+   "box": [
+    444,
+    448,
+    1227,
+    490
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Cancel label",
+   "box": [
+    541,
+    551,
+    733,
+    591
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Abandon confirmation. The dimmed Resume parent controls are inactive; its partial details are backdrop. Computer key/mouse view; drawn control sizes listed, not tested as finger taps.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "touched": false,
+ "measured": {
+  "pic": "UI45-1_m1",
+  "tile": "UI45-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI45-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Cancel",
+    "box": [
+     457,
+     529,
+     811,
+     615
+    ],
+    "px": [
+     354,
+     86
+    ],
+    "pt": [
+     406.8,
+     98.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Confirm",
+    "box": [
+     859,
+     529,
+     1217,
+     615
+    ],
+    "px": [
+     358,
+     86
+    ],
+    "pt": [
+     411.3,
+     98.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Abandon body copy",
+    "box": [
+     444,
+     448,
+     1227,
+     490
+    ],
+    "cap_pt": 31.0,
+    "type_pt": 44.3,
+    "cap_px": 27.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Cancel label",
+    "box": [
+     541,
+     551,
+     733,
+     591
+    ],
+    "cap_pt": 37.9,
+    "type_pt": 54.2,
+    "cap_px": 33.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Abandon confirmation. The dimmed Resume parent controls are inactive; its partial details are backdrop. Computer key/mouse view; drawn control sizes listed, not tested as finger taps."
+ }
+}

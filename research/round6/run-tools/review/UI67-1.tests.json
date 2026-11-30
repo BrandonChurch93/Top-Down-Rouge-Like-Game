@@ -1,0 +1,61 @@
+{
+  "tile": "UI67-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:28:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m3 width/height",
+          "value": 1.7768,
+          "limit": "Layout shape retained; no LR125 shape gate",
+          "pass": true
+        },
+        {
+          "what": "m3 minimum text pt",
+          "value": 32.8,
+          "limit": ">=11",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "RESUME card displays Borderland Keep, Level 4, Saved time 04:30 plus 6 ranked weapon slots and 6 relic slots (4 filled, 2 empty) matching Save A",
+          "tick": true,
+          "note": "Read header, rank rows and two empty cells."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m3: ratio 1.7768, computer touch not gated, smallest measured type 32.8 pt; Test content ticks pass."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m4 width/height",
+          "value": 1.7768,
+          "limit": "Layout shape retained; no LR125 shape gate",
+          "pass": true
+        },
+        {
+          "what": "m4 minimum text pt",
+          "value": 32.8,
+          "limit": ">=11",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Shows Borderland Keep Level 1 opening at 00:00 without motion blur, camera zoom streaks or an idle Title RIDE button",
+          "tick": true,
+          "note": "HUD 00:00/Level 1, no RIDE button; mounted title art is still dimly visible in static cross-fade."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m4: ratio 1.7768, computer touch not gated, smallest measured type 32.8 pt; Test content ticks pass."
+    }
+  ]
+}

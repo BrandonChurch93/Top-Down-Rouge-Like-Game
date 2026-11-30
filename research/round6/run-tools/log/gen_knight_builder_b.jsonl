@@ -1,0 +1,130 @@
+{"pic":"LB11-1","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN104-1","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"LB12-1","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"LB10-2","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN116-1","take":1,"ok":true,"attempt":1,"secs":14}
+{"pic":"LB10-1","take":1,"ok":true,"attempt":1,"secs":14}
+{"pic":"EN101-1","take":1,"ok":true,"attempt":1,"secs":9}
+{"pic":"EN103-1","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN114-2","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN102-3","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN114-3","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN114-1","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN115-1","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN115-2","take":1,"ok":true,"attempt":1,"secs":15}
+{"pic":"EN120-1","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN128-1","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN122-3","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN121-2","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN128-2","take":1,"ok":true,"attempt":1,"secs":14}
+{"pic":"EN122-1","take":1,"ok":true,"attempt":1,"secs":16}
+{"pic":"EN145-1","take":1,"ok":true,"attempt":1,"secs":10}
+{"pic":"EN143-1","take":1,"ok":true,"attempt":1,"secs":10}
+{"pic":"EN128-3","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN144-4","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN144-1","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN129-1","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN145-5","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN146-1","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN145-3","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN145-4","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN145-6","take":1,"ok":true,"attempt":1,"secs":13}
+{"pic":"EN145-2","take":1,"ok":true,"attempt":1,"secs":14}
+{"pic":"EN146-2","take":1,"ok":true,"attempt":1,"secs":11}
+{"pic":"EN146-3","take":1,"ok":true,"attempt":1,"secs":12}
+{"pic":"EN146-4","take":1,"ok":true,"attempt":1,"secs":14}
+{"pic":"EN144-2","take":1,"ok":true,"attempt":1,"note":"first runner dropped the call; rerun same prompt"}
+{"pic":"EN144-3","take":1,"ok":true,"attempt":1,"note":"first runner dropped the call; rerun same prompt"}
+{"pic":"EN101-1","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN104-1","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN114-3","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN114-1","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN114-2","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN115-1","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN115-2","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"EN116-1","take":2,"ok":true,"attempt":1,"note":"retake on painter_cd fault"}
+{"pic":"AT178-1_m2","take":1,"ok":true,"attempt":1}
+{"pic":"AT178-3_m4","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-1_m4","take":1,"ok":true,"attempt":1}
+{"pic":"AT178-3_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT178-2_m6","take":1,"ok":true,"attempt":1}
+{"pic":"EN144-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN144-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN144-3","take":2,"ok":true,"attempt":1}
+{"pic":"EN144-4","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-2","take":2,"ok":false,"attempt":1,"note":"call cancelled by the author (runner stopped to correct EN120-1); no file, not a take"}
+{"pic":"EN145-5","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-6","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-4","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-3","take":2,"ok":true,"attempt":1}
+{"pic":"EN146-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN145-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN146-3","take":2,"ok":true,"attempt":1}
+{"pic":"EN120-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN143-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN102-3","take":2,"ok":true,"attempt":1}
+{"pic":"EN146-4","take":2,"ok":true,"attempt":1}
+{"pic":"EN146-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN128-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN122-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN129-1","take":2,"ok":true,"attempt":1}
+{"pic":"LB10-2","take":2,"ok":true,"attempt":1}
+{"pic":"AT140-1_m2b","take":1,"ok":true,"attempt":1}
+{"pic":"AT135-1_m2b","take":1,"ok":true,"attempt":1}
+{"pic":"AT140-1_m2a","take":1,"ok":true,"attempt":1}
+{"pic":"AT135-1_m2a","take":1,"ok":true,"attempt":1}
+{"pic":"EN121-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN119-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN118-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN118-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN119-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN120-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN117-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN122-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN123-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN142-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN129-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN124-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN124-1","take":1,"ok":true,"attempt":1}
+{"pic":"EN125-3","take":1,"ok":true,"attempt":1}
+{"pic":"EN125-2","take":1,"ok":true,"attempt":1}
+{"pic":"EN125-1","take":1,"ok":true,"attempt":1}
+{"pic":"AT157-4_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT152-3_m4","take":1,"ok":true,"attempt":1}
+{"pic":"AT151-1_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT157-4_m2","take":1,"ok":true,"attempt":1}
+{"pic":"AT159-1_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT139-1_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT133-1_m4","take":1,"ok":true,"attempt":1}
+{"pic":"AT159-1_m2a","take":1,"ok":true,"attempt":1}
+{"pic":"AT173-1_m2a","take":1,"ok":true,"attempt":1}
+{"pic":"AT172-1_m2a","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-2_m5","take":1,"ok":true,"attempt":1}
+{"pic":"AT172-2_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-2_m3","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-2_m4","take":1,"ok":true,"attempt":1}
+{"pic":"AT178-4_m6","take":1,"ok":true,"attempt":1}
+{"pic":"AT159-2_m3","take":1,"ok":true,"attempt":1}
+{"pic":"EN142-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN124-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN125-1","take":2,"ok":true,"attempt":1}
+{"pic":"AT173-2_m1","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-3_m4","take":1,"ok":false,"attempt":1,"err":"ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with:\n\tstatus = StatusCode.UNKNOWN\n\tdetails = \"h2 protocol error: error reading a body from connection\"\n\tdebug_erro"}
+{"pic":"AT179-3_m5","take":1,"ok":true,"attempt":1}
+{"pic":"AT179-3_m4","take":1,"ok":true,"attempt":2}
+{"pic":"EN122-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN120-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN118-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN119-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN125-2","take":2,"ok":true,"attempt":1}
+{"pic":"EN117-1","take":2,"ok":true,"attempt":1}
+{"pic":"EN129-2","take":2,"ok":true,"attempt":1}
+{"pic":"AT173-2_m2","take":1,"ok":true,"attempt":1}
+{"pic":"AT133-1_m4","take":2,"ok":true,"attempt":1}
+{"pic":"EN125-3","take":2,"ok":true,"attempt":1}
+{"pic":"AT173-1_m2a","take":2,"ok":true,"attempt":1}
+{"pic":"AT172-1_m2a","take":2,"ok":true,"attempt":1}
+{"pic":"AT172-2_m3","take":2,"ok":true,"attempt":1}
+{"pic":"AT152-3_m4","take":2,"ok":true,"attempt":1}
+{"pic":"AT151-1_m3","take":2,"ok":true,"attempt":1}

@@ -1,0 +1,22 @@
+{
+  "tile": "SC9-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:36:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "All 13 gem-edge ratios against outer floor ring",
+          "value": "median 7.10:1; worst 3.39:1 (as-drawn median 1.39:1, min 1.15:1)",
+          "limit": "every ring >=3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: all 13 gem-edge rings clear 3:1 on LA8; worst 3.39:1, median 7.10:1 versus 1.39:1 as drawn."
+    }
+  ]
+}

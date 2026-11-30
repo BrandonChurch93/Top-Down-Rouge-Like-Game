@@ -1,0 +1,23 @@
+{
+  "tile": "AT182-3",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT182-3_m1_t1 & AT182-3_m2_t1 LR207 palms-out empty hands + separate planted bell."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT182-3_plate1_t1 & AT182-3_plate2_t1."
+    }
+  ]
+}

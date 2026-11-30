@@ -1,0 +1,39 @@
+{
+  "tile": "UI81-3",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-3_m1_c_t1 (Mount won Giant Boar upright, boxes6.py fails=[])."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-3_m2_c_t1 (HIGHDAWN TERRACE plaque edit, boxes6.py fails=[])."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-3_m3_t1 (Mount won Gryphon upright, boxes6.py fails=[])."
+    },
+    {
+      "n": 4,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: UI81-3_m6_c_t1 (HIGHDAWN TERRACE plaque edit, boxes6.py fails=[])."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI46-3_m5_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back arrow",
+   "box": [
+    81,
+    180,
+    204,
+    276
+   ]
+  },
+  {
+   "name": "back",
+   "box": [
+    80,
+    1581,
+    329,
+    1681
+   ]
+  },
+  {
+   "name": "world map",
+   "box": [
+    346,
+    1581,
+    769,
+    1681
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title CREDITS",
+   "box": [
+    263,
+    212,
+    670,
+    278
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button BACK",
+   "box": [
+    144,
+    1613,
+    275,
+    1655
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button WORLD MAP",
+   "box": [
+    410,
+    1613,
+    718,
+    1655
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated.",
+ "measured": {
+  "pic": "UI46-3_m5",
+  "tile": "UI46-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI46-3_m5_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back arrow",
+    "box": [
+     81,
+     180,
+     204,
+     276
+    ],
+    "px": [
+     123,
+     96
+    ],
+    "pt": [
+     56.7,
+     44.3
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "back",
+    "box": [
+     80,
+     1581,
+     329,
+     1681
+    ],
+    "px": [
+     249,
+     100
+    ],
+    "pt": [
+     114.9,
+     46.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "world map",
+    "box": [
+     346,
+     1581,
+     769,
+     1681
+    ],
+    "px": [
+     423,
+     100
+    ],
+    "pt": [
+     195.1,
+     46.1
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "title CREDITS",
+    "box": [
+     263,
+     212,
+     670,
+     278
+    ],
+    "cap_pt": 27.2,
+    "type_pt": 38.9,
+    "cap_px": 59.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button BACK",
+    "box": [
+     144,
+     1613,
+     275,
+     1655
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.3,
+    "cap_px": 35.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button WORLD MAP",
+    "box": [
+     410,
+     1613,
+     718,
+     1655
+    ],
+    "cap_pt": 16.3,
+    "type_pt": 23.3,
+    "cap_px": 35.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "back arrow",
+   "back",
+   "world map"
+  ],
+  "pass": false,
+  "notes": "Scrollbar indicator on right edge of empty credits pane is not a tap button; credits body text is not populated."
+ }
+}

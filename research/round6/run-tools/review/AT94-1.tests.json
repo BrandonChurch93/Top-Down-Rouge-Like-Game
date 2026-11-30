@@ -1,0 +1,23 @@
+{
+  "tile": "AT94-1",
+  "by": "painter_ef",
+  "at": "11:30 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT94-1_plate1_t1 Raking Pair 0/35 deg plate (lossless diff 0)."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT94-1_m7_t1 S3 down-forward cleaver past near shoulder, mark-free."
+    }
+  ]
+}

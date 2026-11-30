@@ -1,0 +1,98 @@
+{
+  "tile": "AT157-1",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:05:16-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m1 independent native replay, lossless decode and registered masks",
+          "value": {
+            "decode_diff_px": 0,
+            "protected_changed_px": 0,
+            "outside_and_ring_MAE": 0,
+            "live_px": 0,
+            "timing": {
+              "phase": "Tell 1.60 s: locked from the front foot",
+              "locked_front_foot": [
+                520,
+                590
+              ],
+              "step_L": 0.1028,
+              "front_foot_strike": [
+                536,
+                582
+              ],
+              "active_window_s": [
+                0,
+                0.45
+              ]
+            },
+            "retained_gold_prop_px": 0,
+            "min_gray_pair_p10": 5.571
+          },
+          "limit": "Exact replay; untouched protected RGB; measured isolated live state",
+          "pass": true
+        },
+        {
+          "what": "m2 independent native replay, lossless decode and registered masks",
+          "value": {
+            "decode_diff_px": 0,
+            "protected_changed_px": 0,
+            "outside_and_ring_MAE": 0,
+            "live_px": 16368,
+            "timing": {
+              "phase": "Strike 0.305 s: head only",
+              "locked_front_foot": [
+                520,
+                590
+              ],
+              "step_L": 0.1028,
+              "front_foot_strike": [
+                536,
+                582
+              ],
+              "active_window_s": [
+                0,
+                0.45
+              ],
+              "head_lead_L": 3.52,
+              "head_depth_L": 0.6,
+              "time_s": 0.3046
+            },
+            "retained_gold_prop_px": 1350,
+            "min_gray_pair_p10": 5.644
+          },
+          "limit": "Exact replay; untouched protected RGB; measured isolated live state",
+          "pass": true
+        },
+        {
+          "what": "m2 t2 exact replay plus named visual trail check",
+          "value": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 713 vs 1,203. No clear stripe or live trail remains at game size; warm gold flare unchanged, and the faint seam does not read as danger.",
+          "limit": "No visible second active or ghost floor track",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED t2 exact lossless replay and held-pixel/edge zeros, mask timing unchanged; inherited red-window count in the held approximation now 713 vs 1,203. No clear stripe or live trail remains at game size; warm gold flare unchanged, and the faint seam does not read as danger."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent arena-mask rerun and clean decode",
+          "value": "Nominal 5.20×1.10 L bolt line; raster projection 5.207×1.120 L. Tell labels locked foot; retained m1/m2 visual check shows front boot shifts only a few preview pixels relative to fixed tiles (less than .65 L) and body remains behind the path. Two head-only live states, 6,372 px each, move from midline to the same stop. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.",
+          "limit": "Locked foot, short step, head-only movement, width/length and scale",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Nominal 5.20×1.10 L bolt line; raster projection 5.207×1.120 L. Tell labels locked foot; retained m1/m2 visual check shows front boot shifts only a few preview pixels relative to fixed tiles (less than .65 L) and body remains behind the path. Two head-only live states, 6,372 px each, move from midline to the same stop. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "tile": "EN141-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:56:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "53 px pair grey / floor / outline / union",
+          "value": [
+            33.4,
+            18.5,
+            3.3,
+            35.6
+          ],
+          "limit": "grey >=34.6%, floor >=10%; outline drift warning only >15%",
+          "pass": false
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": "0/542813",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 53 px pair grey / floor / outline / union",
+          "value": [
+            40.6,
+            18.1,
+            5.7,
+            44
+          ],
+          "limit": ">=34.6% / >=10%; outline drift warning only >15%",
+          "pass": true
+        },
+        {
+          "what": "T2 near-danger",
+          "value": "0/545247",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Same stooped pose and neutral chimes/panpipes",
+          "tick": true,
+          "note": "Pose and three bells retained. The dark hem takes up some cloak surface, while pale cloak and bone panpipes are visible."
+        },
+        {
+          "item": "Same stoop and neutral chimes/panpipes",
+          "tick": true,
+          "note": "All three chimes, bone pipes and the familiar planted silhouette survive. A faint disconnected background wash is visible outside the body; not a failed Test."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 passes 40.6% pair grey and 18.1% floor separation. Pose stays within outline warning threshold (5.7%); zero near-danger."
+    }
+  ]
+}

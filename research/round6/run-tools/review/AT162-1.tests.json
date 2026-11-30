@@ -1,0 +1,31 @@
+{
+  "tile": "AT162-1",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT162-1_plate1_t1): B4 Twin Charge 12 L proof: separate 1st & 41 deg 2nd locks, 1.59-1.60 L width, 7.99/2.77 L, 0.99-1.00 L front, 0 backfill, cancellation branches separate, p10>=3.31 paired 100%."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT162-1_m1a_t1): Same bell & grip plunging forward on leading edge, no second lane, danger 0.0%."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS (AT162-1_m3_t1): Visibly lifted/checked bell, feet at rest, no circular splash or ground strike, danger 0.0%."
+    }
+  ]
+}

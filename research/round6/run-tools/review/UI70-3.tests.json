@@ -1,0 +1,15 @@
+{
+  "tile": "UI70-3",
+  "by": "painter_ef",
+  "at": "11:52 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 \u2014 BACK 48.8 pt, plaques >= 49.7 pt, lock-plate >= 20.4 pt, fog contrast/edge PASS; shape 0.5546 on final t2."
+    }
+  ]
+}

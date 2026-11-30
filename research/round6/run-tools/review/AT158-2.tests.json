@@ -1,0 +1,22 @@
+{
+  "tile": "AT158-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent t2 arena replay and mask checks",
+          "value": "Four 90° 1.50–8.00 L sectors, refuge 3.00 L empty diameter. Zero strict refuge pixels, zero pair/pair overlap, first 0–.35 and second 2.35–2.70 s, 2.00 s handover. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay.",
+          "limit": "Named Test; zero clean decode differences",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Four 90° 1.50–8.00 L sectors, refuge 3.00 L empty diameter. Zero strict refuge pixels, zero pair/pair overlap, first 0–.35 and second 2.35–2.70 s, 2.00 s handover. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "tile": "LB10-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:18:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "height_pair.py EN59-1 ↔ LB10-1",
+          "value": "+31.03% (+20.75% to +41.64%)",
+          "limit": "5% authored scale gate UNKNOWN, LR185; height screen not a gate.",
+          "pass": true
+        },
+        {
+          "what": "Poleaxe blade box centre as share of figure height",
+          "value": "~79%",
+          "limit": ">=66.7%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "reviewer marks the blade's box; code checks its centre lies in the lowest third of the figure's height",
+          "tick": true,
+          "note": "Blade approx x819–926, y326–377 on paired comparison; centre y352 inside y26–447 alpha extent."
+        },
+        {
+          "item": "Parts checklist ticked: antlers, root trail, mantle, poleaxe blade and haft, no face",
+          "tick": true,
+          "note": "All visible in the rear view; no skull face exposed."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: Pass: blade centre ~79%; height screen +31.03%, authored scale UNKNOWN.",
+      "test": "By code: the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the blade's box; code checks its centre lies in the lowest third of the figure's height. Parts checklist ticked: antlers, root trail, mantle, poleaxe blade and haft, no face."
+    }
+  ]
+}

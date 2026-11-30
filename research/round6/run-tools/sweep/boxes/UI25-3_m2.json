@@ -1,0 +1,174 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI25-3_m2_t2.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    686,
+    195,
+    833,
+    248
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    771,
+    59,
+    835,
+    119
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Skip label",
+   "box": [
+    716,
+    204,
+    811,
+    237
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD Level 21",
+   "box": [
+    73,
+    75,
+    148,
+    99
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "HUD kills 2 504",
+   "box": [
+    789,
+    134,
+    833,
+    156
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "fusion, cards cracking",
+ "marked_on": "grid view at scale 0.7584",
+ "measured": {
+  "pic": "UI25-3_m2",
+  "tile": "UI25-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI25-3_m2_t2.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     686,
+     195,
+     833,
+     248
+    ],
+    "px": [
+     147,
+     53
+    ],
+    "pt": [
+     67.8,
+     24.4
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Pause",
+    "box": [
+     771,
+     59,
+     835,
+     119
+    ],
+    "px": [
+     64,
+     60
+    ],
+    "pt": [
+     29.5,
+     27.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   }
+  ],
+  "text": [
+   {
+    "name": "Skip label",
+    "box": [
+     716,
+     204,
+     811,
+     237
+    ],
+    "cap_pt": 10.1,
+    "type_pt": 14.5,
+    "cap_px": 21.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "HUD Level 21",
+    "box": [
+     73,
+     75,
+     148,
+     99
+    ],
+    "cap_pt": 6.9,
+    "type_pt": 9.9,
+    "cap_px": 15.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "HUD kills 2 504",
+    "box": [
+     789,
+     134,
+     833,
+     156
+    ],
+    "cap_pt": 5.4,
+    "type_pt": 7.6,
+    "cap_px": 11.7,
+    "min_pt": 11.0,
+    "pass": false
+   }
+  ],
+  "fails": [
+   "Skip",
+   "Pause",
+   "HUD Level 21",
+   "HUD kills 2 504"
+  ],
+  "pass": false,
+  "notes": "fusion, cards cracking"
+ }
+}

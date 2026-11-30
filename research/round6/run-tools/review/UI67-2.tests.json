@@ -1,0 +1,73 @@
+{
+  "tile": "UI67-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:28:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m3 width/height",
+          "value": 1.3333,
+          "limit": "Layout shape retained; no LR125 shape gate",
+          "pass": true
+        },
+        {
+          "what": "m3 minimum text pt",
+          "value": 29.3,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m3 minimum touch side pt",
+          "value": 65.1,
+          "limit": ">=48",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "RESUME card shows Save A's 6 weapon + 6 relic slots",
+          "tick": true,
+          "note": "Six weapons on top; four filled on lower row and two empty."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m3: ratio 1.3333, smallest touch 65.1 pt, smallest measured type 29.3 pt; Test content ticks pass."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m4 width/height",
+          "value": 1.3333,
+          "limit": "Layout shape retained; no LR125 shape gate",
+          "pass": true
+        },
+        {
+          "what": "m4 minimum text pt",
+          "value": 25.3,
+          "limit": ">=11",
+          "pass": true
+        },
+        {
+          "what": "m4 minimum touch side pt",
+          "value": 64.4,
+          "limit": ">=48",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Shows Keep Level 1 starting at 00:00 with zero zoom/pan blur and no Title RIDE button",
+          "tick": true,
+          "note": "Level 1 and 00:00 visible; still cross-fade leaves title art ghosting, not streaks."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: m4: ratio 1.3333, smallest touch 64.4 pt, smallest measured type 25.3 pt; Test content ticks pass."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "letters": {
+    "A": {"moment": "3", "file": "r5/clean/AT42-1_m3_t1.webp"},
+    "B": {"moment": "1", "file": "r5/clean/AT42-1_m1_t1.webp"},
+    "C": {"moment": "4", "file": "r6/clean/AT133-1_m4_t2.webp"},
+    "D": {"moment": "2", "file": "r5/clean/AT42-1_m2_t1.webp"}
+  },
+  "scoring": "Each eligible reader places C between D and A and does not place C before B."
+}

@@ -1,0 +1,36 @@
+{
+  "tile": "EN117-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:31:40-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "stronger_cue_check.py --phone exact same-floor masks",
+          "value": [
+            259,
+            330
+          ],
+          "limit": "Patch ≥12 px at both scales",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py",
+          "value": "0/436693",
+          "limit": "≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "The t2 bow has one curved limb set and one anchored string. T1 retains both limb sets, but fails two independent tip-hand-tip paths and 2×8 px separation. Terminal better t1.",
+          "tick": false
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: The t2 bow has one curved limb set and one anchored string. T1 retains both limb sets, but fails two independent tip-hand-tip paths and 2×8 px separation. Terminal better t1. Palette replay 0/436693 near-danger."
+    }
+  ]
+}

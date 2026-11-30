@@ -1,0 +1,194 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI50-1_m3_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1829,
+    121,
+    1904,
+    194
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 21",
+   "box": [
+    96,
+    144,
+    195,
+    170
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "79 / 100 health",
+   "box": [
+    283,
+    143,
+    394,
+    173
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "READY tag",
+   "box": [
+    115,
+    209,
+    150,
+    221
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "624 gold",
+   "box": [
+    1574,
+    139,
+    1630,
+    172
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "2,504 kills",
+   "box": [
+    1724,
+    139,
+    1798,
+    175
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Run HUD at 07:42, camera zoom option C Wide. The top band (about 64 px, 'Option ... px/L ... Computer 1920x1080') is a sheet caption, not game UI, and is not boxed. Item slots, health bar, timer, gold and kill counters and red marks are display only. No chest tab is shown.",
+ "marked_on": "grid view at 2.8-8x zoom, letter boxes tightened by threshold pieces then checked by eye",
+ "measured": {
+  "pic": "UI50-1_m3",
+  "tile": "UI50-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI50-1_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1920,
+   1144
+  ],
+  "shape": {
+   "ratio": 1.6783,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 48.0,
+  "text_floor_cap_px": 7.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1829,
+     121,
+     1904,
+     194
+    ],
+    "px": [
+     75,
+     73
+    ],
+    "pt": [
+     75.0,
+     73.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 21",
+    "box": [
+     96,
+     144,
+     195,
+     170
+    ],
+    "cap_pt": 19.4,
+    "type_pt": 27.7,
+    "cap_px": 19.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "79 / 100 health",
+    "box": [
+     283,
+     143,
+     394,
+     173
+    ],
+    "cap_pt": 22.5,
+    "type_pt": 32.1,
+    "cap_px": 22.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "READY tag",
+    "box": [
+     115,
+     209,
+     150,
+     221
+    ],
+    "cap_pt": 6.6,
+    "type_pt": 9.4,
+    "cap_px": 6.6,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "624 gold",
+    "box": [
+     1574,
+     139,
+     1630,
+     172
+    ],
+    "cap_pt": 22.8,
+    "type_pt": 32.6,
+    "cap_px": 22.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "2,504 kills",
+    "box": [
+     1724,
+     139,
+     1798,
+     175
+    ],
+    "cap_pt": 22.0,
+    "type_pt": 31.4,
+    "cap_px": 22.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Run HUD at 07:42, camera zoom option C Wide. The top band (about 64 px, 'Option ... px/L ... Computer 1920x1080') is a sheet caption, not game UI, and is not boxed. Item slots, health bar, timer, gold and kill counters and red marks are display only. No chest tab is shown."
+ }
+}

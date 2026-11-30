@@ -1,0 +1,28 @@
+{
+  "tile": "AT160-3",
+  "by": "painter_ef",
+  "at": "09:15 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "placed bulb offset from AT70-3 m2 ring centre (1100w)",
+          "value": "34.06 px",
+          "limit": "centered on locked ring",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "1 placed bulb in m1, 0 intact bulbs in m3, empty hands bundling straps",
+          "tick": true,
+          "note": "Verified on AT160-3_m1/m3_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT160-3_m1/m3_t1."
+    }
+  ]
+}

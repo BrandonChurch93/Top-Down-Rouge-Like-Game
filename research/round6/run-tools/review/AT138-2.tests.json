@@ -1,0 +1,15 @@
+{
+  "tile": "AT138-2",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "FAULT (LR226(2) all-or-nothing): m1_c_t2 shows old narrow red stripe + notched left edge; m2_c_t2 has unfilled bare-grass cutout in lower half of lane inside pink rim."
+    }
+  ]
+}

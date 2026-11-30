@@ -1,0 +1,22 @@
+{
+  "tile": "AT158-3",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:28:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent t2 arena replay and mask checks",
+          "value": "Cardinal fixed hinge, 4.40×.70 L with .60 L live moving head, clear side with R8. Zero live/warn overlap or live pixels beyond rim across all samples. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay.",
+          "limit": "Named Test; zero clean decode differences",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Cardinal fixed hinge, 4.40×.70 L with .60 L live moving head, clear side with R8. Zero live/warn overlap or live pixels beyond rim across all samples. 1544 px rim within 1542 ±2; upright 1179×2556 box at 96.4 px/L, unsqueezed. Exact q92 decoded replay."
+    }
+  ]
+}

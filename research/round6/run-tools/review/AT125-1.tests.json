@@ -1,0 +1,21 @@
+{
+  "tile": "AT125-1",
+  "by": "painter_ef",
+  "at": "10:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "verified visually and numerically",
+          "tick": true,
+          "note": "Cone 2.40 L / 70 deg + harmless dashed tasting rim 3.20 L, p10 >= 3.61, 99.98%+ paired, 0 overflow, needle protected."
+        }
+      ],
+      "build": [],
+      "line": "PASS: Cone 2.40 L / 70 deg + harmless dashed tasting rim 3.20 L, p10 >= 3.61, 99.98%+ paired, 0 overflow, needle protected."
+    }
+  ]
+}

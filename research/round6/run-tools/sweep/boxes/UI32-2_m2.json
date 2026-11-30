@@ -1,0 +1,143 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI32-2_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Settings gear",
+   "box": [
+    1313,
+    28,
+    1426,
+    120
+   ]
+  },
+  {
+   "name": "MAIN MENU",
+   "box": [
+    45,
+    532,
+    540,
+    684
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "DUSK KNIGHT title lettering",
+   "box": [
+    271,
+    139,
+    1178,
+    244
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "MAIN MENU action label",
+   "box": [
+    123,
+    572,
+    480,
+    636
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Returning Title without a saved ride; wax emblem is decorative.",
+ "measured": {
+  "pic": "UI32-2_m2",
+  "tile": "UI32-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI32-2_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Settings gear",
+    "box": [
+     1313,
+     28,
+     1426,
+     120
+    ],
+    "px": [
+     113,
+     92
+    ],
+    "pt": [
+     79.9,
+     65.1
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "MAIN MENU",
+    "box": [
+     45,
+     532,
+     540,
+     684
+    ],
+    "px": [
+     495,
+     152
+    ],
+    "pt": [
+     350.1,
+     107.5
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "DUSK KNIGHT title lettering",
+    "box": [
+     271,
+     139,
+     1178,
+     244
+    ],
+    "cap_pt": 59.7,
+    "type_pt": 85.3,
+    "cap_px": 84.4,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "MAIN MENU action label",
+    "box": [
+     123,
+     572,
+     480,
+     636
+    ],
+    "cap_pt": 35.6,
+    "type_pt": 50.8,
+    "cap_px": 50.3,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Returning Title without a saved ride; wax emblem is decorative."
+ }
+}

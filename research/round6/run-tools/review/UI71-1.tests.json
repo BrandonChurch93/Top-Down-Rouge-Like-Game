@@ -1,0 +1,135 @@
+{
+  "tile": "UI71-1",
+  "by": "painter_cd",
+  "at": "2026-11-30T00:07:24-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m1: Text audit",
+          "value": "minimum 34.4 pt; named level lines scored separately by boxes6",
+          "limit": "≥11 pt overall and, for upright level lines, ≥16 pt",
+          "pass": true
+        },
+        {
+          "what": "m1: Unchanged fog_check.evaluate on visually checked ground boxes",
+          "value": "Level 5 saturation 0.156; locked mean contrast 0.395, mean edge 0.212",
+          "limit": "per box sat ≤.24 and ≤.45×, contrast ≤.78×, edge ≤.75×; mean contrast ≤.65× and mean edge ≤.60×",
+          "pass": true
+        },
+        {
+          "what": "m1: Round 5 controls using same boxes",
+          "value": {
+            "UI36-1_m1_t1.webp": false
+          },
+          "limit": "False for every control; shipped preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m1: Found-weapon badge contrast",
+          "value": "Seal 5: 16.33:1; Seal 8: 16.66:1",
+          "limit": "Both ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "m1: both visible badges overlap seals 5 and 8.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED m1 on decoded clean; all scored Tests pass. R5 fails identical ground marks; canned preset fails but is unscored. m1: both visible badges overlap seals 5 and 8."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m2: Text audit",
+          "value": "minimum 37.7 pt; named level lines scored separately by boxes6",
+          "limit": "≥11 pt overall and, for upright level lines, ≥16 pt",
+          "pass": true
+        },
+        {
+          "what": "m2: Unchanged fog_check.evaluate on visually checked ground boxes",
+          "value": "Level 5 saturation 0.178; locked mean contrast 0.480, mean edge 0.282",
+          "limit": "per box sat ≤.24 and ≤.45×, contrast ≤.78×, edge ≤.75×; mean contrast ≤.65× and mean edge ≤.60×",
+          "pass": true
+        },
+        {
+          "what": "m2: Round 5 controls using same boxes",
+          "value": {
+            "UI36-1_m2_t1.webp": false
+          },
+          "limit": "False for every control; shipped preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m2: Found-weapon badge contrast",
+          "value": "Seal 5: 14.32:1; Seal 8: 14.72:1",
+          "limit": "Both ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "m2: both visible badges overlap seals 5 and 8.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED m2 on decoded clean; all scored Tests pass. R5 fails identical ground marks; canned preset fails but is unscored. m2: both visible badges overlap seals 5 and 8."
+    },
+    {
+      "n": 3,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m3: Scored text",
+          "value": 32.8,
+          "limit": "entry's 11/16 pt named floors",
+          "pass": true
+        },
+        {
+          "what": "m3: Unchanged fog_check.evaluate, inspected marked ground",
+          "value": {
+            "sat": 0.155,
+            "contrast": 0.393,
+            "edges": 0.249,
+            "failed": []
+          },
+          "limit": "named Level 5 sat ≤.24 plus all original evaluator limits",
+          "pass": true
+        },
+        {
+          "what": "Identical ground boxes on matching Round 5 controls",
+          "value": {
+            "UI36-1_m3_t1.webp": false
+          },
+          "limit": "All false; preset run separately and unscored",
+          "pass": true
+        },
+        {
+          "what": "m3: Two found-weapon badge contrast reads",
+          "value": [
+            14.96,
+            15.22
+          ],
+          "limit": "Each ≥3:1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Level 5 still locked; no START.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED on the retake. Level 5 still locked; no START."
+    }
+  ]
+}

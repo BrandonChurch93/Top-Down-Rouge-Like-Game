@@ -1,0 +1,53 @@
+horse_builder_a, Round 6 run tools (no pictures). Run from /home/user/workspace (scripts read r6/... and game/... from there). One line per tool.
+
+code/AT100-4_m8_hound.py: AT100-4 m8 hound mask and body box (horse_builder_a), for the entry's Test on take 2 (and read again on take 1).
+code/AT100-4_m8_test2.py: AT100-4 m8 Test on a take, rev 2 (horse_builder_a). Body boxes from r6/code/AT100-4_m8_hound.py (JSON). Lane of a moment: red pixels
+code/AT100-4_plate.py: AT100-4 plate (by code, horse_builder_a): G2 Pounce Chain of the Giant Gargoyle Hound at 96.4 px per L on the LA1 floor.
+code/AT100-4_test.py: AT100-4 m8 test (the entry's Test, by code).
+code/AT100-4_test2.py: AT100-4 m8 test, rev 2 (the entry's Test, by code). Written for take 2 because rev 1's masks fail on this strip: its lane colour rule
+code/AT101-1_lay.py: AT101-1 overlay lays (horse_builder_a; a copy of PILOT_lay.py with job AT101-1: the lane is laid with ground6.py --squash, and
+code/AT102-2_plate.py: AT102-2 plate (by code, horse_builder_a): B3 Quake Stomp of the Siege-Breaker Ogre at 96.4 px per L on the LA1 floor.
+code/AT102-3_plate.py: AT102-3 plate (by code, horse_builder_a): B4 Twin Charge of the Siege-Breaker Ogre (stronger form) at 96.4 px per L on LA1.
+code/AT103-1_plate.py: AT103-1 plate (by code, horse_builder_a): M2 Tracking Burst of the Brigand Quarrelmaster at 96.4 px per L on LA1.
+code/AT114-1_plate.py: AT114-1 plate (by code, horse_builder_a): Sand Ridges after the Dune Scorpion's Ram, at 96.4 px per L on LA4.
+code/AT114-3_plate.py: AT114-3 plate 1 (by code, horse_builder_a): Shatter Shards from the Rime Javelineer's bolt stop, at 96.4 px per L on the LA5 floor.
+code/AT115-1_plate.py: AT115-1 plate (by code, horse_builder_a): Single Bolt of the Will-o'-Wisp at the copy's place (Fae Glamour), 96.4 px per L on LA7.
+code/AT147-3_plate.py: AT147-3 m3 full arena plate (by code, horse_builder_a): the Pharaoh of Dust's second gate, after key (1.70 s), at 96.4 px per L.
+code/AT172-1_plate.py: AT172-1 #1 plate (by code, horse_builder_a; handed over by knight_builder_b): Gold-Seam Titan, stronger, B4 Twin Charge.
+code/AT173-2_plate.py: AT173-2 #3 plate (by code, horse_builder_a; handed over by knight_builder_b): W4 Muster Line, the row and its mark, four states.
+code/AT174-3_captions.py: AT174-3 captions (by code, horse_builder_a). Writes each moment's caption line into r6/notes/AT174.json from the AT84-3 rows of
+code/AT174-3_join.py: AT174-3 m15 take 2, floor join by code (horse_builder_a), on the desk's pointer to /root's floor-join working pick (flags join-by-code,
+code/AT93-1_test.py: AT93-1 m6 test D: the cleaver head sits below the Boar Raider's shoulder line.
+code/AT93-3_lay.py: AT93-3 by-code: the harmless root circle (FX15-1 design, lay6 rev 3 shape root-circle) laid by ground6.py at the R5 m5 ring
+code/AT93-3_ringcentre.py: AT93-3: centre of the harmless broken root ring on AT1-3 m5 (Round 5 clean original), the place the FX15-1 mark is laid in m5-m8.
+code/AT93-3_test.py: AT93-3 m5-m8 test D: claw tips below the hip line, torso tilt within 10 degrees of AT1-3 m4.
+code/AT93-4_keys_lay.py: AT93-4 m4a, m4b, m5a (R6 takes, drawn with a bare floor): the V2 lane laid by code as on m5 (root ruling: the drawing entry's
+code/AT93-4_keys_measure.py: AT93-4 m4a/m4b/m5a t3: lay6 rev 3 edge measure on the delivered pictures over the visible edge only (as PILOT_measure.py),
+code/AT93-4_test.py: AT93-4 tests on the drawn entries (full-size pictures).
+code/C1_knight_marks.py: C1 (LR222 e): the knight on the danger marks. Made by code; no generator call.
+code/EN105-1_rim.py: EN105-1 by code: pad the drawn take into a clean frame and lay the LR202 elite rim round the worm body only.
+code/EN105-1_test.py: EN105-1 test: worm body width without the loose soil clods, against the whole cut-out's width.
+code/EN105-2_rim.py: EN105-2 by code: pad the drawn take and lay the LR202 elite rim round the caster's body only.
+code/EN105-2_test.py: EN105-2 test. usage: python3 r6/code/EN105-2_test.py PICTURE [x0 y0 x1 y1] [OVERLAY.png]
+code/PILOT_lay.py: PILOT-CODE lays (horse_builder_a). One line per lay; re-run once when lay6 revision 2 lands (only --motion none is used now).
+code/PILOT_measure.py: PILOT-CODE: lay6 rev 3 edge measure on the delivered AT93-2 / AT93-4 _c pictures, counting only the lane edge the body
+code/PILOT_oldlane.py: Danger-colour mask of the DRAWN (Round 5) lane on a strip moment: R > 150, R - G > 55, R - B > 15, B > 50 (the drawn pink lanes,
+code/bodymask.py: Body mask of a strip moment, so a mark laid by code can go UNDER the body (the body's own pixels are put back after the lay;
+code/floorcolour.py: Floor-colour test for a body mask (horse_builder_a): a pixel is NOT floor when its colour (RGB in 16-level bins, 2 px box blur)
+code/grabbody.py: Body mask by OpenCV GrabCut seeded from bodymask.py (horse_builder_a). Seeds: the difference mask eroded 3 px = sure body; the
+code/grid.py: Grid overlay for tests read by eye on a picture: draws lines every STEP full-size px with their coordinates on a copy.
+code/kbb_arena.py: knight_builder_b, Round 6: arena plates by code (no generator call).
+code/strip_tests.py: Shared by-code checks for horse_builder_a's Round 6 strip moments (PIL, numpy, scipy).
+tools_hba/at93_keys.py: Adds the AT93-4 m4a/m4b/m5a by-code lane (root ruling of 22:4x mail) to tests/AT93-4.json and notes/AT93.json.
+tools_hba/mk_bodies.py: horse_builder_a, Round 6 bodies: EN105-1, EN105-2 (draw again), LB9-1 (edit). Writes prompts and r6/jobs/bodies.json.
+tools_hba/mk_bodies_records.py: Writes the BY CODE prompts, tests and notes for EN105 and LB9 (horse_builder_a).
+tools_hba/mk_pilot.py: horse_builder_a, Round 6 pilot: prompts and jobs for the drawn entries of AT93-1, AT93-3, AT93-4.
+tools_hba/mk_strips1.py: horse_builder_a, Round 6: the drawn moments of the strips that wait for nothing. Writes prompts and r6/jobs/strips1.json, strips2.json.
+tools_hba/notes_at93.py: horse_builder_a: notes/AT93.json (the four pilot strips). Run again after the by-code entries land (CODE=1 marks them shown).
+tools_hba/pair.py: Stacks two pictures with grid.py overlays, one above the other, for a by-eye pair check (args: A B OUT [scale]).
+tools_hba/strips_deliver.py: horse_builder_a: notes/<SHEET>.json and tests/<TILE>.json for the 26 drawn strip moments (one take each), from the entries
+tools_hba/tests_pilotcode.py: Writes the PILOT-CODE by-code lines into tests/AT93-2.json and AT93-4.json from the lay records and PILOT_measure rev 3.
+sweep/sweep_grid.py: Sweep helper: grid overlay on a screen picture (or a crop of its shown copy) for marking control and text boxes. args: PIC OUT [crop|-] [step] [scale] [shown_crop].
+sweep/sweep_show.py: Sweep helper: draws a box file's control (cyan) and text (magenta) boxes on the shown copy to check they sit on the frames. args: PIC [scale] [crop].
+
+Blind readers: none of my Round 6 entries used my own blind readers (AT100-1's blind sort was the desk's). The C1 knight-on-marks sheet's questions and replies follow when root returns the readings.

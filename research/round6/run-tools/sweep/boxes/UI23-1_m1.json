@@ -1,0 +1,192 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI23-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Skip",
+   "box": [
+    172,
+    800,
+    391,
+    873
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "card name Greatsword",
+   "box": [
+    748,
+    468,
+    926,
+    503
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Rank 3 to 4",
+   "box": [
+    768,
+    525,
+    919,
+    554
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "stat line Damage +14%",
+   "box": [
+    755,
+    554,
+    917,
+    584
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Skip",
+   "box": [
+    275,
+    815,
+    336,
+    855
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "+60",
+   "box": [
+    1330,
+    800,
+    1440,
+    856
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan. Card display only.",
+ "marked_on": "grid view at scale 1.0",
+ "touched": false,
+ "measured": {
+  "pic": "UI23-1_m1",
+  "tile": "UI23-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI23-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Skip",
+    "box": [
+     172,
+     800,
+     391,
+     873
+    ],
+    "px": [
+     219,
+     73
+    ],
+    "pt": [
+     251.5,
+     83.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "card name Greatsword",
+    "box": [
+     748,
+     468,
+     926,
+     503
+    ],
+    "cap_pt": 25.0,
+    "type_pt": 35.8,
+    "cap_px": 21.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Rank 3 to 4",
+    "box": [
+     768,
+     525,
+     919,
+     554
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.5,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "stat line Damage +14%",
+    "box": [
+     755,
+     554,
+     917,
+     584
+    ],
+    "cap_pt": 19.3,
+    "type_pt": 27.6,
+    "cap_px": 16.8,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Skip",
+    "box": [
+     275,
+     815,
+     336,
+     855
+    ],
+    "cap_pt": 30.7,
+    "type_pt": 43.8,
+    "cap_px": 26.7,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "+60",
+    "box": [
+     1330,
+     800,
+     1440,
+     856
+    ],
+    "cap_pt": 40.0,
+    "type_pt": 57.1,
+    "cap_px": 34.8,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Computer, not touched per plan. Card display only."
+ }
+}

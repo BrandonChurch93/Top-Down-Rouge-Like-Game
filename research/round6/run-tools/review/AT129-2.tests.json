@@ -1,0 +1,83 @@
+{
+  "tile": "AT129-2",
+  "by": "painter_cd",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 3 Charge segments 2.261x1.304 L (W/L 0.578 within 0.58+/-0.05), p10>=3.835, overflow 0, 3rd live on m2."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent clean danger_check and exact RGB",
+          "value": "0/1454112; 0/1446579 (0.000%); no exact reserved RGB",
+          "limit": "\u22640.10%, no exact reserved RGB",
+          "pass": true
+        },
+        {
+          "what": "Five moments, separate lane contacts, unchanged old m2",
+          "value": "3/3 relative impacts and 2/3 full order. First reach on lane 1, second banks down-right onto lane 2, old crossed-blade strike remains on live lane 3.",
+          "limit": "Each impact in order and on its own lane; additions differ from old m2",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "look_developer_b",
+          "tick": true,
+          "note": "Confirming I have neither drawn nor previously reviewed either of these sheets before this request.\nD, B, E, A, C \u2014 D crouches at the left behind three translucent chevron telegraph boxes, B launches horizontally forward, E leaps mid-air into a downward pounce, A slashes across the bright-red filled third box, and C collapses flat on its belly in the sand in recovery."
+        },
+        {
+          "item": "look_developer_a",
+          "tick": false,
+          "note": "I confirm I have neither drawn nor reviewed boards 7 and 8; I draw only screens. I looked nothing up.\nB, E, D, A, C. Why: it runs in low (B), rears with its blades raised (E), crouches while the three warning lanes show (D), slashes down the lane as the end segment fills solid (A), and lies sprawled and spent (C). I am least sure of the order of B and E."
+        },
+        {
+          "item": "knight_builder_b",
+          "tick": true,
+          "note": "I confirm I have neither drawn nor reviewed either sheet before; I checked my own pounce takes (AT135-1, AT140-1), and these are other bodies.\nD, B, E, A, C. D is the crouched tell with the whole lane only warned. B pushes off low with the hind leg trailing, E is in the air, and A lands with the crossed blades at the lit far segment. C is the flat sprawl after it. I'm less sure of where A goes: A could come second as a strike start, because its lane hasn't moved and its body is near the lane start."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 3/3 relative impacts and 2/3 full order. First reach on lane 1, second banks down-right onto lane 2, old crossed-blade strike remains on live lane 3."
+    }
+  ],
+  "previous": {
+    "tile": "AT129-2",
+    "by": "painter_cd",
+    "entries": [
+      {
+        "n": 2,
+        "result": "fault",
+        "code": [],
+        "reviewer": [
+          {
+            "item": "horse_builder_a",
+            "tick": false,
+            "note": "Confirmed: I did not draw or review any of boards 2-6. My only wolf tile is the Alpha Dire Wolf with briars (AT116-1), and none of these show it. My answers:\nBoard 4: A, B, C, D, E. In A he moves away with the blade trailing. In B he has turned and crouched, facing right. C is the tell: three lane boxes, still empty. In D the lanes are filling as the blade slashes (the strike). E is the skid in a dust spray after the lanes are gone."
+          },
+          {
+            "item": "horse_builder_b",
+            "tick": false,
+            "note": "Neither attachment contains keys I recognize as drawn or reviewed by me.\nBoard 4: A \u2192 C \u2192 E \u2192 D \u2192 B. The left-facing coil turns into the rightward segmented tell, then a dusty push, a crossed-blade hit at the filled end, and a flat recovery."
+          },
+          {
+            "item": "painter_ef",
+            "tick": false,
+            "note": "Confirmed: I have neither drawn nor previously reviewed AT129-2 or AT132-2.\nBoard 4 (AT129-2): A, C, D, E, B \u2014 A is an active crouched stance (though facing left, making it slightly ambiguous vs C), C lays the three chevron telegraph tiles ahead, D lunges across them slashing into the live tile, E skids through sand kicking up dust after the tiles clear, and B lies collapsed flat on its belly in recovery."
+          }
+        ],
+        "build": [],
+        "line": "MEASURED 0/3 put strike positions 2\u21923\u21924 in order. All placed the intended third-position, left-facing coil first; two called the intended second position a dusty move near or after the active strike."
+      }
+    ],
+    "at": "2026-11-29T22:48:58-07:00"
+  }
+}

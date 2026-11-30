@@ -1,0 +1,83 @@
+{
+  "tile": "AT132-2",
+  "by": "painter_cd",
+  "at": "11:57 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 3 Charge segments 2.265x1.310 L (W/L 0.578 within 0.58+/-0.05), p10>=3.936, overflow 0, 3rd live on m2."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Independent clean danger_check and exact RGB",
+          "value": "0/1157151; 0/1176387 (0.000%); no exact reserved RGB",
+          "limit": "\u22640.10%, no exact reserved RGB",
+          "pass": true
+        },
+        {
+          "what": "Five moments, separate lane contacts, unchanged old m2",
+          "value": "2/3 relative impacts, 1/3 full order. The m1b lead paw is beyond the lane 2 endpoint and farther right and down than the lane 3 centerline. Better t2 shown, no third draw.",
+          "limit": "Each impact in order and on its own lane; additions differ from old m2",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "look_developer_b",
+          "tick": true,
+          "note": "Confirming I have neither drawn nor previously reviewed either of these sheets before this request.\nB, E, A, C, D \u2014 B crouches at the left behind three translucent chevron telegraph boxes, E bounds horizontally forward mid-leap, A dives downward onto its front paws, C strikes over the bright-red filled third box, and D lies slumped flat in the snow with its tongue out in recovery."
+        },
+        {
+          "item": "look_developer_a",
+          "tick": false,
+          "note": "I confirm I have neither drawn nor reviewed boards 7 and 8; I draw only screens. I looked nothing up.\nE, A, B, C, D. Why: the wolf runs in (E), skids into a crouch (A), the three warning lanes show at its mouth (B), it dashes through as the end segment fills solid (C), and it lies spent with its tongue out (D)."
+        },
+        {
+          "item": "knight_builder_b",
+          "tick": false,
+          "note": "I confirm I have neither drawn nor reviewed either sheet before; I checked my own pounce takes (AT135-1, AT140-1), and these are other bodies.\nB, E, C, A, D. B is the crouch at the lane start with the lane only warned, and E is the stretched leap. C comes in over the lane with the far segment lit. A lands front paws down with the hind legs high, and D lies flat with its tongue out to recover. The body moves steadily right across these."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: 2/3 relative impacts, 1/3 full order. The m1b lead paw is beyond the lane 2 endpoint and farther right and down than the lane 3 centerline. Better t2 shown, no third draw."
+    }
+  ],
+  "previous": {
+    "tile": "AT132-2",
+    "by": "painter_cd",
+    "entries": [
+      {
+        "n": 2,
+        "result": "fault",
+        "code": [],
+        "reviewer": [
+          {
+            "item": "horse_builder_a",
+            "tick": false,
+            "note": "Confirmed: I did not draw or review any of boards 2-6. My only wolf tile is the Alpha Dire Wolf with briars (AT116-1), and none of these show it. My answers:\nBoard 5: A, D, E, B, C. In A he stalks with no mark. In D he is drawn back, snarling (the wind-up). E is the tell: the lane with chevrons starts at his mouth. B is the strike: he is over the lane and the last part is solid. C is the recovery: he is flat at the far end with his tongue out. A is my least sure place, because nothing in it but his place says it comes first."
+          },
+          {
+            "item": "horse_builder_b",
+            "tick": false,
+            "note": "Neither attachment contains keys I recognize as drawn or reviewed by me.\nBoard 5: D \u2192 E \u2192 A \u2192 B \u2192 C. The higher crouch lowers into the marked tell, stretches into the run, reaches the filled end, then falls into a belly-down pant."
+          },
+          {
+            "item": "painter_ef",
+            "tick": false,
+            "note": "Confirmed: I have neither drawn nor previously reviewed AT129-2 or AT132-2.\nBoard 5 (AT132-2): D, E, B, A, C \u2014 D crouches at left to brace, E lays the three chevron telegraph tiles ahead, B lunges across onto the bright live third tile, A stretches forward in follow-through after the tiles clear, and C lies flat on the snow panting with tongue out in recovery."
+          }
+        ],
+        "build": [],
+        "line": "MEASURED 1/3 put strike positions 2\u21923\u21924 in relative order, but 0/3 placed both additions between the initial tell and the final active strike. All read the intended third-position crouch before the tell; one read the intended second-position stretch as after the live strike."
+      }
+    ],
+    "at": "2026-11-29T22:48:58-07:00"
+  }
+}

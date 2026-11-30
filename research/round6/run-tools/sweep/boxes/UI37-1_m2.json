@@ -1,0 +1,222 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI37-1_m2_t1.webp",
+ "shown_crop": null,
+ "touched": false,
+ "controls": [
+  {
+   "name": "BACK",
+   "box": [
+    31,
+    26,
+    240,
+    95
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    528,
+    637,
+    822,
+    718
+   ]
+  },
+  {
+   "name": "BUY",
+   "box": [
+    843,
+    635,
+    1142,
+    720
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Refund line (You can refund this in Upgrades at any time.)",
+   "box": [
+    551,
+    580,
+    1124,
+    614
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Column label (Now)",
+   "box": [
+    654,
+    386,
+    732,
+    422
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Price (1,600)",
+   "box": [
+    830,
+    504,
+    947,
+    550
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Gold counter (1,997)",
+   "box": [
+    1506,
+    37,
+    1614,
+    79
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Buy Pickup Range confirm over Upgrades (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The gold counter and the price plate are display only; the Upgrades rows behind the modal are dimmed and not boxed.",
+ "measured": {
+  "pic": "UI37-1_m2",
+  "tile": "UI37-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI37-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "BACK",
+    "box": [
+     31,
+     26,
+     240,
+     95
+    ],
+    "px": [
+     209,
+     69
+    ],
+    "pt": [
+     240.0,
+     79.2
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "CANCEL",
+    "box": [
+     528,
+     637,
+     822,
+     718
+    ],
+    "px": [
+     294,
+     81
+    ],
+    "pt": [
+     337.6,
+     93.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "BUY",
+    "box": [
+     843,
+     635,
+     1142,
+     720
+    ],
+    "px": [
+     299,
+     85
+    ],
+    "pt": [
+     343.3,
+     97.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Refund line (You can refund this in Upgrades at any time.)",
+    "box": [
+     551,
+     580,
+     1124,
+     614
+    ],
+    "cap_pt": 25.5,
+    "type_pt": 36.4,
+    "cap_px": 22.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Column label (Now)",
+    "box": [
+     654,
+     386,
+     732,
+     422
+    ],
+    "cap_pt": 27.1,
+    "type_pt": 38.7,
+    "cap_px": 23.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Price (1,600)",
+    "box": [
+     830,
+     504,
+     947,
+     550
+    ],
+    "cap_pt": 36.7,
+    "type_pt": 52.5,
+    "cap_px": 32.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Gold counter (1,997)",
+    "box": [
+     1506,
+     37,
+     1614,
+     79
+    ],
+    "cap_pt": 34.4,
+    "type_pt": 49.2,
+    "cap_px": 30.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Buy Pickup Range confirm over Upgrades (computer, keys and mouse: touched false, sizes listed, not tested, as HOWTO). The gold counter and the price plate are display only; the Upgrades rows behind the modal are dimmed and not boxed."
+ }
+}

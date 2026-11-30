@@ -1,0 +1,21 @@
+{
+  "tile": "AT166-2",
+  "by": "painter_ef",
+  "at": "11:25 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "LA5 M4 Bolt Wall 12 L proof: 10/12 at 0.25 L over 120 deg, 1.808 L both gaps at 5.35 L, 10 frosty pale-blue shafts, grey p10 4.18 paired 99.9%.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT166-2_plate1_t1): LA5 M4 Bolt Wall 12 L proof: 10/12 at 0.25 L over 120 deg, 1.808 L both gaps at 5.35 L, 10 frosty pale-blue shafts, grey p10 4.18 paired 99.9%."
+    }
+  ]
+}

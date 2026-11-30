@@ -1,0 +1,55 @@
+{
+  "tile": "AT93-3",
+  "by": "painter_ef",
+  "at": "10:33 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "m5-m8 claws below hip line and torso tilt vs m4",
+          "value": "claws below hip in all 4; tilt diffs 2.7, 8.4, 10.5 (twig-crown error), 3.6 deg",
+          "limit": "claws below hip; tilt within 10 deg of m4",
+          "pass": true
+        },
+        {
+          "what": "danger colour on body",
+          "value": "0.000% on m5-m8",
+          "limit": "<= 0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Claws lowered below hip line and upright walk/rest torso in m5-m8",
+          "tick": true,
+          "note": "Verified against AT1-3 m4; m7 stands upright cleanly."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT93-3_m5..m8_t1 (claws below hip, upright torso); entry 2 root ring pending PILOT-CODE."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "FX15-1 root circle (lay6 rev 3) + independent danger_check.py",
+          "value": "centroid drift 0/0/0.01 px, danger_check 0 hits (0.000%), p10 5.44-5.54, paired 99.6%, overflow 0",
+          "limit": "drift <= 5 px, danger 0, p10 >= 3.0",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "4-segment root circle crisp, locked across m5..m8, zero danger hue",
+          "tick": true,
+          "note": "Verified on contact sheet"
+        }
+      ],
+      "build": [],
+      "line": "PASS (PILOT-CODE): m5..m8_c_t1 4/4 PASS (0.90 L root circle, 0.01 px max drift, 0 danger px)."
+    }
+  ]
+}

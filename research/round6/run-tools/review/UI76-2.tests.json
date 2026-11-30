@@ -1,0 +1,15 @@
+{
+  "tile": "UI76-2",
+  "by": "painter_ef",
+  "at": "10:08 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: 1.3333, Back 62.2 pt, text >= 17.5 pt (untouched Fire row 43.8 pt kept per LR141)."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "tile": "UI63-3",
+  "by": "painter_ef",
+  "at": "12:31 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2 on UI63-3_m1_t2 (upright Defeat, all text >= floor, inherited-under-floor controls)."
+    },
+    {
+      "n": 2,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "RETRY button (kept from Round 5; this entry's Change does not name it)",
+          "value": "44.3 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m2_t1"
+        },
+        {
+          "what": "UPGRADES button (kept from Round 5; this entry's Change does not name it)",
+          "value": "35.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m2_t1"
+        },
+        {
+          "what": "MAIN MENU button (kept from Round 5; this entry's Change does not name it)",
+          "value": "34.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m2_t1"
+        },
+        {
+          "what": "'Already in your purse' text (kept from Round 5; this entry's Change does not name it)",
+          "value": "5.7 pt",
+          "limit": "11 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m2_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (fixture label printed; Round 5 picture unchanged). Kept controls and text measured under the floor."
+    },
+    {
+      "n": 3,
+      "result": "kept-measured",
+      "code": [
+        {
+          "what": "RETRY button (kept from Round 5; this entry's Change does not name it)",
+          "value": "43.4 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m3_t1"
+        },
+        {
+          "what": "UPGRADES button (kept from Round 5; this entry's Change does not name it)",
+          "value": "35.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m3_t1"
+        },
+        {
+          "what": "MAIN MENU button (kept from Round 5; this entry's Change does not name it)",
+          "value": "34.1 pt",
+          "limit": "48 x 48 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m3_t1"
+        },
+        {
+          "what": "'Already in your purse' text (kept from Round 5; this entry's Change does not name it)",
+          "value": "10.7 pt",
+          "limit": "11 pt",
+          "pass": false,
+          "kept": true,
+          "picture": "UI63-3_m3_t1"
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Passes the entry's Change (62% red health rail and phase notches). Kept controls and text measured under the floor."
+    }
+  ]
+}

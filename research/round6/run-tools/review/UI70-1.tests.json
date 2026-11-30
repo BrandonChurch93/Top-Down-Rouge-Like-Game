@@ -1,0 +1,37 @@
+{
+  "tile": "UI70-1",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:38:06-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Unchanged wide_8 on delivered clean",
+          "value": "open sat 0.618; seven locked regions pass, mean contrast 0.402× and edge 0.363×",
+          "limit": "All seven regions and means pass",
+          "pass": true
+        },
+        {
+          "what": "Independently replayed named text boxes",
+          "value": 29.5,
+          "limit": "≥11 pt; computer lock tip ≥16 pt",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "HIGHDAWN TERRACE literal at eighth stop, no old names, correct 3/10 Keep and 0/10 locked counters, dark-iron tip wording intact. Wide_8 overlays predominantly mark their named land terrain; some fixed rectangles overlap plaques at their edges. No boxes moved.",
+          "tick": true
+        },
+        {
+          "item": "Eight visibly distinct flags; the Gloaming silver-birch is not plain at this size and its flag reads as a crown on teal. Not a failed distinctness Test. Computer touch not scored.",
+          "tick": true
+        }
+      ],
+      "build": [],
+      "line": "MEASURED open sat 0.618; seven locked regions pass, mean contrast 0.402× and edge 0.363×. Smallest text 29.5 pt. HIGHDAWN TERRACE literal at eighth stop, no old names, correct 3/10 Keep and 0/10 locked counters, dark-iron tip wording intact. Wide_8 overlays predominantly mark their named land terrain; some fixed rectangles overlap plaques at their edges. No boxes moved. Eight visibly distinct flags; the Gloaming silver-birch is not plain at this size and its flag reads as a crown on teal. Not a failed distinctness Test. Computer touch not scored."
+    }
+  ]
+}

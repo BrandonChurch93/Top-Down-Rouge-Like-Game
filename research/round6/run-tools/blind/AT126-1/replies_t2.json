@@ -1,0 +1,48 @@
+{
+  "key": {
+    "letters": {
+      "A": {
+        "moment": "4",
+        "file": "r6/clean/AT126-1_m2_c_t1.webp"
+      },
+      "B": {
+        "moment": "3",
+        "file": "r6/clean/AT126-1_m1b_t2.webp"
+      },
+      "C": {
+        "moment": "5",
+        "file": "r6/clean/AT126-1_m3_t1.webp"
+      },
+      "D": {
+        "moment": "1",
+        "file": "r6/clean/AT126-1_m1_c_t1.webp"
+      },
+      "E": {
+        "moment": "2",
+        "file": "r6/clean/AT126-1_m1a_t2.webp"
+      }
+    },
+    "take": 2
+  },
+  "true_order": "D, E, B, A, C",
+  "replies": [
+    {
+      "reader": "knight_builder_a",
+      "order": "D, E, B, A, C",
+      "match": true,
+      "verbatim": "AT126-1 D -> E -> B -> A -> C. The coiled warning opens into a dusty forward extension, then a reverse-facing stretch, then the filled live lane and a compact coil; E versus B is my least certain call."
+    },
+    {
+      "reader": "look_developer_b",
+      "order": "D, E, B, A, C",
+      "match": true,
+      "verbatim": "AT126-1 (board_t2-1.jpg): D, E, B, A, C \u2014 D shows the worm coiled at upper-left with all three translucent Z-path telegraph boxes, E lunges down-right with a mud splash on leg 1, B reverses down-left across leg 2, A strikes down-right across the bright-red filled final box, and C coils at the bottom-right endpoint in recovery. (Disclosed prior blind sort of t1 board only; never drew or saw key.)"
+    },
+    {
+      "reader": "knight_builder_b",
+      "order": "B, D, A, E, C",
+      "match": false,
+      "verbatim": "Board 2 (the striped worm in the marsh): B, D, A, E, C. D is the clear tell, coiled at the left with three warned lanes, and A is the strike: the worm is stretched along a live lane with its mouth at the end. In E its head slams into the ground there with a splash, and C shows it coiled at the right end to recover. I'm least sure about B. I put it first as the approach because its head points down-left, away from every lane, so it does not fit after the strike."
+    }
+  ]
+}

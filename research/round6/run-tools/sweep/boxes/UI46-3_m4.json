@@ -1,0 +1,145 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI46-3_m4_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "back",
+   "box": [
+    43,
+    49,
+    173,
+    146
+   ]
+  },
+  {
+   "name": "continue",
+   "box": [
+    42,
+    1630,
+    808,
+    1766
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "title DUSK KNIGHT",
+   "box": [
+    67,
+    283,
+    796,
+    366
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "button CONTINUE",
+   "box": [
+    206,
+    1667,
+    652,
+    1736
+   ],
+   "dark": true,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Wax seal and gold divider rule are display-only.",
+ "measured": {
+  "pic": "UI46-3_m4",
+  "tile": "UI46-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI46-3_m4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   852,
+   1846
+  ],
+  "shape": {
+   "ratio": 0.4615,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 104.1,
+  "text_floor_cap_px": 16.7,
+  "touched": true,
+  "controls": [
+   {
+    "name": "back",
+    "box": [
+     43,
+     49,
+     173,
+     146
+    ],
+    "px": [
+     130,
+     97
+    ],
+    "pt": [
+     60.0,
+     44.7
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "continue",
+    "box": [
+     42,
+     1630,
+     808,
+     1766
+    ],
+    "px": [
+     766,
+     136
+    ],
+    "pt": [
+     353.3,
+     62.7
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "title DUSK KNIGHT",
+    "box": [
+     67,
+     283,
+     796,
+     366
+    ],
+    "cap_pt": 34.7,
+    "type_pt": 49.6,
+    "cap_px": 75.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "button CONTINUE",
+    "box": [
+     206,
+     1667,
+     652,
+     1736
+    ],
+    "cap_pt": 28.1,
+    "type_pt": 40.1,
+    "cap_px": 60.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "back"
+  ],
+  "pass": false,
+  "notes": "Wax seal and gold divider rule are display-only."
+ }
+}

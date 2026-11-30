@@ -1,0 +1,248 @@
+{
+  "tile": "AT123-1",
+  "by": "horse_builder_b",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "AT32-2 m1,m2",
+      "way": "by code",
+      "pics": [
+        "AT123-1_m1_c_t1",
+        "AT123-1_m2_c_t1"
+      ],
+      "code": [
+        {
+          "what": "Giant Dire Wolf / moment 1",
+          "tool": "r6/code/hb_rev2_ground.py",
+          "command": "python3 r6/code/hb_rev2_ground.py AT123-1 --check",
+          "value": {
+            "lanes": [
+              {
+                "lane": 1,
+                "from_px": [
+                  411.0,
+                  355.0
+                ],
+                "to_px": [
+                  714.8110740843788,
+                  248.00270270270272
+                ],
+                "heading_deg": -30,
+                "length_L": 2.257604111251199,
+                "width_L": 1.3083771128431403,
+                "width_over_length": 0.5795423149358182,
+                "stage": 0.79,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.982513427734375,
+                  "p10_grey": 3.9635093212127686,
+                  "paired": 0.990072202166065,
+                  "n": 8864,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              },
+              {
+                "lane": 2,
+                "from_px": [
+                  714.8110740843788,
+                  248.00270270270272
+                ],
+                "to_px": [
+                  466.7503708465035,
+                  399.31973167780666
+                ],
+                "heading_deg": 135,
+                "length_L": 2.2575532464109127,
+                "width_L": 1.3082879788273614,
+                "width_over_length": 0.5795158900049399,
+                "stage": 0.53,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.8555877208709717,
+                  "p10_grey": 3.841339588165283,
+                  "paired": 0.989910570969961,
+                  "n": 8722,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              },
+              {
+                "lane": 3,
+                "from_px": [
+                  466.7503708465035,
+                  399.31973167780666
+                ],
+                "to_px": [
+                  817.5611816573144,
+                  399.31973167780666
+                ],
+                "heading_deg": 0,
+                "length_L": 2.251213405238829,
+                "width_L": 1.2932569653186492,
+                "width_over_length": 0.574471066274345,
+                "stage": 0.29,
+                "motion": "chevrons",
+                "edges": {
+                  "p10_color": 3.482358455657959,
+                  "p10_grey": 3.499114990234375,
+                  "paired": 0.9956140350877193,
+                  "n": 9120,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              }
+            ],
+            "count": 3,
+            "projection": "mark projected onto the strip's ground: px per L 155.916, squash 0.61",
+            "old_mark_pixels_removed": 52171,
+            "changed_body_protection_px": 0,
+            "outside_registered_edit_px": 0,
+            "source_floor_unchanged_outside": true
+          },
+          "limit": "MEASURED by code on the overlay: lane width / lane length = 0.58 within 0.05; three lanes present in m1.",
+          "pass": true
+        },
+        {
+          "what": "Giant Dire Wolf / moment 2",
+          "tool": "r6/code/hb_rev2_ground.py",
+          "command": "python3 r6/code/hb_rev2_ground.py AT123-1 --check",
+          "value": {
+            "lanes": [
+              {
+                "lane": 3,
+                "from_px": [
+                  466.7503708465035,
+                  399.31973167780666
+                ],
+                "to_px": [
+                  817.5611816573144,
+                  399.31973167780666
+                ],
+                "heading_deg": 0,
+                "length_L": 2.251213405238829,
+                "width_L": 1.2932569653186492,
+                "width_over_length": 0.574471066274345,
+                "stage": 1.0,
+                "motion": "sweep",
+                "edges": {
+                  "p10_color": 3.8179233074188232,
+                  "p10_grey": 3.8410356044769287,
+                  "paired": 0.9956140350877193,
+                  "n": 9120,
+                  "overflow": 0,
+                  "passed": true
+                },
+                "clipped": false
+              }
+            ],
+            "count": 1,
+            "projection": "mark projected onto the strip's ground: px per L 155.916, squash 0.61",
+            "old_mark_pixels_removed": 21062,
+            "changed_body_protection_px": 0,
+            "outside_registered_edit_px": 0,
+            "source_floor_unchanged_outside": true
+          },
+          "limit": "MEASURED by code on the overlay: lane width / lane length = 0.58 within 0.05; three lanes present in m1.",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "note": "118 px tail to muzzle at 450-wide from AT32-2 m1 / 1.85 L; squash .61 from the inherited paired round endpoints on fibre-textured ground. The old fork is not traced as valid series; first upper, then banking middle, then third right endpoint."
+    },
+    {
+      "n": 2,
+      "follows": "AT32-2 new after m1",
+      "way": "add moment",
+      "pics": [
+        "AT123-1_m1a_t1",
+        "AT123-1_m1b_t1",
+        "AT123-1_m1a_t2",
+        "AT123-1_m1b_t2"
+      ],
+      "code": [
+        {
+          "pic": "AT123-1_m1a_t2",
+          "what": "Full-frame palette diagnostic only; pose sequencing decided by blind Test",
+          "tool": "r6/code/hb_chain_blind_retake.py",
+          "command": "python3 r6/code/hb_chain_blind_retake.py AT123-1 --record",
+          "value": {
+            "exact_reserved_px": 0,
+            "danger_window_diagnostic_px": 0,
+            "border_diagnostic": {
+              "mae_255": 14.9688,
+              "frame_px": [
+                1100,
+                619
+              ],
+              "bands_px": [
+                132,
+                74
+              ],
+              "danger_mask": "exclude either frame",
+              "bands_255": {
+                "top": 14.5112,
+                "bottom": 17.2486,
+                "left": 14.7847,
+                "right": 15.6105
+              },
+              "least_changing_three": [
+                "top",
+                "left",
+                "right"
+              ],
+              "all_edge_31px_mae_diagnostic": 15.4455
+            }
+          },
+          "limit": "No exact reserved colors in clean take; check all body pixels visually",
+          "pass": true
+        },
+        {
+          "pic": "AT123-1_m1b_t2",
+          "what": "Full-frame palette diagnostic only; pose sequencing decided by blind Test",
+          "tool": "r6/code/hb_chain_blind_retake.py",
+          "command": "python3 r6/code/hb_chain_blind_retake.py AT123-1 --record",
+          "value": {
+            "exact_reserved_px": 0,
+            "danger_window_diagnostic_px": 0,
+            "border_diagnostic": {
+              "mae_255": 15.3715,
+              "frame_px": [
+                1100,
+                619
+              ],
+              "bands_px": [
+                132,
+                74
+              ],
+              "danger_mask": "exclude either frame",
+              "bands_255": {
+                "top": 14.3069,
+                "bottom": 17.6717,
+                "left": 15.8184,
+                "right": 15.9891
+              },
+              "least_changing_three": [
+                "top",
+                "left",
+                "right"
+              ],
+              "all_edge_31px_mae_diagnostic": 15.9159
+            }
+          },
+          "limit": "No exact reserved colors in clean take; check all body pixels visually",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        "moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2"
+      ],
+      "build": [],
+      "note": "Desk blind #2: both additions must read as successive pounces after the tell and before third hit; second t1 was read as a braking skid. One authorized t2 per added key, both t1s preserved. Marks and fixed anchors not regenerated."
+    }
+  ]
+}

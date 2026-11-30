@@ -1,0 +1,38 @@
+{
+  "tile": "EN140-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:25:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Grey / outline / union at 53 px; added part option on",
+          "value": [
+            73.4,
+            4.9,
+            74.7
+          ],
+          "limit": ">=34.6% grey OR >=12.0% outline and >=38.5% union",
+          "pass": true
+        },
+        {
+          "what": "Floor separation",
+          "value": 26.2,
+          "limit": ">=10.0%",
+          "pass": true
+        },
+        {
+          "what": "Reserved body colour",
+          "value": 0,
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "MEASURED: grey 73.4%, outline 4.9%, union 74.7%, floor 26.2%, reserved body colour 0%. Low glaive stance and stone shield match; bone stag-thorns added."
+    }
+  ]
+}

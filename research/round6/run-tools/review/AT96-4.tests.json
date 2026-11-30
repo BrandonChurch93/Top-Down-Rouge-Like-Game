@@ -1,0 +1,22 @@
+{
+  "tile": "AT96-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T23:10:31-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Independent takeover_strip_knight_c.py replay against delivered clean",
+          "value": "MEASURED Kept W3 is paired with a separate S1 sample: one 1.35 L radius live disk with no body or warning ring/bead. 27,207 source-blast pixels clipped to its inside at the center; 21,375 exact danger-fill pixels on mask and zero outside. Exact danger-stroke RGB zero inside/outside. Lossless clean decode equals native (zero differing RGB pixels).",
+          "limit": "W3 to S1: one live outline, no bead/inner warning; centred blast and no body",
+          "pass": true
+        }
+      ],
+      "reviewer": [],
+      "build": [],
+      "line": "Kept W3 is paired with a separate S1 sample: one 1.35 L radius live disk with no body or warning ring/bead. 27,207 source-blast pixels clipped to its inside at the center; 21,375 exact danger-fill pixels on mask and zero outside. Exact danger-stroke RGB zero inside/outside. Lossless clean decode equals native (zero differing RGB pixels)."
+    }
+  ]
+}

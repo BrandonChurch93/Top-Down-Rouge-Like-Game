@@ -1,0 +1,71 @@
+{
+  "tile": "EN140-4",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:56:58-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [
+        {
+          "what": "Median dark basket support on amber LA7 at 0.70 L",
+          "value": 19,
+          "limit": ">=23 px",
+          "pass": false
+        },
+        {
+          "what": "Tougher separation pair grey / floor / outline",
+          "value": [
+            51.8,
+            64.5,
+            7.3
+          ],
+          "limit": "gray >=34.6%, floor >=10%",
+          "pass": true
+        },
+        {
+          "what": "Near-danger body pixels",
+          "value": "0/491347",
+          "limit": "<=0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 median dark basket support on amber LA7",
+          "value": 19,
+          "limit": ">=23 px",
+          "pass": false
+        },
+        {
+          "what": "T2 tougher pair grey / floor / outline",
+          "value": [
+            59.8,
+            64.8,
+            14.3
+          ],
+          "limit": ">=34.6 and >=10; outline diagnostic",
+          "pass": true
+        },
+        {
+          "what": "T2 near-danger",
+          "value": "0/542762",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Same four hooked feet; three ivory bells; separate underside glow; no floor halo",
+          "tick": true,
+          "note": "All four hooked tips follow EN96-1 t2. Ivory bell faces are separate from white-gold underside light; no extra floor halo."
+        },
+        {
+          "item": "Four hooks, three ivory bells and separate underlight remain",
+          "tick": true,
+          "note": "T2 retains colors and four hooks. T1, which already passes contrast and ties the 19 px basket, better preserves the picked plain outline (7.3% vs 14.3% difference)."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: T2 still measures 19 px dark support versus >=23. T1 has the same support and better four-foot outline against EN96-1, so show t1 with its existing fault. No t3."
+    }
+  ]
+}

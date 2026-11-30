@@ -1,0 +1,48 @@
+{
+  "tile": "AT180-3",
+  "by": "painter_ef",
+  "at": "12:14 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Veteran dire wolf low crouch tell, clean arena, 0% danger.",
+          "tick": true,
+          "note": "Verified by code and visually."
+        }
+      ],
+      "build": [],
+      "line": "PASS (AT180-3_m1_t1): Veteran dire wolf low crouch tell, clean arena, 0% danger."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "AT180-3_charge.py --preview (m1_c_t1 & plate1_t1)",
+          "value": "611x165px, ratio 3.703, m1_c edge p10 3.83/3.84 paired 0.994, plate1 edge p10 3.36/3.36 paired 1.0",
+          "limit": "ratio 3.69 +-10%, passed=True",
+          "pass": true
+        },
+        {
+          "what": "Kept-strip m2 legacy lane coverage",
+          "value": "old lane 634x57px, 382px beyond exact footprint; donor refused (9.292/14.493 MAE > 6)",
+          "limit": "0 uncovered legacy px (original m2 kept untouched)",
+          "pass": false
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Wolf body, chain, yellow blossom and contact shadow remain in front of the mark; no bush in m1",
+          "tick": true,
+          "note": "m1_c_t2 verified spotless at 200%."
+        }
+      ],
+      "build": [],
+      "line": "PASS (t2): m1_c_t2 & plate1_t1 PASS (retraced wolf matte clean at 200%); kept-strip m2 382 px legacy spill / donor refusal logged."
+    }
+  ]
+}

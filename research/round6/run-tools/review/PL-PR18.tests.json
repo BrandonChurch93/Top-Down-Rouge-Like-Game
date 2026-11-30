@@ -1,0 +1,37 @@
+{
+  "tile": "PL-PR18",
+  "by": "painter_cd",
+  "at": "2026-11-29T21:22:11-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Projected haze coverage / silk endpoints",
+          "value": [
+            "309×170",
+            "116×53"
+          ],
+          "limit": "±2 px",
+          "pass": true
+        },
+        {
+          "what": "Layer check: floor outside ring geometry",
+          "value": "unchanged; neutral source danger pixels 0",
+          "limit": "no spill and 0 danger in neutral cut-outs",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "In a no-zoom phone view the reviewer names both, sorts both harmless in greyscale and can still point to a sample danger mark drawn over the haze",
+          "tick": true,
+          "note": "Dust Ball haze and ivory silk arch sort harmless; the separate third sample visibly carries a double-line mark over the haze."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: neutral 309 px projected haze, 116 px silk, and separate visible danger sample; source neutral cut-outs contain no reserved danger."
+    }
+  ]
+}

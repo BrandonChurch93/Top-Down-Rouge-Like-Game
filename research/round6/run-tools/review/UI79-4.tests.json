@@ -1,0 +1,15 @@
+{
+  "tile": "UI79-4",
+  "by": "painter_ef",
+  "at": "10:28 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "Closed (t2): unrequested right pane shrank text to 9.2-12.5 pt (better: 1)."
+    }
+  ]
+}

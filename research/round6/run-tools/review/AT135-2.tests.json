@@ -1,0 +1,40 @@
+{
+  "tile": "AT135-2",
+  "by": "painter_cd",
+  "at": "2026-11-29T22:01:00-07:00",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Ground-space lane width L (range)",
+          "value": [
+            1.899,
+            1.899
+          ],
+          "limit": "1.90 L ± 10%",
+          "pass": true
+        },
+        {
+          "what": "Ground-space ring diameter L (x/y span)",
+          "value": [
+            4,
+            3.992
+          ],
+          "limit": "4.00 L diameter ± 10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Exact predecessor beside both code-laid moments",
+          "tick": true,
+          "note": "The tell shows sweep lane and Landing ring; impact shows the Landing ring only. The originals’ body/pose read is retained."
+        }
+      ],
+      "build": [],
+      "line": "MEASURED: independent ground6 replay at 168 px/L and 0.58 squash: lane width 1.899–1.899 L; ring diameter (both inverse axes) 4–3.992 L; no frame clipping or overflow. Clean replay MAD 1.098 / 0.927/255. Tell lane is 5.185 L versus the 4.80 L Change dimension (+8.0%); the named Test targets width and ring size."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tile": "AT143-2",
+  "by": "painter_ef",
+  "at": "09:15 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [],
+      "reviewer": [
+        {
+          "item": "Open hand, dropped elbow, seated anchor on shoulder, both attack marks off",
+          "tick": true,
+          "note": "Verified on AT143-2_m4_t1."
+        }
+      ],
+      "build": [],
+      "line": "Pass on AT143-2_m4_t1."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI20-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Pause",
+   "box": [
+    1596,
+    50,
+    1658,
+    111
+   ]
+  },
+  {
+   "name": "Chest tab",
+   "box": [
+    1587,
+    430,
+    1666,
+    479
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "READY tag",
+   "box": [
+    98,
+    124,
+    136,
+    138
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Level 36",
+   "box": [
+    82,
+    68,
+    175,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Phase 2 of 3",
+   "box": [
+    959,
+    119,
+    1087,
+    145
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Guarded",
+   "box": [
+    786,
+    203,
+    886,
+    229
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "1,118",
+   "box": [
+    1352,
+    67,
+    1424,
+    96
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Computer, not touched per plan: control sizes listed, not tested. Item slots are display only.",
+ "marked_on": "grid view at scale 0.85526",
+ "touched": false,
+ "measured": {
+  "pic": "UI20-1_m1",
+  "tile": "UI20-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI20-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Pause",
+    "box": [
+     1596,
+     50,
+     1658,
+     111
+    ],
+    "px": [
+     62,
+     61
+    ],
+    "pt": [
+     71.2,
+     70.0
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Chest tab",
+    "box": [
+     1587,
+     430,
+     1666,
+     479
+    ],
+    "px": [
+     79,
+     49
+    ],
+    "pt": [
+     90.7,
+     56.3
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "READY tag",
+    "box": [
+     98,
+     124,
+     136,
+     138
+    ],
+    "cap_pt": 6.9,
+    "type_pt": 9.8,
+    "cap_px": 6.0,
+    "min_pt": 11.0,
+    "pass": false
+   },
+   {
+    "name": "Level 36",
+    "box": [
+     82,
+     68,
+     175,
+     96
+    ],
+    "cap_pt": 19.9,
+    "type_pt": 28.4,
+    "cap_px": 17.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Phase 2 of 3",
+    "box": [
+     959,
+     119,
+     1087,
+     145
+    ],
+    "cap_pt": 19.5,
+    "type_pt": 27.9,
+    "cap_px": 17.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Guarded",
+    "box": [
+     786,
+     203,
+     886,
+     229
+    ],
+    "cap_pt": 20.7,
+    "type_pt": 29.5,
+    "cap_px": 18.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "1,118",
+    "box": [
+     1352,
+     67,
+     1424,
+     96
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "READY tag"
+  ],
+  "pass": false,
+  "notes": "Computer, not touched per plan: control sizes listed, not tested. Item slots are display only."
+ }
+}

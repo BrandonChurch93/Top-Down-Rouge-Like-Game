@@ -1,0 +1,85 @@
+{
+  "tile": "UI83-1",
+  "by": "painter_ef",
+  "at": "09:10 PM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape ratio",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 +/- 0.005",
+          "pass": true
+        },
+        {
+          "what": "Guarded / Phase 2 of 3 type size",
+          "value": "15.8 pt / 15.9 pt",
+          "limit": ">= 14 pt",
+          "pass": true
+        },
+        {
+          "what": "Guarded left x / Phase 2 right x / gaps (1179w)",
+          "value": "487.1 / 1161.0 / 101.0 px horiz / 9.7 px vert",
+          "limit": "487+/-6 / 1161+/-6 / >=8 px",
+          "pass": true
+        },
+        {
+          "what": "kept R5 Pause touch box (LR141)",
+          "value": "30.4 pt (kept)",
+          "limit": "measured only, not faulted",
+          "pass": true,
+          "kept": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Zero overlap with notches/Pause/slots; hatched held health & chest intact",
+          "tick": true,
+          "note": "Verified on UI83-1_m1_t2 crop."
+        }
+      ],
+      "build": [
+        "Play phase break: hatch steady and damage held for 2.0 s, then a full next tell."
+      ],
+      "line": "Pass on UI83-1_m1_t2: Guarded 487.1, Phase 2 of 3 1161.0, 15.8-15.9 pt, 101/9.7 px clear."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [
+        {
+          "what": "frame shape ratio",
+          "value": "0.4615 (852x1846)",
+          "limit": "0.461 +/- 0.005",
+          "pass": true
+        },
+        {
+          "what": "Level clear type size / centre x / gap below bar (1179w)",
+          "value": "15.8 pt / 824.1 px / 9.7 px",
+          "limit": ">= 14 pt / 824+/-6 / >=8 px",
+          "pass": true
+        },
+        {
+          "what": "kept R5 Pause touch box (LR141)",
+          "value": "30.4 pt (kept)",
+          "limit": "measured only, not faulted",
+          "pass": true,
+          "kept": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Level clear standalone centred under empty rail, no phase tag, zero overlap",
+          "tick": true,
+          "note": "Verified on UI83-1_m2_t1 crop."
+        }
+      ],
+      "build": [
+        "At the final hit zero danger marks; empty bar and Level clear stay for 3.0 s death + 1.2 s settle before Victory, including Reduce Motion."
+      ],
+      "line": "Pass on UI83-1_m2_t1: Level clear centred 824.1, 15.8 pt, 9.7 px clear, no phase tag."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "tile": "AT103-1",
+  "by": "painter_ef",
+  "at": "1:03 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Bolt line width (-25/0/+25 deg)",
+          "value": "0.2479-0.2505 L (-0.83% to +0.20%)",
+          "limit": "0.25 L +/-5%",
+          "pass": true
+        },
+        {
+          "what": "Danger px on body",
+          "value": "0 px on all 5 plates",
+          "limit": "0 px",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "All 5 tracking-burst plates crisp, three origins, clean sequence",
+          "tick": true,
+          "note": "5/5 PASS"
+        }
+      ],
+      "build": [],
+      "line": "PASS: AT103-1_plate1..5_t1 widths 0.2479-0.2505 L (within 5%), 0 body danger px."
+    },
+    {
+      "n": 2,
+      "result": "pass",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "PASS: AT103-1_m4/m6/m8_t2 boots level (0.7 / 2.6 / 0.0 px <= 6 px at 1100), lines parallel."
+    }
+  ]
+}

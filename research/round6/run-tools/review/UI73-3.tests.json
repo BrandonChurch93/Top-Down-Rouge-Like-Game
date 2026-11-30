@@ -1,0 +1,23 @@
+{
+  "tile": "UI73-3",
+  "by": "painter_ef",
+  "at": "12:05 AM MT",
+  "entries": [
+    {
+      "n": 1,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2: UI73-3_m1_t2. Terminal better: 2 ('Save A:' prefix removed, OUTFITTER 48.8 pt PASS, Knight's Lance 11.4 pt PASS)."
+    },
+    {
+      "n": 2,
+      "result": "fault",
+      "code": [],
+      "reviewer": [],
+      "build": [],
+      "line": "CLOSED terminal better: 2: UI73-3_m2_t2. Terminal better: 2 (0.4615 PASS, all 9 canonical dimmed mounts match m1, RIDE OUT 51.7 pt PASS)."
+    }
+  ]
+}
