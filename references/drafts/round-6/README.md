@@ -12,14 +12,14 @@ Brandon approved Project Planner's nine recommendations as a whole on Nov 29, 20
 
 MEASURED from the landing and desk records. A completed entry can have no new picture, one picture or several. A picture counts once in the landing totals by its selected take, including by-code derivatives. An explicit build-only test is noted but not run in this round.
 
-Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, UI68-3: 8, UI69-3: 16, UI71-3: 8, UI74-3: 2, UI76-3: 2, UI81-1: 2, UI81-2: 2, UI81-3: 3, UI81-4: 2, UI82-1: 4, AT174-3: 2).
+Originals and alternate crops kept as linked evidence and not scored: 53 (UI67-3: 2, UI68-3: 8, UI69-3: 16, UI71-3: 8, UI74-3: 2, UI76-3: 2, UI81-1: 2, UI81-2: 2, UI81-3: 3, UI81-4: 2, UI82-1: 4, AT174-3: 2).
 
 | Group | Entries done / listed | Tiles complete / listed | Pictures landed | Faults shown | Archived takes |
 |---|---:|---:|---:|---:|---:|
 | 1 Made by code | 50 / 50 | 50 / 50 | 93 | 10 | 117 |
 | 2 The bodies | 124 / 124 | 123 / 123 | 131 | 42 | 197 |
 | 3 The attack strips | 390 / 390 | 259 / 259 | 584 | 44 | 704 |
-| 4 The screens | 278 / 278 | 104 / 104 | 321 | 101 | 510 |
+| 4 The screens | 278 / 278 | 104 / 104 | 321 | 80 | 511 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
@@ -28,6 +28,44 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 | add moment | 24 | 23 |
 | by code | 360 | 601 |
 | unknown | 0 | 6 |
+
+## Kept controls measured under the floor
+
+Where an edit or a by code entry's Change does not name a control, a touch or text test on that control is measured and written on the tile; it is not a fault and gives no retake, and the sweep named last under Order lists those pictures.
+
+- UI61-3 #2, UI61-3_m1_c_t1: BUILD/STATS tabs and RESUME/SETTINGS/RESTART/LEAVE buttons (kept from Round 5; this entry's Change does not name them), 35.1 pt (floor 48 x 48 pt).
+- UI61-4 #1, UI61-4_m1_t2: BUILD/STATS tabs (kept from Round 5; this entry's Change does not name them), 35.1 pt (floor 48 x 48 pt).
+- UI61-4 #1, UI61-4_m1_t2: RESUME button (kept from Round 5; this entry's Change does not name it), 38.8 pt (floor 48 x 48 pt).
+- UI61-4 #1, UI61-4_m1_t2: SETTINGS button (kept from Round 5; this entry's Change does not name it), 36.9 pt (floor 48 x 48 pt).
+- UI61-4 #1, UI61-4_m1_t2: RESTART/LEAVE buttons (kept from Round 5; this entry's Change does not name them), 36.0 pt (floor 48 x 48 pt).
+- UI61-4 #2, UI61-4_m1_c_t1: Pause action buttons (kept from Round 5; this entry's Change does not name them), 28.6 pt (floor 48 x 48 pt).
+- UI61-4 #2, UI61-4_m1_c_t1: Smallest Pause caption text (kept from Round 5; this entry's Change does not name it), 5.3 pt (floor 11 pt).
+- UI63-3 #2, UI63-3_m2_t1: RETRY button (kept from Round 5; this entry's Change does not name it), 44.3 pt (floor 48 x 48 pt).
+- UI63-3 #2, UI63-3_m2_t1: UPGRADES button (kept from Round 5; this entry's Change does not name it), 35.1 pt (floor 48 x 48 pt).
+- UI63-3 #2, UI63-3_m2_t1: MAIN MENU button (kept from Round 5; this entry's Change does not name it), 34.1 pt (floor 48 x 48 pt).
+- UI63-3 #2, UI63-3_m2_t1: 'Already in your purse' text (kept from Round 5; this entry's Change does not name it), 5.7 pt (floor 11 pt).
+- UI63-3 #3, UI63-3_m3_c_t1: RETRY button (kept from Round 5; this entry's Change does not name it), 43.4 pt (floor 48 x 48 pt).
+- UI63-3 #3, UI63-3_m3_c_t1: UPGRADES button (kept from Round 5; this entry's Change does not name it), 35.1 pt (floor 48 x 48 pt).
+- UI63-3 #3, UI63-3_m3_c_t1: MAIN MENU button (kept from Round 5; this entry's Change does not name it), 34.1 pt (floor 48 x 48 pt).
+- UI63-3 #3, UI63-3_m3_c_t1: 'Already in your purse' text (kept from Round 5; this entry's Change does not name it), 10.7 pt (floor 11 pt).
+- UI63-4 #2, UI63-4_m3_c_t1: RETRY button (kept from Round 5; this entry's Change does not name it), 41.5 pt (floor 48 x 48 pt).
+- UI63-4 #2, UI63-4_m3_c_t1: UPGRADES/MAIN MENU buttons (kept from Round 5; this entry's Change does not name them), 34.6 pt (floor 48 x 48 pt).
+- UI63-4 #2, UI63-4_m3_c_t1: 'Already in your purse' text (kept from Round 5; this entry's Change does not name it), 10.6 pt (floor 11 pt).
+- UI66-2 #3, UI66-2_m3_c_t1: BUILD tab (kept from Round 5; this entry's Change does not name it), 203.0 x 42.4 pt (floor 48 x 48 pt).
+- UI66-3 #2, UI66-3_m2_c_t1: Collect (kept from Round 5; this entry's Change does not name it), 213.0 x 36.0 pt (floor 48 x 48 pt).
+- UI66-3 #3, UI66-3_m3_c_t1: BUILD tab (kept from Round 5; this entry's Change does not name it), 142.2 x 30.9 pt (floor 48 x 48 pt).
+- UI66-3 #4, UI66-3_m4_c_t1: NEXT LEVEL (kept from Round 5; this entry's Change does not name it), 140.3 x 29.1 pt (floor 48 x 48 pt).
+- UI66-3 #5, UI66-3_m5_c_t1: RETRY (kept from Round 5; this entry's Change does not name it), 145.4 x 37.4 pt (floor 48 x 48 pt).
+- UI86-2 #1, UI86-2_m1_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 38.2 x 44.6 pt (floor 48 x 48 pt).
+- UI86-2 #4, UI86-2_m4_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 35.4 x 42.4 pt (floor 48 x 48 pt).
+- UI86-2 #5, UI86-2_m5_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 39.6 x 43.8 pt (floor 48 x 48 pt).
+- UI86-2 #7, UI86-2_m7_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 36.1 x 42.4 pt (floor 48 x 48 pt).
+- UI86-3 #4, UI86-3_m4_c_t2: Pause button (kept from Round 5; this entry's Change does not name it), 32.8 x 32.3 pt (floor 48 x 48 pt).
+- UI86-3 #5, UI86-3_m5_c_t2: Pause button (kept from Round 5; this entry's Change does not name it), 32.8 x 36.4 pt (floor 48 x 48 pt).
+- UI86-4 #1, UI86-4_m1_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 28.2 x 26.8 pt (floor 48 x 48 pt).
+- UI86-4 #4, UI86-4_m4_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 29.6 x 29.1 pt (floor 48 x 48 pt).
+- UI86-4 #5, UI86-4_m5_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 27.3 x 29.1 pt (floor 48 x 48 pt).
+- UI86-4 #7, UI86-4_m7_c_t1: Pause button (kept from Round 5; this entry's Change does not name it), 28.2 x 28.6 pt (floor 48 x 48 pt).
 
 ## Working picks, not approvals
 
@@ -267,8 +305,14 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - root: AT114-3 m3: one extra generator call was made on root's first hand-over before the holder answered (root's fault). It is kept at r6/extra/AT114-3_m3_extra_kba.png with its prompt and call log, never shown as the take and never the retake.
 - root: Delivery: each of the 23 plates that take no code of their own was given a stamped sheet, named Plate after <code>, so that Group 1 could be delivered as files.
 - root: UI68-3 and UI69-3: the 24 uncropped raw draws are kept as linked evidence on their tiles and the 12 cropped pictures are the ones scored, under the upright phone's crop rule.
-- root: Working machine: to keep the run going on a full disk, delivered working files were deleted (Blender test working folders and screenshots, the Motion Test 01 to 04 videos, old page screenshots, hand-in tars already unpacked). Each is in Brandon's library or unpacked under r6/. Nothing in the repo was deleted.
+- root: Working machine: to keep the run going on a full disk, delivered working files were deleted (Blender test working folders and screenshots, the Motion Test 01 to 04 videos, old page screenshots, hand-in tars already unpacked). Each is in Brandon's library or unpacked under r6/. Nothing in the repo was deleted. On Nov 30 at about 12:07 AM MT the working machine's disk was full for about seven minutes during a clean-up by root; the 70 files written in that window were tested (none empty or unreadable). The local copy of the repository now holds the Round 6 pictures only; rounds 1 to 5 are on GitHub and were not touched.
 - root: PL-PR16 (prop board): the plate passes projected size, blind sort and zero danger pixels on neutral cues; the edge reading of its thin mark is reported as a separate diagnostic (flag narrow-mark-edge) and is not counted as a failed test.
+- root: UI74-3 (upright phone, drawn again): the drawing came out 902 by 1744, a ratio of 0.517 against the entry's 0.461. Root did not let the canvas be extended or squeezed by code, because the brief says "A change to a picture's shape, size or framing is always drawn again, never edited" and "Code lays marks, never bodies." Take 2 is shown as the better take with the shape (0.517) and two type sizes under their floors written on the tile; its touch test passes (48.8 and 49.7 pt). Both takes and the crops are on file. UI74-4 (sideways phone) passes shape and touch on take 2 and is shown with its type sizes under the plan's floors.
+- root: AT108-3 entry 2 (m5, m10) and AT111-1 entry 1 (m4, m5): the drawn floor drifts from the Round 5 strip (border difference 33.10 of 255 on AT108-3 m5 and 16.80 on AT111-1 m4, against 9), and no join by code met root's join rule (exact copies only). Root filed the four pictures under the brief's third class of strip fault, "the floor or the view drifts in a way no painter would copy: nothing is drawn, and it is listed": no second draw was made and take 1 is shown with the fault written on its tile (flag terminal-class-3).
+- root: AT110-2 entry 2 (m8): take 1 failed only the strip's border test (17.33 of 255 against 9). Take 2 is the same drawing with its floor joined by code under root's join rule and passes at 0.08 (flags join-by-code, lossless-join); reviewed at painter_ef's desk.
+- root: UI71-3 entry 1 (m1 to m4) and UI71-4 entry 3 (m3) failed twice and are shown as the better take with the fault on the tile and no third take (the brief: "If the retake fails the same test, do not loop"). UI71-3: BACK and most seals are still under 48 pt on take 2 (m1: BACK 96.5 by 35.1 pt, Seal 1 43.6 by 41.6 pt). UI71-4 m3: take 2 meets the frame and BACK and fails the fog test on the Level 5 ground (saturation 0.300 against 0.24).
+- root: One desk per entry: every entry's takes are reviewed and closed at one desk (painter_cd or painter_ef); when an entry moved between desks its records moved with it. A working rule of this run, not a rule of the plan.
+- root: Kept measure or fault: a control under the 48 pt floor is a kept measure only where the entry's Change does not name it (the brief, METHOD, Kept pictures: "it is not a fault and gives no retake"). Root first let the desks file these as faults with a flag; on Nov 30 at about 12:40 AM MT they were filed again as kept measures wherever that was the picture's only shortfall (UI61-3, UI61-4, UI63-3, UI63-4, UI66-2, UI66-3, UI86-2, UI86-3, UI86-4). Three records the flag did not fit were filed again as faults of their own entries: UI86-4 entry 3 (its Change names the bracket and the old bracket still stood), UI64-1 entry 2 (drawn again, so every control must pass) and UI61-4 entry 1 take 1 (a wrong word).
 
 ## Plan gaps
 
@@ -377,6 +421,8 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - PL-PR8: MEASURED: the old birch art at the specified 2.50 L height has an approximately 110 px planter lip versus 96 px target; preserve art rather than warp pot separately. Secondary discrepancy retained.
 - PL-PR11: STATED: keep the old painted crack; test finds it physically shorter than its table envelope.
 - PL-PR16: The 0.18 L narrow projected warning cannot hold a two-sided 6 px dark plus 3 px pale edge; no approved separate recipe.
+- Archive-only evidence, not scored tile pictures: UI81-1, UI81-2 and UI81-4 m2/m6; UI81-3 m1/m2/m6; UI82-1 m1/m2; UI76-3 m1 (both raw takes) are the uncropped originals behind the shown _c pictures. AT174-3 m15 is the unjoined base (both takes) behind the selected by-code join. UI74-3 m1_c/m2_c are unselected crops of take 1; the desk chose the drawn take 2 pictures with their faults disclosed. Evidence is preserved as clean WebPs in clean/, marked evidenceOnly in LANDED.json, and linked under Plates and checks on the review tiles; only the selected versions count and appear on the stamped sheets.
+- lay6 rev 3 bolt/course stroke (AT103-1 and AT115-1 plates): MEASURED by horse_builder_a, a 0.25 L line at 96.4 px/L should be 24.1 px wide but the stroke is 26 px (+7.9%). Those plates instead use exact flat-ended NumPy masks via lay6 --mask, preserving the specified hurt area. This is a tool fault, not a fault in the delivered plates.
 - AT132-1 follows AT41-1, G1 Warcry Rally. research/round6/caption-times.md omits m2 where Round 5's notes have no time; the shared G1 card (game-plan/ENEMIES-bosses.md, Card G1: Warcry Rally) supplies Strike 0.5 s. The table prints Recovery 0.50 s for m3, while the shared card and the Giant Frost Draugr card (game-plan/boss-cards/LA5-frostpeak-pass.md) both give recovery as 0.6 s. Per the Round 6 entry's exact caption test, m3 prints the table as written. Reported to /root.
 - UI66-2 #3, ROUND6-screens-run.md, Controller focus / active BUILD tab, box [660, 336, 947, 396]: BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
 - UI66-3 #2, ROUND6-screens-run.md, Controller focus / Collect, box [891, 752, 1352, 830]: Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus Collect then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
@@ -390,7 +436,8 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - root: The seam bound of 9 of 255 cannot be met by a plain draw of a new moment, because the generator repaints the floor: AT172-1 #2 reads 14.97 and AT173-1 take 3 reads 16.85. Both are terminal with the number written on the tile.
 - root: Moving preview ticks (game-plan/ENEMIES-animation.md, section 11): AT1-3 has one tell key, and line 7 is UNKNOWN for AT1-2; r6/preview/tick8_result.md has the eight results.
 - root: Host: the page host refuses a page whose script uses the device's storage. The Round 5 page was refused twice and went up on the third try with marks kept in memory only. The script of the Rounds 3 and 4 page (rr-pagea/app.js) still uses device storage and that page has not been redeployed.
-- root: Kept controls against the 48 pt floor: where an entry's Keep line forbids changing a control that its Test wants at 48 pt (UI66, UI63-4, UI61-4, UI64-1), the two lines cannot both be met. The Keep line is followed, the inherited size is measured and written on the tile (flag inherited-under-floor), and the picture is in the list the sweep mails. Needs Project Planner's ruling if those controls are to be drawn again.
+- root: Kept controls against the 48 pt floor: where an entry's Keep line forbids changing a control that its Test wants at 48 pt, or its Change does not name the control (UI61-3, UI61-4, UI63-3, UI63-4, UI66-2, UI66-3, UI86-2, UI86-3, UI86-4; file ROUND6-screens-run.md, the entries' Keep and Test lines), the two lines cannot both be met. The Keep line is followed, the inherited size is measured and written on the tile as a kept measure, not a fault (the brief, METHOD, Kept pictures), and the picture is in the list the sweep mails. Needs entries from Project Planner if those controls are to be drawn again.
+- root: Upright phone pictures drawn again (UI74-3: ROUND6-screens-menus.md; UI76-3: ROUND6-screens-menus.md; their Test lines): the entries ask for a width to height of 0.461 within 0.005, and the generator's upright drawings came out at 0.517 (902 by 1744) and 0.555. The shape can only be reached by a crop made by code, which cuts the picture's sides, or by a new canvas, which the brief forbids. UI74-3 is shown uncropped with the shape fault; UI76-3 is shown as a crop with its touch and type fault. Needs Project Planner's ruling on how an upright picture is to be drawn.
 
 ## Faults shown at terminal review
 
@@ -410,19 +457,8 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - UI59-4_m3 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1847x852 shape PASS, single bottom-left Skip, width 7.0% PASS vs 20.2% on t1). Closed.
 - UI59-4_m4 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1846x852 shape PASS, single bottom-left Skip, width 7.9% PASS vs 21.1% on t1). Closed.
 - UI61-3_m1 take 2: fails-test: Phone upright shape 0.5546 (934x1684) outside 0.461 +/-0.005 on final allowed take 2.
-- UI61-3_m1_c take 1: fails-test: BUILD/STATS tabs and RESUME/SETTINGS/RESTART/LEAVE measure 35.1 pt (< 48 pt): inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Ratio 0.4615 and detached BUILD focus PASS. No retake.
-- UI61-4_m1 take 2: fails-test: Inherited untouched R5 controls measure under 48 pt (BUILD/STATS tabs 35.1 pt, RESUME 38.8 pt, SETTINGS 36.9 pt, RESTART/LEAVE 36.0 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI61-4_m1_c take 1: fails-test: Untouched R5 buttons (28.6 pt < 48 pt) and text (5.3 pt): inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Ratio 2.1667 and detached BUILD focus PASS. No retake.
 - UI63-3_m1 take 2: fails-test: Final t2 returned 934x1684 (0.5546 vs 0.461 +/-0.005); RETRY 45.4 pt & MAIN MENU 47.1 pt (< 48 pt).
-- UI63-3_m3_c take 1: fails-test: Inherited untouched R5 controls under 48 pt (RETRY 43.4 pt, UPGRADES 35.1 pt, MAIN MENU 34.1 pt) and 'Already in your purse' 10.7 pt; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI63-3_m2 take 1: fails-test: Inherited untouched R5 controls under 48 pt (RETRY 44.3 pt, UPGRADES 35.1 pt, MAIN MENU 34.1 pt) and 'Already in your purse' 5.7 pt; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI63-4_m3_c take 1: fails-test: Sideways RETRY 41.5 pt, UPGRADES/MAIN MENU 34.6 pt (< 48 pt), and 'Already in your purse' 10.6 pt (< 11 pt): inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Ratio 2.1667, rail 0.6191 WebP / 0.6203 PNG, notches 0.3337/0.6668 PASS. No retake.
-- UI64-1_m3 take 2: fails-test: Inherited untouched R5 'Level 8' label measures 10.5 pt (< 11.0 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing it.
-- UI66-2_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3_m2_c take 1: fails-test: Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3_m4_c take 1: fails-test: NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3_m5_c take 1: fails-test: RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI64-1_m3 take 2: fails-test: Redrawn 'Level 8' label measures 10.5 pt (< 11.0 pt general floor); exact 0.4615 and Pause 54.4 pt PASS.
 - UI68-3_m3_c take 2: fails-test: Pure 72:1794 rows and ratio 0.4611. Store, Stable and Codex are 47.0 pt (about 141 px at 1179) versus 48 pt/144 px; wallet, empty state, lock icons and tips pass.
 - UI68-4_m1 take 2: fails-test: Level Select 43.8 pt, Upgrades 39.7 pt, Store/Stable/Codex 46.2 pt each; minimum is 48 pt. Gear, geometry, connected crest and no Back pass.
 - UI69-2_m6 take 2: fails-test: 48×48 pt touch floor: Effect slider 182.5×37.5 pt, Shake slider 182.5×37.5 pt, Flashing toggle 142.9×41.0 pt, Auto stepper 207.2×44.6 pt, Big hits stepper 207.2×44.6 pt, Guide toggle 142.9×41.7 pt.
@@ -475,25 +511,15 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - UI86-1_plate2 take 2: fails-test: Sand diagnostic comparator logs 4 tagged guard px stop.
 - UI86-2_m2 take 2: fails-test: Drawn Pause 48.1x46.0 pt (< 48 pt) on final t2.
 - UI86-2_m6 take 2: fails-test: Drawn Pause 48.1x46.0 pt (< 48 pt) on final t2.
-- UI86-2_m1_c take 1: fails-test: Inherited untouched R5 Pause button 38.2x44.6 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
 - UI86-2_m3_c take 2: fails-test: Sand bracket exterior seam 13.74 > 9; original retained cleanly (inherited R5 Pause logged).
-- UI86-2_m4_c take 1: fails-test: Inherited untouched R5 Pause button 35.4x42.4 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-2_m5_c take 1: fails-test: Inherited untouched R5 Pause button 39.6x43.8 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-2_m7_c take 1: fails-test: Inherited untouched R5 Pause button 36.1x42.4 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
 - UI86-2_plate2 take 2: fails-test: Sand diagnostic comparator logs exterior seam 13.74 > 9.
 - UI86-3_m2 take 2: fails-test: Drawn Pause 44.3x42.0 pt (< 48 pt) on final t2.
 - UI86-3_m6 take 2: fails-test: Drawn Pause 45.7x49.4 pt (< 48 pt) on final t2.
 - UI86-3_m3_c take 2: fails-test: Sand bracket stopped at 27 tagged guard px; original retained (inherited R5 Pause 34.6x29.1 pt logged).
-- UI86-3_m4_c take 2: fails-test: Inherited untouched R5 Pause 32.8x32.3 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-3_m5_c take 2: fails-test: Inherited untouched R5 Pause 32.8x36.4 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
 - UI86-3_plate2 take 2: fails-test: Sand diagnostic comparator logs 27 tagged guard px stop.
 - UI86-4_m2 take 2: fails-test: Drawn Pause 33.2x36.5 pt (< 48 pt) on final t2.
 - UI86-4_m6 take 2: fails-test: Drawn Pause 31.4x34.6 pt (< 48 pt) & ribbon line 2 10.5 pt (< 12 pt) on final t2.
-- UI86-4_m1_c take 1: fails-test: Inherited untouched R5 Pause button 28.2x26.8 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-4_m3_c take 1: fails-test: Old bracket retained on scene (t1 replacement overlapped 9 carrier-guard px; t2 shift cleared guard but matched donor exterior seam 12.77/255 > 9 so byte-identical to t1); inherited R5 Pause 28.2x27.7 pt under 48 pt floor (Keep line forbids changing button).
-- UI86-4_m4_c take 1: fails-test: Inherited untouched R5 Pause button 29.6x29.1 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-4_m5_c take 1: fails-test: Inherited untouched R5 Pause button 27.3x29.1 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI86-4_m7_c take 1: fails-test: Inherited untouched R5 Pause button 28.2x28.6 pt (< 48 pt); inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI86-4_m3_c take 1: fails-test: Old bracket not replaced on scene (true-scale replacement overlapped 9 carrier-guard pixels).
 - UI86-4_plate2 take 2: fails-test: Sand diagnostic comparator logs exterior seam 12.77 > 9; m3_c_t1 unchanged (terminal better: 1).
 - EN96-1 take 2: fails-test: 20.0 px dark support (minimum 23), up from 14.5; take 2 is the better terminal take. Four feet, three caps and the taller-than-wide profile are intact; no near-danger pixels.
 - EN99-1 take 2: fails-test: MEASURED: T2 improves stone placement and adds separate stone, but its face spans only .427 of body length versus passage .76–.86. Better t2 with written fault; no t3.
@@ -598,16 +624,16 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - UI60-1 #1 (moments): Pass on UI60-1_m1_c_t1: ratio 0.4611, rows 0..1722 pixel-exact, top HUD intact.
 - UI61-1 #2 (moments): PASS: UI61-1_m1_c (delivered as UI61-1_m1b_t1, computer BUILD focus, boxes6.py fails=[]).
 - UI61-2 #2 (moments): PASS: UI61-2_m1_c (delivered as UI61-2_m1b_t1, iPad BUILD focus, boxes6.py fails=[]).
-- UI61-3 #2 (moments): CLOSED inherited-under-floor on UI61-3_m1_c (delivered as UI61-3_m1b_t1; Keep line forbids changing inherited button).
-- UI61-4 #2 (moments): CLOSED inherited-under-floor on UI61-4_m1_c (delivered as UI61-4_m1b_t1, exact 2.1667; Keep line forbids changing inherited button).
+- UI61-3 #2 (moments): Passes the entry's Change (ratio 0.4615, detached BUILD focus). Kept controls measured under the floor.
+- UI61-4 #2 (moments): Passes the entry's Change (ratio 2.1667, detached BUILD focus). Kept controls and text measured under the floor.
 - UI63-1 #1 (label): PASS: UI63-1 fixture label entry (no new picture required).
 - UI63-1 #2 (moments): PASS: UI63-1_m3_c_t1 rail 0.6205, notches 0.3333/0.6666, boxes6.py fails=[].
 - UI63-2 #1 (label): PASS: UI63-2 fixture label entry (no new picture required).
 - UI63-2 #2 (moments): PASS: UI63-2_m3_c_t1 rail 0.6204, notches 0.3327/0.6661, boxes6.py fails=[].
-- UI63-3 #2 (label): CLOSED inherited-under-floor on UI63-3_m2_t1 (fixture label; Keep line forbids changing inherited button).
-- UI63-3 #3 (moments): CLOSED inherited-under-floor on UI63-3_m3_c (delivered as UI63-3_m3_t1; Keep line forbids changing inherited button).
+- UI63-3 #2 (label): Passes the entry's Change (fixture label printed; Round 5 picture unchanged). Kept controls and text measured under the floor.
+- UI63-3 #3 (moments): Passes the entry's Change (62% red health rail and phase notches). Kept controls and text measured under the floor.
 - UI63-4 #1 (label): PASS: UI63-4 fixture label entry (no new picture required).
-- UI63-4 #2 (moments): CLOSED inherited-under-floor: UI63-4_m3_c_t1 rail 0.6191/0.6203 & notches 0.3337/0.6666; Keep line forbids changing inherited button.
+- UI63-4 #2 (moments): Passes the entry's Change (ratio 2.1667, rail 0.6191/0.6203 and notches 0.3337/0.6666). Kept controls and text measured under the floor.
 - UI64-1 #1 (moments): PASS: UI64-1_m2_c (delivered as UI64-1_m2_t1, two-line Found-weapon banner, boxes6.py fails=[]).
 - UI66-1 #1 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.38:1, 17.58:1, 13.19:1, 8.12:1. Native PNG, q92 clean and supplied gray pair reproduce.
 - UI66-1 #2 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 5.20:1, 13.32:1, 10.28:1, 8.68:1. Native PNG, q92 clean and supplied gray pair reproduce.
@@ -616,14 +642,14 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - UI66-1 #5 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 12.93:1, 7.90:1, 6.42:1, 8.79:1. Native PNG, q92 clean and supplied gray pair reproduce.
 - UI66-2 #1 (moments): MEASURED one detached outline; 2.83 logical px outline and 2.12 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 17.27:1, 13.58:1, 15.93:1, 14.11:1. Native PNG, q92 clean and supplied gray pair reproduce.
 - UI66-2 #2 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 6.48:1, 8.23:1, 13.32:1, 13.45:1. Native PNG, q92 clean and supplied gray pair reproduce.
-- UI66-2 #3 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 8.25:1, 10.99:1, 11.94:1, 11.81:1. Native PNG, q92 clean and supplied gray pair reproduce. BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-2 #3 (moments): Kept control measured. The focus outline, gap and grayscale contrast pass.
 - UI66-2 #4 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.99:1, 8.56:1, 7.60:1, 8.23:1. Native PNG, q92 clean and supplied gray pair reproduce.
 - UI66-2 #5 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 14.52:1, 9.45:1, 8.34:1, 9.56:1. Native PNG, q92 clean and supplied gray pair reproduce.
 - UI66-3 #1 (moments): MEASURED one detached outline; 2.31 logical px outline and 1.38 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 15.79:1, 10.99:1, 9.12:1, 14.38:1. Native PNG, q92 clean and supplied gray pair reproduce. Right-edge outline-only 2.967:1; same-pixel dark detachment supplies 14.38:1 at that edge.
-- UI66-3 #2 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 16.97:1, 10.20:1, 9.23:1, 9.56:1. Native PNG, q92 clean and supplied gray pair reproduce. Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3 #3 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.76:1, 10.83:1, 8.01:1, 9.24:1. Native PNG, q92 clean and supplied gray pair reproduce. BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3 #4 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 7.57:1, 9.24:1, 9.56:1, 8.84:1. Native PNG, q92 clean and supplied gray pair reproduce. NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
-- UI66-3 #5 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 7.51:1, 7.79:1, 9.56:1, 8.45:1. Native PNG, q92 clean and supplied gray pair reproduce. RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3 #2 (moments): Kept control measured. The focus outline, gap and grayscale contrast pass.
+- UI66-3 #3 (moments): Kept control measured. The focus outline, gap and grayscale contrast pass.
+- UI66-3 #4 (moments): Kept control measured. The focus outline, gap and grayscale contrast pass.
+- UI66-3 #5 (moments): Kept control measured. The focus outline, gap and grayscale contrast pass.
 - UI80-3 #1 (moments): PASS: UI80-3_m1_t1 — boxes6 fails=[], lossless crop 794x1722 (shape 0.4611 PASS), touch 51.5 pt, type 20.2 pt.
 - UI83-1 #1 (moments): Pass on UI83-1_m1_t2: Guarded 487.1, Phase 2 of 3 1161.0, 15.8-15.9 pt, 101/9.7 px clear.
 - UI83-1 #2 (moments): Pass on UI83-1_m2_t1: Level clear centred 824.1, 15.8 pt, 9.7 px clear, no phase tag.
@@ -637,21 +663,21 @@ Uncropped raw originals kept as linked evidence and not scored: 53 (UI67-3: 2, U
 - UI86-1 #5 (moments): PASS: UI86-1_m5_c_t1 (PASS).
 - UI86-1 #7 (moments): PASS: UI86-1_m7_c_t1 (PASS).
 - UI86-1 #8 (label): PASS: UI86-1 entry 8 label/caption (no new picture required).
-- UI86-2 #1 (moments): CLOSED: UI86-2_m1_c_t1 (inherited-under-floor).
+- UI86-2 #1 (moments): Passes the entry's Change (UI86-2_m1_c_t1 ribbon and 0.90 L amber circle). Kept Pause button measured under the floor.
 - UI86-2 #3 (moments): CLOSED: UI86-2_m3_c_t2 (fault better: 2), UI86-2_plate2_t2 (fault better: 2).
-- UI86-2 #4 (moments): CLOSED: UI86-2_m4_c_t1 (inherited-under-floor).
-- UI86-2 #5 (moments): CLOSED: UI86-2_m5_c_t1 (inherited-under-floor).
-- UI86-2 #7 (moments): CLOSED: UI86-2_m7_c_t1 (inherited-under-floor).
+- UI86-2 #4 (moments): Passes the entry's Change (UI86-2_m4_c_t1 straight ribbon and three shard rays). Kept Pause button measured under the floor.
+- UI86-2 #5 (moments): Passes the entry's Change (UI86-2_m5_c_t1 ribbon and open ring/embers). Kept Pause button measured under the floor.
+- UI86-2 #7 (moments): Passes the entry's Change (UI86-2_m7_c_t1 ribbon and Marble Acolyte ivory bracket). Kept Pause button measured under the floor.
 - UI86-2 #8 (label): PASS: UI86-2 entry 8 label/caption (no new picture required).
 - UI86-3 #3 (moments): CLOSED: UI86-3_m3_c_t2 (fault better: 2), UI86-3_plate2_t2 (fault better: 2).
-- UI86-3 #4 (moments): CLOSED: UI86-3_m4_c_t2 (inherited-under-floor).
-- UI86-3 #5 (moments): CLOSED: UI86-3_m5_c_t2 (inherited-under-floor).
+- UI86-3 #4 (moments): Take 1 kept on file; take 2 passes the entry's Change (UI86-3_m4_c_t2 straight ribbon and three shard rays, ratio 0.4615). Kept Pause button measured under the floor.
+- UI86-3 #5 (moments): Take 1 kept on file; take 2 passes the entry's Change (UI86-3_m5_c_t2 ribbon and open ring/embers, ratio 0.4615). Kept Pause button measured under the floor.
 - UI86-3 #8 (label): PASS: UI86-3 entry 8 label/caption (no new picture required).
-- UI86-4 #1 (moments): CLOSED: UI86-4_m1_c_t1 (inherited-under-floor).
-- UI86-4 #3 (moments): CLOSED terminal: UI86-4_plate2_t2 (PASS); UI86-4_m3_c_t1 terminal (old bracket retained, t2 donor seam 12.77 > 9, inherited R5 Pause 28.2x27.7 pt).
-- UI86-4 #4 (moments): CLOSED: UI86-4_m4_c_t1 (inherited-under-floor).
-- UI86-4 #5 (moments): CLOSED: UI86-4_m5_c_t1 (inherited-under-floor).
-- UI86-4 #7 (moments): CLOSED: UI86-4_m7_c_t1 (inherited-under-floor).
+- UI86-4 #1 (moments): Passes the entry's Change (UI86-4_m1_c_t1 ribbon and 0.90 L amber circle, ratio 2.1618). Kept Pause button measured under the floor.
+- UI86-4 #3 (moments): CLOSED terminal: UI86-4_m3_c (better: 1; t1 bracket not replaced due to 9 px carrier-guard overlap, t2 donor seam 12.77/255 > 9); UI86-4_plate2 (better: 2; logs exterior seam 12.77 > 9).
+- UI86-4 #4 (moments): Passes the entry's Change (UI86-4_m4_c_t1 straight ribbon and three shard rays, ratio 2.1618). Kept Pause button measured under the floor.
+- UI86-4 #5 (moments): Passes the entry's Change (UI86-4_m5_c_t1 ribbon and open ring/embers, ratio 2.1618). Kept Pause button measured under the floor.
+- UI86-4 #7 (moments): Passes the entry's Change (UI86-4_m7_c_t1 ribbon and Marble Acolyte ivory bracket, ratio 2.1618). Kept Pause button measured under the floor.
 - UI86-4 #8 (label): PASS: UI86-4 entry 8 label/caption (no new picture required).
 - FX11-1 #1 (moments): Pass on FX11-1_c_t1.
 - FX11-2 #1 (moments): Pass on FX11-2_c_t1.
