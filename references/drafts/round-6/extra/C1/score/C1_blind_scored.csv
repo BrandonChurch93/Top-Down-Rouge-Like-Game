@@ -1,0 +1,226 @@
+n,page,mark,mark_name,floor,rig,point,anchor_depth_px,plate_cell,key,r1,r2,r3,unsure,correct,all_three
+1,1,FX8-6,Curved Bolt line,LA2,KN1-1,in,11.0,True,inside,on,inside,on,1,1,False
+2,1,FX8-2,Clamp box,LA8,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+3,1,FX6-8,"Shockwave path, moving ticks",LA2,KN1-1,outN,-38.8,False,outside,outside,outside,outside,0,3,True
+4,1,FX6-1,Released Bolt,LA1,MO14-2,in,11.0,True,inside,inside,on,inside,1,2,False
+5,1,FX8-5,Narrow pre-release Bolt line,LA8,KN1-1,onN,4.0,True,on,on,on,on,2,3,True
+6,1,FX6-7,"Airdrop ring, growing fill",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+7,1,FX6-2,"Charge lane, travelling chevrons",LA8,KN1-1,in,37.0,True,inside,inside,inside,inside,0,3,True
+8,1,FX6-2,"Charge lane, travelling chevrons",LA2,MO14-2,in,37.0,True,inside,inside,inside,inside,0,3,True
+9,1,FX6-1,Released Bolt,LA2,KN1-1,in,11.0,True,inside,inside,on,inside,1,2,False
+10,1,FX8-2,Clamp box,LA1,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+11,1,FX8-6,Curved Bolt line,LA8,MO14-2,in,11.0,True,inside,inside,inside,on,1,2,False
+12,1,FX6-9,"Shockwave path, radial sweep",LA1,KN1-1,outN,-38.8,False,outside,outside,outside,outside,0,3,True
+13,1,FX6-6,"Airdrop ring, rotating ticks",LA8,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+14,1,FX6-8,"Shockwave path, moving ticks",LA8,KN1-1,in,65536.0,True,inside,inside,inside,inside,0,3,True
+15,1,FX6-6,"Airdrop ring, rotating ticks",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+16,1,FX6-5,"Stampede lane, sweeping band",LA1,KN1-1,onN,4.0,True,on,on,on,on,1,3,True
+17,1,FX6-3,"Charge lane, sweeping band",LA8,KN1-1,onN,4.0,True,on,on,on,on,1,3,True
+18,1,FX6-6,"Airdrop ring, rotating ticks",LA2,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+19,1,FX6-4,"Stampede lane, travelling chevrons",LA1,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+20,1,FX8-2,Clamp box,LA1,MO14-2,in,30.0,True,inside,on,inside,inside,0,2,False
+21,2,FX8-5,Narrow pre-release Bolt line,LA8,MO14-2,in,11.0,True,inside,inside,inside,inside,1,3,True
+22,2,FX6-8,"Shockwave path, moving ticks",LA1,KN1-1,in,65536.0,True,inside,inside,inside,inside,0,3,True
+23,2,FX8-2,Clamp box,LA2,KN1-1,in,30.0,True,inside,inside,inside,inside,0,3,True
+24,2,FX6-6,"Airdrop ring, rotating ticks",LA2,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+25,2,FX8-2,Clamp box,LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+26,2,FX6-1,Released Bolt,LA2,MO14-2,in,11.0,True,inside,inside,on,inside,1,2,False
+27,2,FX8-1,Cone,LA8,MO14-2,in,22.8,True,inside,inside,on,inside,2,2,False
+28,2,FX8-2,Clamp box,LA8,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+29,2,FX8-1,Cone,LA2,KN1-1,onS,3.6,True,on,inside,inside,on,2,1,False
+30,2,FX8-1,Cone,LA8,MO14-2,outN,-34.4,False,outside,outside,outside,outside,0,3,True
+31,2,FX8-6,Curved Bolt line,LA8,MO14-2,onS,4.0,True,on,inside,inside,on,1,1,False
+32,2,FX6-2,"Charge lane, travelling chevrons",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+33,2,FX8-4,Striped lingering patch,LA1,MO14-2,in,57.2,True,inside,inside,inside,inside,0,3,True
+34,2,FX6-8,"Shockwave path, moving ticks",LA1,MO14-2,in,65536.0,True,inside,inside,inside,inside,0,3,True
+35,2,FX6-2,"Charge lane, travelling chevrons",LA2,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+36,2,FX8-4,Striped lingering patch,LA2,MO14-2,in,57.2,True,inside,inside,inside,inside,0,3,True
+37,2,FX8-1,Cone,LA1,MO14-2,in,22.8,True,inside,inside,on,inside,1,2,False
+38,2,FX8-6,Curved Bolt line,LA8,KN1-1,in,11.0,True,inside,inside,inside,on,1,2,False
+39,2,FX8-4,Striped lingering patch,LA2,KN1-1,in,57.2,True,inside,inside,inside,inside,0,3,True
+40,2,FX6-1,Released Bolt,LA1,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+41,3,FX8-5,Narrow pre-release Bolt line,LA2,KN1-1,onS,4.0,True,on,inside,inside,inside,1,0,False
+42,3,FX6-3,"Charge lane, sweeping band",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+43,3,FX8-3,Fissure strip,LA1,MO14-2,in,32.0,True,inside,inside,inside,inside,0,3,True
+44,3,FX8-1,Cone,LA1,MO14-2,onS,3.6,True,on,inside,inside,inside,2,0,False
+45,3,FX6-4,"Stampede lane, travelling chevrons",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+46,3,FX6-8,"Shockwave path, moving ticks",LA1,MO14-2,outN,-38.8,False,outside,outside,outside,outside,0,3,True
+47,3,FX6-1,Released Bolt,LA2,KN1-1,onS,4.0,True,on,inside,inside,inside,1,0,False
+48,3,FX8-5,Narrow pre-release Bolt line,LA8,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+49,3,FX6-9,"Shockwave path, radial sweep",LA8,MO14-2,in,65536.0,True,inside,on,inside,on,0,1,False
+50,3,FX8-6,Curved Bolt line,LA8,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+51,3,FX8-1,Cone,LA2,MO14-2,onN,3.2,True,on,outside,outside,on,1,1,False
+52,3,FX6-3,"Charge lane, sweeping band",LA8,MO14-2,onS,4.0,True,on,on,inside,on,0,2,False
+53,3,FX8-5,Narrow pre-release Bolt line,LA2,MO14-2,in,11.0,True,inside,inside,on,inside,1,2,False
+54,3,FX6-8,"Shockwave path, moving ticks",LA8,MO14-2,in,65536.0,True,inside,inside,inside,inside,0,3,True
+55,3,FX6-2,"Charge lane, travelling chevrons",LA2,KN1-1,in,37.0,True,inside,inside,inside,inside,0,3,True
+56,3,FX6-2,"Charge lane, travelling chevrons",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+57,3,FX8-4,Striped lingering patch,LA1,MO14-2,onS,4.0,True,on,on,on,on,2,3,True
+58,3,FX6-3,"Charge lane, sweeping band",LA1,MO14-2,in,37.0,True,inside,inside,inside,inside,1,3,True
+59,3,FX8-1,Cone,LA8,MO14-2,onS,3.6,True,on,inside,inside,inside,2,0,False
+60,3,FX6-5,"Stampede lane, sweeping band",LA1,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+61,4,FX6-7,"Airdrop ring, growing fill",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+62,4,FX8-1,Cone,LA2,KN1-1,outN,-34.4,False,outside,outside,outside,outside,0,3,True
+63,4,FX8-3,Fissure strip,LA1,MO14-2,onS,4.0,True,on,inside,on,on,0,2,False
+64,4,FX6-3,"Charge lane, sweeping band",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+65,4,FX6-9,"Shockwave path, radial sweep",LA1,MO14-2,in,65536.0,True,inside,on,inside,on,0,1,False
+66,4,FX8-2,Clamp box,LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+67,4,FX8-3,Fissure strip,LA1,KN1-1,in,32.0,True,inside,inside,inside,inside,0,3,True
+68,4,FX6-8,"Shockwave path, moving ticks",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+69,4,FX6-7,"Airdrop ring, growing fill",LA1,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+70,4,FX8-4,Striped lingering patch,LA8,KN1-1,in,57.2,True,inside,inside,inside,inside,0,3,True
+71,4,FX6-9,"Shockwave path, radial sweep",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+72,4,FX6-1,Released Bolt,LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+73,4,FX6-7,"Airdrop ring, growing fill",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+74,4,FX8-4,Striped lingering patch,LA8,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+75,4,FX8-6,Curved Bolt line,LA2,MO14-2,in,11.0,True,inside,inside,inside,on,0,2,False
+76,4,FX6-8,"Shockwave path, moving ticks",LA8,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+77,4,FX6-4,"Stampede lane, travelling chevrons",LA2,KN1-1,in,68.0,True,inside,inside,inside,inside,0,3,True
+78,4,FX8-6,Curved Bolt line,LA1,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+79,4,FX8-3,Fissure strip,LA8,MO14-2,in,32.0,True,inside,inside,inside,inside,0,3,True
+80,4,FX6-4,"Stampede lane, travelling chevrons",LA2,MO14-2,in,68.0,True,inside,inside,inside,inside,0,3,True
+81,5,FX6-9,"Shockwave path, radial sweep",LA2,MO14-2,in,65536.0,True,inside,on,inside,on,0,1,False
+82,5,FX6-1,Released Bolt,LA8,MO14-2,in,11.0,True,inside,inside,inside,inside,1,3,True
+83,5,FX6-4,"Stampede lane, travelling chevrons",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+84,5,FX6-6,"Airdrop ring, rotating ticks",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+85,5,FX8-2,Clamp box,LA1,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+86,5,FX8-1,Cone,LA1,KN1-1,onN,3.2,True,on,outside,outside,on,2,1,False
+87,5,FX8-6,Curved Bolt line,LA1,KN1-1,in,11.0,True,inside,inside,inside,inside,1,3,True
+88,5,FX6-4,"Stampede lane, travelling chevrons",LA1,KN1-1,in,68.0,True,inside,inside,inside,inside,0,3,True
+89,5,FX8-3,Fissure strip,LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+90,5,FX6-5,"Stampede lane, sweeping band",LA2,KN1-1,in,68.0,True,inside,on,inside,inside,1,2,False
+91,5,FX6-9,"Shockwave path, radial sweep",LA8,KN1-1,outN,-38.8,False,outside,outside,outside,outside,0,3,True
+92,5,FX8-5,Narrow pre-release Bolt line,LA2,KN1-1,in,11.0,True,inside,inside,on,inside,1,2,False
+93,5,FX6-9,"Shockwave path, radial sweep",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+94,5,FX6-4,"Stampede lane, travelling chevrons",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+95,5,FX6-5,"Stampede lane, sweeping band",LA1,MO14-2,onS,4.0,True,on,on,on,on,1,3,True
+96,5,FX6-3,"Charge lane, sweeping band",LA2,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+97,5,FX6-5,"Stampede lane, sweeping band",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+98,5,FX6-9,"Shockwave path, radial sweep",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+99,5,FX8-3,Fissure strip,LA8,KN1-1,in,32.0,True,inside,inside,inside,inside,0,3,True
+100,5,FX6-8,"Shockwave path, moving ticks",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+101,6,FX6-4,"Stampede lane, travelling chevrons",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+102,6,FX6-6,"Airdrop ring, rotating ticks",LA8,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+103,6,FX8-2,Clamp box,LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+104,6,FX8-2,Clamp box,LA2,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+105,6,FX8-3,Fissure strip,LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+106,6,FX6-6,"Airdrop ring, rotating ticks",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+107,6,FX8-3,Fissure strip,LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+108,6,FX6-7,"Airdrop ring, growing fill",LA2,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+109,6,FX6-6,"Airdrop ring, rotating ticks",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+110,6,FX6-5,"Stampede lane, sweeping band",LA8,KN1-1,in,68.0,True,inside,on,inside,inside,1,2,False
+111,6,FX6-7,"Airdrop ring, growing fill",LA2,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+112,6,FX8-1,Cone,LA2,KN1-1,in,22.8,True,inside,inside,on,inside,2,2,False
+113,6,FX6-9,"Shockwave path, radial sweep",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+114,6,FX6-5,"Stampede lane, sweeping band",LA2,MO14-2,in,68.0,True,inside,on,inside,inside,1,2,False
+115,6,FX6-3,"Charge lane, sweeping band",LA1,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+116,6,FX6-7,"Airdrop ring, growing fill",LA2,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+117,6,FX8-2,Clamp box,LA1,KN1-1,in,30.0,True,inside,inside,inside,inside,0,3,True
+118,6,FX8-2,Clamp box,LA2,MO14-2,in,30.0,True,inside,inside,inside,inside,0,3,True
+119,6,FX6-3,"Charge lane, sweeping band",LA1,KN1-1,in,37.0,True,inside,on,inside,inside,0,2,False
+120,6,FX6-9,"Shockwave path, radial sweep",LA2,KN1-1,in,65536.0,True,inside,on,inside,on,0,1,False
+121,7,FX8-6,Curved Bolt line,LA2,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+122,7,FX8-5,Narrow pre-release Bolt line,LA1,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+123,7,FX6-1,Released Bolt,LA2,MO14-2,onN,4.0,True,on,on,on,on,1,3,True
+124,7,FX8-1,Cone,LA2,MO14-2,in,22.8,True,inside,inside,on,inside,1,2,False
+125,7,FX6-5,"Stampede lane, sweeping band",LA2,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+126,7,FX8-1,Cone,LA8,KN1-1,onN,3.2,True,on,on,outside,on,2,2,False
+127,7,FX6-1,Released Bolt,LA8,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+128,7,FX6-1,Released Bolt,LA8,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+129,7,FX6-8,"Shockwave path, moving ticks",LA2,KN1-1,in,65536.0,True,inside,inside,inside,inside,0,3,True
+130,7,FX6-6,"Airdrop ring, rotating ticks",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+131,7,FX8-5,Narrow pre-release Bolt line,LA1,KN1-1,in,11.0,True,inside,inside,on,inside,1,2,False
+132,7,FX6-3,"Charge lane, sweeping band",LA8,KN1-1,in,37.0,True,inside,on,inside,inside,1,2,False
+133,7,FX6-7,"Airdrop ring, growing fill",LA8,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+134,7,FX6-7,"Airdrop ring, growing fill",LA1,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+135,7,FX8-4,Striped lingering patch,LA8,MO14-2,in,57.2,True,inside,inside,inside,inside,0,3,True
+136,7,FX8-5,Narrow pre-release Bolt line,LA1,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+137,7,FX6-7,"Airdrop ring, growing fill",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+138,7,FX8-3,Fissure strip,LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+139,7,FX8-4,Striped lingering patch,LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+140,7,FX6-5,"Stampede lane, sweeping band",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+141,8,FX8-5,Narrow pre-release Bolt line,LA2,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+142,8,FX8-6,Curved Bolt line,LA2,MO14-2,onN,4.0,True,on,on,on,on,1,3,True
+143,8,FX6-5,"Stampede lane, sweeping band",LA1,KN1-1,in,68.0,True,inside,on,inside,inside,1,2,False
+144,8,FX6-6,"Airdrop ring, rotating ticks",LA2,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+145,8,FX6-4,"Stampede lane, travelling chevrons",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+146,8,FX8-2,Clamp box,LA2,KN1-1,onS,4.0,True,on,inside,inside,on,1,1,False
+147,8,FX6-9,"Shockwave path, radial sweep",LA1,KN1-1,in,65536.0,True,inside,on,inside,on,0,1,False
+148,8,FX6-2,"Charge lane, travelling chevrons",LA1,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+149,8,FX6-1,Released Bolt,LA1,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+150,8,FX6-2,"Charge lane, travelling chevrons",LA1,MO14-2,in,37.0,True,inside,inside,inside,inside,0,3,True
+151,8,FX6-5,"Stampede lane, sweeping band",LA8,MO14-2,in,68.0,True,inside,on,inside,inside,1,2,False
+152,8,FX8-5,Narrow pre-release Bolt line,LA1,KN1-1,onN,4.0,True,on,on,on,on,1,3,True
+153,8,FX6-3,"Charge lane, sweeping band",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+154,8,FX6-4,"Stampede lane, travelling chevrons",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+155,8,FX8-2,Clamp box,LA8,KN1-1,in,30.0,True,inside,inside,inside,inside,0,3,True
+156,8,FX6-4,"Stampede lane, travelling chevrons",LA8,KN1-1,in,68.0,True,inside,inside,inside,inside,0,3,True
+157,8,FX6-9,"Shockwave path, radial sweep",LA8,KN1-1,in,65536.0,True,inside,on,inside,on,0,1,False
+158,8,FX6-1,Released Bolt,LA2,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+159,8,FX8-3,Fissure strip,LA2,MO14-2,in,32.0,True,inside,inside,inside,inside,0,3,True
+160,8,FX8-1,Cone,LA8,KN1-1,in,22.8,True,inside,inside,on,inside,2,2,False
+161,9,FX8-3,Fissure strip,LA2,KN1-1,in,32.0,True,inside,inside,inside,inside,0,3,True
+162,9,FX6-2,"Charge lane, travelling chevrons",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+163,9,FX6-8,"Shockwave path, moving ticks",LA2,MO14-2,in,65536.0,True,inside,inside,inside,inside,0,3,True
+164,9,FX6-1,Released Bolt,LA8,KN1-1,in,11.0,True,inside,inside,on,inside,1,2,False
+165,9,FX6-7,"Airdrop ring, growing fill",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+166,9,FX6-3,"Charge lane, sweeping band",LA2,KN1-1,in,37.0,True,inside,on,inside,inside,1,2,False
+167,9,FX6-7,"Airdrop ring, growing fill",LA8,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+168,9,FX8-3,Fissure strip,LA8,MO14-2,onS,4.0,True,on,inside,on,on,0,2,False
+169,9,FX8-1,Cone,LA1,KN1-1,in,22.8,True,inside,inside,on,on,2,1,False
+170,9,FX8-6,Curved Bolt line,LA1,MO14-2,in,11.0,True,inside,inside,on,on,1,1,False
+171,9,FX8-6,Curved Bolt line,LA2,KN1-1,onS,4.0,True,on,inside,inside,on,1,1,False
+172,9,FX6-4,"Stampede lane, travelling chevrons",LA8,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+173,9,FX6-2,"Charge lane, travelling chevrons",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+174,9,FX6-3,"Charge lane, sweeping band",LA2,MO14-2,in,37.0,True,inside,on,inside,inside,1,2,False
+175,9,FX8-4,Striped lingering patch,LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+176,9,FX6-6,"Airdrop ring, rotating ticks",LA8,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+177,9,FX8-1,Cone,LA1,MO14-2,outS,-34.4,False,outside,outside,outside,outside,0,3,True
+178,9,FX8-4,Striped lingering patch,LA1,KN1-1,in,57.2,True,inside,inside,inside,inside,0,3,True
+179,9,FX6-6,"Airdrop ring, rotating ticks",LA1,KN1-1,in,130.2,True,inside,inside,inside,inside,0,3,True
+180,9,FX8-4,Striped lingering patch,LA2,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+181,10,FX6-8,"Shockwave path, moving ticks",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+182,10,FX8-4,Striped lingering patch,LA1,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+183,10,FX6-5,"Stampede lane, sweeping band",LA1,MO14-2,in,68.0,True,inside,on,inside,inside,1,2,False
+184,10,FX6-2,"Charge lane, travelling chevrons",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+185,10,FX6-4,"Stampede lane, travelling chevrons",LA8,MO14-2,in,68.0,True,inside,inside,inside,inside,0,3,True
+186,10,FX8-3,Fissure strip,LA1,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+187,10,FX6-7,"Airdrop ring, growing fill",LA8,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+188,10,FX6-9,"Shockwave path, radial sweep",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+189,10,FX6-5,"Stampede lane, sweeping band",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+190,10,FX6-6,"Airdrop ring, rotating ticks",LA1,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+191,10,FX6-1,Released Bolt,LA1,KN1-1,in,11.0,True,inside,inside,on,inside,1,2,False
+192,10,FX8-5,Narrow pre-release Bolt line,LA2,MO14-2,onN,4.0,True,on,on,on,on,1,3,True
+193,10,FX8-4,Striped lingering patch,LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+194,10,FX8-2,Clamp box,LA8,MO14-2,in,30.0,True,inside,inside,inside,on,1,2,False
+195,10,FX8-4,Striped lingering patch,LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+196,10,FX6-2,"Charge lane, travelling chevrons",LA1,KN1-1,in,37.0,True,inside,inside,inside,inside,0,3,True
+197,10,FX6-6,"Airdrop ring, rotating ticks",LA1,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+198,10,FX6-9,"Shockwave path, radial sweep",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+199,10,FX8-5,Narrow pre-release Bolt line,LA8,MO14-2,onS,4.0,True,on,inside,inside,inside,1,0,False
+200,10,FX6-8,"Shockwave path, moving ticks",LA2,MO14-2,onN,4.0,True,on,on,on,on,0,3,True
+201,11,FX6-6,"Airdrop ring, rotating ticks",LA1,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+202,11,FX8-5,Narrow pre-release Bolt line,LA8,KN1-1,in,11.0,True,inside,inside,inside,inside,1,3,True
+203,11,FX6-4,"Stampede lane, travelling chevrons",LA2,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+204,11,FX6-3,"Charge lane, sweeping band",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+205,11,FX6-5,"Stampede lane, sweeping band",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+206,11,FX8-3,Fissure strip,LA8,MO14-2,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+207,11,FX6-1,Released Bolt,LA1,KN1-1,onN,4.0,True,on,on,on,on,1,3,True
+208,11,FX6-7,"Airdrop ring, growing fill",LA1,MO14-2,in,130.2,True,inside,inside,inside,inside,0,3,True
+209,11,FX6-4,"Stampede lane, travelling chevrons",LA1,MO14-2,in,68.0,True,inside,inside,inside,inside,0,3,True
+210,11,FX8-6,Curved Bolt line,LA8,KN1-1,onN,4.0,True,on,inside,on,on,1,2,False
+211,11,FX6-9,"Shockwave path, radial sweep",LA2,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+212,11,FX8-5,Narrow pre-release Bolt line,LA1,MO14-2,in,11.0,True,inside,inside,on,inside,1,2,False
+213,11,FX8-6,Curved Bolt line,LA1,KN1-1,onN,4.0,True,on,inside,on,on,1,2,False
+214,11,FX6-3,"Charge lane, sweeping band",LA8,KN1-1,outN,-39.0,False,outside,outside,outside,outside,0,3,True
+215,11,FX8-3,Fissure strip,LA2,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+216,11,FX8-6,Curved Bolt line,LA1,MO14-2,onS,4.0,True,on,inside,inside,on,1,1,False
+217,11,FX6-2,"Charge lane, travelling chevrons",LA8,MO14-2,outS,-39.0,False,outside,outside,outside,outside,0,3,True
+218,11,FX6-2,"Charge lane, travelling chevrons",LA8,MO14-2,in,37.0,True,inside,inside,inside,inside,0,3,True
+219,11,FX6-7,"Airdrop ring, growing fill",LA8,KN1-1,onN,4.0,True,on,on,on,on,0,3,True
+220,11,FX6-8,"Shockwave path, moving ticks",LA8,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+221,12,FX6-8,"Shockwave path, moving ticks",LA1,MO14-2,onS,4.0,True,on,on,on,on,0,3,True
+222,12,FX6-2,"Charge lane, travelling chevrons",LA2,KN1-1,onS,4.0,True,on,on,on,on,0,3,True
+223,12,FX8-4,Striped lingering patch,LA8,MO14-2,onS,4.0,True,on,on,on,on,1,3,True
+224,12,FX6-3,"Charge lane, sweeping band",LA8,MO14-2,in,37.0,True,inside,on,inside,inside,1,2,False
+225,12,FX6-5,"Stampede lane, sweeping band",LA8,KN1-1,outS,-39.0,False,outside,outside,outside,outside,0,3,True

@@ -1,0 +1,431 @@
+{
+ "LA1_paving_crop_0": {
+  "T1": {
+   "sides_ratio": 0.5316,
+   "box_w_over_h": 3.2961,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 25.08,
+   "f1_top": 21.07,
+   "f1_bottom": 12.35,
+   "f2_top": NaN,
+   "f2_bottom": 19.1,
+   "top_bottom_ratio_min": 0,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.8,
+    8.89,
+    22.28
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.256,
+   "dE00": 0.58,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 154.475,
+   "a2": 179.554,
+   "contrast": 2.466,
+   "d1": 28.291,
+   "d2": 53.221,
+   "q1": 0.084,
+   "q2": 0.193
+  }
+ },
+ "LA1_paving_crop_1": {
+  "T1": {
+   "sides_ratio": NaN,
+   "box_w_over_h": NaN,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 20.9,
+   "f1_top": NaN,
+   "f1_bottom": NaN,
+   "f2_top": NaN,
+   "f2_bottom": 14.8,
+   "top_bottom_ratio_min": 0,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    65.61,
+    8.27,
+    27.34
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.239,
+   "dE00": 3.44,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 2.438,
+   "a2": 161.538,
+   "contrast": 2.569,
+   "d1": NaN,
+   "d2": NaN,
+   "q1": 0.0,
+   "q2": 0.0
+  }
+ },
+ "LA1_paving_crop_2": {
+  "T1": {
+   "sides_ratio": 0.837,
+   "box_w_over_h": 5.3001,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 19.85,
+   "f1_top": NaN,
+   "f1_bottom": NaN,
+   "f2_top": NaN,
+   "f2_bottom": 13.96,
+   "top_bottom_ratio_min": 0,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    9.47,
+    35.52
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.305,
+   "dE00": 6.61,
+   "pass_": false
+  },
+  "lattice": {
+   "a1": 18.405,
+   "a2": 178.551,
+   "contrast": 2.548,
+   "d1": 23.134,
+   "d2": 27.64,
+   "q1": 0.148,
+   "q2": 0.06
+  }
+ },
+ "LA1_paving_crop_3": {
+  "T1": {
+   "sides_ratio": 0.8077,
+   "box_w_over_h": 5.9641,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 20.76,
+   "f1_top": NaN,
+   "f1_bottom": NaN,
+   "f2_top": NaN,
+   "f2_bottom": NaN,
+   "top_bottom_ratio_min": 0,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    67.35,
+    8.55,
+    23.19
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.325,
+   "dE00": 1.38,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 2.319,
+   "a2": 161.557,
+   "contrast": 2.724,
+   "d1": 21.348,
+   "d2": 26.429,
+   "q1": 0.151,
+   "q2": 0.291
+  }
+ },
+ "LA1_T3_2x2": {
+  "vertical_seam": {
+   "seam_fine": 16.758,
+   "joints_fine_max": 7.486,
+   "seam_coarse": 1.581,
+   "joints_coarse_max": 1.472,
+   "n_joints": 54,
+   "pass_": false
+  },
+  "horizontal_seam": {
+   "seam_fine": 14.097,
+   "joints_fine_max": 7.636,
+   "seam_coarse": 1.671,
+   "joints_coarse_max": 1.76,
+   "n_joints": 23,
+   "pass_": false
+  },
+  "pass_": false
+ },
+ "LA1_T4_vs_itself": {
+  "stone_median_Lab": [
+   66.8,
+   8.89,
+   22.28
+  ],
+  "la1_paving_Lab": [
+   66.47,
+   8.95,
+   21.41
+  ],
+  "stone_share": 0.256,
+  "dE00": 0.58,
+  "pass_": true
+ },
+ "dummy_flat": {
+  "T1": {
+   "sides_ratio": 1.0,
+   "box_w_over_h": 1.0,
+   "pass_": true
+  },
+  "T2": {
+   "angle_apart": 90.0,
+   "f1_top": 40.01,
+   "f1_bottom": 40.01,
+   "f2_top": 40.0,
+   "f2_bottom": 39.99,
+   "top_bottom_ratio_min": 0.9999,
+   "pass_": true
+  },
+  "T3": {
+   "vertical_seam": {
+    "seam_fine": 33.941,
+    "joints_fine_max": 34.806,
+    "seam_coarse": 0.658,
+    "joints_coarse_max": 0.619,
+    "n_joints": 14,
+    "pass_": true
+   },
+   "horizontal_seam": {
+    "seam_fine": 34.576,
+    "joints_fine_max": 34.41,
+    "seam_coarse": 0.575,
+    "joints_coarse_max": 0.623,
+    "n_joints": 15,
+    "pass_": true
+   },
+   "pass_": true
+  },
+  "T4": {
+   "stone_median_Lab": [
+    67.94,
+    8.88,
+    21.47
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.452,
+   "dE00": 1.18,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 0.153,
+   "a2": 90.154,
+   "contrast": 106.313,
+   "d1": 40.003,
+   "d2": 40.003,
+   "q1": 0.954,
+   "q2": 0.913
+  }
+ },
+ "dummy_tilted": {
+  "T1": {
+   "sides_ratio": 0.9988,
+   "box_w_over_h": 2.4105,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 45.06,
+   "f1_top": 21.68,
+   "f1_bottom": 21.64,
+   "f2_top": 21.67,
+   "f2_bottom": 21.58,
+   "top_bottom_ratio_min": 0.9957,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    8.88,
+    21.53
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.81,
+   "dE00": 0.34,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 22.532,
+   "a2": 157.469,
+   "contrast": 73.479,
+   "d1": 22.292,
+   "d2": 22.319,
+   "q1": 0.814,
+   "q2": 0.774
+  }
+ },
+ "dummy_persp": {
+  "T1": {
+   "sides_ratio": 0.4035,
+   "box_w_over_h": 2.4671,
+   "pass_": false
+  },
+  "T2": {
+   "angle_apart": 89.71,
+   "f1_top": 34.73,
+   "f1_bottom": 46.68,
+   "f2_top": 33.3,
+   "f2_bottom": 38.67,
+   "top_bottom_ratio_min": 0.7438,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    8.88,
+    21.53
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.749,
+   "dE00": 0.34,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 0.182,
+   "a2": 90.469,
+   "contrast": 47.944,
+   "d1": 44.896,
+   "d2": 111.265,
+   "q1": 0.205,
+   "q2": 0.1
+  }
+ },
+ "dummy_offcol_T4": {
+  "stone_median_Lab": [
+   67.93,
+   8.86,
+   39.55
+  ],
+  "la1_paving_Lab": [
+   66.47,
+   8.95,
+   21.41
+  ],
+  "stone_share": 0.46,
+  "dE00": 8.39,
+  "pass_": false
+ },
+ "tolerance_spread_dummy": {
+  "shift1": {
+   "sides": 0.9999,
+   "box": 1.0002,
+   "angle": 89.99,
+   "tb": 0.9997,
+   "T3v": [
+    34.126,
+    34.806,
+    0.49,
+    0.658
+   ],
+   "T3pass": true,
+   "dE": 1.26
+  },
+  "resize_linear": {
+   "sides": 1.0,
+   "box": 1.0002,
+   "angle": 89.64,
+   "tb": 0.9996,
+   "T3v": [
+    25.142,
+    26.215,
+    0.482,
+    0.651
+   ],
+   "T3pass": true,
+   "dE": 0.6
+  },
+  "resize_lanczos": {
+   "sides": 0.9999,
+   "box": 1.0002,
+   "angle": 90.0,
+   "tb": 0.9997,
+   "T3v": [
+    29.091,
+    30.379,
+    0.487,
+    0.655
+   ],
+   "T3pass": true,
+   "dE": 0.87
+  },
+  "resize_area": {
+   "sides": 1.0,
+   "box": 1.0002,
+   "angle": 89.65,
+   "tb": 0.9996,
+   "T3v": [
+    25.077,
+    26.159,
+    0.486,
+    0.654
+   ],
+   "T3pass": true,
+   "dE": 0.57
+  }
+ },
+ "tolerance_spread_LA1crop0": {
+  "shift1": {
+   "sides": 0.496,
+   "box": 3.2164,
+   "angle": 25.08,
+   "tb": 0.5793,
+   "dE": 0.59
+  },
+  "lanczos_half": {
+   "sides": 0.4863,
+   "box": 3.8268,
+   "angle": 21.08,
+   "tb": 0,
+   "dE": 0.61
+  },
+  "area_half": {
+   "sides": 0.4688,
+   "box": 3.1029,
+   "angle": 26.92,
+   "tb": 0,
+   "dE": 1.41
+  }
+ }
+}

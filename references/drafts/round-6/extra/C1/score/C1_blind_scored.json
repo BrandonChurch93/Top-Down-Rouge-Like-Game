@@ -1,0 +1,13 @@
+{
+ "cells": 225,
+ "all_three": 163,
+ "per_reader": [
+  185,
+  190,
+  202
+ ],
+ "plate_cells": 180,
+ "plate_all_three": 118,
+ "other_cells": 45,
+ "other_all_three": 45
+}

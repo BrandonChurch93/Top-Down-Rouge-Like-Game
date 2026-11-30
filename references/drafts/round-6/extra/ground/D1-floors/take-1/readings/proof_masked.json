@@ -1,0 +1,615 @@
+{
+ "dummy_patchy": {
+  "paving": {
+   "paving_share": 0.101,
+   "patch_readings": [
+    {
+     "x": 801,
+     "y": 521,
+     "w": 121,
+     "h": 161,
+     "cy": 607.97,
+     "d1": 40.27,
+     "d2": 39.95,
+     "q1": 0.17,
+     "q2": 0.76
+    },
+    {
+     "x": 241,
+     "y": 681,
+     "w": 161,
+     "h": 201,
+     "cy": 777.99,
+     "d1": 40.18,
+     "d2": 39.91,
+     "q1": 0.15,
+     "q2": 0.77
+    },
+    {
+     "x": 241,
+     "y": 911,
+     "w": 321,
+     "h": 371,
+     "cy": 1108.85,
+     "d1": 40.08,
+     "d2": 40.02,
+     "q1": 0.37,
+     "q2": 0.66
+    },
+    {
+     "x": 361,
+     "y": 1521,
+     "w": 121,
+     "h": 152,
+     "cy": 1584.99,
+     "d1": 40.33,
+     "d2": 39.91,
+     "q1": 0.15,
+     "q2": 0.69
+    }
+   ],
+   "slabs_counted": 52,
+   "cell_area_px": 1606.2
+  },
+  "T1": {
+   "slabs_measured": 33,
+   "bbox_w_over_h_median": 1.0,
+   "rect_short_over_long_median": 1.0,
+   "slab_bbox_w_median_px": 37.0,
+   "slab_bbox_h_median_px": 37.0,
+   "lattice_sides_ratio": 0.9927,
+   "pass_": true,
+   "grid_sides_ratio": 0.999
+  },
+  "T2": {
+   "angle_apart": 89.64,
+   "grid_top_bottom_ratio_min": NaN,
+   "n_top": 8,
+   "n_bottom": 12,
+   "slab_w_top": 37.0,
+   "slab_w_bottom": 37.0,
+   "slab_h_top": 37.0,
+   "slab_h_bottom": 37.0,
+   "top_bottom_ratio_min": 1.0,
+   "pass_": true
+  },
+  "T4": {
+   "stone_median_Lab": [
+    68.66,
+    8.88,
+    21.31
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.073,
+   "dE00": 1.75,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 90.184,
+   "a2": 179.827
+  }
+ },
+ "dummy_patchy45": {
+  "paving": {
+   "paving_share": 0.174,
+   "patch_readings": [
+    {
+     "x": 554,
+     "y": 0,
+     "w": 223,
+     "h": 138,
+     "cy": 49.17,
+     "d1": 39.99,
+     "d2": 40.18,
+     "q1": 0.52,
+     "q2": 0.26
+    },
+    {
+     "x": 865,
+     "y": 150,
+     "w": 75,
+     "h": 149,
+     "cy": 223.96,
+     "d1": 39.94,
+     "d2": 40.04,
+     "q1": 0.1,
+     "q2": 0.18
+    },
+    {
+     "x": 427,
+     "y": 296,
+     "w": 251,
+     "h": 252,
+     "cy": 421.56,
+     "d1": 80.3,
+     "d2": 40.16,
+     "q1": 0.11,
+     "q2": 0.27
+    },
+    {
+     "x": 116,
+     "y": 325,
+     "w": 251,
+     "h": 251,
+     "cy": 449.92,
+     "d1": 40.01,
+     "d2": 40.12,
+     "q1": 0.23,
+     "q2": 0.4
+    },
+    {
+     "x": 596,
+     "y": 424,
+     "w": 266,
+     "h": 265,
+     "cy": 556.03,
+     "d1": 40.15,
+     "d2": 80.1,
+     "q1": 0.27,
+     "q2": 0.3
+    },
+    {
+     "x": 0,
+     "y": 579,
+     "w": 112,
+     "h": 224,
+     "cy": 690.19,
+     "d1": 40.07,
+     "d2": 40.07,
+     "q1": 0.63,
+     "q2": 0.6
+    },
+    {
+     "x": 201,
+     "y": 806,
+     "w": 647,
+     "h": 534,
+     "cy": 1066.6,
+     "d1": 39.99,
+     "d2": 120.07,
+     "q1": 0.87,
+     "q2": 0.16
+    }
+   ],
+   "slabs_counted": 166,
+   "cell_area_px": 1606.8
+  },
+  "T1": {
+   "slabs_measured": 162,
+   "bbox_w_over_h_median": 0.9986,
+   "rect_short_over_long_median": 1.0,
+   "slab_bbox_w_median_px": 47.12,
+   "slab_bbox_h_median_px": 47.17,
+   "lattice_sides_ratio": 0.9961,
+   "pass_": true,
+   "grid_sides_ratio": 0.999
+  },
+  "T2": {
+   "angle_apart": 89.62,
+   "grid_top_bottom_ratio_min": 0.9975,
+   "n_top": 63,
+   "n_bottom": 29,
+   "slab_w_top": 47.1,
+   "slab_w_bottom": 47.0,
+   "slab_h_top": 47.18,
+   "slab_h_bottom": 47.08,
+   "top_bottom_ratio_min": 0.9979,
+   "pass_": true
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    8.89,
+    21.53
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.142,
+   "dE00": 0.33,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 44.809,
+   "a2": 135.191
+  }
+ },
+ "dummy_patchy_persp": {
+  "paving": {
+   "paving_share": 0.19,
+   "patch_readings": [
+    {
+     "x": 218,
+     "y": 256,
+     "w": 134,
+     "h": 138,
+     "cy": 324.8,
+     "d1": 33.99,
+     "d2": 33.36,
+     "q1": 0.7,
+     "q2": 0.51
+    },
+    {
+     "x": 479,
+     "y": 256,
+     "w": 164,
+     "h": 138,
+     "cy": 324.79,
+     "d1": 34.02,
+     "d2": 32.22,
+     "q1": 0.71,
+     "q2": 0.71
+    },
+    {
+     "x": 676,
+     "y": 428,
+     "w": 175,
+     "h": 147,
+     "cy": 501.13,
+     "d1": 36.14,
+     "d2": 33.13,
+     "q1": 0.71,
+     "q2": 0.69
+    },
+    {
+     "x": 185,
+     "y": 574,
+     "w": 371,
+     "h": 619,
+     "cy": 956.26,
+     "d1": 41.24,
+     "d2": 107.93,
+     "q1": 0.44,
+     "q2": 0.1
+    },
+    {
+     "x": 717,
+     "y": 611,
+     "w": 166,
+     "h": 196,
+     "cy": 709.03,
+     "d1": 38.85,
+     "d2": 36.07,
+     "q1": 0.73,
+     "q2": 0.09
+    },
+    {
+     "x": 361,
+     "y": 1479,
+     "w": 280,
+     "h": 194,
+     "cy": 1565.35,
+     "d1": 50.78,
+     "d2": 39.28,
+     "q1": 0.65,
+     "q2": 0.71
+    }
+   ],
+   "slabs_counted": 204,
+   "cell_area_px": 1301.7
+  },
+  "T1": {
+   "slabs_measured": 204,
+   "bbox_w_over_h_median": 0.8904,
+   "rect_short_over_long_median": 0.8857,
+   "slab_bbox_w_median_px": 32.69,
+   "slab_bbox_h_median_px": 36.96,
+   "lattice_sides_ratio": 0.9258,
+   "pass_": false,
+   "grid_sides_ratio": 0.851
+  },
+  "T2": {
+   "angle_apart": 89.84,
+   "grid_top_bottom_ratio_min": 0.7225,
+   "n_top": 65,
+   "n_bottom": 52,
+   "slab_w_top": 30.12,
+   "slab_w_bottom": 35.73,
+   "slab_h_top": 31.62,
+   "slab_h_bottom": 43.88,
+   "top_bottom_ratio_min": 0.7205,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    8.88,
+    21.53
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.156,
+   "dE00": 0.34,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 0.179,
+   "a2": 90.34
+  }
+ },
+ "dummy_patchy_tilt044": {
+  "paving": {
+   "paving_share": 0.172,
+   "patch_readings": [
+    {
+     "x": 429,
+     "y": 129,
+     "w": 248,
+     "h": 113,
+     "cy": 185.18,
+     "d1": 22.95,
+     "d2": 22.38,
+     "q1": 0.3,
+     "q2": 0.69
+    },
+    {
+     "x": 118,
+     "y": 142,
+     "w": 247,
+     "h": 113,
+     "cy": 197.68,
+     "d1": 22.97,
+     "d2": 22.46,
+     "q1": 0.28,
+     "q2": 0.65
+    },
+    {
+     "x": 598,
+     "y": 185,
+     "w": 262,
+     "h": 119,
+     "cy": 244.38,
+     "d1": 22.67,
+     "d2": 22.65,
+     "q1": 0.64,
+     "q2": 0.43
+    },
+    {
+     "x": 0,
+     "y": 254,
+     "w": 110,
+     "h": 100,
+     "cy": 303.38,
+     "d1": 22.69,
+     "d2": 22.69,
+     "q1": 0.52,
+     "q2": 0.44
+    },
+    {
+     "x": 203,
+     "y": 354,
+     "w": 643,
+     "h": 236,
+     "cy": 468.76,
+     "d1": 22.29,
+     "d2": 22.53,
+     "q1": 0.85,
+     "q2": 0.31
+    }
+   ],
+   "slabs_counted": 156,
+   "cell_area_px": 721.6
+  },
+  "T1": {
+   "slabs_measured": 5,
+   "bbox_w_over_h_median": 1.7929,
+   "rect_short_over_long_median": 0.3037,
+   "slab_bbox_w_median_px": 25.75,
+   "slab_bbox_h_median_px": 14.0,
+   "lattice_sides_ratio": 0.9931,
+   "pass_": false,
+   "grid_sides_ratio": 1.0
+  },
+  "T2": {
+   "angle_apart": 45.12,
+   "grid_top_bottom_ratio_min": 1.0,
+   "n_top": 5,
+   "n_bottom": 0,
+   "slab_w_top": 25.75,
+   "slab_w_bottom": NaN,
+   "slab_h_top": 14.0,
+   "slab_h_bottom": NaN,
+   "top_bottom_ratio_min": 0.0,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    66.08,
+    8.88,
+    21.55
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.137,
+   "dE00": 0.34,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 22.55,
+   "a2": 157.427
+  }
+ },
+ "LA1_whole_masked": {
+  "paving": {
+   "paving_share": 0.137,
+   "patch_readings": [
+    {
+     "x": 201,
+     "y": 0,
+     "w": 133,
+     "h": 132,
+     "cy": 61.17,
+     "d1": 21.16,
+     "d2": 19.65,
+     "q1": 0.08,
+     "q2": 0.38
+    },
+    {
+     "x": 778,
+     "y": 0,
+     "w": 355,
+     "h": 203,
+     "cy": 98.8,
+     "d1": 35.44,
+     "d2": 14.73,
+     "q1": 0.08,
+     "q2": 0.15
+    },
+    {
+     "x": 0,
+     "y": 35,
+     "w": 217,
+     "h": 167,
+     "cy": 122.22,
+     "d1": 32.9,
+     "d2": 42.11,
+     "q1": 0.08,
+     "q2": 0.08
+    },
+    {
+     "x": 1028,
+     "y": 100,
+     "w": 577,
+     "h": 149,
+     "cy": 172.05,
+     "d1": 26.97,
+     "d2": 21.83,
+     "q1": 0.06,
+     "q2": 0.11
+    },
+    {
+     "x": 1491,
+     "y": 254,
+     "w": 174,
+     "h": 172,
+     "cy": 345.65,
+     "d1": 28.84,
+     "d2": 33.12,
+     "q1": 0.26,
+     "q2": 0.07
+    },
+    {
+     "x": 307,
+     "y": 272,
+     "w": 217,
+     "h": 85,
+     "cy": 313.07,
+     "d1": 23.93,
+     "d2": 24.66,
+     "q1": 0.21,
+     "q2": 0.13
+    },
+    {
+     "x": 634,
+     "y": 344,
+     "w": 159,
+     "h": 82,
+     "cy": 384.48,
+     "d1": 13.72,
+     "d2": 16.03,
+     "q1": 0.11,
+     "q2": 0.14
+    },
+    {
+     "x": 1235,
+     "y": 346,
+     "w": 187,
+     "h": 172,
+     "cy": 431.47,
+     "d1": 33.63,
+     "d2": 45.6,
+     "q1": 0.06,
+     "q2": 0.13
+    },
+    {
+     "x": 636,
+     "y": 626,
+     "w": 189,
+     "h": 118,
+     "cy": 676.28,
+     "d1": 18.85,
+     "d2": 29.97,
+     "q1": 0.13,
+     "q2": 0.16
+    },
+    {
+     "x": 0,
+     "y": 667,
+     "w": 129,
+     "h": 134,
+     "cy": 739.18,
+     "d1": 38.03,
+     "d2": 27.99,
+     "q1": 0.12,
+     "q2": 0.06
+    },
+    {
+     "x": 730,
+     "y": 721,
+     "w": 262,
+     "h": 107,
+     "cy": 777.64,
+     "d1": 22.83,
+     "d2": 24.61,
+     "q1": 0.29,
+     "q2": 0.08
+    }
+   ],
+   "slabs_counted": 64,
+   "cell_area_px": 993.6
+  },
+  "T1": {
+   "slabs_measured": 49,
+   "bbox_w_over_h_median": 1.388,
+   "rect_short_over_long_median": 0.5079,
+   "slab_bbox_w_median_px": 18.68,
+   "slab_bbox_h_median_px": 14.32,
+   "lattice_sides_ratio": 0.9142,
+   "pass_": false,
+   "grid_sides_ratio": 0.8915
+  },
+  "T2": {
+   "angle_apart": 42.01,
+   "grid_top_bottom_ratio_min": 0.9237,
+   "n_top": 27,
+   "n_bottom": 14,
+   "slab_w_top": 17.68,
+   "slab_w_bottom": 18.73,
+   "slab_h_top": 15.09,
+   "slab_h_bottom": 13.09,
+   "top_bottom_ratio_min": 0.8675,
+   "pass_": false
+  },
+  "T4": {
+   "stone_median_Lab": [
+    68.94,
+    8.5,
+    20.89
+   ],
+   "la1_paving_Lab": [
+    66.47,
+    8.95,
+    21.41
+   ],
+   "stone_share": 0.107,
+   "dE00": 2.01,
+   "pass_": true
+  },
+  "lattice": {
+   "a1": 18.494,
+   "a2": 156.48
+  }
+ }
+}

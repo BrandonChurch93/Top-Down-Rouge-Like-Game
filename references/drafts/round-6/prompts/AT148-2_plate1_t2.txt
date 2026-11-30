@@ -1,0 +1,5 @@
+BY CODE: AT148-2_plate1 take 2, by knight_builder_b.
+B8, LR230 and LR164: true 8.00 L arena radius at 96.4 pixels per L, without vertical scaling.
+Replay in a scratch copy with the supplied kbb_arena_b8.py and kbb_arena.py, argument AT148-2.
+Archive input: the author's unchanged clean WebP from kbb-B8-plates.tar; original procedure record: tests/boxes/AT148-2_plate1_t2_record.json.
+Plate caption: Glacier Draws In, the tell: the old 8 L rim, the future 6.25 L rim and hollow brackets pointing inward between them; nothing hurts.

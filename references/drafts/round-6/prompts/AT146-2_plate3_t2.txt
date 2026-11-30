@@ -1,0 +1,5 @@
+BY CODE: AT146-2_plate3 take 2, by knight_builder_b.
+B8, LR230 and LR164: true 8.00 L arena radius at 96.4 pixels per L, without vertical scaling.
+Replay in a scratch copy with the supplied kbb_arena_b8.py and kbb_arena.py, argument AT146-2.
+Archive input: the author's unchanged clean WebP from kbb-B8-plates.tar; original procedure record: tests/boxes/AT146-2_plate3_t2_record.json.
+Plate caption: The Two Sand Glasses, 0.30 to 0.35 s: both disks are off.

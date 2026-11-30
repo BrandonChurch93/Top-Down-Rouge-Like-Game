@@ -1,0 +1,4710 @@
+{
+  "proof": {
+    "mixed_dummy_full": {
+      "body_px": 409600,
+      "danger_px": 0,
+      "percent": 0.0
+    },
+    "mixed_dummy_96": {
+      "body_px": 9216,
+      "danger_px": 960,
+      "percent": 10.416666666666666
+    },
+    "solid_dummy_full": {
+      "body_px": 409600,
+      "danger_px": 0,
+      "percent": 0.0
+    },
+    "solid_dummy_96": {
+      "body_px": 9216,
+      "danger_px": 0,
+      "percent": 0.0
+    },
+    "earlier_EN1-1_full_unmodified": {
+      "body_px": 85525,
+      "danger_px": 831,
+      "percent": 0.971645717626425
+    }
+  },
+  "pass_rows": 89,
+  "records": [
+    {
+      "pic": "EN95-1",
+      "take": 1,
+      "name": "Relic Stag",
+      "stored_source": "EN95-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN95-1 - Clean - 1455x1081.webp",
+      "source_bounds": [
+        0,
+        0,
+        1455,
+        1075
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 717790,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #22 Relic Stag (1.4x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1075,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        137,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6360,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6360,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN97-1",
+      "take": 2,
+      "name": "Gloom Piper",
+      "stored_source": "EN97-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN97-1 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        76,
+        4,
+        1457,
+        1021
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 529805,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #80 Gloom Piper (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1017,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        102,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2889,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2889,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN98-1_c",
+      "take": 2,
+      "name": "Huntsman of the Glade and Armillary Countess, game-size plates",
+      "stored_source": "EN32-1",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN32-1 - Clean - 1448x1086.webp",
+      "source_bounds": [
+        289,
+        10,
+        1264,
+        1060
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 391184,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1050,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        121,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6011,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6011,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN98-1_c",
+      "take": 2,
+      "name": "Huntsman of the Glade and Armillary Countess, game-size plates",
+      "stored_source": "EN32-2",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN32-2 - Clean - 1229x1280.webp",
+      "source_bounds": [
+        109,
+        10,
+        1052,
+        1255
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 635961,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1245,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        99,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6970,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6970,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN98-2_c",
+      "take": 1,
+      "name": "Giant Redcap Cutthroat",
+      "stored_source": "EN98-2_c",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN98-2_c - Clean - 1330x1183.webp",
+      "source_bounds": [
+        119,
+        5,
+        1305,
+        1166
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 671618,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "long",
+      "source_plan": "EN98-2 existing 178px test; BALANCE-feel.md Giant row",
+      "native_axis_px": 1186,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        178,
+        175
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 15171,
+        "danger_px": 1,
+        "percent": 0.006591523301034869
+      },
+      "small": {
+        "body_px": 15171,
+        "danger_px": 1,
+        "percent": 0.006591523301034869
+      },
+      "tolerance_screening_pp": 0.006591523301034869,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.006468723720809884,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0065919578114700065,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN99-1_c",
+      "take": 2,
+      "name": "Briar Boggart",
+      "stored_source": "EN99-1_c",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN99-1_c take 2 - Clean - 1161x1024.webp",
+      "source_bounds": [
+        13,
+        139,
+        1112,
+        933
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 485668,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "core-long",
+      "source_plan": "EN99-1 entry: 1.85 L drawn body length excluding slab; LA7 card gives 1.60 L hunched height",
+      "native_axis_px": 857,
+      "axis_ruler": "WORKING PICK: torso/weight-bearing limb span across pose, without the dragged slab",
+      "final_wh": [
+        229,
+        165
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 21020,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 21020,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN102-1_c",
+      "take": 1,
+      "name": "Judicator Game Size plate",
+      "stored_source": "EN38-1",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-1 - Clean - 1199x1312.webp",
+      "source_bounds": [
+        171,
+        5,
+        1074,
+        1297
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 639758,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1292,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        91,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN102-1_plate1",
+      "take": 1,
+      "name": "Judicator Game Size plate",
+      "stored_source": "EN38-1",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-1 - Clean - 1199x1312.webp",
+      "source_bounds": [
+        171,
+        5,
+        1074,
+        1297
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 639758,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1292,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        91,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN102-2_c",
+      "take": 1,
+      "name": "Chime Caller Game Size plate",
+      "stored_source": "EN38-2",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-2 - Clean - 1241x1268.webp",
+      "source_bounds": [
+        5,
+        7,
+        1235,
+        1218
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 679058,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1230,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        130,
+        128
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 7576,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 7576,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN102-2_plate1",
+      "take": 1,
+      "name": "Chime Caller Game Size plate",
+      "stored_source": "EN38-2",
+      "source_path": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-2 - Clean - 1241x1268.webp",
+      "source_bounds": [
+        5,
+        7,
+        1235,
+        1218
+      ],
+      "inherited_plate": true,
+      "full": {
+        "body_px": 679058,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "EN98-1 / EN102 entry and LR175/LR181: 1.35 L longest side before the code rim",
+      "native_axis_px": 1230,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        130,
+        128
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 7576,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 7576,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN103-1",
+      "take": 1,
+      "name": "Treasury Chariot",
+      "stored_source": "EN103-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN103-1 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        141,
+        33,
+        1390,
+        998
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 683847,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA8-dawnreach-terrace.md, Treasury Chariot whole rig length (horse core 1.60 L)",
+      "native_axis_px": 1249,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        179
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 23447,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 23447,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN105-1",
+      "take": 1,
+      "name": "Elite Root Creeper",
+      "stored_source": "EN105-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN105-1 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        83,
+        2,
+        1474,
+        914
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 783805,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "width",
+      "source_plan": "EN105-1 entry: 1.35 L worm body across, excluding loose clods",
+      "native_axis_px": 1391,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        130,
+        85
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6828,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6828,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN105-1_c",
+      "take": 1,
+      "name": "Elite Root Creeper",
+      "stored_source": "EN105-1_c",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN105-1_c - Clean - 1567x1088.webp",
+      "source_bounds": [
+        88,
+        56,
+        1511,
+        1000
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 892844,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "width",
+      "source_plan": "EN105-1 entry: 1.35 L worm body across, excluding loose clods",
+      "native_axis_px": 1423,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        130,
+        86
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 7428,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 7428,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN105-2",
+      "take": 1,
+      "name": "Elite Ring-Weaver",
+      "stored_source": "EN105-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN105-2 - Clean - 1024x1536.webp",
+      "source_bounds": [
+        85,
+        22,
+        975,
+        1455
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 467219,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "height",
+      "source_plan": "EN105-2 entry: 1.35 L height",
+      "native_axis_px": 1433,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        81,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3820,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3820,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN105-2_c",
+      "take": 1,
+      "name": "Elite Ring-Weaver",
+      "stored_source": "EN105-2_c",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN105-2_c - Clean - 1070x1613.webp",
+      "source_bounds": [
+        59,
+        90,
+        994,
+        1556
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 668577,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "height",
+      "source_plan": "EN105-2 entry: 1.35 L height",
+      "native_axis_px": 1466,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        83,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 5267,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 5267,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN107-1",
+      "take": 1,
+      "name": "Reliquary Hart",
+      "stored_source": "EN107-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN107-1 - Clean - 1414x1112.webp",
+      "source_bounds": [
+        50,
+        5,
+        1394,
+        1098
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 522401,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.75,
+      "axis": "height",
+      "source_plan": "LA2-blackwood-weald.md, Reliquary Hart crown height",
+      "native_axis_px": 1093,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        207,
+        169
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 12399,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 12399,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN111-1",
+      "take": 1,
+      "name": "Giant Sandstone Golem",
+      "stored_source": "EN111-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN111-1 - Clean - 1315x1197.webp",
+      "source_bounds": [
+        63,
+        33,
+        1271,
+        1087
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 881133,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "height",
+      "source_plan": "BALANCE-feel.md Giant row; LA4 Giant Sandstone Golem card",
+      "native_axis_px": 1054,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        204,
+        178
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 25116,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 25116,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN114-1",
+      "take": 2,
+      "name": "Basalt Behemoth",
+      "stored_source": "EN114-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN114-1 take 2 - Clean - 1312x1199.webp",
+      "source_bounds": [
+        172,
+        8,
+        1263,
+        1164
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 685818,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Basalt Behemoth core height",
+      "native_axis_px": 1156,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        168,
+        178
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 16253,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 16253,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN114-2",
+      "take": 2,
+      "name": "Ruin Arbalester",
+      "stored_source": "EN114-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN114-2 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        263,
+        10,
+        1475,
+        1004
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 520211,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.75,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Ruin Arbalester core height",
+      "native_axis_px": 994,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        206,
+        169
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 15028,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 15028,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN115-1",
+      "take": 2,
+      "name": "Marshal of Ruin",
+      "stored_source": "EN115-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN115-1 take 2 - Clean - 1024x1536.webp",
+      "source_bounds": [
+        13,
+        6,
+        1021,
+        1509
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 700290,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.45,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Marshal of Ruin total with standard; core 1.75 L",
+      "native_axis_px": 1503,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        158,
+        236
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 17245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 17245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN115-2",
+      "take": 2,
+      "name": "Ashen Tithe-Rider",
+      "stored_source": "EN115-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN115-2 take 2 - Clean - 1350x1165.webp",
+      "source_bounds": [
+        32,
+        23,
+        1335,
+        1119
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 726691,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.7,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Ashen Tithe-Rider rig crown-to-paw",
+      "native_axis_px": 1096,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        195,
+        164
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 16256,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 16256,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN118-1",
+      "take": 2,
+      "name": "Hollowmoon Owl",
+      "stored_source": "EN118-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN118-1 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        12,
+        11,
+        1527,
+        1005
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 548380,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA2-blackwood-weald.md, Hollowmoon Owl wingspan; body core 1.60 L",
+      "native_axis_px": 1515,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        152
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 12776,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 12776,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN118-2",
+      "take": 1,
+      "name": "Reliquary Hart",
+      "stored_source": "EN118-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN118-2 - Clean - 1414x1112.webp",
+      "source_bounds": [
+        40,
+        5,
+        1383,
+        1084
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 553582,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.75,
+      "axis": "height",
+      "source_plan": "LA2-blackwood-weald.md, Reliquary Hart crown height",
+      "native_axis_px": 1079,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        210,
+        169
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 13505,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 13505,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN119-2",
+      "take": 1,
+      "name": "Drowned Bell-Captain",
+      "stored_source": "EN119-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN119-2 - Clean - 1240x1269.webp",
+      "source_bounds": [
+        192,
+        7,
+        942,
+        1224
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 383636,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.3,
+      "axis": "height",
+      "source_plan": "LA3-blighted-mire.md / LR191, Drowned Bell-Captain with tall boathook; 1.70 L crown-to-boot",
+      "native_axis_px": 1217,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        137,
+        222
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 12767,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 12767,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN120-1",
+      "take": 2,
+      "name": "Giant Dune Scorpion",
+      "stored_source": "EN120-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN120-1 take 2 - Clean - 1440x1092.webp",
+      "source_bounds": [
+        239,
+        84,
+        1308,
+        948
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 397670,
+        "danger_px": 34,
+        "percent": 0.00854980260014585
+      },
+      "l": 1.6,
+      "axis": "width",
+      "source_plan": "LA4-scorched-wastes.md, Giant Dune Scorpion 1.60 L across; card gives no separate carapace span",
+      "native_axis_px": 1069,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        154,
+        125
+      ],
+      "excluded_boxes_native": [
+        [
+          777,
+          211,
+          875,
+          372,
+          "Card-named stinger bulb, including venom at its tip"
+        ],
+        [
+          808,
+          372,
+          868,
+          435,
+          "Separately visible drops from that bulb"
+        ]
+      ],
+      "excluded_boxes": [
+        [
+          77,
+          18,
+          92,
+          42,
+          "Card-named stinger bulb, including venom at its tip"
+        ],
+        [
+          81,
+          41,
+          91,
+          51,
+          "Separately visible drops from that bulb"
+        ]
+      ],
+      "raw_small": {
+        "body_px": 8506,
+        "danger_px": 16,
+        "percent": 0.1881025158711498
+      },
+      "small": {
+        "body_px": 8276,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN121-1",
+      "take": 1,
+      "name": "Great Roc",
+      "stored_source": "EN121-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN121-1 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        5,
+        7,
+        1532,
+        961
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 648343,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA4-scorched-wastes.md, Great Roc wingspan; core 1.60 L",
+      "native_axis_px": 1527,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        145
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 14901,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 14901,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN121-2",
+      "take": 1,
+      "name": "Gold-Thief on a Sand Strider",
+      "stored_source": "EN121-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN121-2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        12,
+        25,
+        1517,
+        1007
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 616823,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.8,
+      "axis": "core-long",
+      "source_plan": "LA4-scorched-wastes.md, Gold-Thief Sand Strider nose to tail, without the separate sledge",
+      "native_axis_px": 1241,
+      "axis_ruler": "WORKING PICK: horizontal nose-to-tail extent from native pose; sledge stays in image but does not set scale",
+      "final_wh": [
+        210,
+        137
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 12010,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 12010,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN122-3",
+      "take": 1,
+      "name": "Icebound Mortarman",
+      "stored_source": "EN122-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN122-3 - Clean - 1350x1165.webp",
+      "source_bounds": [
+        244,
+        6,
+        1186,
+        1136
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 679710,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "height",
+      "source_plan": "BALANCE-feel.md Boss row; LA5 Icebound Mortarman card names boss tier, no crown-to-boot L",
+      "native_axis_px": 1130,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        149,
+        178
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 16945,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 16945,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN123-1",
+      "take": 1,
+      "name": "Crag Wyvern Matriarch",
+      "stored_source": "EN123-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN123-1 - Clean - 1681x936.webp",
+      "source_bounds": [
+        14,
+        2,
+        1681,
+        936
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 666920,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA5-frostpeak-pass.md, Crag Wyvern Matriarch wingspan; core 1.60 L",
+      "native_axis_px": 1667,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 12822,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 12822,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN124-1",
+      "take": 1,
+      "name": "Basalt Behemoth",
+      "stored_source": "EN124-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN124-1 - Clean - 1312x1199.webp",
+      "source_bounds": [
+        169,
+        5,
+        1263,
+        1162
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 701076,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.85,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Basalt Behemoth core height",
+      "native_axis_px": 1157,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        169,
+        178
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 16649,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 16649,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN124-2",
+      "take": 2,
+      "name": "Ruin Arbalester",
+      "stored_source": "EN124-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN124-2 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        262,
+        11,
+        1474,
+        1005
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 535826,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.75,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Ruin Arbalester core height",
+      "native_axis_px": 994,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        206,
+        169
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 15477,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 15477,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN125-1",
+      "take": 2,
+      "name": "Ember Wyrm",
+      "stored_source": "EN125-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN125-1 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        15,
+        11,
+        1530,
+        1007
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 599624,
+        "danger_px": 8,
+        "percent": 0.0013341694128320414
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA6-ashen-citadel.md, Ember Wyrm wingspan; 1.35 L core height",
+      "native_axis_px": 1515,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        152
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 13954,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 13954,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN125-2",
+      "take": 2,
+      "name": "Marshal of Ruin",
+      "stored_source": "EN125-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN125-2 take 2 - Clean - 1024x1536.webp",
+      "source_bounds": [
+        12,
+        5,
+        1023,
+        1509
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 710098,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.45,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Marshal of Ruin total with standard; core 1.75 L",
+      "native_axis_px": 1504,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        159,
+        236
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 17517,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 17517,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN125-3",
+      "take": 2,
+      "name": "Ashen Tithe-Rider",
+      "stored_source": "EN125-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN125-3 take 2 - Clean - 1350x1165.webp",
+      "source_bounds": [
+        51,
+        43,
+        1315,
+        1093
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 714026,
+        "danger_px": 8,
+        "percent": 0.001120407380123413
+      },
+      "l": 1.7,
+      "axis": "height",
+      "source_plan": "LA6-ashen-citadel.md, Ashen Tithe-Rider rig crown-to-paw",
+      "native_axis_px": 1050,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        197,
+        164
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 17373,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 17373,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN127-1",
+      "take": 2,
+      "name": "Death's-Head Moth",
+      "stored_source": "EN127-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN127-1 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        107,
+        16,
+        1435,
+        992
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 510476,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 3.2,
+      "axis": "wingspan",
+      "source_plan": "LA7-gloaming-glade.md, Death's-Head Moth wingspan; 1.60 L body length",
+      "native_axis_px": 982.2840729646389,
+      "axis_ruler": "WORKING PICK: native screen distance between visible wing tips, not a flattened wing span",
+      "final_wh": [
+        417,
+        307
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 50416,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 50416,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN128-1",
+      "take": 1,
+      "name": "Gold-Seam Titan",
+      "stored_source": "EN128-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN128-1 - Clean - 1199x1312.webp",
+      "source_bounds": [
+        125,
+        9,
+        1150,
+        1262
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 683028,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.2,
+      "axis": "height",
+      "source_plan": "LA8-dawnreach-terrace.md, Gold-Seam Titan height",
+      "native_axis_px": 1253,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        173,
+        212
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 19481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 19481,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN128-2",
+      "take": 2,
+      "name": "Arbiter of Rays",
+      "stored_source": "EN128-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN128-2 take 2 - Clean - 1024x1536.webp",
+      "source_bounds": [
+        47,
+        13,
+        939,
+        1475
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 723313,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.3,
+      "axis": "height",
+      "source_plan": "LA8-dawnreach-terrace.md, Arbiter of Rays height",
+      "native_axis_px": 1462,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        135,
+        222
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 16622,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 16622,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN128-3",
+      "take": 1,
+      "name": "Smoke-Chain Bearer",
+      "stored_source": "EN128-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN128-3 - Clean - 1024x1536.webp",
+      "source_bounds": [
+        46,
+        18,
+        964,
+        1511
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 726790,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "height",
+      "source_plan": "LA8-dawnreach-terrace.md, Smoke-Chain Bearer height",
+      "native_axis_px": 1493,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        142,
+        231
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 17398,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 17398,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN129-2",
+      "take": 2,
+      "name": "Treasury Chariot",
+      "stored_source": "EN129-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN129-2 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        81,
+        28,
+        1456,
+        973
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 716911,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.4,
+      "axis": "width",
+      "source_plan": "LA8-dawnreach-terrace.md, Treasury Chariot whole rig length (horse core 1.60 L)",
+      "native_axis_px": 1375,
+      "axis_ruler": "alpha bounding width",
+      "final_wh": [
+        231,
+        159
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 20273,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 20273,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN130-1",
+      "take": 1,
+      "name": "Briar Thrall, tougher",
+      "stored_source": "EN130-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN130-1 - Clean - 1299x1211.webp",
+      "source_bounds": [
+        2,
+        0,
+        1294,
+        1183
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 707081,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #13 Briar Thrall (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1183,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        58,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1419,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1419,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN130-2",
+      "take": 1,
+      "name": "Barkskin Treant, tougher",
+      "stored_source": "EN130-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN130-2 - Clean - 1356x1160.webp",
+      "source_bounds": [
+        3,
+        6,
+        1356,
+        1130
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 1044820,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #15 Barkskin Treant (1.4x, Heavy); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1124,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        122,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 8471,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 8471,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN130-3",
+      "take": 1,
+      "name": "Thorn Archer, tougher",
+      "stored_source": "EN130-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN130-3 - Clean - 1202x1309.webp",
+      "source_bounds": [
+        60,
+        2,
+        1186,
+        1240
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 503088,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #16 Thorn Archer (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1238,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        61,
+        67
+      ],
+      "excluded_boxes_native": [
+        [
+          1044,
+          386,
+          1176,
+          453,
+          "LR199 / Thorn Archer nocked arrowhead"
+        ]
+      ],
+      "excluded_boxes": [
+        [
+          53,
+          20,
+          61,
+          25,
+          "LR199 / Thorn Archer nocked arrowhead"
+        ]
+      ],
+      "raw_small": {
+        "body_px": 1497,
+        "danger_px": 3,
+        "percent": 0.20040080160320642
+      },
+      "small": {
+        "body_px": 1477,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN131-1",
+      "take": 1,
+      "name": "Coven Hexer, tougher",
+      "stored_source": "EN131-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN131-1 - Clean - 1119x1406.webp",
+      "source_bounds": [
+        17,
+        0,
+        1106,
+        1368
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 731741,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #19 Coven Hexer (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1368,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        54,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1777,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1777,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN131-2",
+      "take": 2,
+      "name": "Root Creeper, tougher",
+      "stored_source": "EN131-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN131-2 take 2 - Clean - 1559x1009.webp",
+      "source_bounds": [
+        0,
+        3,
+        1559,
+        993
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 992827,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #21 Root Creeper (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 990,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        118,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 5695,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 5695,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN131-3",
+      "take": 1,
+      "name": "Relic Stag, tougher",
+      "stored_source": "EN131-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN131-3 - Clean - 1455x1081.webp",
+      "source_bounds": [
+        1,
+        0,
+        1454,
+        1079
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 714438,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #22 Relic Stag (1.4x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1079,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        136,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN132-1",
+      "take": 1,
+      "name": "Bog Drowned, tougher",
+      "stored_source": "EN132-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN132-1 - Clean - 1239x1270.webp",
+      "source_bounds": [
+        24,
+        0,
+        1215,
+        1186
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 623393,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #25 Bog Drowned (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1186,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        53,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1245,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN132-2",
+      "take": 1,
+      "name": "Bloat Corpse, tougher",
+      "stored_source": "EN132-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN132-2 - Clean - 1218x1291.webp",
+      "source_bounds": [
+        76,
+        2,
+        1204,
+        1268
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 883189,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #29 Bloat Corpse (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1266,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        60,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2480,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2480,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN133-1",
+      "take": 1,
+      "name": "Swamp Hag, tougher",
+      "stored_source": "EN133-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN133-1 - Clean - 1317x1194.webp",
+      "source_bounds": [
+        155,
+        3,
+        1290,
+        1123
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 745380,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #31 Swamp Hag (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1120,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        76,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3347,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3347,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN133-2",
+      "take": 1,
+      "name": "Plague Mosquito, tougher",
+      "stored_source": "EN133-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN133-2 - Clean - 1321x1191.webp",
+      "source_bounds": [
+        3,
+        2,
+        1311,
+        1180
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 492542,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #32 Plague Mosquito (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1178,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        75,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1594,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1594,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN133-3",
+      "take": 1,
+      "name": "Mud Lurker, tougher",
+      "stored_source": "EN133-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN133-3 - Clean - 1496x1051.webp",
+      "source_bounds": [
+        2,
+        2,
+        1494,
+        1050
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 1017979,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #33 Mud Lurker (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1048,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        107,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 5217,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 5217,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN133-4",
+      "take": 1,
+      "name": "Sunken Peddler, tougher",
+      "stored_source": "EN133-4",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN133-4 - Clean - 1283x1226.webp",
+      "source_bounds": [
+        125,
+        1,
+        1162,
+        1141
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 607293,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #34 Sunken Peddler (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1140,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        61,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2098,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2098,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN134-1",
+      "take": 1,
+      "name": "Sand Skitterer, tougher",
+      "stored_source": "EN134-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN134-1 - Clean - 1787x880.webp",
+      "source_bounds": [
+        1,
+        6,
+        1786,
+        879
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 585853,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #37 Sand Skitterer (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 873,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        108,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2154,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2154,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN134-2",
+      "take": 1,
+      "name": "Jackal Raider, tougher",
+      "stored_source": "EN134-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN134-2 - Clean - 1544x1018.webp",
+      "source_bounds": [
+        1,
+        0,
+        1543,
+        1018
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 751317,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #38 Jackal Raider (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1018,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        102,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3277,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3277,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN134-3",
+      "take": 1,
+      "name": "Sun-Cult Archer, tougher",
+      "stored_source": "EN134-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN134-3 - Clean - 1230x1278.webp",
+      "source_bounds": [
+        2,
+        0,
+        1217,
+        1197
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 596580,
+        "danger_px": 1,
+        "percent": 0.0001676221127091086
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #40 Sun-Cult Archer (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1197,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        68,
+        67
+      ],
+      "excluded_boxes_native": [
+        [
+          1080,
+          343,
+          1200,
+          412,
+          "LR199 / Sun-Cult Archer nocked arrowhead"
+        ]
+      ],
+      "excluded_boxes": [
+        [
+          60,
+          19,
+          68,
+          24,
+          "LR199 / Sun-Cult Archer nocked arrowhead"
+        ]
+      ],
+      "raw_small": {
+        "body_px": 1907,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1889,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN134-4",
+      "take": 1,
+      "name": "Cinder Scarab, tougher",
+      "stored_source": "EN134-4",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN134-4 - Clean - 1349x1166.webp",
+      "source_bounds": [
+        4,
+        4,
+        1334,
+        1150
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 731976,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #41 Cinder Scarab (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1146,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        78,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2515,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2515,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN135-1",
+      "take": 1,
+      "name": "Dune Scorpion, tougher",
+      "stored_source": "EN135-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN135-1 - Clean - 1360x1157.webp",
+      "source_bounds": [
+        0,
+        0,
+        1360,
+        1111
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 698197,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #42 Dune Scorpion (1.4x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1111,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        124,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 5783,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 5783,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN135-2",
+      "take": 1,
+      "name": "Sand Wraith, tougher",
+      "stored_source": "EN135-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN135-2 - Clean - 1319x1193.webp",
+      "source_bounds": [
+        5,
+        3,
+        1313,
+        1184
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 656892,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #43 Sand Wraith (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1181,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        83,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2641,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2641,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN135-3",
+      "take": 2,
+      "name": "Dune Wyrmling, tougher",
+      "stored_source": "EN135-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN135-3 take 2 - Clean - 1334x1179.webp",
+      "source_bounds": [
+        1,
+        0,
+        1317,
+        1155
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 794945,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #46 Dune Wyrmling (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1155,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        86,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3378,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3378,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN136-1",
+      "take": 1,
+      "name": "Frost Draugr, tougher",
+      "stored_source": "EN136-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN136-1 - Clean - 1387x1134.webp",
+      "source_bounds": [
+        1,
+        0,
+        1386,
+        1117
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 609542,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #49 Frost Draugr (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1117,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        66,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1385,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1385,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN137-1",
+      "take": 1,
+      "name": "Frost Revenant, tougher",
+      "stored_source": "EN137-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN137-1 - Clean - 1254x1254.webp",
+      "source_bounds": [
+        2,
+        1,
+        1237,
+        1227
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 677144,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #55 Frost Revenant (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1226,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        76,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2541,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2541,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN137-2",
+      "take": 1,
+      "name": "Runecarver, tougher",
+      "stored_source": "EN137-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN137-2 - Clean - 1103x1426.webp",
+      "source_bounds": [
+        7,
+        7,
+        1096,
+        1401
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 907562,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #56 Runecarver (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1394,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        59,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2638,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2638,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN137-3",
+      "take": 1,
+      "name": "Ice Burrower, tougher",
+      "stored_source": "EN137-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN137-3 - Clean - 1292x1217.webp",
+      "source_bounds": [
+        0,
+        0,
+        1292,
+        1187
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 885316,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #58 Ice Burrower (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1187,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        82,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3556,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3556,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN138-1",
+      "take": 1,
+      "name": "Ash Thrall, tougher",
+      "stored_source": "EN138-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN138-1 - Clean - 1363x1154.webp",
+      "source_bounds": [
+        41,
+        3,
+        1355,
+        1061
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 618914,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #61 Ash Thrall (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1058,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        66,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1553,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1553,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN138-2",
+      "take": 2,
+      "name": "Hellhound, tougher",
+      "stored_source": "EN138-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN138-2 take 2 - Clean - 1594x987.webp",
+      "source_bounds": [
+        3,
+        0,
+        1581,
+        963
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 699510,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #62 Hellhound (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 963,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        111,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3408,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3408,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN138-3",
+      "take": 1,
+      "name": "Obsidian Knight, tougher",
+      "stored_source": "EN138-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN138-3 - Clean - 1200x1310.webp",
+      "source_bounds": [
+        6,
+        0,
+        1196,
+        1257
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 1021986,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #63 Obsidian Knight (1.4x, Heavy); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1257,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        96,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6622,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6622,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN138-4",
+      "take": 2,
+      "name": "Cinder Acolyte, tougher",
+      "stored_source": "EN138-4",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN138-4 take 2 - Clean - 1201x1309.webp",
+      "source_bounds": [
+        24,
+        0,
+        1165,
+        1279
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 585494,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #64 Cinder Acolyte (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1279,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        60,
+        67
+      ],
+      "excluded_boxes_native": [
+        [
+          970,
+          274,
+          1160,
+          527,
+          "LR199 / Cinder Acolyte orb, main tag"
+        ],
+        [
+          946,
+          290,
+          970,
+          451,
+          "LR199 / Cinder Acolyte orb, left rim away from hand"
+        ]
+      ],
+      "excluded_boxes": [
+        [
+          49,
+          14,
+          60,
+          28,
+          "LR199 / Cinder Acolyte orb, main tag"
+        ],
+        [
+          48,
+          15,
+          50,
+          24,
+          "LR199 / Cinder Acolyte orb, left rim away from hand"
+        ]
+      ],
+      "raw_small": {
+        "body_px": 1690,
+        "danger_px": 34,
+        "percent": 2.0118343195266273
+      },
+      "small": {
+        "body_px": 1603,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN138-5",
+      "take": 1,
+      "name": "Magma Imp, tougher",
+      "stored_source": "EN138-5",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN138-5 - Clean - 1203x1307.webp",
+      "source_bounds": [
+        7,
+        0,
+        1203,
+        1263
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 740255,
+        "danger_px": 10,
+        "percent": 0.0013508858433918041
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #65 Magma Imp (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1263,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        64,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2110,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2110,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN139-1",
+      "take": 1,
+      "name": "Iron Juggernaut, tougher",
+      "stored_source": "EN139-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN139-1 - Clean - 1350x1165.webp",
+      "source_bounds": [
+        17,
+        8,
+        1326,
+        1149
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 1020014,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #66 Iron Juggernaut (1.4x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1141,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        116,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 8012,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 8012,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN139-2",
+      "take": 1,
+      "name": "Dread Herald, tougher",
+      "stored_source": "EN139-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN139-2 - Clean - 1121x1403.webp",
+      "source_bounds": [
+        3,
+        0,
+        1116,
+        1338
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 693152,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #68 Dread Herald (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1338,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        56,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1758,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1758,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN139-3",
+      "take": 1,
+      "name": "Ash Drake, tougher",
+      "stored_source": "EN139-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN139-3 - Clean - 1694x928.webp",
+      "source_bounds": [
+        0,
+        0,
+        1622,
+        897
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 614126,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #70 Ash Drake (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 897,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        122,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 3447,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 3447,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN140-1",
+      "take": 1,
+      "name": "Redcap Cutthroat, tougher",
+      "stored_source": "EN140-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN140-1 - Clean - 1295x1215.webp",
+      "source_bounds": [
+        164,
+        5,
+        1192,
+        1144
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 628917,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.55,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #73 Redcap Cutthroat (1x, Fodder); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1139,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        48,
+        53
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1365,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1365,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN140-2",
+      "take": 1,
+      "name": "Blackthorn Knight, tougher",
+      "stored_source": "EN140-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN140-2 - Clean - 1321x1191.webp",
+      "source_bounds": [
+        25,
+        6,
+        1320,
+        1182
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 578919,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.05,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #75 Blackthorn Knight (1.4x, Heavy); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1176,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        111,
+        101
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 4249,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 4249,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN140-3",
+      "take": 1,
+      "name": "Will-o'-Wisp, tougher",
+      "stored_source": "EN140-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN140-3 - Clean - 1132x1390.webp",
+      "source_bounds": [
+        164,
+        13,
+        943,
+        1371
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 426380,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #76 Will-o'-Wisp (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1358,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        39,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1051,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1051,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN141-1",
+      "take": 1,
+      "name": "Glamour Changeling, tougher",
+      "stored_source": "EN141-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN141-1 - Clean - 1302x1208.webp",
+      "source_bounds": [
+        93,
+        2,
+        1230,
+        1168
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 654477,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #78 Glamour Changeling (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1166,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        73,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2705,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2705,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN141-2",
+      "take": 1,
+      "name": "Ring-Weaver, tougher",
+      "stored_source": "EN141-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN141-2 - Clean - 1183x1329.webp",
+      "source_bounds": [
+        185,
+        25,
+        1071,
+        1263
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 534164,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #79 Ring-Weaver (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1238,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        48,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1541,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1541,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN141-3",
+      "take": 2,
+      "name": "Gloom Piper, tougher",
+      "stored_source": "EN141-3",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN141-3 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        76,
+        2,
+        1459,
+        1024
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 545247,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.78,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #80 Gloom Piper (1x, Medium); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1022,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        102,
+        75
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2944,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2944,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN141-4",
+      "take": 1,
+      "name": "Gorget Moth, tougher",
+      "stored_source": "EN141-4",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN141-4 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        32,
+        15,
+        1460,
+        1015
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 662925,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #81 Gorget Moth (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1000,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        96,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2975,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2975,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN141-5",
+      "take": 1,
+      "name": "Gilded Hob, tougher",
+      "stored_source": "EN141-5",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN141-5 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        455,
+        4,
+        1166,
+        1019
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 334010,
+        "danger_px": 136,
+        "percent": 0.04071734379210203
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #82 Gilded Hob (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1015,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        47,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 1455,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 1455,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN143-1",
+      "take": 2,
+      "name": "Winged Sentinel, tougher",
+      "stored_source": "EN143-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN143-1 take 2 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        13,
+        6,
+        1521,
+        1022
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 548701,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 0.7,
+      "axis": "height",
+      "source_plan": "ENEMIES-rosters.md #94 Winged Sentinel (1x, Light); BALANCE-feel.md class table/LR200",
+      "native_axis_px": 1016,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        100,
+        67
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 2392,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 2392,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN144-1",
+      "take": 2,
+      "name": "Houndmaster, veteran trim",
+      "stored_source": "EN144-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN144-1 take 2 - Clean - 1399x1124.webp",
+      "source_bounds": [
+        43,
+        3,
+        1391,
+        1065
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 666434,
+        "danger_px": 6,
+        "percent": 0.000900314209659171
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "BALANCE-feel.md Elite row; veteran entry keeps 1.35 L at 130 px long side",
+      "native_axis_px": 1348,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        130,
+        103
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 6231,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 6231,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN144-4",
+      "take": 2,
+      "name": "Coven Mire-Witch, veteran trim",
+      "stored_source": "EN144-4",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN144-4 take 2 - Clean - 1234x1275.webp",
+      "source_bounds": [
+        35,
+        10,
+        1228,
+        1180
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 638784,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "BALANCE-feel.md Elite row; veteran entry keeps 1.35 L at 130 px long side",
+      "native_axis_px": 1193,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        130,
+        128
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 7599,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 7599,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN145-6",
+      "take": 2,
+      "name": "Brimstone Warlock, veteran trim",
+      "stored_source": "EN145-6",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN145-6 take 2 - Clean - 1422x1106.webp",
+      "source_bounds": [
+        67,
+        1,
+        1346,
+        1104
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 534833,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "BALANCE-feel.md Elite row; veteran entry keeps 1.35 L at 130 px long side",
+      "native_axis_px": 1279,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        130,
+        112
+      ],
+      "excluded_boxes_native": [
+        [
+          1049,
+          483,
+          1197,
+          635,
+          "LA6/LR39 Tri-Orb Barrage, detached lower orb; visible but orange"
+        ],
+        [
+          1203,
+          405,
+          1346,
+          551,
+          "LA6/LR39 Tri-Orb Barrage, detached outer orb; visible but orange"
+        ],
+        [
+          1087,
+          291,
+          1231,
+          436,
+          "LA6/LR39 Tri-Orb Barrage, detached upper orb; visible but orange"
+        ]
+      ],
+      "excluded_boxes": [
+        [
+          99,
+          48,
+          115,
+          65,
+          "LA6/LR39 Tri-Orb Barrage, detached lower orb; visible but orange"
+        ],
+        [
+          115,
+          41,
+          130,
+          56,
+          "LA6/LR39 Tri-Orb Barrage, detached outer orb; visible but orange"
+        ],
+        [
+          103,
+          29,
+          119,
+          45,
+          "LA6/LR39 Tri-Orb Barrage, detached upper orb; visible but orange"
+        ]
+      ],
+      "raw_small": {
+        "body_px": 5999,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 5511,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "EN146-2",
+      "take": 2,
+      "name": "Armillary Countess, veteran trim",
+      "stored_source": "EN146-2",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 EN146-2 take 2 - Clean - 1230x1279.webp",
+      "source_bounds": [
+        103,
+        10,
+        1153,
+        1255
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 686668,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 1.35,
+      "axis": "long",
+      "source_plan": "BALANCE-feel.md Elite row; veteran entry keeps 1.35 L at 130 px long side",
+      "native_axis_px": 1245,
+      "axis_ruler": "alpha long side (named plate convention)",
+      "final_wh": [
+        110,
+        130
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 7505,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 7505,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "MO16-1_c",
+      "take": 2,
+      "name": "White Hart",
+      "not_applicable": "White Hart mounted rig/contrast board; knight and his mount exempt under LR222(e)"
+    },
+    {
+      "pic": "MO16-1_plate1",
+      "take": 1,
+      "name": "White Hart",
+      "not_applicable": "White Hart contour proof board; knight and his mount exempt under LR222(e)"
+    },
+    {
+      "pic": "LB9-1",
+      "take": 1,
+      "name": "Vane from behind, Phase III",
+      "stored_source": "LB9-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 LB9-1 - Clean - 1254x1254.webp",
+      "source_bounds": [
+        57,
+        4,
+        1250,
+        1210
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 502752,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.2,
+      "axis": "height",
+      "source_plan": "ENEMIES-lords.md, Phase outlines (upright-phone body scale); BALANCE-feel.md Lord row",
+      "native_axis_px": 1206,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        210,
+        212
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 15557,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 15557,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "LB10-1",
+      "take": 1,
+      "name": "The Horned Warden from behind, Phase II",
+      "stored_source": "LB10-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 LB10-1 - Clean - 1309x1201.webp",
+      "source_bounds": [
+        24,
+        16,
+        1296,
+        1170
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 544990,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.2,
+      "axis": "height",
+      "source_plan": "ENEMIES-lords.md, Phase outlines (upright-phone body scale); BALANCE-feel.md Lord row",
+      "native_axis_px": 1154,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        234,
+        212
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 18412,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 18412,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "LB11-1",
+      "take": 1,
+      "name": "The Ashen Monarch from behind, Phase III",
+      "stored_source": "LB11-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 LB11-1 - Clean - 1536x1024.webp",
+      "source_bounds": [
+        187,
+        16,
+        1500,
+        1010
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 515094,
+        "danger_px": 4,
+        "percent": 0.0007765572885725712
+      },
+      "l": 2.2,
+      "axis": "height",
+      "source_plan": "ENEMIES-lords.md, Phase outlines (upright-phone body scale); BALANCE-feel.md Lord row",
+      "native_axis_px": 994,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        280,
+        212
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 23404,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 23404,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.004303111149360988,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.004303111149360988,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.004271861249946602,
+        "shift_native_-1_0": 0.0042642104814293634,
+        "shift_native_0_1": 0.004275331338178709,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "LB12-1",
+      "take": 1,
+      "name": "The Dawn Archon from behind, Phase I",
+      "stored_source": "LB12-1",
+      "source_path": "r6/tmp/D0038_knight_a/c2/Rouge lite Game - Round 6 LB12-1 - Clean - 1185x1327.webp",
+      "source_bounds": [
+        279,
+        9,
+        982,
+        1296
+      ],
+      "inherited_plate": false,
+      "full": {
+        "body_px": 521387,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "l": 2.2,
+      "axis": "height",
+      "source_plan": "ENEMIES-lords.md, Phase outlines (upright-phone body scale); BALANCE-feel.md Lord row",
+      "native_axis_px": 1287,
+      "axis_ruler": "alpha bounding height",
+      "final_wh": [
+        116,
+        212
+      ],
+      "excluded_boxes_native": [],
+      "excluded_boxes": [],
+      "raw_small": {
+        "body_px": 14156,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "small": {
+        "body_px": 14156,
+        "danger_px": 0,
+        "percent": 0.0
+      },
+      "tolerance_screening_pp": 0.0,
+      "tolerance_variants": {
+        "bicubic": 0.0,
+        "minus_1_height_px": 0.0,
+        "plus_1_height_px": 0.0,
+        "shift_native_1_0": 0.0,
+        "shift_native_-1_0": 0.0,
+        "shift_native_0_1": 0.0,
+        "shift_native_0_-1": 0.0
+      },
+      "over": false,
+      "tie": false
+    },
+    {
+      "pic": "SC9-1_c",
+      "take": 1,
+      "name": "Gem dark edge proof on the LA8 floor",
+      "not_applicable": "Gem edge plate, no enemy body"
+    }
+  ]
+}

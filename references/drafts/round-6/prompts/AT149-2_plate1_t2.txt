@@ -1,0 +1,5 @@
+BY CODE: AT149-2_plate1 take 2, by knight_builder_b.
+B8, LR230 and LR164: true 8.00 L arena radius at 96.4 pixels per L, without vertical scaling.
+Replay in a scratch copy with the supplied kbb_arena_b8.py and kbb_arena.py, argument AT149-2.
+Archive input: the author's unchanged clean WebP from kbb-B8-plates.tar; original procedure record: tests/boxes/AT149-2_plate1_t2_record.json.
+Plate caption: Avalanche Gate in the reduced 6.25 L ring: the 120 degree inward arc with its 36 degree gate, and the 0.7 L front at onset, halfway and cutoff.

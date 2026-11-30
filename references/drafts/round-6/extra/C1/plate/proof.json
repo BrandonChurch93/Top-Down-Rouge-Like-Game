@@ -1,0 +1,19 @@
+{
+ "must_fail": {
+  "cell": "MO14-2 on the core of FX6-7 (Airdrop ring, growing fill), LA1, centre patch, rider edge and shadow OFF",
+  "reading": 2.676,
+  "line": "p10 >= 3.0",
+  "result": "FAIL"
+ },
+ "must_pass": {
+  "cell": "dummy by code: MO14-2 on a plain #808080 floor, no mark, rider edge and shadow ON (dark only)",
+  "reading": 4.629,
+  "line": "p10 >= 3.0",
+  "result": "PASS"
+ },
+ "same_cell_edge_on": {
+  "cell": "the must-fail cell with the rider edge and shadow ON",
+  "reading": 4.076,
+  "result": "PASS"
+ }
+}

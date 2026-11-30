@@ -18,16 +18,26 @@ Originals and alternate crops kept as linked evidence and not scored: 77 (UI67-3
 |---|---:|---:|---:|---:|---:|
 | 1 Made by code | 50 / 50 | 50 / 50 | 93 | 10 | 117 |
 | 2 The bodies | 124 / 124 | 123 / 123 | 131 | 41 | 197 |
-| 3 The attack strips | 390 / 390 | 259 / 259 | 577 | 31 | 705 |
+| 3 The attack strips | 390 / 390 | 259 / 259 | 577 | 31 | 734 |
 | 4 The screens | 278 / 278 | 104 / 104 | 317 | 77 | 511 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 275 | 339 |
-| edit | 183 | 160 |
+| draw again | 275 | 342 |
+| edit | 183 | 163 |
 | add moment | 24 | 22 |
 | by code | 360 | 591 |
-| unknown | 0 | 6 |
+
+## Archive-only follow-up evidence
+
+These files are not shown on the review page and are not counted as selected pictures.
+
+- `extra/B5/README.md`: seven floor-join candidates that failed visual checks. Each tile keeps the Round 5 moment with “mark not to scale, see plate”.
+- `extra/C1/plate/`: the original Knight on the Marks plate in lossless WebP, its readings and its README. Blind boards, key and replies are in `extra/C1/blind/`, and the separately scored table is in `extra/C1/score/`.
+- `extra/C1/diagnostic/`: companion sheets marked DIAGNOSTIC, not replacements for the C1 plate.
+- `extra/C2/`: the game-size danger-colour measurement lists.
+- `extra/cutouts/manifest.md`: eight land boards, each 1672 by 1112, and 82 transparent game-size cut-outs.
+- `extra/ground/pair/`: the flat and tilted ground-view comparison, both phone pictures, and the scale and construction notes. `extra/ground/D1-floors/` retains the delivered floor takes and readings.
 
 ## Kept controls measured under the floor
 
@@ -432,7 +442,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - UI66-3 #5, ROUND6-screens-run.md, Controller focus / RETRY, box [707, 670, 1022, 751]: RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus RETRY then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
 - root: FX13-6 and FX14-3 (source markers on a neutral plate): the run's outline says every mark entry opens with the paired-edge test (contrast at least 3 to 1, at least 95% of dark-edge samples paired), but the Test lines of these two entries carry only the plate test (72 by 54 px plate, 18 px clear inset, glyph contrast at least 4.5 to 1, blind grey sort). The entries win over the outline, so both are judged on the plate test and pass (9 of 9 cases). For the record, the author's paired-edge run reads 1.38 to 1 with 54.5% and 49.4% paired, which is not their test. Source: references/ROUND6-marks.md, FX13-6 and FX14-3.
 - root: EN95-1 (Relic Stag, LR115): the entry asks for a tawny fawn coat, Lab about 64, 9, 30; the drawn coat measures Lab 67.4, 17.9, 44.4 (MEASURED, r6/tools/coat6.py), a warmer and stronger fawn. The entry gives no tolerance for the coat's colour, so the difference is written, not failed. Source: references/ROUND6-bodies.md, EN95-1.
-- root: Inherited bodies and the reserved danger colour: KN1-1 (60 to 62 pixels counted on the W4 plates, none at the exact reserved red) and the Round 3 bodies EN1-1 and EN3-1 carry pixels inside the danger range, and no entry sends them back. A plate or strip that shows them is measured with their share excluded and named (flag inherited-danger-share), not failed. KN1's cape puts the ridden rig inside the danger window of research/round6/tools/danger_check.py. Needs Project Planner's ruling. Source: game-plan/GAME-PLAN-settings.md, section 3.
+- root: Inherited bodies and the reserved danger colour: the knight's own cut-out KN1-1 carries 8,862 of 172,740 body pixels inside the danger window (5.13%: the cape and the horse cloth), none at either exact reserved colour (MEASURED by Project Planner's helper, research/round7/reports/danger_inherit_judge/notes.md; this run's own count of 60 to 62 pixels was of the small knight on the W4 plates only and understated it). The Round 3 bodies EN1-1 and EN3-1 also carry pixels inside the window, and no entry sends any of them back. Ruled on Nov 30, 2026 (LR222, a proposal of Project Planner): a body passed in from an earlier round is left out of the new picture's test by its own mask and named on the tile, not failed; the knight's rig and the mount he rides are not measured by the body test and are not recoloured; in its place one plate made by code shows the knight on every danger mark (plate Knight on the Marks). If that plate fails, the colour of the cape is Brandon's question, shown as two capes side by side; code does not change it. Source: game-plan/GAME-PLAN-settings.md, section 3; game-plan/LEAD-RULINGS.md, LR222.
 - root: Marks removed from a painted floor by code: no entry or ruling says how. Root's working rule (join by code): pixel copies only, the mask covers only what the entry removes, the seam is at most 9 of 255 at the mask's border and clean at 200%, saved lossless, and no floor is synthesised or recoloured. AT96-3 m4 take 2 (joined from m7 and m9, seam 8.96) is terminal with its fault written: a 212 px stub and a 138 px faint strand remain. Source: references/ROUND6-strips-AT1-AT29.md, AT96-3.
 - root: The seam bound of 9 of 255 cannot be met by a plain draw of a new moment, because the generator repaints the floor: AT172-1 #2 reads 14.97 and AT173-1 take 3 reads 16.85. Both are terminal with the number written on the tile.
 - root: Moving preview ticks (game-plan/ENEMIES-animation.md, section 11): AT1-3 has one tell key, and line 7 is UNKNOWN for AT1-2; r6/preview/tick8_result.md has the eight results.
@@ -690,7 +700,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - FX15-1 #1 (moments): Pass on FX15-1_c_t1.
 - FX15-2 #1 (moments): PASS by LR163 plate test alone (LR227: 72 x 54 px plate, 18 px from safe edge, sign >= 4.5:1 against plate). Note: passes by the LR163 plate test alone; no paired-edge test applies to a sign on its own plate.
 - EN98-1 #1 (moments): Take 2 corrects the panel caption collision; 108/130 px prior to the two-pixel gold and one-pixel dark rim, both uniformly resized from the original cut-outs.
-- EN98-2 #1 (moments): Delivered WebP checked directly: 0/671,618 source and 0/15,095 at 178 px. Exactly 126 matched pixels repaired; alpha and every off-mask RGBA pixel identical. The recomputed lossless repair equals the delivered decoded RGBA.
+- EN98-2 #1 (moments): Delivered WebP checked directly: 0/671,618 source and 0/15,095 at 178 px. Exactly 126 matched pixels repaired; alpha and every off-mask RGBA pixel identical. The recomputed lossless repair equals the delivered decoded RGBA; Danger colour at game size (96.4 px per L): 0.0066%, line 0.10%: pass.
 - EN102-1 #1 (moments): MEASURED: 75×108 px and 91×130 px at the two official plate scales.
 - EN102-2 #1 (moments): MEASURED: 108×106 px and 130×128 px at the two official plate scales.
 - MO16-1 #2 (moments): Superseded: the six places are measured again by Project Planner's tool; both takes meet them (LR225 point 2); pale-floor proof plate stands (p10 6.03).
@@ -834,21 +844,21 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - AT138-4 #1 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT140-1 #1 (moments): MEASURED: independent ground6 replay at 149.73 px/L and 0.58 squash: lane width 1.309–1.309 L; lane length 2.257–2.257 L; no frame clipping or overflow. Clean replay MAD 1.452 / 1.485/255.
 - AT140-2 #1 (moments): MEASURED: independent ground6 replay at 115 px/L and 0.58 squash: lane width 1.904–1.904 L; ring diameter (both inverse axes) 4–3.988 L; no frame clipping or overflow. Clean replay MAD 1.663 / 1.374/255.
-- AT142-2 #1 (moments): PASS (AT142-2_plate1_t1): 16 L Crown in the Oak proof: two 0.8x4.8 L branches at 45 deg, 0.65 L knot, 0.70 L simultaneous fronts, 1.702 L clear notch (0 intrusion), p10>=3.34 paired 100%.
-- AT143-1 #1 (moments): PASS (AT143-1_plate1_t1): 16 L Bog Gates proof: 5.5->2.0 L ring, shared 70 deg rightward wedge, 0.80 L fronts at onset/halfway/cutoff, 0 live px outside/in wedge, p10>=3.34 paired 100%.
+- AT142-2 #1 (moments): PASS (B8, LR230/LR164): AT142-2_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT143-1 #1 (moments): PASS (B8, LR230/LR164): AT143-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
 - AT143-3 #1 (moments): PASS: Two 0.66 L fronts on 1.16 L lanes from named fluke origins, 0 active red fill between, neutral tracks, 121.0 px/L squash 0.61, p10>=3.64, paired>=99.1%.
-- AT144-1 #1 (moments): PASS (AT144-1_plate1_t1): LA3 proof: ordered tell (solid outward + 2 dotted inward), outward start/travel, neutral pause, inward start/travel; 3.0 L / 75 deg notch, 0.60 L crest, 0 live leakage, p10>=3.31 paired 100%.
-- AT145-1 #1 (moments): PASS: AT145-1_plate1..2_t1 D3 plates.
-- AT145-2 #1 (moments): PASS: AT145-2_plate1..4_t1 D5 plates.
-- AT146-1 #1 (moments): PASS: AT146-1_plate1..4_t1 D4 plates.
-- AT146-2 #1 (moments): PASS: AT146-2_plate1..5_t1 D6 plates.
-- AT147-1 #1 (moments): PASS: AT147-1_plate1..4_t1 D7 plates.
+- AT144-1 #1 (moments): PASS (B8, LR230/LR164): AT144-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT145-1 #1 (moments): PASS (B8, LR230/LR164): AT145-1_plate1_t2, AT145-1_plate2_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT145-2 #1 (moments): PASS (B8, LR230/LR164): AT145-2_plate1_t2, AT145-2_plate2_t2, AT145-2_plate3_t2, AT145-2_plate4_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT146-1 #1 (moments): PASS (B8, LR230/LR164): AT146-1_plate1_t2, AT146-1_plate2_t2, AT146-1_plate3_t2, AT146-1_plate4_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT146-2 #1 (moments): PASS (B8, LR230/LR164): AT146-2_plate1_t2, AT146-2_plate2_t2, AT146-2_plate3_t2, AT146-2_plate4_t2, AT146-2_plate5_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT147-1 #1 (moments): PASS (B8, LR230/LR164): AT147-1_plate1_t2, AT147-1_plate2_t2, AT147-1_plate3_t2, AT147-1_plate4_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
 - AT147-3 #2 (moments): PASS: AT147-3_m3_plate1_t1 16 L arena axes inside 771.2 px rim (769.5-770.03 px), 0 glow outside, 0 danger px.
-- AT148-1 #1 (moments): PASS (AT148-1_plate1_t1): LA5 proof at 0.00 s: single danger-edged 6.50x0.75 L beam at start edge of 80 deg fan, icy blue strictly inside beam, 0 live fill outside, p10>=4.06 paired 100%.
-- AT148-2 #1 (moments): PASS: AT148-2_plate1..3_t1 F3 Glacier Shrink (8.00->6.25 L, 7 hollow brackets 0.96->0.42->0, 0 danger px).
-- AT149-1 #1 (moments): PASS (AT149-1_plate1_t1): Glass Faults proof: connected 90 deg elbow (0.886/0.887 L widths, 4.00/3.98 L lengths, 2,880 shared px), tell + both live at 0.12 s + clear recovery + F2 1.30 s hold, p10>=4.87 paired 100%.
-- AT149-2 #1 (moments): PASS (AT149-2_plate1_t1): 16 L Avalanche Gate proof: 120 deg footprint, fixed 36 deg gate, 6.0->3.2 L, 0.70 L fronts at onset/halfway/cutoff, 0 live px outside/in gate, p10>=4.49 paired 100%.
-- AT150-1 #1 (moments): PASS (AT150-1_plate1_t1): Crown of Rime proof: 12.5 L Phase III rim, 75 deg wedge, 1.8/4.05/6.25 L radii, 0 refuge/wedge live px, ordered tell/outer/neither/inner/m4-off, p10>=5.42 paired 100%.
+- AT148-1 #1 (moments): PASS (B8, LR230/LR164): AT148-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT148-2 #1 (moments): PASS (B8, LR230/LR164): AT148-2_plate1_t2, AT148-2_plate2_t2, AT148-2_plate3_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT149-1 #1 (moments): PASS (B8, LR230/LR164): AT149-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT149-2 #1 (moments): PASS (B8, LR230/LR164): AT149-2_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
+- AT150-1 #1 (moments): PASS (B8, LR230/LR164): AT150-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean.
 - AT151-1 #1 (moments): MEASURED code #1: old lane/cone removed in the replacement region; 0 unfilled pixels. Legend: lane and cone outlines are not live, the lance front is 1.599×.499 L and live at 0.289 s, 2.407 L down the 3.373 L lane. Eighteen old pink pixels at the front knee are retained, not new. Faint floor tile joins / a little copied rubble remain under the old mark; no body recolor. MEASURED code #1: only the west rear cone is live at 0.450 s, no lane; stop 0.404808 s to cutoff 0.624808 s, exactly 0.22 s. Native replay has zero newly active spark pixels outside the cone. The 521 pre-existing boot sparks (393 outside the cone) are visibly friction from the planted heel, not a detached danger fan, and the surrounding ember floor is inherited. Five inherited lance pixels remain. Code t3 is on better drawn t2; no third draw.
 - AT151-1 #3 (plate): Lock from (−2.50,0) to (2.50,0) L, with separate 8 L rim-stop example. Front 1.60 L nominal (mask 1.618 L including raster edges). Rear cone shares the applicable stop vertex; radius 1.65 L and 110° sweep centered at 180° against lane heading 0°. Only rear fan live 0.60–0.82 s (0.22 s); no spark layer outside it. MEASURED rim 1,544 px (upper bound of 1,542 ±2), 8.00 L nominal radius, phone box 1179×2556 at 96.4 px/L; no squeeze. Independently encoded q92 WebP reproduced clean decode with zero differing pixels.
 - AT151-2 #1 (moments): PASS: AT151-2_m2_t1 120 deg 3.0 L warning outline + 0.6 L live censer-ball disc, 0 live px outside fan, contrast p10>=3.387, 0 body danger.
@@ -904,7 +914,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - AT168-2 #1 (moments): PASS: AT168-2_plate1_t1 M4 Bolt Wall (pass_local=True, 10 strokes + 2 gaps 1.769L, 0 body danger).
 - AT168-3 #1 (moments): PASS (plate1_t2): 560 px Landing ring + 3 rim fuse marks 120 deg apart, p10 3.36, 100% paired.
 - AT169-2 #3 (plate): PASS: AT169-2_plate1_t1 W4 plate (pass_local=True).
-- AT170-1 #3 (captions): PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked.
+- AT170-1 #3 (captions): PASS: place6 against new AT170-1_m1_t1 (1536x1024): m2_t2 2.0242, m2a_t1 3.3578, m3_t2 2.4496/255 <= 9.0 (tol ±0.1575); purple caps & danger lines ticked.
 - AT170-2 #1 (moments): MEASURED: replayed PNG vs delivered lossless WebP has zero differing RGB pixels. Live panel has 32,729 exact #CD2449 pixels inside its Bolt union, 0 outside; warning has 0. Ten occupied 0.25 L Bolt slots over 120°, 5 and 8 empty at the rim; outer mask 480.3–481.4 px at the 480 px ring wall.
 - AT170-2 #2 (captions): Printed 3 timed keys from research/round6/caption-times.md (LR97, LR108).
 - AT170-3 #1 (moments): MEASURED: lossless clean is pixel-identical to the independent PNG replay; 235,377 exact #CD2449 pixels are inside the live ring, 0 outside and in every warning panel. Radius 280 px at 80 px/L; Duchess 148 px; direct lossless pale inner-rim components count 3/2/1.

@@ -1,0 +1,142 @@
+[
+ {
+  "cell": "FX6-1 onS LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 1.865,
+  "low_contour_share": 0.122,
+  "low_px_near_dark_rim": 0.955,
+  "low_px_near_mark_paint": 0.966,
+  "low_px_red_rig_colour": 0.034,
+  "same_cell_with_light_companion_p10": 5.724
+ },
+ {
+  "cell": "FX6-2 onS LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 0.0,
+  "low_contour_share": 0.145,
+  "low_px_near_dark_rim": 0.991,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.028,
+  "same_cell_with_light_companion_p10": 5.121
+ },
+ {
+  "cell": "FX6-3 in LA8 KN1-1",
+  "worst_p10": 2.886,
+  "tol": 0.562,
+  "low_contour_share": 0.117,
+  "low_px_near_dark_rim": 0.494,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.025,
+  "same_cell_with_light_companion_p10": 5.193
+ },
+ {
+  "cell": "FX6-4 in LA8 KN1-1",
+  "worst_p10": 2.995,
+  "tol": 0.42,
+  "low_contour_share": 0.103,
+  "low_px_near_dark_rim": 1.0,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.042,
+  "same_cell_with_light_companion_p10": 5.124
+ },
+ {
+  "cell": "FX6-5 in LA8 KN1-1",
+  "worst_p10": 2.137,
+  "tol": 0.187,
+  "low_contour_share": 0.124,
+  "low_px_near_dark_rim": 0.628,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.023,
+  "same_cell_with_light_companion_p10": 4.092
+ },
+ {
+  "cell": "FX6-7 in LA8 KN1-1",
+  "worst_p10": 2.096,
+  "tol": 0.0,
+  "low_contour_share": 0.168,
+  "low_px_near_dark_rim": 0.198,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.052,
+  "same_cell_with_light_companion_p10": 4.12
+ },
+ {
+  "cell": "FX8-2 onS LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 0.006,
+  "low_contour_share": 0.134,
+  "low_px_near_dark_rim": 0.99,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.041,
+  "same_cell_with_light_companion_p10": 5.624
+ },
+ {
+  "cell": "FX8-2 in LA8 KN1-1",
+  "worst_p10": 1.027,
+  "tol": 1.799,
+  "low_contour_share": 0.132,
+  "low_px_near_dark_rim": 0.813,
+  "low_px_near_mark_paint": 0.813,
+  "low_px_red_rig_colour": 0.0,
+  "same_cell_with_light_companion_p10": 5.062
+ },
+ {
+  "cell": "FX8-3 onS LA8 MO14-2",
+  "worst_p10": 1.035,
+  "tol": 2.558,
+  "low_contour_share": 0.105,
+  "low_px_near_dark_rim": 0.987,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.013,
+  "same_cell_with_light_companion_p10": 5.161
+ },
+ {
+  "cell": "FX8-3 in LA8 KN1-1",
+  "worst_p10": 2.08,
+  "tol": 0.899,
+  "low_contour_share": 0.119,
+  "low_px_near_dark_rim": 0.72,
+  "low_px_near_mark_paint": 0.854,
+  "low_px_red_rig_colour": 0.0,
+  "same_cell_with_light_companion_p10": 5.883
+ },
+ {
+  "cell": "FX8-4 in LA8 KN1-1",
+  "worst_p10": 2.855,
+  "tol": 0.043,
+  "low_contour_share": 0.113,
+  "low_px_near_dark_rim": 0.603,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.051,
+  "same_cell_with_light_companion_p10": 5.019
+ },
+ {
+  "cell": "FX8-4 in LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 2.127,
+  "low_contour_share": 0.11,
+  "low_px_near_dark_rim": 0.963,
+  "low_px_near_mark_paint": 1.0,
+  "low_px_red_rig_colour": 0.013,
+  "same_cell_with_light_companion_p10": 4.539
+ },
+ {
+  "cell": "FX8-5 onS LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 2.368,
+  "low_contour_share": 0.123,
+  "low_px_near_dark_rim": 0.967,
+  "low_px_near_mark_paint": 0.967,
+  "low_px_red_rig_colour": 0.033,
+  "same_cell_with_light_companion_p10": 5.737
+ },
+ {
+  "cell": "FX8-6 onS LA8 MO14-2",
+  "worst_p10": 1.027,
+  "tol": 3.509,
+  "low_contour_share": 0.114,
+  "low_px_near_dark_rim": 0.964,
+  "low_px_near_mark_paint": 0.964,
+  "low_px_red_rig_colour": 0.036,
+  "same_cell_with_light_companion_p10": 5.737
+ }
+]
