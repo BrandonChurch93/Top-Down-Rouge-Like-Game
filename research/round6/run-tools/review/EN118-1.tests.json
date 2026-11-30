@@ -1,7 +1,7 @@
 {
   "tile": "EN118-1",
   "by": "painter_cd",
-  "at": "2026-11-29T22:31:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -13,13 +13,13 @@
             440,
             638
           ],
-          "limit": "Patch ≥12 px at both scales",
+          "limit": "Patch \u226512 px at both scales",
           "pass": true
         },
         {
           "what": "danger_check.py",
           "value": "0/548380",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
@@ -30,7 +30,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: Two eyes per outlined half, dark central seam about 2 px across at least 6 px; both talons hold the log. Palette replay 0/548380 near-danger."
+      "line": "MEASURED: Two eyes per outlined half, dark central seam about 2 px across at least 6 px; both talons hold the log. Palette replay 0/548380 near-danger; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -9,7 +9,7 @@ from PIL import Image
 from common6 import PREFIX, TAKE, atomic, group, read, statkey, write
 
 FINAL = {"pass", "fault"}
-ENTRY_FINAL = FINAL | {"kept-measured", "not-run"}
+ENTRY_FINAL = FINAL | {"kept-measured", "not-run", "outline tie"}
 
 
 def selected(takes, retain=False):

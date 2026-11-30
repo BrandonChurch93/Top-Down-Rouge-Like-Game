@@ -1,0 +1,43 @@
+{
+  "sheet": "PL-PR19",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "PL-PR19": [
+      "PR19 named clean cut-outs",
+      "FX12-4"
+    ]
+  },
+  "tiles": {
+    "PL-PR19": {
+      "kind": "plate",
+      "name": "PR19 game-size floor proofs",
+      "follows": "PR19",
+      "card": {
+        "name": "Round 5 prop and cue footprints in L (PR7 to PR21)",
+        "file": "game-plan/BALANCE-feel.md",
+        "heading": "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      },
+      "restsOn": [
+        "FX12-4"
+      ],
+      "moments": [
+        {
+          "k": "0",
+          "name": "Native colour board",
+          "time": "",
+          "show": "PL-PR19",
+          "from": "by code"
+        }
+      ],
+      "extra": [
+        {
+          "pic": "PL-PR19_plate1",
+          "what": "Unlabelled 1:1 greyscale crop"
+        }
+      ],
+      "change": "Row order: PR19-2 burr shared warning stripes; PR19-3 blackthorn shared warning stripes; PR19-4 silver-rimmed neutral shadow. Written blind correction t2 on cells [1, 2, 3]; unchanged original take and successful cells retained."
+    }
+  }
+}

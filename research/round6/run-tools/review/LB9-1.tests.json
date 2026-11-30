@@ -1,7 +1,7 @@
 {
   "tile": "LB9-1",
   "by": "painter_ef",
-  "at": "09:20 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -33,7 +33,7 @@
         }
       ],
       "build": [],
-      "line": "Pass on LB9-1_t1 (overlap 0.98, splintered haft butt ~7.3% screen-left of rear fist)."
+      "line": "Pass on LB9-1_t1 (overlap 0.98, splintered haft butt ~7.3% screen-left of rear fist); Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

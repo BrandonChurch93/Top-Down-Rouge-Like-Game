@@ -1,7 +1,7 @@
 {
   "tile": "EN105-2",
   "by": "painter_ef",
-  "at": "09:20 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -34,7 +34,7 @@
         }
       ],
       "build": [],
-      "line": "Pass on EN105-2_t1 and EN105-2_c_t1 (0 border px, silver hoop C* 4.49 / L* 0.657, 0.000% danger)."
+      "line": "Pass on EN105-2_t1 and EN105-2_c_t1 (0 border px, silver hoop C* 4.49 / L* 0.657, 0.000% danger); Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "tile": "AT143-1",
   "by": "painter_ef",
-  "at": "12:05 AM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -9,7 +9,7 @@
       "code": [],
       "reviewer": [],
       "build": [],
-      "line": "PASS (AT143-1_plate1_t1): 16 L Bog Gates proof: 5.5->2.0 L ring, shared 70 deg rightward wedge, 0.80 L fronts at onset/halfway/cutoff, 0 live px outside/in wedge, p10>=3.34 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT143-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     },
     {
       "n": 2,

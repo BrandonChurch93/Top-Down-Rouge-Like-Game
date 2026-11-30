@@ -1,7 +1,7 @@
 {
   "tile": "EN128-3",
   "by": "painter_cd",
-  "at": "2026-11-29T21:34:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,11 +32,11 @@
         {
           "item": "Require a 2 px by 6 px dark gap between pot and gold robe trim and a 2 px dark rim on the free-facing side of the belt pot.",
           "tick": true,
-          "note": "At 148 px x67–68/y110–115 is a continuous dark channel (L* ≤44); dark left free facing edge remains legible, including x54–55 on the broad side. Checks hold again at 178."
+          "note": "At 148 px x67\u201368/y110\u2013115 is a continuous dark channel (L* \u226444); dark left free facing edge remains legible, including x54\u201355 on the broad side. Checks hold again at 178."
         }
       ],
       "build": [],
-      "line": "MEASURED: two cage bodies, a visible belt loop, and required dark separation and rim."
+      "line": "MEASURED: two cage bodies, a visible belt loop, and required dark separation and rim; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

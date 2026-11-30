@@ -1,7 +1,7 @@
 {
   "tile": "EN107-1",
   "by": "painter_ef",
-  "at": "09:27 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -34,7 +34,7 @@
         }
       ],
       "build": [],
-      "line": "Pass on EN107-1_t1 (XOR 0.525, coat6 contrast 3.75, dE00 16.2/18.2, lost 0.224, danger 0%)."
+      "line": "PASS (measured again on the hide, not the pale belly): hide Lab 67.3, 18.4, 40.6 (share 0.259), floor contrast 3.55:1, 17.3 dE00 from White Hart, 18.3 from chest gold, 2.6 from fawn ref, 2.5 from EN95-1 (limit 5), lost 0.222, 0 danger px; boss separation XOR 0.525 stays as filed; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

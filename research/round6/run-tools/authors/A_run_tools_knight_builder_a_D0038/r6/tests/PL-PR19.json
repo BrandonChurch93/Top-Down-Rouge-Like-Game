@@ -1,0 +1,73 @@
+{
+  "tile": "PL-PR19",
+  "by": "knight_builder_a",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "PR19",
+      "way": "by code",
+      "pics": [
+        "PL-PR19_t1",
+        "PL-PR19_plate1_t1",
+        "PL-PR19_t2",
+        "PL-PR19_plate1_t2"
+      ],
+      "code": [
+        {
+          "what": "PR19-2 burr shared warning stripes",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR19",
+          "value": "MEASURED: {\"label\": \"PR19-2 burr shared warning stripes\", \"diameter_px\": 115, \"target_px\": 116, \"material_bbox\": [116, 37], \"stripe_gaps_preserved\": 4854, \"native_centre_alpha_below30\": 0.0, \"overflow\": 0, \"paint_edges\": {\"p10_color\": 3.227585792541504, \"p10_grey\": 3.2402148246765137, \"paired\": 1.0, \"n\": 2016, \"overflow\": 0, \"passed\": true}, \"neutral_scan\": [292970, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR19-3 blackthorn shared warning stripes",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR19",
+          "value": "MEASURED: {\"label\": \"PR19-3 blackthorn shared warning stripes\", \"diameter_px\": 135, \"target_px\": 135, \"material_bbox\": [135, 77], \"stripe_gaps_preserved\": 7584, \"native_centre_alpha_below30\": 0.3684, \"overflow\": 0, \"paint_edges\": {\"p10_color\": 3.2496588230133057, \"p10_grey\": 3.2626607418060303, \"paired\": 1.0, \"n\": 2376, \"overflow\": 0, \"passed\": true}, \"neutral_scan\": [325984, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR19-4 silver-rimmed neutral shadow",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR19",
+          "value": "MEASURED: {\"label\": \"PR19-4 silver-rimmed neutral shadow\", \"art_xy_px\": [289, 47], \"primary_axis\": 0, \"target_px\": 289, \"neutral_scan\": [214961, 0, 0.0], \"head_guide_px\": 96, \"guide_endpoints_from_origin\": [[734, 1278], [444, 1278]]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 1",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR19",
+          "value": "MEASURED: {\"diameter_px\": 115, \"material_alpha_px\": 1554, \"gap_or_rim_changes_px\": 0, \"gap_floor_unchanged\": true, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 1521, \"cell_index_1_based\": 1}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 2",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR19",
+          "value": "MEASURED: {\"diameter_px\": 135, \"material_alpha_px\": 1660, \"gap_or_rim_changes_px\": 0, \"gap_floor_unchanged\": true, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 1651, \"cell_index_1_based\": 2}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 3",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR19",
+          "value": "MEASURED: {\"placed_span_px\": 289, \"head_guide_px\": 96, \"head_end\": \"left\", \"silver_rim_retained\": true, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 16139, \"cell_index_1_based\": 3}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        }
+      ],
+      "reviewer": [
+        "Blind name and danger sort at native size. Do not infer raw art conforms where the script lists a plan guide or approximate fit.",
+        "Legacy neutral material kept unchanged; any palette diagnostic belongs to its source layer."
+      ],
+      "build": [],
+      "note": "Source silhouettes aspect-preserved, plan-only marks and source alpha never conflated. World-axis proof is orthographic. Native t2 copied unmodified cell indices [] directly from immutable t1. Blind verdict pending."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "tile": "EN111-1",
   "by": "painter_cd",
-  "at": "2026-11-29 21:10 MST",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -34,7 +34,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "Every border is clear: 0 px in each 6 px margin, nearest L/R/T/B 63/44/33/110 px. XOR-to-union 0.079 is within this entry's reversed ≤0.25 threshold. The domed shield, head and fist are all complete."
+      "line": "Every border is clear: 0 px in each 6 px margin, nearest L/R/T/B 63/44/33/110 px. XOR-to-union 0.079 is within this entry's reversed \u22640.25 threshold. The domed shield, head and fist are all complete; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

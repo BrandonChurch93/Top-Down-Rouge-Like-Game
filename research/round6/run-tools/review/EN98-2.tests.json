@@ -1,7 +1,7 @@
 {
   "tile": "EN98-2",
   "by": "painter_cd",
-  "at": "2026-11-29 21:07 MST",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -18,7 +18,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "Delivered WebP checked directly: 0/671,618 source and 0/15,095 at 178 px. Exactly 126 matched pixels repaired; alpha and every off-mask RGBA pixel identical. The recomputed lossless repair equals the delivered decoded RGBA."
+      "line": "Delivered WebP checked directly: 0/671,618 source and 0/15,095 at 178 px. Exactly 126 matched pixels repaired; alpha and every off-mask RGBA pixel identical. The recomputed lossless repair equals the delivered decoded RGBA; Danger colour at game size (96.4 px per L): 0.0066%, line 0.10%: pass."
     }
   ]
 }

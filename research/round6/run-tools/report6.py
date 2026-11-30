@@ -56,9 +56,11 @@ def method(run, pic, v, t):
     p = run / v["prompt"] if v.get("prompt") else None
     if p and not p.is_file():
         p = REPO / "references/drafts/round-6" / v["prompt"]
+    rest = ""
     if p and p.is_file():
         with p.open(encoding="utf8", errors="replace") as f:
             s = f.readline().strip().upper()
+            rest = f.read()
         if s.startswith("BY CODE"):
             return "by code"
         if s.startswith(("DRAW AGAIN", "REDRAW")) and any(e["way"] == "edit" and pic in e["pics"] for e in t["entries"]):
@@ -70,6 +72,11 @@ def method(run, pic, v, t):
         for e in t["entries"]:
             if pic in e["pics"] and e["kind"] == "added" and re.search(r"_m\d+[a-z]$", pic):
                 return e["way"]
+    if not possible:
+        if re.search(r"^This picture is an edit of image 1\.", rest, re.M):
+            return "edit"
+        if re.search(r"^Draw the whole screen again\b", rest, re.M):
+            return "draw again"
     return next(iter(possible)) if len(possible) == 1 else "unknown"
 
 

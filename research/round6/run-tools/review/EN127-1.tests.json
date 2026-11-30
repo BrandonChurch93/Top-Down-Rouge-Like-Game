@@ -1,7 +1,7 @@
 {
   "tile": "EN127-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:31:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -38,7 +38,7 @@
           "pass": true
         },
         {
-          "what": "Take 2 mean iris minus slit L* for contiguous 2×5 px tags",
+          "what": "Take 2 mean iris minus slit L* for contiguous 2\u00d75 px tags",
           "value": [
             65.2,
             79.19
@@ -51,7 +51,7 @@
         {
           "item": "At 148 px count exactly two raised lid rims and two dark slits each at least 2 px wide by 5 px tall, with at least 15 L* lightness difference from their irises.",
           "tick": true,
-          "note": "Exactly two raised wing lids. Upper slit x98–99/y92–96 and lower x125–126/y133–137; both 2×5 and >15 L* below iris. Crown sockets are rounded."
+          "note": "Exactly two raised wing lids. Upper slit x98\u201399/y92\u201396 and lower x125\u2013126/y133\u2013137; both 2\u00d75 and >15 L* below iris. Crown sockets are rounded."
         },
         {
           "item": "Both slits must remain visible in grayscale.",
@@ -60,7 +60,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: Exactly two raised wing lids and dark slits, each meeting 2×5 px and ≥15 L* at 148 px. Both read in grayscale; round skull sockets are not extra slits."
+      "line": "MEASURED: Exactly two raised wing lids and dark slits, each meeting 2\u00d75 px and \u226515 L* at 148 px. Both read in grayscale; round skull sockets are not extra slits; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

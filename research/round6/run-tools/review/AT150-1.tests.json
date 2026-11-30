@@ -1,7 +1,7 @@
 {
   "tile": "AT150-1",
   "by": "painter_ef",
-  "at": "11:13 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -15,7 +15,7 @@
         }
       ],
       "build": [],
-      "line": "PASS (AT150-1_plate1_t1): Crown of Rime proof: 12.5 L Phase III rim, 75 deg wedge, 1.8/4.05/6.25 L radii, 0 refuge/wedge live px, ordered tell/outer/neither/inner/m4-off, p10>=5.42 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT150-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

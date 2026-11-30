@@ -1,0 +1,146 @@
+{
+  "sheet": "AT132",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "AT132-1": [
+      "`research/round6/caption-times.md`, the rows of AT41-1"
+    ],
+    "AT132-2": [
+      "AT41-2 m1 clean",
+      "AT41-2 m2 clean",
+      "EN55-2 cut-out",
+      "`research/round6/caption-times.md`, the rows of AT41-2"
+    ],
+    "AT132-3": [
+      "AT41-3 clean moments",
+      "`research/round6/caption-times.md`, the rows of AT41-3"
+    ]
+  },
+  "tiles": {
+    "AT132-1": {
+      "kind": "strip",
+      "name": "Giant Frost Draugr, G1 Warcry Rally (giant move): times under the strip",
+      "follows": "AT41-1",
+      "card": {
+        "name": "LR97 and LR108",
+        "file": "research/round6/caption-times.md; game-plan/LEAD-RULINGS.md",
+        "heading": "LR97 and LR108"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 0.9 s",
+          "show": "r5:AT41-1_m1",
+          "from": "kept old pose"
+        },
+        {
+          "k": "2",
+          "name": "Key 2",
+          "time": "",
+          "show": "r5:AT41-1_m2",
+          "from": "kept old pose"
+        },
+        {
+          "k": "3",
+          "name": "recovery",
+          "time": "Recovery 0.50 s",
+          "show": "r5:AT41-1_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Captions. Under m1, m3 print the table's `Print` line in place of `Time not supplied`. A moment of this strip that Round 6 draws again or adds prints the phase and time its own entry names; where that entry names none, the table's row stands.",
+      "restsOn": []
+    },
+    "AT132-2": {
+      "kind": "strip",
+      "name": "Giant Snow Stalker",
+      "follows": "AT41-2",
+      "card": {
+        "name": "### Giant Snow Stalker (giant of Pack Flanker), G2 Pounce Chain",
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "heading": "### Giant Snow Stalker (giant of Pack Flanker), G2 Pounce Chain"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 0.9 s",
+          "show": "AT132-2_m1_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "1a",
+          "name": "Strike",
+          "time": "Strike 0.30 s",
+          "show": "AT132-2_m1a",
+          "from": "Round 6 moment"
+        },
+        {
+          "k": "1b",
+          "name": "Strike",
+          "time": "Strike 0.30 s",
+          "show": "AT132-2_m1b",
+          "from": "Round 6 moment"
+        },
+        {
+          "k": "2",
+          "name": "strike",
+          "time": "Strike 0.30 s",
+          "show": "AT132-2_m2_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "3",
+          "name": "opening",
+          "time": "Opening 1.0 s",
+          "show": "r5:AT41-2_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Add the first and second lunge impacts the card gives as poses of their own (G2: three impacts, each different: first, second with the body canted to the new lane, third), each on its own lane of the three; m2 stays the third.",
+      "restsOn": [],
+      "orderedLaneRetakes": "STATED desk first test 1/3: the higher crouch read as a tell; a reader moved the first stretch after live. T2 first paw reaches down at the low rightward contact and the second wolf dives sharply down-right with rear and tail following up-left, not a standing crouch. The second t2 contact may sit too far right/below the registered second-lane endpoint; desk must check alignment and blind order. No claim from author."
+    },
+    "AT132-3": {
+      "kind": "strip",
+      "name": "Giant Glacial Ram",
+      "follows": "AT41-3",
+      "card": {
+        "name": "### Giant Glacial Ram (giant of Telegraphed Charger), G3 Wall Breaker",
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "heading": "### Giant Glacial Ram (giant of Telegraphed Charger), G3 Wall Breaker"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 1.1 s",
+          "show": "AT132-3_m1_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "2",
+          "name": "strike",
+          "time": "Strike 0.70 s travel + 0.15 s ring",
+          "show": "AT132-3_m2_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "3",
+          "name": "opening",
+          "time": "Opening 1.2 s",
+          "show": "r5:AT41-3_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Lay the FX6-3 Charge lane (1.90 L wide by 4.80 L long) and the 2.0 L end Landing ring again by code, at one size in m1 and m2.",
+      "restsOn": []
+    }
+  }
+}

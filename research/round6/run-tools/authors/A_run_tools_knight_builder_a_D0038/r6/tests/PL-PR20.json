@@ -1,0 +1,97 @@
+{
+  "tile": "PL-PR20",
+  "by": "knight_builder_a",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "PR20",
+      "way": "by code",
+      "pics": [
+        "PL-PR20_t1",
+        "PL-PR20_plate1_t1",
+        "PL-PR20_t2",
+        "PL-PR20_plate1_t2"
+      ],
+      "code": [
+        {
+          "what": "PR20-1 neutral Dawn Compass",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR20",
+          "value": "MEASURED: {\"label\": \"PR20-1 neutral Dawn Compass\", \"art_xy_px\": [675, 419], \"primary_axis\": 0, \"target_px\": 675, \"neutral_scan\": [99592, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR20-3 original projected Quake art, aspect preserved",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR20",
+          "value": "MEASURED: {\"label\": \"PR20-3 original projected Quake art, aspect preserved\", \"art_xy_px\": [1157, 657], \"primary_axis\": 0, \"target_px\": 1157, \"neutral_scan\": [153600, 118863, 77.384765625], \"legacy_gap_deg_from_entry\": \"4\u20136, fails card's 40\"}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR20-3 separate 40\u00b0 Quake guide, moving band sample",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR20",
+          "value": "MEASURED: {\"label\": \"PR20-3 separate 40\u00b0 Quake guide, moving band sample\", \"radius_px\": [442.19113514406865, 502.5385557347814], \"nominal_depth_px\": 58, \"gaps\": [40, 40, 40, 40], \"gap_centres\": [0, 90, 180, 270], \"overflow\": 0, \"edges\": {\"p10_color\": 5.930394649505615, \"p10_grey\": 5.943902492523193, \"paired\": 1.0, \"n\": 21324, \"overflow\": 0, \"passed\": true}}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR20-4 eight bearing halo",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR20",
+          "value": "MEASURED: {\"label\": \"PR20-4 eight bearing halo\", \"art_xy_px\": [178, 190], \"primary_axis\": 0, \"target_px\": 178, \"neutral_scan\": [514205, 0, 0.0], \"bearing_guide_deg\": [0, 45, 90, 135, 180, 225, 270, 315]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR20-6 wall-to-wall Watch axis",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR20",
+          "value": "MEASURED: {\"label\": \"PR20-6 wall-to-wall Watch axis\", \"axis_px\": 1156, \"line_guide_width_px\": 8, \"source_width\": 1157, \"neutral_scan\": [43300, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 1",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR20",
+          "value": "MEASURED: {\"inverse_ring_diam_px\": 674.8000000000001, \"stroke_px\": 5, \"star_centres_px\": [[926, 1278], [589, 1474], [252, 1278], [589, 1082]], \"star_diapx\": 24, \"legacy_source_kept\": true, \"K\": 0.581, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 31950, \"cell_index_1_based\": 1}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 4",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR20",
+          "value": "MEASURED: {\"art_width_px\": 178, \"bearing_centres_px\": [[667, 1278], [644, 1333], [589, 1356], [534, 1333], [511, 1278], [534, 1223], [589, 1200], [644, 1223]], \"nominal_bearing_degrees\": [0, 45, 90, 135, 180, 225, 270, 315], \"glint_envelope_px\": 22, \"geometry\": \"eight discrete diamonds 45\\u00b0 apart\", \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 15325, \"cell_index_1_based\": 4}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 5",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR20",
+          "value": "MEASURED: {\"axis_endpoints_px\": [[11, 1318], [1167, 1318]], \"axis_length_px\": 1156, \"stroke_width_px\": 8, \"geometry\": \"single span with contacts and neutral brass hub\", \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 29222, \"cell_index_1_based\": 5}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Exact-palette PR20 t2",
+          "tool": "Pillow decode and NumPy RGB equality",
+          "command": "python3 r6/code/prop_blind_faults_knight.py --encode-PR20",
+          "value": "MEASURED: PNG vs WebP RGB differing pixels 0; exact stroke 0, exact fill 64397; retained Quake pixels not re-encoded lossy.",
+          "limit": "0 RGB differing pixels in the lossless exact-palette board",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        "Blind name and danger sort at native size. Do not infer raw art conforms where the script lists a plan guide or approximate fit.",
+        "Legacy neutral material kept unchanged; any palette diagnostic belongs to its source layer."
+      ],
+      "build": [],
+      "note": "Source silhouettes aspect-preserved, plan-only marks and source alpha never conflated. World-axis proof is orthographic. Native t2 copied unmodified cell indices [2, 3] directly from immutable t1. Blind verdict pending."
+    }
+  ]
+}

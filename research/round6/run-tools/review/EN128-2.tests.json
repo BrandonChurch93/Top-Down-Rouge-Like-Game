@@ -1,7 +1,7 @@
 {
   "tile": "EN128-2",
   "by": "painter_cd",
-  "at": "2026-11-29T21:44:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -51,7 +51,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: two offset continuous bands. At 148 px the clear arc on the front band's left and the rear band's right both exceed 2 px through eight or more adjacent points. Grayscale sort passes on the same filigreed floor."
+      "line": "MEASURED: two offset continuous bands. At 148 px the clear arc on the front band's left and the rear band's right both exceed 2 px through eight or more adjacent points. Grayscale sort passes on the same filigreed floor; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

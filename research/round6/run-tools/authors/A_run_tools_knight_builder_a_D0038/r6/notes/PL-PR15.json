@@ -1,0 +1,43 @@
+{
+  "sheet": "PL-PR15",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "PL-PR15": [
+      "PR15 named clean cut-outs",
+      "FX11-6"
+    ]
+  },
+  "tiles": {
+    "PL-PR15": {
+      "kind": "plate",
+      "name": "PR15 game-size floor proofs",
+      "follows": "PR15",
+      "card": {
+        "name": "Round 5 prop and cue footprints in L (PR7 to PR21)",
+        "file": "game-plan/BALANCE-feel.md",
+        "heading": "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      },
+      "restsOn": [
+        "FX11-6"
+      ],
+      "moments": [
+        {
+          "k": "0",
+          "name": "Native colour board",
+          "time": "",
+          "show": "PL-PR15",
+          "from": "by code"
+        }
+      ],
+      "extra": [
+        {
+          "pic": "PL-PR15_plate1",
+          "what": "Unlabelled 1:1 greyscale crop"
+        }
+      ],
+      "change": "Row order: PR15-1 polished face / matte back; PR15-2 neutral attached pennant tether; PR15-3 husk inside separate Landing; PR15-4 neutral dig swirl; PR15-5 neutral downdraft. Written blind correction t2 on cells [2, 4, 5]; unchanged original take and successful cells retained."
+    }
+  }
+}

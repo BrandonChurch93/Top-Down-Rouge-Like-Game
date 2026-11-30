@@ -5,7 +5,7 @@ LEGEND = (
     ("Pass", "The selected picture meets the entry’s tested change. The earlier picture is shown for comparison."),
     ("Shown with fault", "The selected moment is the better available take, but a named test still falls short. The reading and its limit are written beside the moment."),
     ("Kept measure", "A control carried over unchanged was measured below its floor. It is not a fault of this entry and gives no retake."),
-    ("Class 3", "The moment is a pose reference, not the final mark. Read the note under the picture and use the companion plate for the measured shape when present."),
+    ("Class 3", "The moment is a pose reference, not the final mark. Use the companion plate for the measured shape when there is one."),
     ("Outline tie", "A small outline difference falls within the test’s tolerance. It is a tie, not a fault or permission for another take."),
     ("Working pick", "A provisional choice made to keep the round moving, not an individual approval by Brandon."),
 )

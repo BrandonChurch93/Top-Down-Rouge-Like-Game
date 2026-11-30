@@ -1,0 +1,194 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI45-2_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Cancel",
+   "box": [
+    335,
+    736,
+    708,
+    833
+   ]
+  },
+  {
+   "name": "Refund",
+   "box": [
+    737,
+    735,
+    1113,
+    833
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Refund copy, shortest line",
+   "box": [
+    566,
+    510,
+    886,
+    553
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Saved-run notice, second line",
+   "box": [
+    434,
+    637,
+    1013,
+    674
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Wallet number",
+   "box": [
+    1239,
+    44,
+    1358,
+    109
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Cancel label",
+   "box": [
+    423,
+    761,
+    625,
+    804
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Refund confirmation. Wallet and bordered saved-run message are informational, not hit targets.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI45-2_m3",
+  "tile": "UI45-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI45-2_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Cancel",
+    "box": [
+     335,
+     736,
+     708,
+     833
+    ],
+    "px": [
+     373,
+     97
+    ],
+    "pt": [
+     263.8,
+     68.6
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Refund",
+    "box": [
+     737,
+     735,
+     1113,
+     833
+    ],
+    "px": [
+     376,
+     98
+    ],
+    "pt": [
+     265.9,
+     69.3
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Refund copy, shortest line",
+    "box": [
+     566,
+     510,
+     886,
+     553
+    ],
+    "cap_pt": 19.1,
+    "type_pt": 27.3,
+    "cap_px": 27.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Saved-run notice, second line",
+    "box": [
+     434,
+     637,
+     1013,
+     674
+    ],
+    "cap_pt": 17.0,
+    "type_pt": 24.2,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Wallet number",
+    "box": [
+     1239,
+     44,
+     1358,
+     109
+    ],
+    "cap_pt": 24.0,
+    "type_pt": 34.3,
+    "cap_px": 33.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Cancel label",
+    "box": [
+     423,
+     761,
+     625,
+     804
+    ],
+    "cap_pt": 23.3,
+    "type_pt": 33.3,
+    "cap_px": 32.9,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Refund confirmation. Wallet and bordered saved-run message are informational, not hit targets."
+ }
+}

@@ -1,0 +1,2643 @@
+{
+ "set": [
+  {
+   "pic": "UI19-1",
+   "entry_tag": null,
+   "tile": "UI19-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI19-1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI19-2",
+   "entry_tag": null,
+   "tile": "UI19-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI19-2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI19-4",
+   "entry_tag": null,
+   "tile": "UI19-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI19-4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI20-1_m1",
+   "entry_tag": null,
+   "tile": "UI20-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI20-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI20-2_m1",
+   "entry_tag": null,
+   "tile": "UI20-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI20-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI20-4_m1",
+   "entry_tag": null,
+   "tile": "UI20-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI20-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m1",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m2",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m3",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m3_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m4",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m4_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m5",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m5_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m6",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m6_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-1_m7",
+   "entry_tag": null,
+   "tile": "UI22-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI22-1_m7_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m1",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m2",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m3",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m4",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m5",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m5_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m6",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m6_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-2_m7",
+   "entry_tag": null,
+   "tile": "UI22-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI22-2_m7_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m1",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m1_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m2",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m3",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m3_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m4",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m4_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m5",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m5_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m6",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m6_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-3_m7",
+   "entry_tag": null,
+   "tile": "UI22-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI22-3_m7_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m1",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m2",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m3",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m4",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m5",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m5_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m6",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m6_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI22-4_m7",
+   "entry_tag": null,
+   "tile": "UI22-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI22-4_m7_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-1_m1",
+   "entry_tag": null,
+   "tile": "UI23-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI23-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-1_m2",
+   "entry_tag": null,
+   "tile": "UI23-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI23-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-1_m3",
+   "entry_tag": null,
+   "tile": "UI23-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI23-1_m3_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-2_m1",
+   "entry_tag": null,
+   "tile": "UI23-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI23-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-2_m2",
+   "entry_tag": null,
+   "tile": "UI23-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI23-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-2_m3",
+   "entry_tag": null,
+   "tile": "UI23-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI23-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-3_m1",
+   "entry_tag": null,
+   "tile": "UI23-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI23-3_m1_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-3_m2",
+   "entry_tag": null,
+   "tile": "UI23-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI23-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-3_m3",
+   "entry_tag": null,
+   "tile": "UI23-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI23-3_m3_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-4_m1",
+   "entry_tag": null,
+   "tile": "UI23-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI23-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-4_m2",
+   "entry_tag": null,
+   "tile": "UI23-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI23-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI23-4_m3",
+   "entry_tag": null,
+   "tile": "UI23-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI23-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-1_m1",
+   "entry_tag": null,
+   "tile": "UI25-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI25-1_m1_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-1_m2",
+   "entry_tag": null,
+   "tile": "UI25-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI25-1_m2_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-1_m3",
+   "entry_tag": null,
+   "tile": "UI25-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI25-1_m3_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-1_m4",
+   "entry_tag": null,
+   "tile": "UI25-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI25-1_m4_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-2_m1",
+   "entry_tag": null,
+   "tile": "UI25-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI25-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-2_m2",
+   "entry_tag": null,
+   "tile": "UI25-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI25-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-2_m3",
+   "entry_tag": null,
+   "tile": "UI25-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI25-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-2_m4",
+   "entry_tag": null,
+   "tile": "UI25-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI25-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-3_m2",
+   "entry_tag": null,
+   "tile": "UI25-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI25-3_m2_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-3_m3",
+   "entry_tag": null,
+   "tile": "UI25-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI25-3_m3_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-3_m4",
+   "entry_tag": null,
+   "tile": "UI25-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI25-3_m4_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-4_m1",
+   "entry_tag": null,
+   "tile": "UI25-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI25-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-4_m2",
+   "entry_tag": null,
+   "tile": "UI25-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI25-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-4_m3",
+   "entry_tag": null,
+   "tile": "UI25-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI25-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI25-4_m4",
+   "entry_tag": null,
+   "tile": "UI25-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI25-4_m4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-1_m2",
+   "entry_tag": null,
+   "tile": "UI26-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI26-1_m2_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-1_m3",
+   "entry_tag": null,
+   "tile": "UI26-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI26-1_m3_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-2_m2",
+   "entry_tag": null,
+   "tile": "UI26-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI26-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-2_m3",
+   "entry_tag": null,
+   "tile": "UI26-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI26-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-3_m2",
+   "entry_tag": null,
+   "tile": "UI26-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI26-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-3_m3",
+   "entry_tag": null,
+   "tile": "UI26-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI26-3_m3_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-4_m2",
+   "entry_tag": null,
+   "tile": "UI26-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI26-4_m2_t1.webp",
+   "size": [
+    1844,
+    853
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI26-4_m3",
+   "entry_tag": null,
+   "tile": "UI26-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI26-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI27-1",
+   "entry_tag": null,
+   "tile": "UI27-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI27-1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI27-2",
+   "entry_tag": null,
+   "tile": "UI27-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI27-2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI27-4",
+   "entry_tag": null,
+   "tile": "UI27-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI27-4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-1_m1",
+   "entry_tag": null,
+   "tile": "UI28-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI28-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-1_m2",
+   "entry_tag": "label entry only (UI63-1), kept picture",
+   "tile": "UI28-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI28-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-2_m1",
+   "entry_tag": null,
+   "tile": "UI28-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI28-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-2_m2",
+   "entry_tag": "label entry only (UI63-2), kept picture",
+   "tile": "UI28-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI28-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-3_m2",
+   "entry_tag": "label entry only (UI63-3), kept picture",
+   "tile": "UI28-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI28-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-4_m1",
+   "entry_tag": null,
+   "tile": "UI28-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI28-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI28-4_m2",
+   "entry_tag": "label entry only (UI63-4), kept picture",
+   "tile": "UI28-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI28-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-1_m1",
+   "entry_tag": null,
+   "tile": "UI29-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI29-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-1_m2",
+   "entry_tag": null,
+   "tile": "UI29-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI29-1_m2_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-1_m3",
+   "entry_tag": null,
+   "tile": "UI29-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI29-1_m3_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-1_m4",
+   "entry_tag": null,
+   "tile": "UI29-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI29-1_m4_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-2_m1",
+   "entry_tag": null,
+   "tile": "UI29-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI29-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-2_m2",
+   "entry_tag": null,
+   "tile": "UI29-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI29-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-2_m3",
+   "entry_tag": null,
+   "tile": "UI29-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI29-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-2_m4",
+   "entry_tag": null,
+   "tile": "UI29-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI29-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-3_m1",
+   "entry_tag": null,
+   "tile": "UI29-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI29-3_m1_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-3_m4",
+   "entry_tag": null,
+   "tile": "UI29-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI29-3_m4_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-4_m1",
+   "entry_tag": null,
+   "tile": "UI29-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI29-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-4_m2",
+   "entry_tag": null,
+   "tile": "UI29-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI29-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-4_m3",
+   "entry_tag": null,
+   "tile": "UI29-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI29-4_m3_t1.webp",
+   "size": [
+    1844,
+    853
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI29-4_m4",
+   "entry_tag": null,
+   "tile": "UI29-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI29-4_m4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI30-1_m2",
+   "entry_tag": null,
+   "tile": "UI30-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI30-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI30-2_m2",
+   "entry_tag": null,
+   "tile": "UI30-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI30-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI30-3_m2",
+   "entry_tag": null,
+   "tile": "UI30-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 1,
+   "file": "r5/clean/UI30-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI30-4_m2",
+   "entry_tag": null,
+   "tile": "UI30-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI30-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-1_m1",
+   "entry_tag": null,
+   "tile": "UI32-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI32-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-1_m2",
+   "entry_tag": null,
+   "tile": "UI32-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI32-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-1_m3",
+   "entry_tag": "has an entry (UI67-1)",
+   "tile": "UI32-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 2,
+   "file": "r5/clean/UI32-1_m3_t2.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-2_m1",
+   "entry_tag": null,
+   "tile": "UI32-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI32-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-2_m2",
+   "entry_tag": null,
+   "tile": "UI32-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI32-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI32-2_m4",
+   "entry_tag": "has an entry (UI67-2)",
+   "tile": "UI32-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 2,
+   "file": "r5/clean/UI32-2_m4_t2.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-1_m2",
+   "entry_tag": null,
+   "tile": "UI34-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI34-1_m2_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-1_m3",
+   "entry_tag": null,
+   "tile": "UI34-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 2,
+   "file": "r5/clean/UI34-1_m3_t2.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-1_m4",
+   "entry_tag": null,
+   "tile": "UI34-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI34-1_m4_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-1_m6",
+   "entry_tag": null,
+   "tile": "UI34-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI34-1_m6_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-1_m7",
+   "entry_tag": null,
+   "tile": "UI34-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI34-1_m7_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-2_m2",
+   "entry_tag": null,
+   "tile": "UI34-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI34-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-2_m3",
+   "entry_tag": null,
+   "tile": "UI34-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI34-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-2_m4",
+   "entry_tag": null,
+   "tile": "UI34-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI34-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI34-2_m7",
+   "entry_tag": null,
+   "tile": "UI34-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI34-2_m7_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI35-3",
+   "entry_tag": "has an entry (UI70-3)",
+   "tile": "UI35-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 2,
+   "file": "r5/clean/UI35-3_t2.webp",
+   "size": [
+    794,
+    1981
+   ],
+   "shown_crop": [
+    0,
+    130,
+    794,
+    1852
+   ]
+  },
+  {
+   "pic": "UI36-1_m4",
+   "entry_tag": null,
+   "tile": "UI36-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI36-1_m4_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI36-2_m4",
+   "entry_tag": null,
+   "tile": "UI36-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI36-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI37-1_m2",
+   "entry_tag": null,
+   "tile": "UI37-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI37-1_m2_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI37-1_m3",
+   "entry_tag": null,
+   "tile": "UI37-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI37-1_m3_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI42-1_m1",
+   "entry_tag": null,
+   "tile": "UI42-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI42-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI42-1_m2",
+   "entry_tag": null,
+   "tile": "UI42-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI42-1_m2_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI42-2_m1",
+   "entry_tag": null,
+   "tile": "UI42-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI42-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI42-2_m2",
+   "entry_tag": null,
+   "tile": "UI42-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI42-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-1_m2",
+   "entry_tag": null,
+   "tile": "UI43-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI43-1_m2_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-1_m3",
+   "entry_tag": null,
+   "tile": "UI43-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI43-1_m3_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-1_m4",
+   "entry_tag": null,
+   "tile": "UI43-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI43-1_m4_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-1_m5",
+   "entry_tag": null,
+   "tile": "UI43-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI43-1_m5_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-1_m6",
+   "entry_tag": null,
+   "tile": "UI43-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI43-1_m6_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-2_m2",
+   "entry_tag": null,
+   "tile": "UI43-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI43-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-2_m3",
+   "entry_tag": null,
+   "tile": "UI43-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI43-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-2_m4",
+   "entry_tag": null,
+   "tile": "UI43-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI43-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-2_m5",
+   "entry_tag": null,
+   "tile": "UI43-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI43-2_m5_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-2_m6",
+   "entry_tag": null,
+   "tile": "UI43-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI43-2_m6_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-3_m2",
+   "entry_tag": null,
+   "tile": "UI43-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI43-3_m2_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-3_m3",
+   "entry_tag": null,
+   "tile": "UI43-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI43-3_m3_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-3_m4",
+   "entry_tag": null,
+   "tile": "UI43-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI43-3_m4_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-3_m5",
+   "entry_tag": null,
+   "tile": "UI43-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI43-3_m5_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-3_m6",
+   "entry_tag": null,
+   "tile": "UI43-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI43-3_m6_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-4_m2",
+   "entry_tag": null,
+   "tile": "UI43-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI43-4_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-4_m3",
+   "entry_tag": null,
+   "tile": "UI43-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI43-4_m3_t1.webp",
+   "size": [
+    1847,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-4_m4",
+   "entry_tag": null,
+   "tile": "UI43-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI43-4_m4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-4_m5",
+   "entry_tag": null,
+   "tile": "UI43-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI43-4_m5_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI43-4_m6",
+   "entry_tag": null,
+   "tile": "UI43-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI43-4_m6_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-1_m1",
+   "entry_tag": null,
+   "tile": "UI45-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI45-1_m1_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-1_m3",
+   "entry_tag": null,
+   "tile": "UI45-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI45-1_m3_t1.webp",
+   "size": [
+    1670,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-2_m1",
+   "entry_tag": null,
+   "tile": "UI45-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI45-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-2_m3",
+   "entry_tag": null,
+   "tile": "UI45-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI45-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-4_m1",
+   "entry_tag": null,
+   "tile": "UI45-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI45-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI45-4_m3",
+   "entry_tag": null,
+   "tile": "UI45-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI45-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-1_m1",
+   "entry_tag": null,
+   "tile": "UI46-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI46-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-1_m3",
+   "entry_tag": null,
+   "tile": "UI46-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI46-1_m3_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-1_m4",
+   "entry_tag": null,
+   "tile": "UI46-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI46-1_m4_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-1_m5",
+   "entry_tag": null,
+   "tile": "UI46-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI46-1_m5_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-2_m1",
+   "entry_tag": null,
+   "tile": "UI46-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI46-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-2_m3",
+   "entry_tag": null,
+   "tile": "UI46-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI46-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-2_m4",
+   "entry_tag": null,
+   "tile": "UI46-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI46-2_m4_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-2_m5",
+   "entry_tag": null,
+   "tile": "UI46-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI46-2_m5_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-3_m4",
+   "entry_tag": null,
+   "tile": "UI46-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI46-3_m4_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-3_m5",
+   "entry_tag": null,
+   "tile": "UI46-3",
+   "device": "phone",
+   "device_note": "upright phone",
+   "take": 1,
+   "file": "r5/clean/UI46-3_m5_t1.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-4_m1",
+   "entry_tag": null,
+   "tile": "UI46-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI46-4_m1_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-4_m3",
+   "entry_tag": null,
+   "tile": "UI46-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI46-4_m3_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-4_m4",
+   "entry_tag": null,
+   "tile": "UI46-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI46-4_m4_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI46-4_m5",
+   "entry_tag": null,
+   "tile": "UI46-4",
+   "device": "sideways",
+   "device_note": "phone held sideways",
+   "take": 1,
+   "file": "r5/clean/UI46-4_m5_t1.webp",
+   "size": [
+    1844,
+    853
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI47-1",
+   "entry_tag": null,
+   "tile": "UI47-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI47-1_t1.webp",
+   "size": [
+    1670,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI48-1_m1",
+   "entry_tag": null,
+   "tile": "UI48-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI48-1_m1_t1.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI48-1_m2",
+   "entry_tag": null,
+   "tile": "UI48-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI48-1_m2_t1.webp",
+   "size": [
+    1671,
+    941
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI48-2_m1",
+   "entry_tag": null,
+   "tile": "UI48-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI48-2_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI48-2_m2",
+   "entry_tag": null,
+   "tile": "UI48-2",
+   "device": "ipad",
+   "device_note": "iPad",
+   "take": 1,
+   "file": "r5/clean/UI48-2_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI49-1",
+   "entry_tag": null,
+   "tile": "UI49-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI49-1_t1.webp",
+   "size": [
+    1920,
+    1080
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI49-2",
+   "entry_tag": null,
+   "tile": "UI49-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI49-2_t1.webp",
+   "size": [
+    2048,
+    1536
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI49-3",
+   "entry_tag": null,
+   "tile": "UI49-3",
+   "device": "phone",
+   "device_note": "phone upright",
+   "take": 1,
+   "file": "r5/clean/UI49-3_t1.webp",
+   "size": [
+    1179,
+    2556
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI49-4",
+   "entry_tag": null,
+   "tile": "UI49-4",
+   "device": "sideways",
+   "device_note": "phone sideways",
+   "take": 1,
+   "file": "r5/clean/UI49-4_t1.webp",
+   "size": [
+    2556,
+    1179
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-1_m1",
+   "entry_tag": null,
+   "tile": "UI50-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI50-1_m1_t1.webp",
+   "size": [
+    1920,
+    1144
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-1_m2",
+   "entry_tag": null,
+   "tile": "UI50-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI50-1_m2_t1.webp",
+   "size": [
+    1920,
+    1144
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-1_m3",
+   "entry_tag": null,
+   "tile": "UI50-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI50-1_m3_t1.webp",
+   "size": [
+    1920,
+    1144
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-2_m1",
+   "entry_tag": null,
+   "tile": "UI50-2",
+   "device": "phone",
+   "device_note": "phone upright",
+   "take": 1,
+   "file": "r5/clean/UI50-2_m1_t1.webp",
+   "size": [
+    1179,
+    2660
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-2_m2",
+   "entry_tag": null,
+   "tile": "UI50-2",
+   "device": "phone",
+   "device_note": "phone upright",
+   "take": 1,
+   "file": "r5/clean/UI50-2_m2_t1.webp",
+   "size": [
+    1179,
+    2660
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI50-2_m3",
+   "entry_tag": null,
+   "tile": "UI50-2",
+   "device": "phone",
+   "device_note": "phone upright",
+   "take": 1,
+   "file": "r5/clean/UI50-2_m3_t1.webp",
+   "size": [
+    1179,
+    2660
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI51-1_m1",
+   "entry_tag": null,
+   "tile": "UI51-1",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI51-1_m1_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI51-1_m2",
+   "entry_tag": null,
+   "tile": "UI51-1",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI51-1_m2_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI51-3_m1",
+   "entry_tag": null,
+   "tile": "UI51-3",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI51-3_m1_t1.webp",
+   "size": [
+    1844,
+    853
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI51-3_m2",
+   "entry_tag": null,
+   "tile": "UI51-3",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI51-3_m2_t1.webp",
+   "size": [
+    1846,
+    852
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI53-1_m3",
+   "entry_tag": null,
+   "tile": "UI53-1",
+   "device": "computer",
+   "device_note": "computer",
+   "take": 1,
+   "file": "r5/clean/UI53-1_m3_t1.webp",
+   "size": [
+    1717,
+    916
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI53-2_m3",
+   "entry_tag": null,
+   "tile": "UI53-2",
+   "device": "ipad",
+   "device_note": "ipad",
+   "take": 1,
+   "file": "r5/clean/UI53-2_m3_t1.webp",
+   "size": [
+    1448,
+    1086
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI53-3_m3",
+   "entry_tag": null,
+   "tile": "UI53-3",
+   "device": "phone",
+   "device_note": "phone",
+   "take": 2,
+   "file": "r5/clean/UI53-3_m3_t2.webp",
+   "size": [
+    852,
+    1846
+   ],
+   "shown_crop": null
+  },
+  {
+   "pic": "UI53-4_m3",
+   "entry_tag": null,
+   "tile": "UI53-4",
+   "device": "sideways",
+   "device_note": "sideways",
+   "take": 1,
+   "file": "r5/clean/UI53-4_m3_t1.webp",
+   "size": [
+    1844,
+    853
+   ],
+   "shown_crop": null
+  }
+ ],
+ "ambiguous": [
+  {
+   "follows": "UI28-1 m2 label",
+   "entry": "UI63-1",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI28-2 m2 label",
+   "entry": "UI63-2",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI28-3 m2 label",
+   "entry": "UI63-3",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI28-4 m2 label",
+   "entry": "UI63-4",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI32-1 m3 take 2",
+   "entry": "UI67-1",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI32-2 m4 take 2",
+   "entry": "UI67-2",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI35-3 take 2",
+   "entry": "UI70-3",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI54-1 label",
+   "entry": "UI86-1",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI54-2 label",
+   "entry": "UI86-2",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI54-3 label",
+   "entry": "UI86-3",
+   "taken": "not covering (wider set)"
+  },
+  {
+   "follows": "UI54-4 label",
+   "entry": "UI86-4",
+   "taken": "not covering (wider set)"
+  }
+ ],
+ "covered": 292
+}

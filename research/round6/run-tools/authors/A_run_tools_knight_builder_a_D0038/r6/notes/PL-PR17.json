@@ -1,0 +1,43 @@
+{
+  "sheet": "PL-PR17",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "PL-PR17": [
+      "PR17 named clean cut-outs",
+      "FX12-4"
+    ]
+  },
+  "tiles": {
+    "PL-PR17": {
+      "kind": "plate",
+      "name": "PR17 game-size floor proofs",
+      "follows": "PR17",
+      "card": {
+        "name": "Round 5 prop and cue footprints in L (PR7 to PR21)",
+        "file": "game-plan/BALANCE-feel.md",
+        "heading": "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      },
+      "restsOn": [
+        "FX12-4"
+      ],
+      "moments": [
+        {
+          "k": "0",
+          "name": "Native colour board",
+          "time": "",
+          "show": "PL-PR17",
+          "from": "by code"
+        }
+      ],
+      "extra": [
+        {
+          "pic": "PL-PR17_plate1",
+          "what": "Unlabelled 1:1 greyscale crop"
+        }
+      ],
+      "change": "Row order: PR17-2a neutral wedge; PR17-2b neutral groove; PR17-3 gold stance rim; PR17-4 slab; smoke not part of footprint; PR17-5a separated Marshal aura; PR17-5b separated danger rift; PR17-6a live puddle; PR17-6 state 2, non-damaging; PR17-6 state 3, non-damaging; PR17-6 state 4, non-damaging; PR17-6 state 5, non-damaging. Written blind correction t2 on cells [1, 2, 3, 4, 5, 8, 9, 10, 11]; unchanged original take and successful cells retained."
+    }
+  }
+}

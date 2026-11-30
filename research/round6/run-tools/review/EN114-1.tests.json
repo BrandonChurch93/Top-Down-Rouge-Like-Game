@@ -1,7 +1,7 @@
 {
   "tile": "EN114-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:20:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -25,14 +25,14 @@
         },
         {
           "what": "One scale across marked core width/height and diagonal column span",
-          "value": "~1.70 × 1.85 L; span 2.11 L",
-          "limit": "1.65–1.75 × 1.80–1.90 L; span 2.00–2.20 L",
+          "value": "~1.70 \u00d7 1.85 L; span 2.11 L",
+          "limit": "1.65\u20131.75 \u00d7 1.80\u20131.90 L; span 2.00\u20132.20 L",
           "pass": true
         }
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: Stone anatomy and both column ends are intact; marked 720 px view admits 0.0032 L/px.",
+      "line": "MEASURED: Stone anatomy and both column ends are intact; marked 720 px view admits 0.0032 L/px; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass.",
       "test": "Core stone body measures 1.65 L to 1.75 L wide by 1.80 L to 1.90 L tall with total column span 2.00 L to 2.20 L; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 with >= 25% of body pixels >= 0.50 and camo_de12_pct <= 10% on LA6 floor (0.35); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`)."
     }
   ]

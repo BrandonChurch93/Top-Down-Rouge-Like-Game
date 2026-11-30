@@ -1,7 +1,7 @@
 {
   "tile": "EN125-3",
   "by": "painter_cd",
-  "at": "2026-11-29T22:40:01-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -19,7 +19,7 @@
         {
           "what": "danger_check.py",
           "value": "8/714026 (0.001%)",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
@@ -30,7 +30,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED t2 passes the chest spikes, bowl, 2×6 dark separator, body grey and ≥8 px margins. Cue 171/376 and 8/714026 near-danger pass; t1 failure retained in history."
+      "line": "MEASURED t2 passes the chest spikes, bowl, 2\u00d76 dark separator, body grey and \u22658 px margins. Cue 171/376 and 8/714026 near-danger pass; t1 failure retained in history; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

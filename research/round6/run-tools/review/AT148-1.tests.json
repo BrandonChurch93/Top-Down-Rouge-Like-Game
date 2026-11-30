@@ -1,7 +1,7 @@
 {
   "tile": "AT148-1",
   "by": "painter_ef",
-  "at": "11:13 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -15,7 +15,7 @@
         }
       ],
       "build": [],
-      "line": "PASS (AT148-1_plate1_t1): LA5 proof at 0.00 s: single danger-edged 6.50x0.75 L beam at start edge of 80 deg fan, icy blue strictly inside beam, 0 live fill outside, p10>=4.06 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT148-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

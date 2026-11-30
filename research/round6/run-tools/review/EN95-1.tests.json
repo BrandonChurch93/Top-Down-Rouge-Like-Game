@@ -1,56 +1,56 @@
 {
- "tile": "EN95-1",
- "by": "root (ruling) after painter_ef",
- "at": "9:12 PM MT, Nov 29",
- "entries": [
-  {
-   "n": 1,
-   "result": "pass",
-   "code": [
+  "tile": "EN95-1",
+  "by": "root (ruling) after painter_ef",
+  "at": "1:24 AM MT",
+  "entries": [
     {
-     "what": "Working measurement of the coat on the hide (r6/tools/coat6.py, the tool's own formulas; coat = EN13-5's coat fitted onto this take, fit 0.938): contrast / dE00 White Hart coat / dE00 chest gold / danger px inside the hide / lost",
-     "tool": "r6/tools/coat6.py",
-     "command": "python3 r6/tools/coat6.py r6/clean/EN95-1_t1.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' 'game/references/drafts/round-5/clean/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp' --mask-from r5/refs/cut3/EN13-5.png --len_px 101 --lost-max 0.35",
-     "value": "3.57:1 / 18.0 / 17.1 / 0 (4 on the fitted mask's edge band) / 0.301",
-     "limit": ">=3.0 / >=14 / >=12 / 0 / <=0.35",
-     "pass": true,
-     "output": [
-      "coat marked: stag_coat.py's coat of EN13-5.png (0.202 of that body), fitted box to box | fit IoU of the two bodies 0.938 | of the fitted coat, on the new body 1.000",
-      "coat share of body 0.192 | coat median Lab [67.4, 17.9, 44.4] | floor median Lab [31.4, -0.2, -1.4]",
-      "contrast coat:floor 3.57 | dE00 from mount coat 18.0 | dE00 from danger #CD2449 36.4 | danger-range coat px 0 (at least 4 px inside the fitted mask; 4 more on its edge band, where the fit is unsure)",
-      "dE00 from chest gold (Lab 64.5, -5.2, 55.4) 17.1 | LR115 lines PASS",
-      "game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.301 | limit <= 0.35 PASS",
-      "coat mask drawn (blue) on r6/tests/EN95-1_t1_coat6.png"
-     ]
-    },
-    {
-     "what": "stag_coat.py as the Test line gives it: coat:floor contrast (its mask kept 1.5% of the body, the cream parts, not the fawn hide: not a measurement of the coat)",
-     "value": "2.71:1 (coat share 0.015)",
-     "limit": ">=3.0:1",
-     "pass": false
-    },
-    {
-     "what": "stag_coat.py dE00 Hart / gold / danger px / body lost",
-     "value": "15.8 / 18.4 / 0 / 0.301",
-     "limit": ">=14 / >=12 / 0 / <=0.35",
-     "pass": true
-    },
-    {
-     "what": "danger_check.py whole body",
-     "value": "0/717790 (0.000%)",
-     "limit": "<=0.10%",
-     "pass": true
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "Working measurement of the coat on the hide (r6/tools/coat6.py, the tool's own formulas; coat = EN13-5's coat fitted onto this take, fit 0.938): contrast / dE00 White Hart coat / dE00 chest gold / danger px inside the hide / lost",
+          "tool": "r6/tools/coat6.py",
+          "command": "python3 r6/tools/coat6.py r6/clean/EN95-1_t1.webp 'game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' 'game/references/drafts/round-5/clean/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp' --mask-from r5/refs/cut3/EN13-5.png --len_px 101 --lost-max 0.35",
+          "value": "3.57:1 / 18.0 / 17.1 / 0 (4 on the fitted mask's edge band) / 0.301",
+          "limit": ">=3.0 / >=14 / >=12 / 0 / <=0.35",
+          "pass": true,
+          "output": [
+            "coat marked: stag_coat.py's coat of EN13-5.png (0.202 of that body), fitted box to box | fit IoU of the two bodies 0.938 | of the fitted coat, on the new body 1.000",
+            "coat share of body 0.192 | coat median Lab [67.4, 17.9, 44.4] | floor median Lab [31.4, -0.2, -1.4]",
+            "contrast coat:floor 3.57 | dE00 from mount coat 18.0 | dE00 from danger #CD2449 36.4 | danger-range coat px 0 (at least 4 px inside the fitted mask; 4 more on its edge band, where the fit is unsure)",
+            "dE00 from chest gold (Lab 64.5, -5.2, 55.4) 17.1 | LR115 lines PASS",
+            "game size 101x75 px on floor: body pixels lost (|dL*|<10) 0.301 | limit <= 0.35 PASS",
+            "coat mask drawn (blue) on r6/tests/EN95-1_t1_coat6.png"
+          ]
+        },
+        {
+          "what": "stag_coat.py as the Test line gives it: coat:floor contrast (its mask kept 1.5% of the body, the cream parts, not the fawn hide: not a measurement of the coat)",
+          "value": "2.71:1 (coat share 0.015)",
+          "limit": ">=3.0:1",
+          "pass": false
+        },
+        {
+          "what": "stag_coat.py dE00 Hart / gold / danger px / body lost",
+          "value": "15.8 / 18.4 / 0 / 0.301",
+          "limit": ">=14 / >=12 / 0 / <=0.35",
+          "pass": true
+        },
+        {
+          "what": "danger_check.py whole body",
+          "value": "0/717790 (0.000%)",
+          "limit": "<=0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Open iron-bound chest with coins & chalice, moss antlers, amber eye, dark hooves, leaping pose",
+          "tick": true,
+          "note": "All kept parts intact; tawny fawn coat reads cleanly by eye."
+        }
+      ],
+      "build": [],
+      "line": "PASS (measured again on the hide, not the pale belly): hide Lab 67.7, 19.7, 47.6 (share 0.177), floor contrast 3.60:1 (line 3.0), 18.7 dE00 from White Hart (line 14), 17.8 from chest gold (line 12), 0 danger px, 0.3 from fawn reference (limit 6), lost 0.301 (limit 0.35); Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
-   ],
-   "reviewer": [
-    {
-     "item": "Open iron-bound chest with coins & chalice, moss antlers, amber eye, dark hooves, leaping pose",
-     "tick": true,
-     "note": "All kept parts intact; tawny fawn coat reads cleanly by eye."
-    }
-   ],
-   "build": [],
-   "line": "Passes root's working measurement of the coat on the hide: contrast 3.57 to 1, 18.0 from the White Hart coat, 17.1 from the chest gold, no danger-range pixels inside the hide, lost 0.301. The entry's named tool cannot see a fawn coat (it kept 1.5% of the body and printed 2.71, fail): a gap in the tool, mailed to Project Planner. Working measurement by root, not Project Planner's ruling."
-  }
- ]
+  ]
 }

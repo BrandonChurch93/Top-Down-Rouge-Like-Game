@@ -1,0 +1,34 @@
+{
+ "device": "sideways",
+ "picture": "r5/clean/UI49-4_t1.webp",
+ "shown_crop": null,
+ "controls": [],
+ "text": [],
+ "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI49-4",
+  "tile": "UI49-4",
+  "entry_tag": null,
+  "device": "sideways",
+  "file": "r5/clean/UI49-4_t1.webp",
+  "shown_crop": null,
+  "size": [
+   2556,
+   1179
+  ],
+  "shape": {
+   "ratio": 2.1679,
+   "pass": true,
+   "limit": "2.146 to 2.193"
+  },
+  "touch_floor_px": 144.0,
+  "text_floor_cap_px": 23.1,
+  "touched": true,
+  "controls": [],
+  "text": [],
+  "fails": [],
+  "pass": true,
+  "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls"
+ }
+}

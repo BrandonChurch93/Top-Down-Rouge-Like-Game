@@ -1,7 +1,7 @@
 {
   "tile": "AT144-1",
   "by": "painter_ef",
-  "at": "12:05 AM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -9,7 +9,7 @@
       "code": [],
       "reviewer": [],
       "build": [],
-      "line": "PASS (AT144-1_plate1_t1): LA3 proof: ordered tell (solid outward + 2 dotted inward), outward start/travel, neutral pause, inward start/travel; 3.0 L / 75 deg notch, 0.60 L crest, 0 live leakage, p10>=3.31 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT144-1_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     },
     {
       "n": 2,

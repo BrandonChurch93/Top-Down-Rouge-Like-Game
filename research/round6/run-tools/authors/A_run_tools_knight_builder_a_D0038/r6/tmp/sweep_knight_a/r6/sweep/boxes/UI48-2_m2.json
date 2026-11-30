@@ -1,0 +1,249 @@
+{
+ "device": "ipad",
+ "picture": "r5/clean/UI48-2_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    225,
+    95,
+    415,
+    158
+   ]
+  },
+  {
+   "name": "Resume",
+   "box": [
+    275,
+    904,
+    718,
+    1005
+   ]
+  },
+  {
+   "name": "Abandon",
+   "box": [
+    748,
+    905,
+    1176,
+    1000
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 4, gold save plate",
+   "box": [
+    650,
+    272,
+    774,
+    305
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Back label",
+   "box": [
+    298,
+    109,
+    391,
+    140
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon name Fireball",
+   "box": [
+    603,
+    568,
+    692,
+    594
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Relic name Grimoire",
+   "box": [
+    596,
+    793,
+    702,
+    820
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Boss restart notice",
+   "box": [
+    358,
+    845,
+    1170,
+    879
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Resume panel, with boss restart notice. Ranked build slots, pips, stage plaque and notice (if visible) are display only.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI48-2_m2",
+  "tile": "UI48-2",
+  "entry_tag": null,
+  "device": "ipad",
+  "file": "r5/clean/UI48-2_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1448,
+   1086
+  ],
+  "shape": {
+   "ratio": 1.3333,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 67.9,
+  "text_floor_cap_px": 10.9,
+  "touched": true,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     225,
+     95,
+     415,
+     158
+    ],
+    "px": [
+     190,
+     63
+    ],
+    "pt": [
+     134.4,
+     44.6
+    ],
+    "floor_pt": 48,
+    "pass": false
+   },
+   {
+    "name": "Resume",
+    "box": [
+     275,
+     904,
+     718,
+     1005
+    ],
+    "px": [
+     443,
+     101
+    ],
+    "pt": [
+     313.3,
+     71.4
+    ],
+    "floor_pt": 48,
+    "pass": true
+   },
+   {
+    "name": "Abandon",
+    "box": [
+     748,
+     905,
+     1176,
+     1000
+    ],
+    "px": [
+     428,
+     95
+    ],
+    "pt": [
+     302.7,
+     67.2
+    ],
+    "floor_pt": 48,
+    "pass": true
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 4, gold save plate",
+    "box": [
+     650,
+     272,
+     774,
+     305
+    ],
+    "cap_pt": 18.0,
+    "type_pt": 25.8,
+    "cap_px": 25.5,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Back label",
+    "box": [
+     298,
+     109,
+     391,
+     140
+    ],
+    "cap_pt": 15.3,
+    "type_pt": 21.9,
+    "cap_px": 21.6,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon name Fireball",
+    "box": [
+     603,
+     568,
+     692,
+     594
+    ],
+    "cap_pt": 13.4,
+    "type_pt": 19.2,
+    "cap_px": 18.9,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Relic name Grimoire",
+    "box": [
+     596,
+     793,
+     702,
+     820
+    ],
+    "cap_pt": 9.3,
+    "type_pt": 13.3,
+    "cap_px": 13.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Boss restart notice",
+    "box": [
+     358,
+     845,
+     1170,
+     879
+    ],
+    "cap_pt": 14.9,
+    "type_pt": 21.2,
+    "cap_px": 21.1,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [
+   "Back"
+  ],
+  "pass": false,
+  "notes": "Resume panel, with boss restart notice. Ranked build slots, pips, stage plaque and notice (if visible) are display only."
+ }
+}

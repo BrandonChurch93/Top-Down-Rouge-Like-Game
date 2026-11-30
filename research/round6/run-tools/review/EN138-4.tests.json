@@ -1,7 +1,7 @@
 {
   "tile": "EN138-4",
   "by": "painter_ef",
-  "at": "09:42 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -40,7 +40,7 @@
         }
       ],
       "build": [],
-      "line": "PASS (t2): grey 42.9%, floor 18.2%, danger 0.074%."
+      "line": "PASS (t2): grey 42.9%, floor 18.2%, danger 0.074%; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass (raised-hand fire orb excluded (card-named danger source, LR184(a)))."
     }
   ]
 }

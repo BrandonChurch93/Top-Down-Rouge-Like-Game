@@ -45,7 +45,7 @@ These scripts are preserved for replay with the original Round 6 working layout 
 - `python3 -B "$T/waiting6.py"`: report entries awaiting a delivered or reviewed take.
 - `common5.py`, `common6.py`, `art5.py`, `land6.py`, `report6.py`: imported helpers for the tools above; not independent commands.
 
-See `RUNNER6.md` for the round workflow and `AUTHOR-TOOLS.md` for Horse A and Look A. Author packages are unpacked into separate named directories under `authors/`; only code and text records are copied, not original tars or images. Knight B's guide is `authors/kbb-to-pcd-runtools/kbb-runtools/TOOLS.md`; Horse B's guide is `authors/hb_D0038_item_a/r6/outbox/hb_item_a_tools.md`.
+See `RUNNER6.md` for the round workflow and `AUTHOR-TOOLS.md` for Horse A and Look A. Author packages are unpacked into separate named directories under `authors/`; only code and text records are copied, not original tars or images. Knight A's tool and usage guide is `authors/A_run_tools_knight_builder_a_D0038/r6/tmp/D0038_knight_a/A_README.md`; Knight B's is `authors/kbb-to-pcd-runtools/kbb-runtools/TOOLS.md`; Horse B's is `authors/hb_D0038_item_a/r6/outbox/hb_item_a_tools.md`.
 
 ### Look B
 
@@ -72,3 +72,36 @@ These are author scripts for replay with the original workspace inputs. From the
 - `measure_and_pack_final_t2.py`: measures and packages the eight final touch/type retakes.
 - `measure_wave2.py`: measures the sixteen wave-two screens and checks the two World Map backgrounds.
 - `pack_all_five.py`: records the corrected outfitters' text boxes and packages the five screen families.
+
+### Follow-up tools
+
+The tools below are archived under `$T/follow-up`. Use their original Round 6 workspace layout and a scratch copy. From that root, call `python3 -B <script> [arguments]` (or `bash` for `.sh`); these are replay tools, not instructions to write into the game checkout.
+
+- `B8/kbb_arena.py`: shared arena raster geometry and guided mark-laying.
+- `B8/kbb_arena_b8.py`: renders the true-circle B8 arena revisions by tile.
+- `B8/kbb_b8_proof.py`: compares earlier, dummy and revised plates for arena roundness and text size.
+- `B8/kbb_b8_table.py`: formats the recorded B8 readings and captions.
+- `C1/plate/C1_knight_marks.py`: composes the C1 mount and ground-mark cells and records contrast.
+- `C1/plate/C1_assemble.py`: assembles the measured plate, the reader pages and the private key.
+- `C1/plate/C1_diag.py`: classifies the C1 contour shortfalls and the contributing areas.
+- `C1/diagnostic/C1_knight_marks.py`: reruns cell contrasts with the diagnostic companion edge.
+- `C1/diagnostic/C1_assemble.py`: assembles the diagnostic companion boards.
+- `C1/diagnostic/C1_closelook.py`: extracts the close comparisons for LA8 failures.
+- `C1/diagnostic/C1_rerun.sh`: runs the author’s companion diagnostic sequence.
+- `C1/score/score_c1_blind.py`: scores blind reader replies against the key; use the exact wording and replies in `C1/blind/`.
+- `C2/c2_game_danger_knight.py`: measures danger-colour share at final cut size on the recorded cut-outs.
+- `Ground/pair/layout.py`: records the enemy, knight, prop and pickup placement and sizes for the comparison.
+- `Ground/pair/compose.py`: composites the two phone views using the shared positions and the specified floor and mark.
+- `Ground/pair/board.py`: combines the two phone views and the close crops into one comparison board.
+- `Ground/pair/tilt_floor.py`: repeats and joins painted floor bands for the tilted comparison.
+- `Ground/pair/tilt_floor_scaled.py`: records the discarded trial at body scale.
+- `Ground/pair/swap_floor.sh`: re-renders the flat view with a named replacement floor.
+- `Ground/D1-floors/take-1/readings/mkguide.py`: de-tilts the earlier floor into the flat guide.
+- `Ground/D1-floors/take-1/readings/floortest.py`: measures the slab sides, joints, repeat seams and colour.
+- `Ground/D1-floors/take-1/readings/maskjoin.py`: blends only the seam band of a generated floor.
+- `Ground/D1-floors/take-1/readings/dummy.py`: makes code controls for the floor tests.
+- `Ground/D1-floors/take-1/readings/prove.py`: runs the first floor-test proofs against positive and negative controls.
+- `Ground/D1-floors/take-1/readings/prove_masked.py`: runs the same proofs using the floor-only mask.
+- `Ground/D1-floors/take-4/readings/floortest.py` and `maskjoin.py`: take-4 copies of the measured floor and seam tools.
+- `Ground/D1-floors/take-4/readings/mkdummies.py`: makes antialiased controls for the corrected angle measurement.
+- `Ground/D1-floors/take-4/readings/sharptest.py`: compares floor sharpness with the LA1 painted reference at the same slab scale.

@@ -1,0 +1,7 @@
+Knight on the marks - blind reading (C1). Pages: C1_blind_page01.png, C1_blind_page02.png, C1_blind_page03.png, C1_blind_page04.png, C1_blind_page05.png, C1_blind_page06.png, C1_blind_page07.png, C1_blind_page08.png, C1_blind_page09.png, C1_blind_page10.png, C1_blind_page11.png, C1_blind_page12.png.
+Each numbered cell shows the knight riding (on a horse or on a red-orange drake) over a floor, with a pink-red danger mark on the floor near him.
+His ground anchor is the point on the ground under the middle of his mount: the centre of the soft dark oval shadow under him.
+For every number, answer one word: inside (the anchor is within the mark), on (the mark's dark edge line passes through the anchor) or outside (the anchor is off the mark).
+The mark is the painted pink-red area inside its dark edge line. Some marks are rings or have a hole: a hole is not part of the mark, so an anchor in a hole is outside.
+Look at the pages at 100% (one picture pixel to one screen pixel) if you can. Answer every number; if unsure, give your best answer and add '?'.
+Reply as lines: <number> <inside|on|outside>.

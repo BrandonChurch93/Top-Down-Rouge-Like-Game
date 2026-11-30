@@ -1,0 +1,248 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI48-1_m2_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    359,
+    90,
+    542,
+    147
+   ]
+  },
+  {
+   "name": "Resume",
+   "box": [
+    445,
+    789,
+    822,
+    874
+   ]
+  },
+  {
+   "name": "Abandon",
+   "box": [
+    853,
+    791,
+    1227,
+    870
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 4, gold save plate",
+   "box": [
+    751,
+    230,
+    867,
+    262
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Back label",
+   "box": [
+    430,
+    103,
+    520,
+    133
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon name Greatsword",
+   "box": [
+    413,
+    498,
+    528,
+    522
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Relic name Grimoire",
+   "box": [
+    720,
+    676,
+    814,
+    700
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Boss restart notice",
+   "box": [
+    493,
+    738,
+    1244,
+    771
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Resume panel, with boss restart notice. Ranked build slots, pips, stage plaque and notice (if visible) are display only. Computer key/mouse view; drawn control sizes listed, not tested as finger taps.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "touched": false,
+ "measured": {
+  "pic": "UI48-1_m2",
+  "tile": "UI48-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI48-1_m2_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1671,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7758,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     359,
+     90,
+     542,
+     147
+    ],
+    "px": [
+     183,
+     57
+    ],
+    "pt": [
+     210.3,
+     65.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Resume",
+    "box": [
+     445,
+     789,
+     822,
+     874
+    ],
+    "px": [
+     377,
+     85
+    ],
+    "pt": [
+     433.2,
+     97.7
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Abandon",
+    "box": [
+     853,
+     791,
+     1227,
+     870
+    ],
+    "px": [
+     374,
+     79
+    ],
+    "pt": [
+     429.7,
+     90.8
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 4, gold save plate",
+    "box": [
+     751,
+     230,
+     867,
+     262
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Back label",
+    "box": [
+     430,
+     103,
+     520,
+     133
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon name Greatsword",
+    "box": [
+     413,
+     498,
+     528,
+     522
+    ],
+    "cap_pt": 18.5,
+    "type_pt": 26.4,
+    "cap_px": 16.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Relic name Grimoire",
+    "box": [
+     720,
+     676,
+     814,
+     700
+    ],
+    "cap_pt": 15.2,
+    "type_pt": 21.7,
+    "cap_px": 13.2,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Boss restart notice",
+    "box": [
+     493,
+     738,
+     1244,
+     771
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Resume panel, with boss restart notice. Ranked build slots, pips, stage plaque and notice (if visible) are display only. Computer key/mouse view; drawn control sizes listed, not tested as finger taps."
+ }
+}

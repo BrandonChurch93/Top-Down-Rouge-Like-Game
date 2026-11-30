@@ -1,0 +1,34 @@
+{
+ "device": "phone",
+ "picture": "r5/clean/UI49-3_t1.webp",
+ "shown_crop": null,
+ "controls": [],
+ "text": [],
+ "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "measured": {
+  "pic": "UI49-3",
+  "tile": "UI49-3",
+  "entry_tag": null,
+  "device": "phone",
+  "file": "r5/clean/UI49-3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1179,
+   2556
+  ],
+  "shape": {
+   "ratio": 0.4613,
+   "pass": true,
+   "limit": "0.461 within 0.005"
+  },
+  "touch_floor_px": 144.0,
+  "text_floor_cap_px": 23.1,
+  "touched": true,
+  "controls": [],
+  "text": [],
+  "fails": [],
+  "pass": true,
+  "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls"
+ }
+}

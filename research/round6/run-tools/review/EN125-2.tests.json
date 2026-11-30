@@ -1,7 +1,7 @@
 {
   "tile": "EN125-2",
   "by": "painter_cd",
-  "at": "2026-11-29T22:31:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -13,24 +13,24 @@
             774,
             1160
           ],
-          "limit": "Patch ≥12 px at both scales",
+          "limit": "Patch \u226512 px at both scales",
           "pass": true
         },
         {
           "what": "danger_check.py",
           "value": "0/710098",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
       "reviewer": [
         {
-          "item": "Two tails and eight plain rays, no arrowheads. Clear floor run to the right of the retained shaft ≥3 px for 12+ rows through the lower portion at 148 px. Grey 0.422 ≥0.42.",
+          "item": "Two tails and eight plain rays, no arrowheads. Clear floor run to the right of the retained shaft \u22653 px for 12+ rows through the lower portion at 148 px. Grey 0.422 \u22650.42.",
           "tick": true
         }
       ],
       "build": [],
-      "line": "MEASURED: Two tails and eight plain rays, no arrowheads. Clear floor run to the right of the retained shaft ≥3 px for 12+ rows through the lower portion at 148 px. Grey 0.422 ≥0.42. Palette replay 0/710098 near-danger."
+      "line": "MEASURED: Two tails and eight plain rays, no arrowheads. Clear floor run to the right of the retained shaft \u22653 px for 12+ rows through the lower portion at 148 px. Grey 0.422 \u22650.42. Palette replay 0/710098 near-danger; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

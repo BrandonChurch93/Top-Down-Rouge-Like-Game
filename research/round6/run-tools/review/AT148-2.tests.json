@@ -1,7 +1,7 @@
 {
   "tile": "AT148-2",
   "by": "painter_ef",
-  "at": "10:50 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -22,7 +22,7 @@
         }
       ],
       "build": [],
-      "line": "PASS: AT148-2_plate1..3_t1 F3 Glacier Shrink (8.00->6.25 L, 7 hollow brackets 0.96->0.42->0, 0 danger px)."
+      "line": "PASS (B8, LR230/LR164): AT148-2_plate1_t2, AT148-2_plate2_t2, AT148-2_plate3_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

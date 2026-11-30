@@ -1,0 +1,84 @@
+{
+  "tile": "AT129-2",
+  "by": "knight_builder_a",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "AT38-2 m1,m2",
+      "way": "by code",
+      "pics": [
+        "AT129-2_m1_c_t3",
+        "AT129-2_m2_c_t3"
+      ],
+      "code": [
+        {
+          "what": "AT129-2_m1_c_t3",
+          "tool": "r6/tools/ground6.py + lay6",
+          "command": "python3 r6/code/independent_projected_knight.py AT129-2",
+          "value": "STATED: three end-to-start Charge segments 2.25×1.30 L; all tell. MEASURED: segments=[{'start': (802.56, 571.187), 'angle': -18.0, 'ground_spans_L': [2.2607326198085653, 1.304321959717787], 'edge': {'p10_color': 4.978597640991211, 'p10_grey': 4.941510200500488, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4610, 'overflow': 0, 'passed': True}, 'active': False}, {'start': (1048.645873591371, 521.6129486773991), 'angle': 22.0, 'ground_spans_L': [2.2608334439022393, 1.3043267106496232], 'edge': {'p10_color': 4.671095371246338, 'p10_grey': 4.678611755371094, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4552, 'overflow': 0, 'passed': True}, 'active': False}, {'start': (1288.5546959605272, 581.7092114261468), 'angle': -11.0, 'ground_spans_L': [2.2607657777321366, 1.3043223233166197], 'edge': {'p10_color': 5.126756191253662, 'p10_grey': 5.145471572875977, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4662, 'overflow': 0, 'passed': True}, 'active': False}]; nominal_W_over_L=0.5777777777777778; body_pixels_occluded=6068; legacy_source=AT38-2_m1_t1; removed_old_mark_pixel_count=29940; outside_removed_or_new_rgb_changed=0",
+          "limit": "See exact entry Test; no mark overflow or changed pixels outside declared layers.",
+          "pass": null
+        },
+        {
+          "what": "AT129-2_m2_c_t3",
+          "tool": "r6/tools/ground6.py + lay6",
+          "command": "python3 r6/code/independent_projected_knight.py AT129-2",
+          "value": "STATED: last of three strikes, third segment live; posed additions kept independent. MEASURED: segments=[{'start': (802.56, 571.187), 'angle': -18.0, 'ground_spans_L': [2.2607326198085653, 1.304321959717787], 'edge': {'p10_color': 3.8351025581359863, 'p10_grey': 3.8382997512817383, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4610, 'overflow': 0, 'passed': True}, 'active': False}, {'start': (1048.645873591371, 521.6129486773991), 'angle': 22.0, 'ground_spans_L': [2.2608334439022393, 1.3043267106496232], 'edge': {'p10_color': 4.0340423583984375, 'p10_grey': 4.02616548538208, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4552, 'overflow': 0, 'passed': True}, 'active': False}, {'start': (1288.5546959605272, 581.7092114261468), 'angle': -11.0, 'ground_spans_L': [2.2607657777321366, 1.3043223233166197], 'edge': {'p10_color': 5.090373992919922, 'p10_grey': 5.076834678649902, 'paired': 1.0, 'paired_reach': 14.0, 'n': 4662, 'overflow': 0, 'passed': True}, 'active': True}]; nominal_W_over_L=0.5777777777777778; body_pixels_occluded=29763; legacy_source=AT38-2_m2_t1; removed_old_mark_pixel_count=17332; outside_removed_or_new_rgb_changed=0",
+          "limit": "See exact entry Test; no mark overflow or changed pixels outside declared layers.",
+          "pass": null
+        }
+      ],
+      "reviewer": [
+        "MEASURED by code on the overlay: lane width / lane length = 0.58 within 0.05; three lanes present in m1."
+      ],
+      "build": [],
+      "note": "Native-size poses, one projected mark transform. '0 active' is the mark layer, not all pixels similar to a reserved RGB in the old source."
+    },
+    {
+      "n": 2,
+      "follows": "AT38-2 new after m1",
+      "way": "add moment",
+      "pics": [
+        "AT129-2_m1a_t1",
+        "AT129-2_m1b_t1",
+        "AT129-2_m1a_t2",
+        "AT129-2_m1b_t2"
+      ],
+      "code": [
+        {
+          "what": "T2 native danger m1a",
+          "tool": "danger_check and exact RGB",
+          "command": "python3 r6/code/AT129_AT132_retake_knight.py AT129-2",
+          "value": "MEASURED 1671×941; exact stroke/fill [0, 0]; danger window 0/1436366 px, 0.000%",
+          "limit": "No reserved exact pixels; danger window ≤0.10%",
+          "pass": true
+        },
+        {
+          "what": "T2 native danger m1b",
+          "tool": "danger_check and exact RGB",
+          "command": "python3 r6/code/AT129_AT132_retake_knight.py AT129-2",
+          "value": "MEASURED 1672×941; exact stroke/fill [0, 0]; danger window 0/1416022 px, 0.000%",
+          "limit": "No reserved exact pixels; danger window ≤0.10%",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        "Strip has 5 moments; blind check: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2."
+      ],
+      "build": [],
+      "note": "STATED desk first test 0/3: the old sideways coil read as the first key; dust pushed the earlier impact later. T2 first contact is a low almost horizontal rightward reach without a dust plume; second is clearly a down-right shoulder bank with blade action and lifted rear. First and second old lane anchors are retained for cross-check; author does not tick blind order. Existing numeric mark plates and registered anchors unchanged. No mark generated. One written retake per picture; no third draw."
+    },
+    {
+      "n": 3,
+      "follows": "AT38-2 captions",
+      "way": "by code",
+      "pics": [],
+      "code": [],
+      "reviewer": [
+        "By code: each caption reads back its row's `Print` line; no caption of the strip reads `Time not supplied`."
+      ],
+      "build": [],
+      "note": "Caption service; notes carry lookup rows"
+    }
+  ]
+}

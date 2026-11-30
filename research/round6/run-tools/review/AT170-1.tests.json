@@ -1,7 +1,7 @@
 {
   "tile": "AT170-1",
   "by": "painter_cd",
-  "at": "1:01 AM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -60,7 +60,7 @@
         }
       ],
       "build": [],
-      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+      "line": "PASS: place6 against new AT170-1_m1_t1 (1536x1024): m2_t2 2.0242, m2a_t1 3.3578, m3_t2 2.4496/255 <= 9.0 (tol \u00b10.1575); purple caps & danger lines ticked."
     },
     {
       "n": 2,
@@ -127,7 +127,7 @@
         }
       ],
       "build": [],
-      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+      "line": "PASS: place6 against new AT170-1_m1_t1 (1536x1024): m2_t2 2.0242, m2a_t1 3.3578, m3_t2 2.4496/255 <= 9.0 (tol \u00b10.1575); purple caps & danger lines ticked."
     },
     {
       "n": 3,
@@ -147,7 +147,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "PASS with LR226(6) class 3 floor note (not a fault): place6 m2 10.4592, m2a 10.6025, m3 10.2340/255 > 9.0 (MEASURED 1536x1024 3:2 vs R5 1672x941 16:9); purple caps & danger lines ticked."
+      "line": "PASS: place6 against new AT170-1_m1_t1 (1536x1024): m2_t2 2.0242, m2a_t1 3.3578, m3_t2 2.4496/255 <= 9.0 (tol \u00b10.1575); purple caps & danger lines ticked."
     }
   ]
 }

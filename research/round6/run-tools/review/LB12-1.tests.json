@@ -1,7 +1,7 @@
 {
   "tile": "LB12-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:18:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -14,7 +14,7 @@
           "pass": true
         },
         {
-          "what": "height_pair.py EN41-1 ↔ LB12-1",
+          "what": "height_pair.py EN41-1 \u2194 LB12-1",
           "value": "+0.72% (+0.11% to +1.39%)",
           "limit": "5% authored scale gate UNKNOWN, LR185; height screen not a gate.",
           "pass": true
@@ -39,7 +39,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: Pass: outline 0.64684, spear left; height screen +0.72%, authored scale UNKNOWN.",
+      "line": "MEASURED: Pass: outline 0.64684, spear left; height screen +0.72%, authored scale UNKNOWN; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass.",
       "test": "By code: outline overlap with EN41-1, plain, at most 0.65 (`research/round6/tools/outline_overlap.py`, the plain figure; LB3, the strongest back set, measures 0.45 to 0.64); the height screen is run: a reviewer marks the centre line from the top of the head to the lowest planted sole on the new rear and on its front, and `research/round6/tools/height_pair.py` prints the rear's height against the front's at equal body length, which is written on the tile. It is a screen, not a gate: with no shared authored scale the 5% gate of `game-plan/ENEMIES-lords.md`, `### Back-view size check and crosswalk` (LR185) is recorded UNKNOWN, as that heading says, and neither the figure nor UNKNOWN is a fault or gives a retake. Reviewer marks the spear; code checks its shaft lies in the screen-left half of the figure box. Parts checklist ticked as in keep."
     }
   ]

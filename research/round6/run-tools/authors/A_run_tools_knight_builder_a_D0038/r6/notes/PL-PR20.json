@@ -1,0 +1,48 @@
+{
+  "sheet": "PL-PR20",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "PL-PR20": [
+      "PR20 named clean cut-outs",
+      "FX11-8",
+      "FX11-9"
+    ]
+  },
+  "tiles": {
+    "PL-PR20": {
+      "kind": "plate",
+      "name": "PR20 game-size floor proofs",
+      "follows": "PR20",
+      "card": {
+        "name": "Round 5 prop and cue footprints in L (PR7 to PR21)",
+        "file": "game-plan/BALANCE-feel.md",
+        "heading": "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      },
+      "restsOn": [
+        "FX11-8",
+        "FX11-9"
+      ],
+      "moments": [
+        {
+          "k": "0",
+          "name": "Native colour board",
+          "time": "",
+          "show": "PL-PR20",
+          "from": "by code"
+        }
+      ],
+      "extra": [
+        {
+          "pic": "PL-PR20_plate1",
+          "what": "Unlabelled 1:1 greyscale crop"
+        }
+      ],
+      "change": "Row order: PR20-1 neutral Dawn Compass; PR20-3 original projected Quake art, aspect preserved; PR20-3 separate 40\u00b0 Quake guide, moving band sample; PR20-4 eight bearing halo; PR20-6 wall-to-wall Watch axis. Written blind correction t2 on cells [1, 4, 5]; unchanged original take and successful cells retained.",
+      "flags": [
+        "lossless-exact-palette"
+      ]
+    }
+  }
+}

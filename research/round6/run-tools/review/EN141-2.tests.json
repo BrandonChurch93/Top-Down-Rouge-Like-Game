@@ -1,7 +1,7 @@
 {
   "tile": "EN141-2",
   "by": "painter_cd",
-  "at": "2026-11-29T21:25:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,7 +32,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: grey 73.2%, outline 32.8%, union 82%, floor 48.2%, reserved body colour 0%. Same hover, hand and leg positions; crescent behind bare head changes the contour."
+      "line": "MEASURED: grey 73.2%, outline 32.8%, union 82%, floor 48.2%, reserved body colour 0%. Same hover, hand and leg positions; crescent behind bare head changes the contour; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "tile": "EN129-2",
   "by": "painter_cd",
-  "at": "2026-11-29T22:31:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -13,24 +13,24 @@
             1582,
             2426
           ],
-          "limit": "Patch ≥12 px at both scales",
+          "limit": "Patch \u226512 px at both scales",
           "pass": true
         },
         {
           "what": "danger_check.py",
           "value": "0/716911",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
       "reviewer": [
         {
-          "item": "Two harnessed heads with separate foreleg sets and ≥2 px floor in the head split. Ajar iron-bound chest has ~2 px contained warm light across >6 px. No figures, cargo poles or rings.",
+          "item": "Two harnessed heads with separate foreleg sets and \u22652 px floor in the head split. Ajar iron-bound chest has ~2 px contained warm light across >6 px. No figures, cargo poles or rings.",
           "tick": true
         }
       ],
       "build": [],
-      "line": "MEASURED: Two harnessed heads with separate foreleg sets and ≥2 px floor in the head split. Ajar iron-bound chest has ~2 px contained warm light across >6 px. No figures, cargo poles or rings. Palette replay 0/716911 near-danger."
+      "line": "MEASURED: Two harnessed heads with separate foreleg sets and \u22652 px floor in the head split. Ajar iron-bound chest has ~2 px contained warm light across >6 px. No figures, cargo poles or rings. Palette replay 0/716911 near-danger; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI49-1_t1.webp",
+ "shown_crop": null,
+ "controls": [],
+ "text": [],
+ "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls\nComputer key/mouse view; no touch testing.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "touched": false,
+ "measured": {
+  "pic": "UI49-1",
+  "tile": "UI49-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI49-1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1920,
+   1080
+  ],
+  "shape": {
+   "ratio": 1.7778,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 48.0,
+  "text_floor_cap_px": 7.7,
+  "touched": false,
+  "controls": [],
+  "text": [],
+  "fails": [],
+  "pass": true,
+  "notes": "scale reference sheet; labels are review annotations, not player text; no finger controls\nComputer key/mouse view; no touch testing."
+ }
+}

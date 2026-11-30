@@ -1,0 +1,113 @@
+{
+  "tile": "PL-PR21",
+  "by": "knight_builder_a",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "PR21",
+      "way": "by code",
+      "pics": [
+        "PL-PR21_t1",
+        "PL-PR21_plate1_t1",
+        "PL-PR21_t2",
+        "PL-PR21_plate1_t2"
+      ],
+      "code": [
+        {
+          "what": "PR21-2 six posted guard square with open fourth side",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-2 six posted guard square with open fourth side\", \"posts\": [[-1.5, -1.5], [1.5, -1.5], [-1.5, 0], [1.5, 0], [-1.5, 1.5], [1.5, 1.5]], \"axes_px\": [290, 290], \"glyph_px\": 24, \"neutral_scan\": [84894, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-3 neutral astrolabe standard",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-3 neutral astrolabe standard\", \"art_xy_px\": [71, 347], \"primary_axis\": 1, \"target_px\": 347, \"neutral_scan\": [149544, 0, 0.0], \"head_guide_px\": 71}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-4 rail ortho pan +85 px",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-4 rail ortho pan +85 px\", \"outer_dia_px\": 1254, \"inner_dia_px\": 578, \"active_branch_deg\": 90, \"angle_guide_deg\": [0, 90, 180, 270], \"legacy_neutral_scan\": [144611, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-4 rail ortho pan -85 px",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-4 rail ortho pan -85 px\", \"outer_dia_px\": 1254, \"inner_dia_px\": 578, \"active_branch_deg\": 90, \"angle_guide_deg\": [0, 90, 180, 270], \"legacy_neutral_scan\": [144611, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-5 exact t2 gilt nails alpha",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-5 exact t2 gilt nails alpha\", \"diameter_px\": 115, \"target_px\": 116, \"material_bbox\": [116, 75], \"stripe_gaps_preserved\": 4854, \"native_centre_alpha_below30\": 0.3938, \"overflow\": 0, \"paint_edges\": {\"p10_color\": 6.03804874420166, \"p10_grey\": 6.020480632781982, \"paired\": 1.0, \"n\": 2016, \"overflow\": 0, \"passed\": true}}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-5 shared stripe comparator, same game scale",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-5 shared stripe comparator, same game scale\", \"shared_FX12_4\": true, \"spacing_px\": 116}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-6 exact t2 gold spark alpha",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-6 exact t2 gold spark alpha\", \"diameter_px\": 135, \"target_px\": 135, \"material_bbox\": [135, 87], \"stripe_gaps_preserved\": 7584, \"native_centre_alpha_below30\": 0.3916, \"overflow\": 0, \"paint_edges\": {\"p10_color\": 5.692365646362305, \"p10_grey\": 5.644286632537842, \"paired\": 1.0, \"n\": 2376, \"overflow\": 0, \"passed\": true}}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR21-6 shared stripe comparator, same game scale",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR21",
+          "value": "MEASURED: {\"label\": \"PR21-6 shared stripe comparator, same game scale\", \"shared_FX12_4\": true, \"spacing_px\": 135}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 1",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR21",
+          "value": "MEASURED: {\"square_axes_px\": [290, 290], \"posts_px\": [[444, 1133], [734, 1133], [444, 1278], [734, 1278], [444, 1423], [734, 1423]], \"post_box_px\": [24, 24], \"lower_edge_open\": true, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 6336, \"cell_index_1_based\": 1}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 3",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR21",
+          "value": "MEASURED: {\"pan_x_px\": 85, \"ring_diams_inverse_px\": [1254, 578], \"spoke_dirs_deg\": [0, 90, 180, 270], \"span_px\": 338, \"glint_count\": 1, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 65078, \"cell_index_1_based\": 3}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 4",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR21",
+          "value": "MEASURED: {\"pan_x_px\": -85, \"ring_diams_inverse_px\": [1254, 578], \"spoke_dirs_deg\": [0, 90, 180, 270], \"span_px\": 338, \"glint_count\": 1, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 65078, \"cell_index_1_based\": 4}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        }
+      ],
+      "reviewer": [
+        "Blind name and danger sort at native size. Do not infer raw art conforms where the script lists a plan guide or approximate fit.",
+        "Legacy neutral material kept unchanged; any palette diagnostic belongs to its source layer."
+      ],
+      "build": [],
+      "note": "Source silhouettes aspect-preserved, plan-only marks and source alpha never conflated. World-axis proof is orthographic. Native t2 copied unmodified cell indices [2, 5, 6, 7, 8] directly from immutable t1. Blind verdict pending."
+    }
+  ]
+}

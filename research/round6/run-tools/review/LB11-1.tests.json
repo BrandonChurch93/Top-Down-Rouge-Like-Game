@@ -1,7 +1,7 @@
 {
   "tile": "LB11-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:18:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -28,7 +28,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: Pass: low lance tip 94.4%, masked overlap 0.94, censer left.",
+      "line": "MEASURED: Pass: low lance tip 94.4%, masked overlap 0.94, censer left; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass.",
       "test": "By code: the lance tip (the extreme pixel along the lance, marked by a reviewer) is in the lowest quarter of the figure's height on the cut-out mask; outline overlap with the LB6-3 clean original, with the lance arm masked out, at least 0.90 (`research/round6/tools/outline_overlap.py`, the plain figure, with `--ignore` set to the lance arm's box). Reviewer ticks the censer still on screen left."
     }
   ]

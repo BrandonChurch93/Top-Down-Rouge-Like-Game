@@ -1,23 +1,36 @@
 {
   "tile": "MO16-1",
   "by": "painter_ef",
-  "at": "2026-11-29T21:23:00-07:00",
+  "at": "1:07 AM MT",
   "entries": [
     {
       "n": 1,
-      "result": "fault",
+      "result": "outline tie",
       "code": [
         {
-          "what": "91px min 1-IoU / contour/H / IoU to MO15-1",
-          "value": "0.4066 / 0.0398 / 0.9404",
-          "limit": ">=0.400 / >=0.035 / >=0.88",
+          "what": "91 px outline vs all 8 mounts (lowest MO4-1 War Wolf)",
+          "value": "0.4066 (IoU to MO15-1 0.9404)",
+          "limit": ">= 0.400 (IoU >= 0.88)",
           "pass": true
         },
         {
-          "what": "76px min 1-IoU (MO4-1) / contour/H / IoU to MO15-1",
-          "value": "0.3995 / 0.0396 / 0.9328",
-          "limit": ">=0.400 / >=0.035 / >=0.88",
-          "pass": false
+          "what": "76 px outline vs MO4-1 War Wolf (LR225 tie band)",
+          "value": "0.3995 (IoU to MO15-1 0.9328)",
+          "limit": "0.400 (tie 0.395\u20130.405)",
+          "pass": null,
+          "tie": true
+        },
+        {
+          "what": "76 px outline vs other 7 mounts (lowest MO7-1)",
+          "value": "0.4213",
+          "limit": ">= 0.400",
+          "pass": true
+        },
+        {
+          "what": "Proof run MO15-1 vs MO4-1 (91 px / 76 px)",
+          "value": "0.4171 / 0.4105",
+          "limit": ">= 0.400",
+          "pass": true
         }
       ],
       "reviewer": [
@@ -28,7 +41,7 @@
         }
       ],
       "build": [],
-      "line": "Fault on MO16-1_t1 (76px MO4-1 1-IoU 0.3995 < 0.400); no extra retry permitted, MO15-1 stands."
+      "line": "Outline tie: 0.3995 against the War Wolf at small size, where the line is 0.400 and 0.395 to 0.405 counts as a tie. Judged by eye at game size by Project Planner: neither take is taken for the War Wolf. Which take is the White Hart's picture is Brandon's pick; until he picks, the first take (MO15-1) stays the picture in the plan. No further take is drawn."
     },
     {
       "n": 2,
@@ -45,7 +58,7 @@
           "pass": true
         },
         {
-          "what": "Minimum over nine mounts × nine positions × eight floors after chosen mode",
+          "what": "Minimum over nine mounts \u00d7 nine positions \u00d7 eight floors after chosen mode",
           "value": "3.99:1 minimum; 648/648 samples pass",
           "limit": ">=3.0:1",
           "pass": true
@@ -61,13 +74,13 @@
         {
           "item": "Preserve protected gaps, cap outside ink at 1 px, and check both antler forks; report the six separate clearance measurements.",
           "tick": true,
-          "note": "Both Hart outer forks show on the separate 91 px mask. Baseline B=70 px, candidate B=71 px; baseline ruler read: Fire 13.0/13.6/24 px; Storm 9×3/4 px; Steel 8×5/6×5 px; Blight 7×5 px; Frost 7/10×5/18 px; Holy 7×5/9×6 px. Several are below minima, notably brow and outboard air. This is not a ruling to use the terminal edit or a mutation clearance sign-off."
+          "note": "Both Hart outer forks show on the separate 91 px mask. Baseline B=70 px, candidate B=71 px; baseline ruler read: Fire 13.0/13.6/24 px; Storm 9\u00d73/4 px; Steel 8\u00d75/6\u00d75 px; Blight 7\u00d75 px; Frost 7/10\u00d75/18 px; Holy 7\u00d75/9\u00d76 px. Several are below minima, notably brow and outboard air. This is not a ruling to use the terminal edit or a mutation clearance sign-off."
         }
       ],
       "build": [
-        "Wider baseline matrix rerun against accepted MO15-1: 9 mounts × 9 patches × 8 floors. Implementation sign-off remains separate."
+        "Wider baseline matrix rerun against accepted MO15-1: 9 mounts \u00d7 9 patches \u00d7 8 floors. Implementation sign-off remains separate."
       ],
-      "line": "MEASURED: accepted Round 5 MO15-1 baseline, not the failed edit, is shown on MO16-1_c_t2; pale floor worst-case p10 6.03/5.47/5.84 and all 648 selected-mode mount/position samples meet 3.0:1 in the eight-floor matrix. The separate MO16-1_plate1_t1 reports six sites; clearance measurements are not baseline mutation approval.",
+      "line": "Superseded: the six places are measured again by Project Planner's tool; both takes meet them (LR225 point 2); pale-floor proof plate stands (p10 6.03).",
       "by": "painter_cd"
     }
   ]

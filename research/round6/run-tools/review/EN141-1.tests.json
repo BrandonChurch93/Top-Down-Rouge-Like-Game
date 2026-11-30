@@ -1,7 +1,7 @@
 {
   "tile": "EN141-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:25:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,7 +32,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: grey 73.6%, outline 7.4%, union 75.5%, floor 44.5%, reserved body colour 0%. Same floating stride and oval mirror arm; crescent headpiece added."
+      "line": "MEASURED: grey 73.6%, outline 7.4%, union 75.5%, floor 44.5%, reserved body colour 0%. Same floating stride and oval mirror arm; crescent headpiece added; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

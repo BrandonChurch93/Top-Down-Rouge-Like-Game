@@ -1,7 +1,7 @@
 {
   "tile": "EN114-2",
   "by": "painter_cd",
-  "at": "2026-11-29T21:20:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -25,14 +25,14 @@
         },
         {
           "what": "One scale across marked armoured width/height and stock-to-shot span",
-          "value": "~1.40 × 1.76 L; span 2.15 L",
-          "limit": "1.40–1.55 × 1.70–1.80 L; span 1.95–2.15 L",
+          "value": "~1.40 \u00d7 1.76 L; span 2.15 L",
+          "limit": "1.40\u20131.55 \u00d7 1.70\u20131.80 L; span 1.95\u20132.15 L",
           "pass": true
         }
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: At the width/span boundary: on 720 px view, widest armour body spans ~369 px opening to 565 px across full weapon; helm fully clears edge.",
+      "line": "MEASURED: At the width/span boundary: on 720 px view, widest armour body spans ~369 px opening to 565 px across full weapon; helm fully clears edge; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass.",
       "test": "Armoured body measures 1.40 L to 1.55 L wide by 1.70 L to 1.80 L tall with full arbalest span 1.95 L to 2.15 L; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 with >= 25% of pixels >= 0.50 and camo_de12_pct <= 10% on LA6 floor (0.35); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`)."
     }
   ]

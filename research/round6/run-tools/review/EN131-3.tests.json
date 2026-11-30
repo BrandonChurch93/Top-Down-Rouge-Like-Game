@@ -1,7 +1,7 @@
 {
   "tile": "EN131-3",
   "by": "painter_ef",
-  "at": "09:27 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -34,7 +34,7 @@
         }
       ],
       "build": [],
-      "line": "Pass on EN131-3_t1 (coat6 --mask-from EN79-5 3.10:1 & stag_coat.py 3.11:1, dE00 20.2/30.5, antler L* 30.32, danger 0%)."
+      "line": "PASS (measured again on the hide, not the pale belly): hide Lab 63.3, 0.9, -10.1 (share 0.173), floor contrast 3.13:1, 20.7 dE00 from White Hart, 32.1 from EN95-1 fawn (>=15), 2.3 from slate-silver (<=6), 37.3 from chest gold, lost 0.326, 0 danger px, antler median L* 30.32 (<=35). Watch: 3.13 to 1 on its floor against a line of 3.0, about the same as the Round 5 picture (3.14); the build's coded dark edge covers it; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "tile": "AT142-2",
   "by": "painter_ef",
-  "at": "11:05 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -15,7 +15,7 @@
         }
       ],
       "build": [],
-      "line": "PASS (AT142-2_plate1_t1): 16 L Crown in the Oak proof: two 0.8x4.8 L branches at 45 deg, 0.65 L knot, 0.70 L simultaneous fronts, 1.702 L clear notch (0 intrusion), p10>=3.34 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT142-2_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

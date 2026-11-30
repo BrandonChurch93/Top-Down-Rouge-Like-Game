@@ -1,7 +1,7 @@
 {
   "tile": "EN124-1",
   "by": "painter_cd",
-  "at": "2026-11-29T22:25:38-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -9,14 +9,14 @@
       "code": [
         {
           "what": "Independent shared same-floor cue and named source checks",
-          "value": "MEASURED: two framed orange shoulder grates and at least three discrete crown peaks with clear gaps. Body grey 0.496 ≥0.42; palette 0/701076.",
+          "value": "MEASURED: two framed orange shoulder grates and at least three discrete crown peaks with clear gaps. Body grey 0.496 \u22650.42; palette 0/701076.",
           "limit": "Named entry #1",
           "pass": true
         }
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: two framed orange shoulder grates and at least three discrete crown peaks with clear gaps. Body grey 0.496 ≥0.42; palette 0/701076."
+      "line": "MEASURED: two framed orange shoulder grates and at least three discrete crown peaks with clear gaps. Body grey 0.496 \u22650.42; palette 0/701076; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

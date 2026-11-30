@@ -1,0 +1,145 @@
+{
+  "sheet": "AT129",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "AT129-1": [
+      "`research/round6/caption-times.md`, the rows of AT38-1"
+    ],
+    "AT129-2": [
+      "AT38-2 m1 clean",
+      "AT38-2 m2 clean",
+      "EN52-2 cut-out",
+      "`research/round6/caption-times.md`, the rows of AT38-2"
+    ],
+    "AT129-3": [
+      "`research/round6/caption-times.md`, the rows of AT38-3"
+    ]
+  },
+  "tiles": {
+    "AT129-1": {
+      "kind": "strip",
+      "name": "Giant Sand Skitterer, G1 Carapace Chitter (giant move): times under the strip",
+      "follows": "AT38-1",
+      "card": {
+        "name": "LR97 and LR108",
+        "file": "research/round6/caption-times.md; game-plan/LEAD-RULINGS.md",
+        "heading": "LR97 and LR108"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 0.9 s",
+          "show": "r5:AT38-1_m1",
+          "from": "kept old pose"
+        },
+        {
+          "k": "2",
+          "name": "strike",
+          "time": "Strike 0.5 s",
+          "show": "r5:AT38-1_m2",
+          "from": "kept old pose"
+        },
+        {
+          "k": "3",
+          "name": "opening",
+          "time": "Opening 2.0 s",
+          "show": "r5:AT38-1_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Captions. Under m1, m2, m3 print the table's `Print` line in place of `Time not supplied`. A moment of this strip that Round 6 draws again or adds prints the phase and time its own entry names; where that entry names none, the table's row stands.",
+      "restsOn": []
+    },
+    "AT129-2": {
+      "kind": "strip",
+      "name": "Giant Jackal Raider",
+      "follows": "AT38-2",
+      "card": {
+        "name": "### Giant Jackal Raider (giant of Pack Flanker), G2 Dune-Pack Zigzag",
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "heading": "### Giant Jackal Raider (giant of Pack Flanker), G2 Dune-Pack Zigzag"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 0.9 s",
+          "show": "AT129-2_m1_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "1a",
+          "name": "Strike",
+          "time": "Strike 0.30 s",
+          "show": "AT129-2_m1a",
+          "from": "Round 6 moment"
+        },
+        {
+          "k": "1b",
+          "name": "Strike",
+          "time": "Strike 0.30 s",
+          "show": "AT129-2_m1b",
+          "from": "Round 6 moment"
+        },
+        {
+          "k": "2",
+          "name": "strike",
+          "time": "Strike 0.30 s",
+          "show": "AT129-2_m2_c",
+          "from": "Round 6 mark on accepted pose"
+        },
+        {
+          "k": "3",
+          "name": "opening",
+          "time": "Opening 1.0 s",
+          "show": "r5:AT38-2_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Add the first and second lunge impacts the card gives as poses of their own (G2: three impacts, each different: first, second with the body canted to the new lane, third), each on its own lane of the three; m2 stays the third.",
+      "restsOn": [],
+      "orderedLaneRetakes": "STATED desk first test 0/3: the old sideways coil read as the first key; dust pushed the earlier impact later. T2 first contact is a low almost horizontal rightward reach without a dust plume; second is clearly a down-right shoulder bank with blade action and lifted rear. First and second old lane anchors are retained for cross-check; author does not tick blind order."
+    },
+    "AT129-3": {
+      "kind": "strip",
+      "name": "Giant Sandstone Golem, G4 Monolith Drop (giant move): times under the strip",
+      "follows": "AT38-3",
+      "card": {
+        "name": "LR97 and LR108",
+        "file": "research/round6/caption-times.md; game-plan/LEAD-RULINGS.md",
+        "heading": "LR97 and LR108"
+      },
+      "moments": [
+        {
+          "k": "1",
+          "name": "tell",
+          "time": "Tell 1.0 s",
+          "show": "r5:AT38-3_m1",
+          "from": "kept old pose"
+        },
+        {
+          "k": "2",
+          "name": "strike",
+          "time": "Strike 0.8 s",
+          "show": "r5:AT38-3_m2",
+          "from": "kept old pose"
+        },
+        {
+          "k": "3",
+          "name": "opening",
+          "time": "Opening 1.0 s",
+          "show": "r5:AT38-3_m3",
+          "from": "kept old pose"
+        }
+      ],
+      "extra": [],
+      "change": "Captions. Under m1, m2, m3 print the table's `Print` line in place of `Time not supplied`. A moment of this strip that Round 6 draws again or adds prints the phase and time its own entry names; where that entry names none, the table's row stands.",
+      "restsOn": []
+    }
+  }
+}

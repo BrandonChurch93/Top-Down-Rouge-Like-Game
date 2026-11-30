@@ -1,7 +1,7 @@
 {
   "tile": "EN115-1",
   "by": "painter_cd",
-  "at": "2026-11-29T21:20:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -26,7 +26,7 @@
         {
           "what": "One scale across marked crown-to-boot / total banner rig heights",
           "value": "~1.75 / 2.37 L",
-          "limit": "1.70–1.80 / 2.35–2.55 L",
+          "limit": "1.70\u20131.80 / 2.35\u20132.55 L",
           "pass": true
         }
       ],
@@ -38,7 +38,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: Sword tip is 3 px clear (20 px within 6 px); EN115-1 does not impose the separate EN115-2 six-pixel rule.",
+      "line": "MEASURED: Sword tip is 3 px clear (20 px within 6 px); EN115-1 does not impose the separate EN115-2 six-pixel rule; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass.",
       "test": "Armoured commander body crown-to-boot height measures 1.70 L to 1.80 L while full banner height reaches 2.35 L to 2.55 L; mean body grey level (sRGB-encoded, 0 to 1; `research/round6/tools/body_value.py`) >= 0.40 with >= 25% of pixels >= 0.50 and camo_de12_pct <= 10% on LA6 floor (0.35); passes `research/round6/tools/danger_check.py` (LR184: at most 0.10% of body pixels within CIELAB dE76 under 20 of `#CD2449` or `#E63962`); reviewer ticks eight-rayed star with plain rays and no arrowheads."
     }
   ]

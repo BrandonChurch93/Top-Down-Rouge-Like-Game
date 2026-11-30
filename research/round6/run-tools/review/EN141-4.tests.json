@@ -1,7 +1,7 @@
 {
   "tile": "EN141-4",
   "by": "painter_cd",
-  "at": "2026-11-29T21:25:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,7 +32,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: grey 70.3%, outline 12.6%, union 74%, floor 39.3%, reserved body colour 0%. Same hovering body and wing orientation; two tail streamers added."
+      "line": "MEASURED: grey 70.3%, outline 12.6%, union 74%, floor 39.3%, reserved body colour 0%. Same hovering body and wing orientation; two tail streamers added; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

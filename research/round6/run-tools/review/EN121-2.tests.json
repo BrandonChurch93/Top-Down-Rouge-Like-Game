@@ -1,7 +1,7 @@
 {
   "tile": "EN121-2",
   "by": "painter_cd",
-  "at": "2026-11-29T21:34:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -27,7 +27,7 @@
         {
           "item": "At 148 px trace one continuous hitch from harness to sledge; elsewhere find at least 3 px of floor between tail silhouette and chest for at least 8 px of chest edge.",
           "tick": true,
-          "note": "Hitch runs below tail from harness to runners. Tail-to-box floor opens for eight rows away from the hitch (rows 68–75 at 148 px)."
+          "note": "Hitch runs below tail from harness to runners. Tail-to-box floor opens for eight rows away from the hitch (rows 68\u201375 at 148 px)."
         },
         {
           "item": "Count exactly one distinct ground-contact sledge.",
@@ -36,7 +36,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: one continuous harness-to-sledge hitch, one runner sledge, and a ≥3×8 floor gap on the clear chest edge."
+      "line": "MEASURED: one continuous harness-to-sledge hitch, one runner sledge, and a \u22653\u00d78 floor gap on the clear chest edge; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

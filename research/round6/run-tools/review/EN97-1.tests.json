@@ -1,7 +1,7 @@
 {
   "tile": "EN97-1",
   "by": "painter_cd",
-  "at": "2026-11-29 21:11 MST",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,7 +32,7 @@
         }
       ],
       "build": [],
-      "line": "Three chimes and forward pipes read clearly. In the phone patch the largest groups are 15, 12 and 10 px (need two ≥9); outline IoU 0.3288 (maximum 0.53). Zero near-danger pixels."
+      "line": "Three chimes and forward pipes read clearly. In the phone patch the largest groups are 15, 12 and 10 px (need two \u22659); outline IoU 0.3288 (maximum 0.53). Zero near-danger pixels; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

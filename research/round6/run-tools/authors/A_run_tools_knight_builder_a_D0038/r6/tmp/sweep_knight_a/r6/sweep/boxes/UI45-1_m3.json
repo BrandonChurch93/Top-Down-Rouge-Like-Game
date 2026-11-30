@@ -1,0 +1,195 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI45-1_m3_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Cancel",
+   "box": [
+    440,
+    658,
+    814,
+    748
+   ]
+  },
+  {
+   "name": "Refund",
+   "box": [
+    855,
+    657,
+    1233,
+    748
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Refund copy, shortest line",
+   "box": [
+    724,
+    457,
+    938,
+    502
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Saved-run notice, second line",
+   "box": [
+    604,
+    576,
+    1070,
+    612
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Wallet number",
+   "box": [
+    1488,
+    50,
+    1592,
+    94
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Cancel label",
+   "box": [
+    524,
+    681,
+    735,
+    724
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Refund confirmation. Wallet and bordered saved-run message are informational, not hit targets. Computer key/mouse view; drawn control sizes listed, not tested as finger taps.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "touched": false,
+ "measured": {
+  "pic": "UI45-1_m3",
+  "tile": "UI45-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI45-1_m3_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1670,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7747,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Cancel",
+    "box": [
+     440,
+     658,
+     814,
+     748
+    ],
+    "px": [
+     374,
+     90
+    ],
+    "pt": [
+     430.0,
+     103.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Refund",
+    "box": [
+     855,
+     657,
+     1233,
+     748
+    ],
+    "px": [
+     378,
+     91
+    ],
+    "pt": [
+     434.6,
+     104.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Refund copy, shortest line",
+    "box": [
+     724,
+     457,
+     938,
+     502
+    ],
+    "cap_pt": 32.3,
+    "type_pt": 46.2,
+    "cap_px": 28.1,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Saved-run notice, second line",
+    "box": [
+     604,
+     576,
+     1070,
+     612
+    ],
+    "cap_pt": 27.6,
+    "type_pt": 39.4,
+    "cap_px": 24.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Wallet number",
+    "box": [
+     1488,
+     50,
+     1592,
+     94
+    ],
+    "cap_pt": 33.3,
+    "type_pt": 47.6,
+    "cap_px": 29.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Cancel label",
+    "box": [
+     524,
+     681,
+     735,
+     724
+    ],
+    "cap_pt": 38.4,
+    "type_pt": 54.9,
+    "cap_px": 33.4,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Refund confirmation. Wallet and bordered saved-run message are informational, not hit targets. Computer key/mouse view; drawn control sizes listed, not tested as finger taps."
+ }
+}

@@ -1,7 +1,7 @@
 {
   "tile": "EN138-2",
   "by": "painter_ef",
-  "at": "09:42 PM MT",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -28,7 +28,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "PASS (t2): grey 41.6%, floor 24.7%, danger 0.0%."
+      "line": "PASS (t2): grey 41.6%, floor 24.7%, danger 0.0%; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "tile": "PL-PR15",
+  "by": "knight_builder_a",
+  "entries": [
+    {
+      "n": 1,
+      "follows": "PR15",
+      "way": "by code",
+      "pics": [
+        "PL-PR15_t1",
+        "PL-PR15_plate1_t1",
+        "PL-PR15_t2",
+        "PL-PR15_plate1_t2"
+      ],
+      "code": [
+        {
+          "what": "PR15-1 polished face / matte back",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR15",
+          "value": "MEASURED: {\"label\": \"PR15-1 polished face / matte back\", \"centre_offsets_px\": [-337, 337], \"mirror_widths\": [96, 96], \"footprint_depth_guide_px\": 29, \"neutral_scan\": [424515, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR15-2 neutral attached pennant tether",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR15",
+          "value": "MEASURED: {\"label\": \"PR15-2 neutral attached pennant tether\", \"endpoints\": [[396, 1278], [782, 1278]], \"span_px\": 386, \"ribbon_px\": 7, \"neutral_scan\": [110996, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR15-3 husk inside separate Landing",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR15",
+          "value": "MEASURED: {\"label\": \"PR15-3 husk inside separate Landing\", \"husk_width\": 53, \"warning_span_px\": 193, \"overflow\": 0, \"edges\": {\"p10_color\": 6.249048233032227, \"p10_grey\": 6.254258632659912, \"paired\": 1.0, \"n\": 3440, \"overflow\": 0, \"passed\": true}, \"neutral_scan\": [540437, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR15-4 neutral dig swirl",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR15",
+          "value": "MEASURED: {\"label\": \"PR15-4 neutral dig swirl\", \"art_xy_px\": [289, 194], \"primary_axis\": 0, \"target_px\": 289, \"neutral_scan\": [434085, 0, 0.0]}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "PR15-5 neutral downdraft",
+          "tool": "r6/code/dependent_props_knight.py",
+          "command": "python3 r6/code/dependent_props_knight.py PR15",
+          "value": "MEASURED: {\"label\": \"PR15-5 neutral downdraft\", \"art_xy_px\": [386, 275], \"primary_axis\": 0, \"target_px\": 386, \"neutral_scan\": [455029, 0, 0.0], \"reach_guide_px\": 386, \"fan_guide_deg\": 60, \"chord_guide_px\": 386, \"raw_art_height_px\": 275}",
+          "limit": "Entry card numbers; native 96.4 px/L, squash 1. Evidence only where neutral scan or raw art differs.",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 2",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR15",
+          "value": "MEASURED: {\"endpoints_px\": [[396, 1278], [782, 1278]], \"span_px\": 386, \"stroke_px\": 7, \"pennant_width_px\": 29, \"straight_warning_ray\": false, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 5816, \"cell_index_1_based\": 2}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 4",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR15",
+          "value": "MEASURED: {\"nominal_diameter_px\": 289, \"placed_alpha_bbox_at_30_px\": [289, 194], \"warning_mask\": false, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 42548, \"cell_index_1_based\": 4}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        },
+        {
+          "what": "Written t2 blind fault, native cell 5",
+          "tool": "r6/code/prop_blind_faults_knight.py",
+          "command": "python3 r6/code/prop_blind_faults_knight.py PR15",
+          "value": "MEASURED: {\"radial_guide_px\": 386, \"angle_guide_deg\": 60, \"chord_px\": 386, \"source_aspect_kept\": true, \"hard_warning_edges\": false, \"exact_reserved_pixels_in_composite\": 0, \"old_cell_rgb_changed_pixels\": 63831, \"cell_index_1_based\": 5}",
+          "limit": "Same geometry targets; visual re-sort is desk only",
+          "pass": null
+        }
+      ],
+      "reviewer": [
+        "Blind name and danger sort at native size. Do not infer raw art conforms where the script lists a plan guide or approximate fit.",
+        "Legacy neutral material kept unchanged; any palette diagnostic belongs to its source layer."
+      ],
+      "build": [],
+      "note": "Source silhouettes aspect-preserved, plan-only marks and source alpha never conflated. World-axis proof is orthographic. Native t2 copied unmodified cell indices [1, 3] directly from immutable t1. Blind verdict pending."
+    }
+  ]
+}

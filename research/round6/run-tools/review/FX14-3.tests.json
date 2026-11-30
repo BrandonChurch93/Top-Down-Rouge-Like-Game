@@ -1,75 +1,67 @@
 {
- "tile": "FX14-3",
- "by": "root",
- "at": "09:39 PM MT",
- "entries": [
-  {
-   "n": 1,
-   "result": "pass",
-   "code": [
+  "tile": "FX14-3",
+  "by": "root",
+  "at": "1:07 AM MT",
+  "entries": [
     {
-     "what": "delivered pictures against a fresh draw by the plan's tool",
-     "tool": "FX11_FX15_review.py",
-     "command": "python3 -B r6/code/FX11_FX15_review.py",
-     "value": "FX14-3_m1_c_t1: 0 px differ; FX14-3_m2_c_t1: 0 px differ; FX14-3_m3_c_t1: 0 px differ",
-     "limit": "0 px differ",
-     "pass": true
-    },
-    {
-     "what": "proof run by root (9 cases: LA1, LA8, LA2 by three states)",
-     "tool": "mark_paint.py proof",
-     "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
-     "value": "9 of 9 cases pass the tool's plate test; overflow 0 px",
-     "limit": "all pass; 0 px outside the footprint",
-     "pass": true
-    },
-    {
-     "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
-     "tool": "FX11_FX15_review.py",
-     "command": "python3 -B r6/code/FX11_FX15_review.py",
-     "value": "0 and 0",
-     "limit": "0 and 0",
-     "pass": true
-    },
-    {
-     "what": "plate on the 1179 x 2556 portrait frame",
-     "tool": "FX11_FX15_review.py",
-     "command": "python3 -B r6/code/FX11_FX15_review.py",
-     "value": "72 x 54 px; 18 px clear to the right screen edge; 0 px changed outside the plate",
-     "limit": "72 x 54 px; 18 px safe-edge inset",
-     "pass": true
-    },
-    {
-     "what": "glyph contrast against the plate, colour / grey",
-     "tool": "FX11_FX15_review.py",
-     "command": "python3 -B r6/code/FX11_FX15_review.py",
-     "value": "12.91 / 12.93 to 1",
-     "limit": "at least 4.5 to 1",
-     "pass": true
-    },
-    {
-     "what": "blind grey sort, board d_edge_markers_FX13-6_FX14-3_FX15-2",
-     "tool": "FX11_FX15_blind_sort.py",
-     "command": "python3 -B r6/code/FX11_FX15_blind_sort.py make ; ... score",
-     "value": "9 of 9 tiles sorted right",
-     "limit": "all right",
-     "pass": true
+      "n": 1,
+      "result": "pass",
+      "code": [
+        {
+          "what": "delivered pictures against a fresh draw by the plan's tool",
+          "tool": "FX11_FX15_review.py",
+          "command": "python3 -B r6/code/FX11_FX15_review.py",
+          "value": "FX14-3_m1_c_t1: 0 px differ; FX14-3_m2_c_t1: 0 px differ; FX14-3_m3_c_t1: 0 px differ",
+          "limit": "0 px differ",
+          "pass": true
+        },
+        {
+          "what": "proof run by root (9 cases: LA1, LA8, LA2 by three states)",
+          "tool": "mark_paint.py proof",
+          "command": "python3 game/research/round6/tools/mark_paint.py proof --repo game --out r6/tmp/marks_proof_root",
+          "value": "9 of 9 cases pass the tool's plate test; overflow 0 px",
+          "limit": "all pass; 0 px outside the footprint",
+          "pass": true
+        },
+        {
+          "what": "painted pixels outside the authored footprint (tool), and changed pixels outside it in the delivered pictures",
+          "tool": "FX11_FX15_review.py",
+          "command": "python3 -B r6/code/FX11_FX15_review.py",
+          "value": "0 and 0",
+          "limit": "0 and 0",
+          "pass": true
+        },
+        {
+          "what": "plate on the 1179 x 2556 portrait frame",
+          "tool": "FX11_FX15_review.py",
+          "command": "python3 -B r6/code/FX11_FX15_review.py",
+          "value": "72 x 54 px; 18 px clear to the right screen edge; 0 px changed outside the plate",
+          "limit": "72 x 54 px; 18 px safe-edge inset",
+          "pass": true
+        },
+        {
+          "what": "glyph contrast against the plate, colour / grey",
+          "tool": "FX11_FX15_review.py",
+          "command": "python3 -B r6/code/FX11_FX15_review.py",
+          "value": "12.91 / 12.93 to 1",
+          "limit": "at least 4.5 to 1",
+          "pass": true
+        }
+      ],
+      "reviewer": [
+        {
+          "item": "Source silhouette and hollow arrow on the dark neutral plate; no flash, wash or progress front",
+          "tick": true,
+          "note": "Looked at FX14-3_m1/_m2/_m3_c_t1, all three floors."
+        }
+      ],
+      "build": [
+        {
+          "item": "Both states persist with Guide arrows off",
+          "note": "A line for the build; not run on a picture this round."
+        }
+      ],
+      "line": "PASS by LR163 plate test alone (LR227: 72 x 54 px plate, 18 px from safe edge, sign >= 4.5:1 against plate). Note: paired-edge reading (1.38 to 1) is not a test of this sign: a sign on its own plate never touches the floor."
     }
-   ],
-   "reviewer": [
-    {
-     "item": "Source silhouette and hollow arrow on the dark neutral plate; no flash, wash or progress front",
-     "tick": true,
-     "note": "Looked at FX14-3_m1/_m2/_m3_c_t1, all three floors."
-    }
-   ],
-   "build": [
-    {
-     "item": "Both states persist with Guide arrows off",
-     "note": "A line for the build; not run on a picture this round."
-    }
-   ],
-   "line": "Pass on FX14-3_m1_c_t1, FX14-3_m2_c_t1, FX14-3_m3_c_t1."
-  }
- ]
+  ]
 }

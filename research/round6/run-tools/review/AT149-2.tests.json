@@ -1,7 +1,7 @@
 {
   "tile": "AT149-2",
   "by": "painter_ef",
-  "at": "11:05 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -15,7 +15,7 @@
         }
       ],
       "build": [],
-      "line": "PASS (AT149-2_plate1_t1): 16 L Avalanche Gate proof: 120 deg footprint, fixed 36 deg gate, 6.0->3.2 L, 0.70 L fronts at onset/halfway/cutoff, 0 live px outside/in gate, p10>=4.49 paired 100%."
+      "line": "PASS (B8, LR230/LR164): AT149-2_plate1_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

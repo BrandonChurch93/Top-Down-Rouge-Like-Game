@@ -421,14 +421,22 @@ class Page:
                 continue
             take = f"{pic}_t{v['take']}"
             if pic not in seen:
-                rel = self.image(self.run / v["file"], "shown", take, (1400, 1750))
+                b8_record = (self.run / "tests/boxes" / f"{take}_record.json"
+                             if v["take"] == 2 and re.fullmatch(r"AT(?:14[2-9]|150)-\d+_plate[1-5]", pic) else None)
+                b8 = read(b8_record, {}) if b8_record is not None else {}
+                if b8 and not (b8.get("pic") == pic and b8.get("ppl") == 96.4
+                               and b8.get("rim_radius_px") == 771.2 and b8.get("squeezed") is False):
+                    raise ValueError(f"{take}: invalid B8 geometry record")
+                # The B8 text and masks were tested at native resolution. Link the intact WebP.
+                rel = self.image(self.run / v["file"], "shown", take, None if b8 else (1400, 1750))
                 role = re.search(r"_m(\d+[a-z]?)(?:_c)?$", pic)
                 alternatives = {f'{tid}_m{m["k"]}' for m in moments if m["code"].endswith("_c")}
                 comparison = bool(role and pic in alternatives and not v.get("faults"))
-                title = PLATE_NAMES.get(pic) or named.get(pic)
+                title = b8.get("caption") or PLATE_NAMES.get(pic) or named.get(pic)
                 if not title and comparison:
                     title = f"Unmarked comparison for moment {role[1]}; compare with the marked picture above."
                 extra.append({"image": rel, "name": picture_name(pic, rename(title), tid, old, index=len(extra)+1),
+                              **({"captionExtra": "True arena circle: radius 8.00 L at 96.4 pixels per L."} if b8 else {}),
                               "code": pic, "comparisonOnly": comparison, "faults":
                               fault_text(v.get("faults", []), tid) if v.get("verdict") == "fault" else []})
             box = self.run / "tests/boxes" / f"{take}.jpg"
@@ -447,7 +455,11 @@ class Page:
                     extra.append({"image": rel, "name": rename(ck.get("label") or "Game-size check"), "code": tid})
         card = note.get("card") or earlier.get("card")
         if isinstance(card, dict):
-            card = {k: rename(v) for k, v in card.items()}
+            card = {k: plain(rename(v), tid) for k, v in card.items() if k != "file"}
+            card = {k: re.sub(r"\breview evidence\s*(?:(?:and )?#*\s*)?", "", v).lstrip("# ").strip()
+                    if isinstance(v, str) else v for k, v in card.items()}
+            if card.get("name") == card.get("heading"):
+                card.pop("heading", None)
         caption_parts = [note.get("captionExtra"), STRIP_NOTES.get(tid)]
         caption_parts += [(x.get("captions") or {}).get("under_strip") for x in extra_items(note)]
         caption_extra = " ".join(dict.fromkeys(plain(rename(x), tid) for x in caption_parts if x))

@@ -1,7 +1,7 @@
 {
   "tile": "EN123-1",
   "by": "painter_cd",
-  "at": "2026-11-29T22:36:52-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -19,7 +19,7 @@
         {
           "what": "danger_check.py",
           "value": "0/666920",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
@@ -31,7 +31,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: At 148 px each wing has at least three separate teeth with two gaps at least 2 px wide. Both dark inner membranes remain legible in grayscale on LA5 to painter_cd, the sole reviewer of this check. Zero near-danger of 666920 body pixels."
+      "line": "MEASURED: At 148 px each wing has at least three separate teeth with two gaps at least 2 px wide. Both dark inner membranes remain legible in grayscale on LA5 to painter_cd, the sole reviewer of this check. Zero near-danger of 666920 body pixels; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

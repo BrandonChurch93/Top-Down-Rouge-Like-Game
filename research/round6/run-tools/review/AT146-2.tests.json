@@ -1,7 +1,7 @@
 {
   "tile": "AT146-2",
   "by": "painter_ef",
-  "at": "11:02 PM MT",
+  "at": "1:25 AM MT",
   "entries": [
     {
       "n": 1,
@@ -9,7 +9,7 @@
       "code": [],
       "reviewer": [],
       "build": [],
-      "line": "PASS: AT146-2_plate1..5_t1 D6 plates."
+      "line": "PASS (B8, LR230/LR164): AT146-2_plate1_t2, AT146-2_plate2_t2, AT146-2_plate3_t2, AT146-2_plate4_t2, AT146-2_plate5_t2 laid again as true 8.00 L circle at 96.4 px/L (rim radius 771.2 px, no squash); circle proof by knight_builder_b, visually checked clean."
     }
   ]
 }

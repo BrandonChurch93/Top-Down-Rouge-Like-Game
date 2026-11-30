@@ -1,7 +1,7 @@
 {
   "tile": "EN144-4",
   "by": "painter_cd",
-  "at": "2026-11-29T21:44:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -48,7 +48,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: t2 part 0.041, added 0.226, lost 0.108. Three chimes on one widened crossbar. Pass."
+      "line": "MEASURED: t2 part 0.041, added 0.226, lost 0.108. Three chimes on one widened crossbar. Pass; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

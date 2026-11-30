@@ -1,7 +1,7 @@
 {
   "tile": "EN118-2",
   "by": "painter_cd",
-  "at": "2026-11-29T22:25:38-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -9,14 +9,14 @@
       "code": [
         {
           "what": "Independent shared same-floor cue and named source checks",
-          "value": "MEASURED in both device comparisons: one antler shrine with separated amber candle tips, fawn coat distinct from MO15-1. Independently ran coat6.py with two boxes verified over neck/flank: contrast 3.68, dE00 17.1 vs MO15 and 1.7 vs EN107-1, zero danger coat pixels and zero near-danger body pixels. Literal stag_coat.py picked pale fur (6.1% of body), contrast 4.56 and dE00 4.4 to mount; non-gating under root’s coat-box ruling.",
+          "value": "MEASURED in both device comparisons: one antler shrine with separated amber candle tips, fawn coat distinct from MO15-1. Independently ran coat6.py with two boxes verified over neck/flank: contrast 3.68, dE00 17.1 vs MO15 and 1.7 vs EN107-1, zero danger coat pixels and zero near-danger body pixels. Literal stag_coat.py picked pale fur (6.1% of body), contrast 4.56 and dE00 4.4 to mount; non-gating under root\u2019s coat-box ruling.",
           "limit": "Named entry #1",
           "pass": true
         }
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED in both device comparisons: one antler shrine with separated amber candle tips, fawn coat distinct from MO15-1. Independently ran coat6.py with two boxes verified over neck/flank: contrast 3.68, dE00 17.1 vs MO15 and 1.7 vs EN107-1, zero danger coat pixels and zero near-danger body pixels. Literal stag_coat.py picked pale fur (6.1% of body), contrast 4.56 and dE00 4.4 to mount; non-gating under root’s coat-box ruling."
+      "line": "PASS (measured again on the hide, not the pale belly): hide Lab 69.4, 18.7, 40.4 (share 0.241), floor contrast 3.80:1, 16.5 dE00 from White Hart, 18.8 from chest gold, 2.9 from fawn ref, 1.7 from EN107-1 (limit 3), lost 0.218, 0 danger px; antler shrine & candle lines stay as filed; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

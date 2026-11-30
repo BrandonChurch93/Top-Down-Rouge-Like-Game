@@ -1,7 +1,7 @@
 {
   "tile": "EN99-1",
   "by": "painter_cd",
-  "at": "2026-11-29T22:16:04-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -22,7 +22,7 @@
         {
           "what": "T2 detached unforeshortened stone span / tagged body length",
           "value": 0.427,
-          "limit": ".76–.86",
+          "limit": ".76\u2013.86",
           "pass": false
         },
         {
@@ -49,14 +49,14 @@
       ],
       "reviewer": [
         {
-          "item": "Two feet, left foreknuckle and trailing stone are ground-tagged; stone centre x lies ≥16 px behind hip",
+          "item": "Two feet, left foreknuckle and trailing stone are ground-tagged; stone centre x lies \u226516 px behind hip",
           "tick": true,
           "note": "On the 178 px whole-composite check, feet are approximately (49,99)/(107,97), left foreknuckle (135,100), trailing stone contact (20,96), hip (69,65), solid stone-box centre (29,58), right-hand grip (41,63). Centre x separation ~40 px."
         },
         {
           "item": "Stone-box centre below right-hand grip",
           "tick": false,
-          "note": "Screen tag: visible stone box center y≈58 and right-hand grip y≈63 at 178 px; the center sits slightly high. Mark and lower it on the standalone and on-pose stone proof."
+          "note": "Screen tag: visible stone box center y\u224858 and right-hand grip y\u224863 at 178 px; the center sits slightly high. Mark and lower it on the standalone and on-pose stone proof."
         },
         {
           "item": "Five caps and two stone spirals",
@@ -64,7 +64,7 @@
           "note": "Five distinct orange caps survive phone scale, including the small far-right cap; both spirals are visible."
         },
         {
-          "item": "Unforeshortened stone layer allows .81±.05 span, about .4 L depth and chest-high taper",
+          "item": "Unforeshortened stone layer allows .81\u00b1.05 span, about .4 L depth and chest-high taper",
           "tick": false,
           "note": "No standalone layer arrived; width and thickness UNKNOWN. Screen shows a broad stone tapering into the root-bound grip; perspective does not measure its shape."
         },
@@ -80,7 +80,7 @@
         }
       ],
       "build": [],
-      "line": "MEASURED: the isolated posed crop and detached proof both retain the source take's literal alpha crop. The posed crop passes as reference; it still includes the attached trailing slab. The detached face spans only .427 of body length versus .76–.86. Keep terminal better t2 with written fault, no t3. Use the downstream entry's stated stone scale."
+      "line": "MEASURED: the isolated posed crop and detached proof both retain the source take's literal alpha crop. The posed crop passes as reference; it still includes the attached trailing slab. The detached face spans only .427 of body length versus .76\u2013.86. Keep terminal better t2 with written fault, no t3. Use the downstream entry's stated stone scale; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

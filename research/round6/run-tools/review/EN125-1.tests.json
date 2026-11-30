@@ -1,7 +1,7 @@
 {
   "tile": "EN125-1",
   "by": "painter_cd",
-  "at": "2026-11-29T22:31:40-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -13,24 +13,24 @@
             520,
             855
           ],
-          "limit": "Patch ≥12 px at both scales",
+          "limit": "Patch \u226512 px at both scales",
           "pass": true
         },
         {
           "what": "danger_check.py",
           "value": "8/599624",
-          "limit": "≤0.10%",
+          "limit": "\u22640.10%",
           "pass": true
         }
       ],
       "reviewer": [
         {
-          "item": "One censer with continuous chain, 2+ px clear backing, separate forked cracks on both wings. Grey 0.476 ≥0.42.",
+          "item": "One censer with continuous chain, 2+ px clear backing, separate forked cracks on both wings. Grey 0.476 \u22650.42.",
           "tick": true
         }
       ],
       "build": [],
-      "line": "MEASURED: One censer with continuous chain, 2+ px clear backing, separate forked cracks on both wings. Grey 0.476 ≥0.42. Palette replay 8/599624 near-danger."
+      "line": "MEASURED: One censer with continuous chain, 2+ px clear backing, separate forked cracks on both wings. Grey 0.476 \u22650.42. Palette replay 8/599624 near-danger; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "tile": "EN141-5",
   "by": "painter_cd",
-  "at": "2026-11-29T21:25:00-07:00",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -32,7 +32,7 @@
       ],
       "reviewer": [],
       "build": [],
-      "line": "MEASURED: grey 57.3%, outline 39.6%, union 74.2%, floor 23%, reserved body colour 0.041%. Same hunched sprint and coffer carry; upward tax banner adds tall outline and shifts the tightly fit rendering."
+      "line": "MEASURED: grey 57.3%, outline 39.6%, union 74.2%, floor 23%, reserved body colour 0.041%. Same hunched sprint and coffer carry; upward tax banner adds tall outline and shifts the tightly fit rendering; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }

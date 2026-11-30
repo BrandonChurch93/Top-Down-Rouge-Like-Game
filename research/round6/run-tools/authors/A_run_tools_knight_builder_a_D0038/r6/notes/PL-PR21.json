@@ -1,0 +1,43 @@
+{
+  "sheet": "PL-PR21",
+  "author": "knight_builder_a",
+  "workingPicks": [],
+  "planGaps": [],
+  "passedIn": {
+    "PL-PR21": [
+      "PR21 named clean cut-outs",
+      "FX12-4"
+    ]
+  },
+  "tiles": {
+    "PL-PR21": {
+      "kind": "plate",
+      "name": "PR21 game-size floor proofs",
+      "follows": "PR21",
+      "card": {
+        "name": "Round 5 prop and cue footprints in L (PR7 to PR21)",
+        "file": "game-plan/BALANCE-feel.md",
+        "heading": "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      },
+      "restsOn": [
+        "FX12-4"
+      ],
+      "moments": [
+        {
+          "k": "0",
+          "name": "Native colour board",
+          "time": "",
+          "show": "PL-PR21",
+          "from": "by code"
+        }
+      ],
+      "extra": [
+        {
+          "pic": "PL-PR21_plate1",
+          "what": "Unlabelled 1:1 greyscale crop"
+        }
+      ],
+      "change": "Row order: PR21-2 six posted guard square with open fourth side; PR21-3 neutral astrolabe standard; PR21-4 rail ortho pan +85 px; PR21-4 rail ortho pan -85 px; PR21-5 exact t2 gilt nails alpha; PR21-5 shared stripe comparator, same game scale; PR21-6 exact t2 gold spark alpha; PR21-6 shared stripe comparator, same game scale. Written blind correction t2 on cells [1, 3, 4]; unchanged original take and successful cells retained."
+    }
+  }
+}

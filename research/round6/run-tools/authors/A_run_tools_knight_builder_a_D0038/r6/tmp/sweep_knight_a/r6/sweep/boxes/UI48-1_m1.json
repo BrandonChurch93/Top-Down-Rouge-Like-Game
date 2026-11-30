@@ -1,0 +1,223 @@
+{
+ "device": "computer",
+ "picture": "r5/clean/UI48-1_m1_t1.webp",
+ "shown_crop": null,
+ "controls": [
+  {
+   "name": "Back",
+   "box": [
+    359,
+    90,
+    542,
+    147
+   ]
+  },
+  {
+   "name": "Resume",
+   "box": [
+    445,
+    778,
+    822,
+    863
+   ]
+  },
+  {
+   "name": "Abandon",
+   "box": [
+    853,
+    779,
+    1227,
+    863
+   ]
+  }
+ ],
+ "text": [
+  {
+   "name": "Level 4, gold save plate",
+   "box": [
+    752,
+    231,
+    867,
+    262
+   ],
+   "dark": true,
+   "min_pt": 11
+  },
+  {
+   "name": "Back label",
+   "box": [
+    430,
+    103,
+    520,
+    133
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Weapon name Fireball",
+   "box": [
+    726,
+    505,
+    806,
+    530
+   ],
+   "dark": false,
+   "min_pt": 11
+  },
+  {
+   "name": "Relic name Grimoire",
+   "box": [
+    720,
+    709,
+    813,
+    733
+   ],
+   "dark": false,
+   "min_pt": 11
+  }
+ ],
+ "notes": "Resume panel, standard save. Ranked build slots, pips, stage plaque and notice (if visible) are display only. Computer key/mouse view; drawn control sizes listed, not tested as finger taps.",
+ "marked_on": "Reviewer read of the source picture at native scale and enlarged grid/crop views; boxes are native px.",
+ "touched": false,
+ "measured": {
+  "pic": "UI48-1_m1",
+  "tile": "UI48-1",
+  "entry_tag": null,
+  "device": "computer",
+  "file": "r5/clean/UI48-1_m1_t1.webp",
+  "shown_crop": null,
+  "size": [
+   1672,
+   941
+  ],
+  "shape": {
+   "ratio": 1.7768,
+   "pass": null,
+   "limit": "no shape test for this device in LR125"
+  },
+  "touch_floor_px": 41.8,
+  "text_floor_cap_px": 6.7,
+  "touched": false,
+  "controls": [
+   {
+    "name": "Back",
+    "box": [
+     359,
+     90,
+     542,
+     147
+    ],
+    "px": [
+     183,
+     57
+    ],
+    "pt": [
+     210.1,
+     65.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Resume",
+    "box": [
+     445,
+     778,
+     822,
+     863
+    ],
+    "px": [
+     377,
+     85
+    ],
+    "pt": [
+     432.9,
+     97.6
+    ],
+    "floor_pt": 48,
+    "pass": null
+   },
+   {
+    "name": "Abandon",
+    "box": [
+     853,
+     779,
+     1227,
+     863
+    ],
+    "px": [
+     374,
+     84
+    ],
+    "pt": [
+     429.5,
+     96.5
+    ],
+    "floor_pt": 48,
+    "pass": null
+   }
+  ],
+  "text": [
+   {
+    "name": "Level 4, gold save plate",
+    "box": [
+     752,
+     231,
+     867,
+     262
+    ],
+    "cap_pt": 28.7,
+    "type_pt": 41.0,
+    "cap_px": 25.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Back label",
+    "box": [
+     430,
+     103,
+     520,
+     133
+    ],
+    "cap_pt": 23.0,
+    "type_pt": 32.8,
+    "cap_px": 20.0,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Weapon name Fireball",
+    "box": [
+     726,
+     505,
+     806,
+     530
+    ],
+    "cap_pt": 18.7,
+    "type_pt": 26.7,
+    "cap_px": 16.3,
+    "min_pt": 11.0,
+    "pass": true
+   },
+   {
+    "name": "Relic name Grimoire",
+    "box": [
+     720,
+     709,
+     813,
+     733
+    ],
+    "cap_pt": 13.8,
+    "type_pt": 19.7,
+    "cap_px": 12.0,
+    "min_pt": 11.0,
+    "pass": true
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "notes": "Resume panel, standard save. Ranked build slots, pips, stage plaque and notice (if visible) are display only. Computer key/mouse view; drawn control sizes listed, not tested as finger taps."
+ }
+}

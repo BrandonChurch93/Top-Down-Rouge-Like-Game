@@ -1,7 +1,7 @@
 {
   "tile": "EN103-1",
   "by": "painter_cd",
-  "at": "2026-11-29 21:13 MST",
+  "at": "1:24 AM MT",
   "entries": [
     {
       "n": 1,
@@ -50,7 +50,7 @@
         }
       ],
       "build": [],
-      "line": "Cargo is a closed plain wooden chest with an iron banded frame; no poles, rings or lid figures. The outline outside the cargo still matches at 0.98; zero danger."
+      "line": "Cargo is a closed plain wooden chest with an iron banded frame; no poles, rings or lid figures. The outline outside the cargo still matches at 0.98; zero danger; Danger colour at game size (96.4 px per L): 0.00%, line 0.10%: pass."
     }
   ]
 }
