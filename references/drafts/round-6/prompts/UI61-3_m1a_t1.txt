@@ -1,0 +1,3 @@
+EDIT (take 1) — UI61-3 m1a (follows UI26-3 m1): Pause / Stats selected (upright phone, 852x1846)
+Passed in: r6/tmp/guides/UI61-3_m1a_guide.webp, game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI26-3_m1 - Clean - 852x1846.webp, r6/handover/r6/refs/UI17-1.png
+Prompt: EDIT of Image 1 keeping exact 852x1846 frame, frozen dimmed 07:42 battlefield, Pause shell, header (Time 07:42, Gold so far 624, Kills 2,504; Hits taken blank), and 4 action anchors (RESUME idle gold without focus outline, SETTINGS, RESTART, LEAVE). BUILD inactive dark iron; STATS active gold tab with detached warm-gold outer focus outline + clear dark gap; 14 illustrative Screen 12 widget fixture rows.

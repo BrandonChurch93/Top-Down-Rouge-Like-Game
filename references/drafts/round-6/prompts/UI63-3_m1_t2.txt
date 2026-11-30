@@ -1,0 +1,1 @@
+Authorized retake t2 of UI63-3_m1. Passed in: exact 852x1846 UI63-3_m1_t2_guide.webp + UI63-3_m3_t1.webp (both 852x1846). Fixed all button heights (>= 45-48 pt) and enlarged all body/button text (>= 12 pt) with exact LR75 fallen knight & horse + verified sample B numbers + 'Your gold can buy MIGHT.'. Output returned 934x1684 (ratio 0.5546 on final t2, logged honestly).

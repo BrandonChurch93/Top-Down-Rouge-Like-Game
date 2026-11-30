@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT101-1_lay.py (ground6.py lay --squash 0.57 --shape lane --length 4.78 --width 1.9 --angle 0 --center 1016,555 --scale 235.6 --motion sweep --progress 1.0 --palette default) on refs/r5c/AT9-1/m5.jpg, bodies kept by mask. Record r6/tmp/pc/AT101-1_lay_record.json.

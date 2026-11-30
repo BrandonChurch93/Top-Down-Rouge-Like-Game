@@ -1,0 +1,35 @@
+BY CODE: python3 r6/code/ui86_code_retakes_knight.py UI86-3_m4_c_t2
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-3_m4 - Clean - 852x1846.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime": "UNKNOWN",
+  "independently_written_fault": true,
+  "unchanged_original_sha256": "05e160af9e87d6c03e64ba8b4de6bd8cace5be725d4cb24d2d027e2134c1e497",
+  "ribbon_box": [
+    41,
+    253,
+    811,
+    417
+  ],
+  "slot_max_y": 247,
+  "slot_clearance_px": 6,
+  "baselines_deg": 0,
+  "text_ink_boxes": [
+    [
+      221,
+      300,
+      630,
+      333
+    ],
+    [
+      220,
+      342,
+      633,
+      368
+    ]
+  ],
+  "announced_copy": "Ice shards fly on after a strike. Leave on a slant.",
+  "old_slanted_ribbon_tip_adjusted": true,
+  "decoded_RGB_mismatch_px": 0,
+  "format": "lossless-exact-palette"
+}

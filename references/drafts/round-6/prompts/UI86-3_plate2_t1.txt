@@ -1,0 +1,158 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "visual_author_at_200": "remaining feature line near the replaced centre at 200%; raw donor exterior boundary MAD above 9",
+  "removal": {
+    "method": "Same-frame translated donor. Retained source untouched; four-pixel inward feather.",
+    "source_window_px": [
+      448,
+      1135,
+      621,
+      1246
+    ],
+    "donor_window_px": [
+      397,
+      1163,
+      570,
+      1274
+    ],
+    "old_bracket_polygon_px": [
+      [
+        453,
+        1160
+      ],
+      [
+        488,
+        1140
+      ],
+      [
+        504,
+        1149
+      ],
+      [
+        510,
+        1165
+      ],
+      [
+        533,
+        1178
+      ],
+      [
+        560,
+        1194
+      ],
+      [
+        585,
+        1211
+      ],
+      [
+        596,
+        1193
+      ],
+      [
+        615,
+        1210
+      ],
+      [
+        615,
+        1228
+      ],
+      [
+        593,
+        1240
+      ],
+      [
+        573,
+        1235
+      ],
+      [
+        550,
+        1217
+      ],
+      [
+        515,
+        1192
+      ],
+      [
+        474,
+        1187
+      ],
+      [
+        457,
+        1180
+      ]
+    ],
+    "mask_px": 5352,
+    "unrelated_body_overlap_px": 0,
+    "hud_text_overlap_px": 0,
+    "changed_outside_mask_px": 0,
+    "raw_exterior_boundary_source_vs_donor_MAE": 16.014473684210525,
+    "seam_MAE_masked_copy_vs_donor": 2.3648480318883904,
+    "seam_limit": 9,
+    "seam_200pct_read": "UNKNOWN pending direct preview and desk inspection",
+    "authored_new_mask_hits_body_px": 0
+  },
+  "replace_screen": true,
+  "mark": {
+    "size": [
+      852,
+      1846
+    ],
+    "scale": 69.66310432569975,
+    "dark_px": 2,
+    "light_px": 1,
+    "palette": "neutral",
+    "mask_px": 647,
+    "outer_px": 368,
+    "pale_px": 161,
+    "overflow": 0,
+    "contrast": {
+      "p10_color": 3.6346473693847656,
+      "p10_grey": 3.6062705516815186,
+      "paired": 1.0,
+      "paired_reach": 12.0,
+      "n": 368,
+      "overflow": 0,
+      "passed": true
+    },
+    "center_px": [
+      531,
+      1190
+    ],
+    "heading_deg": 34,
+    "squash": 0.6,
+    "ground": {
+      "bounds_L": [
+        [
+          -0.7733875369293729,
+          0.7480303764139172
+        ],
+        [
+          -0.23521368960921143,
+          0.22340634349561678
+        ]
+      ],
+      "span_L": [
+        1.5214179133432901,
+        0.45862003310482824
+      ],
+      "touches_frame": false
+    },
+    "projected_nominal_width_px": null,
+    "flags": [
+      "edge-scaled-by-squash"
+    ],
+    "projection": "mark projected onto the strip's ground: px per L 69.6631, squash 0.6",
+    "ground_anchor_px": [
+      531,
+      1190
+    ],
+    "changed_outside_mask_px": 0,
+    "paired_sample_reach_px": 12.0,
+    "dark_colour_on_neutral_mark_px": 0
+  },
+  "requested_dims_L": [
+    1.5,
+    0.45
+  ],
+  "scale_P": 69.66310432569975
+}

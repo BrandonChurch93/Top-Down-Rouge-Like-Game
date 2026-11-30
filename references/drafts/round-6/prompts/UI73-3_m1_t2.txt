@@ -1,0 +1,1 @@
+Authorized retake t2 of UI73-3_m1. Passed in: exact 852x1846 UI73-3_m1_t2_guide.webp (UI73-3_m1_t1 with 'Save A:' removed -> 'Borderland Keep • Level 4', OUTFITTER enlarged >= 48 pt, starter weapon names enlarged >= 13 pt). Output returned 934x1684 (0.5546) on final t2 (logged honestly).

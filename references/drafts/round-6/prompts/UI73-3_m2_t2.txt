@@ -1,0 +1,1 @@
+Authorized retake t2 of UI73-3_m2 (exact 852x1846, ratio 0.4615). Passed in: exact 852x1846 UI73-3_m2_t2_guide.webp (built directly from UI73-3_m1_t2 canonical 9 mounts + Level 10 / 4,825 + BUY Pyre Nova? modal + enlarged Found BUY & RIDE OUT buttons & >= 13 pt text). All 9 canonical dimmed mounts match m1 verbatim.

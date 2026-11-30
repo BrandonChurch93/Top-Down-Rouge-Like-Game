@@ -1,0 +1,4 @@
+BY CODE
+script: r6/code/UI85_slotfix.py
+source: r6/gen/UI85-3_m2_c_t2.png (crop of UI85-3_m2_t2, y 130-1852)
+overlay: empty HUD weapon slot 5 (x 233-278, y 115-156) copied over slot 4 (x 183-228), which the drawn take filled with a second bow; brings the HUD to 3/6 weapons as the entry asks. Nothing else changed.

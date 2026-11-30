@@ -1,0 +1,34 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-1_m7 - Clean - 1672x941.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 1672,
+  "r5_source_rgb_sha256": "295740758de93bde2198df468f838d19a7f7636b255aa420a94ea2ac72a2857d",
+  "announced_copy": "Foes here march in files and shoot in straight lines. Look for the gaps.",
+  "box": [
+    410,
+    109,
+    1262,
+    200
+  ],
+  "drawn_font_px": 19,
+  "baseline_y_px": [
+    154
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      497,
+      147,
+      1174,
+      165
+    ]
+  ],
+  "text_lines": [
+    "Foes here march in files and shoot in straight lines. Look for the gaps."
+  ],
+  "changed_px": 78316,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

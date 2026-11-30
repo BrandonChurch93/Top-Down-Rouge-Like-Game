@@ -1,0 +1,1 @@
+Retake t2 (authorized for t1 row 5 wrong-word 1.08x). Sideways phone Pause STATS selected (1846x852, ratio 2.1667). Passed in: UI61-4_m1a_t2_guide.webp (UI61-4_m1a_t1 with row 5 Area multiplier patched to 1.00x). All 14 Screen 12 STATS rows verbatim exact including Damage multiplier 1.08x, Area multiplier 1.00x, Attack rate 1.00x (smallest STATS text 11.2 pt).

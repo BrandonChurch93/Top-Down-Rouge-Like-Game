@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/kbb_rifts.py lay
+script: r6/code/kbb_rifts.py (crops, then lay); writes r6/gen/AT134-1_m3_t1.png and r6/gen/AT134-1_m4_t1.png and their records r6/tests/boxes/AT134-1_m{3,4}_t1_record.json
+inputs: Round 5 AT43-2 m1, m2, m3, m4 clean (game/references/drafts/round-5/clean/), registered to within 0.5 px
+method: m2's four rifts are fitted as ellipses from the m1 and m2 red components (seeds (254,244), (1389,266), (1439,601), (206,716)). Rifts 1 and 4 are copied as drawn in m2. Rifts 2 and 3 sit partly behind m2's minions, so each is m2's whole rift 4 fitted by affine to its own m2 ellipse. The m3 and m4 bodies are kept above the rifts with grabCut masks in BODY_RECTS (1100,140,1335,300) and (1130,405,1360,600). No body is painted.

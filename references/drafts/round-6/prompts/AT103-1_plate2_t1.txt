@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT103-1_plate.py (lay6 rev 3 --mask with exact 0.25 L line masks, palette default, ticks and in-flight bolt from shape bolt / released-shot; t = 0.45 s; cut-out r5/refs/cut3/EN4-2.png at 1.85 L on the LA1 Round 3 clean fitted to 1400x1400). Record r6/tmp/pc/AT103-1_plate_record.json.

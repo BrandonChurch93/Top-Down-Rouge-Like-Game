@@ -1,0 +1,5 @@
+BY CODE. No generator call.
+Command: python3 r6/code/kbb_strip151.py m3
+Base: r6/clean/AT151-1_m3_t2.webp (the better, terminal generator take of moment 3), unchanged; the Monarch body mask (grabCut in his box) is restored from it and never painted.
+Mark (r6/tools/ground6.py lay then r6/tools/lay6.py rev 3 paint, rim dark 11 px + pale 5 px): the live rear spark fan, a 110 degree cone of radius 1.65 L with its apex on the locked stop (1520,561), axis west (opposite the lane), opaque live core, at t = 0.45 s (inside its 0.22 s beat 0.405-0.625 s after the front stops). No lane: the spent lane is removed from m3.
+Camera: 382.7 px per L and squash 0.446 from AT61-1 m1 (r6/code/kbb_s151meas.py, r6/tests/boxes/AT151-1_m1_geometry.json).

@@ -1,0 +1,11 @@
+BY CODE
+python3 r6/code/AT96-3_release_join.py
+Mask proof: python3 r6/code/AT96-3_release_join.py --mask-only
+Root working pick, not Brandon’s: same-strip m7/m9 registered joins, only exact floor pixel copies. Old-line mask does not touch Toad, glob or its shadow or any new mark; no synthesized or recoloured pixels. Outside the mask the clean file is exact retained m4, lossless.
+Faint Round 5 line left on the right band, 138 px, no clean donor: best clean shifted fit 16.65 of 255. Pixel count uses the same broad tint selector as t1; the faint strand is visible beyond those selected pixels. 212 selected t1 pixels remain by the glob shadow at the left contact where no qualified donor was used. Better by eye at 200%: the old bright tip and the uninterrupted line across the frame are gone; the short bright stub and faint right strand are still visible.
+Exact entry Test: Scrub release, termination, mid-tell, live and spent. No tell tip after firing; the accepted rim is present at lock and its bright fill grows from rim to centre; rejected and spent frames have neither solid danger rim nor danger fill.
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT4-3_m4 - Clean - 1671x941.webp
+Input: r6/clean/AT96-3_m4_c_t1.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT4-3_m7 - Clean - 1672x941.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT4-3_m9 - Clean - 1672x941.webp
+Input: r6/code/AT96-3_m4_c_t2_join_mask.png

@@ -1,0 +1,8 @@
+BY CODE
+python3 r6/code/hb_shareout_overlays.py AT96-3
+Mark projected onto the strip's ground: px per L 239.000, squash 0.540. Basis: m11 painted live pool measured 239×129 px; card fixes 1.00 L diameter, same m9–m12 impact. The baked m4 threat line and any old residue outside the newly laid region cannot be separated from the painted floor; no new tip or crimson is added in those keys. m11 source-locked live anchor preserved.
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT4-3_m12 - Clean - 1671x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-5_m1_c - Clean - 1179x2208.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-7_c - Clean - 2358x1470.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-4_m2_c - Clean - 1179x2208.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT4-3_m11 - Clean - 1670x941.webp

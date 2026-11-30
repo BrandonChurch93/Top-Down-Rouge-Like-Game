@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT114-1_plate.py (lay6 rev 3 --shape sand-brackets --angle 90, palette auto = neutral, near face 0.575 L ahead of the stopped feet; cut-out r5/refs/cut3/EN17-1.png at 1.05 L on the LA4 Round 3 clean fitted to 900x700). Record r6/tmp/pc/AT114-1_plate_record.json.

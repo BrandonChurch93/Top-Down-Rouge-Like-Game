@@ -1,0 +1,1 @@
+Authorized retake t2 of UI70-4 (exact 1846x852, ratio 2.1667). Passed in: UI70-4_t2_guide.webp (UI70-4_t1 with lock-plate text 'Beat Castellan Vane / Borderland Keep • Level 10' enlarged to >= 18 pt). Fog check PASS, touch >= 48.0 pt PASS, lock-plate text >= 16 pt PASS.

@@ -1,0 +1,20 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "role": "Retained and generated crop comparison, not a runtime trace.",
+  "kept_pass_in": [
+    "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT23-4_m1 - Clean - 1672x941.webp",
+    "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT23-4_m2 - Clean - 1672x941.webp"
+  ],
+  "freeze": "STATED 0.22 s step; actual playback/timing UNKNOWN",
+  "main_frame": "UI86-1_m6_t1",
+  "main_crop_norm": [
+    0.57,
+    0.21,
+    0.87,
+    0.42
+  ],
+  "overflow": 0,
+  "flags": [
+    "lossless-exact-palette"
+  ]
+}

@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/hb_shareout_overlays.py AT102-1
+Mark projected onto the strip's ground: px per L 126.000, squash 0.534. Basis: reuse the painted ellipse box, measured on the retained keys; pavers/floor unchanged. Plan gap: card timing specifies landing ring fill (FX11-7), not the older painted pair of ticks.
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT10-1_m2 - Clean - 1672x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-7_c - Clean - 2358x1470.webp

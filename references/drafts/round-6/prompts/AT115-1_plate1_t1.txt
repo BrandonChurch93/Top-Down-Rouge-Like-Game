@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT115-1_plate.py (lay6 rev 3 --mask with an exact 0.22 x 5.00 L line mask at 15 deg, palette default, tip tick from shape bolt at progress 0.5; cut-out r6/refs/r5c/EN30-4/m1.png at 0.70 L on the LA7 Round 4 clean fitted to 900x560). Record r6/tmp/pc/AT115-1_plate_record.json.

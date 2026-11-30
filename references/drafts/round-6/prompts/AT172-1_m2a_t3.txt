@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/kbb_lay_r6lane.py AT172-1_m2a 3
+lane laid on better take 2 (border 14.92 of 255 against 9). Root ruling: lay the lane by code on the better take 2 at the card's numbers with the FX11-2 paint; no further generator call.
+r6/tools/ground6.py lay r6/tmp/lane/AT172-1_m2a_t3_base.png --out r6/tmp/lane/AT172-1_m2a_t3_lay.png --mask-out r6/tmp/lane/AT172-1_m2a_t3_lanemask.png --json --shape lane --scale 173.28 --squash 0.63 --heading 167.82 --center 855,628 --length 7.386 --width 1.6 --progress 1.0 --palette default --motion chevrons
+record: r6/tests/boxes/AT172-1_m2a_t3_record.json

@@ -1,0 +1,34 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-3_m4 - Clean - 852x1846.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 852,
+  "r5_source_rgb_sha256": "05e160af9e87d6c03e64ba8b4de6bd8cace5be725d4cb24d2d027e2134c1e497",
+  "announced_copy": "Ice shards fly on after a strike. Leave on a slant.",
+  "box": [
+    32,
+    198,
+    820,
+    454
+  ],
+  "drawn_font_px": 28,
+  "baseline_y_px": [
+    326
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      83,
+      315,
+      769,
+      342
+    ]
+  ],
+  "text_lines": [
+    "Ice shards fly on after a strike. Leave on a slant."
+  ],
+  "changed_px": 202725,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

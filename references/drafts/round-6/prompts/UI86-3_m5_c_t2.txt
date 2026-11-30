@@ -1,0 +1,35 @@
+BY CODE: python3 r6/code/ui86_code_retakes_knight.py UI86-3_m5_c_t2
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-3_m5 - Clean - 852x1846.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime": "UNKNOWN",
+  "independently_written_fault": true,
+  "unchanged_original_sha256": "c383379c12357aa47709e7dfdce69d8db8139815e0640b1d7a9d41e1e2c24387",
+  "ribbon_box": [
+    41,
+    253,
+    811,
+    417
+  ],
+  "slot_max_y": 247,
+  "slot_clearance_px": 6,
+  "baselines_deg": 0,
+  "text_ink_boxes": [
+    [
+      110,
+      300,
+      743,
+      333
+    ],
+    [
+      117,
+      342,
+      736,
+      375
+    ]
+  ],
+  "announced_copy": "Some foes burst when they fall. Wait for the embers, then take the gems.",
+  "old_slanted_ribbon_tip_adjusted": false,
+  "decoded_RGB_mismatch_px": 0,
+  "format": "lossless-exact-palette"
+}

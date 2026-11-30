@@ -1,0 +1,42 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-3_m5 - Clean - 852x1846.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 852,
+  "r5_source_rgb_sha256": "c383379c12357aa47709e7dfdce69d8db8139815e0640b1d7a9d41e1e2c24387",
+  "announced_copy": "Some foes burst when they fall. Wait for the embers, then take the gems.",
+  "box": [
+    32,
+    198,
+    820,
+    454
+  ],
+  "drawn_font_px": 28,
+  "baseline_y_px": [
+    309,
+    343
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      52,
+      298,
+      801,
+      325
+    ],
+    [
+      285,
+      332,
+      567,
+      359
+    ]
+  ],
+  "text_lines": [
+    "Some foes burst when they fall. Wait for the embers,",
+    "then take the gems."
+  ],
+  "changed_px": 202725,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

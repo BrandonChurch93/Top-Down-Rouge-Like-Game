@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT102-3_plate.py (lay6 rev 3, shape lane 8 x 1.6 L, palette default; run 2, half way; cut-out r5/refs/cut3/EN9-1.png at 1.85 L on the LA1 Round 3 clean fitted to 1300x860). Record r6/tmp/pc/AT102-3_plate_record.json.

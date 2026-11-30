@@ -1,0 +1,6 @@
+BY CODE
+python3 r6/code/hb_shareout_overlays.py AT98-2 --approved 3=AT98-2_m3_t1 4=AT98-2_m4_t1
+Mark projected onto the strip's ground: px per L 206.250, squash 0.582. Basis: entry envelope 494×288 px; 1.20 L radius at existing caster camera (495 px raster covers the legacy boundary).
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT6-3_m2 - Clean - 1671x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX11-7_c - Clean - 2358x1470.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX13-4_m1_c - Clean - 1179x2208.webp

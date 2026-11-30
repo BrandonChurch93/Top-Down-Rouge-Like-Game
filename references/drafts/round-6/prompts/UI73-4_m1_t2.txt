@@ -1,0 +1,1 @@
+Authorized retake t2 of UI73-4_m1 (exact 1846x852, ratio 2.1667). Passed in: UI73-4_m1_t2_guide.webp (UI73-4_m1_t1 with OUTFITTER enlarged >= 52 pt and Destrier/Giant Boar/White Hart sub-labels enlarged >= 13 pt).

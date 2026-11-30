@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/hb_shareout_overlays.py AT97-1 --approved 4=AT97-1_m4_t2
+Mark projected onto the strip's ground: px per L 348.700, squash 0.581. Basis: EN13-1 is 272 px at Medium 0.78 L; entry fixes squash .581.
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT5-1_m5 - Clean - 1672x941.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-2_m1_c - Clean - 1179x2208.webp

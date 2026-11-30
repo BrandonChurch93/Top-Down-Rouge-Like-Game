@@ -1,0 +1,1 @@
+Authorized retake t2 of UI70-3. Passed in: exact 852x1846 UI70-3_t2_guide.webp (recomposed from UI70-3_t1 / UI70-1_t1.webp, UI12-1_t2.png, UI17-1.png, UI12-2.png). Enlarged BACK to >= 48 pt and preserved dense fog (fog_check PASS). Output returned 934x1684 (ratio 0.5546 on final t2, logged honestly).

@@ -1,0 +1,186 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-2_m3 - Clean - 1448x1086.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 1448,
+  "r5_source_rgb_sha256": "f5d581c795307e406d214c7218159220c900e8ca539d328fc22c70a54c965218",
+  "sand_bracket": {
+    "removal": {
+      "method": "Same-frame translated donor. Retained source untouched; four-pixel inward feather.",
+      "source_window_px": [
+        840,
+        319,
+        994,
+        441
+      ],
+      "donor_window_px": [
+        681,
+        410,
+        835,
+        532
+      ],
+      "old_bracket_polygon_px": [
+        [
+          845,
+          343
+        ],
+        [
+          879,
+          324
+        ],
+        [
+          893,
+          336
+        ],
+        [
+          902,
+          348
+        ],
+        [
+          919,
+          364
+        ],
+        [
+          941,
+          385
+        ],
+        [
+          960,
+          407
+        ],
+        [
+          974,
+          392
+        ],
+        [
+          988,
+          406
+        ],
+        [
+          971,
+          435
+        ],
+        [
+          948,
+          425
+        ],
+        [
+          925,
+          404
+        ],
+        [
+          898,
+          379
+        ],
+        [
+          869,
+          362
+        ],
+        [
+          851,
+          361
+        ]
+      ],
+      "mask_px": 4598,
+      "unrelated_body_overlap_px": 0,
+      "hud_text_overlap_px": 0,
+      "changed_outside_mask_px": 0,
+      "raw_exterior_boundary_source_vs_donor_MAE": 16.850877192982455,
+      "seam_MAE_masked_copy_vs_donor": 2.8269537480063796,
+      "seam_limit": 9,
+      "seam_200pct_read": "UNKNOWN pending direct preview and desk inspection",
+      "authored_new_mask_hits_body_px": 0
+    },
+    "replace_screen": true,
+    "mark": {
+      "size": [
+        1448,
+        1086
+      ],
+      "scale": 69.642578125,
+      "dark_px": 2,
+      "light_px": 1,
+      "palette": "neutral",
+      "mask_px": 640,
+      "outer_px": 342,
+      "pale_px": 158,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.5356953144073486,
+        "p10_grey": 3.5166103839874268,
+        "paired": 1.0,
+        "paired_reach": 12.0,
+        "n": 342,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        914,
+        376
+      ],
+      "heading_deg": 48,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -0.7737437051242302,
+            0.7463509036678604
+          ],
+          [
+            -0.22963145407212732,
+            0.22428884812897074
+          ]
+        ],
+        "span_L": [
+          1.5200946087920906,
+          0.453920302201098
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [
+        "edge-scaled-by-squash"
+      ],
+      "projection": "mark projected onto the strip's ground: px per L 69.6426, squash 0.6",
+      "ground_anchor_px": [
+        914,
+        376
+      ],
+      "changed_outside_mask_px": 0,
+      "paired_sample_reach_px": 12.0,
+      "dark_colour_on_neutral_mark_px": 0
+    },
+    "requested_dims_L": [
+      1.5,
+      0.45
+    ],
+    "scale_P": 69.642578125
+  },
+  "announced_copy": "Ride around the sand ridge. Use it to block bolts.",
+  "box": [
+    369,
+    103,
+    1079,
+    212
+  ],
+  "drawn_font_px": 23,
+  "baseline_y_px": [
+    158
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      437,
+      149,
+      1012,
+      171
+    ]
+  ],
+  "text_lines": [
+    "Ride around the sand ridge. Use it to block bolts."
+  ],
+  "changed_px": 78074,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

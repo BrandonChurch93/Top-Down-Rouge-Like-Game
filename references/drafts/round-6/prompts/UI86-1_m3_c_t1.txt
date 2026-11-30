@@ -1,0 +1,176 @@
+BY CODE: python3 r6/code/ui86_ribbons_knight.py
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-1_m3 - Clean - 1717x916.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime_checks": "UNKNOWN; this is static artwork, not a reached game replay.",
+  "plate_width": 1717,
+  "r5_source_rgb_sha256": "bed32f8848ad7e3708fca344eeb7b3f9f0ae734c5de1cc44ada8a4e98635af88",
+  "sand_bracket": {
+    "removal": {
+      "method": "Same-frame translated donor. Retained source untouched; four-pixel inward feather.",
+      "source_window_px": [
+        1267,
+        412,
+        1342,
+        553
+      ],
+      "donor_window_px": [
+        1162,
+        548,
+        1237,
+        689
+      ],
+      "old_bracket_polygon_px": [
+        [
+          1275,
+          417
+        ],
+        [
+          1335,
+          417
+        ],
+        [
+          1336,
+          443
+        ],
+        [
+          1325,
+          454
+        ],
+        [
+          1319,
+          482
+        ],
+        [
+          1332,
+          512
+        ],
+        [
+          1336,
+          543
+        ],
+        [
+          1274,
+          547
+        ],
+        [
+          1272,
+          513
+        ],
+        [
+          1288,
+          502
+        ],
+        [
+          1290,
+          478
+        ],
+        [
+          1286,
+          449
+        ],
+        [
+          1275,
+          445
+        ]
+      ],
+      "mask_px": 6398,
+      "unrelated_body_overlap_px": 0,
+      "hud_text_overlap_px": 0,
+      "changed_outside_mask_px": 0,
+      "raw_exterior_boundary_source_vs_donor_MAE": 15.185419300463549,
+      "seam_MAE_masked_copy_vs_donor": 1.8625612170469938,
+      "seam_limit": 9,
+      "seam_200pct_read": "UNKNOWN pending direct preview and desk inspection",
+      "authored_new_mask_hits_body_px": 0
+    },
+    "replace_screen": true,
+    "mark": {
+      "size": [
+        1717,
+        916
+      ],
+      "scale": 71.54166666666667,
+      "dark_px": 4,
+      "light_px": 2,
+      "palette": "neutral",
+      "mask_px": 680,
+      "outer_px": 584,
+      "pale_px": 96,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.8183093070983887,
+        "p10_grey": 3.8000776767730713,
+        "paired": 1.0,
+        "paired_reach": 12.0,
+        "n": 584,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        1305,
+        484
+      ],
+      "heading_deg": 90,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -0.745486313337216,
+            0.722189866045428
+          ],
+          [
+            -0.22364589400116486,
+            0.23762376237623767
+          ]
+        ],
+        "span_L": [
+          1.467676179382644,
+          0.4612696563774025
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [],
+      "projection": "mark projected onto the strip's ground: px per L 71.5417, squash 0.6",
+      "ground_anchor_px": [
+        1305,
+        484
+      ],
+      "changed_outside_mask_px": 0,
+      "paired_sample_reach_px": 12.0,
+      "dark_colour_on_neutral_mark_px": 0
+    },
+    "requested_dims_L": [
+      1.5,
+      0.45
+    ],
+    "scale_P": 71.54166666666667
+  },
+  "announced_copy": "Ride around the sand ridge. Use it to block bolts.",
+  "box": [
+    421,
+    106,
+    1296,
+    195
+  ],
+  "drawn_font_px": 19,
+  "baseline_y_px": [
+    150
+  ],
+  "baseline_deg": 0,
+  "text_ink_boxes": [
+    [
+      621,
+      143,
+      1096,
+      161
+    ]
+  ],
+  "text_lines": [
+    "Ride around the sand ridge. Use it to block bolts."
+  ],
+  "changed_px": 78656,
+  "week_scale_state": "Canonical HUD wave ruler settings are STATED; the old encoded field has no explicit calibration ruler.",
+  "lossless-exact-palette": true
+}

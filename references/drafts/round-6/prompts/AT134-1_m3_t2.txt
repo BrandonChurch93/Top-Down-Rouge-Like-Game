@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/kbb_rifts.py m3t2
+take 2 of m3 by code, on the desk fault (painter_cd replay): with m2 as the only predecessor, rift 2's fitted centre in m3 t1 moves 10.27 px (visible centroid 12.75 px); the 3.41 px figure was against the combined m1+m2 reference.
+script: r6/code/kbb_rifts.py (m3t2: same lay as t1, rift 2's target ellipse centre moved to m2's own occlusion-aware fit from r6/code/kbb_rifts_occfit.py, size and angle kept); measure: python3 r6/code/kbb_rifts_occfit.py
+inputs: Round 5 AT43-2 m2 and m3 clean (m1 is not used for rift 2's place)

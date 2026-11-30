@@ -1,0 +1,191 @@
+BY CODE: python3 r6/code/ui86_code_retakes_knight.py UI86-2_m3_c_t2
+{
+  "original": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI54-2_m3 - Clean - 1448x1086.webp",
+  "fixture": "Layout fixture: values not modelled",
+  "runtime": "UNKNOWN",
+  "independently_written_fault": true,
+  "unchanged_original_sha256": "f5d581c795307e406d214c7218159220c900e8ca539d328fc22c70a54c965218",
+  "sand": {
+    "removal_mask_px": 5072,
+    "body_overlap_px": 0,
+    "hud_text_overlap_px": 0,
+    "old_bracket_polygon_px": [
+      [
+        844,
+        344
+      ],
+      [
+        862,
+        326
+      ],
+      [
+        891,
+        326
+      ],
+      [
+        888,
+        346
+      ],
+      [
+        902,
+        356
+      ],
+      [
+        916,
+        368
+      ],
+      [
+        932,
+        382
+      ],
+      [
+        948,
+        393
+      ],
+      [
+        968,
+        395
+      ],
+      [
+        979,
+        397
+      ],
+      [
+        986,
+        411
+      ],
+      [
+        970,
+        433
+      ],
+      [
+        944,
+        431
+      ],
+      [
+        940,
+        414
+      ],
+      [
+        927,
+        405
+      ],
+      [
+        906,
+        392
+      ],
+      [
+        888,
+        378
+      ],
+      [
+        868,
+        369
+      ],
+      [
+        858,
+        378
+      ],
+      [
+        848,
+        370
+      ]
+    ],
+    "method": "Same-frame translated sand; brightness/colour matched to 2 px receiving rim; at most 1 px inward only blend; no body cloning.",
+    "recipient_window_px": [
+      837,
+      319,
+      994,
+      441
+    ],
+    "donor_window_px": [
+      683,
+      422,
+      840,
+      544
+    ],
+    "raw_exterior_2px_MAD": 15.390582084655762,
+    "applied_edge_MAD_from_corrected_donor": 2.76434326171875,
+    "applied_edge_MAD_from_unadapted_donor": 6.428638935089111,
+    "applied_inside_MAD_from_unadapted_donor": 3.467797040939331,
+    "recipient_vs_matched_donor_exterior_2px_MAD": 13.742382049560547,
+    "changed_outside_removal_px": 0,
+    "placement_candidates": [
+      {
+        "pivot": [
+          914,
+          376
+        ],
+        "guard_intersection_px": 0
+      }
+    ],
+    "mark": {
+      "size": [
+        157,
+        122
+      ],
+      "scale": 69.642578125,
+      "dark_px": 2,
+      "light_px": 1,
+      "palette": "neutral",
+      "mask_px": 640,
+      "outer_px": 342,
+      "pale_px": 158,
+      "overflow": 0,
+      "contrast": {
+        "p10_color": 3.3842146396636963,
+        "p10_grey": 3.373859405517578,
+        "paired": 1.0,
+        "paired_reach": 12.0,
+        "n": 342,
+        "overflow": 0,
+        "passed": true
+      },
+      "center_px": [
+        78,
+        61
+      ],
+      "heading_deg": 48,
+      "squash": 0.6,
+      "ground": {
+        "bounds_L": [
+          [
+            -0.7737437051242302,
+            0.7463509036678604
+          ],
+          [
+            -0.22963145407212732,
+            0.22428884812897074
+          ]
+        ],
+        "span_L": [
+          1.5200946087920906,
+          0.453920302201098
+        ],
+        "touches_frame": false
+      },
+      "projected_nominal_width_px": null,
+      "flags": [
+        "edge-scaled-by-squash"
+      ],
+      "projection": "mark projected onto the strip's ground: px per L 69.6426, squash 0.6",
+      "ground_anchor_px": [
+        78,
+        61
+      ],
+      "changed_outside_mask_px": 0,
+      "paired_sample_reach_px": 12.0,
+      "dark_colour_on_neutral_mark_px": 0
+    },
+    "replace_screen": false,
+    "fault": "seam above 9/255; raw donor 6.43, corrected exterior 13.74"
+  },
+  "ribbon_retained": [
+    369,
+    103,
+    1079,
+    212
+  ],
+  "decoded_RGB_mismatch_px": 0,
+  "format": "lossless-exact-palette"
+}
