@@ -1,0 +1,6 @@
+BY CODE
+command: python3 r6/code/AT93-3_lay.py   (run in r6/; it lays m5-m8)
+script: r6/code/AT93-3_lay.py (r6/tools/ground6.py over r6/tools/lay6.py revision 3)
+inputs: r6/gen/AT93-3_m5_t1.png (the R6 take, drawn with a bare floor; the by-code step follows the drawing)
+ground6 command: python3 tools/ground6.py lay gen/AT93-3_m5_t1.png --shape root-circle --radius 0.45 --scale 593 --squash 0.55 --center 1023,522 --dark-px 20 --light-px 10 --out tmp/pc/AT93-3_m5_lay.png --mask-out tmp/pc/AT93-3_m5_mask.png --json
+What it does: lays the harmless broken root circle (lay6 shape root-circle, the FX15-1 design: four broken arcs with graphite and off-white paired edges and #8C754D amber fibre, palette neutral) 0.90 L across at the Round 5 m5 ring place (1023, 522), mark projected onto the strip's ground: px per L 593, squash 0.55, edges projected too (dark 20 px, light 10 px). The Thrall is clear of the mark; no body pixel is changed.

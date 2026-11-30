@@ -1,0 +1,1 @@
+Pyre Nova purchase confirmation modal over the dimmed Round 6 Store Weapons parent (UI75), keeping wallet 4,825 visible and adding exact no-refund line 'Weapons and looks cannot be refunded.' below 'Adds to card choices on every level. Not a starter.' with >= 48 pt CANCEL and BUY buttons.

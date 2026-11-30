@@ -1,0 +1,15 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Choir Cantor, tougher tier. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the tougher Choir Cantor as already drawn. Keep it exactly, pixel for pixel where nothing changes.
+IMAGE 2 is the halo of the plain Choir Cantor, cropped to the halo only: copy its size, its thickness and its height above the helm. Copy nothing else, not its colours.
+
+CHANGE ONLY THIS: only the halo: replace the small halo with a much larger ring like IMAGE 2: a wide, thick, flat notched ring floating above the helm, its outer width about one and a half times the width of the robe at its widest (wider than both sleeves together), its band as thick as in IMAGE 2, floating at the same height above the helm as in IMAGE 2, keeping its pale ivory colour. Make the halo bigger; do not make the figure smaller.
+
+KEEP: everything else exactly as in IMAGE 1: the black vestments with bone-white hem trim, the censer staff, the pose, the facing, the robe's outline, its size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

@@ -1,0 +1,7 @@
+BY CODE
+command: python3 r6/code/PILOT_lay.py AT93-4   (run in r6/; it lays m1-m5 of the tile)
+script: r6/code/PILOT_lay.py (uses r6/code/bodymask.py and r6/tools/lay6.py revision 3, md5 fbc5b674f33fd13621bfd99b89ca615a)
+inputs: Round 5 AT1-4 m1 clean original (r6/refs/r5c/AT1-4/m1.jpg); floor tmp/pc/AT1-4_med.png (per-pixel median of the lane-free m6-m12)
+lay6 command: python3 r6/tools/lay6.py lay r6/tmp/pc/AT93-4_m1_bg.png --shape lane --length 3.5 --width 1.0 --angle 0 --center 738,452 --scale 170.240 --motion chevrons --progress 0.25 --chevron-gap 0 --palette default --out r6/tmp/pc/AT93-4_m1_lay.png --json
+What it does: registers the floor to the moment (shift [0, 0], floor MAD 10.67), masks the body with a 3 px margin, removes the old drawn lane outside the new lane by the floor copy (feathered 3 px, on floor only), lays the lane from the card numbers (1.0 L by 3.5 L, heading 0, start x 440 at the hand, centre y 452, 170.24 px per L) with the tool's paint, motion chevrons at progress 0.25, and puts every body pixel back unchanged (changed px inside the body mask = 0).
+Vane stands in the same place in every moment, so his smear in the median floor (x < 560) is filled with the floor's own grass 240 px to the right, and every original pixel in that zone is kept unless it is old lane paint (the lane passes under him). Moving parts (halberd, banner) come from the cross-moment test inside the old lane box; m5's glowing blade tip is an author-marked capsule (1218,440)-(1252,404), radius 6.

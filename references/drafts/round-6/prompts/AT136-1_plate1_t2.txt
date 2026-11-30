@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/AT136-1_lee_knight.py --canonical
+Card geometry, 1.5 L; not fitted to the drawn stone. Lay6 rev 3 native comparison. Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png, x=700, y=350, width 256, height 192; direct native RGB crop, resource sha256 337688f8baff07396f63ffcadac02ce181891926ab76bd421872b3287bcc17d3. No native drawn still modified.

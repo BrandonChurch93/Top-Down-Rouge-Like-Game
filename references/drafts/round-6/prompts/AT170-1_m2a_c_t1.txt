@@ -1,0 +1,4 @@
+BY CODE: python3 r6/code/AT170-1_m2a_join_knight.py
+Inputs r6/gen/AT170-1_m1_t1.png and r6/gen/AT170-1_m2a_t2.png.
+Border 0.00 by join: the floor outside the mask is the accepted Round 6 m1's own pixels; the generator's own border measured 14.103 of 255. The mask covers 24.380% of the frame.
+Clean file is lossless, and outside the mask it is the accepted Round 6 m1 picture pixel for pixel.

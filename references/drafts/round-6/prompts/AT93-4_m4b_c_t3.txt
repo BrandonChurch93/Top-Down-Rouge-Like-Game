@@ -1,0 +1,7 @@
+BY CODE
+command: python3 r6/code/AT93-4_keys_lay.py grabgrass   (run in r6/; measure: python3 r6/code/AT93-4_keys_measure.py)
+script: r6/code/AT93-4_keys_lay.py (uses r6/code/bodymask.py, r6/code/grabbody.py, r6/code/PILOT_lay.py, r6/tools/lay6.py rev 3 md5 fbc5b674f33fd13621bfd99b89ca615a)
+inputs: r6/gen/AT93-4_m4b_t1.png (the Round 6 take the desk passed); floor r6/tmp/pc/AT93-4_floor_inpaint.png (median of lane-free Round 5 AT1-4 m6-m12, Vane's still zone filled)
+lay: lane 1.0 x 3.5 L, start x 440 at the hand, centre 738,452, heading 0, 170.240 px per L, --motion chevrons --progress 1.0 --chevron-gap 0 --palette default (the state of m5)
+mask mode: grabgrass; status: delivered
+ruling: lane on m4a, m4b, m5a laid by code as on m5: the entry's Keep names the lane; root ruling.

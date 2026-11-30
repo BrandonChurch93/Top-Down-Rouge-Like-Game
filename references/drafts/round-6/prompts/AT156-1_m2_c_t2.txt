@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/AT156-1_projected_lead_knight.py --close-body-scale
+STATED desk-passed AT156-1_m2_t2; ground6 + lay6 rev 3. First G8 live front at 0.00 s only, body and props protected. cue-not-in-tool.

@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Cinder Dung-Roller, the stronger form of this enemy. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the Cinder Dung-Roller as already drawn (the picked plain body). Keep it exactly, pixel for pixel where nothing changes.
+IMAGE 2 is an older drawing of the stronger Cinder Dung-Roller, cropped to its boulder and the hind legs pushing it only: copy the design of that part from it. Copy nothing else, not its pose, colours or other parts.
+IMAGE 3 is this game's land Scorched Wastes floor, for light and the colour of the ground the figure will stand on only. Do not draw its floor or scenery.
+
+CHANGE ONLY THIS: the round cinder sphere is swapped for a MUCH larger, angular magma boulder: a faceted rock with at least four sharp corners, at least one and a half times the sphere's width AND one and a half times its height (at least twice the area of the old sphere), at the same push point behind the scarab. Between the boulder and the scarab's shell there is a clear, open gap of transparent background, wide and running from top to bottom between them, outside the legs, so the boulder and the shell never touch. The scarab's two hind legs reach back across that gap and push against the boulder; both hind legs stay fully visible. Short glowing orange vents inside the boulder's dark cracks.
+
+KEEP: the scarab exactly as in IMAGE 1, at exactly the same size in pixels: its shell, seams, legs, feet, head and pose and rolling direction. Do not shrink the scarab to make room; the boulder may fill more of the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

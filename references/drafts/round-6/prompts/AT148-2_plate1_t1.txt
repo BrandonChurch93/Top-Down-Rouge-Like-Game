@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/AT148-2_glacier.py
+Script: AT148-2_glacier.py, ground6 and lay6 rev3.
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX13-3_m1_c take 2 - Clean - 1179x2944.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX13-1_m1_c - Clean - 1179x2208.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN62-1 - Clean - 1377x1142.webp
+Input: r3/refs/LA5_pick.jpg

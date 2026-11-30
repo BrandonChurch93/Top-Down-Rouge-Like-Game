@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Ember Wyrm, the stronger form of this enemy. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the Ember Wyrm as already drawn (the picked plain body). Keep it exactly, pixel for pixel where nothing changes.
+IMAGE 2 is an older drawing of the stronger Ember Wyrm, cropped to its wing cracks and its hanging censer only: copy the design of that part from it. Copy nothing else, not its pose, colours or other parts.
+IMAGE 3 is this game's land Ashen Citadel floor, for light and the colour of the ground the figure will stand on only. Do not draw its floor or scenery.
+
+CHANGE ONLY THIS: 1) a forked network of white-hot cracks on each wing membrane, branching like lightning, one network on each wing. 2) one burning iron censer hung openly on a chain below the neck collar, with clear transparent background between the pot and the neck apart from the chain. Heat colours are white-gold to amber, never pink or magenta.
+
+KEEP: everything else exactly as in IMAGE 1: the torn wing outline and span, the pale ash-light body (it stays pale), the chain collar, the head, the tail, the pose, the size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

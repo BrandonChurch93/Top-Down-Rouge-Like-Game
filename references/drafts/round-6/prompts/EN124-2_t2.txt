@@ -1,0 +1,18 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Ruin Arbalester, the stronger form of this enemy. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the Ruin Arbalester as already drawn (the picked plain body). Keep it exactly, pixel for pixel where nothing changes, and keep its LIGHT, PALE values: every stone, armour, cloth and skin surface stays exactly as light as in IMAGE 1.
+IMAGE 2 is an older drawing of the stronger Ruin Arbalester, cropped to its double bolt-box and prod tines only: copy the design (shape) of that part from it. Copy nothing else, not its pose, not its darker colours or shading.
+IMAGE 3 is this game's land Ashen Citadel floor, for the colour of the ground only. Do not draw its floor or scenery, and do not darken the figure to match it.
+
+CHANGE ONLY THIS: 1) the bolt box on top of the arbalest becomes two stacked bright brass tiers, with a dark divider line between the two tiers. 2) two hot-amber iron tines project forward outside the front prod of the arbalest. Do not add a second trigger, bow or weapon.
+
+KEEP: everything else exactly as in IMAGE 1: the pale lightened armour and cloth at exactly IMAGE 1's lightness, the bucket helm, the pose and grip, the arbalest's span, the size and place in the frame.
+
+LIGHTNESS RULE: the finished figure is as light overall as IMAGE 1: pale ash-white and pale bone surfaces stay pale; add no dark wash, no soot, no deeper shadows; the new parts are drawn in mid to light tones (brass, pale iron, white-gold) so the whole figure does not get darker.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Frostbow Draugr, the stronger form of this enemy. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the Frostbow Draugr as already drawn (the picked plain body). Keep it exactly, pixel for pixel where nothing changes.
+IMAGE 2 is an older drawing of the stronger Frostbow Draugr, cropped to its crystal longbow and its frost-plated quiver only: copy the design of that part from it. Copy nothing else, not its pose, colours or other parts.
+IMAGE 3 is this game's land Frostpeak Pass floor, for light and the colour of the ground the figure will stand on only. Do not draw its floor or scenery.
+
+CHANGE ONLY THIS: 1) the longbow's limbs become jagged crystal ice, with at least three sharp ice teeth along the limbs standing out clear against the background. 2) the quiver on the back gets frost plates, with a faint mist only round the quiver. 3) THE BOWSTRING MUST BE COMPLETE: one unbroken, clearly drawn, pale taut string with a dark ink outline from the upper bow tip to the drawing hand, and a second straight, equally clear, pale taut string from the drawing hand all the way down to the lower bow tip. The lower string runs over clear transparent background, not over the body, cloak or legs: it stays in front of and away from the figure so it can be traced from the hand to the lower horn of the bow at a glance, even when the picture is small.
+
+KEEP: everything else exactly as in IMAGE 1: the rest pose and grip, the drawing hand, the dark cloak and furs (they stay dark), the skeletal face, the quiver's place and direction, the size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

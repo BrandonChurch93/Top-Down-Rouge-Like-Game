@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/independent_projected_knight.py AT130-1
+STATED: start of 1.50 s hold, advancing pale cue. MEASURED: mark projected onto the strip's ground: px per L 124, squash 0.61; ground inverse spans [3.032258064516129, 5.9227921734532] L, edges 8+4 px; p10 color/grey 3.610/3.606, paired 1.000; overflow 0; touches frame False. Re-measured with lay6 rev 3, reach 15 px. ring_L=[1.5, 3.5]; sector_degrees=120; body_pixels_occluded=12042; source_split_blue_px=71046; legacy_source=AT39-1_m1_t1; removed_old_mark_pixel_count=225165; outside_removed_or_new_rgb_changed=0

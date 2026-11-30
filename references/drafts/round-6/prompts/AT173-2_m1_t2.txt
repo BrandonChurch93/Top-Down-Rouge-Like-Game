@@ -1,0 +1,5 @@
+BY CODE: cd /home/user/workspace && python3 r6/code/kbb_join.py "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT83-2_m1 - Clean - 1672x941.webp" r6/gen/AT173-2_m1_t1.png r6/gen/AT173-2_m1_t2.png r6/clean/AT173-2_m1_t2.webp r6/tests/boxes/join_AT173-2_m1/mask.png --grow 14 --feather 8 --search 8
+Script: r6/code/kbb_join.py. Inputs: the untouched Round 5 clean moment AT83-2_m1 (file above) and the generator's edit AT173-2_m1 take 1 (r6/gen/AT173-2_m1_t1.png, the generator's paint-back of the two pink lane pieces at the left edge).
+Mask: the two painted lane pieces found in the Round 5 picture by colour (R-G > 50, B > G+10, R > 110; opened 1, pieces of at least 2000 px, closed 6, holes filled), grown 14 px; the 8 px feather lies inside the mask. The mask holds only what is painted back (never the body, its carried things or its shadow): bbox x 126-361, y 0-911 of 1672x941, 2 pieces, 132872 px.
+Register: take 1 resized to 1672x941; best shift (0,0) within +-8 px; outside-mask residual 8.237/255.
+Result: inside the mask the generator's patch, outside it the Round 5 picture pixel for pixel. Saved lossless WebP (PIL lossless=True).

@@ -1,0 +1,2 @@
+BY CODE: python3 r6/code/AT170-1_projected_charges_knight.py m2a --source AT170-1_m2a_t1 --start 138,260 --finish 61.5,297 --hold '[[147,236],[164,220],[185,198],[194,174],[215,147],[235,141],[265,150],[302,148],[330,149],[367,117],[435,89],[451,96],[470,120],[469,144],[437,165],[368,172],[349,216],[355,233],[302,246],[245,251],[209,261],[173,265],[148,265],[143,256]]' --out-take 2 --scale 150 --squash 0.58
+Zero RGB differences from immutable PNG after lossless WebP decode. mark projected onto the strip's ground: px per L 150, squash 0.58

@@ -1,0 +1,7 @@
+An edit of a frame of a boss attack strip for a 2D top-down action video game: the Ashen Monarch, Hung Chain, moment 4 (the recovery). Wide 16:9 picture, the game's camera seen slightly from above.
+
+IMAGE 1 is the picture to edit: this moment as already drawn. Keep it exactly where nothing changes: the camera, the whole Ashen Citadel basalt floor, walls, banner and lava, the Monarch's place, facing and pose, the lance drawn back to a low guard across his body, the chain links bunched in his fist with a slack loop hanging. IMAGE 2 is the Monarch's Phase II body design, for parts and colours only.
+
+CHANGE ONLY THIS: the iron censer is no longer hanging in the air. It has been SET DOWN and rests on the floor beside his boot, its base touching the basalt, with its own dark contact shadow right under it and no gap of light or air between the censer and the floor; the chain runs slack from his fist down to the resting censer and lies partly on the floor. He is not lifting it again: no new wind-up.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. No attack marks, no lanes, rings, cones, tiles or zones painted on the floor: the floor is bare. Nothing in the picture is magenta, pink, rose or crimson. No gore, no blood, no other figures.

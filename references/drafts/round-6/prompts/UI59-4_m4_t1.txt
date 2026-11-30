@@ -1,0 +1,3 @@
+Targeted edit of Round 5 UI24-4_m4 clean (sideways) with UI22-4_m1 plated Skip button crop.
+Replaced old plain Skip mark with UI22's plated dark-iron gold-rimmed '>> Skip' button at bottom-left, and ensured 'Sunderlance' is named in the moment (kept prominent Sunderlance card title).
+Show caption: 4. Resting Sunderlance card with traveling spark bead, exact description, 'Uses Knight's Lance at rank 5. Gilded Spurs stays.', 'Your mount gains Radiant Glory.', Continue button, and UI22 plated Skip button bottom left.

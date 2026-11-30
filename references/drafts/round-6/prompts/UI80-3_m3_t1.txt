@@ -1,0 +1,1 @@
+Refund Upgrades confirmation modal (19.5:9 upright phone) with exact copy ('You get 2,260 gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.' and 'Your saved run keeps the upgrades it started with. Charges it has spent stay spent.') and >= 48 pt CANCEL and REFUND buttons.

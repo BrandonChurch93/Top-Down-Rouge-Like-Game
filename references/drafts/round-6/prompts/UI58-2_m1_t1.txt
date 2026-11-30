@@ -1,0 +1,1 @@
+Redraw of Round 5 UI21-2_m1 (ipad) using UI21-3_m3 horizontal dark-ink-on-parchment card face (square framed icon tile on left, dark near-black ink item name on light cream parchment >= 4.5:1 WCAG 1.4.3), LR9 card arrangement, one 6+6 two-row build strip, and >= 48 pt mobile Pause & tool buttons.

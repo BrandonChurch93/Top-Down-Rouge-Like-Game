@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Marshal of Ruin, the stronger form of this enemy. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the Marshal of Ruin as already drawn (the picked plain body). Keep it exactly, pixel for pixel where nothing changes.
+IMAGE 2 is an older drawing of the stronger Marshal of Ruin, cropped to its split-tail war banner only: copy the design of that part from it. Copy nothing else, not its pose, colours or other parts.
+IMAGE 3 is this game's land Ashen Citadel floor, for light and the colour of the ground the figure will stand on only. Do not draw its floor or scenery.
+
+CHANGE ONLY THIS: the banner cloth is split into exactly two long tails hanging side by side, with a clean opening of transparent background between them running up through the whole lower half of the banner. The eight-rayed star device stays on the banner exactly as it is (plain rays, no arrowheads). The flame on the triple-spiked crown is amber and gold, not red.
+
+KEEP: everything else exactly as in IMAGE 1: the pale lightened armour and cloak (they stay pale), the triple-spiked iron crown, the planted banner pole, the notched sword, the pose, the size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

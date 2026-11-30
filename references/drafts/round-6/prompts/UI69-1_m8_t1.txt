@@ -1,0 +1,13 @@
+Finished game screen for DUSK KNIGHT, a painted medieval fantasy rider game: Settings, Save opened from Pause: Import and Delete disabled. A computer screen, exactly 1920 by 1080 pixels, landscape. Mouse and keyboard or controller.
+
+Image 1 is the Round 5 computer Settings screen (Save tab) to edit. Image 2 is the paused run on Borderland Keep: used only for the dim courtyard ground and frozen enemies behind the panel.
+
+This picture is an edit of image 1: keep the Settings panel exactly (the wax seal and laurel, SETTINGS, BACK, the six category tabs with Save selected, "Save status" and "Saved on this device", the four buttons, every word and its place). Change two things only. First, Settings was opened from Pause: around the panel, instead of the sunset hills, the paused run of image 2 shows, the sunlit courtyard ground with frozen enemies, dimmed to about half brightness; the PAUSED menu, the run HUD and every number of image 2 are not drawn. Second, "Import save code" and "Delete save" are disabled: dimmed grey iron buttons with grey type, no gold and no glow. "Export save code" and "Credits" stay bright and active, exactly as in image 1. 
+
+Text: every word is easy to read; the smallest line of type has capital letters at least 1 percent of the screen's height tall.
+
+Style of everything: painted, finished game interface art matching the interface kit exactly: dark riveted iron panels with worn steel edges and warm gold trim, gold-leaf serif capitals with a dark outline for headings, cream serif type for body lines, the gold primary button, dark iron secondary buttons, crimson wax seals with a gold sunburst, small gold laurel leaves. Control states exactly as in the kit: a focused control has a glowing gold ring; a disabled control is dimmed grey; rank pips are small gold diamonds. Every word is crisp, level, fully legible and spelled exactly as given, letter for letter.
+
+Every word and number in the picture, exactly as written and nothing else: "BACK", "SETTINGS", "Sound", "Display", "Danger Marks", "Controls", "Gameplay", "Save", "Save status", "Saved on this device", "Export save code", "Import save code", "Delete save", "Credits". These words must not appear anywhere: "ROUGELITE", "DUSK NIGHT", "Language", "English", "Off-screen arrows", "Colour-safe marks", "ride", "PAUSED", "RESUME", "07:42", "624", "2,504".
+
+No pink or magenta anywhere; nothing uses the red-pink of the enemy danger marks. The knight's crimson stays a deep blood crimson. No frame around the picture, no device bezel, no browser bar, no status bar, no signature, no watermark, no logo. Draw no other text of any kind: no extra labels, letters, numbers, captions, tooltips or placeholder words. Icons carry no letters.

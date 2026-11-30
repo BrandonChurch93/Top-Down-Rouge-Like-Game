@@ -1,0 +1,7 @@
+Edit this picture, a frame of a boss attack strip for a 2D top-down action video game (Hierarch of the Host, Muster Line, moment 1). IMAGE 1 is the picture to edit.
+
+CHANGE ONLY THIS: take out the two upright pink lane pieces with white arrows at the far left edge of the picture (one near the top left, one lower left), and paint the pale marble floor back where they were, continuing the marble, its veins and the gold inlaid lines around them.
+
+KEEP everything else exactly as in IMAGE 1, pixel for pixel: the Hierarch's pose, robes, astrolabe staff and every carried thing, his shadow, the floor, the balustrade, fountains and trees, the camera and the picture size.
+
+No text, no new figures, no new marks. Nothing added is magenta, pink, rose or crimson.
