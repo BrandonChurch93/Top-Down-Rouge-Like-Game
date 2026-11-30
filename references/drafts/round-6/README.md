@@ -12,18 +12,18 @@ Brandon approved Project Planner's nine recommendations as a whole on Nov 29, 20
 
 MEASURED from the landing and desk records. A completed entry can have no new picture, one picture or several. A picture counts once in the landing totals by its selected take, including by-code derivatives. An explicit build-only test is noted but not run in this round.
 
-Originals and alternate crops kept as linked evidence and not scored: 77 (UI67-3: 2, UI68-3: 8, UI69-3: 16, UI71-3: 8, UI74-3: 2, UI76-3: 2, UI81-1: 2, UI81-2: 2, UI81-3: 3, UI81-4: 2, UI82-1: 4, UI86-1: 2, UI86-2: 2, UI86-3: 2, UI86-4: 2, AT163-2: 4, AT165-2: 4, AT167-2: 4, AT169-2: 2, AT171-1: 2, AT174-3: 2).
+Originals and alternate crops kept as linked evidence and not scored: 79 (UI67-3: 2, UI68-3: 8, UI69-3: 16, UI71-3: 8, UI74-3: 2, UI76-3: 2, UI81-1: 2, UI81-2: 2, UI81-3: 3, UI81-4: 2, UI82-1: 4, UI86-1: 2, UI86-2: 2, UI86-3: 2, UI86-4: 2, AT163-2: 4, AT165-2: 4, AT167-2: 4, AT169-2: 2, AT171-1: 2, AT174-3: 2, AT175-1: 2).
 
 | Group | Entries done / listed | Tiles complete / listed | Pictures landed | Faults shown | Archived takes |
 |---|---:|---:|---:|---:|---:|
 | 1 Made by code | 50 / 50 | 50 / 50 | 93 | 10 | 117 |
 | 2 The bodies | 124 / 124 | 123 / 123 | 131 | 41 | 197 |
-| 3 The attack strips | 390 / 390 | 259 / 259 | 577 | 31 | 734 |
-| 4 The screens | 278 / 278 | 104 / 104 | 317 | 77 | 511 |
+| 3 The attack strips | 390 / 390 | 259 / 259 | 576 | 30 | 736 |
+| 4 The screens | 278 / 278 | 104 / 104 | 317 | 77 | 515 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 275 | 342 |
+| draw again | 275 | 341 |
 | edit | 183 | 163 |
 | add moment | 24 | 22 |
 | by code | 360 | 591 |
@@ -449,6 +449,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - root: Host: the page host refuses a page whose script uses the device's storage. The Round 5 page was refused twice and went up on the third try with marks kept in memory only. The script of the Rounds 3 and 4 page (rr-pagea/app.js) still uses device storage and that page has not been redeployed.
 - root: Kept controls against the 48 pt floor: where an entry's Keep line forbids changing a control that its Test wants at 48 pt, or its Change does not name the control (UI61-3, UI61-4, UI63-3, UI63-4, UI66-2, UI66-3, UI86-2, UI86-3, UI86-4; file ROUND6-screens-run.md, the entries' Keep and Test lines), the two lines cannot both be met. The Keep line is followed, the inherited size is measured and written on the tile as a kept measure, not a fault (the brief, METHOD, Kept pictures), and the picture is in the list the sweep mails. Needs entries from Project Planner if those controls are to be drawn again.
 - root: Upright phone pictures drawn again (UI74-3: ROUND6-screens-menus.md; UI76-3: ROUND6-screens-menus.md; their Test lines): the entries ask for a width to height of 0.461 within 0.005, and the generator's upright drawings came out at 0.517 (902 by 1744) and 0.555. The shape can only be reached by a crop made by code, which cuts the picture's sides, or by a new canvas, which the brief forbids. UI74-3 is shown uncropped with the shape fault; UI76-3 is shown as a crop with its touch and type fault. Needs Project Planner's ruling on how an upright picture is to be drawn.
+- root: Strips that mix an old body with a new one (AT163-1; file ROUND6-strips-AT70-AT92.md, the entry "AT73-1 new after m1", which says after EN119-1): the entry adds one moment and keeps moments 1 to 3 from Round 5. The kept moments show the earlier golden body; the added moment shows the body as drawn again in EN119-1 (silver-grey, black abdomen, amber eye and sac). The added moment follows its entry and is not a fault. A second eye check and the desk both filed it as a wrong body on Nov 30 at about 1:45 AM MT; root looked at EN119-1 take 2 beside it and withdrew the fault at 1:52 AM MT. Any strip whose body was changed in Round 6 and whose kept moments were not drawn again has the same mix. Needs entries from Project Planner if the kept moments are to be drawn again.
 
 ## Faults shown at terminal review
 
@@ -492,7 +493,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - UI71-3_m2_c take 2: fails-test: Under-floor controls: BACK 94.5×31.7 pt, Seal 1 43.6×42.6 pt, Seal 2 43.6×41.1 pt, Seal 3 46.5×45.5 pt, Seal 4 44.1×43.1 pt, Seal 5 46.0×48.0 pt, Seal 6 46.5×45.5 pt, Seal 7 47.0×45.5 pt, Seal 8 46.5×45.5 pt, Seal 9 44.5×45.5 pt.
 - UI71-3_m3_c take 2: fails-test: Under-floor controls: BACK 94.5×32.2 pt, Seal 1 44.1×42.6 pt, Seal 2 44.5×41.6 pt, Seal 3 44.1×42.1 pt, Seal 4 47.0×45.5 pt, Seal 6 49.0×46.0 pt, Seal 7 48.0×46.0 pt, Seal 9 48.0×46.5 pt.
 - UI71-3_m4_c take 2: fails-test: Under-floor controls: BACK 90.6×29.7 pt, Seal 1 46.0×41.6 pt, Seal 2 44.5×40.6 pt, Seal 3 45.0×41.1 pt, Seal 4 45.0×42.1 pt, Seal 5 45.5×40.6 pt, Seal 6 45.5×41.6 pt, Seal 7 44.5×40.1 pt, Seal 8 44.5×41.1 pt, Seal 9 45.0×40.6 pt, Seal 10 46.5×47.5 pt.
-- UI71-4_m3 take 2: fails-test: The Level 5 marked ground is .300 saturation at the gold glow/badge, exceeding .24. Same unshifted ground box; keep this better-shaped t2, terminal.
+- UI71-4_m3 take 2: fails-test: The Level 5 marked ground is 0.300 saturation at the gold glow/badge, exceeding 0.24. Same unshifted ground box; keep this better-shaped t2, terminal.
 - UI73-2_m2 take 1: fails-test: Found-weapon BUY buttons measure 35.4 pt (< 48 pt).
 - UI73-3_m1 take 2: fails-test: Final t2 returned 934x1684 (0.5546 vs 0.461 +/-0.005); BACK 39.6 pt (< 48 pt); mount captions 9.0-10.1 pt (< 11 pt).
 - UI73-3_m2 take 2: fails-test: BACK 47.0 pt, CANCEL/BUY 43.4 pt, Found BUY 39.7 pt (< 48 pt); Knight's Lance 9.9 pt & Rune Stones 10.4 pt (< 11 pt) on final t2.
@@ -581,8 +582,8 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - AT116-1_m3 take 2: fails-test: Root patch PASS (0.89 L in 0.60-1.20 L), but forepaws measured 73.7/113 px at 1100 (limit <= 60 px). Closed terminal better: 2.
 - AT123-1_m1a take 2: fails-test: Blind sort t2 (true E, B, C, D, A): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: E, B, D, A, C). Verbatim answers saved in r6/blind/AT123-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
 - AT123-1_m1b take 2: fails-test: Paired with AT123-1_m1a under entry 2 blind-sort fault (see m1a).
-- AT126-1_m1a take 2: fails-test: Blind sort t2 (true D, E, B, A, C): 2/3 exact (knight_builder_a, look_developer_b), 1/3 missed (knight_builder_b: B, D, A, E, C). Verbatim answers saved in r6/blind/AT126-1/replies_t2.json. Much clearer than t1; closed as better: 2 (no third take).
-- AT126-1_m1b take 2: fails-test: Paired with AT126-1_m1a under entry 2 blind-sort fault (see m1a).
+- AT126-1_m1a take 2: fails-test: Blind sort failed 1/3 (2/3 exact); additionally m1a_t2 shows no red danger lane on the ground. Closed terminal better: 2.
+- AT126-1_m1b take 2: fails-test: Blind sort failed 1/3 (2/3 exact); additionally m1b_t2 shows no red danger lane on the ground. Closed terminal better: 2.
 - AT132-2_m1a take 2: fails-test: 2/3 relative impacts, 1/3 full order. The m1b lead paw is beyond the lane 2 endpoint and farther right and down than the lane 3 centerline. Better t2 shown, no third draw.
 - AT132-2_m1b take 2: fails-test: Paired with AT132-2_m1a under entry 2 blind-sort fault (see m1a).
 - AT133-1_m4 take 2: fails-test: Blind placement line 2/3, required 3/3: two readers placed m4 between m2 and m3; one placed m4 after m3 because the pillar was whole in m3 and snapped in m4.
@@ -594,13 +595,12 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - AT138-2_m2_c take 2: look-broken: LR226(2) all-or-nothing fault: lower half of the red danger lane inside the pink rim is an unfilled bare-grass cutout.
 - AT138-3_m3_c take 2: look-broken: LR226(2) all-or-nothing fault: old narrow red lane and white arrow dot show through inside the lower strip of the wider lane with a notched left edge.
 - AT151-1_m3 take 3: fails-test: Entry #2 remains terminal: the retained heel is about 21 px from the locked endpoint in the matched 1100×619 crop, although forward lance/censer and complete silhouette read. The overlay did not move the body.
-- AT152-3_m2_c take 2: fails-test: A polygonal block of old magenta on exposed stone still extends outside the cape cloth into the warning cone. Underlying floor/tell remains visibly tinted during disk-only; terminal better t2.
-- AT152-3_m3_c take 2: fails-test: A distinct red strip below the shaft remains tinted alongside the dark shadow behind the new head; the no-active-trail read still fails. Better t2 after reduction, terminal.
-- AT156-2_m3 take 2: Visible veil hem remains joined at the jewel; separate plane ends do not read.
+- AT152-3_m2_c take 2: fails-test: Old painted red floor mark remains visible outside the new mark against a zero-leftover limit. This is the better of two takes.
+- AT152-3_m3_c take 2: fails-test: Old painted red floor mark remains visible outside the new mark against a zero-leftover limit. This is the better of two takes.
+- AT156-2_m3 take 2: fails-test: Visible gold veil hem remains joined across the jewel instead of separating into two distinct planes. This is the better of two takes.
 - AT162-3_m1 take 1: fails-test: Common-centre test fails: cage base (m1), burst centre (m2), and debris centre (m3) drift 50.3 px, 57.0 px, and 5.0 px from the locked floor centre instead of matching one fixed dot.
-- AT162-3_m2 take 2: fails-test: m2_t2 burst centre is 23.41 px from locked floor centre (improved from 57.0 px in t1; 0 intact cages). Take 2 is better; closed after 1 retake.
-- AT172-2_m3 take 2: wrong-subject: Hierarch holds the sceptre in his right hand (viewer's left) rather than his left hand (viewer's right) as in Round 5 AT82-2 m1.
-- AT175-1_m1 take 1: fails-test: Visual shadow-only inside palisade ring is clean, but Published Strip Tests border vs AT85-1_m1 failed (> 9/255). 1 retake (t2) authorized (eligible for /root's floor-join working pick).
+- AT162-3_m2 take 2: fails-test: Selected moment 2 (take 2) burst centre sits 23.41 pixels off the locked floor centre. This is the better of two takes.
+- AT172-2_m3 take 2: wrong-subject: Arbiter of Rays holds the sceptre in his right hand (viewer's left) rather than his left hand (viewer's right) as in Round 5 AT82-2 m1.
 - PL-PR15 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
 - PL-PR15_plate1 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
 - PL-PR17 take 2: fails-test: Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.
@@ -614,7 +614,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 
 ## Work done by code
 
-- UI59-3 #1 (moments): PASS: UI59-3_m1_c_t1 — Lossless by-code crop 794x1722 (shape 0.4611 PASS, top HUD preserved, 0 diff px vs r5/clean/UI24-3_m1_t2.webp).
+- UI59-3 #1 (moments): PASS: UI59-3_m1_c_t1 lossless crop 794x1722 (shape 0.4611, top HUD preserved).
 - UI60-1 #1 (moments): Pass on UI60-1_m1_c_t1: ratio 0.4611, rows 0..1722 pixel-exact, top HUD intact.
 - UI61-1 #2 (moments): PASS: UI61-1_m1_c (delivered as UI61-1_m1b_t1, computer BUILD focus, boxes6.py fails=[]).
 - UI61-2 #2 (moments): PASS: UI61-2_m1_c (delivered as UI61-2_m1b_t1, iPad BUILD focus, boxes6.py fails=[]).
@@ -744,7 +744,7 @@ Where an edit or a by code entry's Change does not name a control, a touch or te
 - AT103-2 #2 (moments): PASS: AT103-2_plate1..4_t1 four 0.70 L rings (1.4004 L apart) + landing 2.9979 L.
 - AT104-1 #1 (moments): MEASURED: Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow.
 - AT104-2 #1 (moments): MEASURED: Lane 7.002 × 1.006 L and end ring radius 1.997 L, all within 3%. The plate contains no independent keg cut-out; original strip remains the pose reference.
-- AT104-3 #1 (moments): PASS: AT104-3_m1..m7_c_t1 4 Landing rings (1.501-1.502 L, offset ~2.50 L), 0 overflow/guard changes, 100% old harmful rims covered.
+- AT104-3 #1 (moments): PASS: four 1.5 L rings laid at 2.5 L centre distance on m1-m7; each laid ring encloses the smaller drawn ring inside its footprint (older painted rim remains visible inside the translucent fill, matching captions).
 - AT105-1 #1 (moments): MEASURED: 12.002 × 1.795 L wall-to-wall lane, danger palette; four tells 0/33/67/100%, and live leading mask 1.795 × 1.795 L.
 - AT105-2 #1 (moments): M1 measured radius 1.600 L, closing field 19.948%, no exterior RGB changes, visibly crimson tell; Round 5 m2/m3 unchanged and separate m3 visibly filled to the rim. Exact reserved RGB is not required for this translucent tell.
 - AT105-3 #1 (moments): MEASURED: the AT_plates_rev2_knight.py --written-fault replay and delivered t4 show two pale grey dashes at each of three inner rim locations. The R 3.003 L Shockwave and 0/50/100% tell stages pass.

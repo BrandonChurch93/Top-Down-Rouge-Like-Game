@@ -1,0 +1,5 @@
+floor LGPR.png: row 1480
+floor NPBV.png: row 975
+floor NWKX.png: row 368, row 736
+floor RFWG.png: none
+floor RRJV.png: row 670

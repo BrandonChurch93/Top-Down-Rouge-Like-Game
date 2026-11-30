@@ -1,0 +1,7 @@
+Make one opaque 16:9 painterly game action frame of the golden-amber Bloodfen Mosquito Queen in the Blighted Mire, the first S4 Cross Swoop dive at 1.20 seconds.
+
+Use image 1 for the exact existing camera and floor, the crossing's fixed center, and the Queen's colour. Use image 2 for the same camera and Queen's colour and to distinguish the later lower-right dive, which is not the pose to draw. Use image 3 only for the approved anatomy and props, including the long needle, armored segments and two distinct pairs of wings. Do not borrow image 3's silver or gray palette.
+
+The Queen is clearly golden-amber across the wing membranes, armoured head and thorax, and the dark bronze abdomen with luminous amber bands, like the Queen in images 1 and 2. The golden colour is on the creature itself, not just its eye or an added light. Keep dark brown seams and restrained yellow-gold highlights; the eye remains warm gold. No neutral silver body plates, gray wings, or crimson on the body or props.
+
+Show the first dive on the upward diagonal from screen lower left toward upper right, with the needle leading uphill along that diagonal and both wing pairs separately legible and streaming behind. Place the Queen low on the first arm, with a short ground shadow immediately beneath, using the same apparent scale as the action frames. Preserve the floor's center lock, landmarks, perspective and framing. No arrows, lane graphics, cross, or other painted ground mark. One Queen only; no rider, no text, no border, no panel.

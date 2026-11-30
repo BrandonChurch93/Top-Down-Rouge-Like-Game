@@ -1,0 +1,23 @@
+Reader: Knight A (knight_builder_a)
+What I already knew of these floors: I had seen kit floor artwork and read that the compose tool can mirror and repeat floors. I did not know how these five files were made or which was which.
+Read at 100%: yes, I scrolled across the whole floor in successive overlapping unscaled views. The read took about 1 minute 15 seconds.
+
+floor LGPR.png:
+  row about 1482; repeated detail around rows 1465 and 1500.
+  The grain changes direction across a horizontal join; several short curls reflect across it.
+
+floor NPBV.png:
+  row about 973; repeated detail around rows 953 and 993.
+  A narrow row of paired curls and chevrons marks a reflected join, clearest near the middle.
+
+floor NWKX.png:
+  row about 367.
+  An abrupt straight line across the floor, with the floor immediately below it lighter. No other repeat found.
+
+floor RFWG.png:
+  none.
+  I did not see a line, seam or repeat.
+
+floor RRJV.png:
+  row about 670; repeated detail around rows 653 and 688.
+  Faint horizontal reflected join, clearest in the grain left of center.

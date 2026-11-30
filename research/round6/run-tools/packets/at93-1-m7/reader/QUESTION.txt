@@ -1,0 +1,12 @@
+Blind reading: one attack, nine pictures.
+
+The files "picture 1.png" to "picture 9.png" show one attack by one figure, in time order. The hit lands in pictures 4 to 6.
+Look at the pictures at 100% (one picture pixel to one screen pixel) if you can. You may compare picture 7 with any of the others.
+
+Question: in picture 7, is the figure winding up to strike again, or settling after a strike?
+
+Before your answer, write one line saying what you already know of these pictures, or "nothing".
+Then answer on one line, with exactly one of these two words: winding up / settling
+Then write one short sentence saying what in picture 7 made you choose.
+
+Work alone. Do not talk to anyone about these pictures until all answers are in.

@@ -1,0 +1,23 @@
+Reader: look_developer_b
+What I already knew of these floors: I had read KIT-PARTS.md (which notes floor.iron as plain dark iron/leather and describes G22 mirror/repeat rules for kit runs) and had seen UI17-1 and Round 7 pilot UI panels, but I knew nothing about these five specific floor files or how they were made.
+Read at 100%: yes
+
+floor LGPR.png:
+  row 1480 (horizontal mirror seam; rows ~1400-1480 mirrored in rows ~1480-1560 and continuing below)
+  what it looks like (one line): A horizontal mirror fold across the full width where the bottom-left-to-top-right grain reverses slope into sideways V-chevrons.
+
+floor NPBV.png:
+  row 975 (horizontal mirror seam; rows ~900-975 mirrored in rows ~975-1050 and continuing below)
+  what it looks like (one line): A horizontal mirror fold across the full width creating symmetrical sideways V-chevrons where the diagonal grain reverses direction.
+
+floor NWKX.png:
+  row 368 and row 736; unmirrored vertical repeat: rows 0-368 repeated in rows 368-736, and rows 0-42 repeated again in rows 736-778
+  what it looks like (one line): Sharp straight horizontal tile cuts with a visible brightness step (darker above, lighter below) and the same grain features repeating directly below without mirroring.
+
+floor RFWG.png:
+  none
+  what it looks like (one line): Even continuous dark iron/leather diagonal grain across the whole patch with no visible seam, fold, or repeat.
+
+floor RRJV.png:
+  row 670 (horizontal mirror seam; rows ~560-670 mirrored in rows ~670-780)
+  what it looks like (one line): A horizontal mirror fold across the full width where the diagonal grain reverses slope into sideways V-chevrons.

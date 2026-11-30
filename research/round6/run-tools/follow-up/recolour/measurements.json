@@ -1,0 +1,321 @@
+{
+  "en18_head": {
+    "box": [
+      429,
+      484,
+      506,
+      522
+    ],
+    "size": [
+      77,
+      38
+    ],
+    "opaque_px": 1798,
+    "danger_window_px": 237,
+    "c15_n": 1339,
+    "c15_hue_deg": 8.53,
+    "c15_chroma_med": 38.09,
+    "c15_chroma_mean": 38.68,
+    "mid_L25_70_c15_n": 875,
+    "mid_L25_70_hue_deg": 9.61,
+    "mid_L25_70_chroma_med": 44.75,
+    "mid_L25_70_chroma_mean": 45.07
+  },
+  "tk12_m1": {
+    "label": "AT22-5 m1 (W3)",
+    "source_size": [
+      1672,
+      941
+    ],
+    "box": [
+      359,
+      282,
+      446,
+      318
+    ],
+    "box_size": [
+      87,
+      36
+    ],
+    "chroma_scale": 1.5667,
+    "changed_inside_px": 1502,
+    "changed_outside_px": 0,
+    "max_abs_diff_outside": 0,
+    "outside_total_px": 1570220,
+    "before_c15_hue_deg": 259.22,
+    "before_c15_chroma_med": 28.56,
+    "before_danger_window_px": 0,
+    "after_c15_n": 941,
+    "after_c15_hue_deg": 9.59,
+    "after_c15_chroma_med": 37.56,
+    "after_c15_chroma_mean": 39.01,
+    "after_mid_L25_70_hue_deg": 9.6,
+    "after_mid_L25_70_chroma_med": 51.14,
+    "dL_median": 0.051,
+    "dL_max": 0.226,
+    "after_danger_window_px": 229,
+    "after_danger_window_scaled_to_en18_width": 181,
+    "rest_of_frame_danger_window_px": 3015,
+    "full_png": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour - 1672x941.png",
+    "sbs_png": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour 200pct Side by Side - 970x310.png"
+  },
+  "tk12_m2": {
+    "label": "AT22-5 m2 (S2)",
+    "source_size": [
+      1671,
+      941
+    ],
+    "box": [
+      1113,
+      420,
+      1207,
+      454
+    ],
+    "box_size": [
+      94,
+      34
+    ],
+    "chroma_scale": 1.5762,
+    "changed_inside_px": 1571,
+    "changed_outside_px": 0,
+    "max_abs_diff_outside": 0,
+    "outside_total_px": 1569215,
+    "before_c15_hue_deg": 256.71,
+    "before_c15_chroma_med": 28.39,
+    "before_danger_window_px": 0,
+    "after_c15_n": 967,
+    "after_c15_hue_deg": 9.58,
+    "after_c15_chroma_med": 38.61,
+    "after_c15_chroma_mean": 39.87,
+    "after_mid_L25_70_hue_deg": 9.58,
+    "after_mid_L25_70_chroma_med": 51.44,
+    "dL_median": 0.052,
+    "dL_max": 0.208,
+    "after_danger_window_px": 240,
+    "after_danger_window_scaled_to_en18_width": 156,
+    "rest_of_frame_danger_window_px": 650,
+    "full_png": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour - 1671x941.png",
+    "sbs_png": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour 200pct Side by Side - 1012x306.png"
+  },
+  "knight_lance": {
+    "src_box": [
+      460,
+      120,
+      964,
+      795
+    ],
+    "full": {
+      "size": [
+        504,
+        675
+      ],
+      "body_px": 43869,
+      "before_win": 1332,
+      "before_pct": 3.0363126581412843,
+      "after_win": 0,
+      "after_pct": 0.0,
+      "changed_px": 1512,
+      "mean_dE_changed": 5.2,
+      "max_dE_changed": 12.76,
+      "stdout": "r6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Knight Lance Icon Original - 504x675.png  body px 43869  in window 1332  share 3.036%  line 0.10%  FAIL\nr6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Knight Lance Icon Recolour - 504x675.png  recoloured: in window 0  share 0.000%  PASS"
+    },
+    "full_recolour_downscaled_to_64px": {
+      "body_px": 401,
+      "in_window": 2,
+      "share_pct": 0.4988
+    },
+    "hud64": {
+      "size": [
+        48,
+        64
+      ],
+      "body_px": 401,
+      "before_win": 7,
+      "before_pct": 1.745635910224439,
+      "after_win": 0,
+      "after_pct": 0.0,
+      "changed_px": 10,
+      "mean_dE_changed": 3.38,
+      "max_dE_changed": 8.02,
+      "stdout": "r6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Knight Lance Icon HUD64 Original - 48x64.png  body px 401  in window 7  share 1.746%  line 0.10%  FAIL\nr6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Knight Lance Icon HUD64 Recolour - 48x64.png  recoloured: in window 0  share 0.000%  PASS"
+    },
+    "slot_checks": {
+      "36": {
+        "size": [
+          27,
+          36
+        ],
+        "body_px": 121,
+        "before_win": 0,
+        "before_pct": 0.0,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 0,
+        "mean_dE_changed": 0.0,
+        "max_dE_changed": 0.0,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_knight_lance_36_o.png  body px 121  in window 0  share 0.000%  line 0.10%  PASS\nr6/recolour_tk12_icons/inspect/tmp_knight_lance_36_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "48": {
+        "size": [
+          36,
+          48
+        ],
+        "body_px": 222,
+        "before_win": 3,
+        "before_pct": 1.3513513513513513,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 3,
+        "mean_dE_changed": 3.01,
+        "max_dE_changed": 3.4,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_knight_lance_48_o.png  body px 222  in window 3  share 1.351%  line 0.10%  FAIL\nr6/recolour_tk12_icons/inspect/tmp_knight_lance_48_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "64": {
+        "size": [
+          48,
+          64
+        ],
+        "body_px": 401,
+        "before_win": 7,
+        "before_pct": 1.745635910224439,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 10,
+        "mean_dE_changed": 3.38,
+        "max_dE_changed": 8.02,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_knight_lance_64_o.png  body px 401  in window 7  share 1.746%  line 0.10%  FAIL\nr6/recolour_tk12_icons/inspect/tmp_knight_lance_64_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "72": {
+        "size": [
+          54,
+          72
+        ],
+        "body_px": 497,
+        "before_win": 9,
+        "before_pct": 1.8108651911468814,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 11,
+        "mean_dE_changed": 4.03,
+        "max_dE_changed": 8.33,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_knight_lance_72_o.png  body px 497  in window 9  share 1.811%  line 0.10%  FAIL\nr6/recolour_tk12_icons/inspect/tmp_knight_lance_72_r.png  recoloured: in window 0  share 0.000%  PASS"
+      }
+    },
+    "orig_full_png": "Rouge lite Game - Round 6 Knight Lance Icon Original - 504x675.png",
+    "rec_full_png": "Rouge lite Game - Round 6 Knight Lance Icon Recolour - 504x675.png",
+    "orig_hud64_png": "Rouge lite Game - Round 6 Knight Lance Icon HUD64 Original - 48x64.png",
+    "rec_hud64_png": "Rouge lite Game - Round 6 Knight Lance Icon HUD64 Recolour - 48x64.png",
+    "sbs400_png": "Rouge lite Game - Round 6 Knight Lance Icon Recolour 400pct Side by Side - 600x418.png"
+  },
+  "quiver": {
+    "src_box": [
+      94,
+      461,
+      539,
+      910
+    ],
+    "full": {
+      "size": [
+        445,
+        449
+      ],
+      "body_px": 76476,
+      "before_win": 239,
+      "before_pct": 0.3125163449971233,
+      "after_win": 0,
+      "after_pct": 0.0,
+      "changed_px": 705,
+      "mean_dE_changed": 1.42,
+      "max_dE_changed": 4.97,
+      "stdout": "r6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Quiver Icon Original - 445x449.png  body px 76476  in window 239  share 0.313%  line 0.10%  FAIL\nr6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Quiver Icon Recolour - 445x449.png  recoloured: in window 0  share 0.000%  PASS"
+    },
+    "full_recolour_downscaled_to_64px": {
+      "body_px": 1536,
+      "in_window": 0,
+      "share_pct": 0.0
+    },
+    "hud64": {
+      "size": [
+        63,
+        64
+      ],
+      "body_px": 1536,
+      "before_win": 2,
+      "before_pct": 0.13020833333333334,
+      "after_win": 0,
+      "after_pct": 0.0,
+      "changed_px": 12,
+      "mean_dE_changed": 1.09,
+      "max_dE_changed": 1.81,
+      "stdout": "r6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Quiver Icon HUD64 Original - 63x64.png  body px 1536  in window 2  share 0.130%  line 0.10%  FAIL\nr6/recolour_tk12_icons/out/Rouge lite Game - Round 6 Quiver Icon HUD64 Recolour - 63x64.png  recoloured: in window 0  share 0.000%  PASS"
+    },
+    "slot_checks": {
+      "36": {
+        "size": [
+          36,
+          36
+        ],
+        "body_px": 495,
+        "before_win": 0,
+        "before_pct": 0.0,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 3,
+        "mean_dE_changed": 1.16,
+        "max_dE_changed": 1.33,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_quiver_36_o.png  body px 495  in window 0  share 0.000%  line 0.10%  PASS\nr6/recolour_tk12_icons/inspect/tmp_quiver_36_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "48": {
+        "size": [
+          48,
+          48
+        ],
+        "body_px": 884,
+        "before_win": 0,
+        "before_pct": 0.0,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 5,
+        "mean_dE_changed": 1.04,
+        "max_dE_changed": 1.36,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_quiver_48_o.png  body px 884  in window 0  share 0.000%  line 0.10%  PASS\nr6/recolour_tk12_icons/inspect/tmp_quiver_48_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "64": {
+        "size": [
+          63,
+          64
+        ],
+        "body_px": 1536,
+        "before_win": 2,
+        "before_pct": 0.13020833333333334,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 12,
+        "mean_dE_changed": 1.09,
+        "max_dE_changed": 1.81,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_quiver_64_o.png  body px 1536  in window 2  share 0.130%  line 0.10%  FAIL\nr6/recolour_tk12_icons/inspect/tmp_quiver_64_r.png  recoloured: in window 0  share 0.000%  PASS"
+      },
+      "72": {
+        "size": [
+          71,
+          72
+        ],
+        "body_px": 1948,
+        "before_win": 0,
+        "before_pct": 0.0,
+        "after_win": 0,
+        "after_pct": 0.0,
+        "changed_px": 13,
+        "mean_dE_changed": 0.98,
+        "max_dE_changed": 1.37,
+        "stdout": "r6/recolour_tk12_icons/inspect/tmp_quiver_72_o.png  body px 1948  in window 0  share 0.000%  line 0.10%  PASS\nr6/recolour_tk12_icons/inspect/tmp_quiver_72_r.png  recoloured: in window 0  share 0.000%  PASS"
+      }
+    },
+    "orig_full_png": "Rouge lite Game - Round 6 Quiver Icon Original - 445x449.png",
+    "rec_full_png": "Rouge lite Game - Round 6 Quiver Icon Recolour - 445x449.png",
+    "orig_hud64_png": "Rouge lite Game - Round 6 Quiver Icon HUD64 Original - 63x64.png",
+    "rec_hud64_png": "Rouge lite Game - Round 6 Quiver Icon HUD64 Recolour - 63x64.png",
+    "sbs400_png": "Rouge lite Game - Round 6 Quiver Icon Recolour 400pct Side by Side - 600x418.png"
+  },
+  "clause_e_png": "Rouge lite Game - Round 6 Icons Clause E Weapon Match - 1284x374.png"
+}

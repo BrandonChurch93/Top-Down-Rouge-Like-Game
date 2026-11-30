@@ -1,0 +1,14 @@
+file	WxH	bytes	md5	note
+D1_layout_guide_1438x2556.png	1438x2556	7475357	1889f2aa00efe3cc74817eaa8f6fde93	layout guide, lossless
+LA1_detilted_1672x2139.png	1672x2139	7737370	e721d7658b9132dda65a6aaca62c06f8	LA1 stretched x1/0.44 by code
+Rouge lite Game - Round 6 Ground Flat Floor take 1 - 26 px slab repeat unit - 940x1673.png	940x1673	3331528	8ca1403b1aa1552c2d8690d6172fb1b0	
+Rouge lite Game - Round 6 Ground Flat Floor take 1 - 40 px slab repeat unit - 1448x2577.png	1448x2577	7101485	1de350ea45c6ced584dbc07f505b3664	
+Rouge lite Game - Round 6 Ground Flat Floor take 4 - 26 px slab repeat unit - 998x1789.png	998x1789	3479594	7e9105b0feaf9f162259fce2995fd6f4	
+Rouge lite Game - Round 6 Ground Flat Floor take 4 - 40 px slab centred window - 1179x2556.png	1179x2556	5930850	58736b261c017da3b7ff4d97c73f0f9b	
+Rouge lite Game - Round 6 Ground Flat Floor take 4 - 40 px slab repeat unit - 1536x2752.png	1536x2752	8186264	efeca12ed15f231cf219fcaeeb4219b1	
+t1_final_raw_940x1673.png	940x1673	3331528	8ca1403b1aa1552c2d8690d6172fb1b0	t1_joined rolled back = take 1 26 px unit
+t1_joined.png	940x1673	3331550	45d6a6cda598940dac84505ac55fc3da	mask join of t1_wrapped + t1_seamfix (B=48)
+t1_wrapped.png	940x1673	3363209	60ec2a68d6e0dd9801386ac48baf1fcd	t1_raw rolled by half
+t4_final_raw_1536x2752.png	1536x2752	8186264	efeca12ed15f231cf219fcaeeb4219b1	t4_joined rolled back = take 4 40 px unit
+t4_joined.png	1536x2752	8186905	5d583e371d566d40c54175c638613446	mask join t4_wrapped + t4_seamfix (B=78)
+t4_wrapped.png	1536x2752	8207609	0bebc3409a026aae3d7d246b6e502471	t4_nbp_raw rolled by half

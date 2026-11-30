@@ -1,0 +1,5 @@
+Edit this picture. It is a hand-painted game floor seen from straight above: grass, worn earth, small flowers and patches of square stone paving slabs set on their corners. There is one faint straight seam running down the exact middle of the picture from top to bottom, and one running across the exact middle from left to right, where the painting does not join.
+
+Repaint only a narrow band along these two middle lines, about one twentieth of the picture's width on each side of each line, so that the grass, the earth, the pebbles and any paving continue smoothly across with no visible line, no change of brightness and no change of colour. Where a paving patch meets the seam, finish its slabs as whole squares on the same diagonal grid as the slabs beside them.
+
+Keep everything outside that band exactly as it is: the same layout, the same slabs in the same places, the same scale, the same colours, the same light, the same top-down view, the same picture size and framing. Do not add any objects, people, creatures, props, marks or text.

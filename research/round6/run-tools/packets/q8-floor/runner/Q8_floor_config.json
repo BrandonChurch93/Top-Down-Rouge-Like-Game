@@ -1,0 +1,77 @@
+{
+ "seed": 33788,
+ "tolerance_px": 24,
+ "floors": [
+  {
+   "id": "ipad",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_ipad.webp",
+   "floor_box": [
+    377,
+    207,
+    1669,
+    1341
+   ],
+   "kind": "mirrored",
+   "mirror_rows": [
+    1180
+   ]
+  },
+  {
+   "id": "computer",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_computer.webp",
+   "floor_box": [
+    468,
+    147,
+    1451,
+    930
+   ],
+   "kind": "mirrored",
+   "mirror_rows": [
+    818
+   ]
+  },
+  {
+   "id": "upright_phone",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_upright_phone.webp",
+   "floor_box": [
+    136,
+    267,
+    1042,
+    2363
+   ],
+   "kind": "mirrored",
+   "mirror_rows": [
+    1749
+   ]
+  },
+  {
+   "id": "sideways_phone_left_control",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp",
+   "floor_box": [
+    265,
+    122,
+    1265,
+    1016
+   ],
+   "kind": "control"
+  },
+  {
+   "id": "sideways_phone_right_dummy",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp",
+   "floor_box": [
+    1265,
+    122,
+    2289,
+    1016
+   ],
+   "kind": "dummy",
+   "seam": {
+    "axis": "row",
+    "at": 0.41,
+    "shift_px": 37,
+    "jump_px": 120,
+    "tone": 1.22
+   }
+  }
+ ]
+}

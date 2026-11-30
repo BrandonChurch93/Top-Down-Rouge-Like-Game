@@ -1,0 +1,30 @@
+BY CODE: python3 -B r6/tmp/desk-ui69/ui86-heads14.py --install-workspace
+{
+  "input": "r6/clean/UI86-2_plate1_t1.webp",
+  "input_sha256": "d82392ff0a846043867c583edd7f147555e05a9b878c846023ec8c61916c9b23",
+  "output": "r6/stage14/UI86-heads/UI86-2_plate1_t2.webp",
+  "output_sha256": "bef8b495c7f039c7a751f7a27cc3150a859bb143af50f1e45a53556079e3be59",
+  "size": [
+    1292,
+    336
+  ],
+  "headings": [
+    [
+      "Shadowless copy",
+      "No hit"
+    ],
+    [
+      "0.22 s physical step",
+      "No hit"
+    ],
+    [
+      "Real hound",
+      "Full warning"
+    ]
+  ],
+  "panel_pixels_exact": [
+    true,
+    true,
+    true
+  ]
+}

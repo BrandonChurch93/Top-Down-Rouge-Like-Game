@@ -1,0 +1,108 @@
+{
+  "control_EN41_3": [
+    2.7870471477508545,
+    5.55433988571167
+  ],
+  "replay_row": "EN105-1",
+  "bare_ties": [
+    {
+      "code": "EN121-1",
+      "land": 4,
+      "bare_prior": 3.0582525730133057,
+      "bare_prior_verdict": "tie",
+      "bare_prior_tol": 0.275,
+      "dark_only": {
+        "worst_with_shadow": 5.85168981552124,
+        "worst_xy": [
+          0.34,
+          0.66
+        ],
+        "worst_no_shadow": 6.344216346740723,
+        "tol": 0.217,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 5.762274742126465,
+        "max_perturbed": 6.068631649017334
+      },
+      "coded_pair": {
+        "worst_with_shadow": 5.875038146972656,
+        "worst_xy": [
+          0.34,
+          0.66
+        ],
+        "worst_no_shadow": 6.344216346740723,
+        "tol": 0.194,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 5.762274742126465,
+        "max_perturbed": 6.068631649017334
+      }
+    },
+    {
+      "code": "EN123-1",
+      "land": 5,
+      "bare_prior": 2.889260768890381,
+      "bare_prior_verdict": "tie",
+      "bare_prior_tol": 0.254,
+      "dark_only": {
+        "worst_with_shadow": 3.6957902908325195,
+        "worst_xy": [
+          0.34,
+          0.66
+        ],
+        "worst_no_shadow": 3.6957902908325195,
+        "tol": 0.304,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 3.6957902908325195,
+        "max_perturbed": 3.9992852210998535
+      },
+      "coded_pair": {
+        "worst_with_shadow": 4.568504810333252,
+        "worst_xy": [
+          0.34,
+          0.66
+        ],
+        "worst_no_shadow": 4.739470481872559,
+        "tol": 0.292,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 4.529196262359619,
+        "max_perturbed": 4.859837532043457
+      }
+    },
+    {
+      "code": "EN143-1",
+      "land": 8,
+      "bare_prior": 3.216752767562866,
+      "bare_prior_verdict": "tie",
+      "bare_prior_tol": 0.352,
+      "dark_only": {
+        "worst_with_shadow": 5.556369304656982,
+        "worst_xy": [
+          0.66,
+          0.38
+        ],
+        "worst_no_shadow": 5.715460300445557,
+        "tol": 0.239,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 5.484649181365967,
+        "max_perturbed": 5.794517517089844
+      },
+      "coded_pair": {
+        "worst_with_shadow": 5.556369304656982,
+        "worst_xy": [
+          0.66,
+          0.38
+        ],
+        "worst_no_shadow": 5.715460300445557,
+        "tol": 0.239,
+        "state": "pass",
+        "state_no_shadow": "pass",
+        "min_perturbed": 5.484649181365967,
+        "max_perturbed": 5.794517517089844
+      }
+    }
+  ]
+}

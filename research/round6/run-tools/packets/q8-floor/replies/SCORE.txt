@@ -1,0 +1,19 @@
+== r6/packets/q8-floor-replies/normalized/horse_builder_a.txt
+  floor LGPR.png mirrored  true [('row', 1482)] found [('row', 1482)] false marks []
+  floor NPBV.png mirrored  true [('row', 973)] found [('row', 973)] false marks []
+  floor NWKX.png dummy     true [('row', 367)] found [('row', 367)] false marks []
+  floor RFWG.png control   true [] found [] false marks []
+  floor RRJV.png mirrored  true [('row', 671)] found [('row', 671)] false marks []
+== r6/packets/q8-floor-replies/normalized/knight_builder_a.txt
+  floor LGPR.png mirrored  true [('row', 1482)] found [('row', 1482)] false marks []
+  floor NPBV.png mirrored  true [('row', 973)] found [('row', 973)] false marks []
+  floor NWKX.png dummy     true [('row', 367)] found [('row', 367)] false marks []
+  floor RFWG.png control   true [] found [] false marks []
+  floor RRJV.png mirrored  true [('row', 671)] found [('row', 671)] false marks []
+== r6/packets/q8-floor-replies/normalized/look_developer_b.txt
+  floor LGPR.png mirrored  true [('row', 1482)] found [('row', 1482)] false marks []
+  floor NPBV.png mirrored  true [('row', 973)] found [('row', 973)] false marks []
+  floor NWKX.png dummy     true [('row', 367)] found [('row', 367)] false marks [('row', 736)]
+  floor RFWG.png control   true [] found [] false marks []
+  floor RRJV.png mirrored  true [('row', 671)] found [('row', 671)] false marks []
+dummy found by every reader: True -> reading counts

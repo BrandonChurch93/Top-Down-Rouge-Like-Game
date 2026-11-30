@@ -1,0 +1,17 @@
+file	WxH	bytes	md5	note
+D1_layout_guide_1438x2556.jpg	1438x2556	1051498	394c0ec87a067046e37e33299dfd475e	generator input, layout guide (t1, t2)
+LA1_style_1672x941.jpg	1672x941	690510	356603223180fda3c5208ee65de88205	generator input, style reference
+prompt_t1.txt	-	1872	331c40100dc5243a2a6007842de697e1	take 1 prompt
+prompt_t1_seam.txt	-	1048	b5e44d95110cb51b74d2e4b00d714034	seam edit prompt for t1_seamfix (default) and, per my notes, t3 (NBP); t3 text not saved separately: UNKNOWN whether word-identical
+prompt_t2.txt	-	1872	331c40100dc5243a2a6007842de697e1	take 2 prompt (NBP)
+prompt_t4.txt	-	933	c05e5cada1ad98ee915163960d336ddb	
+prompt_t4_seam.txt	-	1071	d70adbacf1f484c2555dfc34f0ada9c0	
+t1_final_raw.jpg	940x1673	889319	990d348f07a7c86fe50b21cb76c0f742	generator input (t4)
+t1_raw.png	940x1673	3369446	30a81507fc4f19fbfee2d84f168dffba	take 1, default model; inputs guide jpg + LA1 style jpg; prompt_t1.txt
+t1_seamfix_raw.png	940x1673	3099786	b63e06af5f614046cc679f89ddc349de	default-model seam edit of t1_wrapped.jpg
+t1_wrapped.jpg	940x1673	752869	c0e7a906e5cef9327dc04ee98d8cdb25	generator input (t1 seam edits)
+t2_raw.png	1536x2752	7985015	17093699fa9fd2e9a04002ff00a3ad09	take 2, Nano Banana Pro, inputs guide jpg + LA1 style; failed by eye
+t3_seamfix_nbp_raw.png	1536x2752	7894091	6d15a62db4c4a8f1aec212b198115aff	take 3, NBP seam edit of t1_wrapped.jpg; edges failed
+t4_nbp_raw.png	1536x2752	7484314	5637e2edc8a480d492f6ed3ce3e807e3	take 4, NBP repaint of t1_final_raw.jpg + LA1 style; prompt_t4.txt
+t4_seamfix_nbp_raw.png	1536x2752	7475855	2083218ec73edfdb5a754bc8228d1b20	NBP seam edit of t4_wrapped.jpg; prompt_t4_seam.txt
+t4_wrapped.jpg	1536x2752	2003703	de2e83a9c7553325a0e2f4a10a6b330a	generator input (t4 seam edit)

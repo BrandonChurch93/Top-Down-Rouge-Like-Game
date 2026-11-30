@@ -1,0 +1,11 @@
+Blind reading: floors.
+
+Each file shows one patch of game floor at full size. A ruler outside the floor gives pixel rows (left edge) and pixel columns (top edge), counted from the floor's top-left corner.
+Look at each floor at 100% (one picture pixel to one screen pixel). Scroll over the whole floor.
+Question: do you see any line, seam or repeated patch in the floor? Mark every one you see.
+For a line across the floor, give its row (a line from side to side) or its column (a line from top to bottom), read from the ruler.
+For a repeat, give the rows or columns of both copies. If you see nothing, write none.
+Before your answers, write one line saying what you already know of these floors, or 'nothing'.
+Work alone. Do not talk to anyone about these floors until all answers are in.
+
+Files: floor LGPR.png, floor NPBV.png, floor NWKX.png, floor RFWG.png, floor RRJV.png

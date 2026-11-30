@@ -1,0 +1,136 @@
+{
+ "seed": 33788,
+ "tolerance_px": 24,
+ "floors": [
+  {
+   "name": "NPBV",
+   "file": "floor NPBV.png",
+   "id": "ipad",
+   "kind": "mirrored",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_ipad.webp",
+   "floor_box": [
+    377,
+    207,
+    1669,
+    1341
+   ],
+   "floor_size": [
+    1292,
+    1134
+   ],
+   "ruler_px": 64,
+   "true_lines_floor_px": [
+    {
+     "axis": "row",
+     "at": 973,
+     "what": "mirror line"
+    }
+   ],
+   "sha256_16": "dda0fd23a1516552",
+   "src_tar_member": "kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_ipad.webp"
+  },
+  {
+   "name": "LGPR",
+   "file": "floor LGPR.png",
+   "id": "upright_phone",
+   "kind": "mirrored",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_upright_phone.webp",
+   "floor_box": [
+    136,
+    267,
+    1042,
+    2363
+   ],
+   "floor_size": [
+    906,
+    2096
+   ],
+   "ruler_px": 64,
+   "true_lines_floor_px": [
+    {
+     "axis": "row",
+     "at": 1482,
+     "what": "mirror line"
+    }
+   ],
+   "sha256_16": "cbcb09659939795e",
+   "src_tar_member": "kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_upright_phone.webp"
+  },
+  {
+   "name": "RFWG",
+   "file": "floor RFWG.png",
+   "id": "sideways_phone_left_control",
+   "kind": "control",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp",
+   "floor_box": [
+    265,
+    122,
+    1265,
+    1016
+   ],
+   "floor_size": [
+    1000,
+    894
+   ],
+   "ruler_px": 64,
+   "true_lines_floor_px": [],
+   "sha256_16": "5466a017b99fefbd",
+   "src_tar_member": "kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp"
+  },
+  {
+   "name": "NWKX",
+   "file": "floor NWKX.png",
+   "id": "sideways_phone_right_dummy",
+   "kind": "dummy",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp",
+   "floor_box": [
+    1265,
+    122,
+    2289,
+    1016
+   ],
+   "floor_size": [
+    987,
+    774
+   ],
+   "ruler_px": 64,
+   "true_lines_floor_px": [
+    {
+     "axis": "row",
+     "at": 367,
+     "what": "hard seam (dummy): far side moved 37 px along, 120 px skipped across, tone x1.22"
+    }
+   ],
+   "sha256_16": "4d0c05eaba74cab3",
+   "src_tar_member": "kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_sideways_phone.webp"
+  },
+  {
+   "name": "RRJV",
+   "file": "floor RRJV.png",
+   "id": "computer",
+   "kind": "mirrored",
+   "src": "/tmp/kbb/kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_computer.webp",
+   "floor_box": [
+    468,
+    147,
+    1451,
+    930
+   ],
+   "floor_size": [
+    983,
+    783
+   ],
+   "ruler_px": 64,
+   "true_lines_floor_px": [
+    {
+     "axis": "row",
+     "at": 671,
+     "what": "mirror line"
+    }
+   ],
+   "sha256_16": "22f633f2334599be",
+   "src_tar_member": "kbb-R7-compose-dryrun/proofs_rev3/DRYRUN-rev3-parts-proof-only_panel_computer.webp"
+  }
+ ],
+ "source_note": "src paths are a /tmp extract of r6/inbox/kbb-R7-compose-dryrun.tar; member = kbb-R7-compose-dryrun/proofs_rev3/<file name>. Proofs are lossy WebP q92 as the tool writes them (kbb README fault 4). Floor boxes = panel inner edge (first pixel brighter than 110 from the centre) inset 44 px to drop the frame inner shadow. Control and dummy are the left and right halves of the sideways phone field (no shared pixels)."
+}

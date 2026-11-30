@@ -1,0 +1,23 @@
+Reader: horse_builder_a
+What I already knew of these floors: nothing about these floors or how they were made; I have seen game floor only as the bare floor in Round 5 and 6 key pictures, never composed kit floors.
+Read at 100%: yes (whole floor in 1:1 sections by eye, plus a few 2x-3x enlargements to read rows; no code used to find anything)
+
+floor LGPR.png:
+  row 1480 (band about rows 1470-1490, side to side)
+  what it looks like (one line): a horizontal band of mirrored chevron and blob shapes repeating across the full width, like a mirror-joined strip.
+
+floor NPBV.png:
+  row 973 (band about rows 963-983, side to side)
+  what it looks like (one line): a horizontal band of mirrored "<>" and ring shapes repeating across the full width, a mirror-joined strip.
+
+floor NWKX.png:
+  row 366
+  what it looks like (one line): a hard straight brightness step side to side, darker above and lighter below, plainly a seam.
+
+floor RFWG.png:
+  none
+  what it looks like (one line): even fine crackle texture throughout, no line, seam or repeat seen.
+
+floor RRJV.png:
+  row 670 (band about rows 660-680, side to side)
+  what it looks like (one line): a faint horizontal band of mirrored chevron and ring shapes across the full width, a mirror-joined strip.

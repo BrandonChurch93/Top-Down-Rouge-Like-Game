@@ -1,0 +1,23 @@
+Reader:
+What I already knew of these floors:
+Read at 100%: yes / no
+
+floor LGPR.png:
+  none / row ___ / column ___ (as many as you see)
+  what it looks like (one line):
+
+floor NPBV.png:
+  none / row ___ / column ___ (as many as you see)
+  what it looks like (one line):
+
+floor NWKX.png:
+  none / row ___ / column ___ (as many as you see)
+  what it looks like (one line):
+
+floor RFWG.png:
+  none / row ___ / column ___ (as many as you see)
+  what it looks like (one line):
+
+floor RRJV.png:
+  none / row ___ / column ___ (as many as you see)
+  what it looks like (one line):
