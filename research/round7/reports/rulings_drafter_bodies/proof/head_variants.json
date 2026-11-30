@@ -1,0 +1,476 @@
+{
+ "method": "old head erased inside its box; staff made longer by d along its top direction; flat head, lowest point on the new staff top; read with veteran_check_v2.py --replace BOX --offset; pass here means part >= 0.045 and lost_old <= 0.02; the added staff length counts in part (staff_only shows how much); over_body = share of the head lying over the body",
+ "figures": {
+  "EN145-2": {
+   "old": "EN93-2",
+   "box": [
+    220,
+    0,
+    730,
+    430
+   ],
+   "N": [
+    475,
+    320
+   ],
+   "u": [
+    0.0,
+    -1.0
+   ],
+   "grid": {
+    "staff +0.10 L, head 0.30 L": {
+     "part": 0.014,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.10 L, head 0.35 L": {
+     "part": 0.035,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.10 L, head 0.40 L": {
+     "part": 0.06,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.45 L": {
+     "part": 0.087,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.50 L": {
+     "part": 0.117,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.30 L": {
+     "part": 0.033,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.15 L, head 0.35 L": {
+     "part": 0.054,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.40 L": {
+     "part": 0.077,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.45 L": {
+     "part": 0.104,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.50 L": {
+     "part": 0.134,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.30 L": {
+     "part": 0.044,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.20 L, head 0.35 L": {
+     "part": 0.064,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.40 L": {
+     "part": 0.087,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.45 L": {
+     "part": 0.113,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.50 L": {
+     "part": 0.141,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    }
+   },
+   "staff_only": {
+    "0.10": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.15": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.20": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    }
+   },
+   "L_px": 996.3,
+   "current_dummy": {
+    "across_L": 0.7,
+    "part": 0.07,
+    "pieces": 3,
+    "lost_old": 0.0
+   },
+   "smallest_passing": {
+    "head_L": 0.35,
+    "staff_plus_L": 0.15,
+    "part": 0.054,
+    "pieces": 1,
+    "lost_old": 0.0,
+    "over_body": 0.0,
+    "pass": true
+   }
+  },
+  "EN145-4": {
+   "old": "EN93-4",
+   "box": [
+    110,
+    0,
+    460,
+    290
+   ],
+   "N": [
+    240,
+    258
+   ],
+   "u": [
+    0.3,
+    -0.954
+   ],
+   "grid": {
+    "staff +0.10 L, head 0.30 L": {
+     "part": 0.122,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.35 L": {
+     "part": 0.17,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.40 L": {
+     "part": 0.226,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.45 L": {
+     "part": 0.289,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.50 L": {
+     "part": 0.36,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.30 L": {
+     "part": 0.129,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.35 L": {
+     "part": 0.175,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.40 L": {
+     "part": 0.23,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.45 L": {
+     "part": 0.294,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.50 L": {
+     "part": 0.363,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.30 L": {
+     "part": 0.13,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.35 L": {
+     "part": 0.176,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.40 L": {
+     "part": 0.233,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.45 L": {
+     "part": 0.296,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.50 L": {
+     "part": 0.361,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    }
+   },
+   "staff_only": {
+    "0.10": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.15": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.20": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    }
+   },
+   "L_px": 1027.4,
+   "current_dummy": {
+    "across_L": 0.4,
+    "part": 0.067,
+    "pieces": 3,
+    "lost_old": 0.0
+   },
+   "smallest_passing": {
+    "head_L": 0.3,
+    "staff_plus_L": 0.1,
+    "part": 0.122,
+    "pieces": 1,
+    "lost_old": 0.0,
+    "over_body": 0.0,
+    "pass": true
+   }
+  },
+  "EN146-3": {
+   "old": "EN94-3",
+   "box": [
+    140,
+    0,
+    430,
+    420
+   ],
+   "N": [
+    300,
+    330
+   ],
+   "u": [
+    0.0,
+    -1.0
+   ],
+   "grid": {
+    "staff +0.10 L, head 0.30 L": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.10 L, head 0.35 L": {
+     "part": 0.008,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.10 L, head 0.40 L": {
+     "part": 0.031,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.10 L, head 0.45 L": {
+     "part": 0.054,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.10 L, head 0.50 L": {
+     "part": 0.078,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.30 L": {
+     "part": 0.009,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.15 L, head 0.35 L": {
+     "part": 0.027,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.15 L, head 0.40 L": {
+     "part": 0.047,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.45 L": {
+     "part": 0.07,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.15 L, head 0.50 L": {
+     "part": 0.096,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.30 L": {
+     "part": 0.023,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.20 L, head 0.35 L": {
+     "part": 0.041,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": false
+    },
+    "staff +0.20 L, head 0.40 L": {
+     "part": 0.061,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.45 L": {
+     "part": 0.084,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    },
+    "staff +0.20 L, head 0.50 L": {
+     "part": 0.108,
+     "pieces": 1,
+     "lost_old": 0.0,
+     "over_body": 0.0,
+     "pass": true
+    }
+   },
+   "staff_only": {
+    "0.10": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.15": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    },
+    "0.20": {
+     "part": 0.0,
+     "pieces": 0,
+     "lost_old": 0.0
+    }
+   },
+   "L_px": 951.1,
+   "current_dummy": {
+    "across_L": 0.65,
+    "part": 0.058,
+    "pieces": 5,
+    "lost_old": 0.0
+   },
+   "smallest_passing": {
+    "head_L": 0.4,
+    "staff_plus_L": 0.15,
+    "part": 0.047,
+    "pieces": 1,
+    "lost_old": 0.0,
+    "over_body": 0.0,
+    "pass": true
+   }
+  }
+ }
+}

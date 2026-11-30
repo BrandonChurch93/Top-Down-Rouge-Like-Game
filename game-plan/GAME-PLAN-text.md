@@ -27,7 +27,7 @@ The check script `game-plan/model/check_text.py` fits each string into its room 
 - Characters per line = floor(0.95 x width / (font size x k)). k = 0.52 for mixed case and 0.66 for a string in capitals. These are average letter widths for a serif face like the kit's (UI17-1); the shipped font may differ, so the build measures real widths at Text size 100% and this model is the first gate, not the last.
 - Each placeholder is replaced by the longest value it can take (section 2) before wrapping. A plural string is checked in its longest form.
 - The string passes if the wrapped lines are no more than the room's lines.
-- At Text size 125% and 150% (settings) a one-line label may wrap to two lines; screens must let labels grow, as `SCREENS-menus.md` says (wrap or stack, not shrink).
+- At Text size 125% and 150% (settings) reading text scales, which is every word set in mixed case; a label set in capitals on a control or a bar (buttons, tabs, header titles), the title lettering and the HUD's numerals and name plate keep their size; every badge grows, and its plate with it, whatever case its word is set in (LR321). A screen answers in this order: a row or card grows in height, a pair of controls side by side stacks, a line wraps to a second line; never smaller type, an ellipsis, an overlap or a touch rectangle under 48 by 48 pt, as `SCREENS-menus.md` says (wrap or stack, not shrink). The compose tool runs every layout at 1.25 and 1.5 on all four shapes, and a miss is a layout fault.
 
 Rooms come from the run screens auditor (run screens, given in pixels at 3x and divided by 3 here) and the menu screens auditor (menus, given in CSS px on a 390 px viewport, used as points). Rooms neither gave were sized from the nearest drawn panel of the same kind and are PROPOSAL.
 
@@ -55,8 +55,9 @@ Rooms come from the run screens auditor (run screens, given in pixels at 3x and 
 | `{weapon}` | `Horn of the Long Winter` | Any weapon, evolved form or fusion name (`GAME-PLAN-catalogue.md`) |
 | `{weapon_a}`, `{weapon_b}` | `Horn of the Long Winter` | The two parents of a fusion |
 | `{relic}` | `Gambler's Bones` | Relic name (`GAME-PLAN-catalogue.md`) |
-| `{item}` | `Horn of the Long Winter` | Any weapon, evolved form, fusion or relic |
-| `{look}` | `Crown of Swords Horse Cloth` | Look name from `GAME-PLAN-catalogue.md` (longest there may change; recheck) |
+| `{item}` | `Black and white dye, quartered` | Any weapon, evolved form, fusion or relic; in `menu.store.item_name` also a look name, and a look name is the widest (LR327 and LR331; `Horn of the Long Winter` until Nov 30, 2026) |
+| `{item_caps}` | `BLACK AND WHITE DYE, QUARTERED` | `{item}` in capitals, for a capitals title: the upgrade, weapon or look name in `menu.upgrades.buy_title` (LR327 and LR331; a new row of Nov 30, 2026) |
+| `{look}` | `Black and white dye, quartered` | Look name from `GAME-PLAN-catalogue.md` (longest there may change; recheck) (LR327; `Crown of Swords Horse Cloth` until Nov 30, 2026) |
 | `{boss}` | `Dread Gold-Thief on a Sand Strider` | Boss, giant, Runner or lord name with any Dread form (`ENEMIES-bosses.md`, `ENEMIES-lords.md`) |
 | `{base_boss}` | `Gold-Thief on a Sand Strider` | Boss, giant, Runner or lord name without the Dread word, for `run.boss.dread_name` (`ENEMIES-bosses.md`) |
 | `{lord}` | `The Winter Sovereign` | Lord name (`ENEMIES-lords.md`) |
@@ -67,11 +68,12 @@ Rooms come from the run screens auditor (run screens, given in pixels at 3x and 
 | `{stage}`, `{stage_b}` | `Living Lightning` | Mutation stage name (section 14); two names for a fusion |
 | `{stat_value}` | `4.80 L/s` | Locale-formatted run stat and its unit; also used for a plain multiplier or percentage |
 | `{dps}` | `999,999` | Whole damage per second, displayed beside damage totals when its ledger supplies the value |
-| `{element}` | `Blight` | Element word: Fire, Storm, Steel, Blight, Frost or Holy |
-| `{upgrade}` | `Knight's Lance` | A thing the first defeat's gold can buy: an upgrade kind or a starter (LR58) |
+| `{element}` | `Storm` | Element word: Fire, Storm, Steel, Blight, Frost or Holy (LR327; `Blight` until Nov 30, 2026) |
+| `{upgrade}` | `Knight's Lance` | A thing the first defeat's gold can buy: an upgrade kind or a starter (LR58). It stands inside a sentence, so it is filled with the name in mixed case, as `{land}` stands beside `{land_caps}` (LR327) |
 | `{achievement}` | `Keeper of the Bestiary` | Achievement name (`GAME-PLAN-catalogue.md`) |
 | `{rule}` | `Geometric Formation` | Land rule name (`menu.codex.rule_la2` to `_la8`) |
-| `{class}` | `Hit and Run` | A Bestiary class word (Spine health, damage and speed classes) |
+| `{class}` | `Crushing` | A Bestiary class word (Spine health, damage and speed classes) (LR327; `Hit and Run` until Nov 30, 2026) |
+| `{class_caps}` | `CRUSHING` | A Bestiary class word in capitals, for the capitals lines `menu.codex.health`, `menu.codex.damage` and `menu.codex.speed` (LR327 and LR331; a new row of Nov 30, 2026) |
 | `{granted}`, `{total}` | `9` | Achievements granted and the number there are (catalogue achievement table) |
 | `{version}` | `99` | Save version number (exact rules H8) |
 | `{met}`, `{met_total}` | `176` | Bestiary bodies met and the number there are (176 under LR65) |
@@ -102,7 +104,8 @@ What Dusk Knight takes from this (PROPOSAL): a new item's card says what it does
 | `run.teach.ride` | `Hold to ride` | PROPOSAL (exact rules I2) | 361/12/1 | Shown with the active device's icon for `teach_ride_caption_s` |
 | `run.teach.first_card` | `Choose a weapon or relic` | PROPOSAL (exact rules I2) | 361/12/1 | First hand |
 | `run.teach.first_card_tools` | `Reroll, Banish and Hold use charges. Skip is free.` | PROPOSAL (exact rules C1 and C5) | 361/12/2 | First hand, under the first caption |
-| `run.teach.first_chest` | `Skip the show any time. The reward is the same. Press Collect to take it.` | PROPOSAL | 361/12/2 | First chest opened |
+| `run.teach.first_chest` | `Skip the show any time. The reward is the same.` | PROPOSAL | 361/12/2 | First chest opened, on the reveal, where Skip is (LR313) |
+| `run.teach.first_chest_collect` | `Press Collect to take it.` | PROPOSAL | 361/12/1 | First chest opened, on the summary before Collect (LR313) |
 | `run.teach.first_boss` | `A boss is coming. Red marks show where and when it will strike.` | PROPOSAL (Systems section 11, first boss warning) | 361/11/2 | First boss warning; colour word follows `danger_mark_palette` (see `run.teach.first_boss_alt`) |
 | `run.teach.first_boss_alt` | `A boss is coming. The marks show where and when it will strike.` | PROPOSAL | 361/11/2 | Used when `danger_mark_palette` is not `default` |
 | `run.found.banner` | `A weapon can be found on this level: {weapon}` | PROPOSAL (exact rules E1 wrote ride; changed to level) | 361/12/2 | Found weapon of this level, shown for `found_weapon_banner_s` as the level opens |
@@ -114,7 +117,7 @@ What Dusk Knight takes from this (PROPOSAL): a new item's card says what it does
 | `run.hud.land_rule_la7` | `Some foes cast a copy with no shadow. Strike it, or keep both on one side.` | PROPOSAL (Fae Glamour, LR55) | 361/12/2 | Fae Glamour |
 | `run.hud.land_rule_la8` | `Foes here march in files and shoot in straight lines. Look for the gaps.` | PROPOSAL | 361/12/2 | Geometric Formation |
 
-Note on `run.teach.first_card_tools`: Skip has no counter; its helper shows the actual experience returned on a hand that can be skipped (exact rules C1, C5 and C6; fallback-only hands disable all tools). The first run shows 1 each for Reroll, Banish and Hold. Use live counts when teaching is first reached on a later run.
+Note on `run.teach.first_card_tools`: Skip has no charge counter; it always shows the actual experience returned (`run.card.tool_skip_xp`), never less than `+1 XP`, on a hand that can be skipped (exact rules C1, C5 and C6; LR234; fallback-only hands disable all tools). On the first hand it reads `+1 XP`. The first run shows 1 each for Reroll, Banish and Hold. Use live counts when teaching is first reached on a later run.
 
 ## 5. Level-up cards and the short hand (Screens 4 and 20)
 
@@ -145,7 +148,7 @@ Note on `run.teach.first_card_tools`: Skip has no counter; its helper shows the 
 | `run.card.tool_banish` | `Banish {n}` | MEASURED UI3-1 (`Banish 1`) | 86/12/1 | Banish charges left |
 | `run.card.tool_hold` | `Hold {n}` | PROPOSAL (not on UI3-1; same shape as the drawn tools) | 86/12/1 | Hold charges left |
 | `run.card.tool_skip` | `Skip` | MEASURED UI3-1 | 86/12/1 | |
-| `run.card.tool_skip_xp` | `+{xp} XP` | PROPOSAL (exact rules C6, actual Skip amount) | 86/11/1 | `skip_xp_share` of this level's experience |
+| `run.card.tool_skip_xp` | `+{xp} XP` | PROPOSAL (exact rules C6, actual Skip amount) | 86/11/1 | `skip_xp_share` of this level's experience, rounded down and never less than 1 (exact rule C5); always shown with `Skip` (LR234) |
 | `run.card.help_reroll` | `Redraw unheld choices. Guarantees stay.` | PROPOSAL (exact rules C6) | 340/11/2 | |
 | `run.card.help_hold` | `Save an item for the next hand.` | PROPOSAL (exact rules C6) | 340/11/2 | |
 | `run.card.help_banish` | `Remove an item for this run. You still choose.` | PROPOSAL (exact rules C6) | 340/11/2 | |
@@ -221,8 +224,8 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.pause.settings` | `SETTINGS` | MEASURED UI11-1 | 293/13/1 | |
 | `run.pause.restart` | `RESTART` | PROPOSAL (LR59) | 293/13/1 | |
 | `run.pause.leave` | `LEAVE` | PROPOSAL (LR59; drawn `QUIT RUN` is MEASURED, retired) | 293/13/1 | |
-| `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) | 140/12/1 | |
-| `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) | 140/12/1 | |
+| `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) | 140/15/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026) |
+| `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) | 140/15/1 | Tab label, 15 pt (LR244; 12 pt until Nov 30, 2026) |
 | `run.pause.stat_time` | `Time` | PROPOSAL | 180/11/1 | |
 | `run.pause.stat_gold` | `Gold so far` | PROPOSAL (D54) | 180/11/1 | |
 | `run.pause.stat_hits` | `Hits taken` | PROPOSAL (D54) | 180/11/1 | |
@@ -297,7 +300,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.result.main_menu` | `MAIN MENU` | MEASURED UI11-4 | 150/13/1 | |
 | `run.defeat.ring_heading` | `{boss}` | PROPOSAL (LR68) | 313/11/1 | Boss whose ring the knight fell in; its health bar as it stood shows under it, no escape bar for a Runner |
 | `run.defeat.ring_heading_lord` | `{boss}, Phase {phase} of {phases}` | PROPOSAL (LR68; SCREENS-run sample `Castellan Vane, Phase 2 of 3`) | 313/11/1 | Lord, with its phase marks on the bar |
-| `run.defeat.first_buy_hint` | `Your gold can buy {upgrade}.` | PROPOSAL (LR58) | 313/11/2 | First defeat only, beside `UPGRADES`; the build names a rank or a starter the wallet really covers |
+| `run.defeat.first_buy_hint` | `Your gold can buy {upgrade}.` | PROPOSAL (LR58) | 313/11/2 | First defeat only, on its own line beside `UPGRADES` and outside the button's plate (LR318); the build names a rank or a starter the wallet really covers |
 
 ## 10. Title, Main menu, Resume and save prompts
 
@@ -326,7 +329,8 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.resume.boss_note` | `This fight restarts at its warning. The boss returns at full health.` | PROPOSAL (SCREENS-menus, exact rules H5) | 312/16/3 | Only when saved in a boss fight |
 | `menu.resume.resume` | `RESUME` | PROPOSAL | 132/16/1 | |
 | `menu.resume.abandon` | `ABANDON` | PROPOSAL (SCREENS-menus) | 132/16/1 | |
-| `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | Visible back control on every menu screen except Title, which has no parent (exact rules I4) |
+| `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | The control is an arrow in an icon box (LR242); this word is its name on the key legend and for a screen reader |
+| `menu.common.close` | `CLOSE` | PROPOSAL | 90/16/1 | The X icon box on a panel (LR242); its name on the key legend and for a screen reader |
 | `menu.common.cancel` | `CANCEL` | PROPOSAL | 132/16/1 | |
 | `menu.common.confirm` | `CONFIRM` | PROPOSAL | 132/16/1 | |
 | `menu.common.continue` | `CONTINUE` | PROPOSAL | 132/16/1 | |
@@ -454,7 +458,7 @@ Featured event names on the level panel (Systems section 9, D33). The event kind
 | `menu.upgrades.refund_title` | `REFUND UPGRADES?` | PROPOSAL (SCREENS-menus wrote REFUND TRAINING?) | 312/22/1 | |
 | `menu.upgrades.refund_body` | `You get {amount} gold back. All upgrade ranks and single purchases reset. Weapons and looks stay owned.` | PROPOSAL (LR61) | 312/16/4 | All gold spent on Upgrades |
 | `menu.upgrades.refund_saved` | `Your saved run keeps the upgrades it started with. Charges it has spent stay spent.` | PROPOSAL (LR61, exact rules I8) | 312/16/3 | Only when a run is saved |
-| `menu.upgrades.buy_title` | `BUY {item}?` | PROPOSAL | 312/22/2 | Shared Buy confirm; `{item}` is the upgrade, weapon or look name |
+| `menu.upgrades.buy_title` | `BUY {item_caps}?` | PROPOSAL | 312/22/2 | Shared Buy confirm; `{item_caps}` is the upgrade, weapon or look name in capitals (LR327 and LR331; `BUY {item}?` until Nov 30, 2026) |
 | `menu.upgrades.buy_refundable` | `You can refund this in Upgrades at any time.` | PROPOSAL (Systems section 11) | 312/16/2 | Upgrade or single |
 | `menu.upgrades.buy_final` | `Weapons and looks cannot be refunded.` | PROPOSAL (Systems section 10) | 312/16/2 | Weapon or look |
 
@@ -463,12 +467,12 @@ Featured event names on the level panel (Systems section 9, D33). The event kind
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
 | `menu.store.title` | `STORE` | MEASURED UI10-3 | 300/28/1 | |
-| `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 100/12/1 | |
-| `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 100/12/1 | |
-| `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 100/12/1 | |
-| `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 100/12/1 | |
-| `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 100/12/1 | |
-| `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-menus) | 100/12/1 | |
+| `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
+| `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
+| `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
+| `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
+| `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
+| `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-menus) | 83/15/2 | Tab label, 15 pt on up to two lines; the room is the 115 pt tab less 16 pt each side (LR244, LR310; 100/12/1 until Nov 30, 2026) |
 | `menu.store.item_name` | `{item}` | PROPOSAL | 200/16/2 | Shown name from `GAME-PLAN-catalogue.md`; `{look}` for looks |
 | `menu.store.buy` | `BUY` | PROPOSAL (LR5; drawn `EXCHANGE` is MEASURED UI16-2, retired) | 90/16/1 | |
 | `menu.store.price` | `{price}` | PROPOSAL | 90/16/1 | |
@@ -520,9 +524,9 @@ The stage 1 trigger needs the element's name, so each element has its own whole 
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
 | `menu.codex.title` | `CODEX` | MEASURED UI10-3 | 300/28/1 | |
-| `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 100/14/1 | |
-| `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 100/14/1 | |
-| `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (drawn `DEEDS` on UI7-1 is MEASURED, retired) | 120/14/1 | |
+| `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 71/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 103.3 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026) |
+| `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 68/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 100.2 pt tab less 16 pt each side. The old length model of `game-plan/model/check_text.py` refuses this one row (it asks 72.3 pt of room for eight capitals at 13 pt), the real measure passes it (the word is 64.9 pt wide in Vollkorn Bold), and the fit is judged by `dk/tests/check_text_real.py`, which replaces the old tool. On the other shapes the label is 15 pt (LR244, LR310; 100/14/1 until Nov 30, 2026) |
+| `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (drawn `DEEDS` on UI7-1 is MEASURED, retired) | 109/13/1 | Tab label. On the upright phone the Codex's three tabs stand in one row at 13 pt, each its label plus the same padding of 17.7 pt; the room is its 141.6 pt tab less 16 pt each side. On the other shapes the label is 15 pt (LR244, LR310; 120/14/1 until Nov 30, 2026) |
 | `menu.codex.section_weapons` | `Weapons` | PROPOSAL (SCREENS-menus) | 312/22/1 | |
 | `menu.codex.section_evolved` | `Evolved Forms` | PROPOSAL (SCREENS-menus) | 312/22/1 | |
 | `menu.codex.section_relics` | `Relics` | PROPOSAL (SCREENS-menus) | 312/22/1 | |
@@ -536,9 +540,9 @@ The stage 1 trigger needs the element's name, so each element has its own whole 
 | `menu.codex.found_on_sale` | `Revealed. Buy it in the Store or Loadout.` | PROPOSAL (SCREENS-menus) | 312/16/2 | Revealed, not bought |
 | `menu.codex.rank_note` | `Rank 5 and a chest` | PROPOSAL (SCREENS-menus, rank 5 and next chest) | 312/16/1 | |
 | `menu.codex.slain` | `SLAIN {count}` | MEASURED UI15-2 (`SLAIN 37`) | 150/16/1 | |
-| `menu.codex.health` | `HEALTH {class}` | MEASURED UI15-2 (`HEALTH`, numbers replaced by class words per SCREENS-menus) | 150/14/1 | |
-| `menu.codex.damage` | `DAMAGE {class}` | MEASURED UI15-2 | 150/14/1 | |
-| `menu.codex.speed` | `SPEED {class}` | MEASURED UI15-2 | 150/14/1 | |
+| `menu.codex.health` | `HEALTH {class_caps}` | MEASURED UI15-2 (`HEALTH`, numbers replaced by class words per SCREENS-menus) | 150/14/1 | (LR327 and LR331; `HEALTH {class}` until Nov 30, 2026) |
+| `menu.codex.damage` | `DAMAGE {class_caps}` | MEASURED UI15-2 | 150/14/1 | (LR327 and LR331; `DAMAGE {class}` until Nov 30, 2026) |
+| `menu.codex.speed` | `SPEED {class_caps}` | MEASURED UI15-2 | 150/14/1 | (LR327 and LR331; `SPEED {class}` until Nov 30, 2026) |
 | `menu.codex.lands` | `Found in {land}` | PROPOSAL (Systems section 10) | 312/14/2 | |
 | `menu.codex.unmet_enemy` | `Not yet met` | PROPOSAL | 150/16/1 | |
 | `menu.codex.bestiary_count` | `{met} of {met_total} met` | PROPOSAL (Bestiary header count; total 176 under LR65) | 150/16/1 | Bodies met of 176 |
@@ -582,7 +586,7 @@ Values and their order belong to `GAME-PLAN-settings.md` (LR77). Labels and choi
 | `menu.settings.reduce_motion.label` | `Reduce motion` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.damage_numbers.label` | `Damage numbers` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.offscreen_arrows.label` | `Guide arrows` | PROPOSAL (LR83; settings writer wrote Off-screen arrows) | 200/16/1 | |
-| `menu.settings.offscreen_arrows.help` | `Arrows at the screen edge to chests, shrines and elites. Danger warnings always show.` | PROPOSAL (LR83) | 312/13/3 | `offscreen_arrows` |
+| `menu.settings.offscreen_arrows.help` | `Arrows at the screen edge to chests and elites. Danger warnings always show.` | PROPOSAL (LR83) | 312/13/3 | `offscreen_arrows` |
 | `menu.settings.text_size_pct.label` | `Text size` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.graphics_quality.label` | `Graphics quality` | PROPOSAL (settings writer) | 200/16/1 | |
 | `menu.settings.frame_cap.label` | `Frame cap` | PROPOSAL (settings writer) | 200/16/1 | |

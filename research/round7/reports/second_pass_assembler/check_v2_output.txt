@@ -1,0 +1,22 @@
+rows: 269
+PASS  1. every row has exactly the 13 keys
+PASS  2. route is one of the nine
+PASS  3. group is one of the five
+PASS  4. every pic is in /tmp/LANDED_11.json, or its flag says why not (9 rows are pictures to be made: EN99-1_slab, AT132-1_m3, AT140-2_plate1, PR15-4, PR15-5, PR17-2, PR17-5, PR19-4, PR20-6)
+PASS  5. take and verdict_now equal the shown take in LANDED_11
+PASS  6. no row waits on a row that is not there
+PASS  7. a row that waits is in a later wave than the row it waits on; waves 3 and 4 name a row
+PASS  8. wave 1 holds no generator route; wave 2 holds only generator routes; wave 5 is compose and only compose
+PASS  9. no empty next, test or why
+PASS  10. no empty proof
+PASS  11. no picture has two rows unless every such row says "two faults" in flag (pictures with two rows: UI61-3_m1, UI64-1_m3)
+PASS  12. every why cites a ruling (LR number, LR-B, LR-S, LR-U) or a question of the decisions file
+PASS  13. all 135 rows of the first file are here
+PASS  14. all 46 pictures diagnosed since are here (46 found in the three files)
+PASS  15. no screen fault goes to the generator as a whole screen
+PASS  16. a row whose verdict_now is pass says why it is here (verdict change, tie, needs ruling, re-test of a shown pass)
+PASS  17. the words "not to scale" are never asked for
+
+needs ruling: []
+needs check : ['AT132-1_m3', 'AT108-3_plate1', 'AT108-3_plate2', 'AT151-1_plate1', 'AT151-3_plate1', 'AT152-1_plate1', 'AT152-2_plate1', 'AT152-3_plate1', 'AT153-1_plate1', 'AT157-1_plate1', 'AT157-2_plate1', 'AT157-3_plate1', 'AT157-4_plate1', 'AT158-1_plate1', 'AT158-2_plate1', 'AT158-3_plate1', 'AT159-1_plate1', 'AT135-1_m2b', 'AT140-1_m2b', 'UI56-1']
+FAILS: 0

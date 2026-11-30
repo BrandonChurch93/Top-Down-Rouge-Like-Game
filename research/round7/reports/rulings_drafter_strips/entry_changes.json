@@ -1,0 +1,642 @@
+[
+ {
+  "entry": "AT169-1",
+  "follows": "AT79-1 m1,m2",
+  "field": "change",
+  "old": "(first tell, 1.0 s on LA6 card / 1.2 s kit)",
+  "new": "(first tell, 1.2 s, kit S4 and the LA6 card)",
+  "ruling": "LR-S1",
+  "note": "The LA6 card has no override; the kit S4 numbers govern."
+ },
+ {
+  "entry": "AT169-1",
+  "follows": "AT79-1 m1,m2",
+  "field": "change",
+  "old": "(second dive, 0.55 s at 18 L/s on LA6 card / at most 1.2 s kit)",
+  "new": "(second dive, at most 1.2 s at 10 L/s, kit S4 and the LA6 card)",
+  "ruling": "LR-S1",
+  "note": "Same: 0.55 s and 18 L/s are withdrawn."
+ },
+ {
+  "entry": "AT169-1",
+  "follows": "AT79-1 new after m1",
+  "field": "change",
+  "old": "(0.55 s at 18 L/s on LA6 card; kit at most 1.2 s at 10 L/s)",
+  "new": "(at most 1.2 s at 10 L/s, kit S4 and the LA6 card)",
+  "ruling": "LR-S1",
+  "note": "Same, on the added moment."
+ },
+ {
+  "entry": "AT178-3",
+  "follows": "AT88-3 m3,m4",
+  "field": "change",
+  "old": "while the second pillar drops beside it in m3 (K3), the gold collar slips in m3",
+  "new": "while the second pillar, on the other side, still hangs dark and lower with no beam in m3 (K3) and m4 (K4) and comes down only in m5 (K5), the gold collar slips in m3",
+  "ruling": "LR-S2",
+  "note": "The card brings the second stone down at K5, not K3."
+ },
+ {
+  "entry": "AT178-3",
+  "follows": "AT88-3 m3,m4",
+  "field": "test",
+  "old": "zero horizontal stone pillars float in mid-air on the right half (x > 550, y < 340);",
+  "new": "zero horizontal stone pillars float in mid-air on the right half (x > 550, y < 340); the second pillar still hangs in m3 and m4, lower than in m2 take 2, with no beam; exactly one pillar lies on the sand in m3 and m4;",
+  "ruling": "LR-S2",
+  "note": "Adds the second-stone line.",
+  "proof": "owed",
+  "run": "Run on the Round 5 m3 and m4 (must fail: no hanging stone) and on m2 take 2 (the hanging stone must be found); then on the edited m3 and m4."
+ },
+ {
+  "entry": "AT140-2",
+  "follows": "AT50-3 m1,m2",
+  "field": "change",
+  "old": "(lane 1.90 L wide, end ring 2.0 L radius)",
+  "new": "(lane 4.80 L long and 1.90 L wide, end ring 2.0 L radius at the lane's end; `AT140-2_plate1` carries the same numbers on a flat floor at 96.4 px per L)",
+  "ruling": "LR-S5",
+  "note": "The card gives the length; the entry left it out."
+ },
+ {
+  "entry": "AT140-2",
+  "follows": "AT50-3 m1,m2",
+  "field": "change",
+  "old": "with the same fill, rim and chevrons",
+  "new": "with the same fill and rim",
+  "ruling": "LR-S5",
+  "note": "G3 has no chevrons."
+ },
+ {
+  "entry": "AT135-2",
+  "follows": "AT44-3 m1,m2",
+  "field": "change",
+  "old": "with the same fill, rim and chevrons",
+  "new": "with the same fill and rim",
+  "ruling": "LR-S5",
+  "note": "G3 has no chevrons."
+ },
+ {
+  "entry": "AT140-2",
+  "follows": "AT50-3 m1,m2",
+  "field": "test",
+  "old": "Overlay width and ring size within 10%",
+  "new": "Overlay length (4.80 L), width (1.90 L) and ring radius (2.0 L) each within 2 px or 3% at the plate's px per L, whichever is larger (LR-S26)",
+  "ruling": "LR-S5",
+  "note": "Every size the card gives, within the tolerance of LR-S26 (the lead's ruling I4).",
+  "proof": "owed",
+  "run": "Run on AT140-2_m1 take 4 as landed (must fail on length) and on a lane laid by code at 4.80 L (must pass)."
+ },
+ {
+  "entry": "AT112-2",
+  "follows": "AT20-2 m2,m3",
+  "field": "change",
+  "old": "40% across in m2 and 60% in m3 (PROPOSAL, even steps up to the card's 80% at W4; the card gives no share for W2 and W3)",
+  "new": "26.7% across in m2 and 53.3% in m3 (LR-S8: wind-up key k of 4 stands at 0.8 x (k - 1) / 3, so 0%, 26.7%, 53.3% and 80% at W1 to W4)",
+  "ruling": "LR-S7",
+  "note": "The fill rule gives the shares."
+ },
+ {
+  "entry": "AT112-2",
+  "follows": "AT20-2 m2,m3",
+  "field": "test",
+  "old": "the crescent's band sits at 40% (m2) and 60% (m3) of the cone's angle, within 5 degrees",
+  "new": "the crescent's band sits at 26.7% (m2) and 53.3% (m3) of the cone's angle, within 5 degrees",
+  "ruling": "LR-S7",
+  "note": "Same numbers in the test.",
+  "proof": "owed",
+  "run": "Run on AT112-2_plate1 take 3 as landed (must fail at 40% and 60%) and on the plate laid again (must pass)."
+ },
+ {
+  "entry": "AT105-1",
+  "follows": "AT13-1 m1-m6",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT105-2",
+  "follows": "AT13-2 m1",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT105-3",
+  "follows": "AT13-3 m1-m5",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT106-3",
+  "follows": "AT14-3 m1-m4",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT107-1",
+  "follows": "AT15-1 m1-m3",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT107-2",
+  "follows": "AT15-2 m1-m4",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT107-3",
+  "follows": "AT15-3 m1-m5",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT108-1",
+  "follows": "AT16-1 m1-m5",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT108-2",
+  "follows": "AT16-2 m3-m8",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT108-3",
+  "follows": "AT16-3 m1-m11",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT109-1",
+  "follows": "AT17-1 m1-m4",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT110-1",
+  "follows": "AT18-1 m1-m6",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT110-2",
+  "follows": "AT18-2 m1-m5",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT110-3",
+  "follows": "AT18-3 m1-m6",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT110-4",
+  "follows": "AT18-4 m1-m5",
+  "field": "test",
+  "old": "(first tell moment not above 25%, last tell moment 100%)",
+  "new": "(each tell moment's fill is its time over the tell, within 5 points: wind-up key k of n at 0.8 x (k - 1) / (n - 1), so the first key is empty; the last tell moment, held to release, at 100%)",
+  "ruling": "LR-S8",
+  "note": "The fill rule replaces the entry line.",
+  "proof": "owed",
+  "run": "Read the fill of each by-code tell moment of this strip by script and print it beside the rule's number; a known-wrong case is AT93-2 m1 to m3."
+ },
+ {
+  "entry": "AT135-1",
+  "follows": "AT44-2 new after m2",
+  "field": "change",
+  "old": "Only the lane being leapt is live in each.",
+  "new": "Only the lane being leapt is live in each: the lane whose strike is running at the moment's time; a lane still in its tell shows its fill, and a lane whose strike has ended is not drawn.",
+  "ruling": "LR-S12",
+  "note": "Says what live means."
+ },
+ {
+  "entry": "AT140-1",
+  "follows": "AT50-2 new after m2",
+  "field": "change",
+  "old": "Only the lane being rolled is live in each.",
+  "new": "Only the lane being rolled is live in each: the lane whose strike is running at the moment's time; a lane still in its tell shows its fill, and a lane whose strike has ended is not drawn.",
+  "ruling": "LR-S12",
+  "note": "Says what live means."
+ },
+ {
+  "entry": "AT93-1",
+  "follows": "AT1-1 m6",
+  "field": "change",
+  "old": "feet planted where m5 has them, faint cone.",
+  "new": "feet planted where m5 has them; the generator paints the floor bare and the faint Cone is laid by code from the card's numbers.",
+  "ruling": "LR-S13",
+  "note": "Every ground mark on a strip is laid by code."
+ },
+ {
+  "entry": "AT133-1",
+  "follows": "AT42-1 m4",
+  "field": "test",
+  "old": "no part of the column above the head top;",
+  "new": "both fists grip the shaft below shoulder height and the column's foot stays in the plate;",
+  "ruling": "LR-S19",
+  "note": "The struck line cannot be met with the column wedged upright.",
+  "proof": "owed",
+  "run": "Run on AT133-1_m4 take 1 and take 2 and on m3 (the new line must hold on m3, where the column stands above the head)."
+ },
+ {
+  "entry": "AT117-3",
+  "follows": "AT26-3 m1,m2",
+  "field": "test",
+  "old": "(MEASURED by mask and minimum-area rectangle)",
+  "new": "(MEASURED on the mark's mask after it is un-projected by the picture's own squash, which is measured on a known circle or square of its floor and printed on the tile)",
+  "ruling": "LR-S21",
+  "note": "No test measures a rectangle on the screen.",
+  "proof": "owed",
+  "run": "Run on AT117-3 as landed: print the squash, the un-projected length over width, and the old reading beside it."
+ },
+ {
+  "entry": "FX12-2",
+  "follows": "FX8-2",
+  "field": "test",
+  "old": "(±1 px)",
+  "new": "(within 2 px or 3%, whichever is larger)",
+  "ruling": "LR-S26",
+  "note": "One pixel is under the edge spread of a mask.",
+  "proof": "owed",
+  "run": "Run on FX12-2 as landed and on a copy with the mark grown by 4%, which must fail."
+ },
+ {
+  "entry": "FX12-3",
+  "follows": "FX8-3",
+  "field": "test",
+  "old": "(±1 px)",
+  "new": "(within 2 px or 3%, whichever is larger)",
+  "ruling": "LR-S26",
+  "note": "Same.",
+  "proof": "owed",
+  "run": "Run on FX12-3 as landed and on a copy with the mark grown by 4%, which must fail."
+ },
+ {
+  "entry": "AT108-3",
+  "follows": "AT16-3 m5,m10",
+  "field": "test",
+  "old": "(the body's height in px within 10% of the passed-in moment, measured on the cut-out mask)",
+  "new": "(the body's torso length in px within 10% of the passed-in moment at the same px per L, measured on the cut-out mask; and a reviewer ticks `same floor painting, same view`)",
+  "ruling": "LR-S27",
+  "note": "LR226 point 6 gains these two lines.",
+  "proof": "owed",
+  "run": "Run on AT108-3_m5 and AT108-3_m10 take 1 (must fail: the gargoyle is about 1.9 times the size, on a new floor) and on a moment of the strip that passed (must pass)."
+ },
+ {
+  "entry": "AT111-1",
+  "follows": "AT19-1 m4,m5",
+  "field": "test",
+  "old": "the halberd head is below the helm crest;",
+  "new": "he holds the halberd in one hand with its butt on the ground, and the banner's top is higher than the halberd's head;",
+  "ruling": "LR-S29",
+  "note": "A halberd with its butt on the ground stands taller than he does.",
+  "proof": "owed",
+  "run": "Run on AT111-1_m4 take 1 (must pass) and on a moment where he holds the halberd level (must fail)."
+ },
+ {
+  "entry": "AT111-1",
+  "follows": "AT19-1 m4,m5",
+  "field": "change",
+  "old": "as the two Rammers step out inside their rings.",
+  "new": "as the two Rammers step out inside their rings; each Rammer is drawn from the Battering Rammer cut-out, which is passed in.",
+  "ruling": "LR-S29",
+  "note": "A helper the card names is drawn from its own cut-out."
+ },
+ {
+  "entry": "AT142-2",
+  "follows": "AT52-2 m1,m2",
+  "field": "change",
+  "old": "in a 16 L plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT143-1",
+  "follows": "AT53-2 m1,m2",
+  "field": "change",
+  "old": "on a 16 L plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT145-1",
+  "follows": "AT55-1 m1,m2",
+  "field": "change",
+  "old": "on a 16 L arena plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT145-2",
+  "follows": "AT55-2 m1,m2",
+  "field": "change",
+  "old": "Use a 16 L arena plate",
+  "new": "Use LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT146-1",
+  "follows": "AT56-2 m1,m2,m3",
+  "field": "change",
+  "old": "in a 16 L arena plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT147-1",
+  "follows": "AT57-1 m1,m2,m3",
+  "field": "change",
+  "old": "on a 16 L arena plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT148-2",
+  "follows": "AT58-3 m1,m2,m3",
+  "field": "change",
+  "old": "on a 16 L arena plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT149-2",
+  "follows": "AT59-3 m1,m2",
+  "field": "change",
+  "old": "on a 16 L plate",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT150-1",
+  "follows": "AT60-1 m1,m2,m3",
+  "field": "change",
+  "old": "at arena scale",
+  "new": "on LR164's plate (seen from straight above, round rim at 8.00 L radius, 16.00 L across, 96.4 px per L, the 1179 px upright-phone box drawn, nothing squashed)",
+  "ruling": "LR-S16",
+  "note": "Names the one form of a lord arena plate."
+ },
+ {
+  "entry": "AT116-1",
+  "follows": "AT25-1 m2,m3",
+  "field": "test",
+  "old": "the wolf's forepaws in m2 and m3 are within 60 px of m1's far lane tip;",
+  "new": "the midpoint of the wolf's two forepaws in m2 is within 0.5 L of the far tip of the lane laid by code at the card's numbers, and in m3 within 0.5 L of the same midpoint in m2 (print the px);",
+  "ruling": "LR-S17",
+  "note": "A place is tested in L against the laid mark; m3 has no lane, so it is read against m2.",
+  "proof": "owed",
+  "run": "Run on AT116-1_m2 takes 1 and 2 and AT116-1_m3 take 2; print each distance in L with its spread when the picture is shifted one pixel; a known-wrong case is AT132-2_m1b."
+ },
+ {
+  "entry": "AT151-1",
+  "follows": "AT61-1 m3",
+  "field": "test",
+  "old": "tick heel on stop,",
+  "new": "heel within 0.25 L of the locked stop (print the px),",
+  "ruling": "LR-S17",
+  "note": "The line had no tolerance; 0.25 L is the helper's reading of the card (two decimals).",
+  "proof": "owed",
+  "run": "Run on AT151-1_m3 takes 1 and 2 (take 1, about 60 px short, is the known-wrong case); print the distance in L and its spread."
+ },
+ {
+  "entry": "AT162-3",
+  "follows": "AT72-3 m1,m2,m3",
+  "field": "test",
+  "old": "all match the same fixed center.",
+  "new": "all lie within 0.5 L of the same fixed center (px per L from the Ferryman's card height; print the px).",
+  "ruling": "LR-S17",
+  "note": "The line had no tolerance. The helper proposed 25 px at 1100 px; LR-S17 allows no bare pixel count.",
+  "proof": "owed",
+  "run": "Run on AT162-3_m1 takes 1 and 2, AT162-3_m2 take 2 and AT162-3_m3 take 2; print each distance in L and its spread. m1 take 2 (two cages) must fail."
+ },
+ {
+  "entry": "AT100-4",
+  "follows": "AT8-4 m8",
+  "field": "test",
+  "old": "between the m7 body centre and the m9 body centre along the lane (within 15% of the halfway point); the lane outline of m8 matches m7's within 10 px at 1100 px width.",
+  "new": "and the body's long axis is within 15 degrees of the lane's axis; the lane of m8 is the card-size lane laid by code, as on m7; a blind pick by three readers finds m8's pose different from m7's and m9's.",
+  "ruling": "LR-S17",
+  "note": "A fraction between two points under 1 L apart is not used.",
+  "proof": "owed",
+  "run": "Run on AT100-4_m8 take 2 (expected pass) and take 1 (level and left of the lane: must fail)."
+ },
+ {
+  "entry": "AT132-2",
+  "follows": "AT41-2 new after m1",
+  "field": "test",
+  "old": "blind check: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "new": "by code, with the three card-size lanes laid on every moment (LR-S12 says which are drawn): the lead paw or mouth contact of moment 2 is within 0.5 L of the end of lane 1 and that of moment 3 within 0.5 L of the end of lane 2, and no paw lies past the next lane's centre line; then the blind check, lanes on: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "ruling": "LR-S17, LR-S18",
+  "note": "Adds the place line in L; the blind tick stays as the entry words it, with the lanes on.",
+  "proof": "owed",
+  "run": "Lay the lanes on the two added moments, then run; AT132-2_m1b (lead paw past lane 2's end) is the known-wrong case and must fail."
+ },
+ {
+  "entry": "AT123-1",
+  "follows": "AT32-2 new after m1",
+  "field": "test",
+  "old": "blind check: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "new": "by code, with the three card-size lanes laid on every moment (LR-S12 says which are drawn): the lead paw or mouth contact of moment 2 is within 0.5 L of the end of lane 1 and that of moment 3 within 0.5 L of the end of lane 2, and no paw lies past the next lane's centre line; then the blind check, lanes on: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "ruling": "LR-S17, LR-S18",
+  "note": "Adds the place line in L; the blind tick stays as the entry words it, with the lanes on.",
+  "proof": "owed",
+  "run": "Lay the lanes on the two added moments, then run; AT132-2_m1b (lead paw past lane 2's end) is the known-wrong case and must fail."
+ },
+ {
+  "entry": "AT126-1",
+  "follows": "AT35-2 new after m1",
+  "field": "test",
+  "old": "blind check: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "new": "by code, with the three card-size lanes laid on every moment (LR-S12 says which are drawn): the lead paw or mouth contact of moment 2 is within 0.5 L of the end of lane 1 and that of moment 3 within 0.5 L of the end of lane 2, and no paw lies past the next lane's centre line; then the blind check, lanes on: a reviewer ticks that moments 2, 3 and 4 show the body on three different lanes, in order, and that 2 and 3 differ from the old m2.",
+  "ruling": "LR-S17, LR-S18",
+  "note": "Adds the place line in L; the blind tick stays as the entry words it, with the lanes on.",
+  "proof": "owed",
+  "run": "Lay the lanes on the two added moments, then run; AT132-2_m1b (lead paw past lane 2's end) is the known-wrong case and must fail."
+ },
+ {
+  "entry": "PL-PR15",
+  "follows": "PR15",
+  "field": "test",
+  "old": "blind-review all five names and sort",
+  "new": "a reader matches the five names from a printed list, in colour, and sorts",
+  "ruling": "LR-S25",
+  "note": "No reader is asked to produce a name.",
+  "tile": "PL-PR15",
+  "proof": "owed",
+  "run": "Run with three fresh readers on PL-PR15 as laid again."
+ },
+ {
+  "entry": "PL-PR17",
+  "follows": "PR17",
+  "field": "test",
+  "old": "Find and name all items and scan",
+  "new": "A reader matches the items' names from a printed list, in colour; scan",
+  "ruling": "LR-S25",
+  "note": "No reader is asked to produce a name.",
+  "tile": "PL-PR17",
+  "proof": "owed",
+  "run": "Run with three fresh readers on PL-PR17 as laid again."
+ },
+ {
+  "entry": "PL-PR17",
+  "follows": "PR17",
+  "field": "keep",
+  "old": "Orange/grey aura is neutral",
+  "new": "The aura is neutral, drawn as separated segments with the neutral ally pennant (LR162), never one closed ring, with no glow on the floor and no hot core line; its segments are warm amber while any guard stands inside and ash grey and flickering when none does, and both states are drawn side by side",
+  "ruling": "LR-S24",
+  "note": "The lead ruled (R1, Nov 30) that the LA6 card takes these words; apply.py changes the card. Both states are kept, so the cue still tells the player whether a guard is inside.",
+  "tile": "PL-PR17"
+ },
+ {
+  "entry": "PL-PR19",
+  "follows": "PR19",
+  "field": "test",
+  "old": "Reviewer names all three and sorts",
+  "new": "A reviewer sorts",
+  "ruling": "LR-S25",
+  "note": "The names line is struck; the two patches are one mark at two sizes.",
+  "tile": "PL-PR19",
+  "proof": "owed",
+  "run": "Nothing new to run for the sort: PL-PR19 take 1 passed it (STATED in the Round 6 README); say so on the tile."
+ },
+ {
+  "entry": "PL-PR19",
+  "follows": "PR19",
+  "field": "change",
+  "old": "register the shadow from its origin to the far end of its silver-rimmed head.",
+  "new": "register the shadow from its origin to the far end of its head; the shadow is a soft cast shadow, plum-charcoal, with no solid black; its last 1.0 L is the shadow of the Hob's own head and ears, a tone darker than the stretch, with three to five separated silver glints on its edge that never join into a rim.",
+  "ruling": "LR-S24",
+  "note": "The lead ruled (R1, Nov 30) that the LA7 card takes these words; apply.py changes the card. The head is still the last 1.0 L and the pin test is still its centre.",
+  "tile": "PL-PR19"
+ },
+ {
+  "entry": "PL-PR20",
+  "follows": "PR20",
+  "field": "test",
+  "old": "Reviewer finds and names all four and sorts",
+  "new": "A reviewer sorts",
+  "ruling": "LR-S25",
+  "note": "The names line is struck.",
+  "tile": "PL-PR20",
+  "proof": "owed",
+  "run": "Run the sort on PL-PR20 as laid again, in a scene crop (LR-S23, clause 4)."
+ },
+ {
+  "entry": "PL-PR20",
+  "follows": "PR20",
+  "field": "change",
+  "old": "show the Watch hand from wall to wall at 12.00 L",
+  "new": "show the Watch hand as one inlaid hand through the centre, from wall to wall at 12.00 L, with no orb and no end glow",
+  "ruling": "LR-S24",
+  "note": "The card (LA8 line 141) agrees: a thin neutral gold watch hand lies on the floor along the next diameter.",
+  "tile": "PL-PR20"
+ },
+ {
+  "entry": "PL-PR21",
+  "follows": "PR21",
+  "field": "test",
+  "old": "all five items found/named,",
+  "new": "all five items found,",
+  "ruling": "LR-S25",
+  "note": "The names line is struck.",
+  "tile": "PL-PR21",
+  "proof": "owed",
+  "run": "Nothing new to run: PL-PR21 take 2 passed the danger sort (STATED in the Round 6 README); say so on the tile."
+ },
+ {
+  "entry": "AT106-2",
+  "follows": "AT14-2 m3-m5",
+  "field": "change",
+  "old": "the card has a pale ring with a broken rim (form of FX9-5) that grows from the banner to 6 L and does not come back. Plate: that ring at tell and strike, with the pale gold rim glow on a guard it has passed.",
+  "new": "the card has a gust of separated litter puffs that grows from the banner to the ring wall and does not come back; no ring line. Plate: that gust at tell and strike, with the pale gold rim glow on a guard it has passed. The puffs are cut from a dust picture that exists (the hoof dust of FX7 or PR11-2) and are made pale by code; if none cuts cleanly, the reference chat reports before anything is drawn.",
+  "ruling": "LR-T8",
+  "note": "The lead ruled (CU1, Nov 30) that the plate takes the gust. The Change words and the dust source are the lead's; the first half of the Change line (what is wrong on m4 and m5) stands. A painted litter set for each land is for the round of effects, not ordered now."
+ },
+ {
+  "entry": "AT106-2",
+  "follows": "AT14-2 m3-m5",
+  "field": "test",
+  "old": "rim broken (at least 8 gaps); no pixel in the danger-colour mask; radius 6 L within 5% at the plate's px per L; no ring in the recovery moments.",
+  "new": "no closed or broken ring line: on any circle about the banner the gust's pixels cover less than half of the circumference (PROPOSAL; proof owed: the same measure on the FX9-5 broken ring must fail); no pixel in the danger-colour mask; the gust's front reaches 6 L within the tolerance of LR-S26 at the plate's px per L; nothing of it in the recovery moments.",
+  "ruling": "LR-T8",
+  "note": "The lead's Test words (CU1). Kept from the old line, because the ruling does not strike them: `no pixel in the danger-colour mask` and `at the plate's px per L`. The 5% gives way to the LR-S26 tolerance (I4).",
+  "proof": "owed",
+  "run": "Run the circle measure on the FX9-5 broken ring (must fail: it covers half or more) and on the laid gust (must pass)."
+ }
+]

@@ -1,0 +1,102 @@
+== test of apply.py on a fresh copy of game-plan/ and references/SHEETS-PLAN.md taken by git archive at 8f1c7ee (worktree /home/user/workspace/tdr_r6, not edited), Nov 30, 2026 01:50 AM MT
+== first run
+edited | game-plan/ENEMIES-elites.md | elites general: body size and made by code (LR-B1, LR-B19)
+edited | game-plan/ENEMIES-elites.md | EN144-1 chain: test line
+edited | game-plan/ENEMIES-elites.md | EN144-2 spikes: 0.20 L, roots 0.10 L
+edited | game-plan/ENEMIES-elites.md | EN144-3 forks: roots 0.08 L, stones stay crimson
+edited | game-plan/ENEMIES-elites.md | EN144-4 crossbar: test line
+edited | game-plan/ENEMIES-elites.md | EN145-1 horn: 0.35 L, root 0.14 L
+edited | game-plan/ENEMIES-elites.md | EN145-2 star: 0.40 L on a staff 0.15 L longer
+edited | game-plan/ENEMIES-elites.md | EN145-3 shards: roots 0.10 L
+edited | game-plan/ENEMIES-elites.md | EN145-4 crescents: 0.30 L on a staff 0.10 L longer
+edited | game-plan/ENEMIES-elites.md | EN145-5 chimneys: roots 0.12 L
+edited | game-plan/ENEMIES-elites.md | EN145-6 halo: test line
+edited | game-plan/ENEMIES-elites.md | EN146-1 chain loops: test line
+edited | game-plan/ENEMIES-elites.md | EN146-2 hoop: test line
+edited | game-plan/ENEMIES-elites.md | EN146-3 eight-point head: 0.45 L on a staff 0.15 L longer
+edited | game-plan/ENEMIES-elites.md | EN146-4 bell: on a short arm, 0.30 L (LR-B7)
+edited | game-plan/ENEMIES-bosses.md | bosses: the core is scaled by code, the figure is written as drawn (LR-B5)
+edited | game-plan/ENEMIES-bosses.md | bosses value tests: a prop the card paints dark is left out (LR-B12)
+edited | game-plan/boss-cards/LA2-blackwood-weald.md | LA2 card: the Owl is barred in pale silver-grey, not charcoal (LR-B12)
+edited | game-plan/ENEMIES-lords.md | lords phase outlines: which picture a phase is tested against (LR-B3)
+edited | game-plan/boss-cards/LA7-gloaming-glade.md | LA7 card: the slab is one prop (LR-B16)
+edited | references/SHEETS-PLAN.md | SHEETS-PLAN section 11: a tile waits on a faulted plain (LR-B9)
+edited | references/SHEETS-PLAN.md | SHEETS-PLAN section 11: what the better take is (LR-B11)
+edited | game-plan/LEAD-RULINGS.md | pointer on LR104
+edited | game-plan/LEAD-RULINGS.md | pointer on LR170
+edited | game-plan/LEAD-RULINGS.md | pointer on LR183
+edited | game-plan/LEAD-RULINGS.md | pointer on LR184
+edited | game-plan/LEAD-RULINGS.md | pointer on LR191
+edited | game-plan/LEAD-RULINGS.md | pointer on LR194
+edited | game-plan/LEAD-RULINGS.md | pointer on LR201
+29 edits made, 0 already applied, 29 in all
+exit code 0
+== second run on the same copy
+already applied | game-plan/ENEMIES-elites.md | elites general: body size and made by code (LR-B1, LR-B19)
+already applied | game-plan/ENEMIES-elites.md | EN144-1 chain: test line
+already applied | game-plan/ENEMIES-elites.md | EN144-2 spikes: 0.20 L, roots 0.10 L
+already applied | game-plan/ENEMIES-elites.md | EN144-3 forks: roots 0.08 L, stones stay crimson
+already applied | game-plan/ENEMIES-elites.md | EN144-4 crossbar: test line
+already applied | game-plan/ENEMIES-elites.md | EN145-1 horn: 0.35 L, root 0.14 L
+already applied | game-plan/ENEMIES-elites.md | EN145-2 star: 0.40 L on a staff 0.15 L longer
+already applied | game-plan/ENEMIES-elites.md | EN145-3 shards: roots 0.10 L
+already applied | game-plan/ENEMIES-elites.md | EN145-4 crescents: 0.30 L on a staff 0.10 L longer
+already applied | game-plan/ENEMIES-elites.md | EN145-5 chimneys: roots 0.12 L
+already applied | game-plan/ENEMIES-elites.md | EN145-6 halo: test line
+already applied | game-plan/ENEMIES-elites.md | EN146-1 chain loops: test line
+already applied | game-plan/ENEMIES-elites.md | EN146-2 hoop: test line
+already applied | game-plan/ENEMIES-elites.md | EN146-3 eight-point head: 0.45 L on a staff 0.15 L longer
+already applied | game-plan/ENEMIES-elites.md | EN146-4 bell: on a short arm, 0.30 L (LR-B7)
+already applied | game-plan/ENEMIES-bosses.md | bosses: the core is scaled by code, the figure is written as drawn (LR-B5)
+already applied | game-plan/ENEMIES-bosses.md | bosses value tests: a prop the card paints dark is left out (LR-B12)
+already applied | game-plan/boss-cards/LA2-blackwood-weald.md | LA2 card: the Owl is barred in pale silver-grey, not charcoal (LR-B12)
+already applied | game-plan/ENEMIES-lords.md | lords phase outlines: which picture a phase is tested against (LR-B3)
+already applied | game-plan/boss-cards/LA7-gloaming-glade.md | LA7 card: the slab is one prop (LR-B16)
+already applied | references/SHEETS-PLAN.md | SHEETS-PLAN section 11: a tile waits on a faulted plain (LR-B9)
+already applied | references/SHEETS-PLAN.md | SHEETS-PLAN section 11: what the better take is (LR-B11)
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR104
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR170
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR183
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR184
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR191
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR194
+already applied | game-plan/LEAD-RULINGS.md | pointer on LR201
+0 edits made, 29 already applied, 29 in all
+exit code 0
+== files changed against the fresh copy
+Files scratch/orig/game-plan/ENEMIES-bosses.md and scratch/t1/game-plan/ENEMIES-bosses.md differ
+Files scratch/orig/game-plan/ENEMIES-elites.md and scratch/t1/game-plan/ENEMIES-elites.md differ
+Files scratch/orig/game-plan/ENEMIES-lords.md and scratch/t1/game-plan/ENEMIES-lords.md differ
+Files scratch/orig/game-plan/LEAD-RULINGS.md and scratch/t1/game-plan/LEAD-RULINGS.md differ
+Files scratch/orig/game-plan/boss-cards/LA2-blackwood-weald.md and scratch/t1/game-plan/boss-cards/LA2-blackwood-weald.md differ
+Files scratch/orig/game-plan/boss-cards/LA7-gloaming-glade.md and scratch/t1/game-plan/boss-cards/LA7-gloaming-glade.md differ
+Files scratch/orig/references/SHEETS-PLAN.md and scratch/t1/references/SHEETS-PLAN.md differ
+== stop test: one old text removed from a second fresh copy (ENEMIES-lords.md), then a run
+edited | game-plan/ENEMIES-elites.md | elites general: body size and made by code (LR-B1, LR-B19)
+edited | game-plan/ENEMIES-elites.md | EN144-1 chain: test line
+edited | game-plan/ENEMIES-elites.md | EN144-2 spikes: 0.20 L, roots 0.10 L
+edited | game-plan/ENEMIES-elites.md | EN144-3 forks: roots 0.08 L, stones stay crimson
+edited | game-plan/ENEMIES-elites.md | EN144-4 crossbar: test line
+edited | game-plan/ENEMIES-elites.md | EN145-1 horn: 0.35 L, root 0.14 L
+edited | game-plan/ENEMIES-elites.md | EN145-2 star: 0.40 L on a staff 0.15 L longer
+edited | game-plan/ENEMIES-elites.md | EN145-3 shards: roots 0.10 L
+edited | game-plan/ENEMIES-elites.md | EN145-4 crescents: 0.30 L on a staff 0.10 L longer
+edited | game-plan/ENEMIES-elites.md | EN145-5 chimneys: roots 0.12 L
+edited | game-plan/ENEMIES-elites.md | EN145-6 halo: test line
+edited | game-plan/ENEMIES-elites.md | EN146-1 chain loops: test line
+edited | game-plan/ENEMIES-elites.md | EN146-2 hoop: test line
+edited | game-plan/ENEMIES-elites.md | EN146-3 eight-point head: 0.45 L on a staff 0.15 L longer
+edited | game-plan/ENEMIES-elites.md | EN146-4 bell: on a short arm, 0.30 L (LR-B7)
+edited | game-plan/ENEMIES-bosses.md | bosses: the core is scaled by code, the figure is written as drawn (LR-B5)
+edited | game-plan/ENEMIES-bosses.md | bosses value tests: a prop the card paints dark is left out (LR-B12)
+edited | game-plan/boss-cards/LA2-blackwood-weald.md | LA2 card: the Owl is barred in pale silver-grey, not charcoal (LR-B12)
+STOP: old text found 0 times (must be exactly once)
+file: scratch/t2/game-plan/ENEMIES-lords.md
+edit: lords phase outlines: which picture a phase is tested against (LR-B3)
+text: (the overlap is rounded to two places before the test).
+Nothing was written.
+exit code 1
+files changed by the stopped run: 0
+== extra: a run on a fresh copy at the worktree's head today, 65376af (the head has moved past 8f1c7ee)
+29 edits made, 0 already applied, 29 in all
+exit code 0

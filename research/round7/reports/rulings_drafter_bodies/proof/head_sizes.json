@@ -1,0 +1,80 @@
+{
+ "EN145-2": {
+  "old_box_L": [
+   1.062,
+   1.35
+  ],
+  "staff_plus_L": 0.15,
+  "heads": {
+   "0.35 L": {
+    "figure_wide_L": 1.062,
+    "figure_tall_L": 1.531,
+    "rises_above_old_top_L": 0.181,
+    "over_body": 0.0
+   },
+   "0.40 L": {
+    "figure_wide_L": 1.062,
+    "figure_tall_L": 1.58,
+    "rises_above_old_top_L": 0.23,
+    "over_body": 0.0
+   },
+   "0.45 L": {
+    "figure_wide_L": 1.062,
+    "figure_tall_L": 1.63,
+    "rises_above_old_top_L": 0.28,
+    "over_body": 0.0
+   }
+  }
+ },
+ "EN145-4": {
+  "old_box_L": [
+   1.35,
+   0.994
+  ],
+  "staff_plus_L": 0.1,
+  "heads": {
+   "0.30 L": {
+    "figure_wide_L": 1.35,
+    "figure_tall_L": 1.348,
+    "rises_above_old_top_L": 0.354,
+    "over_body": 0.0
+   },
+   "0.35 L": {
+    "figure_wide_L": 1.35,
+    "figure_tall_L": 1.431,
+    "rises_above_old_top_L": 0.437,
+    "over_body": 0.0
+   }
+  }
+ },
+ "EN146-3": {
+  "old_box_L": [
+   0.968,
+   1.35
+  ],
+  "staff_plus_L": 0.15,
+  "heads": {
+   "0.40 L": {
+    "figure_wide_L": 1.031,
+    "figure_tall_L": 1.556,
+    "rises_above_old_top_L": 0.206,
+    "over_body": 0.0,
+    "clear_of_helm_and_shoulder_L": 0.145
+   },
+   "0.45 L": {
+    "figure_wide_L": 1.056,
+    "figure_tall_L": 1.605,
+    "rises_above_old_top_L": 0.255,
+    "over_body": 0.0,
+    "clear_of_helm_and_shoulder_L": 0.142
+   },
+   "0.50 L": {
+    "figure_wide_L": 1.081,
+    "figure_tall_L": 1.656,
+    "rises_above_old_top_L": 0.306,
+    "over_body": 0.0,
+    "clear_of_helm_and_shoulder_L": 0.141
+   }
+  }
+ }
+}

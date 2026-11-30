@@ -80,3 +80,30 @@ Case against: a line is a line, and the entry said failure of one test is failur
 What it touches: one entry uses `check-shape` (MO16-1). Six places name MO15-1 as the working picture (four README working picks, LR121, LR134). How many other outline tests in Round 6 sit this close to their own lines: UNKNOWN, not counted.
 
 Not done: no competitor or guideline pages opened; the six-place ruler check not rerun; LA1 to LA6 floors not viewed; `r6/code/MO16-1_proof.py` not found on disk to read.
+
+## Follow-up 3, Job 2: which take is the White Hart's picture (written Nov 30, 2026 12:46 AM MT)
+
+Labels: MEASURED = I ran it or looked. STATED = a file or person says so. UNKNOWN = not known.
+
+Facts held by Project Planner (STATED, his message): MO15-1 is the picture Brandon saw on the board "White Hart beside the stags already seen" before he approved the nine recommendations as a whole on Nov 29; MO16-1 is the one second take those recommendations ordered. Brandon chose no detail of either (STATED, PLAN.md line 85).
+
+| Question | MO15-1, first take | MO16-1, second take |
+|---|---|---|
+| Reads as a noble white hart at game size on the Land 7 floor | Same. MEASURED by looking at `game_size_LA7_1x.png`: I cannot tell the two apart at 1x. | Same. |
+| Apart from the War Wolf (outline, 76 px) | 0.411 (STATED, section 7 line 350). Further from the Wolf. | 0.3995 (MEASURED). Closer to the Wolf by 0.011 in 34 of 36 filter variants, because its outline is about 4% fatter. |
+| Carries the rider | Same rider, saddle, cape, pose, lance (MEASURED by looking at `body_native_first_left_second_right.jpg`; outline overlap of the two takes 0.94 at 91 px). | Same. |
+| Antlers | Fuller rack. Two upright inner tines stand in the centre and touch the lance. Thin, crisp dark line. | Open V between the beams, one inner tine each side sweeping out. Cleaner centre at 4x (`brow_zoom_MO15_left_MO16_right.jpg`). |
+| Face | Same shape. Crisper line. | Same shape. Slightly softer. |
+| Full size (Store, 1400 px wide) | Crisper (sharpness 42.7). One faint stray hair line above the lance tip. | Softer (40.9). A heavier, softer dark fringe all round: tail, legs, hooves, belly, antlers. A dark smear under the gold lance tip. 5.5% more solid pixels. |
+| Six mutation places (repo tool, re-run today) | 11 PASS, 3 TIE, 0 FAIL of 14. Ties within one pixel: Steel high rump 10x6, Blight piece 9x6, Holy shoulder root 10x8 against 9x7. | 14 PASS. The three extra passes are 1 to 3 px each, and part of that is the fatter dark outline being counted as coat. |
+| Frost crown room | Under the lance 22x15, above the lance 16x11, both PASS against 10x7. | 22x16 and 14x10, both PASS. The open V gives a tidier pocket if the crown must sit between the antlers. |
+
+Case for MO15-1: it is the same animal at game size, the crisper picture at Store size, further from the Wolf, and a cleaner input for the 18 mutation pictures (a soft fringe is copied and grows with each edit). It fails no mutation place. It is the picture Brandon saw.
+
+Case for MO16-1: cleaner antler centre, no tines touching the lance, and it clears all 14 mutation lines with a pixel or two to spare. It did what its order asked on the antlers.
+
+Flaws that would show: in the game, none in either (MEASURED at 1x and 4x on Land 7; Lands 1 to 6 not viewed). In the Store, MO16-1's fringe and lance smear show at full size; MO15-1's stray hair line is one thin line and is a small clean-up.
+
+**Pick: MO15-1. About 70% sure.** The player sees no difference in play, so the choice turns on full-size quality and on what the mutation pictures are built from, and MO15-1 is better on both. What would flip it: if Frost stage 3 must put its crown between the antlers above the lance, or if a full-size look by Brandon prefers the open V. A third option that is not the easy way: keep MO15-1 and, if the centre tines bother at Store size, order one edit of MO15-1 that only opens the antler centre and keeps every other pixel (PROPOSAL, not ordered).
+
+Not done: the dark fringe was judged by looking and by the solid-pixel and sharpness numbers, not by a band-width count. Sharpness of the other eight mounts for comparison: UNKNOWN, not measured. No competitor or guideline page opened.

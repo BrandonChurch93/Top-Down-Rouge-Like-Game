@@ -1,0 +1,221 @@
+Run 1, Nov 30, 2026 3:18 AM MT, on a fresh copy of game-plan/ and references/SHEETS-PLAN.md taken from commit 4d950f2 by git archive
+01 applied | LR-U4 | game-plan/SCREENS-menus.md | paint `DELETE SAVE` in a high-contrast destructive red distinct from t
+02 applied | LR-U16 | game-plan/SCREENS-menus.md | progress plaques at the touch floor, keeping the first six identities 
+03 applied | LR-K6 | game-plan/SCREENS-menus.md | focus or tap surfaces the previous lord's name in a dark-iron UI17-1 p
+04 applied | LR-U16 | game-plan/SCREENS-menus.md | with every map seal meeting the touch floor.
+05 applied | LR-K6 | game-plan/SCREENS-menus.md | Select locked Level 5 for its lock message: `Win the level before`.
+06 applied | LR-U20 | game-plan/SCREENS-menus.md | Set the focused look's name in a dark-iron nameplate, never styled lik
+07 applied | LR-K7 | game-plan/SCREENS-menus.md | | Settings and save tools | Categories in a left rail, settings in a r
+08 applied | LR-K6 | game-plan/SCREENS-menus.md | | World Map | Full painted realm with locks beside landmarks. | Keep t
+09 applied | LR-U19 | game-plan/SCREENS-menus.md | | Preview above one picker at a time; fixed Ride Out or Equip at botto
+10 applied | LR-U21 | game-plan/SCREENS-menus.md | | Stack stall, mount strip and mutation details; pin selected mount na
+11 applied | LR-K7 | game-plan/SCREENS-menus.md | Use 12 pt tabs and 16 pt item names with room to wrap.
+12 applied | LR-K2 | game-plan/SCREENS-menus.md | Show a focused, disabled and locked control each. |
+13 applied | LR-U8 | game-plan/SCREENS-menus.md | its build and boss note need the full panel.
+14 applied | LR-K6 | game-plan/SCREENS-menus.md | Put the lock tip in a full panel, not inside a footer button.
+15 applied | LR-T1 | game-plan/SCREENS-menus.md | wrap or stack rather than shrink text when localisation or accessibili
+16 applied | LR-K5 | game-plan/SCREENS-menus.md | named weapon and relic strip with ranks, `RESUME`, `ABANDON`, `BACK`.
+17 applied | LR-K5 | game-plan/SCREENS-menus.md | Resume, Abandon and Back. Show boss-restart copy only for that state.
+18 applied | LR-U5 | game-plan/SCREENS-menus.md | Leave at least 8 pt between neighboring targets.
+19 applied | LR-K4 | game-plan/SCREENS-menus.md | Text is at least 11 pt nominal (33 px at 3x; about 23 px of cap height
+20 applied | LR-K4 | game-plan/SCREENS-menus.md | On desktop check 1920 × 1080, the same text hierarchy and visible focu
+21 applied | LR-K7 | game-plan/SCREENS-menus.md | each 115 × 48, at x 16, 139, 262 and y 116, 172 (eight-point gaps). Pu
+22 applied | LR-U5 | game-plan/SCREENS-menus.md | No essential control outside x 16 to 377 or y 60 to 818; use the actua
+23 applied | LR-U5, LR-K7 | game-plan/SCREENS-menus.md | - PROPOSAL, UI40 sideways fixture: Six tabs in one row x 56 to 796 at 
+24 applied | LR-K6 | game-plan/SCREENS-menus.md | In the Stable lock proof show the heading Giant Boar (`menu.stable.mou
+25 applied | LR-K5 | game-plan/SCREENS-menus.md | Escape, controller B, the visible back arrow and the Android back gest
+26 applied | LR-K6 | game-plan/SCREENS-menus.md | Codex remains a visible lock before the first boss kill; Stable before
+27 applied | LR-K6 | game-plan/SCREENS-menus.md | Open a land or its lock tooltip;
+28 applied | LR-K6 | game-plan/SCREENS-menus.md | Lock on an unavailable level shows `Win the level before`.
+29 applied | LR-K6 | game-plan/SCREENS-menus.md | Store opens Buy or item locks. Stable opens previews or a lord lock; m
+30 applied | LR-K6 | game-plan/SCREENS-menus.md | Back from a lock tip restores item focus.
+31 applied | LR-K6 | game-plan/SCREENS-menus.md | Same Buy confirmation for a weapon in Loadout or Store. |
+32 applied | LR-U5 | game-plan/SCREENS-run.md | Exact zero-collision pixel layout for the redrawn upright phone HUD (
+33 applied | LR-U5 | game-plan/SCREENS-run.md | Pause `||` at `x = 812` to `927` (`1017` to `1161 px` canonical), `art
+34 applied | LR-K4 | game-plan/SCREENS-run.md | | Pause button (`||`) | 1834 to 1901 | 61 to 122 | 67 x 61 px; n/a (mo
+35 applied | LR-U5 | game-plan/SCREENS-run.md | Sideways phone HUD, `UI19-4` (`2556 x 1179 px` @3x;
+36 applied | LR-K3 | game-plan/SCREENS-run.md | Tool buttons on phones and iPad meet the touch floor (144 x 144 px on 
+37 applied | LR-U6 | game-plan/SCREENS-run.md | the word `Skip`, bottom left), at least 144 x 144 px on both phone pic
+38 applied | LR234 | game-plan/SCREENS-run.md | Reroll 1, Banish 1 and Hold 1; Skip has no counter.
+39 applied | LR-U17 | game-plan/SCREENS-run.md | Keep the caption during the skippable reveal and the summary; never ad
+40 applied | LR-U17 | game-plan/SCREENS-run.md | - First chest opening (`run.teach.first_chest`): `Skip the show any ti
+41 applied | LR-U17 | game-plan/SCREENS-run.md | The reward is the same. Press Collect to take it.` at the first chest,
+42 applied | LR-U18 | game-plan/SCREENS-run.md | from the behaviour card) crosswise to the carrier's strike
+43 applied | LR-U18 | game-plan/SCREENS-run.md | begins at its new, shadowed feet.
+44 applied | LR-U18 | game-plan/SCREENS-run.md | up to two lines at 12 pt or larger (36 px at 1179 px width).
+45 applied | LR-U6 | game-plan/SCREENS-run.md | at the bottom left, at least 48 x 48 pt (skippable from chest 1;
+46 applied | LR-K3 | game-plan/SCREENS-run.md | `Redraw (1)` button (dark iron with gold trim) sitting cleanly beside 
+47 applied | LR-U22 | game-plan/SCREENS-run.md | by `Your gold can buy MIGHT.` per `LR58`)
+48 applied | LR-K5 | game-plan/SCREENS-run.md | Inside the Banish confirmation box, Back (`Escape`, controller `B`, Ba
+49 applied | LR-K5 | game-plan/SCREENS-run.md | Back (`Escape`, controller `B`, Back arrow, Android Back) triggers `Ca
+50 applied | LR-T1 | game-plan/SCREENS-run.md | - Leave prompt, Back rules, and translation-ready text (`LR27`,
+51 applied | LR-K3 | game-plan/SCREENS-run.md | place four buttons in one row (or 2 by 2 on upright phone for touch ta
+52 applied | LR234 | game-plan/GAME-PLAN-exact-rules.md | multiplied by `skip_xp_share`, rounded down in the smallest XP unit.
+53 applied | LR-U17 | game-plan/GAME-PLAN-text.md | | `run.teach.first_chest` | `Skip the show any time. The reward is the
+54 applied | LR234 | game-plan/GAME-PLAN-text.md | Note on `run.teach.first_card_tools`: Skip has no counter; its helper 
+55 applied | LR234 | game-plan/GAME-PLAN-text.md | | 86/11/1 | `skip_xp_share` of this level's experience |
+56 applied | LR-U22 | game-plan/GAME-PLAN-text.md | | First defeat only, beside `UPGRADES`;
+57 applied | LR-K5 | game-plan/GAME-PLAN-text.md | | `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | Visible back cont
+58 applied | LR-T1 | game-plan/GAME-PLAN-text.md | - At Text size 125% and 150% (settings) a one-line label may wrap to t
+59 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) |
+60 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) |
+61 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 100/12/1 | 
+62 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 100/12/1 | |
+63 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 100/12/1 | |
+64 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 100/12/1 | |
+65 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 100/
+66 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-men
+67 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 100/14/1 | 
+68 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 100/14/1 
+69 applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (dr
+70 applied | LR-K8 | game-plan/BALANCE-feel.md | - `touch_stick_sensitivity = 1.0` (range `0.6` to `1.6`; divides the s
+71 applied | LR-K3 | game-plan/GAME-PLAN-settings.md | Every setting takes effect immediately without restarting a run.
+72 applied | LR-K3 | game-plan/GAME-PLAN-settings.md | Tap category, drag slider, tap toggle, tap Back
+73 applied | LR-T1 | game-plan/GAME-PLAN-settings.md | Scales live UI body and card text while preserving 48 x 48 pt touch ta
+74 applied | LR-K10 | game-plan/BALANCE-feel.md | edge arrows for dropped chests, map shrines, and off-screen Elites onl
+75 applied | LR-K10 | game-plan/BALANCE-feel.md | optional arrows (chests, shrines, elites) only
+76 applied | LR-K10 | game-plan/ENEMIES-behaviours.md | controls only the informational chest, shrine and elite arrows
+77 applied | LR-K10 | game-plan/ENEMIES-bosses.md | hides only the arrows that inform (chests, shrines, elites)
+78 applied | LR-K10 | game-plan/GAME-PLAN-exact-rules.md | switch hides only chest, shrine and elite arrows
+79 applied | LR-K10 | game-plan/GAME-PLAN-settings.md | edge arrows for off-screen chests, shrines and elites
+80 applied | LR-K10 | game-plan/GAME-PLAN-settings.md | Arrows at the screen edge to chests, shrines and elites. Danger warnin
+81 applied | LR-K10 | game-plan/GAME-PLAN-settings.md | only chest, shrine and elite information arrows can be hidden
+82 applied | LR-K10 | game-plan/GAME-PLAN-systems.md | hides only the arrows that inform (chests, shrines, elites)
+83 applied | LR-K10 | game-plan/GAME-PLAN-systems.md | the setting hides only chest, shrine and elite arrows
+84 applied | LR-K10 | game-plan/GAME-PLAN-text.md | `Arrows at the screen edge to chests, shrines and elites. Danger warni
+85 applied | LR-K10 | game-plan/SCREENS-menus.md | Guide arrows changes chest, shrine and elite arrows only
+86 applied | LR-K10 | game-plan/SCREENS-menus.md | (`Arrows at the screen edge to chests, shrines and elites. Danger warn
+87 applied | LR-K10 | game-plan/SCREENS-run.md | PLAN-settings.md` hides **only** chest, shrine, and elite arrows
+88 applied | LR-K10 | game-plan/SCREENS-run.md |  D23, `DR-6`; per `LR83`, `offscreen_arrows` in `game-plan/GAME-PLAN-s
+89 applied | LR-K10 | game-plan/SCREENS-run.md | 3, `DR-6`; per `LR83`, `offscreen_arrows` hides only chest, shrine, an
+90 applied | LR-K10 | game-plan/SCREENS-run.md | udit grid; per `LR83`, `offscreen_arrows` hides only chest, shrine, an
+91 applied | LR-K10 | game-plan/SCREENS-run.md | ed boss bar). Per `LR83`, `offscreen_arrows` in `game-plan/GAME-PLAN-s
+92 applied | L6 | game-plan/SPINE.md | | 8 | LA8 | Dawnreach Terrace (PP working name) |
+93 applied | L6 | game-plan/SPINE.md | Dawnreach Terrace: a heavenly host that has stood guard too long.
+94 applied | L6 | references/SHEETS-PLAN.md | ### Group 2 in detail: Gloaming Glade and Dawnreach Terrace 
+95 applied | LR-K10 | game-plan/LEAD-RULINGS.md | | LR83 | Danger warnings at the screen edge stay on | 
+96 applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR109 | Upright phone: the row under a lord's bar | 
+97 applied | LR-K6 | game-plan/LEAD-RULINGS.md | | LR122 | Shared confirmations and lock tips | 
+98 applied | LR-K5 | game-plan/LEAD-RULINGS.md | | LR124 | Main menu, Back | 
+99 applied | LR-U1 | game-plan/LEAD-RULINGS.md | | LR125 | Every screen | 
+100 applied | LR-U3 | game-plan/LEAD-RULINGS.md | | LR126 | Measured fog, lord flags and seal badges on the maps | 
+101 applied | LR-U20 | game-plan/LEAD-RULINGS.md | | LR127 | Outfitter tabs, catalogue order and two-moment proof | 
+102 applied | LR-U4 | game-plan/LEAD-RULINGS.md | | LR128 | Import preview values, destructive Delete red and Pause Save
+103 applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR140 | Upright phone boss bar | 
+104 applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR141 | Touch floor on phones and iPad | 
+105 applied | LR-U17 | game-plan/LEAD-RULINGS.md | | LR143 | Level-up card design | 
+106 applied | LR-U6 | game-plan/LEAD-RULINGS.md | | LR144 | Skip cue | 
+107 applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR147 | HUD on computer, iPad, sideways phone | 
+done: 107 applied, 0 already applied, 107 edits in all
+exit 0
+
+Run 2 (same scratch copy)
+01 already applied | LR-U4 | game-plan/SCREENS-menus.md | paint `DELETE SAVE` in a high-contrast destructive red distinct from t
+02 already applied | LR-U16 | game-plan/SCREENS-menus.md | progress plaques at the touch floor, keeping the first six identities 
+03 already applied | LR-K6 | game-plan/SCREENS-menus.md | focus or tap surfaces the previous lord's name in a dark-iron UI17-1 p
+04 already applied | LR-U16 | game-plan/SCREENS-menus.md | with every map seal meeting the touch floor.
+05 already applied | LR-K6 | game-plan/SCREENS-menus.md | Select locked Level 5 for its lock message: `Win the level before`.
+06 already applied | LR-U20 | game-plan/SCREENS-menus.md | Set the focused look's name in a dark-iron nameplate, never styled lik
+07 already applied | LR-K7 | game-plan/SCREENS-menus.md | | Settings and save tools | Categories in a left rail, settings in a r
+08 already applied | LR-K6 | game-plan/SCREENS-menus.md | | World Map | Full painted realm with locks beside landmarks. | Keep t
+09 already applied | LR-U19 | game-plan/SCREENS-menus.md | | Preview above one picker at a time; fixed Ride Out or Equip at botto
+10 already applied | LR-U21 | game-plan/SCREENS-menus.md | | Stack stall, mount strip and mutation details; pin selected mount na
+11 already applied | LR-K7 | game-plan/SCREENS-menus.md | Use 12 pt tabs and 16 pt item names with room to wrap.
+12 already applied | LR-K2 | game-plan/SCREENS-menus.md | Show a focused, disabled and locked control each. |
+13 already applied | LR-U8 | game-plan/SCREENS-menus.md | its build and boss note need the full panel.
+14 already applied | LR-K6 | game-plan/SCREENS-menus.md | Put the lock tip in a full panel, not inside a footer button.
+15 already applied | LR-T1 | game-plan/SCREENS-menus.md | wrap or stack rather than shrink text when localisation or accessibili
+16 already applied | LR-K5 | game-plan/SCREENS-menus.md | named weapon and relic strip with ranks, `RESUME`, `ABANDON`, `BACK`.
+17 already applied | LR-K5 | game-plan/SCREENS-menus.md | Resume, Abandon and Back. Show boss-restart copy only for that state.
+18 already applied | LR-U5 | game-plan/SCREENS-menus.md | Leave at least 8 pt between neighboring targets.
+19 already applied | LR-K4 | game-plan/SCREENS-menus.md | Text is at least 11 pt nominal (33 px at 3x; about 23 px of cap height
+20 already applied | LR-K4 | game-plan/SCREENS-menus.md | On desktop check 1920 × 1080, the same text hierarchy and visible focu
+21 already applied | LR-K7 | game-plan/SCREENS-menus.md | each 115 × 48, at x 16, 139, 262 and y 116, 172 (eight-point gaps). Pu
+22 already applied | LR-U5 | game-plan/SCREENS-menus.md | No essential control outside x 16 to 377 or y 60 to 818; use the actua
+23 already applied | LR-U5, LR-K7 | game-plan/SCREENS-menus.md | - PROPOSAL, UI40 sideways fixture: Six tabs in one row x 56 to 796 at 
+24 already applied | LR-K6 | game-plan/SCREENS-menus.md | In the Stable lock proof show the heading Giant Boar (`menu.stable.mou
+25 already applied | LR-K5 | game-plan/SCREENS-menus.md | Escape, controller B, the visible back arrow and the Android back gest
+26 already applied | LR-K6 | game-plan/SCREENS-menus.md | Codex remains a visible lock before the first boss kill; Stable before
+27 already applied | LR-K6 | game-plan/SCREENS-menus.md | Open a land or its lock tooltip;
+28 already applied | LR-K6 | game-plan/SCREENS-menus.md | Lock on an unavailable level shows `Win the level before`.
+29 already applied | LR-K6 | game-plan/SCREENS-menus.md | Store opens Buy or item locks. Stable opens previews or a lord lock; m
+30 already applied | LR-K6 | game-plan/SCREENS-menus.md | Back from a lock tip restores item focus.
+31 already applied | LR-K6 | game-plan/SCREENS-menus.md | Same Buy confirmation for a weapon in Loadout or Store. |
+32 already applied | LR-U5 | game-plan/SCREENS-run.md | Exact zero-collision pixel layout for the redrawn upright phone HUD (
+33 already applied | LR-U5 | game-plan/SCREENS-run.md | Pause `||` at `x = 812` to `927` (`1017` to `1161 px` canonical), `art
+34 already applied | LR-K4 | game-plan/SCREENS-run.md | | Pause button (`||`) | 1834 to 1901 | 61 to 122 | 67 x 61 px; n/a (mo
+35 already applied | LR-U5 | game-plan/SCREENS-run.md | Sideways phone HUD, `UI19-4` (`2556 x 1179 px` @3x;
+36 already applied | LR-K3 | game-plan/SCREENS-run.md | Tool buttons on phones and iPad meet the touch floor (144 x 144 px on 
+37 already applied | LR-U6 | game-plan/SCREENS-run.md | the word `Skip`, bottom left), at least 144 x 144 px on both phone pic
+38 already applied | LR234 | game-plan/SCREENS-run.md | Reroll 1, Banish 1 and Hold 1; Skip has no counter.
+39 already applied | LR-U17 | game-plan/SCREENS-run.md | Keep the caption during the skippable reveal and the summary; never ad
+40 already applied | LR-U17 | game-plan/SCREENS-run.md | - First chest opening (`run.teach.first_chest`): `Skip the show any ti
+41 already applied | LR-U17 | game-plan/SCREENS-run.md | The reward is the same. Press Collect to take it.` at the first chest,
+42 already applied | LR-U18 | game-plan/SCREENS-run.md | from the behaviour card) crosswise to the carrier's strike
+43 already applied | LR-U18 | game-plan/SCREENS-run.md | begins at its new, shadowed feet.
+44 already applied | LR-U18 | game-plan/SCREENS-run.md | up to two lines at 12 pt or larger (36 px at 1179 px width).
+45 already applied | LR-U6 | game-plan/SCREENS-run.md | at the bottom left, at least 48 x 48 pt (skippable from chest 1;
+46 already applied | LR-K3 | game-plan/SCREENS-run.md | `Redraw (1)` button (dark iron with gold trim) sitting cleanly beside 
+47 already applied | LR-U22 | game-plan/SCREENS-run.md | by `Your gold can buy MIGHT.` per `LR58`)
+48 already applied | LR-K5 | game-plan/SCREENS-run.md | Inside the Banish confirmation box, Back (`Escape`, controller `B`, Ba
+49 already applied | LR-K5 | game-plan/SCREENS-run.md | Back (`Escape`, controller `B`, Back arrow, Android Back) triggers `Ca
+50 already applied | LR-T1 | game-plan/SCREENS-run.md | - Leave prompt, Back rules, and translation-ready text (`LR27`,
+51 already applied | LR-K3 | game-plan/SCREENS-run.md | place four buttons in one row (or 2 by 2 on upright phone for touch ta
+52 already applied | LR234 | game-plan/GAME-PLAN-exact-rules.md | multiplied by `skip_xp_share`, rounded down in the smallest XP unit.
+53 already applied | LR-U17 | game-plan/GAME-PLAN-text.md | | `run.teach.first_chest` | `Skip the show any time. The reward is the
+54 already applied | LR234 | game-plan/GAME-PLAN-text.md | Note on `run.teach.first_card_tools`: Skip has no counter; its helper 
+55 already applied | LR234 | game-plan/GAME-PLAN-text.md | | 86/11/1 | `skip_xp_share` of this level's experience |
+56 already applied | LR-U22 | game-plan/GAME-PLAN-text.md | | First defeat only, beside `UPGRADES`;
+57 already applied | LR-K5 | game-plan/GAME-PLAN-text.md | | `menu.common.back` | `BACK` | PROPOSAL | 90/16/1 | Visible back cont
+58 already applied | LR-T1 | game-plan/GAME-PLAN-text.md | - At Text size 125% and 150% (settings) a one-line label may wrap to t
+59 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `run.pause.tab_build` | `BUILD` | PROPOSAL (SCREENS-run Screen 12) |
+60 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `run.pause.tab_stats` | `STATS` | PROPOSAL (SCREENS-run Screen 12) |
+61 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_weapons` | `WEAPONS` | MEASURED UI16-2 | 100/12/1 | 
+62 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_armour` | `ARMOUR` | MEASURED UI8-2 | 100/12/1 | |
+63 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_dyes` | `DYES` | MEASURED UI8-2 | 100/12/1 | |
+64 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_banners` | `BANNERS` | MEASURED UI8-2 | 100/12/1 | |
+65 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_card_frames` | `CARD FRAMES` | MEASURED UI8-2 | 100/
+66 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.store.tab_horse_cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-men
+67 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_armoury` | `ARMOURY` | MEASURED UI15-1 | 100/14/1 | 
+68 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_bestiary` | `BESTIARY` | MEASURED UI15-1 | 100/14/1 
+69 already applied | LR-K7 | game-plan/GAME-PLAN-text.md | | `menu.codex.tab_achievements` | `ACHIEVEMENTS` | MEASURED UI15-1 (dr
+70 already applied | LR-K8 | game-plan/BALANCE-feel.md | - `touch_stick_sensitivity = 1.0` (range `0.6` to `1.6`; divides the s
+71 already applied | LR-K3 | game-plan/GAME-PLAN-settings.md | Every setting takes effect immediately without restarting a run.
+72 already applied | LR-K3 | game-plan/GAME-PLAN-settings.md | Tap category, drag slider, tap toggle, tap Back
+73 already applied | LR-T1 | game-plan/GAME-PLAN-settings.md | Scales live UI body and card text while preserving 48 x 48 pt touch ta
+74 already applied | LR-K10 | game-plan/BALANCE-feel.md | edge arrows for dropped chests, map shrines, and off-screen Elites onl
+75 already applied | LR-K10 | game-plan/BALANCE-feel.md | optional arrows (chests, shrines, elites) only
+76 already applied | LR-K10 | game-plan/ENEMIES-behaviours.md | controls only the informational chest, shrine and elite arrows
+77 already applied | LR-K10 | game-plan/ENEMIES-bosses.md | hides only the arrows that inform (chests, shrines, elites)
+78 already applied | LR-K10 | game-plan/GAME-PLAN-exact-rules.md | switch hides only chest, shrine and elite arrows
+79 already applied | LR-K10 | game-plan/GAME-PLAN-settings.md | edge arrows for off-screen chests, shrines and elites
+80 already applied | LR-K10 | game-plan/GAME-PLAN-settings.md | Arrows at the screen edge to chests, shrines and elites. Danger warnin
+81 already applied | LR-K10 | game-plan/GAME-PLAN-settings.md | only chest, shrine and elite information arrows can be hidden
+82 already applied | LR-K10 | game-plan/GAME-PLAN-systems.md | hides only the arrows that inform (chests, shrines, elites)
+83 already applied | LR-K10 | game-plan/GAME-PLAN-systems.md | the setting hides only chest, shrine and elite arrows
+84 already applied | LR-K10 | game-plan/GAME-PLAN-text.md | `Arrows at the screen edge to chests, shrines and elites. Danger warni
+85 already applied | LR-K10 | game-plan/SCREENS-menus.md | Guide arrows changes chest, shrine and elite arrows only
+86 already applied | LR-K10 | game-plan/SCREENS-menus.md | (`Arrows at the screen edge to chests, shrines and elites. Danger warn
+87 already applied | LR-K10 | game-plan/SCREENS-run.md | PLAN-settings.md` hides **only** chest, shrine, and elite arrows
+88 already applied | LR-K10 | game-plan/SCREENS-run.md |  D23, `DR-6`; per `LR83`, `offscreen_arrows` in `game-plan/GAME-PLAN-s
+89 already applied | LR-K10 | game-plan/SCREENS-run.md | 3, `DR-6`; per `LR83`, `offscreen_arrows` hides only chest, shrine, an
+90 already applied | LR-K10 | game-plan/SCREENS-run.md | udit grid; per `LR83`, `offscreen_arrows` hides only chest, shrine, an
+91 already applied | LR-K10 | game-plan/SCREENS-run.md | ed boss bar). Per `LR83`, `offscreen_arrows` in `game-plan/GAME-PLAN-s
+92 already applied | L6 | game-plan/SPINE.md | | 8 | LA8 | Dawnreach Terrace (PP working name) |
+93 already applied | L6 | game-plan/SPINE.md | Dawnreach Terrace: a heavenly host that has stood guard too long.
+94 already applied | L6 | references/SHEETS-PLAN.md | ### Group 2 in detail: Gloaming Glade and Dawnreach Terrace 
+95 already applied | LR-K10 | game-plan/LEAD-RULINGS.md | | LR83 | Danger warnings at the screen edge stay on | 
+96 already applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR109 | Upright phone: the row under a lord's bar | 
+97 already applied | LR-K6 | game-plan/LEAD-RULINGS.md | | LR122 | Shared confirmations and lock tips | 
+98 already applied | LR-K5 | game-plan/LEAD-RULINGS.md | | LR124 | Main menu, Back | 
+99 already applied | LR-U1 | game-plan/LEAD-RULINGS.md | | LR125 | Every screen | 
+100 already applied | LR-U3 | game-plan/LEAD-RULINGS.md | | LR126 | Measured fog, lord flags and seal badges on the maps | 
+101 already applied | LR-U20 | game-plan/LEAD-RULINGS.md | | LR127 | Outfitter tabs, catalogue order and two-moment proof | 
+102 already applied | LR-U4 | game-plan/LEAD-RULINGS.md | | LR128 | Import preview values, destructive Delete red and Pause Save
+103 already applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR140 | Upright phone boss bar | 
+104 already applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR141 | Touch floor on phones and iPad | 
+105 already applied | LR-U17 | game-plan/LEAD-RULINGS.md | | LR143 | Level-up card design | 
+106 already applied | LR-U6 | game-plan/LEAD-RULINGS.md | | LR144 | Skip cue | 
+107 already applied | LR-U5 | game-plan/LEAD-RULINGS.md | | LR147 | HUD on computer, iPad, sideways phone | 
+done: 0 applied, 107 already applied, 107 edits in all
+exit 0

@@ -1,0 +1,41 @@
+Number map (102 rows, LR231 to LR332):
+  lead     LR231 to LR237   7 rows
+  kit      LR238 to LR247   10 rows
+  bodies   LR248 to LR267   20 rows
+  strips   LR268 to LR297   30 rows
+  screens  LR298 to LR320   23 rows
+  later    LR321 to LR332   12 rows
+
+| Check | Result | Detail |
+|---|---|---|
+| row files are well formed | PASS | 102 rows in 6 groups |
+| apply.py of bodies ran | PASS | 29 edits made, 0 already applied |
+| apply.py of strips ran | PASS | 149 edits made, 0 already applied |
+| apply.py of screens ran | PASS | 107 edits made, 0 already applied |
+| pointers on LR226 and LR228 | PASS | 2 written; points to LR272 (LR-S5) |
+| pointers at the head of older rows (I13, the fourth and the fifth file of rulings): LR223, LR225, LR104, LR167, LR230, LR222, LR113, LR229, LR213, LR58 | PASS | 10 written |
+| caption lines corrected, the correction marked in the line | PASS | 2 written |
+| the lead's own plan edits (two notes in game-plan/BALANCE-feel.md, the rows of the text tools builder's list in game-plan/GAME-PLAN-text.md) | PASS | 13 edits made, 0 already applied; game-plan/GAME-PLAN-text.md: one row added after the row of `{item}` (the lines below it move down by one); game-plan/GAME-PLAN-text.md: one row added after the row of `{class}` (the lines below it move down by one) |
+| rows of the sixth group, where they come from | LIST | this folder: LR-T1, LR-T2, LR-T3, LR-T4, LR-T5, LR-T6, LR-T7, LR-T9, LR-T10, LR-T11, LR-T12; strips: LR-T8 |
+| the fit of strings by `dk.tests.check_text_real` (the plan's check of text fit from Nov 30, 2026) | PASS | exit 0; ERRORS: none; old against new: 886 fits, verdict differs in 1 |
+| the old `game-plan/model/check_text.py`, kept as the record | LIST | refused: line 528 menu.codex.tab_bestiary: 1 lines at 7 chars a line, room 68/13/1: `BESTIARY`. Taken, because the old length model counts a capital as 0.66 of the size and gives 8 capitals at 13 pt 7 characters a line; the real face sets `BESTIARY` at 64.9 pt in the true room of 68 pt (the lead, 3:18 AM MT; L15 (3) as amended) |
+| the tell key entries carry final numbers, and the JSON still parses | LIST | labels replaced by this run: references/ROUND6-tell-keys.md 53, references/ROUND6-tell-keys.json 49 |
+| the lead's files that research/round7/lead/ already holds are the lead's current copies | LIST | 1 replaced by the current copy: RULINGS-5.md; 19 already the same |
+| no placeholder left in game-plan/, references/, prompts/, PLAN.md | PASS |  |
+| the key line kept in each header of references/kit/ (revision 3.2) | LIST | references/kit/CHANGES.md:5, references/kit/KIT-PARTS.md:5, references/kit/build_kit.py:8 |
+| paths set right in the new rows (ruling I14); the row files still carry the old ones | LIST | LR248 (research/round7/reports/lead/) x1; LR251 (research/round7/reports/lead/) x1; LR261 (research/round7/reports/lead/) x1; LR262 (research/round7/reports/lead/) x1; LR263 (research/round7/reports/lead/) x1; LR264 (research/round7/reports/lead/) x1; LR265 (research/round7/reports/lead/) x1; LR267 (research/round7/reports/lead/) x1 |
+| LR numbers run from LR222 to LR332, no gap, no double | PASS | 111 rows |
+| rows stand in the order lead, kit, bodies, strips, screens, later | PASS | lead LR231 to LR237 (7), kit LR238 to LR247 (10), bodies LR248 to LR267 (20), strips LR268 to LR297 (30), screens LR298 to LR320 (23), later LR321 to LR332 (12) |
+| every new row has exactly four cells | PASS |  |
+| every new row closes with `PROPOSAL of Project Planner.` | PASS |  |
+| no long dash in a new row | PASS |  |
+| every LR cited in the new rows exists | PASS |  |
+| no final number written by hand past the kit rows | PASS |  |
+| every game-plan/, references/ or prompts/ path in the new rows exists | PASS |  |
+| paths a new ruling brings into being | LIST | game-plan/layouts/: made under LR231; no layout file is in the repo yet |
+| paths outside the repo | LIST | dk_compose/dk/tests/check_text_real.py, dk_compose/list/text_file_edits.md, dk_compose/list/text_fit.md |
+| paths under research/round7/ (the lead commits them; not failed) | LIST | 61 paths: 36 are in this checkout, 25 are not yet (list in the run report) |
+| the three scripts' own stop tests pass on a second run | PASS |  |
+| a second run of integrate.py changes nothing | PASS |  |
+
+29 checks, 0 FAIL, 9 LIST

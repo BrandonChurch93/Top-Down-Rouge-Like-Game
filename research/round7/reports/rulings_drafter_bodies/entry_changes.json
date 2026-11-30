@@ -1,0 +1,800 @@
+[
+ {
+  "entry": "EN144-1",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN3-2 cut-out vs the new EN92-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN3-2 cut-out vs the by-code EN92-2 picture, with --frame the untouched Round 5 EN92-2 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped.",
+  "proof": "owed",
+  "proof_to_run": "No by-code dummy of the second chain exists yet. Lay a flat shape of the card size on the untouched Round 5 EN92-2 and run research/round7/reports/faults_bodies_c/veteran_check_v2.py PLAIN DUMMY --frame EN92-2; the card size stands only if part reads 0.045 or more. The untouched Round 5 EN92-2 already reads 0.000 (prove_v2.json)."
+ },
+ {
+  "entry": "EN144-1",
+  "field": "pass_in",
+  "old": "EN3-2 clean cut-out (plain form, for outline)",
+  "new": "EN3-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN144-1",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN144-1",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN92-2 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN144-2",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN22-1 cut-out vs the new EN92-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN22-1 cut-out vs the by-code EN92-3 picture, with --frame the untouched Round 5 EN92-3 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN144-2",
+  "field": "pass_in",
+  "old": "EN22-1 clean cut-out (plain form, for outline)",
+  "new": "EN22-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN144-2",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN144-2",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN92-3 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN22-2 cut-out vs the new EN92-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN22-2 cut-out vs the by-code EN92-4 picture, with --frame the untouched Round 5 EN92-4 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "pass_in",
+  "old": "EN22-2 clean cut-out (plain form, for outline)",
+  "new": "EN22-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN92-4 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN144-4",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN23-2 cut-out vs the new EN92-6 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN23-2 cut-out vs the by-code EN92-6 picture, with --frame the untouched Round 5 EN92-6 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped.",
+  "proof": "owed",
+  "proof_to_run": "No by-code dummy of the crossbar with two bells exists yet. Lay a flat shape of the card size on the untouched Round 5 EN92-6 and run research/round7/reports/faults_bodies_c/veteran_check_v2.py PLAIN DUMMY --frame EN92-6; the card size stands only if part reads 0.045 or more. The untouched Round 5 EN92-6 already reads 0.000 (prove_v2.json)."
+ },
+ {
+  "entry": "EN144-4",
+  "field": "pass_in",
+  "old": "EN23-2 clean cut-out (plain form, for outline)",
+  "new": "EN23-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN144-4",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN144-4",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN92-6 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN145-1",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN24-1 cut-out vs the new EN93-1 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN24-1 cut-out vs the by-code EN93-1 picture, with --frame the untouched Round 5 EN93-1 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN145-1",
+  "field": "pass_in",
+  "old": "EN24-1 clean cut-out (plain form, for outline)",
+  "new": "EN24-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-1",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN145-1",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-1 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN145-2",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN24-2 cut-out vs the new EN93-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN24-2 cut-out vs the by-code EN93-2 picture, with --frame the untouched Round 5 EN93-2 cut-out, with --replace and the box drawn round the old head on the Round 5 picture: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN145-2",
+  "field": "pass_in",
+  "old": "EN24-2 clean cut-out (plain form, for outline)",
+  "new": "EN24-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-2",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, read on the box of the untouched Round 5 EN93-2 (saved beside the tile), never on the new figure's long side; the longer staff and the new head stand outside that size, and the whole figure's height is printed on the tile in L",
+  "ruling": "LR-B1",
+  "note": "With the target sizes the flat dummies stand 1.58 L tall (1.53 L at the floor, 1.63 L at the ceiling) against 1.35 L on the Round 5 picture (proof/head_sizes.json). The veteran test takes its scale from the Round 5 veteran, so it does not read that height; a plate or strip that takes px per L from this body takes it from the saved box (strip AT181-2 carries it)."
+ },
+ {
+  "entry": "EN145-2",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-2 cut-out is kept pixel for pixel outside the old head's marked box; inside that box the old head is erased; the new head is painted alone on its added length of staff and laid by code so that the staff joins the old staff where the old head sat. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code. A replaced head is replaced: the old head is not kept under the new one."
+ },
+ {
+  "entry": "EN145-3",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN25-1 cut-out vs the new EN93-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN25-1 cut-out vs the by-code EN93-3 picture, with --frame the untouched Round 5 EN93-3 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN145-3",
+  "field": "pass_in",
+  "old": "EN25-1 clean cut-out (plain form, for outline)",
+  "new": "EN25-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-3",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN145-3",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-3 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN25-2 cut-out vs the new EN93-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN25-2 cut-out vs the by-code EN93-4 picture, with --frame the untouched Round 5 EN93-4 cut-out, with --replace and the box drawn round the old head on the Round 5 picture: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "pass_in",
+  "old": "EN25-2 clean cut-out (plain form, for outline)",
+  "new": "EN25-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, read on the box of the untouched Round 5 EN93-4 (saved beside the tile), never on the new figure's long side; the longer staff and the new head stand outside that size, and the whole figure's height is printed on the tile in L",
+  "ruling": "LR-B1",
+  "note": "With the target sizes the flat dummies stand 1.35 L tall (1.43 L at the ceiling) against 0.99 L tall and 1.35 L wide on the Round 5 picture (proof/head_sizes.json). The veteran test takes its scale from the Round 5 veteran, so it does not read that height; a plate or strip that takes px per L from this body takes it from the saved box (strip AT181-4 carries it)."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-4 cut-out is kept pixel for pixel outside the old head's marked box; inside that box the old head is erased; the new head is painted alone on its added length of staff and laid by code so that the staff joins the old staff where the old head sat. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code. A replaced head is replaced: the old head is not kept under the new one."
+ },
+ {
+  "entry": "EN145-5",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN26-1 cut-out vs the new EN93-5 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN26-1 cut-out vs the by-code EN93-5 picture, with --frame the untouched Round 5 EN93-5 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN145-5",
+  "field": "pass_in",
+  "old": "EN26-1 clean cut-out (plain form, for outline)",
+  "new": "EN26-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-5",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN145-5",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-5 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN145-6",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN26-2 cut-out vs the new EN93-6 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN26-2 cut-out vs the by-code EN93-6 picture, with --frame the untouched Round 5 EN93-6 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped.",
+  "proof": "owed",
+  "proof_to_run": "No by-code dummy of the spoke halo exists yet. Lay a flat shape of the card size on the untouched Round 5 EN93-6 and run research/round7/reports/faults_bodies_c/veteran_check_v2.py PLAIN DUMMY --frame EN93-6; the card size stands only if part reads 0.045 or more. The untouched Round 5 EN93-6 already reads 0.000 (prove_v2.json)."
+ },
+ {
+  "entry": "EN145-6",
+  "field": "pass_in",
+  "old": "EN26-2 clean cut-out (plain form, for outline)",
+  "new": "EN26-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN145-6",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN145-6",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN93-6 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN146-1",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN32-1 cut-out vs the new EN94-1 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN32-1 cut-out vs the by-code EN94-1 picture, with --frame the untouched Round 5 EN94-1 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped.",
+  "proof": "owed",
+  "proof_to_run": "No by-code dummy of the chain loops at the hips exists yet. Lay a flat shape of the card size on the untouched Round 5 EN94-1 and run research/round7/reports/faults_bodies_c/veteran_check_v2.py PLAIN DUMMY --frame EN94-1; the card size stands only if part reads 0.045 or more. The untouched Round 5 EN94-1 already reads 0.000 (prove_v2.json)."
+ },
+ {
+  "entry": "EN146-1",
+  "field": "pass_in",
+  "old": "EN32-1 clean cut-out (plain form, for outline)",
+  "new": "EN32-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN146-1",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN146-1",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN94-1 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN146-2",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN32-2 cut-out vs the new EN94-2 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN32-2 cut-out vs the by-code EN94-2 picture, with --frame the untouched Round 5 EN94-2 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped.",
+  "proof": "owed",
+  "proof_to_run": "No by-code dummy of the outer hoop exists yet. Lay a flat shape of the card size on the untouched Round 5 EN94-2 and run research/round7/reports/faults_bodies_c/veteran_check_v2.py PLAIN DUMMY --frame EN94-2; the card size stands only if part reads 0.045 or more. The untouched Round 5 EN94-2 already reads 0.000 (prove_v2.json)."
+ },
+ {
+  "entry": "EN146-2",
+  "field": "pass_in",
+  "old": "EN32-2 clean cut-out (plain form, for outline)",
+  "new": "EN32-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN146-2",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN146-2",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN94-2 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN146-3",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN38-1 cut-out vs the new EN94-3 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN38-1 cut-out vs the by-code EN94-3 picture, with --frame the untouched Round 5 EN94-3 cut-out, with --replace and the box drawn round the old head on the Round 5 picture: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN146-3",
+  "field": "pass_in",
+  "old": "EN38-1 clean cut-out (plain form, for outline)",
+  "new": "EN38-1 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN146-3",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, read on the box of the untouched Round 5 EN94-3 (saved beside the tile), never on the new figure's long side; the longer staff and the new head stand outside that size, and the whole figure's height is printed on the tile in L",
+  "ruling": "LR-B1",
+  "note": "With the target sizes the flat dummies stand 1.60 L tall (1.56 L to 1.66 L) against 1.35 L on the Round 5 picture (proof/head_sizes.json). The veteran test takes its scale from the Round 5 veteran, so it does not read that height; a plate or strip that takes px per L from this body takes it from the saved box (strip AT182-2 carries it)."
+ },
+ {
+  "entry": "EN146-3",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN94-3 cut-out is kept pixel for pixel outside the old head's marked box; inside that box the old head is erased; the new head is painted alone on its added length of staff and laid by code so that the staff joins the old staff where the old head sat. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code. A replaced head is replaced: the old head is not kept under the new one."
+ },
+ {
+  "entry": "EN146-4",
+  "field": "test",
+  "old": "research/round6/tools/veteran_check.py EN38-2 cut-out vs the new EN94-4 cut-out at 130 px long side: part >= 0.035 and added >= lost (MEASURED by script)",
+  "new": "research/round7/reports/faults_bodies_c/veteran_check_v2.py EN38-2 cut-out vs the by-code EN94-4 picture, with --frame the untouched Round 5 EN94-4 cut-out: part >= 0.035 (the connected pieces more than 2 px outside the plain mask, each at least 0.005 of the plain area, summed) and lost_old <= 0.02; a part of 0.029 to 0.041 or a lost_old of 0.015 to 0.025 is a tie; the part is sized on a by-code dummy to read 0.045 or more before it is laid (MEASURED by script)",
+  "ruling": "LR-B1",
+  "note": "Version 2 of the veteran test: frame held, pieces summed, loss line 0.02; added >= lost is dropped."
+ },
+ {
+  "entry": "EN146-4",
+  "field": "pass_in",
+  "old": "EN38-2 clean cut-out (plain form, for outline)",
+  "new": "EN38-2 outline as a black mask on a transparent ground (plain form, for outline only; no paint is passed)",
+  "ruling": "LR-B11",
+  "note": "A painted plain cut-out leaked the plain colours into EN145-2 take 2 (robe 25.1% blue)."
+ },
+ {
+  "entry": "EN146-4",
+  "field": "keep",
+  "old": "the 1.35 L size",
+  "new": "the body at its plain elite's 1.35 L, the added part lying outside that size",
+  "ruling": "LR-B19",
+  "note": "The body is never shrunk to fit the part inside 1.35 L."
+ },
+ {
+  "entry": "EN146-4",
+  "field": "change",
+  "old": "Nothing else is repainted.",
+  "new": "Made by code: the untouched Round 5 EN94-4 cut-out is kept pixel for pixel; the part is cut from a Round 6 take or painted alone and laid by code at the size its dummy proves, under the body where it rises from behind it and over it where it replaces an end. Nothing else is repainted.",
+  "ruling": "LR-B19",
+  "note": "The way changes from generator edit to by code."
+ },
+ {
+  "entry": "EN144-2",
+  "field": "change",
+  "old": "rising at least 0.15 L above the plain back line",
+  "new": "each rising at least 0.20 L above the plain back line on a root at least 0.10 L wide",
+  "ruling": "LR-B1",
+  "note": "Dummy: 0.15 L reads 0.023; 0.20 L with 0.10 L roots reads 0.051 (faults_bodies_c prove_v2.json)."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "change",
+  "old": "each fork at least 0.15 L long (PROPOSAL)",
+  "new": "each fork at least 0.15 L long past the hex stone on a root at least 0.08 L wide (PROPOSAL)",
+  "ruling": "LR-B1",
+  "note": "Dummy: root 0.05 L reads 0.030; root 0.08 L reads 0.050 (proof/part_dummies.json)."
+ },
+ {
+  "entry": "EN145-1",
+  "field": "change",
+  "old": "about 0.25 L long",
+  "new": "at least 0.35 L long past the shell edge on a root at least 0.14 L wide",
+  "ruling": "LR-B1",
+  "note": "Dummy: 0.25 L reads 0.022 to 0.031; 0.30 L root 0.14 L reads 0.039 (tie band); 0.35 L root 0.14 L reads 0.048 (proof/part_dummies.json)."
+ },
+ {
+  "entry": "EN145-2",
+  "field": "change",
+  "old": "each arm at least 0.20 L, wider than the plain sunburst",
+  "new": "the star 0.40 L across (not under 0.35 L, not over 0.45 L), standing on a staff drawn 0.15 L longer than the Round 5 veteran's, clear above the figure; the old sunburst head goes",
+  "ruling": "LR-B1",
+  "note": "Flat dummy by code, old head erased, staff 0.15 L longer, read with --replace (proof/head_variants.json): part 0.033 at 0.30 L, 0.054 at 0.35 L, 0.077 at 0.40 L, 0.104 at 0.45 L; lost_old 0.000. The sizes are what the entry asks for; the pass line stays 0.035. The dummies prove the sizes, not the look."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "change",
+  "old": "about 0.30 L across",
+  "new": "each 0.30 L across (not under 0.30 L, not over 0.35 L), standing on a staff drawn 0.10 L longer than the Round 5 veteran's, clear of the body; the old staff head goes",
+  "ruling": "LR-B1",
+  "note": "Flat dummy by code, old head erased, staff 0.10 L longer, read with --replace (proof/head_variants.json): part 0.122 at 0.30 L, 0.170 at 0.35 L; lost_old 0.000. Smaller than 0.30 L was not measured, so 0.30 L is also the floor. The dummies prove the sizes, not the look."
+ },
+ {
+  "entry": "EN146-3",
+  "field": "change",
+  "old": "making an eight-point head at least 0.25 L across",
+  "new": "making an eight-point head 0.45 L across (not under 0.40 L, not over 0.50 L) on a staff drawn 0.15 L longer than the Round 5 veteran's, its points standing clear of the helm's horns",
+  "ruling": "LR-B1",
+  "note": "Flat dummy by code, old head erased, staff 0.15 L longer, read with --replace (proof/head_variants.json): part 0.027 at 0.35 L, 0.047 at 0.40 L, 0.070 at 0.45 L, 0.096 at 0.50 L; lost_old 0.000. This head has the least room; the dummy clears the helm and shoulder by 0.14 L (proof/head_sizes.json). The dummies prove the sizes, not the look."
+ },
+ {
+  "entry": "EN146-4",
+  "field": "change",
+  "old": "hung below the first on the chime-staff, at least 0.20 L across (PROPOSAL), hanging clear of the plain outline",
+  "new": "hung from a short arm at the head of the chime-staff, beside the first, over open air, at least 0.30 L across (PROPOSAL)",
+  "ruling": "LR-B7",
+  "note": "Dummy: 0.20 L reads 0.030; 0.25 L reads 0.042 (tie band); 0.30 L reads 0.058 (proof/part_dummies.json)."
+ },
+ {
+  "entry": "EN145-3",
+  "field": "change",
+  "old": "the tallest at least 0.25 L above the head",
+  "new": "the tallest at least 0.25 L above the head, each on a root at least 0.10 L wide",
+  "ruling": "LR-B1",
+  "note": "Dummy with 0.10 L roots reads 0.054 (faults_bodies_c prove_v2.json)."
+ },
+ {
+  "entry": "EN145-5",
+  "field": "change",
+  "old": "rising at least 0.25 L above the helm",
+  "new": "rising at least 0.25 L above the helm, each on a root at least 0.12 L wide",
+  "ruling": "LR-B1",
+  "note": "Dummy with 0.12 L roots reads 0.052 (faults_bodies_c prove_v2.json)."
+ },
+ {
+  "entry": "EN144-3",
+  "field": "test",
+  "old": "on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.",
+  "new": "on the new cut-out, with the box of the two hex stones on the wand tips passed as --exclude (the plain card of EN22-2 names it as a danger source): at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; inside that box the picture holds at least half as many danger pixels as the passed-in Round 5 veteran holds in the same box; reviewer ticks that the named part is present.",
+  "ruling": "LR-B8",
+  "note": "The card names a danger source; both takes repainted it (orange stones, blue shards, by eye). Made by code on the untouched Round 5 veteran, the source is kept by construction.",
+  "proof": "owed",
+  "proof_to_run": "Count the danger pixels in the box on the untouched Round 5 veteran with research/round6/tools/danger_check.py (with and without --exclude); the count must be over zero for the half-count line to mean anything."
+ },
+ {
+  "entry": "EN145-4",
+  "field": "test",
+  "old": "on the new cut-out: at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; reviewer ticks that the named part is present.",
+  "new": "on the new cut-out, with the box of the fan of crimson crystal shards from her left hand passed as --exclude (the plain card of EN25-2 names it as a danger source): at most 0.10% of body pixels within CIELAB dE76 20 of #CD2449 or #E63962; inside that box the picture holds at least half as many danger pixels as the passed-in Round 5 veteran holds in the same box; reviewer ticks that the named part is present.",
+  "ruling": "LR-B8",
+  "note": "The card names a danger source; both takes repainted it (orange stones, blue shards, by eye). Made by code on the untouched Round 5 veteran, the source is kept by construction.",
+  "proof": "owed",
+  "proof_to_run": "Count the danger pixels in the box on the untouched Round 5 veteran with research/round6/tools/danger_check.py (with and without --exclude); the count must be over zero for the half-count line to mean anything."
+ },
+ {
+  "entry": "EN100-1",
+  "field": "test",
+  "old": "outline overlap with Phase III at most 0.64",
+  "new": "outline overlap with the shown take of EN100-2 at most 0.64 (run when EN100-2 is shown; run again if EN100-2 changes)",
+  "ruling": "LR-B3",
+  "note": "Proved: the Round 5 pair EN35-2 against EN35-3 reads 0.710 (STATED, entry evidence), so the old fault is still reported; the two shown Round 6 takes read 0.62 (MEASURED by faults_bodies_a). The drift line stays 4 px; 4.17 px is a tie candidate (LR-B13)."
+ },
+ {
+  "entry": "EN100-2",
+  "field": "test",
+  "old": "outline overlap with Phase II at most 0.64",
+  "new": "outline overlap with the shown take of EN100-1 at most 0.64 (the pair is measured once, on the two shown takes)",
+  "ruling": "LR-B3",
+  "note": "The pair is one measure: 0.62 on the two shown takes; run again after the by-code fit of EN100-2."
+ },
+ {
+  "entry": "EN101-1",
+  "field": "test",
+  "old": "(at least one floor pixel inside it)",
+  "new": "(after a 5 x 5 closing of the padded alpha mask at 96.4 px per L, the largest single enclosed region of floor in the top 30% of the rows is at least 36 px; 30 to 42 px is a tie)",
+  "ruling": "LR-B4",
+  "note": "Proved by me on the largest region (proof/ring_scan.json, nine runs each): Round 5 EN36-4 reads 0, EN90-4 reads 0 (both fail); take 1 reads 45 to 56, take 2 reads 92 to 110. The 3 x 3 closing first adopted fails its proof (EN36-4 reads 31). 36 px is a hole 6 px across at game size; no reader test of the smallest hole seen (UNKNOWN)."
+ },
+ {
+  "entry": "EN142-1",
+  "field": "test",
+  "old": "outline IoU against the new EN36-4 at the same height 0.90 or more (same body)",
+  "new": "outline IoU against the shown take of EN101-1, on the rows below the halo post, both at the plain body scale (frame held), 0.90 or more (same body)",
+  "ruling": "LR-B6",
+  "note": "No edit that keeps EN90-4 can reach 0.90 on the whole figure at equal height (0.672 measured by faults_bodies_c).",
+  "proof": "owed",
+  "proof_to_run": "Run the rows-below-the-halo IoU twice: untouched EN90-4 against the shown EN101-1 take (must read 0.90 or more, since the bodies are the same), and EN90-4 against EN36-1 the Acolyte (must fail). Tool: terrace_plate.py pair with a row cut, not yet written."
+ },
+ {
+  "entry": "EN142-1",
+  "field": "keep",
+  "old": "pose, facing, outline.",
+  "new": "pose, facing, and the body outline below the halo.",
+  "ruling": "LR-B6",
+  "note": "The Change (the halo) wins over the general Keep (LR228)."
+ },
+ {
+  "entry": "EN142-1",
+  "field": "change",
+  "old": "Only the halo, made to the new EN36-4",
+  "new": "By code: only the halo, cut from the shown take of EN101-1, tinted to pale ivory by one stated hue shift that keeps lightness, and set on the untouched EN90-4 at the same body scale, to the new EN36-4",
+  "ruling": "LR-B6",
+  "note": "Way changes from edit to by code; waits on EN101-1 (LR-B9)."
+ },
+ {
+  "entry": "EN108-1",
+  "field": "test",
+  "old": "wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L torso",
+  "new": "core box (marked by the author on the cut-out, head to rump or tail root, no wings, tail, crest or cargo; saved beside the tile; confirmed by a reviewer) scaled by code to 1.60 L (1.50 L to 1.70 L); the whole figure longest side printed in L and written on the card as drawn; 2.40 L is not a gate",
+  "ruling": "LR-B5",
+  "note": "Wingspan is not measured on a side view.",
+  "proof": "owed",
+  "proof_to_run": "Mark the core box on the shown take and on the Round 5 picture the entry follows; run the size by code on both. The contact board of the land (the Skylord beside its lord at game size) goes to the lead before the size is final."
+ },
+ {
+  "entry": "EN106-2",
+  "field": "test",
+  "old": "full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core",
+  "new": "core box (marked by the author on the cut-out, head to rump or tail root, no wings, tail, crest or cargo; saved beside the tile; confirmed by a reviewer) scaled by code to 1.60 L (1.50 L to 1.70 L); the whole figure longest side printed in L and written on the card as drawn; 2.40 L is not a gate",
+  "ruling": "LR-B5",
+  "note": "Wingspan is not measured on a side or three-quarter view.",
+  "proof": "owed",
+  "proof_to_run": "Mark the core box on the shown take and on the Round 5 picture the entry follows; run the size by code on both. The contact board of the land (the Skylord beside its lord at game size) goes to the lead before the size is final."
+ },
+ {
+  "entry": "EN110-2",
+  "field": "test",
+  "old": "full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core",
+  "new": "core box (marked by the author on the cut-out, head to rump or tail root, no wings, tail, crest or cargo; saved beside the tile; confirmed by a reviewer) scaled by code to 1.60 L (1.50 L to 1.70 L); the whole figure longest side printed in L and written on the card as drawn; 2.40 L is not a gate",
+  "ruling": "LR-B5",
+  "note": "Wingspan is not measured on a side or three-quarter view.",
+  "proof": "owed",
+  "proof_to_run": "Mark the core box on the shown take and on the Round 5 picture the entry follows; run the size by code on both. The contact board of the land (the Skylord beside its lord at game size) goes to the lead before the size is final."
+ },
+ {
+  "entry": "EN113-1",
+  "field": "test",
+  "old": "full wingspan 2.30 L to 2.50 L around a 1.50 L to 1.70 L core",
+  "new": "core box (marked by the author on the cut-out, head to rump or tail root, no wings, tail, crest or cargo; saved beside the tile; confirmed by a reviewer) scaled by code to 1.60 L (1.50 L to 1.70 L); the whole figure longest side printed in L and written on the card as drawn; 2.40 L is not a gate",
+  "ruling": "LR-B5",
+  "note": "Wingspan is not measured on a side or three-quarter view.",
+  "proof": "owed",
+  "proof_to_run": "Mark the core box on the shown take and on the Round 5 picture the entry follows; run the size by code on both. The contact board of the land (the Skylord beside its lord at game size) goes to the lead before the size is final."
+ },
+ {
+  "entry": "EN114-3",
+  "field": "test",
+  "old": "Core torso measures 1.50 L to 1.70 L long while full wingspan reaches 2.30 L to 2.50 L",
+  "new": "Core box (marked by the author on the cut-out, head to rump or tail root, no wings, tail, crest or cargo; saved beside the tile; confirmed by a reviewer) scaled by code to 1.60 L (1.50 L to 1.70 L); the whole figure longest side printed in L and written on the card as drawn; 2.40 L is not a gate",
+  "ruling": "LR-B5",
+  "note": "Wingspan is not measured on a side or three-quarter view.",
+  "proof": "owed",
+  "proof_to_run": "Mark the core box on the shown take and on the Round 5 picture the entry follows; run the size by code on both. The contact board of the land (the Skylord beside its lord at game size) goes to the lead before the size is final."
+ },
+ {
+  "entry": "EN106-2",
+  "field": "test",
+  "old": "camo_de12_pct <= 10% on LA2",
+  "new": "camo_de12_pct <= 10% on LA2, both measured without the marked box of the black deadfall log (nothing else is left out)",
+  "ruling": "LR-B12",
+  "note": "Proved in part by me (proof/camo_exclude.json): the Round 5 Owl EN44-3 still fails with the log left out (18.8%, grey 0.446). Take 2 with the log out passes grey (0.523) and still fails camouflage (15.7%; 15.3% after gamma 0.9): the fault stays on camouflage alone. The outer 2 px is not left out: it is 15% of the body and lifts grey from 0.479 to 0.525 with no pixel changed."
+ },
+ {
+  "entry": "EN106-2",
+  "field": "change",
+  "old": "in moon-pale silver and charcoal-barred plumage",
+  "new": "in moon-pale silver plumage with pale silver-grey barring (no charcoal or other dark bars on the feathers)",
+  "ruling": "LR-B12",
+  "note": "The next way is one generator edit of take 2: the dark bars on the feathers painted as pale silver-grey barring, the outline held by a mask. Not a gamma lift: after gamma 0.9 the share reads 14.5% to 17.2%, still over 10%. The card (game-plan/ENEMIES-bosses.md line 710) says moon-pale."
+ },
+ {
+  "entry": "EN102-3",
+  "field": "test",
+  "old": "(3) the helm wing tips pass behind the shoulder line",
+  "new": "(3) the helm wing tips end behind the centre of the rear shoulder plate",
+  "ruling": "LR-B20",
+  "note": "Reworded tick (needs_ruling question 13). Old EN38-5 still fails lines (1) 0.46 and (2) 0.42 as the entry states, so the old fault is still reported.",
+  "proof": "owed",
+  "proof_to_run": "A reviewer ticks line (3) on take 2 at game size and at 200%; on take 2 the tips end about 3 px short of the plate back edge at game size."
+ },
+ {
+  "entry": "EN119-1",
+  "field": "test",
+  "old": "At 148 px count two mounted wing pairs; between the outer ends of primary and extra wings, require at least one 2 px by 8 px floor slit per visible side.",
+  "new": "At 148 px, in profile, count three or more wing blades on the near side, the lowest smaller and ragged; between the outer ends of the primary and the extra blades, at least one 2 px by 8 px floor slit.",
+  "ruling": "LR-B20",
+  "note": "Two full pairs cannot be counted in profile. Waits on EN108-1 (LR-B9).",
+  "proof": "owed",
+  "proof_to_run": "Count the near-side blades on Round 5 EN67-1 by the same rule: it must count fewer than three or show no slit. If it passes, the line is void."
+ },
+ {
+  "entry": "EN129-1",
+  "field": "test",
+  "old": "At 148 px trace four separate ring paths on the staff, count two new tabs and find a 2 px open crescent for at least 8 px of the new ring's arc, outside its tabs. Count zero new head halos.",
+  "new": "At 148 px the ring cluster on the staff is at least 1.3 times as wide at its widest span as plain EN40-2's cluster at the same body scale; a 2 px open crescent runs for at least 8 px of the new ring's arc, outside its tabs; two tabs are counted on the full-size picture. Count zero new head halos.",
+  "ruling": "LR-B20",
+  "note": "Four separate paths cannot be traced at 148 px.",
+  "proof": "owed",
+  "proof_to_run": "Measure the cluster span on Round 5 EN77-2 and on take 2 against EN40-2 at one body scale: EN77-2 must read under 1.3 and a by-code dummy with one more ring must read 1.3 or more."
+ },
+ {
+  "entry": "LB10-2",
+  "field": "test",
+  "old": "Reviewer marks the antler base and the higher shoulder; code checks the antler base is lower on screen than the shoulder top.",
+  "new": "Reviewer marks the top of the antler tips and the top of the higher shoulder; code checks that (antler tip top to shoulder top) divided by the figure height H is at most EN59-2's share plus 0.03, and under LB10-1's share.",
+  "ruling": "LR-B20",
+  "note": "An antler base under the shoulder top cannot be drawn on a lowered head seen from behind.",
+  "proof": "owed",
+  "proof_to_run": "Place the marks on EN59-2, LB10-1, Round 5 LB2-3 and take 1; LB2-3 must fail and a by-code dummy (LB2-3 with the head box moved down) must pass."
+ },
+ {
+  "entry": "EN106-1",
+  "field": "test",
+  "old": "Hough/line fit on bowstring pixels between bow tips and drawing fingers has max perpendicular deviation <= 3 px with zero string segment behind the upper arm",
+  "new": "The bowstring is laid by code: one straight line from the tagged upper bow tip to the tagged lower bow tip, in front of the bow arm, 1.5 game px wide at 96.4 px per L (about 13 px at full size), pale, its colour sampled from the body own string, a dark edge a quarter of the width each side; any painted string crossing floor is erased by code first; a reviewer ticks the two tip tags and that no string shows behind the upper arm",
+  "ruling": "LR-B14",
+  "note": "A line laid by code needs no line fit; the old picture EN44-1 keeps its fault (kinked V string behind the bicep) by the tick."
+ },
+ {
+  "entry": "EN106-1",
+  "field": "change",
+  "old": "running from the upper bow tip through the right drawing fingers to the lower bow tip in front of the bow arm",
+  "new": "running from the upper bow tip to the lower bow tip in front of the bow arm (rest pose; the string passes through the drawing fingers only on a picture where the hand draws), laid by code",
+  "ruling": "LR-B14",
+  "note": "Rest pose: tip to tip."
+ },
+ {
+  "entry": "EN117-1",
+  "field": "test",
+  "old": "each running from an upper tip via the draw hand to its own lower tip",
+  "new": "each running straight from an upper tip to its own lower tip in the rest pose (via the draw hand only on the attack strip), both laid by code",
+  "ruling": "LR-B14",
+  "note": "Waits on EN106-1 (LR-B9)."
+ },
+ {
+  "entry": "EN117-1",
+  "field": "change",
+  "old": "both strings drawing into the right hand",
+  "new": "both strings straight from tip to tip in the rest pose, laid by code; they draw into the right hand on the attack strip only",
+  "ruling": "LR-B14",
+  "note": "Rest pose: tip to tip."
+ },
+ {
+  "entry": "EN99-1",
+  "field": "change",
+  "old": "Give the spiral face a 1.5 L span at 1.85 L boss scale, about 0.4 L thickness and a taper into the narrow grip end.",
+  "new": "The slab is one prop, painted once, alone, as a cut-out with its shadow (look: the slab of AT136-1 take 1 m2), and placed by code at card size: a box 1.50 L long, 1.00 L tall and 0.40 L thick, the two spirals on one 1.50 L by 1.00 L face, the silver-birch-root grip on one short end, outside the 1.50 L.",
+  "ruling": "LR-B16",
+  "note": "One prop for EN99-1, EN126-1 and AT136-1."
+ },
+ {
+  "entry": "EN99-1",
+  "field": "test",
+  "old": "measure the widest span of the unforeshortened spiral face on the stone layer: its width divided by the drawn body length (excluding the stone) is 0.81 within 0.05, targeting 1.5 L. Confirm about 0.4 L thickness and a chest-high slab tapering to the grip.",
+  "new": "measure the slab prop as placed by code: the long side of its spiral face divided by the drawn body length (excluding the stone) is 0.81 within 0.05 (0.76 to 0.86), targeting 1.50 L; the short side of the face divided by the long side is 0.60 to 0.72, targeting 1.00 L; the grip lies outside the 1.50 L. A reviewer ticks the join of hand and grip at game size and at 200% (LR-B15).",
+  "ruling": "LR-B16",
+  "note": "Take 2 drew the stone 280 by 730 px, 0.427 of the body length: half the card size.",
+  "proof": "owed",
+  "proof_to_run": "Run the two ratios on Round 5 EN33-1 take 2 (must fail: its club is not the card slab) and on a by-code dummy (a grey box of 1.50 by 1.00 L laid on the shown take; must pass)."
+ },
+ {
+  "entry": "EN126-1",
+  "field": "change",
+  "old": "two copies of the picked plain slab, each 1.5 L across its spiral face",
+  "new": "two copies, placed by code, of the one slab prop of EN99-1 (LR-B16: face 1.50 L by 1.00 L, 0.40 L thick)",
+  "ruling": "LR-B16",
+  "note": "Waits on EN99-1 (LR-B9)."
+ },
+ {
+  "entry": "EN96-1",
+  "field": "change",
+  "old": "Broaden and darken the solid root-basket only",
+  "new": "By code on take 2: darken the root-basket only (rows 60% to 100% of the tight body, pixels of grey under 0.55 and alpha 192 or more) by one factor, the mildest of 0.90, 0.80 and 0.70 that reads 23 px clear of the tie band; no stretch",
+  "ruling": "LR-B17",
+  "note": "Take 2 reads 20.0 px against 23. The factor is written on the tile.",
+  "proof": "owed",
+  "proof_to_run": "Run glade_check.py on take 2 at each factor; the tie band of the dark-support line is UNKNOWN and is measured first (LR-B13). Show the darkened and undarkened takes side by side on the amber patch at game size and at 200%; a reviewer ticks the weave. If 0.70 does not reach the line, the line goes to the lead with both pictures."
+ },
+ {
+  "entry": "EN140-4",
+  "field": "change",
+  "old": "After the plain form is picked, carry over its new widened dark basket and four hooked/splayed feet.",
+  "new": "After the plain form EN96-1 has passed (until then this tile waits): a generator edit on the passed plain, colours only, with the same basket factor applied by code afterwards. Carry over its dark basket and four hooked/splayed feet unchanged.",
+  "ruling": "LR-B17",
+  "note": "Waits on EN96-1 (LR-B9); no repaint of caps, stems or basket by code (LR-B10)."
+ },
+ {
+  "entry": "EN109-1",
+  "field": "test",
+  "old": "Commander body crown-to-boot height measures 1.65 L to 1.75 L while boathook-and-lantern rises to 2.20 L to 2.40 L above the boots",
+  "new": "Commander body crown-to-boot height is set by code at 1.75 L (1.65 L to 1.75 L), the boathook-and-lantern then rising to 2.20 L to 2.40 L above the boots (2.219 L on take 2)",
+  "ruling": "LR-B18",
+  "note": "The hook reads 2.156 L at a 1.70 L body; at 1.75 L it is inside the line."
+ },
+ {
+  "entry": "EN136-2",
+  "field": "change",
+  "old": "Restore the reserved #CD2449 crimson-crystal danger colour on the raised javelin spearhead to match EN18-4.",
+  "new": "By code on the untouched EN84-4: recolour the spearhead box only to the reserved #CD2449 crimson by one stated hue shift that keeps each pixel lightness, to match EN18-4; every pixel outside the box equals EN84-4.",
+  "ruling": "LR-B10",
+  "note": "The Round 5 tile already read pair_grey 38.5% and failed only for 0 crimson px on the tip."
+ }
+]

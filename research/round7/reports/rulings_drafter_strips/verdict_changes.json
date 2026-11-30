@@ -1,0 +1,1156 @@
+[
+ {
+  "pic": "AT169-1_m1_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Laid at the entry's 1.0 s, 0.55 s and 18 L/s; the kit S4 numbers govern. Laid again with px per L from the Wyrm's body; caption `Tell 1.2 s`.",
+  "ruling": "LR-S1",
+  "also": [
+   "LR-S14"
+  ]
+ },
+ {
+  "pic": "AT169-1_m1a_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Laid at the entry's 1.0 s, 0.55 s and 18 L/s; the kit S4 numbers govern. Laid again with px per L from the Wyrm's body; caption `Strike, at most 1.2 s`.",
+  "ruling": "LR-S1",
+  "also": [
+   "LR-S14"
+  ]
+ },
+ {
+  "pic": "AT169-1_m2_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Laid at the entry's 1.0 s, 0.55 s and 18 L/s; the kit S4 numbers govern. Laid again with px per L from the Wyrm's body; caption `Strike, at most 1.2 s`.",
+  "ruling": "LR-S1",
+  "also": [
+   "LR-S14"
+  ]
+ },
+ {
+  "pic": "AT178-3_m3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The second stone is down at K3; the card brings it down at K5. Edit joined inside a mask (LR228, way iii): the stone is put back in the air, nothing else changes.",
+  "ruling": "LR-S2"
+ },
+ {
+  "pic": "AT178-3_m4",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The second stone is down at K3; the card brings it down at K5. Edit joined inside a mask (LR228, way iii): the stone is put back in the air, nothing else changes.",
+  "ruling": "LR-S2"
+ },
+ {
+  "pic": "AT140-2_m1",
+  "take": 4,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The lane is not the card's 4.80 L; the test never measured its length. Laid again at 4.80 by 1.90 L with the 2.0 L ring at its end.",
+  "ruling": "LR-S5"
+ },
+ {
+  "pic": "AT140-2_m2",
+  "take": 4,
+  "from": "pass",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The landing moment's body stands where the long lane ended. The body is drawn onto the picture that carries the card-size lane and ring.",
+  "ruling": "LR-S5",
+  "also": [
+   "LR-S17",
+   "LR-S13"
+  ]
+ },
+ {
+  "pic": "AT135-2_m1",
+  "take": 4,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Same G3 card. Its lane was read at about 5.19 L against 4.80 L (drafter's reading, not checked on the picture); measure the length; if over 5% off, lay again as AT140-2. The decisions file does not name this picture.",
+  "ruling": "LR-S5"
+ },
+ {
+  "pic": "AT135-2_m2",
+  "take": 4,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Same G3 card. Its lane was read at about 5.19 L against 4.80 L (drafter's reading, not checked on the picture); measure the length; if over 5% off, lay again as AT140-2. The decisions file does not name this picture.",
+  "ruling": "LR-S5"
+ },
+ {
+  "pic": "AT135-1_m2b",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "The third lunge was painted 3.3 L long against the card's 2.25 L. Measure the body against the end of lane 3 as laid by code; over 0.25 L, the moment is drawn again.",
+  "ruling": "LR-S20",
+  "also": [
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT140-1_m2b",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "The third lunge was painted 3.3 L long against the card's 2.25 L. Measure the body against the end of lane 3 as laid by code; over 0.25 L, the moment is drawn again.",
+  "ruling": "LR-S20",
+  "also": [
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT112-2_plate1",
+  "take": 3,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The crescent stands at 40% and 60%; the fill rule gives 26.7% and 53.3%.",
+  "ruling": "LR-S7",
+  "also": [
+   "LR-S8"
+  ]
+ },
+ {
+  "pic": "AT93-2_m1_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The tell's fill is off the rule (the moment's time over the tell) by more than 5 points. Laid again.",
+  "ruling": "LR-S8"
+ },
+ {
+  "pic": "AT93-2_m2_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The tell's fill is off the rule (the moment's time over the tell) by more than 5 points. Laid again.",
+  "ruling": "LR-S8"
+ },
+ {
+  "pic": "AT93-2_m3_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The tell's fill is off the rule (the moment's time over the tell) by more than 5 points. Laid again.",
+  "ruling": "LR-S8"
+ },
+ {
+  "pic": "AT108-3_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "The middle tell moments' fills are read against the rule; where one is off by more than 5 points the plate is laid again.",
+  "ruling": "LR-S8"
+ },
+ {
+  "pic": "AT108-3_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "The middle tell moments' fills are read against the rule; where one is off by more than 5 points the plate is laid again.",
+  "ruling": "LR-S8"
+ },
+ {
+  "pic": "AT141-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The moving front is 20 px deep; the lords file gives 0.7 L. Laid again. It stays as a listed test companion (LR-S22).",
+  "ruling": "LR-S9",
+  "also": [
+   "LR-S22"
+  ]
+ },
+ {
+  "pic": "AT151-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The lance front is 0.50 L deep; the lords file gives 0.7 L. Laid again, with the gate at the top.",
+  "ruling": "LR-S9",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT151-1_m2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The mark's lance front is 0.50 L deep; the lords file gives 0.7 L. The mark is laid again; the drawn body stands.",
+  "ruling": "LR-S9"
+ },
+ {
+  "pic": "AT157-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The moving head is 0.60 L deep; the lords file gives 0.7 L. Laid again, with the gate at the top.",
+  "ruling": "LR-S9",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT152-3_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "tie",
+  "route": "stands",
+  "why": "14 degrees against 13 is a tie (LR229, point 2). It stands unless it draws the gate at the bottom; then it is mirrored by code (LR-S10).",
+  "ruling": "LR-S9",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT151-3_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT152-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT152-2_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT153-1_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT157-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT157-3_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT157-4_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT158-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT158-2_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT158-3_plate1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT159-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Look for the gate or a mark placed from it. Gate at the bottom: mirrored top to bottom by code. No gate drawn: stands.",
+  "ruling": "LR-S10"
+ },
+ {
+  "pic": "AT93-1_m6",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "The faint Cone was painted by the generator. It is covered (LR226, point 1) and laid by code from the card's numbers.",
+  "ruling": "LR-S13"
+ },
+ {
+  "pic": "AT136-1_m1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "compose",
+  "why": "The slab changes size from moment to moment. Composed: the body of take 2 and the one slab (1.50 by 1.00 by 0.40 L) placed by code; the join at the hand as LR-B10; the lee laid after.",
+  "ruling": "LR-S15",
+  "also": [
+   "LR-B10"
+  ]
+ },
+ {
+  "pic": "AT136-1_m2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "compose",
+  "why": "The slab changes size from moment to moment. Composed: the body of take 2 and the one slab (1.50 by 1.00 by 0.40 L) placed by code; the join at the hand as LR-B10; the lee laid after.",
+  "ruling": "LR-S15",
+  "also": [
+   "LR-B10"
+  ]
+ },
+ {
+  "pic": "AT136-1_m3",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "compose",
+  "why": "The slab changes size from moment to moment. Composed: the body of take 2 and the one slab (1.50 by 1.00 by 0.40 L) placed by code; the join at the hand as LR-B10; the lee laid after.",
+  "ruling": "LR-S15",
+  "also": [
+   "LR-B10"
+  ]
+ },
+ {
+  "pic": "AT136-1_m4",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "compose",
+  "why": "The slab changes size from moment to moment. Composed: the body of take 2 and the one slab (1.50 by 1.00 by 0.40 L) placed by code; the join at the hand as LR-B10; the lee laid after.",
+  "ruling": "LR-S15",
+  "also": [
+   "LR-B10"
+  ]
+ },
+ {
+  "pic": "AT142-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT143-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT144-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-1_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-2_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-2_plate3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT145-2_plate4",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-1_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-1_plate3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-1_plate4",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-2_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-2_plate3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-2_plate4",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT146-2_plate5",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT147-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT147-1_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT147-1_plate3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT147-1_plate4",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT148-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT148-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT148-2_plate2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT148-2_plate3",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT149-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT149-2_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT150-1_plate1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Not in LR164's form (squashed, or with no rim and no upright-phone box). Laid again by the tool that made AT151 to AT159; the squashed plate is retired.",
+  "ruling": "LR-S16",
+  "also": [
+   "LR-S10"
+  ]
+ },
+ {
+  "pic": "AT116-1_m2",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Failed 67 px against 60 px. Scored again in L: midpoint of the forepaws within 0.5 L of the tip of the card-size lane.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT116-1_m3",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Splayed paws cannot both sit in one 60 px circle. Scored again in L against the accepted m2.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT100-4_m8",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "The test took a fraction between two body centres that nearly coincide. Scored again: body-box centre in the lane, long axis within 15 degrees.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT151-1_m3",
+  "take": 3,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "21 px short on a line with no tolerance. Scored again: heel within 0.25 L of the locked stop. Take 3 is take 2 with an overlay; the body is the same.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT162-3_m1",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "50.3 px on a line with no tolerance. Scored again at 0.5 L. The helper reads the place and the zoom as wrong, so this is most likely drawn again as an edit of m3 take 2.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT162-3_m2",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "23.4 px on a line with no tolerance. Scored again at 0.5 L.",
+  "ruling": "LR-S17"
+ },
+ {
+  "pic": "AT132-2_m1a",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again in L: lead paw within 0.5 L of the end of lane 1, lanes on. The helper reads the place as wrong, so this is most likely drawn again as an edit on the lanes.",
+  "ruling": "LR-S17",
+  "also": [
+   "LR-S13",
+   "LR-S18"
+  ]
+ },
+ {
+  "pic": "AT132-2_m1b",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again in L: lead paw within 0.5 L of the end of lane 2, lanes on. The helper reads the place as wrong, so this is most likely drawn again as an edit on the lanes.",
+  "ruling": "LR-S17",
+  "also": [
+   "LR-S13",
+   "LR-S18"
+  ]
+ },
+ {
+  "pic": "AT123-1_m1a",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Failed a stricter sort than the entry words (3 of 3 on bare bodies). The lanes are laid by code, then the entry's own tick by one reviewer.",
+  "ruling": "LR-S18",
+  "also": [
+   "LR-S12",
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT123-1_m1b",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Failed a stricter sort than the entry words (3 of 3 on bare bodies). The lanes are laid by code, then the entry's own tick by one reviewer.",
+  "ruling": "LR-S18",
+  "also": [
+   "LR-S12",
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT126-1_m1a",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Failed a stricter sort than the entry words (3 of 3 on bare bodies). The lanes are laid by code, then the entry's own tick by one reviewer.",
+  "ruling": "LR-S18",
+  "also": [
+   "LR-S12",
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT126-1_m1b",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Failed a stricter sort than the entry words (3 of 3 on bare bodies). The lanes are laid by code, then the entry's own tick by one reviewer.",
+  "ruling": "LR-S18",
+  "also": [
+   "LR-S12",
+   "LR-S17"
+  ]
+ },
+ {
+  "pic": "AT133-1_m4",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Take 1 has the column wedged upright as the Change asks and failed only the struck line. Take 1 becomes the shown take and gets the blind sort as worded.",
+  "ruling": "LR-S19",
+  "also": [
+   "LR-B11"
+  ],
+  "shown_take_becomes": 1
+ },
+ {
+  "pic": "PL-PR15",
+  "take": 1,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "The downdraft (PR15-5) and the dig swirl (PR15-4) are drawn again as things, then the board is composed by code with take 2's rope. The swirl is a loose spiral of flying sand with no ring edge; the LA4 card's words are changed to match.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR15_plate1",
+  "take": 1,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Crop of the board; laid again with it.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR17",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "The heat wedge (PR17-2) and the aura (PR17-5) are drawn again as things, then the board is composed by code. The aura is separated segments in two states, amber and ash grey, side by side; the LA6 card's words are changed to match.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR17_plate1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Crop of the board; laid again with it.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR20",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "The Watch hand (PR20-6) is drawn again as one inlaid hand, wall to wall; the Compass keeps take 1's inlay with no dark outline; then composed by code.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR20_plate1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Crop of the board; laid again with it.",
+  "ruling": "LR-S24",
+  "also": [
+   "LR-S23"
+  ]
+ },
+ {
+  "pic": "PL-PR19",
+  "take": 1,
+  "from": "terminal",
+  "to": "pass",
+  "route": "stands",
+  "why": "Passed the danger sort and failed only on names; the names line is struck. The shadow cell (PR19-4) is still drawn again under LR-S24 as a new take: its head is the shadow of the Hob's head and ears with separated silver glints; the LA7 card's words are changed to match.",
+  "ruling": "LR-S25",
+  "also": [
+   "LR-S24"
+  ]
+ },
+ {
+  "pic": "PL-PR19_plate1",
+  "take": 1,
+  "from": "terminal",
+  "to": "pass",
+  "route": "stands",
+  "why": "Crop of the board; same.",
+  "ruling": "LR-S25",
+  "also": [
+   "LR-S24"
+  ]
+ },
+ {
+  "pic": "PL-PR21",
+  "take": 2,
+  "from": "terminal",
+  "to": "pass",
+  "route": "stands",
+  "why": "Passed the danger sort and failed only on names; the names line is struck.",
+  "ruling": "LR-S25"
+ },
+ {
+  "pic": "PL-PR21_plate1",
+  "take": 2,
+  "from": "terminal",
+  "to": "pass",
+  "route": "stands",
+  "why": "Crop of the board; same.",
+  "ruling": "LR-S25"
+ },
+ {
+  "pic": "AT170-1_m2",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines. Its 3:2 shape is no fault.",
+  "ruling": "LR-S27",
+  "also": [
+   "LR-S28"
+  ]
+ },
+ {
+  "pic": "AT170-1_m2a",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT170-1_m3",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT171-1_m3",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT172-1_m2a",
+  "take": 3,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT173-1_m2a",
+  "take": 3,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT168-1_m1a",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT175-1_m4",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Scored again under LR226 (6) with the two added lines (torso length within 10%; the tick `same floor painting, same view`).",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT171-1_m1a",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Its lane is laid by code first, then it is scored again under LR226 (6) with the two added lines.",
+  "ruling": "LR-S27",
+  "also": [
+   "LR-S13"
+  ]
+ },
+ {
+  "pic": "AT172-2_m3",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The sceptre changed hands. Stays a fault.",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT108-3_m5",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The gargoyle is about 1.9 times the strip's size on a new floor: a fault under the two added lines. Edit on Round 5 m12's markless floor.",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT108-3_m10",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The gargoyle is about 1.9 times the strip's size on a new floor: a fault under the two added lines. Edit on Round 5 m12's markless floor.",
+  "ruling": "LR-S27"
+ },
+ {
+  "pic": "AT111-1_m4",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Passes under LR226 (6); the halberd line that failed it is struck (a halberd with its butt on the ground stands taller than he does). The new line's proof is owed.",
+  "ruling": "LR-S29"
+ },
+ {
+  "pic": "AT111-1_m5",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "The two helpers were painted as four-legged beasts; the card calls two Battering Rammers. Edit of take 1 with the Battering Rammer cut-out passed in.",
+  "ruling": "LR-S29"
+ },
+ {
+  "pic": "AT152-3_m2_c",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "join",
+  "why": "The by-code removal left part of the old mark. Floor painted back on a copy and copied in only inside the old mark's footprint widened 8 px, less the body's matte; then the marks are laid.",
+  "ruling": "LR-S30"
+ },
+ {
+  "pic": "AT152-3_m3_c",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "join",
+  "why": "The by-code removal left part of the old mark. Floor painted back on a copy and copied in only inside the old mark's footprint widened 8 px, less the body's matte; then the marks are laid.",
+  "ruling": "LR-S30"
+ },
+ {
+  "pic": "AT96-3_m4_c",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "join",
+  "why": "A stub and the right strand of the old mark are left. The 0.22 L hit disc is laid first; if it covers the stub, only the right strand needs the painted-back take.",
+  "ruling": "LR-S30"
+ }
+]

@@ -277,7 +277,7 @@ Why these counts: D16. Exact rules for each tool: exact rules C1 to C6.
 - Each elite drops one when killed. Each middle boss drops one. The last boss drops none; it pays the clear bonus.
 - So a level offers at most six chests (levels 1 and 2) or seven (levels 3 to 10). These are the most a level can give, not a promise: an elite that is never killed gives none (D20, LR32).
 - When the middle boss is a Runner, its chest is the war chest, only if caught: 3 or 5 items, never 1 (`war_chest_odds`), the stronger Runner's always 5 (`runner.dread_chest`), plus `war_chest_gold` (LR66). It replaces that boss's chest. The escape clock does not run while the Runner cannot be hit (LR63). If it escapes it leaves by the gate farthest from the knight; the escape pays no chest and no gold pile, the ring breaks into gems worth half a middle boss's payment (`runner.escape_payout_levels`), and coins it spilled that are still on the ground stay to be picked up (LR32; exact rules F3).
-- A chest opens when touched. Left on the ground it waits, so a player can ride round it until an evolution is ready. An off-screen arrow points to it (D23). The off-screen arrows setting hides only the arrows that inform (chests, shrines, elites); the chevrons for an attack starting off screen, the marker for a boss, lord or Runner and the Runner's gate marks are always on (LR83).
+- A chest opens when touched. Left on the ground it waits, so a player can ride round it until an evolution is ready. An off-screen arrow points to it (D23). The off-screen arrows setting hides only the arrows that inform (chests, elites); the chevrons for an attack starting off screen, the marker for a boss, lord or Runner and the Runner's gate marks are always on (LR83).
 
 ### What a chest pays
 
@@ -586,7 +586,7 @@ Every setting with its default, what Reduce Motion changes, the two colour sets 
 - Reduce Motion is read from the device from the first frame, and Settings opens from the Title's gear before any fight (LR28).
 - Blood is on by default, and its off switch turns sprays to dust with the same signal (D50). The thin health bar under the mount is on by default, with a switch (LR10).
 - Danger marks: the shape says where and the motion inside it says when (LR17, `ENEMIES-behaviours.md`). Every mark keeps its shape, so colour is never the only signal; there are two colour sets (D49).
-- Off-screen arrows: the setting hides only chest, shrine and elite arrows; attack-entry chevrons, the boss, lord and Runner marker and the Runner's gate marks are always on (LR83).
+- Off-screen arrows: the setting hides only chest and elite arrows; attack-entry chevrons, the boss, lord and Runner marker and the Runner's gate marks are always on (LR83).
 - Comfort: effect brightness for weapons, explosions and mutations (`vfx_brightness_pct`, LR86); screen shake; flashing On, Reduced or Off; damage numbers; text size (D49).
 - Mouse steering and mouse facing can be on one at a time (D4); right-stick facing is optional.
 - Every menu can be walked with keys or the D-pad, and Back is always Escape or controller B; on the card and chest screens Back does nothing (D51; exact rules C6 and I4).

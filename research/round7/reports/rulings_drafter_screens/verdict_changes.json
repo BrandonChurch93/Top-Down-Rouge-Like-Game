@@ -1,0 +1,352 @@
+[
+ {
+  "pic": "UI67-3_m3_c",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "compose",
+  "why": "The gear was moved, enlarged 1.12 times and laid at about 5 to 54 pt from the top, outside the upright safe box, with two rims clipped by 10 px; code may not move or scale a control to make a crop fit.",
+  "ruling": "LR-U5",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI69-1_m5",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "DELETE SAVE fill is orange (hue 27 degrees with a black label, MEASURED by a helper, research/round7/reports/working_picks_reader_a/notes.md lines 16 to 19), which is not within CIE76 dE 2 of #CC2C16 (the four fills read dE 19.2 to 30.4 from it, MEASURED by the screens drafter by arithmetic on that helper's medians); recolour the plate to #CC2C16 inside its mask and set the white label again. Its frame of 1717 by 916 also fails the computer shape test of LR-U2; that part is composed.",
+  "ruling": "LR-U4",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI69-2_m5",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "DELETE SAVE fill is orange (hue 17 degrees with a black label, MEASURED by a helper, research/round7/reports/working_picks_reader_a/notes.md lines 16 to 19), which is not within CIE76 dE 2 of #CC2C16 (the four fills read dE 19.2 to 30.4 from it, MEASURED by the screens drafter by arithmetic on that helper's medians); recolour the plate to #CC2C16 inside its mask and set the white label again.",
+  "ruling": "LR-U4",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI69-3_m5_c",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "DELETE SAVE fill is orange (hue 23 degrees with a black label, MEASURED by a helper, research/round7/reports/working_picks_reader_a/notes.md lines 16 to 19), which is not within CIE76 dE 2 of #CC2C16 (the four fills read dE 19.2 to 30.4 from it, MEASURED by the screens drafter by arithmetic on that helper's medians); recolour the plate to #CC2C16 inside its mask and set the white label again.",
+  "ruling": "LR-U4",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI69-4_m5",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "DELETE SAVE fill is orange (hue 27 degrees with a black label, MEASURED by a helper, research/round7/reports/working_picks_reader_a/notes.md lines 16 to 19), which is not within CIE76 dE 2 of #CC2C16 (the four fills read dE 19.2 to 30.4 from it, MEASURED by the screens drafter by arithmetic on that helper's medians); recolour the plate to #CC2C16 inside its mask and set the white label again.",
+  "ruling": "LR-U4",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI84-1_m1",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "compose",
+  "why": "Computer picture at the Round 5 frame 1717 by 916, width over height 1.87, outside 1.778 within 0.005 (file size as LANDED.json names it).",
+  "ruling": "LR-U2",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI84-1_m2",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "compose",
+  "why": "Computer picture at the Round 5 frame 1716 by 917, width over height 1.87, outside 1.778 within 0.005 (file size as LANDED.json names it).",
+  "ruling": "LR-U2",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI86-1_m1_c",
+  "take": 1,
+  "from": "pass",
+  "to": "fault",
+  "route": "compose",
+  "why": "Computer picture at the Round 5 frame 1717 by 916, width over height 1.87, outside 1.778 within 0.005 (file size as LANDED.json names it).",
+  "ruling": "LR-U2",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI71-1_m3",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Fog is scored again on boxes set by rule, each moment on its own boxes, with the selected seal's glow and badge cut out; the earlier score used hand-marked or shifted boxes.",
+  "ruling": "LR-U3",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI71-2_m3",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Fog is scored again on boxes set by rule, each moment on its own boxes, with the selected seal's glow and badge cut out; the earlier score used hand-marked or shifted boxes.",
+  "ruling": "LR-U3",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI71-3_m3_c",
+  "take": 2,
+  "from": "fault",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Fog is scored again on boxes set by rule, each moment on its own boxes, with the selected seal's glow and badge cut out; the earlier score used hand-marked or shifted boxes. Its other faults (BACK and seal sizes) stand.",
+  "ruling": "LR-U3",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI71-4_m3",
+  "take": 2,
+  "from": "fault",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Fog is scored again on boxes set by rule, each moment on its own boxes, with the selected seal's glow and badge cut out; the earlier score used hand-marked or shifted boxes.",
+  "ruling": "LR-U3",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI71-3_m2_c",
+  "take": 2,
+  "from": "fault",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Fog is scored again on boxes set by rule, each moment on its own boxes, with the selected seal's glow and badge cut out; the earlier score used hand-marked or shifted boxes. Its other faults (BACK and seal sizes) stand.",
+  "ruling": "LR-U3",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI66-2_m3_c",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Keep said leave the control alone and the Test said 48 pt; LR223 answers, the size is written on the tile and there is no fault. Listed as a fault in fixes.json (BUILD tab 203.0 x 42.4 pt < 48 pt, inherited); LANDED.json at the eleventh landing already shows it as a pass.",
+  "ruling": "LR-U9",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI66-3_m2_c",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Keep said leave the control alone and the Test said 48 pt; LR223 answers, the size is written on the tile and there is no fault. Listed as a fault in fixes.json (Collect 213.0 x 36.0 pt < 48 pt, inherited); LANDED.json at the eleventh landing already shows it as a pass.",
+  "ruling": "LR-U9",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI66-3_m3_c",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Keep said leave the control alone and the Test said 48 pt; LR223 answers, the size is written on the tile and there is no fault. Listed as a fault in fixes.json (BUILD tab 142.2 x 30.9 pt < 48 pt, inherited); LANDED.json at the eleventh landing already shows it as a pass.",
+  "ruling": "LR-U9",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI66-3_m4_c",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Keep said leave the control alone and the Test said 48 pt; LR223 answers, the size is written on the tile and there is no fault. Listed as a fault in fixes.json (NEXT LEVEL 140.3 x 29.1 pt < 48 pt, inherited); LANDED.json at the eleventh landing already shows it as a pass.",
+  "ruling": "LR-U9",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI66-3_m5_c",
+  "take": 1,
+  "from": "fault",
+  "to": "pass",
+  "route": "stands",
+  "why": "Keep said leave the control alone and the Test said 48 pt; LR223 answers, the size is written on the tile and there is no fault. Listed as a fault in fixes.json (RETRY 145.4 x 37.4 pt < 48 pt, inherited); LANDED.json at the eleventh landing already shows it as a pass.",
+  "ruling": "LR-U9",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-3_m1",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays but its reason changes: the Skip is under the 52 pt drawn height of LR223, not a mismatch with UI22; the Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-3_m3",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays but its reason changes: the Skip is under the 52 pt drawn height of LR223, not a mismatch with UI22; the Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-4_m1",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays but its reason changes: the Skip is under the 52 pt drawn height of LR223, not a mismatch with UI22; the Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-4_m4",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays but its reason changes: the Skip is under the 52 pt drawn height of LR223, not a mismatch with UI22; the Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-4_m2",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays, and gains one not written on the tile: a second plain word Skip at the bottom right (MEASURED by eye by a helper on a crop; LANDED.json says single bottom-left Skip). Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI59-4_m3",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays, and gains one not written on the tile: a second plain word Skip at the bottom right (MEASURED by eye by a helper on a crop; LANDED.json says single bottom-left Skip). Skip is one kit part laid by code.",
+  "ruling": "LR-U6",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI61-3_m1",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "Becomes the shown take: it has the Time, Gold and Kills header, the four plan buttons and the frozen run. Its faults of shape (0.4008) and size stay written; a look reference until composed.",
+  "ruling": "LR-U23",
+  "shown_at_landing_11": false
+ },
+ {
+  "pic": "UI61-3_m1",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "stands",
+  "why": "Is hidden: three buttons with ABANDON RUN, no header and no run behind (MEASURED by eye by a helper); those faults are written beside its shape fault.",
+  "ruling": "LR-U23",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI64-1_m3",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "Becomes the shown take: it reads GIANT BOAR RAIDER over GIANT at 05:00. Its fault of shape (0.5546) stays written; a look reference until composed.",
+  "ruling": "LR-U23",
+  "shown_at_landing_11": false
+ },
+ {
+  "pic": "UI64-1_m3",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "stands",
+  "why": "Is hidden: it names Castellan Vane over APPROACHES at 04:00 (MEASURED by eye by a helper), a fault of words written beside its 10.5 pt label.",
+  "ruling": "LR-U23",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI86-3_m6",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "Gains a fault not written on the tile: the wrong beat. It shows the copy still standing and no lane, where the plan and the entry ask for the copy gone and the Cut-in lane from the new feet (MEASURED by eye by a helper).",
+  "ruling": "LR-U18",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI86-4_m3_c",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays; the way changes: carrier and bracket are placed together by code, the bracket flat and crosswise, not fitted to the painting.",
+  "ruling": "LR-U18",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI73-3_m1",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The fault stays and its cause is the entry: it asked for one picker open and for both lists to be read. Composed as two moments, one picker open in each.",
+  "ruling": "LR-U19",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI73-3_m2",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "Gains a fault not written on the tile: the dimmed parent names its mounts Wolf, Bull, Leopard, White Bear and Wyvern, not the catalogue's names, and differs from moment 1 (MEASURED by eye by a helper). The confirm is laid over the composed weapon-picker moment.",
+  "ruling": "LR-U19",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI63-3_m1",
+  "take": 2,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "Gains a fault not written on the tile: the first-defeat hint sits inside the UPGRADES button (MEASURED by eye by a helper); it belongs on its own line beside the button.",
+  "ruling": "LR-U22",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI76-3_m1_c",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "compose",
+  "why": "The mutation rows are tapped, so the Fire row at 23.5 pt (MEASURED by a helper) is under the 52 pt row height; whatever its verdict was on rows, it is a fault of size now.",
+  "ruling": "LR-U21",
+  "shown_at_landing_11": true
+ },
+ {
+  "pic": "UI56-1",
+  "take": 2,
+  "from": "pass",
+  "to": "re-test",
+  "route": "compose",
+  "why": "The upright HUD's own tile: the Screen 3 table it was drawn to puts the Pause about 25 to 73 pt down and the top row above y 60, outside the upright safe box. Not opened by the drafter; if the picture follows the table, the fault is charged here once (LR236) and the HUD is laid again from y 60.",
+  "ruling": "LR-U5",
+  "shown_at_landing_11": true
+ }
+]

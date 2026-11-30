@@ -77,6 +77,8 @@ Play rate is painted keys over named phase seconds, not tied to display frames; 
 - The mark's progress p runs from 0 to 1 over T, linearly in time, so the rider can judge the time left from how far it has run (PROPOSAL; a timer that eases is harder to extrapolate). Way A or Way B per the warning table (STATED `ENEMIES-behaviours.md`, `What the warning tells the rider`). p reaches 1 at T. Except on a boss's first loop (next line but one), that is the frame of the snap.
 - `MarkFill` starts at 25% and climbs to 35% at release (STATED `GAME-PLAN-settings.md` section 3, `Non-colour rule`); the climb is linear with p (PROPOSAL).
 - On a boss's first loop the extra 0.2 s hold (LR79) holds the mark at p = 1 for the same 0.2 s: the mark and the body never disagree (PROPOSAL).
+- On a still (a strip moment or a plate) the mark shows its progress for the moment's time: fill = t / T. Wind-up key k of n stands at 0.8 x (k - 1) / (n - 1), so the first key shows the whole outline, empty; the last tell moment is drawn at the end of its hold and shows 100%, captioned `held to release`. A fill within 5 points of this stands (LR275, PROPOSAL).
+- The outline holds from tell frame 1 to the end of its own strike and clears on that frame; in a chain each mark clears at the end of its own strike. On a strip `live` means the mark whose strike is running; a mark still in its tell shows its fill; a mark whose strike has ended is not drawn (LR279, PROPOSAL).
 - The mark's edges and colour sets are owned by `GAME-PLAN-settings.md` section 3 and `ENEMIES-behaviours.md`, `Show the area first`; this file sets only the clock.
 
 ## 7. At impact

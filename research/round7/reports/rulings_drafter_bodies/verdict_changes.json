@@ -1,0 +1,389 @@
+[
+ {
+  "pic": "EN144-1",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Version 2 reads part 0.022 and lost_old 0.109 (lines 0.035 and 0.02): the body was redrawn. The chain is cut from take 2 and laid on the untouched Round 5 EN92-2; its size dummy is owed.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN144-4",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Version 2 reads part 0.033 (tie band) and lost_old 0.159: the body was redrawn. The crossbar and bells are cut from take 2 and laid on the untouched EN92-6; size dummy owed.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN145-6",
+  "take": 2,
+  "from": "pass",
+  "to": "fault",
+  "route": "by code",
+  "why": "Version 2 reads part 0.059 and lost_old 0.241: the part passes, the body was redrawn. The halo is cut from take 2 and laid behind the untouched EN93-6.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN146-2",
+  "take": 2,
+  "from": "pass",
+  "to": "tie",
+  "route": "by code",
+  "why": "Version 2 reads part 0.036 (tie band 0.029 to 0.041), lost_old 0.011. The hoop is cut from take 2 and laid on the untouched EN94-2 at the size that reads 0.045 or more; size dummy owed.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN146-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "tie",
+  "route": "by code",
+  "why": "Version 2 reads part 0.055 (clear pass) and lost_old 0.020 (tie band 0.015 to 0.025). The chain loops are cut from take 2 and laid on the untouched EN94-1, which takes lost_old to 0.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN144-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.008: spikes of 0.15 L cannot pass (dummy 0.023). Spikes cut from take 2, laid on the untouched EN92-3 at 0.20 L with roots 0.10 L (dummy 0.051).",
+  "ruling": "LR-B19"
+ },
+ {
+  "pic": "EN144-3",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.005, and the hex stones were repainted orange. Forks cut from take 2 and laid past the stones of the untouched EN92-4 (roots 0.08 L, dummy 0.050); the crimson stones stay as drawn in Round 5.",
+  "ruling": "LR-B19"
+ },
+ {
+  "pic": "EN145-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.027 (0.043 when fitted, inside the tie band). Horn cut from take 2 and laid on the untouched EN93-1 at 0.35 L with a root 0.14 L wide (dummy 0.048).",
+  "ruling": "LR-B19"
+ },
+ {
+  "pic": "EN145-3",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.011 and lost_old 0.335 with the frame held; fitted it reads 0.066 and 0.027, so the shards are large enough and the body moved. Shards cut from take 2, laid behind the untouched EN93-3.",
+  "ruling": "LR-B19"
+ },
+ {
+  "pic": "EN145-5",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.024 and lost_old 0.254; fitted 0.048 and 0.027. Chimneys cut from take 2, laid behind the untouched EN93-5 with roots 0.12 L (dummy 0.052).",
+  "ruling": "LR-B19"
+ },
+ {
+  "pic": "EN145-2",
+  "take": 1,
+  "from": "fault",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Becomes the shown take: it keeps the black robes Keep names (take 2 robes read 25.1% blue). Part 0.000 on both takes. The star is painted alone on its added staff, 0.40 L across (0.35 to 0.45 L; dummy 0.077), and laid by code on the untouched EN93-2, the old head erased, the staff 0.15 L longer.",
+  "ruling": "LR-B11"
+ },
+ {
+  "pic": "EN145-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "stands",
+  "why": "Set aside, no longer shown: it broke Keep (navy robes taken from the plain pass-in) and its part reads 0.000.",
+  "ruling": "LR-B11"
+ },
+ {
+  "pic": "EN145-4",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Part 0.000 and the crimson shards were repainted blue. The crescents are painted alone on their added staff, each 0.30 L across (0.30 to 0.35 L; dummy 0.122), and laid by code on the untouched EN93-4, the old staff head erased, the staff 0.10 L longer; its shards stay crimson.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN146-3",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Part 0.000 (0.011 fitted). The eight-point head is painted alone on its added staff, 0.45 L across (0.40 to 0.50 L; dummy 0.070), and laid by code on the untouched EN94-3, the old head erased, the staff 0.15 L longer, the points clear of the helm horns.",
+  "ruling": "LR-B1"
+ },
+ {
+  "pic": "EN146-4",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Part 0.000: no open air below the first bell. The bell is cut from take 2 and hung by code from a short arm at the staff head of the untouched EN94-4, 0.30 L across (dummy 0.058); if the cut reads as pasted at 200%, the bell and arm are painted alone.",
+  "ruling": "LR-B7"
+ },
+ {
+  "pic": "EN100-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "tie",
+  "route": "re-test",
+  "why": "The outline line passes against the shown take of EN100-2 (0.62, line 0.64). What is left is drift 4.17 px against 4 px: a tie candidate; the band of hand-placed tags is UNKNOWN and is measured first.",
+  "ruling": "LR-B3"
+ },
+ {
+  "pic": "EN100-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Anchor drift: whole-figure scale and a pin of one anchor by code, no band stretch. If drift stays over 4 px it is drawn another way (LR229 (4)). The outline pair is run again after the fit.",
+  "ruling": "LR-B10"
+ },
+ {
+  "pic": "EN101-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "pass",
+  "route": "stands",
+  "why": "Ring line (3) passes under the proved 5 x 5 closing: the largest enclosed region reads 92 to 110 px against a line of 36, clear of the tie band 30 to 42 (Round 5 EN36-4 and EN90-4 read 0). Lines (1) and (2) already pass.",
+  "ruling": "LR-B4"
+ },
+ {
+  "pic": "EN142-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Not a fault of its own: it was drawn on a plain that had not passed. Made by code now that EN101-1 passes: its halo, tinted ivory, on the untouched EN90-4; the rows-below-the-halo line is proved first.",
+  "ruling": "LR-B6"
+ },
+ {
+  "pic": "EN102-3",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Tick (3) is reworded (wing tips end behind the centre of the rear shoulder plate); a reviewer ticks take 2 at game size and 200%.",
+  "ruling": "LR-B20"
+ },
+ {
+  "pic": "EN106-1",
+  "take": 1,
+  "from": "fault",
+  "to": "re-test",
+  "route": "by code",
+  "why": "Becomes the shown take (it keeps the russet hood). String laid by code tip to tip; tone lifted by the mildest gamma of 0.95, 0.90, 0.85 that reaches 0.40; else a join of take 2 body under take 1 hood.",
+  "ruling": "LR-B18"
+ },
+ {
+  "pic": "EN106-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "stands",
+  "why": "Set aside, no longer shown; kept as the body for the join if gamma 0.85 on take 1 does not reach 0.40.",
+  "ruling": "LR-B18"
+ },
+ {
+  "pic": "EN106-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator edit",
+  "why": "With the marked log left out grey passes (0.523, line 0.50) and camouflage fails (15.7%, line 10%): the fault stays on camouflage alone. Next way: one generator edit of take 2, the dark bars on the feathers painted as pale silver-grey barring (the card says moon-pale), the outline held by a mask. Not gamma: after gamma 0.9 the share still reads 14.5% to 17.2%.",
+  "ruling": "LR-B12"
+ },
+ {
+  "pic": "EN108-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Wingspan is not measured on a side view. Core box marked and scaled by code to 1.60 L; figure printed; the land contact board goes to the lead.",
+  "ruling": "LR-B5"
+ },
+ {
+  "pic": "EN113-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Core over span 0.56 and 0.52 cannot meet 1.60 and 2.40 together. Core box marked and scaled to 1.60 L; the figure (about 3.1 L by arithmetic) is printed; contact board to the lead.",
+  "ruling": "LR-B5"
+ },
+ {
+  "pic": "EN114-3",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "Core over span 0.57 and 0.54. Core box marked and scaled to 1.60 L; the figure (about 3.0 L by arithmetic) is printed; contact board to the lead.",
+  "ruling": "LR-B5"
+ },
+ {
+  "pic": "EN110-2",
+  "take": 2,
+  "from": "fault",
+  "to": "tie",
+  "route": "by code",
+  "why": "Becomes the shown take: 0.4469 against 0.45 is inside the working band of 0.01 (take 1 reads 0.365). The ground shadow is laid by code and the core is scaled by code, so neither reason for setting it aside stands.",
+  "ruling": "LR-B11"
+ },
+ {
+  "pic": "EN110-2",
+  "take": 1,
+  "from": "terminal",
+  "to": "fault",
+  "route": "stands",
+  "why": "Set aside, no longer shown: 0.365 against 0.45.",
+  "ruling": "LR-B11"
+ },
+ {
+  "pic": "EN109-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "By code first: boots, belt, helm and pole (marked boxes, rust-brown only) lifted and greyed by one stated curve; whole body gamma not under 0.85 with the lantern glow masked; body set at 1.75 L (hook 2.219 L). If it reads as a wash at 200%, one generator edit of those four parts.",
+  "ruling": "LR-B18"
+ },
+ {
+  "pic": "EN96-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Dark support 20.0 px against 23. The root basket only is darkened by the mildest factor of 0.90, 0.80, 0.70 that clears the line and its tie band; shown beside the undarkened take; no stretch.",
+  "ruling": "LR-B17"
+ },
+ {
+  "pic": "EN140-4",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN96-1, which had not passed. Not a fault of its own: the tile reads waits on EN96-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN117-1",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN106-1, which had not passed. Not a fault of its own: the tile reads waits on EN106-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN120-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN110-1, which had not passed. Not a fault of its own: the tile reads waits on EN110-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN122-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN112-1, which had not passed. Not a fault of its own: the tile reads waits on EN112-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN126-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN99-1, which had not passed. Not a fault of its own: the tile reads waits on EN99-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN119-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "waits",
+  "why": "Drawn on EN108-1, which had not passed. Not a fault of its own: the tile reads waits on EN108-1 and is made after it passes.",
+  "ruling": "LR-B9"
+ },
+ {
+  "pic": "EN112-1",
+  "take": 1,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Lower half of the string missing. String laid by code between the tagged tips through the draw hand (this body draws), 1.5 game px wide; no new picture.",
+  "ruling": "LR-B14"
+ },
+ {
+  "pic": "EN126-2",
+  "take": 1,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Second string cannot be followed below the hand. Both strings laid by code between tagged anchors, 1.5 game px wide, 2 game px apart away from the anchors.",
+  "ruling": "LR-B14"
+ },
+ {
+  "pic": "EN99-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "generator new",
+  "why": "Stone face 0.427 of the body length (line 0.76 to 0.86). The slab is painted once, alone, at 1.50 by 1.00 by 0.40 L, placed by code behind the hips of take 2; the join is repainted inside a mask only if it shows at 200%.",
+  "ruling": "LR-B16"
+ },
+ {
+  "pic": "EN99-1_plate1",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "Same fault as EN99-1, charged once on EN99-1. The plate is made again by code from the new slab once EN99-1 passes.",
+  "ruling": "LR-B16"
+ },
+ {
+  "pic": "EN129-1",
+  "take": 2,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "The four-path count is replaced by the cluster span against plain EN40-2 (1.3 times); the reworded line is proved on Round 5 EN77-2 first.",
+  "ruling": "LR-B20"
+ },
+ {
+  "pic": "LB10-2",
+  "take": 1,
+  "from": "terminal",
+  "to": "re-test",
+  "route": "re-test",
+  "why": "The antler line is replaced by the share of H the antler tips rise above the higher shoulder, against EN59-2 and LB10-1; proved on Round 5 LB2-3 first.",
+  "ruling": "LR-B20"
+ },
+ {
+  "pic": "EN136-2",
+  "take": 2,
+  "from": "terminal",
+  "to": "fault",
+  "route": "by code",
+  "why": "pair_grey 33.7% against 34.6% on take 2; the Round 5 tile read 38.5% and lacked only crimson on the tip. The spearhead box of the untouched EN84-4 is recoloured by code.",
+  "ruling": "LR-B10"
+ }
+]

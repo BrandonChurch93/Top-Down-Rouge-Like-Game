@@ -683,7 +683,7 @@ His question about levels on the iPad HUD ("I'm looking at the user interface HU
 | SC7 | Finished game view of Gloaming Glade | 1 | Master visual bar for the land | All of group 2 for LA7 |
 | SC8 | Finished game view of Dawnreach Terrace | 1 | Master visual bar for the land | All of group 2 for LA8 |
 | FX8 | New danger marks, each a strip of three fills in the form of `FX6`: Cone, Clamp box, Fissure strip, striped lingering patch, narrow pre-release Bolt line, curved Bolt line | 6 | Each reads as danger at game size on `LA1` and on `LA8`; the fill shows how near the strike is | `FX6` |
-| FX9 | New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral aura ring, edge marker | 6 | None can be taken for a danger mark at game size; none uses the danger colour | `FX6` |
+| FX9 | New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral broken aura ring, edge marker | 6 | None can be taken for a danger mark at game size; none uses the danger colour | `FX6` |
 | FX10 | Lords' shared harmless art, in the form of `FX6` (`game-plan/ENEMIES-lords.md`, `## What is to be drawn`; lead ruling LR92): the ring breaking into experience gems, the harmless reset hatch, the distant source edge marker | 3 | None can be taken for a danger mark at game size; none uses the danger colour; the gems read as the experience gems of the run | `FX9` |
 | AT1 | The pilot: one regular attack, one boss kit attack, one land rule, one lord attack with a phase change, all full | 4 | The five pilot tests (see Group 3 in detail) | FX8, FX9, `FX6` |
 | EN42 | Vane's facing trial: back three-quarter key poses tested on Castellan Vane, with the fallback | 3 | Parts checklist matches `EN6`; height within the set percent of the front; halberd direction nameable in greyscale at upright phone size beside `KN1` | `EN6` take 2 |
@@ -1163,6 +1163,8 @@ Added by the closing check of the run screens: the run screens file gives the la
 
 ### Group 2 in detail: Gloaming Glade and Dawnreach Terrace
 
+The sheet titles of rounds already run are records and are not edited: the eight old names that stand in them, in this group and in the tables above (Dawnreach Terrace among them), are the names LR110 changed on Nov 29, 2026, listed under `### Names that changed`.
+
 His words: "can we do LA7 and LA8? of course we would have to make some new enemies/bosse for those areas" [bosse = bosses]
 
 - Sources (STATED): looks and names in `game-plan/ENEMIES-rosters.md` (each regular and elite under `#### <number>. <name>`, the look on its `- Look` line, the giants on the land's `Early giant bosses` line); elites in `game-plan/ENEMIES-elites.md` (`### 13.` to `### 16.`, which carry painter briefs); bosses and giants in `game-plan/boss-cards/LA7-gloaming-glade.md` and `game-plan/boss-cards/LA8-dawnreach-terrace.md`, each under its own `## <name> (<role>)` heading, with the stronger forms in the same cards (they and `game-plan/ENEMIES-bosses.md` sections 4.7 and 4.8 name the same bosses); lords in `game-plan/ENEMIES-lords.md` `## Gloaming Glade: The Gloaming Queen` and `## Dawnreach Terrace: The Dawn Archon`; themes in the Round 5 spine.
@@ -1317,7 +1319,7 @@ His words: "we have yet to find what all the enemy attacks are going to look lik
 
 - Land 1 in full, later lands by difference (scope decision 4). Every strip is a row of the key poses its card lists, the body the same body in every moment, the camera and ground still, the mark on the ground under the body at the fill its moment has, seen from above at game view on the land's own floor. A strip of more than five moments is set in two rows, the tell above and the strike and recovery below.
 - How the moments were counted (PROPOSAL, a judgment call): each distinct key pose the card lists counts once, in tell, strike and recovery. A held beat that the card writes as a repeat of an earlier one adds two (its own held tell with its mark, and its impact), unless the card lists distinct tell poses for it, in which case those are counted and one impact added. Where a card lists two sets (for example a pool or a dig drawn on the floor), both are counted. The number is in the Moments column.
-- New marks first (`FX8`, `FX9`), in the form of `FX6`: three fills or three moments each, at game view on `LA1` grass. Sources: `game-plan/ENEMIES-behaviours.md` `### Marks, sound and reserved attacks` and `game-plan/ENEMIES-bosses.md` section 1. The scope lists the Cone, Arena ring, Clamp box, Fissure strip, dashed entry mark, striped lingering patch and neutral broken bracket. Five more are added (judgment call), because the cards use them and the plan files list them as still to be drawn: the narrow pre-release Bolt line (`game-plan/ENEMIES-behaviours.md` says `FX6-1` shows a shot in flight, not the line before release), the neutral broken spawn circle, the neutral aura ring for buffs, the edge marker (same file), and the curved Bolt line (`game-plan/boss-cards/LA7-gloaming-glade.md`, its pictures table, a new variant of `FX6`). Harmless cues are desaturated, broken-edged and never filled (STATED, same file), so they sit on their own sheet.
+- New marks first (`FX8`, `FX9`), in the form of `FX6`: three fills or three moments each, at game view on `LA1` grass. Sources: `game-plan/ENEMIES-behaviours.md` `### Marks, sound and reserved attacks` and `game-plan/ENEMIES-bosses.md` section 1. The scope lists the Cone, Arena ring, Clamp box, Fissure strip, dashed entry mark, striped lingering patch and neutral broken bracket. Five more are added (judgment call), because the cards use them and the plan files list them as still to be drawn: the narrow pre-release Bolt line (`game-plan/ENEMIES-behaviours.md` says `FX6-1` shows a shot in flight, not the line before release), the neutral broken spawn circle, the neutral broken aura ring for buffs, the edge marker (same file), and the curved Bolt line (`game-plan/boss-cards/LA7-gloaming-glade.md`, its pictures table, a new variant of `FX6`). Harmless cues are desaturated, broken-edged and never filled (STATED, same file), so they sit on their own sheet.
 - Which card is the source when two disagree (judgment call): the body card in `game-plan/boss-cards/` owns the key poses of a giant; `game-plan/ENEMIES-behaviours.md` owns the regulars and elites; `game-plan/ENEMIES-lords.md` owns the lords. Giant Hook was 3, 1, 3 in the land 1 card and 3, 3, 3 in the behaviours file; the two authors settled it at 3, 3, 3 in both, so its strip has 9 moments (MEASURED, both files).
 - What to pass in: the cut-out of the one body from its picked sheet by code (for example the Boar Raider cut from `EN1` take 2 as `EN1-1`), for the body; the mark tile (`FX6-n`, `FX8-n` or `FX9-n`), for the mark's shape and colour; the land floor cut from `LA1` (or the carrier's land), for the ground. For every moment after the first, the first moment as drawn, for camera, ground and body. Never a whole sheet.
 
@@ -1330,13 +1332,13 @@ His words: "we have yet to find what all the enemy attacks are going to look lik
 - `FX8-5`: Narrow pre-release Bolt line, three fills (3 pictures).
 - `FX8-6`: Curved Bolt line (the Gloaming Glade variant of `FX6-1`), three fills (3 pictures).
 
-`FX9` (6 tiles, 18 pictures): New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral aura ring, edge marker.
+`FX9` (6 tiles, 18 pictures): New harmless cues, each a strip of three in the form of `FX6`: Arena ring, dashed entry mark, neutral broken bracket, neutral broken spawn circle, neutral broken aura ring, edge marker.
 
 - `FX9-1`: Arena ring: band, rising wall, standing wall (3 pictures).
 - `FX9-2`: Dashed grey entry mark, three moments (3 pictures).
 - `FX9-3`: Neutral broken bracket, three moments (3 pictures).
 - `FX9-4`: Neutral broken spawn circle, three moments (3 pictures).
-- `FX9-5`: Neutral aura ring, three moments (3 pictures).
+- `FX9-5`: Neutral broken aura ring, three moments (3 pictures).
 - `FX9-6`: Edge marker, three moments (3 pictures).
 
 Lords' shared harmless art (LR92: the ring breaking into experience gems, the harmless reset hatch and the distant source edge marker, on a new sheet beside `FX9`, which already holds six). Source: `game-plan/ENEMIES-lords.md` `## What is to be drawn`.
@@ -1440,8 +1442,8 @@ The full strips of the twelve behaviours, on the body of the land where each rol
 
 | Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
 |---|---|---|---|---|---|---|
-| `AT7-1` | Warhorn Herald (`EN2-1`) | Rally | Full | 9 | neutral aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Rally, War Banner` |
-| `AT7-2` | Warhorn Herald, elite (`EN27-3`) | Marching Rally | Full | 11 | neutral aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Marching Rally, elite War Banner` |
+| `AT7-1` | Warhorn Herald (`EN2-1`) | Rally | Full | 9 | neutral broken aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Rally, War Banner` |
+| `AT7-2` | Warhorn Herald, elite (`EN27-3`) | Marching Rally | Full | 11 | neutral broken aura ring (`FX9-5`) | `game-plan/ENEMIES-behaviours.md`, `#### Marching Rally, elite War Banner` |
 | `AT7-3` | Rookery Gargoyle (`EN2-3`) | Dive | Full | 9 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-behaviours.md`, `#### Dive, Flier` |
 | `AT7-4` | Rookery Gargoyle, elite (`EN27-4`) | Echo Dive | Full | 13 | Landing ring (`FX6-6`) | `game-plan/ENEMIES-behaviours.md`, `#### Echo Dive, elite Flier` |
 | `AT7-5` | Root Creeper (`EN13-4`) | Erupt | Full | 12 | Fissure strip (`FX8-3`) | `game-plan/ENEMIES-behaviours.md`, `#### Erupt, Burrower` |
@@ -1534,7 +1536,7 @@ Keep fight props (LR92), drawn before the strips `AT12` to `AT15` that place the
 | Code and tile | Body | Card | Full or short | Moments | Mark | Card source |
 |---|---|---|---|---|---|---|
 | `AT14-1` | Skull-Banner Warchief (`EN5-2`) | W1 Call to Arms | Full | 7 | dashed entry marks (`FX9-2`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
-| `AT14-2` | Skull-Banner Warchief (`EN5-2`) | W2 Rallying Roar | Full | 7 | neutral aura ring (`FX9-5`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
+| `AT14-2` | Skull-Banner Warchief (`EN5-2`) | W2 Rallying Roar | Full | 7 | the neutral gust of separated litter puffs (LR328; no ring and no `FX9-5` mark) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
 | `AT14-3` | Skull-Banner Warchief (`EN5-2`) | W3 Scimitar Reave | Full | 7 | Cone (`FX8-1`) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
 | `AT14-4` | Skull-Banner Warchief (`EN5-2`) | Strike the Standard (signature) | Full | 4 | no danger mark (an opening) | `game-plan/boss-cards/LA1-borderland-keep.md`, `## Skull-Banner Warchief (Warlord)` |
 
@@ -1734,7 +1736,7 @@ Why (scope decision 2): lands 2 to 6 come up to the pattern he passed for Border
 
 - Looks: per land, the five bosses with no picture (one boss per land is already drawn on `EN22` to `EN26`: Hollow Sentinel `EN22-3`, Fen Hydra-Spawn `EN23-3`, Giant Dune Scorpion `EN24-3`, Mammoth Bull `EN25-3`, Twin Forge-Wardens `EN26-3` take 2) on two sheets (three, then two), and the three giants on one sheet. Bodies are in the land's card, `game-plan/boss-cards/LA<n>-<land>.md`, under the boss's own `###` heading; giants under `## Giants` or `## Giant cards`.
 - Strips: each boss's signature and each giant's shared giant move (giants have no signature, lead ruling LR74), on that body: a signature in four moments (the tell at its fullest with the mark, the strike, the opening, and the boss's own reaction when the rider answers it, the pose each land card lists, such as Courtier caught or Hob-King shadow pinned; lead ruling LR92 adds this fourth moment), a giant move in three. The shared giant moves are `G1` to `G4` of `game-plan/ENEMIES-bosses.md` `## 3. The giants`, as each land card dresses them (land 4 names them Carapace Chitter, Dune-Pack Zigzag and Monolith Drop). Blackwood Weald's Bulwark Slam is drawn in full in group 3 (`AT9-4`), so it is not repeated here.
-- Gloaming Glade and Dawnreach Terrace: their six signatures and three shared giant moves are drawn here too, on the bodies of group 2. The signature names are those of the land cards, which rewrote most of the working twists in `game-plan/ENEMIES-bosses.md` sections 4.7 and 4.8 (for example Glamour Charge became Standing Stone; the cards' decision records GG1 to GG6 and DT1 to DT6 say why). The card wins. The signatures rewritten under lead ruling LR73 are drawn under their new names: Crossed Graft (Hollow Sentinel), Feeding Reach (Bloodfen Mosquito Queen), Buck the Downdraft (Great Roc), Two-Head Quarrel (Avalanche Ettin), Ice-Spike Box-In (Icebound Mortarman), Slag-Fused Groove (Ruin Arbalester), Empty the Banner (Marshal of Ruin), Pin the Shadow (Gilded Hob-King). Their new props (the Arbalester's 20 degree heat-band wedge and its white-hot jammed groove, the Marshal's 3.0 L banner ring, the Roc's streaming tan sand downdraft cone, the Hob-King's shadow on its own layer, stretching to 3.0 L with a silver rim) are in each land card's pictures table and are drawn with the other signature props on `PR17` to `PR19` and `PR15` (LR92).
+- Gloaming Glade and Dawnreach Terrace: their six signatures and three shared giant moves are drawn here too, on the bodies of group 2. The signature names are those of the land cards, which rewrote most of the working twists in `game-plan/ENEMIES-bosses.md` sections 4.7 and 4.8 (for example Glamour Charge became Standing Stone; the cards' decision records GG1 to GG6 and DT1 to DT6 say why). The card wins. The signatures rewritten under lead ruling LR73 are drawn under their new names: Crossed Graft (Hollow Sentinel), Feeding Reach (Bloodfen Mosquito Queen), Buck the Downdraft (Great Roc), Two-Head Quarrel (Avalanche Ettin), Ice-Spike Box-In (Icebound Mortarman), Slag-Fused Groove (Ruin Arbalester), Empty the Banner (Marshal of Ruin), Pin the Shadow (Gilded Hob-King). Their new props (the Arbalester's 20 degree heat-band wedge and its white-hot jammed groove, the Marshal's 3.0 L banner aura in separated segments, the Roc's streaming tan sand downdraft cone, the Hob-King's shadow on its own layer, stretching to 3.0 L, its last 1.0 L the shadow of the Hob's own head with three to five separated silver glints on its edge) are in each land card's pictures table and are drawn with the other signature props on `PR17` to `PR19` and `PR15` (LR92).
 - A signature strip draws the prop its signature puts on the floor (a planted stone, a bud, a loose drum) inside the strip, from the card's words. Each prop and mark also has a sheet of its own, `PR13` to `PR21`, so the strip and the build copy one drawing (LR92).
 - What to pass in: the boss or giant cut-out from its sheet; the signature's mark tile; the land floor cut from its `LA` picture; for a giant, the parent regular's cut-out for its identity.
 - The test, checkable without taste: every part in the card's body line shows (ticked); boss height 2.5x the land's 1x regular within a tenth, by code; each signature strip shows the thing the card says the rider sees (for example the false copy with no lane for Glamour Charge), named by a reviewer from the strip alone.
@@ -2032,19 +2034,19 @@ Arena walls and signature props (LR92). His words of Nov 27, about 7:20 PM MT: "
 
 `PR16` (5 tiles, 5 pictures): Frostpeak Pass signature props and marks (`game-plan/boss-cards/LA5-frostpeak-pass.md`, row `LA5 signature props and mark variants`; LR92).
 
-- `PR16-1`: Ettin 120 degree pale-blue blind-side arc.
+- `PR16-1`: Ettin 120 degree blind-side segments.
 - `PR16-2`: Wall-rebound shard Bolt line glow.
 - `PR16-3`: 1.0 L solid ice-spike clusters.
-- `PR16-4`: Mortarman frost lock ring.
-- `PR16-5`: Sled-Robber neutral trace-release ring.
+- `PR16-4`: Mortarman frost lock shards.
+- `PR16-5`: Sled-Robber neutral broken trace-release ring.
 
 `PR17` (6 tiles, 7 pictures): Ashen Citadel signature props and marks (`game-plan/boss-cards/LA6-ashen-citadel.md`, row `LA6 signature props and mark variants`; LR92).
 
 - `PR17-1`: Basalt step plates: hot; cooled grey (two states, as the card names them) (2 pictures).
 - `PR17-2`: 20 degree M2 heat-band wedge and white-hot jammed groove glow.
-- `PR17-3`: Crossfire pale-gold foot rim.
+- `PR17-3`: Crossfire pale-gold broken foot rim.
 - `PR17-4`: Cracked molten slab with smoke vent.
-- `PR17-5`: 3.0 L Marshal banner aura ring and 0.9 L ember rifts.
+- `PR17-5`: 3.0 L Marshal banner aura in separated segments and 0.9 L ember rifts.
 - `PR17-6`: Cooling molten-gold puddles.
 
 `PR18` (6 tiles, 8 pictures): Gloaming Glade signature props and marks, part A (`game-plan/boss-cards/LA7-gloaming-glade.md`, row `Props and marks`; LR92).
@@ -2746,7 +2748,8 @@ Outside the nine, and also in the list:
 - What waits (LR104). A strip or a screen with no fault of its own that only shows such a body is not drawn in Round 6. It waits for Brandon's pick of the body. The list is under `Not drawn in Round 6`.
 - Attack strips (LR95). A strip is a pose reference; its card is the authority for every size, place and time. A fault is one of three classes. Class 1, the body misleads: the moment is drawn again. Class 2, a mark is out by more than a third or differs from its card while the body is right: the mark is laid again by code at the card's numbers, as an overlay or on a plate beside the strip. Class 3, the floor or the view drifts: nothing is drawn, and it is listed. Code lays marks, never bodies.
 - Bolt lines (LR96). A Bolt line is as wide as the thing that hurts: 0.22 L for the regular Single Bolt, Fan Shot and Acid Glob, and the card's own width where it gives one. It is laid by code.
-- Caption times (LR97, LR108). Every time under a strip comes from its card or from a setting key the card names. `Time not supplied` stays only where the card, its kit card and the helper's card all give none. The times are in `research/round6/caption-times.md`; the two working tables beside it, `caption-times-pack7.md` and `caption-times-rest.md`, are the record, and `caption-times.md` is right where they differ. The captions are set by code.
+- Attack strips, added on Nov 30, 2026 (LR272, LR280, LR281, LR284, LR287, LR295, LR296). Every mark on a strip's ground is laid by code at the card's numbers, from the painted start along the painted bearing; the generator paints no mark. A strip's px per L comes from its body. A body's place is tested in L against the laid marks (0.5 L, or 0.25 L where the card gives two decimals); a body outside that is drawn again, onto a picture that already carries the marks. No picture carries the words `not to scale`, but for the seven tiles of LR326 (1), which keep them until the second pass makes them again. A strip has no shape rule; its size is written on the tile. A helper the card names is drawn from its own cut-out, passed in.
+- Caption times (LR97, LR108). Every time under a strip comes from its card or from a setting key the card names. `Time not supplied` stays only where the card, its kit card and the helper's card all give none. The times are in `research/round6/caption-times.md`; the two working tables beside it, `caption-times-pack7.md` and `caption-times-rest.md`, are the record, and `caption-times.md` is right where they differ. Where `caption-times.md` and a card differ, the card is right and its time is printed (LR271): line 74, AT41-1 m3, printed `Recovery 0.50 s` where card G1 gives `Recovery, 0.6 s`; the two caption tables are inputs, and a wrong line is corrected in place with the correction marked in the line. The captions are set by code.
 - Where a lord's fight is drawn (LR101). On the land's own floor inside the Arena ring. Castellan Vane's strips stay on the LA1 courtyard. No separate arena floor is drawn.
 - Screens whose state has no checked sample (LR102). The picture keeps the nearest checked sample's values, or a dash, and its tile is labelled by code `Layout fixture: values not modelled`.
 - The ending and the credits (LR103). Their words and names are Brandon's and are not written. Neither is drawn again for its words.
@@ -3020,17 +3023,17 @@ MEASURED by code from the list: 184 entries name a Round 6 tile they are drawn a
 The order is a PROPOSAL of Project Planner. Brandon has set none.
 
 - At once, and beside everything else: the work by code. The marks and cues, the captions and labels, the overlays, and every plate that needs no Round 6 body.
-- First of the drawn work: the bodies. A plain body before its stronger form, its tougher form and its veteran trim; a lord before its back view; the White Hart's second take and the Relic Stag with the first bodies.
+- First of the drawn work: the bodies. A plain body before its stronger form, its tougher form and its veteran trim (a tile whose `Drawn after` tile is shown with a fault is not drawn: it reads `waits on` that tile and carries no fault of its own, LR256); a lord before its back view; the White Hart's second take and the Relic Stag with the first bodies.
 - With the first bodies: the pilot, `AT93`, and its moving preview, so that the animation rule is judged early.
 - Then the other attack strips and the screens, each after the tiles its entries name. A strip or a screen whose entries name no tile does not wait.
 - Then the six family previews. They do not wait for Brandon's answer on the pilot preview.
-- A tile that fails its test after its retake is shown with the fault written on it, as in Round 5, and what is drawn after it uses the better take, named as such.
+- A tile that fails its test after its retake is shown with the fault written on it, as in Round 5, and what is drawn after it uses the better take, named as such. The better take, for every kind of picture (LR258): first, a take that changes something the Keep line names and the Change did not ask for is not shown while another take keeps it; then the take nearest the line on the entry's first numeric test; inside the tool's tie band, the later take. A part that code lays afterwards (ground shadow, string, rim) never counts against a take.
 
 ### Plates
 
 The 23 entries of `references/ROUND6-plates.md` take no code and no picture call (MEASURED from the list): 12 prop boards at game size (`PR7`, `PR8`, `PR10`, `PR11`, `PR13` and `PR15` to `PR21`; LR204 to LR209), and 11 for the lords: ten grey plates at upright-phone size that set a lord or its back view beside the knight (LR185 to LR187), and one record line that makes take 2 the picture of `LB7-2`.
 
-Plates that are an entry on a coded tile are in that tile's file: the lords' arena plates at 16 L (LR164), the game-size plates of the two new lands' elites, the gem edge proof on the LA8 floor (`SC9-1`) and the White Hart's game-size proof (`MO16-1`).
+Plates that are an entry on a coded tile are in that tile's file: the lords' arena plates at 16 L (LR164), the game-size plates of the two new lands' elites, the gem edge proof on the LA8 floor (`SC9-1`) and the White Hart's game-size proof (`MO16-1`). Added on Nov 30, 2026: `AT141-1_plate1`, a by-code test companion made in Round 6 for a Test that named a plate no entry ordered (LR289), and `AT140-2_plate1`, the Giant Dawn Lancer's lane and Landing ring at the card's numbers, to be made by code (LR272).
 
 ### Attack strips in three steps, and the moving preview
 

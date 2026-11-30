@@ -1,0 +1,14 @@
+[
+ {"pic": "AT140-2_plate1", "tile": "AT140-2", "route": "by code", "ruling": "LR-S5",
+  "what": "Giant Dawn Lancer (1.85 L), lane FX6-3 4.80 L by 1.90 L, Landing ring FX6-7 of 2.0 L radius at the lane's end, LA8 floor, flat, 96.4 px per L. Listed in references/SHEETS-PLAN.md section 11 by apply.py."},
+ {"pic": "the 29 arena plates of AT142-2 to AT150-1 (same names, next take)", "tile": "AT142-2, AT143-1, AT144-1, AT145-1, AT145-2, AT146-1, AT146-2, AT147-1, AT148-1, AT148-2, AT149-1, AT149-2, AT150-1", "route": "by code", "ruling": "LR-S16",
+  "what": "Laid again in LR164's form by the tool that made AT151 to AT159, gate at the top (LR-S10). No new names."},
+ {"pic": "six cue cut-outs: PR15-4, PR15-5, PR17-2, PR17-5, PR19-4, PR20-6", "tile": "PL-PR15, PL-PR17, PL-PR19, PL-PR20", "route": "generator new", "ruling": "LR-S24",
+  "what": "Each cue drawn alone as a thing, then placed and sized by code on its board. All six are drawn. PR17-5 is drawn in its two states, amber and ash grey, side by side. PR19-4's head is the shadow of the Hob's head and ears with three to five separated silver glints. PR15-4 is a loose spiral of flying sand. The LA4, LA6 and LA7 cards' words are changed to match by apply.py."},
+ {"pic": "pilot: three cues at 1.5:1, 2.0:1 and 2.5:1 on the palest and the darkest floor (6 scene crops)", "tile": "none yet", "route": "compose", "ruling": "LR-S23",
+  "what": "The proof of the contrast band (LR229, point 1). Read by three fresh readers. Until it is run the band judges nothing."},
+ {"pic": "pilot, added by the lead: the Horse-Thief shadow's head (PR19-4) on the LA7 moss and the Marshal aura's two states (PR17-5) on the LA6 basalt", "tile": "none yet", "route": "compose", "ruling": "LR-S23",
+  "what": "Scene crops in the same pilot, read by the same three fresh readers. These two are the cues a player must find. If the head with ears reads poorly on the moss, the pilot says so and the form is ruled again (LR-S24). How many crops these two add: UNKNOWN, not ruled."},
+ {"pic": "scene crops for the reading test of the four boards (source body, knight, one true danger mark, greyscale)", "tile": "PL-PR15, PL-PR17, PL-PR19, PL-PR20", "route": "compose", "ruling": "LR-S23",
+  "what": "One crop per cue that is read; question `mark every place the knight must not stand`; pass at 3 of 3 with the cue unmarked."}
+]

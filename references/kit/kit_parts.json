@@ -1,10 +1,10 @@
 {
- "note": "Kit parts order, version 3.1 (labels and words only since version 3): in line with the lead's rulings LR-K1 to LR-K9 (LR238 to LR246), G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+ "note": "Kit parts order, version 3.2 (since 3.1: final ruling numbers as labels; L2, L15, L16 (b) of RULINGS-5.md Part 6; no picture, K number, paint size or piece name changed): in line with the lead's rulings LR238 to LR246, G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
  "shapes": {
   "upright_phone": "393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818",
   "sideways_phone": "852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
   "ipad": "1024 x 768 pt at 2x; design box x 10 to 1014, y 32 to 743",
-  "computer": "1920 x 1080 px at 1 px per pt; every LR223 and LR-K3 number times 1.40"
+  "computer": "1920 x 1080 px at 1 px per pt; every LR223 and LR240 number times 1.40"
  },
  "key_colours": {
   "default": "magenta #FF00FF for iron, gold, parchment and cyan pieces",
@@ -13,12 +13,12 @@
   "other": "the reference chat may use another flat colour where its own cut tool is proved on it, and says so in the record"
  },
  "states_made_by_code": {
-  "pressed": "the piece moved down 1 pt and darkened 12%, its glow off (LR-K2 (2)). How a press feels is a build check (LR-K2 (6)).",
-  "disabled": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR-K2 (2)).",
-  "locked": "disabled plus the padlock icon; it can still be selected (LR-K2 (2), LR-K6 (1)).",
-  "focused": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR-K2 (3)).",
-  "selected glow": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR-K2 (5)).",
-  "dim layer": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR-K2 (4))."
+  "pressed": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6)).",
+  "disabled": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2)).",
+  "locked": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)).",
+  "focused": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)).",
+  "selected glow": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5)).",
+  "dim layer": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
  },
  "summary": {
   "parts": 64,
@@ -421,7 +421,7 @@
    "count": 18,
    "label": "STATED SHEETS-PLAN WE-EV6 to WE-EV10",
    "source": "Round 4 `WE-EV6` to `WE-EV10`: 18 cut-outs, 1254 x 1254, clear background (MEASURED on WE-EV6-1)",
-   "order": "none: the Round 4 cut-outs stand (LR-K1 (7))",
+   "order": "none: the Round 4 cut-outs stand (LR238 (7))",
    "new_pictures": 0
   },
   {
@@ -429,7 +429,7 @@
    "count": 6,
    "label": "STATED WE-FU3, WE-FU4",
    "source": "Round 4 `WE-FU3`, `WE-FU4`: 6 cut-outs, clear background (MEASURED on WE-FU3-1)",
-   "order": "none: the Round 4 cut-outs stand (LR-K1 (7))",
+   "order": "none: the Round 4 cut-outs stand (LR238 (7))",
    "new_pictures": 0
   },
   {
@@ -437,7 +437,7 @@
    "count": 18,
    "label": "STATED WE1 to WE5 (4, 4, 4, 3, 3); 18 `card.weapon` keys (MEASURED)",
    "source": "the passed Round 3 sheets `WE1 Icons` to `WE5 Icons` (five sheets, 1672 x 941, several icons on one backing; not opened by me)",
-   "order": "cut from the five passed sheets first. Only an icon whose cut fails the fringe test is painted again, as an edit with the passed sheet handed in, so the passed look does not drift (LR-K1 (7))",
+   "order": "cut from the five passed sheets first. Only an icon whose cut fails the fringe test is painted again, as an edit with the passed sheet handed in, so the passed look does not drift (LR238 (7))",
    "new_pictures": 0
   },
   {
@@ -445,7 +445,7 @@
    "count": 12,
    "label": "STATED PA1, PA2; 12 `card.relic` keys (MEASURED)",
    "source": "the passed Round 3 sheets `PA1`, `PA2` (six on a sheet; not opened by me)",
-   "order": "cut from the two passed sheets first; a failed cut is painted again as an edit with the passed sheet handed in (LR-K1 (7))",
+   "order": "cut from the two passed sheets first; a failed cut is painted again as an edit with the passed sheet handed in (LR238 (7))",
    "new_pictures": 0
   },
   {
@@ -514,7 +514,7 @@
   {
    "cls": "Button icons",
    "count": 20,
-   "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR-K5. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)",
+   "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR242. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)",
    "names": [
     "left arrow (Back)",
     "X (Close)",
@@ -542,7 +542,7 @@
   {
    "cls": "Marks",
    "count": 15,
-   "label": "PROPOSAL list; padlock STATED LR-K2 (2), LR-K6 (1); chest mark and controller lost STATED G3 and the run gap list (SCREENS-run lines 1238, 1103)",
+   "label": "PROPOSAL list; padlock STATED LR239 (2), LR243 (1); chest mark and controller lost STATED G3 and the run gap list (SCREENS-run lines 1238, 1103)",
    "names": [
     "padlock",
     "tick",
@@ -565,7 +565,7 @@
   {
    "cls": "Menu icons",
    "count": 12,
-   "label": "PROPOSAL; group names STATED GAME-PLAN-settings. Used on a tab only where word and icon both fit (LR-K7 (2)). Outfitter in place of the Loadout door: G11",
+   "label": "PROPOSAL; group names STATED GAME-PLAN-settings. Used on a tab only where word and icon both fit (LR244 (2)). Outfitter in place of the Loadout door: G11",
    "names": [
     "Sound",
     "Display",
@@ -642,7 +642,7 @@
     }
    ],
    "screens": "Pause, Settings, every confirm prompt, Revive, Controller lost, Level detail, Resume, Store and Outfitter preview, Import and Export, Remap keys",
-   "size_label": "Design boxes STATED LR-K4 (2), (3): upright x 16 to 377, y 60 to 818; sideways x 59 to 793, y 12 to 369; iPad x 10 to 1014, y 32 to 743. Panel sizes inside them PROPOSAL. Border band about 25 pt: MEASURED by the pilot.",
+   "size_label": "Design boxes STATED LR241 (2), (3): upright x 16 to 377, y 60 to 818; sideways x 59 to 793, y 12 to 369; iPad x 10 to 1014, y 32 to 743. Panel sizes inside them PROPOSAL. Border band about 25 pt: MEASURED by the pilot.",
    "pieces": [
     {
      "piece": "frame",
@@ -1101,7 +1101,7 @@
     }
    ],
    "screens": "Lock tips on the World map (lands), the Land view (levels) and the Main menu (rows); control help in Settings",
-   "size_label": "PROPOSAL. Use STATED LR-K6 (3).",
+   "size_label": "PROPOSAL. Use STATED LR243 (3).",
    "pieces": [
     {
      "piece": "plate",
@@ -1149,7 +1149,7 @@
    ],
    "key_colour": "magenta #FF00FF",
    "look": "Round 6 UI70 lock plate (entry UI70-2 asks for a dark-iron UI17-1 lock plate)",
-   "exists": "only with words; the hanging plaque and the centred lock panel are retired looks (LR-K6 (4))",
+   "exists": "only with words; the hanging plaque and the centred lock panel are retired looks (LR243 (4))",
    "drawn_pt": {
     "upright_phone": "up to 329 x 44 to 96",
     "sideways_phone": "up to 329 x 44 to 96",
@@ -1185,7 +1185,7 @@
     }
    ],
    "screens": "every screen with a main action: Resume, Collect, Continue, Next level, Start, Buy, Ride out, Rise again, Take over, Play",
-   "size_label": "STATED LR223; computer STATED LR-K4 (1). Buy 361 x 56 and 272 x 56 STATED SCREENS-menus line 541. Widest use on the iPad (400) and the computer (560) PROPOSAL until the layouts exist. A two-line button is the same piece scaled whole to 72 high.",
+   "size_label": "STATED LR223; computer STATED LR241 (1). Buy 361 x 56 and 272 x 56 STATED SCREENS-menus line 541. Widest use on the iPad (400) and the computer (560) PROPOSAL until the layouts exist. A two-line button is the same piece scaled whole to 72 high.",
    "pieces": [
     {
      "piece": "normal",
@@ -1248,7 +1248,7 @@
     }
    ],
    "screens": "Pause (Restart, Settings, Quit), Level-up tools (Reroll, Hold, Banish, Skip), Chest (Redraw, Skip), Not now, Fall, Abandon run, Main menu footer, the second button of every prompt",
-   "size_label": "STATED LR223, LR-K3 (9), LR-K4 (1). Widest use on the iPad (400) and the computer (560) PROPOSAL.",
+   "size_label": "STATED LR223, LR240 (9), LR241 (1). Widest use on the iPad (400) and the computer (560) PROPOSAL.",
    "pieces": [
     {
      "piece": "normal",
@@ -1304,7 +1304,7 @@
     }
    ],
    "screens": "Refund, Retry save, Export code, Reset to defaults, other row and banner actions",
-   "size_label": "STATED LR-K3 (4), LR-K4 (1). Never a screen's main or second action. Widest use PROPOSAL.",
+   "size_label": "STATED LR240 (4), LR241 (1). Never a screen's main or second action. Widest use PROPOSAL.",
    "pieces": [
     {
      "piece": "normal",
@@ -1359,7 +1359,7 @@
     }
    ],
    "screens": "Loadout and Store rows and cards (small Buy)",
-   "size_label": "STATED LR-K3 (4), LR-K4 (1). Never a screen's main or second action. Widest use PROPOSAL.",
+   "size_label": "STATED LR240 (4), LR241 (1). Never a screen's main or second action. Widest use PROPOSAL.",
    "pieces": [
     {
      "piece": "normal",
@@ -1414,7 +1414,7 @@
     }
    ],
    "screens": "HUD Pause; Main menu gear; Back (left arrow) at the left end of every header bar; Close (X) at the top right of every panel that asks no question; info",
-   "size_label": "STATED LR-K3 (5), LR-K4 (1), LR-K5 (1), (2)",
+   "size_label": "STATED LR240 (5), LR241 (1), LR242 (1), (2)",
    "pieces": [
     {
      "piece": "normal",
@@ -1446,7 +1446,7 @@
   {
    "id": "tab",
    "family": "buttons",
-   "what": "Tab plate. Unselected is dark iron; selected is gold-faced.",
+   "what": "Tab plate. Unselected is dark iron; selected is gold-faced. Neither plate carries a rivet or stud; both end in the same cut corners.",
    "states": [
     {
      "state": "unselected",
@@ -1470,7 +1470,7 @@
     }
    ],
    "screens": "Pause, Store (six), Settings groups (three by two upright, one row of six sideways, a rail on the iPad and the computer), Outfitter, Codex",
-   "size_label": "STATED LR223, LR-K7 (1), LR-K4 (1). Label always a word, 15 pt or more (LR-K7 (2)). Widest use PROPOSAL (180 upright, 220 iPad, 308 computer).",
+   "size_label": "STATED LR223, LR244 (1), LR241 (1). Label always a word, 15 pt or more (LR244 (2)). Widest use PROPOSAL (180 upright, 220 iPad, 308 computer). The label stands 16 pt or more from the plate's left and right edges in both states; selecting a tab never changes its width or moves its label; a row that cannot give that becomes a grid of fewer columns with equal cells (STATED L15).",
    "pieces": [
     {
      "piece": "unselected",
@@ -1504,13 +1504,13 @@
      "plain_run": "plain run 1369 px; each end cap about 35 px",
      "way": 0,
      "made": "own run: the centre is cropped from the piece's painted plain run",
-     "cutter_delivers": "two end caps that match and a plain run of 1369 px",
+     "cutter_delivers": "two end caps that match and a plain run of 1369 px; no rivet or stud on it: inside the face, more than 68 px from any edge of the 1440 x 294 px piece (12 pt at 52 pt high), the plate is plain run only (PROPOSAL for the test, L15); its two ends are the cut corners of the unselected plate",
      "run_rule": "met, painted at 5.6 px per pt, not 6, so the run fits one picture",
      "picture": "K15"
     }
    ],
    "key_colour": "magenta #FF00FF",
-   "look": "pilot parts.json tab_selected (106,660,426,737) and tab_unselected (440,658,756,737)",
+   "look": "pilot parts.json tab_selected (106,660,426,737) and tab_unselected (440,658,756,737); the selected plate without its rivets, its ends the cut corners of the unselected plate (L15)",
    "exists": "only with words",
    "drawn_pt": {
     "upright_phone": "88 or more x 52 (Store 115 x 52)",
@@ -1547,7 +1547,7 @@
     }
    ],
    "screens": "Codex (land filters, sub-tabs), Store sub-filters",
-   "size_label": "STATED LR-K3 (6), LR-K4 (1)",
+   "size_label": "STATED LR240 (6), LR241 (1)",
    "pieces": [
     {
      "piece": "unselected",
@@ -1909,7 +1909,7 @@
     }
    ],
    "screens": "Settings sliders, Achievements progress, Level detail",
-   "size_label": "height STATED LR-K3 (2), LR-K4 (1); lengths PROPOSAL",
+   "size_label": "height STATED LR240 (2), LR241 (1); lengths PROPOSAL",
    "pieces": [
     {
      "piece": "track",
@@ -2177,7 +2177,7 @@
     }
    ],
    "screens": "Settings",
-   "size_label": "STATED LR-K3 (1), (2), LR-K4 (1). The touch rectangle is the row (toggle) or the groove's length by 48 high (slider).",
+   "size_label": "STATED LR240 (1), (2), LR241 (1). The touch rectangle is the row (toggle) or the groove's length by 48 high (slider).",
    "pieces": [
     {
      "piece": "knob",
@@ -2229,7 +2229,7 @@
     }
    ],
    "screens": "Settings (10 on-off rows)",
-   "size_label": "STATED LR-K3 (1), LR-K4 (1). The row, 52 or more high, is the touch rectangle.",
+   "size_label": "STATED LR240 (1), LR241 (1). The row, 52 or more high, is the touch rectangle.",
    "pieces": [
     {
      "piece": "off",
@@ -2296,7 +2296,7 @@
     }
    ],
    "screens": "Settings (12 choice rows), Remap keys",
-   "size_label": "STATED LR-K3 (3), LR-K4 (1)",
+   "size_label": "STATED LR240 (3), LR241 (1)",
    "pieces": [
     {
      "piece": "plate",
@@ -2343,7 +2343,7 @@
     }
    ],
    "screens": "every list that scrolls: Settings, Store, Outfitter, Codex, Level detail, Victory damage list, Pause list",
-   "size_label": "STATED LR-K3 (8) and I11: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer. 12 and not 1.40 times, because with a mouse the bar itself is dragged; on touch the list is dragged and the bar only shows the place. Lengths PROPOSAL.",
+   "size_label": "STATED LR240 (8) and I11: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer. 12 and not 1.40 times, because with a mouse the bar itself is dragged; on touch the list is dragged and the bar only shows the place. Lengths PROPOSAL.",
    "pieces": [
     {
      "piece": "track",
@@ -2384,7 +2384,7 @@
    ],
    "key_colour": "magenta #FF00FF",
    "look": "Round 6 UI69-2_m6 take 2 (no caps)",
-   "exists": "exists without words; the Store picture's arrow caps are retired (LR-K3 (8))",
+   "exists": "exists without words; the Store picture's arrow caps are retired (LR240 (8))",
    "drawn_pt": {
     "upright_phone": "6 pt wide",
     "sideways_phone": "6 pt wide",
@@ -2416,7 +2416,7 @@
     }
    ],
    "screens": "Settings Save (Import paste box, Export code box)",
-   "size_label": "STATED LR-K3 (7), LR-K4 (1); widths PROPOSAL",
+   "size_label": "STATED LR240 (7), LR241 (1); widths PROPOSAL",
    "pieces": [
     {
      "piece": "field",
@@ -2504,7 +2504,7 @@
   {
    "id": "badge",
    "family": "pills",
-   "what": "Small label tab on a card. Two looks: dark iron (Weapon, Relic) and gold (New, Mutation, Evolve Ready, Found, Supplies, Evolution, Fusion, Equipped, Owned).",
+   "what": "Small label tab on a card. Two looks: dark iron (Weapon, Relic) and gold (New, Mutation, Evolve Ready, Found, Supplies, Evolution, Fusion, Equipped, Owned). Its word grows with Text size, and the plate with it.",
    "states": [
     {
      "state": "iron",
@@ -2516,7 +2516,7 @@
     }
    ],
    "screens": "Level-up, Chest, Evolution choice, Store, Stable, Loadout, Main menu (New)",
-   "size_label": "MEASURED by eye on UI58, plus or minus 20%",
+   "size_label": "Heights at the three Text sizes STATED L2 and the lead's 3:06 AM mail (20, 25, 30 pt on the phones; the iPad and the computer in proportion). Widths MEASURED by eye on UI58, plus or minus 20%. The computer figures shown are the version 1 by-eye ones; the run check uses the larger 1.40 times the iPad's: 34, 43, 51 px. MEASURED by script: At 150% the badge is 30 pt high on the phones (90 px at 3x), 36 pt on the iPad (72 px at 2x) and 51 px on the computer. The piece is painted 180 px high: 2.0 times its largest use on a screen, so it is never scaled up. The plate grows whole with its word, so its shape stays the same or gets shorter for its height; the widest use stays 6.0 heights long and the painted run is 1196 px, 6.64 heights: run over widest use 1.107, the 10% spare kept. One figure falls: px per pt of the largest drawn size goes from 7.4 at 100% to 4.9 at 150%, under the `about 6` of LR238 (4). The script's own rule, run on the 150% size, would ask 1576 x 212 px (5.8 px per pt, the most one picture holds): a paint size change, so it is not made here (the lead's 2:05 AM mail) and is put to the lead in section 7.",
    "pieces": [
     {
      "piece": "iron",
@@ -2559,10 +2559,55 @@
    "look": "UI17-1 parchment card tab inside (790,490,1110,880); Round 6 UI58-1_m1",
    "exists": "only with words",
    "drawn_pt": {
-    "upright_phone": "44 to 120 x 20",
-    "sideways_phone": "44 to 120 x 20",
-    "ipad": "52 to 140 x 24",
-    "computer_px": "56 to 160 x 28"
+    "upright_phone": "44 to 120 x 20 at Text size 100%, 25 high at 125%, 30 high at 150% (the width grows in step, to 180 at most)",
+    "sideways_phone": "44 to 120 x 20 at Text size 100%, 25 high at 125%, 30 high at 150% (the width grows in step, to 180 at most)",
+    "ipad": "52 to 140 x 24 at 100%, 30 high at 125%, 36 high at 150% (width to 210 at most)",
+    "computer_px": "56 to 160 x 28 at 100%, 35 high at 125%, 42 high at 150% (width to 240 at most)"
+   },
+   "text_size": {
+    "grows_with_text_size": true,
+    "text_pt": [
+     12,
+     15,
+     18
+    ],
+    "percent": [
+     100,
+     125,
+     150
+    ],
+    "height_pt": {
+     "upright_phone": [
+      20,
+      25,
+      30
+     ],
+     "sideways_phone": [
+      20,
+      25,
+      30
+     ],
+     "ipad": [
+      24,
+      30,
+      36
+     ],
+     "computer_px_used_for_the_check": [
+      34,
+      43,
+      51
+     ]
+    },
+    "largest_use_on_a_screen_px": 90,
+    "painted_height_px": 180,
+    "painted_over_largest_use": 2.0,
+    "run_over_widest_use_at_150": 1.107,
+    "px_per_pt_of_largest_drawn_size_at_100": 7.4,
+    "px_per_pt_of_largest_drawn_size_at_150": 4.9,
+    "paint_size_6_px_per_pt_at_150_would_ask": [
+     1576,
+     212
+    ]
    },
    "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
   },
@@ -2663,7 +2708,7 @@
     }
    ],
    "screens": "Teaching captions, Found-weapon banner, Level clear, boss got away, chest guide plate, pick-mode lines, helper lines",
-   "size_label": "Height STATED F12: at least 36 pt, and it grows to keep 8 pt above and below its words (two lines, or a larger text size); this replaces LR-U18's 36 pt for one line or two. Computer 1.40 times (LR-K4 (1)). Widths PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). MEASURED by arithmetic: two lines of 12 pt at 1.2 need 44.8 pt; at text size 150% they need 59.2 pt, inside the 72 pt side edge the run figure rests on. Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
+   "size_label": "Height STATED F12: at least 36 pt, and it grows to keep 8 pt above and below its words (two lines, or a larger text size); this replaces LR314's 36 pt for one line or two. Computer 1.40 times (LR241 (1)). Widths PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). MEASURED by arithmetic: two lines of 12 pt at 1.2 need 44.8 pt; at text size 150% they need 59.2 pt, inside the 72 pt side edge the run figure rests on. Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
    "pieces": [
     {
      "piece": "ribbon",
@@ -2775,7 +2820,7 @@
     }
    ],
    "screens": "World map (8 lands)",
-   "size_label": "52 pt STATED LR223 (tapped row), LR-K4 (1); widths PROPOSAL",
+   "size_label": "52 pt STATED LR223 (tapped row), LR241 (1); widths PROPOSAL",
    "pieces": [
     {
      "piece": "plaque",
@@ -2959,7 +3004,7 @@
   {
    "id": "card.frame.dark",
    "family": "cards",
-   "what": "Dark card and tile border: iron with a gold line. Serves relic cards, choice cards, Store stock cards, chest tiles, mount tiles, Bestiary and Armoury tiles. A locked one is darkened with the padlock and can still be selected (LR-K6 (1)).",
+   "what": "Dark card and tile border: iron with a gold line. Serves relic cards, choice cards, Store stock cards, chest tiles, mount tiles, Bestiary and Armoury tiles. A locked one is darkened with the padlock and can still be selected (LR243 (1)).",
    "states": [
     {
      "state": "normal",
@@ -3471,7 +3516,7 @@
     }
    ],
    "screens": "Settings, Pause, Victory, Defeat, Upgrades, Loadout, Codex, Level detail, storage banner, extra-tab notice",
-   "size_label": "52 pt floor STATED LR223 (tapped row); computer STATED LR-K4 (1); widths PROPOSAL",
+   "size_label": "52 pt floor STATED LR223 (tapped row); computer STATED LR241 (1); widths PROPOSAL",
    "pieces": [
     {
      "piece": "row",
@@ -3632,7 +3677,7 @@
     }
    ],
    "screens": "Land view (80 levels over 8 lands)",
-   "size_label": "52 to 56 pt on the phones STATED F12 (LR-U16); F12 names the phones only, so the iPad and the computer figures are as before, MEASURED by eye on UI71-3_m1_c, plus or minus 20%. Touch floor 48 pt STATED LR223.",
+   "size_label": "52 to 56 pt on the phones STATED F12 (LR312); F12 names the phones only, so the iPad and the computer figures are as before, MEASURED by eye on UI71-3_m1_c, plus or minus 20%. Touch floor 48 pt STATED LR223.",
    "pieces": [
     {
      "piece": "cleared",
@@ -4196,7 +4241,7 @@
     }
    ],
    "screens": "big gold words on Level-up, Chest, Evolution, Victory, Defeat, Pause (a trial: the lead keeps it or the three-layer colour ramp, by eye)",
-   "size_label": "STATED LR-K9 (2)",
+   "size_label": "STATED LR246 (2)",
    "pieces": [
     {
      "piece": "field",
@@ -4229,27 +4274,27 @@
   {
    "thing": "Slider",
    "built_from": "`bar.groove.track` + the gold fill by code + `knob.round`",
-   "note": "8 slider rows (STATED GAME-PLAN-settings). Groove 8 high, knob 28; the touch rectangle is the groove's length by 48 high (LR-K3 (2)). The value is text by code."
+   "note": "8 slider rows (STATED GAME-PLAN-settings). Groove 8 high, knob 28; the touch rectangle is the groove's length by 48 high (LR240 (2)). The value is text by code."
   },
   {
    "thing": "Toggle",
    "built_from": "`toggle.track` (off, on) + `knob.round`",
-   "note": "10 on-off rows (STATED). 60 x 32, iPad 64 x 34. The knob moves and the word On or Off sits beside the pill; the whole row is the touch rectangle (LR-K3 (1), LR-K2 (5))."
+   "note": "10 on-off rows (STATED). 60 x 32, iPad 64 x 34. The knob moves and the word On or Off sits beside the pill; the whole row is the touch rectangle (LR240 (1), LR239 (5))."
   },
   {
    "thing": "Stepper",
    "built_from": "`stepper.plate` + the `step left` and `step right` icons",
-   "note": "12 choice rows (STATED). Each arrow has a 48 x 48 touch rectangle. An arrow at the end of the range is disabled by code (LR-K3 (3))."
+   "note": "12 choice rows (STATED). Each arrow has a 48 x 48 touch rectangle. An arrow at the end of the range is disabled by code (LR240 (3))."
   },
   {
    "thing": "Back",
    "built_from": "`button.iconbox` + the `left arrow` icon",
-   "note": "At the left end of the header bar of every view that replaces the whole screen. 48 x 48 pt, 67 x 67 px on the computer. No word (LR-K5 (1))."
+   "note": "At the left end of the header bar of every view that replaces the whole screen. 48 x 48 pt, 67 x 67 px on the computer. No word (LR242 (1))."
   },
   {
    "thing": "Close",
    "built_from": "`button.iconbox` + the `X` icon",
-   "note": "At the top right of every panel that asks no question. Drawn 40 x 40, touch 48 x 48 (LR-K5 (2), LR-K3 (5)). A prompt has two worded buttons and no arrow or X (LR-K5 (3))."
+   "note": "At the top right of every panel that asks no question. Drawn 40 x 40, touch 48 x 48 (LR242 (2), LR240 (5)). A prompt has two worded buttons and no arrow or X (LR242 (3))."
   },
   {
    "thing": "Confirm prompt",
@@ -4259,17 +4304,17 @@
   {
    "thing": "Lock tip",
    "built_from": "`tooltip` (plate and pointer) + the `padlock` icon",
-   "note": "Only where the screen has no detail area: lands on the World map, levels on the Land view, rows of the Main menu. The pointer faces the locked thing. No dim, no button (LR-K6 (3))."
+   "note": "Only where the screen has no detail area: lands on the World map, levels on the Land view, rows of the Main menu. The pointer faces the locked thing. No dim, no button (LR243 (3))."
   },
   {
    "thing": "Settings group picker",
    "built_from": "`tab` (unselected, selected)",
-   "note": "Three by two on the upright phone, one row of six on the sideways phone, a rail on the iPad and the computer. The label is always a word (LR-K7 (2), (3))."
+   "note": "Three by two on the upright phone, one row of six on the sideways phone, a rail on the iPad and the computer. The label is always a word (LR244 (2), (3)). The selected plate has no rivets; the label stands 16 pt or more from the plate's left and right edges in both states; selecting never changes a tab's width or moves its label; a row that cannot give that becomes a grid of fewer columns with equal cells (L15)."
   },
   {
    "thing": "Level-up tools and chest tools",
    "built_from": "`button.iron` + an icon + `bubble.count`",
-   "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR-K3 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."
+   "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR240 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."
   },
   {
    "thing": "Storage banner and the extra-tab notice",
@@ -4374,39 +4419,39 @@
   },
   {
    "thing": "Centres too long for one picture",
-   "how": "Made one of four ways from the painted piece (G22 (1) to (4)); section 8 says which, piece by piece. No grained surface is stretched (LR-K1 (3))."
+   "how": "Made one of four ways from the painted piece (G22 (1) to (4)); section 8 says which, piece by piece. No grained surface is stretched (LR238 (3))."
   },
   {
    "thing": "Pressed",
-   "how": "the piece moved down 1 pt and darkened 12%, its glow off (LR-K2 (2)). How a press feels is a build check (LR-K2 (6))."
+   "how": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6))."
   },
   {
    "thing": "Disabled",
-   "how": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR-K2 (2))."
+   "how": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2))."
   },
   {
    "thing": "Locked",
-   "how": "disabled plus the padlock icon; it can still be selected (LR-K2 (2), LR-K6 (1)). Its lock line shows in the detail area where the screen has one, else in the `tooltip` (LR-K6 (2), (3))."
+   "how": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)). Its lock line shows in the detail area where the screen has one, else in the `tooltip` (LR243 (2), (3))."
   },
   {
    "thing": "Focus ring",
-   "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR-K2 (3)). At least 3 to 1 against what is behind it: [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)."
+   "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)). At least 3 to 1 against what is behind it: [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)."
   },
   {
    "thing": "Selected glow",
-   "how": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR-K2 (5))."
+   "how": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5))."
   },
   {
    "thing": "Dim layer",
-   "how": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR-K2 (4))."
+   "how": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
   },
   {
    "thing": "No state by colour alone",
-   "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR-K2 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color))."
+   "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR239 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color))."
   },
   {
    "thing": "`button.danger` (Delete save, step two only)",
-   "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR-U4)."
+   "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR301)."
   },
   {
    "thing": "`button.warn` (End the run, Restart)",
@@ -4414,19 +4459,19 @@
   },
   {
    "thing": "Touch steering ring",
-   "how": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%; the inside black at 10%. Diameters 116, 145 and 174 pt. No red, no gold (LR-K8)."
+   "how": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%; the inside black at 10%. Diameters 116, 145 and 174 pt. No red, no gold (LR245)."
   },
   {
    "thing": "Touch steering knob",
-   "how": "A dark iron disc at about 75% with a pale cream rim 2 pt wide; 40% of the ring: 46, 58 and 70 pt (LR-K8)."
+   "how": "A dark iron disc at about 75% with a pale cream rim 2 pt wide; 40% of the ring: 46, 58 and 70 pt (LR245)."
   },
   {
    "thing": "Every word and number",
-   "how": "Set by code in the typeface, the big gold words too (LEVEL UP, TREASURE, EVOLUTION, VICTORY, DEFEAT, PAUSED), with the three-layer gold treatment; `fill.goldleaf` (K28) is tried once as the letter fill (LR-K9)."
+   "how": "Set by code in the typeface, the big gold words too (LEVEL UP, TREASURE, EVOLUTION, VICTORY, DEFEAT, PAUSED), with the three-layer gold treatment; `fill.goldleaf` (K28) is tried once as the letter fill (LR246)."
   },
   {
    "thing": "A panel's darker edge and a sunk well",
-   "how": "An inner shadow by code over the cropped floor (LR-K1 (2))."
+   "how": "An inner shadow by code over the cropped floor (LR238 (2))."
   },
   {
    "thing": "Road ahead on the map",
@@ -4465,27 +4510,27 @@
   {
    "look": "Painted pressed, disabled, locked or focused plates",
    "served_by": "by code from the one painted piece",
-   "ruling": "LR-K2 (2), (6)"
+   "ruling": "LR239 (2), (6)"
   },
   {
    "look": "Worded Back plate (arrow and BACK)",
    "served_by": "`button.iconbox` + left arrow",
-   "ruling": "LR-K5 (1)"
+   "ruling": "LR242 (1)"
   },
   {
    "look": "Centred lock panel with a large padlock (UI80-3_m4)",
    "served_by": "the detail area, else the `tooltip`",
-   "ruling": "LR-K6 (4)"
+   "ruling": "LR243 (4)"
   },
   {
    "look": "Hanging lock plaque on chains",
    "served_by": "the `tooltip`",
-   "ruling": "LR-K6 (4)"
+   "ruling": "LR243 (4)"
   },
   {
    "look": "Square Settings tiles on the iPad",
    "served_by": "`tab`",
-   "ruling": "LR-K7 (3)"
+   "ruling": "LR244 (3)"
   },
   {
    "look": "Checkbox",
@@ -4500,22 +4545,22 @@
   {
    "look": "Painted words (LEVEL UP, TREASURE and the rest)",
    "served_by": "the typeface by code",
-   "ruling": "LR-K9 (1)"
+   "ruling": "LR246 (1)"
   },
   {
    "look": "Painted touch ring and knob (picture K25)",
    "served_by": "by code",
-   "ruling": "LR-K8, G15"
+   "ruling": "LR245, G15"
   },
   {
    "look": "Painted orange-red Delete plate",
    "served_by": "`button.danger` by code",
-   "ruling": "G8, LR-U4"
+   "ruling": "G8, LR301"
   },
   {
    "look": "Arrow caps on a scroll bar (Store picture)",
    "served_by": "one bar with no caps",
-   "ruling": "LR-K3 (8)"
+   "ruling": "LR240 (8)"
   }
  ],
  "pilot_pictures": [

@@ -1,0 +1,92 @@
+{
+ "EN94-4: second bell 0.15 L across on a short arm at the staff head, over open air": {
+  "part": 0.019,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN94-4: second bell 0.20 L across on a short arm at the staff head, over open air": {
+  "part": 0.03,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN94-4: second bell 0.25 L across on a short arm at the staff head, over open air": {
+  "part": 0.042,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN94-4: second bell 0.30 L across on a short arm at the staff head, over open air": {
+  "part": 0.058,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN93-1: rear horn 0.25 L long, root 0.10 L wide": {
+  "part": 0.022,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN93-1: rear horn 0.25 L long, root 0.14 L wide": {
+  "part": 0.031,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN93-1: rear horn 0.30 L long, root 0.10 L wide": {
+  "part": 0.028,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN93-1: rear horn 0.30 L long, root 0.14 L wide": {
+  "part": 0.039,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN93-1: rear horn 0.35 L long, root 0.14 L wide": {
+  "part": 0.048,
+  "pieces": 1,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN92-4: both wand tips forked, four prongs 0.15 L long past the stone, root 0.05 L wide": {
+  "part": 0.03,
+  "pieces": 4,
+  "lost_old": 0.0,
+  "ok": false
+ },
+ "EN92-4: both wand tips forked, four prongs 0.15 L long past the stone, root 0.08 L wide": {
+  "part": 0.05,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN92-4: both wand tips forked, four prongs 0.20 L long past the stone, root 0.08 L wide": {
+  "part": 0.071,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN92-4: both wand tips forked, four prongs 0.20 L long past the stone, root 0.10 L wide": {
+  "part": 0.089,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN92-4: both wand tips forked, four prongs 0.25 L long past the stone, root 0.08 L wide": {
+  "part": 0.093,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true
+ },
+ "EN92-4: both wand tips forked, four prongs 0.25 L long past the stone, root 0.10 L wide": {
+  "part": 0.117,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true
+ }
+}

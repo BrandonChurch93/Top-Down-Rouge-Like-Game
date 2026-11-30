@@ -71,7 +71,7 @@ How to read it:
 | AT40-3 | m3 | opening | 1.8 | Opening 1.8 s - key 1/2 | `sled.cut_loose_open_s` |
 | AT40-3 | m4 | opening | 1.8 | Opening 1.8 s - key 2/2 | `sled.cut_loose_open_s` |
 | AT41-1 | m1 | tell | 0.9 | Tell 0.9 s | card G1 Warcry Rally: Tell 0.9 s |
-| AT41-1 | m3 | recovery | 0.50 | Recovery 0.50 s | card G1: 0.50 s recovery |
+| AT41-1 | m3 | recovery | 0.6 | Recovery 0.6 s | card G1 Warcry Rally: Recovery, 0.6 s (corrected Nov 30, 2026 by LR271: the line said 0.50 s) |
 | AT41-2 | m1 | tell | 0.9 | Tell 0.9 s | card G2 Pounce Chain: three 0.9 s tells |
 | AT41-2 | m2 | strike | 0.30 | Strike 0.30 s | card G2: Hit on each 0.30 s pounce |
 | AT41-2 | m3 | opening | 1.0 | Opening 1.0 s | card G2: 1.0 s open after the third |

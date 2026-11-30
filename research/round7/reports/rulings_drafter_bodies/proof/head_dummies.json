@@ -1,0 +1,163 @@
+{
+ "EN145-2: four-armed cross-star, each arm 0.20 L from the centre, root 0.10 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.30 L from the centre, root 0.10 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.40 L from the centre, root 0.10 L wide": {
+  "part": 0.013,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.25 L from the centre, root 0.20 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.30 L from the centre, root 0.20 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.35 L from the centre, root 0.20 L wide": {
+  "part": 0.027,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.40 L from the centre, root 0.20 L wide": {
+  "part": 0.048,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.30 L from the centre, root 0.30 L wide": {
+  "part": 0.043,
+  "pieces": 4,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.35 L from the centre, root 0.30 L wide": {
+  "part": 0.07,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 996.3
+ },
+ "EN145-2: four-armed cross-star, each arm 0.40 L from the centre, root 0.30 L wide": {
+  "part": 0.097,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 996.3
+ },
+ "EN145-4: two stacked crescents, each 0.30 L across": {
+  "part": 0.013,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 1027.4
+ },
+ "EN145-4: two stacked crescents, each 0.40 L across": {
+  "part": 0.067,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 1027.4
+ },
+ "EN145-4: two stacked crescents, each 0.50 L across": {
+  "part": 0.144,
+  "pieces": 3,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 1027.4
+ },
+ "EN145-4: two stacked crescents, each 0.60 L across": {
+  "part": 0.254,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 1027.4
+ },
+ "EN146-3: eight-point head 0.25 L across, arm roots 0.06 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.45 L across, arm roots 0.06 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.65 L across, arm roots 0.06 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.45 L across, arm roots 0.12 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.55 L across, arm roots 0.12 L wide": {
+  "part": 0.011,
+  "pieces": 2,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.65 L across, arm roots 0.12 L wide": {
+  "part": 0.039,
+  "pieces": 5,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.45 L across, arm roots 0.18 L wide": {
+  "part": 0.0,
+  "pieces": 0,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.55 L across, arm roots 0.18 L wide": {
+  "part": 0.031,
+  "pieces": 4,
+  "lost_old": 0.0,
+  "ok": false,
+  "L_px": 951.1
+ },
+ "EN146-3: eight-point head 0.65 L across, arm roots 0.18 L wide": {
+  "part": 0.059,
+  "pieces": 4,
+  "lost_old": 0.0,
+  "ok": true,
+  "L_px": 951.1
+ }
+}
