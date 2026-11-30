@@ -1,0 +1,224 @@
+
+==============================================================================
+0. The rule's own arithmetic
+==============================================================================
+2.1 - 2*0.47 = 1.16   1.63 - 0.47 = 1.16   solid-solid 1.16
+old 1.5 L leaves unpainted 0.56 L; old 1.25 L leaves 0.31 L
+reach = (tell - 0.3 s) * 4.0 L/s:
+  tell 0.9 s -> 2.40 L
+  tell 1.0 s -> 2.80 L
+  tell 1.1 s -> 3.20 L
+  tell 1.2 s -> 3.60 L
+  tell 2.0 s -> 6.80 L
+  tell 2.4 s -> 8.40 L
+
+==============================================================================
+1. B 165 pillars / F 289, 308 (solid to solid)
+==============================================================================
+body circle and pads need 2*(0.36+0.15) = 1.02 L (F 189)
+prop_min_gap_L 3.5 L >= solid-solid 1.16 L: True
+old sum  boss_safe_gap 1.50 + 1.02 = 2.52 L (F 289 says 2.52)
+new sum  boss_safe_gap 2.10 + 1.02 = 3.12 L; corridors 4.95 L exceed it: True
+3.5 / 1.5  = 2.33x (F 308 'more than 2x')
+3.5 / 1.25 = 2.80x (F 308 'nearly 3x')
+3.5 / 2.1  = 1.67x with the new width (no longer 'more than 2x')
+a 2.1 L damage gap with a pillar edge on each side needs 2.1 L <= 3.5 L: True
+
+==============================================================================
+2. B 280-284 Quake Stomp (B3): band 1 L to ring wall, one gap 70 deg
+==============================================================================
+B3 gap: angle 70 deg, line width 0 L
+  at  1.00 L: clear  1.147 L (arc  1.222), unpainted  0.207 L
+  at  1.50 L: clear  1.721 L (arc  1.833), unpainted  0.781 L
+  at  2.00 L: clear  2.294 L (arc  2.443), unpainted  1.354 L
+  at  3.00 L: clear  3.441 L (arc  3.665), unpainted  2.501 L
+  at  6.00 L: clear  6.883 L (arc  7.330), unpainted  5.943 L
+  hurt circle (0.64 L) first fits at  0.558 L
+  paint first parts (clear 0.94)   at  0.819 L
+  old 1.5 L first reached          at  1.308 L (arc  1.228)
+  new 2.1 L first reached          at  1.831 L (arc  1.719)
+  ring wall must be about 2.41 L or more from the Ogre along the gap's middle
+  for the 2.1 L place to be on the floor (d + half of 1.16)
+  rider's straight ride to the nearest safe point in the gap (hurt circle clear of the near edge):
+    D = rider's distance from the Ogre; old = any radius >= 1 L; new = radius >= 2.1 L place
+    D 1.2 L:  edge 55 deg old 1.43 new 1.71  edge 40 deg old 1.15 new 1.40  edge 25 deg old 0.85 new 1.09  edge 10 deg old 0.54 new 0.82
+    D 1.5 L:  edge 55 deg old 1.60 new 1.81  edge 40 deg old 1.29 new 1.44  edge 25 deg old 0.95 new 1.05  edge 10 deg old 0.58 new 0.67
+    D 2.0 L:  edge 55 deg old 1.96 new 2.07  edge 40 deg old 1.61 new 1.63  edge 25 deg old 1.17 new 1.17  edge 10 deg old 0.67 new 0.67
+    D 3.0 L:  edge 55 deg old 2.78 new 2.78  edge 40 deg old 2.25 new 2.25  edge 25 deg old 1.59 new 1.59  edge 10 deg old 0.84 new 0.84
+    D 4.0 L:  edge 55 deg old 3.60 new 3.60  edge 40 deg old 2.89 new 2.89  edge 25 deg old 2.01 new 2.01  edge 10 deg old 1.01 new 1.01
+    D 5.0 L:  edge 55 deg old 4.42 new 4.42  edge 40 deg old 3.53 new 3.53  edge 25 deg old 2.43 new 2.43  edge 10 deg old 1.19 new 1.19
+    D 6.0 L:  edge 55 deg old 5.23 new 5.23  edge 40 deg old 4.18 new 4.18  edge 25 deg old 2.86 new 2.86  edge 10 deg old 1.36 new 1.36
+    (edge 55 deg = gap middle 90 deg round; 40, 25, 10 = turned 1, 2, 3 steps of 15 deg; reach 2.80 L)
+B3 'standing against the Ogre' (inside 1 L):
+  body feet circle 0.60: pocket body-to-band 0.40 L (need 1.63); painted inner edge at 0.53 L; unpainted non-solid 0.00 L
+  body front edge 0.80: pocket body-to-band 0.20 L (need 1.63); painted inner edge at 0.53 L; unpainted non-solid 0.00 L
+  rider pivot must be within 0.68 L of the Ogre's centre for his hurt circle to stay inside 1 L;
+  body circles touch at 0.96 L (0.60 + 0.36)
+
+==============================================================================
+3. B 315-320 Fan Volley (M1): five lines in 40 deg (10 deg apart), 0.25 L wide
+==============================================================================
+M1 gap between neighbouring lines: angle 10 deg, line width 0.25 L
+  at  2.50 L: clear  0.186 L (arc  0.186), unpainted -0.754 L
+  at  4.00 L: clear  0.447 L (arc  0.448), unpainted -0.493 L
+  at  4.50 L: clear  0.534 L (arc  0.535), unpainted -0.406 L
+  at  5.00 L: clear  0.622 L (arc  0.623), unpainted -0.318 L
+  at  6.00 L: clear  0.796 L (arc  0.797), unpainted -0.144 L
+  at 12.00 L: clear  1.842 L (arc  1.844), unpainted  0.902 L
+  hurt circle (0.64 L) first fits at  5.106 L
+  paint first parts (clear 0.94)   at  6.827 L
+  old 1.5 L first reached          at 10.039 L (arc 10.027)
+  new 2.1 L first reached          at 13.482 L (arc 13.465)
+  the ring is 12 L across (B 80): 2.1 L is never reached on the floor
+  ride wide of the whole fan (rider on the centre line, outer line 20 deg off), reach 2.40 L:
+    rider 2.5 L from the bow: sideways ride 1.30 L -> in reach: True
+    rider 4.0 L from the bow: sideways ride 1.81 L -> in reach: True
+    rider 4.5 L from the bow: sideways ride 1.98 L -> in reach: True
+    rider 5.0 L from the bow: sideways ride 2.16 L -> in reach: True
+    rider 5.5 L from the bow: sideways ride 2.33 L -> in reach: True
+    rider 6.0 L from the bow: sideways ride 2.50 L -> in reach: False
+    in reach while rider is within 5.72 L of the bow
+  what spacing would make a fan gap count (PROPOSAL arithmetic only):
+    2.1 L at 4.0 L needs 34.2 deg between lines (five lines span 137 deg, three lines 68 deg)
+    2.1 L at 4.5 L needs 30.3 deg between lines (five lines span 121 deg, three lines 61 deg)
+    2.1 L at 5.0 L needs 27.2 deg between lines (five lines span 109 deg, three lines 54 deg)
+
+==============================================================================
+4. B 349-353 Bolt Wall (M4): 120 deg fan, 12 slots, two empty, lines 0.25 L
+==============================================================================
+slots at both ends of the fan (120/11): step 10.909 deg
+  one empty slot                 clear at 2.5 L: 0.70  4.0 L: 1.26  4.5 L: 1.45  5.0 L: 1.64  6.0 L: 2.02
+                                 1.6 L from 4.89 L, 2.1 L from 6.21 L; unpainted at 4.5 L 0.51 L
+  two empty slots side by side   clear at 2.5 L: 1.16  4.0 L: 2.00  4.5 L: 2.29  5.0 L: 2.57  6.0 L: 3.13
+                                 1.6 L from 3.28 L, 2.1 L from 4.17 L; unpainted at 4.5 L 1.35 L
+  three side by side             clear at 2.5 L: 1.61  4.0 L: 2.72  4.5 L: 3.09  5.0 L: 3.47  6.0 L: 4.21
+                                 1.6 L from 2.49 L, 2.1 L from 3.16 L; unpainted at 4.5 L 2.15 L
+slots each 10 deg wide (120/12): step 10.000 deg
+  one empty slot                 clear at 2.5 L: 0.62  4.0 L: 1.14  4.5 L: 1.31  5.0 L: 1.49  6.0 L: 1.83
+                                 1.6 L from 5.33 L, 2.1 L from 6.77 L; unpainted at 4.5 L 0.37 L
+  two empty slots side by side   clear at 2.5 L: 1.04  4.0 L: 1.82  4.5 L: 2.08  5.0 L: 2.34  6.0 L: 2.86
+                                 1.6 L from 3.57 L, 2.1 L from 4.54 L; unpainted at 4.5 L 1.14 L
+  three side by side             clear at 2.5 L: 1.46  4.0 L: 2.49  4.5 L: 2.83  5.0 L: 3.17  6.0 L: 3.85
+                                 1.6 L from 2.70 L, 2.1 L from 3.44 L; unpainted at 4.5 L 1.89 L
+  fan needed (PROPOSAL arithmetic only):
+    2.1 L at 4.0 L, one empty slot:        step 17.08 deg -> fan 188 deg (120/11 way) or 205 deg (120/12 way)
+    2.1 L at 4.0 L, two slots side by side: step 11.39 deg -> fan 125 deg (120/11 way) or 137 deg (120/12 way)
+    2.1 L at 4.5 L, one empty slot:        step 15.14 deg -> fan 166 deg (120/11 way) or 182 deg (120/12 way)
+    2.1 L at 4.5 L, two slots side by side: step 10.09 deg -> fan 111 deg (120/11 way) or 121 deg (120/12 way)
+  card's reach figure: 0.9 s * 4.0 = 3.6 L (the card prints 2.8 L)
+
+==============================================================================
+5. B 397-401 Powder Ring (Bo3): four rings r 1.5, centres 2.5 L out (plus)
+==============================================================================
+opposite rings: clear 2.00 L across the middle (before the body)
+neighbouring rings: clear 0.536 L at the pinch on each diagonal (hurt circle 0.64 fits: False)
+painted rings (r 1.97) reach to 0.53 L from the centre on each axis
+unpainted floor on a diagonal ends 0.898 L from the centre
+  body feet circle 0.60: on an axis body-to-ring 0.40 L (need 1.63); unpainted non-solid on a diagonal 0.30 L long; rider touching the body on a diagonal (pivot 0.96 L) clears the rings by 0.124 L
+    middle would count (1.63 L body-to-ring) with ring centres 3.73 L out; rings then reach 5.23 L
+  body front edge 0.80: on an axis body-to-ring 0.20 L (need 1.63); unpainted non-solid on a diagonal 0.10 L long; rider touching the body on a diagonal (pivot 1.16 L) clears the rings by 0.049 L
+    middle would count (1.63 L body-to-ring) with ring centres 3.93 L out; rings then reach 5.43 L
+going out along a diagonal: hurt circle clear of both rings from 2.20 L; 2.1 L clear between the two rings from 3.61 L; reach 6.8 L
+worst ride out of one ring (from its centre): 1.82 L
+
+==============================================================================
+6. B 409-414 Great Barrel (Bo4): ring r 3.5 in a 6 L ring
+==============================================================================
+  barrel 0.0 L off the ring's centre: floor ring-edge to wall 2.50 L far side, 2.50 L near side (need 1.63)
+  barrel 1.0 L off the ring's centre: floor ring-edge to wall 3.50 L far side, 1.50 L near side (need 1.63)
+  barrel 2.5 L off the ring's centre: floor ring-edge to wall 5.00 L far side, 0.00 L near side (need 1.63)
+  barrel 4.0 L off the ring's centre: floor ring-edge to wall 6.50 L far side, 0.00 L near side (need 1.63)
+  ride out from the ring's centre 3.82 L; reach 8.4 L
+
+==============================================================================
+7. B 465-470 Cross Swoop (S4): two lanes 1.8 L wide at 90 deg
+==============================================================================
+a 2.1 L disk fits in a wedge with its centre at (1.95, 1.95) from the crossing point:
+  2.76 L from the crossing point, 1.48 L from the wedge's corner
+  hurt circle clear of both lanes from 1.73 L; reach 3.6 L
+
+==============================================================================
+8. B 522-527 Muster Line (W4), LA1 145, LA2 137: aisle 2 L
+==============================================================================
+  aisle 2.0 L: unpainted 1.06 L -> counts: False
+  aisle 2.1 L: unpainted 1.16 L -> counts: True
+  reach 3.6 L (1.2 s tell)
+
+==============================================================================
+9. B 568-572 Knife Flick (R2): three lines in 30 deg (15 deg apart), within 6 L
+==============================================================================
+R2 gap (line width not stated): angle 15 deg, line width 0 L
+  at  3.00 L: clear  0.783 L (arc  0.785), unpainted -0.157 L
+  at  6.00 L: clear  1.566 L (arc  1.571), unpainted  0.626 L
+  hurt circle (0.64 L) first fits at  2.452 L
+  paint first parts (clear 0.94)   at  3.601 L
+  old 1.5 L first reached          at  5.746 L (arc  5.730)
+  new 2.1 L first reached          at  8.044 L (arc  8.021)
+R2 gap (line width not stated): angle 15 deg, line width 0.25 L
+  at  3.00 L: clear  0.533 L (arc  0.535), unpainted -0.407 L
+  at  6.00 L: clear  1.316 L (arc  1.321), unpainted  0.376 L
+  hurt circle (0.64 L) first fits at  3.409 L
+  paint first parts (clear 0.94)   at  4.558 L
+  old 1.5 L first reached          at  6.704 L (arc  6.685)
+  new 2.1 L first reached          at  9.002 L (arc  8.976)
+  wide of the fan, line width 0: at 6 L sideways ride 1.87 L (reach 2.40); in reach within 8.04 L
+  wide of the fan, line width 0.25: at 6 L sideways ride 2.00 L (reach 2.40); in reach within 7.55 L
+
+==============================================================================
+10. B 659-663 Bulwark Slam (G4), LA2 209: band 1 to 4 L, gap 90 deg behind
+==============================================================================
+G4 gap: angle 90 deg, line width 0 L
+  at  1.00 L: clear  1.414 L (arc  1.571), unpainted  0.474 L
+  at  1.50 L: clear  2.121 L (arc  2.356), unpainted  1.181 L
+  at  2.00 L: clear  2.828 L (arc  3.142), unpainted  1.888 L
+  at  4.00 L: clear  5.657 L (arc  6.283), unpainted  4.717 L
+  hurt circle (0.64 L) first fits at  0.453 L
+  paint first parts (clear 0.94)   at  0.665 L
+  old 1.5 L first reached          at  1.061 L (arc  0.955)
+  new 2.1 L first reached          at  1.485 L (arc  1.337)
+  inside 1 L, body feet circle 0.60: pocket 0.40 L (need 1.63); unpainted non-solid 0.00 L
+  inside 1 L, body front edge 0.80: pocket 0.20 L (need 1.63); unpainted non-solid 0.00 L
+  beyond 4 L: floor to the ring wall 2.00 L with the giant at the ring's centre (need 1.63);
+  counts where the wall is 5.63 L or more from the giant
+  rider in front rides out past 4 L in reach (2.8 L) when he starts 1.52 L or more from the giant
+
+==============================================================================
+11. LA2 113-116 Bare-Wing Volley: wedge angle not stated (UNKNOWN)
+==============================================================================
+  reach 2.40 L; lines 0.25 L wide. A flank wedge of angle A between two lines is 2.1 L wide from:
+    A  30 deg: 4.54 L from the owl's weapon point (old 1.5 L from 3.38 L)
+    A  45 deg: 3.07 L from the owl's weapon point (old 1.5 L from 2.29 L)
+    A  60 deg: 2.35 L from the owl's weapon point (old 1.5 L from 1.75 L)
+    A  90 deg: 1.66 L from the owl's weapon point (old 1.5 L from 1.24 L)
+    A 120 deg: 1.36 L from the owl's weapon point (old 1.5 L from 1.01 L)
+    A 180 deg: 1.18 L from the owl's weapon point (old 1.5 L from 0.88 L)
+
+==============================================================================
+12. Lines in ENEMIES-bosses.md that only sum up another group's card
+==============================================================================
+B 822 Titan B3 'four 40 degree gaps' (LA8): angle 40 deg, line width 0 L
+  at  1.00 L: clear  0.684 L (arc  0.698), unpainted -0.256 L
+  at  2.50 L: clear  1.710 L (arc  1.745), unpainted  0.770 L
+  hurt circle (0.64 L) first fits at  0.936 L
+  paint first parts (clear 0.94)   at  1.374 L
+  old 1.5 L first reached          at  2.193 L (arc  2.149)
+  new 2.1 L first reached          at  3.070 L (arc  3.008)
+B 741 Venom Spray, eight lines 45 deg apart (LA4 line 42: '1.71 L clear' at 2.5 L): angle 45 deg, line width 0.25 L
+  at  2.50 L: clear  1.663 L (arc  1.713), unpainted  0.723 L
+  hurt circle (0.64 L) first fits at  1.163 L
+  paint first parts (clear 0.94)   at  1.555 L
+  old 1.5 L first reached          at  2.286 L (arc  2.228)
+  new 2.1 L first reached          at  3.070 L (arc  2.992)
+B 822 Arbiter M1, five lines 45 deg apart (LA8): angle 45 deg, line width 0.25 L
+  at  2.50 L: clear  1.663 L (arc  1.713), unpainted  0.723 L
+  at  4.50 L: clear  3.194 L (arc  3.284), unpainted  2.254 L
+  hurt circle (0.64 L) first fits at  1.163 L
+  paint first parts (clear 0.94)   at  1.555 L
+  old 1.5 L first reached          at  2.286 L (arc  2.228)
+  new 2.1 L first reached          at  3.070 L (arc  2.992)
+B 1236 LA6 '20 degree wedge': angle 20 deg, line width 0 L
+  at  4.50 L: clear  1.563 L (arc  1.571), unpainted  0.623 L
+  hurt circle (0.64 L) first fits at  1.843 L
+  paint first parts (clear 0.94)   at  2.707 L
+  old 1.5 L first reached          at  4.319 L (arc  4.297)
+  new 2.1 L first reached          at  6.047 L (arc  6.016)

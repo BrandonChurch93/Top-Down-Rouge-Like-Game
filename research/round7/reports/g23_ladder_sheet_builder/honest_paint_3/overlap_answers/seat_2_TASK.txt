@@ -1,0 +1,24 @@
+Your four pictures, in this order (the number is in the dark strip at the top of each picture):
+  3: /home/user/workspace/overlap_seats/pictures/picture_03.png
+  7: /home/user/workspace/overlap_seats/pictures/picture_07.png
+  4: /home/user/workspace/overlap_seats/pictures/picture_04.png
+  2: /home/user/workspace/overlap_seats/pictures/picture_02.png
+Your last picture:
+  /home/user/workspace/overlap_seats/pictures/last_picture_2.png
+Your own folder (write answers.txt here):
+  /home/user/workspace/overlap_seats/seat_2/
+
+A rider on a horse stands on a floor. The pink and red areas on the ground are attacks about to go off. A rider standing in one when it goes off is hurt. A small dark grey disk marks the spot where an attacker stands. Open each picture at full size; do not shrink it. Open no file other than the pictures listed here. Measure nothing by code. Judge as a player would, by looking.
+
+For each of your four pictures, in the order listed, answer three lines:
+<number> ATTACKS: <how many separate attacks are about to go off>
+<number> DANGER: yes|no|unsure   (is the rider standing in danger right now?)
+<number> RIDE: up|up-right|right|down-right|down|down-left|left|up-left   (if he is in danger: which way reaches safe floor soonest; if he is not: which way would put him in danger soonest)
+and one line HOW: saying what you looked at.
+
+Then open your last picture, which shows one scene painted three ways, A, B and C. Answer
+EASIEST: A|B|C
+HARDEST: A|B|C
+the one you would find easiest and hardest to read in the middle of play, and one line WHY:
+
+Write your answers to answers.txt in your own folder. Do not go back and change an answer once you have moved on.

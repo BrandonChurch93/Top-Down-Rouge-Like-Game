@@ -1,0 +1,175 @@
+
+==============================================================================
+0. LR458 arithmetic and the rider's circles
+==============================================================================
+2.10 - 2 x 0.47 = 1.16 L unpainted between two marks
+1.63 - 1 x 0.47 = 1.16 L unpainted between a mark and a solid
+hurt circle + pad, both sides  : 2 x (0.32 + 0.15) = 0.94 L  (<= 2.10: True)
+body+pad on solid side, hurt+pad on mark side: 0.98 L  (<= 1.63: True)
+body circle + pad, both sides  : 2 x (0.36 + 0.15) = 1.02 L  (F line 189)
+   against old EscapeGap 1.25  : spare 0.23 L
+   against new two-solids 1.16 : spare 0.14 L
+   against new 2.10 (two marks): spare 1.08 L
+
+==============================================================================
+1. Fan Shot (B lines 250-255): three lines, centre and 18 deg to either side, each 5.0 L x 0.22 L
+==============================================================================
+clear width of the wedge between the centre line and a side line
+  s (L from start, on bisector) | free disc, numeric | formula 2 s sin(a/2)-w | straight across d sin(a)-w | unpainted (disc-0.94)
+  0.50 |  0.000 | -0.064 | -0.065 | -0.940
+  1.00 |  0.093 |  0.093 |  0.089 | -0.847
+  1.50 |  0.249 |  0.249 |  0.244 | -0.691
+  2.00 |  0.406 |  0.406 |  0.398 | -0.534
+  2.30 |  0.500 |  0.500 |  0.491 | -0.440
+  2.50 |  0.562 |  0.562 |  0.553 | -0.378
+  3.00 |  0.719 |  0.719 |  0.707 | -0.221
+  3.50 |  0.875 |  0.875 |  0.862 | -0.065
+  4.00 |  1.031 |  1.031 |  1.016 |  0.091
+  4.50 |  1.188 |  1.188 |  1.171 |  0.248
+  4.80 |  1.282 |  1.282 |  1.263 |  0.342
+  5.00 |  1.344 |  1.344 |  1.325 |  0.404
+widest free disc with its centre inside the lines' length (5.0 L): 1.344 L
+widest free disc still touching both lines (centre at 5.062 L): 1.364 L; unpainted 0.424 L
+wedge first old 1.25 L wide at s = 4.70 L from the start point: inside the 5.0 L the lines run
+wedge first new 2.10 L wide at s = 7.42 L from the start point: BEYOND the 5.0 L the lines run
+painted bands (1.16 L wide each) are one unbroken red area out to s = 3.71 L
+side angle that would make the wedge 2.10 L wide at a given distance (for the lead, not proposed):
+  at s = 2.50 L: 55.3 deg between neighbouring lines
+  at s = 3.65 L: 37.1 deg between neighbouring lines
+  at s = 4.80 L: 28.0 deg between neighbouring lines
+  at s = 5.00 L: 26.8 deg between neighbouring lines
+way out across an outer line, rider on the centre line (first Hit can come only after the tell):
+  rider 2.50 L out: ride 1.35 L sideways = 0.42 s (with 0.08 s start); tell 0.92 s, shot reaches that range at 1.25 s -> spare +0.50 s on the tell alone
+  rider 3.65 L out: ride 1.71 L sideways = 0.51 s (with 0.08 s start); tell 0.92 s, shot reaches that range at 1.39 s -> spare +0.41 s on the tell alone
+  rider 4.80 L out: ride 2.06 L sideways = 0.60 s (with 0.08 s start); tell 0.92 s, shot reaches that range at 1.54 s -> spare +0.32 s on the tell alone
+way out past the far ends: beyond 5.47 L from the start point nothing reaches
+outside the fan the floor is open (no second shape): width unlimited unless a wall or another mark is there
+
+==============================================================================
+1. Shatter Shards (B lines 566-571): three lines, centre and 35 deg to either side, each 2.3 L x 0.18 L
+==============================================================================
+clear width of the wedge between the centre line and a side line
+  s (L from start, on bisector) | free disc, numeric | formula 2 s sin(a/2)-w | straight across d sin(a)-w | unpainted (disc-0.94)
+  0.50 |  0.121 |  0.121 |  0.107 | -0.819
+  1.00 |  0.421 |  0.421 |  0.394 | -0.519
+  1.50 |  0.722 |  0.722 |  0.680 | -0.218
+  2.00 |  1.023 |  1.023 |  0.967 |  0.083
+  2.30 |  1.203 |  1.203 |  1.139 |  0.263
+widest free disc with its centre inside the lines' length (2.3 L): 1.203 L
+widest free disc still touching both lines (centre at 2.412 L): 1.270 L; unpainted 0.330 L
+wedge first old 1.25 L wide at s = 2.38 L from the start point: BEYOND the 2.3 L the lines run
+wedge first new 2.10 L wide at s = 3.79 L from the start point: BEYOND the 2.3 L the lines run
+painted bands (1.12 L wide each) are one unbroken red area out to s = 1.86 L
+side angle that would make the wedge 2.10 L wide at a given distance (for the lead, not proposed):
+  at s = 1.00 L: not possible at any angle (2.10 + 0.18 > 2 x 1.00)
+  at s = 1.50 L: 98.9 deg between neighbouring lines
+  at s = 2.30 L: 59.4 deg between neighbouring lines
+way out across an outer line, rider on the centre line (first Hit can come only after the tell):
+  rider 1.00 L out: ride 1.13 L sideways = 0.36 s (with 0.08 s start); tell 0.75 s, shot reaches that range at 0.97 s -> spare +0.39 s on the tell alone
+  rider 1.50 L out: ride 1.42 L sideways = 0.44 s (with 0.08 s start); tell 0.75 s, shot reaches that range at 1.08 s -> spare +0.31 s on the tell alone
+  rider 2.30 L out: ride 1.88 L sideways = 0.55 s (with 0.08 s start); tell 0.75 s, shot reaches that range at 1.25 s -> spare +0.20 s on the tell alone
+way out past the far ends: beyond 2.77 L from the start point nothing reaches
+outside the fan the floor is open (no second shape): width unlimited unless a wall or another mark is there
+
+==============================================================================
+2. Geometric Formation, two parallel Ram lanes (B lines 598, 604, 726)
+==============================================================================
+Ram / tougher Ram 0.75 L wide (B 204, 208)
+  old rule 1.25 L between lanes -> centres 2.00 L apart; unpainted between = 0.31 L
+  new rule 2.10 L between lanes -> centres 2.85 L apart; unpainted between = 1.16 L
+  lane beside a wall: 1.63 L lane edge to wall -> lane centre 2.005 L from the wall; unpainted = 1.16 L
+  painted band of one lane: 1.69 L wide
+Turnback Ram 0.95 L wide (B 215)
+  old rule 1.25 L between lanes -> centres 2.20 L apart; unpainted between = 0.31 L
+  new rule 2.10 L between lanes -> centres 3.05 L apart; unpainted between = 1.16 L
+  lane beside a wall: 1.63 L lane edge to wall -> lane centre 2.105 L from the wall; unpainted = 1.16 L
+  painted band of one lane: 1.89 L wide
+No grid pitch or lane spacing is stated in B, F, ENEMIES-rosters.md or boss-cards/LA8 (searched): the spacing is set only by this rule.
+
+==============================================================================
+3. Sand Ridges: route round a tip (B line 554)
+==============================================================================
+ridge is solid, 1.5 L across the bearing, 0.45 L thick
+new width tip-to-solid 1.16 L, tip-to-mark 1.63 L, (2.10 L only applies between two marks)
+old width 1.25 L in every case; 'full EscapeGap' read as 2.10 L would be 0.94 L stricter than LR458 asks against a solid, 0.47 L against a mark
+  ridge centred across a 3.5 L corridor (tightest prop gap, prop_min_gap_L (F 308)): 1.000 L each side -> counts as way out (>= 1.16): False; body+pads 1.02 fits: False
+  ridge centred across a 4.95 L corridor (courtyard pillar to wall (F 289)): 1.725 L each side -> counts as way out (>= 1.16): True; body+pads 1.02 fits: True
+  ridge centred across a 5.97 L corridor (courtyard pillar to pillar (F 289)): 2.235 L each side -> counts as way out (>= 1.16): True; body+pads 1.02 fits: True
+  ridge in a 3.5 L corridor needs to sit >= 1.16 L from one side, so <= 0.84 L from the other (old rule: 1.25 and 0.75)
+
+==============================================================================
+4. Walled Courtyard pillars and corridors (F lines 288-291)
+==============================================================================
+nearest pillar edge to start      : 10.06 L (file says 10.06)
+min pillar-to-wall gap            : 4.95 L (file says 4.95)
+min pillar-to-pillar gap          : 5.97 L (file says 5.97)
+min pillar-to-gate gap            : 11.80 L (file says 11.80)
+axial lane between inner pillars  : 13.90 L (file says 13.9)
+file's corridor test, old: 1.50 + 2 x 0.51 = 2.52 L; tightest corridor 4.95 L -> True
+same test with 2.10      : 2.10 + 2 x 0.51 = 3.12 L; tightest corridor 4.95 L -> True (spare 1.83 L)
+LR458 direct: corridor is between two solids, needs 1.16 L -> True
+a mark lying in the 4.95 L corridor still leaves a counted way beside it while the mark is <= 3.32 L wide (one side) or <= 1.69 L wide (both sides, centred)
+
+==============================================================================
+5. prop_min_gap_L = 3.5 L against the old and new numbers (F line 308)
+==============================================================================
+old: 3.5 / 1.50 = 2.33 ('more than 2x' true); 3.5 / 1.25 = 2.80 ('nearly 3x' true)
+new: 3.5 / 2.10 = 1.67 ('more than 2x' FALSE, 2 x 2.10 = 4.20 > 3.5); 3.5 / 1.63 = 2.15; 3.5 / 1.16 = 3.02
+3.5 L between two solids, nothing else there: clear 3.50, unpainted 3.50, needs 1.16 -> True
+one 2.10 L gap fits in 3.5 L with 1.40 L over; two solids 3.5 L apart cannot both stand inside one 2.10 L gap -> 'never blocked on both sides' still holds
+a mark between two props 3.5 L apart leaves a counted way on one side while the mark is <= 1.87 L wide across the gap, on both sides while <= 0.24 L
+   Bolt line 0.22      : hugging one prop leaves  3.28 L (counts: True); centred leaves  1.64 L each side (counts: True)
+   Cut-in lane 0.52    : hugging one prop leaves  2.98 L (counts: True); centred leaves  1.49 L each side (counts: False)
+   Erupt strip 0.65    : hugging one prop leaves  2.85 L (counts: True); centred leaves  1.43 L each side (counts: False)
+   Ram lane 0.75       : hugging one prop leaves  2.75 L (counts: True); centred leaves  1.38 L each side (counts: False)
+   Crow Sweep 1.40     : hugging one prop leaves  2.10 L (counts: True); centred leaves  1.05 L each side (counts: False)
+   Dive disk 1.80      : hugging one prop leaves  1.70 L (counts: True); centred leaves  0.85 L each side (counts: False)
+   Lit Fuse disk 2.70  : hugging one prop leaves  0.80 L (counts: False); centred leaves  0.40 L each side (counts: False)
+Giant body 2 x 0.60 = 1.20 L (F 224) < 3.5
+
+==============================================================================
+6. 'two ... only if they do not overlap' caps (B 275, 286, 434, 445, 460)
+==============================================================================
+touching card shapes = 0 L between cards; painted outsets then overlap by up to 0.94 L
+  Lit Fuse r 1.35           : centres >= 2.70 L by the cap; the floor between two would count only from centres 4.80 L apart
+  Lit Fuse tougher r 1.50   : centres >= 3.00 L by the cap; the floor between two would count only from centres 5.10 L apart
+  Deep Fuse r 1.80          : centres >= 3.60 L by the cap; the floor between two would count only from centres 5.70 L apart
+  Dive r 0.90               : centres >= 1.80 L by the cap; the floor between two would count only from centres 3.90 L apart
+  Dive tougher r 1.05       : centres >= 2.10 L by the cap; the floor between two would count only from centres 4.20 L apart
+  Echo Dive first r 1.15    : centres >= 2.30 L by the cap; the floor between two would count only from centres 4.40 L apart
+  Erupt strips 1.90 x 0.65 (tougher 2.20 x 0.72): side by side the floor between counts only from centre lines 2.75 L apart (2.82 tougher)
+No card tells the rider to go between two of these; each card's answer is to leave one shape outward.
+
+==============================================================================
+7. Split children, Raise files, Acolyte files (bodies, no floor mark)
+==============================================================================
+  Split, 2 children at 0.85 L from the corpse (B 334): centres 1.70 L apart, body edges 1.30 L apart
+  Split, 3 children at 0.85 L from the corpse (B 334): centres 1.47 L apart, body edges 1.07 L apart
+  Raise straight file 0.55 / 1.10 / 1.65 L (B 360): body edges 0.15 L apart
+  Acolyte file 0.80 L apart (B 598): body edges 0.40 L apart
+  Fodder bodies yield to the mount (F 233) and are not floor marks: LR458 gives no width for them.
+
+==============================================================================
+8. BALANCE-feel art rows that name a gap (cards owned by the boss groups)
+==============================================================================
+PR20-3 Four-gap Quake band (F 367): four 40-degree gaps, band path 1.00 to 6.00 L
+   r = 1.00 L: gap 0.68 L wide between the band's card edges; unpainted -0.26 L
+   r = 2.00 L: gap 1.37 L wide between the band's card edges; unpainted 0.43 L
+   r = 2.19 L: gap 1.50 L wide between the band's card edges; unpainted 0.56 L
+   r = 3.00 L: gap 2.05 L wide between the band's card edges; unpainted 1.11 L
+   r = 3.07 L: gap 2.10 L wide between the band's card edges; unpainted 1.16 L
+   r = 4.00 L: gap 2.74 L wide between the band's card edges; unpainted 1.80 L
+   r = 5.00 L: gap 3.42 L wide between the band's card edges; unpainted 2.48 L
+   r = 6.00 L: gap 4.10 L wide between the band's card edges; unpainted 3.16 L
+   gap first 1.50 L wide at r = 2.19 L; first 2.10 L wide at r = 3.07 L; ring wall at 6.00 L
+PR17-2 heat-band wedge (F 355): 20 degrees, 6.00 L reach
+   widest 2.08 L at 6.00 L (file says 2.08); 2.10 L would need 6.05 L of reach
+PR18-5 stilt arch (F 361): 1.20 L between the feet
+   between two solids needs 1.16 -> spare 0.04 L; body+pads 1.02 -> spare 0.18 L; between two marks it would need 2.10
+PR7-3 vine arch (F 328): 1.00 L clear opening
+   between two solids needs 1.16 -> spare -0.16 L; body+pads 1.02 -> spare -0.02 L (matters only if the arch posts are solid and the rider must pass between them)
+PR16-2 wall-rebound shard lines (F 352): 2.30 x 0.18, each 35 degrees off the incoming line (70 degrees between the two arms)
+   wedge between the arms: 2.10 L wide from s = 1.99 L; widest inside the 2.30 L length 2.46 L
+PR21-6 / PR19-3 patches (F 374, 363): 1.40 L across, centres 1.40 L apart -> 0.00 L between cards
+PR21-2 guard square (F 370): 3.00 x 3.00 L, one side open -> opening 3.00 L if the posts are solids (>= 1.16)
+Bridge and Runner ring (F 290): 22.0 - 18.8 = 3.2 L spare in all, 1.60 L each side if centred; one side drops under 1.16 L once the ring sits more than 0.44 L off centre

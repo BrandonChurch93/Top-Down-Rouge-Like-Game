@@ -1,0 +1,19 @@
+5 ATTACKS: 5
+5 DANGER: yes
+5 RIDE: down
+5 HOW: Counted the dark grey disks (five) and matched each to its outlined shape: big ring around the left disk, long bar from the right disk, slanted bar from the top-right disk, two small wedges from the two bottom disks. The rider sits inside the big ring and the long bar, near the wedges; the nearest clear grass is just below the two bottom wedges.
+12 ATTACKS: 4
+12 DANGER: no
+12 RIDE: down
+12 HOW: Counted four dark grey disks and their shapes: big ring on the left, small wedge above it, flat bar along the bottom, tall bar on the right. The rider stands on clear blue floor in the pocket between them; the top edge of the flat bar just below his horse is the closest pink edge, nearer than the ring on the left or the tall bar on the right.
+1 ATTACKS: 3
+1 DANGER: yes
+1 RIDE: down
+1 HOW: Counted three dark grey disks, each the start of one bar: a long thin bar from the upper-left disk running right, a wide bar from the middle-left disk tilting up to the right, and a bar from the bottom disk running up. The rider is inside the wide tilted bar with the long bar covering the ground just above him, so up and right lead into more pink; the lower edge of the tilted bar is the nearest way onto clear ground.
+9 ATTACKS: 3
+9 DANGER: yes
+9 RIDE: down-left
+9 HOW: Counted three dark grey disks: one at the centre of the big ring, one just left of it starting a small wedge that points up-right, and one at the lower right starting a bar that reaches up-left to the ring's bottom edge. The rider is inside the ring, below its centre. The ring's bottom edge is closest straight down, but the end of the bar sits right against that spot leaving only a sliver, so I picked down-left, which is a little farther but lands on clearly open floor.
+EASIEST: A
+HARDEST: C
+WHY: In A only the outside edge of the whole danger area is dark and heavy, so the line between safe and unsafe floor reads at a glance, and the thin pink inner lines still hint at the separate attacks without competing with it. In C every shape's dark line crosses every other at the same weight, so around the rider it becomes a tangle where I cannot tell the real outer edge from an inner one. B sits between: the heavy outlines make each attack a distinct stacked piece, but they crowd the area around the rider.

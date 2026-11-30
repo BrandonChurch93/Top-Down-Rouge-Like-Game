@@ -1,0 +1,319 @@
+Way-out width re-check, boss cards LA6, LA7, LA8 (LR458). All lengths in L.
+thresholds: two damage shapes 2.1, damage shape and solid 1.63, two solids 1.16; paint outset 0.47
+
+==============================================================================
+0. Quote check: every quoted line stands where the report says
+==============================================================================
+  quotes checked: 100; not found at the stated line: 0
+  LA6-ashen-citadel.md: lines naming an old gap number or setting: []
+  LA7-gloaming-glade.md: lines naming an old gap number or setting: [(53, 'boss_safe_gap_L'), (53, 'lee_width_L'), (265, 'lee_width_L')]
+  LA8-dawnreach-terrace.md: lines naming an old gap number or setting: [(52, 'boss_safe_gap_L'), (246, '1.25 L')]
+
+==============================================================================
+1. Convention check (LA4 line 42: 45 degree wedge, 0.20 L lines, 2.5 L out, '1.71 L clear')
+==============================================================================
+  2 * 2.5 * sin(22.5 deg) - 0.20                                   1.713 L
+  -> matches the plan's 1.71 L, so the same formula is used below.
+
+==============================================================================
+2. B3 Quake Stomp, one 70 degree gap (kit ENEMIES-bosses.md line 280; LA6 line 24; LA7 line 49)
+==============================================================================
+  gap clear width at 1.0 L from the boss's centre                  1.147 L unpainted 0.207 L, below 2.1
+  gap clear width at 1.5 L from the boss's centre                  1.721 L unpainted 0.781 L, below 2.1
+  gap clear width at 2.0 L from the boss's centre                  2.294 L unpainted 1.354 L, meets 2.1
+  gap clear width at 3.0 L from the boss's centre                  3.441 L unpainted 2.501 L, meets 2.1
+  gap clear width at 6.0 L from the boss's centre                  6.883 L unpainted 5.943 L, meets 2.1
+  distance at which the gap is 1.5 L wide (old)                    1.308 L
+  distance at which the gap is 2.1 L wide (new)                    1.831 L
+  band runs from 1 L to the ring wall; reach for the 1.0 s tell    2.800 L
+  Rider on the boss-rider line, gap middle 90 degrees round (edges at 55 and 125 degrees).
+  Straight distance from the rider to the nearest counting place:
+    rider dist | old (gap's near edge, r>=1.0) | new (r>=1.83, pivot 0.47 L inside both edges)
+       1.2 L   |    1.03 L ok             |    1.81 L ok 
+       1.4 L   |    1.16 L ok             |    1.88 L ok 
+       1.6 L   |    1.31 L ok             |    1.97 L ok 
+       1.8 L   |    1.47 L ok             |    2.08 L ok 
+       2.0 L   |    1.64 L ok             |    2.20 L ok 
+       2.2 L   |    1.80 L ok             |    2.33 L ok 
+       2.4 L   |    1.97 L ok             |    2.47 L ok 
+       2.6 L   |    2.13 L ok             |    2.62 L ok 
+       2.8 L   |    2.29 L ok             |    2.77 L ok 
+       3.0 L   |    2.46 L ok             |    2.93 L OUT
+       3.2 L   |    2.62 L ok             |    3.09 L OUT
+       3.4 L   |    2.79 L ok             |    3.26 L OUT
+       3.6 L   |    2.95 L OUT            |    3.42 L OUT
+       3.8 L   |    3.11 L OUT            |    3.58 L OUT
+       4.0 L   |    3.28 L OUT            |    3.75 L OUT
+       4.2 L   |    3.44 L OUT            |    3.91 L OUT
+       4.4 L   |    3.60 L OUT            |    4.07 L OUT
+       4.6 L   |    3.77 L OUT            |    4.24 L OUT
+       4.8 L   |    3.93 L OUT            |    4.40 L OUT
+       5.0 L   |    4.10 L OUT            |    4.57 L OUT
+       5.2 L   |    4.26 L OUT            |    4.73 L OUT
+       5.4 L   |    4.42 L OUT            |    4.89 L OUT
+       5.6 L   |    4.59 L OUT            |    5.06 L OUT
+       5.8 L   |    4.75 L OUT            |    5.22 L OUT
+       6.0 L   |    4.91 L OUT            |    5.39 L OUT
+  largest rider distance from the boss with the old place in reach 3.410 L
+  largest rider distance from the boss with the new place in reach 2.830 L
+  Beyond that the kit turns the gap toward the rider in 15 degree steps (line 280), so a
+  counting place is still found; the place is simply 1.83 L or more from the boss's centre.
+  'inside 1 L' hollow: width across                                2.000 L unpainted 1.060 L (< 1.16), and a 1.6 to 1.85 L body stands in it
+
+==============================================================================
+3. LA7 Standing Stone lee strip (LA7 lines 53, 56, 265; prop line 36)
+==============================================================================
+  strip clear width (band on both sides = two damage shapes)       1.500 L unpainted 0.560 L, below 2.1
+  rider hurt circle 0.64 L across in a 1.5 L strip: spare each side 0.430 L
+  width needed                                                     2.100 L unpainted 1.160 L
+  Option C (strip 2.1 L, stone stays 1.5 L across):
+    strip overhang past each side of the stone                     0.300 L
+    unpainted lee width against stone width 1.5 L                  1.160 L (the visible clear lee sits inside the stone's outline)
+  Option A (stone and strip both 2.1 L): prop LR263 '1.50 L long' -> '2.10 L long' (LA7 line 36).
+  Option B (keep stone 1.5 L, strip = the stone's shadow seen from the Boggart, widening):
+    stone 1.2 L from the Boggart: shadow angle  64.0 deg, 2.1 L wide from  1.98 L from the Boggart (0.78 L behind the stone's centre)
+    stone 2.0 L from the Boggart: shadow angle  41.1 deg, 2.1 L wide from  2.99 L from the Boggart (0.99 L behind the stone's centre)
+    stone 2.6 L from the Boggart: shadow angle  32.2 deg, 2.1 L wide from  3.79 L from the Boggart (1.19 L behind the stone's centre)
+    stone 3.0 L from the Boggart: shadow angle  28.1 deg, 2.1 L wide from  4.33 L from the Boggart (1.33 L behind the stone's centre)
+    stone 4.0 L from the Boggart: shadow angle  21.2 deg, 2.1 L wide from  5.70 L from the Boggart (1.70 L behind the stone's centre)
+  The strip must still be 'clear to the ring wall': the ring is 12 L across (kit line 80).
+  UNKNOWN: where the stone stands in the ring (it is planted where the Smash lands), so how
+  often the wider strip is 'cut by the ring wall' cannot be computed from the card.
+  extra unfilled floor per 1 L of strip length (2.1 - 1.5)         0.600 L^2
+
+==============================================================================
+4. M1 Fan Volley, 5 lines in a 40 degree fan, 0.25 L wide (kit lines 315, 320; LA6 line 48; LA7 line 75)
+==============================================================================
+  angle between neighbouring lines                                 10.000 deg
+  gap between two lines 2.5 L from the bow                         0.186 L unpainted -0.754 L, below 2.1; hurt circle (0.64 L) does NOT fit
+  gap between two lines 4.0 L from the bow                         0.447 L unpainted -0.493 L, below 2.1; hurt circle (0.64 L) does NOT fit
+  gap between two lines 4.5 L from the bow                         0.534 L unpainted -0.406 L, below 2.1; hurt circle (0.64 L) does NOT fit
+  gap between two lines 5.0 L from the bow                         0.622 L unpainted -0.318 L, below 2.1; hurt circle (0.64 L) does NOT fit
+  gap between two lines 6.0 L from the bow                         0.796 L unpainted -0.144 L, below 2.1; hurt circle fits
+  gap between two lines 9.0 L from the bow                         1.319 L unpainted 0.379 L, below 2.1; hurt circle fits
+  gap between two lines 12.0 L from the bow                        1.842 L unpainted 0.902 L, below 2.1; hurt circle fits
+  distance at which a gap first fits the hurt circle (0.64 L)      5.106 L
+  distance at which a gap is 1.5 L (old)                           10.039 L
+  distance at which a gap is 2.1 L (new)                           13.482 L (longest line in a 12 L ring is 12 L: never reached)
+  'ride wide of the whole fan' (kit line 320), rider on the fan's middle line at D from the bow:
+  reach for the 0.9 s tell                                         2.400 L
+    D = 3.0 L: sideways to clear the outer line's card 1.47 L (in reach); to stand on unpainted floor 1.62 L (in reach)
+    D = 4.0 L: sideways to clear the outer line's card 1.81 L (in reach); to stand on unpainted floor 1.96 L (in reach)
+    D = 4.5 L: sideways to clear the outer line's card 1.98 L (in reach); to stand on unpainted floor 2.13 L (in reach)
+    D = 5.0 L: sideways to clear the outer line's card 2.16 L (in reach); to stand on unpainted floor 2.31 L (in reach)
+    D = 5.5 L: sideways to clear the outer line's card 2.33 L (in reach); to stand on unpainted floor 2.48 L (OUT of reach)
+  largest D with the card cleared inside the reach                 5.716 L
+  largest D with unpainted floor inside the reach                  5.277 L
+  LA6 Slag Fan only (line 48): lines stop at 4.5 L, each with a 0.8 L Landing ring at its end.
+  distance between neighbouring line ends at 4.5 L                 0.784 L (< 0.8 L: the end rings overlap whether 0.8 L is their radius or their width)
+    D = 4.0 L: riding straight back past the end rings (0.8 L taken as radius) needs 1.62 L (in reach)
+    D = 4.5 L: riding straight back past the end rings (0.8 L taken as radius) needs 1.12 L (in reach)
+    D = 5.0 L: riding straight back past the end rings (0.8 L taken as radius) needs 0.62 L (in reach)
+
+==============================================================================
+5. M4 Bolt Wall, 120 degree fan, 12 slots, 2 empty, lines 0.25 L (kit line 349; LA6 51; LA7 78; LA8 81)
+==============================================================================
+  UNKNOWN: '12 evenly spaced slots' over 120 degrees is either 120/11 = 10.909 deg between slots
+  (a slot on each edge of the fan) or 120/12 = 10 deg (slots centred in 12 equal parts). Both are shown.
+  --- slot spacing 120/11 = 10.909 deg
+  one empty slot (gap as the kit has it), rider 4.0 L from the bow 1.264 L unpainted 0.324 L, below 2.1
+  one empty slot (gap as the kit has it), rider 4.5 L from the bow 1.453 L unpainted 0.513 L, below 2.1
+  one empty slot (gap as the kit has it), rider 5.0 L from the bow 1.643 L unpainted 0.703 L, below 2.1
+  one empty slot (gap as the kit has it): 1.5 L wide from          4.623 L
+  one empty slot (gap as the kit has it): 1.6 L wide from (kit's own number) 4.888 L
+  one empty slot (gap as the kit has it): 2.1 L wide from          6.209 L
+  two empty slots side by side (PROPOSAL A), rider 4.0 L from the bow 2.004 L unpainted 1.064 L, below 2.1
+  two empty slots side by side (PROPOSAL A), rider 4.5 L from the bow 2.286 L unpainted 1.346 L, meets 2.1
+  two empty slots side by side (PROPOSAL A), rider 5.0 L from the bow 2.567 L unpainted 1.627 L, meets 2.1
+  two empty slots side by side (PROPOSAL A): 1.5 L wide from       3.106 L
+  two empty slots side by side (PROPOSAL A): 1.6 L wide from (kit's own number) 3.283 L
+  two empty slots side by side (PROPOSAL A): 2.1 L wide from       4.171 L
+  three empty slots side by side (PROPOSAL B), rider 4.0 L from the bow 2.723 L unpainted 1.783 L, meets 2.1
+  three empty slots side by side (PROPOSAL B), rider 4.5 L from the bow 3.095 L unpainted 2.155 L, meets 2.1
+  three empty slots side by side (PROPOSAL B), rider 5.0 L from the bow 3.467 L unpainted 2.527 L, meets 2.1
+  three empty slots side by side (PROPOSAL B): 1.5 L wide from     2.354 L
+  three empty slots side by side (PROPOSAL B): 1.6 L wide from (kit's own number) 2.489 L
+  three empty slots side by side (PROPOSAL B): 2.1 L wide from     3.161 L
+  slot spacing needed for a one-slot gap of 2.1 L at 4.5 L         15.136 deg = a fan of 166.5 deg (not proposed: too large a change)
+  --- slot spacing 120/12 = 10.000 deg
+  one empty slot (gap as the kit has it), rider 4.0 L from the bow 1.139 L unpainted 0.199 L, below 2.1
+  one empty slot (gap as the kit has it), rider 4.5 L from the bow 1.313 L unpainted 0.373 L, below 2.1
+  one empty slot (gap as the kit has it), rider 5.0 L from the bow 1.486 L unpainted 0.546 L, below 2.1
+  one empty slot (gap as the kit has it): 1.5 L wide from          5.039 L
+  one empty slot (gap as the kit has it): 1.6 L wide from (kit's own number) 5.327 L
+  one empty slot (gap as the kit has it): 2.1 L wide from          6.767 L
+  two empty slots side by side (PROPOSAL A), rider 4.0 L from the bow 1.821 L unpainted 0.881 L, below 2.1
+  two empty slots side by side (PROPOSAL A), rider 4.5 L from the bow 2.079 L unpainted 1.139 L, below 2.1
+  two empty slots side by side (PROPOSAL A), rider 5.0 L from the bow 2.338 L unpainted 1.398 L, meets 2.1
+  two empty slots side by side (PROPOSAL A): 1.5 L wide from       3.381 L
+  two empty slots side by side (PROPOSAL A): 1.6 L wide from (kit's own number) 3.574 L
+  two empty slots side by side (PROPOSAL A): 2.1 L wide from       4.540 L
+  three empty slots side by side (PROPOSAL B), rider 4.0 L from the bow 2.486 L unpainted 1.546 L, meets 2.1
+  three empty slots side by side (PROPOSAL B), rider 4.5 L from the bow 2.828 L unpainted 1.888 L, meets 2.1
+  three empty slots side by side (PROPOSAL B), rider 5.0 L from the bow 3.170 L unpainted 2.230 L, meets 2.1
+  three empty slots side by side (PROPOSAL B): 1.5 L wide from     2.558 L
+  three empty slots side by side (PROPOSAL B): 1.6 L wide from (kit's own number) 2.705 L
+  three empty slots side by side (PROPOSAL B): 2.1 L wide from     3.435 L
+  slot spacing needed for a one-slot gap of 2.1 L at 4.5 L         15.136 deg = a fan of 181.6 deg (not proposed: too large a change)
+  'Ride wide of the whole fan' as another way out (half angle 60 degrees):
+  reach (1.2 - 0.3) x 4.0 = 3.6 L: fan edge cleared only if the rider is within 3.643 L of the bow
+  reach as the kit words it, 2.8 L = 2.8 L: fan edge cleared only if the rider is within 2.719 L of the bow
+  NOTE (not judged): kit line 349 says '(2.8 L in 0.9 s for this 1.2 s tell)'; 0.9 s at 4.0 L/s is 3.6 L.
+
+==============================================================================
+6. Bo3 Powder Ring, four rings r 1.5 L centred 2.5 L out (kit lines 397, 401; LA6 76; LA7 105; LA8 108)
+==============================================================================
+  hollow middle: width across, between opposite rings              2.000 L unpainted 1.060 L, below 2.1
+  neck between two neighbouring rings (the way in on a diagonal)   0.536 L unpainted -0.404 L (negative = painted shut); hurt circle is 0.64 L across
+  painted hollow: free radius on the axes                          0.530 L
+  painted hollow: free radius on the diagonals (tips of the star)  0.898 L
+  boss body 1.60 L across: floor between body and ring on an axis  0.200 L
+    rider touching the body on a diagonal: pivot 1.160 L out; card to pivot 0.369 L spare over the 0.32 L hurt circle +0.049 L
+    unpainted floor beside the body on a diagonal (star tip - body) 0.098 L
+    ring distance that would leave 1.63 L between body and ring on an axis 3.930 L (from 2.5 L: far too large a change)
+  boss body 1.85 L across: floor between body and ring on an axis  0.075 L
+    rider touching the body on a diagonal: pivot 1.285 L out; card to pivot 0.333 L spare over the 0.32 L hurt circle +0.013 L
+    unpainted floor beside the body on a diagonal (star tip - body) -0.027 L
+    ring distance that would leave 1.63 L between body and ring on an axis 4.055 L (from 2.5 L: far too large a change)
+  ring distance that makes the hollow 2.1 L across                 2.550 L (but the boss's body still fills it)
+  'ride out of the square': reach for the 2.0 s tell               6.800 L
+  farthest any covered point is from open floor (centre of a ring, plus hurt circle) 1.820 L
+  outer edge of the plus from the boss                             4.000 L
+
+==============================================================================
+7. S4 Cross Swoop, two 1.8 L lanes at 90 degrees (kit lines 465, 470; LA6 103; LA7 134; LA8 138)
+==============================================================================
+  corner of a wedge (where two lane edges meet), from the crossing 1.273 L
+  wedge clear width 1.725 L from the crossing                      0.640 L unpainted -0.300 L, below 2.1
+  wedge clear width 2.000 L from the crossing                      1.028 L unpainted 0.088 L, below 2.1
+  wedge clear width 2.500 L from the crossing                      1.736 L unpainted 0.796 L, below 2.1
+  wedge clear width 3.000 L from the crossing                      2.443 L unpainted 1.503 L, meets 2.1
+  wedge clear width 4.000 L from the crossing                      3.857 L unpainted 2.917 L, meets 2.1
+  wedge clear width 6.000 L from the crossing                      6.685 L unpainted 5.745 L, meets 2.1
+  nearest spot clear of both lane cards (hurt circle), from the crossing 1.725 L
+  nearest spot with the pivot on unpainted floor (0.47 L off both lanes) 1.937 L
+  wedge is 1.5 L wide from (old)                                   2.333 L
+  wedge is 2.1 L wide from (new)                                   2.758 L
+  reach for the 1.2 s tell                                         3.600 L (the rider stands on the crossing at lock: in reach)
+  longest of the four wedges, worst case over all crossings in the ring 6.000 L (needs 2.76 L: always on the floor)
+  LA8 Cross Dive: lanes on diameters, crossing at the ring's centre; wedge length 6.000 L
+    wedge clear width at the ring wall (6 L)                       6.685 L unpainted 5.745 L
+
+==============================================================================
+8. LA6 Slab Shard lines: four cardinal lines, 4.0 L long, 0.22 L wide, from a 1 L solid slab (LA6 106, 108)
+==============================================================================
+  lines run from / to (from the slab's centre; slab 1 L across)    0.5 / 4.5 L
+  clear width between two neighbouring lines 0.50 L from the slab's centre 0.487 L unpainted -0.453 L, below 2.1
+  clear width between two neighbouring lines 1.00 L from the slab's centre 1.194 L unpainted 0.254 L, below 2.1
+  clear width between two neighbouring lines 1.64 L from the slab's centre 2.100 L unpainted 1.160 L, meets 2.1
+  clear width between two neighbouring lines 1.92 L from the slab's centre 2.495 L unpainted 1.555 L, meets 2.1
+  clear width between two neighbouring lines 2.50 L from the slab's centre 3.316 L unpainted 2.376 L, meets 2.1
+  clear width between two neighbouring lines 4.50 L from the slab's centre 6.144 L unpainted 5.204 L, meets 2.1
+  1.5 L wide from (old)                                            1.216 L
+  2.1 L wide from (new)                                            1.640 L = 1.14 L from the slab's side; inside the lines' length (0.5 to 4.5 L)
+  rider just outside the slab's 1.6 L Landing ring is at least     1.920 L from the slab's centre
+  reach for the 0.9 s shard tell                                   2.400 L
+  sideways step off a line's card (half width + hurt circle)       0.430 L
+  sideways step to stand on unpainted floor (half width + 0.47)    0.580 L
+
+==============================================================================
+9. W4 Muster Line, one aisle 2 L wide (kit lines 522, 524, 527; LA6 129; LA7 162; LA8 167)
+==============================================================================
+  aisle clear width (marked floor on both sides = two damage shapes) 2.000 L unpainted 1.060 L, below 2.1
+  short of the new width by                                        0.100 L
+  aisle at 2.1 L: unpainted                                        1.160 L
+  reach for the 1.2 s tell                                         3.600 L
+  aisle 2.0 L: row left for the six guards on a full 12 L diameter 10.000 L = 1.667 L per guard
+  aisle 2.1 L: row left for the six guards on a full 12 L diameter 9.900 L = 1.650 L per guard
+  marked floor given up, at most (0.1 L x 12 L path)               1.200 L^2
+  centre of the aisle to its card edge at 2.1 L                    1.050 L (rider on the aisle's centre line: 0.73 L spare over the hurt circle)
+
+==============================================================================
+10. LA8 Quake Stomp (Four Gaps): four 40 degree gaps on the compass points (LA8 line 52)
+==============================================================================
+  gap clear width 1.00 L from the Titan's centre                   0.684 L unpainted -0.256 L, below 2.1
+  gap clear width 2.00 L from the Titan's centre                   1.368 L unpainted 0.428 L, below 2.1
+  gap clear width 2.19 L from the Titan's centre                   1.500 L unpainted 0.560 L, below 2.1
+  gap clear width 3.00 L from the Titan's centre                   2.052 L unpainted 1.112 L, below 2.1
+  gap clear width 3.07 L from the Titan's centre                   2.100 L unpainted 1.160 L, meets 2.1
+  gap clear width 4.00 L from the Titan's centre                   2.736 L unpainted 1.796 L, meets 2.1
+  gap clear width 6.00 L from the Titan's centre                   4.104 L unpainted 3.164 L, meets 2.1
+  gap is 1.5 L wide from (old)                                     2.193 L
+  gap is 2.1 L wide from (new)                                     3.070 L
+  reach for the 1.0 s tell (no credit for the band's travel)       2.800 L
+  Share of rider positions in the ring from which such a place is within 2.8 L (straight line;
+  rider pivot kept 0.36 L off the ring wall and off a 1.6 L body; grid 0.02 L). Where the share
+  is below 100 %, the card's own rule swaps in B1 for a rider standing in the rest.
+    Titan at (x, y)       | old: 1.5 L, pivot 0.32 in | new: 2.1 L, pivot 0.32 in | new: 2.1 L, pivot 0.47 in
+    ring centre           |         100.0 %           |         100.0 %           |         100.0 %
+    2 L north             |          99.0 %           |          99.0 %           |          98.2 %
+    3 L north             |          97.7 %           |          96.3 %           |          94.7 %
+    4 L north             |          96.0 %           |          95.8 %           |          94.2 %
+    5 L north             |          93.8 %           |          93.8 %           |          91.7 %
+    2 L north-east        |          98.5 %           |          98.5 %           |          97.8 %
+    3 L north-east        |          96.4 %           |          96.4 %           |          95.4 %
+    4 L north-east        |          93.3 %           |          91.0 %           |          89.4 %
+    5 L north-east        |          89.5 %           |          89.5 %           |          88.0 %
+  'inside 1 L' hollow: width across                                2.000 L unpainted 1.060 L, and the Titan stands in it
+
+==============================================================================
+11. LA8 Fan of Bearings: five lines 45 degrees apart, 0.25 L wide (LA8 lines 78, 84, 86)
+==============================================================================
+  wedge clear width 1.50 L from the sceptre                        0.898 L unpainted -0.042 L, below 2.1
+  wedge clear width 2.50 L from the sceptre                        1.663 L unpainted 0.723 L, below 2.1
+  wedge clear width 3.07 L from the sceptre                        2.100 L unpainted 1.160 L, meets 2.1
+  wedge clear width 4.00 L from the sceptre                        2.811 L unpainted 1.871 L, meets 2.1
+  wedge clear width 4.50 L from the sceptre                        3.194 L unpainted 2.254 L, meets 2.1
+  wedge clear width 5.00 L from the sceptre                        3.577 L unpainted 2.637 L, meets 2.1
+  wedge clear width 6.00 L from the sceptre                        4.342 L unpainted 3.402 L, meets 2.1
+  wedge is 1.5 L wide from (old)                                   2.286 L
+  wedge is 2.1 L wide from (new)                                   3.070 L
+  reach for the 0.9 s tell                                         2.400 L
+  A bearing fires only if its line passes within 0.45 L of the knight (line 84), so at lock the
+  rider is at most 0.45 L from one line's middle; mid-wedge is then:
+    3.07 L out: 1.17 L from each line's middle; the rider rides at most 1.17 L sideways (in reach)
+    4.00 L out: 1.53 L from each line's middle; the rider rides at most 1.53 L sideways (in reach)
+    4.50 L out: 1.72 L from each line's middle; the rider rides at most 1.72 L sideways (in reach)
+  distance from the sceptre at which a rider can be 0.45 L from both bearings 1.176 L (the tolerance is a firing test, not a gap)
+
+==============================================================================
+12. G4 Bulwark Slam: band 1 to 4 L, 90 degree gap behind (kit line 659; LA7 line 241)
+==============================================================================
+  gap clear width 1.000 L from the giant's centre                  1.414 L unpainted 0.474 L, below 2.1
+  gap clear width 1.485 L from the giant's centre                  2.100 L unpainted 1.160 L, meets 2.1
+  gap clear width 2.000 L from the giant's centre                  2.828 L unpainted 1.888 L, meets 2.1
+  gap clear width 4.000 L from the giant's centre                  5.657 L unpainted 4.717 L, meets 2.1
+  gap is 1.5 L wide from (old)                                     1.061 L
+  gap is 2.1 L wide from (new)                                     1.485 L (band is 1 to 4 L: inside its length)
+  'beyond 4 L': open floor outside the band; reach for the 1.0 s tell 2.800 L
+  'safe inside 1 L' hollow: width across                           2.000 L unpainted 1.060 L, and the giant stands in it
+
+==============================================================================
+13. Other places
+==============================================================================
+  M3 Fall Back rings (kit line 336; LA7 line 77; LA8 line 80): radius 0.7 L, centres 1.4 L apart
+  gap between neighbouring rings                                   0.000 L (they touch: one row; the kit says ride round, line 341)
+  LA6 heat-band wedge, 20 degrees, neutral (LA6 lines 49, 56):
+  width of the neutral wedge 3.0 L from the bow                    1.042 L (not a danger mark and not a shelter)
+  width of the neutral wedge 4.5 L from the bow                    1.563 L (not a danger mark and not a shelter)
+  LA7 Between the Stilts (LA7 lines 165, 269): feet 1.2 L apart
+  two solids need                                                  1.160 L
+  if 1.2 L is the clear floor between the feet: spare              0.040 L
+  if 1.2 L is centre to centre: the feet may be at most this wide  0.040 L
+  rider body circle plus pads needs                                1.020 L
+  LA8 Break the Square (LA8 lines 170 to 172): square 3.0 L across, one side open
+  open side, at most                                               3.000 L (post places on the three other sides are not given)
+  each end post may reach into the open side by at most            0.920 L before 1.16 L is lost
+  Hierarch body 1.6 to 1.85 L across in a 3.0 L square: floor each side 0.575 to 0.700 L
+  LA8 Giant Dawn Lancer, two parallel Ram lanes (LA8 line 246; behaviours line 598): lanes 1.9 L wide
+  gap old 1.25 L between the two lanes: unpainted                  0.310 L lane centres 3.15 L apart
+  gap new 2.1 L between the two lanes: unpainted                   1.160 L lane centres 4.00 L apart
+  if both lanes pass within 0.60 L of the rider (lane centre): centres at most 1.200 L apart
+    so two 1.9 L lanes overlap by at least                         0.700 L (read this way, the '1.25 L gap' is not between the two lanes but beside them; the card does not say: UNKNOWN)
+  gap old 1.25 L between a lane and a solid: unpainted             0.780 L
+  gap new 1.63 L between a lane and a solid: unpainted             1.160 L
+  BALANCE-feel.md line 308 (seen, not my file): prop_min_gap_L 3.5 L against the new numbers
+  3.5 / 2.1                                                        1.667 x (old words: 'more than 2x boss_safe_gap_L = 1.5 L', 'nearly 3x EscapeGap = 1.25 L')
+  two pillars 3.5 L apart: unpainted floor between two solids      3.500 L (>= 1.16)
+
+done; quote check failures: 0

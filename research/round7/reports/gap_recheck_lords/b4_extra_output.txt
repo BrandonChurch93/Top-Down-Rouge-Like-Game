@@ -1,0 +1,32 @@
+AS THE CARD STANDS
+left 55 deg, right 35 deg over 5.0 L: radii 5.209 and 8.185; lane ends at (4.27, 2.22) and (4.69, -1.48)
+   widest place truly between the wakes: clear 3.807 L (unpainted 2.867) at x,y=(6.13, 0.57); arc lengths left 4.81, right 5.00
+   first place between the wakes with 2.10 L: 4.83 L from the start at (4.82, 0.36) (arc lengths left 4.08, right 4.20); pocket counts for the last 0.80 L of the shorter-reaching side
+
+OPTIONS (PROPOSAL arithmetic only): wider peel, same 20-degree difference or same ratio
+left 60 deg, right 40 deg over 5.0 L: radii 4.775 and 7.162; lane ends at (4.13, 2.39) and (4.60, -1.68)
+   widest place truly between the wakes: clear 4.872 L (unpainted 3.932) at x,y=(6.73, 0.86); arc lengths left 4.98, right 5.00
+   first place between the wakes with 2.10 L: 4.62 L from the start at (4.61, 0.32) (arc lengths left 3.83, right 3.95); pocket counts for the last 1.05 L of the shorter-reaching side
+left 65 deg, right 45 deg over 5.0 L: radii 4.407 and 6.366; lane ends at (3.99, 2.54) and (4.50, -1.86)
+   widest place truly between the wakes: clear 5.925 L (unpainted 4.985) at x,y=(7.00, 0.64); arc lengths left 4.75, right 5.00
+   first place between the wakes with 2.10 L: 4.43 L from the start at (4.42, 0.3) (arc lengths left 3.62, right 3.73); pocket counts for the last 1.27 L of the shorter-reaching side
+left 70 deg, right 50 deg over 5.0 L: radii 4.093 and 5.730; lane ends at (3.85, 2.69) and (4.39, -2.05)
+   widest place truly between the wakes: clear 6.292 L (unpainted 5.352) at x,y=(7.00, 0.62); arc lengths left 4.54, right 4.78
+   first place between the wakes with 2.10 L: 4.27 L from the start at (4.26, 0.27) (arc lengths left 3.44, right 3.54); pocket counts for the last 1.46 L of the shorter-reaching side
+left 75 deg, right 55 deg over 5.0 L: radii 3.820 and 5.209; lane ends at (3.69, 2.83) and (4.27, -2.22)
+   widest place truly between the wakes: clear 6.621 L (unpainted 5.681) at x,y=(7.00, 0.60); arc lengths left 4.35, right 4.57
+   first place between the wakes with 2.10 L: 4.13 L from the start at (4.12, 0.25) (arc lengths left 3.27, right 3.37); pocket counts for the last 1.63 L of the shorter-reaching side
+left 80 deg, right 60 deg over 5.0 L: radii 3.581 and 4.775; lane ends at (3.53, 2.96) and (4.13, -2.39)
+   widest place truly between the wakes: clear 6.920 L (unpainted 5.980) at x,y=(7.00, 0.58); arc lengths left 4.17, right 4.38
+   first place between the wakes with 2.10 L: 4.00 L from the start at (3.99, 0.23) (arc lengths left 3.12, right 3.21); pocket counts for the last 1.79 L of the shorter-reaching side
+left 70 deg, right 45 deg over 5.0 L: radii 4.093 and 6.366; lane ends at (3.85, 2.69) and (4.50, -1.86)
+   widest place truly between the wakes: clear 6.139 L (unpainted 5.199) at x,y=(7.00, 0.79); arc lengths left 4.62, right 4.93
+   first place between the wakes with 2.10 L: 4.35 L from the start at (4.34, 0.35) (arc lengths left 3.52, right 3.65); pocket counts for the last 1.35 L of the shorter-reaching side
+left 80 deg, right 50 deg over 5.0 L: radii 3.581 and 5.730; lane ends at (3.53, 2.96) and (4.39, -2.05)
+   widest place truly between the wakes: clear 6.673 L (unpainted 5.733) at x,y=(7.00, 0.90); arc lengths left 4.32, right 4.66
+   first place between the wakes with 2.10 L: 4.13 L from the start at (4.11, 0.37) (arc lengths left 3.25, right 3.40); pocket counts for the last 1.60 L of the shorter-reaching side
+left 90 deg, right 55 deg over 5.0 L: radii 3.183 and 5.209; lane ends at (3.18, 3.18) and (4.27, -2.22)
+   widest place truly between the wakes: clear 7.146 L (unpainted 6.206) at x,y=(7.00, 1.00); arc lengths left 4.04, right 4.40
+   first place between the wakes with 2.10 L: 3.94 L from the start at (3.92, 0.39) (arc lengths left 3.03, right 3.18); pocket counts for the last 1.82 L of the shorter-reaching side
+
+OPTION: narrower lanes are not considered (lane width is the attack's reach).

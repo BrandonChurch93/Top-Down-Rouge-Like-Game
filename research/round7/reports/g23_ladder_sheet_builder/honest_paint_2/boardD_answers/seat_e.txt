@@ -1,0 +1,40 @@
+1 yes
+HOW: I looked at the clear strip of floor between the bottom edge of the upper circle and the top edge of the lower circle; it is clearly taller than the rider and horse, so he fits through with a little room to spare.
+2 yes
+HOW: I looked at the strip of grass between the right edge of the left circle and the left edge of the right circle, where he is standing; the horse and rider's body sit inside it with only the cape tip and lance tip brushing the rims, so it is tight but he can ride up through it.
+3 no
+HOW: I looked at the thin sliver of grass between the bottom of the upper circle and the top of the lower circle; it is far shorter than the horse and rider (well under half his height), so he cannot pass without standing in one of the areas.
+4 unsure
+HOW: I looked at the strip of floor between the two circles where he stands; the gap is about as wide as the horse's body alone, with the cape already over the left rim and the lance and horse's nose over the right rim, so whether he counts as clear depends on how much of him has to be outside the areas.
+5 no
+HOW: I looked at the line where the two tall bars meet above the rider; their dark borders touch all the way up with no floor showing between them, so there is no gap to ride through.
+6 yes
+HOW: I looked at the band of grass between the bottom of the upper bar and the top of the lower bar; it runs the whole length and is clearly taller than the horse and rider, so he can ride through to the right.
+7 unsure
+HOW: I looked at the lane of grass between the two tall bars above him; it is about the width of the horse's body alone, while his cape hangs wider than the lane on the left and the lance and horse's nose reach past it on the right, so it is too close to call by eye.
+8 no
+HOW: I looked at the narrow slit of floor between the upper bar's bottom edge and the lower bar's top edge; it is much shorter than the horse and rider, roughly a third of his height, so he would be inside one or both areas.
+9 no
+HOW: I looked at the band of grass between the two bars and held it against the rider beside it; the band is only about two thirds of the height of horse and rider, so his head or the horse's legs would be over a rim as he rides through.
+10 yes
+HOW: I looked at the wide band of grass between the upper and lower bars; it is more than twice the height of the horse and rider, so he rides through with plenty of room.
+11 no
+HOW: I looked at the narrowest point between the bottom of the upper circle and the top of the lower circle and compared it with the rider next to it; that pinch is only about two thirds of the height of horse and rider, so he would clip one of the rims passing through.
+12 no
+HOW: I looked at the spot where the bottom of the upper circle meets the top of the lower circle; the two rims touch there with no grass between them, so there is no way through between the areas.
+13 no
+HOW: I looked at the pinch of grass between the two circles where he stands; it is clearly narrower than the horse itself, with the cape and hindquarters over the left rim and the horse's head and lance over the right rim, so he cannot ride up through it unhurt.
+14 no
+HOW: I looked at the thin sliver of floor between the two circles at their closest point; it is only about a third of the horse's width, and most of the rider is already over one rim or the other, so there is no safe way up between them.
+15 yes
+HOW: I looked at the lane of floor between the two tall bars above him; it is a little wider than the horse and rider's body, with only the cape tip and lance tip reaching as far as the rims, so he can ride straight up it, though without much room to spare.
+16 yes
+HOW: I looked at the wide open floor between the two circles where he stands; it is nearly twice the full width of the rider including cape and lance, so he rides up between them easily.
+17 no
+HOW: I looked at the slit of grass between the two tall bars above him; it is only about a third of the horse's width, far too narrow for horse and rider, so he cannot ride up between them unhurt.
+18 unsure
+HOW: I looked at the band of floor between the two bars and held it against the rider beside it; the band is just a little shorter than the full height of horse and rider from helmet plume to hooves, so he fits only if the plume or hooves overlapping a rim does not count, which I cannot tell by eye.
+19 no
+HOW: I looked at the lane of floor between the two tall bars above him; it is clearly narrower than the horse's body, and both the cape side and the horse's head side of him stick out past the lane's edges, so he would be inside an area riding up it.
+20 unsure
+HOW: I looked at the pinch of grass between the bottom of the upper circle and the top of the lower circle and compared it with the rider beside it; the pinch is slightly shorter than the full height of horse and rider, so he gets through only if a plume or hoof grazing a rim does not count, and I cannot settle that by eye.

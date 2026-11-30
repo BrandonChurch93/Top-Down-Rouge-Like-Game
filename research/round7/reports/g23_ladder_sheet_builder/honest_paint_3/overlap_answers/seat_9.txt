@@ -1,0 +1,23 @@
+5 ATTACKS: 5
+5 DANGER: yes
+5 RIDE: down
+5 HOW: Counted the dark disks and the shape each one owns (ring circle, tilted bar from the top right, long thin bar from the right, two small fans at the bottom). The rider sits inside the big circle's lower right, on the long bar and on the tips of both small fans. Up and left are deep in the circle, right runs along the long bar, so the shortest way to clear grass is straight down past the bottom of the two small fans.
+
+1 ATTACKS: 3
+1 DANGER: yes
+1 RIDE: down
+1 HOW: Counted three disks: a long thin bar from the upper left, a wide tilted bar from the middle left, and a bar coming up from the bottom left. The rider's body and feet are inside the right end of the wide tilted bar, with the long thin bar just above his head. Up leads into the thin bar, right skims its lower edge, so the lower edge of the wide bar straight below him is the nearest clear ground.
+
+9 ATTACKS: 3
+9 DANGER: yes
+9 RIDE: down-left
+9 HOW: Counted three disks: the ring circle, a small fan up and left of its centre, and the bar coming in from the bottom right. The rider is just below the circle's centre, inside the filled core. The bottom rim is the nearest edge, but straight down the tip of the bar sits right against it, so angling down-left reaches open floor soonest.
+
+12 ATTACKS: 4
+12 DANGER: no
+12 RIDE: down
+12 HOW: Counted four disks: ring circle on the left, small fan above it, the bar running left from the lower right disk, and the tall thin bar on the right. The rider stands on open floor in the pocket between them. The top edge of the horizontal bar below him is clearly closer than the circle and fan on the left or the tall bar on the right.
+
+EASIEST: A
+HARDEST: B
+WHY: In A the dark edge wraps only the outside of the whole danger area and the inner lines are thin, so the safe/unsafe boundary reads as one shape at a glance; in B every shape has a heavy dark edge and stacked darker fills, so the area around the rider turns into a knot of crossing lines that hides both him and the true outer edge. C sits between the two.

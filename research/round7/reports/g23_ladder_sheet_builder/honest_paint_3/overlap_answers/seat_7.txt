@@ -1,0 +1,23 @@
+10 ATTACKS: 3
+10 DANGER: yes
+10 RIDE: down-left
+10 HOW: Counted the grey disks (3) and matched each to a shape: big ring around the middle disk, small cone from the left disk, lane from the bottom-right disk. Rider's hooves are inside the big ring below its red core; the bottom rim is nearest, but straight down lands right on the tip of the lane, so down-left is the nearest clearly open floor.
+
+6 ATTACKS: 3
+6 DANGER: yes
+6 RIDE: down
+6 HOW: Counted 3 disks: long beam from the top-left disk, a lane running right from the middle-left disk, a lane running up from the bottom disk. Rider's hooves sit inside the right-running lane, just under the beam's lower edge. Up is blocked by the beam, right exit runs along the beam edge, so the lane's lower edge straight down is the closest open ground.
+
+11 ATTACKS: 4
+11 DANGER: no
+11 RIDE: down
+11 HOW: Counted 4 disks: cone top-left, ring at left, lane along the bottom, beam at right. Rider stands on clear floor in the gap between them; the top edge of the bottom lane is the nearest outline to his hooves, closer than the cone on the left or the beam on the right.
+
+8 ATTACKS: 5
+8 DANGER: yes
+8 RIDE: down
+8 HOW: Counted 5 disks: lane from the top disk, ring around the middle-left disk, beam from the right disk, and two small cones from the two bottom disks. Rider's hooves are inside the ring, the beam and the cones at once. Followed the single dark outer edge: it is closest directly below him, between the two bottom disks; every other way stays inside the ring or the beam for longer.
+
+EASIEST: C
+HARDEST: A
+WHY: C has one dark outer edge around all the danger, so safe versus unsafe floor reads at a glance and the thin pink lines inside still let me tell the attacks apart; A puts a heavy dark outline around every shape, so the lines cross in a tangle right under the rider and I cannot quickly tell which edge is the real boundary of safe floor.

@@ -1,0 +1,40 @@
+1 yes
+HOW: I looked at the strip of clear floor between the bottom edge of the upper pink ring and the top edge of the lower one. It is clearly taller than the whole rider and horse, so he can ride straight across to the right with room to spare.
+2 yes
+HOW: I looked at the clear grass between the right edge of the left ring and the left edge of the right ring, where the rider already stands. The horse and rider's body and hooves fit inside it with a little grass on each side; only the cape tip and the lance tip reach the ring edges, so it is snug but passable going up.
+3 no
+HOW: I looked at the sliver of grass between the bottom of the upper ring and the top of the lower ring at their closest point. It is only about a third of the rider's height, far thinner than the horse, so he would be standing in pink on one side or the other as he squeezed through.
+4 unsure
+HOW: I looked at the clear floor between the two rings at their closest point, where the rider stands. The gap is about as wide as the horse's body and no more: the hooves sit on clear floor, but the horse's nose and lance cross the right ring's edge and the cape crosses the left one, so whether he gets through unhurt depends on how much of him counts.
+5 no
+HOW: I looked at the seam between the two tall bars where they meet side by side. Their dark outlines touch along the whole length with no floor showing between them, so there is no lane to ride up.
+6 yes
+HOW: I looked at the band of grass between the bottom of the upper bar and the top of the lower bar, which runs straight left to right. It is taller than the whole rider and horse, so he can ride along it to the right without touching either bar.
+7 unsure
+HOW: I looked at the lane of grass between the right edge of the left bar and the left edge of the right bar, against the rider standing just below it. The lane is about as wide as the horse's body with nothing to spare, and narrower than the rider with cape and lance, and he would have to hold that line the whole length of the bars, so I cannot tell whether he clears it.
+8 no
+HOW: I looked at the strip of floor between the bottom of the upper bar and the top of the lower bar. It is a thin slot, roughly a third of the rider's height, and it runs the full length of the bars, so the horse cannot stay out of the pink while riding along it.
+9 yes
+HOW: I looked at the band of grass between the bottom of the upper bar and the top of the lower bar, against the rider beside it. The band is about two thirds of the rider's full height: the horse from back to hooves fits in it with grass above and below the hooves, and only the rider's head and plume would show over the upper bar's edge, which is him being tall rather than standing in it. Narrow, but I judge he gets through.
+10 yes
+HOW: I looked at the band of grass between the bottom of the upper bar and the top of the lower bar. It is more than twice the rider's height, the widest gap so far, so he rides through with plenty of room.
+11 yes
+HOW: I looked at the floor between the bottom of the upper ring and the top of the lower ring at their closest point. It is about two thirds of the rider's height: enough for the horse's body and hooves with a little floor either side, with only his head and plume showing over the upper ring's edge. Because the rings curve away, it is tight only for a moment, so I judge he gets through.
+12 no
+HOW: I looked at the point where the bottom of the upper ring meets the top of the lower ring. The two outlines touch there with no grass showing between them, so there is nothing to ride through.
+13 no
+HOW: I looked at the grass between the two rings at their closest point, where the rider stands. The gap is narrower than the horse: its hindquarters and cape lie over the left ring's edge and its head and lance over the right one, with the hooves filling the gap edge to edge, so he cannot pass without being in pink.
+14 no
+HOW: I looked at the floor between the two rings at their closest point. Only a thin sliver shows, much narrower than the horse; the rider standing there is over both rings at once, so there is no way through.
+15 yes
+HOW: I looked at the lane of floor between the right edge of the left bar and the left edge of the right bar, against the rider just below it. The lane is clearly wider than the horse and rider's body, with floor to spare on each side; only the cape tip and lance tip come close to the bar edges, so he can ride up the middle.
+16 yes
+HOW: I looked at the open floor between the two rings, where the rider stands. The gap is well over the full width of rider, cape and lance, with clear floor on both sides of him, so he rides up easily.
+17 no
+HOW: I looked at the strip of grass between the right edge of the left bar and the left edge of the right bar. It is a thin slot, well under half the horse's width, and it runs the full length of the bars, so he cannot ride up it without being in pink.
+18 yes
+HOW: I looked at the band of floor between the bottom of the upper bar and the top of the lower bar, against the rider beside it. The band is nearly the rider's full height, so the horse and its hooves sit comfortably inside it with floor above and below; at most the tip of his plume would show over the upper bar's edge.
+19 no
+HOW: I looked at the lane of floor between the right edge of the left bar and the left edge of the right bar, against the rider just below it. The lane is narrower than the horse's body, about the spread of its hooves and no more, so his hindquarters and head would overlap the bars on both sides for the whole length of the lane.
+20 yes
+HOW: I looked at the grass between the bottom of the upper ring and the top of the lower ring at their closest point. It is nearly the rider's full height, enough for the horse and its hooves with grass above and below, and the rings curve away on either side, so he can ride through.

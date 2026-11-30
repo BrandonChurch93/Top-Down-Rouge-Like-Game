@@ -1,0 +1,23 @@
+3 ATTACKS: 4
+3 DANGER: no
+3 RIDE: down
+3 HOW: Counted the four grey disks, each with its own outlined shape (ring on the left, small wedge above it, wide bar along the bottom, long thin bar on the right). The rider sits on clear blue floor in the middle; the top edge of the wide bottom bar is the closest pink edge to his horse's feet.
+
+7 ATTACKS: 3
+7 DANGER: yes
+7 RIDE: down-left
+7 HOW: Counted three grey disks (two close together in the middle of the ring, one at the far end of the slanted bar). The rider is inside the big ring, below its centre, in the paler outer band. Straight down is the shortest way to the ring's edge but it runs right into the end of the slanted bar, so down-left reaches clear floor first.
+
+4 ATTACKS: 3
+4 DANGER: yes
+4 RIDE: down
+4 HOW: Counted three grey disks (long thin bar at top, wide bar lying across, wide bar standing up on the left). The rider is in the pale right-hand part of the wide bar that lies across, just under the lower edge of the long thin bar. Up and right both stay in or beside the long thin bar, so the bottom edge of the wide bar is the nearest clean way out.
+
+2 ATTACKS: 5
+2 DANGER: yes
+2 RIDE: down
+2 HOW: Counted five grey disks (ring, slanted bar top right, long thin bar from the right, two small wedges at the bottom). The rider is where the ring, the thin bar and both wedges pile up. Right stays in the thin bar, up goes through the whole ring, so I followed the lowest outer outline under the two wedges and judged straight down as the shortest way to grass.
+
+EASIEST: B
+HARDEST: C
+WHY: In B the dark line only runs round the outside of the whole pile, so the edge of safe floor is one clear shape and the faint inner lines stay out of the way; in C every shape keeps a heavy dark line and the overlaps go darker, so the knot around the rider looks like several edges at once and I cannot tell at a glance which line is the real way out.

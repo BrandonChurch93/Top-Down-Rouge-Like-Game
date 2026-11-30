@@ -1,0 +1,19 @@
+9 ATTACKS: 3
+9 DANGER: yes
+9 RIDE: down-left
+9 HOW: Counted the dark disks and outlined shapes (big ring, small teardrop at its upper left, long bar at lower right); the rider's hooves sit inside the big ring near its lower edge, and straight down runs into the end of the bar, so down-left is the nearest clear floor.
+5 ATTACKS: 5
+5 DANGER: yes
+5 RIDE: down
+5 HOW: Counted five disks and their shapes (big ring, slanted bar from upper right, long flat bar from the right, two small fans at the bottom); the rider is inside the ring, the flat bar and the fans at once, and the bottom edge of the pile just below him is the nearest way out.
+12 ATTACKS: 4
+12 DANGER: no
+12 RIDE: down
+12 HOW: Counted four disks and shapes (big ring at left, small fan above it, flat bar along the bottom, tall bar at right); the rider stands on clear floor in the gap between them, and the top edge of the flat bar just below him is the closest danger.
+1 ATTACKS: 3
+1 DANGER: yes
+1 RIDE: down
+1 HOW: Counted three disks and three bars (long thin one across the top, a wide one slanting up to the right, one standing up from the bottom left); the rider's hooves are inside the wide slanted bar just under the long one, and its lower edge is the closest clear floor.
+EASIEST: A
+HARDEST: B
+WHY: In A one dark line runs around the whole pile, so the edge of safe floor is obvious at a glance and the thin pink inner lines stay out of the way; in B every shape carries its own heavy dark line, so the lines cross under the rider and look like edges of safe pockets that are not there (C sits in between).

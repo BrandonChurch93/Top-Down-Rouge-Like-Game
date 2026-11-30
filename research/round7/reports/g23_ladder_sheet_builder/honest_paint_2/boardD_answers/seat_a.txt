@@ -1,0 +1,40 @@
+1 yes
+HOW: I looked at the open floor between the bottom edge of the upper pink ring and the top edge of the lower pink ring; that strip is clearly taller than the whole rider-and-horse figure standing beside it, so he can ride straight through the middle.
+2 yes
+HOW: I looked at the strip of grass between the right edge of the left ring and the left edge of the right ring; the horse and rider are standing in it and their bodies fit with a little room on each side, only the lance tip reaches the right ring's edge, so he can ride up through it.
+3 no
+HOW: I looked at the sliver of grass between the bottom of the upper ring and the top of the lower ring; it is only about a third as tall as the rider and horse, far too thin for him to pass without standing in pink.
+4 unsure
+HOW: I looked at the gap between the two rings at their closest point next to the rider; it is narrower than the horse-and-rider figure (his cape overlaps the left ring and the horse's head and lance overlap the right ring) but wider than the horse's hooves, so whether he gets through unhurt depends on how much of him counts.
+5 no
+HOW: I looked at the line between the two tall pink blocks above the rider; their dark borders touch all the way up with no floor showing between them, so there is no lane at all for him to ride up.
+6 yes
+HOW: I looked at the band of grass between the bottom of the upper block and the top of the lower block; it runs the full length of both blocks and is taller than the whole rider-and-horse figure, so he can ride across with room above and below.
+7 unsure
+HOW: I looked at the lane of grass between the two tall blocks and compared it with the rider below it; the lane is narrower than the full figure (cape tip and horse's head would hang over the borders the whole way up) but a bit wider than the horse's hooves, so it comes down to how much of him counts as standing in the pink.
+8 no
+HOW: I looked at the strip of floor between the two wide blocks; it is a thin band roughly a third of the rider-and-horse's height, so he would be standing in pink above or below the whole way across.
+9 unsure
+HOW: I looked at the band of grass between the two wide blocks and held it against the rider at the left; the band is about two thirds of the figure's height, so his hooves and lower body could stay on grass but his head or the horse's legs would overlap a border, and I cannot tell by eye whether that counts as being hit.
+10 yes
+HOW: I looked at the wide band of grass between the two blocks; it is about twice the height of the rider and horse, so he can ride across the middle with plenty of room on both sides.
+11 unsure
+HOW: I looked at the pinch between the bottom of the upper ring and the top of the lower ring; at its tightest it is about two thirds of the rider-and-horse's height, enough for the hooves and lower body but not for the whole figure, so I cannot tell by eye whether he would be clipped as he passes that point.
+12 no
+HOW: I looked at the point where the upper ring and lower ring come together; their dark borders touch there with no grass showing between them, so there is no opening for him to ride through.
+13 no
+HOW: I looked at the gap between the two rings at their closest point beside the rider; it is only a little over half the width of the horse and rider, barely as wide as the hooves alone, and his cape and the horse's head already overlap the rings on both sides, so I judge he cannot squeeze up through it unhurt.
+14 no
+HOW: I looked at the slit between the two rings where they come closest; it is about a third of the horse-and-rider's width, narrower than the hooves, and the figure already sits well over both rings, so he cannot ride up between them unhurt.
+15 yes
+HOW: I looked at the lane of floor between the two tall blocks and compared it with the rider just below it; the lane is a little wider than the horse and rider's body (only the lance point sticks out past it), so he can ride straight up the middle.
+16 yes
+HOW: I looked at the open floor between the two rings; it is about twice the width of the horse and rider, who stand in the middle of it touching neither ring, so he can ride up with plenty of room.
+17 no
+HOW: I looked at the slit of grass between the two tall blocks; it is about a third of the horse-and-rider's width and narrower than the hooves, and it stays that thin all the way up, so he cannot ride through without being in the pink.
+18 yes
+HOW: I looked at the band of floor between the two wide blocks and held it against the rider at the left; the band is nearly as tall as the whole figure, with easy room for the horse's hooves and body and at most the helmet plume brushing the upper border, so I judge he can ride across on clear floor.
+19 no
+HOW: I looked at the lane of floor between the two tall blocks and compared it with the rider below; the lane is only a little over half the width of the horse and rider, about as wide as the hooves alone, and it stays that narrow the whole way up, so I judge he cannot ride through without being in the pink.
+20 yes
+HOW: I looked at the gap between the bottom of the upper ring and the top of the lower ring; at its tightest it is nearly as tall as the whole rider-and-horse figure, with easy room for the hooves and body, and it widens quickly on either side of that point, so I judge he can ride across on clear grass.

@@ -1,0 +1,23 @@
+A rider and two danger areas: 20 pictures to judge by eye.
+
+The pictures are 20 files, one numbered picture in each:
+/home/user/workspace/dk_decisions/round7/g23_ladder_sheet_builder/honest_paint_2/boardD_reader/pages/page_01.png to page_20.png
+The number is in the dark strip at the top of each picture. Open each file at full size and look at it. Do not shrink it.
+
+What you are looking at. A rider on a horse stands on a floor. The pink and red areas on the ground are attacks about to go off. A rider standing in one when it goes off is hurt.
+
+He wants to get to the other side of the two areas:
+- In pictures 2, 4, 5, 7, 13, 14, 15, 16, 17, 19 he is at the bottom and wants to reach the top of the picture.
+- In pictures 1, 3, 6, 8, 9, 10, 11, 12, 18, 20 he is at the left and wants to reach the right side of the picture.
+
+For each numbered picture answer on one line:
+<number> yes|no|unsure
+The question is: is there a way between the two areas that he can ride through without being hurt?
+Under each answer add one line starting with HOW: and say what you looked at to decide.
+
+Example of the form only (the answers here mean nothing):
+7 unsure
+HOW: I looked at ...
+
+Answer all 20, in order from 1 to 20. Judge as a player would, by looking. No rule and no size is given, on purpose: do not ask for one, do not look for one in any file, and do not measure anything by code. Open no file other than the 20 pictures.
+Write your answers to a file named answers.txt in your own folder. Do not go back and change an answer once you have moved on.

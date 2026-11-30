@@ -1,0 +1,200 @@
+WAY-OUT RE-CHECK, ENEMIES-elites.md, against LR458
+new widths between card shapes: damage/damage 2.10, damage/solid 1.63, solid/solid 1.16; unpainted floor 1.16
+
+0. SELF-TEST against figures the plan and the ruling already state
+  2.10 - 0.94 = 1.16 ; 1.63 - 0.47 = 1.16 ; 1.25 - 0.94 = 0.31  (RULING-D.md table)
+
+1. BLIZZARD CALLER, Crystal Hail Fan (lines 339, 344; veteran 345)
+  plan's own figures reproduced: 1.37 L at 3.00 L, 2.51 L at 5.20 L (line 339)
+  30-deg wedge at 2.20 L from her                clear  0.959 L   unpainted  0.019 L   need 2.10 / 1.16   short by 1.141
+  30-deg wedge at 2.80 L from her                clear  1.269 L   unpainted  0.329 L   need 2.10 / 1.16   short by 0.831
+  30-deg wedge at 3.00 L from her                clear  1.373 L   unpainted  0.433 L   need 2.10 / 1.16   short by 0.727
+  30-deg wedge at 3.50 L from her                clear  1.632 L   unpainted  0.692 L   need 2.10 / 1.16   short by 0.468
+  30-deg wedge at 4.00 L from her                clear  1.891 L   unpainted  0.951 L   need 2.10 / 1.16   short by 0.209
+  30-deg wedge at 4.41 L from her                clear  2.103 L   unpainted  1.163 L   need 2.10 / 1.16   meets
+  30-deg wedge at 5.00 L from her                clear  2.408 L   unpainted  1.468 L   need 2.10 / 1.16   meets
+  30-deg wedge at 5.20 L from her                clear  2.512 L   unpainted  1.572 L   need 2.10 / 1.16   meets
+  wedge first reaches 2.10 L at 4.405 L from her (fan is 5.20 L long: inside its length; trigger range 2.20 to 5.00 L)
+  wedge first reached the OLD 1.25 L at 2.763 L (card says 'under 2.80 L, circle outside')
+  painted bands of neighbour rays (0.18 + 0.94 = 1.12 L wide) touch each other inside 2.164 L
+  reach, rider on the centre ray at range r when the tell starts (tell 1.05 s, shards fly 5.20 L in 0.68 s):
+    r=2.20: to a wedge that counts (middle of wedge at 4.40 L): ride 2.35 L = 0.67 s at 4.0 L/s (+0.08 s start) against 1.63 s available: in time
+            to outside the outer 60-deg ray, clear of its paint: ride 2.67 L = 0.75 s at 4.0 L/s (+0.08 s start) against 1.34 s available: in time
+    r=3.00: to a wedge that counts (middle of wedge at 4.40 L): ride 1.70 L = 0.50 s at 4.0 L/s (+0.08 s start) against 1.63 s available: in time
+            to outside the outer 60-deg ray, clear of its paint: ride 3.47 L = 0.95 s at 4.0 L/s (+0.08 s start) against 1.44 s available: in time
+    r=4.00: to a wedge that counts (middle of wedge at 4.40 L): ride 1.17 L = 0.37 s at 4.0 L/s (+0.08 s start) against 1.63 s available: in time
+            to outside the outer 60-deg ray, clear of its paint: ride 4.48 L = 1.20 s at 4.0 L/s (+0.08 s start) against 1.57 s available: in time
+    r=4.41: to a wedge that counts (middle of wedge at 4.41 L): ride 1.15 L = 0.37 s at 4.0 L/s (+0.08 s start) against 1.63 s available: in time
+            to outside the outer 60-deg ray, clear of its paint: ride 4.89 L = 1.30 s at 4.0 L/s (+0.08 s start) against 1.63 s available: in time
+    r=5.00: to a wedge that counts (middle of wedge at 5.00 L): ride 1.31 L = 0.41 s at 4.0 L/s (+0.08 s start) against 1.70 s available: in time
+            to outside the outer 60-deg ray, clear of its paint: ride 5.48 L = 1.45 s at 4.0 L/s (+0.08 s start) against 1.70 s available: in time
+  veteran Staggered Twin-Wave: wave 1 = rays at -60, 0, +60 (60-deg wedges); wave 2 = rays at -30, +30
+    wave 1 wedge reaches 2.10 L at 2.280 L from her; at 2.20 L it is 2.020 L, at 3.00 L 2.820 L
+    wave 2: two rays 60 deg apart; between them the same 2.280 L; outside them open floor
+    step from the middle of a wave-1 wedge (30 deg) to between the wave-2 rays (0 deg) at 2.28 L: ride 1.18 L = 0.38 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+    step from the middle of a wave-1 wedge (30 deg) to between the wave-2 rays (0 deg) at 3.00 L: ride 1.55 L = 0.47 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+    step from the middle of a wave-1 wedge (30 deg) to between the wave-2 rays (0 deg) at 5.00 L: ride 2.59 L = 0.73 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+  option table (PROPOSAL only): equal spacing of the five rays -> where the wedge first counts
+    spacing 30 deg (fan 120 deg): wedge counts from 4.405 L; fan is 9.01 L across at its widest (+0.56 L paint each side); phone is 12.23 L wide
+    spacing 36 deg (fan 144 deg): wedge counts from 3.689 L; fan is 9.89 L across at its widest (+0.56 L paint each side); phone is 12.23 L wide
+    spacing 40 deg (fan 160 deg): wedge counts from 3.333 L; fan is 10.24 L across at its widest (+0.56 L paint each side); phone is 12.23 L wide
+    spacing 45 deg (fan 180 deg): wedge counts from 2.979 L; fan is 10.40 L across at its widest (+0.56 L paint each side); phone is 12.23 L wide
+    at 45-deg spacing: wedge at 3.00 L from her                       clear  2.116 L   unpainted  1.176 L   need 2.10 / 1.16   meets
+    at 45-deg spacing: wedge at 5.20 L from her                       clear  3.800 L   unpainted  2.860 L   need 2.10 / 1.16   meets
+
+2. ARMILLARY COUNTESS, Armillary Ring-Volley (lines 484, 489)
+  36-deg archway at 2.20 L from her              clear  1.140 L   unpainted  0.200 L   need 2.10 / 1.16   short by 0.960
+  36-deg archway at 2.38 L from her              clear  1.251 L   unpainted  0.311 L   need 2.10 / 1.16   short by 0.849
+  36-deg archway at 3.00 L from her              clear  1.634 L   unpainted  0.694 L   need 2.10 / 1.16   short by 0.466
+  36-deg archway at 3.20 L from her              clear  1.758 L   unpainted  0.818 L   need 2.10 / 1.16   short by 0.342
+  36-deg archway at 3.75 L from her              clear  2.098 L   unpainted  1.158 L   need 2.10 / 1.16   short by 0.002
+  36-deg archway at 4.00 L from her              clear  2.252 L   unpainted  1.312 L   need 2.10 / 1.16   meets
+  36-deg archway at 5.00 L from her              clear  2.870 L   unpainted  1.930 L   need 2.10 / 1.16   meets
+  archway first reaches 2.10 L at 3.754 L from her (rays 5.00 L long: inside its length; trigger range 2.20 to 5.00 L)
+  archway first reached the OLD 1.25 L at 2.379 L: at the near end of the trigger (2.20 L) it was 1.140 L, under the old width too
+  painted bands of the two inner rays (0.22 + 0.94 = 1.16 L wide) touch each other inside 1.877 L
+  the tight pair (18 and 30 deg, 12 deg apart) at 5.00 L: 0.825 L clear (never a way out; the card says so)
+  reach to outside the outer 30-deg ray, rider on the centre line at range r (tell 0.95 s, bolts fly 5.00 L in 0.65 s):
+    r=2.20: ride 1.69 L = 0.50 s at 4.0 L/s (+0.08 s start) against 1.24 s available: in time
+    r=3.00: ride 2.11 L = 0.61 s at 4.0 L/s (+0.08 s start) against 1.34 s available: in time
+    r=3.75: ride 2.50 L = 0.70 s at 4.0 L/s (+0.08 s start) against 1.44 s available: in time
+  reach to the part of the archway that counts, rider on the centre line at 2.20 L backing straight out to 3.75 L:
+    ride 1.55 L = 0.47 s at 4.0 L/s (+0.08 s start) against 0.95 s available: in time
+  option table (PROPOSAL only), pairs kept 12 deg apart:
+    inner rays +-18, outer +-30 (archway 36 deg): counts from 3.754 L; 5.00 L across the outer rays at 5.00 L
+    inner rays +-22, outer +-34 (archway 44 deg): counts from 3.097 L; 5.59 L across the outer rays at 5.00 L; at 3.20 L: clear 2.177, unpainted 1.237
+    inner rays +-32, outer +-44 (archway 64 deg): counts from 2.189 L; 6.95 L across the outer rays at 5.00 L; at 2.20 L: clear 2.112, unpainted 1.172
+  36-deg archway at 3.80 L (trigger-only option) clear  2.129 L   unpainted  1.189 L   need 2.10 / 1.16   meets
+  angle needed for 2.10 L at 2.20 L: 63.6 deg; at 3.20 L: 42.5 deg
+
+3. HUNTSMAN OF THE GLADE, Chain-Snare Orbit hollow centre (lines 451, 453, 456; veteran 457)
+  hollow 1.80 L, body 0.43 L: radial pocket      clear  1.370 L   unpainted  0.900 L   need 1.63 / 1.16   short by 0.260
+  hole radius needed: 0.43 + 1.63 = 2.06 L
+  PROPOSAL hollow 2.06 L: radial pocket          clear  1.630 L   unpainted  1.160 L   need 1.63 / 1.16   meets
+  PROPOSAL hollow 2.10 L: radial pocket          clear  1.670 L   unpainted  1.200 L   need 1.63 / 1.16   meets
+  band 1.80-3.10 L: card area 20.01 L2, painted 34.48 L2; band 2.10-3.10 L: card 16.34 L2, painted 31.69 L2
+  band thickness 1.30 L -> 1.00 L; outer reach 3.10 L unchanged (painted to 3.57 L, as now)
+  outside exit (past 3.10 L, open floor): rider touching his body (0.75 L from his boots) when the 0.95 s tell starts:
+    ride 2.82 L = 0.79 s at 4.0 L/s (+0.08 s start) against 0.95 s available: in time
+  veteran Inward Chain Snap: ring 1.60 L (painted to 2.07 L). Rider farthest in (0.75 L): ride 1.32 L = 0.41 s at 4.0 L/s (+0.08 s start) against 0.85 s available: in time
+    with a 2.10 L hollow a rider stands at most 2.10 - 0.32 = 1.78 L out, still inside the ring's reach 1.60 + 0.32 = 1.92 L
+
+4. JUDICATOR OF THE GATE, Judgment Halberd-Cross corners (lines 519, 524; veteran Star-Turn 525)
+  corner, 0.50 L from his boots on the diagonal  clear  0.057 L   unpainted -0.883 L   need 2.10 / 1.16   short by 2.043
+  corner, 1.00 L from his boots on the diagonal  clear  0.764 L   unpainted -0.176 L   need 2.10 / 1.16   short by 1.336
+  corner, 1.50 L from his boots on the diagonal  clear  1.471 L   unpainted  0.531 L   need 2.10 / 1.16   short by 0.629
+  corner, 1.95 L from his boots on the diagonal  clear  2.108 L   unpainted  1.168 L   need 2.10 / 1.16   meets
+  corner, 2.60 L from his boots on the diagonal  clear  3.027 L   unpainted  2.087 L   need 2.10 / 1.16   meets
+  corner first reaches 2.10 L at 1.945 L from his boots (arms 2.60 L long: inside their length)
+  corner shows any unpainted floor only beyond 1.124 L (arms painted 0.65 + 0.94 = 1.59 L wide)
+  to stand clear of an arm's card shape the pivot must be 0.325 + 0.32 = 0.645 L off its middle line; clear of its paint 0.795 L
+  reach: rider on an arm, touching his body (0.75 L out), to the diagonal at 1.94 L: ride 1.51 L = 0.46 s at 4.0 L/s (+0.08 s start) against 1.00 s available: in time
+  veteran Star-Turn (diagonal arms 2.40 by 0.60 L): cardinal corner reaches 2.10 L at 1.909 L from his boots (inside 2.40 L)
+  reach: from the diagonal at 1.94 L to the cardinal line at 1.94 L: ride 1.49 L = 0.45 s at 4.0 L/s (+0.08 s start) against 0.95 s available: in time
+
+5. FROST GIANT JARL, Jarl Frost-Splinters after Glacial Cleave (lines 309, 312; veteran 313)
+  35-deg wedge at 1.00 L from the axe spot       clear  0.421 L   unpainted -0.519 L   need 2.10 / 1.16   short by 1.679
+  35-deg wedge at 1.86 L from the axe spot       clear  0.939 L   unpainted -0.001 L   need 2.10 / 1.16   short by 1.161
+  35-deg wedge at 2.30 L from the axe spot       clear  1.203 L   unpainted  0.263 L   need 2.10 / 1.16   short by 0.897
+  wedge would reach 2.10 L only at 3.791 L; the lines are 2.30 L long: never inside their length
+  beyond the tips: card shape ends 2.30 + 0.09 = 2.39 L from the axe spot, paint ends 2.86 L
+  a rider who 'rode clean past 3.00 L' (pivot 3.00 + 0.32 or more from the same spot) is 0.46 L or more beyond the splinters' paint
+  outside the outer line: open floor over 290 deg (base, lines at 0 and +-35), 220 deg (veteran, +-70)
+
+6. SUN-PRIESTESS, veteran Four-Way Solar Cross corners (line 290)
+  rays as 0.20 L disks: corner reaches 2.10 L at 1.626 L from the stop point (shorter rays 1.80 L: inside their length)
+  rays as 0.34 L disks: corner reaches 2.10 L at 1.725 L from the stop point (shorter rays 1.80 L: inside their length)
+  (side disks are 0.20 L, line 286; the size of the forward and backward disks is not stated; 0.34 L is the main orb)
+  base T-split: the two 2.20 L side rays lie on one straight line; no gap between two shapes
+
+7. CHIME CALLER, Resonant Chime-Staff notch (lines 541, 546; veteran 547)
+  120-deg notch at 0.54 L from the staff         clear  0.935 L   unpainted -0.005 L   need 2.10 / 1.16   short by 1.165
+  120-deg notch at 1.00 L from the staff         clear  1.732 L   unpainted  0.792 L   need 2.10 / 1.16   short by 0.368
+  120-deg notch at 1.21 L from the staff         clear  2.096 L   unpainted  1.156 L   need 2.10 / 1.16   short by 0.004
+  120-deg notch at 1.50 L from the staff         clear  2.598 L   unpainted  1.658 L   need 2.10 / 1.16   meets
+  120-deg notch at 2.60 L from the staff         clear  4.503 L   unpainted  3.563 L   need 2.10 / 1.16   meets
+  notch first reaches 2.10 L at 1.212 L from the staff; the staff is planted at least 1.50 L from the rider (line 540)
+  rider is 2.20 to 4.80 L from the Caller and the staff 1.80 L toward him: 1.50 to 3.00 L from the staff; past 2.60 L he is outside the arc
+
+8. DREAD CHAMPION, X-Cleave Finish (lines 384, 389)
+  cones as the card's angles give them (10 to 75 deg each side): unmarked behind = 360 - 2 x 75 = 210 deg; nose notch = 20 deg
+  as stated angles: 0.75 L straight behind his boots clear  1.500 L   unpainted  0.560 L   need 2.10 / 1.16   short by 0.600
+  as stated angles: 1.00 L straight behind his boots clear  2.000 L   unpainted  1.060 L   need 2.10 / 1.16   short by 0.100
+  as stated angles: 1.49 L straight behind his boots clear  2.980 L   unpainted  2.040 L   need 2.10 / 1.16   meets
+  as stated angles: 2.00 L straight behind his boots clear  4.000 L   unpainted  3.060 L   need 2.10 / 1.16   meets
+  as stated angles the largest-circle measure reaches 2.10 L at 1.050 L behind his boots; a rider touching his body is 0.43 + 0.32 = 0.75 L behind
+  as stated angles a straight line across the pocket behind his boots meets no cone at all (cone edges at 75 deg point forward): open floor
+  if the pocket really were 90 deg (the card's word): it reaches 2.10 L at 1.485 L behind his boots (cones 2.40 L long)
+  nose notch (20 deg) at its widest, 2.40 L      clear  0.834 L   unpainted -0.106 L   need 2.10 / 1.16   short by 1.266
+
+9. ELDER BRIAR WITCH, Crossed Hex-Wands (lines 141, 146; veteran Double-X 147)
+  witch at (0,0), rider (the crossing) at (0,d); wand origins at (-o,0) and (+o,0); 0.24 L disks, 5.20 L travel
+  origins +-0.70, rider at 2.00 L: rays cross at 38.6 deg; side opening 141.4 deg; 2.10 L clear from 1.240 L sideways of the crossing; ride 1.24 L = 0.39 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+  origins +-0.70, rider at 3.00 L: rays cross at 26.3 deg; side opening 153.7 deg; 2.10 L clear from 1.201 L sideways of the crossing; ride 1.20 L = 0.38 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+  origins +-0.70, rider at 4.80 L: rays cross at 16.6 deg; side opening 163.4 deg; 2.10 L clear from 1.182 L sideways of the crossing; ride 1.18 L = 0.38 s at 4.0 L/s (+0.08 s start) against 0.90 s available: in time
+  origins +-0.95, rider at 1.00 L: rays cross at 87.1 deg; side opening 92.9 deg; 2.10 L clear from 1.614 L sideways of the crossing; ride 1.61 L = 0.48 s at 4.0 L/s (+0.08 s start) against 0.82 s available: in time
+  origins +-0.95, rider at 2.00 L: rays cross at 50.8 deg; side opening 129.2 deg; 2.10 L clear from 1.295 L sideways of the crossing; ride 1.30 L = 0.40 s at 4.0 L/s (+0.08 s start) against 0.82 s available: in time
+  origins +-0.95, rider at 4.80 L: rays cross at 22.4 deg; side opening 157.6 deg; 2.10 L clear from 1.193 L sideways of the crossing; ride 1.19 L = 0.38 s at 4.0 L/s (+0.08 s start) against 0.82 s available: in time
+
+10. SMALLER GEOMETRY
+  Mire Grasp (line 218): rings radius 1.35 L at 0.40 and 1.60 L ahead (veteran 2.80 L): centres 1.20 L apart, so rings overlap by 1.50 L: one shape, no gap between them
+    sideways exit for the rider (0.40 L behind ring 1's centre): 1.775 L to the painted edge; ride 1.78 L = 0.52 s at 4.0 L/s (+0.08 s start) against 0.95 s available: in time
+  Troll Bile Pools on the Stampede wake (line 177): spots at 1.80 L and at the 3.60 L stop, 1.00 L across:
+    between the two pools                          clear  0.800 L   unpainted -0.140 L   need 2.10 / 1.16   short by 1.300
+    painted pools (radius 0.97 L) overlap by 0.14 L; to read apart by 12 px (0.1245 L) the spots would need to be 2.064 L apart
+  Flank Bile Spill (line 192): pools 1.00 L across centred on the 2.00 L ring edge:
+    if 90 deg left and right of the rider bearing  clear  3.000 L   unpainted  2.060 L   need 2.10 / 1.16   meets
+    pool to the Troll's body (0.43 L)              clear  1.070 L   unpainted  0.600 L   need 1.63 / 1.16   short by 0.560
+    pools are 2.10 L apart or more when each is at least 50.8 deg off the rider bearing
+  Closing Rim Echo (line 479): band 1.40 to 2.10 L; outside 2.10 L open floor;
+    inner hole, empty, across its middle           clear  2.800 L   unpainted  1.860 L   need 2.10 / 1.16   meets
+    her body in the hole (ring centre 0.65 L from her ground pivot) clear  1.620 L   unpainted  1.150 L   need 1.63 / 1.16   short by 0.010
+    her body in the hole (ring centre 0.65 L from the front of her body circle) clear  2.050 L   unpainted  1.580 L   need 1.63 / 1.16   meets
+  Sand Ridge (lines 243, 254): solid 1.50 by 0.45 L; round a tip the new widths are 1.16 L to another solid, 1.63 L to a damage shape
+
+11. EVERY LINE OF game-plan/ENEMIES-elites.md THAT NAMES THE GAP OR ITS OLD VALUE (read by code)
+  line 17: ...rlier elite is still alive, and obeys the shared `WarningBudget` and `EscapeGap` 1.25 L route check in `ENEMIES-behaviours.md`....
+  line 20: ... for floor-level shots), never at field pillars, and no attack's only escape gap is ever behind a pillar. No elite grants an automatic damage-taken mu...
+  line 23: ...s elite and `HeavyTellFloor` 0.80 s for Heavy strikes, and preserves `EscapeGap` 1.25 L....
+  line 24: ...oor` 0.70 s elite; `HeavyTellFloor` 0.80 s for Heavy strikes) and the 1.25 L `EscapeGap`. Every numeric veteran adjustment (how long, how many, ho...
+  line 26: ...TellFloor` 0.70 s (0.60 s neutral slow glyph where non-damaging) and `EscapeGap` 1.25 L, never consuming or altering regular `LandRule.*Cap`....
+  line 108: ... lunge 2 and lunge 3, re-check range (within 3.00 L), clear lane and `EscapeGap` 1.25 L from real landed feet; abort chain early if any check fails....
+  line 111: ...LandRule.SiteRest` 1.50 s, no overlap with walls or other snags, and `EscapeGap` 1.25 L; if unavailable, the lunge brakes cleanly with no snag....
+  line 115: ...ettle, if the rider remains within 3.00 L with a clear lane and safe `EscapeGap` 1.25 L, Alpha chains a fourth 2.40 L by 0.65 L FX6-2 lunge on a fres...
+  line 143: ...e.BriarSnagsCap`, obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 1.25 L); if cap is full or placement fails, both rays still fire cle...
+  line 177: ... and 3 fade keys, obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 1.25 L. Candidate spots skipped by cap or site checks show only a br...
+  line 192: ...f rider bearing), obeying `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 1.25 L (omitting any pool cleanly if cap or site checks fail)....
+  line 218: ...e rider's last facing bearing; clamped to valid clear ground ensuring 1.25 L `EscapeGap` sideways): Ring 1 tell 0.95 s, Ring 2 staggered tell 1.25...
+  line 224: ...Recovery starting only after Ring 3 clears), always verifying a clean 1.25 L sideways exit....
+  line 243: ...or clearance for both tips, no doorways or overlapping barriers, and `EscapeGap` 1.25 L around a tip; omits the ridge cleanly if cap or placement fai...
+  line 254: ...RidgesCap`, `LandRule.SiteRest` 1.50 s, open-floor tip clearance and `EscapeGap` 1.25 L; omits the ridge cleanly if cap or placement fails....
+  line 284: ... (only on clean 3.00 L mid-air stop after re-probing open ground and `EscapeGap` 1.25 L): two perpendicular 2.20 L crimson Bolt lines locked 90 degre...
+  line 286: ...on completing clean 3.00 L flight, Stage 2 re-probes clear floor and `EscapeGap` 1.25 L: if legal, the orb pauses 0.76 s projecting its two locked pe...
+  line 290: ...ys alongside the two 2.20 L side rays, 0.76 s cross tell, re-probing `EscapeGap` 1.25 L, Hit once for the cross, leaving all four diagonal corners wi...
+  line 309: ...lines, and never consuming `LandRule.ShatterShardsCap`): re-checking `EscapeGap` 1.25 L, locks 3 narrow 2.30 L double-notched crimson frost-ray lines...
+  line 313: ...l, 3 / 1 / 3 effect keys, Graze once for the group, always verifying `EscapeGap` 1.25 L)....
+  line 339: ...nt rays (at 3.00 L range, clear gap between 0.18 L disks is 1.37 L >= 1.25 L `EscapeGap`, widening to 2.51 L at 5.20 L). Sound: shrill wind whistl...
+  line 344: ...- **Rider answer**: From 3.00 L onward the 30-degree wedges exceed `EscapeGap` 1.25 L: align into an open wedge and charge straight inward (at poin...
+  line 390: ... L radius double-rimmed crimson Landing ring (0.90 s tell, verifying `EscapeGap` 1.25 L; 3 effect Wind-up keys as magma core swells, 1 impact key pul...
+  line 404: ...al shots; before Orb 2 and Orb 3 lock, re-check sightline, range and `EscapeGap` 1.25 L (abort remaining orbs if blocked or if Warlock dies)....
+  line 411: ...Orb 3 terminates on visible floor (wall or 5.20 L max range, passing `EscapeGap` 1.25 L), it locks a separately warned 1.00 L radius radial-spoke cri...
+  line 440: ...s a clear swept body path, visible origin and legal Spear-Vault plus `EscapeGap` 1.25 L from the copy's spot, and performs the separate `GlamourStep`...
+  line 451: ... 1.37 L clear radial width outside his 0.43 L body radius, exceeding `EscapeGap` 1.25 L and more than twice the 0.64 L rider diameter), harmful outer...
+  line 457: ...the 1.80 L hollow centre and a clean outward exit past 1.60 L passes `EscapeGap` 1.25 L, Huntsman reels both iron chains inward on a fresh 0.85 s tel...
+  line 479: ...se clipped at walls, safe inside 1.40 L or outside 2.10 L, verifying `EscapeGap` 1.25 L), and 3 fade keys (0.30 s dissolve)....
+  line 507: ...separate from regular wave `LandRule.GeometricFormationCap`, obeying `EscapeGap` 1.25 L). `Cooldown` 4.20 s after Recovery. Reserves one elite warnin...
+  line 540: ...1.50 L from rider, clear of walls, water and existing marks, passing `EscapeGap` 1.25 L) and no Chime-Staff already planted. `Cooldown` 4.60 s after ...
+  line 547: ... pulsing Hit once over 0.16 s / 3 recall fade keys, always verifying `EscapeGap` 1.25 L outside 2.60 L), then recalls to Chime Caller; shattering the...
+  line 636: ... with strict FX6 danger marks, 0.70 s elite / 0.80 s Heavy floors and 1.25 L escape checks | See `D5` and `D9`: Vampire Survivors mostly omits flo...
+  line 636: ...s boss/elite danger zones without published 0.70 s / 0.80 s floors or 1.25 L escape checks (exact lead times UNKNOWN). | Brotato elites fire dense...
+  line 636: ... 0.80 s Heavy, `WarningBudget` (rising from 2 to 4 across lands) and `EscapeGap` 1.25 L (`ENEMIES-behaviours.md`). | Built for mounted touch play on ...
+  35 places on 33 lines; `boss_safe_gap_L` named: 0 times; '1.5 L' or '1.50 L' as a gap value: 0 (see below)
+  lines with '1.50 L' / '1.5 L' (none is a gap value; all are spawn distance from the rider or the ridge length):
+    line 21: ...y if zero slots or zero valid sites at least 1.50 L from the rider fit, and ...
+    line 74: ...and forward-left of his boots (each at least 1.50 L from rider and clear of ...
+    line 151: ...egrees left, 50 degrees right; each at least 1.50 L from rider and clear of ...
+    line 206: ...round her raft at 1.05 L (each spot at least 1.50 L from rider and clear of ...
+    line 349: ... left, right and forward-left (each at least 1.50 L from rider and clear of ...
+    line 415: ...0 L around his hovering robes (each at least 1.50 L from rider and clear of ...
+    line 472: ... of neutral inner spawn spots (each at least 1.50 L from rider); skips if co...
+    line 540: ...d of Chime Caller toward the rider (at least 1.50 L from rider, clear of wal...

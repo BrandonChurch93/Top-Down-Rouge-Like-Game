@@ -1,0 +1,23 @@
+4 ATTACKS: 3
+4 DANGER: yes
+4 RIDE: down
+4 HOW: Counted the three grey disks and matched each to its own shape (long thin bar from the top-left disk, wide box from the left disk, box from the bottom disk). The horse's feet sit inside the pale end of the wide box coming from the left disk, just under the long bar. Up runs into the long bar, right is a longer ride to the box's end, so the box's lower edge straight down is the nearest clean floor.
+
+7 ATTACKS: 3
+7 DANGER: yes
+7 RIDE: down
+7 HOW: Counted three disks: the big circle (its dark middle read as the charge filling outward, not a safe hole), a small outline-only blob at the circle's upper left, and the box coming up from the bottom-right disk. The rider is in the lower part of the big circle, closest to its bottom rim. Straight down leaves the circle soonest, into a thin strip of clear floor just left of where the box's end pokes into the circle; that strip is narrow, so it was a close call against down-left.
+
+3 ATTACKS: 4
+3 DANGER: no
+3 RIDE: down
+3 HOW: Counted four disks: big circle on the left, small blob above it, the box along the bottom, and the tall thin bar on the right. The rider stands on open floor in the pocket between them, touching none. The top edge of the bottom box is by far the nearest pink edge to the horse's feet, well closer than the bar on the right or the circle on the left.
+
+2 ATTACKS: 5
+2 DANGER: yes
+2 RIDE: down
+2 HOW: Counted five disks: big circle, box from the top right, long thin bar from the right, and two small blobs at the bottom whose disks sit side by side. The rider is in the thick of the pile, inside the big circle, the long bar and at least one small blob at once. Up and left are deep in the circle, right runs along the bar, so the nearest clear grass is straight down between the two bottom disks, past the bottom rims of the blobs. This one was the hardest to trace because the edges cross so much around the horse.
+
+EASIEST: B
+HARDEST: C
+WHY: B draws one dark edge round the whole danger area and keeps the inside lines thin, so the question "am I in or out, and where is the edge" is answered at a glance; C has heavy dark lines crossing inside plus darker red where shapes stack, which clutters the area around the rider and looks like the dark charge fill, so it takes longest to sort out.

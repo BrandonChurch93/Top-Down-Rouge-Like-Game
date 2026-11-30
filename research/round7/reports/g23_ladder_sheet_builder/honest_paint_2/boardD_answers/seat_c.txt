@@ -1,0 +1,40 @@
+1 yes
+HOW: I looked at the strip of open floor between the top ring and the bottom ring at their closest point and compared it to the rider standing next to it; the open strip is clearly taller than the whole horse and rider, so he rides through with room to spare.
+2 yes
+HOW: I looked at the open grass between the left ring and the right ring where the rider is standing; the horse and its hooves sit fully on clear grass, with only the tip of the cape and the lance point reaching the ring edges, so it is tight but he gets through.
+3 no
+HOW: I looked at the thin band of grass between the two rings at their closest point and compared it to the rider beside it; the band is only about a third of the horse's height, far too thin for him to pass without touching a ring.
+4 unsure
+HOW: I looked at the open floor between the two rings where the rider stands; the horse's body just about fills the gap, with the cape already over the left ring's edge and the horse's head and lance against the right one, so I cannot tell by eye whether he clears it.
+5 no
+HOW: I looked at where the two upright bars meet; their dark outlines touch all the way down and there is no open floor between them at all.
+6 yes
+HOW: I looked at the corridor of grass between the upper bar and the lower bar and compared it to the rider at the left; the corridor is clearly taller than the whole horse and rider.
+7 unsure
+HOW: I looked at the lane of grass between the two upright bars and compared it to the rider below it; the lane is about as wide as the horse's body and narrower than horse plus cape, so it is too close to call by eye.
+8 no
+HOW: I looked at the narrow strip of floor between the upper and lower bars and compared it to the rider at the left; the strip is only about a third of the horse's height, much too thin to ride along.
+9 unsure
+HOW: I looked at the corridor of grass between the upper and lower bars and compared it to the rider at the left; the corridor is about two thirds of the rider's height, so his hooves might fit but his body would hang over a bar, and I cannot tell by eye.
+10 yes
+HOW: I looked at the wide band of grass between the upper and lower bars; it is more than twice as tall as the horse and rider, so there is plenty of room.
+11 unsure
+HOW: I looked at the open floor between the two rings at their closest point and compared it to the rider beside it; the gap is about two thirds of the rider's height, so the hooves might slip through at that pinch point but the body would overlap a ring, and I cannot tell by eye.
+12 no
+HOW: I looked at the place where the top ring and the bottom ring come closest; their outlines touch each other there, so there is no open grass between them.
+13 no
+HOW: I looked at the gap of grass between the left and right rings where the rider stands; the horse's body is wider than the gap, with the cape and tail over the left ring and the head and lance over the right ring.
+14 no
+HOW: I looked at the sliver of floor between the two rings at their closest point; it is far narrower than the horse, which is overlapping both rings where it stands.
+15 yes
+HOW: I looked at the lane of floor between the two upright bars and compared it to the rider below it; the lane is wider than the whole horse and rider including the cape.
+16 yes
+HOW: I looked at the open floor between the left ring and the right ring; it is about twice as wide as the whole horse and rider, so he rides through easily.
+17 no
+HOW: I looked at the slit of grass between the two upright bars and compared it to the rider below it; the slit is less than half the width of the horse.
+18 yes
+HOW: I looked at the corridor of floor between the upper and lower bars and compared it to the rider at the left; the corridor is nearly as tall as the whole rider and taller than the horse's body and hooves, so only the tip of his plume would come near an edge.
+19 no
+HOW: I looked at the lane of floor between the two upright bars and compared it to the rider below it; the lane is narrower than the horse's body, so he would overlap a bar on one side or the other.
+20 yes
+HOW: I looked at the open grass between the top ring and the bottom ring at their closest point and compared it to the rider beside it; the gap is nearly as tall as the whole rider and taller than the horse's body and hooves, and it only pinches at one spot.

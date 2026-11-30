@@ -1,0 +1,223 @@
+
+==============================================================================
+0. The rule's figures and the reach per tell
+==============================================================================
+  two damage shapes need (1.16 + 2 x 0.47)                              2.100 L
+  damage shape and solid need (1.16 + 0.47)                             1.630 L
+  two solids need                                                       1.160 L
+  free disk centre to a damage card shape                               1.050 L
+  free disk centre to a solid                                           0.580 L
+  reach for a 0.9 s tell = (tell - 0.3) x 4.0                           2.400 L
+  reach for a 1.0 s tell = (tell - 0.3) x 4.0                           2.800 L
+  reach for a 1.1 s tell = (tell - 0.3) x 4.0                           3.200 L
+  reach for a 1.2 s tell = (tell - 0.3) x 4.0                           3.600 L
+  reach for a 1.4 s tell = (tell - 0.3) x 4.0                           4.400 L
+  reach for a 2.0 s tell = (tell - 0.3) x 4.0                           6.800 L
+
+==============================================================================
+1. LA4 Venom Spray (LA4 lines 41 to 44, 294): 8 lines, 45 deg, 0.25 wide, 5 L long
+==============================================================================
+  at 2.50 L from tip: straight  1.663 (unpainted  0.723)   arc  1.713 (unpainted  0.773)   FAILS 2.1 straight
+  at 3.00 L from tip: straight  2.046 (unpainted  1.106)   arc  2.106 (unpainted  1.166)   FAILS 2.1 straight
+  at 3.08 L from tip: straight  2.107 (unpainted  1.167)   arc  2.169 (unpainted  1.229)   meets 2.1 straight
+  at 3.10 L from tip: straight  2.123 (unpainted  1.183)   arc  2.185 (unpainted  1.245)   meets 2.1 straight
+  at 4.00 L from tip: straight  2.811 (unpainted  1.871)   arc  2.892 (unpainted  1.952)   meets 2.1 straight
+  at 5.00 L from tip: straight  3.577 (unpainted  2.637)   arc  3.677 (unpainted  2.737)   meets 2.1 straight
+  card's own figure, arc at 2.5 L (card says 1.71)                      1.713 L
+  distance where straight width first reaches 2.1                       3.070 L
+  distance where arc width first reaches 2.1                            2.992 L
+  distance where straight width first reached the old 1.5               2.286 L
+  distance where paint of neighbour lines meets (clear 0.94)            1.555 L
+  tell 0.9 s: reach                                                     2.400 L
+  fewer rays, width at 2.5 L from the tip (straight):
+    8 rays,  45.00 deg apart:  1.663 clear,  0.723 unpainted, FAILS 2.1; reaches 2.1 at 3.070 L
+    7 rays,  51.43 deg apart:  1.919 clear,  0.979 unpainted, FAILS 2.1; reaches 2.1 at 2.708 L
+    6 rays,  60.00 deg apart:  2.250 clear,  1.310 unpainted, meets 2.1; reaches 2.1 at 2.350 L
+    5 rays,  72.00 deg apart:  2.689 clear,  1.749 unpainted, meets 2.1; reaches 2.1 at 1.999 L
+  grid search, 8 lines (line 0 points away from the Scorpion at 0 deg; body sits at 180 deg):
+    lines turned   0.0 deg: nearest counted place is  3.12 L from the tip
+          flank as 0.8 L half body: nearest counted place  0.43 L from the flank; 1901 grid places within 2.5 L of the flank and inside the 5 L lines
+          flank as 0.6 L feet circle: nearest counted place  0.63 L from the flank; 1879 grid places within 2.5 L of the flank and inside the 5 L lines
+          farthest any rider outside B2's ring must ride to a counted place:  1.32 L (start 2.32 L from tip, bearing 90 deg); reach is 2.40 L
+    lines turned  11.2 deg: nearest counted place is  3.10 L from the tip
+          flank as 0.8 L half body: nearest counted place  0.38 L from the flank; 1974 grid places within 2.5 L of the flank and inside the 5 L lines
+          flank as 0.6 L feet circle: nearest counted place  0.58 L from the flank; 1778 grid places within 2.5 L of the flank and inside the 5 L lines
+          farthest any rider outside B2's ring must ride to a counted place:  1.46 L (start 2.32 L from tip, bearing 150 deg); reach is 2.40 L
+    lines turned  22.5 deg: nearest counted place is  3.08 L from the tip
+          flank as 0.8 L half body: nearest counted place  0.38 L from the flank; 2023 grid places within 2.5 L of the flank and inside the 5 L lines
+          flank as 0.6 L feet circle: nearest counted place  0.58 L from the flank; 1677 grid places within 2.5 L of the flank and inside the 5 L lines
+          farthest any rider outside B2's ring must ride to a counted place:  1.26 L (start 2.32 L from tip, bearing 24 deg); reach is 2.40 L
+  grid search, 6 lines 60 deg apart (fallback proposal):
+    lines turned   0.0 deg: nearest counted place is  2.36 L from the tip
+          flank as 0.8 L half body: nearest counted place  0.40 L from the flank; 4565 grid places within 2.5 L of the flank and inside the 5 L lines
+          flank as 0.6 L feet circle: nearest counted place  0.60 L from the flank; 4313 grid places within 2.5 L of the flank and inside the 5 L lines
+          farthest any rider outside B2's ring must ride to a counted place:  1.20 L (start 4.50 L from tip, bearing 180 deg); reach is 2.40 L
+    lines turned  30.0 deg: nearest counted place is  2.36 L from the tip
+          flank as 0.8 L half body: nearest counted place  0.38 L from the flank; 3261 grid places within 2.5 L of the flank and inside the 5 L lines
+          flank as 0.6 L feet circle: nearest counted place  0.58 L from the flank; 2765 grid places within 2.5 L of the flank and inside the 5 L lines
+          farthest any rider outside B2's ring must ride to a counted place:  1.42 L (start 2.32 L from tip, bearing 156 deg); reach is 2.40 L
+  body (0.6) to the next 45 deg line, if one line runs through the body    1.113 L
+    that passage needs (damage and solid)                               1.630 L
+
+==============================================================================
+2. W4 Muster Line aisle (LA3 line 137, LA4 line 154, LA5 line 129; kit line 522)
+==============================================================================
+  aisle 2.0 L between the two fills: unpainted 1.060 L, FAILS 2.1 (two damage shapes)
+  aisle 2.1 L between the two fills: unpainted 1.160 L, meets 2.1 (two damage shapes)
+  aisle 2.0 L if one side were the ring wall: unpainted                 1.530 L
+  painted floor given back by 2.0 -> 2.1, strip width                   0.100 L
+    share of the 12 L ring's width                                      0.833 %
+  tell 1.2 s: reach                                                     3.600 L
+
+==============================================================================
+3. Bo3 Powder Ring (LA3 line 81, LA4 line 95, LA5 line 76; kit lines 397 to 401)
+==============================================================================
+  hollow across, ring edge to ring edge on an axis (2 x (2.5 - 1.5))    2.000 L
+    unpainted (two damage shapes)                                       1.060 L
+  boss body (0.6) to a ring's near edge on an axis                      0.400 L
+    needs (damage and solid)                                            1.630 L
+  neck between two neighbour rings on a diagonal                        0.536 L
+    unpainted                                                          -0.404 L
+  rider touching the boss on a diagonal: pivot to each ring edge        0.444 L
+    less hurt circle 0.32 (above 0 means not hit)                       0.124 L
+  rider touching the boss on an axis: pivot to ring edge                0.040 L
+    less hurt circle 0.32 (below 0 means hit)                          -0.280 L
+  counted places nearer the boss than the ring centres (grid count)     0.000 
+  nearest counted place to the boss (on a diagonal, outside the plus)    3.620 L
+  tell 2.0 s: reach                                                     6.800 L
+  ring centre distance for one counted pocket per diagonal at the feet    3.244 L
+  ring centre distance for a counted neck to ride in by (2.1)           3.606 L
+  ring centre distance for 1.63 all round between body and rings        3.730 L
+    outer edge of the rings then (from the boss)                        5.230 L
+    outer edge of the rings today                                       4.000 L
+  ring radius for 1.63 all round with centres kept at 2.5               0.270 L
+
+==============================================================================
+4. M1 Fan Volley gaps (LA3 lines 52, 60; LA4 line 64; LA5 line 48; kit lines 315 to 320)
+==============================================================================
+  at  2.50 L from the bow: gap  0.186 clear, -0.754 unpainted, FAILS 2.1
+  at  6.00 L from the bow: gap  0.796 clear, -0.144 unpainted, FAILS 2.1
+  at 12.00 L from the bow: gap  1.842 clear,  0.902 unpainted, FAILS 2.1
+  distance where a gap first reaches 2.1                               13.482 L
+  distance where a gap first reached the old 1.5                       10.039 L
+  ring is this far across at most                                      12.000 L
+  inside this distance the paint of neighbour lines joins               6.827 L
+  tell 0.9 s: reach                                                     2.400 L
+  riding wide is in reach (whole 1.16 strip clear) up to this distance    3.582 L
+  riding wide is in reach (pivot just off the paint) up to this distance    5.277 L
+
+==============================================================================
+5. M4 Bolt Wall gaps (LA3 lines 55, 62; LA4 line 67; LA5 line 51; kit line 349)
+==============================================================================
+  reading: 12 slots as 11 steps of 120/11 deg
+    one empty slot, at 4.50 L from the bow:  1.453 clear,  0.513 unpainted, FAILS 2.1
+    one empty slot, at 6.00 L from the bow:  2.021 clear,  1.081 unpainted, FAILS 2.1
+    one empty slot: distance where it first reaches 2.1                 6.209 L
+    one empty slot: distance where it first reaches the kit's 1.6       4.888 L
+    one empty slot: distance where it first reached the old 1.5         4.623 L
+    two empty slots side by side, width at 4.5 L                        2.286 L
+    two empty slots side by side: distance where it first reaches 2.1    4.171 L
+    rider 4.5 L from the bow on the centre line: ride to that place     1.781 L
+  reading: 12 slots as 12 bins of 10 deg
+    one empty slot, at 4.50 L from the bow:  1.313 clear,  0.373 unpainted, FAILS 2.1
+    one empty slot, at 6.00 L from the bow:  1.834 clear,  0.894 unpainted, FAILS 2.1
+    one empty slot: distance where it first reaches 2.1                 6.767 L
+    one empty slot: distance where it first reaches the kit's 1.6       5.327 L
+    one empty slot: distance where it first reached the old 1.5         5.039 L
+    two empty slots side by side, width at 4.5 L                        2.079 L
+    two empty slots side by side: distance where it first reaches 2.1    4.540 L
+    rider 4.5 L from the bow on the centre line: ride to that place     2.317 L
+  tell 1.2 s: reach                                                     3.600 L
+  fan edge is 60 deg off the rider: riding wide from 4.5 L needs        5.072 L
+
+==============================================================================
+6. B3 Quake Stomp gap (LA3 line 28, LA4 line 37, LA5 lines 24, 28, 31; kit line 280)
+==============================================================================
+  at 1.00 L from the boss centre: gap  1.147 clear,  0.207 unpainted, FAILS 2.1
+  at 1.50 L from the boss centre: gap  1.721 clear,  0.781 unpainted, FAILS 2.1
+  at 2.00 L from the boss centre: gap  2.294 clear,  1.354 unpainted, meets 2.1
+  at 3.00 L from the boss centre: gap  3.441 clear,  2.501 unpainted, meets 2.1
+  at 6.00 L from the boss centre: gap  6.883 clear,  5.943 unpainted, meets 2.1
+  distance where the 70 deg gap first reaches 2.1                       1.831 L
+  band starts at                                                        1.000 L
+  kit's 'standing against the Ogre': body 0.6 to band edge 1.0          0.400 L
+    needs (damage and solid)                                            1.630 L
+    rider touching the Ogre: hurt circle reaches out to                 1.280 L
+  tell 1.0 s: reach                                                     2.800 L
+  LA5 Ettin ice chunk ring radius (line 28); spacing not stated         1.200 L
+    ride from a chunk ring's centre to a counted place outside it       2.250 L
+
+==============================================================================
+7. G4 Bulwark Slam rear gap (LA3 line 210, LA4 lines 257, 259; kit line 659)
+==============================================================================
+  at 1.00 L from the giant's centre: gap  1.414 clear,  0.474 unpainted, FAILS 2.1
+  at 1.50 L from the giant's centre: gap  2.121 clear,  1.181 unpainted, meets 2.1
+  at 2.00 L from the giant's centre: gap  2.828 clear,  1.888 unpainted, meets 2.1
+  at 4.00 L from the giant's centre: gap  5.657 clear,  4.717 unpainted, meets 2.1
+  distance where the 90 deg gap first reaches 2.1                       1.485 L
+    that is this far from the giant's body edge (0.6)                   0.885 L
+  band runs from 1 L to                                                 4.000 L
+
+==============================================================================
+8. S4 Cross Swoop wedges (LA3 line 109, LA4 line 125, LA5 line 103; kit lines 465 to 470)
+==============================================================================
+  at 1.50 L from the crossing: wedge  0.321 clear, -0.619 unpainted, FAILS 2.1
+  at 2.00 L from the crossing: wedge  1.028 clear,  0.088 unpainted, FAILS 2.1
+  at 2.76 L from the crossing: wedge  2.103 clear,  1.163 unpainted, meets 2.1
+  at 3.60 L from the crossing: wedge  3.291 clear,  2.351 unpainted, meets 2.1
+  distance where a wedge first reaches 2.1                              2.758 L
+  tell 1.2 s: reach (rider starts at the crossing)                      3.600 L
+  first lane alone: ride sideways from its middle to a counted place    1.950 L
+
+==============================================================================
+9. R2 Knife Flick (LA3 line 163, LA4 line 181, LA5 line 154; kit lines 567 to 572)
+==============================================================================
+  at 3.00 L from the knives: gap  0.533 clear, -0.407 unpainted, FAILS 2.1
+  at 6.00 L from the knives: gap  1.316 clear,  0.376 unpainted, FAILS 2.1
+  at 9.01 L from the knives: gap  2.102 clear,  1.162 unpainted, meets 2.1
+  distance where a gap first reaches 2.1                                9.002 L
+  kit trigger: rider within                                             6.000 L
+  riding wide is in reach (whole 1.16 strip clear) up to this distance    4.733 L
+  riding wide is in reach (pivot just off the paint) up to this distance    6.974 L
+
+==============================================================================
+10. LA5 Platform Crew blind spot (LA5 lines 132 to 134)
+==============================================================================
+  at 1.00 L from the lines' start, lines on both edges of the 120 deg blind spot:  1.482 clear,  0.542 unpainted, FAILS 2.1
+  at 1.18 L from the lines' start, lines on both edges of the 120 deg blind spot:  1.794 clear,  0.854 unpainted, FAILS 2.1
+  at 1.50 L from the lines' start, lines on both edges of the 120 deg blind spot:  2.348 clear,  1.408 unpainted, meets 2.1
+  at 2.00 L from the lines' start, lines on both edges of the 120 deg blind spot:  3.214 clear,  2.274 unpainted, meets 2.1
+  distance where it first reaches 2.1                                   1.357 L
+  nearest the rider's free disk can sit to the Mammoth's centre (0.6 + 0.58)    1.180 L
+
+==============================================================================
+11. LA5 Wall-Shatter Ricochet (LA5 lines 54 to 56) and Shatter Shards (behaviours lines 563 to 572)
+==============================================================================
+  ricochet: two lines 70 deg apart, 0.18 wide: first 2.1 wide at        1.988 L
+    line length                                                         2.300 L
+  Shatter Shards: rays 35 deg apart, 0.18 wide: first 2.1 wide at       3.791 L
+    width at the rays' end, 2.30 L                                      1.203 L
+    ray length                                                          2.300 L
+
+==============================================================================
+12. Solids: Bellside Sinkhole lip, sun-mirrors, ice-spike clusters
+==============================================================================
+  LA3 line 34 lip 1.5 L wide beside a solid disk, needs (two solids)    1.160 L
+    Colossus feet (0.6) to the sinkhole disk (r 2, centre 2.6 L away)    0.000 L
+  LA4 line 70 mirror to ring wall, stated 2.0; needs (two solids)       1.160 L
+    mirror centre 3.5 L out, half its 1.0 L width, to the 6 L wall      2.000 L
+  LA5 line 80, '1.0 L cluster' read as 1.0 L across:
+      Bo3: cluster to cluster on a diagonal (centres 2.5 L out)         2.536 L
+      Bo3: cluster to the boss's body (0.6)                             1.400 L
+  LA5 line 80, '1.0 L cluster' read as 1.0 L radius:
+      Bo3: cluster to cluster on a diagonal (centres 2.5 L out)         1.536 L
+      Bo3: cluster to the boss's body (0.6)                             0.900 L
+    needs (two solids)                                                  1.160 L
+
+==============================================================================
+13. Shared sentences that quote the old numbers
+==============================================================================
+  BALANCE-feel line 308: prop_min_gap_L                                 3.500 L
+    2 x the new boss_safe_gap_L                                         4.200 L
+    3 x the new EscapeGap                                               6.300 L
+    3.5 / 2.1                                                           1.667 x

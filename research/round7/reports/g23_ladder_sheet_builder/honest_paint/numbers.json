@@ -1,0 +1,156 @@
+{
+ "proof_of_measure": {
+  "ladder_self_test_ok": 5,
+  "box_card_depth_N": -30.0,
+  "box_grown_depth_N": 13.0,
+  "box_grown_depth_N_ideal": 12.898,
+  "box_card_depth_W": -30.0,
+  "box_grown_depth_W": 13.0,
+  "corner_reach_px_on_diagonal": 42.43,
+  "corner_reach_if_square": 60.81,
+  "must_fail_3px_shift_reads": 16.0
+ },
+ "mark_sizes": {
+  "cone": {
+   "fixture": "FX8-1",
+   "mask_w_px": 73,
+   "mask_h_px": 68,
+   "w_L": 0.757,
+   "h_L": 0.705,
+   "area_L2": 0.276,
+   "grown_area_L2": 1.911
+  },
+  "lane": {
+   "fixture": "FX6-3",
+   "mask_w_px": 310,
+   "mask_h_px": 74,
+   "w_L": 3.216,
+   "h_L": 0.768,
+   "area_L2": 2.469,
+   "grown_area_L2": 6.64
+  },
+  "bolt": {
+   "fixture": "FX8-5",
+   "mask_w_px": 504,
+   "mask_h_px": 22,
+   "w_L": 5.228,
+   "h_L": 0.228,
+   "area_L2": 1.182,
+   "grown_area_L2": 6.591
+  },
+  "disk": {
+   "fixture": "FX6-7",
+   "mask_w_px": 262,
+   "mask_h_px": 262,
+   "w_L": 2.718,
+   "h_L": 2.718,
+   "area_L2": 5.798,
+   "grown_area_L2": 10.259
+  }
+ },
+ "boardB": {
+  "old": {
+   "marks": [
+    {
+     "mark": "Lit Fuse disk",
+     "area_L2": 5.798,
+     "px": 53884,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 14.3
+    },
+    {
+     "mark": "Ram lane",
+     "area_L2": 2.469,
+     "px": 22944,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": -192.0
+    },
+    {
+     "mark": "Single Bolt line",
+     "area_L2": 1.182,
+     "px": 10981,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 10.5
+    },
+    {
+     "mark": "Hook cone 1",
+     "area_L2": 0.276,
+     "px": 2563,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": -8.9
+    },
+    {
+     "mark": "Hook cone 2",
+     "area_L2": 0.276,
+     "px": 2564,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": -9.4
+    }
+   ],
+   "sum_of_marks_L2": 10.001,
+   "union_L2": 9.454,
+   "union_px": 87855,
+   "share_of_frame": 0.0292,
+   "overlap_px": 5081
+  },
+  "grown": {
+   "marks": [
+    {
+     "mark": "Lit Fuse disk",
+     "area_L2": 10.259,
+     "px": 95340,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 57.5
+    },
+    {
+     "mark": "Ram lane",
+     "area_L2": 6.659,
+     "px": 61884,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": -148.7
+    },
+    {
+     "mark": "Single Bolt line",
+     "area_L2": 6.621,
+     "px": 61525,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 53.5
+    },
+    {
+     "mark": "Hook cone 1",
+     "area_L2": 1.908,
+     "px": 17727,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 33.6
+    },
+    {
+     "mark": "Hook cone 2",
+     "area_L2": 1.914,
+     "px": 17785,
+     "clipped_px": 0,
+     "pivot_depth_in_paint_px": 33.4
+    }
+   ],
+   "sum_of_marks_L2": 27.361,
+   "union_L2": 21.039,
+   "union_px": 195513,
+   "share_of_frame": 0.0649,
+   "overlap_px": 58748
+  },
+  "rider_pivot_in_frame": [
+   589.17,
+   1200.99
+  ],
+  "bearings_deg_anticlockwise_from_east": {
+   "cone1": 215,
+   "cone2": 315,
+   "lane": 55,
+   "bolt": 5,
+   "disk": 120
+  },
+  "frame_L": [
+   12.23,
+   26.51
+  ]
+ }
+}

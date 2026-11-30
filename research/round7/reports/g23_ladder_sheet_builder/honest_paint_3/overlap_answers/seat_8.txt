@@ -1,0 +1,23 @@
+7 ATTACKS: 3
+7 DANGER: yes
+7 RIDE: down-left
+HOW: Counted the grey disks (one in the middle of the big circle, one in the small fan shape upper-left, one at the far end of the lower-right bar). The rider sits inside the big circle near its bottom edge; straight down is the shortest way out of the circle but lands in the rounded end of the bar, so down-left is the nearest clean floor.
+
+2 ATTACKS: 5
+2 DANGER: yes
+2 RIDE: down
+HOW: Counted five grey disks: big circle, the slanted bar top-right, the long thin beam from the right, and two small fan shapes below the rider. The rider is in the tangle where circle, beam and both fans overlap; up-right runs into the slanted bar, right runs along the beam, so I picked straight down past the bottom of the fans and circle. The tangle under the rider was hard to separate, so the count and direction here are less sure than the others.
+
+3 ATTACKS: 4
+3 DANGER: no
+3 RIDE: down
+HOW: Counted four grey disks: circle on the left, small fan above it, the bar across the bottom, the long beam on the right. The rider stands on open floor in the middle; the top edge of the bottom bar is the closest edge, closer than the circle/fan on the left or the beam on the right.
+
+4 ATTACKS: 3
+4 DANGER: yes
+4 RIDE: down
+HOW: Counted three grey disks: the long beam from the upper-left, the wide bar pointing right, the wide bar pointing up. The rider is at the lower edge of the long beam and inside the lighter (unfilled) end of the bar pointing right; up goes deeper into the beam, so the nearest clear floor is below that bar's lower edge. Right is a close second and I was not fully sure which is shorter.
+
+EASIEST: B
+HARDEST: A
+WHY: In B only the outside edge of the whole danger area is dark, so the line between safe and unsafe floor reads at a glance and the faint inner lines do not compete with it. In A every shape has a dark edge but the fill is the same on both sides, so the inner dark lines look like safe/unsafe borders when they are not. C has the same crossing lines, but the darker overlap at least says "still inside"; it is the best of the three for counting attacks, though busy.

@@ -1,0 +1,23 @@
+10 ATTACKS: 3
+10 DANGER: yes
+10 RIDE: down-left
+HOW: Counted the dark disks (two inside the big ring, one at the far end of the bar) and matched each to a shape: big ring, small teardrop, long bar. Rider sits in the lower part of the ring; straight down is slightly shorter but comes out right at the tip of the bar, so down-left is the nearest clearly open floor.
+
+11 ATTACKS: 4
+11 DANGER: no
+11 RIDE: down
+HOW: Counted four disks and four shapes (ring, teardrop, flat bar, tall bar). Rider stands on clean floor in the middle; the top edge of the flat bar just below him is the closest edge, nearer than the teardrop on the left or the tall bar on the right.
+
+6 ATTACKS: 3
+6 DANGER: yes
+6 RIDE: down
+HOW: Counted three disks and three shapes (thin long bar across the top, wide slab from the left disk, upright bar from the bottom disk). Rider is inside the wide slab, just under the thin bar; the slab's lower edge is the closest way out, and up or right runs into or along the thin bar.
+
+8 ATTACKS: 5
+8 DANGER: yes
+8 RIDE: down
+HOW: Counted five disks: ring centre, far end of the diagonal bar, right end of the long flat bar, and two small ones below the rider with fan shapes pointing up at him. Rider is under the ring, the flat bar and both fans at once; the dark outer edge just below him is the nearest way out, the other directions stay inside the ring or the flat bar for longer.
+
+EASIEST: C
+HARDEST: A
+WHY: In C only the outside edge of the whole danger area is dark and the inside lines are thin and pale, so I see at once where safe floor starts; in A every shape keeps its heavy dark edge, so the crossing lines around the rider look like edges of safe floor that are not there (B is in between, and its mix of dark and pale inside lines is a bit uneven).

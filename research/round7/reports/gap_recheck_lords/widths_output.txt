@@ -1,0 +1,349 @@
+Rule numbers: outset 0.47, clear 1.16, damage-damage 2.10, damage-solid 1.63, solid-solid 1.16
+
+====================================================================================================
+V3 Pike Wall (line 85): broken diameter, 0.8 L segments, 2.0 L gap at centre
+====================================================================================================
+  gap while the two segments are damage marks (tell 1.25 s, hit at 0.18 s): clear 2.000 L (dd, need 2.10); unpainted 1.060 L (need 1.16) -> SHORT by 0.100 
+  gap once the pikes stand as solids (block, do not hurt): clear 2.000 L (ss, need 1.16); unpainted 2.000 L (need 1.16) -> MEETS 
+  disk 1.16 fits at centre of gap (damage reading)? False
+  smallest gap that meets damage-damage: 2.10 L (each segment 0.050 L shorter)
+  sideways step out of the 0.8 L band to counted floor: 0.4 + 0.47 + 0.58 = 1.45 L; reach 3.80 L
+
+====================================================================================================
+W1 Antler Rush (line 142): 1.8 L strip; last 1.25 L two 0.45 L tips with a 1.5 L notch
+====================================================================================================
+  notch as stated (1.5 L between the two tips): clear 1.500 L (dd, need 2.10); unpainted 0.560 L (need 1.16) -> SHORT by 0.600 
+  notch if the tips sit inside the 1.8 L strip (1.8 - 2*0.45): clear 0.900 L (dd, need 2.10); unpainted -0.040 L (need 1.16) -> SHORT by 1.200 
+  stated tips + notch = 0.45 + 1.5 + 0.45 = 2.40 L, strip = 1.80 L  (card inconsistent)
+  painted notch as stated: 0.56 L wide x 0.78 L long (hurt circle is 0.64 L across)
+  notch needed for damage-damage: 2.10 L -> fork 3.00 L wide with 0.45 L tips
+  rider at notch centre crossing a tip to counted floor: 0.75+0.45+0.47+0.58 = 2.25 L; reach 4.00 L
+  rider at notch back end riding out the open far end: up to 1.25+0.47+0.58 = 2.30 L
+
+====================================================================================================
+W2 Crooked Axe (line 153): outer 1.05 to 2.5 L of a 100-degree sweep; pocket under the haft
+====================================================================================================
+  card depth of pocket, pivot to inner arc: 1.050 L; unpainted depth in front of pivot: 0.580 L
+  as a pocket between the lord's body (if it blocks) and the arc: 1.05 L minus body radius, need 1.63
+  largest unpainted disk centred at (0, 0): 1.160 L  fits 1.16: False
+  largest unpainted disk centred at (0.3, 0): 0.560 L  fits 1.16: False
+  largest unpainted disk centred at (0.5, 0): 0.160 L  fits 1.16: False
+  largest unpainted disk centred at (-0.5, 0): 1.908 L  fits 1.16: True
+  largest unpainted disk centred at (-1.5, 0): 3.698 L  fits 1.16: True
+  first fit along the bearing in front of pivot (0 deg): 3.54999999999972
+  outside past the tip: first fit at 3.550 L from pivot (2.5+0.47+0.58)
+
+====================================================================================================
+W6 Crown in the Oak (line 196): two 0.8 L branches 45 deg apart, up to 4.8 L, knot r 0.65
+====================================================================================================
+  notch, old figure 1.5: wedge 45.0 deg between centre lines, band half width 0.400
+     reaches 1.50 L at x = 3.005 L from the apex of the rays (disk; touches the edges 2.776 L along them); chord measure: x = 2.856 L
+  notch, new figure 2.1: wedge 45.0 deg between centre lines, band half width 0.400
+     reaches 2.10 L at x = 3.789 L from the apex of the rays (disk; touches the edges 3.501 L along them); chord measure: x = 3.580 L
+  shapely check: first x on the bisector where the 1.16 disk fits: 3.790 L
+  width at 3.1 L: disk 1.573, chord 1.702
+  branches flank the disk while x*cos(22.5) <= 4.8 -> x <= 5.195 L; notch open beyond
+  width at the branch ends (x=5.195): disk 3.176 L
+  hurt circle clear of both branches on the bisector from x = 1.881 L
+  reach in tell 1.50 s: 4.80 L; from the origin to x=3.790: reachable True
+
+====================================================================================================
+B2 Bog Gates (line 231): annulus path 5.5 to 2.0 L at arena centre, 70-degree wedge missing
+====================================================================================================
+  wedge at its inner mouth (corner to corner at r 2.0): clear 2.294 L (dd, need 2.10); unpainted 1.354 L (need 1.16) -> MEETS 
+  wedge at r 5.5 (corner to corner): clear 6.309 L (dd, need 2.10); unpainted 5.369 L (need 1.16) -> MEETS 
+  shapely: tightest disk on wedge bisector for x in [0,8]: min unpainted diam for x in 2.0..5.5 = 1.466
+  outside the start: outer edge 5.5 to arena rim 8.0: clear 2.500 L (ds, need 1.63); unpainted 2.030 L (need 1.16) -> MEETS 
+  inside the finish: inner circle diameter 2 x 2.0: clear 4.000 L (dd, need 2.10); unpainted 3.060 L (need 1.16) -> MEETS 
+  worst reach needed from any point of the mark to counted floor: 2.22 L at (-0.6, 3.7); reach 4.20 L
+
+====================================================================================================
+B3 Mire Breath (line 241): two r 1.0 rings, 2.6 L apart
+====================================================================================================
+  gap between the two rings (not offered as a way out): clear 0.600 L (dd, need 2.10); unpainted -0.340 L (need 1.16) -> SHORT by 1.500 
+
+====================================================================================================
+B4 Undertow Mooring (line 252): two 1.15 L lanes, shared start; left turns 55 deg over 5 L, right 35 deg
+====================================================================================================
+  reading 1: left turns left 55, right turns right 35 (arcs peel apart)
+     lanes overlap area 2.139 L2; width at the midpoint between equal arc lengths (a guide only; the strict figure is the grid line below):
+     arc length 2.0: midpoint (1.97, 0.07)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 2.5: midpoint (2.43, 0.1)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 3.0: midpoint (2.89, 0.15)  clear width (2 x smaller distance) 0.083 L, unpainted -0.857 L
+     arc length 3.5: midpoint (3.32, 0.2)  clear width (2 x smaller distance) 0.453 L, unpainted -0.487 L
+     arc length 4.0: midpoint (3.73, 0.25)  clear width (2 x smaller distance) 0.840 L, unpainted -0.100 L
+     arc length 4.5: midpoint (4.12, 0.31)  clear width (2 x smaller distance) 1.233 L, unpainted 0.293 L
+     arc length 5.0: midpoint (4.48, 0.37)  clear width (2 x smaller distance) 1.621 L, unpainted 0.681 L
+     nearest point (from the shared start) where the 1.16 disk fits between the wakes: 4.83 L away at (4.82, 0.36);
+        it lies beside the left wake 4.07 L along it and the right wake 4.20 L along it (wakes are 5 L long)
+     first point on the start heading that is outside both card shapes: x = 3.12 L
+     first point on the start heading where the hurt circle is clear of both: x = 3.93 L
+     lane end centres 3.73 L apart
+  reading 2: both turn the same way (55 and 35)
+     lanes overlap area 4.338 L2; width at the midpoint between equal arc lengths (a guide only; the strict figure is the grid line below):
+     arc length 2.0: midpoint (1.97, 0.31)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 2.5: midpoint (2.43, 0.48)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 3.0: midpoint (2.89, 0.69)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 3.5: midpoint (3.32, 0.93)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 4.0: midpoint (3.73, 1.21)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 4.5: midpoint (4.12, 1.52)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     arc length 5.0: midpoint (4.48, 1.85)  clear width (2 x smaller distance) 0.000 L, unpainted -0.940 L
+     no point between the wakes fits the 1.16 disk within their 5 L length
+     first point on the start heading that is outside both card shapes: x = 3.12 L
+     first point on the start heading where the hurt circle is clear of both: x = 3.93 L
+     lane end centres 0.86 L apart
+  reach in tell 1.35 s: 4.20 L
+  rider on the bearing 0.5 L from the start: nearest counted floor 0.97 L away
+  rider on the bearing 1.5 L from the start: nearest counted floor 1.18 L away
+  rider on the bearing 2.5 L from the start: nearest counted floor 1.42 L away
+  rider on the bearing 3.5 L from the start: nearest counted floor 0.79 L away
+
+====================================================================================================
+B5 The Toll Returns (line 263): surge seal to r 3.0 at arena centre, 75-degree dry notch
+====================================================================================================
+  notch (sector edges, no band): wedge 75.0 deg between centre lines, band half width 0.000
+     reaches 2.10 L at x = 1.725 L from the apex of the rays (disk; touches the edges 1.368 L along them); chord measure: x = 1.368 L
+  shapely: first fit on the notch bisector: 1.725 L from the seal
+     at 0.500 L from the seal: disk 0.609 L (unpainted -0.331), chord 0.767 L
+     at 1.000 L from the seal: disk 1.218 L (unpainted 0.278), chord 1.535 L
+     at 1.500 L from the seal: disk 1.826 L (unpainted 0.886), chord 2.302 L
+     at 1.725 L from the seal: disk 2.100 L (unpainted 1.160), chord 2.647 L
+     at 2.000 L from the seal: disk 2.435 L (unpainted 1.495), chord 3.069 L
+     at 3.000 L from the seal: disk 3.653 L (unpainted 2.713), chord 4.604 L
+  hurt circle clear of both edges on the bisector from 0.526 L
+  outside the surge: r 3.0 to arena rim 8.0: clear 5.000 L (ds, need 1.63); unpainted 4.530 L (need 1.16) -> MEETS 
+  worst reach needed from any point of the mark to counted floor: 2.27 L at (-1.1, 0.4); reach 5.00 L
+
+====================================================================================================
+B6 Empty Basin (line 274): T gutter from the seal: stem 1.0 x 5 L, crossbar 1.0 wide, 3 L each side of far end
+====================================================================================================
+  round the end of the crossbar: crossbar end corner to the arena rim: clear 1.735 L (ds, need 1.63); unpainted 1.265 L (need 1.16) -> MEETS 
+  beyond the crossbar on the stem axis: far face to rim: clear 2.500 L (ds, need 1.63); unpainted 2.030 L (need 1.16) -> MEETS 
+  shapely: 1.16 disk passes the crossbar end?  centre must be >=1.05 from bar and >=0.58 from rim:
+     allowed-centre set is 1 piece(s) (1 = the floor on both sides of the crossbar is joined round its ends)
+  worst reach needed from any point of the T to counted floor: 1.35 L at (4.6, 0.0); reach 4.20 L
+  other reading: crossbar lies wholly beyond the stem's far end (5.0 to 6.0): end corner to rim: clear 1.292 L (ds, need 1.63); unpainted 0.822 L (need 1.16) -> SHORT by 0.338 
+     stem length that just keeps 1.63 L round the bar end (bar centred on the far end, 3 L half-span): 5.119 L
+     if the crossbar half-span were 3.0: end-to-rim 1.735
+     if the crossbar half-span were 3.1: end-to-rim 1.687
+     if the crossbar half-span were 3.2: end-to-rim 1.637
+
+====================================================================================================
+D1 Twin Pillar Sight (line 298): two 0.8 L lines, 1.8 L unfilled between inner edges
+====================================================================================================
+  seam: clear 1.800 L (dd, need 2.10); unpainted 0.860 L (need 1.16) -> SHORT by 0.300 
+  seam needed: 2.10 L; outer edges then 3.70 L apart (now 3.40), painted 4.64 (now 4.34); each pillar origin moves out 0.150 L
+  from seam centre out across a beam to counted floor: 0.9+0.8+0.47+0.58 = 2.75 L; reach 4.40 L
+
+====================================================================================================
+D2 Sandstorm Wall (line 309): one 2.4 L wide sweep along the gate axis
+====================================================================================================
+  each flank at its widest: lane edge (1.2 off axis) to rim: clear 6.800 L (ds, need 1.63); unpainted 6.330 L (need 1.16) -> MEETS 
+
+====================================================================================================
+D5 Crossed Horizons (line 341): two 1.0 L bands crossing at 90 degrees
+====================================================================================================
+  each of the four wedges: wedge 90.0 deg between centre lines, band half width 0.500
+     reaches 2.10 L at x = 2.192 L from the apex of the rays (disk; touches the edges 1.550 L along them); chord measure: x = 1.757 L
+  shapely: first fit along a wedge centre line: 2.193 L from the crossing
+  reach in tell 1.60 s: 5.20 L
+
+====================================================================================================
+D6 The Two Sand Glasses (line 352): two r 1.0 disks 'across the rider's travel line at offsets of 2.4 L'
+====================================================================================================
+  reading A/C: each disk centre 2.4 L from the locked point, one each side (centres 4.8 apart): clear 2.800 L (dd, need 2.10); unpainted 1.860 L (need 1.16) -> MEETS 
+  reading B: disk centres 2.4 L apart: clear 0.400 L (dd, need 2.10); unpainted -0.540 L (need 1.16) -> SHORT by 1.700 
+  reading B gap 0.40 L is narrower than the hurt circle (0.64 L): no 'dry middle' could exist
+  D6 -> D4: D4 disk r 1.1 on a rider still at the D6 lock point vs lingering disk r 1.0 at 2.4 L: clear 0.300 L (dd, need 2.10); unpainted -0.640 L (need 1.16) -> SHORT by 1.800 
+
+====================================================================================================
+D7 Pillars of the Last Door (line 363): 1.25 L lines, 2.1 L corridor, second pair at 90 degrees
+====================================================================================================
+  corridor: clear 2.100 L (dd, need 2.10); unpainted 1.160 L (need 1.16) -> MEETS 
+  intersection square 2.1 x 2.1; unpainted 1.16 x 1.16; largest unpainted disk at its centre: 1.1600 L
+
+====================================================================================================
+F2 Needles in the Snow (line 397): three r 0.85 rings, 2.2 L to either side
+====================================================================================================
+  gap between neighbouring rings (not offered): clear 0.500 L (dd, need 2.10); unpainted -0.440 L (need 1.16) -> SHORT by 1.600 
+  along the steer line from the lock point: first fit at 1.900 L
+  on a 45-degree diagonal: first fit at 2.647 L
+  reach in tell 0.98 s: 2.72 L
+
+====================================================================================================
+F4 Low Diamonds (line 419): two 0.75 L cuts up to 5.5 L, 35 deg apart, near points 1.8 L apart
+====================================================================================================
+  symmetric: near points 1.8 apart across the centre line, cuts at -17.5 and +17.5
+     throat (closest approach of the two cuts): clear 1.085 L (dd, need 2.10); unpainted 0.145 L (need 1.16) -> SHORT by 1.015 
+     first fit of the 1.16 disk along the centre line between the cuts: 1.885 L from the midpoint of the near points
+     at 1.0 L: clear 1.568 L, unpainted 0.628 L
+     at 2.0 L: clear 2.170 L, unpainted 1.230 L
+     at 3.0 L: clear 2.771 L, unpainted 1.831 L
+     at 4.0 L: clear 3.372 L, unpainted 2.432 L
+     at 5.0 L: clear 3.974 L, unpainted 3.034 L
+  first cut straight, near points 1.8 apart at right angles to it, second diverges 35
+     throat (closest approach of the two cuts): clear 1.118 L (dd, need 2.10); unpainted 0.178 L (need 1.16) -> SHORT by 0.982 
+     first fit of the 1.16 disk along the centre line between the cuts: 2.288 L from the midpoint of the near points
+     at 1.0 L: clear 1.326 L, unpainted 0.386 L
+     at 2.0 L: clear 1.927 L, unpainted 0.987 L
+     at 3.0 L: clear 2.529 L, unpainted 1.589 L
+     at 4.0 L: clear 3.130 L, unpainted 2.190 L
+     at 5.0 L: clear 3.732 L, unpainted 2.792 L
+  if '1.8 L apart' means between inner edges of the near points: throat 1.8 L (unpainted 0.86)
+  reach in tell 0.98 s: 2.72 L
+
+====================================================================================================
+F6 Avalanche Gate (line 441): ring 6.25; 120-degree arc r 3.2 to 6.0, 36-degree opening
+====================================================================================================
+  opening 36.0 deg: inner mouth corner to corner at r 3.2: clear 1.978 L (dd, need 2.10); unpainted 1.038 L (need 1.16) -> SHORT by 0.122 
+  opening 38.0 deg: inner mouth corner to corner at r 3.2: clear 2.084 L (dd, need 2.10); unpainted 1.144 L (need 1.16) -> SHORT by 0.016 
+  opening 38.4 deg: inner mouth corner to corner at r 3.2: clear 2.105 L (dd, need 2.10); unpainted 1.165 L (need 1.16) -> MEETS 
+  opening 39.0 deg: inner mouth corner to corner at r 3.2: clear 2.136 L (dd, need 2.10); unpainted 1.196 L (need 1.16) -> MEETS 
+  opening 40.0 deg: inner mouth corner to corner at r 3.2: clear 2.189 L (dd, need 2.10); unpainted 1.249 L (need 1.16) -> MEETS 
+  36 deg, shapely: on the gate centre line the 1.16 disk fits (flanked by the arc) from r = 3.398 L
+     ... out to r = 5.669 L (rim at 6.25 needs 0.58)
+  gate at r 6.0 (corner to corner): clear 3.708 L (dd, need 2.10); unpainted 2.768 L (need 1.16) -> MEETS 
+  strip outside the arc: 6.0 to rim 6.25 (not offered): clear 0.250 L (ds, need 1.63); unpainted -0.220 L (need 1.16) -> SHORT by 1.380 
+  smallest opening angle whose inner mouth is 2.10 L: 38.31 deg
+  inner floor: circle r 3.2 (diameter): clear 6.400 L (dd, need 2.10); unpainted 5.460 L (need 1.16) -> MEETS 
+  worst reach needed from any point of the mark to counted floor: 2.52 L at (4.5, 3.7); reach 4.60 L
+
+====================================================================================================
+F7 Crown of Rime (line 452): ring 6.25; refuge r 1.8; 75-degree wedge; bands 1.8-4.05 and 4.05-6.25
+====================================================================================================
+  wedge at its inner mouth (corner to corner at r 1.8): clear 2.192 L (dd, need 2.10); unpainted 1.252 L (need 1.16) -> MEETS 
+  refuge diameter: clear 3.600 L (dd, need 2.10); unpainted 2.660 L (need 1.16) -> MEETS 
+  shapely: min unpainted disk on the wedge centre line, r 0 .. 5.6: 1.252 L
+  wedge centre line: disk fits out to r = 5.669 L (rim 6.25)
+  worst reach needed from any point of the bands to counted floor: 4.56 L at (-4.59, -3.69); reach 5.40 L
+
+====================================================================================================
+A3 Bellows Close (line 498): arena centre; outer ring 6.0-4.5, inner ring 2.2-1.0
+====================================================================================================
+  clear middle belt (radial): 2.2 to 4.5: clear 2.300 L (dd, need 2.10); unpainted 1.360 L (need 1.16) -> MEETS 
+  centre hole r 1.0 (diameter; not named by the card): clear 2.000 L (dd, need 2.10); unpainted 1.060 L (need 1.16) -> SHORT by 0.100 
+  outside the outer ring: 6.0 to rim 8.0 (not named by the card): clear 2.000 L (ds, need 1.63); unpainted 1.530 L (need 1.16) -> MEETS 
+
+====================================================================================================
+A5 Ember Litany (line 519): r 0.95 rings: lock point, 2.3 ahead, 2.3 to each side
+====================================================================================================
+  lock ring to each neighbour: clear 0.400 L (dd, need 2.10); unpainted -0.540 L (need 1.16) -> SHORT by 1.700 
+  forward diagonal: ring ahead to a side ring: clear 1.353 L (dd, need 2.10); unpainted 0.413 L (need 1.16) -> SHORT by 0.747 
+  straight back: first fit of the 1.16 disk at 2.000 L from the lock point
+  rear diagonal: first fit of the 1.16 disk at 2.791 L from the lock point
+  forward diagonal: first fit of the 1.16 disk at 2.791 L from the lock point
+  sideways: first fit of the 1.16 disk at 4.300 L from the lock point
+  ahead: first fit of the 1.16 disk at 4.300 L from the lock point
+  ring spacing s for the forward diagonal to be 2.10 L: s = (2.1+1.9)/sqrt2 = 2.828 L (now 2.3)
+     s = 2.83: forward diagonal 2.102 L, lock ring to neighbour 0.930 L
+     s = 2.85: forward diagonal 2.131 L, lock ring to neighbour 0.950 L
+     s = 2.90: forward diagonal 2.201 L, lock ring to neighbour 1.000 L
+  reach in tell 1.70 s: 5.60 L
+
+====================================================================================================
+A6 Hung Chain (line 530): r 1.4 disk at the rider; 100-degree cone to 3.1 L behind the Monarch
+====================================================================================================
+  rider 0.0 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 0.900 L; disk to cone (closest) 0.000 L
+  rider 0.7 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 1.436 L; disk to cone (closest) 0.000 L
+  rider 1.4 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 1.972 L; disk to cone (closest) 0.000 L
+  rider 2.0 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 2.441 L; disk to cone (closest) 0.600 L
+  rider 3.0 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 3.311 L; disk to cone (closest) 1.600 L
+  rider 5.0 L in front: sideways point 2.45 L off the bearing fits the 1.16 disk: True; disk's side edge to the cone 5.192 L; disk to cone (closest) 3.600 L
+  reach in tell 1.50 s: 4.80 L
+
+====================================================================================================
+A7 Last Draught (line 541): two funnels on axes 125 deg apart; 2.4 L across at r 8, 0.9 L across at r 2.8
+====================================================================================================
+  between the two funnels at their closest (tips, short side): clear 4.552 L (dd, need 2.10); unpainted 3.612 L (need 1.16) -> MEETS 
+  dry hub: largest unpainted disk at arena centre: 4.660 L
+  dry rim arc on the short side: 107.7 deg; on the long side: 217.7 deg
+  worst reach needed from any point of the funnels to counted floor: 1.60 L at (3.49, -6.73); reach 5.60 L
+
+====================================================================================================
+G3 Bad Ground for Dancing (line 586): ring radius 2.4, band 0.65, 65-degree gap
+====================================================================================================
+  2.4 is the band's centre line : band 2.075 to 2.725
+     gap, inner corners: clear 2.230 L (dd, need 2.10); unpainted 1.290 L (need 1.16) -> MEETS 
+     open middle (diameter): clear 4.150 L (dd, need 2.10); unpainted 3.210 L (need 1.16) -> MEETS 
+     shapely: tightest unpainted disk passing through the gap on its centre line: 1.290 L
+  2.4 is the outer edge : band 1.750 to 2.400
+     gap, inner corners: clear 1.881 L (dd, need 2.10); unpainted 0.941 L (need 1.16) -> SHORT by 0.219 
+     open middle (diameter): clear 3.500 L (dd, need 2.10); unpainted 2.560 L (need 1.16) -> MEETS 
+     shapely: tightest unpainted disk passing through the gap on its centre line: 0.941 L
+  2.4 is the inner edge : band 2.400 to 3.050
+     gap, inner corners: clear 2.579 L (dd, need 2.10); unpainted 1.639 L (need 1.16) -> MEETS 
+     open middle (diameter): clear 4.800 L (dd, need 2.10); unpainted 3.860 L (need 1.16) -> MEETS 
+     shapely: tightest unpainted disk passing through the gap on its centre line: 1.639 L
+  inner radius needed for a 2.10 L gap at 65 deg: 1.954 L; gap angle needed at inner radius 1.75: 73.7 deg
+
+====================================================================================================
+G8 Last Court (line 641): two 110-degree sectors r 1.65 to 5.5, axes 145 deg apart; refuge r 1.65
+====================================================================================================
+  seams: narrow 35.0 deg, wide 105.0 deg
+  narrow seam at its inner mouth (r 1.65): clear 0.992 L (dd, need 2.10); unpainted 0.052 L (need 1.16) -> SHORT by 1.108 
+  narrow seam (sector edges): wedge 35.0 deg between centre lines, band half width 0.000
+     reaches 2.10 L at x = 3.492 L from the apex of the rays (disk; touches the edges 3.330 L along them); chord measure: x = 3.330 L
+  shapely: narrow seam centre line, 1.16 disk fits from r = 3.492 L
+  narrow seam at r 5.5: clear 3.308 L (dd, need 2.10); unpainted 2.368 L (need 1.16) -> MEETS 
+  wide seam at its inner mouth (r 1.65): clear 2.618 L (dd, need 2.10); unpainted 1.678 L (need 1.16) -> MEETS 
+  refuge diameter: clear 3.300 L (dd, need 2.10); unpainted 2.360 L (need 1.16) -> MEETS 
+  outside the sectors: 5.5 to rim 8.0: clear 2.500 L (ds, need 1.63); unpainted 2.030 L (need 1.16) -> MEETS 
+  worst reach needed from any point of the sectors to counted floor: 2.39 L at (1.95, -3.0); reach 5.80 L
+  hurt circle clear in the narrow seam from r = 1.064 L
+
+====================================================================================================
+R2 Divide the Terrace (line 676): four radial 0.85 L lines, centre to rim
+====================================================================================================
+  each blank quadrant: wedge 90.0 deg between centre lines, band half width 0.425
+     reaches 2.10 L at x = 2.086 L from the apex of the rays (disk; touches the edges 1.475 L along them); chord measure: x = 1.651 L
+  shapely: first fit on a quadrant centre line: 2.086 L from the centre; last fit 7.419 L (rim)
+  worst reach needed from any rider point to counted floor: 1.45 L at (-0.04, -0.04); reach 5.20 L
+
+====================================================================================================
+R3 Procession of Blades (line 686): two 1.25 L strips, centres 2 L off the axis
+====================================================================================================
+  middle aisle: clear 2.750 L (dd, need 2.10); unpainted 1.810 L (need 1.16) -> MEETS 
+  outside a lane at its deepest: lane outer edge (2.625) to rim: clear 5.375 L (ds, need 1.63); unpainted 4.905 L (need 1.16) -> MEETS 
+
+====================================================================================================
+R4 Marble Sentence (line 697): four 2.25 L squares in a 2 x 2 block
+====================================================================================================
+  block 4.5 x 4.5 L; all four squares are marked from the lock, so no unpainted floor inside the block
+  from the block centre to counted floor outside: 2.25+0.47+0.58 = 3.30 L; reach 5.20 L
+
+====================================================================================================
+R5 The Three Edicts (line 708): triangle, vertices at r 4.8, 0.85 L sides
+====================================================================================================
+  inradius to centre lines 2.400; clear inside disk diameter 3.950 L; unpainted 3.010 L
+  interior (largest circle): clear 3.950 L (dd, need 2.10); unpainted 3.010 L (need 1.16) -> MEETS 
+  exterior at its tightest: farthest corner of a side to rim: clear 2.974 L (ds, need 1.63); unpainted 2.504 L (need 1.16) -> MEETS 
+
+====================================================================================================
+R6 First Light (line 719): four 90-degree sectors centre to rim, refuge r 1.5
+====================================================================================================
+  refuge diameter (damage all round): clear 3.000 L (dd, need 2.10); unpainted 2.060 L (need 1.16) -> MEETS 
+  if both pairs count as paint from the lock: largest unpainted disk at centre 2.060 L; counted floor outside the refuge: none
+  first gap (second-pair quarter) at the refuge edge r 1.5, between the first pair's edges: clear 2.121 L (dd, need 2.10); unpainted 1.181 L (need 1.16) -> MEETS 
+  first gap, if only the first pair is paint during beat one: wedge 90.0 deg between centre lines, band half width 0.000
+     reaches 2.10 L at x = 1.485 L from the apex of the rays (disk; touches the edges 1.050 L along them); chord measure: x = 1.050 L
+  both pairs painted: worst reach to counted floor (refuge only): 6.61 L at (-5.54, 5.26); reach in tell 1.90 s: 6.40 L
+  first pair painted only: worst reach to counted floor: 5.79 L at (7.56, -0.04); reach 6.40 L
+     same start, pivot to the painted edge only (card edge + 0.47): 5.87 L
+  rider farther than 7.43 L from centre cannot reach the unpainted refuge core (r 1.03) in the tell
+
+====================================================================================================
+R8 A Terrace Apart (line 741): two opposed 75-degree sectors r 2.1 to 7.8
+====================================================================================================
+  connector (105 deg) at its inner mouth r 2.1: clear 3.332 L (dd, need 2.10); unpainted 2.392 L (need 1.16) -> MEETS 
+  hollow centre diameter: clear 4.200 L (dd, need 2.10); unpainted 3.260 L (need 1.16) -> MEETS 
+  strip outside the sectors: 7.8 to rim 8.0 (not offered): clear 0.200 L (ds, need 1.63); unpainted -0.270 L (need 1.16) -> SHORT by 1.430 
+  shapely: tightest unpainted disk along a connector centre line r 0..7.4: 1.200 L
+
+====================================================================================================
+Shared rule (line 30): 'a full 1.5 L clear floor route'
+====================================================================================================
+  old lords route width between two damage shapes: clear 1.500 L (dd, need 2.10); unpainted 0.560 L (need 1.16) -> SHORT by 0.600 
+  old lords route width between a damage shape and a solid: clear 1.500 L (ds, need 1.63); unpainted 1.030 L (need 1.16) -> SHORT by 0.130 
+  old lords route width between two solids: clear 1.500 L (ss, need 1.16); unpainted 1.500 L (need 1.16) -> MEETS 
+
+Done.

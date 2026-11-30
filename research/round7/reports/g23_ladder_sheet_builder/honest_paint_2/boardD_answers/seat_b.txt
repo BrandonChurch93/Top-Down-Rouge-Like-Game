@@ -1,0 +1,40 @@
+1 yes
+HOW: I looked at the clear strip of floor between the bottom edge of the upper ring and the top edge of the lower ring. At its narrowest it is a bit taller than the rider and horse standing right beside it, so he fits through riding left to right.
+2 yes
+HOW: I looked at the strip of grass between the right edge of the left ring and the left edge of the right ring, where the rider is standing. The horse and rider's body sit inside the strip with a little grass showing on each side; only the cape tip and the lance point reach the ring lines. Tight, but the horse fits going up.
+3 no
+HOW: I looked at the sliver of grass between the bottom of the upper ring and the top of the lower ring. It is only about a third of the height of the rider and horse beside it, far too thin for the horse to pass without standing in pink.
+4 unsure
+HOW: I looked at the strip of floor between the two rings where the rider stands. The strip is narrower than the whole rider picture: the cape hangs over the left ring's edge and the horse's head and lance over the right ring's edge. The horse's legs alone look like they just about fit, so it is right on the line and I cannot call it by eye.
+5 no
+HOW: I looked at the line where the two tall bars meet side by side above the rider. Their dark outlines touch along the whole length, with no floor showing between them at all, so there is nothing to ride through.
+6 yes
+HOW: I looked at the band of grass between the bottom edge of the upper bar and the top edge of the lower bar. It runs straight across and is clearly taller than the rider and horse standing to its left, so he can ride through it to the right.
+7 unsure
+HOW: I looked at the lane of grass between the two tall bars, right above the rider. The lane is narrower than the whole rider picture (cape on the left and the horse's head and lance on the right would hang over the bars' edges), but about as wide as the horse's legs and body. Too close to the line to call by eye.
+8 no
+HOW: I looked at the thin band of floor between the bottom of the upper bar and the top of the lower bar. It is only about a third of the height of the rider and horse beside it, so he would be standing in pink on both sides the whole way.
+9 no
+HOW: I looked at the band of grass between the bottom of the upper bar and the top of the lower bar and held it against the rider standing to its left. The band is only about two thirds of the rider-and-horse's height, so part of him would be over pink whichever line he took.
+10 yes
+HOW: I looked at the wide band of grass between the bottom of the upper bar and the top of the lower bar. It is more than twice the height of the rider and horse beside it, with plenty of room to spare.
+11 no
+HOW: I looked at the pinch point between the bottom of the upper ring and the top of the lower ring and held it against the rider beside it. At the narrowest spot the clear floor is only about two thirds of the rider-and-horse's height, so he would be over pink as he squeezed past.
+12 no
+HOW: I looked at where the bottom of the upper ring meets the top of the lower ring. Their dark outlines touch there with no grass between them, so the two rings close off the way completely.
+13 no
+HOW: I looked at the strip of grass between the two rings where the rider stands. The strip is only a little over half the width of the horse and rider: his cape and the horse's rump are well inside the left ring and the horse's head and lance are inside the right ring. He does not fit going up.
+14 no
+HOW: I looked at the sliver of floor between the two rings above the rider. It is only about a third of the horse's width; the rider covers it completely and overlaps both rings. No way through.
+15 yes
+HOW: I looked at the lane of floor between the two tall bars, right above the rider. The lane is a bit wider than the horse and rider's body, with floor showing on both sides; only the lance point reaches as far as the right bar's edge. Snug, but the horse fits going up.
+16 yes
+HOW: I looked at the wide stretch of floor between the two rings where the rider stands. It is about twice the width of the horse and rider, lance included, with clear floor on both sides of him.
+17 no
+HOW: I looked at the thin lane of grass between the two tall bars above the rider. It is only about a third of the horse's width, far narrower than the rider standing under it, so he cannot ride up it without being in pink.
+18 unsure
+HOW: I looked at the band of floor between the bottom of the upper bar and the top of the lower bar and held it against the rider to its left. The band is a little shorter than the whole rider picture (plume to hooves) but taller than the horse on its own, so the horse would fit while the rider's head and plume brush the upper bar. Too close to call by eye.
+19 no
+HOW: I looked at the lane of floor between the two tall bars above the rider. The lane is only a little over half the width of the horse and rider below it; his cape side would be over the left bar and the horse's head and lance over the right bar. He does not fit going up.
+20 unsure
+HOW: I looked at the pinch point between the bottom of the upper ring and the top of the lower ring and held it against the rider beside it. At the narrowest spot the clear grass is a little shorter than the whole rider picture (plume to hooves) but taller than the horse on its own, and it opens out quickly either side of the pinch. Right on the line, so I cannot call it by eye.

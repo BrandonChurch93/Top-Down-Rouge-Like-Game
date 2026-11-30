@@ -1,0 +1,23 @@
+8 ATTACKS: 5
+8 DANGER: yes
+8 RIDE: down
+HOW: Counted the dark grey disks (lane top right, ring centre, lane far right, two small ones at the bottom). The rider sits low inside the big ring and at the left end of the right-hand lane, on top of the two small bottom shapes; the dark outer edge is closest straight below him, and up leads into the red centre.
+
+11 ATTACKS: 4
+11 DANGER: no
+11 RIDE: down
+HOW: Counted the dark grey disks (small fan, ring centre, tall lane top, flat lane right end). The rider stands on open floor between the shapes; the top edge of the flat lane under his horse's feet is much nearer than the ring to the left or the tall lane to the right.
+
+10 ATTACKS: 3
+10 DANGER: yes
+10 RIDE: down-left
+HOW: Counted the dark grey disks (small fan, ring centre, lane bottom right). The rider is in the lower part of the big ring, just below the red centre. Straight down is the shortest way to the ring's edge but lands almost on the tip of the lane that pokes into the ring from the bottom right, so I leaned left of it to reach clear floor.
+
+6 ATTACKS: 3
+6 DANGER: yes
+6 RIDE: down
+HOW: Counted the dark grey disks (long lane top left, middle lane left end, upright lane bottom). The rider is inside the middle lane that runs from the left disk to the right, with the long top lane's lower edge right at his head; up goes into that top lane, so the nearest clear floor is past the middle lane's bottom edge below him.
+
+EASIEST: C
+HARDEST: A
+WHY: C has one dark edge around all the danger with only thin lines inside, so the edge of safe floor reads at a glance; A's heavy dark outlines around every shape cross right through the rider and look like danger edges where there is no safe floor, and B sits in between with a mix of heavy and thin inner lines.
