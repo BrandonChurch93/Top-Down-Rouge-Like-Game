@@ -1,0 +1,28 @@
+OK   E 339 count 1 | spanning 120 degrees total at equal 30-degree intervals (centre 0 degr
+OK   E 339 count 1 | wide 30-degree navigable wedges
+OK   E 339 count 1 | (at 3.00 L range, clear gap between 0.18 L disks is 1.37 L >= 1.25 L `
+OK   E 344 count 1 | From 3.00 L onward the 30-degree wedges exceed `EscapeGap` 1.25 L: ali
+OK   E 345 count 1 | (-60, 0 and +60 degrees)
+OK   E 345 count 1 | (-30 and +30 degrees)
+OK   E 332 count 1 | a wide 120-degree crystal fan, align into one of its 30-degree open we
+OK   E 600 count 1 | a wide 120-degree crystal fan, align into one of its 30-degree open we
+OK   E 577 count 1 | 5-ray 120-deg Bolt fan at 30-deg gaps
+OK   E 577 count 1 | 3 rays (-60/0/+60) then 2 gap rays (-30/+30)
+OK   E 610 count 1 | the sole wide 5-ray 120-degree fan caster (30-degree navigable wedges)
+OK   R 585 count 1 | 5-ray 120-degree spread at 30-degree gaps
+OK   E 581 count 1 | 36-deg safe centre
+OK   E 610 count 1 | a deliberate 36-degree safe centre archway
+OK   R 811 count 1 | a safe 36-degree centre archway
+OK   E 524 count 1 | Step a half-length diagonally into any of the four wide-open corner qu
+OK   E 384 count 1 | leaving a clear 90-degree rear safe pocket directly behind his heels a
+OK   E 472 count 1 | centred 0.65 L ahead of her gown hem
+OK   E 192 count 1 | (left and right of rider bearing)
+OK   E 177 count 1 | samples candidate trail spots at 1.80 L and his final stop endpoint
+OK   E 111 count 1 | and `EscapeGap` 1.25 L
+OK   E 143 count 1 | no overlap and `EscapeGap` 1.25 L
+OK   E 290 count 1 | adds 1.80 L forward and backward rays
+OK   E 17 count 1 | `EscapeGap` 1.25 L route check in `ENEMIES-behaviours.md`
+OK   E 483 count 1 | 2.20 to 5.00 L
+OK   E 472 count 1 | 3.20 to 5.00 L
+OK   E 479 count 1 | safe inside 1.40 L or outside 2.10 L
+missing: 0 of 27

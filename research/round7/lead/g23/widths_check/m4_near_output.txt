@@ -1,0 +1,6 @@
+M4 proposed, rider nearer than 2.5 L: the door is fitted for 2.5 L (56.1 deg) and no wider. Reach 3.6 L.
+  k=2 d=0.90  theta= 56.1  fan=143.3 deg  door_ride=1.47 L (lands 1.97 L from the bow, bearing  44.4)  nearest counted floor of any kind 1.33 L (at 0.78 L, bearing -104.0)
+  k=2 d=1.00  theta= 56.1  fan=143.3 deg  door_ride=1.44 L (lands 2.00 L from the bow, bearing  42.8)  nearest counted floor of any kind 1.41 L (at 0.84 L, bearing  -99.6)
+  k=2 d=1.50  theta= 56.1  fan=143.3 deg  door_ride=1.35 L (lands 2.10 L from the bow, bearing  39.6)  nearest counted floor of any kind 1.35 L (at 2.10 L, bearing   39.6)
+  k=2 d=2.00  theta= 56.1  fan=143.3 deg  door_ride=1.38 L (lands 2.19 L from the bow, bearing  38.0)  nearest counted floor of any kind 1.38 L (at 2.19 L, bearing   38.0)
+  k=2 d=2.40  theta= 56.1  fan=143.3 deg  door_ride=1.49 L (lands 2.33 L from the bow, bearing  36.6)  nearest counted floor of any kind 1.49 L (at 2.33 L, bearing   36.6)

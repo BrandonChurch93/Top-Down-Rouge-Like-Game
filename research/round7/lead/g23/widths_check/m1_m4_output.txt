@@ -1,0 +1,59 @@
+M1 Fan Volley: five 0.25 L lines, 10 deg apart, from the bow at the origin, 12 L long
+rider on the fan centre line; ride to the nearest point of a counted disk; reach 2.4 L (0.9 s tell)
+  d= 2.50 L  ride= 1.45 L  in reach
+  d= 3.00 L  ride= 1.62 L  in reach
+  d= 3.50 L  ride= 1.79 L  in reach
+  d= 4.00 L  ride= 1.96 L  in reach
+  d= 4.50 L  ride= 2.13 L  in reach
+  d= 5.00 L  ride= 2.31 L  in reach
+  d= 5.20 L  ride= 2.37 L  in reach
+  d= 5.25 L  ride= 2.39 L  in reach
+  d= 5.30 L  ride= 2.41 L  OUT of reach
+  d= 5.40 L  ride= 2.44 L  OUT of reach
+  d= 5.50 L  ride= 2.48 L  OUT of reach
+  d= 5.72 L  ride= 2.55 L  OUT of reach
+  d= 6.00 L  ride= 2.65 L  OUT of reach
+  largest distance from the bow at which the ride is 2.4 L or less: 5.27 L
+  counted floor between the lines inside 12 L: none
+  worst ride for any rider inside the fan at 4.0 L: 1.96 L
+  worst ride for any rider inside the fan at 4.5 L: 2.13 L
+  worst ride for any rider inside the fan at 5.0 L: 2.31 L
+
+M4 Bolt Wall, proposed: ten 0.25 L lines; slot step s = 120/11 = 10.91 deg; one line on the rider;
+the door lies k lines over; the lines either side of it stand max(3 s, fit for 2.1 L clear at the rider) apart
+reach 3.6 L (1.2 s tell). ride = to the nearest point of a counted disk; door_ride = same, inside the door only
+ k = 2
+  d=2.00  theta= 72.0 deg  fan=159.2 deg  clear at d=2.10 L  door_ride=1.34 L (lands 1.97 L from the bow)  any_ride=1.34 L  in reach
+  d=2.50  theta= 56.1 deg  fan=143.3 deg  clear at d=2.10 L  door_ride=1.52 L (lands 2.38 L from the bow)  any_ride=1.52 L  in reach
+  d=3.00  theta= 46.1 deg  fan=133.4 deg  clear at d=2.10 L  door_ride=1.71 L (lands 2.85 L from the bow)  any_ride=1.71 L  in reach
+  d=3.50  theta= 39.2 deg  fan=126.5 deg  clear at d=2.10 L  door_ride=1.90 L (lands 3.38 L from the bow)  any_ride=1.90 L  in reach
+  d=4.00  theta= 34.2 deg  fan=121.4 deg  clear at d=2.10 L  door_ride=2.08 L (lands 3.86 L from the bow)  any_ride=2.08 L  in reach
+  d=4.17  theta= 32.7 deg  fan=120.0 deg  clear at d=2.10 L  door_ride=2.15 L (lands 4.04 L from the bow)  any_ride=2.15 L  in reach
+  d=4.50  theta= 32.7 deg  fan=120.0 deg  clear at d=2.29 L  door_ride=2.27 L (lands 4.23 L from the bow)  any_ride=2.27 L  in reach
+  d=5.00  theta= 32.7 deg  fan=120.0 deg  clear at d=2.57 L  door_ride=2.45 L (lands 4.68 L from the bow)  any_ride=2.45 L  in reach
+  d=5.50  theta= 32.7 deg  fan=120.0 deg  clear at d=2.85 L  door_ride=2.64 L (lands 5.16 L from the bow)  any_ride=2.64 L  in reach
+  d=6.00  theta= 32.7 deg  fan=120.0 deg  clear at d=3.13 L  door_ride=2.83 L (lands 5.59 L from the bow)  any_ride=2.83 L  in reach
+  d=7.00  theta= 32.7 deg  fan=120.0 deg  clear at d=3.69 L  door_ride=3.20 L (lands 6.50 L from the bow)  any_ride=3.20 L  in reach
+  d=8.00  theta= 32.7 deg  fan=120.0 deg  clear at d=4.26 L  door_ride=3.57 L (lands 7.47 L from the bow)  any_ride=3.57 L  in reach
+ k = 1
+  d=2.00  theta= 72.0 deg  fan=159.2 deg  clear at d=2.10 L  door_ride=0.97 L (lands 2.07 L from the bow)  any_ride=0.97 L  in reach
+  d=2.50  theta= 56.1 deg  fan=143.3 deg  clear at d=2.10 L  door_ride=1.07 L (lands 2.53 L from the bow)  any_ride=1.07 L  in reach
+  d=3.00  theta= 46.1 deg  fan=133.4 deg  clear at d=2.10 L  door_ride=1.16 L (lands 2.99 L from the bow)  any_ride=1.16 L  in reach
+  d=3.50  theta= 39.2 deg  fan=126.5 deg  clear at d=2.10 L  door_ride=1.26 L (lands 3.46 L from the bow)  any_ride=1.26 L  in reach
+  d=4.00  theta= 34.2 deg  fan=121.4 deg  clear at d=2.10 L  door_ride=1.35 L (lands 3.98 L from the bow)  any_ride=1.35 L  in reach
+  d=4.17  theta= 32.7 deg  fan=120.0 deg  clear at d=2.10 L  door_ride=1.39 L (lands 4.19 L from the bow)  any_ride=1.39 L  in reach
+  d=4.50  theta= 32.7 deg  fan=120.0 deg  clear at d=2.29 L  door_ride=1.45 L (lands 4.45 L from the bow)  any_ride=1.45 L  in reach
+  d=5.00  theta= 32.7 deg  fan=120.0 deg  clear at d=2.57 L  door_ride=1.54 L (lands 4.92 L from the bow)  any_ride=1.54 L  in reach
+  d=5.50  theta= 32.7 deg  fan=120.0 deg  clear at d=2.85 L  door_ride=1.64 L (lands 5.44 L from the bow)  any_ride=1.64 L  in reach
+  d=6.00  theta= 32.7 deg  fan=120.0 deg  clear at d=3.13 L  door_ride=1.73 L (lands 5.92 L from the bow)  any_ride=1.73 L  in reach
+  d=7.00  theta= 32.7 deg  fan=120.0 deg  clear at d=3.69 L  door_ride=1.92 L (lands 6.97 L from the bow)  any_ride=1.92 L  in reach
+  d=8.00  theta= 32.7 deg  fan=120.0 deg  clear at d=4.26 L  door_ride=2.11 L (lands 7.87 L from the bow)  any_ride=2.11 L  in reach
+
+M4 as the card stands, read literally (the two empty slots nearest the rider = slots at +-0.5 s):
+  d=4.0: rider on the centre line is 1.00 L from the nearest line edge; ride to counted floor 0.00 L
+  d=4.5: rider on the centre line is 1.14 L from the nearest line edge; ride to counted floor 0.00 L
+  d=5.0: rider on the centre line is 1.28 L from the nearest line edge; ride to counted floor 0.00 L
+M4 as the card stands, the other reading (one empty slot each side of the rider, slots +-1.5 s empty):
+  d=4.0: rider on the centre line is 0.260 L from the nearest line edge (hurt radius 0.32 L); one-slot gap clear 1.26 L
+  d=4.5: rider on the centre line is 0.304 L from the nearest line edge (hurt radius 0.32 L); one-slot gap clear 1.45 L
+  d=5.0: rider on the centre line is 0.351 L from the nearest line edge (hurt radius 0.32 L); one-slot gap clear 1.64 L

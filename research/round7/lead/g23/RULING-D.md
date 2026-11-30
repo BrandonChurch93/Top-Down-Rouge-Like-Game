@@ -29,7 +29,7 @@ Five fresh readers (`/home/user/workspace/wayout_seats/seat_a` to `seat_e`), eac
 
 1. A way out is one the player can see. It counts only when the floor that is neither painted nor solid is at least `way_out_clear_L` = 1.16 L wide across its tightest point: wider than the rider's own picture.
 2. In the plan's own measure (between the cards' shapes, as LR333 point 8 keeps it):
-   - between two damage shapes: 2.1 L (1.16 plus twice the 0.47 L paint outset). `EscapeGap` rises from 1.25 L to 2.1 L. `boss_safe_gap_L` rises from 1.5 L to 2.1 L. The lords' corridors are 2.1 L already and stand.
+   - between two damage shapes: 2.1 L (1.16 plus twice the 0.47 L paint outset). `EscapeGap` rises from 1.25 L to 2.1 L. `boss_safe_gap_L` rises from 1.5 L to 2.1 L. The lords' corridors are 2.1 L already and stand. (Corrected 4:00 PM MT, Nov 30, by WD11 and WD14 of `RULING-WIDTHS.md`: MEASURED by the lords checker, only D7's corridor is 2.1 L today; D1's is 1.8 L and V3's 2.0 L, both raised to 2.1 L by WD11; R3's is 2.75 L and stands.)
    - between a damage shape and a solid (a wall, a pillar, a ring wall, a body that blocks): 1.63 L (1.16 plus one outset).
    - between two solids: 1.16 L (above the 1.02 L the body circle and its pads need).
 3. The hit rule does not move (LR333 point 2). A gap narrower than this can still be ridden: the rider is hurt only when his hurt circle meets a card's shape. It is simply not counted as the way out, so no attack may rest on it.

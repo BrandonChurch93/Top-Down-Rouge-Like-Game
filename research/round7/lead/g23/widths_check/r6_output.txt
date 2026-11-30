@@ -1,0 +1,12 @@
+R6 First Light. Arena rim 8 L (solid). Four 90-degree sectors from the 1.5 L refuge to the rim.
+Reading ruled in WD2: on beat one only the first pair closes floor; the second pair is a preview.
+  beat one: counted floor in the first gaps begins 1.50 L from the centre (refuge edge is 1.50 L)
+    on a first gap centre line, 1.50 L out: 2.31 L clear between the two first sectors
+    on a first gap centre line, 2.00 L out: 2.84 L clear between the two first sectors
+    on a first gap centre line, 3.00 L out: 4.24 L clear between the two first sectors
+    on a first gap centre line, 7.42 L out: 10.49 L clear between the two first sectors
+  handover: worst ride from any standing place in a first gap to counted floor of beat two: 5.88 L (rider 7.64 L out, bearing -90.0)
+  the card gives 2.00 s harmless handover: 8.00 L of riding; less 0.30 s to read: 6.80 L
+  beat one: worst ride from anywhere on the floor to counted floor: 5.88 L (rider 7.64 L out, bearing 180.0); reach 6.40 L (1.90 s tell)
+The other reading (the previewed pair closes floor on beat one): the refuge is the only counted floor.
+  worst ride to it: 6.62 L; reach 6.40 L
