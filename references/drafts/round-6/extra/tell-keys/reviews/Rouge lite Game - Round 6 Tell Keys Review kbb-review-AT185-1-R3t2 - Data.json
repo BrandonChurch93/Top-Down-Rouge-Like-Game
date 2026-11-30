@@ -1,0 +1,202 @@
+{
+ "tile": "AT185-1",
+ "key": "R3 take 2",
+ "file": "AT185-1_R3_t2.png",
+ "common": {
+  "reviewer": "knight_builder_b",
+  "method": "by eye on the clean keys at native size, read off 10 to 20 px grids on 1.2x to 3x crops; points are my reading, about +-5 px where a joint is hidden. T2 at 200%: every part of the floor where the key differs from its bare-floor pass-ins (blur 2, max channel diff over 35), plus every zone no pass-in shows bare, viewed at 2x; the rest of the floor matches a passed floor. Danger-window pixels located with dE76 under 20 from #CD2449 or #E63962 (my own count, a few px below root's).",
+  "conflict": "Declared before: I wrote AT93-1 tick lines and read the AT119 sheet; I painted none of these pass-ins or keys. No drawer's notes seen; the maker's reading JSONs sent with the AT184 keys were not opened. Nothing exchanged with look_developer_a. For this take: horse_builder_b sent no maker verdict; the AT28-3 m3 and R2 take 1 copies sent are the pass-ins (R2 byte-identical to the one I reviewed). The mail's notes (sole contact y 593-595 on R2; helm no larger than R2's; dome y about 203 a target) are root's, relayed, and I read them before marking.",
+  "tolerance": "T4 position tolerances are UNKNOWN until root sends the TK16 noise; a point nearer a line than my own spread (+-5 px) is called a tie, a point beyond it but under 40 px is 'pending tolerance'."
+ },
+ "records": [
+  {
+   "key": "R3 take 2",
+   "test": "T1",
+   "clause": "same floor painting, same view",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Same moss, standing stones, ferns, bluebells and light as AT28-3.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T1",
+   "clause": "torso",
+   "verdict": "tie (marks UNSURE)",
+   "px_marks": {
+    "shoulders": [
+     [
+      1330,
+      360
+     ],
+     [
+      1470,
+      355
+     ]
+    ],
+    "hips_reading_1_below_belt": [
+     [
+      1340,
+      450
+     ],
+     [
+      1435,
+      448
+     ]
+    ],
+    "hips_reading_2_skirt_hem": [
+     [
+      1337,
+      501
+     ],
+     [
+      1437,
+      495
+     ]
+    ],
+    "torso_readings": [
+     95,
+     139
+    ],
+    "pass_in_m3": 116.4
+   },
+   "words": "The hips are hidden under the long leaf tassets; my two placings give -18% and +19%, and they span the line both ways. I cannot place it within 10%: three blind readers.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T2",
+   "clause": "count and 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "danger_px_my_count": 0
+   },
+   "words": "No pixel in the danger window. Off-body diffs against m3, R2 and m1 are the standing stone where R2's spearhead covered it (1402-1426, 80-139), plain stone as in m3, and four specks of fern and firefly at the top. The moss round the boots is plain at 200%.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T3",
+   "clause": "Keep parts and size as pass-in (1)",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_dome_top": [
+     1450,
+     213
+    ],
+    "helm_chin": 284,
+    "helm_h_w": [
+     71,
+     54
+    ],
+    "m3_helm_h_w": [
+     70,
+     52
+    ],
+    "R2_helm_h_w": [
+     84,
+     70
+    ],
+    "R2_dome_top": [
+     1488,
+     241
+    ],
+    "body_h_dome_to_sole": 380,
+    "body_to_helm_ratio": 5.35,
+    "EN32-1_ratio": 5.5,
+    "antler_span": 163,
+    "R2_antler_span": 172
+   },
+   "words": "The take-1 size fault is gone. The helm is m3's size (71 x 54 against 70 x 52 px at 4x) and smaller than R2's (84 x 70; R2 is nearer front-on). The body is in proportion: dome to sole is 5.35 helms, against 5.5 on EN32-1; antler span 2.3 helms against 2.1. Antlered bronze great-helm, raven mantle, brigandine, curved bronze spear in the right hand, two broken chains from the left-wrist bracer, shadow, facing right, one figure, no teal ribbon.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(b) helm top higher than in m3 and R2; butt off the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_top_y": 213,
+    "m3_helm_top_y": 351,
+    "R2_helm_top_y": 241,
+    "butt": [
+     1212,
+     395
+    ],
+    "ground_y": 592
+   },
+   "words": "28 px above R2's and 138 above m3's. Root's target dome y about 203: 10 px short; not a line. Butt 197 px off the ground.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "(c) spear more than 15 deg off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     1212,
+     395
+    ],
+    "shaft_read_1": [
+     1470,
+     493
+    ],
+    "shaft_read_2": [
+     1337,
+     445
+    ],
+    "head_tip": [
+     1626,
+     582
+    ],
+    "deg": [
+     20.8,
+     21.8
+    ]
+   },
+   "words": "About 21 deg on the shaft, 24 deg butt to tip. Not level.",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T4",
+   "clause": "feet (no clause; for the record)",
+   "verdict": "record",
+   "px_marks": {
+    "rear": [
+     1300,
+     592
+    ],
+    "front": [
+     1460,
+     591
+    ],
+    "R2_soles_y": [
+     594,
+     591
+    ]
+   },
+   "words": "Soles on R2's contact line within 1-3 px; a stride apart (160 px).",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "T6",
+   "clause": "line 7",
+   "verdict": "record only",
+   "px_marks": {},
+   "words": "Tolerance UNKNOWN (TK15).",
+   "tile": "AT185-1"
+  },
+  {
+   "key": "R3 take 2",
+   "test": "card",
+   "clause": "words against picture",
+   "verdict": "agrees",
+   "px_marks": {},
+   "words": "Card: `R3 rises into Run hunter stance`. Full height, head up, antlers upright, spear carried low in the right hand as on EN32-1, butt high behind, head low ahead (its tip at y 582, 10 px above the moss), feet a stride apart. Not the W4 crouch, not level. The chains hang in the air from the wrist, as on EN32-1.",
+   "tile": "AT185-1"
+  }
+ ]
+}

@@ -158,8 +158,8 @@
       "caption": "R2 1.63 s"
     },
     "R3": {
-      "src": "r6/tk/in/AT185-1/takes/AT185-1_R3_t1.png",
-      "status": "laid on take 1, review pending (no lane)",
+      "src": "r6/tk/in/AT185-1/takes/AT185-1_R3_t2.png",
+      "status": "reviewed take 2 (no lane)",
       "out": "AT185-1/AT185-1_R3_c.png",
       "caption": "R3 1.85 s, ends 2.07 s"
     }

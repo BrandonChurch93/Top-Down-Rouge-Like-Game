@@ -1,0 +1,222 @@
+{
+ "reviewer": "look_developer_a",
+ "tile": "AT185-1",
+ "key": "R3 take 2",
+ "md5": "dbb5889f",
+ "method": "MEASURED by eye on a 10 px grid at 2x and 3x of the full-size key (1672x941), side by side with AT28-3 m3 and AT185-1 R2 take 1; full-frame diff against m3; colour-cluster check for danger crimson and teal. Drawer's notes not opened.",
+ "lines": [
+  {
+   "key": "R3t2",
+   "test": "T1",
+   "clause": "same moss floor, view and light of AT28-3",
+   "verdict": "tick",
+   "px_marks": {
+    "changed_cluster": [
+     [
+      1027,
+      79
+     ],
+     [
+      1628,
+      604
+     ]
+    ]
+   },
+   "words": "The large change is on the figure and where m3's crouched figure was. Elsewhere only low, even texture noise over the whole frame. No seam at 2x where m3's cape was painted out (x 1000-1250, y 450-600)."
+  },
+  {
+   "key": "R3t2",
+   "test": "T2",
+   "clause": "no mark, ribbon or copy; 200%",
+   "verdict": "tick",
+   "px_marks": {
+    "near_CD2449_E63962_px": 0,
+    "largest_teal_like_cluster_px": 86,
+    "teal_cluster_at": [
+     [
+      60,
+      621
+     ],
+     [
+      85,
+      644
+     ]
+    ]
+   },
+   "words": "No danger-crimson pixel. Teal-like pixels are scattered moss and fern; the largest cluster is 86 px in the bottom-left fern. No ribbon, one figure, no letters at 200%."
+  },
+  {
+   "key": "R3t2",
+   "test": "Keep",
+   "clause": "size on the picture as in pass-in (1); root's primary check: helm no larger than R2's, antlers and body in proportion",
+   "verdict": "tick",
+   "px_marks": {
+    "R3t2_helm_box": [
+     [
+      1420,
+      215
+     ],
+     [
+      1475,
+      285
+     ]
+    ],
+    "R3t2_helm_wh": [
+     55,
+     70
+    ],
+    "R2t1_helm_box": [
+     [
+      1452,
+      247
+     ],
+     [
+      1520,
+      327
+     ]
+    ],
+    "R2t1_helm_wh": [
+     68,
+     80
+    ],
+    "m3_helm_box": [
+     [
+      1442,
+      350
+     ],
+     [
+      1500,
+      422
+     ]
+    ],
+    "m3_helm_wh": [
+     58,
+     72
+    ],
+    "antler_span_R3t2": [
+     1355,
+     1520
+    ],
+    "antler_span_R2t1": [
+     1412,
+     1590
+    ],
+    "front_boot_len_R3t2": 73,
+    "front_boot_len_R2t1": 78
+   },
+   "words": "Helm is smaller than R2's and about m3's size. Antler span 165 px against R2's 178, front boot 73 against 78: in proportion. Take 1's oversize is gone."
+  },
+  {
+   "key": "R3t2",
+   "test": "Keep",
+   "clause": "sole contact against R2's y 593-595",
+   "verdict": "tick",
+   "px_marks": {
+    "rear_sole": [
+     1301,
+     597
+    ],
+    "front_sole": [
+     1458,
+     594
+    ],
+    "front_toe_x": 1495
+   },
+   "words": "Front sole 594, rear 597: within 3 px of root's corrected R2 contact."
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(b) helm top higher than in m3 and in R2",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_top": [
+     1450,
+     215
+    ],
+    "m3_helm_top": [
+     1470,
+     345
+    ],
+    "R2t1_helm_top": [
+     1490,
+     250
+    ],
+    "dome_target_y": 203
+   },
+   "words": "Higher by about 130 px than m3 and 35 px than R2. Dome sits 12 px below root's y 203 target; root says that is a target, not a fail line; recorded."
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(b) spear butt off the ground",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     1210,
+     395
+    ]
+   },
+   "words": "Butt is up and back at y 395, about 200 px above the ground."
+  },
+  {
+   "key": "R3t2",
+   "test": "T4",
+   "clause": "(c) spear more than 15 degrees off level",
+   "verdict": "tick",
+   "px_marks": {
+    "butt": [
+     1210,
+     395
+    ],
+    "tip": [
+     1625,
+     582
+    ],
+    "angle_deg": 24.3
+   },
+   "words": "24.3 degrees, tip forward and down, low carry. Not the level spear of W4."
+  },
+  {
+   "key": "R3t2",
+   "test": "Entry",
+   "clause": "straightens to full height, head up, antlers upright; feet a stride apart",
+   "verdict": "tick",
+   "px_marks": {
+    "helm_top_to_sole_px": 382,
+    "R2t1_helm_top_to_sole_px": 344,
+    "feet_centres_x": [
+     1301,
+     1458
+    ]
+   },
+   "words": "Upright, not the runner's crouch: 38 px taller than R2 from straightening, not from scale (helm smaller). Feet 157 px apart, rear heel up a little, ready to run."
+  },
+  {
+   "key": "R3t2",
+   "test": "T3",
+   "clause": "carries the spear low in the right hand as EN32-1",
+   "verdict": "tick",
+   "px_marks": {},
+   "words": "Diagonal low carry, blade forward and down, as in take 1 (26.6 degrees) which I ticked against EN32-1. Spear hand and chain wrist on the same sides as m3 and R2; not charged (LR229 (3))."
+  },
+  {
+   "key": "R3t2",
+   "test": "Keep",
+   "clause": "antlered helm, raven mantle, brigandine, curved bronze spear, two broken chains from the left bracer, shadow",
+   "verdict": "tick",
+   "px_marks": {
+    "chains_end_y": 500
+   },
+   "words": "All present. Two chains hang from the bracer to about y 500 and stay clear of the ground, which R3 does not require. A soft shadow sits under both boots."
+  },
+  {
+   "key": "R3t2",
+   "test": "Overall",
+   "clause": "",
+   "verdict": "pass",
+   "px_marks": {},
+   "words": "No fail. Dome 12 px under the y 203 target: recorded only."
+  }
+ ]
+}

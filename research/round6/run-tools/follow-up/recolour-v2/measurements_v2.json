@@ -1,0 +1,184 @@
+{
+  "en18_native": {
+    "box": [
+      429,
+      484,
+      506,
+      522
+    ],
+    "size": [
+      77,
+      38
+    ],
+    "mask_px": 1798,
+    "L_med": 34.59,
+    "L_iqr": 39.7,
+    "L_sd": 26.68,
+    "L_p25": 14.49,
+    "L_p75": 54.19,
+    "c15_n": 1339,
+    "c15_hue_deg": 8.53,
+    "c15_chroma_med": 38.09,
+    "c15_chroma_mean": 38.68,
+    "c15_L_med": 38.54,
+    "mid_hue_deg": 9.61,
+    "mid_chroma_med": 44.75,
+    "danger_window_px": 237
+  },
+  "m1": {
+    "label": "AT22-5 m1 (W3)",
+    "source_size": [
+      1672,
+      941
+    ],
+    "box": [
+      359,
+      282,
+      446,
+      318
+    ],
+    "box_size": [
+      87,
+      36
+    ],
+    "en18_at_same_scale": {
+      "mask_px": 2300,
+      "L_med": 34.35,
+      "L_iqr": 38.62,
+      "L_sd": 26.58,
+      "L_p25": 15.3,
+      "L_p75": 53.92,
+      "c15_n": 1692,
+      "c15_hue_deg": 8.71,
+      "c15_chroma_med": 37.88,
+      "c15_chroma_mean": 38.87,
+      "c15_L_med": 37.89,
+      "mid_hue_deg": 9.84,
+      "mid_chroma_med": 44.83,
+      "danger_window_px": 299
+    },
+    "v1": {
+      "mask_px": 1538,
+      "L_med": 56.7,
+      "L_iqr": 61.6,
+      "L_sd": 32.73,
+      "L_p25": 23.65,
+      "L_p75": 85.25,
+      "c15_n": 941,
+      "c15_hue_deg": 9.59,
+      "c15_chroma_med": 37.56,
+      "c15_chroma_mean": 39.01,
+      "c15_L_med": 53.75,
+      "mid_hue_deg": 9.6,
+      "mid_chroma_med": 51.14,
+      "danger_window_px": 229
+    },
+    "v2": {
+      "mask_px": 1538,
+      "L_med": 34.37,
+      "L_iqr": 38.73,
+      "L_sd": 26.43,
+      "L_p25": 15.26,
+      "L_p75": 53.99,
+      "c15_n": 1119,
+      "c15_hue_deg": 9.81,
+      "c15_chroma_med": 39.22,
+      "c15_chroma_mean": 39.06,
+      "c15_L_med": 39.44,
+      "mid_hue_deg": 9.81,
+      "mid_chroma_med": 45.6,
+      "danger_window_px": 206,
+      "changed_inside_px": 1536,
+      "changed_outside_px": 0,
+      "max_abs_outside": 0,
+      "outside_total_px": 1570220,
+      "dL_mask_median": 18.73,
+      "dL_mask_max": 31.35,
+      "dL_recol_median": 19.04,
+      "dL_recol_max": 31.35,
+      "danger_window_scaled_to_en18_width": 162,
+      "danger_window_rest_of_frame": 3015,
+      "breaks_c6_lightness_line": true
+    },
+    "full_png": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour v2 - 1672x941.png",
+    "board_png": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour v1 vs v2 200pct Board - 930x304.png"
+  },
+  "m2": {
+    "label": "AT22-5 m2 (S2)",
+    "source_size": [
+      1671,
+      941
+    ],
+    "box": [
+      1113,
+      420,
+      1207,
+      454
+    ],
+    "box_size": [
+      94,
+      34
+    ],
+    "en18_at_same_scale": {
+      "mask_px": 2651,
+      "L_med": 34.46,
+      "L_iqr": 38.94,
+      "L_sd": 26.58,
+      "L_p25": 15.41,
+      "L_p75": 54.35,
+      "c15_n": 1947,
+      "c15_hue_deg": 8.69,
+      "c15_chroma_med": 38.28,
+      "c15_chroma_mean": 38.99,
+      "c15_L_med": 38.46,
+      "mid_hue_deg": 9.77,
+      "mid_chroma_med": 44.43,
+      "danger_window_px": 336
+    },
+    "v1": {
+      "mask_px": 1621,
+      "L_med": 55.61,
+      "L_iqr": 60.41,
+      "L_sd": 32.59,
+      "L_p25": 23.64,
+      "L_p75": 84.05,
+      "c15_n": 967,
+      "c15_hue_deg": 9.58,
+      "c15_chroma_med": 38.61,
+      "c15_chroma_mean": 39.87,
+      "c15_L_med": 52.22,
+      "mid_hue_deg": 9.58,
+      "mid_chroma_med": 51.44,
+      "danger_window_px": 240
+    },
+    "v2": {
+      "mask_px": 1621,
+      "L_med": 34.46,
+      "L_iqr": 38.88,
+      "L_sd": 26.53,
+      "L_p25": 15.52,
+      "L_p75": 54.4,
+      "c15_n": 1169,
+      "c15_hue_deg": 9.76,
+      "c15_chroma_med": 38.67,
+      "c15_chroma_mean": 39.58,
+      "c15_L_med": 39.45,
+      "mid_hue_deg": 9.76,
+      "mid_chroma_med": 47.16,
+      "danger_window_px": 236,
+      "changed_inside_px": 1620,
+      "changed_outside_px": 0,
+      "max_abs_outside": 0,
+      "outside_total_px": 1569215,
+      "dL_mask_median": 16.16,
+      "dL_mask_max": 29.7,
+      "dL_recol_median": 16.78,
+      "dL_recol_max": 29.7,
+      "danger_window_scaled_to_en18_width": 167,
+      "danger_window_rest_of_frame": 650,
+      "breaks_c6_lightness_line": true
+    },
+    "full_png": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour v2 - 1671x941.png",
+    "board_png": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour v1 vs v2 200pct Board - 972x300.png"
+  }
+}

@@ -1,6 +1,6 @@
 {
  "what": "The run's verdict sheet for the twenty tell keys of AT183-1, AT184-1 and AT185-1. One row per key. The page's lines for the three tiles are rendered from this file. 'tie' means two reviewers differ or a mark lies inside the reviewers' own spread; ties go to three blind readers at game size (LR229 (2)) and the row changes when their answers are in. No key has a third take.",
- "written": "2026-11-30 4:53 AM MT (first written 4:14 AM MT), from r6/tk/reviews/ and r6/tk/reviews/t2/ (reviewers knight_builder_b and look_developer_a), r6/tk/noise/tk16_noise.json, the run's own looks in r6/tk/root_look/, and the blind readers' forms as scored in r6/tk/t5/T5_results.json",
+ "written": "2026-11-30 5:31 AM MT (first written 4:14 AM MT), from r6/tk/reviews/ and r6/tk/reviews/t2/ (reviewers knight_builder_b and look_developer_a), r6/tk/noise/tk16_noise.json, the run's own looks in r6/tk/root_look/, and the blind readers' forms as scored in r6/tk/t5/T5_results.json",
  "tolerance_reading": "Working reading of RULINGS-5 TK16 (a working pick, not a ruling): T is the distance between the two reviewers' marks of the same point on the pass-in; a point within T of its place passes, between T and twice T is a tie, beyond twice T fails.",
  "tiles": {
   "AT183-1": {
@@ -109,7 +109,7 @@
      "state": "tie",
      "lines": [
       "Tie on the throwing hand's height: it is level with the shoulder line (2 to 7 px above by one reviewer, 3 px below by the other). Goes to blind readers.",
-      "No blind reader has answered on this yet; a blind look for it is being made.",
+      "One blind reader at game size reads the hand as level with the shoulders, at most a touch above. Two blind seats are still open.",
       "Note: the rear heel is not visibly lifting."
      ]
     },
@@ -186,10 +186,10 @@
      "kept": [
       "take 1"
      ],
-     "state": "tie",
+     "state": "pass",
      "lines": [
       "The chains pass: one reviewer finds a chain 18 to 36 px above the hip line and the other ticks, and two blind readers at game size both say the chains read as slack on the ground.",
-      "Tie on the torso line: 11% against a line of 10%, inside the reviewer's own spread."
+      "The torso line reads 11% against a line of 10%. Two blind readers at game size read him as the same size as the Round 5 moment he leads into. The third cannot change that reading. Working pick: the size passes."
      ]
     },
     {
@@ -198,10 +198,10 @@
      "kept": [
       "take 1"
      ],
-     "state": "tie",
+     "state": "pass",
      "lines": [
       "Passes its pose test by both reviewers.",
-      "Tie on the torso line: 11.5% against a line of 10%, inside the reviewer's own spread."
+      "The torso line reads 11.5% against a line of 10%. Two blind readers at game size read him as the same size as the Round 5 moment he leads into. The third cannot change that reading. Working pick: the size passes."
      ]
     },
     {
@@ -253,14 +253,17 @@
     },
     {
      "key": "R3",
-     "shown": "take 1",
+     "shown": "take 2",
      "kept": [
-      "take 1"
+      "take 1",
+      "take 2"
      ],
      "state": "tie",
      "lines": [
-      "Passes its pose test by both reviewers.",
-      "Tie on the torso line: 10% against a line of 10%."
+      "Take 1 failed: two blind readers at game size saw him larger than in the Round 5 moment the entry starts from (AT28-3 m3), one by about 15 to 20%, the other by about a third. The entry keeps his size on the picture as in that moment.",
+      "Take 2 passes its pose test and its size check by both reviewers. One reads the helm 55 px wide and 70 tall against 58 and 72 in that moment; the other 54 and 71 against 52 and 70.",
+      "One blind reader at game size reads take 2 as about 10% smaller than that moment, and taller because he stands upright. One blind seat is still open.",
+      "Tie on the torso line: the long leaves hide the hips, and one reviewer's two placings read 18% shorter and 19% longer than that moment (95 and 139 px against 116.4), so the line cannot be placed within 10%."
      ]
     }
    ]
