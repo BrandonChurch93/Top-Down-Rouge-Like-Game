@@ -206,7 +206,15 @@
     "filed_size": "1536x1024",
     "measured_on_sha256": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
     "measured_on_size": "1536x1024",
-    "note": ""
+    "note": "",
+    "variants": {
+     "2274x1422": {
+      "file": "floor.iron.floor.2274x1422.png",
+      "filed_sha256": "87acb504a2d1e555d076a8b01d308407a93e30b3c2c33bd2db50a19896855d72",
+      "filed_size": "2274x1422",
+      "note": "not measured by painter_ef PEF19; the second floor picture (pick 74), row in kit_parts_status"
+     }
+    }
    }
   },
   "floor.parchment": {
@@ -1607,5 +1615,6 @@
     "note": ""
    }
   }
- }
+ },
+ "revision": "2 (PAB32): adds the second floor picture as a variant; no measured value changed."
 }
