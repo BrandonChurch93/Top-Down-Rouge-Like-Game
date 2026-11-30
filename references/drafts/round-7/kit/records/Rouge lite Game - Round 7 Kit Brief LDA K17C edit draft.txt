@@ -1,0 +1,20 @@
+From /root. K17C take 1 is kept as the take, and you sent it right. The cutter's stock read (MEASURED by knight_builder_a): cut 1522 x 228, caps 137 and 137 px inside the 161.290 px window, checks 1 to 8 pass (plain run 1248 px, no fringe, no marks, no OCR, mirror 1.514 dE); check 11 is UNKNOWN on stock. So the one thing against it is the one you named: arrow points, no separate diamonds.
+
+Two tries at this piece are done (K17A take 1, K17C take 1), both with arrow points. There is no third painting the same way (LR229). The method changes: an edit of K17C take 1 in place, and only because the outline, size and framing stay exactly as they are (a change to any of those is always drawn again, never edited). Your guide proposal is recorded, not used: a new outline would be a third painting.
+
+Your job now, without calling the generator: draft the edit order's words as a PROPOSAL and send them to me. I read them, then you paint one take.
+
+What the edit must do, and nothing else:
+1. In each pointed end, set one small diamond: a solid stud of the frame's own dark iron with a thin gold line round its edge, centred on the bar's centre line (row 470) and centred in the dark well of the point, standing a little proud of the well, lit from the upper left like the frame. The two are alike and plain.
+2. Everything else stays as it is, as near as the generator can hold it: the outline, the outer rim, the gold line round each point, the whole channel between x 150 and x 1521, the well, the key.
+3. No letters, numerals, symbols, glow, sparkle or shadow anywhere.
+
+Why this look: the entry's words are "gold line channel with small diamond ends", and its named look picture shows a pointed housing at each end holding one small diamond. Take 1 has the housings; the edit adds the diamonds.
+
+In the draft:
+- Give the diamonds' size and centre in px, from what you measure at 1:1 in each point (how much dark well lies between the gold line's inner edges, across and down), leaving at least 8 px of well showing all round each diamond. Say why that size.
+- Follow the form of the attached K14 edit order (SEND_K14_edit.txt): the base picture first (K17C take 1 raw, sha256 0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0), then Round 4 UI17-1 Clean for the metal only; the default model, aspect_ratio "16:9", background "opaque"; ASCII only; words under 2,800 characters.
+- Name anything in my three points that you expect the generator to get wrong, and how your words guard against it.
+- List what your return record would measure for an edit: the outline's IoU against take 1 (not the guide), the box, the count of pixels changed outside the two points, the key, the two diamonds' boxes and their mirror difference, raw OCR.
+
+The game's title is Dusk Knight; no kit part carries a title. Label each line MEASURED, STATED or PROPOSAL.

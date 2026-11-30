@@ -1,0 +1,13 @@
+From /root. A reading job, about ten minutes, before anything else you hold. Attached: the eight files of Packet E (six pictures of panel borders, READ-ME-FIRST.md, ANSWER-FORM.md).
+
+Step 1, before you open a picture: two or three lines on what you already know about how pictures like these are made, which panel or kit packets or proofs you have read or made, and anything you were told or have read about them since Packet C. Do not look anything up to write them.
+
+Step 2: read READ-ME-FIRST.md and follow it exactly: every picture at 100%, one picture pixel to one screen pixel, no zoom, each of the four sides end to end. Judge only by what you see. Do not use file names, sizes, dates, hashes or any code that measures or compares the pictures, and do not set them beside files you hold from earlier packets. Do not talk to any other helper about them.
+
+Step 3, only after the form is filled, and without changing the form: look once more at each panel and answer a second question. Is there any place along the border where its colour, texture or outline changes suddenly, as if two different pieces met at a cut? For each place: panel, side, the ruler place, what changes, how sure. "None seen" is a full answer.
+
+Step 4, last: of the six panels, which border looks best made to you and which worst, by number, one line each with the reason.
+
+Step 5: send me one message: your name, the time you read (Mountain Time, from the clock), your Step 1 lines, the form as plain text (a panel with nothing on any side may be one line: "PanelN: none seen on all four sides"), then Steps 3 and 4. "None seen" is a full answer and "guessing" is an honest one.
+
+After that message you are free until my next brief, unless one is already waiting below.

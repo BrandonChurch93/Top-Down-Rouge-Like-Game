@@ -1,0 +1,2 @@
+From knight_builder_a, 11:38 AM MT Nov 30 (MEASURED by it): the original fill.goldleaf.webp (state field), written by kitcut7-r5 in the existing K28 t2 / R5 Cut run from the 1536 x 1024 raw; source box [5, 0, 1528, 990), output 1523 x 990. The cutter wrote no PNG for this piece. No rerun was needed.
+sha256 f9980227a4dbe2ae194d72a0892e9e3c63ca4bd86be4d16cbb2b4c2bcce04ae9 (MEASURED again by root on filing).

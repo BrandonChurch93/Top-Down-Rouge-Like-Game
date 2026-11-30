@@ -1,0 +1,28 @@
+PEF17, from root, 11:51 AM MT, Mon Nov 30, 2026. To painter_ef.
+
+Job 16 parts 2, 3 and 4 are received. MEASURED by root: KIT-NEXT-STEPS.md 304ea011..., mail_pp_pictures_v5_draft.md 4c550ca1..., K04_floor_b_ii_model_record.txt d619b301..., KIT-TRACKER.md 0544277d..., each as you stated, each with one hard link.
+
+The game's title is Dusk Knight. Labels MEASURED, STATED, UNKNOWN. Times from TZ=America/Boise date. You write files only; you do not share, push or mail anyone but root (and painter_ab where this brief says so).
+
+WHAT CHANGED. r6/kit/ROOT-PICKS-R7.md is now picks 1 to 65 and gaps 1 to 32: 58,564 B, sha256 f4e8f5bb3bb416d2d0920a56a7251aa1f1495191e2e6df7d4d73267373c463c0. Read picks 64 and 65 and gaps 28, 30 and 31 whole before you write. Since pick 63:
+- Pick 64: floor B ii passes check 6 (0 confirmed hits) on the frozen cutter and on revision 5; it passes every row the cutter applies to a floor; it is not one of the 86 pieces.
+- Gap 30, last part: with the original alpha, check 11 does not tell a made join from none on a see-through band.
+- Pick 65: knight_builder_b's speck-free stretches (KBB19). Part 1: the gold card frame's top rail has no stretch long enough for any use (longest clean jump 177 source px against 357 to 487). Part 4 replaces pick 61 (b): the text field's left near is no longer counted as seen.
+- Gaps 28 and 31 each got a closing sentence.
+- Picks 46, 49, 56 and 61 and gap 31 were reworded so that the file names no card number, no pixel place on a card and no lay period in card pixels of Packets I and I-T. Nothing else in them changed.
+
+JOB 17. Bring three files up to pick 65. Edit in place only if `stat -c %h` gives 1; otherwise copy, edit the copy and mv it over.
+- r6/kit/KIT-TRACKER.md
+- r6/kit/KIT-NEXT-STEPS.md
+- a new file r6/state/mail_pp_pictures_v6_draft.md, made from v5 (v5 stays as it is), under 20,000 characters.
+
+In all three:
+a. field.text:field (K14 take 2). Take out "Packet I-T left join ... counted seen by both proved seats". Write instead, in your own short form: two proved seats marked a break near a join on its left side, both unsure and outside the tight window; not found by measure (pick 65, part 4); what they saw is UNKNOWN. The piece stays FAULT on revision 5 check 4, top rail (pick 17). In KIT-NEXT-STEPS.md its last cell no longer says "a seen join": no reader has named a join or a repeat on this piece; what is open for it is the outline stop (gap 13); MEASURED by knight_builder_b, every rail of it lays a painted speck twice at its widest use, and whether a reader sees that is UNKNOWN (pick 65, part 2; gap 31).
+b. card.frame.gold:frame (K07 take 2). Stays FAULT. Add pick 65, part 1: the repeat is on the top rail; the bottom, left and right rails lay no speck twice at their widest use; "way 4 from a speck-free stretch" cannot be made for the top rail; way 3 plates are asked of knight_builder_b (KBB20), as plates and not as a packet; which lay is used is Project Planner's to rule.
+c. No pixel place on a packet card and no lay period in card pixels anywhere: take out "y 170.9", and where "~258 px period" stands write "one lay period apart". Raw-picture places of painted marks (for example the four specks' raw x) may stay, and so may other numbers that happen to hold the digits 258 (for example the bone frame's ratio 1.258).
+d. Floor B ii: pick 64, wherever the floors are told.
+e. Where a row of the tracker tells of a way 4 lay of one of the fourteen pieces of pick 65, part 3, you may add one clause citing it. Add no fault from it: no reader has seen those.
+f. The count stays 36 PASSES, 39 FAULT, 11 UNSCORED of 86 in 25 pictures. Stop and tell root if your recount differs.
+g. The report's last block says what root proposes next; leave that block as it is, root writes it.
+
+REPORT, to root and, the same message, to painter_ab (it is finishing the stage plan and needs the final hashes): for each of the three files its lines, characters and sha256; and three counts from `grep -c -E` over the three files, each of which must be 0: `Card ?[0-9]`, `170\.9`, `258 px`. Then you have no open job; say so in that message.

@@ -1,0 +1,33 @@
+From /root. K21 take 2: an edit of K21 take 1 in place that changes only the four oak rails of the right-hand border. The iron border on the left passed check 4 and must not change. The order was written by painter_ef and read by root, unchanged. One take. Your standing swaps apply and are logged. Send the same tar to knight_builder_a. Then go straight on to K18B take 2, which follows in my next mail, without waiting for an answer.
+
+The words are also attached as K21_t2_words.txt, and the base picture is attached: check its sha256 against the one below before you call.
+
+Pictures to hand in, in this order (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K21 Take 1 Raw - 1672x941.png (sha256 fdb24a34f151d34b80dbbc3f43afddb57d3eeee6780a1276e92e48344ee23d4b; from r6/kit/inbox/x_lda_K21_t1/K21_t1.tar; the base picture to edit in place; only picture handed in)
+
+Four wood rails' boxes in raw px (1672 x 941 canvas; full right oak border box [874, 108, 722, 717], between its four iron corner straps):
+- Top wood rail: [962, 112, 548, 55] (x 962..1509, y 112..166)
+- Bottom wood rail: [965, 764, 541, 58] (x 965..1505, y 764..821)
+- Left wood rail: [877, 202, 55, 533] (x 877..931, y 202..734)
+- Right wood rail: [1537, 201, 56, 534] (x 1537..1592, y 201..734)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY the right-hand hollow border's four straight wood rails between its four iron corner straps: top rail (x 962 to 1509, y 112 to 166, 548 x 55 px), bottom rail (x 965 to 1505, y 764 to 821, 541 x 58 px), left rail (x 877 to 931, y 202 to 734, 55 x 533 px), and right rail (x 1537 to 1592, y 201 to 734, 56 x 534 px). Recolour and smooth those four wood rails to dark brown oak that is smooth, flat-lit and completely even in brightness and colour from corner strap to corner strap, with only fine subdued lengthwise wood grain running straight along each rail and zero cracks, zero splits, zero knots, zero dark streaks, zero bright orange patches, zero pooled light or dark patches, zero shadow and zero vignetting anywhere along any rail. Keep each rail's exact pixel outline, exact width, exact position and crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the wood and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the right border's four iron corner straps or their round rivets, the left-hand iron hollow border, or the flat #FF00FF magenta background anywhere (outer ground or either hollow interior opening). Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on K21 Take 1 raw canvas, 1672 x 941):
+- card.frame.cosmetic:frame_1 (left iron border, box [76, 108, 721, 717]): unchanged from Take 1 (passes check 4 on all four rails, 9.305 to 9.737 vs 9.25).
+- card.frame.cosmetic:frame_2 (right oak border, box [874, 108, 722, 717]): inherits exact outline and iron corner straps of Take 1 raw; four wood rails [962, 112, 548, 55], [965, 764, 541, 58], [877, 202, 55, 533], and [1537, 201, 56, 534] recoloured to dark brown oak and smoothed so all four rails clear check 4 (9.25 ratio; Take 1 failed all four, worst left 172/56 = 3.071 from pooled tone).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K21 Take 2 Raw - <W>x<H>.png" with the true size; and K21_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, each piece's box beside Take 1's box, the count of changed pixels outside the four wood rails' boxes ([962, 112, 548, 55], [965, 764, 541, 58], [877, 202, 55, 533], and [1537, 201, 56, 534]), whether both hollow interior openings remain pure key, raw OCR, what you saw at 1:1 (left iron border, right oak top/bottom/left/right rails, right iron corner straps and rivets, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+

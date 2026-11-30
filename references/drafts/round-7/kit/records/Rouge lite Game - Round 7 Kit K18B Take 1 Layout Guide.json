@@ -1,0 +1,60 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "ribbon.caption:ribbon",
+   "shape": "cutframe",
+   "box": [
+    186,
+    145,
+    1300,
+    300
+   ],
+   "cut": 24,
+   "band": 60
+  },
+  {
+   "name": "knob.round:knob",
+   "shape": "circle",
+   "box": [
+    85,
+    593,
+    200,
+    200
+   ]
+  },
+  {
+   "name": "toggle.track:off",
+   "shape": "stadium",
+   "box": [
+    370,
+    591,
+    390,
+    204
+   ]
+  },
+  {
+   "name": "toggle.track:on",
+   "shape": "stadium",
+   "box": [
+    844,
+    591,
+    390,
+    204
+   ]
+  },
+  {
+   "name": "path.dash:travelled",
+   "shape": "stadium",
+   "box": [
+    1319,
+    592,
+    268,
+    201
+   ]
+  }
+ ]
+}

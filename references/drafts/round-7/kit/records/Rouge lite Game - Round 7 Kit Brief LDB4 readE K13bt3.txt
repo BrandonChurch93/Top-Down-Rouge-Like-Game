@@ -1,0 +1,18 @@
+From /root. K26 take 1: your readings and the cutter's are in and filed. The paint stands as painted. It fails the frozen cutter on check 3 only (348 px of key colour, all within 1.42 px of the edge; the cross 125 and the square 179), so the second try is a second cut by knight_builder_a, not a second painting (root's working pick, not an approval). Hold take 2. For the record of a possible take 2: two caps came flatter than asked (the wide cap with the flat base 437 x 207 against 440 x 250; the pill 386 x 209 against 320 x 220); fixed pieces are scaled whole inside their box, so shape matters more than size.
+
+Two jobs, in this order.
+
+JOB A, a reading, about ten minutes. Attached: the eight files of Packet E.
+
+Step 1, before you open a picture: two or three lines on what you already know about how pictures like these are made, which panel or kit packets or proofs you have read or made, and anything you were told or have read about them since Packet C. Do not look anything up to write them.
+
+Step 2: read READ-ME-FIRST.md and follow it exactly: every picture at 100%, one picture pixel to one screen pixel, no zoom, each of the four sides end to end. Judge only by what you see. Do not use file names, sizes, dates, hashes or any code that measures or compares the pictures, and do not set them beside files you hold from earlier packets. Do not talk to any other helper about them.
+
+Step 3, only after the form is filled, and without changing the form: look once more at each panel and answer a second question. Is there any place along the border where its colour, texture or outline changes suddenly, as if two different pieces met at a cut? For each place: panel, side, the ruler place, what changes, how sure. "None seen" is a full answer.
+
+Step 4, last: of the six panels, which border looks best made to you and which worst, by number, one line each with the reason.
+
+Step 5: send me one message: your name, the time you read (Mountain Time, from the clock), your Step 1 lines, the form as plain text (a panel with nothing on any side may be one line: "PanelN: none seen on all four sides"), then Steps 3 and 4. "None seen" is a full answer and "guessing" is an honest one.
+
+JOB B, K13b take 3, one edit, by the way that worked for K13a take 3 (your edit of take 1 that evened the plain middle; the cutter then found a slice that passes the join on all five phone boxes at 1.846 against 2). Edit whichever K13b take read better at the cutter (take 2 unless you hold a better reading; say which), with the same change: the plain middle even from cap to cap, nothing in it that could be found twice, caps and rim unchanged. Readings as for K13a take 3. House name "Rouge lite Game - Round 7 Kit K13b Take 3 Raw - <W>x<H>.png". Send the tar to me and to knight_builder_a. K13a take 3 itself needs no second edit: what it still fails (six edge pixels and one level of key spread) is the cut's to answer.
+Label claims MEASURED, STATED or UNKNOWN. One take; no retakes for taste.

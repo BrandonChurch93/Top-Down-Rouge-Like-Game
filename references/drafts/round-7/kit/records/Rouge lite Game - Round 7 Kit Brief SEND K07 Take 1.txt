@@ -1,0 +1,35 @@
+painter_ef's proposals:
+- Kept the existing Job 9 layout guide (1672 x 941, two 720 x 720 frames at 77,110 and 875,110, band 60 each, margins 77/110/111, gap 78) without redrawing, because both borders return around 690 x 662-724 px on a 1602 x 981 return, well above the 180 px floor.
+- Applied LESSONS-TAKE1:9, 11, 14, 16, 17, 20, 26 ("opaque", subtle metal style, guide sentence G, flat-lit/zero-vignetting, crisp dark metal edge line between bright gold and magenta, no rivets anywhere, and "or vial" because UI17-1 is handed in) and root's single-mention ignore rule.
+
+Pictures to hand in, in this order (all four attached):
+1. game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; kit style — dark iron metal, warm gold line, subtle metal style and upper-left light — and dark iron border weight for the left piece; ignore all inner art, words, layout and the red vial; first)
+2. game/references/drafts/round-6/clean/Rouge lite Game - Round 6 UI75-1_m1 - Clean - 1672x941.webp (sha256 c22170b989d9ff8a6afb924a177af6797647cfe902e723e303bd66be803cf535; dark iron border with thin gold inner line around the four dark boxes on the left only, for the left piece; ignore their dark fills, inner art, words and everything else on the screen)
+3. game/references/drafts/round-6/clean/Rouge lite Game - Round 6 UI68-3_m1_c take 4 - Clean - 794x1722.webp (sha256 0fe62bde1914cfa1d860feb5bca13317283c506c0396ecfb87e92e8529640029; warm metallic gold outer border around the large central gold box only, for the right piece; ignore its solid inner fill, corner dots inside the fill, words, marks and everything else on the screen)
+4. r6/kit/guides/Rouge lite Game - Round 7 Kit K07 Take 1 Layout Guide - 1672x941.png (sha256 59a1c75df8a353e7033e9aabf595156ca31d488daa8e12b9314bd553939be1cd; the layout guide; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, warm gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding two separate hollow square borders side by side and nothing else, with 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px clear horizontal gap between the left border and the right border. Each border stands alone directly on the flat #FF00FF magenta background with nothing behind, inside or around it, nothing touching it, and flat #FF00FF magenta showing right up to every outer and inner outline.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Left (720 x 720 px at x 77, y 110): one hollow square dark iron border with a thin gold inner line matching the dark iron border around the four dark boxes on the left of the second clean reference (ignore their fills, inner art, words and everything else there). It has four matching 90-degree mitered corners about 60 px square and four plain straight edges 600 px long between corners.
+
+Right (720 x 720 px at x 875, y 110, aligned level with the left border): one hollow square warm metallic gold border matching the gold outer border around the large central gold box of the third clean reference (ignore its solid fill, corner dots inside the fill, words, marks and everything else there). It has four matching 90-degree mitered corners about 60 px square and four plain straight edges 600 px long between corners.
+
+The entire interior opening inside each border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset. No rivets or studs anywhere on either border. Along all four straight edges of both borders, keep inner and outer rim lines straight and parallel and keep every rail smooth, flat-lit and completely even in brightness and colour from corner to corner, with only very fine subtle metallic grain, zero vignetting, zero darker or brighter patch near corners, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. No letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sums (guide px -> expected back on 1602 x 981 by lessons 3 to 6 -> gate to clear):
+- card.frame.dark:frame (left): guide 720 x 720 px (band 60, corners ~60, plain edges 600; way 4) -> expected back ~690 x 662-724 px -> clears 180 px short-side floor (662 >= 180) and way 4 bounds (<= 1576).
+- card.frame.gold:frame (right): guide 720 x 720 px (band 60, corners ~60, plain edges 600; way 4) -> expected back ~690 x 662-724 px -> clears 180 px short-side floor (662 >= 180) and way 4 bounds (<= 1576).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981) or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K07 Take 1 Raw - <W>x<H>.png" with the true size; and K07_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right), each piece's box as returned beside the guide's box, whether both interiors are pure key, whether any guide grey shows, raw OCR, what you saw at 1:1 (one line per piece plus key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

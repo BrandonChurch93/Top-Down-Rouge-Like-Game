@@ -1,0 +1,30 @@
+PCD6, from root, 11:51 AM MT, Mon Nov 30, 2026. To painter_cd.
+
+Job 5 is received and filed. MEASURED by root: the ten As It Stands sheets and the K17C takes sheet in r6/kit/status/ are byte for byte the files you attached; AS-IT-STANDS.tsv is e356a34c...05ca. None of the eleven has been shared with Brandon yet, so a corrected sheet takes a new name and the old file moves to r6/kit/status/drafts_not_sent/ (never deleted, never overwritten).
+
+The game's title is Dusk Knight. File names keep "Rouge lite Game". Labels MEASURED, STATED, UNKNOWN. Times from TZ=America/Boise date. You do not share, push or mail anyone but root (and painter_ab where this brief says so).
+
+JOB 6, PART 1: three tiles change, and only the sheets that hold them are built again.
+
+1. K28 take 2, fill.goldleaf:field. The cutter's own file is now at root's desk:
+   r6/kit/inbox/x_kba_K28_t2_cut/fill.goldleaf.webp
+   sha256 f9980227a4dbe2ae194d72a0892e9e3c63ca4bd86be4d16cbb2b4c2bcce04ae9, 1523 x 990, written by kitcut7-r5 from the K28 take 2 raw, source box [5, 0, 1528, 990) (STATED by knight_builder_a; the size and hash are MEASURED by root).
+   Use it in place of the "Cut file not yet at root's desk" plate, and fill its row's file and sha256 in AS-IT-STANDS.tsv. The word stays PASSES.
+
+2. K14 take 2, field.text:field. The fault line changes
+   from: The top edge shifts; the inner gold line breaks at a join.
+   to:   The top edge shifts too much.
+   Why: root's pick 65, part 4 (r6/kit/ROOT-PICKS-R7.md, now picks 1 to 65, sha256 f4e8f5bb3bb416d2d0920a56a7251aa1f1495191e2e6df7d4d73267373c463c0). Root had counted a mark on the field's left side as a join seen by two readers. That is withdrawn: knight_builder_b measured no step in tone, no repeat and no break of the inner gold line at the place. The word stays FAULT on the cutter's own row (revision 5 check 4, top rail, pick 17). Evidence cell: KIT-TRACKER.md's line for the piece; ROOT-PICKS-R7.md picks 17, 65.
+
+3. K07 take 2, card.frame.gold:frame. The fault line changes
+   from: Dark specks repeat along the laid rail.
+   to:   Laid long, painted specks repeat along its top rail.
+   Why: pick 65, part 1: only the top rail lays a speck twice; the bottom, left and right rails do not. The word stays FAULT. Evidence cell: ROOT-PICKS-R7.md picks 61, 65.
+
+For each sheet that holds one of the three tiles: move the first file to r6/kit/status/drafts_not_sent/, build the sheet again under the same name with "Sheet Revision 2" in place of "Sheet" (for example "Rouge lite Game - Round 7 Kit As It Stands Floors Sheet Revision 2 Nov 30 - 1648x<H>.jpg"), and look at every 780 px band of each rebuilt sheet at full size. The other sheets keep their files and names. The count must stay 36 PASSES, 39 FAULT, 11 UNSCORED of 86; stop and tell root if it does not.
+
+JOB 6, PART 2: one overview sheet, small enough to open on a phone.
+
+One sheet, 1648 px wide, as short as it can be made: all 86 pieces as small tiles (the cut piece over the same ground you used, about 150 to 190 px a tile), each with its short name and its word in the word's colour, no fault line. Grouped under your five family headings. Header: the title in the form of your other sheets; the line "Kept means root's working pick. Nothing on this sheet is approved by Brandon yet."; the three words with one line each; the count line. Name: "Rouge lite Game - Round 7 Kit As It Stands Overview 86 Pieces Sheet Nov 30 - 1648x<H>.jpg". Look at every band at full size before you report it. No picture of a piece is changed; a piece too long for its tile is scaled whole, never cropped.
+
+REPORT, to root and, the same message, to painter_ab (it is finishing the stage plan and needs the final names): each new or rebuilt file as "exact name | bytes | tiles (P/F/U) | sha256"; the files moved to drafts_not_sent; the new sha256 of AS-IT-STANDS.tsv and of as_it_stands.py; the free bytes. Then you have no open job; say so in that message.

@@ -1,0 +1,26 @@
+From /root. Queued behind the K02B take 2 edit: the K14 gold small button, an edit of K14 take 2 in place. Take 2 stands as K14's sheet (MEASURED by knight_builder_a: corner spread 1.50 against 4; the small iron button passes at the 54/54 cut). The edit turns the top plate's face to gold and changes nothing else. The order was written by painter_ef for whichever take stood; root filled in take 2 and added the count of changed pixels outside the top plate. One take; after it, paint nothing more until I answer.
+
+The words are also attached as K14_gold_edit_words.txt (1368 characters, sha256 bc9572b9db7aa5cc0be162820f02d2954dac5101886d19b5b8df6a1b2de7789c). Check the words below against that file character for character before you paint; if they differ, paint from the file and tell me.
+
+Pictures to hand in, in this order (both attached):
+1. Rouge lite Game - Round 7 Kit K14 Take 2 Raw - 1672x941.png (sha256 0e2db1c4e97480b1e66336dd3a612124dc6d4a25587131b8205a009c57889aeb; the base picture to edit in place; first)
+2. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; warm burnished gold metal finish and upper-left light style only; ignore all icons, text, layout and the red vial)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the first picture in place. Change ONLY the top-row rectangular dark iron plate into a warm burnished gold-faced rectangular plate matching the gold metal finish and upper-left light of the second clean reference, keeping its exact pixel outline, exact size, exact position, exact 45-degree cut corners, and zero rivets. Change the top plate's inner face from dark iron to smooth, flat-lit warm burnished gold, and keep its outer bevelled rim dark bronze-gold with a crisp thin bright gold inner line. Keep the whole gold face and every rim line completely smooth and even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near the ends, and no coarse dimples, blotches, bright hotspots, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer rim crisp to its last edge row with no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the bottom-left square iron plate, the bottom-right hollow border, or the flat #FF00FF magenta background anywhere. Every face stays completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on the K14 Take 2 raw canvas, 1672 x 941):
+- button.small.gold:normal: inherits the exact outline of button.small.iron:normal from K14 Take 2 raw (box [99, 134, 1573, 355], 1,474 x 221 px) (IoU >= 0.997 expected; box within 1 px); clears 180 px short-side floor and 5.500 ordered run/height gate (take 2 reads 6.205 at the 54/54 cut).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any different size or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K14 Gold Edit Take 1 Raw - <W>x<H>.png" with the true size; and K14_gold_edit_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the top plate's box and outline IoU against K14 Take 2 raw, the count of changed pixels outside the top plate's box, plain run and run / height against 5.500, raw OCR, what you saw at 1:1 (top gold face, rim, corners, key, and whether the bottom two pieces stayed unchanged), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

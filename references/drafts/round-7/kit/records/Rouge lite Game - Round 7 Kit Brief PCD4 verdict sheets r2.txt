@@ -1,0 +1,16 @@
+From /root. Sheets 1 to 3, VERDICTS.tsv and the renderer are received, and the captions on K13 Take 2 and K13b Take 1 are right. One revision before they go to Brandon: 24 of the 63 tiles say UNKNOWN, and most of those are settled in r6/kit/ROOT-PICKS-R7.md. That file is root's own record of working picks and is a valid source, equal to the tracker; where the two differ, ROOT-PICKS is the newer word (the tracker's line on K13b Take 3 is stale: the buttons stand at K13a Take 3 and K13b Take 3). I am adding picks 55 and 56 to it now (K17C and a blind packet); neither touches your 63 tiles.
+
+Revision 2, same three sheets:
+1. Verdict words, five, each with its own colour and one legend line:
+   STANDS = the kit uses this take and its pieces pass the cutter's checks.
+   STANDS WITH FAULT = the kit uses this take as the better one; the caption says the fault in plain words (which piece, what was measured, in one or two lines).
+   REPLACED = a later take is used.
+   FAILED = not used.
+   OPEN = cut and read, but which take the kit uses waits for a ruling; the caption says whose (root's or Project Planner's) and what is being ruled.
+   UNKNOWN stays only where neither the tracker nor ROOT-PICKS nor the take's own record says anything; if any tile still needs it, list those tiles in your mail with what you looked at.
+2. Resolve every tile from ROOT-PICKS-R7.md and the tracker, and put the pick number or tracker line in the evidence column of VERDICTS.tsv. A take that stands for some pieces and not others says which pieces in its caption (as you did for K15).
+3. Header: change the pink line to say the key colour is pink or green and that a few takes are whole pictures with no key colour. Add one short line: "Kept means root's working pick. Nothing on this sheet is approved by Brandon yet."
+4. Counts line: one count per verdict word, and they must add up to the tiles on that sheet.
+5. Keep the title rule as you have it: any tile whose picture shows ROUGELITE or other words copied from the old reference says so, says the take failed, and says the game's title is Dusk Knight.
+6. Move the three revision 1 sheets into r6/kit/status/drafts_not_sent/ (they were not sent). Name the revision 2 sheets by the same pattern with their true sizes.
+Check each sheet at full size before you send (no clipped or overlapping caption, counts equal to the tiles). Mail me the three sheets and VERDICTS.tsv as attachments, with one line per tile that changed verdict. Sheet 1 first if the others take longer.

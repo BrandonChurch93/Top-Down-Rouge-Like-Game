@@ -1,0 +1,10 @@
+From /root. Job 3: send-ready take 1 orders, K14 first, then K02, then the mends of K22 and K23 from your own reviews.
+
+The method is in r6/kit/briefs/SEND-ORDER-HOWTO.md (new; read it whole, then r6/kit/briefs/LESSONS-TAKE1.md, the file you asked for).
+
+Root's working picks for these four (not yours to change; tell me if one cannot be met):
+- K14: one 16:9 sheet on magenta, unless the floor forces a split.
+- K02: the header plate alone on a 3:1 sheet. There is no review of K02, so run r6/kit/briefs/ORDER-REVIEW-CHECKLIST.txt over its order first and put what you find in your report.
+- K22 and K23: as your reviews say (the 78 px centre gap of the guide, the 77/110/111/78 margins written out, the guide sentence, three pictures handed in with the guide last, K23's style words "painterly finish, shading and wear"). On the clipped corner tips: say in the words that the corner tips are cut as the reference shows and that the guide marks only size and place. Redraw their guides by lessons 3 to 6 if a piece would fall under 180 px on a 1602 x 981 return.
+
+Start now. Report after each file.

@@ -1,0 +1,9 @@
+Edit the first picture in place. Add ONLY two small studs, one inside each pointed end of the horizontal bar, and change nothing else.
+
+Each stud is a small flat rhombus-shaped stud (a diamond shape, not a gemstone): four straight sides and sharp corners, 41 px wide and 91 px tall, its long axis upright like the pointed ends. It is made of the same dark iron as the bar's rim, matching the dark iron metal of the second picture, with a thin gold line round its edge and a plain flat face. It stands a little proud of the dark well: the light from the upper left gives its upper-left edges a slightly lighter iron bevel and its lower-right edges a slightly darker one, with no cast shadow on the well.
+
+Left stud: centred at x 124, y 470, filling x 104 to 144 and y 425 to 515. Right stud: centred at x 1547, y 470, filling x 1527 to 1567 and y 425 to 515. Each sits in the middle of the dark well inside its pointed end, on the bar's centre line, with at least 12 px of dark well showing all round it, so it never touches the gold line of the point. The two studs are exact mirror images of each other, alike in size, shape, metal and light. Exactly two studs: no other stud, rivet, gem or jewel anywhere.
+
+Keep everything else exactly as it is: the bar's outer outline, size and position, its outer iron rim, the gold line round each pointed end, the whole straight channel between x 150 and x 1521 with its rims, gold lines and dark well, the rest of the dark well in each point, and the flat #FF00FF magenta background. Keep every rim crisp to its last edge row, with no magenta in the metal and no soft halo into the key.
+
+The studs and the bar are completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, facets, sparkle, glints, glow or shadow. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.

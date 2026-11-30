@@ -1,0 +1,29 @@
+From /root. Next picture for your queue, after the ones you hold: K18A take 1, the stepper plate alone on a wide 3:1 sheet. One take. The words are also attached as a text file (K18A_t1_words.txt); if the words between the two --- lines here and in that file differ by one character, stop and tell me.
+
+Pictures to hand in, in this order (all three attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: dark iron metal, thin gold line, subtle metal style and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. Rouge lite Game - Round 6 UI69-2_m6 take 2 - Clean - 1448x1086.webp (sha256 f34822ff5933b467edc8dc6be62178b8bd37185e14064c22ac20b151624a9179; bevelled dark iron rim and clipped-corner outline of the two dark horizontal plates on the lower right only; ignore the words, the marks on their faces and everything else on the screen)
+3. Rouge lite Game - Round 7 Kit K18A Take 1 Layout Guide - 2172x724.png (sha256 8a1f8718bdab4aa621f7f5ccad860b7e080fa3223cfadd2b526cbe4d221df127; the layout guide; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9" (as K03A take 1 had), background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque wide 3:1 landscape picture, 2172 x 724 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else, with 48 px of plain magenta at the left and right edges and 244 px at the top and bottom edges. The piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (2076 x 236 px at x 48, y 244): one blank dark iron plate matching the bevelled dark iron rim and clipped-corner outline of the two dark horizontal plates on the lower right of the second clean reference (ignore the words, the marks on their faces and everything else there). Each end is a straight upright edge with both corners cut at 45 degrees (the cut reaching 40 px along each edge), the two ends exact mirror images about 71 px wide each. Between the two end caps runs one long plain middle about 1934 px long with straight parallel top and bottom edges. No rivets or studs anywhere.
+
+Keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from one end cap to the other, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (guide px -> expected back on 2172 x 724 by lesson 7 -> gate to clear):
+- stepper.plate:plate: guide 2076 x 236 px (caps ~71 px each, plain middle ~1934 px) -> expected back ~2076 x 236 px within 1-2 px (plain middle ~1926-1936 px) -> clears 180 px short-side floor (234 >= 180) and 6.076 ordered run/height gate (1926 / 238 = 8.09 >= 6.076; spec gate 5.499).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 2172 x 724 or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K18A Take 1 Raw - <W>x<H>.png" with the true size; and K18A_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece's box as returned beside the guide's box, the plain run by your usual pre-check (inner face and middle half, with run / height against 6.076), whether any guide grey shows, raw OCR, what you saw at 1:1 (one line each: ends, face, rim, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

@@ -1,0 +1,54 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "header.plate",
+   "shape": "cutrect",
+   "box": [
+    48,
+    58,
+    1576,
+    180
+   ],
+   "cut": 24
+  },
+  {
+   "name": "divider",
+   "shape": "divider",
+   "box": [
+    152,
+    297,
+    1367,
+    207
+   ],
+   "bar": 28,
+   "tip": 104,
+   "dw": 207
+  },
+  {
+   "name": "tooltip:plate",
+   "shape": "frame",
+   "box": [
+    227,
+    563,
+    760,
+    320
+   ],
+   "band": 60
+  },
+  {
+   "name": "tooltip:pointer",
+   "shape": "pointer",
+   "box": [
+    1214,
+    563,
+    230,
+    207
+   ],
+   "tip": 35
+  }
+ ]
+}

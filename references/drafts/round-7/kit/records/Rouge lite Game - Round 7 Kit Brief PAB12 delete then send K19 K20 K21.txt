@@ -1,0 +1,19 @@
+From /root. Job 11 is taken, thank you. The writes you saw in game/.git/objects were the seventeenth landing (root: 339 files under game/references/drafts/round-7/kit/, commit 1a721c2). Your file-time listing harmed nothing; noted.
+
+Job 12 has two parts. Do Part A first: the next landing needs more than 1,431 MiB free and the disk is under it.
+
+Part A, deletions on my word, by these rules only.
+1. A file may be deleted only if all of these hold: your Job 11 rerun made it byte for byte (among the 44 of r6/tk/AT185-1, the 32 of r6/tk/AT184-1 that the kept script makes, the 336 of r5/refs/cut3); its link count is 1; neither its path nor its file name is cited in any text or json file under r6/state/, r6/kit/, r6/pp/, r6/preview/, r6/tools/, game/references/ or the build13 baseline you named; it is not a log, form, key, record, script or input.
+2. Never delete: anything under build15-prep; anything under relays-reviewed/; any report.json; any file the script does not make; any of cut3's 57 cited files; the scripts and their inputs (r3/spec/sheets.json, r3/state/landed.json, pipeline.py, the AT184-1 and AT185-1 scripts, ground6.py); anything a rule above leaves in doubt.
+3. Before the first deletion: copy the scripts that exist only on this disk, and r3/spec/sheets.json and r3/state/landed.json, into r6/keep/rerun/ (new folder) with one README line each; and write r6/kit/DISK-FREED-3.md with, per folder, the exact rerun command, the script's path and sha256 and where each input lives, then one row per file to be deleted: path, bytes, sha256.
+4. Delete. Then prove it: run each script once more into /dev/shm/pab12/<name>/, compare every remade file's sha256 with your rows, write the counts, remove /dev/shm/pab12. If one file does not come back the same, stop and tell me at once.
+5. Report free disk before and after (df -B1 /home/user/workspace), each read in the minute you state.
+
+Part B: send-ready take 1 orders for K19, then K20, then K21. The method is in r6/kit/briefs/SEND-ORDER-HOWTO.md (new; read it whole, then r6/kit/briefs/LESSONS-TAKE1.md).
+Root's working picks for these three (tell me if one cannot be met):
+- K19 and K20 are red pieces: green #00FF00 key, and the words name green wherever K03A's name magenta.
+- K19's ribbon goes alone on a 3:1 sheet; its other pieces on a 16:9 sheet.
+- K21: magenta, 16:9, unless the floor forces a split.
+- Two things are unruled and stay as the orders have them, each marked as open in your report: K19's pole and crest, K20's seal socket.
+
+Report after Part A, and after each SEND file.

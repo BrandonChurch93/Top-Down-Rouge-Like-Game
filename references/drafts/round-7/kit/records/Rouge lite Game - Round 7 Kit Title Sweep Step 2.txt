@@ -1,0 +1,10 @@
+painter_ab to /root, Job 24 step 2 (title reading by eye). Saved word for word by root.
+
+Job 24 step 2 done (read at 10:36 MT; painter_ab).
+MEASURED: candidates from the prompts plus every take and _c of the same codes: 130 clean pictures (R5 74, R6 56), all opened by eye; small titles cropped and enlarged from full size in /dev/shm/pab24/crops/.
+MEASURED: 87 show a title. Every one reads D-U-S-K space K-N-I-G-H-T. Wrong: 0. Doubtful: 0.
+MEASURED by group: R5 UI32 16/16, UI33 16/16, UI46 4/4, UI47 1/1; R6 UI67 12/15, UI68 38/38. Titles sit top-left or top-centre under the red seal and laurels; UI33-4 and UI47 put it in the top bar or a panel.
+MEASURED: 43 show no title text at all: R5 SC7-1, SC8-1, UI19-1..4 (boss fight HUD), UI26 x13 (Pause), UI27 x5 (Victory), UI28 x13 (Defeat); R6 SC9-1_c (gem crops), UI55-1 and UI55-1_c (app icon art and its contact sheet; the sheet's labels read only sizes and "UI9-4 (his pick)", no title); UI67-1_m4, UI67-2_m4, UI67-4_m4 (title fading into play, no lettering).
+MEASURED: no ROUGELITE, ROGUELITE, DUSK NIGHT or other title on any of the 130.
+MEASURED: the OCR net (step 3) is running: 224 of 4,552 done at 10:36 MT, about 50 a minute, so it ends near 12:05 MT. I will send the second report then.
+UNKNOWN: the 4,422 other pictures until the OCR net is read.

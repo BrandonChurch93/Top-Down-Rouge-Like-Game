@@ -1,0 +1,52 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "button.small.iron:normal",
+   "shape": "cutrect",
+   "box": [
+    129,
+    52,
+    1413,
+    207
+   ],
+   "cut": 36
+  },
+  {
+   "name": "button.small.gold:normal",
+   "shape": "cutrect",
+   "box": [
+    129,
+    311,
+    1413,
+    207
+   ],
+   "cut": 36
+  },
+  {
+   "name": "button.iconbox:normal",
+   "shape": "cutrect",
+   "box": [
+    161,
+    585,
+    290,
+    290
+   ],
+   "cut": 45
+  },
+  {
+   "name": "field.text:field",
+   "shape": "frame",
+   "box": [
+    611,
+    570,
+    900,
+    320
+   ],
+   "band": 60
+  }
+ ]
+}

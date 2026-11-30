@@ -1,0 +1,9 @@
+A second job, for after your Packet C answer is sent. K28, the gold-leaf field (fill.goldleaf:field). One take only: the order says it is tried once (LR246 (2)).
+
+Why now. Besides its trial as the fill of the big gold words, section 8 of the order takes the grain of the gold way 3 pieces (the divider, the scroll thumb, the escape track) from it, and I want it tried as the face of the gold button.
+
+The order. Canvas 1536 x 1024, no key colour, the whole picture the surface from edge to edge: plain gold leaf in the gold of UI17-1. Section 6, line 12: "fill the whole picture with the surface; even light; no darker edges or corners; no seams, no objects, no frame, no rivets". Hand in UI17-1 as the look picture ("match this gold; change nothing about the style"). No words, no symbols, no vial, no glow, no sparkle. Start from the words that gave K04 and K05 on the first take; change only what this surface needs, and record what you sent in full.
+
+Send: the raw picture, named "Rouge lite Game - Round 7 Kit K28 Take 1 Raw - <W>x<H>.png"; K28_t1.txt in the form of your K04 record; and your own readings (the mean colour of the four corners and of the centre; the brightness of each quarter against the whole; anything that reads as an object or a seam). A call that fails or returns no picture is run again and is not a take. Do not paint a second one. Send the raw to knight_builder_a too, for the check, if you can, and tell me whether you did.
+
+Attached: KIT-PARTS.md at revision 3.2.

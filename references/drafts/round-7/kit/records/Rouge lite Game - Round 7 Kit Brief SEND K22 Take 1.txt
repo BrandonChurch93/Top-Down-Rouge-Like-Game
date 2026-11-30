@@ -1,0 +1,34 @@
+painter_ef's proposals:
+- Kept the existing Job 9 layout guide (1672 x 941, two 720 x 720 frames at 77,110 and 875,110, margins 77/110/111, gap 78) without redrawing, because both pieces return around 690 x 662-724 px on a 1602 x 981 return, well above the 180 px floor.
+- Added "opaque", repeated flat #FF00FF magenta, added "or vial" (because UI17-1 is handed in), and added flat-lit/zero-vignetting and crisp-edge wording per LESSONS-TAKE1:9, 16, 17, 26.
+
+Pictures to hand in, in this order (all three attached):
+1. game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; standing finish, style, wear and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. game/references/drafts/round-3/clean/Rouge lite Game - Round 3 CO7 - Clean - 1672x941.png (sha256 2ff10f0eda414dac364772315d5544c743052f2bca63fa91aa6adc628a8643b3; top-right gold over dark enamel and bottom-left weathered grey stone only: colour, texture and clipped corner shapes; ignore the other four frames and all inner art)
+3. r6/kit/guides/Rouge lite Game - Round 7 Kit K22 Take 1 Layout Guide - 1672x941.png (sha256 cd3c5f12c886df5f2eb4eac8164727dfc86430905d5e67e71515ab44430db31d; overall size and place of each border only; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the metal, gold line and wear of the first picture; change nothing about the style. Light from the upper left. Use only the top-right and bottom-left examples in the second picture for material and corner shapes. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px clear horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. The corner tips of both borders are cut as the second clean reference shows; the layout guide marks only each piece's overall size and place.
+
+Left (720 x 720 px at x 77, y 110): one hollow square border with a straight thin gold line over dark enamel. Its four matching gold corner blocks each have a circular amber inset inside two perpendicular outside edges; a short straight diagonal clips each corner tip as the top-right example in the second reference shows. Keep any curl of relief inside the corner blocks only.
+
+Right (720 x 720 px at x 875, y 110): one hollow square border of weathered grey stone, with four matching squared corner blocks, each corner tip cut by one short straight diagonal between the perpendicular rails as the bottom-left example in the second reference shows. Make the straight top edge level with no stepped projections. Match the left piece's outside size and opening. Both interior openings are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece, keep 592 px of plain straight edge between corners along all four sides, smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the gold line straight and the grey stone evenly toned. No curls, gems, block joints, moss patches, rivets, studs, cracks, chips, blotches, highlights or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with a crisp dark edge line between bright gold and magenta so there is no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+---
+
+Piece sums (guide px -> expected back on 1602 x 981 by lessons 3 to 6 -> gate to clear):
+- card.frame.cosmetic:frame_3 (left): guide 720 x 720 px (band 64, corners ~64, plain edges 592; way 4) -> expected back ~690 x 662-724 px -> clears 180 px short-side floor (662 >= 180) and way 4 bounds (<= 1576).
+- card.frame.cosmetic:frame_4 (right): guide 720 x 720 px (band 64, corners ~64, plain edges 592; way 4) -> expected back ~690 x 662-724 px -> clears 180 px short-side floor (662 >= 180) and way 4 bounds (<= 1576).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981) or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K22 Take 1 Raw - <W>x<H>.png" with the true size; and K22_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right), each piece's box as returned beside the guide's box, whether both interiors are pure key, whether the corner tips are clipped as in CO7, whether any guide grey shows, raw OCR, what you saw at 1:1 (one line per piece plus key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

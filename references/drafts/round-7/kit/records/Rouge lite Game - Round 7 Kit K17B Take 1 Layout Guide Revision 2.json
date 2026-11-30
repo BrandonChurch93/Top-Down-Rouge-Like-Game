@@ -1,0 +1,29 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "key.wide:cap",
+   "shape": "cutrect",
+   "box": [
+    174,
+    365,
+    920,
+    210
+   ],
+   "cut": 24
+  },
+  {
+   "name": "bar.boss.twin:divider",
+   "shape": "diamond",
+   "box": [
+    1268,
+    325,
+    230,
+    290
+   ]
+  }
+ ]
+}

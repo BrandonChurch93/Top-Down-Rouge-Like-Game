@@ -1,0 +1,11 @@
+A second job, for after your Packet C answer is sent. K13a take 3, by a changed way of painting: one take, as an edit of K13a take 1, the way you made K15 take 3.
+
+Why. Both tries of K13a are used (LR229). Take 1 has the better caps (84/84 px, and they match when one is flipped). What failed is the join: where each cap meets the face there is a step in tone (check 11: 42.34 dE; with a feather still 21.59), and the run that can be used is short. Take 2 has uneven caps (156/190 px) and a face that is not plain (check 4).
+
+What the take must show. The same plate in the same place, size and outline as take 1. Rim, rivets and end caps as they are. The gold face one even surface from the inside of one cap to the inside of the other: the same brightness and the same colour along its whole length; no hotspot, no darker ends, no band or change of shading where a cap's ornament stops; only fine, even grain. The magenta untouched. No words, no icons, no vial.
+
+Write the words yourself from what worked on K15 take 3, and record them in full. Hand in take 1; say whether you also handed in UI17-1.
+
+Send: the raw picture, named "Rouge lite Game - Round 7 Kit K13a Take 3 Raw - <W>x<H>.png"; K13a_t3.txt with the full record in the form of K15_t3.txt; a 1:1 side by side of take 1 and take 3; and your own readings of what changed outside the face. A call that fails or returns no picture is run again and is not a take. Do not paint a second one. Send the raw to knight_builder_a too, for the official cut, if you can, and tell me whether you did.
+
+Attached: KIT-PARTS.md at revision 3.2. Section 6 has changed since your pack: read the cutter's checks 9 to 13.

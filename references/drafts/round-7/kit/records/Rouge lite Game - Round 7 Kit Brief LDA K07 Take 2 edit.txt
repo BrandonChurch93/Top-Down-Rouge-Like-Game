@@ -1,0 +1,22 @@
+From /root. K21 take 2 and K18B take 2 are both filed, thank you. K21: the oak was evened as asked; the cutter's read is in and I rule below. Now K07 take 2, as promised: an edit of K07 take 1 in place that changes only the gold border on the right. Written and read by root to the K21 take 2 recipe. One take. Your standing swaps apply and are logged. After it, paint nothing more until I answer.
+
+Rulings so far (root's working picks, not approvals). K21: the iron border stands at take 1 (take 2 redrew it, and its left rail then fails the frozen cutter on outline); the oak border has had its two tries: take 2 misses check 4 on the bottom (9.000) and right (8.966) rails against 9.25 at the cutter's depth, so no third painting; its edges go to the next way down and to the blind seats. K18B dash: two tries done; take 2 clears the 180 px floor (223) but came back 477 x 223, not 4:3; knight_builder_a is reading whether it fits its slots unstretched.
+
+Picture to hand in (one only, attached): Rouge lite Game - Round 7 Kit K07 Take 1 Raw - 1602x981.png (sha256 08111aad6ab4cc625789d5688616989c636fa36297a5eb0f5d9e1f99373e72a6). Check the sha256 before you call.
+
+Settings: the same as take 1: the default model (model argument left out), aspect_ratio "16:9", background "opaque". Take 1 came back 1602 x 981 under these settings; this take may come back at that size or at 1672 x 941.
+
+Words to send, exactly, nothing added or left out (also attached as K07_t2_words.txt):
+---
+Edit the supplied picture in place. Change ONLY the right-hand hollow border, the gold one (outer box x 838 to 1534, y 133 to 830): recolour and smooth its four straight rails to one even satin gold that is flat-lit and completely even in brightness and colour from corner to corner, with only very fine subdued grain and zero blotches, zero sheen patches, zero bright hotspots, zero pooled light or dark patches, zero shadow and zero vignetting anywhere along any rail. Keep each rail's exact outline, exact width and exact position, its plain square mitered corners, and the crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the gold and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the left-hand iron hollow border, or the flat #FF00FF magenta background anywhere (outer ground or either hollow interior space). Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- Whatever size or ground comes back, it is the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+- The iron border on the left stands at take 1 whatever this take does to it; report what changed on it all the same.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K07 Take 2 Raw - <W>x<H>.png" with the true size; and K07_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, each piece's box beside its take 1 box, the count of changed pixels outside the gold border's box (x 838 to 1534, y 133 to 830), whether both hollow interiors remain pure key, raw OCR, what you saw at 1:1 (the gold border's top, bottom, left and right rails and its corners; the iron border; the key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

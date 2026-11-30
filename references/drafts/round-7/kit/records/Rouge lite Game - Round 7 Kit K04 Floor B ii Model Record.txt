@@ -1,0 +1,39 @@
+Dusk Knight — Round 7 Kit Floor Trial (b) Model Record (Floor B ii)
+
+STATED: Written by painter_ef at Mon Nov 30 11:36:15 MST 2026 (`TZ=America/Boise date`) per Job 16 Part 4.
+STATED: Rule followed: every line below is recovered only from files and logs on disk; any line that cannot be recovered from a log or file on disk is written UNKNOWN and is not rebuilt from memory.
+
+1. Output files on disk
+MEASURED: Raw model return: `r6/kit/proofs/floor-b/K04_floor_b_ii_model_raw.png`, 2752 x 1536 px, RGB, 6,558,378 bytes, sha256 `d5674d847617dd025ca2d34984fc8e2ba6dc0cab7e60846a4415de3b85c59eeb`.
+MEASURED: Cropped delivery file: `r6/kit/proofs/floor-b/K04_floor_b_ii_model_2274x1422.png`, 2274 x 1422 px, RGB, 4,971,621 bytes, sha256 `87acb504a2d1e555d076a8b01d308407a93e30b3c2c33bd2db50a19896855d72`.
+MEASURED: Side-by-side comparison plates on disk: `r6/kit/proofs/floor-b/floor_b_i_code_vs_ii_model_1to1.png` (1,125,193 bytes), `r6/kit/proofs/floor-b/floor_b_k04t1_vs_ii_model_1to1.png` (1,185,214 bytes).
+MEASURED: Cutter desk output on disk: `r6/kit/proofs/floor-b/kitcut_ii/readings.txt` and `r6/kit/proofs/floor-b/kitcut_ii/parts.json` (source `K04_floor_b_ii_model_2274x1422.png`, sha256 `87acb504a2d1e555d076a8b01d308407a93e30b3c2c33bd2db50a19896855d72`).
+
+2. Time
+MEASURED: File mtime of `r6/kit/proofs/floor-b/K04_floor_b_ii_model_raw.png`: `2026-11-30 11:49:50 UTC` (`2026-11-30 04:49:50 MST`, America/Boise).
+MEASURED: File mtime of `r6/kit/proofs/floor-b/K04_floor_b_ii_model_2274x1422.png`: `2026-11-30 11:50:14 UTC` (`2026-11-30 04:50:14 MST`, America/Boise).
+UNKNOWN: Exact start time and end time of the image-generation API call (no call log is on disk).
+
+3. Full words sent
+UNKNOWN: No prompt file or call log for Floor B ii exists on disk (`r6/kit/proofs/floor-b/`, `r6/prompts/`, `r6/kit/`, and `r6/state/` contain no saved prompt text for `K04_floor_b_ii_model_raw.png`).
+
+4. What was handed in
+STATED: `r6/kit/ROOT-PICKS-R7.md` pick 60 and `r6/state/mail_pp_0433.txt` line 37 state that Floor B ii was made from K04 take 1 (`r6/kit/inbox/K04_t1/K04_t1/Rouge lite Game - Round 7 Kit K04 Take 1 Raw - 1536x1024.png`, 1536 x 1024 px) enlarged two times by the picture model and cropped by code to 2274 x 1422 px.
+UNKNOWN: Exact file path string passed to the generator tool call and whether any second reference image was attached (no call log is on disk).
+
+5. Generator and its settings
+MEASURED: Embedded IPTC and XMP metadata in `r6/kit/proofs/floor-b/K04_floor_b_ii_model_raw.png` records `photoshop:Credit="Made with Google AI"`, `Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"`, and IPTC tag `"Made with Google AI"`.
+UNKNOWN: Exact generator model identifier (for example `nano_banana_pro` vs default), aspect-ratio setting, resolution/scale setting, seed, and any other call parameters (no call log is on disk).
+
+6. Size asked and size returned
+STATED: `r6/state/mail_pp_0433.txt` line 37 and `r6/kit/ROOT-PICKS-R7.md` pick 60 state a 2x model enlargement of K04 take 1 (1536 x 1024 px), cropped by code to 2274 x 1422 px (`r6/kit/proofs/floor-b/kitcut_ii/parts.json` records `asked_canvas: [1536, 1024]` as the K04 spec metadata and `size: [2274, 1422]` for the cropped floor).
+UNKNOWN: Exact pixel size or aspect-ratio parameter sent in the generator call itself (no call log is on disk).
+MEASURED: Size returned by the model (`K04_floor_b_ii_model_raw.png`): 2752 x 1536 px.
+MEASURED: Size after code crop (`K04_floor_b_ii_model_2274x1422.png`): 2274 x 1422 px.
+
+7. Failed calls
+UNKNOWN: Whether any failed, timed-out, or retried generator calls occurred before `K04_floor_b_ii_model_raw.png` was saved (no call log is on disk).
+
+8. Readings on file (for reference)
+MEASURED: `r6/kit/proofs/floor-b/kitcut_ii/readings.txt` (desk run): tone 0.606 vs 5.000 dE, darkening 0.250 vs 4.000 L*, seam 0.214 vs 1.200 dE/px, salient 0.000 vs 0.500%, far tone 0.257 vs 4.000 dE, grain 0.978 vs 28.000%, OCR UNKNOWN (tesseract timed out after 12 s on desk run).
+MEASURED: `r6/kit/ROOT-PICKS-R7.md` pick 64 (`inbox/x_kba_floorBii_read/Desk Note.md`): knight_builder_a ran frozen cutter and rev 5 with OCR; check 6 passes with 0 confirmed hits (215 unconfirmed guesses), and the six floor figures match the desk run to three decimals.

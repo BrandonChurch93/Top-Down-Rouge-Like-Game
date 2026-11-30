@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "ribbon.red:ribbon",
+   "shape": "vribbon",
+   "box": [
+    48,
+    177,
+    1576,
+    202
+   ],
+   "cut": 80
+  },
+  {
+   "name": "banner.danger:banner",
+   "shape": "vribbon",
+   "box": [
+    127,
+    557,
+    1418,
+    207
+   ],
+   "cut": 40
+  }
+ ],
+ "key": [
+  0,
+  255,
+  0
+ ]
+}

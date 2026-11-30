@@ -1,0 +1,7 @@
+{
+ "canvas": [2172, 724],
+ "pieces": [
+  {"name": "ribbon.red:ribbon", "shape": "vribbon", "box": [48, 254, 2076, 216], "cut": 86}
+ ],
+ "key": [0, 255, 0]
+}

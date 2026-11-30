@@ -1,0 +1,7 @@
+{
+ "canvas": [1672, 941],
+ "pieces": [
+  {"name": "banner.danger:banner", "shape": "vribbon", "box": [100, 360, 1472, 220], "cut": 44}
+ ],
+ "key": [0, 255, 0]
+}

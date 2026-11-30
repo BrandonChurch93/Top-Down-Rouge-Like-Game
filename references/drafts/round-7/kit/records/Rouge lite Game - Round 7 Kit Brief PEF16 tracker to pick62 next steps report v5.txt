@@ -1,0 +1,20 @@
+From /root. Job 16, four parts. The game's title is Dusk Knight. Label every line MEASURED, STATED or UNKNOWN. Times from TZ=America/Boise date. Plain words.
+
+1. KIT-TRACKER.md, brought up to ROOT-PICKS-R7.md as it now stands (picks 1 to 63, gaps 1 to 32; 107 lines; sha256 3ebb11b9ac1c4392bb430c8d1a18d307ffb47d4db5624040b83c496c3dc5813d). Write the new tracker to a new file and move it over the old one (cp, edit the copy, mv). Do not edit in place: files under r6/kit can be hard-linked to copies already landed.
+What changed since your 10:47 AM tracker:
+- picks 56 to 63 and gaps 27 to 32 (pick 63 only names the three words a sheet of cut pieces uses: PASSES, FAULT, UNSCORED);
+- K17C take 2 at its named uses (inbox/x_kba_K17C_t2_named_join_read; pick 59: cut at 151/151 px for its lays; the piece stays unscored);
+- K06 (pick 62: the thin frame stands at take 2 with its fault; the heavier frame stays at take 1);
+- Packet I-T closed (pick 56; inbox/x_kbb_packetIT_scores), Packet J (inbox/x_kbb_packetJ_scores), Packet F take 2 (inbox/x_kbb_packetF_take2_scores: the seat was not proved, so it settles nothing);
+- check 11 on the planted controls (gap 30) and the gold card frame's speck repeat (pick 61, gap 31);
+- the floors (pick 60, gap 32).
+The tracker will land in the repo, so it must not name any planted card, its place or its key. For gap 30, pick 61 and gap 31 use the words of ROOT-PICKS-R7.md and cite it; do not open or quote inbox/x_kba_check11_planted_controls, inbox/x_kbb_KBB18_desk_note or inbox/x_kbb_KBB18_check11_cards.
+The count should stay 36 pass, 39 scored fault and 11 unscored, of 86 pieces in 25 pictures. If your recount differs, show the piece.
+
+2. A next-steps table, one row per piece, for the 39 faulted and the 11 unscored: the piece; its picture and standing take; the failing or unscored row with its reading and its line; the tries used (painted, and cut); and what the rules leave (KIT-PARTS.md checks 11 and 13; LR229): nothing more (shown with its fault), a second cut, a changed way named in section 8, or a ruling from Project Planner (name the pick or gap that asks it). No taste. Anything of your own carries the label PROPOSAL. Save it as r6/kit/KIT-NEXT-STEPS.md (a new file).
+
+3. The final per-picture kit report, draft v5, from r6/state/mail_pp_pictures_v4_draft.md: K01 to K31, each picture as passed or as shown with its fault after its tries, in v4's form, brought up to pick 63 and gap 32. Save it as r6/state/mail_pp_pictures_v5_draft.md (a new file). Keep it under 20,000 characters, or split it into parts that are each under that.
+
+4. Floor B ii's record. You made floor trial (b) at about 4:49 AM MT, and no record of what was sent is on file. Write it down as far as your own logs and files show: the full words sent, what was handed in, the generator and its settings, the size asked and the size returned, failed calls, the time. Where a line cannot be recovered from a log or a file, write UNKNOWN; do not rebuild it from memory as if it were a record. Save it as r6/kit/proofs/floor-b/K04_floor_b_ii_model_record.txt (a new file).
+
+Message root when the tracker is final, with its sha256 and line count, and again when 2 to 4 are done.

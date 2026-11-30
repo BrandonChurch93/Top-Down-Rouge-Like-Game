@@ -1,0 +1,43 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "divider:divider",
+   "shape": "divider",
+   "box": [
+    136,
+    135,
+    1400,
+    216
+   ],
+   "bar": 28,
+   "tip": 104,
+   "dw": 216
+  },
+  {
+   "name": "tooltip:plate",
+   "shape": "frame",
+   "box": [
+    224,
+    486,
+    760,
+    320
+   ],
+   "band": 60
+  },
+  {
+   "name": "tooltip:pointer",
+   "shape": "pointer",
+   "box": [
+    1208,
+    538,
+    240,
+    216
+   ],
+   "tip": 36
+  }
+ ]
+}

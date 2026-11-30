@@ -1,0 +1,6 @@
+{
+ "canvas": [2172, 724],
+ "pieces": [
+  {"name": "plate.stat", "shape": "cutrect", "box": [48, 247, 2076, 230], "cut": 34}
+ ]
+}

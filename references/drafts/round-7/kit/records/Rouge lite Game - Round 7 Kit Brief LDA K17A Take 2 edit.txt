@@ -1,0 +1,49 @@
+DRAFT by painter_ab for root, Job 16 (Mon Nov 30 2026). Not sent. Root reads every word first. look_developer_a painted K17A take 1 (K17A_t1.txt line 1). The fault rows behind this edit are in r6/kit/RETAKE-TABLE.md.
+
+From /root. K17A take 2: an edit of K17A take 1 in place that changes only the two bottom-row pieces: the Dread surround is evened along its rims, and the escape track's two pointed ends become the small gold diamonds asked. The row border in the top row stands at take 1 and must not change. The order was written by painter_ab and read by root. One take. Your standing swaps apply and are logged. Send the same tar to knight_builder_a.
+
+The words are also attached as K17A_t2_words.txt (sha256 f448d6e0178327ea03f3546741fd71d20dab7c51ed196e9e5473627e183e2d14, 1,982 bytes), and the base picture is attached: check its sha256 against the one below before you call.
+
+Pictures to hand in, in this order (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K17A Take 1 Raw - 1672x941.png (sha256 58bd5f5c5b5ee5fc6afbfafb9931b407c8d9bdb905c77d1b746caa346b202ede; from r6/kit/inbox/x_lda_K17A_t1/K17A_t1.tar, member K17A_t1/; the base picture to edit in place; only picture handed in)
+
+Boxes in raw px on the K17A take 1 raw canvas (1672 x 941), as [x, y, w, h], from the take 1 record (K17A_t1.txt lines 31 to 34, MEASURED by look_developer_a):
+Changed:
+- bar.boss.dread:band, broad dark iron surround with rivet chevrons, bottom left: [96, 606, 690, 189] (x 96..785, y 606..794). Its bright rim streaks lie near rows y 610 to 618 and 780 to 784 (K17A_t1.txt line 48); its plain run between the rivets is x 165 to 713 (line 47).
+- bar.escape.track:track, narrow gold-lined channel, bottom right: [869, 612, 708, 182] (x 869..1576, y 612..793). Its ends are pointed arrow caps 91 and 90 px long (line 51); its plain run is x 960 to 1486 (line 53).
+Standing:
+- plate.row:row, hollow dark iron border with clipped corner tips, top row: [235, 132, 1202, 337] (x 235..1436, y 132..468), interior x 289..1381, y 184..414 (line 36).
+
+Settings (as take 1, K17A_t1.txt line 4): the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY the two pieces in the bottom row.
+
+Bottom left, the broad dark iron surround with three brass rivets in a chevron at each end (x 96 to 785, y 606 to 794, 690 x 189 px): keep its exact outline, size and position, its two angled end caps, its six rivets and its empty dark well, and make its top and bottom rims, its thin gold line and its well smooth, flat-lit and completely even in brightness and colour from one rivet chevron to the other, with only very fine subtle metallic grain, zero bright rim streaks, zero pooled light or dark patches, zero shadow and zero vignetting.
+
+Bottom right, the narrow gold-lined channel (x 869 to 1576, y 612 to 793, 708 x 182 px): keep its dark empty well, its height, its position and its overall length, and replace each pointed arrow-like end with notched shoulders by one small gold diamond end cap about 126 px wide, a plain four-sided diamond with straight sides, the two diamonds exact mirror images of each other. Between the two diamond caps runs one plain straight horizontal middle about 456 px long where the thin gold line and every other line runs straight and parallel from cap to cap and nothing changes, smooth, flat-lit and completely even in brightness and colour, with zero pooled light or dark patches.
+
+Keep every outer and inner metal rim of both pieces crisp to its last edge row, with a crisp dark metal edge line between bright gold and the flat #FF00FF magenta background so there is no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the hollow dark iron border with clipped corner tips in the top row (x 235 to 1436, y 132 to 468) or its interior space, or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on the K17A take 1 raw canvas, 1672 x 941; order as painted: top, then bottom left, bottom right):
+1. plate.row:row [235, 132, 1202, 337]: standing at take 1 (frozen check 4 passes, top rail 976/51 = 19.137 against 18; its R5 top-rail fail is the cut's). The edit re-renders the whole sheet, so its pixels may move; it is named here as standing at take 1 whatever the edit does to it.
+2. bar.boss.dread:band [96, 606, 690, 189]: same outline, caps and six rivets; rims and well evened so check 10 can pass (take 1: 19/186 rows above grain on the 101/101 px cut, worst 19.247 dE against 6.572). Its 101/101 px cut passed check 11 at take 1 (1.876 dE).
+3. bar.escape.track:track [869, 612, 708, 182]: same box; two small mirrored gold diamond caps about 126 px wide in place of the 91/90 px arrow points, so the cutter can find cap endpoints inside its support window (take 1: 89/88 px candidates against 85.52) and score checks 5, 8 and 11. Plain middle about 708 - 2 x 126 = 456 px against 366 px ordered run (KIT-PARTS.md line 450).
+Ordered sizes (game/references/kit/KIT-PARTS.md line 172): bar.boss.dread:band 630x210, bar.escape.track:track 600x180, plate.row:row 1200x340. Take 1's returned sizes stand (dread 690x189, escape 708x182); the edit does not change them.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K17A Take 2 Raw - <W>x<H>.png" with the true size; and K17A_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the order as painted, each piece's box beside take 1's box, the count of changed pixels inside and outside the two changed boxes ([96, 606, 690, 189] and [869, 612, 708, 182]), the count of changed pixels inside the top-row border's box, whether its interior remains pure key, each new diamond cap's length and shape, the plain middle of both bottom pieces, raw OCR, what you saw at 1:1 (top border, surround rims and rivets at each end and in the middle, each diamond cap, channel middle, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+Drafter's notes for root (not sent):
+- Checklist point 2: the words carry no state word, no control or device name, no letter or numeral asked for (numbers are boxes and lengths), no vial. MEASURED (painter_ab, word search on K17A_t2_words.txt).
+- Checklist point 6: the surround half is the one edit that evens the middle. The escape-track half changes the end shape, which point 6 does not cover: it is a working pick of painter_ab, because the take 1 ends were not the shape ordered (K17A_t1.txt line 66) and no cut can score them (desk read line 7). UNKNOWN: whether root counts this as a second look of the same outline (LESSONS-TAKE1.md lines 24 and 25). PROPOSAL: allow it; the box stays the same.
+- UNKNOWN: whether an edit in place can redraw an end shape while keeping the box. If it comes back with arrow ends again, that is the take; the next step is root's.
+- Lesson 15 (ends by geometry): the diamond is given by width and shape, with the middle length stated.

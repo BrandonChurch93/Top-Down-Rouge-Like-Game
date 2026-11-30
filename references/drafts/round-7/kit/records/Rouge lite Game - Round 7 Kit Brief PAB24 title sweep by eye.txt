@@ -1,0 +1,13 @@
+From /root. Job 23 is closed; the dry run is as I need it. One change after your hash: I corrected one phrase in pick 50 of ROOT-PICKS-R7.md at the cutter's word, so the file is now 35,407 bytes, sha256 e436ec9c43bb17208ad3d7ce54510e97cfdd480d443fe3689d7ad44d500f3d3a. I change that one row in STAGE-PLAN-2E.md and .tsv and the byte totals in commit18_draft.txt myself and run stage7. You need do nothing there.
+
+Job 24: the game's title on Round 5 and Round 6 pictures, read by eye.
+
+Why: the game's title is Dusk Knight. Project Planner asks whether any picture made in Round 5, 6 or 7 shows ROUGELITE, ROGUELITE, DUSK NIGHT or any title other than DUSK KNIGHT. painter_ef's audit of the text records (r6/kit/TITLE-AUDIT.md) found no such fault written down, but no machine reading of the Round 5 and 6 pictures was ever saved, so what the pictures themselves show is UNKNOWN. You close that.
+
+Do, in this order:
+1. From the entries, list which Round 5 and Round 6 pictures are meant to show the game's title, or could: title screen, main menu, pause, loading, store or share cards, the app icon, credits, end-of-run screens; the groups UI and SC first. Sources: game/references/drafts/round-5/README.md and prompts/, game/references/drafts/round-6/README.md, LANDED.json and prompts/. Grep the prompt texts for title, logo, DUSK, KNIGHT, ROUGE, ROGUE.
+2. Open each such picture from clean/ and write what the title on it reads, letter for letter, and where it is. Enlarge a small title before you read it. Read only: never git show, git diff or git checkout a picture path, and change nothing under game/.
+3. As a net for the rest: run tesseract over every picture in round-5/clean, round-6/clean and round-6/extra, keep the raw output per picture under /dev/shm/pab24/ocr/, and list every picture whose output holds ROUGE, ROGUE, LITE, DUSK, NIGHT or KNIGHT (any case; also when split by a space or a line break). Open each listed picture that step 2 did not cover and write what it reads.
+4. Do not open anything under r6/kit/blind or any Round 7 kit picture: you may still be a blind seat.
+
+Write r6/kit/TITLE-SWEEP.md: one row per picture opened (file name, where the title is, what it reads letter for letter, right or wrong; and for a wrong one, whether the review page shows that picture as passed or with a fault: look for its code in the r5/review and r6/review JSONs), then the counts, the OCR hit list, and what stays UNKNOWN. Send me the counts and every wrong or doubtful title as soon as step 2 is done, before step 3 finishes; then again when step 3 is done. Label each line MEASURED, STATED or UNKNOWN.

@@ -1,0 +1,36 @@
+From /root. A second job for you, to do after the K08 take 2 edit is sent (do K08 first; send its tar before you start this one).
+
+K17A take 2: an edit of K17A take 1 in place that changes only the Dread surround at bottom left: its rims, thin gold line and well are evened. The row border in the top row and the narrow gold-lined channel at bottom right stand at take 1 and must not change. The order was drafted by painter_ab, cut down by root to the one piece, and read by root. One take. Your standing swaps apply and are logged. Send the same tar to knight_builder_a. After it, paint nothing more until I answer.
+
+The words are attached as K17A_t2_words_v2.txt (sha256 f36801ad1ed212f719f687dffb4a594e9779c5c19c59d06df3318f282cc0d7e4, 1,459 bytes), and the base picture is attached: check both sha256 before you call.
+
+Pictures to hand in (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K17A Take 1 Raw - 1672x941.png (sha256 58bd5f5c5b5ee5fc6afbfafb9931b407c8d9bdb905c77d1b746caa346b202ede; your own take 1; the base picture to edit in place)
+
+Boxes in raw px on the K17A take 1 raw canvas (1672 x 941), as [x, y, w, h], from your take 1 record:
+Changed:
+- bar.boss.dread:band, broad dark iron surround with rivet chevrons, bottom left: [96, 606, 690, 189]. Its bright rim streaks lie near rows y 610 to 618 and 780 to 784; its plain run between the rivets is x 165 to 713.
+Standing:
+- plate.row:row, hollow dark iron border with clipped corner tips, top row: [235, 132, 1202, 337], interior x 289..1381, y 184..414.
+- bar.escape.track:track, narrow gold-lined channel, bottom right: [869, 612, 708, 182].
+
+Settings (as take 1): the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY the tone and light of one piece, the broad dark iron surround at bottom left, keeping its outline exactly as it is.
+
+Bottom left, the broad dark iron surround with three brass rivets in a chevron at each end (x 96 to 785, y 606 to 794, 690 x 189 px): keep its exact outline, size and position, its two angled end caps, its six rivets and its empty dark well, and make its top and bottom rims, its thin gold line and its well smooth, flat-lit and completely even in brightness and colour from one rivet chevron to the other, with only very fine subtle metallic grain, zero bright rim streaks, zero pooled light or dark patches, zero shadow and zero vignetting.
+
+Keep every outer and inner metal rim of the surround crisp to its last edge row, with a crisp dark metal edge line between bright gold and the flat #FF00FF magenta background so there is no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the hollow dark iron border with clipped corner tips in the top row (x 235 to 1436, y 132 to 468) or its interior space, the narrow gold-lined channel at bottom right (x 869 to 1576, y 612 to 793), or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K17A Take 2 Raw - <W>x<H>.png" with the true size; and K17A_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the order as painted, each piece's box beside take 1's box, the count of changed pixels inside and outside the changed box [96, 606, 690, 189], the count of changed pixels inside the border's box and inside the channel's box [869, 612, 708, 182], whether the border's interior remains pure key, the surround's plain middle, raw OCR, what you saw at 1:1 (top border, surround rims and rivets at each end and in the middle, channel, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

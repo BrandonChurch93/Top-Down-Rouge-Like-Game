@@ -1,0 +1,1617 @@
+{
+  "standing_cut_sha256": "ffde185ef39d36f8d8870625f46873295646944d3a7c741b98b66eac3040c2ae",
+  "native_box": [
+    75,
+    356,
+    1598,
+    583
+  ],
+  "stock_cap": 137,
+  "native_run": 1249,
+  "end_contour_floor": [
+    73,
+    71
+  ],
+  "stud_floor": [
+    75,
+    77
+  ],
+  "search_domain_closed_px": [
+    77,
+    548
+  ],
+  "each_first_equal": {
+    "Computer": 137,
+    "iPad": 148,
+    "Upright Phone": 151,
+    "Sideways Phone": 151
+  },
+  "all_first_equal": 151,
+  "grain": {
+    "id": "fill.goldleaf",
+    "sha256": "f9980227a4dbe2ae194d72a0892e9e3c63ca4bd86be4d16cbb2b4c2bcce04ae9",
+    "gain": 0.35,
+    "pixels_per_pt": 2
+  },
+  "native_drift": {
+    "source_run_half_open": [
+      137,
+      1386
+    ],
+    "rows_total": 227,
+    "opaque_rows_measured": 134,
+    "rows_end_change_gt_own_grain": 35,
+    "largest_end_to_end_dE_row_and_its_grain": [
+      6.980864445189076,
+      66,
+      11.74984725117398
+    ],
+    "largest_slow_spread_dE_row_and_its_grain": [
+      36.939067829906996,
+      66,
+      11.74984725117398
+    ],
+    "grain_dE_p95_in_each_row_pooled": {
+      "n": 134,
+      "unknown": 0,
+      "median": 2.950818890365287,
+      "p95": 7.2509899758763305,
+      "greatest": 14.249089257218035
+    }
+  },
+  "results": {
+    "Upright Phone": {
+      "stock": {
+        "depth": 137,
+        "width": 675,
+        "height": 24,
+        "cap_px": 14,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              4,
+              9,
+              8,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 15,
+            "nearby_well_px": 45,
+            "contrast_median_dE": 25.092060089111328,
+            "contrast_max_dE": 47.84708786010742
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              667,
+              9,
+              671,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 15,
+            "nearby_well_px": 48,
+            "contrast_median_dE": 23.123626708984375,
+            "contrast_max_dE": 44.52396011352539
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.42290748898678415,
+            "laid_run_length_px": 647,
+            "strict_gold_rows": [],
+            "strict_gold_widths": [],
+            "warmest_output_row": 6,
+            "warmest_row_median_rgb": [
+              103.0,
+              91.0,
+              58.0
+            ],
+            "warmest_row_median_r_minus_b": 45.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 647,
+            "strict_gold_rows": [
+              17
+            ],
+            "strict_gold_widths": [
+              647
+            ],
+            "warmest_output_row": 17,
+            "warmest_row_median_rgb": [
+              132.0,
+              117.0,
+              77.0
+            ],
+            "warmest_row_median_r_minus_b": 55.0
+          }
+        ],
+        "check11": {
+          "use": "Upright Phone",
+          "case": "225 \u00d7 8",
+          "caps_output_px": [
+            14,
+            14
+          ],
+          "result": "FAIL",
+          "peaks_by_join": [
+            {
+              "x": 14,
+              "bands_complete": 3,
+              "peak": 3.2648167157428825
+            },
+            {
+              "x": 661,
+              "bands_complete": 3,
+              "peak": 23.617224508717747
+            }
+          ],
+          "peak": 23.617224508717747,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (216 pt) is laid from the row colours of its 1249 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 14,
+            "bands": [
+              {
+                "max_dE": 1.4015280083013197,
+                "columns": [
+                  8,
+                  9
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 3.2648167157428825,
+                "columns": [
+                  8,
+                  9
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 1.5857808465587837,
+                "columns": [
+                  9,
+                  10
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "join": 661,
+            "bands": [
+              {
+                "max_dE": 11.721586586651522,
+                "columns": [
+                  667,
+                  668
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 23.617224508717747,
+                "columns": [
+                  666,
+                  667
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 6.0405768020180215,
+                "columns": [
+                  667,
+                  668
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 0.8923495811842312,
+          "right": 1.049565972089888
+        },
+        "check10": {
+          "source_run_half_open": [
+            14,
+            661
+          ],
+          "rows_total": 24,
+          "opaque_rows_measured": 14,
+          "rows_end_change_gt_own_grain": 1,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            0.9748212739153632,
+            7,
+            0.8603140430783909
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.335670258087404,
+            17,
+            1.7756330311453878
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 14,
+            "unknown": 0,
+            "median": 0.8564842796355082,
+            "p95": 1.4875868318080319,
+            "greatest": 1.7756330311453878
+          }
+        }
+      },
+      "first_equal": {
+        "depth": 151,
+        "width": 675,
+        "height": 24,
+        "cap_px": 16,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              4,
+              9,
+              8,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 16,
+            "nearby_well_px": 46,
+            "contrast_median_dE": 23.357999801635742,
+            "contrast_max_dE": 46.45258712768555
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              667,
+              9,
+              671,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 16,
+            "nearby_well_px": 47,
+            "contrast_median_dE": 22.63326644897461,
+            "contrast_max_dE": 41.59960174560547
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.42290748898678415,
+            "laid_run_length_px": 643,
+            "strict_gold_rows": [],
+            "strict_gold_widths": [],
+            "warmest_output_row": 6,
+            "warmest_row_median_rgb": [
+              103.0,
+              91.0,
+              58.0
+            ],
+            "warmest_row_median_r_minus_b": 45.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 643,
+            "strict_gold_rows": [
+              17
+            ],
+            "strict_gold_widths": [
+              643
+            ],
+            "warmest_output_row": 17,
+            "warmest_row_median_rgb": [
+              132.0,
+              117.0,
+              77.0
+            ],
+            "warmest_row_median_r_minus_b": 55.0
+          }
+        ],
+        "check11": {
+          "use": "Upright Phone",
+          "case": "225 \u00d7 8",
+          "caps_output_px": [
+            16,
+            16
+          ],
+          "result": "PASS",
+          "peaks_by_join": [
+            {
+              "x": 16,
+              "bands_complete": 3,
+              "peak": 1.5160503773685623
+            },
+            {
+              "x": 659,
+              "bands_complete": 3,
+              "peak": 1.740456516631435
+            }
+          ],
+          "peak": 1.740456516631435,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (214 pt) is laid from the row colours of its 1221 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 16,
+            "bands": [
+              {
+                "max_dE": 1.4514286961494833,
+                "columns": [
+                  11,
+                  12
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 1.5160503773685623,
+                "columns": [
+                  12,
+                  13
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 1.114724411755646,
+                "columns": [
+                  15,
+                  16
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "join": 659,
+            "bands": [
+              {
+                "max_dE": 1.4945830643760596,
+                "columns": [
+                  660,
+                  661
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 1.740456516631435,
+                "columns": [
+                  665,
+                  666
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 1.244372485487355,
+                "columns": [
+                  660,
+                  661
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 1.114724411755646,
+          "right": 1.4819115638666596
+        },
+        "check10": {
+          "source_run_half_open": [
+            16,
+            659
+          ],
+          "rows_total": 24,
+          "opaque_rows_measured": 14,
+          "rows_end_change_gt_own_grain": 0,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            0.7787111816733903,
+            6,
+            1.2286295217650636
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.277549236024907,
+            17,
+            1.7740661026522964
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 14,
+            "unknown": 0,
+            "median": 0.8440834276800966,
+            "p95": 1.5108077517679215,
+            "greatest": 1.7740661026522964
+          }
+        }
+      }
+    },
+    "Sideways Phone": {
+      "stock": {
+        "depth": 137,
+        "width": 900,
+        "height": 24,
+        "cap_px": 14,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              4,
+              9,
+              8,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 15,
+            "nearby_well_px": 45,
+            "contrast_median_dE": 25.092060089111328,
+            "contrast_max_dE": 47.84708786010742
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              892,
+              9,
+              896,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 15,
+            "nearby_well_px": 48,
+            "contrast_median_dE": 23.123626708984375,
+            "contrast_max_dE": 44.52396011352539
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.42290748898678415,
+            "laid_run_length_px": 872,
+            "strict_gold_rows": [],
+            "strict_gold_widths": [],
+            "warmest_output_row": 6,
+            "warmest_row_median_rgb": [
+              103.0,
+              91.0,
+              58.0
+            ],
+            "warmest_row_median_r_minus_b": 45.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 872,
+            "strict_gold_rows": [
+              17
+            ],
+            "strict_gold_widths": [
+              872
+            ],
+            "warmest_output_row": 17,
+            "warmest_row_median_rgb": [
+              131.0,
+              116.0,
+              76.0
+            ],
+            "warmest_row_median_r_minus_b": 55.0
+          }
+        ],
+        "check11": {
+          "use": "Sideways Phone",
+          "case": "about 300 \u00d7 8",
+          "caps_output_px": [
+            14,
+            14
+          ],
+          "result": "FAIL",
+          "peaks_by_join": [
+            {
+              "x": 14,
+              "bands_complete": 3,
+              "peak": 3.2648167157428825
+            },
+            {
+              "x": 886,
+              "bands_complete": 3,
+              "peak": 23.617224508717747
+            }
+          ],
+          "peak": 23.617224508717747,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (291 pt) is laid from the row colours of its 1249 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 14,
+            "bands": [
+              {
+                "max_dE": 1.4015280083013197,
+                "columns": [
+                  8,
+                  9
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 3.2648167157428825,
+                "columns": [
+                  8,
+                  9
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 1.5857808465587837,
+                "columns": [
+                  9,
+                  10
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "join": 886,
+            "bands": [
+              {
+                "max_dE": 11.721586586651522,
+                "columns": [
+                  892,
+                  893
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 23.617224508717747,
+                "columns": [
+                  891,
+                  892
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 6.0405768020180215,
+                "columns": [
+                  892,
+                  893
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 1.2256303771575552,
+          "right": 1.2586866918684654
+        },
+        "check10": {
+          "source_run_half_open": [
+            14,
+            886
+          ],
+          "rows_total": 24,
+          "opaque_rows_measured": 14,
+          "rows_end_change_gt_own_grain": 0,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            0.739456036158419,
+            17,
+            1.6151819713524704
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.32961108944904,
+            17,
+            1.6151819713524704
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 14,
+            "unknown": 0,
+            "median": 0.83258451511965,
+            "p95": 1.508240674006684,
+            "greatest": 1.6151819713524704
+          }
+        }
+      },
+      "first_equal": {
+        "depth": 151,
+        "width": 900,
+        "height": 24,
+        "cap_px": 16,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              4,
+              9,
+              8,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 16,
+            "nearby_well_px": 46,
+            "contrast_median_dE": 23.357999801635742,
+            "contrast_max_dE": 46.45258712768555
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              892,
+              9,
+              896,
+              15
+            ],
+            "size": [
+              4,
+              6
+            ],
+            "covered_pixels": 16,
+            "nearby_well_px": 47,
+            "contrast_median_dE": 22.63326644897461,
+            "contrast_max_dE": 41.59960174560547
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.42290748898678415,
+            "laid_run_length_px": 868,
+            "strict_gold_rows": [],
+            "strict_gold_widths": [],
+            "warmest_output_row": 6,
+            "warmest_row_median_rgb": [
+              103.0,
+              91.0,
+              58.0
+            ],
+            "warmest_row_median_r_minus_b": 45.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 868,
+            "strict_gold_rows": [
+              17
+            ],
+            "strict_gold_widths": [
+              867
+            ],
+            "warmest_output_row": 17,
+            "warmest_row_median_rgb": [
+              131.0,
+              116.0,
+              76.0
+            ],
+            "warmest_row_median_r_minus_b": 55.0
+          }
+        ],
+        "check11": {
+          "use": "Sideways Phone",
+          "case": "about 300 \u00d7 8",
+          "caps_output_px": [
+            16,
+            16
+          ],
+          "result": "PASS",
+          "peaks_by_join": [
+            {
+              "x": 16,
+              "bands_complete": 3,
+              "peak": 1.5160503773685623
+            },
+            {
+              "x": 884,
+              "bands_complete": 3,
+              "peak": 1.740456516631435
+            }
+          ],
+          "peak": 1.740456516631435,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (289 pt) is laid from the row colours of its 1221 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 16,
+            "bands": [
+              {
+                "max_dE": 1.4514286961494833,
+                "columns": [
+                  11,
+                  12
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 1.5160503773685623,
+                "columns": [
+                  12,
+                  13
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 0.8574967949010768,
+                "columns": [
+                  10,
+                  11
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          },
+          {
+            "join": 884,
+            "bands": [
+              {
+                "max_dE": 1.4945830643760596,
+                "columns": [
+                  885,
+                  886
+                ],
+                "rows": [
+                  6,
+                  10
+                ]
+              },
+              {
+                "max_dE": 1.740456516631435,
+                "columns": [
+                  890,
+                  891
+                ],
+                "rows": [
+                  10,
+                  14
+                ]
+              },
+              {
+                "max_dE": 1.244372485487355,
+                "columns": [
+                  885,
+                  886
+                ],
+                "rows": [
+                  14,
+                  18
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 0.9970751714634729,
+          "right": 0.7259196878260405
+        },
+        "check10": {
+          "source_run_half_open": [
+            16,
+            884
+          ],
+          "rows_total": 24,
+          "opaque_rows_measured": 14,
+          "rows_end_change_gt_own_grain": 0,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            0.9662239331181351,
+            5,
+            1.4139244047645583
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.411339748744092,
+            17,
+            1.6506139034520257
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 14,
+            "unknown": 0,
+            "median": 0.845535846443883,
+            "p95": 1.4967657293051717,
+            "greatest": 1.6506139034520257
+          }
+        }
+      }
+    },
+    "iPad": {
+      "stock": {
+        "depth": 137,
+        "width": 1260,
+        "height": 30,
+        "cap_px": 18,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              5,
+              11,
+              10,
+              19
+            ],
+            "size": [
+              5,
+              8
+            ],
+            "covered_pixels": 25,
+            "nearby_well_px": 66,
+            "contrast_median_dE": 25.42655372619629,
+            "contrast_max_dE": 55.55412292480469
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              1250,
+              11,
+              1255,
+              19
+            ],
+            "size": [
+              5,
+              8
+            ],
+            "covered_pixels": 24,
+            "nearby_well_px": 66,
+            "contrast_median_dE": 22.93952178955078,
+            "contrast_max_dE": 57.60786056518555
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 1224,
+            "strict_gold_rows": [
+              8
+            ],
+            "strict_gold_widths": [
+              1058
+            ],
+            "warmest_output_row": 8,
+            "warmest_row_median_rgb": [
+              124.0,
+              102.0,
+              52.0
+            ],
+            "warmest_row_median_r_minus_b": 72.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.6607929515418502,
+            "laid_run_length_px": 1224,
+            "strict_gold_rows": [
+              21
+            ],
+            "strict_gold_widths": [
+              1224
+            ],
+            "warmest_output_row": 21,
+            "warmest_row_median_rgb": [
+              151.0,
+              125.0,
+              63.0
+            ],
+            "warmest_row_median_r_minus_b": 88.0
+          }
+        ],
+        "check11": {
+          "use": "iPad",
+          "case": "about 420 \u00d7 10",
+          "caps_output_px": [
+            18,
+            18
+          ],
+          "result": "FAIL",
+          "peaks_by_join": [
+            {
+              "x": 18,
+              "bands_complete": 3,
+              "peak": 1.795482415640336
+            },
+            {
+              "x": 1242,
+              "bands_complete": 3,
+              "peak": 2.2586911175541413
+            }
+          ],
+          "peak": 2.2586911175541413,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (408 pt) is laid from the row colours of its 1249 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 18,
+            "bands": [
+              {
+                "max_dE": 1.795482415640336,
+                "columns": [
+                  17,
+                  18
+                ],
+                "rows": [
+                  7,
+                  12
+                ]
+              },
+              {
+                "max_dE": 1.2928243458486164,
+                "columns": [
+                  15,
+                  16
+                ],
+                "rows": [
+                  12,
+                  17
+                ]
+              },
+              {
+                "max_dE": 1.3385577466817717,
+                "columns": [
+                  12,
+                  13
+                ],
+                "rows": [
+                  17,
+                  22
+                ]
+              }
+            ]
+          },
+          {
+            "join": 1242,
+            "bands": [
+              {
+                "max_dE": 1.8785659253419522,
+                "columns": [
+                  1241,
+                  1242
+                ],
+                "rows": [
+                  7,
+                  12
+                ]
+              },
+              {
+                "max_dE": 2.2586911175541413,
+                "columns": [
+                  1248,
+                  1249
+                ],
+                "rows": [
+                  12,
+                  17
+                ]
+              },
+              {
+                "max_dE": 1.4803267454621936,
+                "columns": [
+                  1241,
+                  1242
+                ],
+                "rows": [
+                  17,
+                  22
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 1.795482415640336,
+          "right": 1.8785659253419522
+        },
+        "check10": {
+          "source_run_half_open": [
+            18,
+            1242
+          ],
+          "rows_total": 30,
+          "opaque_rows_measured": 16,
+          "rows_end_change_gt_own_grain": 0,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            1.2853513993971464,
+            8,
+            1.5644766427923613
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.385827882277805,
+            21,
+            2.046353788196665
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 16,
+            "unknown": 0,
+            "median": 0.7992635318951037,
+            "p95": 1.6849459291434372,
+            "greatest": 2.046353788196665
+          }
+        }
+      },
+      "first_equal": {
+        "depth": 148,
+        "width": 1260,
+        "height": 30,
+        "cap_px": 20,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              5,
+              11,
+              10,
+              19
+            ],
+            "size": [
+              5,
+              8
+            ],
+            "covered_pixels": 26,
+            "nearby_well_px": 66,
+            "contrast_median_dE": 27.082847595214844,
+            "contrast_max_dE": 58.858097076416016
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              1250,
+              11,
+              1255,
+              19
+            ],
+            "size": [
+              5,
+              8
+            ],
+            "covered_pixels": 25,
+            "nearby_well_px": 69,
+            "contrast_median_dE": 26.32766342163086,
+            "contrast_max_dE": 57.36697769165039
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.5286343612334802,
+            "laid_run_length_px": 1220,
+            "strict_gold_rows": [
+              8
+            ],
+            "strict_gold_widths": [
+              1059
+            ],
+            "warmest_output_row": 8,
+            "warmest_row_median_rgb": [
+              124.0,
+              102.0,
+              52.0
+            ],
+            "warmest_row_median_r_minus_b": 72.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.6607929515418502,
+            "laid_run_length_px": 1220,
+            "strict_gold_rows": [
+              21
+            ],
+            "strict_gold_widths": [
+              1220
+            ],
+            "warmest_output_row": 21,
+            "warmest_row_median_rgb": [
+              151.0,
+              125.0,
+              63.0
+            ],
+            "warmest_row_median_r_minus_b": 88.0
+          }
+        ],
+        "check11": {
+          "use": "iPad",
+          "case": "about 420 \u00d7 10",
+          "caps_output_px": [
+            20,
+            20
+          ],
+          "result": "PASS",
+          "peaks_by_join": [
+            {
+              "x": 20,
+              "bands_complete": 3,
+              "peak": 1.4103294447952928
+            },
+            {
+              "x": 1240,
+              "bands_complete": 3,
+              "peak": 1.7553889767050224
+            }
+          ],
+          "peak": 1.7553889767050224,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (407 pt) is laid from the row colours of its 1227 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 20,
+            "bands": [
+              {
+                "max_dE": 1.2840708871448225,
+                "columns": [
+                  17,
+                  18
+                ],
+                "rows": [
+                  7,
+                  12
+                ]
+              },
+              {
+                "max_dE": 1.4103294447952928,
+                "columns": [
+                  16,
+                  17
+                ],
+                "rows": [
+                  12,
+                  17
+                ]
+              },
+              {
+                "max_dE": 1.2947143535697276,
+                "columns": [
+                  19,
+                  20
+                ],
+                "rows": [
+                  17,
+                  22
+                ]
+              }
+            ]
+          },
+          {
+            "join": 1240,
+            "bands": [
+              {
+                "max_dE": 1.7547343280960337,
+                "columns": [
+                  1239,
+                  1240
+                ],
+                "rows": [
+                  7,
+                  12
+                ]
+              },
+              {
+                "max_dE": 1.7553889767050224,
+                "columns": [
+                  1243,
+                  1244
+                ],
+                "rows": [
+                  12,
+                  17
+                ]
+              },
+              {
+                "max_dE": 1.348577216768225,
+                "columns": [
+                  1239,
+                  1240
+                ],
+                "rows": [
+                  17,
+                  22
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 1.2947143535697276,
+          "right": 1.7547343280960337
+        },
+        "check10": {
+          "source_run_half_open": [
+            20,
+            1240
+          ],
+          "rows_total": 30,
+          "opaque_rows_measured": 16,
+          "rows_end_change_gt_own_grain": 1,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            1.7375148139348324,
+            21,
+            2.008040688344871
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            4.4693372427675975,
+            21,
+            2.008040688344871
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 16,
+            "unknown": 0,
+            "median": 0.7996865838725951,
+            "p95": 1.6470797736196705,
+            "greatest": 2.008040688344871
+          }
+        }
+      }
+    },
+    "Computer": {
+      "stock": {
+        "depth": 137,
+        "width": 2280,
+        "height": 36,
+        "cap_px": 22,
+        "stud": [
+          {
+            "side": "left",
+            "dominant_cover_box": [
+              6,
+              13,
+              12,
+              23
+            ],
+            "size": [
+              6,
+              10
+            ],
+            "covered_pixels": 37,
+            "nearby_well_px": 87,
+            "contrast_median_dE": 22.434106826782227,
+            "contrast_max_dE": 66.87843322753906
+          },
+          {
+            "side": "right",
+            "dominant_cover_box": [
+              2268,
+              13,
+              2274,
+              23
+            ],
+            "size": [
+              6,
+              10
+            ],
+            "covered_pixels": 38,
+            "nearby_well_px": 89,
+            "contrast_median_dE": 26.03274154663086,
+            "contrast_max_dE": 58.13144302368164
+          }
+        ],
+        "gold_lines": [
+          {
+            "side": "top",
+            "native_rows": [
+              63,
+              67
+            ],
+            "projected_thickness_px": 0.6343612334801763,
+            "laid_run_length_px": 2236,
+            "strict_gold_rows": [
+              10
+            ],
+            "strict_gold_widths": [
+              2236
+            ],
+            "warmest_output_row": 10,
+            "warmest_row_median_rgb": [
+              138.0,
+              107.0,
+              49.0
+            ],
+            "warmest_row_median_r_minus_b": 89.0
+          },
+          {
+            "side": "bottom",
+            "native_rows": [
+              159,
+              164
+            ],
+            "projected_thickness_px": 0.7929515418502202,
+            "laid_run_length_px": 2236,
+            "strict_gold_rows": [
+              25
+            ],
+            "strict_gold_widths": [
+              2236
+            ],
+            "warmest_output_row": 25,
+            "warmest_row_median_rgb": [
+              165.0,
+              137.0,
+              66.0
+            ],
+            "warmest_row_median_r_minus_b": 99.0
+          }
+        ],
+        "check11": {
+          "use": "Computer",
+          "case": "about 760 \u00d7 12",
+          "caps_output_px": [
+            22,
+            22
+          ],
+          "result": "PASS",
+          "peaks_by_join": [
+            {
+              "x": 22,
+              "bands_complete": 3,
+              "peak": 1.658162723963198
+            },
+            {
+              "x": 2258,
+              "bands_complete": 3,
+              "peak": 1.2741444945293035
+            }
+          ],
+          "peak": 1.658162723963198,
+          "bands_complete": 6,
+          "internal_window": null,
+          "notes": [
+            "bar.escape.track: way 3: the run (745 pt) is laid from the row colours of its 1249 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+          ]
+        },
+        "check11_bands": [
+          {
+            "join": 22,
+            "bands": [
+              {
+                "max_dE": 1.4557940309980768,
+                "columns": [
+                  17,
+                  18
+                ],
+                "rows": [
+                  9,
+                  15
+                ]
+              },
+              {
+                "max_dE": 1.2351865850095194,
+                "columns": [
+                  19,
+                  20
+                ],
+                "rows": [
+                  15,
+                  21
+                ]
+              },
+              {
+                "max_dE": 1.658162723963198,
+                "columns": [
+                  21,
+                  22
+                ],
+                "rows": [
+                  21,
+                  27
+                ]
+              }
+            ]
+          },
+          {
+            "join": 2258,
+            "bands": [
+              {
+                "max_dE": 1.1142981757162995,
+                "columns": [
+                  2258,
+                  2259
+                ],
+                "rows": [
+                  9,
+                  15
+                ]
+              },
+              {
+                "max_dE": 1.2741444945293035,
+                "columns": [
+                  2260,
+                  2261
+                ],
+                "rows": [
+                  15,
+                  21
+                ]
+              },
+              {
+                "max_dE": 1.2712350663748224,
+                "columns": [
+                  2257,
+                  2258
+                ],
+                "rows": [
+                  21,
+                  27
+                ]
+              }
+            ]
+          }
+        ],
+        "immediate_join_peak": {
+          "left": 1.658162723963198,
+          "right": 1.2712350663748224
+        },
+        "check10": {
+          "source_run_half_open": [
+            22,
+            2258
+          ],
+          "rows_total": 36,
+          "opaque_rows_measured": 20,
+          "rows_end_change_gt_own_grain": 4,
+          "largest_end_to_end_dE_row_and_its_grain": [
+            2.350555205773549,
+            8,
+            1.6492628763692516
+          ],
+          "largest_slow_spread_dE_row_and_its_grain": [
+            5.660428562592618,
+            10,
+            1.6229481011690243
+          ],
+          "grain_dE_p95_in_each_row_pooled": {
+            "n": 20,
+            "unknown": 0,
+            "median": 0.8080550955568366,
+            "p95": 1.6660506461538584,
+            "greatest": 1.9850182720613827
+          }
+        }
+      }
+    }
+  }
+}

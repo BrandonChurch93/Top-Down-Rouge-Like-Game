@@ -1,0 +1,30 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "section.strip.iron",
+   "shape": "cutrect",
+   "box": [
+    48,
+    192,
+    1576,
+    182
+   ],
+   "cut": 40
+  },
+  {
+   "name": "section.strip.gold",
+   "shape": "cutrect",
+   "box": [
+    48,
+    566,
+    1576,
+    182
+   ],
+   "cut": 40
+  }
+ ]
+}

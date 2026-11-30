@@ -1,0 +1,19 @@
+{
+ "canvas": [
+  2172,
+  724
+ ],
+ "pieces": [
+  {
+   "name": "stepper.plate:plate",
+   "shape": "cutrect",
+   "box": [
+    48,
+    244,
+    2076,
+    236
+   ],
+   "cut": 40
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+K17C take 1 - bar.escape.track:track alone - record (look_developer_a)
+MEASURED: returned 1672 x 941, opaque RGB. The outline matches the guide's diamonds (IoU 0.991), but the ends read as arrow points on the channel: the dark well and the one thin gold line run on into each point, so there is no separate diamond with its own gold edge.
+STATED: root's order: one take, a new picture of the one piece; no swaps needed or made.
+MEASURED: the words file K17C_t1_words_r2.txt (2773 bytes, sha256 b7eb0cf26d911b0df7fabf7e8731f522010005c4e0f77f7baba050cc073ddb8f, ASCII, one final newline) matches the mail's words character for character. Painted from the file.
+MEASURED: banned-word grep clean. Words sent = the file with its final newline dropped (2772 chars, md5 d9ea77a45e1157fac38dbaae3b7a5f6a), in K17C_t1_prompt.txt; the file as ordered is K17C_t1_prompt_as_ordered.txt.
+MEASURED: full words sent: K17C_t1_prompt.txt in this tar.
+MEASURED: pictures handed in, in order, sha256 checked before the call and matching: 1 Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af); 2 Rouge lite Game - Round 7 Kit K17A Take 1 Escape Track Middle Crop - 488x182.png (3c4c76cd2ca7ee0f384f8ae8ea791e73e123ea596107e854c92df98f18bb624f); 3 Rouge lite Game - Round 7 Kit K17C Take 1 Layout Guide - 1672x941.png (d93baed75aba52d53ce4b2b3949794771487dc183aac767cbb2ddd9b9ac4a045).
+STATED: generator: house image generator, default model (model argument left out); aspect_ratio 16:9, background opaque.
+MEASURED: clock 10:24:13 MT before; call 10:24:23 MT; returned by 10:24:48 MT. Failed calls: 0.
+MEASURED: size asked 1672 x 941 (16:9); returned 1672 x 941. Raw untouched: md5 4695206a5d617bc9cf71e975d3e0cc3e, sha256 0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0.
+MEASURED: key (median of top 30 rows) RGB (251,4,249). Far key mean (250.93,4.27,249.57), sd (0.66,0.78,0.63), min (237,2,239), max (254,36,252).
+MEASURED: 8x8 corner means (248.5,5.0,249.8) (251.8,7.0,250.6) (250.1,5.9,249.2) (251.2,7.1,250.6); spread (3.3,2.1,1.4).
+MEASURED: pieces (|RGB-key| sum >60): 1 (207,224 px), no specks, no holes. Order as painted: 1 bar.escape.track:track.
+MEASURED: box [75, 355, 1523, 229] (x 75-1597, y 355-583) beside the guide's [76, 355, 1520, 230]: left -1, right +1, top 0, bottom -1. IoU 0.9913 (guide px not painted 32; painted px outside the guide 1,763).
+MEASURED: channel height 136 px (rows 402-537, median over cols 600-1099) against 134. Diamonds' height 229 at x 124 (left) and 228 at x 1547 (right) against 230. Each diamond rises from the channel at a 45-degree slope on both sides, as the guide.
+MEASURED: end length, tip to the first column back at the channel's height: left 70 (x 75-145), right 70 (x 1527-1597), against about 68.
+MEASURED: L-R mirror (filled outline against its mirror about the box centre): 96 px differ of 207,224 (0.05%). End brightness (mean L over the outer 70 columns): left 65.7, right 64.3, difference 1.3.
+MEASURED: inside build at the centre column x 800: dark edge row; pale silver rim rows about 401-409; dark; gold line rows 419-424; dark edge; the well from about 426 to 513; gold line rows 515-520; dark; iron rim about 522-535; then the key. At the ends the gold line bends round the point (row 470 has gold at x 87-90) and the well runs into the point, with no line between channel and diamond.
+MEASURED: plain middle, x 150-1521, L tenths: top rim rows 404-412 range 6.1 (slow 31-px range 25.40); top gold line range 3.6 (slow 17.48); well rows 440-500 range 0.8 (slow 4.07), mean RGB (38.7,38.4,34.1); bottom gold line range 2.9 (slow 10.14); bottom rim rows 527-535 range 9.1 (slow 23.18).
+MEASURED: plain run, marks test (column mean over the channel rows, departure >8 L from a 31-px median): 0 departures; longest run x 131-1541 = 1411 px (asked about 1384).
+MEASURED: plain run, stricter profile test (9 x 9 smoothed column against the middle's profile, under 20 L): x 1107-1520 = 414 px. It breaks at 74 columns in 13 clusters (x 257-273, 285, 289-293, 362-369, 486-489, 598-610, 712-730, 1087-1106), each a darker patch, 20-24 L, on the outer iron rims at rows 408 and 527-529. At 12 L: 70 px.
+MEASURED: magenta or purple-cast px inside the outline (R and B over G+40, B >90): 0 at 2 px in and 0 at 4 px in. Guide grey 5x5: 0.
+MEASURED: raw OCR (tesseract --psm 11, whole raw): no hits.
+MEASURED (1:1 view, K17C_t1_view_1to1_panels.png, made from a copy). Top row: left end, middle near the left end, centre, middle near the right end, right end, key top-left corner. Bottom row: the guide's left and right ends, for comparison.
+- Each end: a pointed diamond outline with notched shoulders; the iron rim and the single gold line follow the point, and the dark well fills it. It reads as an arrow point rather than a separate small diamond.
+- Middle: straight parallel rims, with a pale silver upper rim and a darker lower rim. There is faint mottling on the rims and an even thin gold line top and bottom.
+- Well: flat dark and blank.
+- Key: flat, with no halo or shadow.
+STATED (my read): what did not work in the words: "one small diamond at each end ... dark iron with a thin gold line round their edge" and "the channel itself has no arrow point". The guide's merged outline was followed exactly, and the generator then ran the channel's gold line and well into it as an arrow head. A guide that draws the diamond as its own shape (a gap or seam where it meets the channel) may be needed.
+UNKNOWN: whether the cutter and spec accept this outline as "small diamond ends", and whether the rim patches fail check 10 at the cutter's depth.

@@ -1,0 +1,15 @@
+From /root. Packet G is filed: the seat tar in the inbox; the key, the scoring sheet, the record and the record tar apart from it, where no seat reads. Thank you. Your four working picks (one lay per shared size, floor.iron on every card, a 6 dE step, the fold at the plate's middle) stand as working picks, and the leak (control cards longer than any use) goes in the report as you wrote it.
+
+Seated: horse_builder_a and horse_builder_b, as two seats scored apart, each with the seat tar only. One fix to the way of looking, the same for both, to go in your record: plain crops by code, 768 px wide and the card's full height, each overlapping the one before by 100 px (0, 668, 1336 and so on), the last moved in to end on the right edge; places given in top-ruler px as tile offset plus place in the tile; the form says "viewed in 768 px tiles as my viewer opened them; no resize by me; whether the viewer resamples a tile is UNKNOWN". painter_cd is the third seat once its Packet F forms are in.
+
+horse_builder_a's Part 1 is attached (locked 08:49:13 MT by its own clock). Score it against the key now, apart, by your sheet as written; its Part 2 and horse_builder_b's forms follow as they come. Send me each score as a short message plus a file.
+
+Next job, while the forms come: Packet H, the plates that were cut or cut again after Packet G was laid. Same recipe as G (the frozen compose.py unedited, sideways phone at 3 px per pt, floor.iron ground, one lay per shared size, the same form and way of looking, a scoring sheet written before any form), with its own seed, its own planted places, and no-join and planted controls again so each seat is proved inside this packet too. Pieces and cuts (root's working picks; the caps are in each tar's second-cut record, read them by code from the caps or slice fields only, as before):
+- header.plate, K02A take 1, caps 89/89 px.
+- plate.stat, K09A take 3, caps 54/54 px.
+- the gold section strip, K03C take 1, caps 150/150 px (G laid it at 108/105; H is the second cut).
+- chip unselected and chip selected, K09 take 2, at the shared caps 62/63 px.
+- button small iron, K14 take 1, caps 55/55 px.
+- ribbon.red, K19A take 1, caps 122/122 px (green key; the cut is already keyed).
+- banner.danger, K19B take 1, twice: caps 102/102 px and caps 164/164 px, the same uses for both, so the two cuts can be set against each other in the score (never side by side on one card).
+Uses: every named use in each Desk Note's table (and the spec's uses for the chips), each laid once. Where a tar lacks the cut files you need, say which and lay nothing for that piece; do not rebuild a cut yourself. K17A, K17B and K20 are being read now; I send their tars when they come, and you tell me when the list is frozen. Deliver as for G: seat tar, key, scoring sheet, record. Nothing pushed.

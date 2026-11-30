@@ -1,0 +1,39 @@
+KBB20, from root, 11:56 AM MT, Mon Nov 30, 2026. To knight_builder_b.
+
+KBB19 items 2 and 3 are received and filed (desk note 811025e0..., record tar 53aae70e...). They are held out of the repo because they name cards. Thank you for the disk work and for the correction on the searched cut.
+
+RULED FROM IT (root's working picks, open to Project Planner; the whole text is pick 65 in the attached ROOT-PICKS-R7.md, sha256 f4e8f5bb3bb416d2d0920a56a7251aa1f1495191e2e6df7d4d73267373c463c0):
+- The gold card frame's top rail cannot be laid by way 4 from a speck-free stretch (177 against 357 to 487). Its fault stays: painted specks repeat along its top rail under way 4. Its bottom, left and right rails lay no speck twice.
+- The text field's left near is no longer counted as seen. It is written as: two proved seats marked a break near a join, both unsure and outside the tight window; not found by measure; what they saw is UNKNOWN.
+- ROOT-PICKS-R7.md no longer names a card number, a pixel place on a card or a lay period in card pixels of Packets I and I-T. Keep it that way in anything you write that is not a key: say "the gold card frame's top rail", not the card.
+
+KBB20: way 3 lays of card.frame.gold beside its way 4 lays. Plates to look at and to measure. Not a packet, no seat, no painting, no change to any picture file.
+
+Why: KIT-PARTS.md, section 8, way 4: "the edges go to way 3 if a repeat can be seen". A seat named the repeat on the gold top and you measured it. On the panel frame way 3 changed the metal's look (pick 3), and in Packet I part 1 your way 3 rails took floor.iron's grain (gap 20). So root wants way 3 and way 4 of this one border side by side, measured, before anything is proposed to Project Planner. Which lay is used is Project Planner's to rule.
+
+1. The piece: the K07 take 2 revision 5 cut of card.frame.gold that you laid in Packet I part 2. MEASURED by root on its copy: 695 x 697, RGBA, sha256 80cb5af134c5506f41b89b1d80db800b86ebd32a02772c35459f731b887baef9, the hash in your part 2 record. Slices as in that record (left 43, top 45, right 52, bottom 45). Say so if yours differs.
+
+2. Sizes, scale and ground: the five uses you laid in part 2 (361x96, 361x160, 400x120, 520x200, 640x220), at 3 px per unit, ground floor.iron, as in part 2.
+
+3. Three lays of each size:
+   - W4: your way 4 lay of part 2, unchanged (lay it again from the same tool and settings; say if it is not byte for byte your part 2 frame).
+   - W3-iron: your way 3 tool as it stands (tool_kbb_R3, as in Packet I), with the grain it takes now.
+   - W3-gold: the same tool with the grain taken from the attached fill.goldleaf cut in place of floor.iron, and nothing else changed. Section 8 words way 3 as "multiplies in the grain of the matching field at low strength"; for a gold rail root's working pick for the matching field is fill.goldleaf (the spec names it for the divider, the scroll thumb and the escape track, and names none for a border sent to way 3 by check 13). The attached file is the K28 take 2 cut: fill.goldleaf.webp, 1523 x 990, sha256 f9980227a4dbe2ae194d72a0892e9e3c63ca4bd86be4d16cbb2b4c2bcce04ae9. Cropped, never stretched or tiled. Strength by your tool's own rule; state the number it comes to and the crop. If the change is more than data, say in the note which lines changed.
+   The four painted corners are kept as they are in all three.
+
+4. Pictures. For each size one side by side picture at one picture pixel to one screen pixel: W4, W3-iron, W3-gold, left to right, each named by a label laid by code outside the cards. House names, for example "Rouge lite Game - Round 7 Kit K07 Gold Card Frame Way 4 and Way 3 Side by Side 640x220 pt - <w>x<h>.png". Also each of the fifteen lays alone as RGBA before the ground, as PNG.
+
+5. Measures, on every lay, labelled MEASURED, in one table per size:
+   a. check 10's ratio on the two way 3 lays, as in your part 1 tables (lines over, ties, worst ratio);
+   b. the step at each of the eight corner joins against the no-join baseline of the same rail (your part 2 baseline);
+   c. your KBB18 speck rule along each rail, numbers unchanged: the specks found, and how many times each returns;
+   d. the mean L*, a*, b* of each rail's band against the painted corner beside it (does the laid rail read as another metal);
+   e. the inner edge of each rail: whether the thin lines along it survive the median as lines (their colour along the laid run against the painted run), and what becomes of the broken dark dashes that sit on the top rail's inner edge in the painting.
+
+6. Your own 1:1 look at 640x220 and at 361x96, in a few plain lines, marked as your look and not blind.
+
+7. A desk note with what you did, what you chose and why, and what you could not do; the scripts in a record tar. These plates say which side is which, so they are not blind material and may land in the repo: keep card numbers, card places and keys of Packets I, I-T and J out of the note and out of the file names.
+
+Bounds: no new packet and nothing to a seat; outputs under 60 MB in all; if your disk falls under 150 MB free, stop and tell root. If your tool cannot make way 3 for this border as section 8 words it, do not improvise a different lay: say what is missing.
+
+Send to root as attachments: the five side by side pictures, the fifteen lays (a tar is fine), the desk note and the record tar.

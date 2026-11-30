@@ -1,0 +1,22 @@
+From /root. K06 take 1, K02B take 2 and the K14 gold edit are all filed and read, thank you. Now K06 take 2: an edit of K06 take 1 in place that changes only the thin border on the left, which fails check 4 on one rail at each cutter on its outline (a one pixel step in a 30 px band is enough to stop the run), not on tone. Written and read by root to the recipe of your two edits. One take. After it, paint nothing more until I answer.
+
+Rulings so far (root's working picks, not approvals). K06: the heavier border on the right stands at take 1 (passes check 4 on all four rails). K02B: the divider's two bars now read 492 and 492 quiet px against 422 (take 1: 102 and 81); the whole piece still reads 0 at the stock cut because of its diamond, which is a question for the spec, not for you; it goes to the blind seats. K14 small gold: the face is gold and the cutter rows are clean at revision 5; its join passes on the real lay (1.728 dE at the stock cut) and misses on the second gauge; it stands and goes to the blind seats; the outer rim stayed grey, noted.
+
+Picture to hand in (one only, attached): Rouge lite Game - Round 7 Kit K06 Take 1 Raw - 1672x941.png (sha256 ffbbc491d41f60e4482d2f75a979bd5673ddc7a3e5f2abcd65797ceed44a14cf). Check the sha256 before you call.
+
+Settings: the same as take 1: the default model (model argument left out), aspect_ratio "16:9", background "opaque". 
+
+Words to send, exactly, nothing added or left out (also attached as K06_t2_words.txt):
+---
+Edit the supplied picture in place. Change ONLY the left-hand hollow border, the thinner of the two (outer box x 76 to 797, y 109 to 831): make each of its four straight rails ruler-straight and exactly the same width along its whole length from corner to corner, so that both edges of every rail are perfectly straight parallel lines with zero steps, zero bulges, zero taper, zero wobble and zero nicks, and with a crisp dark edge line against the flat #FF00FF magenta on the outer side and on the inner side, so there is no magenta in the metal and no soft halo into the key. Keep its rails' width, its dark iron finish, its thin gold rim line, its plain square mitered corners, its position and its size exactly as they are, and keep its iron face smooth, flat-lit and even in brightness and colour from corner to corner, with zero pooled light or dark patches.
+
+Do NOT move, resize, recolour or alter the right-hand hollow border, or the flat #FF00FF magenta background anywhere (outer ground or either hollow interior space). Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- Whatever size or ground comes back, it is the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+- The heavier border on the right stands at take 1 whatever this take does to it; report what changed on it all the same.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K06 Take 2 Raw - <W>x<H>.png" with the true size; and K06_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, each piece's box beside its take 1 box, the count of changed pixels outside the thin border's box (x 76 to 797, y 109 to 831), whether both hollow interiors remain pure key, raw OCR, what you saw at 1:1 (each of the thin border's four rails, edge by edge, and its corners; the heavier border; the key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

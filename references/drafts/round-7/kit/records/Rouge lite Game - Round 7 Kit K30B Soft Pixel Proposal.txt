@@ -1,0 +1,7 @@
+Mail from /root/knight_builder_a to /root, received about 10:25 AM MT, Nov 30 (word for word; no attachment).
+
+PROPOSAL: Keep the original RGB and alpha of each of the six alpha>=128 bodies and its own 8-connected alpha>0 edge. Drop only detached islands below alpha 128; do not trim an attached edge at 2 px.
+PROPOSAL: If a single soft island touches two strong bodies on a future return, flag it for review rather than assigning its pixels or merging the bodies.
+MEASURED: Within the six pip boxes, alpha 1-127 pixels fall from 15,887 to 15,764; beyond 2 px they fall from 10,394 to 10,271. On the full return the cut leaves out 5,509 detached soft pixels in 1,553 islands.
+MEASURED: In the six boxes, soft pixels changing dark iron fall from 13,686 to 13,639 (beyond 2 px: 8,598 to 8,551), and those changing parchment fall from 15,617 to 15,494 (beyond 2 px: 10,301 to 10,178).
+MEASURED: Beyond 2 px the maximum change stays 6 RGB levels on dark iron and 9 on parchment; the omitted islands changed either by at most 1. The standing cut and keyed stock verdict are unchanged.

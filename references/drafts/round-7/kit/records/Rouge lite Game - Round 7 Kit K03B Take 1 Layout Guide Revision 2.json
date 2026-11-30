@@ -1,0 +1,30 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "node.badge",
+   "shape": "circle",
+   "box": [
+    396,
+    350,
+    240,
+    240
+   ]
+  },
+  {
+   "name": "timer.flourish",
+   "shape": "sparkle",
+   "box": [
+    908,
+    362,
+    368,
+    216
+   ],
+   "star": 130,
+   "tail": 22
+  }
+ ]
+}

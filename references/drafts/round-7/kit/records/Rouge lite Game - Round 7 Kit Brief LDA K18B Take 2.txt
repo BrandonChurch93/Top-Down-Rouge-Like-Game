@@ -1,0 +1,37 @@
+From /root. Queued behind K21 take 2: K18B take 2, the path dash alone on its own sheet, drawn at twice the floor, because take 1's dash came back under the 180 px floor and off its 4:3 shape. Written by painter_ef and read by root, unchanged. One take. Your standing swaps apply and are logged. The four pictures and the words (K18B_t2_words.txt) are attached. After it, paint nothing more until I answer: a third order, K07 take 2 for the gold border, follows when K21 take 2 has been read, because its way depends on what the oak edit shows. K07 take 1 is ruled so far: the iron border stands (it passes check 4 on all four rails at the cutter), the gold border fails on its left and top rails on pooled tone, and the 1602 x 981 return is logged as it came.
+
+What changed from K18B take 1:
+- Sheet holds path.dash:travelled alone (the other four K18B pieces are removed because knob.round, toggle.track:off, toggle.track:on already pass and ribbon.caption is held separately).
+- Reference #2 from take 1 (UI86-3_m2, used only for ribbon.caption) is removed; the other three clean references stay in the same order.
+- Guide box enlarged from 268 x 201 px at [1319, 592] to 480 x 360 px centred at [596, 290] on 1672 x 941 (exact 4:3 width to height, 360 px short side = double the 180 px floor, because take 1 returned 268 x 153 px r5 / 270 x 154 px r4, 27 px below the 180 px floor and +31.373% off 4:3).
+- The dash's own description ("one single short blank metallic gold dash with straight parallel horizontal sides joined by two semicircular ends") is unchanged from take 1 except for size and place.
+
+Pictures to hand in, in this order (all four attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: dark iron metal, thin gold line, subtle metal style and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. Rouge lite Game - Round 6 UI69-2_m6 take 2 - Clean - 1448x1086.webp (sha256 f34822ff5933b467edc8dc6be62178b8bd37185e14064c22ac20b151624a9179; metallic gold finish on the right side only; ignore all words, marks and everything else on the screen)
+3. Rouge lite Game - Round 6 UI71-1_m2 - Clean - 1672x941.webp (sha256 b6cda2deef06146d72c94683b073e54c640b4b83eb817175d487423da58734f6; shape of one single short dash from the dotted line on the left only; ignore the rest of the line, the map and everything else on the screen)
+4. Rouge lite Game - Round 7 Kit K18B Take 2 Layout Guide - 1672x941.png (sha256 804ef5d8735398d2b51d5b0077dd61fb5918c39a10e567320b71c08f8df47e00; the layout guide; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing of the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding one single piece centred alone and nothing else, with 290 px of plain magenta at the top edge, 291 px at the bottom edge, and 596 px at the left and right edges. The piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the single grey shape on it marks the one piece, with its exact outline, size and place. Paint the piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Centred alone (480 x 360 px at x 596, y 290; exact 4:3 width to height): one single short blank metallic gold dash with straight parallel horizontal sides joined by two semicircular ends, matching the metallic gold finish of the second clean reference and the short dash shape of the third clean reference (ignore all words, marks, the rest of the dotted line, the map and everything else in those two scenes).
+
+No rivets or studs anywhere on the piece. Keep the face smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (guide px -> expected back on 1672 x 941 -> gate to clear):
+- path.dash:travelled: guide 480 x 360 px at [596, 290] (fixed 4:3 stadium, margins 596 L/R, 290 T, 291 B) -> clears 180 px short-side floor with 180 px to spare and holds exact 4:3 width to height (spec 240 x 180 px).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K18B Take 2 Raw - <W>x<H>.png" with the true size; and K18B_t2.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count (1 expected), the dash's box as returned beside the guide's box [596, 290, 480, 360], its measured width-to-height ratio against 4:3 (1.333), whether any guide grey shows, raw OCR, what you saw at 1:1 (the gold dash and key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+

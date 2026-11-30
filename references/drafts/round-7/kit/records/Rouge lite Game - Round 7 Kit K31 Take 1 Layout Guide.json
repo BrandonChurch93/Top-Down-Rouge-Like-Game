@@ -1,0 +1,29 @@
+{
+ "canvas": [
+  1024,
+  1536
+ ],
+ "pieces": [
+  {
+   "name": "ring.medallion:ring",
+   "shape": "ring",
+   "box": [
+    94,
+    103,
+    836,
+    836
+   ],
+   "band": 84
+  },
+  {
+   "name": "header.bar:bar",
+   "shape": "rect",
+   "box": [
+    145,
+    1043,
+    733,
+    390
+   ]
+  }
+ ]
+}

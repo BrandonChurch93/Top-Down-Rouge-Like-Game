@@ -1,0 +1,38 @@
+From /root. A queued order, so you never wait for me: K02B take 1, three pieces on one 16:9 sheet. Start it as soon as your K14 take 1 tar is sent, whatever size that take came back at. One take. The order was written by painter_ef and read by root; root changed three phrases.
+
+Pictures to hand in, in this order (all four attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: dark iron metal, thin gold line, subtle metal style and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. Rouge lite Game - Round 6 UI59-3_m1 - Clean - 851x1847.webp (sha256 79d954d0f42e2f3df3e6f4f4a5ed57580963f45ccbe67d11843c9ee7c0004c58; look of the thin gold horizontal rule with small centre diamond under EVOLUTION and under the card names only, for the top piece; ignore all words, plates, wax seal, laurels and cards)
+3. Rouge lite Game - Round 6 UI70-2 - Clean - 1448x1086.webp (sha256 22c7c4c0f6414fa466eb5f227c2837aaf719130c4581e4caaf64bb7ec02537ab; dark iron rim, thin gold line and corner weight of the small dark plate under BLACKWOOD WEALD only, for the bottom-left hollow border and bottom-right pointed tab; ignore the hanging chains, words, banners, map and everything else)
+4. Rouge lite Game - Round 7 Kit K02B Take 1 Layout Guide - 1672x941.png (sha256 b40e3674065c5a21c44a8b08743715449a1e1f97626ce6288089be652c874b6f; the layout guide; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding three separate pieces and nothing else, with 135 px of plain magenta at the top and bottom edges, 136 px left and right of the top piece, 135 px between the top row and the bottom row, and 224 px left, 224 px between pieces, and 224 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row (1400 x 216 px at x 136, y 135): one thin straight metallic gold rule with a centre diamond like the thin gold line with small centre diamond in the second clean reference (ignore all words, plates and everything else there). The straight bar is 28 px high centred vertically in the 216 px height; each end is about 104 px long and narrows evenly to a crisp point, both ends exact mirror images. At its exact middle sits a metallic gold diamond (a square turned 45 degrees, 216 px from point to point across and 216 px from top point to bottom point). On each side of the diamond runs one plain straight stretch of gold bar about 488 px long where every edge runs straight and parallel and tone stays completely even from end to end. No rivets or studs anywhere.
+
+Bottom row, left (760 x 320 px at x 224, y 486): one hollow dark iron rectangular border with a thin gold inner line, matching the rim and corner weight of the small dark plate in the third clean reference (ignore its hanging chains, words and solid face). Its four matching 90-degree mitered corners are each about 60 px square, joined by straight even plain top and bottom rails about 640 px long and straight even plain left and right rails about 200 px long, with no rivets or studs anywhere. The entire interior opening inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Bottom row, right (240 x 216 px at x 1208, y 538; exact 10:9 width to height): one blank dark iron downward-pointing tapered wedge in the same dark iron and thin gold inner line as the bottom-left border, with no rivets or studs anywhere. Its flat top edge spans the full 240 px width and its sides taper straight down to a flat horizontal bottom tip 36 px wide at 216 px below.
+
+Across all three pieces, keep every plain bar, rail and face smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near corners or ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. Every face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sums (guide px -> expected back on 1602 x 981 by lessons 3 to 6 -> gate to clear):
+- divider:divider: guide 1400 x 216 px (bar 28, tips 104 each, diamond 216, two plain runs 488 px each; way 3) -> expected back ~1341 x 199-217 px (each plain run ~468 px) -> clears 180 px short-side floor (199 >= 180) and way 3 plain run >= max(360, 2 x height) (468 >= 434 at 217 px height).
+- tooltip:plate: guide 760 x 320 px (band 60, plain rails 640 / 200 px; way 4 hollow border) -> expected back ~728 x 294-322 px -> clears 180 px short-side floor (294 >= 180).
+- tooltip:pointer: guide 240 x 216 px (fixed 10:9, flat bottom tip 36 px) -> expected back ~261-278 x 239-255 px (small piece grows +8.6-15.7% W, +10.5-18% H) -> clears 180 px short-side floor and 60 px largest screen use; 224 px gap absorbs growth.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981) or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K02B Take 1 Raw - <W>x<H>.png" with the true size; and K02B_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right, top to bottom), each piece's box as returned beside the guide's box, for divider:divider the plain run on each side of the diamond against max(360, 2 x height), whether tooltip:plate's interior is pure key, which way tooltip:pointer points, whether any guide grey shows, raw OCR, what you saw at 1:1 (one line per piece plus key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+Send the same tar to knight_builder_a. After this take, paint nothing more until I answer.

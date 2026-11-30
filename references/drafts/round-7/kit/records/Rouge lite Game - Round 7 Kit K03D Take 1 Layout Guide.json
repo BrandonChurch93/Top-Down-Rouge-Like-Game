@@ -1,0 +1,19 @@
+{
+ "canvas": [
+  941,
+  1672
+ ],
+ "pieces": [
+  {
+   "name": "bar.boss.notch",
+   "shape": "post",
+   "box": [
+    370,
+    286,
+    200,
+    1100
+   ],
+   "shaft": 130
+  }
+ ]
+}

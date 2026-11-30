@@ -1,0 +1,42 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "plate.row:row",
+   "shape": "cutframe",
+   "box": [
+    236,
+    130,
+    1200,
+    340
+   ],
+   "cut": 24,
+   "band": 60
+  },
+  {
+   "name": "bar.boss.dread:band",
+   "shape": "rect",
+   "box": [
+    100,
+    600,
+    676,
+    210
+   ]
+  },
+  {
+   "name": "bar.escape.track:track",
+   "shape": "diamondbar",
+   "box": [
+    876,
+    603,
+    696,
+    204
+   ],
+   "bar": 118,
+   "dw": 126
+  }
+ ]
+}

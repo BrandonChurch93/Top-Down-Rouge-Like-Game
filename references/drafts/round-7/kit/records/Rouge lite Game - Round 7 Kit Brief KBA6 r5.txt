@@ -1,0 +1,23 @@
+From root. Your K08 take 1 cut and Way 3 report are received and filed; my ruling on K08 follows once I have read your tar. Next job: a cutter revision, r5. It is a working pick of root, open to Project Planner's ruling.
+
+Why. Check 3 says no pixel of a piece may lie in the key's hue band after the cut, and no pink edge may reach a screen. MEASURED by root on your K09 take 1 cuts: every key-hue pixel lies 1 to 2 px from the alpha contour (stat plate 108 by my count, 121 by yours, 107 of them along its bottom edge, alpha median 52; gold chip 16; bubble 3; dark chip 0). Their colours are like (89,0,74), V 0.30 to 0.44: just over the V 0.30 floor under which r4 already recovers the contour's colour. They are the outline's blend with the key. Painting again does not remove them (K01 takes 2 and 3 both carry the same bottom row), so the cut must.
+
+r5, what to change:
+(a) Within 2 px of the alpha contour (the outer contour and the contour of any inner hole), a kept pixel whose raw colour is more than half key is cut. Measure "half key" as the pixel's place on the line from its nearest solid non-key neighbour's colour to the measured key colour.
+(b) Any other kept pixel within those 2 px that lies in the key's hue band at any V of 8/255 or more, or whose colour the despill changed, takes the colour of its nearest solid non-key neighbour. Its alpha is kept or set from its key fraction: your call, and say which on the proofs.
+(c) Deeper than 2 px nothing changes. A key-hue pixel there still fails at zero tolerance, as now.
+(d) r4's readings stay printed beside r5's. Frozen records are not overwritten. New tag kitcut7-r5.
+
+Proof that r5 is honest and not a way to hide a fault: lay each piece over three flat grounds (dark iron, parchment, mid green) and count the contour pixels that sit more than 12 dE off the straight line between the ground's colour and the neighbour's colour, r4 against r5, with a 4x crop pair of the worst spot of each piece on each ground.
+
+Run it on every kept take: K01 take 3, K13a take 3, K13b take 3, K15, K24 take 4 and the take 1 nodes, K26 take 1, K28 take 2, K09 take 1, K30 take 1, K08 take 1. One table: piece; key-hue pixels r4 and r5; pixels cut by (a); pixels recoloured by (b); size change; every other check's verdict r4 against r5. Flag any piece that passed under r4 and fails under r5, and any check whose reading moves.
+
+In the same job:
+1. K09 take 1 count bubble under r5: does it pass every check? It is not being painted again if it does.
+2. K09 take 1 stat plate: a bounded slice search for check 11 at its two stated maxima, as you did for K13b. It will be painted again for its height (159 px against the 180 px floor), but I want to know whether the join is a paint fault or a slice-line fault.
+3. K01 take 3 bottom rail. look_developer_a MEASURED on the raw: row y 921 is the last key row, slightly darkened, median (235,22,227); row y 922 is a dark line that is 5 to 19% key; it is kept in 287 columns and despilled pale; take 2 had the same row. Does r5 clear it? If not, choke that edge by 1 px in the cut (a cut, not an edit) and show before and after at 4x.
+4. K08 take 1: the six pieces under r5 (you read 0 / 237 / 1 / 581 / 28 / 13 key-hue pixels in painted order under r4).
+
+Send me one tar with the table, the proofs and the r5 cuts of every piece that changes. Send knight_builder_b the r5 pieces of K01 take 3 as a separate attachment with one line saying what changed: it will lay Packet F's panels again from them.
+
+A new way is on trial that touches your size checks: K30 sheet A take 2 (look_developer_a is painting it now and will send you the tar) is painted over a layout guide, a picture made by code with one flat grey shape per piece at an exact place and size. For that sheet please add to your report the returned box of each piece against the guide's box (the guide's JSON will come with the tar), and whether any flat grey (128,128,128) of the guide survives anywhere in the raw.

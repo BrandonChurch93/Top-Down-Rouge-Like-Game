@@ -1,0 +1,14 @@
+ORDER REVIEW CHECKLIST (root, Nov 30, 2026; Round 7 kit; spec game/references/kit/KIT-PARTS.md revision 3.2)
+
+Used two ways: a drafter writes an order to it, and a second helper reviews the order against it. A reviewer does not edit the order. A reviewer writes REVIEW-by-<name>.md beside it: each fault as the order's line number, what is wrong, and the words to put instead. Label what you checked yourself MEASURED, what you took from a file STATED, and the rest UNKNOWN.
+
+1. Pieces. Every id and asked size matches kit_parts.json and the sheet's section of the spec. Check them yourself; do not copy the order's own table.
+2. Words sent to the generator. No state word (locked, cleared, selected, ready and the like), no name of a control or a device, no letter, numeral, word or symbol asked for, no vial, no subject beyond the sheet's pieces. Faces that carry words or numbers in the game are painted blank.
+3. Pass-ins. Only clean references, each named with its path, each existing (MEASURED), and one line on what each controls. UI17-1 clean is the kit's look. Never a whole sheet where a cut-out exists.
+4. Key and layout. One flat key colour far from every piece colour (say which and why), nothing on the key, no shadow on the key, pieces not touching, gaps and margins at least 48 px, the canvas named, and the layout shown to fit by arithmetic.
+5. Piece order. The order of the pieces is stated left to right, top to bottom, and the look developer is told to report the order as painted. The cutter takes identity from that order, not from size.
+6. A piece with a run (anything stretched or repeated in the game). Take 1 asks for a plain, even middle: no single mark that could be found twice, even tone end to end. Take 2 is defined as one edit of take 1 that evens the middle and changes nothing else in words. No third take the same way.
+7. A fixed piece. The asked shape (width to height) is stated, because a fixed piece is drawn whole inside its box and a flatter piece fills less of it.
+8. Report asked of the look developer: the full words sent, what was handed in, call and return times in Mountain Time, failed calls, the key's RGB as measured, the piece count, the order as painted, each piece's size, and what it saw at 1:1.
+9. Nothing in the order is presented as Brandon's or Project Planner's rule unless the order quotes the line and names the file. A choice of the drafter or of root is marked as a working pick, not an approval.
+10. Unknowns are listed as UNKNOWN with a proposal each, not filled in silently.

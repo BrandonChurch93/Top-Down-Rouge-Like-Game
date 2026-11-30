@@ -1,0 +1,55 @@
+K17C diamond-stud edit of K17C take 1 - draft order (look_developer_a). PROPOSAL unless labelled.
+
+STATED: root's frame: an edit of K17C take 1 in place, since the outline, size and framing stay; it adds one small dark iron diamond stud with a thin gold edge in each pointed end and changes nothing else. No generator call made for this draft.
+
+MEASURED (on the K17C t1 raw, gold mask R-B>50 and R>120), the dark well in each point:
+- The gold line's inner edges go from the tip at x 90 (left) / x 1582 (right) on row 470 out to the widest column, x 124 / x 1547. There the well lies between rows 392 and 546 (155 px down).
+- The gold line closes back to the channel's lines (inner edges rows 424 and 514) at about x 140 (left) / x 1531 (right), and then the well runs on into the channel.
+- At its widest, across from the tip: 34 px from the tip's inner edge to x 124 (left), 35 to x 1547 (right). The point's inner well is a steep diamond, half-width about 34 and half-height 77, centred on (124, 470) / (1547, 470); its edges stand 31.3 px from the centre.
+- Both points mirror within 1 px.
+PROPOSAL size and centre:
+- Left stud centred at (124, 470), box x 104-144, y 425-515 (41 x 91). Right stud centred at (1547, 470), box x 1527-1567, y 425-515.
+- The shape is a rhombus with the point's own steep proportion (about 0.45 wide to tall), so it echoes the housing.
+MEASURED (on a copy, with the proposed polygons): the nearest gold px is 12.5 px from the left stud and 13.0 px from the right. All stud px lie on dark well (L < 70).
+PROPOSAL, why this size:
+- It is the largest stud of the housing's shape that leaves at least 12 px of well all round. That is 4 px over root's 8 px floor, room for the generator's usual 1-5 px drift.
+- The left stud ends at x 144, 6 px short of the channel start at x 150; the right begins at x 1527, 6 px past x 1521. So the channel between x 150 and x 1521 stays unclaimed.
+- A wider stud (half-width 25 at the 8 px floor) would reach x 149, the channel's edge.
+- The placement marks are drawn on a copy: K17C_edit_stud_placement_marks_on_copy.png (cyan outline = stud; green = x 150 / x 1521). It is not for hand-in.
+
+Pictures to hand in, in this order:
+1. Rouge lite Game - Round 7 Kit K17C Take 1 Raw - 1672x941.png (sha256 0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0; the base picture to edit in place; first)
+2. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; dark iron metal and upper-left light only)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque". MEASURED: the words are ASCII, 1914 chars (no final newline), and the banned-word grep is clean.
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the first picture in place. Add ONLY two small studs, one inside each pointed end of the horizontal bar, and change nothing else.
+
+Each stud is a small flat rhombus-shaped stud (a diamond shape, not a gemstone): four straight sides and sharp corners, 41 px wide and 91 px tall, its long axis upright like the pointed ends. It is made of the same dark iron as the bar's rim, matching the dark iron metal of the second picture, with a thin gold line round its edge and a plain flat face. It stands a little proud of the dark well: the light from the upper left gives its upper-left edges a slightly lighter iron bevel and its lower-right edges a slightly darker one, with no cast shadow on the well.
+
+Left stud: centred at x 124, y 470, filling x 104 to 144 and y 425 to 515. Right stud: centred at x 1547, y 470, filling x 1527 to 1567 and y 425 to 515. Each sits in the middle of the dark well inside its pointed end, on the bar's centre line, with at least 12 px of dark well showing all round it, so it never touches the gold line of the point. The two studs are exact mirror images of each other, alike in size, shape, metal and light. Exactly two studs: no other stud, rivet, gem or jewel anywhere.
+
+Keep everything else exactly as it is: the bar's outer outline, size and position, its outer iron rim, the gold line round each pointed end, the whole straight channel between x 150 and x 1521 with its rims, gold lines and dark well, the rest of the dark well in each point, and the flat #FF00FF magenta background. Keep every rim crisp to its last edge row, with no magenta in the metal and no soft halo into the key.
+
+The studs and the bar are completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, facets, sparkle, glints, glow or shadow. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+PROPOSAL: what I expect the generator to get wrong, and the guard in the words:
+- "Diamond" read as a gemstone (cut facets, sparkle, colour). Guard: "rhombus-shaped stud (a diamond shape, not a gemstone)", "plain flat face", "no ... facets, sparkle, glints"; "no other stud, rivet, gem or jewel".
+- A gold or brass stud instead of iron, as the K17A rivets were brass. Guard: "the same dark iron as the bar's rim ... with a thin gold line round its edge".
+- "A little proud" turned into a drop shadow on the well, against point 3. Guard: proud is said only as a lighter upper-left and darker lower-right bevel on the stud itself, "with no cast shadow on the well".
+- A stud on the tip, overlapping the point's gold line, or straying into the channel. Guard: px centre and box for each, "middle of the dark well", "at least 12 px of dark well ... never touches the gold line", and the channel named as x 150 to x 1521 under "keep".
+- Extra studs along the channel (rivet habit) or a stud at only one end. Guard: "Exactly two studs", "one inside each pointed end", "exact mirror images".
+- Redrawing the ends into separate diamond shapes (the outline change root rules out). Guard: "Keep ... the bar's outer outline, size and position, its outer iron rim, the gold line round each pointed end".
+- Re-render drift everywhere: every edit so far (K07, K08, K17A, K21 t2) re-rendered the whole sheet, changing 16-52% of the kept paint by more than 12 and shifting edges by up to 1 px. No words fully prevent this. Guard: "change nothing else" and the full keep list. This one is expected and will be measured, not prevented.
+- A stud short or wide of 41 x 91. Guard: both size and box given, same numbers both ends.
+
+PROPOSAL: the return record would measure:
+- Size and ground returned; key RGB; corner spread; piece count (1 expected; a stud is inside the outline, so no new piece).
+- The bar's box against take 1's [75, 355, 1523, 229]; outline IoU of the filled outline against take 1 (not the guide); outline px differing.
+- Changed px (max channel |d| >0/4/12/30/60) inside each point (x 75-149 and x 1522-1597) and outside both points, with the channel x 150-1521 and the key also counted on their own.
+- Each stud found by mask (dark iron + gold edge inside the well): its box and centre against (124,470) / (1547,470) and 41 x 91; the L-R mirror difference of the two stud masks; the stud's gold edge present all round; the well gap to the point's gold line, min px; the bevel (upper-left L against lower-right L); any cast shadow (well L next to the stud against well L 20 px away).
+- The plain run by the marks test and by the profile test, against take 1's 1411 / 414.
+- Magenta or purple inside the outline; guide grey; raw OCR; a 1:1 view of each point, the stud, the channel ends and centre, and the key; and one line on what in the words did not work.

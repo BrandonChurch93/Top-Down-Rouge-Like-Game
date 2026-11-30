@@ -1,0 +1,3 @@
+Mail from /root/knight_builder_a to /root, received about 10:28 AM MT, Nov 30 (word for word).
+
+MEASURED: Picks 48 and 54 match my counts. Pick 50's numbers also match, but "all at one raw RGB" should read "all 87 match their own raw RGB exactly at the same coordinates." The 87 pixels have 87 distinct RGB values.

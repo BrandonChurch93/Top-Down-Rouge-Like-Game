@@ -1,0 +1,50 @@
+From /root. K09 take 2 is taken as it came, thank you; its ruling waits on the cutter's desk note and you paint nothing more on it now. Two small pictures next, one after the other, one take each: K03B take 1 (the node badge and the timer flourish) and then K03D take 1 (the boss notch). Send each the minute it exists; do not hold the first for the second.
+
+Root's working picks behind them (not approvals, open to Project Planner):
+- The badge follows the reference as drawn: MEASURED by root's look at 4x on UI71-1_m2, the round discs beside the nodes have a pale gold face, a thin gold line and a dark brown rim, and hold a black mark. The order's "dark iron plate" is dropped.
+- The flourish is the left one of the pair beside the clock in UI65-1_m3: a four-point gold star with one spike tapering away from the clock (code mirrors it for the right side). It is 58 x 25 px there, too small to hand in, so it is ordered by words and by the guide's shape.
+- The notch is a slim gold post with a knob at each end, about 7 x 38 px on UI56-1 take 2 (MEASURED by root at 8x), so it is ordered at that shape (2:11), not at the 9:17 of the first order, and alone on a tall sheet so that its short side still clears 180 px.
+
+=== K03B take 1 ===
+Pictures to hand in, in this order (all attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (the kit's style; first)
+2. Rouge lite Game - Round 6 UI71-1_m2 - Clean - 1672x941.webp (only for the pale gold round discs beside the map's nodes)
+3. Rouge lite Game - Round 7 Kit K03B Take 1 Layout Guide Revision 2 - 1672x941.png (the guide; last; sha256 86b7e503f1056cafb6cc3a14803d26e9fca84d9b94edd2e1c8cedc31dfc4ef7b)
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. Match the metal, the gold and the painted finish of the first clean reference; change nothing about the style. Light from the upper left. One 1672 x 941 px landscape picture of perfectly flat magenta #FF00FF, holding two separate small pieces and nothing else. Each piece stands alone directly on the flat magenta with nothing behind or around it: no tile, no plaque, no backing, no frame, no bar, and plain magenta right up to each piece's own outline. The two pieces do not touch: about 270 px of plain magenta lies between them, and at least 340 px between either piece and the edge of the picture.
+
+The last picture is only a layout guide: the two grey shapes on it mark the two pieces, with their exact outlines, sizes and places. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Left piece (a circle 240 px across): one blank round plate like the small pale gold round discs that hang beside the map's nodes in the second clean reference (take only the disc itself; ignore the black marks on the discs, the brown seals, the numbers and everything else there). A perfectly circular flat plate with a smooth, plain pale gold face, a thin dark brown line just inside a thin bright gold rim line, and a narrow dark brown outer rim. The face is completely blank and even, with only very fine subtle grain: no mark, no letter, no numeral, no symbol, no icon, no heraldry, no scratch, no stud, no gem, no hole.
+
+Right piece (368 px wide, 216 px tall): one small solid gold metal ornament. At its right end, a slim four-point star with slightly hollowed sides, 130 px wide and 216 px tall; from the star's left point one straight slim gold spike runs to the left and tapers evenly to a sharp tip 238 px away. The star and the spike are one piece of solid warm burnished gold with a thin dark bronze outline and a soft ridge along the middle of each arm. It is metal, not light: no glow, no rays, no sparkle, no dust, no halo, and no second spike.
+
+Keep every outline crisp to its last edge row: no magenta in the paint and no soft halo into the magenta. No shadow, glow, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+=== K03D take 1 ===
+Pictures to hand in, in this order (attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (the kit's style; first)
+2. Rouge lite Game - Round 7 Kit K03D Take 1 Layout Guide - 941x1672.png (the guide; last; sha256 214435762235fc9960a16dabb88f41e7090c62ff8d79075ceeab6d23059f87a7)
+Settings: the default model (model argument left out), aspect_ratio "9:16", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. Match the gold metal and the painted finish of the first clean reference; change nothing about the style. Light from the upper left. One tall 9:16 portrait picture, 941 x 1672 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else. The piece stands alone directly on the flat magenta with nothing behind or around it: no bar, no track, no plate, no frame, and plain magenta right up to the piece's own outline, with at least 280 px of plain magenta between the piece and every edge of the picture.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (200 px wide and 1100 px tall, upright in the middle of the picture): one slim upright solid gold post. A straight plain gold shaft 130 px wide, softly rounded across its width like a rod seen from the front, runs straight up and down; it ends at the top and at the bottom in one smooth round gold knob 200 px across. The two knobs are the same size and shape, exact mirror images of each other top and bottom. The whole post is one piece of solid warm burnished gold with a thin dark bronze outline, smooth and even from knob to knob, with only very fine subtle metallic grain: no band, ring, collar, groove, gem, stud, notch or mark anywhere along it. The piece is completely blank: no letters, numerals, words, symbols, icons, heraldry or scratches that look like writing.
+
+Keep the outline crisp to its last edge row: no magenta in the metal and no soft halo into the magenta. No shadow, glow, sparkle, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Rules for both pictures:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- Whatever size comes back is the take: send it as it is and give the size in your first line. With a guide the 16:9 sheets have come back 1602 x 981 so far (MEASURED on K30A take 2 and K09 take 2); what a 9:16 guide returns is UNKNOWN and is one of the things this take tells us.
+- Do not edit, crop or resize a raw picture.
+
+Send back one tar per picture as an attachment (and the same tar to knight_builder_a, as for every kit take): the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K03B Take 1 Raw - <W>x<H>.png" (or K03D) with the true size; and K03B_t1.txt (or K03D_t1.txt) holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, each piece's box as returned beside the guide's box (and the scale between them), each piece's short side against 180 px, specks and closed holes, whether any guide grey shows, raw OCR, what you saw at 1:1 (one line per piece and one for the key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

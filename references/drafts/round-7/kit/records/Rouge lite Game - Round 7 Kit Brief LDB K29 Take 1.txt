@@ -1,0 +1,58 @@
+From /root. Now K29 take 1: a new picture, four blank pieces on one 16:9 sheet. Written by painter_ef to the current recipe and lessons 1 to 34, reviewed before painting by a second helper, mended, and read by root word for word. One take. Your standing swaps apply and are logged. After it, paint nothing more until I answer.
+
+Five files are attached: the three look pictures in their order, the layout guide v3 (the last pass-in), and K29_t1_words_v3.txt. Check each sha256 before you call; the words you send are the bytes of that file, nothing added or left out. Where the text below gives paths on root's disk, use the attached files of the same names.
+
+K29 take 1: plaque.land:plaque, bar.health.track:track, bar.groove.track:track and plate.pointed:plate on one 1672 x 941 px (16:9) sheet.
+Notes for this order:
+- Root, after reading the v2 order: Row 3 was redrawn as guide v3 (margins and gap 64 px; groove 700 px, pointed plate 780 px) because the pointed plate cleared its run-to-height ratio by only 1% on a 1602 x 981 return (2.257 against 2.233) and by nothing if its caps came back at the spec's 0.55 of the height. "No round handle" was taken out of the words: no picture handed in shows one (lesson 26's reasoning). Nothing else in the words changed. A working pick of root, not an approval.
+- Guide reconciled to hold every piece's plain run inside the straight part of its guide shape: r6/kit/guides/K29_t1_v3.json -> r6/kit/guides/Rouge lite Game - Round 7 Kit K29 Take 1 v3 Layout Guide - 1672x941.png (sha256 bff8c034d4175387d1c238b297c9bb48400994b3f8b17fa2b756db43c60c74ae). All four heights are 207 px (>= 200 px) to clear the 180 px floor even on a 1602 x 981 return; outer side margins 64 to 134 px (>= 48 px); Row 3 gap 64 px; vertical margins and gaps 80 px.
+- Spec sizes vs guide allowances: plaque.land spec 1576 x 268 (run 1361, ratio 5.078) -> guide 1520 x 207 (cut 31, straight rim 1458 px); bar.health.track spec 1090 x 180 (run 874, ratio 4.856) -> guide 1405 x 207 (tip 124, straight 1157 px); bar.groove.track spec 540 x 180 (run 360, ratio 2.000) -> guide 700 x 207 (stadium, straight 493 px); plate.pointed spec 600 x 180 (run 402, ratio 2.233) -> guide 780 x 207 (tip 104, straight 572 px).
+- The words name no centre-lengthening way and hold every plain middle completely even end to end so any way can be read on the take.
+- 16:9 multi-piece returns (LESSONS-TAKE1.md lessons 3, 4, 28): a 1672 x 941 guide with multiple pieces has returned 1602 x 981 (0.958 across, 0.92 to 1.005 down) or 1672 x 941 / 1672 x 940. Any returned size is the take.
+
+Pictures to hand in, in this order (all four attached; paths on disk and sha256 MEASURED):
+1. r6/kit/orders/K29/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (Round 4; sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; kit style: dark iron metal, thin gold line, subtle metal style and upper-left light, plus bar.health.track frame at top right and plate.pointed silhouette; ignore all fill, numbers, icons, text, layout and the red vial; first)
+2. r6/kit/orders/K29/Rouge lite Game - Round 6 UI70-1 - Clean - 1672x941.webp (Round 6; sha256 a7e6ad4ce393951a01e7f357ea3d634c4a08b759b868410b2b9f942de6e725e7; silhouette, dark iron weight and thin gold trim of plaque.land:plaque; ignore all words and everything else)
+3. r6/kit/orders/K29/Rouge lite Game - Round 6 UI56-1 take 2 - Clean - 852x1846.webp (Round 6; sha256 7f767df87f0093fa0f0a542d8c080c7f601fdbda7b020fba471b94b672491fa2; tapered-end dark iron plate geometry for plate.pointed:plate; ignore all words and everything else)
+4. r6/kit/guides/Rouge lite Game - Round 7 Kit K29 Take 1 v3 Layout Guide - 1672x941.png (Round 7; sha256 bff8c034d4175387d1c238b297c9bb48400994b3f8b17fa2b756db43c60c74ae; layout guide from r6/kit/guides/K29_t1_v3.json; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words file: r6/kit/briefs/K29_t1_words_v3.txt (4409 chars, ASCII, no trailing newline, sha256 32f8fa01f58f5c39544c35b839a67a1fedff4f11b1c55ec09605428043cce9da).
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing of the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding four blank horizontal pieces arranged in three rows and nothing else, with 80 px of plain magenta at the top edge, 80 px between Row 1 and Row 2, 80 px between Row 2 and Row 3, 80 px at the bottom edge, 76 px at the left and right edges on Row 1, 133 px at the left edge and 134 px at the right edge on Row 2, and 64 px at the left edge, 64 px between the two Row 3 pieces, and 64 px at the right edge on Row 3. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the four grey shapes on it mark the four pieces, with their exact outlines, sizes and places. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Row 1 top (1520 x 207 px at x 76, y 80): one blank dark iron horizontal plaque with thin gold rim trim and bevelled 31 px chamfered corners, matching the silhouette, dark iron weight and thin gold trim of the second clean reference (ignore all words and everything else in that scene). Its two chamfered ends are exact mirror images of each other in outline and material, each end only about 83 px long, and between the two ends runs one long plain middle about 1354 px long (with 1458 px of straight rim between the 31 px bevels) with straight parallel top and bottom rim lines.
+
+Row 2 middle (1405 x 207 px at x 133, y 367): one blank dark iron horizontal channel frame with thin gold rim trim and an empty dark sunken interior well, matching the tapered-end horizontal frame near the top right of the first clean reference (ignore its coloured fill, numbers and everything else in that scene). Each end tapers cleanly to a single centred point, with both ends exact mirror images of each other in outline and material, each tapered end only about 124 px long, and between the two ends runs one long plain middle about 1157 px long with straight parallel top and bottom rim lines and an empty, even dark sunken well with no coloured fill.
+
+Row 3 bottom left (700 x 207 px at x 64, y 654): one plain dark iron recessed horizontal groove whose two ends are exact half circles matching each other as mirror images in outline and material (each semicircular end only about 104 px long), joined by straight parallel top and bottom edges enclosing an empty dark sunken trough about 492 px long, with no coloured fill.
+
+Row 3 bottom right (780 x 207 px at x 828, y 654): one blank dark iron horizontal plate with thin gold rim trim, matching the tapered-end dark iron plate in the first clean reference and the third clean reference (ignore all words and everything else in those scenes). Each end tapers cleanly to a single centred point, with both ends exact mirror images of each other in outline and material, each tapered end only about 104 px long, and between the two ends runs one long plain middle about 572 px long with straight parallel top and bottom rim lines.
+
+No rivets or studs anywhere on any of the four pieces. Keep the brightness of the two ends close on every piece, without a hot bright bevel at one end. Along the whole plain middle of all four pieces keep the dark iron face, every sunken trough and every rim line smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim of all four pieces crisp to its last edge row: no magenta in the metal and no soft halo into the key. Every surface on all four pieces is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or red vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece order (left to right, top to bottom; report the order as painted because the cutter takes identity from that order, not from size):
+1. plaque.land:plaque (Row 1, top; blank dark iron plaque with thin gold trim and 31 px chamfered ends)
+2. bar.health.track:track (Row 2, middle; blank dark iron horizontal channel frame with tapered pointed ends and empty dark sunken well)
+3. bar.groove.track:track (Row 3, bottom left; plain dark iron recessed horizontal groove with semicircular ends and empty dark trough)
+4. plate.pointed:plate (Row 3, bottom right; blank dark iron horizontal plate with thin gold trim and tapered pointed ends)
+
+Piece sum (spec -> guide allowance -> expected on 1602 x 981 -> gate to clear):
+- plaque.land:plaque: spec 1576 x 268 (run 1361, ratio 5.078) -> guide 1520 x 207 at [76, 80] (cut 31, straight rim 1458 px) -> est ~1456 x 190..208 px, straight ~1397 px (ratio ~6.72) -> clears 180 px floor, 1361 px raw run and 5.078 ratio.
+- bar.health.track:track: spec 1090 x 180 (run 874, ratio 4.856) -> guide 1405 x 207 at [133, 367] (tip 124, straight 1157 px) -> est ~1346 x 190..208 px, straight ~1109 px (ratio ~5.33) -> clears 180 px floor, 874 px raw run and 4.856 ratio.
+- bar.groove.track:track: spec 540 x 180 (run 360, ratio 2.000) -> guide 700 x 207 at [64, 654] (stadium, straight 493 px) -> est ~671 x 190..208 px, straight ~472 px (ratio ~2.27) -> clears 180 px floor, 360 px raw run and 2.000 ratio.
+- plate.pointed:plate: spec 600 x 180 (run 402, ratio 2.233) -> guide 780 x 207 at [828, 654] (tip 104, straight 572 px) -> est ~747 x 190..208 px, straight ~548 px (ratio ~2.63) -> clears 180 px floor, 402 px raw run and 2.233 ratio.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (such as 1602 x 981 or 1672 x 940) or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+- A take 2, if any, is ordered by root after the cutter's read.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K29 Take 1 Raw - <W>x<H>.png" with the true size; and K29_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, opacity/alpha and the key's RGB as measured (or absent), corner spread, the piece count (4 expected), the piece order as painted (left to right, top to bottom), each piece's box as returned beside the guide's boxes ([76, 80, 1520, 207], [133, 367, 1405, 207], [64, 654, 700, 207], [828, 654, 780, 207]), whether any guide grey shows, raw OCR, what you saw at 1:1 (each of the four pieces and the key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

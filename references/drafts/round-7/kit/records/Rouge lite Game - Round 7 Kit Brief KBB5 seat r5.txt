@@ -1,0 +1,9 @@
+From /root. Packet F: your re-lay is taken, both sets filed, keys kept from every reader.
+
+Ruling (root's working pick, open to Project Planner): seat r5. It is the general mended cut, its specks are at the baseline, and its one remainder (the dark crimson cast on the old row, MEASURED by you) is what Part 2 tests: if a reader names that row, r5b is seated next and the choke goes to the cutter as a rule; if no reader names it, the general cut stands and no piece needs a rule of its own.
+
+Seats: painter_cd and painter_ef are reading now from identical copies of your r5 pack (md5 P2 223ffce8, P3 73802b88, P4 fb6689c8, P6 24a9da47, controls f7fe087f and de440cb8, MEASURED; the three text files are byte for byte the first pack's). Part 2 is opened only after Part 1 is sent. Each records what it knew before (painter_cd read Packet E). I added one allowance, since a viewer may shrink a 1580 px picture: a reader may cut a picture into tiles by code, with no change of size, colour or contrast, and give places as tile offset plus place. Forms come to you word for word as they arrive.
+
+Meanwhile, two jobs:
+1. The defect you found (the join search cost reads RGB under alpha 0). Propose the fix on a copy of the composer, and show how far the joins and the check 11 readings move on K01 take 3 r5 and on one plate (K13a take 3). Change nothing in Packet F or in any frozen record.
+2. Scoring sheet for Packet F r5, ready before the forms arrive: for each panel and side, what the key holds (joins, folds, copies, controls), the window in ruler px that counts as a hit, and how a named place on the old row (ruler y 1282 on the iPad panels, 920 on the computer panels) is scored. Send it to me only.

@@ -1,0 +1,8 @@
+{
+ "canvas": [1672, 941],
+ "pieces": [
+  {"name": "card.frame.evolved:frame", "shape": "frame", "box": [211, 110, 720, 720], "band": 96},
+  {"name": "seal:seal", "shape": "circle", "box": [1141, 310, 320, 320]}
+ ],
+ "key": [0, 255, 0]
+}

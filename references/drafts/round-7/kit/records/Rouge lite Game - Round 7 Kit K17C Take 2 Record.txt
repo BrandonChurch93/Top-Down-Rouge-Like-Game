@@ -1,0 +1,26 @@
+FIRST LINE (MEASURED): K17C take 2 came back at 1672x941, opaque magenta, outline kept (IoU 0.9995), two studs present; studs are 42x71 against 41x91 ordered and their centres sit about 5 px inward toward the channel; a dark band lies along each stud's lower-right side against "no cast shadow"; OCR empty.
+ID (STATED): K17C take 2, an edit of K17C take 1 (escape track alone), studs added inside the points.
+WORDS SENT (MEASURED): K17C_t2_prompt.txt, 1888 chars, md5 43ea2ebaf5c402c829a09e522423283f = the words file K17C_t2_edit_words.txt (1889 bytes, sha256 b95a4c16285654916136dba6c27fbab57a3fce9b69d77997b426917f7ec90b00) with its final newline dropped; the words file matches the mail's words between the --- lines character for character. Kept as K17C_t2_prompt_as_ordered.txt.
+WORDS CHECK (MEASURED): grep -n -i -E "lock|open|clear|current|disab|press|focus" on the words: no hits; no swaps made.
+PICTURE HANDED IN (MEASURED): one, "Rouge lite Game - Round 7 Kit K17C Take 1 Raw - 1672x941.png", sha256 0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0 (checked before the call).
+GENERATOR AND SETTINGS (STATED): image generator, default model, aspect_ratio 16:9, background opaque, one image in.
+TIMES MT (MEASURED): clock 10:37:06 MT before; call 10:37:12 MT; returned by 10:37:35 MT; record written 10:38:49 MT.
+FAILED CALLS (MEASURED): 0.
+RAW (MEASURED): "Rouge lite Game - Round 7 Kit K17C Take 2 Raw - 1672x941.png", 1672x941 RGB, md5 ce63b411f888e937d32d2ca963383bab, sha256 c0051c9d19bb5546a539436306961bd3a841483cbf02ae08625c8039f1543c2e. Not edited, cropped or resized.
+KEY (MEASURED): top-30 median (250,6,250) against t1 (251,4,249); far key mean (249.75,5.68,250.26), sd under 0.9, max G 40; corner spread (2.8,1.0,1.9).
+PIECES (MEASURED): 1 piece of paint, 207268 px; 0 holes after fill.
+OUTLINE AGAINST TAKE 1 (MEASURED): box [75,355,1523,229] = t1 [75,355,1523,229]; filled-outline IoU 0.9995; outline px differing 114.
+CHANGED PX AGAINST TAKE 1 (MEASURED, max channel |d|): inside the points (x 75-149 and x 1522-1597, rows 355-583, 34579 px): >0 34508, >4 18892, >12 10139, >30 3192, >60 1258. Outside both points (whole sheet): >0 1532051, >4 99812, >12 35017, >30 10124, >60 2114. Channel x 150-1521 rows 355-583 (314188 px): >4 99628, >12 35016, >30 10124, >60 2114; on the channel paint 18.6% changed >12, 5.4% >30, mean |d| 8.9. Key: >4 4215, >12 370, >30 4, >60 0.
+LEFT STUD (MEASURED, gold ring found new against t1 gold, filled): box x 108-149, y 432-502 = 42x71 (ordered x 104-144, y 425-515, 41x91); centre (128.9,467.2) against (124,470); 1480 px; gold ring 475 px and closed all round (fill 1480 > ring 475).
+RIGHT STUD (MEASURED): box x 1521-1562, y 432-502 = 42x71 (ordered x 1527-1567, y 425-515); centre (1541.6,467.4) against (1547,470); 1478 px; gold ring 465 px, closed.
+STUD PLACE NOTE (MEASURED): both studs reach the channel end (left to x 149, right to x 1521), i.e. their inner corners sit where the point's gold returns to the channel (about x 140 / 1531), not in the middle of the point well.
+STUD FACE (MEASURED): mean RGB left (64.1,65.7,57.2), right (64.1,65.4,57.6); L sd 19.0 / 18.8. Bevel: upper-left quarter L 73.1 / 72.7 against lower-right 53.2 / 54.5, so both lit from the upper left as ordered.
+STUD MATCH (MEASURED): right mask shifted onto left differs by 34 px (2.3%); right mask mirrored onto left differs by 82 px (5.5%): the two are the same shape, not mirror images, as ordered.
+WELL GAP (MEASURED): least gap from each stud to the point's gold line 14.9 px left, 14.1 px right (ordered at least 12).
+CAST SHADOW (MEASURED): well ring 2-5 px outside each stud, upper-left L 37.4 / 38.7 (t1 41.5 / 38.7) against lower-right L 20.0 / 20.0 (t1 41.1 / 42.0); minimum 0. A dark band hugs the lower-right sides. Well 2-4 px out mean 27.1 / 28.7 against 18-24 px out 35.2 / 35.0 (t1 40.1 vs 36.6, 40.4 vs 35.5).
+PLAIN RUN (MEASURED): marks test (column-mean departure >8 L from a 31-px median, rows 402-537): 0 departures in x 150-1521; longest run x 140-1531 = 1392 (t1 1411). Profile test (9x9 smoothed against the middle's profile, under 20 L): x 814-1085 = 272 (t1 414).
+MAGENTA/PURPLE IN OUTLINE (MEASURED): 0 purple-cast px 2 px inside the outline.
+GUIDE GREY (MEASURED): 0 px of 5x5 grey 128 +/-8.
+OCR (MEASURED): tesseract --psm 11: no words or numerals returned.
+1:1 VIEW (MEASURED): K17C_t2_view_1to1_panels.png, crops at 1:1 (left end, middle near the left, centre, middle near the right, right end, key). By eye (STATED): each point holds a dark iron rhombus stud with a gold edge line, lit from the upper left; no rivets, gems or marks elsewhere.
+WHAT DID NOT WORK IN THE WORDS (PROPOSAL): the numbers for size and place were not kept (91 tall came back 71; centres moved 5 px inward toward the channel), and "no cast shadow on the well" still left a dark lower-right band beside each stud.

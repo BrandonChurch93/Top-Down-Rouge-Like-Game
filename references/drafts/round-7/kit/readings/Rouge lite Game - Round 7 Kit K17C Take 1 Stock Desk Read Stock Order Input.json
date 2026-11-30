@@ -1,0 +1,629 @@
+{
+  "note": "Kit parts order, version 3.2 (since 3.1: final ruling numbers as labels; L2, L15, L16 (b) of RULINGS-5.md Part 6; no picture, K number, paint size or piece name changed): in line with the lead's rulings LR238 to LR246, G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+  "shapes": {
+    "upright_phone": "393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818",
+    "sideways_phone": "852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
+    "ipad": "1024 x 768 pt at 2x; design box x 10 to 1014, y 32 to 743",
+    "computer": "1920 x 1080 px at 1 px per pt; every LR223 and LR240 number times 1.40"
+  },
+  "key_colours": {
+    "default": "magenta #FF00FF for iron, gold, parchment and cyan pieces",
+    "red_pieces": "green #00FF00 for red, crimson and orange-red pieces",
+    "floors": "none: painted edge to edge",
+    "other": "the reference chat may use another flat colour where its own cut tool is proved on it, and says so in the record"
+  },
+  "states_made_by_code": {
+    "pressed": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6)).",
+    "disabled": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2)).",
+    "locked": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)).",
+    "focused": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)).",
+    "selected glow": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5)).",
+    "dim layer": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
+  },
+  "summary": {
+    "parts": 64,
+    "states": 164,
+    "states_painted": 79,
+    "painted_pieces": 86,
+    "kit_pictures": 25,
+    "icon_pictures": 10,
+    "small_icons": 83,
+    "medals": 9,
+    "icons_cut_from_passed_sheets": 30,
+    "icons_standing_cut_outs": 24,
+    "pickup_reference_drawings": 1,
+    "freed_picture_numbers": [
+      "K10",
+      "K11",
+      "K12",
+      "K16",
+      "K25",
+      "K27"
+    ],
+    "pieces_by_way": {
+      "own run, fixed or floor": 55,
+      "G22 way 1": 5,
+      "G22 way 2": 2,
+      "G22 way 3": 8,
+      "G22 way 4": 16
+    },
+    "pieces_left_not_met": 0,
+    "pieces_whose_run_has_under_10_percent_spare": 5,
+    "states_by_code": 85,
+    "generator_pictures": 35
+  },
+  "pictures": [
+    {
+      "picture": "K17",
+      "key_colour": "magenta #FF00FF",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "filled": 0.54,
+      "pieces": [
+        "bar.escape.track:track 600x180"
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "cls": "Evolved weapons",
+      "count": 18,
+      "label": "STATED SHEETS-PLAN WE-EV6 to WE-EV10",
+      "source": "Round 4 `WE-EV6` to `WE-EV10`: 18 cut-outs, 1254 x 1254, clear background (MEASURED on WE-EV6-1)",
+      "order": "none: the Round 4 cut-outs stand (LR238 (7))",
+      "new_pictures": 0
+    },
+    {
+      "cls": "Fused weapons",
+      "count": 6,
+      "label": "STATED WE-FU3, WE-FU4",
+      "source": "Round 4 `WE-FU3`, `WE-FU4`: 6 cut-outs, clear background (MEASURED on WE-FU3-1)",
+      "order": "none: the Round 4 cut-outs stand (LR238 (7))",
+      "new_pictures": 0
+    },
+    {
+      "cls": "Base weapons",
+      "count": 18,
+      "label": "STATED WE1 to WE5 (4, 4, 4, 3, 3); 18 `card.weapon` keys (MEASURED)",
+      "source": "the passed Round 3 sheets `WE1 Icons` to `WE5 Icons` (five sheets, 1672 x 941, several icons on one backing; not opened by me)",
+      "order": "cut from the five passed sheets first. Only an icon whose cut fails the fringe test is painted again, as an edit with the passed sheet handed in, so the passed look does not drift (LR238 (7))",
+      "new_pictures": 0
+    },
+    {
+      "cls": "Relics",
+      "count": 12,
+      "label": "STATED PA1, PA2; 12 `card.relic` keys (MEASURED)",
+      "source": "the passed Round 3 sheets `PA1`, `PA2` (six on a sheet; not opened by me)",
+      "order": "cut from the two passed sheets first; a failed cut is painted again as an edit with the passed sheet handed in (LR238 (7))",
+      "new_pictures": 0
+    },
+    {
+      "cls": "Mutation elements",
+      "count": 6,
+      "label": "STATED six elements",
+      "names": [
+        "Steel",
+        "Fire",
+        "Frost",
+        "Storm",
+        "Holy",
+        "Blight"
+      ],
+      "source": "none (seen only inside Stable UI76-1_m1). The 18 stage pictures are the horse pictures of Round 4 `MU5` to `MU7`, placed in an art well as they are."
+    },
+    {
+      "cls": "Currency",
+      "count": 2,
+      "label": "MEASURED (gold is the one currency seen)",
+      "names": [
+        "coin",
+        "coin stack"
+      ],
+      "source": "none (the pilot cut a coin by brightness, rough)"
+    },
+    {
+      "cls": "Stats",
+      "count": 17,
+      "label": "10 upgrades and 3 singles STATED (SCREENS-menus); the names of the 10 are read from the Upgrades table; hourglass, skull and level star MEASURED on UI62-1; hits taken, Critical chance and Chest luck STATED G5 (SCREENS-run lines 731, 733)",
+      "names": [
+        "upgrade 1 to 10 (ten icons, names from the Upgrades table)",
+        "Revive",
+        "hourglass (time)",
+        "skull (kills)",
+        "level star",
+        "hits taken (a dented shield)",
+        "Critical chance",
+        "Chest luck"
+      ],
+      "source": "none (seen only inside UI72 and UI62). Extra Reroll and Chest redraw are not drawn here: each is the one drawing of the `reroll` and `redraw` button icons (G5)"
+    },
+    {
+      "cls": "Status marks",
+      "count": 5,
+      "label": "STATED G1 (GAME-PLAN-systems lines 172 to 181, 555)",
+      "names": [
+        "Bleed (a falling drop)",
+        "Burn (a flame)",
+        "Chill (a snowflake)",
+        "Shock (a spark)",
+        "Rot (a cracked spore)"
+      ],
+      "source": "none (STATED GAME-PLAN-systems line 181: no status icon is drawn on any sheet so far). Each in its element's hue and bold enough for the small size over a foe; not the element icon made small. Told apart by shape. No icon for Smite or Freeze (G2)"
+    },
+    {
+      "cls": "Roast Haunch (the healing pickup and the Heal card's picture)",
+      "count": 1,
+      "label": "STATED G21, G6",
+      "names": [
+        "Roast Haunch"
+      ],
+      "source": "none. The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours).",
+      "order": "one new drawing, alone on its own picture (PROPOSAL; G21 allows alone or a picture of fewer cells): warm brown meat on a bone, no red. It is drawn at pickup paint size, in a cell at least 512 px (MEASURED: the vial cut from PA4 is 283 x 375 px, so the haunch is no smaller than a passed pickup), in the view and style of the passed pickup sheet PA4, which is handed in as the look picture (PROPOSAL). This one drawing is the pickup's reference on the field and the Heal card's picture. It is not one of twelve on an icon picture."
+    },
+    {
+      "cls": "Button icons",
+      "count": 20,
+      "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR242. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)",
+      "names": [
+        "left arrow (Back)",
+        "X (Close)",
+        "gear",
+        "pause mark",
+        "info mark",
+        "resume",
+        "restart",
+        "quit door",
+        "stats",
+        "reroll (also the Extra Reroll stat)",
+        "hold",
+        "banish",
+        "skip",
+        "redraw (also the Chest redraw stat)",
+        "refund",
+        "turn left",
+        "turn right",
+        "step left",
+        "step right (also the mark at the end of a row that opens)",
+        "retry"
+      ],
+      "source": "none (the pilot cut gear, restart, door, play and pause, rough)"
+    },
+    {
+      "cls": "Marks",
+      "count": 15,
+      "label": "PROPOSAL list; padlock STATED LR239 (2), LR243 (1); chest mark and controller lost STATED G3 and the run gap list (SCREENS-run lines 1238, 1103)",
+      "names": [
+        "padlock",
+        "tick",
+        "cross",
+        "warning",
+        "plus",
+        "arrow",
+        "lord crown",
+        "boss skull",
+        "found mark",
+        "chain link",
+        "guide arrow",
+        "gate",
+        "star",
+        "chest mark (a small closed chest)",
+        "controller lost (a whole controller with a slash)"
+      ],
+      "source": "none"
+    },
+    {
+      "cls": "Menu icons",
+      "count": 12,
+      "label": "PROPOSAL; group names STATED GAME-PLAN-settings. Used on a tab only where word and icon both fit (LR244 (2)). Outfitter in place of the Loadout door: G11",
+      "names": [
+        "Sound",
+        "Display",
+        "Danger Marks",
+        "Controls",
+        "Gameplay",
+        "Save",
+        "Level select",
+        "Upgrades",
+        "Store",
+        "Stable",
+        "Codex",
+        "Outfitter (an armour stand)"
+      ],
+      "source": "none (seen only inside UI69-2 and UI68-3)"
+    },
+    {
+      "cls": "Input icons",
+      "count": 6,
+      "label": "PROPOSAL; need STATED SCREENS-run Screen 15 (the active input icon)",
+      "names": [
+        "mouse",
+        "mouse held",
+        "finger press",
+        "WASD cluster",
+        "arrow cluster",
+        "left stick"
+      ],
+      "source": "none"
+    },
+    {
+      "cls": "Achievement medals",
+      "count": 9,
+      "label": "MEASURED (0 of 9 on UI79-1_m1)",
+      "source": "none (seen only inside UI79-1_m1)"
+    }
+  ],
+  "runs_with_short_spare": [
+    {
+      "part": "header.plate",
+      "piece": "plate",
+      "what": "run covers the widest use with 2.6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+    },
+    {
+      "part": "button.iron",
+      "piece": "normal",
+      "what": "run covers the widest use with 6.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+    },
+    {
+      "part": "chip",
+      "piece": "unselected",
+      "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+    },
+    {
+      "part": "chip",
+      "piece": "selected",
+      "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+    },
+    {
+      "part": "plate.stat",
+      "piece": "plate",
+      "what": "run covers the widest use with 8.1% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+    }
+  ],
+  "parts": [
+    {
+      "id": "bar.escape.track",
+      "family": "bars",
+      "what": "Thin Runner escape bar frame: gold line channel with small diamond ends.",
+      "states": [
+        {
+          "state": "normal",
+          "how": "painted"
+        }
+      ],
+      "screens": "HUD Runner fight",
+      "size_label": "MEASURED by eye on UI57-1_m4, plus or minus 30%; width follows the boss bar (STATED)",
+      "pieces": [
+        {
+          "piece": "track",
+          "kind": "plate",
+          "paint_px": [
+            1520,
+            230
+          ],
+          "run_asked_at_6_px_per_pt": 3583,
+          "run_ordered_px": 460,
+          "px_per_pt": 18.0,
+          "run_over_widest_use": 0.037,
+          "plain_run": "plain run 366 px; each end cap about 117 px",
+          "way": 3,
+          "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+          "cutter_delivers": "two end caps that match and 366 px of plain run, from which code reads the cross-section",
+          "run_rule": "G22 way 3",
+          "picture": "K17"
+        }
+      ],
+      "key_colour": "magenta #FF00FF",
+      "look": "Round 6 UI57-1_m4 (escape bar)",
+      "exists": "only with fill",
+      "drawn_pt": {
+        "upright_phone": "225 x 8",
+        "sideways_phone": "about 300 x 8",
+        "ipad": "about 420 x 10",
+        "computer_px": "about 760 x 12"
+      },
+      "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
+    }
+  ],
+  "built_from_parts": [
+    {
+      "thing": "Slider",
+      "built_from": "`bar.groove.track` + the gold fill by code + `knob.round`",
+      "note": "8 slider rows (STATED GAME-PLAN-settings). Groove 8 high, knob 28; the touch rectangle is the groove's length by 48 high (LR240 (2)). The value is text by code."
+    },
+    {
+      "thing": "Toggle",
+      "built_from": "`toggle.track` (off, on) + `knob.round`",
+      "note": "10 on-off rows (STATED). 60 x 32, iPad 64 x 34. The knob moves and the word On or Off sits beside the pill; the whole row is the touch rectangle (LR240 (1), LR239 (5))."
+    },
+    {
+      "thing": "Stepper",
+      "built_from": "`stepper.plate` + the `step left` and `step right` icons",
+      "note": "12 choice rows (STATED). Each arrow has a 48 x 48 touch rectangle. An arrow at the end of the range is disabled by code (LR240 (3))."
+    },
+    {
+      "thing": "Back",
+      "built_from": "`button.iconbox` + the `left arrow` icon",
+      "note": "At the left end of the header bar of every view that replaces the whole screen. 48 x 48 pt, 67 x 67 px on the computer. No word (LR242 (1))."
+    },
+    {
+      "thing": "Close",
+      "built_from": "`button.iconbox` + the `X` icon",
+      "note": "At the top right of every panel that asks no question. Drawn 40 x 40, touch 48 x 48 (LR242 (2), LR240 (5)). A prompt has two worded buttons and no arrow or X (LR242 (3))."
+    },
+    {
+      "thing": "Confirm prompt",
+      "built_from": "`panel.frame` + `floor.iron` + two worded buttons",
+      "note": "Main: `button.gold`. Second: `button.iron`. Delete save step two: `button.danger`. End the run and Restart: `button.warn`. The dim layer behind is by code."
+    },
+    {
+      "thing": "Lock tip",
+      "built_from": "`tooltip` (plate and pointer) + the `padlock` icon",
+      "note": "Only where the screen has no detail area: lands on the World map, levels on the Land view, rows of the Main menu. The pointer faces the locked thing. No dim, no button (LR243 (3))."
+    },
+    {
+      "thing": "Settings group picker",
+      "built_from": "`tab` (unselected, selected)",
+      "note": "Three by two on the upright phone, one row of six on the sideways phone, a rail on the iPad and the computer. The label is always a word (LR244 (2), (3)). The selected plate has no rivets; the label stands 16 pt or more from the plate's left and right edges in both states; selecting never changes a tab's width or moves its label; a row that cannot give that becomes a grid of fewer columns with equal cells (L15)."
+    },
+    {
+      "thing": "Level-up tools and chest tools",
+      "built_from": "`button.iron` + an icon + `bubble.count`",
+      "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR240 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."
+    },
+    {
+      "thing": "Storage banner and the extra-tab notice",
+      "built_from": "`plate.row` + the `warning` icon + two `button.small.iron`",
+      "note": "Retry save and Export code; Take over. The words sit above the buttons on the upright phone. It stays up; it is not a passing notice (G9)."
+    },
+    {
+      "thing": "Passing notice",
+      "built_from": "`ribbon.caption`",
+      "note": "Teaching captions, the found-weapon banner, Level clear, `{boss} got away.`. The plan has no toast."
+    },
+    {
+      "thing": "Level badge",
+      "built_from": "`seal` + `pill.dark`",
+      "note": "The number is text by code."
+    },
+    {
+      "thing": "Gold pill, kill pill, counters, the key legend's backing",
+      "built_from": "`pill.dark` + an icon",
+      "note": "G13 for the key legend."
+    },
+    {
+      "thing": "NEW badge",
+      "built_from": "`badge` (gold)",
+      "note": "G20."
+    },
+    {
+      "thing": "Element tag",
+      "built_from": "`badge` (iron) + an element icon",
+      "note": "Six elements."
+    },
+    {
+      "thing": "Dye swatch on an Achievements row",
+      "built_from": "`node.badge` as the rim + a round crop of the dye's own picture",
+      "note": "By code (G13)."
+    },
+    {
+      "thing": "Bottom dock (upright Store, upright Loadout)",
+      "built_from": "`header.bar` turned upside down over `floor.iron`",
+      "note": "By code (G13)."
+    },
+    {
+      "thing": "Mark at the end of a row that opens",
+      "built_from": "the `step right` icon",
+      "note": "Turned a quarter by code where the row opens downward (G13)."
+    },
+    {
+      "thing": "Empty key slot in Remap keys",
+      "built_from": "`key.square` or `key.wide`, dimmed, with a dash",
+      "note": "By code (G13)."
+    },
+    {
+      "thing": "Empty slot on the Resume card",
+      "built_from": "`slot` at low opacity",
+      "note": "The same as the Pause tray (G14)."
+    },
+    {
+      "thing": "Codex entry portrait frame",
+      "built_from": "`card.frame.dark`",
+      "note": "G13."
+    },
+    {
+      "thing": "Dark shapes of things not yet met",
+      "built_from": "the thing's own art darkened; on a level seal `node.badge` + the weapon's icon darkened",
+      "note": "By code (G13). No question mark is ordered (G16)."
+    },
+    {
+      "thing": "Chest panel",
+      "built_from": "`header.plate` + `card.frame.dark` tiles + `plate.pointed` + buttons + `pill.dark`",
+      "note": "The chest, its light and its coins stay painted art and effects."
+    },
+    {
+      "thing": "Evolution panel",
+      "built_from": "`header.plate` + `card.frame.evolved` + `panel.parchment.frame` + `button.gold`",
+      "note": "The swirl stays an effect."
+    },
+    {
+      "thing": "Store card",
+      "built_from": "`card.frame.dark` + `well.art` or `ring.medallion` + `badge`",
+      "note": "Owned, price, locked: words and icons by code."
+    },
+    {
+      "thing": "Supplies cards",
+      "built_from": "the card frame + the Roast Haunch drawing (Heal) or the `coin stack` icon (Gold)",
+      "note": "G6, G21. The haunch is the one drawing that is also the pickup's reference (section 3)."
+    },
+    {
+      "thing": "Best-lord bar",
+      "built_from": "`bar.boss.track` + the red fill by code + `bar.boss.notch`",
+      "note": "Level detail."
+    },
+    {
+      "thing": "Timer",
+      "built_from": "text by code, plus `timer.flourish` on the computer",
+      "note": "The one timed bar is the Runner escape bar."
+    }
+  ],
+  "made_by_code": [
+    {
+      "thing": "The three bar fills: red (health, boss, best-lord), cyan (experience), gold (escape, progress, sliders)",
+      "how": "Not painted (G22 (5)). Each is a ramp from top to bottom with a gloss line in the top third; code reads the colours from the passed kit sheet `UI17-1`. The look does not depend on the fill's length. The colour values are UNKNOWN here: I did not read them from the sheet."
+    },
+    {
+      "thing": "Centres too long for one picture",
+      "how": "Made one of four ways from the painted piece (G22 (1) to (4)); section 8 says which, piece by piece. No grained surface is stretched (LR238 (3))."
+    },
+    {
+      "thing": "Pressed",
+      "how": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6))."
+    },
+    {
+      "thing": "Disabled",
+      "how": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2))."
+    },
+    {
+      "thing": "Locked",
+      "how": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)). Its lock line shows in the detail area where the screen has one, else in the `tooltip` (LR243 (2), (3))."
+    },
+    {
+      "thing": "Focus ring",
+      "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)). At least 3 to 1 against what is behind it: [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)."
+    },
+    {
+      "thing": "Selected glow",
+      "how": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5))."
+    },
+    {
+      "thing": "Dim layer",
+      "how": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
+    },
+    {
+      "thing": "No state by colour alone",
+      "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR239 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color))."
+    },
+    {
+      "thing": "`button.danger` (Delete save, step two only)",
+      "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR301)."
+    },
+    {
+      "thing": "`button.warn` (End the run, Restart)",
+      "how": "The `button.iron` piece with its face tinted inside its mask to a muted crimson-iron; the mean of the face within CIE76 dE 6 of `#5D2B28`, the painted light and shade kept; cream label at 4.5 to 1 or more; `Cancel` or `Keep riding` focused by default (G7)."
+    },
+    {
+      "thing": "Touch steering ring",
+      "how": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%; the inside black at 10%. Diameters 116, 145 and 174 pt. No red, no gold (LR245)."
+    },
+    {
+      "thing": "Touch steering knob",
+      "how": "A dark iron disc at about 75% with a pale cream rim 2 pt wide; 40% of the ring: 46, 58 and 70 pt (LR245)."
+    },
+    {
+      "thing": "Every word and number",
+      "how": "Set by code in the typeface, the big gold words too (LEVEL UP, TREASURE, EVOLUTION, VICTORY, DEFEAT, PAUSED), with the three-layer gold treatment; `fill.goldleaf` (K28) is tried once as the letter fill (LR246)."
+    },
+    {
+      "thing": "A panel's darker edge and a sunk well",
+      "how": "An inner shadow by code over the cropped floor (LR238 (2))."
+    },
+    {
+      "thing": "Road ahead on the map",
+      "how": "The travelled `path.dash` with its colour taken down and darkened."
+    },
+    {
+      "thing": "Edge-marker backing",
+      "how": "One small solid neutral backing for every edge marker, by code. On it: the `guide arrow` and the `chest mark` (G3; STATED GAME-PLAN-settings line 133). No shrine mark (G4)."
+    },
+    {
+      "thing": "Bestiary footer rules",
+      "how": "A gold line 1 pt wide by code (G13)."
+    },
+    {
+      "thing": "Bestiary land row",
+      "how": "One row of `chip`; where nine do not fit it scrolls sideways with the cut chip showing at the edge (G19). Layout, no new part."
+    },
+    {
+      "thing": "Guarded hatch on the boss bar; paused escape bar stripes",
+      "how": "Slanted stripes by code, clipped to the fill."
+    },
+    {
+      "thing": "Lagging health, low-health pulse, experience gain flash",
+      "how": "Tints of the fills, by code."
+    },
+    {
+      "thing": "Mount health bar under the mount",
+      "how": "About 3 pt high: a red rectangle with a dark edge."
+    },
+    {
+      "thing": "Red edge on a boss warning",
+      "how": "A red edge fade by code."
+    }
+  ],
+  "retired_looks": [
+    {
+      "look": "Painted pressed, disabled, locked or focused plates",
+      "served_by": "by code from the one painted piece",
+      "ruling": "LR239 (2), (6)"
+    },
+    {
+      "look": "Worded Back plate (arrow and BACK)",
+      "served_by": "`button.iconbox` + left arrow",
+      "ruling": "LR242 (1)"
+    },
+    {
+      "look": "Centred lock panel with a large padlock (UI80-3_m4)",
+      "served_by": "the detail area, else the `tooltip`",
+      "ruling": "LR243 (4)"
+    },
+    {
+      "look": "Hanging lock plaque on chains",
+      "served_by": "the `tooltip`",
+      "ruling": "LR243 (4)"
+    },
+    {
+      "look": "Square Settings tiles on the iPad",
+      "served_by": "`tab`",
+      "ruling": "LR244 (3)"
+    },
+    {
+      "look": "Checkbox",
+      "served_by": "the toggle; the `tick` icon marks cleared and owned",
+      "ruling": "the plan has no checkbox (0 uses, MEASURED)"
+    },
+    {
+      "look": "Toast",
+      "served_by": "`ribbon.caption`",
+      "ruling": "the plan has no toast (0 uses, MEASURED)"
+    },
+    {
+      "look": "Painted words (LEVEL UP, TREASURE and the rest)",
+      "served_by": "the typeface by code",
+      "ruling": "LR246 (1)"
+    },
+    {
+      "look": "Painted touch ring and knob (picture K25)",
+      "served_by": "by code",
+      "ruling": "LR245, G15"
+    },
+    {
+      "look": "Painted orange-red Delete plate",
+      "served_by": "`button.danger` by code",
+      "ruling": "G8, LR301"
+    },
+    {
+      "look": "Arrow caps on a scroll bar (Store picture)",
+      "served_by": "one bar with no caps",
+      "ruling": "LR240 (8)"
+    }
+  ],
+  "pilot_pictures": [
+    "K01",
+    "K04",
+    "K05",
+    "K13",
+    "K15"
+  ]
+}

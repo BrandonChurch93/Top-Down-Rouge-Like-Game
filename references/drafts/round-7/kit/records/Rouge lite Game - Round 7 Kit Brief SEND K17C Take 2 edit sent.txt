@@ -1,0 +1,31 @@
+From /root. K17C take 2, an edit of take 1: your draft is read and accepted with two changes by root. One take; then send the tar to me and the same tar to knight_builder_a.
+
+Root's changes to your draft:
+1. Only one picture is handed in, the base. Round 4 UI17-1 is left out: the stud takes its iron from the bar's own rim, and in the pilot an edit call that carried UI17-1 copied that picture's words onto the take.
+2. The studs are not mirror images: both are lit from the upper left, like every kit part.
+
+Picture to hand in (one): Rouge lite Game - Round 7 Kit K17C Take 1 Raw - 1672x941.png (sha256 0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0).
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out (also attached as K17C_t2_edit_words.txt, 1,889 bytes with its final newline, sha256 b95a4c16285654916136dba6c27fbab57a3fce9b69d77997b426917f7ec90b00):
+---
+Edit this picture in place. Add ONLY two small studs, one inside each pointed end of the horizontal bar, and change nothing else.
+
+Each stud is a small flat rhombus-shaped stud (a diamond shape, not a gemstone): four straight sides and sharp corners, 41 px wide and 91 px tall, its long axis upright like the pointed ends. It is made of the same dark iron as the bar's own outer rim, with a thin gold line round its edge and a plain flat face. It stands a little proud of the dark well: the light from the upper left gives its upper-left edges a slightly lighter iron bevel and its lower-right edges a slightly darker one, with no cast shadow on the well.
+
+Left stud: centred at x 124, y 470, filling x 104 to 144 and y 425 to 515. Right stud: centred at x 1547, y 470, filling x 1527 to 1567 and y 425 to 515. Each sits in the middle of the dark well inside its pointed end, on the bar's centre line, with at least 12 px of dark well showing all round it, so it never touches the gold line of the point. The two studs are alike in size, shape and metal, and both are lit from the upper left like the rest of the bar. Exactly two studs: no other stud, rivet, gem or jewel anywhere.
+
+Keep everything else exactly as it is: the bar's outer outline, size and position, its outer iron rim, the gold line round each pointed end, the whole straight channel between x 150 and x 1521 with its rims, gold lines and dark well, the rest of the dark well in each point, and the flat #FF00FF magenta background. Keep every rim crisp to its last edge row, with no magenta in the metal and no soft halo into the key.
+
+The studs and the bar are completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, facets, sparkle, glints, glow or shadow. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If it comes back at another size, with a transparent ground, with the outline moved, with the studs missing or wrong, or with any word or numeral on it, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K17C Take 2 Raw - <W>x<H>.png" with the true size; and K17C_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, and every measure of your own record plan as you drafted it (the outline against take 1, changed pixels inside and outside the points, each stud's box, the plain run, OCR, the 1:1 view, and one line on what in the words did not work). Label each line MEASURED, STATED or UNKNOWN.
+
+After that tar is sent, a blind packet waits for you in my next message. Do not open its tar before the K17C tar is sent.

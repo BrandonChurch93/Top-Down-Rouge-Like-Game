@@ -1,0 +1,33 @@
+From /root. K17C take 1: a new picture of one piece alone, bar.escape.track:track, the Runner escape bar's track, drawn again because K17A take 1 gave it arrow ends where the spec asks for small diamond ends (game/references/kit/KIT-PARTS.md line 78). The order was written by painter_ab, reviewed by painter_ef and read by root. One take. Send the same tar to knight_builder_a.
+
+The words are also attached as K17C_t1_words_r2.txt (sha256 b7eb0cf26d911b0df7fabf7e8731f522010005c4e0f77f7baba050cc073ddb8f, 2,773 bytes). Check each picture's sha256 against the one below before you call.
+
+Pictures to hand in, in this order (three pictures, all attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af): the kit's metal, gold line and upper-left light.
+2. Rouge lite Game - Round 7 Kit K17A Take 1 Escape Track Middle Crop - 488x182.png (sha256 3c4c76cd2ca7ee0f384f8ae8ea791e73e123ea596107e854c92df98f18bb624f; box [979, 612, 488, 182] of the K17A take 1 raw, sha256 58bd5f5c5b5ee5fc6afbfafb9931b407c8d9bdb905c77d1b746caa346b202ede): a middle length of the channel only, for its look; it shows no end.
+3. Rouge lite Game - Round 7 Kit K17C Take 1 Layout Guide - 1672x941.png (sha256 d93baed75aba52d53ce4b2b3949794771487dc183aac767cbb2ddd9b9ac4a045; spec r6/kit/guides/K17C_t1.json): the outline, size and place.
+
+The box on the guide, in px on 1672 x 941, as [x, y, w, h]: bar.escape.track:track [76, 355, 1520, 230]. Channel 134 px high, centred; end diamonds 96 px wide at the full 230 px; each end about 68 px from tip to channel; plain middle about 1,384 px.
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing of the style. Light from the upper left. Match the narrow channel, its thin gold line and its empty dark well in the second clean reference, which shows only a middle length of that channel with its ends cut off. One opaque 16:9 landscape picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding one blank horizontal piece and nothing else, with 76 px of plain magenta at the left and right edges, 355 px at the top edge and 356 px at the bottom edge. The piece stands alone directly on the flat #FF00FF magenta background with nothing behind it, nothing around it and nothing touching it.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (1520 x 230 px at x 76, y 355): one narrow dark iron horizontal channel with a thin gold line and an empty dark well, 134 px high and centred top to bottom, with one small diamond at each end. Each diamond is 96 px wide and the full 230 px high, with four straight sides and sharp corners, its widest point on the end of the channel, standing 48 px above and below the channel. The diamonds are dark iron with a thin gold line round their edge, and the two are exact mirror images of each other in outline and material. Each end is only about 68 px long, and between the two ends runs one long plain middle about 1384 px long with straight parallel top and bottom rim lines. The channel itself has no arrow point; no rivets or studs anywhere.
+
+Keep the brightness of the two ends close, without a hot bright bevel at one end. Along the whole plain middle keep the dark iron rim, the thin gold line and the dark well smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. The piece is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- If the ends come back as arrow points on the channel instead of separate diamonds, it is still the take: send it and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K17C Take 1 Raw - <W>x<H>.png" with the true size; and K17C_t1.txt holding the full words sent, the three pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the order as painted, the piece's box beside the guide's [76, 355, 1520, 230], its IoU against the guide, each end's length from tip to the first column at the channel's height (left and right), the channel's height and the diamonds' height as returned, the L-R mirror difference, the plain run measured, any magenta or purple-cast pixels inside the outline, raw OCR, what you saw at 1:1 (each end, the middle at both ends and the centre, the gold line, the well, the key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+The game's title is Dusk Knight. The first reference (Round 4 UI17-1) was painted before the name and still reads ROUGELITE; that word is the old placeholder and is not to appear on the piece, like every other letter.

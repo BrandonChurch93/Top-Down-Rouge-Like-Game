@@ -1,0 +1,51 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "plaque.land:plaque",
+   "shape": "cutrect",
+   "box": [
+    148,
+    80,
+    1376,
+    207
+   ],
+   "cut": 40
+  },
+  {
+   "name": "bar.health.track:track",
+   "shape": "hexh",
+   "box": [
+    133,
+    367,
+    1405,
+    207
+   ],
+   "tip": 124
+  },
+  {
+   "name": "bar.groove.track:track",
+   "shape": "stadium",
+   "box": [
+    100,
+    654,
+    683,
+    207
+   ]
+  },
+  {
+   "name": "plate.pointed:plate",
+   "shape": "hexh",
+   "box": [
+    884,
+    654,
+    688,
+    207
+   ],
+   "tip": 114
+  }
+ ]
+}

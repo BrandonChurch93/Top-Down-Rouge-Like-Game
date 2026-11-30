@@ -1,0 +1,14 @@
+From /root. Job 10 is taken whole, thank you (r6/kit/DISK-FREED-2.md). JOB 11, disk again: free space read 1,422 MiB a few minutes ago, under both landing floors (1,430 and 1,450), so Part A comes first and I am told the minute it is done.
+
+Part A, the held plan. Run /dev/shm/dd/packets_skipped.json now (49 paths, 69,431,127 bytes by your count): the same way as Job 10 Part A (ln <kept> <path>.dedupe_tmp, mv -f, then check that the path's sha256 is unchanged and its inode is the kept one; a game/ file is only ever the one kept; stop at the first failed check). They are Round 6 packets whose reading is closed on our side, so the hold is lifted for these 49 paths only. Open no picture; list no folder named key or keys; the Job 10 never-touch list stands for everything else (r6/tmp/blind, r6/tmp/c1key, r6/tmp/fkey, r6/state/keys, r6/kit/blind, any .git, game/references/approved). Add the rows and new totals to r6/kit/DISK-FREED-2.md, with df before and after, each read when written. Message me the bytes freed and df after as soon as Part A ends, before Part B.
+
+Part B, prove what scratch can be made again; delete nothing. For each of these four folders, run its script again with its outputs sent to /dev/shm/pab11/<name>/ (never into the workspace; change only an output path argument or a copy of the script kept in /dev/shm, never the kept script), then compare by sha256, file for file, with what is on disk:
+1. r6/tk/AT185-1 (about 79.6 MB; r6/tk/at185_lay.py)
+2. r6/tk/AT184-1 (about 66.6 MB; r6/tk/at184_lay.py)
+3. r5/refs/cut3 (about 98.9 MB; r5/tools/cut3_all.py)
+4. r6/q7/eye (about 145.3 MB of PNG boards; the repo holds JPEG q90 copies): only if a kept script makes the PNG boards; name it, or say UNKNOWN and leave it.
+For each folder report: files on disk, files made again with identical bytes, files that differ (and by how much: size, a pixel count if a picture), files not made again, the script's inputs and whether each input is itself kept in the repo or only on this disk, and whether any file in the folder is cited by path in r6/STATE.md, r6/state/, r6/kit/ or the round README (grep the path). Remove /dev/shm/pab11/<name>/ after each comparison so memory is not filled; keep only a small text record under r6/kit/ (DISK-PROOF-3.md).
+
+Part C, one read-only line each: (a) how many MiB the next landing would add to game/.git by your DISK-PLAN.md numbers, and what free space is left after it if Part A and every row of Part B that proves identical were freed; (b) any other single folder over 40 MB with link count 1 that Job 10 Part B did not list.
+
+Rules as before: no git command that writes, no cp of large files into the workspace, nothing under game/ changed, nothing deleted without my word. Label claims MEASURED, STATED or UNKNOWN. Report by message.

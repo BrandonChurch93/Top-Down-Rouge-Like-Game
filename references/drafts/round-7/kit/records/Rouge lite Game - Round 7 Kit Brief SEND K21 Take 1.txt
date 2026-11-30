@@ -1,0 +1,41 @@
+painter_ab's proposals:
+- One 16:9 magenta sheet, by root's pick. The floor does not force a split, since both borders clear 180 px by far.
+- Both borders are drawn 686 x 686 px, not the asked 720 x 720. Two 720 px borders with 100 px of key at both edges and between them need 1740 px, more than the 1672 px sheet. At 686 they fit with exactly 100 px (lesson 6), and the method's split rule ("180 px floor with 100 px of key between them") is met without a split.
+- Each border is scaled whole from M:132's 720 px: band and corners about 61 px (M:132's 64 x 686 / 720), and plain edges 564 px (686 - 2 x 61).
+- Placement: the borders at x 100 and x 886, both at y 127. That gives 100 px at the left and right, 100 px between, 127 px above and 128 px below.
+- This differs from painter_ef's SEND_K22_t1.txt, which keeps 720 px at 77/78 px. Root may want one rule for the six cosmetic borders.
+- Rivets are named by place and size: one round domed rivet head about 24 px across at the centre of each corner bracket or strap, and none anywhere else. The order said only "Keep any rivet heads on the corners only".
+- Rivet size and place are MEASURED by eye on CO7, which I opened to settle them: each corner plate there has one large central rivet and smaller ones at its tips. Lesson 21 says rivet size is not held.
+- The word "vial" is left out of the words, by Project Planner's rule as I hold it ("The vial is never named in the words sent to the generator"). This differs from LESSONS-TAKE1 line 26, so root rules.
+
+Pictures to hand in, in this order (all three attached):
+1. /home/user/workspace/game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: standing metal, trim, wear and upper-left light; ignore all icons, words, layout, objects and the red vial; first)
+2. /home/user/workspace/game/references/drafts/round-3/clean/Rouge lite Game - Round 3 CO7 - Clean - 1672x941.png (sha256 2ff10f0eda414dac364772315d5544c743052f2bca63fa91aa6adc628a8643b3; the borders' look: only the top-left dark iron and top-middle dark oak examples, for material and corner styles; ignore the four other designs, the dark inserts, the middle crosspieces, the rivets along the rails and the carved leaves and acorns)
+3. /home/user/workspace/r6/kit/guides/Rouge lite Game - Round 7 Kit K21 Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 6b24cf663eb4c4c8881f5eb797a3aeaa7cb67724bb9789420c2fef56dc7b68a1; the guide: each border's overall size, place and band width only; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, trim and subtle wear of the first clean reference; change nothing about the style. Light from the upper left. Use only the top-left and top-middle examples in the second clean reference for material and corner shapes. One opaque 16:9 landscape picture, 1672 x 941 px, of perfectly flat magenta #FF00FF, holding two pieces and nothing else. Leave 100 px of plain magenta at the left and right edges, 127 px at the top edge, 128 px at the bottom edge, and a 100 px clear horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. The corner shapes of both borders follow the second clean reference; the layout guide marks only each border's overall size, place and band width.
+
+Left (686 x 686 px at x 100, y 127): one hollow square dark iron border with a band about 61 px wide, in the dark iron material of the top-left example in the second clean reference. Its four matching heavy square corner brackets each have two straight outside edges meeting at a right angle and are each about 61 px long, with one round domed rivet head about 24 px across at the centre of each bracket.
+
+Right (686 x 686 px at x 886, y 127): one hollow square dark brown oak border with a band about 61 px wide, in the dark oak material of the top-middle example in the second clean reference. Its four matching dark iron corner straps each have two straight outside edges meeting at a right angle and a diagonal inner edge, and are each about 61 px long, with one round domed rivet head about 24 px across at the centre of each strap. Match the outside size and opening of the left piece. Both openings are one uninterrupted area of the exact same flat magenta #FF00FF as the outside, right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece, keep 564 px of plain straight edge between corners along all four sides, smooth, flat-lit and completely even in brightness and colour from corner to corner, with parallel edge lines and zero vignetting or darker or brighter patch near the corners. Keep the oak grain subdued, fine and lengthwise. No other rivet or stud anywhere, and no carved leaves, acorns, nuts, cracks, chips, dark flecks, blotches, bright patches, sheen bands or any mark that could be found twice in any straight span. Keep every outer and inner edge crisp to its last edge row: no magenta in the materials and no soft halo into the key. No letters, numerals, words, symbols, icons, heraldry or extra objects. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+---
+
+Piece sums (guide px -> px expected back by the lessons -> floor and gate to clear):
+- Both borders, card.frame.cosmetic:frame_1 (left, dark iron) and frame_2 (right, dark oak), are the same: guide 686 x 686 px, band 61, corners about 61, plain edges 564 (way 4).
+- Expected back on a 1602 x 981 return (lessons 3 and 4: a large piece comes back at the guide's width x 0.958 and at 0.92 to 1.005 of its height): about 657 x 631 to 689 px each, with plain edges about 540 across and 519 to 567 down, and about 96 px of key at the edges and between the pieces.
+- Floor: short side 631 or more against 180 (M:21). Way 4 has no run-ratio gate: each border is scaled whole, and the cutter takes four corners and four plain edges from it as painted (M:132, M:463 to 464).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981), or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K21 Take 1 Raw - <W>x<H>.png" with the true size; and K21_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right), each piece's box as returned beside the guide's box, each border's band width on each side, whether both openings are pure key, whether each border's four corners match, the rivets' centres and sizes, any rivet or carving on a straight span, the plain length of each edge by your usual pre-check, whether any guide grey shows, any magenta inside a piece, raw OCR, what you saw at 1:1 (one line each: iron corners, iron rails, oak corners, oak rails, openings, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

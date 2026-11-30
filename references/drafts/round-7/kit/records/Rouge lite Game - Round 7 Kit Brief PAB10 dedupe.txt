@@ -1,0 +1,13 @@
+From /root. Job 9 is taken whole, thank you; rulings on its flagged rows follow in a later message. JOB 10, disk, by content, now. Free disk read 1,366 MiB (df) a few minutes ago: under the landing floor, and helper mail keeps arriving.
+
+Part A, free bytes without losing a byte of content. Where two or more files on our disk hold identical bytes (same size and same sha256) under different inodes, replace all but one with hard links to the one kept.
+- Scope: /home/user/workspace (all of it) and /home/user/.perplexity/attachments.
+- Only regular files of 64 KiB or more ending in png, webp, jpg, jpeg, gif, mp4, webm, mov, wav, mp3, tar, zip, gz, blend, glb, pdf, ttf or otf. No text, code, json, md, html, js, css or csv. Skip any file changed in the last ten minutes.
+- Never read, hash, list or link anything under r6/tmp/blind, r6/tmp/c1key, r6/tmp/fkey, r6/state/keys, r6/kit/blind, any folder named .git, or game/references/approved.
+- Never replace a file under game/. A game file may only be the one kept. Where a group holds a game file, keep that inode; otherwise keep the inode that already has the most links.
+- How, for each path to replace: ln <kept> <path>.dedupe_tmp, then mv -f <path>.dedupe_tmp <path>, then check that the path's sha256 is unchanged and its inode is the kept one. No cp, no rm of an original, no git command. Stop at the first failed check and tell me.
+- Record: r6/kit/DISK-FREED-2.md, one row per replaced path (path, bytes, sha256, kept path), the totals, and df before and after, each read when written.
+
+Part B, read-only, in the same file: the twenty largest folders by bytes whose files have link count 1 after Part A. For each: what it holds in one line (from the names and a look at a few files), who made it if a file says, and which of its rows a kept script makes again from kept inputs (name the script and the inputs; UNKNOWN where you cannot tell). Delete nothing in Part B.
+
+Report by message: bytes freed, df after, anything that failed, and the three rows of Part B you would propose first. Label claims MEASURED, STATED or UNKNOWN.

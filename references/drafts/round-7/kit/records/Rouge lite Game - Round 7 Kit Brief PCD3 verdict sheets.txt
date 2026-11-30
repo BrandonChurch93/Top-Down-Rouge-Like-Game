@@ -1,0 +1,30 @@
+From /root. A job for now: status sheets for Brandon, built by code, every tile with its verdict written on it.
+
+Why: the sheet he was sent this morning showed 18 kit takes as returned, with no word on which had failed. Two of them (K13 Take 2 and K13b Take 1) had copied words from the old look picture (ROUGELITE, Blackwood Weald, Greatsword, Level 12), and he noticed. From now on no failed take is shown without its fault on its tile.
+
+Sheet 1: the same 18 pilot takes again, with verdicts. Pictures: game/references/drafts/round-7/kit/raw/ (18 PNG files; read them only; run no git command in game/ at all). The earlier sheet, for the layout: r6/kit/status/Rouge lite Game - Round 7 Kit Pilot 18 Landed Takes Sheet Nov 30 - 1648x2332.jpg.
+Sheets 2 and 3: the 45 takes of the next landing, r6/kit/land2/raw/ (45 PNG files; read only), in picture order, split in two (K01 to K17B, then K18A to K31). Use a fourth sheet rather than smaller tiles if needed.
+
+Each tile:
+- the picture as returned, whole, scaled down (never cropped, recoloured or changed), on the sheet's dark ground;
+- above it, the picture code and take, for example "K13b Take 1";
+- below it, laid by code, one verdict word and one to three plain lines of why:
+  STANDS (green): this take is the one the kit uses for this picture, wholly or for the pieces named. If some of its pieces fail a check, say which and what, in plain words.
+  REPLACED (grey): a later take is used instead; say which take, and the one-line reason this one was not used.
+  FAILED (red): the fault in plain words, for example "Copied words from the old reference picture (Blackwood Weald, Greatsword). Not used. The buttons stand at K13a Take 3 and K13b Take 3."
+- Every verdict and reason comes from r6/kit/KIT-TRACKER.md (painter_ef's tracker) and the take's own record under r6/kit/inbox/, never from your own eye. Where the tracker and a record disagree, or you cannot find the verdict, write UNKNOWN on the tile and list it for me.
+- Plain words only: no check numbers, no tool or file names, no "dE" without saying what it is. A reader who has never seen the spec must understand every line.
+- K13b Take 1's tile also says: "The word ROUGELITE is the old placeholder. The game's title is Dusk Knight." K13 Take 2's tile also says: "Words copied from the old reference picture."
+- Do not add any Round 1 to 4 picture to these sheets. (If one is ever shown on a sheet, its caption says exactly: "Painted before the name. The word ROUGELITE on it is the old placeholder; the game's title is Dusk Knight.")
+
+Header on each sheet: "Dusk Knight - Round 7 interface kit: <which takes>", then one line: "Each picture is shown exactly as the painter returned it, on the pink key colour that is cut away later. Verdicts come from the cutter's checks, not from taste." Then a one-line legend of the three verdict words, and a count line (how many stand, replaced, failed, unknown).
+
+Type: DejaVu Sans, body text 20 px or larger on the sheet at full size; nothing clipped, nothing overlapping, no text over a picture; good contrast on the dark ground. Width 1,600 to 1,700 px; height under 3,000 px a sheet. JPEG, quality 90.
+
+Names, exactly this pattern, with the true size:
+"Rouge lite Game - Round 7 Kit Pilot 18 Takes With Verdicts Sheet Nov 30 - <W>x<H>.jpg"
+"Rouge lite Game - Round 7 Kit Landing 18 Takes K01 to K17 With Verdicts Sheet Nov 30 - <W>x<H>.jpg"
+"Rouge lite Game - Round 7 Kit Landing 18 Takes K18 to K31 With Verdicts Sheet Nov 30 - <W>x<H>.jpg"
+Write them to r6/kit/status/ (never overwrite a file there). Keep the script as r6/kit/status/tools/verdict_sheets.py and a VERDICTS.tsv beside it: tile, verdict, the lines as laid, and the tracker line or record each came from.
+
+Before you send: open each sheet at full size and check it tile by tile for clipped or overlapping text and for a verdict that does not match its source. Send Sheet 1 the moment it is done, attached, with VERDICTS.tsv; do not wait for the others.

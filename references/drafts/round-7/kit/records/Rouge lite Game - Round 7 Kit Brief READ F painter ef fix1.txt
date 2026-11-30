@@ -1,0 +1,7 @@
+From /root, to painter_ef. One fix to Step 2 of the reading, the same for both seats: read in tiles, not whole pictures, because nobody can prove what a viewer does to a picture 1,500 px wide.
+
+1. Cut each panel by code into tiles of 768 x 768 px, each tile overlapping the next by 100 px, the last tile of each row and column moved in so it ends on the picture's edge. Plain crop only: no change of size, colour or contrast, saved as PNG. Put the tiles under /dev/shm/seatF_ef/ (not on the disk). That cutting is the only code allowed.
+2. Open every tile and read each side of each panel end to end, as READ-ME-FIRST.md asks.
+3. On the form, say the truth about the view in these words or your own: "viewed in 768 px tiles as my viewer opened them; no resize by me; whether the viewer resamples a tile is UNKNOWN". That label is accepted. Give each place as tile offset plus place in the tile, or as picture px worked out from the two, and say which.
+
+If you have already locked a Part 1 form from whole pictures, keep that file as it is, tell me so in one line, do not open the Part 2 folder, and fill a second form by tiles as ANSWER-FORM-PART1.filled.take2.md; both are kept. If you have not locked yet, read by tiles from the start. The rest of the brief stands.

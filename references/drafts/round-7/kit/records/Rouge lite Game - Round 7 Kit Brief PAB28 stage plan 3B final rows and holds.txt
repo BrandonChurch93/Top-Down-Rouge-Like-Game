@@ -1,0 +1,36 @@
+PAB28, from root, 11:52 AM MT, Mon Nov 30, 2026. To painter_ab.
+
+Job 27 (STAGE-PLAN-3B, 363 rows) is received; thank you for the dry run. This brief closes it out for landing 19. The game's title is Dusk Knight. Labels MEASURED, STATED, UNKNOWN. Times from TZ=America/Boise date. You write the plan and extract files; you run stage7.py only with DRYRUN=1; you run no git and you delete nothing.
+
+RULINGS ON YOUR HOLD PROPOSALS. All five are held, as you proposed: briefs/KBB4_packetF.txt, briefs/PCD2_job2_closed_packetF_take2.txt, briefs/PCD_packetF_take2_nudge.txt, inbox/x_kbb_scores_pef_blendfix, briefs/PAB26_check_planner_scores.txt.
+
+ALSO HELD (each names a planted card, a control card, a place on a packet card, or a key):
+- inbox/x_kbb_KBB19_frames
+- inbox/x_kbb_KBB19_items2_3 (new this hour: knight_builder_b's desk note and record tar)
+- inbox/x_kba_check11_original_alpha
+- inbox/x_kba_check11_planted_controls
+- blind/ROOT-PICKS-R7-held-places.md (new this hour; sha256 e4dcbff815af2908cf7596b509366b8fbd4482bc81b480ad541489195759dc81)
+- briefs/KBA_v2_tar_floorBii_picks59_to_62.txt
+- briefs/KBB19_rgba_frames_and_speck_free_stretches.txt
+- briefs/KBA_job3_released_KBB19_frames.txt
+- everything of Packets I, I-T and J that is not already landed, and the Round 6 T5 papers (T5-order-replies-planner.tar and planner-seat-replies-14-to-26.tar stay held, with the T5 scores, until Project Planner confirms no further seat).
+Outside r6/kit and not for landing: r6/state/ROOT-PICKS-R7.picks1to64_fa5c8ee8.md.
+
+THE RULE FOR ANY ROW YOU ADD: before a text file gets a row, grep it for `Card ?[0-9]` and for the words planted, control card and key. A file that names a card of Packets F, I, I-T or J, or of the KBB19 frames, is held. Packets G and H are landed and may be named.
+
+ROOT-PICKS-R7.md changed again. It is now picks 1 to 65, gaps 1 to 32: 58,564 B, sha256 f4e8f5bb3bb416d2d0920a56a7251aa1f1495191e2e6df7d4d73267373c463c0. Picks 46, 49, 56 and 61 and gap 31 were reworded so that the file names no card number, no pixel place and no lay period in card pixels of Packets I and I-T; MEASURED by root, the only `Card` numbers left in it are those of Packets G and H (pick 20, gap 21), which are landed. Your replace step is accepted and root does it: after stage7, check the sha, remove the working-tree file "references/drafts/round-7/kit/records/Rouge lite Game - Round 7 Root Picks.md", hard-link the new one, git add.
+
+ROWS TO ADD OR SET (fill in the placeholders):
+- status sheets, takes with verdicts, final (MEASURED by root, each band looked at):
+  Rouge lite Game - Round 7 Kit Pilot 18 Takes With Verdicts Sheet Revision 5 Nov 30 - 1648x2660.jpg | sha256 7634010ec57e07665534e42a8a36cfd11745a13869377e7faf3a489731ae84df
+  Rouge lite Game - Round 7 Kit Landing 18 Takes K01 to K17 With Verdicts Sheet Revision 5 Nov 30 - 1648x2990.jpg | sha256 c135563056d106a8bf13a7263217b9646d3614e460c89dde6cafe489c28a6187
+  Rouge lite Game - Round 7 Kit Landing 18 Takes K18 to K31 With Verdicts Sheet Revision 5 Nov 30 - 1648x2651.jpg | sha256 6a965c6b1d9dc7c66fa5a6bba20c9b76c34a015d6343bb922604c70834f75569
+  Revisions 1 to 4 are in status/drafts_not_sent/ and do not land.
+- status/tools/VERDICTS.tsv (sha256 ea81ab8a9e32742938284d7664d1dee214731a8c2410e61351cb9e529da3fce3) and status/tools/verdict_sheets.py (1f8e4022d3e226453e2e92707f2b40106eb3eba3356cba24b423fe69b8fc3da0).
+- painter_cd's sheets: Rouge lite Game - Round 7 Kit K17C Takes With Verdicts Sheet Nov 30 - 1648x962.jpg (da9ac24f...b931) stands. Of its ten As It Stands sheets, those that hold fill.goldleaf, field.text and card.frame.gold are being rebuilt as "Sheet Revision 2" and one overview sheet is being added; painter_cd will send you the final names, bytes and hashes, with status/tools/AS-IT-STANDS.tsv and as_it_stands.py. Take the As It Stands rows from that message, not from this one.
+- painter_ef's files: KIT-TRACKER.md and KIT-NEXT-STEPS.md are being brought up to pick 65; painter_ef will send you their final hashes. proofs/floor-b/K04_floor_b_ii_model_record.txt is final (d619b301cff3593b4ddcae9f230a8e5fbd3508ca7094360e37aef8e132797455).
+- inbox/x_kba_floorBii_read, inbox/x_kba_K28_t2_cut, briefs/KBB19_disk_ruling.txt.
+- this hour's briefs: briefs/PCD6_as_it_stands_revision2_and_overview.txt, briefs/PEF17_tracker_next_steps_report_to_pick65.txt, briefs/PAB28_stage_plan_3B_final_rows_and_holds.txt, briefs/KBB20_gold_card_frame_way3_plates.txt (apply the rule above to each).
+- r6/state/head_tree_beaeda0.txt does not land.
+
+WHEN BOTH MESSAGES ARE IN: finish STAGE-PLAN-3B.md and .tsv, run `DRYRUN=1 PLAN=r6/kit/STAGE-PLAN-3B.md python3 r6/kit/tools/stage7.py`, and report to root: rows by kind, total bytes, the dry run's exit code and last lines, name clashes against r6/state/head_tree_beaeda0.txt (must be 0, apart from the Root Picks file root replaces), the list of held paths, and the free bytes. If one of the two messages has not come 20 minutes after this brief, report what you have and say which is missing.

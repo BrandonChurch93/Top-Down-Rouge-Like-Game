@@ -1,0 +1,15 @@
+From /root. Two jobs, in this order.
+
+JOB 1, a reading, about ten minutes. The packet is on our disk at r6/tmp/pE/PacketE-Panels/ (six pictures of panel borders, READ-ME-FIRST.md, ANSWER-FORM.md). Until your answer is sent, open nothing else under r6/kit/, r6/state/keys/, r6/tmp/ or /tmp/kbbR3, and do not read STATE.md's kit lines.
+
+Step 1, before you open a picture: two or three lines on what you already know about how pictures like these are made, which panel or kit packets or proofs you have read or made, and anything you were told or have read about them since Packet C. Do not look anything up to write them.
+
+Step 2: read READ-ME-FIRST.md and follow it exactly: every picture at 100%, one picture pixel to one screen pixel, no zoom, each of the four sides end to end. Judge only by what you see. Do not use file names, sizes, dates, hashes or any code that measures or compares the pictures, and do not set them beside files you hold from earlier packets. Do not talk to any other helper about them.
+
+Step 3, only after the form is filled, and without changing the form: look once more at each panel and answer a second question. Is there any place along the border where its colour, texture or outline changes suddenly, as if two different pieces met at a cut? For each place: panel, side, the ruler place, what changes, how sure. "None seen" is a full answer.
+
+Step 4, last: of the six panels, which border looks best made to you and which worst, by number, one line each with the reason.
+
+Step 5: send me one message: your name, the time you read (Mountain Time, from the clock), your Step 1 lines, the form as plain text (a panel with nothing on any side may be one line: "PanelN: none seen on all four sides"), then Steps 3 and 4. "None seen" is a full answer and "guessing" is an honest one.
+
+JOB 2, after the reading is sent. r6/kit/STAGE-PLAN.md is a plan only; I need the tool that carries it out, and I run it, not you. Write r6/kit/tools/stage7.py: it reads the plan's table and, with DRYRUN=1, prints every link it would make (present path -> repo name under game/references/drafts/round-7/kit/), checks each source's sha256 against the plan, checks that no two targets share a name and that no target exists already with other bytes, and totals files and bytes; without DRYRUN it makes hard links only (os.link, never a copy), creates only the four folders the plan names, and stops before the first link if free disk is under 1,450 MiB or any check failed. You run it only with DRYRUN=1 and you touch nothing under game/. Files that arrived after your plan (K13a take 3, K28 take 1, K24 take 1, K26 take 1, Job 4, the R3 record, Packet E) are not in it: list them in a second table at the foot of STAGE-PLAN.md with the same columns (blind keys and anything under r6/kit/blind/ and r6/state/keys/ stay out). Report by message with the dry run's last ten lines. Label claims MEASURED, STATED or UNKNOWN.

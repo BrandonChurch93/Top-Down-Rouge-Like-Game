@@ -1,0 +1,12 @@
+A facts sheet for my next mail to Project Planner. File: r6/state/mail_pp_fourth_facts.md, at most 120 lines. Every line carries the path (and the line number where it helps) of the file it comes from, and MEASURED, STATED or UNKNOWN. Facts only: no advice and no adjectives. It covers what has happened since my third mail (r6/state/mail_pp_0433.txt; read that first so nothing is said twice). r6/STATE.md is the index to where things are.
+
+1. The blind readings of the Round 6 pairs, L1 to L9 and P2 to P11: what was read, by which seats, the results, and the seats still open (r6/packets/t5-order/for-planner/INDEX.md).
+2. Group 5, the tell keys: W1 take 2; R3 take 2 with its reviews and L9; the Javelineer's heights; the one shown fault (r6/state/closing_facts16_0628.md).
+3. The floor trial (b), and the recolour version 2: the boards in the repo under research/round6/run-tools/follow-up/recolour-v2/ and the icon side-by-sides under research/round6/run-tools/follow-up/recolour/. Neither is final.
+4. The kit pilot: the cutter at revision 4 and at revision 5; each pilot picture and take with its checks (r6/kit/FIRST-PARTS-DIGEST.md); K13a take 1's 84/84 caps as a PROPOSAL; K15 take 3; the two proofs by code; the remedies R1 and R2 (r6/kit/inbox/x_kbb_remedy_R1R2/); the K01 corner page.
+5. The tool faults found, each with where it is written down: the cap measure 62/61 against 79/79; --slice taking one number; the floor held as JPEG quality 93; the unchanged tool leaving with code 2 ("stand_ins: tab.selected is not in parts.json"); R1 needing a 2-line change in Kit.frame or a data route.
+6. The landings bb4d28f and eed9107: what each carried. In game/ only these git commands are safe: git log --oneline, and git diff-tree --name-only -r <commit>. Run no other.
+7. This morning's fixes to the moving preview (48 px touch targets, the captions, the legend) and the check on the host (r6/preview/HOSTED-CHECK-30NOV.md).
+8. T5_results kept out of the repo, and why, as STATE.md has it.
+
+Leave out the kit's blind packets A to D and their scores (I write those myself): do not open r6/kit/blind/ or r6/state/keys/. List at the end, one line each as UNKNOWN, anything above that you could not find a file for. Message me the path when it is done.

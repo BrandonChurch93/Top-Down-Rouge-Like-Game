@@ -1,0 +1,29 @@
+From /root. Queued behind K06 take 1: when K06 take 1 has gone to me and to knight_builder_a, make K02B take 2 without waiting for an answer. It is an edit of K02B take 1 in place that evens the divider's two gold bars and changes nothing else (the tooltip plate and the pointer of take 1 are kept as they are). The order was written by painter_ef and read by root, unchanged. One take; then go on to the K14 gold edit, which follows in my next mail.
+
+The words are also attached as K02B_t2_words.txt (1210 characters, sha256 7e37ba85532f154c030b113a0deb764a1a032ab3857e6f0e2953079ae4865c75). Check the words below against that file character for character before you paint; if they differ, paint from the file and tell me.
+
+Pictures to hand in, in this order (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K02B Take 1 Raw - 1672x941.png (sha256 8500fa518c7c3b2452fa1e852972e85749e1b7180e59920c11281bc7b33f7a3d; from r6/kit/inbox/x_ldb_K02B_t1/K02B_t1.tar; the base picture to edit in place; only picture handed in)
+
+Two gold bars' boxes in raw px (1672 x 941 canvas; full divider box [139, 137, 1395, 213], centre diamond x 746..926):
+- Left gold bar: [139, 228, 607, 31] (x 139..745, y 228..258)
+- Right gold bar: [927, 228, 607, 31] (x 927..1533, y 228..258)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY the top-row divider's two horizontal gold bars, one on the left of the centre diamond (x 139 to 745, y 228 to 258, 607 x 31 px) and one on the right of the centre diamond (x 927 to 1533, y 228 to 258, 607 x 31 px). Make each gold bar one smooth, even, flat-lit warm gold face from the centre diamond to its pointed tip, completely uniform in brightness and colour from end to end, with no mottling, blotch, scratch, dark band, shadow, vignetting, bright spot, hotspot or highlight variation anywhere along its length. Keep each bar's exact pixel outline, exact size, exact position, exact pointed tip and crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the gold and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the divider's centre diamond (x 746 to 926), the bottom-left hollow tooltip plate, the bottom-right tooltip pointer, or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on K02B Take 1 raw canvas, 1672 x 941):
+- divider.gold:divider (top row): inherits exact outline of Take 1 raw (box [139, 137, 1395, 213]); left and right gold bars [139, 228, 607, 31] and [927, 228, 607, 31] smoothed to clear the 422 px contiguous quiet run on each side (Take 1 measured 102 and 81 px at 8 dE). Centre diamond, tooltip plate and tooltip pointer stay unchanged.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K02B Take 2 Raw - <W>x<H>.png" with the true size; and K02B_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, each piece's box beside Take 1's box, the count of changed pixels outside the two bars' boxes ([139, 228, 607, 31] and [927, 228, 607, 31]), the left and right bars' contiguous quiet runs at 8 dE against 422 px, raw OCR, what you saw at 1:1 (left gold bar, right gold bar, centre diamond, tooltip plate, tooltip pointer, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

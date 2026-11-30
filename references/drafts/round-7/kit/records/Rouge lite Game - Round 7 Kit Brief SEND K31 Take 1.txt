@@ -1,0 +1,44 @@
+K31 take 1: ring.medallion:ring and header.bar:bar on one upright 1024 x 1536 px (2:3) sheet.
+Working picks folded in:
+- Root's pick 6 dropped way 2 for header.bar:bar: it is painted the same, and its own plain middle is what gets used, so the words hold the 460 px plain middle completely even end to end.
+- Uses existing audited guide r6/kit/guides/K31_t1.json and r6/kit/guides/Rouge lite Game - Round 7 Kit K31 Take 1 Layout Guide - 1024x1536.png (no lesson required redrawing it: 836 x 836 ring with 84 px band gives 94 px L/R and 103 px top margins and survives +11% growth; 733 x 390 bar gives 460 px plain run so it clears the 400 px floor even at -13% shrink, 390 px short side >> 180 px floor, 104 px gap and 103 px bottom margin).
+- Upright sizes returned by the generator so far (MEASURED): only one upright sheet has been generated so far, K03D take 1, which asked 941 x 1672 (9:16) and came back 981 x 1602 (MEASURED by knight_builder_a, LESSONS-TAKE1.md lesson 8). No upright 2:3 (1024 x 1536) sheet has been generated yet (landscape 3:2 returned 1536 x 1024, lesson 1). Any returned size is the take.
+
+Pictures to hand in, in this order (all four attached; paths and sha256 MEASURED):
+1. r6/kit/orders/K31/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; kit style: dark iron metal, thin gold line, subtle metal style and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. r6/kit/orders/K31/Rouge lite Game - Round 6 UI75-1_m1 - Clean - 1672x941.webp (sha256 c22170b989d9ff8a6afb924a177af6797647cfe902e723e303bd66be803cf535; dark iron top strip with thin gold trim for header.bar:bar and circular gold ring weight for ring.medallion:ring; ignore all words, interior preview art, controls and everything else)
+3. r6/kit/orders/K31/Rouge lite Game - Round 6 UI79-1_m1 - Clean - 1671x941.webp (sha256 6a4faac0b0e8532c40af9b56951e44ba006300ec71f6f5aa8d6829e7ddda1b82; circular gold ring profile and rim finish for ring.medallion:ring; ignore all interior medal art and everything else)
+4. r6/kit/guides/Rouge lite Game - Round 7 Kit K31 Take 1 Layout Guide - 1024x1536.png (sha256 7f520567d620354f4c310b46bfd750f5734fc5755853a5ebe3921d6bbd24e464; layout guide from r6/kit/guides/K31_t1.json; last)
+
+Settings: the default model (model argument left out), aspect_ratio "2:3", background "opaque".
+
+Words file: r6/kit/briefs/K31_t1_words.txt (3266 chars, ASCII, no trailing newline, sha256 f41e5188fe7ba1568babc212e1b11809d315114ef44d1784ca8150503ad96281).
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing of the style. Light from the upper left. One opaque upright 2:3 picture, 1024 x 1536 px, on perfectly flat magenta #FF00FF, holding two blank pieces stacked one above the other and nothing else, with 103 px of plain magenta at the top edge, 104 px between the two pieces, 103 px at the bottom edge, 94 px at the left and right edges beside the top piece, and 145 px at the left edge and 146 px at the right edge beside the bottom piece. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind it, nothing inside it, and nothing touching it.
+
+The last picture is only a layout guide: the two grey shapes on it mark the two pieces, with their exact outlines, sizes and places. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top (836 x 836 px at x 94, y 103; exact 1:1 true circle, not flattened): one hollow circular metallic gold ring matching the bevelled circular gold ring weight of the second clean reference and the circular gold ring profile and rim finish of the third clean reference (ignore all interior art, words and everything else in those two scenes). The ring is completely hollow: pure flat #FF00FF magenta fills its circular interior space right up to the inner circular outline, with no backing, no plaque, no disc and no interior art. Keep both the outer circular rim and the inner circular rim crisp right to their last edge rows, with a thin crisp dark metal edge line between bright gold and magenta so there is no magenta in the gold and no soft halo into the key.
+
+Bottom (733 x 390 px at x 145, y 1043; exact 733:390 rectangle): one blank dark iron horizontal rectangular plate with thin gold top and bottom rim lines matching the dark iron strip and thin gold trim at the top of the second clean reference (ignore all words and everything else in that scene). Its two square-corner ends are exact mirrors of each other, each end only about 136 px long, and between the two ends runs one long plain middle about 460 px long with straight parallel top and bottom rim lines. No rivets or studs anywhere on either piece. Along the whole 460 px plain middle keep the dark iron face and both gold rim lines smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key.
+
+Every surface on both pieces is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or red vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece order (left to right, top to bottom; report the order as painted because the cutter takes identity from that order, not from size):
+1. ring.medallion:ring (top row; hollow circular metallic gold ring, 1:1 fixed piece, pure #FF00FF interior)
+2. header.bar:bar (bottom row; blank dark iron horizontal plate with thin gold top and bottom rim lines, mirrored square-corner ends ~136 px each, ~460 px plain middle)
+
+Piece sum (guide px -> gate to clear):
+- ring.medallion:ring: guide 836 x 836 px at [94, 103], band 84 px (margins 94 L/R, 103 T, 104 gap) -> fixed 1:1 circle; clears 180 px floor and 480 px largest screen use with room to spare; hollow interior pure #FF00FF.
+- header.bar:bar: guide 733 x 390 px at [145, 1043] (margins 145 L, 146 R, 104 gap, 103 B) -> 390 px short side clears 180 px floor; ~460 px plain middle clears 400 px floor even at -13% shrink; own plain middle used under root's pick 6.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1024 x 1536 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+- Take 2 (only if header.bar:bar fails check 4 or check 11 after the first cut and bounded slice search): one edit in place of take 1 that evens only the plain middle of the bottom-row dark iron plate between its two end caps so its face tone and top and bottom gold rim lines stay even end to end and nothing in the middle can be found twice, changing nothing else. No third take the same way.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K31 Take 1 Raw - <W>x<H>.png" with the true size; and K31_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count (2 expected), the piece order as painted (top to bottom), each piece's box as returned beside the guide's boxes ([94, 103, 836, 836] and [145, 1043, 733, 390]), the ring's measured width-to-height ratio against 1:1 and whether its hollow interior is pure key, whether any guide grey shows, raw OCR, what you saw at 1:1 (ring outer and inner rims, ring interior, header plate middle and rim lines, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

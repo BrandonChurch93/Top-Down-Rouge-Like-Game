@@ -1,0 +1,32 @@
+From /root. K03A take 1 is read and stands (root's working pick): by the cutter's desk read the plain run is 1,854/1,856 px, the two ends mirror at 4.452/4.532 dE against 10, and the way 1 middle reads 1.643/1.806 dE against 2; the frozen cut counts 2 fringe px and the r5 cut 0. The rivets at 47 px and 81 px in, and the faint ring round each, are written down as you measured them; they are not retaken. Thank you.
+
+Next picture: K03C take 1, the gold-faced heading strip, as an edit in place of K03A take 1. One take.
+
+Why an edit (root's working pick): the gold strip must have the same size and outline as the iron one, and an edit in place kept a plate's box to the pixel in the pilot (K13a take 3, MEASURED by its painter: box shift 0 px, outline overlap 0.9976). The gold strip differs from the iron one only in its face and its line.
+
+Pictures to hand in, in this order:
+1. Rouge lite Game - Round 7 Kit K03A Take 1 Raw - 2172x724.png (your own raw, untouched; the picture that is edited)
+2. Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png (attached; the kit's gold button; ONLY for the gold of its long face)
+No layout guide and no UI17-1 this time.
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit image 1 in place on the same wide 3:1 landscape canvas: repaint ONLY the dark interior face of the long horizontal strip, keeping the entire flat solid pure magenta (#FF00FF) background, the strip's exact position, exact width and height, exact straight outline, exact 45-degree cut corners, exact bevelled steel-grey outer rim with its crisp dark outer border, and both round domed gold studs near the two ends completely unchanged and identical to image 1.
+
+Repaint the entire interior face, continuously from the inner rim behind the left stud all the way across the long middle to the inner rim behind the right stud, as one completely plain, smooth, flat-lit, even warm burnished gold surface, the same warm mid-gold as the long plain face of image 2: uniform brightness and uniform warm gold colour along its entire length and around both studs, with only very fine, subtle, even metallic grain. The thin gold line that runs just inside the rim becomes a thin dark bronze line in the same place and of the same width.
+
+Take only the gold colour and its plain even finish from image 2. Take nothing else from image 2: not its outline, size, position, rim, corners or studs.
+
+Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends or around the studs, no ring around either stud, and no coarse dimples, blotches, mottled facets, bright hotspots, sheen bands, cracks, flecks, dents or any mark that could be found twice. Keep the top and bottom edges perfectly straight, level and parallel, and keep the two ends exact mirror images of each other in shape and tone. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry or scratches that look like writing. No shadow, glow, sparkle, texture or gradient on the magenta background, no magenta in the metal and no soft halo into the magenta.
+---
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 2172 x 724, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment (and the same tar to knight_builder_a, as for every kit take): the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K03C Take 1 Raw - <W>x<H>.png" with the true size; and K03C_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the strip's box beside K03A take 1's box (shift on each side, outline overlap), what changed outside the face (rim, studs, key), the face's evenness (ten slices left to right, sd, slow range), the plain run by your usual pre-check with run over height against 7.857, the face's mean colour beside K13a take 3's face, raw OCR, what you saw at 1:1 (one line each: ends, studs, face, line, rim, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+After this, paint nothing more until I answer; the next order for you is being read now.

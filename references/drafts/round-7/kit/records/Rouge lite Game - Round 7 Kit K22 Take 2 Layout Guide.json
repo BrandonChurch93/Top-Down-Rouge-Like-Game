@@ -1,0 +1,32 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "card.frame.cosmetic:frame_3",
+   "shape": "blockframe",
+   "box": [
+    77,
+    110,
+    720,
+    720
+   ],
+   "band": 48,
+   "corner": 64
+  },
+  {
+   "name": "card.frame.cosmetic:frame_4",
+   "shape": "blockframe",
+   "box": [
+    875,
+    110,
+    720,
+    720
+   ],
+   "band": 48,
+   "corner": 64
+  }
+ ]
+}

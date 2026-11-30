@@ -1,0 +1,9 @@
+One table, wanted before any more of the kit is painted. File: r6/kit/NEXT-BATCH.md. Sources, read only: game/references/kit/KIT-PARTS.md (revision 3.2: sections 1, 3, 5, 6, 8 and the table "The kit pictures (25)"), game/references/kit/kit_parts.json, r6/kit/R32-DELTA.md, r6/kit/FIRST-PARTS-DIGEST.md (the pilot's readings). Change nothing in game/. Do not open r6/state/keys/ or r6/kit/blind/.
+
+For every kit picture not yet painted (K02, K03, K06 to K09, K14, K17 to K24, K26, K28 to K31) one row: the canvas, the key colour and the fill; each piece on it with the size asked; how each piece's centre is made (own run, way 2, way 3, cropped, none) and which field its grain comes from; which of section 6's cutter checks apply to each piece; and whether the pilot's open questions touch it, yes or no for each: (a) a join of cap and run (check 11, failed by every pilot piece that has a run); (b) a mirror at the middle of a laid run or of a border's edge; (c) a need for another picture first (a gold way 3 piece needs fill.goldleaf from K28; a way 2 piece needs floor.iron from K04, which passed).
+
+Then three short lists: the pictures that none of (a), (b), (c) touch, in number order; the pictures that wait only on K28; the rest. Then the ten icon pictures the same way (sections 3 and 5): what each holds, whether it is cut from a passed sheet or painted new, and what it depends on.
+
+Then, as PROPOSAL, the order you would paint in, with one line of why; and for each picture the lines of section 6 its order would be built from (line numbers only).
+
+Every figure with its source line. Where the spec and kit_parts.json differ, list the difference and do not settle it. At most 200 lines. Message me the path and the three lists when it is done. MEASURED, STATED or UNKNOWN on every claim.

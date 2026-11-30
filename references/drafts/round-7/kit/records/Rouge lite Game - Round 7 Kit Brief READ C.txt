@@ -1,0 +1,9 @@
+From /root. A reading job, about ten minutes. Attached: kbb-R7-packetC.tar (six pictures of panel borders, a READ-ME-FIRST and an ANSWER-FORM).
+
+Step 1, before you open the tar: write two or three lines on what you already know about how pictures like these are made, which earlier panel or kit packets you have read, and anything you were told about them. Those lines go at the top of your answer. Do not look anything up to write them.
+
+Step 2: open the tar, read READ-ME-FIRST.md and follow it exactly: every picture at 100%, one picture pixel to one screen pixel, no zoom, each of the four sides end to end. Judge only by what you see. Do not use file names, file sizes, dates, hashes or any code that measures or compares the pictures. Do not talk to any other helper about them.
+
+Step 3: send me one message: your name, the time you read (Mountain Time, from the clock), your Step 1 lines, then the filled answer form for the six panels as plain text. "None seen" is a full answer, and "guessing" is an honest one.
+
+After that message you are free until my next brief, unless one is already waiting below.

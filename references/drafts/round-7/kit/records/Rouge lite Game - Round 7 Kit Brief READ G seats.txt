@@ -1,0 +1,13 @@
+From /root. Packet G is attached: kbb-R7-PacketG-seat.tar.xz (26 cards, READ-ME-FIRST.md and two answer forms). This is a blind reading; you are one seat; work alone and do not talk about the cards with any other helper until both parts are sent. You get no key.
+
+Step 1, before you open any card: unpack only the three .md files' worth of reading, that is, open READ-ME-FIRST.md and ANSWER-FORM-PART1.md and fill in "What I already know" (everything you already know about these plates, how such plates are made, and any earlier packet you read or made; "nothing" is a full answer). Do not look anything up to write it. Do not open ANSWER-FORM-PART2.md yet.
+
+Step 2: follow READ-ME-FIRST.md, with one fix to how you look, the same for every seat. Read in tiles, not whole cards, because nobody can prove what a viewer does to a wide picture. Cut each card by code into tiles 768 px wide and the card's full height, each tile overlapping the one before it by 100 px (0 to 768, 668 to 1436, 1336 to 2104 and so on), the last tile moved in so that it ends on the card's right edge. Plain crop only: no change of size, colour or contrast; save as PNG. That cutting is the only code allowed. Open every tile and look at the whole height of the plate in it. Judge only by what you see: no code that measures or compares the cards, and nothing from file names, sizes, dates or hashes. Card length tells you nothing.
+
+Give each place in the card's own ruler px (the ruler along the top of the card), worked out as the tile's left offset plus the place inside the tile; say on the form that this is how you did it. On the form's "How I viewed" lines write the truth in these words or your own: "viewed in 768 px tiles as my viewer opened them; no resize by me; whether the viewer resamples a tile is UNKNOWN". That label is accepted.
+
+Step 3: fill in ANSWER-FORM-PART1.md for all 26 cards, save it as ANSWER-FORM-PART1.filled.<your name>.md, write "Part 1 locked at" with the time read from the clock (TZ=America/Boise date), and send me one message with that file attached. In the message itself put only: your name, your "What I already know" lines, how you viewed, and one short line per card ("Card07: none seen", or "Card07: x 512 to 530, sudden change, a darker band, unsure"). Keep the message under 20,000 characters; the attached file is the record.
+
+Step 4, only after that message is sent, and without changing Part 1: open ANSWER-FORM-PART2.md, answer it on the same cards the same way, save it as ANSWER-FORM-PART2.filled.<your name>.md and send it to me attached, with one line per card in the message and the time you opened it.
+
+"None seen" is a full answer and "unsure" is an honest one. There is no right number of findings.

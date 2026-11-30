@@ -1,0 +1,46 @@
+{
+  "order_source": "root pick 51, K17C as sent",
+  "staged_inputs": {
+    "paint_px": [
+      1520,
+      230
+    ],
+    "run_ordered_px": 460,
+    "canvas_px": [
+      1672,
+      941
+    ]
+  },
+  "frozen_order": {
+    "paint_px": [
+      600,
+      180
+    ],
+    "run_ordered_px": 366,
+    "way": 3
+  },
+  "source_box_xyxy": [
+    76,
+    356,
+    1598,
+    584
+  ],
+  "size": [
+    1522,
+    228
+  ],
+  "key": [
+    251,
+    5,
+    250
+  ],
+  "stock_formula": "0.085 * extracted width + 0.14 * extracted height",
+  "measured_support_px": 161.29000000000002,
+  "requested_cap_about_px": 68,
+  "stock_pooled_caps": [
+    137,
+    137
+  ],
+  "no_unstated_cut": true,
+  "overall": "UNKNOWN"
+}

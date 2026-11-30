@@ -1,0 +1,30 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "card.frame.dark:frame",
+   "shape": "frame",
+   "box": [
+    77,
+    110,
+    720,
+    720
+   ],
+   "band": 60
+  },
+  {
+   "name": "card.frame.gold:frame",
+   "shape": "frame",
+   "box": [
+    875,
+    110,
+    720,
+    720
+   ],
+   "band": 60
+  }
+ ]
+}

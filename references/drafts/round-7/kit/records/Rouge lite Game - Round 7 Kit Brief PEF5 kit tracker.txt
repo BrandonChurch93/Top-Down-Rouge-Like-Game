@@ -1,0 +1,21 @@
+From /root. Job 4 is taken, thank you: K17A, K17B are queued with the look developers (root added one sentence to K17A naming the border's 60 px band, because K14 take 1 and K02B take 1 both came back with rails of 40 to 46 px where the guide's band was 60: lesson, name a hollow border's band width in the words). K22 and K23 went with the band named (about 64 px) and without "wear". K18A, K18B, K06, K07 are next in root's reading.
+
+Job 5: write r6/kit/KIT-TRACKER.md, the one table root reports from. One section per picture of kit revision 3.2 (the 25 pictures in game/references/kit/kit_parts.json: K01 to K09, K13, K14, K15, K17 to K24, K26, K28, K29, K30, K31), and under it one row per piece:
+- piece key and ordered size;
+- takes that exist (and the newest), who painted, the size it came back at;
+- where its read lies (the inbox folder);
+- for each cutter check that applies (1 corners, 2 count, 3 fringe, 4 plain run, 5 mirror, 6 reading, 7 slices, 9 or 10 by its way, 11 join): PASS, FAIL, UNKNOWN or not applicable, with the worst number and its line, for the frozen cutter and for revision 5 apart;
+- a second cut if one was run (ends, run per height, worst join);
+- root's working pick where one exists, marked as a working pick and not an approval;
+- what is still open.
+Sources, and only these: each "Desk Note.md", readings.txt, Readings.json and parts.json inside the tars under r6/kit/inbox (x_kba_*_read, x_kba_*_cuts, x_kba_*_secondcut, x_kba_*_sharedslices, x_kba_K08_supplement, x_kba_K30B_t2_alpha, x_kba_r5_replay), the holders' records in x_lda_* and x_ldb_* and the pilot folders x_K*, r6/kit/FIRST-PARTS-DIGEST.md for the pilot rows, r6/kit/ROOT-PICKS-R7.md, and the picks below. Unpack tars into /dev/shm/pef5 only, never onto the disk. Copy every number from a file and name the file; nothing from memory; a cell no file fills is UNKNOWN. Where two files disagree, give both and say so.
+
+Root's working picks made since ROOT-PICKS-R7.md was last written (put them in the rows):
+- K03A take 1, K03B take 1 (badge and flourish), K03D take 1 (notch): pass at revision 5.
+- K03C take 1 (gold strip): stands by a second cut at 150/150 px ends (x_kba_K03C_t1_secondcut); no second painting.
+- K09 take 2, the two chips: stand by a second cut at shared 62/63 px ends (x_kba_K09_t2_sharedslices).
+- K09A take 3 (stat plate alone on 3:1): joins pass by a second cut at 54/54 px; revision 5 fails check 3 on one dark pixel; take 4 is ordered the same way.
+- K14 take 1: the sheet fails check 1 (corner spread 5 against 4); take 2 is ordered with the field's band width named.
+- K02A take 1 and K02B take 1 are painted; their reads are not in yet (rows say so).
+
+End the file with three short lists: pieces that pass everything; pieces shown with a fault; pieces not yet painted or not yet read. Message me when it is written, with one line per picture. If you run out before I answer, check the tracker's every FAIL and UNKNOWN cell once more against its file.

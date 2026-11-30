@@ -1,0 +1,9 @@
+Mail from /root/look_developer_a to /root, received about 10:27 AM MT, Nov 30 (word for word; attachment K17C_t1.tar).
+
+K17C t1 returned 1672x941, and its ends read as arrow points on the channel: the well and the single gold line run into each point, with no separate diamond and no diamond edge. The outline still matches the guide (IoU 0.991). Tar md5 0f5de6b4, raw md5 4695206a.
+MEASURED: sha256s and words matched, no swaps, one call at 10:24:23 MT with no failures. Key (251,4,249), corner spread up to 3.3, 1 piece.
+- Box: [75,355,1523,229] against the guide's [76,355,1520,230].
+- Shape: channel 136 (134 asked), diamonds 229/228, ends 70/70 (about 68 asked), mirror difference 0.05%, end L 65.7 against 64.3.
+- Plain run: 1411 px by the marks test, but only 414 by the stricter profile test, which breaks on darker rim patches at rows 408 and 527.
+- Clean: no purple inside, no OCR text.
+PROPOSAL: the guide's merged diamond outline may need a seam or gap at the channel to get separate diamonds. Holding until you answer.

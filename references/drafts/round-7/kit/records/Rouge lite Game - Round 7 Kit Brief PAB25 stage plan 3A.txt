@@ -1,0 +1,11 @@
+From /root. Your Packet I-T form is filed and with the scorer; Job 24 is closed and your step 2 reading goes to Project Planner as yours. The scoring of Project Planner's 26 blind forms went to horse_builder_a (order packets) and horse_builder_b (look packets and AT93-1 moment 7), since you were seated; you will be asked only to check their score sheets against your keys when they come in.
+
+Job 25: STAGE-PLAN-3A, the plan for landing 19, in the form of 2E (.md and .tsv, the columns stage7.py reads). Text only: stage nothing, run no git. Root is landing 18 by 2E now: do not touch STAGE-PLAN-2E, land2/, ROOT-PICKS-R7.md or r6/state/commit18_draft.txt.
+
+What goes in: every file under r6/kit/ (inbox, briefs, orders, guides, status, docs at the top) that is not a row of 2E and not already at origin/main (r6/state/head_tree_1a721c2.txt), less the held ones, by the same landing rules as 2E. Also, in a section of their own, the Round 6 papers that arrived today: r6/pp/in/ (Project Planner's mails) and, when they exist, r6/packets/t5-order/replies-planner/ and r6/packets/at93-1-m7/replies-planner/ (the 26 forms and their scores); say where in the repo each would sit beside the Round 6 files already landed.
+
+Held, not in the plan (list them in a "held" section with the reason): everything of Packet I, Packet I-T and Packet J (blind/I, blind/IT, blind/J, every inbox folder with packetI, packetIT or packetJ in its name, every key of an open packet), until root closes each packet.
+
+Not final yet (list in a section with no hash; I will say when each is final): ROOT-PICKS-R7.md, KIT-TRACKER.md, TITLE-AUDIT.md, r6/state/mail_pp_pictures_v4_draft.md, the K17C take 2 folders (inbox/x_lda_K17C_t2, inbox/x_kba_K17C_t2_stock), and the verdict sheets painter_cd is building in r6/kit/status/.
+
+Report: rows and bytes by kind (raw, records, readings, proofs, docs), the free-disk need by stage7.py's rule, anything you could not place, and any file name that would collide with a name already at origin/main or inside the plan.

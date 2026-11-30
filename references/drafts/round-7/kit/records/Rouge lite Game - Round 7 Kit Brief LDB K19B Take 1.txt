@@ -1,0 +1,31 @@
+From /root. Resend of queued order 2 of 4 (K19B take 1), whole this time: the first copy lost its middle on my side, and you were right not to paint it. The same text is attached as a text file; if the message and the file ever differ, the file is right. Paint it in its place in the queue (or after order 4 if you have moved on), one take, reported as the others, the same tar to knight_builder_a.
+
+Pictures to hand in, in this order (all three attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: finish, thin gold line and upper-left light; ignore all icons, words, layout, objects and the red vial; first)
+2. Rouge lite Game - Round 6 UI57-1_m6 - Clean - 1671x941.webp (sha256 1b08819ac2ffe9276f7ddfac1f95d437afc52902244519001fc48282c5a9187c; the plate's look: only the dark red face, thin gold accent line and notched end shape of the red plate below the filled bar; ignore its lettering, painted arrows, the bar and everything else)
+3. Rouge lite Game - Round 7 Kit K19B Take 1 Layout Guide - 1672x941.png (sha256 c07b0a90cac1a6b1022d3d8d146a863aa757cb04467b7733f48425d1d608bc1b; the guide: the piece's outline, size and place only; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the subtle painted metal style, thin gold line and light of the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, of perfectly flat green #00FF00, holding one single piece and nothing else, with 100 px of plain green at the left and right edges and about 360 px at the top and bottom edges. The piece stands alone directly on the flat #00FF00 green background with nothing behind or around it, nothing touching it, and green showing right up to its own outline.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything green on the guide stays plain green.
+
+The piece (1472 x 220 px at x 100, y 360; nearly seven times as long as it is tall): one blank deep-red plate with the dark red face and thin gold accent line of the red plate with notched ends in the second clean reference (ignore its lettering, painted arrows and everything else there): a deep-red face inside a thin gold trim line that follows the whole outline. Each end is cut into the outline as two straight diagonal edges meeting at a shallow inward point 44 px deep, on the plate's middle line, between two pointed corners at the top and bottom. The two ends are exact mirror images of each other in shape and tone; each end is only about 117 px long, and between the two ends runs one long plain middle about 1238 px long.
+
+No rivet or stud anywhere, and no marks at the ends of the face or anywhere else on it. Keep the top and bottom edges straight and parallel, and keep the whole face and the gold trim line smooth, flat-lit and completely even in brightness and colour from one end to the other, with only very fine subtle grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, folds, sheen bands or any mark that could be found twice. Keep the outer edge crisp to its last edge row: no green in the plate or the gold and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, dust, sparkle, texture, gradient or floor on the flat #00FF00 green background.
+---
+
+Piece sums (guide px -> px expected back by the lessons -> floor and ratio to clear):
+- banner.danger:banner. Guide: 1472 x 220 px, ends about 117 px each, inward point 44 px, plain middle about 1238 px; run / height 1238 / 220 = 5.63.
+- Expected back on a 1602 x 981 return (lessons 3 and 4: a large plate comes back at the guide's width x 0.958 and at 0.92 to 1.005 of its height): about 1410 x 202 to 221 px, plain middle about 1186 px, key about 96 px at the left and right edges. If it comes back 1672 x 941, it is expected at the guide's sizes.
+- Floor: short side 202 or more against 180 (M:21). Ratio: run / height 1186 / 221 = 5.37 at worst, 1186 / 202 = 5.87 at best, against 5.118 (M:111: 1305 / 255), 4.9% spare at worst.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981), or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K19B Take 1 Raw - <W>x<H>.png" with the true size; and K19B_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece's box as returned beside the guide's box, each end's length and the depth and height of its inward point, whether the two ends mirror each other, whether any mark is painted on the face at the ends, the plain run by your usual pre-check (inner face and middle half, with run / height against 5.118), whether any guide grey shows, any green inside the plate or the gold, raw OCR, what you saw at 1:1 (one line each: ends, face, gold trim, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

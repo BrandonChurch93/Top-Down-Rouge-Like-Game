@@ -1,0 +1,28 @@
+PCD7 from root, 12:08 PM MT, Mon Nov 30. Dusk Knight. One job, wanted soon: the two landing 18 verdict sheets leave out six landed takes.
+
+WHAT ROOT MEASURED (12:01 PM MT). Commit beaeda0 added 51 raw pictures under references/drafts/round-7/kit/raw/. The two landing 18 verdict sheets show 45 (status/tools/verdict_sheets.py reads r6/kit/land2/raw, 45 files, and asserts 24 and 21). The six that are on no verdict sheet, with a path under r6/kit that is a hard link to the landed file:
+- K09 Take 2: r6/kit/look/K09_t2/Rouge lite Game - Round 7 Kit K09 Take 2 Raw - 1602x981.png
+- K13a Take 3: r6/kit/raw/Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png
+- K24 Take 1: r6/kit/inbox/x_kba_K24_t1/x/Handover/K24_t1/Rouge lite Game - Round 7 Kit K24 Take 1 Raw - 1672x941.png
+- K28 Take 1: r6/kit/raw/Rouge lite Game - Round 7 Kit K28 Take 1 Raw - 1536x1024.png
+- K30A Take 2: r6/kit/look/K30A_t2/K30A_t2/Rouge lite Game - Round 7 Kit K30A Take 2 Raw - 1602x981.png
+- K30B Take 2: r6/kit/look/K30B_t2/K30B_t2/Rouge lite Game - Round 7 Kit K30B Take 2 Raw - 1602x981.png
+So a reader of the sheets sees K13a Takes 1 and 2 as REPLACED and K30 Take 1 as FAILED and never sees the take that is kept. The pilot sheet (Revision 5, 18 takes) is complete and is NOT rebuilt: it goes to Brandon as it is in the status root is sending now.
+
+DO, in this order.
+1. Inventory first, text only. List every raw take on disk under r6/kit (file names of the form "Rouge lite Game - Round 7 Kit <code> Take <n> ... Raw - <W>x<H>.png", unique by sha256) and say for each which sheet shows it: pilot, early, late, the K17C sheet, or none. Write it to r6/kit/status/tools/TAKES-ON-SHEETS.tsv (code and take, sha256, a path, landed in beaeda0 or 1a721c2 or not landed by r6/state/head_tree_beaeda0.txt, sheet). Tell me every take that is on none. Do not add a take that is not landed to the two landing 18 sheets; name it to me instead.
+2. status/tools/verdict_sheets.py: the two landing groups read all 51 landed takes (the 45 of land2/raw plus the six paths above, read only). Counts become 26 and 25, and the two titles say "(26 takes)" and "(25 takes)". Change nothing else in the look of the sheets. If a raw picture has a clear background (K30B Take 2 is such a return, cut on the alpha path), show it as the pilot sheet shows K01 Take 1 and say "clear background" in its caption.
+3. status/tools/VERDICTS.tsv: six new rows, same columns. The verdict is one of the five words of pick 58 (STANDS, STANDS WITH FAULT, REPLACED, FAILED, OPEN). The caption is at most three short lines of plain words that fit the tile as the other rows do, and names the fault where there is one. The evidence column names the tracker row or the pick the words rest on. Take every fact from r6/kit/KIT-TRACKER.md (sha256 1792b9e7...) and r6/kit/ROOT-PICKS-R7.md (picks 7, 9, 10, 12, 43, 47, 48 and 54 name these takes; read any other that does). No card numbers, no places on cards, no lay periods, nothing from a blind packet's key.
+   What root expects; confirm each against the tracker or correct it, and say which you did:
+   - K09 Take 2: STANDS WITH FAULT. Keeps the two chips, by a second cut. The unselected chip has one dark pixel at its edge under revision 5. The stat plate comes from K09A Take 3 and the count bubble from K09 Take 1.
+   - K13a Take 3: STANDS WITH FAULT. Keeps the gold button; name its fault from the tracker.
+   - K24 Take 1: STANDS WITH FAULT. Keeps the four map nodes; name their fault; the crest comes from Take 4.
+   - K28 Take 1: REPLACED. Take 2 is kept; say what Take 1 failed.
+   - K30A Take 2: as the tracker says (the two badges and the dark pill).
+   - K30B Take 2: STANDS WITH FAULT, if the tracker says so. Keeps the six pips, cut on the alpha path.
+   Then read the captions of the tiles these six touch (K09 Take 1, K09A Takes 3 and 4, K24 Takes 2 to 4, K28 Take 2, K30 Take 1) and mend any that the new tiles make untrue. If a caption on the PILOT sheet would need to change, do not rebuild the pilot sheet: tell me which and why.
+4. Build Revision 6 of the two landing 18 sheets only (python3 tools/verdict_sheets.py early late --rev 6, from r6/kit/status). Move the two Revision 5 landing 18 sheets to status/drafts_not_sent/ unchanged. The pilot Revision 5 sheet stays where it is.
+5. Look at every band of both new sheets at full size: no clipped or overlapping words, no dim caption, every tile's picture whole, the count line equal to the tiles.
+6. Report to me by message: the two file names, bytes and sha256; the count line of each; the six rows as written (verdict | caption | evidence); any caption you mended; the new sha256 of VERDICTS.tsv and verdict_sheets.py; the inventory's "none" list. Send painter_ab the new names and hashes too, for the stage plan.
+
+RULES. Files under r6/kit may be hard links to landed copies: check stat -c %h; if it is over 1, replace by cp then mv, never edit in place. Write nothing under game/. No git. A rebuilt sheet never reuses a name. Label MEASURED, STATED or UNKNOWN. Times from TZ=America/Boise date. Plain words, no italics, no emojis, no exclamation points.

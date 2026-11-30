@@ -1,0 +1,42 @@
+painter_ab's proposals:
+- The sheet moves from the order's 1536 x 1024 to a 16:9 sheet, 1672 x 941. The method says small fixed pieces go together on one 16:9 sheet, and lessons 3 to 6 are measured on that frame; a 3:2 sheet with more than one piece is not measured. The guide is Revision 2 of K20's sheet.
+- Layout: the border at x 211, y 110 and the wax piece at x 1141, y 310, both at their asked sizes. That leaves 211 px of key at the left and right edges, 110 and 111 px at the top and bottom, and 210 px between the pieces (lesson 6 asks for 100).
+- The border's band is 96 px, equal to M:121's corners of about 96 px, as Job 9 drew it. M gives no rail width (UNKNOWN).
+- The wax colour and edge come from the red wax crest on UI17-1's top-left panel, as the order has it. M:54 cites the level pill instead, and the order notes that the pill's end is gold and iron trim.
+- The word "vial" is left out of the words, by Project Planner's rule as I hold it ("The vial is never named in the words sent to the generator"). This differs from LESSONS-TAKE1 line 26, so root rules.
+- Open, unruled, kept as the order has it: the seal socket. The top rail is painted continuous, with no socket, notch or anything on it; the wax piece is a separate piece.
+
+Pictures to hand in, in this order (all three attached):
+1. /home/user/workspace/game/references/drafts/round-4/clean/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: finish, thin gold line and upper-left light, and the crimson wax colour and rippled edge of the red wax crest on the top-left panel; ignore the crest's star and leaves, all icons, words, layout, other objects and the red vial; first)
+2. /home/user/workspace/game/references/drafts/round-6/clean/Rouge lite Game - Round 6 UI59-1_m4 - Clean - 1672x941.webp (sha256 867408b6764b2563356522ee11e5900514d7f437590a2e4708f39873ad52a5cc; the border's look: only the red and gold rail profile and corner bevel of the central border; ignore its fill, the wax piece on its top, the weapon, all words and printed symbols, and its liquid-looking light)
+3. /home/user/workspace/r6/kit/guides/Rouge lite Game - Round 7 Kit K20 Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 d88c3b8edb6c440be8acfb4b27d8cc832ba4c87ac5049a6cc9123901fb62f8cb; the guide: each piece's size, place and the border's band only; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the subtle painted metal style, thin gold line and light of the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, of perfectly flat green #00FF00, holding two pieces and nothing else: on the left one hollow square border, on the right one round wax piece. Leave 211 px of plain green at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 210 px clear horizontal gap between the two pieces. Each piece stands alone directly on the flat #00FF00 green background with nothing behind or around it, nothing touching it, and green showing right up to its own outline.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything green on the guide stays plain green. The corner shapes of the border follow the second clean reference; the layout guide marks only the border's overall size, place and band width.
+
+Left (720 x 720 px at x 211, y 110): one hollow square border with a deep red band 96 px wide and narrow gold lines, with the red and gold rail profile and corner bevel of the central border in the second clean reference (ignore its fill, the wax piece on its top, the weapon, all words, printed symbols and its liquid-looking light). At each of the four corners, join the straight red rails with the same inward-swept arc edged by a thin gold bevel; all four corners are the same, each about 96 px long. Between the corners, each of the four sides is one plain straight edge 528 px long. The opening is one uninterrupted area of the exact same flat green #00FF00 as the outside, right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Right (320 x 320 px at x 1141, y 310): one standalone crimson wax piece, width to height 1:1, with an overall circular outline, slight ripples on that outline, and a completely blank face, in the crimson wax colour and rippled edge of the red wax crest on the top-left panel of the first clean reference (take nothing from its face). No square backing, additional rim or mount.
+
+On the border, keep each 528 px plain edge smooth, flat-lit and completely even in brightness and colour from corner to corner, with parallel rim lines, only very fine subtle grain, and zero vignetting or darker or brighter patch near the corners. All ornament stays at the corners: no rivet, stud, crack, gem, fleck, dent, blotch, bright hotspot, sheen band or any mark that could be found twice on any straight span. Nothing sits on or interrupts the top rail. Keep every outer and inner edge crisp to its last edge row: no green in the red, the gold or the wax and no soft halo into the key. The wax face is completely blank. No letters, numerals, words, symbols, icons, heraldry, stars or extra subjects. No shadow, glow, light rays, dust, sparkle, texture, gradient or floor on the flat #00FF00 green background. Shading stays inside the pieces.
+---
+
+Piece sums (guide px -> px expected back by the lessons -> floor, shape and gate to clear):
+- card.frame.evolved:frame (left). Guide: 720 x 720 px, band 96, corners about 96, plain edges 528 (way 4).
+- Expected back on a 1602 x 981 return (lessons 3 and 4: a large piece comes back at the guide's width x 0.958 and at 0.92 to 1.005 of its height): about 690 x 662 to 724 px, with plain edges about 506 across and 486 to 531 down.
+- Floor: short side 662 or more against 180 (M:21). Way 4 has no run-ratio gate: the piece is scaled whole, and the cutter takes the four corners and four plain edges from the piece as painted (M:121, M:462).
+- seal:seal (right). Guide: 320 x 320 px, a fixed piece of width to height 1:1 (M:54, M:473).
+- Expected back by lesson 5 (small pieces grow 8.6 to 18%; a circle came back 2% taller than wide): about 348 to 378 px across, up to 2% taller.
+- Floor: 348 or more against 180, and against the largest use on a screen, 132 px (M:54). Gap to the border: at least about 180 px if the wax piece grows 18%.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981), or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K20 Take 1 Raw - <W>x<H>.png" with the true size; and K20_t1.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right), each piece's box as returned beside the guide's box, the border's band width on each side, whether its opening is pure key, whether its four corners match, the plain length of each of its four edges by your usual pre-check, whether anything sits on or breaks the top rail, the wax piece's width and height and whether its face is blank, whether any guide grey shows, any green inside a piece, raw OCR, what you saw at 1:1 (one line each: corners, rails, opening, wax piece, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

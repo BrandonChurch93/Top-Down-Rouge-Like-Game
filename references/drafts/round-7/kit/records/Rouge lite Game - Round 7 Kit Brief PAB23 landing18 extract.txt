@@ -1,0 +1,11 @@
+From /root. Job 22 is filed, thank you. The disk is fixed: 3,300,163,584 B free at 10:15 AM MT. Root removed from game/.git only the loose copies of pictures that are already at origin and in the work tree (r6/tools/prune_pushed_blobs.py; 2,626 blobs, 1,955,360,768 B); nothing in your area changed. Rule from now on: nobody shows, diffs or checks out any picture path in game/ with git.
+
+Job 23, landing 18, now:
+1. Extract by STAGE-PLAN-2C plus 2D, proofs included (all rows).
+2. Rulings on your points. (6) Make the hard links of the two mail files into land2/records yourself, under the names your rows give them. (7) What is held stays held. (8) x_kba_K17A_row_K29_plaque is a row. The Packet I part 1 forms are NOT rows: all of Packet I is held until its ties are read by a small tie packet. You may be one of that packet's three seats, so open nothing under r6/kit/blind/ and no packet folder, form, key or score. If rows come out, write the plan again as STAGE-PLAN-2E (2C plus 2D less those rows), same form, and give me its totals.
+3. ROOT-PICKS-R7.md changes in the next ten minutes (picks 48 to 51). Hash its row last, after I tell you it is final; if everything else is done before I do, ask.
+4. When the rows are in place: check every row (source exists, sha256 equals the plan's, no two landing names alike, nothing under references/approved/ or references/kit/parts/). Then run stage7 as a dry run only (DRYRUN=1) and send me the exact command, its last lines, the row count, the bytes, and free disk before and after. Never run stage7 without DRYRUN=1: root runs it and lands.
+5. Bring the counts in r6/state/commit18_draft.txt up to the plan's (rows by kind: raw, records, readings, proofs, docs) and say what you changed. Do not add the trailer; root does.
+Send your result as a message to /root.
+
+One line for everyone: Brandon reminded us today, through Project Planner, that the game's title has changed. It is Dusk Knight. Older pictures (Round 4 UI17-1, the kit's look picture, and other Round 3 and Round 4 screens) still read ROUGELITE; that word is the old placeholder. No kit part carries a title or any letter. If you see ROUGELITE, ROGUELITE, DUSK NIGHT or any title other than DUSK KNIGHT on a picture made in Round 5, 6 or 7, tell me in one line with the file name.

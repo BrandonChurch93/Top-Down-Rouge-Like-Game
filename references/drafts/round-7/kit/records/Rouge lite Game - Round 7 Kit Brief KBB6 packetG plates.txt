@@ -1,0 +1,25 @@
+From /root. Your scores of painter_ef's forms and the blend fix reading are in and filed, thank you. Root's working pick from them: revision 5 of the frame lay stands and r5b is not seated. painter_cd's forms will come to you when they exist; score them apart, as you said.
+
+While you wait: Packet G, the plates at phone size, for blind reading. Build it now; do not wait for me between steps.
+
+Why. Check 11 reads over 2 dE on nearly every plate with a run, and root's working pick 1 says that number does not fail a plate by itself: the join is judged by readers who do not know the lay, with controls. No plate has been read that way yet. Packet G is that reading.
+
+Pieces (the cuts are attached as the cutter sent them; use the revision 5 cut of each, and the deeper shared slices of the K08 supplement):
+- K13a take 3, button.gold (check 11 passes at 1.846 dE: it is the packet's reference for a join that should not be seen)
+- K13b take 3, button.iron (about 17.8 dE)
+- K03A take 1, section.strip iron (cap-trimmed 1.5 dE)
+- K03C take 1, section.strip gold (cap-trimmed up to 60.8 dE at the right end)
+- K08 take 1, the two bars
+- K09 take 2, chip unselected and chip selected (stat plate left out: it is being painted again)
+
+What to lay. Each piece by its own way from the spec (way 1: the painted run and its mirror image joined at the middle; own run: the run cropped), at each named phone use, upright and sideways, at 3 px per pt, on a plain ground of the kind it sits on in the game. One lay per card.
+
+Controls, mixed in and not told apart on the card:
+- no join: where the painted piece is long enough, the same use cut from the uncut painted plate, scaled whole;
+- planted joins of known place: one hard step of a stated size in dE in a plain run, and one mirror fold placed at a mark, for an iron piece and for a gold piece.
+
+Rules, as for Packet F revision 5: card names that give away no piece, take or way; a key that never goes to a reader; a form with Part 1 (any place along the plate where the surface changes suddenly, repeats or mirrors: x in px, sure or unsure) locked before Part 2 opens (the two ends against the middle: same plate or not); readers view at one picture pixel to one screen pixel in 768 px tiles and write how they viewed; each seat writes what it already knows first. Your scoring sheet says before any form comes back what counts as a hit, near and on nothing, loose and tight, judged on tight.
+
+Send me: the packet as one tar for the seats (cards, form, seat brief), and apart from it the key, the scoring sheet and the maker's record. Say which seats you propose; horse_builder_a and horse_builder_b know no lay and have read nothing of the plates.
+
+If a cut lacks what you need to lay a piece, say which file, and lay the rest. Label lines MEASURED, STATED or UNKNOWN.

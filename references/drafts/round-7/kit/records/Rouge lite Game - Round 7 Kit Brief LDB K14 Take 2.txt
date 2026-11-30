@@ -1,0 +1,40 @@
+From /root. Queued behind K23 take 2: K14 take 2, the one retake the brief allows (three pieces on one 16:9 sheet). Paint it as soon as K23 take 2 is sent: one take, with the same words, the same four pictures handed in and the same settings as take 1, nothing changed. Why: take 1's only failed check is the sheet's corner spread (5 RGB levels against 4, MEASURED in knight_builder_a's read), which is the flatness of the background and not a piece. Report it as you reported take 1 and send the same tar to knight_builder_a. After it, paint nothing more until I answer.
+
+Pictures to hand in, in this order (all four attached):
+1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af; the kit's style: dark iron metal, thin gold line, subtle metal style and upper-left light; ignore all icons, text, layout and the red vial; first)
+2. Rouge lite Game - Round 6 UI68-3_m1_c take 4 - Clean - 794x1722.webp (sha256 0fe62bde1914cfa1d860feb5bca13317283c506c0396ecfb87e92e8529640029; look of the bottom-left square iron plate with thin gold inner line and 45-degree cut corners only; ignore the gear glyph, words, and everything else on the screen)
+3. Rouge lite Game - Round 6 UI69-3_m7_c take 2 - Clean - 794x1741.webp (sha256 2d248f6639b0dc39dcb0053bb04f2c56b3204bc5214815197708a90831a3c9e0; outer gold line, dark iron plate finish and corner trim style only for the top plate and bottom-right hollow border; ignore all words, solid fills, rivets and other panels)
+4. Rouge lite Game - Round 7 Kit K14 Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 730d319bc63f84cd5d35d06529e290eb6d51528f81bfea8655eac07c1f624a10; the layout guide; last)
+
+Settings: the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding three separate pieces and nothing else, with 100 px of plain magenta at the left and right edges of the top piece, 134 px at the top and bottom edges, 133 px between the top row and the bottom row, and 161 px left, 160 px between pieces, and 161 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row (1472 x 220 px at x 100, y 134): one blank dark iron rectangular plate with a bevelled dark iron rim and thin gold inner line, with no rivets or studs anywhere. Each of its four corners is cut at 45 degrees, the cut reaching 38 px along each edge. Each end is only about 55 px long, and between the two ends runs one long plain middle about 1362 px long. Keep the top and bottom edges straight and parallel, make the two ends exact mirror images of each other in shape and tone, and keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain.
+
+Bottom row, left (290 x 290 px at x 161, y 502; exact 1:1 true square): one blank dark iron square plate like the small square box in the second clean reference (ignore the mark on its face and everything else there): a smooth dark iron face inside a bevelled dark iron rim with a thin gold inner line, each of its four corners cut at 45 degrees (the cut reaching 45 px along each edge), with no rivets or studs anywhere.
+
+Bottom row, right (900 x 320 px at x 611, y 487; exact 45:16 hollow border): one hollow rectangular border of dark iron with a thin gold inner line (taking only the rim and corner finish from the third clean reference; ignore its solid face, words and rivets). Its four matching 90-degree mitered corners are each about 60 px square, joined by straight even plain top and bottom rails about 780 px long and straight even plain left and right rails about 200 px long. The entire interior opening inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Across all three pieces, leave zero shadow, zero vignetting and zero darker or brighter patch near the ends or corners, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. Every face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sums (guide px -> expected back on 1602 x 981 by lessons 3 to 6 -> gate to clear):
+- button.small.iron:normal: guide 1472 x 220 px (caps ~55 px each, plain middle ~1362 px) -> expected back ~1410 x 202-221 px (width x 0.958, height 0.92-1.005; plain middle ~1300 px) -> clears 180 px short-side floor (202 >= 180) and 5.500 ordered run/height gate (1300 / 221 = 5.88 >= 5.500; spec gate 5.000).
+- button.iconbox:normal: guide 290 x 290 px (fixed 1:1) -> expected back ~315-336 x 320-342 px (small piece grows +8.6-15.7% W, +10.5-18% H) -> clears 180 px short-side floor and 144 px largest screen use; 160 px gap absorbs growth.
+- field.text:field: guide 900 x 320 px (band 60 px, plain rails 780 / 200 px; way 4 hollow border) -> expected back ~862 x 294-322 px (width x 0.958, height 0.92-1.005) -> clears 180 px short-side floor (294 >= 180).
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 (for example 1602 x 981) or with a transparent ground, it is still the take: send it as it is, say so in your first line, and paint nothing more until I answer.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K14 Take 2 Raw - <W>x<H>.png" with the true size; and K14_t2.txt holding the full words sent, the pictures handed in with their sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the piece order as painted (left to right, top to bottom), each piece's box as returned beside the guide's box, for button.small.iron:normal the plain run by your usual pre-check (inner face and middle half, with run / height against 5.500), whether the hollow border interior is pure key, whether any guide grey shows, raw OCR, what you saw at 1:1 (one line per piece plus key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+Keep both raw files at hand: button.small.gold:normal follows as an edit of the top plate of whichever take stands.
+
+Send the same tar to knight_builder_a.

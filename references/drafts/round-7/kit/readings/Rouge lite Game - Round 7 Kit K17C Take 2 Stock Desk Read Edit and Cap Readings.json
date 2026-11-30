@@ -1,0 +1,82 @@
+{
+  "take1_raw_sha256": "0753434fd0f0e0b3d7fe8940d91f2eaf986c74fe88c06911a50ff5e928e540b0",
+  "take2_raw_sha256": "c0051c9d19bb5546a539436306961bd3a841483cbf02ae08625c8039f1543c2e",
+  "stock_support_px": 161.235,
+  "stock_caps_px": [
+    137,
+    137
+  ],
+  "stock_pooled_plain": [
+    137,
+    1386
+  ],
+  "stock_verdict": "UNKNOWN",
+  "paint_outline_iou": 0.9994500803172168,
+  "paint_outline_changed_pixels": 114,
+  "channel_take1_paint_px": 186592,
+  "channel_paint_max_channel_delta_gt_12_px": 34766,
+  "channel_paint_max_channel_delta_gt_30_px": 10124,
+  "channel_paint_mean_max_channel_delta": 8.858354055908077,
+  "studs": [
+    {
+      "end": "Left",
+      "bbox": [
+        108,
+        432,
+        150,
+        503
+      ],
+      "dimensions": [
+        42,
+        71
+      ],
+      "centre": [
+        128.88108108108108,
+        467.21216216216214
+      ],
+      "paint_px": 1480,
+      "gold_ring_px": 475,
+      "gap_px": 14.866068747318506,
+      "mean_RGB_as_brightness_near_far_t1_t2": [
+        [
+          40.050438596491226,
+          36.61377506538797
+        ],
+        [
+          27.08918128654971,
+          35.220673635307776
+        ]
+      ]
+    },
+    {
+      "end": "Right",
+      "bbox": [
+        1521,
+        432,
+        1563,
+        503
+      ],
+      "dimensions": [
+        42,
+        71
+      ],
+      "centre": [
+        1541.614343707713,
+        467.3667117726658
+      ],
+      "paint_px": 1478,
+      "gold_ring_px": 465,
+      "gap_px": 14.142135623730951,
+      "mean_RGB_as_brightness_near_far_t1_t2": [
+        [
+          40.36184210526316,
+          35.460344340953995
+        ],
+        [
+          28.706871345029242,
+          34.9802427321479
+        ]
+      ]
+    }
+  ]
+}

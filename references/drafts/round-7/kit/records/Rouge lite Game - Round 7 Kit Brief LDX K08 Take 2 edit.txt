@@ -1,0 +1,53 @@
+DRAFT by painter_ab for root, Job 16 (Mon Nov 30 2026). Not sent. Root reads every word first; the look developer (LDX) is root's pick, because the K08 take 1 painter is not named (r6/kit/KIT-TRACKER.md line 108). The fault rows behind this edit are in r6/kit/RETAKE-TABLE.md.
+
+From /root. K08 take 2: an edit of K08 take 1 in place that changes only the tone and light of the four strips and bars: the dark scroll track, the gold scroll thumb, the boss bar frame and the XP bar frame. The slot square and the art well stand at take 1 and must not change. The order was written by painter_ab and read by root. One take. Send the same tar to knight_builder_a.
+
+The words are also attached as K08_t2_words.txt (sha256 d927b6f3e540ae9f8cfa2142ded763b247f769ebba244d626baf9ec96dd5a38b, 2,389 bytes), and the base picture is attached: check its sha256 against the one below before you call.
+
+Pictures to hand in, in this order (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K08 Take 1 Raw - 1671x941.png (sha256 e166facc67b31e8a08ec3731e11c4c21dfa5ad626ed408aa57a6942b6b506d7d; from r6/kit/inbox/x_K08_t1/K08_t1.tar, also loose at r6/kit/land2/raw/; the base picture to edit in place; only picture handed in)
+
+Boxes in raw px on the K08 take 1 raw canvas (1671 x 941), as [x, y, w, h], from the take 1 record (K08_t1.txt lines 43 to 48, MEASURED by the K08 painter):
+Changed:
+- scroll:track, dark iron upright strip: [1141, 74, 207, 539] (x 1141..1347, y 74..612)
+- scroll:thumb, gold upright strip: [1405, 74, 206, 539] (x 1405..1610, y 74..612)
+- bar.boss.track:track, heavier iron-and-gold frame, bottom left: [50, 669, 734, 191] (x 50..783, y 669..859)
+- bar.xp.track:track, iron channel with diamond ends, bottom right: [810, 669, 819, 191] (x 810..1628, y 669..859)
+Standing:
+- slot:slot, dark square with thin iron and gold edge: [60, 147, 415, 414] (x 60..474, y 147..560)
+- well.art:well, sunk dark iron square: [520, 72, 565, 542] (x 520..1084, y 72..613)
+
+Settings (as take 1, K08_t1.txt line 13 to 14): the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY the tone and light of four pieces, keeping every outline exactly as it is: the dark iron upright strip (x 1141 to 1347, y 74 to 612, 207 x 539 px), the gold upright strip (x 1405 to 1610, y 74 to 612, 206 x 539 px), the heavier iron-and-gold horizontal frame at bottom left (x 50 to 783, y 669 to 859, 734 x 191 px) and the iron horizontal channel with diamond ends at bottom right (x 810 to 1628, y 669 to 859, 819 x 191 px).
+
+Make the dark iron upright strip's face, rim and thin gold line smooth, flat-lit and completely even in brightness and colour from its top end to its bottom end, with only very fine subtle metallic grain, zero pooled light or dark patches and no darker lower half. Light the gold upright strip evenly from the front so that its top end and its bottom end are exact mirror images in bevel, highlight, brightness and colour, with no brighter top bevel and no shaded bottom bevel, and make its face smooth, flat-lit and completely even in brightness and colour from its top end to its bottom end, with only very fine subtle grain, zero top-to-bottom brightness ramp and zero pooled light or dark patches. Make the heavier iron-and-gold horizontal frame's rails, thin gold line and channel smooth, flat-lit and completely even in brightness and colour from one end cap to the other, and make the iron horizontal channel's rails, thin gold line and channel smooth, flat-lit and completely even in brightness and colour from one diamond end to the other, both with zero pooled light or dark patches, zero shadow and zero vignetting. Keep each of the four pieces' exact pixel outline, size and position, the flat straight ends of both upright strips, the end caps of both horizontal pieces, their empty dark channels, and a crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the dark square with a thin iron and gold edge at top left (x 60 to 474, y 147 to 560), the sunk dark iron square beside it (x 520 to 1084, y 72 to 613), or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on the K08 take 1 raw canvas, 1671 x 941; order as painted, top row left to right, then bottom row left to right):
+1. slot:slot [60, 147, 415, 414]: standing at take 1 (passes R4 and R5). The edit re-renders the whole sheet, so its pixels may move; it is named here as standing at take 1 whatever the edit does to it.
+2. well.art:well [520, 72, 565, 542]: standing at take 1 (its one R5 contour pixel is the cutter's, not the paint's). Named as standing at take 1 whatever the edit does to it.
+3. scroll:track [1141, 74, 207, 539]: same outline; face evened top to foot so check 10 can pass (take 1: 170/204 rows above grain, worst 20.586 dE against 6.662) and a Way 3 join can be found (take 1: none in 2,850 pairs).
+4. scroll:thumb [1405, 74, 206, 539]: same outline; ends lit alike so check 5 can pass (take 1: 22.872 dE p90 frozen, 21.565 R5, against 10) and the ramp gone for check 10 (take 1: 77/204 rows).
+5. bar.boss.track:track [50, 669, 734, 191]: same outline and caps; evened for check 10 (take 1: 21/182 rows, worst 9.117 dE against 2.692). Its 50/59 px recut passed check 11 at take 1.
+6. bar.xp.track:track [810, 669, 819, 191]: same outline and diamond ends; evened for check 10 (take 1: 35/182 rows). Its 85/97 px recut passed check 11 at take 1.
+Ordered sizes (game/references/kit/KIT-PARTS.md line 167): slot 400x400, well 580x580, boss bar 600x180, scroll track 180x540, scroll thumb 180x540, XP bar 650x180. Take 1's returned sizes stand; the edit does not change them.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1671 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K08 Take 2 Raw - <W>x<H>.png" with the true size; and K08_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the order as painted, each piece's box beside take 1's box, the count of changed pixels inside and outside the four changed boxes ([1141, 74, 207, 539], [1405, 74, 206, 539], [50, 669, 734, 191], [810, 669, 819, 191]), the count of changed pixels inside the slot and well boxes, raw OCR, what you saw at 1:1 (slot, well, dark strip top/middle/foot, gold strip top end/middle/bottom end, both bottom frames at each end and in the middle, key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.
+
+Drafter's notes for root (not sent):
+- Checklist point 2: the words carry no state word, no control or device name, no letter or numeral asked for (the numbers are boxes, as in the K21 and K06 edits), no vial. MEASURED (painter_ab, word search on K08_t2_words.txt).
+- Checklist point 6: this is the one edit of take 1 that evens the middles; there is no third take the same way. STATED (painter_ab)
+- Lesson 25 (edits redraw the rim): each changed piece is told to keep its outline, ends and channel by name; the two standing pieces are named with boxes. STATED (painter_ab)
+- UNKNOWN: whether "light ... evenly from the front" on the gold strip breaks its match with the sheet's upper-left light. PROPOSAL: accept; upper-left light is what broke the cap mirror (LESSONS-TAKE1.md line 33).
+- UNKNOWN: whether the four rung marks at the dark strip's foot (raw y 590 to 610) need mending. Working pick: leave them; they lie outside the plain run. To mend them, add after "no darker lower half": ", and no marks across its foot".
+- The bar sentence is the weakest PAINT call (21/182 and 35/182 rows). To leave the bars, delete the sentence that begins "Make the heavier iron-and-gold horizontal frame's" and move both bars to the Do NOT line with their boxes.

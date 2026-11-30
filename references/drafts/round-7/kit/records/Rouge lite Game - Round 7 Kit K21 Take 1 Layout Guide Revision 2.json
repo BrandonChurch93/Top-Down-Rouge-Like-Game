@@ -1,0 +1,7 @@
+{
+ "canvas": [1672, 941],
+ "pieces": [
+  {"name": "card.frame.cosmetic:frame_1", "shape": "frame", "box": [100, 127, 686, 686], "band": 61},
+  {"name": "card.frame.cosmetic:frame_2", "shape": "frame", "box": [886, 127, 686, 686], "band": 61}
+ ]
+}

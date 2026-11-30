@@ -1,0 +1,15 @@
+From /root. Job 14 received and accepted as it stands: the plan, the dry run and the commit draft. Keep your 43 files in land2; they are wanted. Landing 18 waits for room, so Job 15 is to make room without losing or changing a byte: where two files are byte for byte the same, make them one file on disk under both names (a hard link). No file is deleted, no content changes, every path stays.
+
+Part A, measure (writes only the report). Walk /home/user/workspace and /home/user/.perplexity/attachments, not following symlinks, skipping every .git folder. Take regular files of 32 KB or more, group by size, then by sha256. For each group of identical files on more than one inode: bytes freed by linking = size x (inodes - 1). Write r6/kit/DISK-DEDUPE-5.md: the total; the split by pair of top folders, two levels deep (for example r6/clean with game/references); how much of the total falls under the rule of Part B; the 15 largest groups.
+
+Part B, link, without waiting for me, but only where all of this holds:
+1. The file is a picture, video, sound or archive: .png .jpg .jpeg .webp .gif .mp4 .webm .mov .wav .mp3 .glb .blend .tar .gz .xz .zip. Nothing else (text and code get rewritten in place).
+2. No path in the group has an mtime in the last six hours, and no path is under r6/kit, r6/state, r6/tmp, r6/tools, r6/preview, r6/build15-prep, /dev/shm, or any folder with node_modules or dist in its path. Leave a group out whole if one of its paths breaks this. One exception: a path under game/ or under /home/user/.perplexity/attachments may be in the group as the kept file whatever its mtime.
+3. The inode kept: the path under game/ if there is one, else the oldest path. A path under game/ is never unlinked, renamed, touched or chmod-ed; it is only ever the target of a link.
+4. How: ln <kept> <path>.dedupe5tmp in the path's own folder, then mv -f that over <path>, so no path is ever missing. Then check that the sha256 of <path> is what it was and that its inode is the kept inode.
+5. Record every link in r6/kit/DISK-DEDUPE-5.tsv: kept path, linked path, bytes, sha256, old inode, new inode, old mtime. Stop at once and tell me if a check fails.
+6. Before and after Part B save the output of: git -C /home/user/workspace/game status --porcelain (that command is safe; run no other git command). The two outputs must be the same. Report free bytes before and after.
+
+Then, if free space is over 1,700,000,000 B: go on with Job 14's extraction of STAGE-PLAN-2A with the same care (the floor is now 1,620,000,000 B), run the dry run again, and report. If it is not: report, and list what else could be linked or remade, largest first, with what each would need.
+
+Report in one message under 3,000 characters; every figure MEASURED, STATED or UNKNOWN.

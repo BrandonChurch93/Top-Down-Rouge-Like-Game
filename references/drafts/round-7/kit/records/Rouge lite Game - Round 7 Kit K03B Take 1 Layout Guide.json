@@ -1,0 +1,39 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "node.badge",
+   "shape": "circle",
+   "box": [
+    221,
+    355,
+    230,
+    230
+   ]
+  },
+  {
+   "name": "boss.notch",
+   "shape": "hexv",
+   "box": [
+    672,
+    275,
+    207,
+    391
+   ],
+   "tip": 104
+  },
+  {
+   "name": "timer.flourish",
+   "shape": "diamond",
+   "box": [
+    1100,
+    367,
+    352,
+    207
+   ]
+  }
+ ]
+}
