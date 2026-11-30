@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/UI55-1_board.py
+script: r6/code/UI55-1_board.py
+input: r6/refs/UI9-4_clean.png, r6/gen/UI55-1_master_t1.png, r6/code/UI55-1_exports/*.png (true pixel sizes)

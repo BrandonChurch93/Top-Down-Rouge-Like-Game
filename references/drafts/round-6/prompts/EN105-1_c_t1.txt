@@ -1,0 +1,5 @@
+BY CODE
+command: python3 r6/code/EN105-1_rim.py r6/gen/EN105-1_t1.png r6/gen/EN105-1_c_t1.png --soil
+script: r6/code/EN105-1_rim.py
+inputs: r6/gen/EN105-1_t1.png (EN105-1 take 1, drawn)
+What it does: crops the drawn take to its foreground, sets it on a clear canvas with an 88 px margin, and lays the LR202 elite rim (gold #D9A441, 21 px = 2 px at game size, then dark #1A1410, 11 px = 1 px) on empty canvas round the worm body only; the soil mound gets no rim. No body pixel is changed.

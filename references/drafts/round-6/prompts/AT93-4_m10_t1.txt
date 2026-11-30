@@ -1,0 +1,11 @@
+Edit image 1. Change one thing only: which way the lord faces. Wide 16:9 picture. (Moment 10, Gate 2, mantle unhooked.)
+
+THE CHANGE: in image 1 he faces LEFT. Make him face RIGHT, as he faces in image 2: the same pose as in image 1 seen in a mirror, so his halberd's steel head is on the right-hand side of his body, the side image 2 has it, and his face and chest turn to the right.
+
+KEEP (image 1): the camera, the framing and the whole ground exactly as in image 1, every stone and tuft in the same place, not mirrored. The body stays exactly the same size and stands on the same spot of ground, its centre where it is in image 1. The fallen blue mantle on the ground, if image 1 has one, stays where it lies in image 1. The same colours, armour and Phase II look as image 1. No other figures. No danger mark.
+
+FACING (image 2): image 2 is moment 9 of this lord, given only for which way he faces and where the halberd head sits; do not copy its pose or look.
+
+BODY (image 3): image 3 is the lord's Phase II design, already turned to face right, given only for his parts and colours. Ignore its grey background, pose and size.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/SC9-1_proof.py 1
+script: r6/code/SC9-1_proof.py (runs game/research/round6/tools/gem_edge_check.py; printout r6/code/SC9-1_proof_t1.txt)
+inputs: game/references/drafts/round-5/Rouge lite Game - Round 5 SC8-1 - 1230x782.jpg; game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png

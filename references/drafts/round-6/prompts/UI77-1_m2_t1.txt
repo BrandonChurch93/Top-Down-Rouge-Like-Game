@@ -1,0 +1,14 @@
+EDIT of Image 1 (UI42-3 m2, Codex: Armoury showing Pyre Nova on upright smartphone, 1179x2556 / 852x1846 proportions). Keep the EXACT tall full-bleed 852x1846 proportions of Image 1 with zero borders or cropping. Keep the exact layout, weapon grid with Pyre Nova selected in row 3 cell 1, PYRE NOVA detail panel, Fire tag, description, Revealed pill, Evolved Forms diagram (Pyre Nova + Hourglass -> Pyre of Kings), Fusions diagram (Knight's Lance + Iron Bulwark -> Unbroken Charge), colors, and forged-iron medieval style.
+
+Make ONLY these exact touch-target and typography size upgrades:
+1. ENLARGE BACK ARROW & TABS (>= 144x144 px on 1179w / 48x48 pt):
+   - Enlarge the top-left Back arrow button to a chunky square at least 150x150 px on 1179w (nearly twice as big as in Image 1).
+   - Enlarge the three top Codex tabs ("ARMOURY" active gold, "BESTIARY", "ACHIEVEMENTS") so each tab is at least 150 px tall on 1179w with LARGER, bold crisp serif lettering comfortably above 14 pt (at least 15-16 pt!).
+   - Enlarge the four sub-tabs ("Weapons" active gold, "Evolved Forms", "Relics", "Fusions") so each sub-tab is at least 150 px tall on 1179w with crisp >= 14 pt lettering.
+2. RAISE REVEALED AND RECIPE LINES TO LARGE >= 16 PT SERIF TYPE:
+   - Make the pill line "Revealed. Buy it in the Store or Loadout." MUCH LARGER and TALLER — crisp warm-white serif lettering at least 17-18 pt (comfortably above 16 pt; wrap cleanly onto two lines inside a taller pill so letters are big and uncramped!).
+   - In Evolved Forms, make "Pyre Nova at rank 5 with Hourglass" and "Rank 5 and a chest" MUCH LARGER and TALLER — crisp serif lettering at least 17-18 pt (wrap onto two lines if needed so letters are tall!).
+   - In Fusions, make "Knight's Lance and Iron Bulwark, both at rank 5" MUCH LARGER and TALLER — crisp serif lettering at least 17-18 pt (wrap onto two lines so letters stay tall!).
+3. Keep all other labels ("Fire", "A ring of flame spreads from you and pushes foes back.", item names under recipe icons) crisp and comfortably above 12 pt.
+
+Zero spelling errors, zero clipped text, exact medieval dark iron & gold brushwork of Image 1.

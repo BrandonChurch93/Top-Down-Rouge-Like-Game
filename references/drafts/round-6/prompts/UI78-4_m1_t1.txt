@@ -1,0 +1,9 @@
+EDIT of Image 1 (UI43-4 m1, Codex: Bestiary on sideways smartphone, 2556x1179 / 1846x852 wide proportions). Keep the EXACT wide 1846x852 (2.167 ratio) full-bleed framing of Image 1 with zero borders or cropping. Keep the exact 5-column enemy grid with the same 5 painted portraits on the top row and locked dark silhouettes with padlocks below, scrollbar, dark iron & gold kit, and colors.
+
+Make these exact round-6 layout and accessibility upgrades:
+1. TALL TOUCH-SAFE HEADER BAR (>= 144x144 px on 2556w / 48x48 pt):
+   - Grow the top header bar noticeably taller so the Back arrow button on the left is at least 150x150 px on 2556w (roughly 13% of screen height!) and ALL THREE tabs ("ARMOURY", "BESTIARY" active gold, "ACHIEVEMENTS") are each at least 150 px tall on 2556w with crisp serif lettering (>= 16 pt).
+   - Add the crisp, large warm-ivory serif counter "5 of 176 met" (at least 18 pt) clearly beside BESTIARY / CODEX in the header area (exact words "5 of 176 met").
+2. LAND JUMP CHIP ROW ABOVE THE GRID:
+   - Directly below the header bar and ABOVE the 5-column enemy grid, add a horizontal row of tall tappable dark-iron beveled land filter chips, each at least 150 px tall on 2556w: "All lands" (active warm-gold highlighted chip), "Borderland Keep", "Blackwood Weald", "Blighted Mire", "Scorched Wastes" (each in LARGE crisp serif type at least 18 pt — comfortably above 16 pt!).
+3. Adjust the 5-column enemy grid below cleanly (giving vertical space to the taller header and land chip row; 2 full rows + top of 3rd row visible inside the scrollable frame) while keeping all 5 painted top-row portraits and the locked silhouettes crisp and identical to Image 1.

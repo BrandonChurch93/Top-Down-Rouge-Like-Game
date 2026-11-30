@@ -1,0 +1,6 @@
+BY CODE
+Script: r6/code/UI60-1_crop.py
+Command: python3 r6/code/UI60-1_crop.py
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI25-3_m1 take 2 - Clean - 794x1981.webp
+Output: r6/gen/UI60-1_m1_c_t1.png -> r6/clean/UI60-1_m1_c_t1.webp
+Operation: Crop y=0..1722 of 1981 (794x1722, ratio 0.4611) preserving rows 0..1722 pixel-for-pixel and keeping the full top HUD intact.

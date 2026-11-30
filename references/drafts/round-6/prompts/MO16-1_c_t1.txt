@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/MO16-1_proof.py
+Script: r6/code/MO16-1_proof.py, using game/research/round6/tools/mount_proof.py.
+Inputs: r6/clean/MO16-1_t1.webp; r5/clean/MO15-1_t1.webp; game clean MO5-3, MO12-3, LA4, LA5, LA8 and the remaining clean picks/floors for the wide matrix. Full per-position raw metrics and boards are regenerated in r6/tmp/mount_t1 and r6/tmp/mount_baseline.

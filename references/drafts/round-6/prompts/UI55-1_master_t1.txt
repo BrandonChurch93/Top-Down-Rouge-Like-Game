@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/UI55-1_master.py
+script: r6/code/UI55-1_master.py
+input: r6/refs/UI9-4_clean.png (game/references/drafts/round-3/clean/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png) inside r 490 px of (627, 627), unchanged; r6/gen/UI55-1_t1.png (the generated corner paint-out) outside r 540 px; smoothstep seam between

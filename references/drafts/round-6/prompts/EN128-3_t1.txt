@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Smoke-Chain Bearer, the stronger form of an enemy of the land Highdawn Terrace. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the stronger form as already drawn. Keep it exactly except for the one change.
+IMAGE 2 is the plain form of this enemy, for its design and outline only. Do not draw it.
+IMAGE 3 is a crop of this enemy's land floor, for light and the ground colour only. Do not draw the floor.
+
+CHANGE ONLY THIS: the white-gold caged censer at the belt now hangs from its own short belt chain, out from the robe's gold stripe, against a dark part of the robe at the side. The hanging pot has its own dark rim and its own hanging loop, separate from the trim and the buckle.
+
+KEEP: the censer and chain held in the hand, the robe, the belt, the trim, the arm and the facing.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

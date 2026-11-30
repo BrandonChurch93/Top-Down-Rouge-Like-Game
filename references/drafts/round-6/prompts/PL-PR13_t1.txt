@@ -1,0 +1,3 @@
+BY CODE
+python3 r6/code/PL-PR7_props.py PR13
+Script: r6/code/PL-PR7_props.py. Inputs: PR13-2 clean, split into two independent reserve glyphs; LA2 Weald floor. Full native phone view; states side by side for comparison only.

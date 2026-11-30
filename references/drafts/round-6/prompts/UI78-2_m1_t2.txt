@@ -1,0 +1,13 @@
+EDIT of Image 1 (UI43-2 m1, Codex: Bestiary on iPad 4:3, 1448x1086). Keep the EXACT 1448x1086 (4:3) proportions, dark forged-iron frame, red wax seal, CODEX header, portrait grid, dark locked shapes, padlocks, colours, and fantasy UI art of Image 1.
+
+Make ONLY these exact changes, with generous button heights and crisp large lettering:
+1. TALL TOP HEADER CONTROLS: Make the gold Back arrow button and ALL THREE top tabs ("ARMOURY", "BESTIARY" highlighted in warm gold, and "ACHIEVEMENTS") noticeably TALLER — each button and tab MUST be at least 10% of the image height tall (roughly 108 to 116 px tall on the 1448x1086 frame, comfortably over 50 pt / 100 px at 2048w).
+2. HEADER COUNT ONCE ONLY: Place the pill reading "5 of 176 met" ONCE ONLY on the far right of the top header bar beside the ACHIEVEMENTS tab (crisp bright white serif text, at least 18 pt). DO NOT write "5 of 176 met" anywhere else on the screen!
+3. LAND JUMP CHIP ROW ABOVE THE GRID: Directly below the top header bar and above the Bestiary portrait grid, add a single clean horizontal row of chunky dark-iron beveled filter chips, each chip at least 9% of the image height tall (roughly 98 to 105 px tall, comfortably over 50 pt!). Each chip contains ONLY its land name in large crisp white serif lettering (at least 18 pt) and ZERO numbers or counts:
+   - Chip 1 (gold active outline): "All lands"
+   - Chip 2: "Borderland Keep"
+   - Chip 3: "Sunken Marshes"
+   - Chip 4: "Ashen Waste"
+   - Chip 5: "Highdawn Terrace"
+   CRITICAL: Put ZERO numbers and ZERO "5 of 176 met" inside ANY land chip! Only the land name text!
+4. Shift the Bestiary portrait grid slightly downward so it fits cleanly under the land jump row with zero overlap. Keep all 5 painted portraits and all remaining dark silhouettes with padlocks identical to Image 1.

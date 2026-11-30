@@ -1,0 +1,16 @@
+An edit of one game-art cut-out for a 2D top-down action video game: the Icebound Mortarman, the stronger form of a boss of the land Frostpeak Pass. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: the stronger form as already drawn. Keep it exactly except for the one change.
+IMAGE 2 is the plain form of this enemy, for its design and outline only. Do not draw it.
+IMAGE 3 is a crop of this enemy's land floor, for light and the ground colour only. Do not draw the floor.
+
+CHANGE ONLY THIS: the mortar he holds ends in one iron-banded double barrel: two round dark bore holes side by side, each clearly its own hole, separated by a light metal bridge between them. Remove the two mouths mounted on his shoulders; only the one sealed rune-etched frost keg strapped behind his shoulders stays, with no hole in it.
+
+KEEP: his grip and hands, the stance, the clothing, the mortar's material, the single sealed keg.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

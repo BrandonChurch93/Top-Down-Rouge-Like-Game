@@ -1,0 +1,9 @@
+BY CODE
+command: python3 r6/code/FX11_FX15_marks.py
+script: r6/code/FX11_FX15_marks.py (calls game/research/round6/tools/mark_paint.py draw_one('FX8-2', stage=0))
+tile: FX12-2 moment 1 (Onset (0%)) (follows FX8-2: Clamp box)
+layout: 3 stacked native upright-phone bands (LA1 top, LA8 middle, LA2 bottom), 1179x736 each (1179x2208) at 96.4 px/L
+inputs:
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA1 - Clean - 1672x941.png
+  - game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png

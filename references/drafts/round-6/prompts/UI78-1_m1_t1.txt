@@ -1,0 +1,7 @@
+EDIT of Image 1 (UI43-1 m1, Codex: Bestiary on 16:9 computer, 1920x1080 proportions). Keep the EXACT 16:9 full-bleed framing, dark forged-iron and antique-gold frame, back arrow, wax seal, CODEX header, ARMOURY / BESTIARY (active gold) / ACHIEVEMENTS tabs, scrollbar, and the 5x3 enemy grid with the exact same 5 painted portraits on the top row and 10 locked black silhouettes below.
+
+Make ONLY these two clean additions matching the exact forged-iron and warm-gold style of Image 1:
+1. HEADER COUNT: Add the crisp warm-ivory serif counter "5 of 176 met" cleanly beside BESTIARY in the top header area (clearly legible, single line, no slash — exact words "5 of 176 met").
+2. LAND JUMP CHIP ROW: Directly ABOVE the 5x3 enemy grid (shifting the grid down slightly to make clean room without cropping any cells), add a neat single horizontal row of dark-iron beveled land filter chips: "All lands" (active warm-gold highlighted chip on the left), followed by "Borderland Keep", "Blackwood Weald", "Blighted Mire", "Scorched Wastes", "Frostpeak Pass", "Ashen Citadel", "Gloaming Glade", "Highdawn Terrace" (if the last chips reach the right edge, keep the visible chips cleanly spaced and crisp, showing at least "All lands", "Borderland Keep", "Blackwood Weald", "Blighted Mire", "Scorched Wastes", "Frostpeak Pass", "Ashen Citadel", "Gloaming Glade", "Highdawn Terrace" — NEVER write "Dawnreach").
+
+Keep all 5 painted enemy portraits, all 10 locked dark silhouettes with padlocks, the golden selection highlight on cell 2, colors, and brushwork identical to Image 1.

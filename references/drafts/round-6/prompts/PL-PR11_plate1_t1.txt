@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/PL-PR11_keep.py
+Inputs: PR11-1 through PR11-5 clean; EN4-1 feet; EN4-2 crank; EN4-3 hand and keg; KN1-1 mounted hooves; LA1 flagstones and grass.
+Export the 1:1 grayscale contact proof.

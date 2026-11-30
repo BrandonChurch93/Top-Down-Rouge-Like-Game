@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/UI67-3_m3_c_t2.py
+script: r6/code/UI67-3_m3_c_t2.py
+input: r6/gen/UI67-3_m3_t1.png (794x1981)
+BY CODE, UI67-3_m3_c_t2 from UI67-3_m3_t1 (794x1981): the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) and the gear above it (y 65 to 160),
+so no band of 1722 rows holds all of it. Crop rows 181 to 1903 (the seal loses 10 px of its top rim, the MAIN MENU frame 10 px of its bottom rim) and lay the gear,
+cut from the same picture (x 636 to 750, y 60 to 165, with a feathered 6 px edge), into the top right of the crop, enlarged by code to 1.12x (128 by 118 px) at x 657, y 4, so its frame clears the 97 px touch floor at 794 px wide. Take 2 of this by-code picture: take 1 (same crop, gear moved unscaled, frame 100 by 91 px = 49.5 by 45.0 pt) failed its own touch measure before delivery and is kept.

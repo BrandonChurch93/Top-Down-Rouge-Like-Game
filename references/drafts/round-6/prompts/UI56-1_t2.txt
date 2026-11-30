@@ -1,0 +1,29 @@
+EDIT of Image 1 (UI19-3, upright smartphone run HUD during the Castellan Vane lord fight). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed 852x1846 / 1179x2556 proportions of Image 1 with zero borders, zero black bars, and zero cropping. Keep the ENTIRE lower gameplay scene, grass, cobblestones, blue XP gems, Borderland Keep stake-and-banner arena wall, mounted knight, horse, and Castellan Vane completely identical to Image 1. Keep the top bright-blue experience bar, the top-left crimson wax seal, Level 36 badge, 112 / 120 red health bar, centered 15:00 timer, the 6+6 dark iron weapon/relic slot grid with the exact same icons and diamond rank pips (Greatsword 4 pips, Knight's Lance 5 pips, Rowel Spur 2 pips, Whetstone 1 pip), the wide red boss health bar with its two gold phase notches at 2/3 and 1/3, and the lower right-edge chest icon.
+
+Make ONLY these exact HUD edits in the top HUD strip (matching the exact dark forged-iron plates, beveled warm-gold rims, rivets, and crisp white serif lettering of Image 1):
+
+1. ENLARGE PAUSE BUTTON (top right, below the XP bar): Enlarge the dark iron square Pause button ("||") noticeably into a large, comfortable finger-tap square measuring roughly 160x160 px on the 1179-wide phone (at least 144x144 px, roughly 13% of the screen width tall and wide). Keep its right edge aligned flush with the right edge of the XP bar and the right tip of the boss health bar, and its top edge just below the XP bar.
+
+2. SHIFT GOLD PILL LEFT & MOVE KILL COUNT PILL DIRECTLY UNDER GOLD:
+- Shift the Gold pill (gold coins icon + "1,118") cleanly to the LEFT so it sits between the "15:00" timer and the enlarged Pause button, spanning horizontally from roughly 67% to 85% of the screen width, leaving a clean open grass gap between the Gold pill's right edge and the enlarged Pause button's left edge.
+- Move the Kill Count pill (gold skull icon + "7,989") directly UNDERNEATH the Gold pill and RIGHT-ALIGNED with the Gold pill's right edge (spanning roughly 69.5% to 85% of the screen width), completely to the LEFT of the enlarged Pause button with a clean open grass gap between the Kill pill and the Pause button. Make the white serif numerals "7,989" crisp and generously sized (at least 12 pt, matching the height of "1,118").
+
+3. CENTER "Castellan Vane" NAMEPLATE OVER THE BOSS BAR (ALONE):
+- Remove "Phase 1 of 3" from the row beside "Castellan Vane".
+- Move the dark iron beveled nameplate containing ONLY "Castellan Vane" (no wax seal, no phase tag beside it) to the RIGHT so that its exact horizontal center aligns DEAD-CENTER over the horizontal midpoint of the red boss health bar below it (the boss health bar spans from just right of the 6+6 slots to the right screen margin, with exact midpoint at 69.9% of the screen width — align the center of the "Castellan Vane" plate and text directly at that exact midpoint of the boss bar). Leave clean open grass above it (well below the enlarged Pause button and Kill pill) and a clean narrow gap above the boss health bar.
+
+4. MOVE "Phase 1 of 3" CLEARLY BELOW THE BOSS HEALTH BAR, RIGHT-ALIGNED, WITH VISIBLE GRASS GAP:
+- Place the dark iron beveled pill reading "Phase 1 of 3" UNDERNEATH the red boss health bar, separated from the bottom edge of the boss health bar by a CLEAR, UNMISTAKABLE HORIZONTAL STRIP OF GREEN GRASS AT LEAST 16 PX TALL (clearly NOT touching or hugging the boss bar — leave a distinct visible band of open green grass between the bottom gold rim of the boss health bar and the top gold rim of the "Phase 1 of 3" plate!).
+- Align the RIGHT pointed tip of the "Phase 1 of 3" pill FLUSH with the RIGHT end of the red boss health bar (same right margin as the Pause button).
+- Leave the entire space underneath the left half of the boss health bar completely empty grass (reserved for the live "Guarded" cue).
+- Render "Phase 1 of 3" in large, crisp, bright-white serif type (14 pt, generously tall and effortlessly readable on a phone).
+- Shift the small right-edge chest indicator cleanly LOWER below the "Phase 1 of 3" pill with generous open grass between them so nothing collides.
+
+5. REPLACE TINY "READY" TEXT ON WEAPON SLOT 2 WITH GOLD DOUBLE FRAME + CORNER STAR:
+- Completely REMOVE the tiny yellow word "READY" from above/inside Weapon Slot 2 (the Knight's Lance slot, top row second from left). Leave NO text "READY" anywhere on or above the slot.
+- Instead, give Weapon Slot 2 a luminous gold DOUBLE-LINE beveled frame (a bright glowing outer gold border and crisp inner gold border around the dark iron slot) plus a sharp bright gold four-pointed corner star perched on the slot's upper-right corner.
+
+6. ENSURE EVERY HUD LABEL IS CRISP AND AT LEAST 11 PT:
+- Keep all labels cleanly spelled and slightly strengthen the letter height of "Level 36", "112 / 120", "7,989", "Castellan Vane", and "Phase 1 of 3" so every single word and number on screen is tall, crisp, bright white serif lettering comfortably above 11 pt (with "15:00" and "1,118" staying bold and crisp as in Image 1).
+
+No other text, no extra badges, no borders around the image. Match Image 1's painterly dark medieval gothic lighting, grass texture, metal bevels, and exact gameplay framing pixel for pixel everywhere outside the edited HUD controls.

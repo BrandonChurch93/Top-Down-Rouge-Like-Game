@@ -1,0 +1,15 @@
+An edit of one game-art cut-out for a 2D top-down action video game: The Ashen Monarch, a lord, Phase III, seen from behind. One figure only, on a fully transparent background.
+
+WHAT EACH PASSED-IN PICTURE IS FOR:
+IMAGE 1 is the picture to edit: The Ashen Monarch in Phase III from behind as already drawn. Keep it exactly.
+IMAGE 2 is The Ashen Monarch in Phase III from the front, only to show how low the lance is held. Do not copy its view.
+
+CHANGE ONLY THIS: lower the lance and the arm that holds it, so the lance is held low as in IMAGE 2: its tip points down toward the floor and sits in the lowest quarter of the figure's height. Nothing else moves.
+
+KEEP: everything else exactly as in IMAGE 1: the censer and its chain on the left side of the picture, the cloak, the crown, the glowing seams, the body pose, the paint, the line, the size and place in the frame.
+
+STYLE: exactly the style of IMAGE 1: bold crisp black ink outlines, strong colour, fine painted detail, the same line weight and size of detail.
+
+COLOUR RULE: no magenta, pink, rose or crimson-pink anywhere on the figure; warm glows are amber, orange or gold.
+
+CUT-OUT RULES: one figure only, the entire figure (weapon, wings, cloak, floating parts included) inside the picture with clear transparent space all round, at least a twentieth of the picture's width on every side, nothing cut off or touching an edge. Fully transparent background. No ground, no floor, no cast shadow, no scenery, no text, no labels, no numbers, no border, no frame.

@@ -1,0 +1,5 @@
+BY CODE
+cd game && python3 research/round6/tools/back_plate.py files ../r6/clean/LB11-1_t1.webp ../r4/refs/cut/KN1-1.png 'references/drafts/round-3/clean/Rouge lite Game - Round 3 LA6 - Clean - 1672x941.png' ../r6/gen/PL-LB6-3_t1.png --name 'LB6-3 (Round 6 LB11-1) | The Ashen Monarch' --body 16 1010
+script: game/research/round6/tools/back_plate.py (files mode)
+inputs: r6/clean/LB11-1_t1.webp (the Round 6 take, passed by painter_cd), r4/refs/cut/KN1-1.png (KN1 cut-out), references/drafts/round-3/clean/Rouge lite Game - Round 3 LA6 - Clean - 1672x941.png
+body ruler: crown top (row 16) to the boots (last row 1009); the lance tip and the censer are not the ruler

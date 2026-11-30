@@ -1,0 +1,12 @@
+Edit Image 1 (computer 1672x941 Codex: Achievements screen, keep exact 1672x941 dimensions, 2-column 9-card layout, icons, dark-iron/gold kit, and all task wording). Make ONLY these two exact changes:
+1. Replace EVERY slash '/' in EVERY counter with ' of ': top-right header pill reads '0 of 9' (not '0/9'); card progress bars read '3 of 80', '0 of 9', '0 of 8', '0 of 18', '0 of 6', '0 of 1', '0 of 6', '0 of 250,000', '0 of 176'. ZERO '/' characters anywhere.
+2. Replace the 9 knight prize preview thumbnails so EVERY SINGLE ROW displays its OWN distinct catalogue look from Image 2 (NO two rows share the same red-cloth knight! Match 9 of 9 clearly):
+- Dawnbringer -> Crowned Marshal (CO2-3: gold coronet, huge double red plume, fur collar, gold armour, 3-sun cloak)
+- Rider of Every Beast -> Gravewarden (CO10-3: black hood + glowing yellow box lantern on crooked back pole)
+- Unbroken Oath -> Obsidian Ember dye (CO13-5: matte charcoal-black plate with glowing amber seams) PLUS a small square charcoal-and-amber swatch chip in the corner of its preview box
+- Forge Master -> Crown of Swords (CO2-2: sword-blade crown on helm + two crossed swords sheathed on back)
+- Bound in Union -> Sunward Paladin (CO10-2: broad gilded fan of sun rays fanning behind closed silver helm)
+- Unscathed -> Winged Helm (CO2-1: silver winged helmet + tall waving red sun pennant)
+- All Six Ablaze -> Dragonslayer (CO10-1: pale ivory dragon jawbone with 3 fangs over dark steel shoulder)
+- Slayer of Hosts -> Galaxy dye (CO13-1: starry midnight-blue & turquoise enamel armour) PLUS a small square midnight-blue/turquoise starry swatch chip in the corner of its preview box
+- Keeper of the Bestiary -> Many-coloured dye (CO13-3: green/blue/gold/red jewel-coloured plate blocks) PLUS a small square multi-coloured emerald/cobalt/gold swatch chip in the corner of its preview box.

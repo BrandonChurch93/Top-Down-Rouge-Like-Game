@@ -1,0 +1,3 @@
+BY CODE
+python3 r6/code/EN98_proofs.py --only-elites
+Script: r6/code/EN98_proofs.py. Inputs: repository Round 5 EN32-1 and EN32-2 clean cut-outs, LA7 moss floor. The second code pass fixes the first layout's colliding captions only. The 108 and 130 px art and LR70/202 rim are unchanged.

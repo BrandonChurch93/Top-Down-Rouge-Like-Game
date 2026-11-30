@@ -1,0 +1,1 @@
+BY-CODE CROP of r6/clean/UI82-1_m1_t2.webp (794x1981) at y 130..1852 -> 794x1722 (0.4611). Entire panel lies strictly inside y 285..1790.

@@ -1,0 +1,10 @@
+EDIT of Image 1 (UI43-3 m1, Codex: Bestiary on upright smartphone). Upright smartphone 9:19.5 tall portrait (1179x2556 proportions). Keep the EXACT tall full-bleed 852x1846 / 1179x2556 proportions of Image 1 with zero borders, zero black bars, and zero cropping. Keep the dark forged-iron frame, red wax seal, CODEX title, 5 painted portraits, dark silhouettes, padlocks, colours, and fantasy UI art of Image 1.
+
+Make ONLY these exact changes with tall, finger-friendly buttons and crisp large text:
+1. TALL HEADER CONTROLS: Make the top-left gold Back arrow button AND all three Codex tabs ("ARMOURY", "BESTIARY" in gold, "ACHIEVEMENTS") tall and chunky — EACH control MUST be at least 7.5% of the image height tall (roughly 138 to 150 px tall on 1846h, well over 144 px at 1179w / 48 pt!).
+2. HEADER COUNT ONCE ONLY: Place "5 of 176 met" ONCE ONLY in a neat dark-iron pill on the top right of the CODEX header bar in crisp bright white serif lettering at least 18 pt (large, easy to read). Never repeat "5 of 176 met" anywhere else.
+3. CHUNKY LAND JUMP CHIP ROW ABOVE THE GRID: Directly below the three Codex tabs and above the Bestiary portrait grid, add one clean horizontal row of 3 wide, chunky dark-iron beveled land chips, EACH chip at least 7.5% of the image height tall (roughly 138 to 148 px tall on 1846h, well over 48 pt!). Each chip shows ONLY its land name in crisp large white serif text (at least 18 pt) and ZERO numbers:
+   - Chip 1 (gold active highlight): "All lands"
+   - Chip 2: "Borderland Keep"
+   - Chip 3: "Sunken Marshes" (slightly cut off at right edge to show horizontal scroll)
+4. Keep the 5 painted enemy portraits and all dark locked silhouettes cleanly arranged below the land chip row with zero overlap.

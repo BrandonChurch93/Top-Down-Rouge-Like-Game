@@ -1,0 +1,11 @@
+Edit image 1 to show moment 6 of this enemy's attack (Fade 1). Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 4 of this attack. Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack and shadow of the floor in the same place, the same light. The Briar Thrall is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture, standing on the same spot of ground. He stays at rest in the same place; only the small change of pose below differs from image 1. No other figures.
+
+BODY (image 2): image 2 is the Briar Thrall's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+THE GROUND: remove the ring of roots from image 1. Where the root ring was, the ground is plain: the same flagstones, moss and dirt as around it, with no roots, no ring, no circle, no glow and no mark of any kind. (The ring is laid on later by code, so it must not be drawn here.)
+
+THE POSE, moment 6: still at rest, upright as in image 1, his weight shifted a little onto his back foot, both claws hanging low beside his hips. His torso is as upright as in image 1, not leaning or crouching forward. Both claws hang down with the claw tips below his hips; they are not raised, not reaching forward, not spread wide. He is calm, not lunging and not winding up an attack.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

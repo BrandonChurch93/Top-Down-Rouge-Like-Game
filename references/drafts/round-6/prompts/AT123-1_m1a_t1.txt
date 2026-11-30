@@ -1,0 +1,5 @@
+Paint one isolated widescreen game pose key from the supplied individual pictures, Giant Dire Wolf. No labels, title, border, keyline panel or collage.
+Exact input order: image 1: AT32-2 m1 clean; image 2: AT32-2 m2 clean; image 3: EN46-2 cut-out
+First strike only. Use image 1 locked three-way track for exact spatial orientation. Move the wolf from its low starting crouch to the first/upper endpoint (the endpoint nearest the top of the frame), its full weight landing on low bent forepaws pointed along the first lane. One continuous body at that endpoint; m2 image 2 is the third/lower lane and is not the pose. No graphic lanes in this new body key.
+Keep from the entry: Body, floor, camera and the existing m1 to m3.
+Opaque 16:9. Use the matching existing fixed three-quarter game camera, same screen placement, size, floor, rock and floor feature registration, crop, brushed-ink rendering and light. Keep all specified gear, no knight, no extra creature or projectile. The body and harmless props carry no #CD2449 or #E63962.

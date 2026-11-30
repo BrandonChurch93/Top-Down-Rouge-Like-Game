@@ -1,0 +1,3 @@
+BY CODE
+python3 r6/code/frost_static_knight.py AT131-1
+Immutable static geometry, lay6 rev1, motion none. Passed-in clean named moment, preserved body and exact footprint in its own camera.

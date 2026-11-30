@@ -1,0 +1,3 @@
+BY CODE
+python3 r6/code/PL-PR18_glade.py
+Inputs: PR18-4 dust; PR18-5 ivory silk; LA7 native moss floor.

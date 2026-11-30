@@ -1,0 +1,7 @@
+Finished app icon painting for DUSK KNIGHT, a painted medieval fantasy rider game: the square master of the app icon, 1254 by 1254 pixels.
+
+Image 1 is the approved app icon painting. This picture is an edit of image 1: keep everything in image 1 exactly as it is, pixel for pixel: the silver helmet, visor, warm glowing eye slit, gold trim and plume clasp, the crimson plume, the crimson cloak, the gold shoulder sunburst, the palette, the brushwork and the lighting. Change only the four corners and the outer edge: image 1 has four flat mid-grey rounded-corner wedges and a thin grey outer rim. Paint them out so the painting itself fills the full square right to all four sharp 90-degree corners and all four edges. Continue what is next to each corner: in the upper-left corner, the crimson plume's flame-like strands and the dark slate field; in the upper-right corner, the dark slate field with its faint blue-grey brush texture; in the lower-left corner, the crimson cloak, the gold pauldron trim and the steel shoulder plate; in the lower-right corner, the crimson cloak fold and the dark slate field. Same painted brushwork, same light, seamless.
+
+No rounded mask, no border, no frame, no rim, no drop shadow, no vignette, no grey anywhere at the corners or edges, no transparent area. The subject stays exactly the same size and place; no zoom, no crop, no new camera.
+
+No text, letters, numbers, signature, watermark or logo. No pink or magenta. The crimson stays a deep blood crimson.

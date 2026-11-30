@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/AT122-1_owl_plate.py --motion none
+Script: r6/code/AT122-1_owl_plate.py (lay6 rev1, motion none)
+Input: r6/clean/EN106-2_t2.webp
+Input: r3/refs/LA2_pick.jpg

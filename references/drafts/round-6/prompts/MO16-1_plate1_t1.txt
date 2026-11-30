@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/MO16-1_proof.py
+Script: r6/code/MO16-1_proof.py.
+Inputs: r6/clean/MO16-1_t1.webp and r5/clean/MO15-1_t1.webp. Separate clearance rulers drawn on a 91 px mask; cut-outs unchanged.

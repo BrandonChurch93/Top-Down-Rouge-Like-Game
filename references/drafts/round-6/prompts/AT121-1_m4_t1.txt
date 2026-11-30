@@ -1,0 +1,5 @@
+Paint one isolated widescreen game pose key from the supplied individual pictures, Briar Huntmistress, Thorn Stakes. No labels, title, border, keyline panel or collage.
+Exact input order: image 1: AT30-2 m4 clean original; image 2: AT30-2 m3 clean original (the two stakes)
+Precision edit of image 1 only. Restore TWO hooked angular thorn stakes driven into the floor at the far/right endpoints of the upper and lower shot planes from image 2. Match their exact grounding position to the visible shot endpoints, one upper and one lower; preserve severed dangling vine ends but not the red projectile threads. No third stake. Leave all other pixels including kneeling huntress and bent bow as close as possible to image 1.
+Keep from the entry: Everything else in m4: the knee-down pose, bent bow limb, camera and floor.
+Opaque 16:9. Use the matching existing fixed three-quarter game camera, same screen placement, size, floor, rock and floor feature registration, crop, brushed-ink rendering and light. Keep all specified gear, no knight, no extra creature or projectile. The body and harmless props carry no #CD2449 or #E63962.

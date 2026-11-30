@@ -1,0 +1,10 @@
+EDIT of Image 1 (UI48-4 m2, Resume Run saved during a boss fight on sideways smartphone, exact 2556x1179 / 1846x852 wide proportions, ratio 2.168). Keep the EXACT wide 1846x852 full-bleed framing, painted dusk castle backdrop, forged-iron modal, crimson seal, RESUME RUN title, left Borderland Keep card, right Weapons & Relics strips, boss-restart warning strip, and RESUME (gold) + ABANDON (iron) buttons.
+
+Make ONLY these exact touch-target and typography size upgrades:
+1. TALL BACK BUTTON (>= 144x144 px on 2556w / 48x48 pt): Enlarge the top-left "← BACK" button noticeably so it is a chunky forged-iron button at least 155 px tall on 2556w (nearly twice as tall as in Image 1, roughly 13% of screen height!) with crisp bold >= 16 pt lettering.
+2. LARGE >= 16 PT LAND / LEVEL / SAVED TIME LINES: Inside the left Borderland Keep card, render "Borderland Keep", "Level 4", and "Saved time 04:30" in LARGE, crisp, bold warm-white serif type at least 18 pt (comfortably above 16 pt!).
+3. LARGE >= 16 PT BOSS WARNING NOTE: Make the warning bar taller and render "This fight restarts at its warning. The boss returns at full health." (with the gold warning triangle icon on the left) in LARGE, crisp, tall warm-white serif type at least 17-18 pt (comfortably above 16 pt — clearly larger than in Image 1!).
+4. CRISP >= 11 PT BUILD-STRIP CAPTIONS: Enlarge EVERY weapon and relic caption ("Greatsword", "Spiked Flail", "Fireball", "Longbow", "Frost Horn", "Thunder Bell", "Fletching", "Barding", "Grimoire", "Whetstone") so every single label is noticeably taller and crisper — at least 12.5-13 pt (comfortably above 11 pt; wrap two-word names onto two short lines if helpful!).
+5. Keep RESUME and ABANDON buttons chunky (>= 155 px tall on 2556w).
+
+Match the exact painterly dark medieval aesthetic of Image 1; zero borders, zero spelling errors.

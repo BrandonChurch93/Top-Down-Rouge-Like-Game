@@ -1,0 +1,8 @@
+BY CODE
+Script: r6/code/UI83-1_build.py
+Command: python3 r6/code/UI83-1_build.py
+Inputs:
+- game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI51-2_m2 - Clean - 852x1846.webp
+- game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI19-3 - Clean - 852x1846.webp (clean grass behind removed old underbar plate)
+Output: r6/gen/UI83-1_m2_t1.png -> r6/clean/UI83-1_m2_t1.webp
+Operation: Replace the underbar Level clear plate with a >= 14 pt serif forged iron/gold beveled plate centred on x=824 canonical (x=595.5 on 852w), standing alone with no phase tag and >= 8 px below the empty boss bar (LR109).

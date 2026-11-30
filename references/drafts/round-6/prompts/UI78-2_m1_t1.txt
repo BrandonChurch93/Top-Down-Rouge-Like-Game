@@ -1,0 +1,7 @@
+EDIT of Image 1 (UI43-2 m1, Codex: Bestiary on 4:3 iPad, 2048x1536 proportions). Keep the EXACT 4:3 full-bleed framing, dark forged-iron and antique-gold frame, back arrow (>= 96x96 px on 2048w), wax seal, CODEX header, ARMOURY / BESTIARY (active gold) / ACHIEVEMENTS tabs (>= 96 px tall on 2048w), scrollbar, and the 5x3 enemy grid with the exact same 5 painted portraits on the top row and 10 locked dark silhouettes below.
+
+Make ONLY these two clean additions matching the exact forged-iron and warm-gold style of Image 1:
+1. HEADER COUNT: Add the crisp, generously sized warm-ivory serif counter "5 of 176 met" (at least 18 pt — tall, bold, crystal clear) beside BESTIARY in the top bar (exact words "5 of 176 met", no slash).
+2. LAND JUMP CHIP ROW: Directly ABOVE the 5x3 enemy grid (adjusting cell height slightly so all 15 cells stay whole inside the frame), add a clean, tall horizontal row of tappable dark-iron beveled land filter chips, each at least 100 px tall on 2048w (comfortably above 96x96 px touch floor): "All lands" (active warm-gold highlighted chip), "Borderland Keep", "Blackwood Weald", "Blighted Mire", "Scorched Wastes" (with clean horizontal scroll space for remaining lands). Render every chip label and "5 of 176 met" in large, crisp serif type comfortably above 16 pt (at least 18 pt, never tiny).
+
+Keep all 5 painted portraits, all 10 locked silhouettes with padlocks, colors, and kit identical to Image 1.

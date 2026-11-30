@@ -1,0 +1,15 @@
+EDIT of Image 1 (UI42-3 m1, Codex: Armoury showing Greatsword on upright smartphone, 1179x2556 / 852x1846 proportions). Keep the EXACT tall full-bleed 852x1846 proportions of Image 1 with zero borders or cropping. Keep the exact layout, all 15 weapon icons/locks in the top grid (Greatsword selected), the GREATSWORD detail panel, Steel tag, description, Evolved Forms diagram (Greatsword + Whetstone -> Crimson Oath), Not yet found card, colors, and forged-iron medieval style.
+
+Make ONLY these exact touch-target and typography size upgrades:
+1. ENLARGE BACK ARROW & TABS (>= 144x144 px on 1179w / 48x48 pt):
+   - Enlarge the top-left Back arrow button to a chunky square at least 150x150 px on 1179w (nearly twice as big as in Image 1).
+   - Enlarge the three top Codex tabs ("ARMOURY" active gold, "BESTIARY", "ACHIEVEMENTS") so each tab is at least 150 px tall on 1179w with LARGER, bold crisp serif lettering comfortably above 14 pt (at least 15-16 pt — noticeably larger than in Image 1!).
+   - Enlarge the four sub-tabs ("Weapons" active gold, "Evolved Forms", "Relics", "Fusions") so each sub-tab is at least 150 px tall on 1179w with crisp >= 14 pt lettering (wrapping "Evolved
+Forms" cleanly on two lines if helpful).
+2. RAISE RECIPE AND FOUND LINES TO LARGE >= 16 PT SERIF TYPE:
+   - In the Evolved Forms panel, make "Greatsword at rank 5 with Whetstone" and "Rank 5 and a chest" noticeably LARGER and TALLER — crisp, bold warm-white serif lettering at least 17-18 pt (comfortably above 16 pt; wrap "Greatsword at rank 5
+with Whetstone" cleanly onto two lines if helpful so letters stay tall and uncramped).
+   - In the bottom Not yet found box, make "Not yet found" and "Found on Borderland Keep • Level 5" noticeably LARGER and TALLER — crisp warm-white serif lettering at least 17-18 pt (comfortably above 16 pt; wrap cleanly onto two lines if needed).
+3. Keep all other labels ("Steel", "Cuts left, then right, across your front. Bleeds.", "Greatsword", "Whetstone", "Crimson Oath", "Evolved Forms") crisp and comfortably above 12 pt.
+
+Zero spelling errors, zero clipped text, exact medieval dark iron & gold brushwork of Image 1.

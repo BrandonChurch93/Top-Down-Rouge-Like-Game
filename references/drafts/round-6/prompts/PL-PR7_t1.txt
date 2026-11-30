@@ -1,0 +1,3 @@
+BY CODE
+python3 r6/code/PL-PR7_props.py PR7
+Script: r6/code/PL-PR7_props.py. Inputs: approved PR7-1 through PR7-6 cut-outs, LA7 moss clearing. Layout six full 1179 × 2556 views, three over three, no labels. Primary facing measures use alpha bounds and 96.4 px/L.

@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/AT125-3_gem.py --make
+Script: r6/code/AT125-3_gem.py
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT34-3_m2 - Clean - 1671x941.webp
+Input (same floor donor): game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT34-3_m3 - Clean - 1670x941.webp

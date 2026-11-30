@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/kbb_plate_t2.py PL-EN42-1
+script: r6/code/kbb_plate_t2.py
+inputs: r6/gen/PL-EN42-1_t1.png (the valid take-1 PNG render; gen/PL-EN42-1_t2.png is its byte copy)
+No draw: take 2 is the lossless neutral WebP export the desk asked for, because the clean take-1 WebP (quality 92) differs by 1 between RGB channels. Take 1 kept unchanged.

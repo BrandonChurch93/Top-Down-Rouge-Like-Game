@@ -1,0 +1,12 @@
+EDIT of Image 1 (UI43-4 m1, Codex: Bestiary on sideways smartphone 1846x852). Keep the EXACT 1846x852 (2.168:1) full-bleed proportions, dark forged-iron style, red wax seal, CODEX title, 5 painted portraits, dark silhouettes, padlocks, and colours of Image 1.
+
+Make ONLY these exact changes — EVERY SINGLE TOP CONTROL AND LAND CHIP MUST BE EXTRA TALL FOR THUMB TOUCH:
+1. EXTRA-TALL TOP HEADER BAR (top 16% of screen height): Grow the top header bar vertically so that the gold Back arrow button AND all three top tabs ("ARMOURY", "BESTIARY" highlighted in warm gold, "ACHIEVEMENTS") are EACH at least 15% of the full image height tall (roughly 125 to 135 px tall on the 852-px-tall image, which is 173 to 186 px / 58 to 62 pt on the 2556w phone — comfortably above the 48 pt / 144 px touch floor!).
+2. HEADER COUNT ONCE ONLY: Place "5 of 176 met" ONCE ONLY on the far right of the top header bar beside ACHIEVEMENTS in large crisp bright white serif text (at least 18 pt). Never repeat it anywhere else.
+3. EXTRA-TALL LAND JUMP CHIP ROW (next 15% of screen height): Directly below the top header bar, add one clean horizontal row of chunky dark-iron beveled land chips, EACH chip at least 14.5% of the full image height tall (roughly 122 to 130 px tall on 852h = 56 to 60 pt!). Each chip shows ONLY its land name in large crisp bright white serif lettering (at least 18 pt) and ZERO numbers:
+   - Chip 1 (gold active outline): "All lands"
+   - Chip 2: "Borderland Keep"
+   - Chip 3: "Sunken Marshes"
+   - Chip 4: "Ashen Waste"
+   - Chip 5: "Highdawn Terrace"
+4. Give the portrait grid below the land chips the remaining lower ~67% of the screen height, keeping all 5 painted portraits and dark locked silhouettes crisp and clean with zero overlap.

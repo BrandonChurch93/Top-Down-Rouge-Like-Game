@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/hb_r6_static_overlays.py AT122-2
+Script: r6/code/hb_r6_static_overlays.py, desk lay6 rev 1 with motion none
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT31-2_m2 - Clean - 1671x941.webp

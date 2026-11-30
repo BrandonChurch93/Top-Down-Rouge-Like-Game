@@ -1,0 +1,9 @@
+BY CODE
+command: python3 r6/code/FX11_FX15_marks.py
+script: r6/code/FX11_FX15_marks.py (calls game/research/round6/tools/mark_paint.py draw_one('FX6-9'))
+tile: FX11-9 (follows FX6-9: Shockwave path, Way B)
+layout: 3 rows (LA1, LA8, LA2) x 3 cols (stages 0%, 50%, 90%) rendered at native 96.4 px/L then resized to 786x490 per cell (2358x1470)
+inputs:
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA1 - Clean - 1672x941.png
+  - game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+  - game/references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png

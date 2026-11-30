@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/EN102_gamesize.py EN102-2 EN38-2 1
+script: r6/code/EN102_gamesize.py
+inputs: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN38-2 - Clean*.webp; game/references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png

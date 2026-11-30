@@ -1,0 +1,13 @@
+Edit Image 1 (iPad 1448x1086 Codex: Achievements screen, keep exact 1448x1086 dimensions, 2-column 9-card layout, icons, large crisp text, large Back arrow and tabs, and dark-iron/gold kit). Make ONLY these two exact changes:
+1. Replace EVERY slash '/' in EVERY counter with ' of ': top-right header pill reads '0 of 9'; card progress bars read '3 of 80', '0 of 9', '0 of 8', '0 of 18', '0 of 6', '0 of 1', '0 of 6', '0 of 250,000', '0 of 176'. ZERO '/' characters anywhere.
+2. Replace all 9 knight prize preview thumbnails so EVERY SINGLE ROW clearly shows its OWN distinct look from Image 2 (match 9 of 9, no two rows alike):
+- Dawnbringer -> Crowned Marshal (CO2-3: gold coronet, huge double crimson plume, fur collar, gold armour)
+- Rider of Every Beast -> Gravewarden (CO10-3: dark black hood + glowing yellow box lantern on crooked back pole)
+- Unbroken Oath -> Obsidian Ember dye (CO13-5: charcoal-obsidian black armour with glowing amber seams) + small square charcoal-amber swatch chip in preview corner
+- Forge Master -> Crown of Swords (CO2-2: spiked sword-blade crown + two crossed swords on back)
+- Bound in Union -> Sunward Paladin (CO10-2: wide gilded sun-ray fan halo behind silver helm)
+- Unscathed -> Winged Helm (CO2-1: steel helmet wings + tall waving crimson sun pennant)
+- All Six Ablaze -> Dragonslayer (CO10-1: ivory dragon jawbone with 3 teeth over dark steel shoulder)
+- Slayer of Hosts -> Galaxy dye (CO13-1: starry midnight-blue & turquoise enamel armour) + small square midnight-blue starry swatch chip in preview corner
+- Keeper of the Bestiary -> Many-coloured dye (CO13-3: jewel-toned green/blue/gold plate blocks) + small square emerald/cobalt/gold swatch chip in preview corner.
+Keep the Back arrow and all top tabs >= 8% of image height (>= 96 px at 2048w) and all task/progress/reward text bold and crisp (>= 15 pt).

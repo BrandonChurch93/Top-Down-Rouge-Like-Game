@@ -1,0 +1,7 @@
+BY CODE
+python3 r6/code/UI67-3_m3_c.py
+script: r6/code/UI67-3_m3_c.py
+input: r6/gen/UI67-3_m3_t1.png (794x1981)
+BY CODE, UI67-3_m3_c_t1 from UI67-3_m3_t1 (794x1981): the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) and the gear above it (y 65 to 160),
+so no band of 1722 rows holds all of it. Crop rows 181 to 1903 (the seal loses 10 px of its top rim, the MAIN MENU frame 10 px of its bottom rim) and lay the gear,
+cut from the same picture (x 636 to 750, y 60 to 165, with a feathered 6 px edge), into the top right of the crop at x 664, y 8.

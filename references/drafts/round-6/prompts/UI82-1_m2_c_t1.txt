@@ -1,0 +1,1 @@
+BY-CODE CROP of r6/clean/UI82-1_m2_t1.webp (794x1981) to y 130..1852 -> r6/clean/UI82-1_m2_c_t1.webp (794x1722, ratio 0.4611). Card lies entirely inside y 130..1852; top and bottom trimmed bands are pure dusk background only.

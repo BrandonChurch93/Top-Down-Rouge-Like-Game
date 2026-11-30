@@ -1,0 +1,5 @@
+BY CODE
+cd game && python3 research/round6/tools/back_plate.py rounds --git-repo . --out ../r6/tmp/backs && cp ../r6/tmp/backs/EN42-2-phone-grey.png ../r6/gen/PL-EN42-2_t1.png
+script: game/research/round6/tools/back_plate.py (rounds mode: the ten Round 6 plates from Git HEAD 612d08b; this one is EN42-2-phone-grey.png)
+inputs: the Round 5 EN42-2 clean cut-out, the Round 3 KN1 cut-out and the LA1 clean floor, as back_plate.py takes them from Git HEAD
+check: python3 r6/code/kbb_plate_check.py r6/gen/PL-EN42-2_t1.png game/research/round6/backs/EN42-2-phone-grey.png

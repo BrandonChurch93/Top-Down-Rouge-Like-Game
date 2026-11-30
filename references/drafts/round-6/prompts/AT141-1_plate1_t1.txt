@@ -1,0 +1,4 @@
+BY CODE
+python3 r6/code/hb_r6_plates.py AT141-1
+Script: r6/code/hb_r6_plates.py; released r6/tools/lay6.py painter
+Input: r3/refs/LA2_pick.jpg

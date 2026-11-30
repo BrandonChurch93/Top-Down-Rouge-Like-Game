@@ -1,0 +1,5 @@
+BY CODE
+cd game && python3 research/round6/tools/back_plate.py files ../r6/clean/LB10-1_t1.webp ../r4/refs/cut/KN1-1.png 'references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png' ../r6/gen/PL-LB2-2_t1.png --name 'LB2-2 (Round 6 LB10-1) | The Horned Warden' --body 16 1126
+script: game/research/round6/tools/back_plate.py (files mode)
+inputs: r6/clean/LB10-1_t1.webp (the Round 6 take, passed by painter_cd), r4/refs/cut/KN1-1.png (KN1 cut-out), references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png
+body ruler: antler tip (row 16) to the planted right boot (last row 1125); the roots below are not the ruler

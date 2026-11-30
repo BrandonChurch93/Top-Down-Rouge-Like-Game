@@ -1,0 +1,13 @@
+Edit image 1 to show one more key of this lord's thrust. Wide 16:9 picture.
+
+HOLD STILL (image 1): image 1 is moment 5 of this attack (the thrust at full reach). Keep the camera, the framing and the whole ground exactly as in image 1: every stone, tuft, crack and shadow of the floor in the same place, the same light. The Castellan Vane is the same body as in image 1: the same design, colours and parts, exactly the same size in the picture, standing on the same spot of ground. His feet stay where they are in image 1 unless the pose below says the front foot slides; only his pose changes, as below. No other figures.
+
+IN-BETWEEN (image 2): image 2 is moment 4, the hold before the thrust; it is given only for the pose, the body size and the place. The camera, ground and size are the same in images 1 and 2.
+
+BODY (image 3): image 3 is the Castellan Vane's design, given only so that its parts and colours stay exactly the same. Ignore its grey background, its pose and its size.
+
+THE GROUND: no danger mark is drawn in this picture. Where image 1 shows the long lane on the ground, the ground is plain: the same grass and stones as around it, with no lane, no stripe, no arrow and no glow. (The lane is laid on later by code.)
+
+THE POSE: Strike key 4 of 4, 'tip hangs low': just after the full reach of image 1. He is still in the long lunge of image 1 with his arms still out along the shaft, but the halberd's steel head has dipped down at the end of the reach and hangs low, near shin height, just above the grass, the shaft sloping down to the right. His mantle and pennant settle after the thrust. His long blue mantle, plumed helm and the blue pennant on the halberd stay the same as in images 1 and 2. He faces right.
+
+No text, no letters, no numbers, no interface, no health bars, no border, no frame. Nothing in the picture is magenta, crimson, pink or rose except where a danger mark is named above.

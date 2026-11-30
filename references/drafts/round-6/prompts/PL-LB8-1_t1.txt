@@ -1,0 +1,5 @@
+BY CODE
+cd game && python3 research/round6/tools/back_plate.py files ../r6/clean/LB12-1_t1.webp ../r4/refs/cut/KN1-1.png 'references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png' ../r6/gen/PL-LB8-1_t1.png --name 'LB8-1 (Round 6 LB12-1) | The Dawn Archon' --body 145 1296
+script: game/research/round6/tools/back_plate.py (files mode)
+inputs: r6/clean/LB12-1_t1.webp (the Round 6 take, passed by painter_cd), r4/refs/cut/KN1-1.png (KN1 cut-out), references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png
+body ruler: helm top (row 145, the first body row under the two halo rings at rows 11-137) to the boots (last row 1295); halo, wings and spear are not the ruler

@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/AT125-2_clapper.py --motion none --body r6/clean/AT125-2_m3_t1.webp --take 3
+Script: r6/code/AT125-2_clapper.py; LR162 neutral static segments
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT34-2_m2 take 2 - Clean - 1671x941.webp
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT34-2_m3 take 2 - Clean - 1672x941.webp

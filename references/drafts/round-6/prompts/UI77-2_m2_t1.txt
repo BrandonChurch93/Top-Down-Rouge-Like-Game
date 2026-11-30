@@ -1,0 +1,13 @@
+REDRAW of Image 1 (UI42-4 m2, Codex: Armoury showing Pyre Nova on sideways smartphone, exact 2556x1179 / 1846x852 wide proportions, ratio 2.168). Keep the EXACT wide 1846x852 full-bleed framing of Image 1 with zero borders or cropping, keeping the exact side-by-side two-panel layout (left weapon grid with Pyre Nova selected + right PYRE NOVA detail panel), all icons, exact wording, forged-iron and antique-gold kit, and colors from Image 1.
+
+Rebuild the vertical spacing cleanly so EVERY control and EVERY text line passes the sideways-phone touch and type floors:
+1. TALL HEADER BAR (>= 144 px tall on 2556w / ~110 px tall on 1846w):
+   - Grow the top header bar noticeably taller so the Back arrow button on the left is a chunky square at least 150x150 px on 2556w (roughly 13% of screen height!) and ALL THREE top tabs ("ARMOURY" active gold, "BESTIARY", "ACHIEVEMENTS") are each at least 150 px tall on 2556w with crisp serif type (>= 16 pt).
+2. TALL SUB-TABS (>= 144 px tall on 2556w):
+   - Above the left weapon grid, make the four sub-tabs ("Weapons" active gold, "Evolved Forms", "Relics", "Fusions") each at least 150 px tall on 2556w with crisp >= 14 pt lettering.
+   - Make the 5x3 weapon grid below cleanly proportioned with Pyre Nova selected (row 3 cell 1) and Frost Shards beside it.
+3. LARGE >= 16 PT REVEALED AND RECIPE LINES IN RIGHT DETAIL PANEL:
+   - Keep PYRE NOVA header, flame ring portrait, "Fire" pill, "A ring of flame spreads from you and pushes foes back." (>= 13 pt), Evolved Forms (Pyre Nova + Hourglass -> Pyre of Kings), and Fusions (Knight's Lance + Iron Bulwark -> Unbroken Charge).
+   - Render "Revealed. Buy it in the Store or Loadout.", "Pyre Nova at rank 5 with Hourglass", "Rank 5 and a chest", and "Knight's Lance and Iron Bulwark, both at rank 5" in LARGE, tall, crisp warm-white serif type at least 17-18 pt (comfortably above 16 pt — wrap cleanly onto two lines where needed so no letter is tiny!). Keep all icon captions >= 12 pt.
+
+Exact dark iron, gold trim, and painterly medieval style of Image 1; zero clipped text.
