@@ -1,0 +1,197 @@
+[
+  {
+    "id": "AT57-1",
+    "land": "LA4",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 4,
+    "layer_overlap_px": 58564,
+    "out_of_rim_px": 0,
+    "notes": [
+      "1: 0.00-0.45 s  |  Harmless pivot: 0.45-1.10 s  |  2: 1.10-1.70 s",
+      "1.25 L lanes; both clear corridors 2.10 L. Cross in the intersection."
+    ]
+  },
+  {
+    "id": "AT61-1",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 19719,
+    "out_of_rim_px": 0,
+    "notes": [
+      "1: 5.00 L maximum lane, 1.60 L wide; clip travel at the legal stop.",
+      "2: 110-degree, 1.65 L rear fan from actual stop, live for 0.22 s."
+    ]
+  },
+  {
+    "id": "AT61-3",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Complete 360-degree bands: 6.00 to 4.50 L, then 2.20 to 1.00 L.",
+      "0.60 L moving fronts. 1: 0.00-0.45 s; 2: 0.65-1.10 s. Middle belt stays empty."
+    ]
+  },
+  {
+    "id": "AT62-1",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "A4: 2.00 x 0.70 L fixed strip; 0.65 L active head; no damage trail.",
+      "A5*: example carry-over disk iff A5 leads into A4. Positions depend on both locks."
+    ]
+  },
+  {
+    "id": "AT62-2",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 4,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "0.95 L radius; 2.30 L offsets. 1: 0.00-0.30 s; 2: 0.75-1.05 s.",
+      "2*: first legal second-group disk only; retains damage to end + 1.32 s iff A4 follows."
+    ]
+  },
+  {
+    "id": "AT62-3",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "1: disk radius 1.40 L, 0.00-0.40 s. 2: reverse fan radius 3.10 L, 100 degrees.",
+      "Fan starts at 0.85 s and cuts at 1.35 s. Neither paints the side path."
+    ]
+  },
+  {
+    "id": "AT63-1",
+    "land": "LA6",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Axes 125 degrees apart; both 5.20 L long; 2.40 L rim to 0.90 L tip width.",
+      "0.80 L deep moving front. 1: 0.00-0.85 s; 2: 0.95-1.80 s. Hub stays dry."
+    ]
+  },
+  {
+    "id": "AT67-1",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 1,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "1.10 x 5.20 L from the locked front foot. Only the moving head hurts (0.45 s).",
+      "Body step is at most 0.65 L; do not parent the locked floor mark to that movement."
+    ]
+  },
+  {
+    "id": "AT67-2",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 8,
+    "layer_overlap_px": 18860,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Compare alternatives: I/II gate cross or III +45-degree cross, never both live.",
+      "All four 0.85 L rays in the selected cross reach the 8 L rim. Live 0.25-0.50 s."
+    ]
+  },
+  {
+    "id": "AT67-3",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Two 1.25 L lanes, each 2 L off the selected axis; clip ends to 8 L rim.",
+      "Opposite 0.80 L moving fronts during 0.00-1.00 s; 2.75 L middle aisle."
+    ]
+  },
+  {
+    "id": "AT67-4",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 4,
+    "layer_overlap_px": 867,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Four 2.25 L checkerboard slabs; opposing pairs. 1: 0.00-0.65 s; 2: 0.78-1.45 s.",
+      "Keep a legal dry exterior route. Off-beat slabs are not simultaneous hits."
+    ]
+  },
+  {
+    "id": "AT68-1",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 3,
+    "layer_overlap_px": 8898,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Three 0.85 L sides, vertices at 4.80 L; sides are 8.31 L. No paint inside/outside the lines.",
+      "Live: 1 0.00-0.25 s; 2 0.45-0.70 s; 3 0.90-1.15 s. Actual segments stop at the vertices."
+    ]
+  },
+  {
+    "id": "AT68-2",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 4,
+    "layer_overlap_px": 1776,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Four alternating 90-degree sectors; radius 1.50 L refuge and 8.00 L rim.",
+      "1: 0.00-0.35 s. Harmless for at least 2.00 s. Dashed 2: starts 2.35 s or later after route check."
+    ]
+  },
+  {
+    "id": "AT68-3",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "R7 locks at a floor hinge: 4.40 x 0.70 L max, 0.60 L moving front.",
+      "R8*: only named carry-over sector; validate a clear side using both actual locks."
+    ]
+  },
+  {
+    "id": "AT69-1",
+    "land": "LA8",
+    "rim_mask_width_px": 1544,
+    "portrait_width_px": 1179,
+    "layers": 2,
+    "layer_overlap_px": 0,
+    "out_of_rim_px": 0,
+    "notes": [
+      "Opposed 75-degree sectors from 2.10 to 7.80 L; connecting spaces stay open.",
+      "Both 0.00-1.45 s; dotted 1* retains danger for 1.24 s iff R7 follows."
+    ]
+  }
+]

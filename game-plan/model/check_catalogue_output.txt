@@ -9,5 +9,5 @@ MEASURED Stable: 9 mounts; achievement rewards: 9 distinct matching gated Store 
 MEASURED Bestiary: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodies, 22 per land.
 MEASURED Bestiary art labels: 84 base portraits marked To draw; 92 carry picture references.
 MEASURED Armoury: 18 base IDs, 18 evolved IDs and 6 fusion IDs; all weapon offers and fusion parents join.
-MEASURED Names scan: 29 Markdown files in game-plan/ and 2 outside it (section 10 of the sheets plan, the Round 5 prompt); 265 canonical names across 12 kinds.
+MEASURED Names scan: 30 Markdown files in game-plan/ and 2 outside it (section 10 of the sheets plan, the Round 5 prompt); 265 canonical names across 12 kinds.
 MEASURED Names candidates: 0 unresolved notices.

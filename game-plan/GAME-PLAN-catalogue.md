@@ -133,7 +133,7 @@ The CO8 slots are numbered, so these names are PROPOSAL. The same palette and em
 
 ## Stable
 
-The first clear is the committed level 10 victory. No mount is sold or changes stats. The Stable order below matches the order earned. Land 7's slot has one ID before and after Brandon picks, so a save or deed does not break when the displayed name changes. War Wolf is the working name under LR16, not the Look's older Dire Wolf label.
+The first clear is the committed level 10 victory. No mount is sold or changes stats. The Stable order below matches the order earned. Land 7's slot keeps the ID `mount_ninth` so a save or deed does not break if the working name changes. War Wolf is the working name under LR16, not the Look's older Dire Wolf label, and White Hart is the working name under LR111 (low risk as a working name, not cleared).
 
 Every lord level Clear records the mount ridden on its receipt as `mount_used_id`, including the starting Destrier (LR84, exact rules G4, G5 and H5). A first clear may also record a new mount in the separate `mount_awarded_id` field. A mount awarded but not ridden does not advance Rider of Every Beast.
 
@@ -146,10 +146,10 @@ Every lord level Clear records the mount ridden on its receipt as `mount_used_id
 | mount_sabre_cat | Sabre Cat | Spotted cat with long pale sabres. | MO9-3 | First clear LA4 level 10, Pharaoh of Dust |
 | mount_war_bear | War Bear | Ivory-white bear with heavy shoulders. | MO5-3 | First clear LA5 level 10, The Winter Sovereign |
 | mount_wingless_drake | Wingless Drake | Grounded drake in ember red. | MO14-2 | First clear LA6 level 10, The Ashen Monarch |
-| mount_ninth | The ninth mount | UNKNOWN until Brandon chooses. | To draw: MO15 | First clear LA7 level 10, The Gloaming Queen |
+| mount_ninth | White Hart | Ivory-white hart with wide branching pale antlers. | MO15-1 (until second take passes) | First clear LA7 level 10, The Gloaming Queen |
 | mount_gryphon | Gryphon | Pale-grey gryphon, riding on the ground with folded wings. | MO12-3 | First clear LA8 level 10, The Dawn Archon |
 
-MO15 (LR72) is one comparison sheet, not six entries. Draw White Hart, Moon Hare, Glade Strider (a tall running bird), Thorn Beetle (a great stag beetle), Dusk Unicorn and Gloam Fox with the KN1 rider at game angle. Test each against the eight picked silhouettes at game size; each needs readable feet, head, hide and back for the six lines. Keep the slot unnamed until Brandon sees and picks the art. The three rejected mounts do not return.
+White Hart (MO15-1) is Land 7's mount, recommended by Project Planner from the six MO15 candidates (LR72) and approved by Brandon with the Round 5 report on Nov 29, 2026 (LR111). Like every mount, it is a cosmetic look with unchanged riding stats. MO15-1 is the picture until its second take passes the six-place mutation clearance check in `GAME-PLAN-systems.md` section 7. White Hart is a low-risk working name and has not had trademark clearance. The three rejected mounts do not return.
 
 ## Achievements
 
@@ -253,7 +253,7 @@ MEASURED: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodie
 | enemy_la2_coven_hexer | Coven Hexer | LA2 | Regular: Summoner | R 19 | EN13-2 | Tougher: To draw |
 | enemy_la2_night_owlkin | Night Owlkin | LA2 | Regular: Flier | R 20 | EN13-3 | Tougher: To draw |
 | enemy_la2_root_creeper | Root Creeper | LA2 | Regular: Burrower | R 21 | EN13-4 | Tougher: To draw |
-| enemy_la2_relic_stag | Relic Stag | LA2 | Regular: Plunderer | R 22 | EN13-5 | Tougher: To draw |
+| enemy_la2_relic_stag | Relic Stag | LA2 | Regular: Plunderer | R 22 | EN13-5 | Tougher: EN79-5 |
 | enemy_la2_alpha_dire_wolf | Alpha Dire Wolf | LA2 | Named elite | R 23; E 3 | EN22-1 | Veteran: To draw |
 | enemy_la2_elder_briar_witch | Elder Briar Witch | LA2 | Named elite | R 24; E 4 | EN22-2 | Veteran: To draw |
 | enemy_la2_giant_briar_thrall | Giant Briar Thrall | LA2 | Giant: Swarmer | B 3; C; T | To draw (parent EN12-1) | Opening pose: To draw |
@@ -387,10 +387,10 @@ MEASURED: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodie
 | enemy_la7_glamour_changeling | Glamour Changeling | LA7 | Regular: Splitter | R 78 | To draw | Tougher: To draw |
 | enemy_la7_ring_weaver | Ring-Weaver | LA7 | Regular: Summoner | R 79 | To draw | Tougher: To draw |
 | enemy_la7_gloom_piper | Gloom Piper | LA7 | Regular: War Banner | R 80 | To draw | Tougher: To draw |
-| enemy_la7_dusk_moth | Dusk Moth | LA7 | Regular: Flier | R 81 | To draw | Tougher: To draw |
+| enemy_la7_gorget_moth | Gorget Moth | LA7 | Regular: Flier | R 81 | To draw | Tougher: To draw |
 | enemy_la7_gilded_hob | Gilded Hob | LA7 | Regular: Plunderer | R 82 | To draw | Tougher: To draw |
 | enemy_la7_huntsman_of_the_glade | Huntsman of the Glade | LA7 | Named elite | R 83; E 13 | To draw | Veteran: To draw |
-| enemy_la7_lady_of_the_ring | Lady of the Ring | LA7 | Named elite | R 84; E 14 | To draw | Veteran: To draw |
+| enemy_la7_armillary_countess | Armillary Countess | LA7 | Named elite | R 84; E 14 | To draw | Veteran: To draw |
 | enemy_la7_giant_redcap_cutthroat | Giant Redcap Cutthroat | LA7 | Giant: Swarmer | B 3; C; T | To draw | Opening pose: To draw |
 | enemy_la7_giant_gloam_hound | Giant Gloam Hound | LA7 | Giant: Pack Flanker | B 3; C; T | To draw | Opening pose: To draw |
 | enemy_la7_giant_blackthorn_knight | Giant Blackthorn Knight | LA7 | Giant: Heavy Shieldbearer | B 3; C; T | To draw | Opening pose: To draw |
@@ -399,15 +399,15 @@ MEASURED: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodie
 | enemy_la7_spore_duchess | Spore Duchess | LA7 | Boss: Bombardier | B 4.7; C; T | To draw | Stronger: To draw |
 | enemy_la7_deaths_head_moth | Death's-Head Moth | LA7 | Boss: Skylord | B 4.7; C; T | To draw | Stronger: To draw |
 | enemy_la7_hollow_herald | Hollow Herald | LA7 | Boss: Warlord | B 4.7; C; T | To draw | Stronger: To draw |
-| enemy_la7_gilded_hob_king | Gilded Hob-King | LA7 | Boss: Runner | B 4.7; C; T | To draw | Stronger: To draw |
+| enemy_la7_hob_horse_thief | Hob Horse-Thief | LA7 | Boss: Runner | B 4.7; C; T | To draw | Stronger: To draw |
 | enemy_la7_the_gloaming_queen | The Gloaming Queen | LA7 | Lord | L | To draw | Phases II and III: To draw |
 
-### LA8: Dawnreach Terrace
+### LA8: Highdawn Terrace
 
 | ID | Shown name | Land | Kind and role | Source and section | Base picture | Further pictures in the same entry |
 |---|---|---|---|---|---|---|
 | enemy_la8_marble_acolyte | Marble Acolyte | LA8 | Regular: Swarmer | R 85 | To draw | Tougher: To draw |
-| enemy_la8_sun_wheel | Sun-Wheel | LA8 | Regular: Pack Flanker | R 86 | To draw | Tougher: To draw |
+| enemy_la8_brazen_eye_wheel | Brazen Eye-Wheel | LA8 | Regular: Pack Flanker | R 86 | To draw | Tougher: To draw |
 | enemy_la8_marble_praetor | Marble Praetor | LA8 | Regular: Heavy Shieldbearer | R 87 | To draw | Tougher: To draw |
 | enemy_la8_choir_cantor | Choir Cantor | LA8 | Regular: Skirmisher | R 88 | To draw | Tougher: To draw |
 | enemy_la8_votive_censer | Votive Censer | LA8 | Regular: Sapper | R 89 | To draw | Tougher: To draw |
@@ -417,13 +417,13 @@ MEASURED: 80 regulars, 16 named elites, 24 giants, 48 bosses, 8 lords: 176 bodie
 | enemy_la8_standard_of_dawn | Standard of Dawn | LA8 | Regular: War Banner | R 93 | To draw | Tougher: To draw |
 | enemy_la8_winged_sentinel | Winged Sentinel | LA8 | Regular: Flier | R 94 | To draw | Tougher: To draw |
 | enemy_la8_judicator_of_the_gate | Judicator of the Gate | LA8 | Named elite | R 95; E 15 | To draw | Veteran: To draw |
-| enemy_la8_seraph_of_the_choir | Seraph of the Choir | LA8 | Named elite | R 96; E 16 | To draw | Veteran: To draw |
+| enemy_la8_chime_caller | Chime Caller | LA8 | Named elite | R 96; E 16 | To draw | Veteran: To draw |
 | enemy_la8_giant_marble_acolyte | Giant Marble Acolyte | LA8 | Giant: Swarmer | B 3; C; T | To draw | Opening pose: To draw |
-| enemy_la8_giant_sun_wheel | Giant Sun-Wheel | LA8 | Giant: Pack Flanker | B 3; C; T | To draw | Opening pose: To draw |
+| enemy_la8_giant_brazen_eye_wheel | Giant Brazen Eye-Wheel | LA8 | Giant: Pack Flanker | B 3; C; T | To draw | Opening pose: To draw |
 | enemy_la8_giant_dawn_lancer | Giant Dawn Lancer | LA8 | Giant: Telegraphed Charger | B 3; C; T | To draw | Opening pose: To draw |
-| enemy_la8_colossus_of_the_gate | Colossus of the Gate | LA8 | Boss: Breaker | B 4.8; C; T | To draw | Stronger: To draw |
+| enemy_la8_gold_seam_titan | Gold-Seam Titan | LA8 | Boss: Breaker | B 4.8; C; T | To draw | Stronger: To draw |
 | enemy_la8_arbiter_of_rays | Arbiter of Rays | LA8 | Boss: Marksman | B 4.8; C; T | To draw | Stronger: To draw |
-| enemy_la8_thurifer | Thurifer | LA8 | Boss: Bombardier | B 4.8; C; T | To draw | Stronger: To draw |
+| enemy_la8_smoke_chain_bearer | Smoke-Chain Bearer | LA8 | Boss: Bombardier | B 4.8; C; T | To draw | Stronger: To draw |
 | enemy_la8_seraph_of_the_long_watch | Seraph of the Long Watch | LA8 | Boss: Skylord | B 4.8; C; T | To draw | Stronger: To draw |
 | enemy_la8_hierarch_of_the_host | Hierarch of the Host | LA8 | Boss: Warlord | B 4.8; C; T | To draw | Stronger: To draw |
 | enemy_la8_treasury_chariot | Treasury Chariot | LA8 | Boss: Runner | B 4.8; C; T | To draw | Stronger: To draw |
@@ -463,7 +463,7 @@ From the Round 5 folder run `python3 game-plan/model/check_catalogue.py`; use `-
 
 ## Review notes
 
-- UNKNOWN: final art and name for `mount_ninth`; the art of the seven other mount reveals and the ninth mount's reveal is still to draw.
+- UNKNOWN: trademark clearance for the working name White Hart (`mount_ninth`) and passing art for its `MO15-1` second take; `MO15-1` stands until that second take passes (LR111), and standalone reveal paintings beyond the `UI46` Giant Boar and Gryphon proofs remain to draw.
 - UNKNOWN: whether Brandon will use the matching-cloak versions of the three earned dyes. Store them as art alternatives to the same items, not six separate deeds.
 - UNKNOWN: whether Survivor.io has a full in-game Bestiary with lifetime per-body kills, or Vampire Survivors has a rider mount catalogue separate from character selection. The opened pages do not establish either.
 - PROPOSAL for the art review: verify the stock sunburst banner and clean stock card border read separately from every paid option at upright phone size.

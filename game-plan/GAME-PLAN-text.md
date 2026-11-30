@@ -58,18 +58,23 @@ Rooms come from the run screens auditor (run screens, given in pixels at 3x and 
 | `{item}` | `Horn of the Long Winter` | Any weapon, evolved form, fusion or relic |
 | `{look}` | `Crown of Swords Horse Cloth` | Look name from `GAME-PLAN-catalogue.md` (longest there may change; recheck) |
 | `{boss}` | `Dread Gold-Thief on a Sand Strider` | Boss, giant, Runner or lord name with any Dread form (`ENEMIES-bosses.md`, `ENEMIES-lords.md`) |
+| `{base_boss}` | `Gold-Thief on a Sand Strider` | Boss, giant, Runner or lord name without the Dread word, for `run.boss.dread_name` (`ENEMIES-bosses.md`) |
 | `{lord}` | `The Winter Sovereign` | Lord name (`ENEMIES-lords.md`) |
-| `{land}` | `Dawnreach Terrace` | Land name |
-| `{land_caps}` | `DAWNREACH TERRACE` | Land name in capitals |
+| `{land}` | `Highdawn Terrace` | Land name |
+| `{land_caps}` | `HIGHDAWN TERRACE` | Land name in capitals |
 | `{mount}` | `Wingless Drake` | Mount name (`GAME-PLAN-catalogue.md`) |
 | `{mount_caps}` | `WINGLESS DRAKE` | Mount name in capitals |
-| `{stage}` | `Living Lightning` | Mutation stage name (section 14) |
+| `{stage}`, `{stage_b}` | `Living Lightning` | Mutation stage name (section 14); two names for a fusion |
+| `{stat_value}` | `4.80 L/s` | Locale-formatted run stat and its unit; also used for a plain multiplier or percentage |
+| `{dps}` | `999,999` | Whole damage per second, displayed beside damage totals when its ledger supplies the value |
+| `{element}` | `Blight` | Element word: Fire, Storm, Steel, Blight, Frost or Holy |
 | `{upgrade}` | `Knight's Lance` | A thing the first defeat's gold can buy: an upgrade kind or a starter (LR58) |
 | `{achievement}` | `Keeper of the Bestiary` | Achievement name (`GAME-PLAN-catalogue.md`) |
 | `{rule}` | `Geometric Formation` | Land rule name (`menu.codex.rule_la2` to `_la8`) |
 | `{class}` | `Hit and Run` | A Bestiary class word (Spine health, damage and speed classes) |
 | `{granted}`, `{total}` | `9` | Achievements granted and the number there are (catalogue achievement table) |
 | `{version}` | `99` | Save version number (exact rules H8) |
+| `{met}`, `{met_total}` | `176` | Bestiary bodies met and the number there are (176 under LR65) |
 
 ## 3. What Vampire Survivors and Survivor.io cards read like
 
@@ -92,24 +97,24 @@ What Dusk Knight takes from this (PROPOSAL): a new item's card says what it does
 | `run.hud.clock` | `{clock}` | MEASURED UI18-2 (`07:42`) | 51/14/1 | Wave clock; parks at `15:00` on a lord level |
 | `run.hud.gold` | `{gold}` | MEASURED UI18-2 (`1,284`) | 70/12/1 | Gold collected this run |
 | `run.hud.kills` | `{kills}` | PROPOSAL (LR35, kill count under gold) | 61/12/1 | True kills this run |
-| `run.hud.levelups_waiting` | `+{n}` | PROPOSAL (Systems section 5, count waiting) | 40/10/1 | Level-ups queued |
-| `run.hud.ready` | `READY` | PROPOSAL (SCREENS-run Screen 1, Ready mark) | 40/8/1 | Shown on a rank 5 weapon whose relic is carried |
+| `run.hud.levelups_waiting` | `+{n}` | PROPOSAL (Systems section 5, count waiting) | 40/11/1 | Level-ups queued |
+| `run.hud.ready` | `READY` | PROPOSAL (SCREENS-run Screen 1, Ready mark) | 40/11/1 | Shown on a rank 5 weapon whose relic is carried; on both phones the slot shows the shape cue instead, gold double frame and corner star (LR142) |
 | `run.teach.ride` | `Hold to ride` | PROPOSAL (exact rules I2) | 361/12/1 | Shown with the active device's icon for `teach_ride_caption_s` |
 | `run.teach.first_card` | `Choose a weapon or relic` | PROPOSAL (exact rules I2) | 361/12/1 | First hand |
-| `run.teach.first_card_tools` | `Reroll, Banish, Hold and Skip are below. Each can be used once a run.` | PROPOSAL | 361/10/2 | First hand, under the first caption; Skip is free, so see note below |
-| `run.teach.first_chest` | `Skip the show any time. The reward is the same. Press Collect to take it.` | PROPOSAL | 361/10/2 | First chest opened |
+| `run.teach.first_card_tools` | `Reroll, Banish and Hold use charges. Skip is free.` | PROPOSAL (exact rules C1 and C5) | 361/12/2 | First hand, under the first caption |
+| `run.teach.first_chest` | `Skip the show any time. The reward is the same. Press Collect to take it.` | PROPOSAL | 361/12/2 | First chest opened |
 | `run.teach.first_boss` | `A boss is coming. Red marks show where and when it will strike.` | PROPOSAL (Systems section 11, first boss warning) | 361/11/2 | First boss warning; colour word follows `danger_mark_palette` (see `run.teach.first_boss_alt`) |
 | `run.teach.first_boss_alt` | `A boss is coming. The marks show where and when it will strike.` | PROPOSAL | 361/11/2 | Used when `danger_mark_palette` is not `default` |
 | `run.found.banner` | `A weapon can be found on this level: {weapon}` | PROPOSAL (exact rules E1 wrote ride; changed to level) | 361/12/2 | Found weapon of this level, shown for `found_weapon_banner_s` as the level opens |
-| `run.hud.land_rule_la2` | `Root patches slow your horse. They do not hurt. Ride a clean path.` | PROPOSAL | 361/11/2 | Briar Snags, first meeting, `land_rule_caption_s` |
-| `run.hud.land_rule_la3` | `A hit can leave a second pool. Keep out of both until they dry.` | PROPOSAL | 361/11/2 | Lingering Bile |
-| `run.hud.land_rule_la4` | `Ride around the sand ridge. Use it to block bolts.` | PROPOSAL (locked in `ENEMIES-behaviours.md`) | 361/11/2 | Sand Ridges |
-| `run.hud.land_rule_la5` | `Ice shards fly on after a strike. Leave on a slant.` | PROPOSAL | 361/11/2 | Shatter Shards |
-| `run.hud.land_rule_la6` | `Some foes burst when they fall. Wait for the embers, then take the gems.` | PROPOSAL | 361/11/2 | Cinder Fall |
-| `run.hud.land_rule_la7` | `Some foes cast a copy with no shadow. Strike it, or keep both on one side.` | PROPOSAL (Fae Glamour, LR55) | 361/11/2 | Fae Glamour |
-| `run.hud.land_rule_la8` | `Foes here march in files and shoot in straight lines. Look for the gaps.` | PROPOSAL | 361/11/2 | Geometric Formation |
+| `run.hud.land_rule_la2` | `Root patches slow your horse. They do not hurt. Ride a clean path.` | PROPOSAL | 361/12/2 | Briar Snags, first meeting, `land_rule_caption_s` |
+| `run.hud.land_rule_la3` | `Hits can leave pools. Stay clear until they dry.` | PROPOSAL | 361/12/2 | Lingering Bile |
+| `run.hud.land_rule_la4` | `Ride around the sand ridge. Use it to block bolts.` | PROPOSAL (locked in `ENEMIES-behaviours.md`) | 361/12/2 | Sand Ridges |
+| `run.hud.land_rule_la5` | `Ice shards fly on after a strike. Leave on a slant.` | PROPOSAL | 361/12/2 | Shatter Shards |
+| `run.hud.land_rule_la6` | `Some foes burst when they fall. Wait for the embers, then take the gems.` | PROPOSAL | 361/12/2 | Cinder Fall |
+| `run.hud.land_rule_la7` | `Some foes cast a copy with no shadow. Strike it, or keep both on one side.` | PROPOSAL (Fae Glamour, LR55) | 361/12/2 | Fae Glamour |
+| `run.hud.land_rule_la8` | `Foes here march in files and shoot in straight lines. Look for the gaps.` | PROPOSAL | 361/12/2 | Geometric Formation |
 
-Note on `run.teach.first_card_tools`: Skip is free and the others have charges (Systems section 5), so the caption names one charge each. If Extra Reroll is owned the Reroll count on the button shows 2; the caption is first-run only and the first run has no Extra Reroll. If the team wants the caption exact for every case, drop its second sentence.
+Note on `run.teach.first_card_tools`: Skip has no counter; its helper shows the actual experience returned on a hand that can be skipped (exact rules C1, C5 and C6; fallback-only hands disable all tools). The first run shows 1 each for Reroll, Banish and Hold. Use live counts when teaching is first reached on a later run.
 
 ## 5. Level-up cards and the short hand (Screens 4 and 20)
 
@@ -117,21 +122,21 @@ Note on `run.teach.first_card_tools`: Skip is free and the others have charges (
 |---|---|---|---|---|
 | `run.card.title` | `LEVEL UP` | MEASURED UI3-1 | 300/24/1 | |
 | `run.card.queue` | `{from} of {to}` | PROPOSAL (Systems D17, `1 of 3`) | 80/12/1 | Hand number in a chain and chain length |
-| `run.card.badge_weapon` | `Weapon` | PROPOSAL (LR8) | 80/9/1 | |
-| `run.card.badge_relic` | `Relic` | PROPOSAL (LR8) | 80/9/1 | |
-| `run.card.badge_new` | `New` | PROPOSAL (LR8 names it NEW; written in the drawn badge case) | 80/9/1 | |
-| `run.card.badge_found` | `Found` | PROPOSAL (LR23) | 80/9/1 | |
-| `run.card.badge_evolve_ready` | `Evolve Ready` | MEASURED UI3-1 | 80/9/1 | |
-| `run.card.badge_mutation` | `Mutation` | MEASURED UI3-1 | 80/9/1 | Card that will show a new mount stage |
-| `run.card.badge_held` | `Held` | PROPOSAL | 80/9/1 | Card kept by Hold from the last hand |
-| `run.card.rank_new` | `New` | PROPOSAL | 80/10/1 | Rank slot of a card that gives a new item |
-| `run.card.rank_change` | `Rank {from} to {to}` | PROPOSAL | 80/10/1 | Item rank before and after |
-| `run.card.partner_evolve` | `Evolves with {relic}` | PROPOSAL | 250/10/1 | Weapon card's relic |
-| `run.card.partner_evolves_one` | `Evolves {weapon}` | PROPOSAL | 250/10/1 | Relic card with one weapon |
-| `run.card.partner_evolves_two` | `Evolves {weapon_a} or {weapon_b}` | PROPOSAL | 250/10/2 | Relic card with two weapons |
-| `run.card.partner_none` | `Does not evolve` | PROPOSAL | 250/10/1 | Fused weapon card (D11) |
-| `run.card.mutation_line` | `Your mount gains {stage}.` | PROPOSAL | 250/10/1 | Stage this card's pick would show (section 14) |
-| `run.card.fallback_badge` | `Supplies` | PROPOSAL | 73/9/1 | Heal and Gold fallback cards (LR24) |
+| `run.card.badge_weapon` | `Weapon` | PROPOSAL (LR8) | 80/11/1 | |
+| `run.card.badge_relic` | `Relic` | PROPOSAL (LR8) | 80/11/1 | |
+| `run.card.badge_new` | `New` | PROPOSAL (LR8 names it NEW; written in the drawn badge case) | 80/11/1 | |
+| `run.card.badge_found` | `Found` | PROPOSAL (LR23) | 80/11/1 | |
+| `run.card.badge_evolve_ready` | `Evolve Ready` | MEASURED UI3-1 | 80/11/1 | |
+| `run.card.badge_mutation` | `Mutation` | MEASURED UI3-1 | 80/11/1 | Card that will show a new mount stage |
+| `run.card.badge_held` | `Held` | PROPOSAL | 80/11/1 | Card kept by Hold from the last hand |
+| `run.card.rank_new` | `New` | PROPOSAL | 80/11/1 | Rank slot of a card that gives a new item |
+| `run.card.rank_change` | `Rank {from} to {to}` | PROPOSAL | 80/11/1 | Item rank before and after |
+| `run.card.partner_evolve` | `Evolves with {relic}` | PROPOSAL | 250/11/1 | Weapon card's relic |
+| `run.card.partner_evolves_one` | `Evolves {weapon}` | PROPOSAL | 250/11/1 | Relic card with one weapon |
+| `run.card.partner_evolves_two` | `Evolves {weapon_a} or {weapon_b}` | PROPOSAL | 250/11/2 | Relic card with two weapons |
+| `run.card.partner_none` | `Does not evolve` | PROPOSAL | 250/11/1 | Fused weapon card (D11) |
+| `run.card.mutation_line` | `Your mount gains {stage}.` | PROPOSAL | 250/11/1 | Stage this card's pick would show (section 14) |
+| `run.card.fallback_badge` | `Supplies` | PROPOSAL | 73/11/1 | Heal and Gold fallback cards (LR24) |
 | `run.card.fallback_heal_name` | `Heal` | PROPOSAL (SCREENS-run Screen 20) | 250/16/1 | |
 | `run.card.fallback_heal_text` | `Restore {pct}% of your health.` | PROPOSAL | 250/13/2 | `full_build_heal` |
 | `run.card.fallback_gold_name` | `Gold` | PROPOSAL (SCREENS-run Screen 20) | 250/16/1 | |
@@ -140,13 +145,13 @@ Note on `run.teach.first_card_tools`: Skip is free and the others have charges (
 | `run.card.tool_banish` | `Banish {n}` | MEASURED UI3-1 (`Banish 1`) | 86/12/1 | Banish charges left |
 | `run.card.tool_hold` | `Hold {n}` | PROPOSAL (not on UI3-1; same shape as the drawn tools) | 86/12/1 | Hold charges left |
 | `run.card.tool_skip` | `Skip` | MEASURED UI3-1 | 86/12/1 | |
-| `run.card.tool_skip_xp` | `+{xp} XP` | PROPOSAL (exact rules C6, actual Skip amount) | 86/10/1 | `skip_xp_share` of this level's experience |
-| `run.card.help_reroll` | `Redraw unheld choices. Guarantees stay.` | PROPOSAL (exact rules C6) | 340/10/2 | |
-| `run.card.help_hold` | `Save an item for the next hand.` | PROPOSAL (exact rules C6) | 340/10/2 | |
-| `run.card.help_banish` | `Remove an item for this run. You still choose.` | PROPOSAL (exact rules C6) | 340/10/2 | |
-| `run.card.help_skip` | `Pass and regain part of this level's experience.` | PROPOSAL (exact rules C6) | 340/10/2 | |
-| `run.card.tool_dim_reroll` | `No choices to redraw` | PROPOSAL (SCREENS-run Screen 20) | 340/10/2 | All shown cards are fixed |
-| `run.card.tool_dim_used` | `Used this run` | PROPOSAL | 340/10/2 | Tool with no charge left |
+| `run.card.tool_skip_xp` | `+{xp} XP` | PROPOSAL (exact rules C6, actual Skip amount) | 86/11/1 | `skip_xp_share` of this level's experience |
+| `run.card.help_reroll` | `Redraw unheld choices. Guarantees stay.` | PROPOSAL (exact rules C6) | 340/11/2 | |
+| `run.card.help_hold` | `Save an item for the next hand.` | PROPOSAL (exact rules C6) | 340/11/2 | |
+| `run.card.help_banish` | `Remove an item for this run. You still choose.` | PROPOSAL (exact rules C6) | 340/11/2 | |
+| `run.card.help_skip` | `Pass and regain part of this level's experience.` | PROPOSAL (exact rules C6) | 340/11/2 | |
+| `run.card.tool_dim_reroll` | `No choices to redraw` | PROPOSAL (SCREENS-run Screen 20) | 340/11/2 | All shown cards are fixed |
+| `run.card.tool_dim_used` | `Used this run` | PROPOSAL | 340/11/2 | Tool with no charge left |
 | `run.card.pick_hold` | `Choose a card to hold.` | PROPOSAL | 340/12/1 | After Hold is pressed |
 | `run.card.pick_banish` | `Choose a card to banish.` | PROPOSAL | 340/12/1 | After Banish is pressed |
 | `run.card.banish_title` | `BANISH?` | PROPOSAL | 313/16/1 | Banish confirm (LR38) |
@@ -165,14 +170,14 @@ Note on `run.teach.first_card_tools`: Skip is free and the others have charges (
 | `run.boss.kind_runner` | `RUNNER` | PROPOSAL (SCREENS-run Screen 17) | 200/12/1 | Runner bosses |
 | `run.boss.kind_lord` | `LORD` | PROPOSAL (SCREENS-run Screen 17 wrote LAND LORD; shortened) | 200/12/1 | Lords on level 10 |
 | `run.boss.name_banner` | `{boss}` | PROPOSAL | 340/16/1 | Boss name in capitals on the warning banner, for 3 s |
-| `run.boss.dread_name` | `Dread {boss}` | PROPOSAL | 220/10/1 | Stronger form's name; the build fills the base name, so one key serves all 48 bosses |
-| `run.boss.bar_name` | `{boss}` | PROPOSAL | 220/10/1 | Boss bar name, centred above the bar |
-| `run.boss.phase` | `Phase {phase} of {phases}` | PROPOSAL (UI2-1 drew `Phase 1/3`; written as words so a reader does not take it for a fraction) | 120/10/1 | Lord phase |
-| `run.boss.phase_break` | `Guarded` | PROPOSAL (SCREENS-run Screen 18 wrote Phase Break) | 80/9/1 | Lord between phases, cannot be hurt |
-| `run.boss.escape` | `Escaping` | PROPOSAL (exact rules F3) | 120/10/1 | Runner's escape bar |
+| `run.boss.dread_name` | `Dread {base_boss}` | PROPOSAL | 220/11/1 | Stronger form's name; the build fills the base name, so one key serves all 48 bosses |
+| `run.boss.bar_name` | `{boss}` | PROPOSAL | 220/11/1 | Boss bar name, centred above the bar |
+| `run.boss.phase` | `Phase {phase} of {phases}` | PROPOSAL (UI2-1 drew `Phase 1/3`; written as words so a reader does not take it for a fraction) | 132/14/1 | Lord phase |
+| `run.boss.phase_break` | `Guarded` | PROPOSAL (SCREENS-run Screen 18 wrote Phase Break) | 80/14/1 | Lord between phases, cannot be hurt |
+| `run.boss.escape` | `Escaping` | PROPOSAL (exact rules F3) | 120/11/1 | Runner's escape bar |
 | `run.boss.escaped` | `{boss} got away.` | PROPOSAL | 340/12/1 | Runner leaves by its gate (LR32) |
-| `run.boss.twin_label` | `One health for both` | PROPOSAL | 220/9/1 | Twin Forge-Wardens divider on the shared bar |
-| `run.boss.stage_clear` | `Level clear` | PROPOSAL (LR92, asked by the lords designer as Stage clear; Level is the player's word for it, and Stage names mutation stages) | 120/10/1 | Caption under the boss bar when the level's last boss or lord falls, before Victory |
+| `run.boss.twin_label` | `One health for both` | PROPOSAL | 220/11/1 | Twin Forge-Wardens divider on the shared bar |
+| `run.boss.stage_clear` | `Level clear` | PROPOSAL (LR92, asked by the lords designer as Stage clear; Level is the player's word for it, and Stage names mutation stages) | 120/14/1 | Caption under the boss bar when the level's last boss or lord falls, before Victory |
 
 ## 7. Chest, evolution and fusion (Screens 5 to 11, 21)
 
@@ -188,16 +193,18 @@ Note on `run.teach.first_card_tools`: Skip is free and the others have charges (
 | `run.chest.choice_title_evolve` | `EVOLUTION READY` | PROPOSAL (SCREENS-run Screen 21) | 320/17/1 | One evolution ready, no fusion |
 | `run.chest.choice_title_fuse` | `FUSION READY` | PROPOSAL (SCREENS-run Screen 21) | 320/17/1 | One fusion ready, no evolution |
 | `run.chest.choice_title_multi` | `CHOOSE ONE CHANGE` | PROPOSAL (SCREENS-run Screen 21 wrote CHOOSE TRANSFORMATION) | 320/17/1 | Two or more changes ready |
-| `run.chest.choice_badge_evolve` | `Evolution` | PROPOSAL | 80/9/1 | |
-| `run.chest.choice_badge_fuse` | `Fusion` | PROPOSAL | 80/9/1 | |
+| `run.chest.choice_badge_evolve` | `Evolution` | PROPOSAL | 80/11/1 | |
+| `run.chest.choice_badge_fuse` | `Fusion` | PROPOSAL | 80/11/1 | |
 | `run.chest.choice_uses_evolve` | `Uses {weapon} at rank 5. {relic} stays.` | PROPOSAL (LR13, relic stays) | 300/11/2 | |
 | `run.chest.choice_uses_fuse` | `Uses {weapon_a} and {weapon_b}. One weapon slot is freed.` | PROPOSAL (LR13) | 300/11/3 | |
 | `run.chest.choice_mount_one` | `Your mount gains {stage}.` | PROPOSAL | 300/11/1 | Stage the change shows |
-| `run.chest.choice_mount_two` | `Your mount gains {stage} and a second stage 3.` | PROPOSAL | 300/11/2 | Fusion: stage 3 for both parents' lines; the second line's icon shows beside it |
-| `run.chest.choice_closes` | `{weapon} can no longer evolve this run.` | PROPOSAL (LR25) | 300/11/2 | Unevolved fusion parent |
-| `run.chest.choice_closes_fusion` | `{weapon} can no longer be fused this run.` | PROPOSAL (LR25) | 300/11/2 | Weapon an evolution takes out of a fusion |
+| `run.chest.choice_mount_two` | `Your mount gains {stage} and {stage_b}.` | PROPOSAL (exact rules D4) | 300/12/2 | Fusion: use both parents' named stage 3s with their separate icons |
+| `run.chest.choice_closes` | `{weapon} can no longer evolve this run.` | PROPOSAL (LR25) | 300/14/2 | Unevolved fusion parent |
+| `run.chest.choice_closes_both` | `Neither {weapon_a} nor {weapon_b} can evolve this run.` | PROPOSAL (LR25, exact rules D4) | 300/14/3 | Both unevolved fusion parents |
+| `run.chest.choice_closes_fusion` | `{weapon} can no longer be fused this run.` | PROPOSAL (LR25) | 300/14/2 | Only if a recipe is actually closed; never merely because a parent evolved |
+| `run.chest.choice_keeps_fusion` | `{weapon} can still be fused at a later chest.` | PROPOSAL (exact rules D3) | 300/14/2 | Evolved form of a parent whose fusion remains possible |
 | `run.chest.not_now` | `Not now` | PROPOSAL (exact rules D3) | 180/14/1 | |
-| `run.chest.not_now_helper` | `Take ranks instead. The change stays ready for a later chest.` | PROPOSAL | 340/10/2 | |
+| `run.chest.not_now_helper` | `Take ranks instead. The change stays ready for a later chest.` | PROPOSAL | 340/11/2 | |
 | `run.evolve.title` | `EVOLUTION` | MEASURED UI14-1 | 300/24/1 | |
 | `run.fuse.title` | `FUSION` | MEASURED UI14-2 | 300/24/1 | |
 | `run.evolve.continue` | `Continue` | MEASURED UI14-1 | 180/14/1 | |
@@ -221,15 +228,30 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.pause.stat_hits` | `Hits taken` | PROPOSAL (D54) | 180/11/1 | |
 | `run.pause.stat_kills` | `Kills` | PROPOSAL | 180/11/1 | |
 | `run.pause.stat_damage` | `Damage dealt` | PROPOSAL (D54) | 180/11/1 | Heading over each weapon's damage so far |
-| `run.pause.item_rank` | `Rank {rank}` | PROPOSAL | 80/10/1 | |
+| `run.pause.stat_health` | `Health` | PROPOSAL (SCREENS-run Screen 12) | 180/11/1 | Value uses `run.hud.health` |
+| `run.pause.stat_armour` | `Armour` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Flat HP off incoming hits before the armour floor |
+| `run.pause.stat_speed` | `Ride speed` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Capped normal speed in L/s before steering and terrain |
+| `run.pause.stat_might` | `Damage multiplier` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Build layer only, not attack-local or target factors |
+| `run.pause.stat_area` | `Area multiplier` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Multiplier for eligible lengths, before viewport clipping |
+| `run.pause.stat_attack_rate` | `Attack rate` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Rate multiplier for eligible cooldowns, not seconds off every weapon |
+| `run.pause.stat_crit` | `Critical chance` | PROPOSAL (BALANCE-build, Critical hits and Luck) | 180/11/1 | Effective percentage per eligible direct hit |
+| `run.pause.stat_chest_luck` | `Chest luck bonus` | PROPOSAL (BALANCE-build, Critical hits and Luck) | 180/11/1 | Percentage points moved from eligible one-item rolls; no generic Luck stat |
+| `run.pause.stat_pickup` | `Pickup range` | PROPOSAL (BALANCE-build, Stat order and limits) | 180/11/1 | Effective gems-and-gold radius in L |
+| `run.pause.stat_reroll_left` | `Rerolls left` | PROPOSAL (exact rules C1) | 180/11/1 | Live remaining count |
+| `run.pause.stat_banish_left` | `Banishes left` | PROPOSAL (exact rules C1) | 180/11/1 | Live remaining count |
+| `run.pause.stat_hold_left` | `Holds left` | PROPOSAL (exact rules C1) | 180/11/1 | Live remaining count |
+| `run.pause.stat_redraw_left` | `Chest redraws left` | PROPOSAL (exact rules D6) | 180/11/1 | 0 if not owned; otherwise remaining count |
+| `run.pause.stat_revive_left` | `Revives left` | PROPOSAL (exact rules G1) | 180/11/1 | 0 if not owned; otherwise remaining count |
+| `run.pause.stat_value` | `{stat_value}` | PROPOSAL (SCREENS-run Screen 12) | 120/11/1 | Local number and unit; decimal precision appropriate to the value |
+| `run.pause.item_rank` | `Rank {rank}` | PROPOSAL | 80/11/1 | |
 | `run.pause.leave_title` | `LEAVE THE RUN?` | PROPOSAL (SCREENS-run Screen 22 wrote LEAVE RUN?) | 313/16/1 | |
 | `run.pause.leave_save_btn` | `Save and leave` | PROPOSAL (LR59) | 293/13/1 | |
-| `run.pause.leave_save_desc` | `Your run is kept. Resume it from the menu.` | PROPOSAL | 313/10/2 | |
+| `run.pause.leave_save_desc` | `Your run is kept. Resume it from the menu.` | PROPOSAL | 313/11/2 | |
 | `run.pause.leave_end_btn` | `End the run` | PROPOSAL (LR59) | 293/13/1 | |
-| `run.pause.leave_end_desc` | `You keep {amount} gold. No survival or clear bonuses.` | PROPOSAL (exact rules G6) | 313/10/2 | Collected gold x `gold_kept_on_death`, rounded down once |
+| `run.pause.leave_end_desc` | `You keep {amount} gold. No survival or clear bonuses.` | PROPOSAL (exact rules G6) | 313/11/2 | Collected gold x `gold_kept_on_death`, rounded down once |
 | `run.pause.leave_cancel` | `Cancel` | PROPOSAL (LR59) | 293/13/1 | |
 | `run.pause.restart_title` | `RESTART THE LEVEL?` | PROPOSAL (SCREENS-run Screen 22 wrote RESTART RUN?) | 313/16/1 | |
-| `run.pause.restart_desc` | `You keep {amount} gold. No survival or clear bonuses.` | PROPOSAL (exact rules G6) | 313/10/2 | As `run.pause.leave_end_desc` |
+| `run.pause.restart_desc` | `You keep {amount} gold. No survival or clear bonuses.` | PROPOSAL (exact rules G6) | 313/11/2 | As `run.pause.leave_end_desc` |
 | `run.pause.restart_btn` | `Restart` | PROPOSAL | 132/13/1 | |
 | `run.pause.restart_kept` | `Kept {amount} gold from the last run.` | PROPOSAL | 361/11/1 | Brief line as the restarted level opens |
 | `run.pause.end_title` | `END THE RUN?` | PROPOSAL (exact rules G6: End the run needs its own confirmation) | 313/16/1 | Title of the confirmation that End the run opens. Its body is `run.pause.leave_end_desc`, its buttons `run.pause.leave_end_btn` and `run.pause.leave_cancel`; Cancel has the focus as it opens |
@@ -252,6 +274,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.result.gold` | `GOLD` | MEASURED UI11-2 | 100/12/1 | |
 | `run.result.level` | `LEVEL` | PROPOSAL (D55, run level) | 100/12/1 | |
 | `run.result.damage_heading` | `Damage by weapon` | PROPOSAL (D55) | 180/12/1 | |
+| `run.result.damage_dps` | `{dps} DPS` | PROPOSAL (SCREENS-run Screens 13 and 14) | 105/11/1 | Optional value in the existing results row when known; does not open another view |
 | `run.result.collected` | `Collected` | PROPOSAL (SCREENS-run Screen 13) | 180/12/1 | |
 | `run.result.ground_chests` | `Unopened chests` | PROPOSAL (SCREENS-run Screen 13 wrote Ground Chests) | 180/12/1 | LR26 |
 | `run.result.survival_bonus` | `{n, plural, one {Survival bonus, 1 quarter} other {Survival bonus, # quarters}}` | PROPOSAL | 180/12/1 | Quarters survived x `quarter_bonus` |
@@ -261,10 +284,10 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.result.gold_lost` | `Gold lost` | PROPOSAL (SCREENS-run wrote Gold not kept) | 180/12/1 | |
 | `run.result.base_pay` | `Base pay` | PROPOSAL (SCREENS-run wrote Defeat Floor) | 180/12/1 | `defeat_floor` |
 | `run.result.total` | `Total gold` | PROPOSAL | 180/12/1 | |
-| `run.result.banked` | `Already in your purse` | PROPOSAL (SCREENS-run wrote Already banked) | 180/10/1 | Gold is saved at settlement (exact rules G3) |
+| `run.result.banked` | `Already in your purse` | PROPOSAL (SCREENS-run wrote Already banked) | 180/11/1 | Gold is saved at settlement (exact rules G3) |
 | `run.result.weapon_revealed` | `Weapon revealed: {weapon}` | PROPOSAL (exact rules E3) | 313/11/1 | |
-| `run.result.weapon_price` | `Buy it in the Store or Loadout for {price} gold.` | PROPOSAL | 313/10/2 | `price_found_weapon_base`, `price_found_weapon_step` |
-| `run.result.mount_won` | `Mount won: {mount}` | PROPOSAL | 313/11/1 | |
+| `run.result.weapon_price` | `Buy it in the Store or Loadout for {price} gold.` | PROPOSAL | 313/11/2 | `price_found_weapon_base`, `price_found_weapon_step` |
+| `run.result.mount_won` | `Mount won: {mount}` | PROPOSAL | 313/11/1 | Mount from `GAME-PLAN-catalogue.md`, including `White Hart` after The Gloaming Queen; cosmetic look, same stats |
 | `run.result.land_open` | `{land} is open.` | PROPOSAL | 313/11/1 | Next land after a lord's first defeat |
 | `run.result.look_won` | `Look won: {look}` | PROPOSAL | 313/11/1 | Achievement reward granted at settlement |
 | `run.result.achievement_moved` | `{achievement}: {done} of {count}` | PROPOSAL (Systems D43, a line on Results when a count moves) | 313/11/1 | |
@@ -274,7 +297,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `run.result.main_menu` | `MAIN MENU` | MEASURED UI11-4 | 150/13/1 | |
 | `run.defeat.ring_heading` | `{boss}` | PROPOSAL (LR68) | 313/11/1 | Boss whose ring the knight fell in; its health bar as it stood shows under it, no escape bar for a Runner |
 | `run.defeat.ring_heading_lord` | `{boss}, Phase {phase} of {phases}` | PROPOSAL (LR68; SCREENS-run sample `Castellan Vane, Phase 2 of 3`) | 313/11/1 | Lord, with its phase marks on the bar |
-| `run.defeat.first_buy_hint` | `Your gold can buy {upgrade}.` | PROPOSAL (LR58) | 313/10/2 | First defeat only, beside `UPGRADES`; the build names a rank or a starter the wallet really covers |
+| `run.defeat.first_buy_hint` | `Your gold can buy {upgrade}.` | PROPOSAL (LR58) | 313/11/2 | First defeat only, beside `UPGRADES`; the build names a rank or a starter the wallet really covers |
 
 ## 10. Title, Main menu, Resume and save prompts
 
@@ -290,7 +313,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.main.store` | `STORE` | MEASURED UI10-3 | 90/16/1 | |
 | `menu.main.stable` | `STABLE` | MEASURED UI10-3 | 90/16/1 | |
 | `menu.main.codex` | `CODEX` | MEASURED UI10-3 | 90/16/1 | |
-| `menu.main.new` | `NEW` | MEASURED UI10-3 | 44/10/1 | Badge on an entry with something new |
+| `menu.main.new` | `NEW` | MEASURED UI10-3 | 44/11/1 | Badge on an entry with something new |
 | `menu.main.view_victory` | `View victory` | PROPOSAL (exact rules F6) | 290/16/1 | |
 | `menu.main.land_line` | `{land} • Level {level}` | MEASURED UI10-3 shape (`Borderland Keep • Level 4 • Best 8:21`), last part retired by LR14 | 290/16/1 | Last land and level played |
 | `menu.main.longest` | `Longest survived {clock}` | PROPOSAL (LR14) | 290/16/1 | Best time on an uncleared level; left off until a run on that level has ended |
@@ -336,7 +359,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 | `menu.save.take_over` | `Take over` | PROPOSAL (exact rules H6) | 132/16/1 | |
 | `menu.save.incompatible` | `This save is from a newer version. Update the game, or export the code to keep it.` | PROPOSAL (exact rules H9) | 312/16/4 | Recovery for data the build cannot read |
 | `menu.mount_won.title` | `MOUNT WON` | PROPOSAL (SCREENS-menus) | 300/28/1 | |
-| `menu.mount_won.name` | `{mount_caps}` | PROPOSAL (SCREENS-menus, `GIANT BOAR`, `GRYPHON`) | 300/22/1 | Mount from `GAME-PLAN-catalogue.md` |
+| `menu.mount_won.name` | `{mount_caps}` | PROPOSAL (SCREENS-menus, `GIANT BOAR`, `WHITE HART`, `GRYPHON`) | 300/22/1 | Mount from `GAME-PLAN-catalogue.md` |
 | `menu.mount_won.continue` | `CONTINUE` | PROPOSAL | 132/16/1 | |
 | `menu.ending.title` | `DUSK KNIGHT` | PROPOSAL (SCREENS-menus, Ending) | 300/28/1 | Ending prose is UNKNOWN (section 18) |
 | `menu.credits.title` | `CREDITS` | PROPOSAL (SCREENS-menus) | 300/28/1 | Credit names are UNKNOWN |
@@ -350,7 +373,7 @@ Retired drawn word: UI14-1 and UI14-3 drew `Damage +100%` and UI14-2 drew `Fire 
 |---|---|---|---|---|
 | `menu.map.title` | `WORLD MAP` | MEASURED UI12-1 | 300/28/1 | |
 | `menu.map.land_name` | `{land_caps}` | MEASURED UI12-1 (land names in capitals) | 200/14/1 | |
-| `menu.map.land_count` | `{n}/10` | MEASURED UI12-1 (`3/10`) | 60/14/1 | Levels cleared in the land |
+| `menu.map.land_count` | `{n}/10` | MEASURED UI12-1 (`3/10`); kept as the one exception to `{done} of {count}` because `10 of 10` is 8 characters and the room holds 7 | 60/14/1 | Levels cleared in the land |
 | `menu.map.land_lock` | `Beat {lord}` | PROPOSAL (SCREENS-menus) | 312/16/2 | Previous land's lord |
 | `menu.map.lock_place` | `{land} • Level 10` | PROPOSAL (SCREENS-menus wrote a middle dot; the drawn separator on UI10-3 is a bullet) | 312/16/1 | Second line of a lord lock |
 | `menu.land.level` | `LEVEL {level}` | MEASURED UI12-2 (`LEVEL 4`) | 312/22/1 | |
@@ -472,12 +495,14 @@ Featured event names on the level panel (Systems section 9, D33). The event kind
 | `menu.outfitter.get_in_store` | `Buy this look in the Store.` | PROPOSAL | 312/16/2 | Unowned look shown locked |
 | `menu.stable.title` | `STABLE` | MEASURED UI10-3 | 300/28/1 | |
 | `menu.stable.mount_name` | `{mount}` | PROPOSAL | 200/16/1 | |
-| `menu.stable.ninth` | `The ninth mount` | PROPOSAL (`GAME-PLAN-catalogue.md`, `mount_ninth`) | 200/16/1 | Until Brandon picks the ninth mount |
+| `menu.stable.ninth` | `White Hart` | PROPOSAL (`GAME-PLAN-catalogue.md`, `mount_ninth`, LR111) | 200/16/1 | Working name for Land 7's mount (MO15-1 until second take passes); same stats as every mount |
 | `menu.stable.equipped` | `Equipped` | PROPOSAL (SCREENS-menus) | 90/16/1 | |
 | `menu.stable.preview` | `MUTATION PREVIEW` | PROPOSAL (SCREENS-menus) | 312/22/1 | |
 | `menu.stable.trigger_2` | `Stage 2: that weapon reaches rank 3.` | PROPOSAL (Systems section 7) | 312/14/2 | |
 | `menu.stable.trigger_3` | `Stage 3: that weapon evolves. A fusion counts for both its elements.` | PROPOSAL (Systems section 7) | 312/14/3 | |
 | `menu.stable.cloth` | `HORSE CLOTH` | PROPOSAL (SCREENS-menus) | 200/16/1 | |
+| `menu.stable.line_stage` | `{element}: {stage}` | PROPOSAL (SCREENS-menus, UI8-1 `Use line name Steel, then stage name`) | 312/14/1 | Element word from the six lines, stage name from the mutation list |
+| `menu.stable.no_stats` | `Mounts change how you look, not how strong you are.` | PROPOSAL (SCREENS-menus, UI8-1 no-stats-difference promise) | 312/14/2 | Shown once under the mount strip |
 
 The stage 1 trigger needs the element's name, so each element has its own whole line:
 
@@ -516,6 +541,8 @@ The stage 1 trigger needs the element's name, so each element has its own whole 
 | `menu.codex.speed` | `SPEED {class}` | MEASURED UI15-2 | 150/14/1 | |
 | `menu.codex.lands` | `Found in {land}` | PROPOSAL (Systems section 10) | 312/14/2 | |
 | `menu.codex.unmet_enemy` | `Not yet met` | PROPOSAL | 150/16/1 | |
+| `menu.codex.bestiary_count` | `{met} of {met_total} met` | PROPOSAL (Bestiary header count; total 176 under LR65) | 150/16/1 | Bodies met of 176 |
+| `menu.codex.filter_all` | `All lands` | PROPOSAL (SCREENS-menus, UI15-1 land grouping) | 120/14/1 | First chip of the land jump row; other chips use land names |
 | `menu.codex.phases` | `Phase {phase} of {phases}` | PROPOSAL | 150/14/1 | Lord page picture captions |
 | `menu.codex.rule_heading` | `LAND RULE` | PROPOSAL (SCREENS-menus, land page) | 312/22/1 | |
 | `menu.codex.rule_la2` | `Briar Snags` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | Text of the page is `run.hud.land_rule_la2` |
@@ -525,7 +552,7 @@ The stage 1 trigger needs the element's name, so each element has its own whole 
 | `menu.codex.rule_la6` | `Cinder Fall` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | |
 | `menu.codex.rule_la7` | `Fae Glamour` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | |
 | `menu.codex.rule_la8` | `Geometric Formation` | PROPOSAL (`ENEMIES-behaviours.md`) | 312/16/1 | |
-| `menu.achievements.count` | `{granted}/{total}` | MEASURED UI15-3 shape | 90/16/1 | Achievements granted of nine |
+| `menu.achievements.count` | `{granted} of {total}` | PROPOSAL (one count form; drawn `12/40` shape MEASURED UI15-3, retired) | 90/16/1 | Achievements granted of nine |
 | `menu.achievements.done` | `DONE` | MEASURED UI15-3 | 90/14/1 | |
 | `menu.achievements.progress` | `{done} of {count}` | PROPOSAL | 150/14/1 | On its own line on the upright phone |
 | `menu.achievements.reward` | `Reward: {look}` | PROPOSAL | 312/14/2 | Reward ID's shown name in the catalogue |
@@ -637,12 +664,12 @@ Element words on a card: `card.element.<element>`. The values in the rank table 
 
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
-| `card.element.steel` | `Steel` | PROPOSAL (Systems section 4) | 80/9/1 | |
-| `card.element.fire` | `Fire` | PROPOSAL | 80/9/1 | |
-| `card.element.frost` | `Frost` | PROPOSAL | 80/9/1 | |
-| `card.element.storm` | `Storm` | PROPOSAL | 80/9/1 | |
-| `card.element.holy` | `Holy` | PROPOSAL | 80/9/1 | |
-| `card.element.blight` | `Blight` | PROPOSAL | 80/9/1 | |
+| `card.element.steel` | `Steel` | PROPOSAL (Systems section 4) | 80/11/1 | |
+| `card.element.fire` | `Fire` | PROPOSAL | 80/11/1 | |
+| `card.element.frost` | `Frost` | PROPOSAL | 80/11/1 | |
+| `card.element.storm` | `Storm` | PROPOSAL | 80/11/1 | |
+| `card.element.holy` | `Holy` | PROPOSAL | 80/11/1 | |
+| `card.element.blight` | `Blight` | PROPOSAL | 80/11/1 | |
 | `card.stat.damage` | `Damage +{pct}%` | MEASURED UI3-1 (`Damage +15%`) | 120/11/1 | The weapon's own setting, named in its rank row |
 | `card.stat.damage_down` | `Damage per pool -{pct}%` | PROPOSAL | 160/11/1 | `w_mire_damage` when a pool is added |
 | `card.stat.couched` | `Couched damage +{pct}%` | PROPOSAL | 160/11/1 | `w_lance_couch_damage` |
@@ -901,7 +928,7 @@ Names are in the catalogue achievement table. Each task is a short verb, the dee
 
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
-| `achievement.progress` | `{done} / {count}` | PROPOSAL | 160/12/1 | The target column of the catalogue achievement table |
+| `achievement.progress` | `{done} of {count}` | PROPOSAL (one count form, as `menu.achievements.progress`) | 160/12/1 | The target column of the catalogue achievement table |
 | `achievement.achievement_forge_master.task` | `Evolve {count} different weapons.` | PROPOSAL | 300/13/2 | 18 |
 | `achievement.achievement_bound_in_union.task` | `Make all {count} fusions.` | PROPOSAL | 300/13/2 | 6 |
 | `achievement.achievement_unscathed.task` | `Win a level without taking a hit.` | PROPOSAL | 300/13/2 |  |
@@ -921,7 +948,7 @@ The 104 entries that already have their sentences are not rewritten here; the bu
 - 80 regulars and 16 named elites: the Bestiary entry line under each body in `ENEMIES-rosters.md`. MEASURED by `check_text.py`: all 96 fit the room.
 - 8 lords: the first two sentences under each lord heading in `ENEMIES-lords.md`. MEASURED: all 8 fit; across the 104 the longest takes 8 lines of 8, so none may grow.
 
-The 72 below are the 24 giants and 48 bosses, keyed by the catalogue's Bestiary ID. The first sentence says what the body is in its land; the second says what to watch for, taken from the giant's added attack card (G1 to G4, `ENEMIES-bosses.md` section 3) or the boss card's Sees line (`boss-cards/`). Great Roc, Ruin Arbalester and Gilded Hob-King follow their signatures as rewritten under LR73 (read 7:30 PM MT). Sent to the boss designer to check against the cards.
+The 72 below are the 24 giants and 48 bosses, keyed by the catalogue's Bestiary ID. The first sentence says what the body is in its land; the second says what to watch for, taken from the giant's added attack card (G1 to G4, `ENEMIES-bosses.md` section 3) or the boss card's Sees line (`boss-cards/`). Great Roc, Ruin Arbalester and Hob Horse-Thief follow their signatures as rewritten under LR73 (read 7:30 PM MT). Sent to the boss designer to check against the cards.
 
 | Key | Text | Status | Room | Fills |
 |---|---|---|---|---|
@@ -942,7 +969,7 @@ The 72 below are the 24 giants and 48 bosses, keyed by the catalogue's Bestiary 
 | `bestiary.enemy_la2_rotcap_sporemother.lore` | `A crone with shelf fungus for a hat and a spore sack on her back. Steer her rolling ball through her own cloud, and the backdraft bursts the sack.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la2_hollowmoon_owl.lore` | `A barred owl as big as a hut that roosts on dead branches. From its second perch it sheds quills; come in through the clear flank and strike the bare wing.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la2_wolfmother_thane.lore` | `A wolf chieftain with a spear for a standard. Leave the first wolf's lane, then strike her raised hand before the next wolf is marked.` | PROPOSAL | 312/15/8 | |
-| `bestiary.enemy_la2_reliquary_hart.lore` | `A pearl-grey stag with a gold chest caught in its antlers. Ride level with it on the inside and strike the hinge from the side.` | PROPOSAL | 312/15/8 | |
+| `bestiary.enemy_la2_reliquary_hart.lore` | `A tawny fawn stag with a gold chest caught in its antlers. Ride level with it on the inside and strike the hinge from the side.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la3_giant_bog_drowned.lore` | `A Bog Drowned grown huge on the water it swallowed, its boat-hook as long as a mast. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la3_giant_marsh_leech.lore` | `A leech as long as a punt that has fed on the Mire for years. It pounces three times along marked lanes. Turn hard after each one, because a straight line away loses.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la3_giant_mire_troll.lore` | `A troll that has lashed a whole stretch of causeway to its arm. Its slam strikes a wide ring with a gap at its back. Ride round behind it before the shield comes down.` | PROPOSAL | 312/15/8 | |
@@ -987,13 +1014,13 @@ The 72 below are the 24 giants and 48 bosses, keyed by the catalogue's Bestiary 
 | `bestiary.enemy_la7_spore_duchess.lore` | `A fae duchess with skirts like the gills of a mushroom. Ride over her buds before they hatch into new foes.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la7_deaths_head_moth.lore` | `A charcoal hawk-moth with a skull on its back. Its dust cloud never hurts you, so wait inside while it rests, though its helpers still come.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la7_hollow_herald.lore` | `A herald on tall stilts who calls the court to order. When it plants its stilts wide, ride between its legs.` | PROPOSAL | 312/15/8 | |
-| `bestiary.enemy_la7_gilded_hob_king.lore` | `A hob king on a water horse, heavy with gold, that makes for the gate. Stay on its tail, and when its shadow stretches out behind, ride onto the shadow's head.` | PROPOSAL | 312/15/8 | |
+| `bestiary.enemy_la7_hob_horse_thief.lore` | `A hob thief on a water horse, heavy with gold, that makes for the gate. Stay on its tail, and when its shadow stretches out behind, ride onto the shadow's head.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_giant_marble_acolyte.lore` | `A witness statue as tall as the colonnade, still marching in step. Once each round it gives a war cry in a ring round itself and calls up to six more. Be outside the ring when it braces.` | PROPOSAL | 312/15/8 | |
-| `bestiary.enemy_la8_giant_sun_wheel.lore` | `A Sun-Wheel as wide as a gate that turns with no axle. It rolls three times along marked lanes. Turn hard after each one, because a straight line away loses.` | PROPOSAL | 312/15/8 | |
+| `bestiary.enemy_la8_giant_brazen_eye_wheel.lore` | `A Brazen Eye-Wheel as wide as a gate that turns with no axle. It rolls three times along marked lanes. Turn hard after each one, because a straight line away loses.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_giant_dawn_lancer.lore` | `A Dawn Lancer twice a man's height whose lance is a temple beam. Its long charge ends in a ring at the end of the lane. Step out of both, then strike while its lance is stuck in the ground.` | PROPOSAL | 312/15/8 | |
-| `bestiary.enemy_la8_colossus_of_the_gate.lore` | `A marble colossus mended with gold that guards the terrace gate. Get a drum between you and it, then push the drum into it.` | PROPOSAL | 312/15/8 | |
+| `bestiary.enemy_la8_gold_seam_titan.lore` | `A marble titan mended with gold seams that guards the terrace gate. Get a drum between you and it, then push the drum into it.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_arbiter_of_rays.lore` | `A judge of the terrace with a halo of eight blades. It shoots only along eight bearings, so stay between two.` | PROPOSAL | 312/15/8 | |
-| `bestiary.enemy_la8_thurifer.lore` | `A priest who swings a censer on a long chain. After the burst, ride straight across its lane, not round it.` | PROPOSAL | 312/15/8 | |
+| `bestiary.enemy_la8_smoke_chain_bearer.lore` | `A priest who swings a censer on a long chain. After the burst, ride straight across its lane, not round it.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_seraph_of_the_long_watch.lore` | `A seraph with six iron wings that has watched the terrace for an age. After its head drops, wait beside it and watch the gold hand that marks its next dive.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_hierarch_of_the_host.lore` | `The high priest of the host, with a sun standard and a square of guards. Ride to the open side of the square right after the chime.` | PROPOSAL | 312/15/8 | |
 | `bestiary.enemy_la8_treasury_chariot.lore` | `A winged marble horse drawing a chariot of gold on gold rails. Stand ahead of a junction so it turns inward, then cut across to the tight curve.` | PROPOSAL | 312/15/8 | |
@@ -1064,8 +1091,8 @@ Every screen heading in both screens files, and the keys that hold its words. `c
 UNKNOWN, not written here:
 
 - Ending prose after the last lord, and the names in the credits. SCREENS-menus says not to invent either; only the titles and buttons have keys.
-- The ninth mount's shown name, if the catalogue changes it; the text reads `{mount}` only.
-- Closed, not UNKNOWN any more: the boss signatures rewritten under LR73 (Great Roc, Ruin Arbalester, Marshal of Ruin, Gilded Hob-King). The cards landed, and Project Planner read the four Bestiary sentences in section 16 against the Signature, Sees and Can do lines of their cards in `boss-cards/` at about 9:20 PM MT, Nov 28, 2026: each sentence tells the play its card gives (Buck the Downdraft, Slag-Fused Groove, Empty the Banner, Pin the Shadow).
+- Trademark clearance for the working name `White Hart` (`mount_ninth` in `GAME-PLAN-catalogue.md`, LR111); `{mount}`, `{mount_caps}` and `menu.stable.ninth` now read `White Hart` and `WHITE HART`.
+- Closed, not UNKNOWN any more: the boss signatures rewritten under LR73 (Great Roc, Ruin Arbalester, Marshal of Ruin, Hob Horse-Thief). The cards landed, and Project Planner read the four Bestiary sentences in section 16 against the Signature, Sees and Can do lines of their cards in `boss-cards/` at about 9:20 PM MT, Nov 28, 2026: each sentence tells the play its card gives (Buck the Downdraft, Slag-Fused Groove, Empty the Banner, Pin the Shadow).
 
 Least sure, PROPOSAL:
 

@@ -1,0 +1,38 @@
+{
+  "FX8-2": {
+    "mask_width_px": 78,
+    "mask_depth_px": 60
+  },
+  "FX8-3": {
+    "mask_width_px": 184,
+    "mask_depth_px": 64
+  },
+  "FX9-3": {
+    "mask_width_px": 146,
+    "mask_depth_px": 44,
+    "components": 4,
+    "closest_clear_gap_px": 12.0
+  },
+  "FX8-4": {
+    "fixed_stripes": true,
+    "first_safe_frame_empty": true,
+    "early_mid_late_clear_arc_px": [
+      760,
+      380,
+      78,
+      0
+    ]
+  },
+  "FX9-2": {
+    "components": 12,
+    "closest_clear_gap_px": 13.21267032623291
+  },
+  "FX9-4": {
+    "components": 3,
+    "closest_clear_gap_px": 13.212669372558594
+  },
+  "FX10-2": {
+    "components": 5,
+    "closest_clear_gap_px": 90.21402740478516
+  }
+}

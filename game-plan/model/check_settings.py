@@ -85,7 +85,7 @@ LANDS = [
     ("LA5", "Frostpeak Pass", f"{REPO}/references/drafts/round-3/Rouge lite Game - Round 3 LA5 - 1672x941.jpg"),
     ("LA6", "Ashen Citadel", f"{REPO}/references/drafts/round-3/Rouge lite Game - Round 3 LA6 - 1672x941.jpg"),
     ("LA7", "Gloaming Glade", "git:HEAD:references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png"),
-    ("LA8", "Dawnreach Terrace", "git:HEAD:references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png"),
+    ("LA8", "Highdawn Terrace", "git:HEAD:references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png"),
 ]
 
 PALETTES = {

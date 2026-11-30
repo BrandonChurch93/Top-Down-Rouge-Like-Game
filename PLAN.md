@@ -1,8 +1,8 @@
 # Plan
 
-Written by Project Planner on Nov 27, 2026, and added to on Nov 28, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known.
+Written by Project Planner on Nov 27, 2026, and added to on Nov 28 and Nov 29, 2026 (Mountain Time). Labels: MEASURED = tested; STATED = Brandon or a source said it; UNKNOWN = not known; PROPOSAL = Project Planner's own, not his.
 
-Text in quotation marks is Brandon's own, from his messages of Nov 27 and Nov 28, 2026; each section heading gives the day and time. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
+Text in quotation marks is Brandon's own, from his messages of Nov 27, Nov 28 and Nov 29, 2026; each section heading gives the day and time. Nothing else is put in quotation marks. Where his words were dictated and a word came out wrong, the quote is left as he sent it and the reading is given in brackets.
 
 ## Name
 
@@ -82,7 +82,7 @@ Update of Nov 28, 2026, about 9:11 PM MT. The table above is left as it stood on
 | Bosses in one level | 2 on levels 1 and 2; 3 on levels 3 to 9; 2 and then the lord on level 10 | Project Planner's, after his words of about 7:20 PM MT, Nov 27: "I say each level probably has two or three bosses" |
 | Bodies in the Bestiary | 176, 22 a land | Project Planner's arithmetic from the two rows on enemies above |
 | Mount mutations | 6 lines of 3 stages, 18 stages | Of the Round 4 pictures he said at about 5:20 PM MT, Nov 28: "All the new effects, mutations look great to me!". The names and the numbers are Project Planner's |
-| Mounts | 9: the horse and one from each lord | He picked eight at about 12:50 PM MT, Nov 28. The ninth is open (Open, for Brandon) |
+| Mounts | 9: the horse and one from each lord | He picked eight at about 12:50 PM MT, Nov 28. The ninth, the mount of land 7's lord, is the White Hart: a PROPOSAL of Project Planner's (LR111 to LR117), one of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of it, and it is his to change |
 | Playable characters | The knight | Open, as in the table above |
 | Weapons and relics carried at once | 6 and 6 | A start value. He judges it at the play review (his answer of about 6:23 PM MT, Nov 27) |
 | Cards in a hand | 3 | Project Planner's working pick, as in both games he named |
@@ -471,8 +471,8 @@ Readings (Project Planner's, not his words):
 
 - "m014-2" is read as MO14-2. MO14 is the sheet of the Wingless Drake in three reds, and its second tile is ember red.
 - "can we do LA7 and LA8?" is read as: both lands are in, beside the six. LA7 is the candidate leaning fae and LA8 the candidate leaning heavenly. LA9, which mixed the two, is not taken. That makes eight lands. The rest is Project Planner's arithmetic, not his numbers: ten levels on each is 80 levels, and eight lords.
-- The names of the two lands, their lords, their enemies and their bosses are Project Planner's working names: Gloaming Glade with the Gloaming Queen, and Dawnreach Terrace with the Dawn Archon.
-- A ninth mount. He picked eight mounts on Nov 28 (the section of about 12:50 PM MT). With the horse to start and one mount from each lord, eight lands need nine. He has not asked for a ninth. The plan holds a place for it as the Gloaming Queen's mount and Round 5 draws six candidates. It is under Open, for Brandon.
+- The names of the two lands, their lords, their enemies and their bosses are Project Planner's working names: Gloaming Glade with the Gloaming Queen, and Dawnreach Terrace (renamed Highdawn Terrace on Nov 29, 2026, LR110) with the Dawn Archon.
+- A ninth mount. He picked eight mounts on Nov 28 (the section of about 12:50 PM MT). With the horse to start and one mount from each lord, eight lands need nine. He has not asked for a ninth. The plan holds a place for it as the Gloaming Queen's mount and Round 5 draws six candidates. It is under Open, for Brandon. Added on Nov 29, 2026: it is no longer an open choice there. Project Planner recommended the White Hart, `MO15-1`, from the six candidates (LR111 to LR117), and his sentence of about 3:48 PM MT, Nov 29 approved the nine recommendations as a whole; that section is below.
 - "rename those mutations": the eighteen names are Project Planner's. Fire, at the hooves: Ember Hooves, Blazing Hooves, Scorched Earth. Storm, in the mane and tail: Static Charge, Stormcrest, Living Lightning. Steel, as armour: Forged Plate, War Barding, Ironclad. Blight, in the skin: Blight Veins, Plague Hide, Blightborn. Frost, at the head and in the breath: Frost Breath, Rime Horns, Winter Crown. Holy, above and beside: Halo, Wings of Light, Radiant Glory.
 - "the heights" is read as the HUDs, as noted beside the quote. "it shows our level" is read as the number beside the experience bar on UI18-1.
 - "I never told you to go ahead the right one" is read as: he had not yet told Project Planner to write a plan. With this message he does.
@@ -510,34 +510,133 @@ What Project Planner did with it:
 - Every decision a player would notice has a record in the plan's files: what Vampire Survivors does, what Survivor.io does, what Dusk Knight does and why, with a link to the page that was opened. Where no page says, the record says UNKNOWN and the decision does not lean on it.
 - Four decision audits checked those records against the pages they cite and against his words, before the second round of writing (`research/round5/DECISIONS-systems.md`, `DECISIONS-enemies.md`, `DECISIONS-bosses-rosters.md` and `DECISIONS-screens.md` in the same folder). The numbers were audited by a reviewer that ran its own arithmetic (`research/round5/BALANCE-AUDIT.md`).
 
+## Brandon's words of about 12:24 PM MT, Nov 29, 2026
+
+Said in the reference chat, not to Project Planner. STATED by that chat, which quotes the words in its closing message and in `references/drafts/round-5/README.md`; MEASURED in its saved transcript. His words, as that chat quotes them:
+
+- "Pick the Recommended view size for the Round 5 run screens"
+
+Settled by these words:
+
+- The view size of the Round 5 run screens: the one the plan calls Recommended.
+
+Readings (Project Planner's, not his words):
+
+- "the Recommended view size" is read as the size the plan already holds under that name: `view_area_L2` 324, a view of 324 square L (`game-plan/SCREENS-run.md`, Screen 26, Option B; `game-plan/BALANCE-feel.md`, section 1). That is 80.0 px per L on the computer at 1920x1080, 98.5 on the iPad at 2048x1536, and 96.4 on the upright phone at 1179x2556 and on the sideways phone at 2556x1179 (`game-plan/SCREENS-run.md`).
+- It is the middle of the three sizes drawn side by side on sheet `UI50`: Close, 225 square L; Recommended, 324; Wide, 400.
+- His words name the Round 5 run screens. Every number in the plan was already written for this size. Like every number in the plan it is a setting with a start value, judged at a play review (`game-plan/README.md`, under Reading the files).
+
+## Brandon's words of about 1:55 PM MT, Nov 29, 2026
+
+To Project Planner. His message, whole:
+
+- "Please take a look at our rogue light game. There are some decisions that need to be made here. What's your recommendations for them?" [rogue light = roguelite]
+
+Readings (Project Planner's, not his words):
+
+- "our rogue light game" is read as Dusk Knight.
+- "some decisions that need to be made" is read as the picks the reference chat asked him for when it closed Round 5.
+
+What Project Planner did with it:
+
+- Reviewed Round 5: 216 sheets, 811 tiles and 2,545 pictures, drafts only. The reference chat showed 36 of the pictures with a fault and listed 179 plan gaps (STATED by that chat).
+- Wrote nine recommendations, `research/round6/ROUND5-DECISIONS.md`, finished at about 3:40 PM MT. Every one is a PROPOSAL of Project Planner's.
+
+## Brandon's words of about 3:48 PM MT, Nov 29, 2026
+
+To Project Planner, after he had read the nine recommendations. His message, whole:
+
+- "Looks great to me! Let's get to work on this"
+
+Settled by these words:
+
+- The nine recommendations of `research/round6/ROUND5-DECISIONS.md` are approved as a whole, and the work on them starts.
+
+Readings (Project Planner's, not his words):
+
+- "this" is read as the nine recommendations.
+- "get to work" is read as the work that file lists under What happens next: the plan is brought up to date, and then the Round 6 prompt for the reference chat is written.
+- The sentence names no detail. It is read as his approval of the nine as a whole, not as his pick of any one thing in them.
+- The details are in `game-plan/LEAD-RULINGS.md`, LR95 to LR221, under Rulings of Nov 29, 2026, after Round 5. They are Project Planner's.
+
+### What the sentence approved
+
+The nine, each in brief as `research/round6/ROUND5-DECISIONS.md` words it, with the rulings that carry it out. Each is a PROPOSAL of Project Planner's.
+
+- Ninth mount. PROPOSAL: the White Hart, `MO15-1`, with one second take (LR111 to LR117).
+- Store layout. PROPOSAL: B, `UI40`, with its two phone shapes drawn again (LR118 to LR122). On Nov 28, at about 5:20 PM MT, he had said: "For the store, I might prefer a layout B".
+- Main menu layout. PROPOSAL: B, `UI33`. It goes with Store B, and the phone row grows (LR123 to LR125).
+- Screens `UI19` to `UI54`. PROPOSAL: all 36 are kept and none is cut. The ones with a fault go back with their fixes, the World Map first (LR126 to LR158).
+- Working names. PROPOSAL: both lords, Gloaming Glade and 29 of the 36 new enemy and boss names are kept, and eight names change (LR110). Dawnreach Terrace becomes Highdawn Terrace; Sun-Wheel, Brazen Eye-Wheel; Lady of the Ring, Armillary Countess; Gilded Hob-King, Hob Horse-Thief; Dusk Moth, Gorget Moth; Seraph of the Choir, Chime Caller; Colossus of the Gate, Gold-Seam Titan; Thurifer, Smoke-Chain Bearer.
+- Bodies. PROPOSAL: the body tiles with a fault go back for a redraw or a named edit, 90 tiles as that file counts them, and the rest are kept (LR170 to LR184 and LR190 to LR203).
+- Danger marks and harmless cues. PROPOSAL: the shapes and what they mean are kept; the paint changes so that the marks show on pale floors; `FX9-3` and `FX9-6` are each split in two (LR160 to LR164).
+- Attack strips. PROPOSAL: stills alone are not enough, and not all 334 strips are animated. One rule for faults, then a moving preview of the four `AT1` pilot strips, then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221; `game-plan/ENEMIES-animation.md`).
+- Lords seen from behind. PROPOSAL: the bodies are kept, and no attacks from behind are drawn until Castellan Vane is playable (LR185 to LR189).
+
+He chose no detail of the nine. Every detail is Project Planner's, and all of it is open to his review of Round 6.
+
+Outside the nine, and Project Planner's PROPOSALs as well: the sizes of the props in L (LR204 to LR209) and the app icon's export (LR159). `references/SHEETS-PLAN.md`, section 11, lists them apart. He has not been asked about either.
+
+## Brandon's words of about 5:41 PM MT, Nov 29, 2026
+
+To Project Planner. His message, whole:
+
+- "Once you finished with what you’re currently working on. Please get our rogue light game back to work. There is so much for him to do. He should never not be working, unless he’s waiting on direction from you" [rogue light = roguelite]
+
+Settled by these words, read as below:
+
+- Once Project Planner has finished the work in hand, the reference chat is put back to work, and it is not left without work unless it is waiting on direction from Project Planner.
+
+Readings (Project Planner's, not his words):
+
+- "him" and "He" are read as the reference chat, as in his words of about 10:15 PM MT, Nov 27.
+- "back to work" is read as the next reference round, Round 6, the fixes. It is not read as a start of the build.
+- The words set no date, no length and no number of rounds.
+
+What Project Planner does with it:
+
+- Sends the reference chat the Round 6 run (`prompts/08-round-6-the-fixes.md`) and tells it to mail Project Planner whenever it has no work left.
+- His correction of about 6:13 PM MT, Nov 27 stands: no kit is written and no build chat is started until he says so.
+
 ## Open, for Brandon
 
-Brought up to date at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
+Brought up to date on Nov 29, 2026, after his four messages of that day (the sections above) and after rulings LR95 to LR221 were written. Before that it was brought up to date at about 9:11 PM MT, Nov 28, 2026, after the game plan was written. The same list, with all of Project Planner's working picks, is `game-plan/GAME-PLAN-systems.md`, section 14.
 
 What only he can decide:
 
-- The ninth mount. He picked eight on Nov 28 (the section of about 12:50 PM MT). With the horse to start and one mount from each lord, eight lands need nine. Round 5 draws six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox. He picks one or names another.
-- The size of the play view. On the three drawn HUDs the knight is about 2.7, 2.7 and 2.5 times wider on the screen than the plan's recommended view makes him (MEASURED from the pictures; `game-plan/BALANCE-feel.md`, section 1). Round 5 draws one fight at three view sizes side by side on sheet `UI50`. The middle size is the working pick, and every number in the plan is written for it.
-- The main menu layout, A or B. B is Project Planner's working pick (`UI10-3`). He has not spoken on it.
-- The Store layout. His words of about 5:20 PM MT, Nov 28: "For the store, I might prefer a layout B". Read as a lean, not a pick. The plan and Round 5 draw B.
-- The danger marks, once he has seen both ways drawn.
-- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change.
-- The moving preview. Asked at about 2:30 PM MT, Nov 28, for the danger marks, the chest opening and the evolution; not answered. Asked again with the game plan, for four attacks, because a strip of stills cannot show timing. In or out.
-- Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered.
+- Round 6, once he has seen it. Every detail of it is Project Planner's (LR95 to LR221) and his to change.
+- The working names: the two new lands, their lords, enemies and bosses, and the eighteen mutation stages. They are Project Planner's and his to change. Eight of them changed on Nov 29 (LR110; the list is under What the sentence approved, above).
+- The moving preview of the chest opening and the evolution. Asked at about 2:30 PM MT, Nov 28, together with the danger marks; not answered. The moving preview of attacks is in the next list.
+- Whether the repo on GitHub is renamed, and to what. It is Top-Down-Rouge-Like-Game. Asked in Project Planner's reply to his messages of about 4:05 PM MT, Nov 28; not answered. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): rename it to `Dusk-Knight`. That file lists it apart from the nine, as needing his word, so it still waits for his word.
 - The reference chat's title, which is his to change. It read Rouge lite Game (Planning) at 9:08 PM MT, Nov 28 (MEASURED), and that chat's file names and page follow it.
-- The title's lettering. Round 4's main menu (`UI10`) still carries the placeholder word on all four tiles (MEASURED; `game-plan/SCREENS-menus.md`). Round 5 draws the title with DUSK KNIGHT on sheet `UI32`. To ask once he has seen it.
-- Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM MT, Nov 27).
+- The title's lettering. Round 4's main menu (`UI10`) still carries the placeholder word on all four tiles (MEASURED; `game-plan/SCREENS-menus.md`). Round 5 drew the title with DUSK KNIGHT on sheet `UI32`. PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page. He has not spoken on it.
+- The app icon's export. The icon is his pick, in his words of about 2:33 PM MT, Nov 28: "UI9-4 is my pick for the icon". PROPOSAL of Project Planner's (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners. He has not seen that edit.
+- Whether there is a fifth starting weapon. It is not a spell (his words of about 7:20 PM MT, Nov 27). PROPOSAL of Project Planner's (`research/round6/ROUND5-DECISIONS.md`, under Still open from before): the four named starters stay through the first play review.
 - Whether the knight is the only playable character.
 - The mounts, two older points. To confirm: that "MO1" means the horse. And whether a lord's mount can also be bought (open since Nov 27); the working pick is that mounts are earned from lords and not sold.
 - Whether a mount shows every mutation line it has, or at most three. The working pick is every line. His words of about 12:50 PM MT, Nov 28: "mutations will stack". Round 4 drew the stacked horse on sheet `MU8`, and of that round he said at about 5:20 PM MT: "All the new effects, mutations look great to me!". He was not asked the question in so many words.
-- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18).
+- The ending's words and the names in the credits. They are not written (`game-plan/GAME-PLAN-text.md`, section 18). They are his to give; until he does, the ending stays as drawn in Round 5 (the title `DUSK KNIGHT` over the knight at dawn, the button `CONTINUE`, no prose) and the credits stay the title `CREDITS` over an empty panel with `BACK` and `WORLD MAP`; no round draws either again for its words (LR103).
+
+Not asked again: the nine mounts are looks only, with the same stats. His words of about 4:43 PM MT, Nov 27: "I was suggesting six different animals by a lot beating the Lords all have the same stats purely cosmetic." [by a lot beating = unlocked by beating]. `research/round6/ROUND5-DECISIONS.md` lists this under Still open from before and does not reopen it.
+
+No longer open choices on this list. Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change:
+
+- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117). Round 5 drew six candidates on sheet `MO15`, under Project Planner's working names: White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox.
+- The main menu layout: B, `UI33` (LR123 to LR125). Layout A stays on file as a comparison only.
+- The Store layout: B, `UI40` (LR118 to LR122). His words of about 5:20 PM MT, Nov 28, read as a lean: "For the store, I might prefer a layout B".
+- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164).
+- The moving preview of attacks: Round 6 makes a moving preview of the four `AT1` pilot strips, and then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221).
+
+Settled by his words of about 12:24 PM MT, Nov 29:
+
+- The view size of the Round 5 run screens: Recommended, `view_area_L2` 324, the size every number in the plan is written for. The three sizes are side by side on sheet `UI50`. On the three HUDs drawn before Round 5 the knight is about 2.7, 2.7 and 2.5 times wider on the screen than this view makes him (MEASURED from the pictures; `game-plan/BALANCE-feel.md`, section 1).
 
 Settings he judges at the play review, not questions asked now (his answer of about 6:23 PM MT, Nov 27):
 
 - How many weapons and relics a rider can carry at once. He was torn between 6 and 4, and 6 and 6. The plan starts at 6 and 6.
 - The run length. The plan starts at 10 minutes a level, and 15 for the tenth level of a land.
 
-Settled since this list was last written, by his words of about 5:20 PM MT, Nov 28:
+Settled by his words of about 5:20 PM MT, Nov 28:
 
 - The interface kit: UI17-1.
 - The drake in red: MO14-2.
@@ -556,4 +655,4 @@ Needed before the build kit is written:
 
 ## Not decided here
 
-Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet.
+Nothing in this file sets a time limit, a round limit or a budget. Brandon has stated none for this project yet. That holds on Nov 29, 2026: his four messages of that day state none, and nothing in rulings LR95 to LR221 or in Round 6 is a limit of his.

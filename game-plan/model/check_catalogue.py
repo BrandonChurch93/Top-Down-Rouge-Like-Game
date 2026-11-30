@@ -188,7 +188,8 @@ def build_bodies():
         if land_map[land] != land_name:
             errors.append(f"ENEMIES-lords.md:{line}: {land_name} vs ENEMIES-bosses.md 4.{land}: {land_map[land]}")
         # A lord sheet can contain multiple phases; only EN6 does in the current art.
-        art = first_art(prefixed_line(block, r"^- \*\*Look and phases"))
+        look = prefixed_line(block, r"^- \*\*Look and phases")
+        art = "To draw" if "to be drawn" in look.split("**:")[0] else first_art(look)
         if art == "EN6 take 2":
             base = "EN6 take 2, left (Phase I)"
             more = "EN6 take 2, middle (Phase II), right (Phase III)"
@@ -288,7 +289,7 @@ def check_inventory(doc, bodies):
     rewards_by_kind = Counter(id_.split("_", 1)[0] for id_ in reward_ids)
     assert rewards_by_kind == {"armour": 6, "dye": 3}, rewards_by_kind
     assert {x[-1].split()[2] for x in mounts if x[-1].startswith("First clear")} == {f"LA{i}" for i in range(1, 9)}
-    assert [x[0] for x in mounts if x[1] == "The ninth mount"] == ["mount_ninth"]
+    assert [x[0] for x in mounts if x[1] == "White Hart"] == ["mount_ninth"]
     all_ids += [row[0] for row in achievements + mounts] + [x.id for x in bodies]
     check_unique_ids(all_ids)
     total = sum(gold_by_tab.values())
@@ -402,11 +403,11 @@ def names_check(by_kind, direct):
     aliases = {
         "Dire Wolf (MO4-1)": "War Wolf",
         "Dire Wolf MO4-1": "War Wolf",
-        "A ninth mount": "The ninth mount",
+        "A ninth mount": "White Hart",
         "Bloodfen Mosquito-Queen": "Bloodfen Mosquito Queen",
         "Draugr Sled Robber": "Draugr Sled-Robber",
         "Death's Head Moth": "Death's-Head Moth",
-        "Gilded Hob King": "Gilded Hob-King",
+        "Hob Horse Thief": "Hob Horse-Thief",
     }
     # Short weapon forms are ambiguous in prose, but not in item rows and
     # the explicitly itemised lists selected here.

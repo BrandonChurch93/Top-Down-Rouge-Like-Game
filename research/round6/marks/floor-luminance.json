@@ -1,0 +1,42 @@
+{
+  "LA1": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA1 - Clean - 1672x941.png",
+    "median": 0.2309497892856598,
+    "p10": 0.1481037735939026
+  },
+  "LA2": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA2 - Clean - 1672x941.png",
+    "median": 0.06811849772930145,
+    "p10": 0.03275080397725105
+  },
+  "LA3": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA3 - Clean - 1672x941.png",
+    "median": 0.08652080595493317,
+    "p10": 0.04381619766354561
+  },
+  "LA4": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA4 - Clean - 1672x941.png",
+    "median": 0.388623982667923,
+    "p10": 0.2758430242538452
+  },
+  "LA5": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA5 - Clean - 1672x941.png",
+    "median": 0.3959313929080963,
+    "p10": 0.1861974149942398
+  },
+  "LA6": {
+    "source": "references/drafts/round-3/clean/Rouge lite Game - Round 3 LA6 - Clean - 1672x941.png",
+    "median": 0.0896206870675087,
+    "p10": 0.053586602210998535
+  },
+  "LA7": {
+    "source": "HEAD:references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png",
+    "median": 0.1223992109298706,
+    "p10": 0.06437419354915619
+  },
+  "LA8": {
+    "source": "HEAD:references/drafts/round-4/clean/Rouge lite Game - Round 4 LA8 - Clean - 1672x941.png",
+    "median": 0.3677416443824768,
+    "p10": 0.2848958671092987
+  }
+}

@@ -57,7 +57,7 @@ Decision records: D1.
 - `boss_warning_s` = 3.0 s. The waves stop spawning at the first frame of the warning, and the level clock parks.
 - What the rider sees: the boss's name slides in under the top of the screen in the title font, over a thin banner in the enemy danger colour, with the word that names its kind beneath (for example SIEGE-BREAKER OGRE). The screen's edges darken with a soft vignette that pulses once a second (three pulses, never faster, by the flash rule in `feel_and_telegraphs.md`). An edge marker (an arrow at the screen edge) points to where the boss will walk in.
 - What the rider hears: one war horn of the land, low and long, then two drum beats at 1.0 s and 2.0 s. The horn is the boss cue; no attack uses it.
-- At 0 s the arena ring appears on the ground, drawn faint, and moves with the knight (below). At 1.0 s: the field clears (below). At 3.0 s: the ring locks where the knight is, its wall rises, the boss enters from its marker, and its first attack starts from a full tell. There is no hit on entry.
+- At 0 s the arena ring appears on the ground, drawn faint, and moves with the knight (below). At 1.0 s: the field clears (below). At 3.0 s: the ring locks where the knight is, its wall rises, the boss enters from its marker, and its first attack starts from a full tell when the last entry key's 0.25 s ends (`LR108`). There is no hit on entry.
 - The rider keeps full control the whole time and can collect.
 
 ### The field clearing
@@ -80,7 +80,7 @@ Decision records: D4, D5, D31.
 - `boss_arena_radius_L` = 6 L (12 L across), the same on a phone held upright, an iPad and a wide screen. Reason: the same fight on every device; the attack sizes below are designed for it. Lords use 8 L (`ENEMIES-lords.md`); bosses are smaller fights.
 - How it sits on each screen (PROPOSAL, set in `BALANCE-feel.md`: every screen shows the same area, `view_area_L2` = 324; the camera fits the ring during the warning with `boss_camera_fit`, easing over `boss_camera_ease_s`, no further out than `boss_camera_max_zoom_out` on a wide screen or iPad, and never out at all on a phone held upright, `boss_camera_phone_portrait_max_zoom_out` = 1.00). A phone held sideways is treated as a wide screen. On a phone held upright the ring is taller than it is wide on screen, so the camera follows the knight as normal, the ring's side walls go out of view, and any boss or shot out of view shows an edge marker. On an iPad, which the visual plan proposes to give the same horizontal view as a wide screen (`visual_and_interface_bar.md`, section 2.5), and on a wide screen, the whole ring should fit in view. Check at the play review: if the ring does not fit an iPad or a wide screen, the camera eases out during the warning until it does (`boss_camera_fit` = on); on the phone the camera does not ease out, to keep the figures large.
 - `boss_arena_radius_runner_L` = 9 L for the Runner, with two gates (section 2, Runner).
-- What it looks like: the arena ring mark (to be drawn): on the ground, a band 0.4 L wide with the dark border on both edges and the lighter see-through fill between, with short ticks pointing inward that creep slowly round the circle. Above the band a low wall of the land's own material rises in 0.5 s at the end of the warning: Borderland Keep, sharpened stakes and torn blue banners; Blackwood Weald, a hedge of black thorn; Blighted Mire, rotten pilings in a ring of mist; Scorched Wastes, a whirling wall of sand; Frostpeak Pass, jagged ice shards; Ashen Citadel, a fence of iron spikes with embers; Gloaming Glade, a fairy ring of glowing toadstools and bluebells; Dawnreach Terrace, the gold floor inlay lifting into a ring of thin light. All to be drawn.
+- What it looks like: the arena ring mark (to be drawn): on the ground, a band 0.4 L wide with the dark border on both edges and the lighter see-through fill between, with short ticks pointing inward that creep slowly round the circle. Above the band a low wall of the land's own material rises in 0.5 s at the end of the warning: Borderland Keep, sharpened stakes and torn blue banners; Blackwood Weald, a hedge of black thorn; Blighted Mire, rotten pilings in a ring of mist; Scorched Wastes, a whirling wall of sand; Frostpeak Pass, jagged ice shards; Ashen Citadel, a fence of iron spikes with embers; Gloaming Glade, a fairy ring of glowing toadstools and bluebells; Highdawn Terrace, the gold floor inlay lifting into a ring of thin light. All to be drawn.
 - What touching it does (PROPOSAL): nothing that hurts. STATED: Survivor.io's ring is an arena the player cannot leave ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); whether touching it hurts there is UNKNOWN, and nothing here leans on it. Ours is a solid wall. Riding into it stops the horse against it with a short scrape sound and a puff of the wall's material; the rider slides along it. Reason: a damaging wall plus a charging boss punishes the rider twice for one mistake. The boss cannot leave the ring either, and the Breaker is stunned if it charges into it.
 - Called helpers enter through the wall.
 - When the boss dies the wall breaks apart into experience gems that scatter inward and are pulled to the knight (the fight's one experience payment, LR1; STATED: Survivor.io's cage walls dissolve and become ability energy, source in `GAME-PLAN-systems.md`, D28), and the band fades in 0.8 s.
@@ -103,6 +103,7 @@ Decision records: D6, D7.
 Decision records: D8.
 
 - Only some roles call helpers. All helpers are the land's own regulars in their own looks, at their own strength tier for that level.
+- Where a land card does not name a boss's helpers, they are the land's regulars by role, as section 2 and the land's Helpers line give them: Bombardier, the land's Swarmers; Skylord, its Fliers; Runner, its Pack Flankers; Warlord, two each of its Swarmer, Pack Flanker and Heavy. When fewer than the cap are called, one of each kind comes before a second of any, in the order Swarmer, Pack Flanker, Heavy. A strip that has room for one helper kind shows the Swarmer (`LR99`).
 - Live limits (`boss_helper_cap`): Breaker 0; Marksman 0; Bombardier 3; Skylord 4; Warlord 6; Runner 2. A giant calls only if its card says so (the Giant Swarmer, cap 6). A stronger form keeps the same cap.
 - Helpers enter at least 2 L from the rider through the ring wall or on an entry mark: a dashed grey circle, not the danger colour, because it does not hurt (`boss_helper_clearance_L` = 2 L).
 - Helpers give no experience, no gold and no chest (lead ruling LR1, the same for bosses and lords). The fight pays its experience once: when the boss dies the ring breaks into experience gems, sized by `BALANCE.md` to cover the time the clock stood still. Reason: the clock is stopped and there is no timer, so any experience from helpers could be farmed by leaving the boss alive. A helper the rider kills still counts as a kill for weapons and mutations that act on a kill.
@@ -200,6 +201,9 @@ Decision records: D18.
 
 - From level 5 of a land on, a boss may come back in its stronger form, marked + in section 5.
 - One added attack, slotted into the loop at a fixed place (it never replaces a plain attack), and one visible change on the body that reads at boss size (drawn for the Keep as EN9 and EN10).
+- PROPOSAL, Round 6 art check: use the selected plain body as the base sprite. Lock its paint, body landmarks, facing, rest pose and gear outside the named edit; a stronger form inherits any later plain-body change before its named upgrade is added again. One part or assembly carries the first read; secondary details remain part of that same upgrade, not a new paint scheme, aura, size class or hitbox. If a card gives additional dimensions for wings, banners or props, keep them for both forms: do not shrink the body to fit an enlarged accessory.
+- PROPOSAL, Round 6 art check: compare the two at identical scale and body anchor on their land floor, in colour and grey, at 178 px and 148 px for a 1.85 L body (upright phone and desktop). A reviewer labels four shuffled pairs, one colour and one grey per scale, without a name or boss bar; require four correct calls and the named part pointed out in each. Measure the named part or opening using its Round 6 entry (`references/ROUND6-bodies.md`), not an arbitrary whole-body difference: an outline pixel counts outside a 2 px rim of the other silhouette; an overlapping pixel counts as a grey change at CIELAB lightness difference of at least 15. Require at least one connected patch of 12 such pixels on the phone for the named cue and no clipped parts (`research/round6/tools/stronger_cue_check.py`). For danger colour use only the body test in `GAME-PLAN-settings.md` section 3: at most 0.10% of the stronger cut-out's body pixels at CIELAB dE76 under 20 from `#CD2449` or `#E63962`, excluding parts explicitly named as danger sources in the card. Recolour failures by code. Use the existing Dread name and iron band on the boss bar as redundant tells, not substitutes for the still test.
+- STATED, precedent: the Colossal Bat is 1.5 times the primary Giant Bat's size ([Vampire Survivors Wiki](https://vampire.survivors.wiki/w/Giant_Bat)); Survivor.io minibosses use size and a red aura ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). [Xbox Accessibility Guideline 103](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103) calls for a non-colour signifier such as shape or pattern; here the named part and boss bar provide it without borrowing danger paint or only increasing size.
 - More health and damage by the balance part's rule. Its tells are never shorter than the plain form's and never under the 0.9 s floor.
 - The same helpers and cap. The name gains Dread on the HUD.
 
@@ -218,9 +222,21 @@ Fixed frame counts are gone. Each body's card in `game-plan/boss-cards/` (one fi
 
 Deaths follow the house rule: by element, a short fading blood spray, no pools, no dismemberment. A boss's death plays 0.12 s of hitstop (a tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s.
 
+Times for the states no card times (lead ruling `LR108`, PROPOSAL; the even spreads are rendering choices, not gameplay settings):
+
+- Entry: each entry key is held `boss_entry_key_s` = 0.25 s, so a boss's four keys take 1.0 s and a giant's three take 0.75 s. The ring locks, the entry plays, and the first full tell starts when the last entry key's 0.25 s ends (1.0 s after the ring locks for a boss, 0.75 s for a giant). The body can be hit from its first key.
+- Flinch: `boss_flinch_s` = 0.18 s over its three keys, on the body's own layer only. A flinch never moves the body and never restarts, retargets or delays a tell, a strike or a recovery.
+- Rest: the three rest keys are spread evenly over the land's `boss_rest_s`.
+- Opening: one held pose for `boss_opening_s`.
+- Death: after the 0.12 s hitstop the four keys take 0.25 s each of the 1.0 s fall and fade.
+
 ## 2. The six boss roles
 
-Each role's kit is written on the Borderland Keep body that was drawn (EN4, EN5), so a painter has a real figure in front of them. The body cards in `game-plan/boss-cards/` say what each attack looks like on every body, with its key poses; a card may change a kit number only as a named override that it lists. Each attack's settings are named `role.attack.setting` (for example `breaker.charge.tell_s`). Sizes assume the boss's body is about 1.6 L across (a working reading of the 2.5x size step; MEASURED only on pictures, to be checked in the build).
+Each role's kit is written on the Borderland Keep body that was drawn (EN4, EN5), so a painter has a real figure in front of them. The body cards in `game-plan/boss-cards/` say what each attack looks like on every body, with its key poses; a card may change a kit number only as a named override that it lists. Each attack's settings are named `role.attack.setting` (for example `breaker.charge.tell_s`). Sizes assume the boss's core body is about 1.6 L to 1.85 L across (`BALANCE-feel.md` section 4, `Enemy body and hurt circles per class`, sets Boss and Giant body length at `1.85 L`, `178 px` at `96.4 px/L` on upright phone); wide wings (`2.40 L`) or a tall planted standard (`2.45 L`) extend beyond that core span as stated on the boss's card and never shrink the core body inside a fixed box (PROPOSAL).
+
+Body-separation rule (PROPOSAL): a regular grown large is a giant (section 3); a role boss is its own body. In Vampire Survivors, scaled-regular bosses such as Giant Bat (`In Mad Forest, it first appears as a boss and later reappears as a normal enemy in later waves`, STATED, [Vampire Survivors Wiki, Giant Bat](https://vampire.survivors.wiki/w/Giant_Bat)) are kept distinct from `Unique Boss` milestone threats (STATED, [Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)), and in Survivor.io confined-ring bosses each carry their own distinct appearance and behaviour (`Each boss behaves in its own way`, STATED, [PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)). Where a role boss shares an animal family with one of its land's regulars, its card names two or three silhouette parts taken from its role and signature move that the regular lacks, and the finished cut-out scaled to equal height (`178 px`) beside that regular, both as masks of alpha over 127 with feet on one line (`python3 research/round6/tools/boss_separation.py BOSS REGULAR` prints the figure and PASS at 0.45 or more), must reach at least `45%` binary silhouette non-overlap (`XOR / union >= 0.45`, minimised across horizontal alignment and mirror flip; MEASURED on Round 5: 14 of 15 giants sit at `6.8%` to `39.5%`, median `25.8%`, whereas kept same-family role bosses sit at `47.7%` to `53.6%`).
+
+Value tests on boss cards (LR192, LR194, PROPOSAL): luminance on a boss card is the mean sRGB-encoded grey level of the pixels (0.2126 R + 0.7152 G + 0.0722 B, divided by 255), not the WCAG relative luminance of `GAME-PLAN-settings.md` section 3; on this scale the LA6 floor is 0.35, on that one 0.090. `camo_de12_pct` is the share of body pixels within CIELAB colour difference 12 of the floor under them. From the repo root, `python3 research/round6/tools/body_value.py CUTOUT FLOOR --len_px N` prints the body's grey level, the floor's, their ratio and `camo_de12_pct` (CIELAB dE76, with the cut-out scaled to N px long and set on the floor's centre). The figures in LR192 and LR194 were MEASURED with the bosses sweeper's own script, which is not kept in the repo; a body is passed on this tool's figures.
 
 All cards apply to the boss form. What changes on a later land: the balance part raises health and damage by its rule; tells never shorten; the shape and the land's twist change as section 4 says. Elite versions do not exist for bosses.
 
@@ -251,7 +267,7 @@ Opening pose: the club's head rests on the ground, both hands on the haft, shoul
 **Card B2: Overhead Smash** (Breaker)
 
 - When: the rider is within 3.5 L at this point of the loop. `breaker.smash.range_L` = 3.5.
-- Tell: Landing ring (FX6-6) of radius 2 L centred 1.8 L in front of the Ogre; the fill closes from the edge toward the centre in 1.0 s. `breaker.smash.tell_s` = 1.0. Sound: the creak of strained timber and a long indrawn grunt.
+- Tell: Landing ring (FX6-7, way B, `LR217`) of radius 2 L centred 1.8 L in front of the Ogre, measured from the front edge of its body, so 2.6 L from its centre (`LR218`); the fill closes from the edge toward the centre in 1.0 s. `breaker.smash.tell_s` = 1.0. Sound: the creak of strained timber and a long indrawn grunt.
 - Wind-up, 1.0 s: both hands take the haft; the club swings back over the shoulder; it rises high overhead with the body arched back and the chains swinging; it holds at the top for the last 0.3 s.
 - Strike, 0.15 s: the club comes down; the whole ring hurts at once. Heavy. A spray of flagstone chips and dust.
 - Recovery, 1.2 s: the club's head is stuck in the ground; the Ogre hauls at it with both arms, one boot braced on the haft. Open (opening bonus, can be staggered).
@@ -261,7 +277,7 @@ Opening pose: the club's head rests on the ground, both hands on the haft, shoul
 **Card B3: Quake Stomp** (Breaker)
 
 - When: last attack of the loop; any range inside the ring.
-- Tell: Shockwave ring (FX6-8, FX6-9) drawn as its full path: the band from 1 L out to the ring wall, centred on the Ogre wherever it stands, with one gap 70 degrees wide. Where the gap goes (LR29): its middle sits 90 degrees round from the line between the Ogre and the rider, on the left in odd loops and the right in even ones (`breaker.quake.gap_offset_deg` = 90). If the way-out check finds the gap's near edge out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns toward the rider in 15 degree steps until it is in reach. The ground inside 1 L of the Ogre and beyond the ring wall's band is not hit, so standing against the Ogre is also safe. Short ticks run outward along the band. `breaker.quake.tell_s` = 1.0; `breaker.quake.gap_deg` = 70. Sound: a low rumble that rises in pitch.
+- Tell: Shockwave ring (FX6-8, way A, LR217) drawn as its full path: the band from 1 L out to the ring wall, centred on the Ogre wherever it stands, with one gap 70 degrees wide. Where the gap goes (LR29): its middle sits 90 degrees round from the line between the Ogre and the rider, on the left in odd loops and the right in even ones (`breaker.quake.gap_offset_deg` = 90). If the way-out check finds the gap's near edge out of reach (2.8 L in 0.7 s for this 1.0 s tell), the gap turns toward the rider in 15 degree steps until it is in reach. The ground inside 1 L of the Ogre and beyond the ring wall's band is not hit, so standing against the Ogre is also safe. Short ticks run outward along the band. `breaker.quake.tell_s` = 1.0; `breaker.quake.gap_deg` = 70. Sound: a low rumble that rises in pitch.
 - Wind-up, 1.0 s: the club goes back onto the shoulder; the right foot lifts high, knee to chest; it holds; dust lifts from the ground around it.
 - Strike, 1.0 s: the foot drops; a band 0.6 L thick grows from 1 L to 6 L in 1.0 s. Only the band hurts, and only where it is at that moment. Hit.
 - Recovery, 0.8 s: the Ogre stands with both feet planted, then steps forward.
@@ -296,7 +312,7 @@ Opening pose (Reload): it drops to one knee, the crossbow's foot on the ground, 
 **Card M1: Fan Volley** (Marksman)
 
 - When: the rider is 2.5 L or more away.
-- Tell: five Bolt lines (FX6-1) in a fan of 40 degrees aimed at the rider, each 0.25 L wide, reaching the ring wall; each fills from the crossbow outward in 0.9 s. `marksman.fan.tell_s` = 0.9; `marksman.fan.angle_deg` = 40. Sound: the crank's ratchet, five sharp clicks, and a long creak of the bow.
+- Tell: five Bolt lines (FX8-5 before release, FX6-1 in flight, LR214) in a fan of 40 degrees aimed at the rider, each 0.25 L wide, reaching the ring wall; each fills from the crossbow outward in 0.9 s. `marksman.fan.tell_s` = 0.9; `marksman.fan.angle_deg` = 40. Sound: the crank's ratchet, five sharp clicks, and a long creak of the bow.
 - Wind-up, 0.9 s: the crossbow comes up to the shoulder; the left hand winds the crank one turn; the head bends to sight down the bolts; the cloak stops moving.
 - Strike, 0.3 s: the five bolts fly together along their lines, fast. Each bolt that touches the knight is a Hit; the hit grace stops a second bolt from the same volley counting.
 - Recovery, 0.6 s: the bow kicks up, the crossbowman steps back half a pace and lowers it.
@@ -317,7 +333,7 @@ Opening pose (Reload): it drops to one knee, the crossbow's foot on the ground, 
 **Card M3: Fall Back** (Marksman, trigger)
 
 - When: the rider comes within 2.5 L; at most once per loop.
-- Tell: four Landing rings (FX6-6) of radius 0.7 L in a row, the first centred on the crossbowman's feet and the next three 1.4 L apart toward the rider, filling in 0.9 s. Its landing spot is 3 L straight away from the rider, moved along the wall to stay 1 L inside it. `marksman.fallback.tell_s` = 0.9. Sound: a rattle of iron caltrops in a bag, then a hiss of breath.
+- Tell: four Landing rings (FX6-7, way B, `LR217`) of radius 0.7 L in a row, the first centred on the crossbowman's feet and the next three 1.4 L apart toward the rider, filling in 0.9 s. Its landing spot is 3 L straight away from the rider, moved along the wall to stay 1 L inside it. `marksman.fallback.tell_s` = 0.9. Sound: a rattle of iron caltrops in a bag, then a hiss of breath.
 - Wind-up, 0.9 s: the left hand flings a bag of caltrops at its own feet; it crouches to spring.
 - Strike: it leaps back 3 L in 0.4 s (a travel move, pace 7.5 L/s, not a gait; it does not hurt); the caltrops land in the four rings and stay as sharp ground for 3.0 s, drawn as a striped mark. Each ring touched is a Graze, at most once a second.
 - Recovery, 0.4 s: lands in a crouch with the crossbow raised, then the loop continues.
@@ -351,6 +367,8 @@ Loop: (helpers called), Keg Lob, rest, Fuse Roll, rest, Powder Ring, opening.
 
 Opening pose: it sits on a keg, mops its brow, and lights a new match from the old. 2.0 s.
 
+Supply (lead ruling `LR106`, PROPOSAL): the kegs on its back frame, its ground keg and the stronger form's great barrel are a picture of supply, not a counted store. Inside one attack they leave the body as the card's poses say and do not come back: Keg Lob shows 3, 2, 1, 0 on the frame (a keg in the paw is off the frame) and ends on the empty frame its recovery pats; Fuse Roll bowls the ground keg and leaves the frame full; Powder Ring drops the ground keg and the three from the frame. What left comes back before the next attack's tell starts, never during a tell: in the rest or the opening that follows, each missing keg rises into its slot from behind the shoulders on its own layer, one at a time, each with the keg clink. The keg it sits on in the opening pose is its next ground keg; it comes out from behind the body as it sits. Stronger form: the great barrel stands in place of the frame, so its small kegs are not carried in view; for Keg Lob, Fuse Roll and Powder Ring its paw goes behind the barrel and comes back with a keg, and the Keg Lob recovery pats the barrel. After Great Barrel bursts its back stays bare for the whole opening; its seat in that opening is a new great barrel with three unlit fuses, which it lights and heaves onto its back as the opening ends (one added key pose).
+
 **Card Bo1: Keg Lob** (Bombardier)
 
 - When: any range.
@@ -377,7 +395,7 @@ Opening pose: it sits on a keg, mops its brow, and lights a new match from the o
 
 - When: last of the loop; any range.
 - Tell: four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier straight ahead, behind, left and right of it (a plus shape, one ring on each side), with spinning fills (a burning fuse running round each rim) for 2.0 s. The middle, at the Bombardier's feet, is safe. `bombardier.ring.tell_s` = 2.0. Sound: four fuses lit, one after another, and a rising hiss.
-- Wind-up, 0.8 s inside the tell: it drops the four kegs from its frame around itself, one each side.
+- Wind-up, 0.8 s inside the tell: it drops the ground keg and the three kegs from its frame around itself, one each side (`LR106`).
 - Strike, 0.15 s: all four burst together. Heavy.
 - Recovery: straight into the opening.
 - What the rider does: either ride out of the square, or ride in to the safe middle and strike the Bombardier while it cowers.
@@ -501,9 +519,9 @@ How the guards behave: they use their regular moves and tells. Only one guard at
 **Card W4: Muster Line** (stronger Warlord; slotted after Rallying Roar)
 
 - When: any range.
-- Tell: Stampede lane 1.2 L thick, a straight file from wall to wall across the ring, marching toward the rider from the wall behind the Warlord, with one gap 2 L wide placed on the rider's own line of march or the nearest place that passes the way-out check; the fill runs in the direction of the march for 1.2 s; edge markers at its start. `warlord.muster.tell_s` = 1.2. Sound: a marching drum, six beats.
-- Wind-up, 1.2 s: it raises the standard high and swings it down to point along the lane.
-- Strike: a row of six spectral guards in the land's guard looks (pale and see-through, no rim) marches along the lane at Run and fades at the far wall. Their row hurts (Hit); the gap does not. They are a formation effect, not helpers, and they do not count toward the cap. This is HoloCure's Wall formation, with a gap shown before it moves (`enemy_spawn_researcher.md`).
+- Tell: Stampede band, way B (`FX6-5`), over the row's whole path (`LR105`). Six spectral guards form side by side in one straight row along the wall behind the Warlord, at right angles to the march. The row is 1.2 L deep from front to back, reaches from wall to wall of the ring wherever it stands, and has one gap 2 L wide placed on the rider's own line of march or the nearest place that passes the way-out check. The mark is the ring's floor from that wall to the far wall on both sides of one clear aisle 2 L wide, the gap's path; the fill sweeps in the direction of the march for 1.2 s; edge markers at the start wall. `warlord.muster.tell_s` = 1.2. Sound: a marching drum, six beats.
+- Wind-up, 1.2 s: it raises the standard high and swings it down to point in the direction of the march (`along the lane` in a land card means the same).
+- Strike: the row of six spectral guards in the land's guard looks (pale and see-through, no rim) marches broadside across the whole ring at Run and fades at the far wall. The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does not. The guards stand evenly spaced outside the gap and the pale wash joins them into one unbroken band; where the round wall cuts the row short, those beyond the wall do not show. Behind the row the mark clears as the row passes. They are a formation effect, not helpers, and they do not count toward the cap. This is HoloCure's Wall formation, with a gap shown before it moves (`enemy_spawn_researcher.md`).
 - Recovery, 0.8 s: the standard is lowered and planted; poses on the body card.
 - Also to be drawn: the spectral guards are the guards' own walk poses with a pale wash.
 - What the rider does: ride to the gap.
@@ -607,7 +625,7 @@ Key poses: every giant follows the key-pose rule of section 1 at boss size, its 
 **Card G1: Warcry Rally** (Giant Swarmer; Keep: Giant Boar Raider)
 
 - When: any range; once per loop. Helpers: calls up to 6 of its own regular kind (cap 6). These give the crowd weapons a crowd.
-- Tell: Shockwave ring from the giant, 0 to 2.5 L, its band shown, filling 0.9 s; entry marks (dashed grey) at six points of the ring wall. Sound: a bellowed war cry answered by distant squeals.
+- Tell: Shockwave ring (FX6-9, way B, LR217) from the giant, 0 to 2.5 L, its band shown, filling 0.9 s; entry marks (dashed grey) at six points of the ring wall. Sound: a bellowed war cry answered by distant squeals.
 - Wind-up, 0.9 s: it bangs its cleaver against its shield twice, then throws back its head.
 - Strike, 0.5 s: the band grows to 2.5 L. Hit; the knight is not moved (LR69). Six regulars enter at the marks.
 - Recovery, 0.6 s: it lowers the shield and lumbers on.
@@ -628,7 +646,7 @@ Key poses: every giant follows the key-pose rule of section 1 at boss size, its 
 **Card G3: Wall Breaker** (Giant Charger; Keep: Giant Battering Rammer)
 
 - When: the rider is 3 L or more away.
-- Tell: Charge lane 1.9 L wide and 4.8 L long, ending in a Landing ring of radius 2 L; both fill together over 1.1 s. Sound: a growl, a foot stamped three times, the ram's iron cap scraped on stone.
+- Tell: Charge lane 1.9 L wide and 4.8 L long, ending in a Landing ring (FX6-7, way B, LR217) of radius 2 L; both fill together over 1.1 s. Sound: a growl, a foot stamped three times, the ram's iron cap scraped on stone.
 - Wind-up, 1.1 s: it swings the log ram off its back and levels it, stamps three times.
 - Strike: it runs the 4.8 L lane in 0.7 s (pace about 6.9 L/s, a travel attack, the inherited Giant Ram's length and time), leading edge Heavy, and drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s.
 - Recovery, 1.2 s: the ram is stuck upright in the ground; it heaves it out. Open.
@@ -638,7 +656,7 @@ Key poses: every giant follows the key-pose rule of section 1 at boss size, its 
 **Card G4: Bulwark Slam** (Giant Heavy; used where a land has no Charger: Blackwood Weald, Blighted Mire, Gloaming Glade, and Scorched Wastes by exception, see section 4)
 
 - When: the rider is within 4 L.
-- Tell: Shockwave ring from the giant, 1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant (the shield faces the rider, so the safe side is its back), filling 1.0 s. The ground inside 1 L and beyond 4 L is also safe; for a rider in front, riding out past 4 L is the way out the check finds (2.8 L in 0.7 s). Sound: a shield or bark plate grinding, a deep grunt.
+- Tell: Shockwave ring (FX6-9, way B, LR217) from the giant, 1 to 4 L, its band 0.6 L thick shown, with a gap 90 degrees wide behind the giant (the shield faces the rider, so the safe side is its back), filling 1.0 s. The ground inside 1 L and beyond 4 L is also safe; for a rider in front, riding out past 4 L is the way out the check finds (2.8 L in 0.7 s). Sound: a shield or bark plate grinding, a deep grunt.
 - Wind-up, 1.0 s: it lifts its shield (or its bark-plated arm) high in both hands.
 - Strike, 0.8 s: it slams the edge into the ground; the band grows from 1 to 4 L. Heavy.
 - Recovery, 1.0 s: the shield is down in the ground; its back is open. Open from behind only: hits from the half behind the giant take `open_bonus_giant`; hits from the front land on the planted shield at normal damage.
@@ -689,9 +707,9 @@ Theme: roots, thorns, moonlight. Arena wall: a hedge of black thorn. Helpers: Br
 | Breaker | Hollow Sentinel | EN22-3 | hollow, moss-grown tree giant with an ember heart in its split trunk | Crossed Graft: after the Quake, cross a hoof seam and back before the tell closes, and the roots braid and hold its heart open (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
 | Marksman | Briar Huntmistress (WN) | to be drawn | a tall, gaunt huntress of grey bark and moss, a hood of dead leaves | Thorn Stakes: two marked stakes form a tether; bait a Tracking Burst across it to jam the bow (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
 | Bombardier | Rotcap Sporemother (WN) | to be drawn | a hunched, hag-shaped mass of grey shelf fungus and rags, a sack of swollen spore bulbs on her back | Backdraft Bloom: bait the rolled puffball across the last spore cloud to collapse her sack (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
-| Skylord | Hollowmoon Owl (WN) | to be drawn | a vast grey-barred owl with tufted ears like broken horns, bark-plate guards on its talons | Bare-Wing Volley: feather darts at the second perch; hit the stripped wing (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
+| Skylord | Hollowmoon Owl (WN) | to be drawn | a vast moon-pale disc owl with broken-horn ear tufts, bark talon guards and a clutched black deadfall log (`2.40 L` wingspan, `1.60 L` body) | Bare-Wing Volley: feather darts at the second perch; hit the stripped wing (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
 | Warlord | Wolfmother Thane (WN) | to be drawn | a hulking wolf-headed hunter chief in bark mail and a cloak of pelts | Broken Hunt Count: hit her forearm in the first recovery to stop the wolves attacking in turn (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
-| Runner | Reliquary Hart (WN) | to be drawn | a pale, gaunt great stag with moss hanging from its antlers, a gold reliquary chest lashed between them | Bramble Cutoff: a solid bramble trail; strike the hinge from alongside (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
+| Runner | Reliquary Hart (WN) | to be drawn | a gaunt great stag with a tawny fawn hide and a cream belly (`LR115`), long black moss and briar pods on wide antlers, a hinged gold reliquary chest lashed between them | Bramble Cutoff: a solid bramble trail; strike the hinge from alongside (PROPOSAL, card sets it) | `boss-cards/LA2-blackwood-weald.md` |
 
 Giants: Giant Briar Thrall, Giant Dire Wolf, Giant Barkskin Treant (the Weald has no Charger). All to be drawn.
 
@@ -706,7 +724,7 @@ Theme: black water, acid, mud and drowning. Arena wall: rotten pilings in a ring
 | Marksman | Fen Hydra-Spawn | EN23-3 | a six-headed serpent with orange frills, coiled in bog water | Acid Backwash: draw the leap's wake across its own marked acid pool (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
 | Breaker | Drowned Colossus (WN) | to be drawn | a sunken, weed-hung statue of an armoured knight, crusted with barnacles | Bellside Sinkhole: catch the bell on the marked lip and the smash recovery turns open (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
 | Bombardier | Marsh-Gas Ferryman (WN) | to be drawn | a tall hooded ferryman with a punt-pole and a back-rack of glass jars full of glowing green marsh gas | False Moorings: bait the first of a linked pair of gas pockets so its vent kicks his jar rack open (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
-| Skylord | Bloodfen Mosquito Queen (WN) | to be drawn | a horse-sized mosquito with tattered grey wings, a swollen dark red abdomen and a proboscis like a lance | Feeding Reach: stay beyond her tasting rim through the needle pulse and she spends her blood and droops open (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
+| Skylord | Bloodfen Mosquito Queen (WN) | to be drawn | a brood-crowned queen mosquito (`2.40 L` wingspan, `1.60 L` torso) with tattered pale-grey wings, spiked thorax crest, lance-straight proboscis and swollen plum-black abdomen (zero danger crimson) | Feeding Reach: stay beyond her tasting rim through the needle pulse and she spends her blood and droops open (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
 | Warlord | Drowned Bell-Captain (WN) | to be drawn | a drowned soldier captain in a rusted open helm, weed for hair | Empty-Bank Clapper: hit the far clapper to cancel the second move of his guards (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
 | Runner | Toadback Smuggler (WN) | to be drawn | a hunched leech-skinned smuggler riding a huge warty toad, a sodden strongbox strapped on behind | Committed Landing: take the inside angle of its marked landing to reach the strongbox (PROPOSAL, card sets it) | `boss-cards/LA3-blighted-mire.md` |
 
@@ -741,7 +759,7 @@ Theme: ice, wind and frozen dead. Arena wall: jagged ice shards. Helpers: Frost 
 | Breaker | Avalanche Ettin (WN) | to be drawn | a two-headed frost giant in frozen furs, one head bearded and one bald and blind | Two-Head Quarrel: hold the blind head's marked flank for 1.5 s and the two heads fight over the club, open (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
 | Marksman | Frostbow Draugr (WN) | to be drawn | a frozen dead jarl in rimed mail, a longbow of black ice, a quiver of blue-white arrows | Wall-Shatter Ricochet: make its shot hit the ice wall beside it so the shard strikes its bow arm (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
 | Bombardier | Icebound Mortarman (WN) | to be drawn | a broad frost-giant thrall with a stone mortar strapped to his back | Ice-Spike Box-In: stay close through the lobs so all three spike clusters hem his mortar in, open (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
-| Skylord | Crag Wyvern Matriarch (WN) | to be drawn | a huge white wyvern with slate-grey scales on the back, torn wing membranes | Interruptible Frost Breath: ride behind her folded wings during the inhale to break the breath (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
+| Skylord | Crag Wyvern Matriarch (WN) | to be drawn | a dark slate-indigo wyvern matriarch (`2.40 L` wingspan, `1.60 L` body) with twin-horn ice crown, glowing pale-blue throat sac, deep bronze-amber inner wing membranes and spiked tail-mace | Interruptible Frost Breath: ride behind her folded wings during the inhale to break the breath (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
 | Runner | Draugr Sled-Robber (WN) | to be drawn | a frozen dead raider on a sled heaped with plunder, pulled by two Snow Stalkers in traces | Cut Loose: break half its health before the bar runs low and the sled slows to Walk (PROPOSAL, card sets it) | `boss-cards/LA5-frostpeak-pass.md` |
 
 Giants: Giant Frost Draugr, Giant Snow Stalker, Giant Glacial Ram. All to be drawn.
@@ -755,11 +773,11 @@ Theme: iron, basalt, fire. Arena wall: a fence of iron spikes with embers. Helpe
 | Role | Name | Picture | Look | Signature | Card |
 |---|---|---|---|---|---|
 | Bombardier | Twin Forge-Wardens | EN26-3 | two hulking iron wardens with furnace grilles in their chests; one with a molten forge hammer | Crossfire: lead one warden into the other's shells to stun it open (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
-| Breaker | Basalt Behemoth (WN) | to be drawn | a giant chained brute of black basalt with lava glowing in its cracks | Cracked Step Plates: ride onto a cooled step plate before the smash to break its armour and open it (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
-| Marksman | Ruin Arbalester (WN) | to be drawn | a knight in blackened plate carrying a heavy iron arbalest with a smouldering bolt-box | Slag-Fused Groove: dodge each Cinder Bead bolt with a tight sidestep and stay inside the first shot's bearing, so all three shots go down one bearing and the uncooled groove fuses shut, open (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
-| Skylord | Ember Wyrm (WN) | to be drawn | a long, lean black wyrm with ember-lit wing membranes and an iron collar | Shatter the Hot Slab: break the glowing slab with three hits to bring the Wyrm down open (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
-| Warlord | Marshal of Ruin (WN) | to be drawn | a tall knight-marshal in fluted black plate with a burning iron banner of the Citadel and a long sword | Empty the Banner: lead his guards out of his banner's aura, keeping at least two alive, so the banner sputters out (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
-| Runner | Ashen Tithe-Rider (WN) | to be drawn | a hooded tax-collector in soot-black robes riding a Hellhound | Molten Trail and Greed Turn: scoop the cooled coins in time and he turns greedy and skids open (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
+| Breaker | Basalt Behemoth (WN) | to be drawn | a `1.70x1.85 L` chained golem of calcified ash-pale basalt (`2.10 L` column span) with bright amber-gold molten cracks | Cracked Step Plates: ride onto a cooled step plate before the smash to break its armour and open it (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
+| Marksman | Ruin Arbalester (WN) | to be drawn | a `1.45x1.75 L` knight in brushed ash-steel plate and bleached cinder surcoat carrying a `2.05 L` iron arbalest with an amber-lit bolt-box | Slag-Fused Groove: dodge each Cinder Bead bolt with a tight sidestep and stay inside the first shot's bearing, so all three shots go down one bearing and the uncooled groove fuses shut, open (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
+| Skylord | Ember Wyrm (WN) | to be drawn | a `1.60 L` ash-bone and pale-cinder wyrm (`2.40 L` wingspan) with bright amber-lit wing membranes and a pale iron collar | Shatter the Hot Slab: break the glowing slab with three hits to bring the Wyrm down open (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
+| Warlord | Marshal of Ruin (WN) | to be drawn | a `1.45x1.75 L` knight-marshal in fluted ash-steel plate with a `2.45 L` burning iron Citadel banner (eight-rayed star with plain rays, no arrowheads) and a `1.95 L` greatsword | Empty the Banner: lead his guards out of his banner's aura, keeping at least two alive, so the banner sputters out (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
+| Runner | Ashen Tithe-Rider (WN) | to be drawn | a `1.95x1.70 L` collector in pale ash-parchment mantle with bright brass chests and molten-gold cauldron riding an ash-spined Hellhound | Molten Trail and Greed Turn: scoop the cooled coins in time and he turns greedy and skids open (PROPOSAL, card sets it) | `boss-cards/LA6-ashen-citadel.md` |
 
 Giants: Giant Ash Thrall, Giant Hellhound, Giant Iron Juggernaut. All to be drawn.
 
@@ -767,7 +785,7 @@ Kit overrides the card lists: Ashen Tithe-Rider R1 patches last 3.0 s (`tithe_ri
 
 ### 4.7 Gloaming Glade (land 7)
 
-Theme (spine): a fae court turned cruel, beautiful and wrong; glamour and trickery (false copies, fairy rings, charm). Look of the land (LA7, MEASURED from the picture): teal-green moss, silver-barked roots, bluebells, glowing toadstools, spiral-carved standing stones, a vine arch, a lily pool. Arena wall: a fairy ring of glowing toadstools and bluebells. Helpers (roster part): Redcap Cutthroat (Swarmer), Gloam Hound (Pack Flanker), Blackthorn Knight (Heavy), Will-o'-Wisp (Skirmisher), Cap-Blight Toadstool (Sapper), Dusk Moth (Flier), Ring-Weaver (Summoner), Gilded Hob (Plunderer).
+Theme (spine): a fae court turned cruel, beautiful and wrong; glamour and trickery (false copies, fairy rings, charm). Look of the land (LA7, MEASURED from the picture): teal-green moss, silver-barked roots, bluebells, glowing toadstools, spiral-carved standing stones, a vine arch, a lily pool. Arena wall: a fairy ring of glowing toadstools and bluebells. Helpers (roster part): Redcap Cutthroat (Swarmer), Gloam Hound (Pack Flanker), Blackthorn Knight (Heavy), Will-o'-Wisp (Skirmisher), Cap-Blight Toadstool (Sapper), Gorget Moth (Flier), Ring-Weaver (Summoner), Gilded Hob (Plunderer).
 
 Rule for every trick in this land: a false copy never shows a danger mark, never hurts, has a flickering pale edge and casts no shadow. The mark is always the truth. So the land tricks the eye but never cheats the rider.
 
@@ -778,30 +796,30 @@ Rule for every trick in this land: a false copy never shows a danger mark, never
 | Bombardier | Spore Duchess (WN) | to be drawn | a towering dowager whose skirts are mushroom gills, her head crowned by a split ochre toadstool cap | Trample the Buds: ride back over the buds in the rings you just left before they grow into Sappers (PROPOSAL, card sets it) | `boss-cards/LA7-gloaming-glade.md` |
 | Skylord | Death's-Head Moth (WN) | to be drawn | a moth with a wingspan wider than a cart, velvety charcoal wings with cream skull markings and pale gold eye-spots | Lost in the Dust: wait inside the dust cloud while the Moth is at the wall, so it loses you (PROPOSAL, card sets it) | `boss-cards/LA7-gloaming-glade.md` |
 | Warlord | Hollow Herald (WN) | to be drawn | a stilt-tall fae herald in a plum-black tabard, a face like carved bone | Between the Stilts: reach the Herald when it plants its stilts and ride straight under it (PROPOSAL, card sets it) | `boss-cards/LA7-gloaming-glade.md` |
-| Runner | Gilded Hob-King (WN) | to be drawn | a wiry silver-haired fae imp in a tarnished gold waistcoat and iron shoes | Pin the Shadow: chase it after Pin Flick and cover the head of its stretched shadow, so the horse stops dead and the Hob tugs at it, open (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA7-gloaming-glade.md` |
+| Runner | Hob Horse-Thief (WN) | to be drawn | a wiry silver-haired fae imp in a tarnished gold waistcoat and iron shoes | Pin the Shadow: chase it after Pin Flick and cover the head of its stretched shadow, so the horse stops dead and the Hob tugs at it, open (PROPOSAL, rewritten under LR73, card sets it) | `boss-cards/LA7-gloaming-glade.md` |
 
 Giants: Giant Redcap Cutthroat, Giant Gloam Hound, Giant Blackthorn Knight (the Glade's roster has no Charger). All to be drawn.
 
 Kit overrides the card lists: rests from `boss_rest_by_land_s` (0.586 s, lead ruling LR64); Lantern Courtier M2 lines drawn as arcs, M3 retreat through the vine arches; Death's-Head Moth drops no lasting block (block life 0). Tells are never shorter.
 
-### 4.8 Dawnreach Terrace (land 8)
+### 4.8 Highdawn Terrace (land 8)
 
-Theme (spine): a heavenly host that has stood guard too long; marble and gold, living statues, winged sentinels, halo and sun-disc constructs, choirs; order, formation and precise geometric attacks. Look of the land (LA8, MEASURED from the picture): blue-grey marble with thin gold inlay of circles and four-pointed stars, white colonnades, gold-leaved birches, azure pools, balustrades over cloud. Arena wall: the gold floor inlay lifting into a ring of thin light. Helpers (roster part): Marble Acolyte (Swarmer), Sun-Wheel (Pack Flanker), Marble Praetor (Heavy), Choir Cantor (Skirmisher), Votive Censer (Sapper), Dawn Lancer (Charger), Winged Sentinel (Flier), Standard of Dawn (War Banner), Gate Prelate (Summoner).
+Theme (spine): a heavenly host that has stood guard too long; marble and gold, living statues, winged sentinels, halo and sun-disc constructs, choirs; order, formation and precise geometric attacks. Look of the land (LA8, MEASURED from the picture): blue-grey marble with thin gold inlay of circles and four-pointed stars, white colonnades, gold-leaved birches, azure pools, balustrades over cloud. Arena wall: the gold floor inlay lifting into a ring of thin light. Helpers (roster part): Marble Acolyte (Swarmer), Brazen Eye-Wheel (Pack Flanker), Marble Praetor (Heavy), Choir Cantor (Skirmisher), Votive Censer (Sapper), Dawn Lancer (Charger), Winged Sentinel (Flier), Standard of Dawn (War Banner), Gate Prelate (Summoner).
 
 Rule for this land: its attacks follow the floor's own geometry (the four compass points, circles, straight files), so a rider who learns the pattern can see the answer on the ground.
 
 | Role | Name | Picture | Look | Signature | Card |
 |---|---|---|---|---|---|
-| Breaker | Colossus of the Gate (WN) | to be drawn | a giant marble statue of a faceless warrior, gold seams in its cracks | Loose Drum: push the fallen drum along its compass line into the Colossus to stagger it open (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
+| Breaker | Gold-Seam Titan (WN) | to be drawn | a giant marble statue of a faceless warrior, gold seams in its cracks | Loose Drum: push the fallen drum along its compass line into the Titan to stagger it open (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
 | Marksman | Arbiter of Rays (WN) | to be drawn | a tall dark-bronze sentinel in navy vestments with a sun-disc halo of notched blades | Fixed Angles: stay between its compass bearings so it must sidestep twice and jams its halo (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
-| Bombardier | Thurifer (WN) | to be drawn | a towering hooded prelate in midnight blue swinging a great chained censer of blackened bronze with a blazing core | Snag the Chain: cross the censer chain while the haul-back fills to yank him to his knees (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
+| Bombardier | Smoke-Chain Bearer (WN) | to be drawn | a towering hooded prelate in midnight blue swinging a great chained censer of blackened bronze with a blazing core | Snag the Chain: cross the censer chain while the haul-back fills to yank him to his knees (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
 | Skylord | Seraph of the Long Watch (WN) | to be drawn | a faceless winged construct of dark bronze with six iron-feathered wings and a blindfold halo | Keep the Head: stand by its fallen head so it cannot lift it back and hovers open (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
 | Warlord | Hierarch of the Host (WN) | to be drawn | a robed figure in navy and gold under a towering sun-standard topped by a three-ring astrolabe | Break the Square: come in through the open side of the guard square to break it and open the Hierarch (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
 | Runner | Treasury Chariot (WN) | to be drawn | a gilded chariot drawn by a winged marble horse, a faceless statue driver | Rails: herd it onto the tight inner rail, where it tips up on one wheel, open (PROPOSAL, card sets it) | `boss-cards/LA8-dawnreach-terrace.md` |
 
-Giants: Giant Marble Acolyte, Giant Sun-Wheel, Giant Dawn Lancer. All to be drawn.
+Giants: Giant Marble Acolyte, Giant Brazen Eye-Wheel, Giant Dawn Lancer. All to be drawn.
 
-Kit overrides the card lists: rests from `boss_rest_by_land_s` (0.55 s, lead ruling LR64); Colossus B3 has four 40 degree gaps on the compass points (swapped for B1 when LR29 finds none in reach); Arbiter M1 is five lines 45 degrees apart over 180 degrees and M2 aims on the nearest compass bearing; Thurifer Bo2 hauls the censer back and Bo3 sits on the compass; Seraph S1 and S4 run on the next clockwise diameters; Treasury Chariot R4 swings ark light. Tells are never shorter.
+Kit overrides the card lists: rests from `boss_rest_by_land_s` (0.55 s, lead ruling LR64); Titan B3 has four 40 degree gaps on the compass points (swapped for B1 when LR29 finds none in reach); Arbiter M1 is five lines 45 degrees apart over 180 degrees and M2 aims on the nearest compass bearing; Smoke-Chain Bearer Bo2 hauls the censer back and Bo3 sits on the compass; Seraph S1 and S4 run on the next clockwise diameters; Treasury Chariot R4 swings chest light. Tells are never shorter.
 
 ### 4.9 Every signature in six words (lead ruling LR51)
 
@@ -830,7 +848,7 @@ One table so a repeat shows (LR51, LR73): no two rows can be told in one sentenc
 | 4 | Giant Dune Scorpion | Venom Spray | ride into a wedge by its flank | Keeps |
 | 4 | Jackal Sun-Archer | Sun-Mirror Flank | round the lit mirror into shade | Keeps |
 | 4 | Cinder Dung-Roller | Chain Blast | herd a Skitterer under its blast | Keeps (LR73: works through a different third body) |
-| 4 | Great Roc | Buck the Downdraft | charge straight up its takeoff gust | Keeps (rewritten under LR73; Wall-Plume was the Gargoyle's crash, Rolling Drum Wake the Thurifer's lane crossing, Pace the Shadow the Moth's hiding and the Hob-King's shadow) |
+| 4 | Great Roc | Buck the Downdraft | charge straight up its takeoff gust | Keeps (rewritten under LR73; Wall-Plume was the Gargoyle's crash, Rolling Drum Wake the Smoke-Chain Bearer's lane crossing, Pace the Shadow the Moth's hiding and the Horse-Thief's shadow) |
 | 4 | Sand-Khan of the Jackals | Outrider Fork | kill one Outrider inside the fork | Keeps |
 | 4 | Gold-Thief on a Sand Strider | Sand-Plunge Collapse | spur onto its swirl as it digs | Keeps |
 | 5 | Avalanche Ettin | Two-Head Quarrel | hold the blind head's flank 1.5 s | Keeps (rewritten under LR51) |
@@ -850,10 +868,10 @@ One table so a repeat shows (LR51, LR73): no two rows can be told in one sentenc
 | 7 | Spore Duchess | Trample the Buds | ride back over the buds | Keeps |
 | 7 | Death's-Head Moth | Lost in the Dust | wait in the cloud, unseen | Keeps |
 | 7 | Hollow Herald | Between the Stilts | ride under it as it plants | Keeps |
-| 7 | Gilded Hob-King | Pin the Shadow | chase down, cover its shadow's head | Keeps (rewritten under LR73; Greedy Hands needed coins left lying, and Let It Gloat rewarded falling back, as Feeding Reach) |
-| 8 | Colossus of the Gate | Loose Drum | push the drum into it | Keeps (LR73: the rider moves the prop himself) |
+| 7 | Hob Horse-Thief | Pin the Shadow | chase down, cover its shadow's head | Keeps (rewritten under LR73; Greedy Hands needed coins left lying, and Let It Gloat rewarded falling back, as Feeding Reach) |
+| 8 | Gold-Seam Titan | Loose Drum | push the drum into it | Keeps (LR73: the rider moves the prop himself) |
 | 8 | Arbiter of Rays | Fixed Angles | stay between bearings, it sidesteps | Keeps |
-| 8 | Thurifer | Snag the Chain | cross the chain during refill | Keeps |
+| 8 | Smoke-Chain Bearer | Snag the Chain | cross the chain during refill | Keeps |
 | 8 | Seraph of the Long Watch | Keep the Head | stand by its fallen head | Keeps |
 | 8 | Hierarch of the Host | Break the Square | enter by the open side | Keeps |
 | 8 | Treasury Chariot | Rails | herd it onto the inner rail | Keeps |
@@ -1088,19 +1106,19 @@ Why this order: The Citadel is a forge-fortress, so the Twin Forge-Wardens open 
 | 2 | 5:00 | Giant Gloam Hound | Giant Pack Flanker |
 | 2 | 10:00 | Briar Boggart | Breaker |
 | 3 | 3:30 | Spore Duchess | Bombardier |
-| 3 | 7:00 | Gilded Hob-King | Runner |
+| 3 | 7:00 | Hob Horse-Thief | Runner |
 | 3 | 10:00 | Lantern Courtier | Marksman |
 | 4 | 3:30 | Giant Blackthorn Knight | Giant Heavy |
 | 4 | 7:00 | Hollow Herald | Warlord |
 | 4 | 10:00 | Death's-Head Moth | Skylord |
 | 5 | 3:30 | Lantern Courtier | Marksman |
-| 5 | 7:00 | Gilded Hob-King | Runner |
+| 5 | 7:00 | Hob Horse-Thief | Runner |
 | 5 | 10:00 | Spore Duchess | Bombardier |
 | 6 | 3:30 | Briar Boggart | Breaker |
 | 6 | 7:00 | Hollow Herald | Warlord |
 | 6 | 10:00 | Dread Lantern Courtier | Marksman, stronger form |
 | 7 | 3:30 | Dread Death's-Head Moth | Skylord, stronger form |
-| 7 | 7:00 | Dread Gilded Hob-King | Runner, stronger form |
+| 7 | 7:00 | Dread Hob Horse-Thief | Runner, stronger form |
 | 7 | 10:00 | Dread Briar Boggart | Breaker, stronger form |
 | 8 | 3:30 | Dread Spore Duchess | Bombardier, stronger form |
 | 8 | 7:00 | Dread Lantern Courtier | Marksman, stronger form |
@@ -1114,40 +1132,40 @@ Why this order: The Citadel is a forge-fortress, so the Twin Forge-Wardens open 
 
 Why this order: The Glade is a fae court that tricks the eye, so the Moth opens after the Giant Redcap (the shadow is the truth, learned early), the Hollow Herald's court comes on level 4, and level 9 piles the Dread Boggart, Moth and Duchess together.
 
-### Order for Dawnreach Terrace (land 8)
+### Order for Highdawn Terrace (land 8)
 
 | Level | Clock time | Body | Role |
 |---|---|---|---|
-| 1 | 5:00 | Giant Sun-Wheel | Giant Pack Flanker |
+| 1 | 5:00 | Giant Brazen Eye-Wheel | Giant Pack Flanker |
 | 1 | 10:00 | Hierarch of the Host | Warlord |
 | 2 | 5:00 | Giant Dawn Lancer | Giant Charger |
 | 2 | 10:00 | Arbiter of Rays | Marksman |
 | 3 | 3:30 | Seraph of the Long Watch | Skylord |
 | 3 | 7:00 | Treasury Chariot | Runner |
-| 3 | 10:00 | Colossus of the Gate | Breaker |
+| 3 | 10:00 | Gold-Seam Titan | Breaker |
 | 4 | 3:30 | Giant Marble Acolyte | Giant Swarmer |
-| 4 | 7:00 | Thurifer | Bombardier |
+| 4 | 7:00 | Smoke-Chain Bearer | Bombardier |
 | 4 | 10:00 | Hierarch of the Host | Warlord |
 | 5 | 3:30 | Arbiter of Rays | Marksman |
 | 5 | 7:00 | Treasury Chariot | Runner |
 | 5 | 10:00 | Seraph of the Long Watch | Skylord |
-| 6 | 3:30 | Thurifer | Bombardier |
-| 6 | 7:00 | Colossus of the Gate | Breaker |
+| 6 | 3:30 | Smoke-Chain Bearer | Bombardier |
+| 6 | 7:00 | Gold-Seam Titan | Breaker |
 | 6 | 10:00 | Dread Arbiter of Rays | Marksman, stronger form |
 | 7 | 3:30 | Dread Hierarch of the Host | Warlord, stronger form |
 | 7 | 7:00 | Dread Treasury Chariot | Runner, stronger form |
 | 7 | 10:00 | Dread Seraph of the Long Watch | Skylord, stronger form |
-| 8 | 3:30 | Dread Colossus of the Gate | Breaker, stronger form |
-| 8 | 7:00 | Dread Thurifer | Bombardier, stronger form |
+| 8 | 3:30 | Dread Gold-Seam Titan | Breaker, stronger form |
+| 8 | 7:00 | Dread Smoke-Chain Bearer | Bombardier, stronger form |
 | 8 | 10:00 | Dread Arbiter of Rays | Marksman, stronger form |
 | 9 | 3:30 | Dread Seraph of the Long Watch | Skylord, stronger form |
-| 9 | 7:00 | Dread Colossus of the Gate | Breaker, stronger form |
+| 9 | 7:00 | Dread Gold-Seam Titan | Breaker, stronger form |
 | 9 | 10:00 | Dread Hierarch of the Host | Warlord, stronger form |
-| 10 | 5:00 | Dread Thurifer | Bombardier, stronger form |
-| 10 | 10:00 | Dread Colossus of the Gate | Breaker, stronger form |
+| 10 | 5:00 | Dread Smoke-Chain Bearer | Bombardier, stronger form |
+| 10 | 10:00 | Dread Gold-Seam Titan | Breaker, stronger form |
 | 10 | 15:00 | the land's lord (`ENEMIES-lords.md`) | Lord |
 
-Why this order: The Terrace is order and formation, so the Hierarch of the Host's guards arrive on level 1 after the Giant Sun-Wheel, the Treasury Chariot's rail chase runs on levels 3, 5 and 7, and Dread forms fill all eight fights on levels 8 to 10.
+Why this order: The Terrace is order and formation, so the Hierarch of the Host's guards arrive on level 1 after the Giant Brazen Eye-Wheel, the Treasury Chariot's rail chase runs on levels 3, 5 and 7, and Dread forms fill all eight fights on levels 8 to 10.
 
 Notes:
 
@@ -1170,7 +1188,7 @@ Notes:
 | 5 Frostpeak Pass | 1 (EN25-3) | 5 | 0 | 6 | 0 | 3 |
 | 6 Ashen Citadel | 1 (EN26-3) | 5 | 0 | 6 | 0 | 3 |
 | 7 Gloaming Glade | 0 | 6 | 0 | 6 | 0 | 3 |
-| 8 Dawnreach Terrace | 0 | 6 | 0 | 6 | 0 | 3 |
+| 8 Highdawn Terrace | 0 | 6 | 0 | 6 | 0 | 3 |
 | All eight | 11 | 37 | 6 | 42 | 3 | 21 |
 
 MEASURED: 48 boss designs, 48 stronger forms and 24 giants; 20 pictures exist and 100 are to be drawn. On top of that every attack's key poses are to be drawn for all of them, the Keep's included, as each body card lists them (LR39): no attack pose exists yet.
@@ -1217,7 +1235,7 @@ Lead ruling LR73 accepted these four rewrites. They are the four Project Planner
 
 - LA6 Ruin Arbalester, Slag-Fused Groove: dodging three tracking bolt lines while staying inside a 20 degree wedge may be too fine for a thumb on a phone, close in, and may read as standing still to be shot.
 - LA6 Marshal of Ruin, Empty the Banner: the guards may not follow the knight far enough out of the 3.0 L aura, and a strong build may kill them below two before the 1.0 s is up, so the play could be out of reach for exactly the riders who are doing well.
-- LA7 Gilded Hob-King, Pin the Shadow: closing on the shadow's head at 0.8 L/s inside 3.0 s, round pillars and past its hounds, may rarely succeed, so the signature may seldom be seen.
+- LA7 Hob Horse-Thief, Pin the Shadow: closing on the shadow's head at 0.8 L/s inside 3.0 s, round pillars and past its hounds, may rarely succeed, so the signature may seldom be seen.
 - LA4 Great Roc, Buck the Downdraft: riders taught to avoid every cone may treat the harmless gust as a danger mark and never ride into it; or the play may be so plain (ride at it) that it teaches nothing.
 
 ## Decision records

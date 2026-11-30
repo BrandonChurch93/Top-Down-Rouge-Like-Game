@@ -10,7 +10,7 @@ LA4 Scorched Wastes      #DD9960        0.390 #C78759 (0.302)  #E7AC80 (0.481)
 LA5 Frostpeak Pass       #9CAAC1        0.397 #7387A0 (0.235)  #B7C6DD (0.557)
 LA6 Ashen Citadel        #61514E        0.090 #504241 (0.060)  #7B6663 (0.146)
 LA7 Gloaming Glade       #376C53        0.122 #2B5631 (0.074)  #648468 (0.202)
-LA8 Dawnreach Terrace    #9BA4B3        0.368 #9195A0 (0.301)  #B0B5C5 (0.463)
+LA8 Highdawn Terrace     #9BA4B3        0.368 #9195A0 (0.301)  #B0B5C5 (0.463)
 
 2. Danger-mark palette contrast ratios (WCAG 2.1 relative luminance)
 
@@ -25,7 +25,7 @@ Palette: Default (Magenta Crimson) (default)
   LA5 Frostpeak Pass             7.99:1        2.26:1          1.21:1      7.99:1
   LA6 Ashen Citadel              2.50:1        1.41:1          3.87:1      3.87:1
   LA7 Gloaming Glade             3.07:1        1.15:1          3.15:1      3.15:1
-  LA8 Dawnreach Terrace          7.47:1        2.12:1          1.29:1      7.47:1
+  LA8 Highdawn Terrace           7.47:1        2.12:1          1.29:1      7.47:1
   Worst-case 8-median best-edge: 3.15:1 | Theoretical floor: 3.109:1 -> PASS (>= 3.00:1)
 
 Palette: Red-Green Colour Blind (Cobalt and Ice) (red_green)
@@ -39,7 +39,7 @@ Palette: Red-Green Colour Blind (Cobalt and Ice) (red_green)
   LA5 Frostpeak Pass             7.60:1        1.78:1          1.76:1      7.60:1
   LA6 Ashen Citadel              2.38:1        1.80:1          5.62:1      5.62:1
   LA7 Gloaming Glade             2.92:1        1.47:1          4.58:1      4.58:1
-  LA8 Dawnreach Terrace          7.11:1        1.66:1          1.88:1      7.11:1
+  LA8 Highdawn Terrace           7.11:1        1.66:1          1.88:1      7.11:1
   Worst-case 8-median best-edge: 4.58:1 | Theoretical floor: 3.657:1 -> PASS (>= 3.00:1)
 
 Palette: Blue-Yellow Colour Blind (Vermilion and Cream) (blue_yellow)
@@ -53,7 +53,7 @@ Palette: Blue-Yellow Colour Blind (Vermilion and Cream) (blue_yellow)
   LA5 Frostpeak Pass             7.95:1        1.87:1          1.75:1      7.95:1
   LA6 Ashen Citadel              2.49:1        1.71:1          5.60:1      5.60:1
   LA7 Gloaming Glade             3.06:1        1.39:1          4.56:1      4.56:1
-  LA8 Dawnreach Terrace          7.44:1        1.75:1          1.87:1      7.44:1
+  LA8 Highdawn Terrace           7.44:1        1.75:1          1.87:1      7.44:1
   Worst-case 8-median best-edge: 4.56:1 | Theoretical floor: 3.733:1 -> PASS (>= 3.00:1)
 
 3. Export code format (DK1.<payload>.<check>) and schema version tests

@@ -568,6 +568,8 @@ The enemies, `LA1` to `LA6`, `KN1`, the weapons' in-play pictures, `UI3-1`, `UI6
 
 ## 10. Round 5: the plan drawn (added about 6:53 PM MT, Nov 28, 2026; last amended about 8:23 PM MT)
 
+Note added Nov 29, 2026, with section 11. This section is the record of Round 5 as it was ordered, and it is not rewritten. Where it differs from section 11 or from the live plan files in `game-plan/`, those hold. Seven rows are known to differ: the Store row of the picks table (layout B is the Store, LR118); the sheet rows `UI38`, `UI40` and `UI45` (LR119 to LR122); the strip rows `AT4-2` and `AT4-3`, whose marks are now set by LR214 and LR215; and the strip row `AT29-3`, whose card is now `#### Resonant Chime-Staff, Chime Caller` (LR221). The names in this section are the working names of Round 5; LR110 changed eight of them, and section 11 lists them under `Names that changed`.
+
 Brandon looked at the Round 4 pictures and wrote at about 5:20 PM MT, Nov 28, 2026. His message is in `PLAN.md` whole, under the heading `Brandon's words of about 5:20 PM MT, Nov 28, 2026`. He picked a kit, a red drake and two new lands, asked for new enemies and bosses for those lands, asked for the screens to be drawn again as they will really look, and asked for the enemy attacks to be planned, the animation side above all, so that the build is not guessing. The plan files that answer him are in `game-plan/`; `game-plan/README.md` is the way in. Project Planner's decisions on what is drawn and in what order are in `research/round5/ROUND5-SCOPE.md`; this section is the sheet-by-sheet detail. The prompt is `prompts/07-round-5-the-plan-drawn.md`.
 
 Whose words. A line introduced as his words is Brandon's, from that message unless another date is given, and [square brackets] show how his dictation is read. Everything else in this section is Project Planner's proposed way to draw what he asked: readings, designs, tests, groupings and working subjects. None of it is Brandon's rule or limit, and anything he says in the reference chat overrides it. He has stated no round limit, no time limit and no cap on pictures. Names in backticks are labels on a picture, codes or setting names, not quotations. Claims are labelled MEASURED (counted or read from a file or picture), STATED (written in a file named), UNKNOWN (no file holds it yet) or PROPOSAL (Project Planner's).
@@ -2699,3 +2701,388 @@ Lead ruling LR92 settled this list, so nothing is left for Project Planner to de
 - Any moving picture, except the preview above if he orders it.
 - Sound. No ElevenLabs call: no budget has been stated.
 - `LA7` and `LA8` themselves, which are his picks as drawn; `LA9`, which was not picked; the Store and menu layout A (`UI10-1`, `UI10-2`, `UI16-1`), kept as the comparison; the app icon `UI9-4`, checked as exports only; `UI14-3`, kept as drawn with its text brought in line.
+
+## 11. Round 6: the fixes (added about 7:48 PM MT, Nov 29, 2026)
+
+Round 5 drew the plan: 216 sheets, 811 tiles and 2,545 pictures, with the lords seen from behind counted apart (8 sheets, 24 tiles, 24 pictures). MEASURED by the reference chat, `references/drafts/round-5/README.md`, Counts; the first three figures are reproduced from section 10 by `research/round5/audit-scripts/count10.py`. The reference chat's closing message of Nov 29, 2026 says that 2,509 of the 2,545 pictures passed its review, that 36 are shown with a written fault after a retake, and that the round left 179 plan gaps on 107 sheets (STATED by the reference chat; its file `Rouge lite Game - Round 5 Working Picks and Plan Gaps.md` is not in this repo; the 179 gaps are in the Round 5 README, where they were counted by code, MEASURED).
+
+Project Planner went through the round with helpers and wrote nine recommendations for Brandon, `research/round6/ROUND5-DECISIONS.md`, finished at about 3:40 PM MT, Nov 29, 2026. His four messages of that day are in `PLAN.md` whole, under the headings `Brandon's words of about 12:24 PM MT, Nov 29, 2026`, `Brandon's words of about 1:55 PM MT, Nov 29, 2026`, `Brandon's words of about 3:48 PM MT, Nov 29, 2026` and `Brandon's words of about 5:41 PM MT, Nov 29, 2026`. The rulings that carry the recommendations out are LR95 to LR221 in `game-plan/LEAD-RULINGS.md`. What became of each of the 179 gaps is in `research/round6/GAPS.md`. This section is the list of what goes back to the reference chat, sheet by sheet; the changes themselves are in the detail files named under `Where the detail is`. The prompt is `prompts/08-round-6-the-fixes.md`.
+
+Whose words. A line introduced as his words is Brandon's, with its date, and [square brackets] show how his dictation is read. His sentence of about 3:48 PM MT approved the nine recommendations as a whole. He chose no detail of them. Everything else in this section and in the detail files is Project Planner's proposed way to carry them out: which pictures go back, the changes, the tests, the codes and the order. None of it is Brandon's rule or limit, and anything he says overrides it. He has stated no round limit, no time limit and no cap on pictures. Quotation marks are kept for his words; names in backticks are labels on a picture, codes, file names or setting names. Claims are labelled MEASURED, STATED, UNKNOWN or PROPOSAL as in section 10. In an entry, MEASURED is the measurement of the helper who wrote the entry; Project Planner did not run it again unless the line says so.
+
+His words that set the bar for this round:
+
+- Nov 29, about 3:48 PM MT: "Looks great to me! Let's get to work on this"
+- Nov 29, about 5:41 PM MT: "Once you finished with what you’re currently working on. Please get our rogue light game back to work. There is so much for him to do. He should never not be working, unless he’s waiting on direction from you" [rogue light = roguelite]
+- Nov 28, about 5:42 PM MT: "I wasn't looking to take the easy way out, but I was looking to build something really awesome that's a great user experience in his great visually." [in his great = and is great]
+- Nov 28, about 5:20 PM MT: "especially the animation side on what their attacks are gonna look like that way we can go ahead and have all those defined and our agent isn't just guessing".
+
+### What his one sentence approved
+
+The nine recommendations, each a PROPOSAL of Project Planner, in the order of `research/round6/ROUND5-DECISIONS.md`, with what Round 6 does about each. The entry and picture figures are MEASURED by code from the list (`references/ROUND6-ENTRIES.json`).
+
+| No. | Recommendation | What Round 6 does | Rulings | Entries | Pictures to draw |
+|---|---|---|---|---|---|
+| 1 | Ninth mount: the White Hart, `MO15-1`, with one second take | One second take of the White Hart, an edit (`MO16-1`), with its game-size proof by code. The Relic Stag changes coat (`EN95-1`) so that white stays the mount's. The Reliquary Hart is drawn again in the same new coat (`EN107-1`, counted in row 6) | LR111 to LR117 | 3 | 2 |
+| 2 | Store layout: B, `UI40`; its two phone shapes drawn again | `UI75` follows `UI40` on all four shapes | LR118 to LR122 | 24 | 24 |
+| 3 | Main menu layout: B, `UI33`; it goes with Store B, and the phone row grows | `UI68` follows `UI33` on all four shapes | LR123 to LR125 | 4 | 16 |
+| 4 | Screens `UI19` to `UI54`: cut none | 31 of the 36 sheets go back with named fixes, rows 2 and 3 among them. `UI22`, `UI23`, `UI47`, `UI49` and `UI50` have no entry and stand as drawn | LR126 to LR158 | 250 beside rows 2 and 3 | 217 |
+| 5 | Working names: both lords, Gloaming Glade and 29 of the 36 new names kept; Dawnreach Terrace and seven enemy names change | The eight new names are in every live plan file. A screen or a caption that goes back carries the new name. 8 of the screen entries of row 4 repaint the land's plaque on the World Map of `UI46` for the name alone | LR110 | 8, counted in row 4 | 8, counted in row 4 |
+| 6 | Bodies: the tiles with a fault go back for a redraw or a named edit; the rest are kept | 116 body tiles of the two new lands, the lords, the bosses and giants and the harder versions go back (the report counted 90 before the reviews) | LR170 to LR184, LR190 to LR203 | 116 | 111 |
+| 7 | Danger marks and harmless cues: shapes and meanings kept; the paint changes so that they show on pale floors; two cues split | All by code: the marks of `FX6`, `FX8`, `FX9` and `FX10` are laid again with a dark and a pale edge, and `FX9-3` and `FX9-6` are each split in two (`FX15`) | LR160 to LR164 | 26 | 0 |
+| 8 | Attack strips: stills alone are not enough; not all 334 are animated. A rule, then a moving preview of four, then one per attack family | The rule is `game-plan/ENEMIES-animation.md`. The strips with a fault go back by its three classes (LR95). The four pilot strips of `AT1` come first and are made to move; six family previews follow | LR95 to LR97, LR165 to LR169, LR210 to LR221 | 390 | 230 |
+| 9 | Lords from behind: the bodies are kept; no attack is drawn from behind until Castellan Vane is playable | The 24 back views stand as bodies. Of them 3 are drawn again and 2 get a named edit; ten grey plates at phone size and one record line are made by code; no attack is drawn from behind (LR188) | LR185 to LR189 | 16 | 5 |
+
+Outside the nine, and also in the list:
+
+- The app icon. `UI9-4` stays his pick; only its export changes, so that the painting fills the square the stores ask for (LR159). 1 entry, 1 picture: `UI55-1`. It was not one of the nine and he has not seen it; it is shown beside his pick, and his pick stands until he says otherwise.
+- The prop boards. The reference chat's closing message says that sizes in L were missing for most props and that 47 prop cut-outs had no check at game size (STATED). The sizes are now in `game-plan/BALANCE-feel.md`, section 6 (LR204 to LR209), and 12 boards made by code show the props on their floors at game size; they are in `references/ROUND6-plates.md`.
+- The plan gaps. `research/round6/GAPS.md` says what became of each of the 179. Most were answered in the plan files. A picture goes back for a gap only where the answer changes the picture; those entries have `plan gap` as their cause.
+
+### Rules of the round
+
+- Four ways (LR104). A picture goes back in one of four ways: `draw again` (a new picture from the pass-ins), `edit` (the old picture is passed in and one named thing changes), `add moment` (a moment is added to a strip), or `by code` (no call to the picture generator). A change to a picture's shape, size or framing is always drawn again, never edited.
+- Bodies first (LR104). Everything with a fault of its own is drawn in Round 6. Where it shows a body that Round 6 also draws again, it uses the Round 6 take of that body that passed the reference chat's check, and the entry says which tile it is drawn after.
+- What waits (LR104). A strip or a screen with no fault of its own that only shows such a body is not drawn in Round 6. It waits for Brandon's pick of the body. The list is under `Not drawn in Round 6`.
+- Attack strips (LR95). A strip is a pose reference; its card is the authority for every size, place and time. A fault is one of three classes. Class 1, the body misleads: the moment is drawn again. Class 2, a mark is out by more than a third or differs from its card while the body is right: the mark is laid again by code at the card's numbers, as an overlay or on a plate beside the strip. Class 3, the floor or the view drifts: nothing is drawn, and it is listed. Code lays marks, never bodies.
+- Bolt lines (LR96). A Bolt line is as wide as the thing that hurts: 0.22 L for the regular Single Bolt, Fan Shot and Acid Glob, and the card's own width where it gives one. It is laid by code.
+- Caption times (LR97, LR108). Every time under a strip comes from its card or from a setting key the card names. `Time not supplied` stays only where the card, its kit card and the helper's card all give none. The times are in `research/round6/caption-times.md`; the two working tables beside it, `caption-times-pack7.md` and `caption-times-rest.md`, are the record, and `caption-times.md` is right where they differ. The captions are set by code.
+- Where a lord's fight is drawn (LR101). On the land's own floor inside the Arena ring. Castellan Vane's strips stay on the LA1 courtyard. No separate arena floor is drawn.
+- Screens whose state has no checked sample (LR102). The picture keeps the nearest checked sample's values, or a dash, and its tile is labelled by code `Layout fixture: values not modelled`.
+- The ending and the credits (LR103). Their words and names are Brandon's and are not written. Neither is drawn again for its words.
+- Words on screens. Every word on a screen comes from `game-plan/GAME-PLAN-text.md`, with the eight new names (LR110).
+- The record. The Round 5 pictures stay where they are as the record of that round. A Round 6 picture never replaces a Round 5 file; it gets its own code and its own file.
+- Picks. `references/approved/` changes only when Brandon names a picture as final. A Round 6 take that passes the reference chat's check is a working take, not his pick.
+
+### Codes
+
+- As in sections 9 and 10: a sheet that goes back gets a new code, and take numbers stay for retakes inside a round. Codes used before Round 6 stop at `UI54`, `EN94`, `PR21`, `MO15`, `FX10`, `SC8`, `AT92` and `LB8`. `LB1` to `LB8` are the reference chat's working codes for the lords from behind, kept.
+- Round 6 continues them: `UI55` to `UI86`, `FX11` to `FX15`, `EN95` to `EN146`, `MO16`, `LB9` to `LB12`, `SC9` and `AT93` to `AT182`. No code is used twice and none was used before (checked by `research/round6/tools/count11.py`).
+- A Round 6 sheet holds only the tiles of its Round 5 sheet that go back, numbered from 1 in the old order. So `AT93-4` follows `AT1-4`, but a sheet whose first tile stands starts later: `EN98-2` follows `EN32-3`. Every heading and every row gives both codes. `python3 research/round6/tools/entry.py <code>` prints the entries of a code, old or new.
+- `UI55` follows `UI9` (the app icon, Round 3), `EN95` follows `EN13` (Round 3) and `FX11` follows `FX6` (Round 4): three sheets from before Round 5 that Round 6 touches.
+- `FX15` is new: the two cues split from `FX9-3` and `FX9-6` (LR162, LR163).
+- A plate made by code that follows a whole sheet, or that its writer filed apart, takes no code: 23 entries, in `references/ROUND6-plates.md`. `PR` gets no new code in Round 6.
+- A moment keeps its number: `m3` of a Round 6 tile follows `m3` of the Round 5 tile. An added moment is named by the moment it comes after (`new after m11`).
+
+### Words used in this section
+
+- Tile, strip, by code, pass in, game-size check, full strip, short strip, key pose, land rule, signature, phase and picture to draw mean what sections 9 and 10 say.
+- Entry: one change to one Round 5 tile, or to named moments of it, with what is passed in, what changes, what is kept, the test, the source in the plan, the cause and the evidence.
+- Cause: one of four. `picture fault`: the picture does not show what the plan asked. `plan gap`: the plan did not say, and now does. `plan change`: the plan was changed on Nov 29, 2026. `shape or size`: the picture's shape, size or framing is wrong for its device or its card.
+- Clean: the picture as the generator gave it, with no stamp, band or label, kept in `references/drafts/round-5/clean/`. `python3 research/round6/tools/clean_copy.py <tile>` writes a tile's clean moments out of git. `AT79-3/m1.jpg` in an entry is moment 1 of `AT79-3` as that script writes it; `m2_t2` is take 2 of moment 2; a measurement `at 1100 px` was taken on those copies, which are 1,100 px wide.
+- Plate: a picture made by code, never by the picture generator: a game-size plate, an arena plate, a grey plate at phone size, a prop board. Most plates are an entry on the tile they follow. The 23 that take no code are in `references/ROUND6-plates.md`.
+- Picked, the pick, in an entry: the take that passed the reference chat's check. It never means a choice of Brandon's. Where his pick is meant, the line names him.
+- Passed: passed the entry's test in the reference chat's review.
+- A CIEDE2000 or dE figure in an entry's evidence that names no tool is from the entry writer's own script, which is not kept in the repo. The tests name the tools that are kept, in `research/round6/tools/`.
+- L: the plan's unit of length, the mounted knight's length. On the upright phone 1 L is 96.4 px; on the computer 80.0 px (MEASURED by the reference chat, Round 5 README).
+
+### Round 6 in numbers
+
+MEASURED by code from the list; `python3 research/round6/tools/count11.py` counts them again and checks this table, the table below and the detail files against the list. A sheet or a tile is counted under the group most of its entries belong to. The plates add to Entries and By code only.
+
+| Group | Sheets | Tiles | Entries | Pictures to draw | Draw again | Edit | Add moment | By code |
+|---|---|---|---|---|---|---|---|---|
+| Screens | 31 | 104 | 278 | 257 | 104 | 114 | 0 | 60 |
+| Danger marks and harmless cues | 5 | 26 | 26 | 0 | 0 | 0 | 0 | 26 |
+| The ninth mount and the Relic Stag | 2 | 2 | 3 | 2 | 0 | 2 | 0 | 1 |
+| Gloaming Glade bodies | 5 | 7 | 7 | 5 | 3 | 2 | 0 | 2 |
+| Highdawn Terrace bodies | 5 | 6 | 6 | 3 | 0 | 3 | 0 | 3 |
+| Lords | 2 | 2 | 2 | 2 | 1 | 1 | 0 | 0 |
+| Lords from behind | 4 | 5 | 16 | 5 | 3 | 2 | 0 | 11 |
+| Bosses and giants | 11 | 18 | 18 | 18 | 12 | 6 | 0 | 0 |
+| Stronger forms | 13 | 27 | 27 | 27 | 2 | 25 | 0 | 0 |
+| Tougher regulars | 13 | 42 | 42 | 42 | 33 | 9 | 0 | 0 |
+| Veteran elites | 3 | 14 | 14 | 14 | 0 | 14 | 0 | 0 |
+| Props (size plates) | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 12 |
+| Attack strips | 90 | 259 | 390 | 230 | 105 | 15 | 24 | 246 |
+| App icon | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 |
+| Total | 185 | 513 | 842 | 606 | 263 | 194 | 24 | 361 |
+
+By cause: picture fault 497, plan gap 200, shape or size 89, plan change 56. The four ways count entries, and one entry can cover several pictures.
+Screen entries by device: computer 64, iPad 65, upright phone 76, sideways phone 73.
+Of Round 5's 835 tiles (811 and the 24 back views), 506 on 186 sheets have at least one entry, plate entries included. The other 329 stand as drawn. 11 tiles from before Round 5 have an entry: `UI9-4`, `FX6-1`, `FX6-2`, `FX6-3`, `FX6-4`, `FX6-5`, `FX6-6`, `FX6-7`, `FX6-8`, `FX6-9` and `EN13-5`.
+
+### The Round 6 sheets at a glance
+
+One row for every Round 6 sheet, in the order of the codes. Tiles and Pictures count what goes back, not the whole Round 5 sheet. How and Why count entries.
+
+| Code | Follows | What is on the sheet | Tiles | Pictures | How | Why it goes back |
+|---|---|---|---|---|---|---|
+| UI55 | `UI9` | App icon candidates for iPhone, iPad, Android and browser favicon. Goes back: `UI9-4`, the icon he picked, for its export only | 1 | 1 | edit 1 | plan gap 1 |
+| UI56 | `UI19` | Run HUD with the lord boss bar (parked `15:00`, phase notches, `Phase 1 of 3`), four device shapes. Goes back: upright phone | 1 | 1 | edit 1 | plan gap 1 |
+| UI57 | `UI20` | Special boss bars, seven states. Goes back: all four device shapes | 4 | 25 | draw again 24, edit 1 | picture fault 24, plan gap 1 |
+| UI58 | `UI21` | Level-up cards (`LR9`). Goes back: all four device shapes | 4 | 20 | draw again 20 | picture fault 20 |
+| UI59 | `UI24` | Evolution, four moments. Goes back: all four device shapes | 4 | 16 | edit 16, by code 1 | picture fault 16, shape or size 1 |
+| UI60 | `UI25` | Fusion, four moments. Goes back: upright phone | 1 | 0 | by code 1 | shape or size 1 |
+| UI61 | `UI26` | Pause with Resume, Settings, Restart and Leave. Goes back: all four device shapes | 4 | 4 | edit 4, by code 4 | plan gap 4, picture fault 4 |
+| UI62 | `UI27` | Victory. Goes back: upright phone | 1 | 0 | by code 1 | picture fault 1 |
+| UI63 | `UI28` | Defeat. Goes back: all four device shapes | 4 | 1 | by code 8, draw again 1 | plan gap 4, picture fault 4, shape or size 1 |
+| UI64 | `UI29` | Run overlays, part one. Goes back: upright phone | 1 | 1 | by code 1, draw again 1 | picture fault 1, shape or size 1 |
+| UI65 | `UI30` | Run overlays, part two. Goes back: all four device shapes | 4 | 8 | edit 8 | picture fault 8 |
+| UI66 | `UI31` | Controller focus ring across the run modals. Goes back: computer, iPad, sideways phone | 3 | 0 | by code 15 | picture fault 15 |
+| UI67 | `UI32` | Title. Goes back: all four device shapes | 4 | 12 | draw again 5, edit 4 | picture fault 5, shape or size 4 |
+| UI68 | `UI33` | Main menu, layout B. Goes back: all four device shapes | 4 | 16 | edit 2, draw again 2 | picture fault 2, plan change 1, shape or size 1 |
+| UI69 | `UI34` | Settings and save controls. Goes back: all four device shapes | 4 | 21 | edit 12, draw again 1 | shape or size 8, picture fault 5 |
+| UI70 | `UI35` | World map, idea A. Goes back: all four device shapes | 4 | 4 | draw again 4 | picture fault 2, shape or size 2 |
+| UI71 | `UI36` | Land view and level panel. Goes back: all four device shapes | 4 | 14 | edit 10, draw again 1 | picture fault 9, shape or size 2 |
+| UI72 | `UI37` | Upgrades and refund. Goes back: all four device shapes | 4 | 13 | draw again 3, edit 1 | plan gap 2, picture fault 1, shape or size 1 |
+| UI73 | `UI38` | Loadout. Goes back: all four device shapes | 4 | 8 | draw again 6, edit 2 | picture fault 5, shape or size 2, plan change 1 |
+| UI74 | `UI39` | Owned-looks Outfitter. Goes back: all four device shapes | 4 | 8 | draw again 4 | picture fault 3, shape or size 1 |
+| UI75 | `UI40` | Store, layout B. Goes back: all four device shapes | 4 | 24 | edit 12, draw again 12 | picture fault 12, shape or size 12 |
+| UI76 | `UI41` | Stable. Goes back: all four device shapes | 4 | 4 | edit 3, draw again 1 | plan gap 2, shape or size 2 |
+| UI77 | `UI42` | Armoury. Goes back: upright phone, sideways phone | 2 | 4 | edit 4 | shape or size 4 |
+| UI78 | `UI43` | Bestiary of 176 entries (LR65). Goes back: all four device shapes | 4 | 4 | edit 4 | plan gap 4 |
+| UI79 | `UI44` | Achievements. Goes back: all four device shapes | 4 | 4 | edit 4 | picture fault 4 |
+| UI80 | `UI45` | Prompts. Goes back: all four device shapes | 4 | 9 | edit 6, draw again 3, by code 1 | picture fault 8, shape or size 2 |
+| UI81 | `UI46` | Win and ending. Goes back: all four device shapes | 4 | 10 | edit 8, draw again 2 | plan change 8, shape or size 2 |
+| UI82 | `UI48` | Resume panel. Goes back: upright phone, sideways phone | 2 | 4 | draw again 2, edit 2 | shape or size 4 |
+| UI83 | `UI51` | Live lord overlays. Goes back: upright phone | 1 | 0 | by code 2 | picture fault 2 |
+| UI84 | `UI52` | Evolve or Fuse choice in a chest. Goes back: all four device shapes | 4 | 4 | by code 4, edit 3, draw again 1 | plan gap 7, shape or size 1 |
+| UI85 | `UI53` | First-run teaching, the later three moments (`game-plan/SCREENS-run.md`, `## Screen 15 (New): First-run teaching captions`). Goes back: all four device shapes | 4 | 8 | draw again 8 | picture fault 8 |
+| UI86 | `UI54` | Each land's rule at its first meeting, lands 2 to 8 (`game-plan/SCREENS-run.md`, `## Screen 19 (New): Lands 2 to 8 land-rule ground marks and first-meeting captions`). Goes back: all four device shapes | 4 | 10 | by code 22, edit 7, draw again 3 | picture fault 18, plan gap 11, shape or size 3 |
+| FX11 | `FX6` | Enemy danger marks, each as a strip of three moments. Goes back: Released Bolt; Charge lane, Way A; Charge lane, Way B; Stampede lane, Way A; Stampede lane, Way B; Airdrop ring, Way A; Airdrop ring, Way B; Shockwave path, Way A; Shockwave path, Way B | 9 | 0 | by code 9 | plan change 9 |
+| FX12 | `FX8` | New danger marks, each a strip of three fills in the form of `FX6`. Goes back: Cone; Clamp box; Fissure strip; Striped lingering patch; Narrow pre-release Bolt line; Curved Bolt line | 6 | 0 | by code 6 | plan change 6 |
+| FX13 | `FX9` | New harmless cues, each a strip of three in the form of `FX6`. Goes back: Arena ring, band to rising wall; Dashed grey entry mark; Sand Ridges open corner bracket; Neutral broken spawn circle; Neutral aura ring; Neutral boss, lord or Runner source marker | 6 | 0 | by code 6 | plan change 6 |
+| FX14 | `FX10` | Lords' shared harmless art, in the form of `FX6`. Goes back: Wall breaking into experience gems; Harmless reset brackets; Distant lord source edge marker | 3 | 0 | by code 3 | plan change 3 |
+| FX15 | New | Two cues split from `FX9-3` and `FX9-6`, new in Round 6. Goes back: Briar Snags: the broken amber root circle (split from FX9-3); Attack-entry danger chevron (split from FX9-6) | 2 | 0 | by code 2 | plan change 2 |
+| EN95 | `EN13` | Blackwood Weald regular enemies 6 to 10. Goes back: Relic Stag | 1 | 1 | edit 1 | plan change 1 |
+| EN96 | `EN30` | Gloaming Glade regulars 1 to 5. Goes back: Cap-Blight Toadstool | 1 | 1 | edit 1 | picture fault 1 |
+| EN97 | `EN31` | Gloaming Glade regulars 6 to 10. Goes back: Gloom Piper | 1 | 1 | draw again 1 | plan gap 1 |
+| EN98 | `EN32` | Gloaming Glade named elites and giants. Goes back: Huntsman of the Glade and Armillary Countess, game-size plates; Giant Redcap Cutthroat | 2 | 0 | by code 2 | shape or size 1, picture fault 1 |
+| EN99 | `EN33` | Gloaming Glade bosses A. Goes back: Briar Boggart | 1 | 1 | draw again 1 | picture fault 1 |
+| EN100 | `EN35` | The Gloaming Queen in her three phases. Goes back: The Gloaming Queen, Phase II; The Gloaming Queen, Phase III | 2 | 2 | draw again 1, edit 1 | picture fault 2 |
+| EN101 | `EN36` | Highdawn Terrace regulars 1 to 5. Goes back: Choir Cantor | 1 | 1 | edit 1 | picture fault 1 |
+| EN102 | `EN38` | Highdawn Terrace named elites and giants. Goes back: Judicator Game Size plate; Chime Caller Game Size plate; Giant Dawn Lancer | 3 | 1 | by code 2, draw again 1 | shape or size 2, plan gap 1 |
+| EN103 | `EN40` | Highdawn Terrace bosses B. Goes back: Treasury Chariot | 1 | 1 | edit 1 | plan gap 1 |
+| EN104 | `EN41` | The Dawn Archon in its three phases. Goes back: The Dawn Archon: Phase III | 1 | 1 | edit 1 | picture fault 1 |
+| EN105 | `EN43` | Elite versions of four regulars that have none. Goes back: Elite Root Creeper; Elite Ring-Weaver | 2 | 2 | draw again 1, edit 1 | shape or size 1, picture fault 1 |
+| EN106 | `EN44` | Blackwood Weald bosses without a picture, part A. Goes back: Briar Huntmistress; Hollowmoon Owl | 2 | 2 | edit 1, draw again 1 | picture fault 1, shape or size 1 |
+| EN107 | `EN45` | Blackwood Weald bosses without a picture, part B. Goes back: Reliquary Hart | 1 | 1 | draw again 1 | plan change 1 |
+| EN108 | `EN47` | Blighted Mire bosses without a picture, part A. Goes back: Bloodfen Mosquito Queen | 1 | 1 | draw again 1 | shape or size 1 |
+| EN109 | `EN48` | Blighted Mire bosses without a picture, part B. Goes back: Drowned Bell-Captain | 1 | 1 | edit 1 | picture fault 1 |
+| EN110 | `EN50` | Scorched Wastes bosses without a picture, part A. Goes back: Cinder Dung-Roller; Great Roc | 2 | 2 | edit 1, draw again 1 | picture fault 1, shape or size 1 |
+| EN111 | `EN52` | Scorched Wastes giants. Goes back: Giant Sandstone Golem | 1 | 1 | edit 1 | picture fault 1 |
+| EN112 | `EN53` | Frostpeak Pass bosses without a picture, part A. Goes back: Frostbow Draugr | 1 | 1 | edit 1 | picture fault 1 |
+| EN113 | `EN54` | Frostpeak Pass bosses without a picture, part B. Goes back: Crag Wyvern Matriarch | 1 | 1 | draw again 1 | plan gap 1 |
+| EN114 | `EN56` | Ashen Citadel bosses without a picture, part A. Goes back: Basalt Behemoth; Ruin Arbalester; Ember Wyrm | 3 | 3 | draw again 3 | plan gap 3 |
+| EN115 | `EN57` | Ashen Citadel bosses without a picture, part B. Goes back: Marshal of Ruin; Ashen Tithe-Rider | 2 | 2 | draw again 2 | plan gap 2 |
+| EN116 | `EN62` | The Winter Sovereign. Goes back: The Winter Sovereign: Phase III | 1 | 1 | draw again 1 | picture fault 1 |
+| EN117 | `EN64` | Blackwood Weald stronger forms, part A. Goes back: Briar Huntmistress | 1 | 1 | edit 1 | picture fault 1 |
+| EN118 | `EN65` | Blackwood Weald stronger forms, part B. Goes back: Hollowmoon Owl; Reliquary Hart | 2 | 2 | edit 2 | picture fault 2 |
+| EN119 | `EN67` | Blighted Mire stronger forms, part B. Goes back: Bloodfen Mosquito Queen; Drowned Bell-Captain | 2 | 2 | edit 2 | picture fault 2 |
+| EN120 | `EN68` | Scorched Wastes stronger forms, part A. Goes back: Giant Dune Scorpion; Cinder Dung-Roller | 2 | 2 | draw again 1, edit 1 | picture fault 2 |
+| EN121 | `EN69` | Scorched Wastes stronger forms, part B. Goes back: Great Roc; Gold-Thief on a Sand Strider | 2 | 2 | edit 2 | picture fault 2 |
+| EN122 | `EN70` | Frostpeak Pass stronger forms, part A. Goes back: Avalanche Ettin; Frostbow Draugr; Icebound Mortarman | 3 | 3 | edit 3 | picture fault 3 |
+| EN123 | `EN71` | Frostpeak Pass stronger forms, part B. Goes back: Crag Wyvern Matriarch | 1 | 1 | edit 1 | picture fault 1 |
+| EN124 | `EN72` | Ashen Citadel stronger forms, part A. Goes back: Basalt Behemoth; Ruin Arbalester | 2 | 2 | edit 2 | picture fault 2 |
+| EN125 | `EN73` | Ashen Citadel stronger forms, part B. Goes back: Ember Wyrm; Marshal of Ruin; Ashen Tithe-Rider | 3 | 3 | edit 3 | picture fault 3 |
+| EN126 | `EN74` | Gloaming Glade stronger forms, part A. Goes back: Briar Boggart; Lantern Courtier | 2 | 2 | edit 2 | plan change 1, picture fault 1 |
+| EN127 | `EN75` | Gloaming Glade stronger forms, part B. Goes back: Death's-Head Moth; Hob Horse-Thief | 2 | 2 | edit 2 | picture fault 2 |
+| EN128 | `EN76` | Highdawn Terrace stronger forms, part A. Goes back: Gold-Seam Titan; Arbiter of Rays; Smoke-Chain Bearer | 3 | 3 | edit 2, draw again 1 | picture fault 3 |
+| EN129 | `EN77` | Highdawn Terrace stronger forms, part B. Goes back: Hierarch of the Host; Treasury Chariot | 2 | 2 | edit 2 | picture fault 1, plan change 1 |
+| EN130 | `EN78` | Blackwood Weald tougher regulars, part A (met from level 6). Goes back: Briar Thrall, tougher; Barkskin Treant, tougher; Thorn Archer, tougher | 3 | 3 | draw again 3 | plan gap 3 |
+| EN131 | `EN79` | Blackwood Weald tougher regulars, part B (met from level 6). Goes back: Coven Hexer, tougher; Root Creeper, tougher; Relic Stag, tougher | 3 | 3 | edit 2, draw again 1 | plan gap 2, plan change 1 |
+| EN132 | `EN80` | Blighted Mire tougher regulars, part A (met from level 6). Goes back: Bog Drowned, tougher; Bloat Corpse, tougher | 2 | 2 | draw again 2 | plan gap 2 |
+| EN133 | `EN81` | Blighted Mire tougher regulars, part B (met from level 6). Goes back: Swamp Hag, tougher; Plague Mosquito, tougher; Mud Lurker, tougher; Sunken Peddler, tougher | 4 | 4 | draw again 3, edit 1 | plan gap 4 |
+| EN134 | `EN82` | Scorched Wastes tougher regulars, part A (met from level 6). Goes back: Sand Skitterer, tougher; Jackal Raider, tougher; Sun-Cult Archer, tougher; Cinder Scarab, tougher | 4 | 4 | draw again 4 | plan gap 4 |
+| EN135 | `EN83` | Scorched Wastes tougher regulars, part B (met from level 6). Goes back: Dune Scorpion, tougher; Sand Wraith, tougher; Dune Wyrmling, tougher | 3 | 3 | draw again 2, edit 1 | plan gap 3 |
+| EN136 | `EN84` | Frostpeak Pass tougher regulars, part A (met from level 6). Goes back: Frost Draugr, tougher; Rime Javelineer, tougher | 2 | 2 | draw again 1, edit 1 | plan gap 1, picture fault 1 |
+| EN137 | `EN85` | Frostpeak Pass tougher regulars, part B (met from level 6). Goes back: Frost Revenant, tougher; Runecarver, tougher; Ice Burrower, tougher | 3 | 3 | draw again 3 | plan gap 2, picture fault 1 |
+| EN138 | `EN86` | Ashen Citadel tougher regulars, part A (met from level 6). Goes back: Ash Thrall, tougher; Hellhound, tougher; Obsidian Knight, tougher; Cinder Acolyte, tougher; Magma Imp, tougher | 5 | 5 | draw again 4, edit 1 | plan gap 5 |
+| EN139 | `EN87` | Ashen Citadel tougher regulars, part B (met from level 6). Goes back: Iron Juggernaut, tougher; Dread Herald, tougher; Ash Drake, tougher | 3 | 3 | draw again 2, edit 1 | plan gap 2, picture fault 1 |
+| EN140 | `EN88` | Gloaming Glade tougher regulars, part A (met from level 6). Goes back: Redcap Cutthroat, tougher; Blackthorn Knight, tougher; Will-o'-Wisp, tougher; Cap-Blight Toadstool, tougher tier | 4 | 4 | draw again 3, edit 1 | plan gap 3, plan change 1 |
+| EN141 | `EN89` | Gloaming Glade tougher regulars, part B (met from level 6). Goes back: Glamour Changeling, tougher; Ring-Weaver, tougher; Gloom Piper, tougher; Gorget Moth, tougher; Gilded Hob, tougher | 5 | 5 | draw again 4, edit 1 | plan gap 5 |
+| EN142 | `EN90` | Highdawn Terrace tougher regulars, part A (met from level 6). Goes back: Choir Cantor, tougher | 1 | 1 | edit 1 | plan change 1 |
+| EN143 | `EN91` | Highdawn Terrace tougher regulars, part B (met from level 6). Goes back: Winged Sentinel, tougher | 1 | 1 | draw again 1 | plan gap 1 |
+| EN144 | `EN92` | Named elites in veteran trim (from level 6), part A. Goes back: Houndmaster, veteran trim; Alpha Dire Wolf, veteran trim; Elder Briar Witch, veteran trim; Coven Mire-Witch, veteran trim | 4 | 4 | edit 4 | plan gap 4 |
+| EN145 | `EN93` | Named elites in veteran trim (from level 6), part B. Goes back: Obsidian Scarab-Guard, veteran trim; Sun-Priestess, veteran trim; Frost Giant Jarl, veteran trim; Blizzard Caller, veteran trim; Dread Champion, veteran trim; Brimstone Warlock, veteran trim | 6 | 6 | edit 6 | plan gap 6 |
+| EN146 | `EN94` | Named elites in veteran trim (from level 6), part C. Goes back: Huntsman of the Glade, veteran trim; Armillary Countess, veteran trim; Judicator of the Gate, veteran trim; Chime Caller, veteran trim | 4 | 4 | edit 4 | plan gap 4 |
+| MO16 | `MO15` | The ninth mount. Goes back: White Hart | 1 | 1 | edit 1, by code 1 | plan gap 1, plan change 1 |
+| LB9 | `LB1` | Castellan Vane from behind. Goes back: Phase III | 1 | 1 | edit 1 | picture fault 1 |
+| LB10 | `LB2` | The Horned Warden from behind. Goes back: Phase II, Phase III | 2 | 2 | draw again 2 | picture fault 2 |
+| LB11 | `LB6` | The Ashen Monarch from behind. Goes back: Phase III | 1 | 1 | edit 1 | picture fault 1 |
+| LB12 | `LB8` | The Dawn Archon from behind. Goes back: Phase I | 1 | 1 | draw again 1 | picture fault 1 |
+| SC9 | `SC8` | Finished game view of Highdawn Terrace. Goes back: Gem dark edge proof on the LA8 floor | 1 | 0 | by code 1 | plan gap 1 |
+| AT93 | `AT1` | The pilot. Goes back: Boar Raider: Hook; Siege-Breaker Ogre: B1 Breaker Charge; Briar Thrall: Briar Snags on Hook; Castellan Vane, Phase I: V2 Gate Thrust, then the first gate phase change | 4 | 12 | draw again 4, by code 3, edit 1 | picture fault 5, shape or size 2, plan gap 1 |
+| AT94 | `AT2` | Swarmer, Pack Flanker and Plunderer cards, full. Goes back: Boar Raider, elite: Raking Pair; Carrion Crow-Swarm: Crow Sweep; Gargoyle Hound, elite: Crossing Pair; Camp Looter: Back Kick | 4 | 5 | by code 4, draw again 3 | picture fault 7 |
+| AT95 | `AT3` | Heavy Shieldbearer and Telegraphed Charger cards, full. Goes back: Ogre-Knight: Shield Shove; Ogre-Knight, elite: Braced Shove; Battering Rammer: Ram; Battering Rammer, elite: Turnback Ram | 4 | 0 | by code 4 | picture fault 4 |
+| AT96 | `AT4` | Skirmisher and Sapper cards, full. Goes back: Brigand Crossbowman: Single Bolt; Brigand Crossbowman, elite: Fan Shot; Venom Toad: Acid Glob and Puddle; Siege Sapper: Lit Fuse; Siege Sapper, elite: Deep Fuse | 5 | 2 | by code 5, draw again 1 | picture fault 6 |
+| AT97 | `AT5` | Splitter cards, full. Goes back: Bramble Pod: Shell Snap; Bramble Pod, elite: Elite Shell Snap; Bramble Pod: Split; Bramble Pod, elite: Backlog Brood | 4 | 7 | draw again 4, by code 2 | picture fault 4, shape or size 2 |
+| AT98 | `AT6` | Summoner cards, full. Goes back: Coven Hexer, elite: Rank Raise; Ring-Weaver: Fairy-ring Raise; Ring-Weaver, elite: Fairy-ring Rank Raise | 3 | 4 | draw again 2, by code 2 | picture fault 4 |
+| AT99 | `AT7` | War Banner, Flier and Burrower cards, full. Goes back: Warhorn Herald: Rally; Warhorn Herald, elite: Marching Rally; Root Creeper: Erupt; Root Creeper, elite: Double Break | 4 | 8 | by code 4, draw again 4 | picture fault 5, shape or size 3 |
+| AT100 | `AT8` | Keep giants, part one. Goes back: Giant Boar Raider: Giant Hook; Giant Boar Raider: G1 Warcry Rally; Giant Gargoyle Hound: Giant Cut-in; Giant Gargoyle Hound: G2 Pounce Chain | 4 | 3 | by code 4, draw again 2 | picture fault 6 |
+| AT101 | `AT9` | Keep giant, part two, and the first Heavy giant, full. Goes back: Giant Battering Rammer: Giant Ram; Giant Battering Rammer: G3 Wall Breaker; Giant Barkskin Treant: G4 Bulwark Slam | 3 | 1 | by code 3, draw again 1 | picture fault 4 |
+| AT102 | `AT10` | Siege-Breaker Ogre kit, full. Goes back: Siege-Breaker Ogre: B2 Overhead Smash; Siege-Breaker Ogre: B3 Quake Stomp; Siege-Breaker Ogre, stronger: B4 Twin Charge | 3 | 3 | by code 3, draw again 2 | picture fault 3, plan gap 2 |
+| AT103 | `AT11` | Brigand Quarrelmaster kit, full. Goes back: Brigand Quarrelmaster: M2 Tracking Burst; Brigand Quarrelmaster: M3 Fall Back | 2 | 3 | by code 3, draw again 1 | picture fault 3, plan gap 1 |
+| AT104 | `AT12` | Powder-Badger kit, full. Goes back: Powder-Badger: Bo1 Keg Lob; Powder-Badger: Bo2 Fuse Roll; Powder-Badger: Bo3 Powder Ring | 3 | 4 | by code 3, draw again 2 | picture fault 5 |
+| AT105 | `AT13` | Battlement Gargoyle kit, full. Goes back: Battlement Gargoyle: S1 Swoop; Battlement Gargoyle: S2 Block Drop; Battlement Gargoyle: S3 Rookery Call; Battlement Gargoyle: Stone on Stone (signature) | 4 | 5 | by code 3, edit 2 | picture fault 5 |
+| AT106 | `AT14` | Skull-Banner Warchief kit, full. Goes back: Skull-Banner Warchief: W1 Call to Arms; Skull-Banner Warchief: W2 Rallying Roar; Skull-Banner Warchief: W3 Scimitar Reave; Skull-Banner Warchief: Strike the Standard (signature) | 4 | 1 | by code 3, edit 1 | picture fault 3, plan gap 1 |
+| AT107 | `AT15` | Fox Plunder-Rider kit, full. Goes back: Fox Plunder-Rider: R1 Caltrop Spill; Fox Plunder-Rider: R2 Knife Flick; Fox Plunder-Rider: R3 Wheel and Gore | 3 | 3 | by code 3, draw again 1 | picture fault 4 |
+| AT108 | `AT16` | Keep stronger-form cards, full. Goes back: Brigand Quarrelmaster, stronger: M4 Bolt Wall; Powder-Badger, stronger: Bo4 Great Barrel; Battlement Gargoyle, stronger: S4 Cross Swoop; Skull-Banner Warchief, stronger: W4 Muster Line | 4 | 10 | by code 4, draw again 2, add moment 1, edit 1 | picture fault 5, plan gap 3 |
+| AT109 | `AT17` | Keep Runner. Goes back: Fox Plunder-Rider, stronger: R4 Cart Fishtail; Fox Plunder-Rider: Escape (LR32) | 2 | 1 | by code 1, draw again 1 | picture fault 2 |
+| AT110 | `AT18` | Castellan Vane, part one, full. Goes back: Castellan Vane: V1 Gate Sweep; Castellan Vane: V3 Pike Wall; Castellan Vane: V4 Last Gate; Castellan Vane: V5 Banner Reversal | 4 | 5 | by code 4, draw again 4, edit 1 | picture fault 9 |
+| AT111 | `AT19` | Castellan Vane, part two, full. Goes back: Castellan Vane: V6 To the Gate; Castellan Vane: Second gate phase change | 2 | 4 | draw again 2, edit 1 | picture fault 3 |
+| AT112 | `AT20` | Borderland Keep named elites, full. Goes back: Ironclad Captain: Shield-Wall Rally; Ironclad Captain: Heavy Cleave; Houndmaster: Kennel Call; Houndmaster: Chain-Collar Lash | 4 | 5 | by code 4, draw again 3 | picture fault 7 |
+| AT113 | `AT21` | Land rules by difference. Goes back: Thorn Archer: Briar Snags; Marsh Leech: Lingering Bile; Venom Toad: Lingering Bile | 3 | 0 | by code 3 | picture fault 3 |
+| AT114 | `AT22` | Land rules by difference. Goes back: Dune Scorpion: Sand Ridges; Snow Stalker: Shatter Shards; Rime Javelineer: Shatter Shards | 3 | 2 | by code 3, draw again 2 | picture fault 5 |
+| AT115 | `AT23` | Land rules by difference. Goes back: Will-o'-Wisp: Fae Glamour: the copy and the step to its place (LR55); Glamour Changeling: Fae Glamour: the copy and the step to its place (LR55) | 2 | 2 | draw again 2, by code 1 | picture fault 3 |
+| AT116 | `AT25` | Named elite cards by difference. Goes back: Alpha Dire Wolf: Triple Briar Lunge; Alpha Dire Wolf: Pack Snarl; Elder Briar Witch: Crossed Hex-Wands; Bile-Belly Troll: Acid Stampede | 4 | 3 | draw again 2, by code 2 | picture fault 4 |
+| AT117 | `AT26` | Named elite cards by difference. Goes back: Coven Mire-Witch: Drowned Toll; Coven Mire-Witch: Mire Grasp; Obsidian Scarab-Guard: Obsidian Lance-Charge; Obsidian Scarab-Guard: Horn-Toss Fissure; Sun-Priestess: Sunburst Split-Orb | 5 | 0 | by code 5 | picture fault 5 |
+| AT118 | `AT27` | Named elite cards by difference. Goes back: Frost Giant Jarl: Glacial Cleave; Frost Giant Jarl: Frost-Wake Drag; Blizzard Caller: Crystal Hail Fan; Dread Champion: Twin-Blade Rush; Dread Champion: X-Cleave Finish | 5 | 1 | by code 4, draw again 1 | picture fault 5 |
+| AT119 | `AT28` | Named elite cards by difference. Goes back: Huntsman of the Glade: Glamour Spear-Vault; Huntsman of the Glade: Fae Glamour step, its own three body keys (LR55): P1 the real lead foot planted, turned to the copy; P2 shoulders crossing the ribbons; P3 landed in the copy's footing; Armillary Countess: Armillary Ring-Volley | 3 | 0 | by code 4 | picture fault 3, plan gap 1 |
+| AT120 | `AT29` | Named elite cards by difference. Goes back: Judicator of the Gate: Cardinal Bastion March; Judicator of the Gate: Judgment Halberd-Cross; Chime Caller: Resonant Chime-Staff (LR221) | 3 | 1 | by code 2, draw again 1 | picture fault 3 |
+| AT121 | `AT30` | Blackwood Weald boss signatures, part A. Goes back: Briar Huntmistress: Thorn Stakes (signature) | 1 | 1 | edit 1 | picture fault 1 |
+| AT122 | `AT31` | Blackwood Weald boss signatures, part B. Goes back: Hollowmoon Owl: Bare-Wing Volley (signature); Wolfmother Thane: Broken Hunt Count (signature) | 2 | 0 | by code 2 | picture fault 2 |
+| AT123 | `AT32` | Blackwood Weald giant moves. Goes back: Giant Dire Wolf: G2 Pounce Chain (giant move) | 1 | 2 | by code 1, add moment 1 | picture fault 1, plan gap 1 |
+| AT124 | `AT33` | Blighted Mire boss signatures, part A. Goes back: Drowned Colossus: Bellside Sinkhole (signature); Marsh-Gas Ferryman: False Moorings (signature) | 2 | 0 | by code 2 | picture fault 2 |
+| AT125 | `AT34` | Blighted Mire boss signatures, part B. Goes back: Bloodfen Mosquito Queen: Feeding Reach (signature); Drowned Bell-Captain: Empty-Bank Clapper (signature); Toadback Smuggler: Committed Landing (signature) | 3 | 2 | by code 3, draw again 1 | picture fault 4 |
+| AT126 | `AT35` | Blighted Mire giant moves. Goes back: Giant Marsh Leech: G2 Pounce Chain (giant move); Giant Mire Troll: G4 Bulwark Slam (giant move) | 2 | 3 | by code 2, add moment 1, draw again 1 | picture fault 3, plan gap 1 |
+| AT127 | `AT36` | Scorched Wastes boss signatures, part A. Goes back: Giant Dune Scorpion: Venom Spray (signature); Jackal Sun-Archer: Sun-Mirror Flank (signature); Cinder Dung-Roller: Chain Blast (signature) | 3 | 0 | by code 5 | plan gap 3, picture fault 1, shape or size 1 |
+| AT128 | `AT37` | Scorched Wastes boss signatures, part B. Goes back: Great Roc: Buck the Downdraft (signature); Sand-Khan of the Jackals: Outrider Fork (signature); Gold-Thief on a Sand Strider: Sand-Plunge Collapse (signature) | 3 | 0 | by code 3 | plan gap 3 |
+| AT129 | `AT38` | Scorched Wastes giant moves. Goes back: Giant Sand Skitterer: G1 Carapace Chitter (giant move); Giant Jackal Raider: G2 Dune-Pack Zigzag (giant move); Giant Sandstone Golem: G4 Monolith Drop (giant move) | 3 | 2 | by code 4, add moment 1 | plan gap 4, picture fault 1 |
+| AT130 | `AT39` | Frostpeak Pass boss signatures, part A. Goes back: Avalanche Ettin: Two-Head Quarrel (signature); Frostbow Draugr: Wall-Shatter Ricochet (signature); Icebound Mortarman: Ice-Spike Box-In (signature) | 3 | 0 | by code 5 | plan gap 3, picture fault 2 |
+| AT131 | `AT40` | Frostpeak Pass boss signatures, part B. Goes back: Crag Wyvern Matriarch: Interruptible Frost Breath (signature); Mammoth Bull: Platform Crew (signature); Draugr Sled-Robber: Cut Loose (signature) | 3 | 0 | by code 4 | plan gap 3, picture fault 1 |
+| AT132 | `AT41` | Frostpeak Pass giant moves. Goes back: Giant Frost Draugr: G1 Warcry Rally (giant move); Giant Snow Stalker: G2 Pounce Chain (giant move); Giant Glacial Ram: G3 Wall Breaker (giant move) | 3 | 2 | by code 5, add moment 1 | plan gap 4, picture fault 2 |
+| AT133 | `AT42` | Ashen Citadel boss signatures, part A. Goes back: Basalt Behemoth: Cracked Step Plates (signature) | 1 | 1 | draw again 1 | picture fault 1 |
+| AT134 | `AT43` | Ashen Citadel boss signatures, part B. Goes back: Marshal of Ruin: Empty the Banner (signature) | 1 | 0 | by code 1 | picture fault 1 |
+| AT135 | `AT44` | Ashen Citadel giant moves. Goes back: Giant Hellhound: G2 Pounce Chain (giant move); Giant Iron Juggernaut: G3 Wall Breaker (giant move) | 2 | 2 | by code 2, add moment 1 | picture fault 3 |
+| AT136 | `AT45` | Gloaming Glade boss signatures, part A. Goes back: Briar Boggart: Standing Stone (signature); Lantern Courtier: Follow Her Through (signature); Spore Duchess: Trample the Buds (signature) | 3 | 4 | by code 3, draw again 1 | plan gap 3, plan change 1 |
+| AT137 | `AT46` | Gloaming Glade boss signatures, part B. Goes back: Death's-Head Moth: Lost in the Dust (signature); Hollow Herald: Between the Stilts (signature); Hob Horse-Thief: Pin the Shadow (signature) | 3 | 0 | by code 3 | plan gap 3 |
+| AT138 | `AT47` | Gloaming Glade giant moves. Goes back: Giant Redcap Cutthroat: G1 Warcry Rally (giant move); Giant Gloam Hound: G2 Pounce Chain (giant move); Giant Gloam Hound: Fae Glamour step, its own three body keys (LR55): folding into streaks; stretched along the step ribbon; landing in the copy's place; Giant Blackthorn Knight: G4 Bulwark Slam (giant move) | 4 | 0 | by code 6 | plan gap 4, picture fault 2 |
+| AT139 | `AT49` | Highdawn Terrace boss signatures, part B. Goes back: Treasury Chariot: Rails (signature) | 1 | 1 | draw again 1 | picture fault 1 |
+| AT140 | `AT50` | Highdawn Terrace giant moves. Goes back: Giant Brazen Eye-Wheel: G2 Pounce Chain (giant move); Giant Dawn Lancer: G3 Wall Breaker (giant move) | 2 | 2 | by code 2, add moment 1 | picture fault 3 |
+| AT141 | `AT51` | The Horned Warden strips, part 1 of 2. Goes back: The Horned Warden: W1 Antler Rush | 1 | 2 | add moment 1, draw again 1 | picture fault 2 |
+| AT142 | `AT52` | The Horned Warden strips, part 2 of 2. Goes back: The Horned Warden: W5 Cut Down the Trail; The Horned Warden: W6 Crown in the Oak | 2 | 1 | draw again 1, by code 1 | picture fault 2 |
+| AT143 | `AT53` | The Drowned Baron strips, part 1 of 2. Goes back: The Drowned Baron: B2 Bog Gates; The Drowned Baron: B3 Mire Breath; The Drowned Baron: B4 Undertow Mooring | 3 | 2 | by code 2, draw again 2 | picture fault 4 |
+| AT144 | `AT54` | The Drowned Baron strips, part 2 of 2. Goes back: The Drowned Baron: B5 The Toll Returns | 1 | 1 | by code 1, draw again 1 | picture fault 2 |
+| AT145 | `AT55` | Pharaoh of Dust strips, part 1 of 3. Goes back: Pharaoh of Dust: D1 Twin Pillar Sight; Pharaoh of Dust: D2 Sandstorm Wall | 2 | 0 | by code 2 | picture fault 2 |
+| AT146 | `AT56` | Pharaoh of Dust strips, part 2 of 3. Goes back: Pharaoh of Dust: D5 Crossed Horizons; Pharaoh of Dust: D6 The Two Sand Glasses | 2 | 0 | by code 2 | picture fault 2 |
+| AT147 | `AT57` | Pharaoh of Dust strips, part 3 of 3. Goes back: Pharaoh of Dust: D7 Pillars of the Last Door; Pharaoh of Dust: First phase change; Pharaoh of Dust: Second phase change | 3 | 4 | draw again 3, by code 2 | picture fault 5 |
+| AT148 | `AT58` | The Winter Sovereign strips, part 1 of 3. Goes back: The Winter Sovereign: F1 Boreal Sweep; The Winter Sovereign: F3 Glacier Draws In | 2 | 0 | by code 2 | picture fault 2 |
+| AT149 | `AT59` | The Winter Sovereign strips, part 2 of 3. Goes back: The Winter Sovereign: F5 Glass Faults; The Winter Sovereign: F6 Avalanche Gate | 2 | 0 | by code 2 | picture fault 2 |
+| AT150 | `AT60` | The Winter Sovereign strips, part 3 of 3. Goes back: The Winter Sovereign: F7 Crown of Rime | 1 | 0 | by code 1 | picture fault 1 |
+| AT151 | `AT61` | The Ashen Monarch strips, part 1 of 3. Goes back: The Ashen Monarch: A1 Furnace Lance; The Ashen Monarch: A2 Iron Thurible; The Ashen Monarch: A3 Bellows Close | 3 | 1 | by code 4, draw again 1 | picture fault 4, shape or size 1 |
+| AT152 | `AT62` | The Ashen Monarch strips, part 2 of 3. Goes back: The Ashen Monarch: A4 Rake the Furnace; The Ashen Monarch: A5 Ember Litany; The Ashen Monarch: A6 Hung Chain | 3 | 1 | by code 5, draw again 1 | picture fault 4, shape or size 2 |
+| AT153 | `AT63` | The Ashen Monarch strips, part 3 of 3. Goes back: The Ashen Monarch: A7 Last Draught | 1 | 0 | by code 1 | picture fault 1 |
+| AT154 | `AT64` | The Gloaming Queen strips, part 1 of 3. Goes back: The Gloaming Queen: G1 Thorn Courtesy; The Gloaming Queen: G2 Mirror Court; The Gloaming Queen: G3 Bad Ground for Dancing; The Gloaming Queen: G4 Loose the Pale Hunt | 4 | 0 | by code 7 | plan gap 4, picture fault 3 |
+| AT155 | `AT65` | The Gloaming Queen strips, part 2 of 3. Goes back: The Gloaming Queen: G5 Kindly Lie; The Gloaming Queen: G6 Thorn Through Glass; The Gloaming Queen: G7 Silver Footfall | 3 | 2 | by code 5, draw again 2 | picture fault 4, plan gap 3 |
+| AT156 | `AT66` | The Gloaming Queen strips, part 3 of 3. Goes back: The Gloaming Queen: G8 Last Court; The Gloaming Queen: First phase change; The Gloaming Queen: Second phase change | 3 | 3 | by code 4, draw again 3 | picture fault 4, plan gap 3 |
+| AT157 | `AT67` | The Dawn Archon strips, part 1 of 3. Goes back: The Dawn Archon: R1 Justiciar Point; The Dawn Archon: R2 Divide the Terrace; The Dawn Archon: R3 Procession of Blades; The Dawn Archon: R4 Marble Sentence | 4 | 2 | by code 5, draw again 1 | picture fault 5, shape or size 1 |
+| AT158 | `AT68` | The Dawn Archon strips, part 2 of 3. Goes back: The Dawn Archon: R5 The Three Edicts; The Dawn Archon: R6 First Light; The Dawn Archon: R7 Hinge Line | 3 | 0 | by code 3 | picture fault 3 |
+| AT159 | `AT69` | The Dawn Archon strips, part 3 of 3. Goes back: The Dawn Archon: R8 A Terrace Apart; The Dawn Archon: Second phase change | 2 | 3 | draw again 2, by code 1, add moment 1 | picture fault 3, plan change 1 |
+| AT160 | `AT70` | Blackwood Weald stronger-form attacks, part A. Goes back: Hollow Sentinel, stronger: B4 Twin Charge; Briar Huntmistress, stronger: M4 Bolt Wall; Rotcap Sporemother, stronger: Bo4 Great Barrel | 3 | 3 | by code 2, add moment 1, draw again 1 | picture fault 3, plan change 1 |
+| AT161 | `AT71` | Blackwood Weald stronger-form attacks, part B. Goes back: Hollowmoon Owl, stronger: S4 Cross Swoop; Wolfmother Thane, stronger: W4 Muster Line; Reliquary Hart, stronger: R4 Cart Fishtail | 3 | 7 | by code 3, draw again 2, add moment 1, edit 1 | picture fault 4, plan gap 2, plan change 1 |
+| AT162 | `AT72` | Blighted Mire stronger-form attacks, part A. Goes back: Drowned Colossus, stronger: B4 Twin Charge; Fen Hydra-Spawn, stronger: M4 Bolt Wall; Marsh-Gas Ferryman, stronger: Bo4 Great Barrel | 3 | 6 | by code 2, add moment 2, draw again 2 | picture fault 4, plan change 2 |
+| AT163 | `AT73` | Blighted Mire stronger-form attacks, part B. Goes back: Bloodfen Mosquito Queen, stronger: S4 Cross Swoop; Drowned Bell-Captain, stronger: W4 Muster Line; Toadback Smuggler, stronger: R4 Cart Fishtail | 3 | 5 | by code 2, add moment 1, edit 1, draw again 1 | picture fault 2, plan gap 2, plan change 1 |
+| AT164 | `AT74` | Scorched Wastes stronger-form attacks, part A. Goes back: Giant Dune Scorpion, stronger: B4 Twin Charge; Jackal Sun-Archer, stronger: M4 Bolt Wall | 2 | 2 | by code 2, add moment 1, draw again 1 | picture fault 3, plan change 1 |
+| AT165 | `AT75` | Scorched Wastes stronger-form attacks, part B. Goes back: Great Roc, stronger: S4 Cross Swoop; Sand-Khan of the Jackals, stronger: W4 Muster Line | 2 | 4 | by code 2, add moment 1, edit 1 | plan gap 2, plan change 1, picture fault 1 |
+| AT166 | `AT76` | Frostpeak Pass stronger-form attacks, part A. Goes back: Avalanche Ettin, stronger: B4 Twin Charge; Frostbow Draugr, stronger: M4 Bolt Wall | 2 | 2 | by code 2, add moment 1, draw again 1 | picture fault 3, plan change 1 |
+| AT167 | `AT77` | Frostpeak Pass stronger-form attacks, part B. Goes back: Crag Wyvern Matriarch, stronger: S4 Cross Swoop; Mammoth Bull, stronger: W4 Muster Line; Draugr Sled-Robber, stronger: R4 Cart Fishtail | 3 | 6 | by code 2, add moment 1, edit 1, draw again 1 | picture fault 2, plan gap 2, plan change 1 |
+| AT168 | `AT78` | Ashen Citadel stronger-form attacks, part A. Goes back: Basalt Behemoth, stronger: B4 Twin Charge; Ruin Arbalester, stronger: M4 Bolt Wall; Twin Forge-Wardens, stronger: Bo4 Great Barrel | 3 | 2 | by code 2, add moment 1, draw again 1 | picture fault 3, plan gap 1 |
+| AT169 | `AT79` | Ashen Citadel stronger-form attacks, part B. Goes back: Ember Wyrm, stronger: S4 Cross Swoop; Marshal of Ruin, stronger: W4 Muster Line; Ashen Tithe-Rider, stronger: R4 Cart Fishtail | 3 | 8 | draw again 3, add moment 1, edit 1, by code 1 | picture fault 3, plan gap 3 |
+| AT170 | `AT80` | Gloaming Glade stronger-form attacks, part A. Goes back: Briar Boggart, stronger: B4 Twin Charge; Lantern Courtier, stronger: M4 Bolt Wall; Spore Duchess, stronger: Bo4 Great Barrel | 3 | 5 | by code 5, draw again 2, add moment 1 | picture fault 4, plan gap 4 |
+| AT171 | `AT81` | Gloaming Glade stronger-form attacks, part B. Goes back: Death's-Head Moth, stronger: S4 Cross Swoop; Hollow Herald, stronger: W4 Muster Line; Hob Horse-Thief, stronger: R4 Cart Fishtail | 3 | 5 | by code 5, draw again 2, add moment 1, edit 1 | plan gap 6, picture fault 3 |
+| AT172 | `AT82` | Highdawn Terrace stronger-form attacks, part A. Goes back: Gold-Seam Titan, stronger: B4 Twin Charge; Arbiter of Rays, stronger: M4 Bolt Wall | 2 | 2 | by code 1, add moment 1, draw again 1 | picture fault 2, plan gap 1 |
+| AT173 | `AT83` | Highdawn Terrace stronger-form attacks, part B. Goes back: Seraph of the Long Watch, stronger: S4 Cross Swoop; Hierarch of the Host, stronger: W4 Muster Line | 2 | 3 | add moment 1, edit 1, draw again 1, by code 1 | plan gap 3, picture fault 1 |
+| AT174 | `AT84` | Keep bosses, entry, rest, opening, flinch and death, part one, full (LR92). Goes back: Siege-Breaker Ogre: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); Brigand Quarrelmaster: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); Powder-Badger: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92) | 3 | 1 | by code 3, draw again 1 | plan gap 3, picture fault 1 |
+| AT175 | `AT85` | Keep bosses, entry, rest, opening, flinch and death, part two, full (LR92). Goes back: Battlement Gargoyle: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); Skull-Banner Warchief: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); Fox Plunder-Rider: Entry 4, rest 3, opening 1, flinch 3, death 4 (LR92); the escape is on AT17 | 3 | 5 | by code 3, draw again 1 | plan gap 3, picture fault 1 |
+| AT176 | `AT86` | Keep giants, entry, rest, opening, flinch and death, full (LR92). Goes back: Giant Boar Raider: Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92); Giant Gargoyle Hound: Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92); Giant Battering Rammer: Entry 3, rest 3, opening 1, flinch 3, death 4 (LR92) | 3 | 0 | by code 3 | plan gap 3 |
+| AT177 | `AT87` | Castellan Vane, march and defeat, full (LR92). Goes back: Castellan Vane: March, K1 to K3 (K1 and K2 repeat while he marches; K3 once at the stop); Castellan Vane: Defeat, K1 to K6 | 2 | 2 | by code 1, draw again 1 | plan gap 1, picture fault 1 |
+| AT178 | `AT88` | Lord defeats, part one. Goes back: The Horned Warden: Defeat, K1 to K6 (LR92); The Drowned Baron: Defeat, K1 to K6 (LR92); Pharaoh of Dust: Defeat, K1 to K6 (LR92); The Winter Sovereign: Defeat, K1 to K6 (LR92) | 4 | 5 | draw again 4 | picture fault 4 |
+| AT179 | `AT89` | Lord defeats, part two. Goes back: The Ashen Monarch: Defeat, K1 to K6 (LR92); The Gloaming Queen: Defeat, K1 to K6 (LR92); The Dawn Archon: Defeat, K1 to K6 (LR92) | 3 | 6 | draw again 3 | picture fault 3 |
+| AT180 | `AT90` | Veteran elites' added attack beats, part A (LR92). Goes back: Ironclad Captain, veteran trim: Backhand Follow-Through, the added beat of Heavy Cleave (LR54, LR92); Houndmaster, veteran trim: Cross-Snap, the added beat of Chain-Collar Lash (LR54, LR92); Alpha Dire Wolf, veteran trim: Fourth Snapping Lunge, the added beat of Triple Briar Lunge (LR54, LR92); Elder Briar Witch, veteran trim: Double-X Volley, the added beat of Crossed Hex-Wands (LR54, LR92); Bile-Belly Troll, veteran trim: Flank Bile Spill, the added beat of Belly Belch (LR54, LR92); Coven Mire-Witch, veteran trim: Three-Ring Snare, the added beat of Mire Grasp (LR54, LR92) | 6 | 6 | by code 6, draw again 3 | picture fault 7, shape or size 2 |
+| AT181 | `AT91` | Veteran elites' added attack beats, part B (LR92). Goes back: Obsidian Scarab-Guard, veteran trim: Turnback Lance, the added beat of Obsidian Lance-Charge (LR54, LR92); Sun-Priestess, veteran trim: Four-Way Solar Cross, the added beat of Sunburst Split-Orb (LR54, LR92); Frost Giant Jarl, veteran trim: Jarl Frost-Splinters, five rays, the added beat of Glacial Cleave (LR54, LR92); Blizzard Caller, veteran trim: Staggered Twin-Wave, the added beat of Crystal Hail Fan (LR54, LR92); Dread Champion, veteran trim: Ashen Finality, the added beat of X-Cleave Finish (LR54, LR92); Brimstone Warlock, veteran trim: Cinder Burst, the added beat of Tri-Orb Barrage (LR54, LR92) | 6 | 1 | by code 6, draw again 1 | picture fault 4, shape or size 3 |
+| AT182 | `AT92` | Veteran elites' added attack beats, part C (LR92). Goes back: Armillary Countess, veteran trim: Closing Rim Echo, the added beat of Fairy Ring Snare (LR54, LR92); Judicator of the Gate, veteran trim: 45-Degree Star-Turn, the added beat of Judgment Halberd-Cross (LR54, LR92); Chime Caller, veteran trim: Harmonic Echo-Ring, the added beat of Resonant Chime-Staff (LR54, LR92) | 3 | 5 | by code 3, draw again 2 | shape or size 3, picture fault 2 |
+
+### Names that changed
+
+LR110 changed eight working names on Nov 29, 2026. Each is a PROPOSAL of Project Planner, part of recommendation 5; the reasons and the name checks are in `research/round6/ROUND5-DECISIONS.md`, Working names.
+
+| Round 5 name | Name from Round 6 on |
+|---|---|
+| Dawnreach Terrace (land 8) | Highdawn Terrace |
+| Sun-Wheel, and Giant Sun-Wheel | Brazen Eye-Wheel, and Giant Brazen Eye-Wheel |
+| Lady of the Ring | Armillary Countess |
+| Gilded Hob-King | Hob Horse-Thief |
+| Dusk Moth | Gorget Moth |
+| Seraph of the Choir | Chime Caller |
+| Colossus of the Gate | Gold-Seam Titan |
+| Thurifer | Smoke-Chain Bearer |
+
+- The Seraph of the Long Watch and the Drowned Colossus keep their names.
+- The entries and this section use the new names. A file name, a label painted on a Round 5 picture or a caption the reference chat stamped may still carry the old one; an entry that names such a label gives it as drawn.
+- The old names stay, on purpose, in the file name `game-plan/boss-cards/LA8-dawnreach-terrace.md`, in rulings LR1 to LR94, in `game-plan/SPINE.md`, in `game-plan/LEAD-NOTES-ROUND2.md`, in section 10 above, in `research/` and in `prompts/07-round-5-the-plan-drawn.md`. They are records of what was written then.
+
+### Order, and what is drawn after what
+
+MEASURED by code from the list: 183 entries name a Round 6 tile they are drawn after (`after` in the list; `Drawn after` in the detail): 174 entries on 144 tiles, and 9 of the plates. 369 tiles wait for nothing; 127 wait only for those; 15 wait for one of the 127; 2 (`AT161-3` and `AT170-1`) wait for one of the 15. No tile waits for itself. `python3 research/round6/tools/entry.py --after <code>` lists what is drawn after a tile.
+
+The order is a PROPOSAL of Project Planner. Brandon has set none.
+
+- At once, and beside everything else: the work by code. The marks and cues, the captions and labels, the overlays, and every plate that needs no Round 6 body.
+- First of the drawn work: the bodies. A plain body before its stronger form, its tougher form and its veteran trim; a lord before its back view; the White Hart's second take and the Relic Stag with the first bodies.
+- With the first bodies: the pilot, `AT93`, and its moving preview, so that the animation rule is judged early.
+- Then the other attack strips and the screens, each after the tiles its entries name. A strip or a screen whose entries name no tile does not wait.
+- Then the six family previews. They do not wait for Brandon's answer on the pilot preview.
+- A tile that fails its test after its retakes is shown with the fault written on it, as in Round 5, and what is drawn after it uses the best take, named as such.
+
+### Plates
+
+The 23 entries of `references/ROUND6-plates.md` take no code and no picture call (MEASURED from the list): 12 prop boards at game size (`PR7`, `PR8`, `PR10`, `PR11`, `PR13` and `PR15` to `PR21`; LR204 to LR209), and 11 for the lords: ten grey plates at upright-phone size that set a lord or its back view beside the knight (LR185 to LR187), and one record line that makes take 2 the picture of `LB7-2`.
+
+Plates that are an entry on a coded tile are in that tile's file: the lords' arena plates at 16 L (LR164), the game-size plates of the two new lands' elites, the gem edge proof on the LA8 floor (`SC9-1`) and the White Hart's game-size proof (`MO16-1`).
+
+### Attack strips in three steps, and the moving preview
+
+Recommendation 8, a PROPOSAL of Project Planner. `game-plan/ENEMIES-animation.md` is the rule; where it and this section differ, it holds, and where a card and the rule differ, the card holds (LR165). The whole spec of the preview is `research/round6/PREVIEW-SPEC.md`; what follows is its outline.
+
+- Step 1, the rule and the fixes. The strips with a fault go back by the three classes of LR95: 390 entries, 230 pictures to draw.
+- Step 2, the pilot moving. The four strips of `AT1` (`AT93-1` to `AT93-4`) are fixed first and made into four clips. They are a check of the animation rule on four attacks. They are not a build of the game, not Unity and not approved art.
+- Step 3, six family previews (LR213): charge, `AT2-3`; standing cone with a reverse cone, `AT3-1` with `AT18-4`; chained travel, `AT8-4`; moving ring, `AT10-2`; follow-on at the end, `AT22-5`; fake that turns real, `AT28-5`. Each uses the Round 6 moments of its strip where Round 6 changes them.
+
+The four pilot clips (STATED: the cards named; the crowd of clip 3 is a PROPOSAL):
+
+| Clip | Card | Times and reach | Floor | Crowd for that minute |
+|---|---|---|---|---|
+| `AT1-1` Hook, Boar Raider | `game-plan/ENEMIES-behaviours.md`, `#### Hook, Swarmer` | Tell 0.70 s, Cone; strike 0.10 s; recovery 0.32 s; reach 0.75 L, 55 degrees | LA1 | 15 Swarmers (`alive_min_start`, `game-plan/BALANCE.md`) |
+| `AT1-2` Breaker Charge, Siege-Breaker Ogre | `game-plan/ENEMIES-bosses.md`, `**Card B1: Breaker Charge** (Breaker)` | Tell 1.1 s, lane 1.6 L by 8 L; run 1.0 s at 8 L/s; recovery 0.7 s | LA1 | No wave: the waves stop spawning at the boss warning (`game-plan/ENEMIES-bosses.md`, `### The 3 second warning`). How many helpers is UNKNOWN; PROPOSAL none |
+| `AT1-3` Briar Snags, Briar Thrall | `game-plan/ENEMIES-behaviours.md`, `#### Briar Snags, LA2 Swarmer, Skirmisher and Splitter` | The Hook's times, then the harmless root circle | LA2 | 38 alive, a PROPOSAL for minute 2 (the lesson's minute is UNKNOWN) |
+| `AT1-4` V2 Gate Thrust, Castellan Vane | `game-plan/ENEMIES-lords.md`, `### V2. Gate Thrust, Castellan Vane` | Tell 1.05 s, lane 1.0 L by 3.5 L; strike 0.30 s in four keys of 0.075 s (LR210); plain recovery 0.92 s | LA1 courtyard (LR101) | As `AT1-2` |
+
+- Screen. The upright phone, 1179 by 2556 px, 96.4 px per L, 60 frames a second, shown scaled to fit with the scale written in a corner. Camera, zoom and floor hold still.
+- Copies of each clip: alone; in the card's crowd; in a stress crowd of 200 bodies with gems and weapon effects; one grey copy; one Reduce Motion copy; and one run with every fourth frame skipped.
+- By code (LR212): the floor, every danger mark and harmless cue from the card's numbers, the crowd, all timing and travel, the captions and the export. Bodies are cut from the strip's moments in the parts LR212 names: weapon with the hands holding it, arms, cloak or mantle, head, and wings where a body has them. None of the four pilot bodies has wings, so a pilot key is at most four parts. Torso and legs stay one piece. Where a part cannot be cut clean the key is one piece with a cross-fade of 2 frames, and the caption says so.
+- Controls: replay, half speed, one frame forward and back, pause, and a switch for each copy. Under each clip: the card's name and heading, its times, the key now shown, and whether the bodies are from before or after the Round 6 fixes.
+- Export: for each clip a CSV of frame, phase, key shown, mark progress from 0 to 1 and the offset of each layer. The eight lines of `game-plan/ENEMIES-animation.md`, section 11, are ticked from it.
+- Silent. Brandon has stated no ElevenLabs budget for this project, so no sound is generated.
+- The one question for Brandon after watching: can he tell when each attack will hit and where to ride, without reading the captions.
+- UNKNOWN until the build is measured: what a regular may drop in a crowd of 200 (LR169). The preview shows the question; it does not answer for the build.
+
+### Where the detail is
+
+| File | What it holds | Sheets | Tiles | Entries | Pictures to draw |
+|---|---|---|---|---|---|
+| `references/ROUND6-screens-run.md` | The run screens: the Round 5 sheets `UI19` to `UI31` and `UI51` to `UI54` | 15 | 44 | 157 | 98 |
+| `references/ROUND6-screens-menus.md` | The menus: the Round 5 sheets `UI32` to `UI48`, and the app icon `UI9-4` | 17 | 61 | 122 | 160 |
+| `references/ROUND6-marks.md` | The danger marks and harmless cues: the sheets `FX6`, `FX8`, `FX9` and `FX10`, and the two cues split from `FX9-3` and `FX9-6` | 5 | 26 | 26 | 0 |
+| `references/ROUND6-bodies.md` | The bodies: enemies, bosses, giants, lords, harder versions (`EN`), the ninth mount (`MO`), the lords from behind (`LB`) and the finished view (`SC`) | 58 | 123 | 124 | 118 |
+| `references/ROUND6-strips-AT1-AT29.md` | The attack strips that follow the Round 5 sheets `AT1` to `AT29` | 28 | 98 | 141 | 95 |
+| `references/ROUND6-strips-AT30-AT69.md` | The attack strips that follow the Round 5 sheets `AT30` to `AT69` | 39 | 91 | 135 | 44 |
+| `references/ROUND6-strips-AT70-AT92.md` | The attack strips that follow the Round 5 sheets `AT70` to `AT92` | 23 | 70 | 114 | 91 |
+| `references/ROUND6-plates.md` | The plates: pictures made by code that take no code of their own | 0 | 0 | 23 | 0 |
+
+- `references/ROUND6-ENTRIES.json` is the same list as data, one object for an entry: `new` (the Round 6 tile), `sheet`, `file`, `follows`, `name`, `group`, `action`, `pictures`, `device`, `pass_in`, `change`, `keep`, `test`, `source`, `cause`, `evidence`, `plate` and `after`. A plate has no `new` and no `sheet`.
+- Tools, run from the repo's root: `research/round6/tools/entry.py` (the entries of a code), `research/round6/tools/count11.py` (the counts, and that the three places agree), `research/round6/tools/clean_copy.py` (a tile's clean moments out of git), `research/round6/tools/waits.py` (the pictures that wait). The tests of the entries name the others.
+- The reports the entries came from are in `research/round6/reports/`.
+
+### Not drawn in Round 6
+
+- Waiting for Brandon's pick of a body (LR104), 18 tiles. They are sound Round 5 pictures that only show a body Round 6 draws again or edits. Attack strips, each with its body: `AT24-2` (`EN36-4`, now `EN101-1`), `AT31-3` (`EN45-2`, now `EN107-1`), `AT42-2` (`EN56-2`, now `EN114-2`), `AT43-1` (`EN56-3`, now `EN114-3`), `AT43-3` (`EN57-2`, now `EN115-2`), `AT60-3` (`EN62-2`, now `EN116-1`), `AT74-3` (`EN68-3`, now `EN120-2`), `AT75-3` (`EN69-3`, now `EN121-2`), `AT76-3` (`EN70-3`, now `EN122-3`), `AT82-3` (`EN76-3`, now `EN128-3`), `AT83-3` (`EN77-3`, now `EN129-2`), `AT92-1` (`EN94-1`, now `EN146-1`). Lords from behind: `LB5-3` (cut from `EN62-2`, now `EN116-1`), `LB7-2` (cut from `EN35-2`, now `EN100-1`), `LB7-3` (cut from `EN35-3`, now `EN100-2`), `LB8-3` (cut from `EN41-3`, now `EN104-1`). Finished views: `SC7-1` and `SC8-1`, which show bodies of lands 7 and 8 that go back. Two of the 18 still get work by code that does not redraw them: `SC8-1` its gem edge proof, and `LB7-2` its record line and its grey plate. `research/round6/tools/waits.py` finds the twelve strips and `LB5-3` from the list and the Round 5 README. It names `LB7` and `LB8` by sheet only and cannot see `SC7-1` or `SC8-1`, so those five were found by reading each sheet's record. The reference chat completes the list from its own call records and says so if it finds another.
+- The five screen sheets with no entry: `UI22`, `UI23`, `UI47`, `UI49` and `UI50`. They stand as drawn.
+- Every Round 5 tile with no entry. It stands as drawn and stays the reference.
+- Attacks seen from behind (LR188). None is drawn until Castellan Vane is playable and the play review of LR189 has been run.
+- The ending's words and the credits' names (LR103). They are Brandon's to give.
+- A separate arena floor for any lord (LR101). The six places the cards of lands 1 to 6 describe have no picture of their own; that is listed for Brandon in `PLAN.md`, `Open, for Brandon`.
+- The nine look-only mounts, the four starters, the title lettering and the other items of `PLAN.md`, `Open, for Brandon`. Nothing is drawn for them until he speaks.
+- Sound. No sound is made in Round 6.
+- No kit is written and no build chat is started. His words of about 6:13 PM MT, Nov 27, 2026 stand (`PLAN.md`).

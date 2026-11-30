@@ -27,7 +27,7 @@ From first launch to the last lord:
 7. A win opens the next level. A defeat keeps a share of the run's gold. Gold buys permanent upgrades, starter weapons, found weapons and looks; everything bought on the Upgrades screen can be refunded (section 10; prices in `BALANCE.md`; items in `GAME-PLAN-catalogue.md`).
 8. Eight new weapons are found along the way: two in the first land, then one at level 3 of lands 2 to 7. Each is lent in its level until bought (section 4; exact rules E).
 9. Each land has ten levels and its own enemies (`ENEMIES-rosters.md`, `ENEMIES-elites.md`). From land 2 each land adds one land rule (`ENEMIES-behaviours.md`). Level 10 ends with the land's lord (`ENEMIES-lords.md`), who gives a new mount and opens the next land on the world map (sections 8 and 9).
-10. The eighth lord, the Dawn Archon of Dawnreach Terrace, gives the Gryphon. Then the ending and credits play, and the whole map is open for replays, achievements and the last looks.
+10. The eighth lord, the Dawn Archon of Highdawn Terrace, gives the Gryphon. Then the ending and credits play, and the whole map is open for replays, achievements and the last looks.
 
 Where everything is:
 
@@ -61,7 +61,7 @@ The lead's rulings that win over every file are in `LEAD-RULINGS.md`.
 ## 2. One run, start to finish
 
 1. Title: Ride and a small gear, so sound, flashing and controls can be set before any fight. The device's reduce-motion setting is obeyed from the first frame. On the first launch Ride starts LA1 level 1; after that it opens the main menu, and when a run is saved the Title also offers Resume as its main action (LR28, D48; exact rules I1).
-2. Main menu (UI10, layout B, the working pick). Resume shows on the Title and the Main menu only when a run is saved (LR59; exact rules I1, I7). Level Select opens the world map (UI12-1). The player picks a land, then an open level. A panel shows the level name, its record, its featured event and the first-clear reward. The record is `Longest survived` with the time until the first clear, then a tick and `Cleared` (LR14, D57).
+2. Main menu (UI10, layout B, approved, LR123). Resume shows on the Title and the Main menu only when a run is saved (LR59; exact rules I1, I7). Level Select opens the world map (UI12-1). The player picks a land, then an open level. A panel shows the level name, its record, its featured event and the first-clear reward. The record is `Longest survived` with the time until the first clear, then a tick and `Cleared` (LR14, D57).
 3. Loadout (UI6-2): starter weapon, mount, look. Ride.
 4. The level starts at run level 1 with the starter weapon at rank 1. On a level that holds an unbought found weapon, a short banner names it as the level opens (LR23). Enemies come in waves.
 5. Gems fill the experience bar. Each fill opens the card screen (UI3-1). The fight is frozen while cards show.
@@ -332,6 +332,25 @@ Names are the spine's, kept as they are; each already names the place it now sit
 | Frost, head and breath (MU6) | Frost Breath: frosted muzzle; a short cold breath cone ahead now and then, Chill. | Rime Horns: ice horns and icicle beard; longer breath, stronger Chill. | Winter Crown: ice crown; long freezing breath that Freezes small foes. |
 | Holy, above and beside (MU6) | Halo: thin gold halo; a small heal per kill. | Wings of Light: brighter halo, small folded wings; a wing sweep beside the mount pushes small foes back. | Radiant Glory: rayed halo, wide raised wings kept clear of the rider; a flash Smites the strongest foes on screen now and then. |
 
+### Six places on every mount
+
+**PROPOSAL, approved direction from the Nov 29 Round 5 recommendations; numbers are new art tests.** Reserve six places on the clean, unmutated mount in the ridden game angle. Measure shares against `B`, the mount's projected horizontal rump-to-muzzle span in that picture, excluding the tail, horns, equipment and rider. Test the clean cut-out at 91 px full rider-and-mount height on upright phone; mark six colour-coded zones on a separate mask, not on the art. Shares apply before raster rounding: round minimum pixel sizes up. Fire and breath aim spaces can extend beyond the original cut-out on a padded canvas.
+
+| Line | Its place and clearance |
+|---|---|
+| Fire | Lower legs, paws/hooves and ground behind. Keep the two nearer limb ends separately traceable, with at least `0.12 B` distal length each clear of armour and cloth; do not mask the other feet where the pose shows them. Reserve a clear ground lane `0.35 B` to the rear along the foot plane; a tail or cape may cross above it but not at the trail anchor. |
+| Storm | Rear nape, crest/ruff/bristle or back ridge, and tail. Leave one strip `0.16 B` along the natural ridge and `0.05 B` across, plus `0.06 B` of recognizable free tail length. No electricity attachment on the forehead, anatomical antlers, horn tips or saddlecloth; reserve those spaces separately. |
+| Steel | Front sternum/breast and high rump/outer flank, below the cloth rim and separate from the Holy shoulder root. One clear patch at each, at least `0.15 B × 0.09 B`; armour may grow there, not cover the Blight window or Fire feet. |
+| Blight | A single exposed mid-to-lower barrel/flank patch at least `0.20 B × 0.12 B`, not on tack, wings or rider. The whole existing coat may change, but at least this patch must remain visible after Steel and Holy are layered; avoid Storm's ridge and tail. |
+| Frost | Muzzle, brow and forward breath. Keep `0.12 B` of visible muzzle/cheek and a clear `0.14 B × 0.10 B` pocket immediately forward/above the brow, separate from the lance, antler beams and Holy. The muzzle projects at least `0.25 B` of open breath direction ahead; no weapon tip, tack or body crosses that lane. Frost may coat existing horns/antlers (no second pair); the crown must still show as a separate attachment. |
+| Holy | Leading shoulder socket and air above/outboard of it. Keep a `0.12 B × 0.10 B` near-side shoulder root and a clear `0.18 B × 0.10 B` halo pocket, on the mount side of rider, distinct from Frost and not drawn on rider, cloak or lance. Allow one wing to project to each side; an occluded far root is tagged on the mount, never on the rider. On the Gryphon use its own two folded wings, not a second pair. |
+
+**PROPOSAL, White Hart second take (MO15-1).** Preserve the white base coat, thin branching outer antler profile, pose, tack design and the KN1 rider with unchanged cape, lance and angle. Open the small gap on the forward side of the brow under the unchanged lance by lifting/spreading the low inner tines away from the forehead; keep both outside forks. Confine any secondary change to shifting a tack edge or exposing a natural rim of nape hair so each test patch stays available. Place the Holy air pocket above the leading shoulder on the rider side of the neck, apart from the forehead pocket and the antlers; route the near wing from the upper shoulder, not the rider's back. Do not paint a mutation in this take.
+
+**MEASURED baseline and PROPOSAL retake gate.** Original White Hart's minimum distance is `0.417` at 91 px and `0.411` at 76 px against the eight existing mounts (one minus mask intersection-over-union, centre the alpha bounds at equal full rig height, preserve aspect, threshold coverage at 50%). The second take must be at least `0.400` from each of the eight at both heights; mean two-way nearest-contour distance divided by height at least `0.035`; IoU to the original Hart at least `0.88`. Both original outside antler forks must still read; check them at 91 px without paint. Run `research/round6/tools/mount_proof.py check-shape` on the clean alpha cut-out and tick the six separate, ruler-checked zones. Failure of one test is failure of this take, not approval to add another generator call.
+
+**Basis:** This separates the locations shown in the 18 ranks above and in MU5 to MU10. [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-colour-alone/) supports using cues other than colour; it does not specify our geometric thresholds. Comparable mutation clearances are UNKNOWN from the official [Vampire Survivors](https://poncle.games/vampire-survivors) and [Survivor.io](https://www.habby.com/game/detail/survivor) pages.
+
 ### Stacking and limits (D31)
 
 - All lines stack (HIS above). All show at once, each on its own part of the animal: a working pick, asked once he has seen the stacked pictures (MU8; D30; section 14).
@@ -345,7 +364,8 @@ Names are the spine's, kept as they are; each already names the place it now sit
 
 - Storm uses the bear's ruff (yellow-gold, not white), the drake's spine ridge, the gryphon's crest feathers or the boar's bristles, plus the tail.
 - Holy on the gryphon lights its own wings and adds no second pair.
-- The ninth mount's candidates are drawn with feet, head, hide and back for the six lines to show on (LR72).
+- Use the six reserved places above for every mount; four general body zones in the original LR72 brief are not enough. Show place and legibility in a separate check, not by painting the six lines onto a clean base picture.
+- White Hart (MO15-1) uses its neck crest and tail for Storm and leaves feet, brow, muzzle, flank, breast, rump and leading shoulder clear for the six lines once its second take passes (LR111).
 
 ### Second ideas (MU10), noted, not used
 
@@ -365,7 +385,7 @@ All mounts are cosmetic with the same stats (spine, D32). The mount shown in a r
 | Sabre Cat | Beat the Pharaoh of Dust, LA4 | MO9-3 |
 | War Bear, ivory | Beat the Winter Sovereign, LA5 | MO5-3 |
 | Wingless Drake, ember red | Beat the Ashen Monarch, LA6 | MO14-2 |
-| The ninth mount | Beat the Gloaming Queen, LA7 | Brandon picks from six drawn candidates (LR72; working names White Hart, Moon Hare, Glade Strider, Thorn Beetle, Dusk Unicorn, Gloam Fox) |
+| White Hart (working name) | Beat the Gloaming Queen, LA7 | MO15-1; the second take replaces the reference only when it passes and is picked, with the six clear places in section 7 (LR111) |
 | Gryphon, pale grey | Beat the Dawn Archon, LA8 | MO12-3 |
 
 - The Gryphon rides on the ground with wings folded; same stats as the rest.
@@ -374,7 +394,7 @@ All mounts are cosmetic with the same stats (spine, D32). The mount shown in a r
 
 ### The Stable (UI8-1)
 
-- Shows the nine mounts; locked ones as dark shapes with a tooltip naming the lord who gives it.
+- Shows the nine named mounts, including White Hart for Land 7; locked ones as dark shapes with a tooltip naming the lord who gives it.
 - Pick the mount for the next run. Preview any mutation line and stage on it.
 - Pick a horse cloth colour (CO8).
 - UI8-1 shows the old mutations: redraw.
@@ -392,7 +412,7 @@ All mounts are cosmetic with the same stats (spine, D32). The mount shown in a r
 | LA5 | Frostpeak Pass | The Winter Sovereign | Shatter Shards |
 | LA6 | Ashen Citadel | The Ashen Monarch | Cinder Fall |
 | LA7 | Gloaming Glade | The Gloaming Queen | Fae Glamour |
-| LA8 | Dawnreach Terrace | The Dawn Archon, the last lord | Geometric Formation |
+| LA8 | Highdawn Terrace | The Dawn Archon, the last lord | Geometric Formation |
 
 - The order is the spine's: the two new lands come last (LR20).
 - Each land from 2 to 8 has one land rule, taught on levels 1 to 3 one role at a time; no two lands share one. The rules, their cards and the test each must pass belong to the behaviours file (LR42, LR46). Which class word a role has is the behaviours file's (LR43).
@@ -416,8 +436,8 @@ Every level differs from its neighbours in map shape, enemy set, featured event 
 | Level | Map shape | Featured event on the level panel |
 |---|---|---|
 | 1 | Open Field | The land's first new role (land rule lesson 1) |
-| 2 | Open Field | Land rule lesson 2 |
-| 3 | Walled Courtyard | Land rule lesson 3; in LA2 to LA7 the found weapon |
+| 2 | Open Field | Land rule lesson 2 (LA2 to LA8; in LA1 the panel shows no featured event, LR129) |
+| 3 | Walled Courtyard | Land rule lesson 3 (LA2 to LA8; in LA1 no featured event, LR129); in LA2 to LA7 the found weapon |
 | 4 | Open Field | Ring or wall |
 | 5 | Bridge | Stampede lane (in LA1 the Crow Sweep, and Pyre Nova found) |
 | 6 | Walled Courtyard | Gold runner (the Plunderer's first level) |
@@ -470,7 +490,7 @@ HIS: "I agree with your recommendations. Sounds great" (Nov 27, about 6:23 PM).
 
 ### The Store (UI16, layout B)
 
-HIS (message 37): "I might prefer a layout B". Layout B is the working pick (D40).
+Layout B is the Store (D40; Project Planner's Round 5 recommendation, approved as part of the report on Nov 29). UI40 is the reference; UI16-1 is comparison art only, not a shop or a route to the Stable or Codex.
 
 - Six tabs, in this order: Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth (LR7, D40; exact rules I8). UI16-2 draws the first five; Horse Cloth is to be drawn. Mounts are not sold (D32).
 - Every item by name, with its sheet and how it opens, is `GAME-PLAN-catalogue.md`'s list; every price is `BALANCE.md`'s.
@@ -482,8 +502,8 @@ HIS (message 37): "I might prefer a layout B". Layout B is the working pick (D40
 
 Store rules (D41):
 
-- Every price shown up front. No random buys. Owned items read OWNED; achievement items read ACHIEVEMENT with the task and the count so far.
-- A turning plinth previews the look. The button reads BUY, with the coin and the price beside it, not EXCHANGE (LR5). A locked weapon can also be bought where the player meets it, in Loadout, with the same confirm box (LR5). A found weapon's confirm says it joins the cards of every run and is not a starter (exact rules E5).
+- Every price shown up front. No random buys. Owned items read OWNED; achievement items read ACHIEVEMENT with the task and the count so far. When a locked item is focused, its name and the reason replace the action in the same detail area; a lord lock names the lord, and an achievement lock gives the actual task as well as its progress. These items have no active price.
+- A turning plinth previews the look. The fixed action area names the selected item and keeps BUY, coin and price together, not EXCHANGE (LR5). The unowned purchasable starters in Loadout show coin plus price; choosing one opens the same confirm without equipping it. The separate Found weapons section has its own BUY; buying a found weapon adds it to future run cards, never the starter picker (exact rules E5). Use the same named item, icon, price and wallet check in Store and Loadout.
 - No interface skins, kill effects, trails or pets.
 
 ### Earned only by play
@@ -591,18 +611,32 @@ Every setting with its default, what Reduce Motion changes, the two colour sets 
 
 HIS (Nov 27, about 7:20 PM): "I'll go with your recommendations on pretty much everything here". So this list holds only what is truly his (LR37).
 
+Brought up to date on Nov 29, 2026, after Round 5. HIS (Nov 29, about 3:48 PM MT, after reading Project Planner's nine recommendations on Round 5, `research/round6/ROUND5-DECISIONS.md`): "Looks great to me! Let's get to work on this". That sentence approved the nine as a whole. He chose no detail of them. Every detail is a PROPOSAL of Project Planner's (LR95 to LR221) and his to change. The nine are listed in `PLAN.md`, under What the sentence approved.
+
 What only he can decide:
 
-- The ninth mount, land 7's animal, from six drawn candidates (LR72).
-- The main menu layout, A or B (B is the working pick, LR15).
-- The danger marks, to be shown to him (LR17).
+- Round 6, once he has seen it.
 - Whether the knight is the only playable character. HIS (Nov 27, 2026, `PLAN.md`, What is built): "playable characters I don't really have many in mind".
 - Whether there is a fifth starting weapon. HIS (Nov 27, about 4:43 PM): "I think we should have like four or five of those"; and it is not a spell, HIS (about 7:20 PM): "I actually don't think we should have a magic weapon to start with".
-- The moving mock.
-- The repo rename.
+- A moving preview of the chest opening and the evolution.
+- The repo rename. PROPOSAL: `Dusk-Knight`. It waits for his word.
 - The reference chat's title.
-- The title lettering.
-- The size of the play view. Round 5 draws the same scene at three sizes side by side (`SCREENS-run.md`, Screen 26; `BALANCE-feel.md`, section 1). The middle one, `view_area_L2` 324, is the working pick, and every number in the plan is written for it.
+- The title lettering (`UI32`). PROPOSAL: the lettering of `UI32-1` to `UI32-3` stays in the game, and a separate logo is made for the store page.
+- The export of the app icon. HIS (Nov 28, about 2:33 PM MT): "UI9-4 is my pick for the icon". PROPOSAL (LR159): before any export, `UI9-4` is edited once into a plain square without rounded corners.
+- The ending's words and the names in the credits (LR103).
+
+Settled by his own words on Nov 29:
+
+- The size of the play view. HIS (Nov 29, about 12:24 PM MT, in the reference chat): "Pick the Recommended view size for the Round 5 run screens". Recommended is the middle of the three sizes drawn side by side in Round 5 (`SCREENS-run.md`, Screen 26; `BALANCE-feel.md`, section 1): `view_area_L2` 324. Every number in the plan is written for it.
+
+No longer open choices. Each is a PROPOSAL of Project Planner's, part of the nine recommendations that his sentence of about 3:48 PM MT, Nov 29 approved as a whole. He chose no detail of them, and each is his to change:
+
+- The ninth mount: the White Hart, `MO15-1`, with one second take (LR111 to LR117).
+- The main menu layout: B, `UI33` (LR123 to LR125).
+- The Store layout: B, `UI40` (LR118 to LR122).
+- The danger marks: the shapes and what they mean are kept, the paint changes, and `FX9-3` and `FX9-6` are each split in two (LR160 to LR164, after LR17).
+- The moving preview of attacks: the four `AT1` pilot strips, then six previews, one for each of six attack families (LR95 to LR97, LR165 to LR169 and LR210 to LR221; `ENEMIES-animation.md`).
+- Eight working names (LR110).
 
 Before a kit is built:
 
@@ -628,13 +662,12 @@ Working picks made for him, which he can overrule:
 - Three phases for every lord (LR41).
 - The opening bonus (LR44).
 - One land rule per land (LR42).
-- Store layout B (D40).
 - The Revive bought once and kept, a whole second life in any fight, with lands 4 to 8 tuned for the rider who owns it (LR21, LR87).
 - The found-weapon schedule: two in land 1, one at level 3 of lands 2 to 7, none in land 8 (LR23).
-- The working names of lands 7 and 8: Gloaming Glade and Dawnreach Terrace.
+- The working names of lands 7 and 8: Gloaming Glade and Highdawn Terrace (Dawnreach Terrace until Nov 29, 2026; LR110).
 - Which lord gives which mount (section 8).
 - English only in the browser build (LR36).
-- The ninth mount's six candidates (LR72); he picks the one.
+- White Hart as Land 7's mount and working name, low risk and not cleared (LR72, LR111; MO15-1 until its second take passes).
 - Every mutation line shown at once, not at most three (D30).
 
 Run length and slot counts are settings he judges at the play review, not questions asked now (LR37).
@@ -684,14 +717,14 @@ One line per decision. VS is Vampire Survivors; S.io is Survivor.io. Links were 
 | D37 | Gold from props, carriers, chests, bonuses | Coin bags from light sources; chest gold ([VS wiki, Pickups](https://vampire.survivors.wiki/w/Pickups), [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)) | Gold from kills and from surviving, coins and sacks from crates, a lump sum in chests ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)) | Props, the Plunderer's pile, chests, bonuses; not every kill | VS model, not S.io's per-kill gold. Gold that drops at chosen places keeps a detour worth taking, and the screen is not littered with coins. |
 | D38 | Permanent upgrades | 27 PowerUps, ranks 1 to 10; refund returns all gold, with small rounding exceptions (found by the auditor) ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps)) | Evolve nodes cost gold, and the number of upgrades is limited by Adventure Level ([MedievalFun guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/); [MedievalFun Evolve screenshot](https://medievalfun.com/wp-content/uploads/2023/04/Evolve-upgrades-and-Adventure-level.jpg), found by the auditor); special nodes use another currency (auditor); refunds UNKNOWN | Ten stat kinds, five ranks, bought with gold, all open from the start; the three single purchases; free full refund of all of it (LR61) | VS's free refund and gold price. No S.io-style Adventure Level gate, since Dusk Knight has no account level, so a stuck player can always buy power. |
 | D39 | Starters bought with gold | Characters bring their own starting weapon (repo line 133) | The equipped weapon gives the first skill ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/)) | Greatsword free; three bought | Spine. The first purchases change how a run opens. |
-| D40 | Store layout B and tabs | UNKNOWN | UNKNOWN | Six tabs: Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth (LR7) | Layout B is the working pick; Brandon's words are tentative: "I might prefer a layout B" (message 37). |
+| D40 | Store layout B and tabs | Selected item and Buy together below the PowerUp grid ([PowerUps wiki](https://vampire.survivors.wiki/w/PowerUps); [Recovery purchase screenshot](https://www.setreadygame.com/wp-content/uploads/2022/03/Recovery-Powerup-1024x638.jpg)) | Stock and purchase actions together in the shop ([Survivor.io guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/)) | Six tabs: Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth (LR7) | Project Planner's Round 5 recommendation was approved with the report on Nov 29. B is the Store; A is comparison only. Screen sizes and the fixed action are in SCREENS-menus, Round 6 Store, Loadout and prompts. |
 | D41 | Prices up front, no random buys, no ads | Phone version: ads only as an after-run offer, no pop-ups (research/systems/ui_ux_menu_researcher.md, line 124) | Ad-unlocked chests, gem packages, daily free crates ([Pocket Gamer](https://pocketgamer.io/tips-and-tricks/)) | Gold only, fixed prices, no ads | Spine: free with gold only. The player is never asked to watch or pay, which S.io asks; close to VS's after-run offer, with none at all. |
 | D42 | Codex: Armoury and Bestiary | Collection marks unknown items with a question mark ([VS wiki, Collection](https://vampire.survivors.wiki/w/Collection)); Bestiary shows kills, unseen entries hidden, a description, then HP and stats ([VS wiki, Bestiary](https://vampire.survivors.wiki/w/Bestiary)); recipes sit in a separate Grim Grimoire (found by the auditor; [VS wiki, Grim Grimoire](https://vampire.survivors.wiki/w/Grim_Grimoire)) | A comparable in-game bestiary with recipes is UNKNOWN | Dark shapes with a hint; paintings; lore, then stats, kills and lands; recipes on the weapon's own entry, linked from the relic | VS model. The one change: the recipe sits on the item's own entry, from both sides, so there is one place to look. |
 | D43 | Achievements give looks; full list | Achievements, shown as Unlocks, open characters, items and stages; tasks read as short deeds with the number in them: `Get King Bible to Level 4.`, `Survive 5 minutes with Pasqualina.`, `Defeat a total of 3000 Skeletons.` Whether live progress shows is not stated (UNKNOWN) ([VS wiki, Unlocks](https://vampire.survivors.wiki/w/Unlocks)) | Milestones grant currencies or open systems (repo line 104) | Achievements pay only the prestige sets and the special dyes (the list is `GAME-PLAN-catalogue.md`'s); tasks in VS's wording; each shows its count on its row, its reward tile and Results | VS's wording, narrowed to looks so no stat or weapon waits on a side task. Showing the count everywhere goes past VS, so a player always knows how far he is. |
 | D44 | HUD contents | Kill count top right beside gold; a short health bar under the character ([survivorslikes UI walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Game Design Lab UI](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/), from SCREENS-run.md DR-3, DR-4) | Pause left, clock centre, gold and kills right, health under the survivor, no build rows on the field; skills on pause ([S.io HUD capture](https://dumbgamelab.com/ref/img/survivor-io/first-run.t.webp), found by the auditor) | What Brandon passed, plus kill count, thin health bar under the mount (setting hides it), rank pips, Ready mark (LR10, LR35) | Halls of Torment shows kills and numeric health ([survivorslikes](https://survivorslikes.com/videogame/halls-of-torment/)). The two rows stay on the field, unlike S.io, because the pips and the Ready mark tell the player when the next chest matters; the phone layout is checked with a full build so tells, the mount and the boss bar stay readable. |
 | D45 | Five elites per level, three schedules | UNKNOWN | Five elites per chapter on both 8 and 15 minute maps, at different times ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys), found by the auditor); minibosses with a red aura ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)) | Five at fixed clock times in three schedules (levels 1 and 2, levels 3 to 9, level 10; `elite_times_s` in `BALANCE.md`), a thin steady gold rim with a dark outer line (LR70, EN11, EN27); the first chest on LA1 level 1 is a target, not a clock promise | S.io count, ROUND3-DECISIONS. Spaced chest moments between bosses; the schedule changes with the boss count so no elite lands just before a boss. |
 | D46 | Six status effects | Concrete examples: Clock Lancet freezes; bosses resist or are immune to freeze ([VS wiki, Freeze](https://vampire.survivors.wiki/w/Freeze)); a general one-per-element rule is UNKNOWN | Concrete examples: Forcefield slows, the bat bleeds (search excerpts, [WhatIfGaming](https://whatifgaming.com/survivor-io-tier-list-best-weapons-and-skills/)); a general rule is UNKNOWN | One status per element, each with source, rank, length, stacking, boss rule and icon in the status table | A build reads at a glance: one element, one mark (weapons_relics_mutations_v2.md). Bosses taking freeze at half follows VS's boss resistance and keeps boss fights from being frozen flat. |
-| D47 | Main menu layout B, working pick (LR15) | Basic PC menu: Start, then Collection, Power Up, Unlocks, Credits, gold and Options at the top ([VS menu screenshot](https://vampire.survivors.wiki/images/Main_menu_-_basic.png), found by the auditor) | Portrait lobby with Start on the chapter, and tabs Shop, Equipment, Battle, Trials, Evolve; some tabs locked on a fresh account ([S.io lobby](https://dumbgamelab.com/ref/img/survivor-io/lobby.t.webp), found by the auditor) | UI10-3; Resume only with a saved run; locked entries show with a lock | Spine pick. Resume first when it exists, so a phone player is back in one tap; locks as in S.io tell the player what comes next. |
+| D47 | Main menu layout B, approved (LR123; was the working pick, LR15) | Basic PC menu: Start, then Collection, Power Up, Unlocks, Credits, gold and Options at the top ([VS menu screenshot](https://vampire.survivors.wiki/images/Main_menu_-_basic.png), found by the auditor) | Portrait lobby with Start on the chapter, and tabs Shop, Equipment, Battle, Trials, Evolve; some tabs locked on a fresh account ([S.io lobby](https://dumbgamelab.com/ref/img/survivor-io/lobby.t.webp), found by the auditor) | UI10-3; Resume only with a saved run; locked entries show with a lock | Spine pick. Resume first when it exists, so a phone player is back in one tap; locks as in S.io tell the player what comes next. |
 | D48 | First launch: Ride and gear, then straight in | Home, then Start, then the character pick; the stage pick is skipped until a second stage opens ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages)) | Fresh account goes into a first run with locked tabs (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)) | Title with Ride and a gear; first Ride starts LA1 level 1; reduce motion read from the first frame (LR28) | Dusk Knight has one knight, so the first tap is play, and a player who needs sound, flashing or controls set can do it before any fight. |
 | D49 | Comfort settings | Damage numbers, flashing effects, screen shake options ([VS wiki, Options](https://vampire.survivors.wiki/w/Options)) | Sound and music, vibration, effects, damage numbers, joystick and quality on the panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)) | Those plus effect brightness, text size, colour-safe marks | About 1 in 12 men have a colour vision deficiency (research/systems/ui_ux_menu_researcher.md, line 93). Settings named as seen, not as a full list of either game's. |
 | D50 | Blood on, with an off switch | `Disable blood` option ([VS wiki, Options](https://vampire.survivors.wiki/w/Options)) | No blood option on the settings panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); elsewhere UNKNOWN | On by default, Off turns sprays to dust with the same signal | Mature tone (spine); the switch as in VS. |

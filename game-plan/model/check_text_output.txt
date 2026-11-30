@@ -1,6 +1,6 @@
-Placeholders declared: 41
-Keys with text: 686; rank card keys: 72; total keys: 758
-Tightest five strings (lines used / lines allowed): run.victory.title 1/1; run.victory.next 1/1; run.teach.ride 1/1; run.teach.first_chest 2/2; run.teach.first_card_tools 2/2
+Placeholders declared: 48
+Keys with text: 708; rank card keys: 72; total keys: 780
+Tightest five strings (lines used / lines allowed): run.victory.title 1/1; run.victory.next 1/1; run.teach.ride 1/1; run.teach.first_chest 2/2; run.teach.first_card 1/1
 Weapon settings in the weapons file closing table: 312
 Rank card bodies checked: 72 (18 weapons x ranks 2 to 5 = 72 expected)
 Existing Bestiary entries checked: 104 (104 expected), longest 8 lines of 8

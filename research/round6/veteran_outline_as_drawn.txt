@@ -1,0 +1,17 @@
+Record of the first measure (outline_diff against 0.22), kept for history. The live test is part against 0.035: research/round6/tools/veteran_check.py and LR201.
+EN92-1 | outline_diff 0.134  added 0.070  lost 0.074  align centre  line 0.22  FAIL
+EN92-2 take 2 | outline_diff 0.091  added 0.082  lost 0.016  align centre  line 0.22  FAIL
+EN92-3 | outline_diff 0.058  added 0.054  lost 0.007  align centre  line 0.22  FAIL
+EN92-4 | outline_diff 0.165  added 0.134  lost 0.053  align feet  line 0.22  FAIL
+EN92-5 | outline_diff 0.236  added 0.203  lost 0.081  align centre  line 0.22  PASS
+EN92-6 | outline_diff 0.154  added 0.131  lost 0.043  align centre  line 0.22  FAIL
+EN93-1 | outline_diff 0.031  added 0.030  lost 0.002  align centre  line 0.22  FAIL
+EN93-2 | outline_diff 0.171  added 0.113  lost 0.077  align centre  line 0.22  FAIL
+EN93-3 | outline_diff 0.078  added 0.071  lost 0.013  align centre  line 0.22  FAIL
+EN93-4 | outline_diff 0.421  added 0.203  lost 0.303  align centre  line 0.22  FAIL
+EN93-5 | outline_diff 0.268  added 0.245  lost 0.088  align centre  line 0.22  PASS
+EN93-6 take 2 | outline_diff 0.386  added 0.279  lost 0.214  align centre  line 0.22  PASS
+EN94-1 | outline_diff 0.084  added 0.073  lost 0.017  align centre  line 0.22  FAIL
+EN94-2 | outline_diff 0.048  added 0.039  lost 0.011  align centre  line 0.22  FAIL
+EN94-3 | outline_diff 0.094  added 0.062  lost 0.038  align centre  line 0.22  FAIL
+EN94-4 | outline_diff 0.039  added 0.030  lost 0.010  align centre  line 0.22  FAIL

@@ -347,6 +347,7 @@ Not adaptive. The director never reads the rider's health, ranks or wealth. Vamp
 |---|---|
 | Gem values (`xp_<class>`) | Fodder 1, Light 2, Medium 4, Heavy 8, elite 30; bosses and lords pay once (below) |
 | Gem colours (`gem_tier_breaks`) | blue up to 2, green up to 9, red 10 or more, as Vampire Survivors ([Experience Gem](https://vampire.survivors.wiki/w/Experience_Gem)) |
+| Gem edge (`gem_edge_px`, `gem_edge_rgb`) | every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects ([Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6) |
 | Merge (`gem_merge_over`) | over 400 gems on the ground, new ones merge into one red gem, as Vampire Survivors |
 | Experience curve (`experience_curve`) | XP for the next level from level n: `xp_first + xp_step x (n - 1) + floor(xp_curve x (n - 1)^2)`, with 8, 10 and 0.6 (`xp_first` 8, LR88) |
 | Base pickup share (model only) | 85% of gems collected at no upgrades |
@@ -946,6 +947,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `skip_xp_share` | 0.10 | Skip pays this share of the experience that the level which earned the shown hand cost (the exact-rules file's C5 wording). Replaces `skip_experience`. |
 | `experience_curve`: `xp_first`, `xp_step`, `xp_curve` | 8, 10, 0.6 | Experience curve; `xp_first` 8 puts the first card at 11 s, inside the 8 to 17 s target (LR88). |
 | `gem_tier_breaks` | 2, 9 | Blue up to 2, green up to 9, red above (not modelled). |
+| `gem_edge_px`, `gem_edge_rgb` | 3, #141018 | The gem's dark outer edge in upright-phone device px, and its colour; the edge ring reaches 3:1 against every land floor (art only, not modelled). |
 | `gem_merge_over` | 400 | The gem merge count: gems on the ground before new ones merge into one red gem (not modelled). |
 | `hp_clock_growth` | 0.70 | How much tougher enemies are at the end of the clock than at its start. |
 | `level_hp_step`, `land_hp_step` | 0.09, 0.15 | Enemy health growth per level and per land. |
@@ -1073,6 +1075,7 @@ The model uses the same names in capitals (for example `hp_fodder` is `HP_FODDER
 | `touch_stick_deadzone`, `gamepad_deadzone`, comfort defaults | `game-plan/BALANCE-feel.md` | Owner the feel file (and `GAME-PLAN-settings.md` for the switches); no value here. |
 | `boss_entry_min_L`, `boss_reach_margin_s`, `boss_arena_slide_keep_inside_L` | 4, 0.3, 2 | Bosses file: entry distance, reach margin, arena slide (not modelled). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `boss_tell_pose_every_s`, `boss_tell_pose_min`, `boss_max_still_s`, `boss_leading_edge_L` | 0.35, 3, 0.25, 1 | Bosses file: poses per tell, longest still hold, leading edge (LR39). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it (`boss_leading_edge_L` is also listed in `BALANCE-feel.md`). |
+| `boss_entry_key_s`, `boss_flinch_s` | 0.25, 0.18 | Bosses file: seconds per entry key and the flinch (LR108). Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `marksman.wall.fan_deg`, `marksman.wall.slots`, `marksman.wall.gap_L` | 120, 12, 1.6 | Bosses file: the Marksman's wall. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `breaker.quake.gap_offset_deg`, `skylord.cross.angle_deg` | 90, 90 | Bosses file. Mirror: the owner is `ENEMIES-bosses.md`, and the value matches it. |
 | `warchief.standard_topple_share` | 0.06 | Share of the Skull-Banner Warchief's health the standard must take before it topples. This file owns it; the Keep card reads it from here. Not modelled. |
@@ -1243,40 +1246,40 @@ Each card file in `game-plan/boss-cards/` owns the meaning of its settings; this
 | 7 Gloaming Glade | `deathshead.lost_open_s` | 2.0 s |
 | 7 Gloaming Glade | `herald.stilt_gap_L` | 1.2 L |
 | 7 Gloaming Glade | `herald.topple_open_s` | 2.0 s |
-| 7 Gloaming Glade | `hobking.shadow_length_L` | 3.0 L |
-| 7 Gloaming Glade | `hobking.shadow_s` | 3.0 s |
-| 7 Gloaming Glade | `hobking.pinned_open_s` | 2.0 s |
-| 7 Gloaming Glade | `hobking.unreachable_max_s` | 0 |
-| 7 Gloaming Glade | `hobking.spill.pouches` | 1 |
-| 7 Gloaming Glade | `hobking.spill.coins` | 5 |
-| 7 Gloaming Glade | `hobking.coffer_thump.coins` | 5 |
-| 8 Dawnreach Terrace | `breaker.quake.gaps` | four, 40 deg each, on the compass points |
-| 8 Dawnreach Terrace | `colossus.drum_life_s` | 8.0 s |
-| 8 Dawnreach Terrace | `colossus.drum_roll_speed_L_s` | 3.2 |
-| 8 Dawnreach Terrace | `colossus.drum_stagger_open_s` | 1.8 s |
-| 8 Dawnreach Terrace | `marksman.fan.angle_deg` | 180 |
-| 8 Dawnreach Terrace | `marksman.burst.aim` | nearest compass bearing |
-| 8 Dawnreach Terrace | `arbiter.bearing_tolerance_L` | 0.45 L |
-| 8 Dawnreach Terrace | `arbiter.realign_s` | 0.9 s |
-| 8 Dawnreach Terrace | `arbiter.jam_open_s` | 2.0 s |
-| 8 Dawnreach Terrace | `bombardier.fuse_roll.return_leg` | haul-back |
-| 8 Dawnreach Terrace | `thurifer.haul_tell_s` | 0.9 s |
-| 8 Dawnreach Terrace | `bombardier.powder_ring.orientation` | compass (north, east, south, west) |
-| 8 Dawnreach Terrace | `thurifer.snag_open_s` | 2.0 s |
-| 8 Dawnreach Terrace | `skylord.swoop.aim` | the next clockwise diameter |
-| 8 Dawnreach Terrace | `seraph.dive_step_deg` | 45 |
-| 8 Dawnreach Terrace | `skylord.cross.aim` | the next clockwise diameter and the one 90 deg on |
-| 8 Dawnreach Terrace | `seraph.guard_range_L` | 1.2 L |
-| 8 Dawnreach Terrace | `seraph.reach_open_s` | 2.0 s |
-| 8 Dawnreach Terrace | `hierarch.square_L` | 3.0 L |
-| 8 Dawnreach Terrace | `hierarch.align_every_s` | 5.0 s |
-| 8 Dawnreach Terrace | `hierarch.inside_L` | 1.5 L |
-| 8 Dawnreach Terrace | `hierarch.broken_open_s` | 2.0 s |
-| 8 Dawnreach Terrace | `chariot.tilt_open_s` | 2.0 s |
-| 8 Dawnreach Terrace | `chariot.unreachable_max_s` | 0 |
-| 8 Dawnreach Terrace | `chariot.spill.pouches` | 1 |
-| 8 Dawnreach Terrace | `chariot.spill.coins` | 5 |
-| 8 Dawnreach Terrace | `chariot.lid_slam.coins` | 5 |
+| 7 Gloaming Glade | `horsethief.shadow_length_L` | 3.0 L |
+| 7 Gloaming Glade | `horsethief.shadow_s` | 3.0 s |
+| 7 Gloaming Glade | `horsethief.pinned_open_s` | 2.0 s |
+| 7 Gloaming Glade | `horsethief.unreachable_max_s` | 0 |
+| 7 Gloaming Glade | `horsethief.spill.pouches` | 1 |
+| 7 Gloaming Glade | `horsethief.spill.coins` | 5 |
+| 7 Gloaming Glade | `horsethief.coffer_thump.coins` | 5 |
+| 8 Highdawn Terrace | `breaker.quake.gaps` | four, 40 deg each, on the compass points |
+| 8 Highdawn Terrace | `titan.drum_life_s` | 8.0 s |
+| 8 Highdawn Terrace | `titan.drum_roll_speed_L_s` | 3.2 |
+| 8 Highdawn Terrace | `titan.drum_stagger_open_s` | 1.8 s |
+| 8 Highdawn Terrace | `marksman.fan.angle_deg` | 180 |
+| 8 Highdawn Terrace | `marksman.burst.aim` | nearest compass bearing |
+| 8 Highdawn Terrace | `arbiter.bearing_tolerance_L` | 0.45 L |
+| 8 Highdawn Terrace | `arbiter.realign_s` | 0.9 s |
+| 8 Highdawn Terrace | `arbiter.jam_open_s` | 2.0 s |
+| 8 Highdawn Terrace | `bombardier.fuse_roll.return_leg` | haul-back |
+| 8 Highdawn Terrace | `chainbearer.haul_tell_s` | 0.9 s |
+| 8 Highdawn Terrace | `bombardier.powder_ring.orientation` | compass (north, east, south, west) |
+| 8 Highdawn Terrace | `chainbearer.snag_open_s` | 2.0 s |
+| 8 Highdawn Terrace | `skylord.swoop.aim` | the next clockwise diameter |
+| 8 Highdawn Terrace | `seraph.dive_step_deg` | 45 |
+| 8 Highdawn Terrace | `skylord.cross.aim` | the next clockwise diameter and the one 90 deg on |
+| 8 Highdawn Terrace | `seraph.guard_range_L` | 1.2 L |
+| 8 Highdawn Terrace | `seraph.reach_open_s` | 2.0 s |
+| 8 Highdawn Terrace | `hierarch.square_L` | 3.0 L |
+| 8 Highdawn Terrace | `hierarch.align_every_s` | 5.0 s |
+| 8 Highdawn Terrace | `hierarch.inside_L` | 1.5 L |
+| 8 Highdawn Terrace | `hierarch.broken_open_s` | 2.0 s |
+| 8 Highdawn Terrace | `chariot.tilt_open_s` | 2.0 s |
+| 8 Highdawn Terrace | `chariot.unreachable_max_s` | 0 |
+| 8 Highdawn Terrace | `chariot.spill.pouches` | 1 |
+| 8 Highdawn Terrace | `chariot.spill.coins` | 5 |
+| 8 Highdawn Terrace | `chariot.lid_slam.coins` | 5 |
 
 ## Decision records
 

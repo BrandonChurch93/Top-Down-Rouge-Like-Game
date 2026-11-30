@@ -1,0 +1,25 @@
+rear,front_path,rear_path,landmark_note
+LB1-1,465:130 473:567 411:700 326:1000,473:148 545:550 309:731 290:1000,Plume and belt to grounded boot; belt partly under rear mantle
+LB1-2,774:35 748:537 559:701 386:1000,331:23 350:476 565:739 666:1000,Crest to lowest boot; screen side of marked boot flips
+LB1-3,607:0 418:425 395:651 084:1000,561:0 401:395 242:727 091:1000,Bare head to planted boot; follow the bent silhouette of the lunge
+LB2-1,780:0 496:520 286:748 245:1000,714:0 546:520 605:750 647:1000,Antler tip and lowest boot; estimate hip under leafy mantle
+LB2-2,716:0 540:522 413:748 344:1000,622:0 655:544 758:716 789:892,Use planted boot rather than trailing roots; estimate hip under mantle
+LB2-3,691:0 350:585 211:742 109:1000,746:0 606:523 673:745 642:1000,Antler tips to lowest boot; front nod and rear raised crown differ
+LB3-1,647:60 631:648 467:838 397:1000,408:155 431:552 697:833 773:1000,Do not use anchor or raised arm; rear knee estimated under cape
+LB3-2,737:8 651:520 549:701 380:1000,505:50 510:544 524:755 487:985,Crown and pelvis to lowest foot; rear ankle is below the bent knee
+LB3-3,668:0 612:423 476:648 415:1000,578:0 516:515 600:758 609:985,Crown and lowest foot; near front foot partly hidden by anchor
+LB4-1,616:0 638:454 531:747 478:1000,638:0 662:451 577:746 519:1000,Central crown waist and vortex core; the two pillars are excluded
+LB4-2,546:0 638:396 547:729 535:1000,589:0 596:452 568:730 557:1000,Central crown waist and vortex core; use the pointed central funnel
+LB4-3,550:0 624:382 560:701 544:1000,510:0 585:426 539:697 538:1000,Central crown waist and vortex core; ignore horizontal pillars
+LB5-1,540:0 558:572 438:775 399:1000,553:0 561:581 461:790 434:1000,Use attached ice crown; hips and knee partly under cloak
+LB5-2,561:0 610:546 481:769 345:1000,564:0 614:568 588:820 570:1000,Use attached ice crown and central boot; rear knee obscured
+LB5-3,584:0 589:524 398:781 315:1000,575:0 599:540 454:802 352:1000,Use tallest attached fractured crown; exclude airborne diamonds
+LB6-1,572:0 558:517 427:745 374:1000,489:0 470:532 565:781 577:1000,Helm to grounded sole; EN26 take 2 lower-right crop rather than the board
+LB6-2,588:120 614:525 508:781 445:1000,408:93 449:549 526:788 544:1000,Raised censer is not the top endpoint; knee partly under cape
+LB6-3,663:0 630:506 531:724 495:1000,445:5 435:470 302:727 269:1000,Crown to lowest foot; measure the stance and exclude the raised lance
+LB7-1,658:0 650:515 641:1000,493:0 553:521 549:1000,Horned crown to central bottom hem; no assumed knees behind robe
+LB7-2 take 2,752:0 720:522 764:965,706:0 691:518 784:953,Horned crown to visible lowest boot; trailing train not the foot
+LB7-3,657:0 677:508 652:1000,675:0 687:493 673:1000,Horned crown to grounded central hem; no assumed knees behind robe
+LB8-1,483:138 542:470 403:741 352:1000,498:140 456:451 553:755 585:1000,Use the rigid helm not the halo; use the lowest sole not wing tips
+LB8-2,526:100 534:430 423:671 364:1000,519:110 514:449 620:701 688:1000,Use the rigid helm not the halo; wing roots obscure the rear hip
+LB8-3,548:245 520:542 395:711 342:1000,510:240 470:549 579:780 559:1000,Use the helm and lowest body contact in the crouch; exclude wings and spear
