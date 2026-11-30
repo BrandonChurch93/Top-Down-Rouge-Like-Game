@@ -1,4 +1,4 @@
-# Dusk Knight: which attacks get a ground mark (MW1 to MW9)
+# Dusk Knight: which attacks get a ground mark (MW1 to MW10)
 
 Project Planner, written Nov 30, 2026, 2:21 PM MT. Labels: HIS, MEASURED, STATED, UNKNOWN, PROPOSAL. This ruling follows Brandon's words below and replaces the plan's earlier line that "these cards also mark most close swings" (`game-plan/ENEMIES-behaviours.md`, "Show the area first", and decision record D5).
 
@@ -63,6 +63,14 @@ Also decided here: the Shatter Shards keep their three thin lines although the s
 3. A bolt released from 2.5 L arrives in about 0.33 s (5.00 L in 0.65 s): is it seen in flight on a phone.
 4. Do unmarked swings starve the marked attacks of `WarningBudget` places. If so, stop counting unmarked swings against the global budget and re-run the balance check.
 5. Does the Banner's bone outline (radius 2.40 L) read as an attack warning. If so, shrink it to the bearer's feet.
+6. Not added now, possible later without new art: because the shapes stay defined (MW5), a Settings switch could paint the close-strike marks for a player who cannot read the poses. It waits for a need shown in play and for Brandon's word.
+7. From BD7 (`RULING-BOARDS-6.md`): the lit stretch of a Bolt's track now has a 2 px dark surround. In motion, on a phone, is it read as the clock. If players take it for a second attack: thin the two side lines to 1 px and keep 2 px round the tip; then the tip only. Look first at Shatter Shards on LA5, where no shooter's body covers the closed end.
+
+**MW10. What follows for teaching and for the pictures (added 2:25 PM MT).**
+
+- MEASURED (`ENEMIES-behaviours.md`, "First meetings in the ten levels of each land"): levels 1 and 2 of every land introduce Swarmer, Pack Flanker, Heavy Shieldbearer and Skirmisher, whose regular attacks now carry no ground mark. The first regular marks arrive in level 3 (Sapper, then Charger or Splitter). Before that, marks come only from elites, bosses and, in lands 2 to 8, the land's own rule. The first-boss caption already reads "A boss is coming. Red marks show where and when it will strike." (`GAME-PLAN-text.md`, `run.teach.first_boss`). No caption changes.
+- The overlap readings used a Hook-sized cone and a single Bolt line as shapes. An elite Swarmer's cut has the same cone (0.75 L, 55 degrees) and an elite's or a boss's bolt has the same line, so the readings stand as tests of the paint. Scene S1 (five marks on land 1) is deeper than ordinary waves allow there (`WarningBudget` 2 on LA1, plus one event place); it was a stress test. Brandon's picture (b) therefore leads with scene S3 (three marks on land 6, where three are allowed) and labels S1 as a stress test.
+- Brandon's picture (a) names no attack in its words and stays as it is; its cone and bolt line are shapes an elite, a giant or a boss uses.
 
 ## Every regular card, before and after
 
