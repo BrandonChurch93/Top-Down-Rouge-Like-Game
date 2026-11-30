@@ -1,0 +1,581 @@
+{
+  "basis": "MEASURED",
+  "controls": [
+    {
+      "piece": "clean_pair",
+      "take": "planted",
+      "check": "KG19",
+      "new": {
+        "caps_px": [
+          60,
+          60
+        ],
+        "excluded_bevel_px": 8,
+        "outline_IoU": 1.0,
+        "outline_word": "pass",
+        "marks": [
+          [
+            [
+              30.0,
+              50.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              50.0
+            ]
+          ]
+        ],
+        "mark_positions_distance_px": [
+          0.0
+        ],
+        "mark_word": "pass",
+        "mark_probe": null,
+        "face_samples": 4368,
+        "face_p90_CIE76": 0.0,
+        "face_word": "pass",
+        "word": "pass"
+      },
+      "old_word": "not a frozen take",
+      "file": "KG19 clean_pair NOT ART.png"
+    },
+    {
+      "piece": "missing_rivet",
+      "take": "planted",
+      "check": "KG19",
+      "new": {
+        "caps_px": [
+          60,
+          60
+        ],
+        "excluded_bevel_px": 8,
+        "outline_IoU": 1.0,
+        "outline_word": "pass",
+        "marks": [
+          [
+            [
+              30.0,
+              50.0
+            ]
+          ],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "fail",
+        "mark_probe": null,
+        "face_samples": 4368,
+        "face_p90_CIE76": 9.703277587890625,
+        "face_word": "pass",
+        "word": "fail"
+      },
+      "old_word": "not a frozen take",
+      "file": "KG19 missing_rivet NOT ART.png"
+    },
+    {
+      "piece": "cap_6_px_longer",
+      "take": "planted",
+      "check": "KG19",
+      "new": {
+        "caps_px": [
+          60,
+          66
+        ],
+        "excluded_bevel_px": 8,
+        "outline_IoU": 0.9090909090909091,
+        "outline_word": "fail",
+        "marks": [
+          [
+            [
+              30.0,
+              50.0
+            ]
+          ],
+          [
+            [
+              30.0,
+              50.0
+            ]
+          ]
+        ],
+        "mark_positions_distance_px": [
+          0.0
+        ],
+        "mark_word": "pass",
+        "mark_probe": null,
+        "face_samples": 4368,
+        "face_p90_CIE76": 0.0,
+        "face_word": "pass",
+        "word": "fail"
+      },
+      "old_word": "not a frozen take",
+      "file": "KG19 cap_6_px_longer NOT ART.png"
+    }
+  ],
+  "rows": [
+    {
+      "piece": "scroll.thumb.webp",
+      "take": 2,
+      "file": "K08_take2_review/R5 Cut NOT ART/scroll.thumb.webp",
+      "sha256": "6ecb7645f40250b31fffeaaaf562181af8139196dd13719868e2ef63c6b5638a",
+      "check": "KG19",
+      "old": {
+        "r4_r5_tone_dE": [
+          13.19,
+          15.446
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "caps_px": [
+          23,
+          48
+        ],
+        "excluded_bevel_px": 22,
+        "outline_IoU": 0.4789634146341463,
+        "outline_word": "fail",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 161,
+        "face_p90_CIE76": 2.776681661605835,
+        "face_word": "pass",
+        "word": "fail"
+      },
+      "old_r5_rows": [
+        {
+          "check": "5 Mirror: true cap endpoints",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "UNKNOWN",
+          "details": {
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates.",
+            "inferred_cap_widths": [
+              0,
+              0
+            ],
+            "support_window_px": 92.745,
+            "reason": "one or both endpoint candidates not supported in the outer cap region"
+          }
+        }
+      ],
+      "r5_stock_caps_separately": {
+        "caps_px": [
+          3,
+          16
+        ],
+        "excluded_bevel_px": 22,
+        "outline_IoU": 0.18689024390243902,
+        "outline_word": "fail",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 0,
+        "face_p90_CIE76": null,
+        "face_word": "UNKNOWN",
+        "word": "fail"
+      },
+      "r5_recorded_near_end_cross_marks": [
+        {
+          "kind": "dark cross-depth interruption",
+          "box": [
+            6,
+            0,
+            1,
+            205
+          ],
+          "coverage": 1.0
+        },
+        {
+          "kind": "dark cross-depth interruption",
+          "box": [
+            18,
+            0,
+            4,
+            205
+          ],
+          "coverage": 1.0
+        },
+        {
+          "kind": "dark cross-depth interruption",
+          "box": [
+            516,
+            0,
+            2,
+            205
+          ],
+          "coverage": 1.0
+        }
+      ]
+    },
+    {
+      "piece": "scroll.track.webp",
+      "take": 2,
+      "file": "K08_take2_review/R5 Cut NOT ART/scroll.track.webp",
+      "sha256": "661a3e56bd40c03538ce97dbc06d866b8bee930f0492a4ff55066cc2e2f5b748",
+      "check": "KG19",
+      "old": {
+        "r4_r5_tone_dE": [
+          12.714,
+          15.2
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "caps_px": [
+          30,
+          22
+        ],
+        "excluded_bevel_px": 22,
+        "outline_IoU": 0.7325995467788928,
+        "outline_word": "fail",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 0,
+        "face_p90_CIE76": null,
+        "face_word": "UNKNOWN",
+        "word": "fail"
+      },
+      "old_r5_rows": [
+        {
+          "check": "5 Mirror: true cap endpoints",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": "UNKNOWN",
+          "details": {
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates.",
+            "inferred_cap_widths": [
+              0,
+              0
+            ],
+            "support_window_px": 92.83000000000001,
+            "reason": "one or both endpoint candidates not supported in the outer cap region"
+          }
+        }
+      ],
+      "equal_cap_sensitivity_only": {
+        "caps_px": [
+          22,
+          22
+        ],
+        "excluded_bevel_px": 22,
+        "outline_IoU": 0.9991169977924945,
+        "outline_word": "pass",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 0,
+        "face_p90_CIE76": null,
+        "face_word": "UNKNOWN",
+        "word": "UNKNOWN"
+      }
+    },
+    {
+      "piece": "badge.iron.webp",
+      "take": 2,
+      "file": "cutter_r5_work/Runs/K30A t2 guide/R5 Cut/badge.iron.webp",
+      "sha256": "7a572d7082374fb525220a21a104ff14de8408bc9016c466f8a0871b8e08c26d",
+      "check": "KG19",
+      "old": {
+        "r4_r5_tone_dE": [
+          15.262651443481445,
+          15.669234275817871
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "caps_px": [
+          36,
+          36
+        ],
+        "excluded_bevel_px": 24,
+        "outline_IoU": 0.9734585545120458,
+        "outline_word": "pass",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 1041,
+        "face_p90_CIE76": 3.177659749984741,
+        "face_word": "pass",
+        "word": "UNKNOWN",
+        "desk_word": "pass"
+      },
+      "old_r5_rows": [
+        {
+          "check": "5 Mirror: end caps (low-pass p90 CIE76)",
+          "value": 15.669234275817871,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": {
+            "alpha_mismatch_percent": 2.654144548795427,
+            "cap_width_delta_over_height": 0.0,
+            "lowpass_p90_Lab": 15.669234275817871,
+            "raw_cap_px": [
+              36,
+              36
+            ],
+            "common_crop_px": 36,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        },
+        {
+          "check": "5 Mirror: end caps (alpha mismatch)",
+          "value": 2.654144548795427,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": {
+            "alpha_mismatch_percent": 2.654144548795427,
+            "cap_width_delta_over_height": 0.0,
+            "lowpass_p90_Lab": 15.669234275817871,
+            "raw_cap_px": [
+              36,
+              36
+            ],
+            "common_crop_px": 36,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        },
+        {
+          "check": "5 Mirror: cap widths",
+          "value": 0.0,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of piece height",
+          "verdict": "pass",
+          "details": {
+            "alpha_mismatch_percent": 2.654144548795427,
+            "cap_width_delta_over_height": 0.0,
+            "lowpass_p90_Lab": 15.669234275817871,
+            "raw_cap_px": [
+              36,
+              36
+            ],
+            "common_crop_px": 36,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        }
+      ],
+      "native_reflected_ends_file": "KG19 badge.iron Native Reflected Ends NOT ART.png",
+      "mark_desk_read": {
+        "basis": "STATED",
+        "counts": [
+          0,
+          0
+        ],
+        "word": "pass",
+        "note": "Both reflected r5 ends inspected at native size: continuous bevel lines and face grain, no discrete marks or rivets. Automatic stock grain probe remains UNKNOWN."
+      }
+    },
+    {
+      "piece": "badge.gold.webp",
+      "take": 2,
+      "file": "cutter_r5_work/Runs/K30A t2 guide/R5 Cut/badge.gold.webp",
+      "sha256": "916a737be67297c3bed6845e5c9d4bce9ceebe1e241234532d0b8c7635fca5c0",
+      "check": "KG19",
+      "old": {
+        "r4_r5_tone_dE": [
+          12.985156059265137,
+          12.963178634643555
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "caps_px": [
+          51,
+          50
+        ],
+        "excluded_bevel_px": 24,
+        "outline_IoU": 0.9575789612792388,
+        "outline_word": "fail",
+        "marks": [
+          [],
+          []
+        ],
+        "mark_positions_distance_px": [],
+        "mark_word": "UNKNOWN",
+        "mark_probe": [
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        ],
+        "face_samples": 2698,
+        "face_p90_CIE76": 3.4708476066589355,
+        "face_word": "pass",
+        "word": "fail",
+        "desk_word": "fail"
+      },
+      "old_r5_rows": [
+        {
+          "check": "5 Mirror: end caps (low-pass p90 CIE76)",
+          "value": 12.963178634643555,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "delta E",
+          "verdict": "fail",
+          "details": {
+            "alpha_mismatch_percent": 1.92203573362209,
+            "cap_width_delta_over_height": 0.00558659217877095,
+            "lowpass_p90_Lab": 12.963178634643555,
+            "raw_cap_px": [
+              51,
+              50
+            ],
+            "common_crop_px": 50,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        },
+        {
+          "check": "5 Mirror: end caps (alpha mismatch)",
+          "value": 1.92203573362209,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "percent",
+          "verdict": "pass",
+          "details": {
+            "alpha_mismatch_percent": 1.92203573362209,
+            "cap_width_delta_over_height": 0.00558659217877095,
+            "lowpass_p90_Lab": 12.963178634643555,
+            "raw_cap_px": [
+              51,
+              50
+            ],
+            "common_crop_px": 50,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        },
+        {
+          "check": "5 Mirror: cap widths",
+          "value": 0.00558659217877095,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of piece height",
+          "verdict": "pass",
+          "details": {
+            "alpha_mismatch_percent": 1.92203573362209,
+            "cap_width_delta_over_height": 0.00558659217877095,
+            "lowpass_p90_Lab": 12.963178634643555,
+            "raw_cap_px": [
+              51,
+              50
+            ],
+            "common_crop_px": 50,
+            "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+          }
+        }
+      ],
+      "native_reflected_ends_file": "KG19 badge.gold Native Reflected Ends NOT ART.png",
+      "mark_desk_read": {
+        "basis": "STATED",
+        "counts": [
+          0,
+          0
+        ],
+        "word": "pass",
+        "note": "Both reflected r5 ends inspected at native size: continuous bevel lines and face grain, no discrete marks or rivets. Automatic stock grain probe remains UNKNOWN."
+      }
+    }
+  ]
+}

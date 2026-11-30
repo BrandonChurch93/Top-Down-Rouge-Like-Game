@@ -1,0 +1,1150 @@
+{
+  "line": 8,
+  "conversion": "IEC sRGB inverse transfer; linear sRGB to XYZ by M; D65 white [0.95047,1.0,1.08883]; CIE Lab; hypot(a*,b*)",
+  "matrix": [
+    [
+      0.4124564,
+      0.3575761,
+      0.1804375
+    ],
+    [
+      0.2126729,
+      0.7151522,
+      0.072175
+    ],
+    [
+      0.0193339,
+      0.119192,
+      0.9503041
+    ]
+  ],
+  "white": [
+    0.95047,
+    1.0,
+    1.08883
+  ],
+  "recorded": [
+    {
+      "piece": "chip",
+      "state": "unselected",
+      "picture": "K09",
+      "take": 2,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K09_take2_review/Separate R5 Replay NOT ART/chip.unselected.webp",
+      "sha256": "e3dc1ac86d09e6333b78459046b812d88b13d6e9da39bbfdd943d753eda4afcc",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 971,
+          "raw_y": 566,
+          "rgb": [
+            10,
+            5,
+            12
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.8031704586664894,
+          "Cstar": 3.201884023060805,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "button.gold",
+      "state": "normal",
+      "picture": "K13a",
+      "take": 3,
+      "old_count": 3,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "cutter_r5_work/Runs/K13a t3/R5 Cut/button.gold.webp",
+      "sha256": "ba59b19e81123c47e68dbfef7605301e65d96c78b9814f66b0447860252c37fb",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 112,
+          "raw_y": 443,
+          "rgb": [
+            9,
+            1,
+            9
+          ],
+          "alpha": 255,
+          "depth_px": 3.605551275463989,
+          "Lstar": 0.8989597557360973,
+          "Cstar": 3.938922160386118,
+          "new_suspect": false
+        },
+        {
+          "raw_x": 128,
+          "raw_y": 458,
+          "rgb": [
+            8,
+            2,
+            7
+          ],
+          "alpha": 255,
+          "depth_px": 3.605551275463989,
+          "Lstar": 0.9971497849612518,
+          "Cstar": 2.630802012804821,
+          "new_suspect": false
+        },
+        {
+          "raw_x": 240,
+          "raw_y": 459,
+          "rgb": [
+            6,
+            0,
+            8
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 0.5081658285792017,
+          "Cstar": 3.6489583398897225,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "tab",
+      "state": "unselected",
+      "picture": "K15",
+      "take": 1,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "cutter_r5_work/Runs/K15 t1/R5 Cut/tab.unselected.webp",
+      "sha256": "248a57e5fe6d916739ddf753d38a7915dbc0ef4ff47a822671ebf14fd9a7198c",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 1465,
+          "raw_y": 281,
+          "rgb": [
+            14,
+            4,
+            12
+          ],
+          "alpha": 255,
+          "depth_px": 3.605551275463989,
+          "Lstar": 1.8676234361104527,
+          "Cstar": 4.401867384284371,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "card.frame.cosmetic",
+      "state": "frame_1",
+      "picture": "K21",
+      "take": 1,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K21_take1_review/R5 Cut NOT ART/card.frame.cosmetic.frame_1.webp",
+      "sha256": "8371672b58374a4f9f05d2c6f15cdb5a7c0763152329391f1a1373da49986c16",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 788,
+          "raw_y": 188,
+          "rgb": [
+            9,
+            4,
+            8
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.467401323895892,
+          "Cstar": 2.140694899589371,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "card.frame.cosmetic",
+      "state": "frame_1",
+      "picture": "K21",
+      "take": 2,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K21_take2_review/R5 Cut NOT ART/card.frame.cosmetic.frame_1.webp",
+      "sha256": "551bbb318f6ad3ee8c3d7990b3f8cff21ca2dd11bed67c7bb54f9fd53ccf6c34",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 131,
+          "raw_y": 189,
+          "rgb": [
+            11,
+            4,
+            9
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.6052956924813557,
+          "Cstar": 2.8219259945485153,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "card.frame.cosmetic",
+      "state": "frame_2",
+      "picture": "K21",
+      "take": 2,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K21_take2_review/R5 Cut NOT ART/card.frame.cosmetic.frame_2.webp",
+      "sha256": "5335d880178c653d0e8db9109441f50e800b8ff22885b0e390c920ea6a19b02f",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 878,
+          "raw_y": 193,
+          "rgb": [
+            14,
+            2,
+            11
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.453957381994119,
+          "Cstar": 5.052575587898741,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "card.frame.cosmetic",
+      "state": "frame_3",
+      "picture": "K22",
+      "take": 2,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K22_take2_review/R5 Cut NOT ART/card.frame.cosmetic.frame_3.webp",
+      "sha256": "13646e6d51ff9e78fb43baed45f7ccb4134f6e189d51df0ef094b4ea45baea50",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 1587,
+          "raw_y": 184,
+          "rgb": [
+            11,
+            4,
+            11
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.6453773685555078,
+          "Cstar": 3.4591102076223406,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "plate.stat",
+      "state": "plate",
+      "picture": "K09",
+      "take": 3,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K09A_take3_review/R5 Cut NOT ART/plate.stat.webp",
+      "sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 1833,
+          "raw_y": 472,
+          "rgb": [
+            9,
+            2,
+            7
+          ],
+          "alpha": 255,
+          "depth_px": 4.0,
+          "Lstar": 1.0554593347981331,
+          "Cstar": 2.8169836695694235,
+          "new_suspect": false
+        }
+      ]
+    },
+    {
+      "piece": "plaque.land",
+      "state": "plaque",
+      "picture": "K29",
+      "take": 2,
+      "old_count": 1,
+      "old_word": "fail",
+      "new_count": 0,
+      "new_word": "pass",
+      "filename": "K29_take2_review/R5 Cut NOT ART/plaque.land.webp",
+      "sha256": "812107c17252cada738ec94fdd7b69be25ebcaecef0295a011a289a7a66a6cec",
+      "kind": "eleven recorded",
+      "pixels": [
+        {
+          "raw_x": 78,
+          "raw_y": 255,
+          "rgb": [
+            9,
+            1,
+            7
+          ],
+          "alpha": 255,
+          "depth_px": 3.605551275463989,
+          "Lstar": 0.8593826233466189,
+          "Cstar": 3.303864411382594,
+          "new_suspect": false
+        }
+      ]
+    }
+  ],
+  "plaque": {
+    "piece": "plaque.land",
+    "state": "plaque",
+    "picture": "K29",
+    "take": 1,
+    "old_count": 50,
+    "old_word": "fail",
+    "new_count": 0,
+    "new_word": "pass",
+    "filename": "K29_take1_review/R5 Cut NOT ART/plaque.land.webp",
+    "sha256": "64611854cefbf9b8bdeb7d9e2ee3f96c9615c0a8df6cef36fec856f577300ad5",
+    "kind": "all fifty plaque take 1",
+    "pixels": [
+      {
+        "raw_x": 113,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          3,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2713246124443813,
+        "Cstar": 2.6308018870223804,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 114,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          4,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.6052956924813557,
+        "Cstar": 2.8219259945485153,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 144,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          3,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2911131786391188,
+        "Cstar": 2.9541913421178316,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 355,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.169043613235278,
+        "Cstar": 3.8319714164775114,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 385,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          5,
+          12
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.9932498353136765,
+        "Cstar": 3.693792836062371,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 387,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.2359370086585066,
+        "Cstar": 3.986517065374934,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 390,
+        "raw_y": 284,
+        "rgb": [
+          16,
+          6,
+          13
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.4342571243873508,
+        "Cstar": 4.269673860290379,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 401,
+        "raw_y": 284,
+        "rgb": [
+          17,
+          8,
+          18
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 3.0398028087027917,
+        "Cstar": 5.650384687991466,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 402,
+        "raw_y": 284,
+        "rgb": [
+          18,
+          8,
+          19
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 3.155193127437375,
+        "Cstar": 6.391122173213607,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 414,
+        "raw_y": 284,
+        "rgb": [
+          14,
+          6,
+          15
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.3315208975827417,
+        "Cstar": 4.601617384074132,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 415,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.2359370086585066,
+        "Cstar": 3.986517065374934,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 416,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.2359370086585066,
+        "Cstar": 3.986517065374934,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 417,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          5,
+          12
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.8629667112203308,
+        "Cstar": 3.3381146891532927,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 419,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          5,
+          11
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.9717372041003607,
+        "Cstar": 3.360865992773125,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 423,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.5069784562853705,
+        "Cstar": 2.804234276318901,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 425,
+        "raw_y": 284,
+        "rgb": [
+          8,
+          4,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.4288803402537482,
+        "Cstar": 2.3138285625550887,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 457,
+        "raw_y": 284,
+        "rgb": [
+          8,
+          3,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2130150626074965,
+        "Cstar": 2.4618260566155894,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 570,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          3,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.4923972758946995,
+        "Cstar": 3.81308952680415,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 582,
+        "raw_y": 284,
+        "rgb": [
+          15,
+          7,
+          16
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.6280325833810743,
+        "Cstar": 4.756115270201392,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 588,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          5,
+          13
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.8856683850803826,
+        "Cstar": 3.745738471479535,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 591,
+        "raw_y": 284,
+        "rgb": [
+          18,
+          8,
+          20
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 3.1867033336233987,
+        "Cstar": 6.948461387611216,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 665,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.5069784562853705,
+        "Cstar": 2.804234276318901,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 666,
+        "raw_y": 284,
+        "rgb": [
+          8,
+          2,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.0367269173507268,
+        "Cstar": 3.295224709033788,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 756,
+        "raw_y": 284,
+        "rgb": [
+          16,
+          7,
+          16
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.7057518657290416,
+        "Cstar": 4.958622198317432,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 774,
+        "raw_y": 284,
+        "rgb": [
+          16,
+          8,
+          19
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.988575900776574,
+        "Cstar": 6.009898519388404,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 777,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          5,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.0398602972069924,
+        "Cstar": 4.477843753811806,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 778,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          4,
+          13
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.6895916736288719,
+        "Cstar": 4.23409329289918,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 779,
+        "raw_y": 284,
+        "rgb": [
+          8,
+          2,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.0367269173507268,
+        "Cstar": 3.295224709033788,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 780,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          3,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2713246124443813,
+        "Cstar": 2.6308018870223804,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 782,
+        "raw_y": 284,
+        "rgb": [
+          8,
+          3,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2328036288022375,
+        "Cstar": 2.8042343970947603,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 783,
+        "raw_y": 284,
+        "rgb": [
+          7,
+          3,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.1547055127706152,
+        "Cstar": 2.313828682620905,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 784,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.4871898900906295,
+        "Cstar": 2.4618259329836922,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 786,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.5069784562853705,
+        "Cstar": 2.804234276318901,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 831,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.2359370086585066,
+        "Cstar": 3.986517065374934,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 832,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.2359370086585066,
+        "Cstar": 3.986517065374934,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 869,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.169043613235278,
+        "Cstar": 3.8319714164775114,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 966,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          5,
+          13
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.8856683850803826,
+        "Cstar": 3.745738471479535,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 967,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          6,
+          14
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.169043613235278,
+        "Cstar": 3.8319714164775114,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1064,
+        "raw_y": 284,
+        "rgb": [
+          7,
+          3,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.1547055127706152,
+        "Cstar": 2.313828682620905,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1072,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.5069784562853705,
+        "Cstar": 2.804234276318901,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1151,
+        "raw_y": 284,
+        "rgb": [
+          14,
+          6,
+          13
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 2.282478532873526,
+        "Cstar": 3.7767640037075476,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1158,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          5,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.884550698797721,
+        "Cstar": 2.838882952039164,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1352,
+        "raw_y": 284,
+        "rgb": [
+          10,
+          3,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.3494227284760036,
+        "Cstar": 3.121619626580948,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1353,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          4,
+          10
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.6250842586760932,
+        "Cstar": 3.1260926359431114,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1412,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          8
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.467401323895892,
+        "Cstar": 2.140694899589371,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1416,
+        "raw_y": 284,
+        "rgb": [
+          13,
+          4,
+          12
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.7971731238621622,
+        "Cstar": 4.185076802460994,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1433,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          3,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.2911131786391188,
+        "Cstar": 2.9541913421178316,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1435,
+        "raw_y": 284,
+        "rgb": [
+          11,
+          5,
+          12
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.8629667112203308,
+        "Cstar": 3.3381146891532927,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1436,
+        "raw_y": 284,
+        "rgb": [
+          9,
+          4,
+          9
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.4871898900906295,
+        "Cstar": 2.4618259329836922,
+        "new_suspect": false
+      },
+      {
+        "raw_x": 1486,
+        "raw_y": 284,
+        "rgb": [
+          12,
+          4,
+          12
+        ],
+        "alpha": 255,
+        "depth_px": 4.0,
+        "Lstar": 1.730279728438937,
+        "Cstar": 3.994372474984776,
+        "new_suspect": false
+      }
+    ]
+  },
+  "pilots": [
+    {
+      "picture": "K13b",
+      "take": 2,
+      "piece": "button.iron",
+      "key": [
+        251,
+        3,
+        250
+      ],
+      "historical_before_recovery": {
+        "old_count": 238,
+        "new_count": 167,
+        "exact_rgb_px": 0,
+        "file": "kitcut7_rev4/proofs/revision4_NOT_ART/K13b_t2/before.png"
+      },
+      "new_planted_after_cut": {
+        "old_count": 40,
+        "new_count": 40,
+        "old_word": "fail",
+        "new_word": "fail",
+        "box": [
+          51,
+          3,
+          91,
+          4
+        ],
+        "depth_px": 4,
+        "base_file": "kitcut7_rev4/pilot/K13b_t2/button.iron.webp",
+        "Lstar": 10.884413417909858,
+        "Cstar": 37.153446749454254,
+        "planted_rgb": [
+          56,
+          5,
+          57
+        ]
+      }
+    },
+    {
+      "picture": "K01",
+      "take": 2,
+      "piece": "panel.frame",
+      "key": [
+        251,
+        4,
+        251
+      ],
+      "historical_before_recovery": {
+        "old_count": 2465,
+        "new_count": 1388,
+        "exact_rgb_px": 0,
+        "file": "kitcut7_rev4/proofs/revision4_NOT_ART/K01_t2/before.png"
+      },
+      "new_planted_after_cut": {
+        "old_count": 40,
+        "new_count": 40,
+        "old_word": "fail",
+        "new_word": "fail",
+        "box": [
+          6,
+          3,
+          46,
+          4
+        ],
+        "depth_px": 4,
+        "base_file": "kitcut7_rev4/pilot/K01_t2/panel.frame.webp",
+        "Lstar": 10.884413417909858,
+        "Cstar": 37.153446749454254,
+        "planted_rgb": [
+          56,
+          5,
+          57
+        ]
+      }
+    }
+  ],
+  "pair": {
+    "piece": "synthetic flat rail, paired stripes",
+    "take": "planted",
+    "old_count": 80,
+    "new_count": 80,
+    "old_word": "fail",
+    "new_word": "fail",
+    "placements": [
+      {
+        "target_Cstar": 10,
+        "Lstar": 1.6475491268020228,
+        "Cstar": 9.99655012132571,
+        "rgb": [
+          16,
+          1,
+          20
+        ],
+        "box": [
+          24,
+          9,
+          64,
+          10
+        ]
+      },
+      {
+        "target_Cstar": 12,
+        "Lstar": 4.305657876840719,
+        "Cstar": 12.000967745383754,
+        "rgb": [
+          25,
+          9,
+          26
+        ],
+        "box": [
+          99,
+          9,
+          139,
+          10
+        ]
+      }
+    ]
+  }
+}

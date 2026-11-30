@@ -1,0 +1,521 @@
+{
+  "basis": "MEASURED",
+  "control": {
+    "piece": "planted rail",
+    "take": "planted",
+    "check": "KG15",
+    "rivet_x": 120,
+    "fraction": 0.2,
+    "clean": {
+      "run": [
+        23,
+        577
+      ],
+      "pooled_run": [
+        23,
+        577
+      ],
+      "mark_probe": {
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          23,
+          577
+        ],
+        "grain_hot_Lab": 4.046097274112981e-06,
+        "grain_component_peak_areas_px": [
+          68.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          68.0
+        ],
+        "compact_area_line_px": 153.0,
+        "compact_p90_Lab_line": 0.000517727094120346,
+        "dark_residual_Lstar_line": -3.814697265625e-06,
+        "dark_row_coverage_line": 0.72
+      },
+      "reading": 554,
+      "solid_depth": 100,
+      "broad_median": 0.0,
+      "broad_max": 0.0013478418113663793,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 0,
+      "central_p95_unsmoothed_Lab": 0.0
+    },
+    "old_word": "UNKNOWN",
+    "detected": {
+      "run": [
+        23,
+        577
+      ],
+      "pooled_run": [
+        23,
+        577
+      ],
+      "mark_probe": {
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          23,
+          577
+        ],
+        "grain_hot_Lab": 2.669203281402588,
+        "grain_component_peak_areas_px": [
+          0.0,
+          825.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "compact_area_line_px": 0.0,
+        "compact_p90_Lab_line": 41.91004276275635,
+        "dark_residual_Lstar_line": -3.814697265625e-06,
+        "dark_row_coverage_line": 0.72
+      },
+      "reading": 554,
+      "solid_depth": 100,
+      "broad_median": 0.0,
+      "broad_max": 1.082160234451294,
+      "point_limit_Lab": 9.0,
+      "alpha_mismatch_limit": 0.025,
+      "ornament_candidate_columns": 0,
+      "central_p95_unsmoothed_Lab": 0.0
+    },
+    "strict_plain_profile": [
+      135,
+      576
+    ],
+    "profile_details": {
+      "lab_cutoff": 8,
+      "alpha_cutoff": 0.025,
+      "defects": 77
+    },
+    "new": {
+      "candidates": [
+        135,
+        24
+      ],
+      "cap_if_valid": null,
+      "active_window": 65.00000000000001,
+      "outside_window": true,
+      "required_run_px_at_measured_depth": 400,
+      "run_px": 330,
+      "word": "UNKNOWN",
+      "reasons": [
+        "end candidates differ by more than 2 px",
+        "remaining run short or not plain"
+      ]
+    },
+    "file": "KG15 Rivet at One Fifth NOT ART.png"
+  },
+  "rows": [
+    {
+      "piece": "plate.pointed",
+      "take": 1,
+      "check": "KG15",
+      "old": {
+        "check": "5 Mirror: true cap endpoints",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "UNKNOWN",
+        "details": {
+          "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates.",
+          "inferred_cap_widths": [
+            95,
+            96
+          ],
+          "support_window_px": 95.935,
+          "reason": "one or both endpoint candidates not supported in the outer cap region"
+        }
+      },
+      "new": {
+        "candidates": [
+          99,
+          100
+        ],
+        "cap_if_valid": 100,
+        "active_window": 95.935,
+        "outside_window": true,
+        "required_run_px_at_measured_depth": 457.8333333333333,
+        "run_px": 591,
+        "word": "pass",
+        "reasons": []
+      },
+      "frozen_run": {
+        "check": "4 Plain run",
+        "value": 2.926829268292683,
+        "line": 2.2333333333333334,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "pass",
+        "details": {
+          "run": [
+            95,
+            695
+          ],
+          "pooled_run": [
+            95,
+            695
+          ],
+          "mark_probe": {
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              95,
+              695
+            ],
+            "grain_hot_Lab": 3.488825798034668,
+            "grain_component_peak_areas_px": [
+              8.0,
+              13.0,
+              10.0
+            ],
+            "compact_area_line_px": 34.5,
+            "compact_p90_Lab_line": 8.06905448436737,
+            "dark_residual_Lstar_line": 2.110098361968994,
+            "dark_row_coverage_line": 0.72
+          },
+          "reading": 600,
+          "solid_depth": 205,
+          "broad_median": 0.25399497151374817,
+          "broad_max": 34.73701095581055,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 148,
+          "central_p95_unsmoothed_Lab": 6.267979145050049,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 3.0,
+          "alpha50_height_definition": "rows at least 1% solid",
+          "extracted_bbox_height_px": 205,
+          "measured_run_px": 600,
+          "measured_depth_px": 205,
+          "ordered_run_px": 402,
+          "ordered_depth_px": 180
+        }
+      },
+      "named_use_screen_only": [
+        {
+          "use_pt": [
+            100,
+            20
+          ],
+          "result": "PASS",
+          "peak": 1.78315878404555,
+          "bands_complete": 6
+        },
+        {
+          "use_pt": [
+            117,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.417061338488644,
+          "bands_complete": 6
+        },
+        {
+          "use_pt": [
+            225,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.5753612732941846,
+          "bands_complete": 6
+        },
+        {
+          "use_pt": [
+            300,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.050925339531712,
+          "bands_complete": 6
+        }
+      ],
+      "reread": [
+        {
+          "check": "4 Plain run",
+          "value": 2.8829268292682926,
+          "line": 2.2333333333333334,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "exact_placed_run": [
+              100,
+              691
+            ],
+            "detected_contiguous_plain": [
+              100,
+              691
+            ],
+            "marks": [],
+            "measured_run_px": 591,
+            "measured_depth_px": 205,
+            "ordered_run_px": 402,
+            "ordered_depth_px": 180
+          }
+        },
+        {
+          "check": "4 Marks",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "marks",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap tone p90",
+          "value": 2.6304831504821777,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "CIE76 dE",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap alpha mismatch",
+          "value": 1.910949742021785,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "%",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap width delta",
+          "value": 0.0,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of paint height",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Slice positions",
+          "value": [
+            100,
+            691
+          ],
+          "line": "ordered half-open positions",
+          "tolerance": 0,
+          "unit": "source px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor",
+          "value": 205.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "file": "K29_take1_review/R5 Cut NOT ART/plate.pointed.webp",
+      "comparison_file": "K29_take1_bounded_read_NOT_ART/Bounded Readings.json"
+    },
+    {
+      "piece": "bar.escape.track",
+      "take": 1,
+      "check": "KG15",
+      "old": {
+        "check": "5 Mirror: true cap endpoints",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "UNKNOWN",
+        "details": {
+          "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates.",
+          "inferred_cap_widths": [
+            89,
+            88
+          ],
+          "support_window_px": 85.52000000000001,
+          "reason": "one or both endpoint candidates not supported in the outer cap region"
+        }
+      },
+      "new": {
+        "candidates": [
+          92,
+          91
+        ],
+        "cap_if_valid": 92,
+        "active_window": 85.52000000000001,
+        "outside_window": true,
+        "required_run_px_at_measured_depth": 363.96666666666664,
+        "run_px": 524,
+        "word": "pass",
+        "reasons": []
+      },
+      "frozen_run": {
+        "check": "4 Plain run",
+        "value": 2.9664804469273744,
+        "line": 2.033333333333333,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "pass",
+        "details": {
+          "run": [
+            89,
+            620
+          ],
+          "pooled_run": [
+            89,
+            620
+          ],
+          "mark_probe": {
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              89,
+              620
+            ],
+            "grain_hot_Lab": 66.75801086425781,
+            "grain_component_peak_areas_px": [
+              0.0,
+              965.0,
+              0.0
+            ],
+            "compact_area_line_px": 1447.5,
+            "compact_p90_Lab_line": 90.56438446044922,
+            "dark_residual_Lstar_line": 2.603708028793335,
+            "dark_row_coverage_line": 0.72
+          },
+          "reading": 531,
+          "solid_depth": 179,
+          "broad_median": 0.4316878318786621,
+          "broad_max": 22.076377868652344,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 114,
+          "central_p95_unsmoothed_Lab": 5.200864791870117,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 3.0,
+          "alpha50_height_definition": "rows at least 1% solid",
+          "extracted_bbox_height_px": 181,
+          "measured_run_px": 531,
+          "measured_depth_px": 179,
+          "ordered_run_px": 366,
+          "ordered_depth_px": 180
+        }
+      },
+      "named_use_screen_only": [
+        {
+          "use_pt": [
+            225,
+            8
+          ],
+          "result": "FAIL",
+          "peak": 16.1732479102405,
+          "bands_complete": 4
+        },
+        {
+          "use_pt": [
+            300,
+            8
+          ],
+          "result": "FAIL",
+          "peak": 16.1732479102405,
+          "bands_complete": 4
+        }
+      ],
+      "reread": [
+        {
+          "check": "4 Plain run",
+          "value": 2.9273743016759775,
+          "line": 2.033333333333333,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "exact_placed_run": [
+              92,
+              616
+            ],
+            "detected_contiguous_plain": [
+              92,
+              616
+            ],
+            "marks": [],
+            "measured_run_px": 524,
+            "measured_depth_px": 179,
+            "ordered_run_px": 366,
+            "ordered_depth_px": 180
+          }
+        },
+        {
+          "check": "4 Marks",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "marks",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap tone p90",
+          "value": 6.845373153686523,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "CIE76 dE",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap alpha mismatch",
+          "value": 1.6388528030378733,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "%",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap width delta",
+          "value": 0.0,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of paint height",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Slice positions",
+          "value": [
+            92,
+            616
+          ],
+          "line": "ordered half-open positions",
+          "tolerance": 0,
+          "unit": "source px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor",
+          "value": 181.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "file": "K17A_take1_review/R5 Cut NOT ART/bar.escape.track.webp",
+      "comparison_file": "K17A_take1_bounded_read_NOT_ART/Bounded Readings.json"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "basis": "PROPOSAL",
+  "filing_manifest_sha256": "9b7976006db01ad70f251ba29bf96e5daf29e8db90217eb49050754166429248",
+  "in_memory_donor_readings_sha256": "fedc2084f14810460a3e1d653be3ad4d768022ac293a8b32593d8d57dcfc9ddc",
+  "grounds": {
+    "dark iron": [
+      39,
+      42,
+      45
+    ],
+    "parchment": [
+      224,
+      204,
+      158
+    ]
+  },
+  "danger_basis": "Unchanged bright half of check 3, using both danger RGBs as targets, {'radius_deg': 18, 'min_saturation': 0.55, 'min_value': 0.3}. The line is 0 for each target.",
+  "halo_basis": "Pillow source-over sRGB onto each named ground; maximum absolute change in any 8-bit channel, at strictly more than 2 Euclidean px outside any alpha-128 body. The line is 10.",
+  "pieces": [
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:diamond_filled",
+      "file": "pips.diamond_filled - PROPOSAL NOT FILED.png",
+      "sha256": "6e6295d26fce686a7d95503dd23cda241ef2ee7db8572fd6fdcfb7535c2fec31",
+      "filed_sha256": "63fe35dc0da5d92e1d9dc06dee12ac7cc532b7f467373c2abbce9722553c1b9d",
+      "changed_RGB_pixels": 595,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 10,
+          "pixels_removed_when_filed": 19,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 5,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 7,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:diamond_empty",
+      "file": "pips.diamond_empty - PROPOSAL NOT FILED.png",
+      "sha256": "6ad45982c2593303bda8c0949937cc27354fd71a37e8780377eba3f5b6e309a0",
+      "filed_sha256": "25625bc5118305f3d281af8cfd47d36ba35c1eb2626ee3b378393c14e260b6dc",
+      "changed_RGB_pixels": 364,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 5,
+          "pixels_removed_when_filed": 7,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 3,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 4,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:star_filled",
+      "file": "pips.star_filled - PROPOSAL NOT FILED.png",
+      "sha256": "3f051718130ee13ee502c8fd596b2d51b39f488d3271cc0ed9543b6d0b89da09",
+      "filed_sha256": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
+      "changed_RGB_pixels": 572,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 21,
+          "pixels_removed_when_filed": 33,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 6,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 9,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:star_empty",
+      "file": "pips.star_empty - PROPOSAL NOT FILED.png",
+      "sha256": "81cc1b06ca6b6d07c635ce15b5703ebc1b75285ebd514c09d000bdd261be5a2c",
+      "filed_sha256": "225f2e8ac4eafea0b4907a0571090e9355c90fbeaf3359c7400c1881cfd2cde4",
+      "changed_RGB_pixels": 986,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 14,
+          "pixels_removed_when_filed": 21,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 6,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 8,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:dot_filled",
+      "file": "pips.dot_filled - PROPOSAL NOT FILED.png",
+      "sha256": "b25b029e82efac1252cc0db8b6f5bb97a9a3ea188505f44f17af92c5b88edc5b",
+      "filed_sha256": "3911416b059306a62e8b5669814472ab1427660ce0a99ea441e32430fc05d8e2",
+      "changed_RGB_pixels": 307,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 22,
+          "pixels_removed_when_filed": 30,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 3,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 3,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    },
+    {
+      "basis": "PROPOSAL",
+      "piece": "pips:dot_empty",
+      "file": "pips.dot_empty - PROPOSAL NOT FILED.png",
+      "sha256": "d9d1c5d8fabf5102f98866b357649a07cdcde3a10e995548f0bd908f3aa4c412",
+      "filed_sha256": "ad3f775a7ea0b843be2de4cf5288b6e6726bff4bc86e0523035b8ca10afb1fa3",
+      "changed_RGB_pixels": 431,
+      "changed_alpha_bytes": 0,
+      "four_rows": {
+        "bodies": {
+          "count": 1,
+          "expected": 1,
+          "verdict": "PASS"
+        },
+        "far_field": {
+          "loose_islands": 0,
+          "loose_pixels": 0,
+          "line": 0,
+          "verdict": "PASS",
+          "islands_removed_when_filed": 9,
+          "pixels_removed_when_filed": 13,
+          "additional_islands_or_pixels_removed": 0
+        },
+        "danger": {
+          "hits": {
+            "#CD2449": 0,
+            "#E63962": 0
+          },
+          "line": 0,
+          "verdict": "PASS"
+        },
+        "halo": {
+          "ground_readings": {
+            "dark iron": {
+              "maximum_rgb_delta": 4,
+              "pixels_above_10": 0,
+              "example_xy": null
+            },
+            "parchment": {
+              "maximum_rgb_delta": 6,
+              "pixels_above_10": 0,
+              "example_xy": null
+            }
+          },
+          "line_levels": 10,
+          "verdict": "PASS"
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "basis": "MEASURED",
+      "kind": "synthetic must-fail control, not a kit part",
+      "file": "24-level halo control - PROPOSAL NOT FILED.png",
+      "sha256": "8f658d8af88edcb84ac1ab50ab7062dc45438297f17fb294bc0a61aa73d7bd18",
+      "readings": {
+        "bodies": 1,
+        "body_px": 160,
+        "loose_islands": 0,
+        "loose_px": 0,
+        "visible_px": 172,
+        "retained_soft_beyond_2": 4,
+        "danger_hits": {
+          "#CD2449": 0,
+          "#E63962": 0
+        },
+        "halo": {
+          "dark iron": {
+            "maximum_rgb_delta": 17,
+            "pixels_above_10": 4,
+            "example_xy": [
+              26,
+              10
+            ]
+          },
+          "parchment": {
+            "maximum_rgb_delta": 24,
+            "pixels_above_10": 4,
+            "example_xy": [
+              26,
+              10
+            ]
+          }
+        }
+      }
+    },
+    {
+      "basis": "MEASURED",
+      "kind": "synthetic must-fail control, not a kit part",
+      "file": "Danger hue control - PROPOSAL NOT FILED.png",
+      "sha256": "b3b44c80d340ce4f1b4f4561b6bf912d8deaf1a922ad2fcc3e8cf65ae0baaf98",
+      "readings": {
+        "bodies": 1,
+        "body_px": 160,
+        "loose_islands": 0,
+        "loose_px": 0,
+        "visible_px": 164,
+        "retained_soft_beyond_2": 0,
+        "danger_hits": {
+          "#CD2449": 4,
+          "#E63962": 4
+        },
+        "halo": {
+          "dark iron": {
+            "maximum_rgb_delta": 0,
+            "pixels_above_10": 0,
+            "example_xy": null
+          },
+          "parchment": {
+            "maximum_rgb_delta": 0,
+            "pixels_above_10": 0,
+            "example_xy": null
+          }
+        }
+      }
+    }
+  ]
+}

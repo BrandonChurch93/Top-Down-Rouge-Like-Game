@@ -1,0 +1,15 @@
+label	id	new_sha_matches_handin	shape_same	old_ne_new_px	old_ne_new_bbox	edge_window_old_in_box8_px	edge_window_new_in_box8_px	edge_window_old_outside_box8_px	edge_window_new_outside_box8_px	base_file_on_disk	new_ne_base_px	verdict	note
+MEASURED	AT183-1_S2_c	True	True	97769	[695, 401, 1304, 710]	28313	0	79	79	True	0	pass	
+MEASURED	AT183-1_S3_c	True	True	97769	[695, 401, 1304, 710]	28313	0	55	55	True	0	pass	
+MEASURED	AT183-1_W1_c	True	True	97769	[695, 401, 1304, 710]	28313	0	48	48	True	0	pass	
+MEASURED	AT183-1_W2_c	True	True	97769	[695, 401, 1304, 710]	29516	0	104	104	True	0	pass	
+MEASURED	AT183-1_W2_c_reviewed	True	True	97769	[695, 401, 1304, 710]	29516	0	104	104	True	0	pass	
+MEASURED	AT183-1_W3_c	True	True	97769	[695, 401, 1304, 710]	31268	0	127	127	True	0	pass	
+MEASURED	AT183-1_W3_c_reviewed	True	True	97769	[695, 401, 1304, 710]	31268	0	69	69	True	0	pass	
+MEASURED	AT183-1_W3_hold_c	True	True	97769	[695, 401, 1304, 710]	31164	0	127	127	True	0	pass	
+MEASURED	AT183-1_W3_hold_c_reviewed	True	True	97769	[695, 401, 1304, 710]	31164	0	69	69	True	0	pass	
+MEASURED	AT184-1_W1_c	True	True	29700	[398, 422, 1238, 458]	20064	2	196	196	False		pass	MEASURED: the 2 edge-window px of the new picture inside the rectangle are at x 433 and 436, y 463, values (33,8,16) and (37,8,14), equal in old and new and outside the changed set of 29,700 px: scenery, not mark paint. The rectangle (the changed box grown 8 px) is wider than the footprint; horse_builder_a, reading inside the footprint itself, counts 0.
+MEASURED	AT184-1_W1_c_reviewed	True	True	29700	[398, 422, 1238, 458]	20064	2	196	196	False		pass	MEASURED: the 2 edge-window px of the new picture inside the rectangle are at x 433 and 436, y 463, values (33,8,16) and (37,8,14), equal in old and new and outside the changed set of 29,700 px: scenery, not mark paint. The rectangle (the changed box grown 8 px) is wider than the footprint; horse_builder_a, reading inside the footprint itself, counts 0.
+MEASURED	AT184-1_W2_c	True	True	29700	[398, 422, 1238, 458]	20523	0	215	215	False		pass	
+MEASURED	AT184-1_W3_c	True	True	29700	[398, 422, 1238, 458]	20523	0	226	226	False		pass	
+MEASURED	AT184-1_W3_hold_c	True	True	29700	[398, 422, 1238, 458]	20440	0	226	226	False		pass	

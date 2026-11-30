@@ -14,5 +14,11 @@
 | Blind Look Packet L7 | 2 | painter_ab |
 | Blind Look Packet L8 | 1 | painter_ab |
 | Blind Look Packet L9 | 1 | painter_ab |
+| Blind Line Packet CC | 3 | painter_ab |
+| Blind Line Packet DZ | 3 | painter_ab |
+| Blind Line Packet GC | 3 | painter_ab |
+| Blind Line Packet MY | 3 | painter_ab |
 
 Each reader gets the packet's reader/ folder, fills in ANSWER-FORM.txt, and sends the filled form to painter_ab.
+
+The four Blind Line Packets (added with landing 22, Nov 30, 2026) are the T5c packets of RULINGS-7 Part B: Project Planner seats their readers. Their reader files carry the packet name in front of QUESTION and ANSWER-FORM so that no two files in the repo share a name; the bytes are the helper's.

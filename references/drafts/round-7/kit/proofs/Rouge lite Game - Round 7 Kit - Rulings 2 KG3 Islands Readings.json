@@ -1,0 +1,272 @@
+{
+  "basis": "MEASURED",
+  "controls": [
+    {
+      "check": "2 Cut: tiny non-key islands",
+      "file": "KG3 Island 5px at 20px NOT ART.png",
+      "old": {
+        "piece_count": 1,
+        "islands": [
+          5
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "word": "fail",
+        "islands": [
+          {
+            "area_px": 5,
+            "raw_xy": [
+              [
+                159,
+                60
+              ],
+              [
+                159,
+                61
+              ],
+              [
+                159,
+                62
+              ],
+              [
+                159,
+                63
+              ],
+              [
+                159,
+                64
+              ]
+            ],
+            "rgb": [
+              [
+                84,
+                63,
+                40
+              ],
+              [
+                84,
+                63,
+                40
+              ],
+              [
+                84,
+                63,
+                40
+              ],
+              [
+                84,
+                63,
+                40
+              ],
+              [
+                84,
+                63,
+                40
+              ]
+            ],
+            "nearest_piece_px": 20.0,
+            "word": "fail"
+          }
+        ],
+        "dropped": 0,
+        "preserved_piece_count": 1
+      }
+    },
+    {
+      "check": "2 Cut: tiny non-key islands",
+      "file": "KG3 Island 1px at 6px NOT ART.png",
+      "old": {
+        "piece_count": 1,
+        "islands": [
+          1
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "word": "fail",
+        "islands": [
+          {
+            "area_px": 1,
+            "raw_xy": [
+              [
+                145,
+                60
+              ]
+            ],
+            "rgb": [
+              [
+                84,
+                63,
+                40
+              ]
+            ],
+            "nearest_piece_px": 6.0,
+            "word": "fail"
+          }
+        ],
+        "dropped": 0,
+        "preserved_piece_count": 1
+      }
+    },
+    {
+      "check": "2 Cut: tiny non-key islands",
+      "file": "KG3 Island 1px at 20px NOT ART.png",
+      "old": {
+        "piece_count": 1,
+        "islands": [
+          1
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "word": "pass",
+        "islands": [
+          {
+            "area_px": 1,
+            "raw_xy": [
+              [
+                159,
+                60
+              ]
+            ],
+            "rgb": [
+              [
+                84,
+                63,
+                40
+              ]
+            ],
+            "nearest_piece_px": 20.0,
+            "word": "drop"
+          }
+        ],
+        "dropped": 1,
+        "preserved_piece_count": 1
+      }
+    }
+  ],
+  "rows": [
+    {
+      "check": "2 Cut: tiny non-key islands",
+      "file": "fixed_job_K24/Handover/K24_t1/Rouge lite Game - Round 7 Kit K24 Take 1 Raw - 1672x941.png",
+      "old": {
+        "piece_count": 5,
+        "islands": [
+          1
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "word": "fail",
+        "islands": [
+          {
+            "area_px": 1,
+            "raw_xy": [
+              [
+                412,
+                696
+              ]
+            ],
+            "rgb": [
+              [
+                1,
+                228,
+                0
+              ]
+            ],
+            "nearest_piece_px": 2.0,
+            "word": "fail"
+          }
+        ],
+        "dropped": 0,
+        "preserved_piece_count": 5
+      },
+      "frozen_rows": [
+        {
+          "check": "2 Cut: connected pieces",
+          "value": 5,
+          "line": 5,
+          "tolerance": 0,
+          "unit": "pieces",
+          "verdict": "pass",
+          "details": {
+            "tiny_component_sizes": [
+              1
+            ],
+            "min_piece_area_px": 9,
+            "measured_key_rgb": [
+              3,
+              249,
+              5
+            ],
+            "mask_band_rgb": 20,
+            "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 20 RGB around measured key (3, 249, 5) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+          }
+        },
+        {
+          "check": "2 Cut: tiny non-key islands",
+          "value": 1,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "islands",
+          "verdict": "fail",
+          "details": null
+        },
+        {
+          "check": "2 Cut: piece touches canvas",
+          "value": 63,
+          "line": ">0",
+          "tolerance": 0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": {
+            "asked_clear_px": 48,
+            "minimum_bbox_gap_px": 43.0
+          }
+        }
+      ],
+      "take": 1,
+      "piece": "K24 node sheet (four nodes plus excluded take 1 crest)"
+    },
+    {
+      "check": "2 Cut: tiny non-key islands",
+      "file": "fixed_job_K24/Handover/K24_t1/Rouge lite Game - Round 7 Kit K24 Take 1 Raw - 1672x941.png",
+      "old": {
+        "piece_count": 4,
+        "islands": [
+          1
+        ],
+        "word": "fail"
+      },
+      "new": {
+        "word": "pass",
+        "islands": [
+          {
+            "area_px": 1,
+            "raw_xy": [
+              [
+                412,
+                696
+              ]
+            ],
+            "rgb": [
+              [
+                1,
+                228,
+                0
+              ]
+            ],
+            "nearest_piece_px": 277.83628272779634,
+            "word": "drop"
+          }
+        ],
+        "dropped": 1,
+        "preserved_piece_count": 4
+      },
+      "take": 1,
+      "piece": "K24 four standing upper nodes, excluding the take 1 crest",
+      "note": "KG3 specifically names nearest node; general full-sheet comparison kept separately."
+    }
+  ]
+}

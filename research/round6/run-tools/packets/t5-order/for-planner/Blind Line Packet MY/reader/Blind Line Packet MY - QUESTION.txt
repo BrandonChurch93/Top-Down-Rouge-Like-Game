@@ -1,0 +1,15 @@
+Blind reading: one strip, order of time.
+
+The strip shows one figure at 4 moments of one move, each cut out and set on plain grey at full size,
+left to right. The number above each picture is its place, 1 at the left.
+Look at the strip at 100%.
+
+Question 1. Is any picture out of place in time?
+  Answer yes or no. If yes: which place is out of place, and at which place would it go?
+Question 2. Is a step missing between two pictures?
+  Answer yes or no. If yes: between which two places?
+
+Before your answers, write one line saying what you already know of this figure or this move, or 'nothing'.
+Work alone. Do not talk to anyone about this strip until all answers are in.
+
+File: Blind Line Packet MY - Strip - 3876x724.png

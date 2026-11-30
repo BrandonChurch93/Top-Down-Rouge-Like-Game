@@ -1,0 +1,405 @@
+{
+  "basis": "MEASURED",
+  "control": {
+    "file": "KG2 Ramp Across Sheet NOT ART.png",
+    "check": "1 Background corner spread",
+    "old": {
+      "check": "1 Background (a) one colour: corner medians spread",
+      "value": 12.0,
+      "line": 4.0,
+      "tolerance": 0.0,
+      "unit": "RGB levels",
+      "verdict": "fail",
+      "details": {
+        "measured_key_rgb": [
+          247,
+          8,
+          247
+        ],
+        "corner_medians": [
+          [
+            247,
+            2,
+            247
+          ],
+          [
+            247,
+            14,
+            247
+          ],
+          [
+            247,
+            2,
+            247
+          ],
+          [
+            247,
+            14,
+            247
+          ]
+        ],
+        "corner_pair_max": 12.0,
+        "corner_to_frame_max": 6.0,
+        "corner_px": 6,
+        "frame_px": 16,
+        "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+      }
+    },
+    "new_word": "fail",
+    "alpha_differing_px": 93,
+    "both_nonzero_alpha_differing": 93,
+    "first_differing_xy": [
+      184,
+      156
+    ],
+    "changed_range": [
+      146,
+      189
+    ],
+    "original_piece_count": 1,
+    "flat_piece_count": 1,
+    "background_samples_flattened": 33964,
+    "mean_key": [
+      247,
+      7,
+      247
+    ],
+    "untouched_background_collar_px": 0,
+    "original_matte": {
+      "measured_key": [
+        247,
+        8,
+        247
+      ],
+      "frame_p99": 6.0,
+      "frame_max": 6.0,
+      "mask_band": 9,
+      "literal_dist": 8.0,
+      "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 9 RGB around measured key (247, 8, 247) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+    },
+    "flat_matte": {
+      "measured_key": [
+        247,
+        7,
+        247
+      ],
+      "frame_p99": 0.0,
+      "frame_max": 0.0,
+      "mask_band": 3,
+      "literal_dist": 8.0,
+      "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 3 RGB around measured key (247, 7, 247) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+    },
+    "flat_corner": {
+      "check": "1 Background (a) one colour: corner medians spread",
+      "value": 0.0,
+      "line": 4.0,
+      "tolerance": 0.0,
+      "unit": "RGB levels",
+      "verdict": "pass",
+      "details": {
+        "measured_key_rgb": [
+          247,
+          7,
+          247
+        ],
+        "corner_medians": [
+          [
+            247,
+            7,
+            247
+          ],
+          [
+            247,
+            7,
+            247
+          ],
+          [
+            247,
+            7,
+            247
+          ],
+          [
+            247,
+            7,
+            247
+          ]
+        ],
+        "corner_pair_max": 0.0,
+        "corner_to_frame_max": 0.0,
+        "corner_px": 6,
+        "frame_px": 16,
+        "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+      }
+    },
+    "flat_file": "KG2 Ramp Flat Key NOT ART.png",
+    "synthetic_ground_input_span": 12
+  },
+  "rows": [
+    {
+      "file": "way2_job4/Handover/Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png",
+      "check": "1 Background corner spread",
+      "old": {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 5.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "fail",
+        "details": {
+          "measured_key_rgb": [
+            250,
+            7,
+            250
+          ],
+          "corner_medians": [
+            [
+              250,
+              7,
+              251
+            ],
+            [
+              252,
+              10,
+              251
+            ],
+            [
+              251,
+              5,
+              249
+            ],
+            [
+              252,
+              7,
+              251
+            ]
+          ],
+          "corner_pair_max": 5.0,
+          "corner_to_frame_max": 3.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      "new_word": "fail",
+      "alpha_differing_px": 316,
+      "both_nonzero_alpha_differing": 316,
+      "first_differing_xy": [
+        567,
+        261
+      ],
+      "changed_range": [
+        231,
+        241
+      ],
+      "original_piece_count": 1,
+      "flat_piece_count": 1,
+      "background_samples_flattened": 1166798,
+      "mean_key": [
+        250,
+        6,
+        250
+      ],
+      "untouched_background_collar_px": 0,
+      "original_matte": {
+        "measured_key": [
+          250,
+          7,
+          250
+        ],
+        "frame_p99": 9.0,
+        "frame_max": 31.0,
+        "mask_band": 34,
+        "literal_dist": 7.0,
+        "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 34 RGB around measured key (250, 7, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+      },
+      "flat_matte": {
+        "measured_key": [
+          250,
+          6,
+          250
+        ],
+        "frame_p99": 0.0,
+        "frame_max": 0.0,
+        "mask_band": 3,
+        "literal_dist": 6.0,
+        "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 3 RGB around measured key (250, 6, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+      },
+      "flat_corner": {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 0.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            250,
+            6,
+            250
+          ],
+          "corner_medians": [
+            [
+              250,
+              6,
+              250
+            ],
+            [
+              250,
+              6,
+              250
+            ],
+            [
+              250,
+              6,
+              250
+            ],
+            [
+              250,
+              6,
+              250
+            ]
+          ],
+          "corner_pair_max": 0.0,
+          "corner_to_frame_max": 0.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      "transition_collar_sensitivity": {
+        "file": "way2_job4/Handover/Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png",
+        "check": "1 Background corner spread",
+        "old": {
+          "check": "1 Background (a) one colour: corner medians spread",
+          "value": 5.0,
+          "line": 4.0,
+          "tolerance": 0.0,
+          "unit": "RGB levels",
+          "verdict": "fail",
+          "details": {
+            "measured_key_rgb": [
+              250,
+              7,
+              250
+            ],
+            "corner_medians": [
+              [
+                250,
+                7,
+                251
+              ],
+              [
+                252,
+                10,
+                251
+              ],
+              [
+                251,
+                5,
+                249
+              ],
+              [
+                252,
+                7,
+                251
+              ]
+            ],
+            "corner_pair_max": 5.0,
+            "corner_to_frame_max": 3.0,
+            "corner_px": 6,
+            "frame_px": 16,
+            "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+          }
+        },
+        "new_word": "fail",
+        "alpha_differing_px": 3571,
+        "both_nonzero_alpha_differing": 995,
+        "first_differing_xy": [
+          131,
+          260
+        ],
+        "changed_range": [
+          0,
+          255
+        ],
+        "original_piece_count": 1,
+        "flat_piece_count": 1,
+        "background_samples_flattened": 1158305,
+        "mean_key": [
+          250,
+          6,
+          250
+        ],
+        "untouched_background_collar_px": 2,
+        "original_matte": {
+          "measured_key": [
+            250,
+            7,
+            250
+          ],
+          "frame_p99": 9.0,
+          "frame_max": 31.0,
+          "mask_band": 34,
+          "literal_dist": 7.0,
+          "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 34 RGB around measured key (250, 7, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        },
+        "flat_matte": {
+          "measured_key": [
+            250,
+            6,
+            250
+          ],
+          "frame_p99": 0.0,
+          "frame_max": 0.0,
+          "mask_band": 3,
+          "literal_dist": 6.0,
+          "mask_band_proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 3 RGB around measured key (250, 6, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        },
+        "flat_corner": {
+          "check": "1 Background (a) one colour: corner medians spread",
+          "value": 0.0,
+          "line": 4.0,
+          "tolerance": 0.0,
+          "unit": "RGB levels",
+          "verdict": "pass",
+          "details": {
+            "measured_key_rgb": [
+              250,
+              6,
+              250
+            ],
+            "corner_medians": [
+              [
+                250,
+                6,
+                250
+              ],
+              [
+                250,
+                6,
+                250
+              ],
+              [
+                250,
+                6,
+                250
+              ],
+              [
+                250,
+                6,
+                250
+              ]
+            ],
+            "corner_pair_max": 0.0,
+            "corner_to_frame_max": 0.0,
+            "corner_px": 6,
+            "frame_px": 16,
+            "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+          }
+        }
+      },
+      "piece": "button.gold",
+      "take": 3
+    }
+  ]
+}

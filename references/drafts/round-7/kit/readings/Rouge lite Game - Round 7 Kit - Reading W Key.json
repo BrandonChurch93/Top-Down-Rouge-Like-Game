@@ -1,0 +1,14 @@
+{
+ "key": {
+  "Card 1": "B: first inner-edge chroma capped (max C* 3.993)",
+  "Card 2": "A: as filed, level-matched dark iron lay"
+ },
+ "source": "r6/kit/blind/KBA_violet_pair (knight_builder_a, 1:06 PM MT Nov 30)",
+ "differing_px": 1005,
+ "bbox_xyxy": [
+  58,
+  56,
+  638,
+  655
+ ]
+}

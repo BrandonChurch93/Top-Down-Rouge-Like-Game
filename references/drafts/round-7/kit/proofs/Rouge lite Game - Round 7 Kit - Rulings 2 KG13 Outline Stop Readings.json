@@ -1,0 +1,336 @@
+{
+  "basis": "MEASURED",
+  "control": {
+    "piece": "30 px rail with 2 px inward bow",
+    "take": "planted",
+    "old_word": "fail",
+    "bow_px": 2.0,
+    "limit_px": 1.0,
+    "new_word": "fail",
+    "profile_span": [
+      0,
+      116
+    ],
+    "file": "KG13 Two Px Bow NOT ART.png"
+  },
+  "rows": [
+    {
+      "piece": "panel.parchment.frame",
+      "take": 2,
+      "side": "left",
+      "check": "KG13 outline stop in check 4",
+      "file": "K06_take2_review/R5 Cut NOT ART/panel.parchment.frame.webp",
+      "frozen_file": "K06_take2_review/Frozen Cut/panel.parchment.frame.webp",
+      "sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "old": {
+        "check": "4 Plain run: left",
+        "value": 0.3793103448275862,
+        "line": 10.0,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "fail",
+        "details": {
+          "run": [
+            350,
+            361
+          ],
+          "pooled_run": [
+            350,
+            361
+          ],
+          "mark_probe": {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          "reading": 11,
+          "solid_depth": 30,
+          "broad_median": 0.5404242277145386,
+          "broad_max": 2.1347603797912598,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 40,
+          "central_p95_unsmoothed_Lab": 3.918288230895996,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 13.0,
+          "measured_run_px": 11,
+          "measured_depth_px": 29,
+          "ordered_run_px": 600,
+          "ordered_depth_px": 60
+        }
+      },
+      "frozen": {
+        "check": "4 Plain run: left",
+        "value": 0.3793103448275862,
+        "line": 10.0,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "fail",
+        "details": {
+          "run": [
+            351,
+            362
+          ],
+          "pooled_run": [
+            351,
+            362
+          ],
+          "mark_probe": {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          },
+          "reading": 11,
+          "solid_depth": 30,
+          "broad_median": 0.5414131879806519,
+          "broad_max": 2.173511028289795,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 40,
+          "central_p95_unsmoothed_Lab": 3.6023969650268555,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 13.0,
+          "measured_run_px": 11,
+          "measured_depth_px": 29,
+          "ordered_run_px": 600,
+          "ordered_depth_px": 60
+        }
+      },
+      "new": {
+        "old_span": [
+          350,
+          361
+        ],
+        "new_profile_span": [
+          247,
+          383
+        ],
+        "stock_band_px": 29,
+        "profile_rows": 30,
+        "limit_px": 1.0,
+        "old_stops": [
+          {
+            "column": 349,
+            "mismatch_pct": 2.550724506378174,
+            "mismatch_px": 0.7652173638343811,
+            "broad_dE": 0.6345198154449463
+          },
+          {
+            "column": 361,
+            "mismatch_pct": 2.550724506378174,
+            "mismatch_px": 0.7652173638343811,
+            "broad_dE": 0.43433713912963867
+          }
+        ],
+        "word": "pass"
+      },
+      "separate_mark_row": {
+        "check": "4 Rail marks: left",
+        "value": null,
+        "line": null,
+        "tolerance": null,
+        "unit": "",
+        "verdict": "UNKNOWN",
+        "details": {
+          "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+          "mark_probe": {
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "status": "UNKNOWN",
+            "reason": "not enough plain run to measure its grain"
+          }
+        }
+      }
+    },
+    {
+      "piece": "field.text",
+      "take": 2,
+      "side": "top",
+      "check": "KG13 outline stop in check 4",
+      "file": "K14_take2_review/R5 Cut NOT ART/field.text.webp",
+      "frozen_file": "K14_take2_review/Frozen Cut/field.text.webp",
+      "sha256": "6097ac99bcd51c3d58fcc26400be2dca04a57dc87afac012f84f154f60fd28fc",
+      "old": {
+        "check": "4 Plain run: top",
+        "value": 1.4545454545454546,
+        "line": 13.0,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "fail",
+        "details": {
+          "run": [
+            442,
+            490
+          ],
+          "pooled_run": [
+            442,
+            490
+          ],
+          "mark_probe": {
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              442,
+              490
+            ],
+            "grain_hot_Lab": 35.771427154541016,
+            "grain_component_peak_areas_px": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "compact_area_line_px": 0.0,
+            "compact_p90_Lab_line": 35.771427154541016,
+            "dark_residual_Lstar_line": 7.248051643371582,
+            "dark_row_coverage_line": 0.72
+          },
+          "reading": 48,
+          "solid_depth": 34,
+          "broad_median": 2.011519432067871,
+          "broad_max": 7.789442539215088,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 40,
+          "central_p95_unsmoothed_Lab": 11.565617561340332,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 13.0,
+          "measured_run_px": 48,
+          "measured_depth_px": 33,
+          "ordered_run_px": 780,
+          "ordered_depth_px": 60
+        }
+      },
+      "frozen": {
+        "check": "4 Plain run: top",
+        "value": 25.21212121212121,
+        "line": 13.0,
+        "tolerance": 0.0,
+        "unit": "run per height or band",
+        "verdict": "pass",
+        "details": {
+          "run": [
+            33,
+            865
+          ],
+          "pooled_run": [
+            33,
+            865
+          ],
+          "mark_probe": {
+            "status": "measured",
+            "box_coordinates": "piece-local xywh",
+            "marks": [],
+            "sampled_interval": [
+              33,
+              865
+            ],
+            "grain_hot_Lab": 36.881813049316406,
+            "grain_component_peak_areas_px": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "compact_area_line_px": 0.0,
+            "compact_p90_Lab_line": 36.881813049316406,
+            "dark_residual_Lstar_line": 6.438363075256348,
+            "dark_row_coverage_line": 0.72
+          },
+          "reading": 832,
+          "solid_depth": 34,
+          "broad_median": 2.011519432067871,
+          "broad_max": 7.789442539215088,
+          "point_limit_Lab": 9.0,
+          "alpha_mismatch_limit": 0.025,
+          "ornament_candidate_columns": 40,
+          "central_p95_unsmoothed_Lab": 11.30661678314209,
+          "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+          "observed_perturbation_px": 13.0,
+          "measured_run_px": 832,
+          "measured_depth_px": 33,
+          "ordered_run_px": 780,
+          "ordered_depth_px": 60
+        }
+      },
+      "new": {
+        "old_span": [
+          442,
+          490
+        ],
+        "new_profile_span": [
+          33,
+          865
+        ],
+        "stock_band_px": 33,
+        "profile_rows": 34,
+        "limit_px": 1.0,
+        "old_stops": [
+          {
+            "column": 441,
+            "mismatch_pct": 2.6326613426208496,
+            "mismatch_px": 0.8951048851013184,
+            "broad_dE": 1.448664903640747
+          },
+          {
+            "column": 490,
+            "mismatch_pct": 2.6326613426208496,
+            "mismatch_px": 0.8951048851013184,
+            "broad_dE": 2.785736083984375
+          }
+        ],
+        "word": "pass"
+      },
+      "separate_mark_row": {
+        "check": "4 Rail marks: top",
+        "value": 0,
+        "line": 0,
+        "tolerance": 0,
+        "unit": "confirmed interruptions",
+        "verdict": "pass",
+        "details": {
+          "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            442,
+            490
+          ],
+          "grain_hot_Lab": 35.771427154541016,
+          "grain_component_peak_areas_px": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "compact_area_line_px": 0.0,
+          "compact_p90_Lab_line": 35.771427154541016,
+          "dark_residual_Lstar_line": 7.248051643371582,
+          "dark_row_coverage_line": 0.72
+        }
+      }
+    }
+  ]
+}
