@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/hb_shareout_plates.py AT99-3
+Input: r5/refs/cut3/EN13-4.png
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-3_m1_c - Clean - 1179x2208.webp
+Input: r6/inputs/hb_second_handover/horse/LA2_pick.jpg

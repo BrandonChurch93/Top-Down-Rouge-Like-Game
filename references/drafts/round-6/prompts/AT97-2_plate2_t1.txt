@@ -1,0 +1,5 @@
+BY CODE
+python3 r6/code/hb_shareout_plates.py AT97-2
+Input: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 EN43-1 - Clean - 1230x1279.webp
+Input: r6/inputs/horse_builder_b_landings/Rouge lite Game - Round 6 FX12-2_m1_c - Clean - 1179x2208.webp
+Input: r6/inputs/hb_second_handover/horse/LA2_pick.jpg

@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT102-2_plate.py (lay6 rev 3, shape shockwave inner 1 L, outer 6 L, gap 70 deg, motion ticks; live band 0.6 L with --opaque-core; palette default; cut-out r5/refs/cut3/EN4-1.png at 1.85 L on the LA1 Round 3 clean fitted to 1400x1400). Record r6/tmp/pc/AT102-2_plate_record.json.

@@ -1,0 +1,5 @@
+BY CODE: python3 r6/code/UI66_focus.py UI66-1 1
+Script: r6/code/UI66_focus.py (settings per moment in r6/code/UI66_focus_cfg.json, key UI66-1/m3). No generator call.
+Input: r5/clean/UI31-1_m3_t1.webp (Round 5 clean original, BUILD tab focused). No other picture passed in; the outline and gap colours are taken by hand from the UI17-1 kit gold and iron (#F0C35A, #120E0A).
+What it does: removes the old focus marks (corner brackets, chevron, old outer ring) by inpainting; then lays one detached warm-gold outline 4 px wide, a dark gap of 3 px between it and the control, and a 1 px dark keyline outside it. Outline outer edge = [803, 291, 1073, 371] (x0,y0,x1,y1), corners cut 10 px. The weight cue is the Round 5 size step the control already has; it is kept. Nothing else is changed.
+Writes: r6/gen/UI66-1_m3_c_t1.png; test pair crops r6/tests/pairs/UI66-1_m3_off.png and _on.png; numbers r6/tests/pairs/UI66-1_t1_measure.json.

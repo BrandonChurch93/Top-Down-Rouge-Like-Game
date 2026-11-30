@@ -14,21 +14,25 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 | Group | Entries done / listed | Tiles complete / listed | Pictures landed | Faults shown | Archived takes |
 |---|---:|---:|---:|---:|---:|
-| 1 Made by code | 45 / 50 | 44 / 50 | 83 | 0 | 97 |
+| 1 Made by code | 50 / 50 | 50 / 50 | 93 | 10 | 117 |
 | 2 The bodies | 124 / 124 | 123 / 123 | 131 | 42 | 197 |
-| 3 The attack strips | 285 / 390 | 167 / 259 | 412 | 37 | 502 |
-| 4 The screens | 162 / 278 | 39 / 104 | 196 | 41 | 277 |
+| 3 The attack strips | 303 / 390 | 175 / 259 | 462 | 37 | 557 |
+| 4 The screens | 178 / 278 | 43 / 104 | 219 | 46 | 300 |
 
 | Way | Entries done | Pictures landed |
 |---|---:|---:|
-| draw again | 198 | 262 |
+| draw again | 210 | 283 |
 | edit | 146 | 129 |
 | add moment | 23 | 25 |
-| by code | 249 | 391 |
+| by code | 276 | 453 |
 | unknown | 0 | 15 |
 
 ## Working picks, not approvals
 
+- UI63: Inner rail = the dark channel inside the metal frame; its left and right edges are the innermost channel pixels at the tip row, read from a per-pixel map and fixed in r6/code/UI63_rail.py (computer 712 to 1512, iPad 592 to 1305, sideways 780 to 1627).
+- UI63: Red fill ends at round(L + 0.62 W): the last red column is 1208 (computer), 1034 (iPad), 1305 (sideways); notches are the Round 5 notch pixels moved so their gold centroid sits on L + W/3 and L + 2W/3.
+- UI63: Only pixel copies from the same picture are used (no new paint): old notches lifted by the neighbouring same-state block, the red end moved by shifting the channel rows, the notches laid back.
+- UI63: The computer notch at 2/3 was already in place in Round 5 (0.6666) and is laid back at shift 0.
 - UI65: Combined Round 5 UI30-X_m2 (unblocked central rider & meadow arena, exact 16:9 1672x941 on computer) with UI30-X_m1 / UI30-X_m3 (FALLEN / CONTROLLER LOST iron modals and 0/150 / 120/150 HUD) so the moved panel has zero overlap with the central rider or crimson ground danger circle.
 - UI65: On computer, iPad, and sideways phone the panel sits on the clear right side; on upright phone (852x1846) the panel sits below the central rider in the lower third.
 - UI66: Focus outline colour #F0C35A (warm gold from the UI17-1 kit, not a danger colour); gap and keyline #120E0A (kit dark iron).
@@ -42,6 +46,9 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI69: The Settings moment opened from Pause is numbered m8 on every shape (the Round 5 strips run m1 to m7; the entries add it as an eighth moment).
 - UI69: Sideways: the right Save pane needs no scroll: the status row and four buttons fit at the asked 13% of the height; only the category rail scrolls (five of six tabs shown, Sound above on the Save moments, Save below on Display).
 - UI69: DELETE SAVE in every m5: a bright hot vermilion (asked about RGB 235,95,35) with a near-black label, so the fill parts from the dark crimson seal and the label reads; measured against both the entry's seal RGB and the picture's own seal.
+- UI71: One take per picture; all fourteen pictures drawn once (take 1). Edits rest on the Round 5 moment named; the phone is drawn again at 0.461 and cut by code.
+- UI71: Found-weapon badges: a pale gold disc with a near-black silhouette, the disc touching the upper right of its seal, so the silhouette parts from the disc by far more than 3:1.
+- UI71: Fog: UI12-1 take 2's cool grey-blue bank laid over the ground beyond seal 4, with the lock seals drawn above it.
 - UI81: Exact-box plaque masking via kept script r6/code/UI81_plaque_mask.py: full-frame generate_image edits drift MAD 9-17/255 outside the plaque box, so generated HIGHDAWN TERRACE lettering is composited strictly inside each entry's allowed pixel box onto the Round 5 UI46 clean original (outside-box MAD 1.52-2.67/255 <= 4/255). Both raw _t1 and masked _c_t1 are delivered.
 - UI84: UI84-1..4_m1 produced by code (r6/code/UI84_m1_make.py): removes the false lockout line 'Knight's Lance can no longer be fused this run.' inside the dark card interior without altering any other pixel.
 - UI84: Mutation cut-out reference sheets r6/code/UI84_cutouts_land.png and r6/code/UI84_cutouts_portrait.png combine MU6-6 take 2 (Radiant Glory halo & wings) and MU5-3 (Ironclad steel barding & mail) into one input to stay well within the 5-image limit.
@@ -103,8 +110,17 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93: AT93-3 edges, flag edge-scaled-by-squash (root ruling): LR160's 6 px and 3 px are widths on the ground at 96.4 px per L (0.062 L and 0.031 L). On ground squashed to 0.55, the full 37 and 18 px would swallow the arc on the squashed axis, so the edges are laid at 20 and 10 px, the ground widths as seen across that axis; along the wide axis they are thinner than the ground width would project (37 and 18). The edge test's numbers are MEASURED on the picture as delivered.
 - AT93: Leftovers of the old drawn lane are shown, not painted over: pink pixels left inside the old lane box outside the new lane and the body (MEASURED, pinkm rule R > 150, R - G > 55, R - B > 15, B > 50): AT93-2 m1-m5 499 / 483 / 388 / 465 / 481 px, mostly the floor's own pink flowers; AT93-4 m1-m5 138 / 141 / 132 / 129 / 411 px, thin pieces of the old outline next to Vane and, on m5, beside the blade.
 - AT93: Every mark laid and measured with lay6 revision 3 (md5 fbc5b674f33fd13621bfd99b89ca615a); edge measures count only the lane edge the body does not cover (r6/code/PILOT_measure.py).
+- AT94: AT94-3: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT97: AT97-2: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT99: AT99-1: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT99: AT99-2: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT99: AT99-3: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT99: AT99-4: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (entry calibration); exact supplied LA floor where the entry names it.
+- AT100: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT100: AT100-4 plate: lane headings -15/+25/-20 deg; a run lane is not shown after its lunge (UNKNOWN in the card); body length 1.85 L by the cut-out's opaque width
 - AT102: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
-- AT103: Moment names and times of kept moments are not copied here: each kept moment is the Round 5 picture as on the Round 5 strip, named by its number.
+- AT102: AT102-2 plate: gap heading east for a rider due south (not drawn); full path kept behind the live band during the strike; band moves at constant speed
+- AT103: AT103-2: Mark projected onto the strip's ground: px per L 96.4, squash 0.581 (common card proof projection). Entry names no pass-ins; quantified geometry-only proof, with a landing anchor, not a generated body or floor.
 - AT106: STATED working code take: AT106-1 plate t2 restores all four independent rings; both takes kept.
 - AT108: fill-for-its-time: root’s working pick, referred to Project Planner. AT108-2 uses the four ordered states at 0/0.8/1.6/2.4 s; MEASURED decoded fill 1.7/35.2/68.4/100%. The burst is the end, not an extra held key.
 - AT108: fill-for-its-time: root’s working pick, referred to Project Planner. AT108-3 first tell MEASURED 0/33.3/66.7/100%; second m7/m8/m9 0/50/100%, with the complete unfilled 1.804 L m7 outline on the supplemental plate.
@@ -206,6 +222,9 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 - UI55: UI55-1: the entry's test (1) asks every PNG export to be opaque, but an Android adaptive monochrome layer is read by its alpha. Given opaque white on black; the build makes the alpha from it. Source: game-plan/SCREENS-menus.md, ### UI9-4: chosen app icon.
 - UI55: UI55-1: the web manifest maskable and any entries are separate files, as LR159 asks, but the same pixels: the master already keeps helmet, visor, eye slit and clasp inside r 0.40 W, so no separate safe-zone scale was needed. Source: LR159.
+- UI63: Keep: three result actions unchanged; Test: touch at least 48 pt. The sideways RETRY (41.5 pt high), UPGRADES and MAIN MENU (34.6 pt) are under 48 pt in Round 5 and are kept, measured and written (root ruling). The computer sizes are listed, not tested.
+- UI63: The sideways line "Already in your purse" measures 10.6 pt (floor 11); it is Round 5 text outside the Change line, kept and written.
+- UI63: The entry says all four shapes; this sheet carries UI63-1, UI63-2 and UI63-4 only (the upright phone tile is not in my set).
 - UI66: The Test line asks every touch rectangle to be at least 48 by 48 pt; the Keep line forbids altering the button hitbox. The focused iPad BUILD tab (42.4 pt high) and the sideways Collect, BUILD, NEXT LEVEL and RETRY (29 to 37 pt high) are under 48 pt in Round 5 and are kept at that size (LR141, kept: true).
 - UI67: UI67-3 m1 and m2: the generator returned 794x1981 and drew the gear at y 65 to 190, above the y 130 band; both are cropped by code to rows 40 to 1762 instead (the bottom 219 rows are plain grass, std 8.0 and 7.3), so the gear stays whole. Source: r6/CONTRACT.md section 6, upright phone.
 - UI67: UI67-3 m3: the generator drew the layout 1742 px tall (seal top y 171 to MAIN MENU frame y 1913) with the gear above it, so no 1722-row band holds all of it. By code (r6/code/UI67-3_m3_c_t2.py) the crop takes rows 181 to 1903 (the seal loses 10 px of its top rim, the MAIN MENU frame 10 px of its bottom rim) and lays the gear, cut from the same picture, enlarged 1.12x, into the crop's top right at y 11 to 110; it sits inside a real phone's status-bar strip. Take 1 of this by-code picture (gear moved unscaled, frame 49.5 x 45.0 pt) failed its own touch measure before delivery and is kept (CONTRACT section 9). A retake of UI67-3_m3 is the desk's call.
@@ -226,6 +245,12 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI69: Label contrast for DELETE SAVE is taken on the fill right behind the letters (the median of the label box), the darkest 12% of its pixels as the label colour.
 - UI69: UI69 retake 1 (Nov 29, after painter_cd's faults): 18 pictures drawn as take 2. Terminal (fails the same test again, no third take, fault on the tile): UI69-2 m6; UI69-3 m1, m2, m4, m6, m7, m8; UI69-4 m1, m2, m3, m6, m7, m8. Passing now: UI69-1 m5, UI69-3 m3, m5, UI69-4 m4, m5. The generator keeps drawing BACK, category tabs, steppers and toggles 20 to 30 percent under the asked size.
 - UI69: UI69-3 take 2: every return 794x1981, cut by code to rows 120 to 1861 (794x1741, ratio 0.4561, inside 0.461 within 0.005; the crop ruling's 1741-row cap at 794 wide).
+- UI71: research/round6/tools/fog_check.py, PRESETS keep_land; references/ROUND6-screens-menus.md, UI71: the preset's boxes do not fit the kept route on any shape, so it fails on every take and on the Round 5 originals alike. By root's ruling the score is fog_check.evaluate, imported unchanged, on boxes marked on the Round 5 picture (open boxes on Levels 1 to 4 ground only, locked boxes on Levels 5 to 10 ground only, none across the line), r6/fog/boxes.json; the preset's output is written on each tile as 'preset boxes do not fit the kept route; not the score'. Tiles flagged fog-boxes-marked.
+- UI71: Control: the same marked boxes FAIL on every Round 5 original (UI36-1, UI36-2, UI36-4 m1 to m3), so the boxes are not wrong; overlays r6/fog/UI36-1_m1_R5_boxes.jpg, UI36-2_m1_R5_boxes.jpg, UI36-4_m1_R5_boxes.jpg.
+- UI71: UI71-3 (drawn again): boxes marked on the new m1 crop and used on m1 to m3; the open box was first marked to row 853 and ran onto the Level Panel's header seal and rim, so after the first run it was re-marked to row 790 (grass only), the three locked boxes unchanged; disclosed here. The UI71-3 m2 map is drawn about 40 px lower than m1's, so on m2 the Level 5 box holds part of seal 8; the desk is asked to confirm these boxes. The Round 5 UI36-3 originals (another shape) fail on them as a control.
+- UI71: UI71-4 m3: the generator returned 1981x794 (2.495); shape fails and is written as a fault; the fog boxes are fractions of the frame, so on m3 they land on the same named ground (checked on the overlay).
+- UI71: The level-line floor of 16 pt on the phone is applied to every line of the Level Panel (title, event, boss rows and times, length, longest, best lord fight, reward); BACK, the land name and START at 11.
+- UI71: Fog fails on m3 of every shape come from the gold selection glow of seal 5 spilling onto the Level 5 ground box (saturation), the box itself sitting on Level 5 ground.
 - FX11: references/ROUND6-marks.md, FX11-1: the Change asks both to double-edge the shot's visible tail and to remove the tail behind it; the tool's streak is kept.
 - FX12: references/ROUND6-marks.md, FX12-4: the Test's first safe key is not among the three states the tool draws; it is proved empty by code and no picture of it exists.
 - FX13: research/round6/tools/mark_paint.py: FX9-2 to FX9-6 are drawn the same at all three stages and FX9-1 stage 2 equals stage 3; the grain movement of FX13-3 and the arrival motion of FX13-4 are not drawn.
@@ -247,11 +272,8 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - LB12: LB12-1 Test (ROUND6-bodies.md, LB12-1): 'outline overlap with EN41-1, plain, at most 0.65' - outline_overlap.py prints plain 0.65 and mirrored 0.70; read 'plain' as the unmirrored score.
 - SC9: SC9-1: the proof plate is the repo tool's own output (13 gem tiles, as drawn above, with edge below); the tool writes JPEG, saved as PNG in r6/gen.
 - AT93: AT93-1 m6 danger_check (LR184): 0.260% inside the body box, all on the Boar Raider's red scarf and sash, which is the EN1-1 design itself (the Round 3 cut-out measures 0.971%, Round 5 m5 0.249%). EN1 is a body Brandon passed as drawn (LR184 clause c): not redrawn for it; measured when the build cuts its sprites. No recolour made here because the entry's Keep line keeps the colours.
-- AT102: AT102-2 by code (AT10-2 m1-m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The safe disc round the Ogre is drawn about 2.25 L in radius against the card's 1 L, and the band ends at about 4.8 L against 6 L; the round's note that
-- AT102: AT102-2: a by-code Test fails as measured (see tests/AT102-2.json); no retake by the author until the desk writes the fault.
+- AT100: AT100-4: a by-code Test fails as measured (see tests/AT100-4.json); no retake by the author until the desk writes the fault.
 - AT102: AT102-3 by code (AT10-5 m1-m11): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. Both lanes are drawn about 0.5 L wide on the picture (0.87 L with the 0.57 squash) against the card's 1.6 L, the body's own width; a lane of the card's 8
-- AT103: AT103-1 by code (AT11-2 m1-m8): to come in a later pack; moments shown as Round 5 until then. Entry: Plate. The Bolt lines are drawn as wedges that widen away from the bow (about 24 px across at mid picture, 0.38 L with the squash, and wider at the edge) agains
-- AT103: AT103-1: a by-code Test fails as measured (see tests/AT103-1.json); no retake by the author until the desk writes the fault.
 - AT115: AT115-1 by code (AT23-5 m3,m4): to come in a later pack; moments shown as Round 5 until then. Entry: Plate: one by-code plate beside the strip at 96.4 px per L (the upright-phone game scale; STATED: game-plan/BALANCE-feel.md, device table), on the LA7 floor: th
 - AT116: AT116-1: a by-code Test fails as measured (see tests/AT116-1.json); no retake by the author until the desk writes the fault.
 - AT125: plan gap: entry 1 names AT34-2 m3_t2 as the base, entry 2 draws that m3 again; the circle is laid on the Round 6 m3
@@ -294,6 +316,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - PL-PR11: STATED: keep the old painted crack; test finds it physically shorter than its table envelope.
 - PL-PR16: The 0.18 L narrow projected warning cannot hold a two-sided 6 px dark plus 3 px pale edge; no approved separate recipe.
 - AT132-1 follows AT41-1, G1 Warcry Rally. research/round6/caption-times.md omits m2 where Round 5's notes have no time; the shared G1 card (game-plan/ENEMIES-bosses.md, Card G1: Warcry Rally) supplies Strike 0.5 s. The table prints Recovery 0.50 s for m3, while the shared card and the Giant Frost Draugr card (game-plan/boss-cards/LA5-frostpeak-pass.md) both give recovery as 0.6 s. Per the Round 6 entry's exact caption test, m3 prints the table as written. Reported to /root.
+- UI66-2 #3, ROUND6-screens-run.md, Controller focus / active BUILD tab, box [660, 336, 947, 396]: BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: The picture stands for the iPad (2048 by 1536): the shape test of LR125 covers the two phone shapes only, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (96×96 px at 2048 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 98.5 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+- UI66-3 #2, ROUND6-screens-run.md, Controller focus / Collect, box [891, 752, 1352, 830]: Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus Collect then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+- UI66-3 #3, ROUND6-screens-run.md, Controller focus / active BUILD tab, box [877, 255, 1185, 322]: BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus active BUILD tab then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+- UI66-3 #4, ROUND6-screens-run.md, Controller focus / NEXT LEVEL, box [383, 711, 687, 774]: NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus NEXT LEVEL then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
+- UI66-3 #5, ROUND6-screens-run.md, Controller focus / RETRY, box [707, 670, 1022, 751]: RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button. Keep: Keep the approved modal/art/control order. Gold primary is not the focus signal; do not alter the item's rarity, attack palette or button hitbox. Test: By code: the picture stands for the sideways phone (2556 by 1179), so its width over height is between 2.146 and 2.193, and the px sizes below are scaled from its own width; check every touch rectangle (if present) is ≥48×48 pt (144×144 px at 2556 wide), with no overlaps; check style values are ≥11 pt (33 px @3x, about 23 px cap height), or larger where called out. For visible wave field check 96.4 px/L from the flat reference ruler, not the image edge. Export off/on pairs at game size, grayscale: ≥2 logical px outline, ≥1 logical px gap, contrast ≥3:1 on at least one unit along each edge against the same idle pixels. Focus RETRY then move to an iron control (or another card); only one detached outline remains. Four directions then Back/confirm must select only as planned; repeat on upright Bluetooth in runtime without ordering a new tile.
 
 ## Faults shown at terminal review
 
@@ -312,6 +339,11 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - UI59-4_m2 take 2: fails-test: boxes6: Skip height < 48 pt FAIL and Skip width 270 px (11.6% > 10%) FAIL (exact 1846x852 shape PASS, single bottom-left Skip, improved height over t1). Closed.
 - UI59-4_m3 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1847x852 shape PASS, single bottom-left Skip, width 7.0% PASS vs 20.2% on t1). Closed.
 - UI59-4_m4 take 2: fails-test: boxes6: Skip height < 48 pt FAIL (exact 1846x852 shape PASS, single bottom-left Skip, width 7.9% PASS vs 21.1% on t1). Closed.
+- UI66-2_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3_m2_c take 1: fails-test: Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3_m3_c take 1: fails-test: BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3_m4_c take 1: fails-test: NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3_m5_c take 1: fails-test: RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
 - UI68-3_m3_c take 2: fails-test: Pure 72:1794 rows and ratio 0.4611. Store, Stable and Codex are 47.0 pt (about 141 px at 1179) versus 48 pt/144 px; wallet, empty state, lock icons and tips pass.
 - UI68-4_m1 take 2: fails-test: Level Select 43.8 pt, Upgrades 39.7 pt, Store/Stable/Codex 46.2 pt each; minimum is 48 pt. Gear, geometry, connected crest and no Back pass.
 - UI69-2_m6 take 2: fails-test: 48×48 pt touch floor: Effect slider 182.5×37.5 pt, Shake slider 182.5×37.5 pt, Flashing toggle 142.9×41.0 pt, Auto stepper 207.2×44.6 pt, Big hits stepper 207.2×44.6 pt, Guide toggle 142.9×41.7 pt.
@@ -417,15 +449,40 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT173-1_m2a take 2: fails-test: Border MAD 16.80/255 against AT83-1 m1 exceeds 9/255 (t1 17.30).
 - AT175-1_m1 take 1: fails-test: Visual shadow-only inside palisade ring is clean, but Published Strip Tests border vs AT85-1_m1 failed (> 9/255). 1 retake (t2) authorized (eligible for /root's floor-join working pick).
 - AT175-1_m4 take 2: fails-test: Published Strip Tests border vs AT85-1_m1 measured 9.4120/255 (> 9). Visual subject (single gargoyle lifting stone block with open beak) is cleanly fixed over t1's 8-panel grid; closed terminal better: 2.
+- PL-PR15 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
+- PL-PR15_plate1 take 1: fails-test: Only A is danger. Reader called A/B/C/E damage; neutral swirl, tether and downdraft failed the danger sort.; fails-test: Reader called the attached pennant tether a projectile/bolt ray, and did not name the Cinder Husk.
+- PL-PR17 take 2: fails-test: Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.
+- PL-PR17_plate1 take 2: fails-test: Correctly marked live puddle and striped rift; also tagged neutral heat wedge and Marshal aura as damage. Jammed groove was named a launcher/barricade, so not all items were found or named.
+- PL-PR19 take 1: fails-test: Reader saw the two patch sizes and correctly sorted A/B only, but did not identify blackthorn vs burr or name the silver-rimmed shadow.
+- PL-PR19_plate1 take 1: fails-test: Reader saw the two patch sizes and correctly sorted A/B only, but did not identify blackthorn vs burr or name the silver-rimmed shadow.
+- PL-PR20 take 2: fails-test: The reader recognized the eight points and Quake, but also tagged both neutral Watch axis and Dawn Compass as danger; only Quake should be tagged.
+- PL-PR20_plate1 take 2: fails-test: The reader recognized the eight points and Quake, but also tagged both neutral Watch axis and Dawn Compass as danger; only Quake should be tagged.
+- PL-PR21 take 2: fails-test: Correctly sorted only the two danger patches, but named them as one grate-like mark at two sizes rather than distinct gilt nails and gold spark.
+- PL-PR21_plate1 take 2: fails-test: Correctly sorted only the two danger patches, but named them as one grate-like mark at two sizes rather than distinct gilt nails and gold spark.
 
 ## Work done by code
 
 - UI59-3 #1 (moments): PASS: UI59-3_m1_c_t1 — Lossless by-code crop 794x1722 (shape 0.4611 PASS, top HUD preserved, 0 diff px vs r5/clean/UI24-3_m1_t2.webp).
 - UI60-1 #1 (moments): Pass on UI60-1_m1_c_t1: ratio 0.4611, rows 0..1722 pixel-exact, top HUD intact.
-- UI63-1 #1 (label): Layout fixture: values not modelled (LR102)
-- UI63-2 #1 (label): Layout fixture: values not modelled (LR102)
+- UI63-1 #1 (label): PASS: UI63-1_m3_c_t1 rail 0.6205, notches 0.3333/0.6666, boxes6.py fails=[].
+- UI63-2 #1 (label): PASS: UI63-2_m3_c_t1 rail 0.6204, notches 0.3327/0.6661, boxes6.py fails=[].
 - UI63-3 #2 (label): Layout fixture: values not modelled (LR102)
-- UI63-4 #1 (label): Layout fixture: values not modelled (LR102)
+- UI63-4 #1 (label): CLOSED inherited-under-floor: UI63-4_m3_c_t1 rail 0.6191/0.6203 & notches 0.3337/0.6668 PASS; sideways RETRY 41.5 pt, UPGRADES/MAIN MENU 34.6 pt, 'Already in your purse' 10.6 pt inherited from Round 5 (Keep forbids changing; no retake).
+- UI66-1 #1 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.38:1, 17.58:1, 13.19:1, 8.12:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-1 #2 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 5.20:1, 13.32:1, 10.28:1, 8.68:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-1 #3 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.38:1, 10.91:1, 9.98:1, 10.65:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-1 #4 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.65:1, 7.14:1, 6.93:1, 8.45:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-1 #5 (moments): MEASURED one detached outline; 4.59 logical px outline and 3.44 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 12.93:1, 7.90:1, 6.42:1, 8.79:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-2 #1 (moments): MEASURED one detached outline; 2.83 logical px outline and 2.12 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 17.27:1, 13.58:1, 15.93:1, 14.11:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-2 #2 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 6.48:1, 8.23:1, 13.32:1, 13.45:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-2 #3 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 8.25:1, 10.99:1, 11.94:1, 11.81:1. Native PNG, q92 clean and supplied gray pair reproduce. BUILD tab (focused, drawn frame inside the gap): 203.0×42.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-2 #4 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.99:1, 8.56:1, 7.60:1, 8.23:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-2 #5 (moments): MEASURED one detached outline; 3.54 logical px outline and 2.83 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 14.52:1, 9.45:1, 8.34:1, 9.56:1. Native PNG, q92 clean and supplied gray pair reproduce.
+- UI66-3 #1 (moments): MEASURED one detached outline; 2.31 logical px outline and 1.38 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 15.79:1, 10.99:1, 9.12:1, 14.38:1. Native PNG, q92 clean and supplied gray pair reproduce. Right-edge outline-only 2.967:1; same-pixel dark detachment supplies 14.38:1 at that edge.
+- UI66-3 #2 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 16.97:1, 10.20:1, 9.23:1, 9.56:1. Native PNG, q92 clean and supplied gray pair reproduce. Collect (focused, drawn frame inside the gap): 213.0×36.0 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3 #3 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 10.76:1, 10.83:1, 8.01:1, 9.24:1. Native PNG, q92 clean and supplied gray pair reproduce. BUILD tab (focused, drawn frame inside the gap): 142.2×30.9 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3 #4 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 7.57:1, 9.24:1, 9.56:1, 8.84:1. Native PNG, q92 clean and supplied gray pair reproduce. NEXT LEVEL (focused, drawn frame inside the gap): 140.3×29.1 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
+- UI66-3 #5 (moments): MEASURED one detached outline; 2.77 logical px outline and 1.85 gap. Max same-idle gray contrasts per edge (top/bottom/left/right) 7.51:1, 7.79:1, 9.56:1, 8.45:1. Native PNG, q92 clean and supplied gray pair reproduce. RETRY (focused, drawn frame inside the gap): 145.4×37.4 pt fails the 48×48 pt floor; inherited from the Round 5 picture; the entry's Keep line forbids changing the button.
 - UI80-3 #1 (moments): PASS: UI80-3_m1_t1 — boxes6 fails=[], lossless crop 794x1722 (shape 0.4611 PASS), touch 51.5 pt, type 20.2 pt.
 - UI83-1 #1 (moments): Pass on UI83-1_m1_t2: Guarded 487.1, Phase 2 of 3 1161.0, 15.8-15.9 pt, 101/9.7 px clear.
 - UI83-1 #2 (moments): Pass on UI83-1_m2_t1: Level clear centred 824.1, 15.8 pt, 9.7 px clear, no phase tag.
@@ -472,6 +529,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT93-2 #1 (moments): PASS (PILOT-CODE): m1..m5_c_t1 5/5 PASS (1496x300 px, 1.605x8.005 L, lay6 rev 3 passed, 0 body px changed, old leftovers listed).
 - AT93-3 #2 (moments): PASS (PILOT-CODE): m5..m8_c_t1 4/4 PASS (0.90 L root circle, 0.01 px max drift, 0 danger px).
 - AT93-4 #1 (moments): PASS: AT93-4_m4a_c_t3, m4b_c_t3, m5a_c_t3 by-code lanes (0 body px changed, p10 3.40-3.57, paired 97.9-99.3%).
+- AT94-3 #1 (moments): PASS: AT94-3_plate1..3_t1 1.50x0.52 L return companion plates on LA1.
 - AT94-4 #1 (moments): Three S keys have pixel-identical native footprints on one floor, anchored at (405,145), rear 180°, 0.75 L and 60°. Each changes 13,039 px including transparent wash with no exact fill, and R1 equals bare floor. The painted fox, chest and old fading mark are unchanged. Clean decode equals independent q92 replay (zero differing RGB pixels).
 - AT95-1 #1 (moments): MEASURED independent takeover_strip_knight.py AT95-1 replay with exact R1 floor crop. Fixed .90 L / 70° on S1/S2/S3. Delivered lossless decode equals fresh PNG exactly; RGB differences across all active panels 0, R1 vs source floor 0. Exact #E63962 live pixels 18340/18340/18340/0; active masks 46153 each, zero overflow/outside changes. Retained bodies, legacy fading fan, and original impact accent are untouched and named.
 - AT95-2 #1 (moments): Four S keys have pixel-identical footprints, 43,944 changed pixels each, 26,923 exact live fill pixels each. R1 equals bare floor and has zero exact fill. Kept shield poses are not redrawn. Lossless clean decode equals native (zero differing RGB pixels).
@@ -481,11 +539,17 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - AT96-2 #1 (moments): Three .22 L disks on −18°, 0°, +18°, zero exact danger fill outside. Two complete isolated flight sprites; upper sprite anchor (671,−16), size 67×25 px, 487/723 opaque source pixels outside the frame (236 visible). No strong source fan. Prefer code t3 to t2's zero flight sprites but retain the failed count. Lossless RGB decode equals independent native replay (0 differing pixels). Upper −18° projectile is clipped at the frame top; only two complete flying bolts are countable in R1.
 - AT96-4 #1 (moments): Kept W3 is paired with a separate S1 sample: one 1.35 L radius live disk with no body or warning ring/bead. 27,207 source-blast pixels clipped to its inside at the center; 21,375 exact danger-fill pixels on mask and zero outside. Exact danger-stroke RGB zero inside/outside. Lossless clean decode equals native (zero differing RGB pixels).
 - AT96-5 #1 (moments): Fixed 1.80 L outer and .75 L inner outlines. Mask MAD against floor falls 75.4271 → 30.1704 → 12.0681 → 0; exact fill 53,296 → 0 → 0 → 0, all inside the S1 outer disk. Strike record schedules [1,0,0,0] hits. Lossless clean decode equals native (zero differing RGB pixels).
+- AT97-2 #1 (moments): PASS: AT97-2_plate1..2_t1 Elite Shell Snap 96x45 px plates on LA2.
+- AT99-1 #1 (moments): PASS: AT99-1_plate1_t1 Rally neutral 462x268 aura on LA1.
+- AT99-2 #1 (moments): PASS: AT99-2_plate1..2_t1 Marching Rally neutral 578x336 aura on LA1.
+- AT99-3 #1 (moments): PASS: AT99-3_plate1..2_t1 Erupt 183x36 plates on LA2.
+- AT99-4 #1 (moments): PASS: AT99-4_plate1..4_t1 Double Break 0/90 deg plates on LA2.
 - AT100-4 #1 (moments): CLOSED terminal better: 2 — AT100-4_m8_t2 hound cleanly ON third lane (ends 0.7/0.0 px PASS), but low on lane (f=0.06 vs 0.35-0.65).
 - AT101-1 #1 (moments): PASS: AT101-1_m3_t1 (ram iron cap in front of chest pointing down lane).
 - AT102-2 #1 (moments): PASS: AT102-2_m4_t2 boots level (2.0 px <= 6 px at 1100).
 - AT102-3 #1 (moments): PASS (blind-sort-as-worded): exact 4-tell-crop blind sort (board-10.jpg) by 3 fresh readers (horse_builder_b, look_developer_a, painter_ab) all replied C->A->D->B (m1 first 3/3, exact order 3/3).
 - AT103-1 #1 (moments): PASS: AT103-1_m4/m6/m8_t2 boots level (0.7 / 2.6 / 0.0 px <= 6 px at 1100), lines parallel.
+- AT103-2 #2 (moments): PASS: AT103-2_plate1..4_t1 four 0.70 L rings (1.4004 L apart) + landing 2.9979 L.
 - AT104-1 #1 (moments): MEASURED: Three ring radii each 1.3952 L at 96.4 px/L, within 3% of 1.4 L, with no clipping or overflow.
 - AT104-2 #1 (moments): MEASURED: Lane 7.002 × 1.006 L and end ring radius 1.997 L, all within 3%. The plate contains no independent keg cut-out; original strip remains the pose reference.
 - AT105-1 #1 (moments): MEASURED: 12.002 × 1.795 L wall-to-wall lane, danger palette; four tells 0/33/67/100%, and live leading mask 1.795 × 1.795 L.
@@ -667,8 +731,13 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 - PL-PR10 #1 (plate): Recomputed 268 px standard and 77×10 px bar, zero near-danger on all 766 bar pixels. The bar and standard are separable at native no-label size.
 - PL-PR11 #1 (plate): MEASURED: retake t2 passes; native block width 96 px, source crack resurfaced at 58.24 px, paint at endpoints, zero near-danger; four other source panel pixels are unchanged in both lossless rebuilds.
 - PL-PR13 #1 (plate): Two 34×34 px reserve states, 12 px gap. Shared source scan returns zero near-danger pixels for both. The plate shows a comparison, not a gameplay count.
+- PL-PR15 #1 (plate): T1 is better: it correctly marks the actual Landing warning with the same three neutral false positives. Both rounds recognized the mirrors. No further pictures or code revisions.
 - PL-PR16 #1 (plate): MEASURED: all four named and sorted; sizes and angle pass, neutral danger 0. Narrow mark edge diagnostic p10 5.49/5.50, 10.87 px projected, paired ~0.10; root ruled no extra gate, no glow or widening.
+- PL-PR17 #1 (plate): T2 is better: two false positives instead of the earlier four clear plus three ambiguous. The test still fails the aura/rift separation and names.
 - PL-PR18 #1 (plate): MEASURED: neutral 309 px projected haze, 116 px silk, and separate visible danger sample; source neutral cut-outs contain no reserved danger.
+- PL-PR19 #1 (plate): T1 is better: its reader correctly excludes the neutral shadow, while still missing the two material names. The terminal source record keeps both sets.
+- PL-PR20 #1 (plate): T2 is better: the same false alarms remain, but the eight-bearing cue is named much more closely. Original 4–6° gaps are logged separately from the 40° guide.
+- PL-PR21 #1 (plate): T2 is better: correct danger sort and six-post recognition, with the neutral rail no longer an attack. The distinct patch naming requirement still fails.
 
 ## Edits that needed a redraw
 
@@ -691,7 +760,7 @@ MEASURED from the landing and desk records. A completed entry can have no new pi
 
 ## Generator calls
 
-MEASURED from 6 received log files: 490 logged jobs, 487 succeeded, 3 failed; 494 attempts, 7 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
+MEASURED from 6 received log files: 500 logged jobs, 497 succeeded, 3 failed; 504 attempts, 7 failed attempts. Unreceived logs are UNKNOWN. A timed-out or empty call is not a take. No audio was generated.
 - AT169-2_m2 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_error_string = "UNKNOWN:Error received from peer ipv4: (gen_horse_builder_b.jsonl).
 - EN145-2 take 2: no reason filed (gen_knight_builder_b.jsonl).
 - AT179-3_m4 take 1: ToolError: Media generation failed: AioRpcError: <AioRpcError of RPC that terminated with: 	status = StatusCode.UNKNOWN 	details = "h2 protocol error: error reading a body from connection" 	debug_erro (gen_knight_builder_b.jsonl).

@@ -1,0 +1,1 @@
+BY CODE: r6/code/AT100-4_plate.py (lay6 rev 3, shape lane 2.25 x 1.30 L, palette default; cut-out r5/refs/cut3/EN3-4.png at 1.85 L on r3/refs/LA1_pick.jpg). Record r6/tmp/pc/AT100-4_plate_record.json.

@@ -1,0 +1,4 @@
+BY CODE (take 1) — UI64-1 m2 (follows UI29-3 m2): Found-weapon banner / portrait (852x1846, ratio 0.4615)
+Script: r6/code/make_ui64_m2.py
+Inputs: game/references/drafts/round-5/clean/Rouge lite Game - Round 5 UI29-3_m2 - Clean - 852x1846.webp, r6/clean/UI56-1_t2.webp (Pause button at >= 48 pt)
+Action: Patched out cramped single-line banner at y=436..564, placed two-line neutral dark-iron + gold-trim banner with Pyre Nova icon in exact audit zone y=286..372 @941w (y=259..337 @852w, 78 px tall = 108 px canonical @1179w) reading "A weapon can be found on this level:" / "Pyre Nova" at >= 12 pt, and upgraded Pause button to 112x112 px (51.7 pt) with Gold 0 / Kill 0 stacked cleanly left of Pause.

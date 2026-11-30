@@ -1,0 +1,5 @@
+BY CODE: python3 r6/code/UI63_rail.py UI63-1 1
+Script: r6/code/UI63_rail.py (settings in its CFG, key UI63-1). No generator call.
+Input: r5/clean/UI28-1_m3_t1.webp (Round 5 clean original, sha256 c40174f72e68f28a...). The entry also names the UI11-4 chosen background crop for the LR75 comparison; it is used by the reviewer only, nothing of it is laid in.
+What it does: on the Castellan Vane health rail only, lifts the two old phase notches, moves the red end to 0.62 of the inner rail and lays the notches back at 1/3 and 2/3. Inner rail L 712 to R 1512 (W 801 px), channel rows [254, 284]. Red: last red column 1189 -> 1208 (shift 19 px). Notches shifted [22, 0] px. Changed pixels lie inside [950, 242, 1251, 296] (x0,y0,x1,y1); everything else is the Round 5 picture pixel for pixel (LR75 art, Phase 2 of 3, the three actions and all amounts).
+Writes: r6/gen/UI63-1_m3_c_t1.png; numbers r6/tests/pairs/UI63-1_m3_c_t1_measure.json.
