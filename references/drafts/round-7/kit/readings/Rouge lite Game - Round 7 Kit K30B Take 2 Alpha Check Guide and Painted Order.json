@@ -1,0 +1,234 @@
+{
+  "raw_size": [
+    1602,
+    981
+  ],
+  "guide_size": [
+    1672,
+    941
+  ],
+  "raw_exact_grey": 0,
+  "raw_exact_grey_outside_all_piece_boxes": 0,
+  "raw_exact_grey_inside_with_positive_source_alpha": 0,
+  "measurement": "Half-open source boxes. Gold = JSON intent and teal = returned original normalized to guide frame.",
+  "raw_min_margin": 160,
+  "raw_min_gap": 148.0,
+  "returned_pieces": [
+    {
+      "painted_identity": "pips:diamond_filled",
+      "frozen_file": "unassigned.08.webp",
+      "guide_xyxy": [
+        260,
+        174,
+        470,
+        384
+      ],
+      "native_xyxy": [
+        223,
+        160,
+        464,
+        400
+      ],
+      "native_normalized_to_guide_xyxy": [
+        232.74406991260926,
+        153.47604485219165,
+        484.2746566791511,
+        383.6901121304791
+      ],
+      "offset_in_guide_frame": [
+        -27.255930087390738,
+        -20.52395514780835,
+        14.274656679151121,
+        -0.3098878695208782
+      ],
+      "short_side": 240,
+      "exact_guide_grey_inside_json_box": 21013,
+      "png_grey_bounds_within_json_box": [
+        262,
+        176,
+        467,
+        381
+      ]
+    },
+    {
+      "painted_identity": "pips:diamond_empty",
+      "frozen_file": "unassigned.09.webp",
+      "guide_xyxy": [
+        731,
+        174,
+        941,
+        384
+      ],
+      "native_xyxy": [
+        681,
+        160,
+        921,
+        399
+      ],
+      "native_normalized_to_guide_xyxy": [
+        710.7565543071162,
+        153.47604485219165,
+        961.2434456928839,
+        382.7308868501529
+      ],
+      "offset_in_guide_frame": [
+        -20.243445692883824,
+        -20.52395514780835,
+        20.243445692883938,
+        -1.2691131498471009
+      ],
+      "short_side": 239,
+      "exact_guide_grey_inside_json_box": 21013,
+      "png_grey_bounds_within_json_box": [
+        733,
+        176,
+        938,
+        381
+      ]
+    },
+    {
+      "painted_identity": "pips:star_filled",
+      "frozen_file": "unassigned.10.webp",
+      "guide_xyxy": [
+        1202,
+        174,
+        1412,
+        384
+      ],
+      "native_xyxy": [
+        1124,
+        160,
+        1380,
+        401
+      ],
+      "native_normalized_to_guide_xyxy": [
+        1173.1136079900125,
+        153.47604485219165,
+        1440.299625468165,
+        384.64933741080534
+      ],
+      "offset_in_guide_frame": [
+        -28.886392009987503,
+        -20.52395514780835,
+        28.299625468165004,
+        0.6493374108053445
+      ],
+      "short_side": 241,
+      "exact_guide_grey_inside_json_box": 16359,
+      "png_grey_bounds_within_json_box": [
+        1207,
+        183,
+        1411,
+        377
+      ]
+    },
+    {
+      "painted_identity": "pips:star_empty",
+      "frozen_file": "unassigned.55.webp",
+      "guide_xyxy": [
+        260,
+        558,
+        470,
+        768
+      ],
+      "native_xyxy": [
+        217,
+        548,
+        467,
+        794
+      ],
+      "native_normalized_to_guide_xyxy": [
+        226.48189762796505,
+        525.6554536187564,
+        487.4057428214732,
+        761.624872579001
+      ],
+      "offset_in_guide_frame": [
+        -33.518102372034946,
+        -32.34454638124362,
+        17.40574282147321,
+        -6.375127420998979
+      ],
+      "short_side": 246,
+      "exact_guide_grey_inside_json_box": 16359,
+      "png_grey_bounds_within_json_box": [
+        265,
+        567,
+        469,
+        761
+      ]
+    },
+    {
+      "painted_identity": "pips:dot_filled",
+      "frozen_file": "unassigned.56.webp",
+      "guide_xyxy": [
+        731,
+        558,
+        941,
+        768
+      ],
+      "native_xyxy": [
+        678,
+        553,
+        919,
+        796
+      ],
+      "native_normalized_to_guide_xyxy": [
+        707.625468164794,
+        530.4515800203874,
+        959.1560549313359,
+        763.5433231396535
+      ],
+      "offset_in_guide_frame": [
+        -23.37453183520597,
+        -27.548419979612618,
+        18.156054931335916,
+        -4.456676860346533
+      ],
+      "short_side": 241,
+      "exact_guide_grey_inside_json_box": 33188,
+      "png_grey_bounds_within_json_box": [
+        734,
+        561,
+        938,
+        765
+      ]
+    },
+    {
+      "painted_identity": "pips:dot_empty",
+      "frozen_file": "unassigned.57.webp",
+      "guide_xyxy": [
+        1202,
+        558,
+        1412,
+        768
+      ],
+      "native_xyxy": [
+        1127,
+        552,
+        1370,
+        794
+      ],
+      "native_normalized_to_guide_xyxy": [
+        1176.2446941323346,
+        529.4923547400612,
+        1429.8626716604247,
+        761.624872579001
+      ],
+      "offset_in_guide_frame": [
+        -25.755305867665356,
+        -28.50764525993884,
+        17.862671660424667,
+        -6.375127420998979
+      ],
+      "short_side": 242,
+      "exact_guide_grey_inside_json_box": 33188,
+      "png_grey_bounds_within_json_box": [
+        1205,
+        561,
+        1409,
+        765
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+From /root. Your last turn ended on a model timeout before it could answer (three timeouts in a row on the model side; nothing you did). Nothing is lost if your files were saved; please look at what you had written and carry on from there.
+Your open work, in order, with the full words on disk:
+1. Job 10: r6/kit/briefs/PEF10_pictures_v3.txt (the per-picture report v3 at r6/state/mail_pp_fourth_pictures_v3.md, the count line, tracker against RETAKE-TABLE differences).
+2. The additions and the count rule: r6/kit/briefs/PEF11_additions_and_K17C_review.txt, first half (root's picks 35 to 44 in r6/kit/ROOT-PICKS-R7.md; what went to Project Planner at 10:00 AM is r6/state/mail_pp_fourth_part2_sent.txt; my sum is 36 passes and 50 shown, check it piece by piece and say where yours differs).
+3. Job 11: the same file, second half (review of the K17C order into r6/kit/orders/K17C/REVIEW.md; change nothing in the order).
+Two reads landed after that message; use them in the v3 report as bounded reads kept apart from the stock cutter's verdicts, and do not change the count by them until I rule: r6/kit/inbox/x_kba_K29_named_join_read/ (check 11 at the named uses for K29's health track, plaque and groove) and r6/kit/inbox/x_kba_r5_dark_check3_coords/ (where the dark check 3 pixels sit on six pieces).
+If Job 10 is too large for one turn, send me the count line and the differences first, then the rest.

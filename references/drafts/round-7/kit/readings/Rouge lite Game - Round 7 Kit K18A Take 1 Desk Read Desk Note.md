@@ -1,0 +1,5 @@
+# Rouge lite Game: K18A take 1, stepper plate
+
+MEASURED: The first r5 40/40 px cut passes both phone widths (1.174 dE) but its full windows reach 40.946 on iPad and 55.094 on computer near the clipped bevel. First equal pair passing all eight range endpoints in both gauges is 57/57 px: actual 1.268, historical centre crop 1.888, and 1,966/235 = 8.366 run against 6.076. Tests cover widths 150/220 at 40 pt on both phones, 150/220 at 44 on iPad, and 210/308 at 56 on computer.
+
+MEASURED: Stock cutter finds end transitions (40/40 in r5), passes native Check 5 (5.015 dE colour, 0.027% alpha difference), and writes three measured slices. The visible build is one continuous rim, not the requested separate-looking end treatment. R5 clears all 15 frozen fringe hits; dark fringe and confirmed OCR stay at zero. Check 4 finds zero confirmed interior marks. The holder independently measured 146 rust flecks at least 6 px on the outer rim and about 10 darker rows under the upper line. A stock mark or join pass does not erase either difference from the words. No new art or approval.

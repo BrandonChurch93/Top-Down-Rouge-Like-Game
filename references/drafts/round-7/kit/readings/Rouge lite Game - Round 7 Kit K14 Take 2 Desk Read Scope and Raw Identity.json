@@ -1,0 +1,45 @@
+{
+  "label": "K14-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1536,
+    1024
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "button.small.iron": [
+      100,
+      134,
+      1572,
+      354
+    ],
+    "button.iconbox": [
+      161,
+      502,
+      451,
+      792
+    ],
+    "field.text": [
+      611,
+      487,
+      1511,
+      807
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K14 Take 2 Raw - 1672x941.png",
+  "sha256": "0e2db1c4e97480b1e66336dd3a612124dc6d4a25587131b8205a009c57889aeb",
+  "selection": [
+    "button.small.iron:normal",
+    "button.iconbox:normal",
+    "field.text:field"
+  ],
+  "painted_binding": "Bound to named scope. Toggle pair additionally verified by hand-over position."
+}

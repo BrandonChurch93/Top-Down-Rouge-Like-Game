@@ -1,0 +1,50 @@
+K03 take 1: PASS [kitcut7-r5]
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K03B Take 1 Raw - 1602x981.png; actual 1602 x 981; asked [1672, 941]; box coordinates are half-open.
+Cutter SHA-256: 7371d0b2e234c653c3c2d9bfa4361d099d6a797fe8a1969ddbd7882687cdd744.
+STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.
+Rev 1 finder values use these same extracted pixels; this is not a recut with the literal key.
+
+1 Background (a) one colour: corner medians spread: pass; reading 3.000; line 4.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners.
+1 Background (a) one colour: 16px frame p99 spread: pass; reading 10.000; line 12.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening.
+1 Background (b) key asked for: measured key in asked hue band: pass; reading rgb(252, 3, 250) (dist from literal 5.0 RGB, reading only); line asked (255, 0, 255) hue band; tolerance 0
+  PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail.
+2 Cut: connected pieces: pass; reading 2; line 2; tolerance 0 pieces
+  PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 34 RGB around measured key (252, 3, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground).
+2 Cut: piece touches canvas: pass; reading 322; line >0; tolerance 0 px
+
+node.badge.webp [251, 255], source box [323, 352, 574, 607]; pass
+3 Fringe: visible pixels in key hue: pass; reading 0; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+3 Fringe: dark visible key at contour: pass; reading 0; line 0; tolerance 0 pixels
+  Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 confirmed hits; OCR took 0.254 s; rev 1: {'verdict': 'UNKNOWN', 'value': 1, 'legacy_label': 'tie', 'symmetric_small_end_marks': [], 'timeout_each_s': 12}
+  PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12–66% of height with min 14 px, 0.25–1.35 aspect, 13–72% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 251.000; line 180.000; tolerance 0.000 px
+8 Slice set: not applicable; reading None; line None; tolerance None
+9 Way 1: not applicable; reading None; line None; tolerance None
+10 Way 3: not applicable; reading None; line None; tolerance None
+11 Phone join: not applicable; reading None; line None; tolerance None
+12 Selected tab: not applicable; reading None; line None; tolerance None
+
+timer.flourish.webp [419, 240], source box [855, 361, 1274, 601]; pass
+3 Fringe: visible pixels in key hue: pass; reading 0; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+3 Fringe: dark visible key at contour: pass; reading 0; line 0; tolerance 0 pixels
+  Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.
+4 Plain run: not applicable; reading None; line None; tolerance None
+5 Mirror: not applicable; reading None; line None; tolerance None
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 confirmed hits; OCR took 0.414 s; rev 1: {'verdict': 'pass', 'value': 0, 'legacy_label': None, 'symmetric_small_end_marks': [], 'timeout_each_s': 12}
+  PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12–66% of height with min 14 px, 0.25–1.35 aspect, 13–72% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'fixed'}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 240.000; line 180.000; tolerance 0.000 px
+8 Slice set: not applicable; reading None; line None; tolerance None
+9 Way 1: not applicable; reading None; line None; tolerance None
+10 Way 3: not applicable; reading None; line None; tolerance None
+11 Phone join: not applicable; reading None; line None; tolerance None
+12 Selected tab: not applicable; reading None; line None; tolerance None

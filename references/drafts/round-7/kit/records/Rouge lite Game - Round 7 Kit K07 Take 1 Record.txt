@@ -1,0 +1,76 @@
+MEASURED, FIRST: the picture came back 1602 x 981, not the 1672 x 941 asked (70 px narrower, 40 px taller). It is the take as it came: opaque RGB, not edited, cropped or resized. Painting nothing more until root answers.
+K07 (two plain hollow borders on one 16:9 sheet: dark iron with a gold inner line, and warm gold), take 1, a first try. look_developer_a.
+MEASURED raw: md5 a543ed934eeb882420ebdccc157abfd3, sha256 08111aad6ab4cc625789d5688616989c636fa36297a5eb0f5d9e1f99373e72a6.
+MEASURED (clock): TZ=America/Boise date read 09:08:13 MT while the words were made ready and 09:08:18 MT just before the call; 09:08:45 MT after it returned. Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 1672 x 941.
+STATED failed calls: none. Takes of K07 t1: 1.
+Handed in, in this order (MEASURED sha256, all matching root's mail):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 6 UI75-1_m1 - Clean - 1672x941.webp", c22170b989d9ff8a6afb924a177af6797647cfe902e723e303bd66be803cf535.
+- image 3: "Rouge lite Game - Round 6 UI68-3_m1_c take 4 - Clean - 794x1722.webp", 0fe62bde1914cfa1d860feb5bca13317283c506c0396ecfb87e92e8529640029.
+- image 4: "Rouge lite Game - Round 7 Kit K07 Take 1 Layout Guide Revision 3 - 1672x941.png", af6c024322d659bc491018ce723df7e7d907de174fb35621f920a403fe7633c7.
+MEASURED words check: K07_t1_words_rev3.txt (3243 characters, sha256 eb3b7b76...bf3997d3, ASCII, no final newline) and my copy of the words between the --- lines of the mail are the same, character for character.
+STATED word swaps (root's standing pick (b)): the ordered words failed the ban grep on "clear" once and "opening(s)" twice. Three swaps were made, the same as in K22 and K21, and nothing else changed:
+- "78 px clear horizontal gap" became "78 px plain horizontal gap".
+- "outside size and opening." became "outside size and inner space.".
+- "Both interior openings are" became "Both interior spaces are".
+- "block" stays. The ordered text is in K07_t1_prompt_as_ordered.txt. After the swaps the grep hits only "block".
+MEASURED words sent: K07_t1_prompt.txt, md5 00ab453b2a797ada052301c8d9025d62, 3245 characters, sent whole. Exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, warm gold line and painted finish of the first picture; change nothing in the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px plain horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. On the guide each border is a plain uniform band with square 90-degree corners and no corner blocks. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. Keep to the guide's outline on both borders.
+
+Left (720 x 720 px at x 77, y 110): one hollow square dark iron border with a thin gold inner line matching the dark iron border around the four dark boxes on the left of the second picture (ignore their fills, inner art, words and everything else there). It has a uniform 40 px band on all four sides and four matching 90-degree mitered corners with no corner blocks. Every corner detail stays within 60 px of the outer corner along each rail.
+
+Right (720 x 720 px at x 875, y 110): one hollow square warm metallic gold border matching the gold outer border around the large central gold box of the third picture (ignore its solid fill, corner dots inside the fill, words, marks and everything else there). It has a uniform 40 px band on all four sides and four matching 90-degree mitered corners with no corner blocks. Every corner detail stays within 60 px of the outer corner along each rail. Match the left piece's outside size and inner space. Both interior spaces are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece the band is 40 px wide, the same on all four sides, as the layout guide shows. Keep 600 px of plain straight edge between the 60 px corner zones along all four sides, smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the dark iron and warm gold straight and evenly toned. No rivets, studs, curls, gems, cracks, chips, blotches, highlights, sheen bands or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with a crisp dark edge line between bright gold and magenta so there is no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+----
+MEASURED key: median of the top 30 rows (251, 3, 251). Over 12 px from the paint: mean (251.03, 3.21, 250.38), sd (0.70, 0.74, 0.65), min (238,1,240), max (254,31,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (249.0,3.1,250.1), TR (251.8,5.2,250.4), BL (250.1,4.8,249.6), BR (251.3,5.3,251.2). Spread (2.8, 2.2, 1.6).
+MEASURED pieces (key within 60 of (251,3,251)): 2 pieces (118,458 and 117,864 px) and 1 single-pixel speck at the canvas corner (0,980), RGB (237,36,237), a darker key pixel, not paint. No other enclosed holes.
+MEASURED piece order as painted, left to right: 1 dark iron with a gold inner line (left), 2 warm gold (right), as asked.
+MEASURED boxes. The sheet size differs from the guide, so there is no IoU; these are raw-pixel places against the guide's:
+- Left (iron): returned x 68-763, y 133-830 (696 x 698); guide x 77-797, y 110-830 (721 x 721).
+- Right (gold): returned x 838-1534, y 133-830 (697 x 698); guide x 875-1595, y 110-830.
+- Margins: left 68 (77 asked), right 67 (77), top 133 (110), bottom 150 (111).
+- The gap between the pieces is x 764-837, 74 px against 78.
+- Both pieces are square to 2 px and the same size to 1 px.
+MEASURED band width, outer to inner edge at each rail's middle (40 asked):
+- Left iron: top 46, bottom 46, left 45 (44-45), right 44.
+- Right gold: top 46, bottom 46, left 45, right 45 (44-45).
+- Each holds within 1 px along the rail. The box-to-interior widths agree (44-46).
+MEASURED corner shape: no corner blocks. The outline is a plain square band on both pieces with 90-degree corners (0-1 px rounding at the tip). Each corner carries a thin diagonal miter seam from the outer to the inner corner.
+MEASURED corner detail along each rail (outermost column-mean departure over 8 L from a 31 px running median, counted from the outer end; 60 allowed):
+- Left iron: top 38 / 38, bottom 34 / 34, left 38 / 84, right 36 / 40.
+- Right gold: top 38 / 39, bottom 35 / 37, left 37 / 40, right 37 / 38.
+- So every corner keeps within 60 px except the iron's left rail at its bottom end: 84 px, a rust patch beside the miter.
+MEASURED plain run per rail:
+- By shape: the outline holds the band's width within 2 px from inner corner to inner corner on every rail. Left iron: top x 113-719 = 607 px, bottom 608, left y 179-784 = 606, right 606 (13.2-13.8 times the band). Right gold: 607, 607, 606, 606 (13.2-13.5 times).
+- By marks (the longest stretch with no column-mean departure over 8 L, on the full rail):
+- Left iron: top x 106-725 = 620 px (13.48 bands), bottom 261 (5.67), left 300 (6.67), right 216 (4.91).
+- Right gold: top 620 (13.48), bottom 625 (13.59), left 621 (13.80), right 623 (13.84).
+- Against the gate (plain run at least 10 times the band): all four gold rails clear it on shape and on marks.
+- The iron clears on shape on all four rails, and on marks only on the top. Its bottom, left and right rails carry 5, 1 and 4 departures (rust-brown patches and pale cross-hatch), which split the runs.
+- UNKNOWN: whether knight_builder_a's mark test counts these the same way.
+MEASURED band across, at the middle of the top rail:
+- Iron (x 400): dark edge row 134, a near-white silver bevel (rows 136-140, up to (254,244,235)), iron face 141-165 (L about 60-80, mottled), dark 166, a bright gold line 167-170, a dark-gold bevel 171-174, dark 175-176, then one blend row.
+- Gold (x 1200): dark edge row 134, a pale bevel 136-140, gold face 141-166 (about (250,185,1)), a pale line 168-170, an orange bevel 171-174, dark 175-176, then one blend row.
+MEASURED colour: iron top rail mean RGB (108.2, 93.6, 73.2), a warm brownish iron; gold top rail mean (230.1, 176.5, 40.6), a bright yellow gold.
+MEASURED tone along the rails: column-mean sd between the corner zones 4.6-5.4 L on the iron and 4.3-6.2 L on the gold. The strict 5 x 5 grain test (failing at 8 L) fails most columns on both: the iron's mottle, and the gold's blotchy sheen.
+MEASURED interiors, both pure key:
+- Left: x 112-719, y 179-784, one space (367,943 px). Right: x 883-1489, y 179-784, one space (367,842 px).
+- 3 px in from the inner outline, the means are (250.94,3.06,250.24) and (251.06,3.28,250.38). The largest |dRGB| from the key is 15 and 22; none is over 30.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0. The outer edge goes key, one blend row (182,9,176), then near-black (17,0,2).
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 1 hit, "am" conf 43, box x 68 y 133 w 1466 h 697, i.e. both outlines together. Nothing local.
+What I saw at 1:1, on 500 x 250 windows of both top-left corners and the iron's bottom and left rails (MEASURED by eye):
+- Left: a mottled dark iron band with rust-brown patches and a faint pale cross-hatch. A bright silver bevel runs along the outer edge and a thin bright gold line along the inner edge. The corners are clean miters.
+- Right: a bright yellow gold band with blotchy lighter sheen patches, a pale outer bevel and a pale inner line with an orange bevel. The corners are clean miters.
+- Key: flat magenta inside and round both pieces, no halo, no shadow.
+What in the words did not work (MEASURED):
+- "1672 x 941 px": the sheet came 1602 x 981. The pieces came 696-697 x 698 against 720, with the margins off by 9-39 px.
+- "40 px band": it came 44-46.
+- "evenly toned ... no blotches, sheen bands": the iron is mottled with rust patches that break three of its rails by the marks test, and the gold has blotchy sheen.
+- What came as asked: the miters, no corner blocks or rivets, corner detail within 60 px except one iron corner (84), the gold's plain runs at 13.5 bands, the interiors and the key.

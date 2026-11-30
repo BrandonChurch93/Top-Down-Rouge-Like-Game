@@ -1,0 +1,46 @@
+{
+  "range_raw_half_open": [
+    722,
+    770
+  ],
+  "Frozen Cut": {
+    "structural_run_sample_columns": []
+  },
+  "R5 Cut NOT ART": {
+    "structural_run_sample_columns": [
+      {
+        "raw_x": 736,
+        "shape_profile": 0.03225160017609596,
+        "broad_dE": 1.4828331470489502,
+        "triple": true,
+        "non_solid_raw_y": [
+          132,
+          183
+        ],
+        "alpha_counts_lt128": 2
+      },
+      {
+        "raw_x": 743,
+        "shape_profile": 0.03225160017609596,
+        "broad_dE": 0.7494898438453674,
+        "triple": true,
+        "non_solid_raw_y": [
+          132,
+          183
+        ],
+        "alpha_counts_lt128": 2
+      },
+      {
+        "raw_x": 744,
+        "shape_profile": 0.03225160017609596,
+        "broad_dE": 0.6193312406539917,
+        "triple": true,
+        "non_solid_raw_y": [
+          132,
+          183
+        ],
+        "alpha_counts_lt128": 2
+      }
+    ]
+  }
+}

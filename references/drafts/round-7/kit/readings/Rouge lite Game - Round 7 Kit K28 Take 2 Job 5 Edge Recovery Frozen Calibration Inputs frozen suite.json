@@ -1,0 +1,15 @@
+{
+  "version": "kitcut7-r4",
+  "code_sha256": {
+    "kitcut7.py": "c8c8868c1acdb7ebf740d9ac36a84ecb7bf86b3a5a2e6085069ac8dd4f5f61f4",
+    "kitcut7_geometry.py": "1703d03bd0eae15ed1e6e07fde924c0d8134c093e4c1a2b601dd0f752d052ed4",
+    "kitcandidate7.py": "612bac49fba8914ea9a7d8e42a1d9b802ca4ce8e21ff0c87aa31ea68781acf32",
+    "kitmarks7.py": "593b52b486dccf3e16e05343dafd2384cbf7f85b317f7768996741571fcb2d30",
+    "kitchecks4.py": "8f2607d17ff074523188a467c4de31adbb3b2a07e33ac7e9a75f198c3f2aafa9",
+    "proof4.py": "6fb974b0ba495ff45c1a01b25041c76d5e29aadfaf169d0bc868b83a88305b63"
+  },
+  "proved_count": 43,
+  "proved_all": true,
+  "order_sha256": "6a7dfd7e9c4ebb17e2ca41dcb073d9ca40f043435bc4b222b1498cb3fd0930ef",
+  "calibration_sha256": "0b76b6deeaf73722f17e95e97892a1e851eb0e763b80a61fd1e554c34b565ec1"
+}

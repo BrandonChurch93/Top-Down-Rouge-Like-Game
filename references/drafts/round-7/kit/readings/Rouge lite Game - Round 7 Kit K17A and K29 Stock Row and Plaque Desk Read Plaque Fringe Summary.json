@@ -1,0 +1,27 @@
+{
+  "count": 50,
+  "source_box_xyxy": [
+    75,
+    79,
+    1597,
+    288
+  ],
+  "cut_sha256": "64611854cefbf9b8bdeb7d9e2ee3f96c9615c0a8df6cef36fec856f577300ad5",
+  "raw_y_counts": {
+    "284": 50
+  },
+  "raw_x_extrema": [
+    113,
+    1486
+  ],
+  "depth_px_counts": {
+    "4.0": 50
+  },
+  "r5_alpha_extrema": [
+    255,
+    255
+  ],
+  "edges": {
+    "bottom": 50
+  }
+}

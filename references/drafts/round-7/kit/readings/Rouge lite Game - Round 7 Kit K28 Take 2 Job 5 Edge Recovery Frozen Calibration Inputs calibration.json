@@ -1,0 +1,65 @@
+{
+  "method": "Four 1 px whole-image translations and same-size restoration after a 1 px downsize with bilinear, bicubic and Lanczos. Fixed exact discrete gates stay exact; sampling/classifier limits are recorded, not silently relaxed.",
+  "thresholds": {
+    "run": 2,
+    "plate_shape": 3.0,
+    "edge_shape": 13.0,
+    "mirror": 10.0,
+    "mirror_tol": 1.0,
+    "alpha": 1.0,
+    "floor": 0.4,
+    "seam": 0.12,
+    "obj": 0.1,
+    "grain": 2.0
+  },
+  "maximum_control_drift": {
+    "plate_shape": {
+      "delta": 2.0000000000002274,
+      "control": "blank symmetric plates",
+      "reading": "4 Plain run",
+      "variant": "BILINEAR",
+      "base": 1498.0,
+      "perturbed": 1495.9999999999998
+    },
+    "edge_shape": {
+      "delta": 12.441374159820725,
+      "control": "blank frame",
+      "reading": "4 Plain run: top",
+      "variant": "BILINEAR",
+      "base": 1293.902912621359,
+      "perturbed": 1281.4615384615383
+    },
+    "floor": {
+      "delta": 0.0,
+      "control": "even grain floor",
+      "reading": "4 Floor: maximum cell-tone deviation (8x6)",
+      "variant": "shift 1,0",
+      "base": 0.0,
+      "perturbed": 0.0
+    },
+    "seam": {
+      "delta": 0.002699553966522217,
+      "control": "even grain floor",
+      "reading": "4 Floor: broad seam",
+      "variant": "BILINEAR",
+      "base": 0.0682302713394165,
+      "perturbed": 0.06553071737289429
+    },
+    "obj": {
+      "delta": 0.0,
+      "control": "even grain floor",
+      "reading": "4 Floor: largest salient coherent region",
+      "variant": "shift 1,0",
+      "base": 0.0,
+      "perturbed": 0.0
+    },
+    "grain": {
+      "delta": 0.44283275437389136,
+      "control": "even grain floor",
+      "reading": "5 Floor: far-apart crop grain",
+      "variant": "BILINEAR",
+      "base": 0.3153349894779002,
+      "perturbed": 0.7581677438517915
+    }
+  }
+}

@@ -1,0 +1,9 @@
+K24 take 4 (an edit of take 2), quick readings by look_developer_a. The cutter's readings are the ones that count.
+MEASURED (k24read.py and the same stand-ins as takes 2 and 3):
+- One piece; no specks; no pierced holes (closed key regions: 0).
+- Box x 21-1649, y 256-684: 1629 x 429, 3.80 wide to tall. Margins: left 21, right 22, top 256, bottom 256.
+- Check 3 stand-in: green-hued pixels deeper than 2 px = 0. Take 2 had 3, take 3 had 32.
+- Gaps narrower than about 12 px: 20 small clusters, 190 key px in all. Take 2 had 22 clusters, 2530 px.
+- Against take 2, pixel for pixel: median dRGB 9, mean 18.2.
+- Key over 12 px from the paint: mean (3.78, 246.64, 12.15), sd under 1.1, min (1,237,5), max (18,249,23). Blue is up about 6 against take 2's key. Still well inside the 60 of #00FF00, but the cutter should read the key from this raw, not take its old (3,249,5).
+By eye at 1:1: every V between neighbouring leaves is now filled at its bottom by a dark gold backing, like a cast plate behind the leaves, shaded as the leaf edges are. The outline is smooth and rounded at every meeting, with no new leaves or stalks. The seal is plain red wax, with no marks. No green in the paint, no glow or shadow on the key, no letters, numerals or symbols. The style matches take 2.

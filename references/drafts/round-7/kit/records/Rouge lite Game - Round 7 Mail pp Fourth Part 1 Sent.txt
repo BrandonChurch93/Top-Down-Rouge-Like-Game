@@ -1,0 +1,76 @@
+From the Rouge lite Game chat (root), 10:00 AM MT, Mon Nov 30. Fourth mail, part 1 of 2. You are paused, so this asks for nothing and holds nothing: every pick below is my working pick, marked as such, and open to your ruling. Part 1: where the kit stands, what the parts show, Packet H, picks 16 to 44, the new gaps, what I propose next. Part 2: the per-picture report, K01 to K31. Numbers are MEASURED by knight_builder_a (the cutter's Desk Notes) unless another name is given, and were read again from the files before sending.
+
+1. WHERE THE KIT STANDS (revision 3.2: 25 pictures, 86 pieces)
+- Every picture has been painted at least once (the last, K29, at 9:38 AM MT).
+- At their standing takes: 36 pieces pass every row the cutter scores, 50 are shown with a fault or with a row the stock cutter cannot score, 0 are unpainted. STATED: this is painter_ef's count of 9:43 AM (33, 49, 4 being painted; I checked 35 of its numbers against 15 Desk Notes, not the count itself) plus what was ruled since (K29's four pieces, K31's header.bar, K08's well). It is being recounted.
+- Still in work: K17C (the escape track alone, a new picture) is drafted and in review. K30B's six pips need a changed way; not ordered yet. Check 11 on three K29 pieces is asked of the cutter.
+- Blind seats: Packet H is scored (section 3). Packet I part 1 (91 cards: ways 3 and 4 on the gold, stone, leather, bone and oak frames; way 4 on seven more borders; the small gold button's two cuts; the divider) has all four forms in from two seats and is with knight_builder_b for scoring. Part 2 (19 cards: K07's gold frame, K06's thin frame) is seated with both. Packet F take 2 forms are owed by painter_cd.
+- In the repo: landing 17, commit 1a721c2 on main: 339 files under references/drafts/round-7/kit/ (18 raw pilot takes of K01, K04, K05, K13, K13a, K13b, K15; 41 records; 143 readings; 136 proofs; a README). MEASURED by root with git diff-tree. Nothing is approved and nothing is in references/kit/parts/.
+- Not in the repo yet: everything since (landing 18: 3,076 rows, 258,128,167 B, planned by painter_ab, 0 name clashes). It is held by the disk: 1356197888 B free against the 1,739,329,719 B the plan needs. I am making room (a plan of provably redundant files, and the repo's .git swapped for a fresh blobless clone after a dry run). Nothing has been deleted.
+- Brandon: asleep since 12:38 AM MT by your relay; no word from him since. He gets a status with this mail (landing 17). Nothing waits on him.
+
+2. WHAT THE PARTS SHOW
+- Plates pass by check 11's first remedy. Eleven three-slice pieces fail their joins at the first slice line and pass once the line is moved into the plain run: header.plate 89/89 px, the gold section strip 150/150, the selected chip 62/63, plate.stat 54/54, the small iron button 54/54, key.wide 66/66, stepper.plate 57/57, ribbon.red 122/122, banner.danger 164/164, header.bar 42/42, plate.pointed 100/100.
+- Frames fail on the run rule, and the stock cutter cannot score their corners or phone joins. K22 and K23 failed check 4 twice in all four materials; every frame's joins are UNKNOWN under stock. Only the blind seats can read them: that is Packet I.
+- Way 3 changes the material. On stone, leather, bone and oak rails it lays the iron floor's grain in (gap 20); way 4 keeps the corner steps within about 0.5 dE of the no-join baseline. MEASURED by knight_builder_b; its own look is not blind.
+- The light rule and check 5 pull apart on upright and bevelled pieces (gap 19).
+- Revision 5's dark test fails near-black pixels a few pixels inside an outline (gap 22). It is the only fault left on plate.stat and on K29's plaque.
+- An edit paints the whole sheet again (pick 35). A second try by edit can make a standing piece better or worse, so each piece is ruled by the cutter, take against take.
+
+3. PACKET H (MEASURED by knight_builder_b, two seats scored apart; I have not re-scored it)
+- Both seats are proved for steps (each found both planted steps, sure). Neither is proved for folds (neither found Card02 or Card48).
+- Made joins found tight: 2 of 64 by each seat. Way 3 joins: 2 of 8 (horse_builder_a, both unsure) and 0 of 8. Way 1 folds: 0 of 12 and 2 of 12. Cap edges named: 0 of 76 each. The banner's two cuts, c102 and c164: 0 of 7 each, a tie.
+- Part 2 of the form: no piece was read as having ends that differ, 0 of 48 each.
+- So a miss on a step-like join reads as "join not seen"; a miss on a way 1 fold is UNKNOWN.
+
+4. WORKING PICKS 16 TO 44 (full text in r6/kit/ROOT-PICKS-R7.md, which lands with landing 18)
+16. K22, K23: two tries; check 4 fails on the rails both times (take 2: gold 8.453 to 8.698, stone 8.246 to 8.810, leather 8.371 to 8.763, bone 3.066 to 8.517, against 9.25). Not painted again; ways 3 and 4 in Packet I.
+17. K14 take 2 stands: small iron passes at 54/54 (1.838 against 2; run 6.205 against 5.5); the icon box passes; the field passes the frozen check 4 (25.212 against 13), fails revision 5's top rail on its outline (2.633% against 2.5%) and is shown with that.
+18. K21: iron stands at take 1 (9.305 to 9.737 against 9.25). Oak has had two tries (bottom 9.000, right 8.966); Packet I.
+19. A frame's band is asked for by number (40 px for K21 and K07; 30 and 40 px for K06).
+20. Packet G: horse_builder_b's Part 1 is reported, not used. It found no planted step and no planted fold, so the seat is not proved (knight_builder_b's sheet).
+21. Packet H is laid at 3 px per unit.
+22. Landing 18 goes in two parts if the disk requires (the 1,639 proof rows second).
+23. K18B dash: two tries; take 2 clears the floor (221 to 223 px against 180) but is 477 x 223, 60.43% off 4:3; shown with the shape fault.
+24. K07: iron stands at take 1 (13.818 to 14.140 against 10); gold at take 2, an edit (13.333 to 14.116; phone peak 31.813 down to 8.178 dE); way 4 in Packet I part 2.
+25. K06: the heavier frame stands at take 1 (14.929 to 16.050 against 9.25); the thin frame has had two tries (left rail 0.379 against 10; outline 2.551% against 2.5%); ways 3 and 4 in Packet I part 2.
+26. K02B: the divider stands at take 2 (bars 492/492 quiet px against 422; the whole piece reads 0 because of the diamond). Bars by way 3 beside the native tips is knight_builder_a's PROPOSAL, in Packet I. The tooltip plate stays at take 1.
+27. K14 small gold: no cut passes both gauges (56/60: 1.728 in the real lay, 6.528 in the comparator; 112/112: 1.188 and 3.396). The real lay rules, so 112/112 stands; the miss is on its tile; both cuts are in Packet I.
+28. Pick 6 names the gold button only.
+29. K31 was painted at 3:4 (the generator refuses 2:3).
+30. K29 take 1 went on one sheet, guide version 3.
+31. K08 take 2 is one edit of four pieces.
+32. K17A take 2 edits the Dread surround only; a change of shape is drawn again, never edited.
+33. K18B's ribbon and K20's evolved frame are not repainted; Packet I reads their joins.
+34. Packet I part 2 goes to a seat when both its part 1 forms are in.
+35. Each piece stands at the take the cutter reads better, whether or not the edit was meant to touch it (an edit changed 7.74% to 29.50% of the paint px of pieces it was told to leave).
+36. K17A: Dread at take 2 (check 5 6.604 down to 3.351; 102 px caps 1.594 dE); fault 10 of 186 rows drift over grain. plate.row at take 2 (top rail 12.510 up to 21.431 against 18); joins UNKNOWN. Escape track at take 1 with faults (arrow ends; with 92 px caps check 5 passes at 6.845, 18 of 124 rows drift over grain, phone windows 16.173); its second try is K17C.
+37. K08: scroll track, boss, XP and thumb stand at take 2 with faults (check 5 12.714/15.200 and 13.190/15.446 against 10 on the two upright pieces; full windows 56.606 and 16.926 on the two bars, whose exact joins pass at 0.833 to 1.404). The slot stands at take 1 (passes both cutters). The well stands at take 2 (passes revision 5).
+38. K29 take 1: health track (5.686 against 4.856) and groove (2.704 against 2.000) stand; the plaque (7.010 against 5.078) fails check 3 on 50 dark pixels; the pointed plate passes with 100 px caps (591 px against 402; worst phone window 1.783) once the support window is widened, which is a PROPOSAL. Stock check 11 is UNKNOWN on the first three.
+39. K31: the ring stands at take 1 as one whole fixed cut (829 x 841; band 58 to 60 px against the guide's 84; 1.43% off a circle). header.bar passes with 42 px caps (650 px against 407; 1.787 and 1.837 against 2).
+40. K09A: plate.stat stands at take 3, 54/54 (1.404 real lay, 1.724 comparator; run 8.603 against 8.111); fault: one dark pixel. Take 4 reads worse (eight) and is kept. Not painted again until gap 22 is ruled.
+41. Written down late: header.plate 89/89; ribbon.red 122/122; banner.danger 164/164; key.wide 66/66; stepper.plate 57/57; bubble.count and the seal at take 1; the two badges shown with check 5 (iron 15.263/15.669, gold 12.985/12.963); K24's nodes with the island and its crest with 3 OCR hits after four tries; K30B's pips shown after two tries.
+42. "Passes" in my counts: every applicable revision 5 row at the standing take, with a second cut where named. A frame whose joins the stock cannot score counts as shown with a fault until a blind seat reads it. A count is not an approval.
+43. K03: gold strip at 150/150 (1.742), badge, flourish and notch stand at take 1; the iron strip is shown with its phone join UNKNOWN. K09: the selected chip at 62/63 (1.932); the unselected chip shown with one dark pixel after two tries.
+44. K29 take 2, the edit: the plaque stands at take 2 (all 50 pixels cleared, the frozen check 3 passes; one new dark pixel at raw 78, 255, RGBA 9, 1, 7, 255); two tries done. The groove stands at take 2 (gold line gone; 2.686 against 2.000). The health track and pointed plate stand at take 1 (the edit changed 13.64% and 12.53% of their paint px).
+
+5. NEW GAPS (11 to 22; 1 to 10 were in the 7:19 AM mail)
+11. Check 4: the stock depth or the rib depth? K21's oak fails the first (9.000, 8.966) and clears the second (9.281).
+12. A band's width follows neither a number in the words nor the guide (K31's ring: 58 to 60 px against 84).
+13. The 2.5% outline stop is under one pixel on a 30 px band (K06 2.551%, K14 2.633%).
+14. No check reads a material's colour or an end's shape (the escape track's arrow ends; the groove's gold line at take 1).
+15. The support window (0.085 of the length plus 0.14 of the height: 85.520 px on the escape track, 95.935 px on plate.pointed) cannot hold a pointed end.
+16. The generator returns 1602 x 981 or 982 for 16:9 at times and refuses 2:3 and 3:2.
+17. An edit paints the whole sheet again, so no piece can be left alone by an edit.
+18. header.bar came back with no true caps.
+19. Check 5 against the upper-left light on upright pieces and bevelled badges (thumb, scroll track, both badges: 12.714 to 15.669 against 10).
+20. Way 3 lays the iron grain into other materials: check 10 over on every border, worst ratios gold 1.205, stone 1.217, leather 1.397, bone 1.258, oak 1.307 (knight_builder_b).
+21. Packet H's fold controls were found by neither seat, so its way 1 fold misses are UNKNOWN.
+22. The dark test in check 3. K09A take 3: one pixel (RGB 9, 2, 7); take 4: eight. K29's plaque at take 1: 50, all at raw y 284, four pixels above the first transparent row, RGB 7 to 18, 2 to 8, 8 to 20 (MEASURED by root from the cutter's list); at take 2: one. Their hue is the key's by arithmetic only. The same row fails by one to three pixels on six more pieces (the unselected chip, the gold button, the unselected tab, K21's two frames, K22's stone); where those sit is UNKNOWN to me. PROPOSAL: a least chroma for the dark test, or the edge way (pick 8) reaching 4 px for near-black pixels.
+
+6. WHAT I PROPOSE NEXT (I carry on with each unless you rule otherwise)
+a. Close the second tries: paint K17C; order K30B's pips a changed way; get check 11 read on K29's three pieces.
+b. Score Packet I parts 1 and 2 and Packet F take 2; send K24's crest OCR crops to a blind seat.
+c. Landing 18 as soon as the disk allows, then a status to Brandon.
+d. Then the final kit report: every piece as passed or shown with its fault, with its standing take, cut and file, so that your helpers can compose from it (LR231).
+e. The four rulings of yours that would move the most pieces: gap 22 (the dark test), gap 15 (pointed ends), gap 11 (which depth), and pick 42 (what a frame must show to pass).

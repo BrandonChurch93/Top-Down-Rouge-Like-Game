@@ -1,0 +1,19 @@
+K28 fill.goldleaf:field, take 1 (the only take: LR246 (2), now LR-K9 (2)). look_developer_a.
+Time: called about 06:38 MT and returned about 06:38 MT, Mon Nov 30, 2026 (TZ=America/Boise date: 06:37:46 just before the call, 06:38:38 after it returned).
+Generator: generate_image with the model left to the tool's default (the tool does not report the model's name: UNKNOWN). No other settings. I asked for a 4:3 aspect (the tool offers no 3:2) and put 1536 x 1024 in the words. The picture came back at 1536 x 1024 RGB (MEASURED).
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" from the pack, the same file K04 and K05 used. Nothing else.
+Failed calls: none. Takes: 1.
+Words sent, exactly:
+----
+Image 1 is the look reference, a game interface kit sheet: match this gold; change nothing about the style. The material to paint is only its gold leaf: the plain gold face of the large button at the upper left, between its two end rivets and inside its dark rim, away from the word on it.
+
+Paint one game interface surface texture. Fill the whole picture with the surface, edge to edge: that plain gold-leaf face, the same warm gold and the same fine hammered, mottled relief all over. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference; no darker edges or corners, no vignette, no bright patch, no shine band. No seams, no objects, no frame, no border, no rivets, no rim, no dark line, no button edge. The surface is plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust. A crop from any part of the picture looks like a crop from any other part. Landscape picture, 1536 x 1024 pixels.
+----
+Built from: the K04 take 1 words, with only what this surface needs changed.
+- Look line: "match this metal, gold line, rivets and wear" became "match this gold", as root's 6:36 brief says.
+- Material: the UI17-1 gold button face, box (157,361,650,468) in section 1, without its rivets and rim, and away from the word "Begin Run" on it.
+- Surface: "plain dark iron and leather" became "plain gold-leaf face, the same warm gold and the same fine hammered, mottled relief".
+- Added: "no shine band" (a gold surface invites one); "no rim, no dark line, no button edge" in place of "no gold line, no panel edge".
+- Kept from section 6 line 12, word for word: "fill the whole picture with the surface", "even light", "no darker edges or corners", "no seams, no objects, no frame, no rivets".
+- Not used: section 6 lines 2 to 4, 6, 9 to 11 and 13 (no key colour, no plain run, no pair, no icon). Line 5 (no writing), 7 (scan view) and 8 (no glow) are used as in K04.
+What did not work in the order's words: see the readings. The gold came back brighter and more saturated than UI17-1's face, and the light falls off from the upper left to the lower right.

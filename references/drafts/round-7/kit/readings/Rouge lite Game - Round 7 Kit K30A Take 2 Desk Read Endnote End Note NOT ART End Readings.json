@@ -1,0 +1,282 @@
+{
+  "badge.iron": {
+    "frozen": {
+      "change": 0,
+      "left": 36,
+      "right": 37,
+      "run": 1426,
+      "run_over_depth": 7.9222222222222225,
+      "placement": "frozen",
+      "p90_dE": 15.262651443481445,
+      "alpha_mismatch_percent": 1.0257483776428722
+    },
+    "r5_comparator_p90_dE": 15.669234275817871,
+    "run_minimum_px": 1196,
+    "depth_px": 180,
+    "deeper_last": {
+      "change": 115,
+      "left": 151,
+      "right": 152,
+      "run": 1196,
+      "run_over_depth": 6.644444444444445,
+      "placement": "deeper",
+      "p90_dE": 7.592921733856201,
+      "alpha_mismatch_percent": 0.27988016398612425
+    },
+    "best_non_shallow": {
+      "change": 115,
+      "left": 151,
+      "right": 152,
+      "run": 1196,
+      "run_over_depth": 6.644444444444445,
+      "placement": "deeper",
+      "p90_dE": 7.592921733856201,
+      "alpha_mismatch_percent": 0.27988016398612425
+    },
+    "first_in_step_below_10": {
+      "change": 51,
+      "left": 87,
+      "right": 88,
+      "run": 1324,
+      "run_over_depth": 7.355555555555555,
+      "placement": "deeper",
+      "p90_dE": 9.929787635803223,
+      "alpha_mismatch_percent": 0.41013095409411426
+    },
+    "measured_regions_at_first_below_10": {
+      "top diagonal and rim": {
+        "count": 1900,
+        "dE_p90": 17.255268096923828,
+        "median_signed_dL": 6.390871047973633,
+        "lightness_share_mean_squared": 0.9386788010597229
+      },
+      "middle upright rim": {
+        "count": 2086,
+        "dE_p90": 12.695425987243652,
+        "median_signed_dL": 5.477114677429199,
+        "lightness_share_mean_squared": 0.8319442272186279
+      },
+      "bottom diagonal and rim": {
+        "count": 1304,
+        "dE_p90": 8.778596878051758,
+        "median_signed_dL": 1.4343185424804688,
+        "lightness_share_mean_squared": 0.2503611743450165
+      },
+      "interior beyond 24 px from silhouette": {
+        "count": 8024,
+        "dE_p90": 2.174379587173462,
+        "median_signed_dL": -0.32747411727905273,
+        "lightness_share_mean_squared": 0.3383153975009918
+      }
+    },
+    "best_before_frozen": {
+      "change": -33,
+      "left": 3,
+      "right": 4,
+      "run": 1492,
+      "run_over_depth": 8.28888888888889,
+      "placement": "before frozen endpoint",
+      "p90_dE": 10.192891120910645,
+      "alpha_mismatch_percent": 8.108108108108109
+    },
+    "before_frozen_dE_at_most_10": [],
+    "regions": {
+      "top diagonal and rim": {
+        "count": 646,
+        "dE_p90": 22.22629737854004,
+        "median_signed_dL": 15.263738632202148,
+        "lightness_share_mean_squared": 0.9507284760475159
+      },
+      "middle upright rim": {
+        "count": 2086,
+        "dE_p90": 12.697307586669922,
+        "median_signed_dL": 5.495262145996094,
+        "lightness_share_mean_squared": 0.8312921524047852
+      },
+      "bottom diagonal and rim": {
+        "count": 672,
+        "dE_p90": 9.245096206665039,
+        "median_signed_dL": 3.0463428497314453,
+        "lightness_share_mean_squared": 0.3059937655925751
+      },
+      "interior beyond 24 px from silhouette": {
+        "count": 920,
+        "dE_p90": 3.0015130043029785,
+        "median_signed_dL": -0.9472942352294922,
+        "lightness_share_mean_squared": 0.2764078974723816
+      }
+    },
+    "silhouette": {
+      "first solid column in top eight rows, left": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        35,
+        34,
+        33
+      ],
+      "first solid column in top eight rows, right": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        35,
+        34,
+        33
+      ]
+    },
+    "rows_without_any_both_for_shallow_depths": {
+      "10": {
+        "left": 62,
+        "right": 63
+      },
+      "20": {
+        "left": 42,
+        "right": 43
+      }
+    }
+  },
+  "badge.gold": {
+    "frozen": {
+      "change": 0,
+      "left": 51,
+      "right": 51,
+      "run": 1397,
+      "run_over_depth": 7.804469273743017,
+      "placement": "frozen",
+      "p90_dE": 12.985156059265137,
+      "alpha_mismatch_percent": 0.5785791173304629
+    },
+    "r5_comparator_p90_dE": 12.963178634643555,
+    "run_minimum_px": 1190,
+    "depth_px": 179,
+    "deeper_last": {
+      "change": 103,
+      "left": 154,
+      "right": 154,
+      "run": 1191,
+      "run_over_depth": 6.653631284916201,
+      "placement": "deeper",
+      "p90_dE": 6.915001392364502,
+      "alpha_mismatch_percent": 0.2667388278954693
+    },
+    "best_non_shallow": {
+      "change": 103,
+      "left": 154,
+      "right": 154,
+      "run": 1191,
+      "run_over_depth": 6.653631284916201,
+      "placement": "deeper",
+      "p90_dE": 6.915001392364502,
+      "alpha_mismatch_percent": 0.2667388278954693
+    },
+    "first_in_step_below_10": {
+      "change": 22,
+      "left": 73,
+      "right": 73,
+      "run": 1353,
+      "run_over_depth": 7.558659217877095,
+      "placement": "deeper",
+      "p90_dE": 9.996505737304688,
+      "alpha_mismatch_percent": 0.4133685136323659
+    },
+    "measured_regions_at_first_below_10": {
+      "top diagonal and rim": {
+        "count": 1572,
+        "dE_p90": 16.637683868408203,
+        "median_signed_dL": 8.364435195922852,
+        "lightness_share_mean_squared": 0.9521599411964417
+      },
+      "middle upright rim": {
+        "count": 2086,
+        "dE_p90": 12.070274353027344,
+        "median_signed_dL": 4.091312408447266,
+        "lightness_share_mean_squared": 0.7681480050086975
+      },
+      "bottom diagonal and rim": {
+        "count": 1600,
+        "dE_p90": 6.744753837585449,
+        "median_signed_dL": 0.7575359344482422,
+        "lightness_share_mean_squared": 0.2733323276042938
+      },
+      "interior beyond 24 px from silhouette": {
+        "count": 5547,
+        "dE_p90": 2.1309194564819336,
+        "median_signed_dL": 0.00110626220703125,
+        "lightness_share_mean_squared": 0.21607989072799683
+      }
+    },
+    "best_before_frozen": {
+      "change": -1,
+      "left": 50,
+      "right": 50,
+      "run": 1399,
+      "run_over_depth": 7.815642458100559,
+      "placement": "before frozen endpoint",
+      "p90_dE": 13.17042350769043,
+      "alpha_mismatch_percent": 0.5928581276713084
+    },
+    "before_frozen_dE_at_most_10": [],
+    "regions": {
+      "top diagonal and rim": {
+        "count": 1066,
+        "dE_p90": 17.500774383544922,
+        "median_signed_dL": 12.674980163574219,
+        "lightness_share_mean_squared": 0.9810855984687805
+      },
+      "middle upright rim": {
+        "count": 2086,
+        "dE_p90": 12.070274353027344,
+        "median_signed_dL": 4.091312408447266,
+        "lightness_share_mean_squared": 0.7681482434272766
+      },
+      "bottom diagonal and rim": {
+        "count": 1107,
+        "dE_p90": 7.281988620758057,
+        "median_signed_dL": 2.3701438903808594,
+        "lightness_share_mean_squared": 0.3922419250011444
+      },
+      "interior beyond 24 px from silhouette": {
+        "count": 2674,
+        "dE_p90": 3.403420925140381,
+        "median_signed_dL": 0.06983757019042969,
+        "lightness_share_mean_squared": 0.11286541074514389
+      }
+    },
+    "silhouette": {
+      "first solid column in top eight rows, left": [
+        null,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34,
+        33
+      ],
+      "first solid column in top eight rows, right": [
+        null,
+        40,
+        39,
+        38,
+        37,
+        36,
+        35,
+        34
+      ]
+    },
+    "rows_without_any_both_for_shallow_depths": {
+      "10": {
+        "left": 62,
+        "right": 63
+      },
+      "20": {
+        "left": 42,
+        "right": 43
+      }
+    }
+  }
+}

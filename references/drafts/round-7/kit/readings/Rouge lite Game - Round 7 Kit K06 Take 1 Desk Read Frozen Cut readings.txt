@@ -1,0 +1,106 @@
+K06 take 1: FAIL [kitcut7-r4]
+MEASURED unless a row says UNKNOWN.
+Source: Rouge lite Game - Round 7 Kit K06 Take 1 Raw - 1672x941.png; actual 1672 x 941; asked [1672, 941]; box coordinates are half-open.
+Cutter SHA-256: c8c8868c1acdb7ebf740d9ac36a84ecb7bf86b3a5a2e6085069ac8dd4f5f61f4.
+STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.
+Rev 1 finder values use these same extracted pixels; this is not a recut with the literal key.
+
+1 Background (a) one colour: corner medians spread: pass; reading 3.000; line 4.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners.
+1 Background (a) one colour: 16px frame p99 spread: pass; reading 10.000; line 12.000; tolerance 0.000 RGB levels
+  PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening.
+1 Background (b) key asked for: measured key in asked hue band: pass; reading rgb(251, 3, 250) (dist from literal 5.0 RGB, reading only); line asked (255, 0, 255) hue band; tolerance 0
+  PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail.
+2 Cut: connected pieces: pass; reading 2; line 2; tolerance 0 pieces
+  PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 35 RGB around measured key (251, 3, 250) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground).
+2 Cut: piece touches canvas: pass; reading 76; line >0; tolerance 0 px
+
+panel.parchment.frame.webp [721, 722], source box [76, 109, 797, 831]; fail
+3 Fringe: visible pixels in key hue: fail; reading 203; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+3 Fringe: dark visible key at contour: pass; reading 0; line 0; tolerance 0 pixels
+  PROPOSAL: extend the existing ±18° key-hue, S≥.55 check below the old V=.30 floor only within 4 px of the alpha contour, including inner holes. Ignore V<8/255 where hue is quantized. Recover flagged edge RGB from the nearest solid non-key contour neighbor, within 8 px, keeping alpha and all other samples unchanged; any candidate left visible fails at 0. Interior matching color is untouched.
+4 Hollow middle: key coverage: pass; reading 99.927; line 99.000; tolerance 0.000 percent
+4 Plain run: top: fail; reading 5.833; line 10.000; tolerance 0.000 run per height or band; raw 175 px / 30 px; ordered 600 px / 60 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: top: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: bottom: pass; reading 22.067; line 10.000; tolerance 0.000 run per height or band; raw 662 px / 30 px; ordered 600 px / 60 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: bottom: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: left: pass; reading 22.310; line 10.000; tolerance 0.000 run per height or band; raw 647 px / 29 px; ordered 600 px / 60 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: left: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: right: pass; reading 21.067; line 10.000; tolerance 0.000 run per height or band; raw 632 px / 30 px; ordered 600 px / 60 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: right: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+5 Mirror: painted corner acceptance: UNKNOWN; reading None; line None; tolerance None
+  PROPOSAL: read four true corner crops at 1:1 using the inner-hole bevel endpoints; do not treat rails in the inferred cap crops as parts of the corner. Record shape, low-pass p90 and depth delta. The cap line is not a validated colour threshold for four differently lit corners. On painted frames the acceptance verdict remains UNKNOWN pending the lead and Planner's 1:1 look and a real known-bad corner comparator.
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 confirmed hits; OCR took 0.470 s; rev 1: {'verdict': 'fail', 'value': 5, 'legacy_label': None, 'symmetric_small_end_marks': [], 'timeout_each_s': 12}
+  PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12–66% of height with min 14 px, 0.25–1.35 aspect, 13–72% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'hollow', 'hole': [29, 30, 691, 692], 'run': {'top': [218, 393], 'bottom': [29, 691], 'left': [38, 685], 'right': [30, 662]}, 'rail_interruptions': {'top': [], 'bottom': [], 'left': [], 'right': []}, 'band_widths': {'top': 30, 'bottom': 30, 'left': 29, 'right': 30}, 'corners': {'TL': (30, 31), 'TR': (30, 30), 'BL': (30, 34), 'BR': (31, 31)}, 'corner_sample': [30, 30]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 721.000; line 180.000; tolerance 0.000 px
+8 Delivery: measured slice exports: pass; reading 8; line 8; tolerance 0 slices
+9 Way 1: not applicable; reading None; line None; tolerance None
+10 Way 3: not applicable; reading None; line None; tolerance None
+11 Cap/run join at phone size: UNKNOWN; reading None; line ≤2; tolerance 0 CIE76 dE
+  PROPOSAL §6 check 11: 3 px/pt; middle half split into three bands; successive column means within ±2 pt of each join must be ≤2 CIE76 dE.
+12 Selected tab: not applicable; reading None; line None; tolerance None
+Rev 1 finder, same extracted pixels:
+4 Hollow middle: key coverage: pass; reading 99.927; line 99.000; tolerance 0.000 percent
+4 Plain run: top: fail; reading 0.000; line 600.000; tolerance 2.000 px
+4 Plain run: bottom: fail; reading 0.000; line 600.000; tolerance 2.000 px
+4 Plain run: left: fail; reading 0.000; line 600.000; tolerance 2.000 px
+4 Plain run: right: fail; reading 0.000; line 600.000; tolerance 2.000 px
+5 Mirror: four corners (worst p90 CIE76): fail; reading 39.111; line 10.000; tolerance 1.000 delta E
+5 Mirror: four corners (alpha mismatch): pass; reading 4.111; line 6.000; tolerance 1.000 percent
+5 Mirror: corner dimensions: pass; reading 1.000; line 6.000; tolerance 2.000 px
+UNKNOWN, send to lead and Planner for 1:1 look: 5 Mirror: painted corner acceptance, 11 Cap/run join at phone size
+
+card.frame.default.webp [722, 723], source box [874, 109, 1596, 832]; fail
+3 Fringe: visible pixels in key hue: fail; reading 2; line 0; tolerance 0 pixels
+  PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive.
+3 Fringe: dark visible key at contour: pass; reading 0; line 0; tolerance 0 pixels
+  PROPOSAL: extend the existing ±18° key-hue, S≥.55 check below the old V=.30 floor only within 4 px of the alpha contour, including inner holes. Ignore V<8/255 where hue is quantized. Recover flagged edge RGB from the nearest solid non-key contour neighbor, within 8 px, keeping alpha and all other samples unchanged; any candidate left visible fails at 0. Interior matching color is untouched.
+4 Hollow middle: key coverage: pass; reading 99.922; line 99.000; tolerance 0.000 percent
+4 Plain run: top: pass; reading 15.659; line 9.250; tolerance 0.000 run per height or band; raw 642 px / 41 px; ordered 592 px / 64 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: top: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: bottom: pass; reading 14.581; line 9.250; tolerance 0.000 run per height or band; raw 627 px / 43 px; ordered 592 px / 64 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: bottom: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: left: pass; reading 11.750; line 9.250; tolerance 0.000 run per height or band; raw 470 px / 40 px; ordered 592 px / 64 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: left: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+4 Plain run: right: pass; reading 15.125; line 9.250; tolerance 0.000 run per height or band; raw 605 px / 40 px; ordered 592 px / 64 px
+  PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.
+4 Rail marks: right: pass; reading 0; line 0; tolerance 0 confirmed interruptions
+  PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.
+5 Mirror: painted corner acceptance: UNKNOWN; reading None; line None; tolerance None
+  PROPOSAL: read four true corner crops at 1:1 using the inner-hole bevel endpoints; do not treat rails in the inferred cap crops as parts of the corner. Record shape, low-pass p90 and depth delta. The cap line is not a validated colour threshold for four differently lit corners. On painted frames the acceptance verdict remains UNKNOWN pending the lead and Planner's 1:1 look and a real known-bad corner comparator.
+6 Reading: OCR: pass; reading 0; line 0; tolerance 0 confirmed hits; OCR took 0.485 s; rev 1: {'verdict': 'fail', 'value': 7, 'legacy_label': None, 'symmetric_small_end_marks': [], 'timeout_each_s': 12}
+  PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12–66% of height with min 14 px, 0.25–1.35 aspect, 13–72% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.
+7 Slices: measured in the extracted piece: pass; reading {'kind': 'hollow', 'hole': [40, 41, 682, 680], 'run': {'top': [40, 682], 'bottom': [48, 675], 'left': [192, 662], 'right': [61, 666]}, 'rail_interruptions': {'top': [], 'bottom': [], 'left': [], 'right': []}, 'band_widths': {'top': 41, 'bottom': 43, 'left': 40, 'right': 40}, 'corners': {'TL': (242, 48), 'TR': (50, 47), 'BL': (46, 53), 'BR': (49, 49)}, 'corner_sample': [46, 47]}; line actual pixel boundaries, not plan substitutes; tolerance 0 half-open px
+7 Size floor: keyed short side: pass; reading 722.000; line 180.000; tolerance 0.000 px
+8 Delivery: measured slice exports: pass; reading 8; line 8; tolerance 0 slices
+9 Way 1: not applicable; reading None; line None; tolerance None
+10 Way 3: not applicable; reading None; line None; tolerance None
+11 Cap/run join at phone size: UNKNOWN; reading None; line ≤2; tolerance 0 CIE76 dE
+  PROPOSAL §6 check 11: 3 px/pt; middle half split into three bands; successive column means within ±2 pt of each join must be ≤2 CIE76 dE.
+12 Selected tab: not applicable; reading None; line None; tolerance None
+Rev 1 finder, same extracted pixels:
+4 Hollow middle: key coverage: pass; reading 99.922; line 99.000; tolerance 0.000 percent
+4 Plain run: top: fail; reading 0.000; line 592.000; tolerance 2.000 px
+4 Plain run: bottom: fail; reading 13.000; line 592.000; tolerance 2.000 px
+4 Plain run: left: fail; reading 0.000; line 592.000; tolerance 2.000 px
+4 Plain run: right: fail; reading 0.000; line 592.000; tolerance 2.000 px
+5 Mirror: four corners (worst p90 CIE76): fail; reading 45.722; line 10.000; tolerance 1.000 delta E
+5 Mirror: four corners (alpha mismatch): pass; reading 2.372; line 6.000; tolerance 1.000 percent
+5 Mirror: corner dimensions: fail; reading 12.000; line 6.000; tolerance 2.000 px
+UNKNOWN, send to lead and Planner for 1:1 look: 5 Mirror: painted corner acceptance, 11 Cap/run join at phone size

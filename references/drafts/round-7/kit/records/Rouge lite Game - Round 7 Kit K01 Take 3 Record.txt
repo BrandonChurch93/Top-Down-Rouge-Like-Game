@@ -1,0 +1,17 @@
+K01 panel.frame, take 3: one edit of take 2's raw (a change of way, root's working pick of about 7:00 MT, not an approval). look_developer_a.
+Time: TZ=America/Boise date read 07:05:16 MT just before the call and 07:06:00 MT after it returned, Mon Nov 30, 2026.
+Generator: generate_image as an edit, with the model left to the tool's default (the tool does not report the model's name: UNKNOWN). Aspect asked 4:3, background "opaque" (as in take 2). Size asked in the words: 1536 x 1024. Size returned: 1536 x 1024 RGB (MEASURED).
+Handed in: image 1 = take 2's raw, "Rouge lite Game - Round 7 Kit K01 Take 2 Raw - 1536x1024.png" (md5 4fa2416e). Nothing else; UI17-1 was not handed in, because root's order says to hand in take 2's raw only.
+Failed calls: none. Takes: 3.
+Words sent, exactly:
+----
+Edit image 1, a game interface panel frame on a flat magenta (#FF00FF) background. Keep exactly as they are: the picture's size; the flat, even magenta background and the empty magenta middle of the frame; the frame's outer size and place in the picture; the four corner blocks as they are, with their rivets, rust, wear and cut corners; the thin gold inner line.
+
+Change only the four straight edges between the corner blocks. Repaint them in the same dark iron with the same thin gold line, but even from one corner block to the other: fine, even grain and light, and even wear only. No single rust blotch, notch, dent, ornament, crack, bright scratch or other mark that stands out from the rest of the edge; every stretch of an edge looks like every other stretch. Each edge's outer and inner outline is straight and parallel. Where an edge meets a corner block, its tone and rust carry on without a step.
+
+No letters, numbers or symbols anywhere. Nothing on the magenta: no shadow, no glow, no gradient, no texture. Flat front view, like a scan; edges straight and square to the picture. Landscape picture, 1536 x 1024 pixels.
+----
+Built from: root's order of about 7:00 MT, nearly word for word: what to keep exactly, what to change, and the never list.
+- Root's "that the eye could find again if that stretch were shown twice" was sent as "that stands out from the rest of the edge; every stretch of an edge looks like every other stretch". The generator is not told about the repeat, so the words do not invite a pattern.
+- Added: "Nothing on the magenta: no shadow, no glow, no gradient, no texture"; "Flat front view, like a scan; edges straight and square to the picture" (section 6 line 7).
+What did not work: the corner blocks were not kept exactly. The model repainted the whole picture: the shape and rivets hold, but the surface detail moved, with a median change of 28 (sum of |dRGB|) on the frame pixels in each corner block. The key's green rose from about 3 to about 12. See the readings.

@@ -1,0 +1,68 @@
+K17A (three pieces on one 16:9 sheet), take 1. look_developer_a.
+MEASURED: size returned 1672 x 941 RGB, opaque, the size asked. Raw md5 ad9e54c3366f9c6eda312bffdce5351a, sha256 58bd5f5c5b5ee5fc6afbfafb9931b407c8d9bdb905c77d1b746caa346b202ede. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:44:21 MT just before the call and 08:45:04 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 1672 x 941.
+STATED failed calls: none. Takes of K17A: 1.
+Handed in, in this order (MEASURED sha256, matching root's):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 6 UI57-1_m3 - Clean - 1672x941.webp", 2831ff139e18415b28ebab4033396f7e012410f5fdfc8db896c811900e95f29b.
+- image 3: "Rouge lite Game - Round 6 UI57-1_m4 - Clean - 1672x941.webp", 01b7172f18c0e5ba1767a6ca1327904871324cb3dad30bce27d3169dd8acc9c2.
+- image 4: "Rouge lite Game - Round 7 Kit K17A Take 1 Layout Guide Revision 2 - 1672x941.png", d54ad5d0ae771dd964a51b8601922d2a748dcfd1c5368c373d2d138471a19f9d.
+STATED word swap (root's pick (b), approved): "The entire interior opening inside" became "The entire interior space inside". Nothing else changed. The ordered text is in K17A_t1_prompt_as_ordered.txt. The ban grep after the swap: none.
+Words sent, exactly (3971 characters, the file's last newline not sent):
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. Use the second and third clean references only for the shape of the horizontal surrounds at their top centre (ignore their fills and everything else in those scenes). One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding three separate pieces and nothing else, with 130 px of plain magenta at the top edge, 131 px at the bottom edge, 236 px left and right of the top piece, 130 px between the top row and the bottom row, and 100 px left, 100 px between pieces, and 100 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row, alone (1200 x 340 px at x 236, y 130): one hollow dark iron rectangular border with a thin gold inner line. Its four matching 90-degree mitered corners are each about 60 px square with a short 24 px 45-degree diagonal cut clipping each outer corner tip. The border's band is 60 px wide all the way round. Between the corners run two plain 1080 px horizontal rails and two plain 220 px vertical rails, straight and even end to end, with no rivets or studs anywhere. The entire interior space inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Bottom row, left (676 x 210 px at x 100, y 600): one broad dark iron horizontal surround matching the broad top-centre surround in the second clean reference (ignore its fill and everything else there), with an empty dark well inside and two mirror-image angled end caps about 105 px wide each. Inside each 105 px end cap sit three small round domed brass rivets about 18 px across arranged in a chevron near the outer corner, top and bottom; no other rivet or stud anywhere. Between the two end caps runs one plain straight horizontal middle 466 px long where every line runs straight and parallel from cap to cap and nothing changes.
+
+Bottom row, right (696 x 204 px at x 876, y 603): one narrow gold-lined horizontal channel matching the lower thin gold channel at top centre in the third clean reference (ignore its fill and everything else there), with an empty dark well inside (channel height 118 px centred vertically) and two mirror-image small gold diamond end caps about 126 px wide each, with no rivets or studs anywhere. Between the two diamond caps runs one plain straight horizontal middle 444 px long where every line runs straight and parallel from cap to cap and nothing changes.
+
+Across all three pieces, keep every plain rail and plain middle smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near corners or caps, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. Every face and well is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+----
+MEASURED key: median of the top 30 rows (251, 3, 250). Over 12 px from the paint: mean (251.16, 3.23, 249.98), sd (0.68, 0.79, 0.67), min (237,1,237), max (254,34,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (249.7,3.3,250.3), TR (252.1,4.9,250.6), BL (250.3,4.3,249.4), BR (251.3,5.0,250.1). Spread (2.4, 1.7, 1.2).
+MEASURED pieces (key within 60 of (251,3,250)): 3 pieces, and no specks.
+MEASURED piece order as painted, top to bottom and left to right: 1 plate.row (top), 2 bar.boss.dread (bottom left), 3 bar.escape.track (bottom right), as asked.
+MEASURED boxes, returned against the guide:
+- plate.row: x 235-1436, y 132-468 (1202 x 337); guide x 236-1436, y 130-470. Shift: L -1, T +2, R 0, B -2.
+- plate.row overlap: IoU of the filled outlines 0.9875; of the bands 0.8895.
+- bar.boss.dread: x 96-785, y 606-794 (690 x 189); guide x 100-776, y 600-810 (677 x 211). Shift: L -4, T +6, R +9, B -16. IoU 0.8631. It came 22 px short and 13 px long.
+- bar.escape.track: x 869-1576, y 612-793 (708 x 182); guide x 876-1571, y 603-806 (696 x 204). Shift: L -7, T +9, R +5, B -13. IoU 0.9303.
+MEASURED plate.row:
+- Interior: x 289-1381, y 184-414, one space (251,407 px), no other hole. The guide's interior is x 296-1375, y 190-409.
+- The interior is pure key: 3 px in from the inner outline the mean is (251.06,3.12,249.90), the max |dRGB| from the key 18, and none over 30.
+- Band: left 54, right 55, top 52, bottom 54, against 60.
+- The corner tips are clipped by a straight 45-degree cut reaching 24 px (the outline steps 3 px per 3 rows from 24 to 0). The top row runs x 259-1412, as the guide's 259-1412.
+- No separate corner blocks or mitre seams show. The rails run straight: the top edge holds its row for 1155 columns and the left edge its column for 289 rows.
+- The thin gold inner line sits at rows 171-175 and 421-425 and columns 279-281 and 1389-1391.
+- Rail tone (column L, slow range over 31 px): top 8.27, bottom 9.19, left 8.72, right 11.76. This is the mottled iron and the rim streaks.
+- No rivets or studs.
+MEASURED bar.boss.dread:
+- Angled end caps: the corners are cut at about 45 degrees. The outline holds its top and bottom rows from x 138 to 743, so each end is 42 px of cut.
+- Rivets: 6, at (153.5,645.0), (132.5,697.0), (153.0,750.0) on the left and (724.0,645.5), (745.5,697.5), (724.0,749.5) on the right. Each is 19-21 x 16-18 px. They form one chevron per end, with the middle rivet nearer the outer end, as asked.
+- Plain run by my usual pre-check (outline straight, gold line present top and bottom, no gold off the line): x 165-713, 549 px, between the rivets. Need max(360, 2 x 189) = 378: margin +171.
+- A stricter profile test (9 x 9 smoothed column against the middle's profile, under 20 L) breaks at bright rim streaks near rows 610-618 and 780-784, giving 375 px (-3).
+- Well: rows 630-769, empty dark metal. Mean RGB (42.5, 38.7, 37.3), sd about 6.3, no magenta. Along the run: L tenths 39.2-39.9, sd 0.24.
+MEASURED bar.escape.track:
+- End caps: pointed arrow-like caps with notched shoulders, the gold line following the point, 91 and 90 px long against about 126. They are not small separate diamonds.
+- Channel: the body's outline spans y 639-765 (127 rows) against 118 asked. The well inside the gold line is rows 659-745 (87 rows).
+- Plain run by my usual pre-check: x 960-1486, 527 px (524 with the profile test). Need max(360, 2 x 182) = 364: margin +163.
+- Well: empty dark metal. Mean RGB (40.6, 37.2, 35.8), sd about 6.1, no magenta. Along the run: L tenths 36.7-39.0, sd 0.62.
+- No rivets or studs.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 2 hits, each a box the size of a bottom piece, i.e. the outlines read as letters. "[Ee" conf 28 at x 92 y 602 w 664 h 257, and "aa" conf 43 at x 927 y 602 w 643 h 257. Nothing local.
+What I saw at 1:1, on 500 x 220 windows of each piece's left end (MEASURED by eye):
+- plate.row: a hollow dark iron rectangle with clipped corner tips and a steel-grey bevel, a thin gold line round the inner edge, and mottled dark iron rails. The interior is flat magenta.
+- bar.boss.dread: a dark iron plate with clipped octagonal ends, a steel bevel, a thin gold line inside it and three polished brass rivets in a chevron at each end. The well is dark and blank.
+- bar.escape.track: a dark iron channel with arrow-pointed ends, the gold line running round the point, and a dark, blank well.
+- Key: flat magenta between and inside all pieces, no halo, no shadow.
+What in the words did not work (MEASURED):
+- The bottom pieces' sizes: bar.boss.dread came 189 tall against 210 and bar.escape.track 182 against 204, both longer than the guide.
+- The track's "small gold diamond end caps about 126 px wide" came as 90 px arrow points.
+- plate.row's band came 52-55 against 60, and the rails carry an 8-12 L slow range of mottling and streaks.
+- The run gates, the hollow interior, the rivets and the key came as asked.

@@ -1,0 +1,73 @@
+K02B Take 1 log (divider:divider, tooltip:plate, tooltip:pointer, painted with K02B Take 1 Layout Guide)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:36:03 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:37:30 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K02B Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 8500fa518c7c3b2452fa1e852972e85749e1b7180e59920c11281bc7b33f7a3d (1,405,294 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (4, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI59-3_m1 - Clean - 851x1847.webp (sha256 79d954d0f42e2f3df3e6f4f4a5ed57580963f45ccbe67d11843c9ee7c0004c58) [MEASURED]
+  3. Rouge lite Game - Round 6 UI70-2 - Clean - 1448x1086.webp (sha256 22c7c4c0f6414fa466eb5f227c2837aaf719130c4581e4caaf64bb7ec02537ab) [MEASURED]
+  4. Rouge lite Game - Round 7 Kit K02B Take 1 Layout Guide - 1672x941.png (sha256 b40e3674065c5a21c44a8b08743715449a1e1f97626ce6288089be652c874b6f) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding three separate pieces and nothing else, with 135 px of plain magenta at the top and bottom edges, 136 px left and right of the top piece, 135 px between the top row and the bottom row, and 224 px left, 224 px between pieces, and 224 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row (1400 x 216 px at x 136, y 135): one thin straight metallic gold rule with a centre diamond like the thin gold line with small centre diamond in the second clean reference (ignore all words, plates and everything else there). The straight bar is 28 px high centred vertically in the 216 px height; each end is about 104 px long and narrows evenly to a crisp point, both ends exact mirror images. At its exact middle sits a metallic gold diamond (a square turned 45 degrees, 216 px from point to point across and 216 px from top point to bottom point). On each side of the diamond runs one plain straight stretch of gold bar about 488 px long where every edge runs straight and parallel and tone stays completely even from end to end. No rivets or studs anywhere.
+
+Bottom row, left (760 x 320 px at x 224, y 486): one hollow dark iron rectangular border with a thin gold inner line, matching the rim and corner weight of the small dark plate in the third clean reference (ignore its hanging chains, words and solid face). Its four matching 90-degree mitered corners are each about 60 px square, joined by straight even plain top and bottom rails about 640 px long and straight even plain left and right rails about 200 px long, with no rivets or studs anywhere. The entire interior opening inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Bottom row, right (240 x 216 px at x 1208, y 538; exact 10:9 width to height): one blank dark iron downward-pointing tapered wedge in the same dark iron and thin gold inner line as the bottom-left border, with no rivets or studs anywhere. Its flat top edge spans the full 240 px width and its sides taper straight down to a flat horizontal bottom tip 36 px wide at 216 px below.
+
+Across all three pieces, keep every plain bar, rail and face smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near corners or ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. Every face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K02B Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [251.0, 3.0, 251.0], TR [252.0, 4.5, 250.0], BL [251.0, 2.5, 249.0], BR [252.0, 4.0, 251.0] [MEASURED]
+- Corner spread: 2.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0; adaptive mask band 35.0) [MEASURED]
+- Piece count and order (left to right, top to bottom): 3 pieces, 0 specks (<500 px), 1 intended closed hole (inside Piece 2 tooltip:plate) [MEASURED]:
+  1. Top: divider:divider
+  2. Bottom-left: tooltip:plate
+  3. Bottom-right: tooltip:pointer
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside metal; 1:1 visual inspection confirms no guide grey slab or outline shows anywhere (17 isolated bevel highlight pixels inside metal near 128,128,128) [MEASURED / STATED]
+- Frame scale vs guide (1,672 x 941 -> 1,672 x 941): sx = 1.000000, sy = 1.000000 [MEASURED]
+- Piece 1 (top, divider:divider):
+  - Returned box: [139, 137, 1534, 350], size 1,395 x 213 px (short 213 >= 180 PASS) [MEASURED]
+  - Guide box: [136, 135, 1536, 351], size 1,400 x 216 px (dX0 +3, dY0 +2, dW -5 / -0.36%, dH -3 / -1.39%) [MEASURED]
+  - Divider geometry: straight bar height 28 px (local y = 93..121); centre diamond x = 611..783 (172 px wide x 213 px tall); geometric straight-bar span (+/-2 px of 28 px) = 516 px left, 515 px right (both >= gate max(360, 2 x 213) = 426 px) [MEASURED]
+  - Tone plain run pre-check on each side of the diamond vs gate max(360, 2 x 213) = 426 px (GaussianBlur 3x3 sigma 0.65, CIE76 dev96 <= 8.0, 3-px opening):
+    - Left bar core (18 px interior y = 98..116, span 495 px): dev96 <= 8.0 longest run = 94 px (SHORT vs 426 px; dev96 med 5.88, p90 12.40, max 19.79; dev50 med 2.84; 4-px inset full-width run = 50 px) [MEASURED]
+    - Right bar core (18 px interior y = 98..116, span 495 px): dev96 <= 8.0 longest run = 63 px (SHORT vs 426 px; dev96 med 6.36, p90 12.46, max 17.96; dev50 med 3.53; 4-px inset full-width run = 37 px) [MEASURED]
+  - Raw key-hue in metal: 1,798 (max_d 2.00 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '——-¢—_—' (shape false-positive on horizontal bar and centre diamond; zero text painted) [MEASURED / STATED]
+- Piece 2 (bottom-left, tooltip:plate):
+  - Returned box: [225, 483, 984, 798], size 759 x 315 px (short 315 >= 180 PASS) [MEASURED]
+  - Guide box: [224, 486, 985, 807], size 761 x 321 px (dX0 +1, dY0 -3, dW -2 / -0.26%, dH -6 / -1.87%) [MEASURED]
+  - Hollow interior opening: box [271, 529, 938, 752], size 667 x 223 px (area 148,131 px); rail widths L 46, R 46, T 46, B 46 px [MEASURED]
+  - Hollow interior pure-key check: YES, pure key — eroded interior core median [251.0, 3.0, 250.0] matches outer key median [251.0, 3.0, 250.0] with p99 = 2.00 RGB, max = 10.00 RGB, and 0 non-key specks inside [MEASURED]
+  - Raw key-hue in metal: 3,575 (max_d 2.00 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 3 (bottom-right, tooltip:pointer):
+  - Returned box: [1208, 536, 1448, 755], size 240 x 219 px (short 219 >= 180 PASS) [MEASURED]
+  - Guide box: [1208, 538, 1448, 755], size 240 x 217 px (dX0 0, dY0 -2, dW 0 / 0.00%, dH +2 / +0.92%) [MEASURED]
+  - Pointer direction: points DOWN — top width (y+5) = 237 px, middle width = 140 px, bottom flat tip width = 40 px (44 px at y-6) [MEASURED]
+  - Raw key-hue in metal: 616 (max_d 1.41 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: 'Vv' (downward-triangle shape false-positive; zero text painted) [MEASURED / STATED]
+- Margins and gaps: top piece L 139, R 138, T 137; row gaps P1->P2 133, P1->P3 186; bottom row P2 L 225, P2->P3 gap 224, P3 R 224, P2 B 143, P3 B 186 [MEASURED]
+
+Visual reading at 1:1 (STATED):
+- Piece 1 (divider:divider): Straight 28 px metallic gold bar with crisp dark bronze edge outline, sharp tapered mirror tips, and clean 45-degree burnished-gold centre diamond (no rivets, no glow, no text), but both straight gold bar stretches carry visible patchy bright/dark metallic mottling along their length.
+- Piece 2 (tooltip:plate): Clean hollow dark iron rectangular border with exact symmetric 46 px rails, crisp 90-degree mitered corners, thin gold inner line, zero rivets, and uninterrupted pure-key magenta interior opening.
+- Piece 3 (tooltip:pointer): Clean blank downward-pointing dark iron tapered wedge matching Piece 2's dark iron rim and thin gold inner line, flat 40 px bottom tip, fine-grained blank dark iron face, zero rivets, zero vials.
+- Key background: Flat uniform magenta right up to every outer and inner dark outline with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- The even-tone instruction did not stop patchy bright/dark mottling along the two narrow 28 px gold stretches of divider:divider (breaking strict dev96 <= 8.0 runs to 94 px left / 63 px right vs the 426 px gate), and tooltip:plate painted 46 px rails instead of filling the guide's 60 px band.

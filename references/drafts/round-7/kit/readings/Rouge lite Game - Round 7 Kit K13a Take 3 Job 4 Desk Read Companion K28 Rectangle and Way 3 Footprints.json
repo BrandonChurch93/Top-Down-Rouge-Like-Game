@@ -1,0 +1,85 @@
+{
+  "rectangle": [
+    35,
+    0,
+    1339,
+    861
+  ],
+  "size_px": [
+    1304,
+    861
+  ],
+  "native_edge_deltas_Lstar": {
+    "top": 0.549,
+    "bottom": -0.9943,
+    "left": -0.9781,
+    "right": -0.9947
+  },
+  "sampled": [
+    {
+      "piece": "divider",
+      "use": "computer envelope",
+      "output_px": [
+        640,
+        24
+      ],
+      "required_field_px": [
+        1280,
+        48
+      ],
+      "native_rectangle_can_hold_sample": true,
+      "code_crop_uses_reflection": false,
+      "fits_doubled_tile": true,
+      "sampled_normalized_luma_std": 0.06099065484075766
+    },
+    {
+      "piece": "bar.escape.track",
+      "use": "nominal computer envelope",
+      "output_px": [
+        760,
+        12
+      ],
+      "required_field_px": [
+        1520,
+        24
+      ],
+      "native_rectangle_can_hold_sample": false,
+      "code_crop_uses_reflection": true,
+      "fits_doubled_tile": true,
+      "sampled_normalized_luma_std": 0.059382644306914804
+    },
+    {
+      "piece": "bar.escape.track",
+      "use": "upper width of +30% visual estimate",
+      "output_px": [
+        988,
+        12
+      ],
+      "required_field_px": [
+        1976,
+        24
+      ],
+      "native_rectangle_can_hold_sample": false,
+      "code_crop_uses_reflection": true,
+      "fits_doubled_tile": true,
+      "sampled_normalized_luma_std": 0.05828504794572688
+    },
+    {
+      "piece": "scroll:thumb",
+      "use": "turned, 2121 px / 6 px per pt run-study",
+      "output_px": [
+        354,
+        12
+      ],
+      "required_field_px": [
+        708,
+        24
+      ],
+      "native_rectangle_can_hold_sample": true,
+      "code_crop_uses_reflection": false,
+      "fits_doubled_tile": true,
+      "sampled_normalized_luma_std": 0.05977465093562608
+    }
+  ],
+  "status": "Diagnostic geometry only; section 3.2 orders the whole K28 field. No waiver, adoption or laid art ruling."
+}

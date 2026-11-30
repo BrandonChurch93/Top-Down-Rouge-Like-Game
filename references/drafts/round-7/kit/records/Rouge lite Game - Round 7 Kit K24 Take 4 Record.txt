@@ -1,0 +1,15 @@
+K24 (panel.crest alone), take 4. look_developer_a. CHANGE OF WAY (LR229; take 2's way failed check 3 twice, at takes 2 and 3): an edit of take 2's raw, handed in alone, as K01 t3 was. This is my working pick (a), sent to root at 07:19 and painted without waiting, per DIRECTION-0038.
+Time: TZ=America/Boise date read 07:19:54 MT just before the call and 07:20:31 MT after it returned, Mon Nov 30, 2026.
+Generator: generate_image, model left to the tool's default (UNKNOWN). Aspect asked 16:9; no other settings. Size asked in the words: 1672 x 941. Size returned: 1672 x 941 RGB (MEASURED). Raw md5 69c7cbd6fabe7e1e441279c84ce298da.
+Handed in: image 1 = take 2's raw, "Rouge lite Game - Round 7 Kit K24 Take 2 Crest Raw - 1672x941.png" (md5 fc78df4d). Nothing else.
+Failed calls: none. Takes of K24: 4.
+Words sent, exactly:
+----
+Edit this picture. Keep everything exactly as it is: the same crest, same size, same place in the picture, same red wax seal, same gold laurel, same light, same flat pure green (#00FF00) background. Change only one thing.
+
+Along the outer outline of each laurel spray, where two neighbouring leaves meet, the background shows as a narrow V that ends in a sharp point. Fill the narrow bottom of every such V with the same dark gold as the shaded leaf edges, so each meeting is rounded and any background that still shows between two leaves is at least 12 px wide. Do this on the top and bottom edges of both sprays.
+
+Do not add leaves, stalks, holes or any gap of background inside the crest. No green anywhere in the paint. The background stays one flat, even colour with no shadow, no glow, no gradient. The seal's face stays plain, with no letters, numerals or symbols. Landscape picture, 1672 x 941 pixels.
+----
+Built from: knight_builder_a's cut of take 2 (check 3: 3 pixels left after the edge way, all at V tips), my take 2 look (V tips between neighbouring leaves on the outer outline), and the K01 t3 edit form ("keep everything exactly; change only one thing"). Grep before the call: none of the banned state words.
+What did not work in the words: the margins were not asked to change and did not (21 left, 22 right; take 2 had 19/19). Otherwise everything asked came back (see the readings).

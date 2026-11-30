@@ -1,0 +1,89 @@
+K29_t2.txt — Round 7 Kit K29 Take 2 (In-place edit of K29 Take 1 Raw)
+======================================================================
+
+STATUS AND STANDING SWAPS
+STATED: One take executed as ordered (edit of K29 Take 1 Raw in place changing only the top plaque outer bevel and the bottom-left rounded groove's thin bright gold inner trim line; middle frame and bottom-right pointed plate stand at Take 1).
+STATED: Standing swaps check: zero swaps triggered; supplied K29_t2_words_v2.txt (sha256 d7879ea9f864672ee0d30be575fa2fc7d2734d760a972f63ca597be5dde97cbb) contained no standing-swap terms and was sent verbatim (1,298 chars).
+STATED: Raw PNG is completely untouched (no edit, crop, or resize).
+
+FULL WORDS SENT (STATED, verbatim 1,298 chars)
+----------------------------------------------------------------------
+Edit the supplied picture in place. Change ONLY two things: the outer bevel of the dark iron plaque at the top (x 74 to 1596, y 79 to 287) and the thin bright gold inner trim line around the trough of the rounded groove at bottom left (x 57 to 767, y 653 to 859).
+
+On the plaque, keep the outer bevel dark iron metal to its last edge row all the way round, along the top, the bottom, both ends and all four chamfered corners, with a crisp dark edge line against the flat #FF00FF magenta background: no purple, pink or magenta tint in its bevel and no soft halo into the key. Keep its face, its thin gold rim line and the light from the upper left as they are.
+
+On the rounded groove, make that thin gold inner trim line the same plain dark iron as the rest of the groove, so that no gold is left on it, and keep its trough empty and dark.
+
+Keep every piece's exact outline, size and position. Do NOT move, resize, recolour or alter the tapered-end frame in the middle (x 134 to 1535, y 367 to 574), the tapered-end plate at bottom right (x 819 to 1610, y 654 to 859), or the flat #FF00FF magenta background anywhere. Add nothing. Keep every surface completely blank: no letters, numerals, words, symbols or extra objects. No shadow, glow, texture or gradient on the flat #FF00FF magenta background.
+----------------------------------------------------------------------
+
+PICTURE HANDED IN
+MEASURED: 1 image handed in: /home/user/.perplexity/attachments/ad909186cb4f49be9e917b9cf42fe557/Rouge lite Game - Round 7 Kit K29 Take 1 Raw - 1672x941.png
+MEASURED: Hand-in size: 1,672 x 941 px, RGB, 1,859,280 bytes, sha256 45f5a67b1f6f8f435183512f6179a2e1932ac0ac1322d0772f0a6086309c233c.
+
+GENERATOR, SETTINGS, TIMES, FAILED CALLS
+STATED: Generator: default image generator (model parameter omitted), aspect_ratio="16:9", background="opaque", 1 input reference image.
+MEASURED: Call time (Mountain Time, TZ=America/Boise date): Mon Nov 30 09:50:43 MST 2026.
+MEASURED: Return time (Mountain Time, TZ=America/Boise date): Mon Nov 30 09:51:59 MST 2026.
+MEASURED: Failed calls: 0 (succeeded on first call).
+
+SIZE, FORMAT, HASH
+STATED: Size asked: aspect_ratio="16:9", background="opaque" (target 1,672 x 941 px matching hand-in).
+MEASURED: Size returned: 1,672 x 941 px, opaque RGB (no alpha channel), 1,668,738 bytes.
+MEASURED: Output file: Rouge lite Game - Round 7 Kit K29 Take 2 Raw - 1672x941.png
+MEASURED: Output sha256: d00b02fc767729fb4e6c20bc4e858b552b1402efb9c77a5382d359ad4e0c4ba1
+
+KEY RGB AND CORNER SPREAD
+MEASURED: Key RGB (16-px border frame median): rgb(249, 5, 251).
+MEASURED: 6x6 corner medians: TL [249.0, 4.0, 252.0], TR [251.0, 6.5, 252.0], BL [250.0, 4.5, 250.5], BR [251.0, 6.0, 252.0].
+MEASURED: Corner spread (max channel range across 4 corners): 2.50.
+MEASURED: 16-px border frame spread from key median: p99 = 10.00, max = 34.00.
+
+PIECE COUNT, ORDER AS PAINTED, BOXES BESIDE TAKE 1
+MEASURED: Piece count: 4 pieces, 0 specks (area >= 200 px non-key connected components).
+MEASURED: Order as painted (top to bottom, left to right):
+MEASURED:   1. plaque.land:plaque — Take 2 [74, 78, 1523, 210] vs Take 1 [74, 79, 1523, 209] (dx=+0, dy=-1, dw=+0, dh=+1; silhouette IoU 0.997715).
+MEASURED:   2. bar.health.track:track — Take 2 [134, 367, 1401, 208] vs Take 1 [134, 367, 1402, 208] (dx=+0, dy=+0, dw=-1, dh=+0; silhouette IoU 0.999267).
+MEASURED:   3. bar.groove.track:track — Take 2 [57, 653, 711, 207] vs Take 1 [57, 653, 711, 207] (dx=+0, dy=+0, dw=+0, dh=+0; silhouette IoU 0.996746).
+MEASURED:   4. plate.pointed:plate — Take 2 [819, 653, 792, 207] vs Take 1 [819, 654, 792, 206] (dx=+0, dy=-1, dw=+0, dh=+1; silhouette IoU 0.994690).
+
+CHANGED PIXELS (max-channel abs RGB diff vs K29 Take 1 Raw)
+MEASURED: Inside the two changed boxes combined ([74, 79, 1523, 209] + [57, 653, 711, 207], total 465,484 px): >0: 461,241 (99.09%), >2: 282,706 (60.73%), >5: 120,449 (25.88%), >10: 80,886 (17.38%), >20: 59,336 (12.75%), >40: 31,032 (6.67%); med=3.0, p95=49.0, p99=97.0, max=181.
+MEASURED:   Inside P1 plaque.land [74, 79, 1523, 209] (318,307 px): >0: 315,240 (99.04%), >2: 198,575 (62.38%), >5: 85,671 (26.91%), >10: 55,122 (17.32%), >20: 41,980 (13.19%), >40: 23,356 (7.34%); med=3.0, p95=52.0, p99=100.0, max=158.
+MEASURED:   Inside P3 bar.groove.track [57, 653, 711, 207] (147,177 px): >0: 146,001 (99.20%), >2: 84,131 (57.16%), >5: 34,778 (23.63%), >10: 25,764 (17.51%), >20: 17,356 (11.79%), >40: 7,676 (5.22%); med=3.0, p95=42.0, p99=84.0, max=181.
+MEASURED: Outside the two changed boxes (all remaining 1,107,868 px): >0: 1,097,701 (99.08%), >2: 365,739 (33.01%), >5: 101,542 (9.17%), >10: 65,421 (5.91%), >20: 40,125 (3.62%), >40: 17,988 (1.62%); med=2.0, p95=14.0, p99=52.0, max=150.
+MEASURED: Inside standing P2 bar.health.track [134, 367, 1402, 208] (291,616 px): >0: 288,360 (98.88%), >2: 148,472 (50.91%), >5: 56,857 (19.50%), >10: 40,370 (13.84%), >20: 27,187 (9.32%), >40: 14,651 (5.02%); med=3.0, p95=41.0, p99=76.0, max=150. (The >40 px sit along the rim/gold-line edges: top 25 px = 7,190, bottom 25 px = 5,563, tapered end rims = 1,898; center face mean RGB stayed [29.1, 26.9, 26.9] -> [30.6, 28.6, 27.4].)
+MEASURED: Inside standing P4 plate.pointed [819, 654, 792, 206] (163,152 px): >0: 161,723 (99.12%), >2: 93,801 (57.49%), >5: 37,677 (23.09%), >10: 20,410 (12.51%), >20: 9,855 (6.04%), >40: 1,689 (1.04%); med=3.0, p95=23.0, p99=41.0, max=109.
+
+INTERIOR MAGENTA CHECK AS AT TAKE 1 (AND CONTOUR ROW 0 / 1-PX INSET BREAKDOWN)
+MEASURED: Exact Take 1 interior check (>2 px inside foreground via 5x5 erosion, HSV H 135..165, S >= 80, V >= 60): 6 dark purple-cast bevel pixels total (vs 6 on Take 1):
+MEASURED:   4 on P1 plaque.land right-side chamfered corners (Take 1's 4 pixels on P1's bottom straight bevel at x=698..859 are all cleared):
+MEASURED:     TR chamfer: (1568, 87) RGB [60, 41, 51] HSV [164, 81, 60]; (1576, 96) RGB [77, 50, 67] HSV [161, 89, 77].
+MEASURED:     BR chamfer: (1564, 271) RGB [79, 49, 66] HSV [163, 97, 79]; (1563, 272) RGB [82, 54, 68] HSV [165, 87, 82].
+MEASURED:   2 on standing P4 plate.pointed lower-right tapered bevel:
+MEASURED:     (1591, 760) RGB [75, 51, 70] HSV [156, 82, 75]; (1590, 761) RGB [76, 45, 66] HSV [160, 104, 76].
+MEASURED: 1-px inset (3x3 erosion, H 135..165, S >= 80, V >= 60) improved sharply on P1: 215 -> 8 pixels (4 at top straight x=619..622, y=79; 2 at TR chamfer; 2 at BR chamfer). Across all 4 pieces: P2 251 -> 9, P3 8 -> 3, P4 9 -> 7.
+MEASURED: Contour row 0 (outermost fg pixel touching key) on P1 still carries 1-px key-blended anti-aliasing: 2,344 px at H 135..165, S >= 80, V >= 60 (vs 1,871 on Take 1 — top straight dropped 1,441 -> 675, while bottom straight rose 0 -> 1,250 because Take 2's outermost bottom row y=287 sits at rgb(81, 3, 83) V=83 vs Take 1's rgb(39, 1, 39) V=39); under broader dark-purple (S >= 40, V <= 140), P1 contour row 0 dropped 3,241 -> 2,798.
+
+GROOVE GOLD REMOVAL AND PLAIN-RUN SANITY CHECKS
+MEASURED: P3 bar.groove.track bright gold pixels (H 10..35, S >= 70, V >= 180): dropped from 2,279 (Take 1) -> 2 (Take 2). Wider warm/patina range (V >= 80): 4,583 -> 114 (100 of 114 sit as muted warm iron flecks on the outer hammered rim, none form an inner gold line).
+MEASURED: P1 plaque.land plain run (dE <= 8.0 p96): mid50 1,482 px (run/H 7.057, gate 5.078, med_p96 2.19); in26 1,465 px (run/H 6.976, med_p96 2.23).
+MEASURED: P3 bar.groove.track plain run (dE <= 8.0 p96): mid50 636 px (run/H 3.072, gate 2.000, med_p96 2.27); in26 584 px (run/H 2.821, med_p96 2.27).
+
+RAW OCR (Tesseract --psm 6 on each piece crop)
+MEASURED: P1 plaque.land:plaque: 'GD' (visually blank matte dark iron; false-positive noise on dark texture).
+MEASURED: P2 bar.health.track:track: '' (empty).
+MEASURED: P3 bar.groove.track:track: '' (empty).
+MEASURED: P4 plate.pointed:plate: 'Gea' (visually blank matte dark iron; false-positive noise on dark texture).
+
+WHAT I SAW AT 1:1 (AND 4X CORNER CROPS)
+STATED (visual 1:1 inspection):
+- Plaque bevel (top, bottom, both ends, four corners): Top and bottom straight bevels and both vertical ends now read as crisp neutral dark iron inside the edge with a solid dark charcoal-black outer line separating the metallic bevel from the key; Take 1's purplish tint inside the bottom bevel is gone. At 4x zoom, all four chamfered corners (TL, TR, BL, BR) keep a tight, clean octagonal silhouette with dark charcoal edging, though a thin 1-px magenta-blended AA edge row still rims the outer contour against the key (most visible at 4x along the bottom straight edge and right-side chamfers).
+- Plaque face: Unchanged smooth matte dark iron, completely blank, thin gold inner rim line and upper-left lighting fully preserved.
+- Groove inner line, ends and trough: The thin bright gold inner trim line from Take 1 is completely gone all the way around both semicircular ends and the top and bottom straight runs, cleanly replaced by matching dark hammered iron. Both rounded ends are smooth and even; the recessed trough is empty, matte, and dark with zero gold or marks.
+- Middle frame (standing at Take 1): Visually matches Take 1 in silhouette, hammered dark iron outer bevel, thin gold inner trim line, and blank matte dark center, though pixel diff shows subtle ~1 px diffusion re-encoding shift along the high-contrast bevel and gold line edges.
+- Pointed plate (standing at Take 1): Visually matches Take 1 cleanly in tapered octagonal outline, bevel, gold inner rim, and blank matte dark face, with minor pixel-level re-encoding noise.
+- Key: Uniform bright #FF00FF magenta across the entire field with no shadow, halo, glow, or gradient visible at 1:1.
+
+ONE LINE ON WHAT IN THE WORDS DID NOT WORK
+STATED: Asking for no purple, pink or magenta tint in the plaque's outer bevel and no alteration to the two standing pieces cleared P3's gold inner line and cut P1's 1-px-inset purple pixels from 215 to 8, but did not eliminate the generator's 1-px key-blended anti-aliased row on P1's contour row 0 (including a brighter purple edge row along the bottom straight edge) or 4 dark purple-cast bevel pixels on P1's right-side chamfers, and did not stop sub-pixel re-encoding shift along standing P2's bevel and gold trim line.

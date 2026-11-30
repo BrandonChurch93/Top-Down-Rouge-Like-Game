@@ -1,0 +1,83 @@
+MEASURED, FIRST: the picture came back 1672 x 940, one row short of the 1672 x 941 asked. It is the take as it came: opaque RGB, not edited, cropped or resized. Painting nothing more until root answers.
+K22 (two hollow borders on one 16:9 sheet), take 2, the second and last try this way. look_developer_a.
+MEASURED raw: md5 9b4a26a7200766249bad659dc1db9d50, sha256 084eb57b9a5ed7d79380fc6b03d64a225293083a1b15f8619a6ea99dc87c9bad.
+MEASURED (clock): TZ=America/Boise date read 08:57:10 MT before the words were made ready and 08:57:17 MT just before the call; 08:57:47 MT after it returned. Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 1672 x 941.
+STATED failed calls: none. Takes of K22 t2: 1.
+Handed in, in this order (MEASURED sha256, all matching root's mail):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 3 CO7 - Clean - 1672x941.png", 2ff10f0eda414dac364772315d5544c743052f2bca63fa91aa6adc628a8643b3.
+- image 3: "Rouge lite Game - Round 7 Kit K22 Take 2 Layout Guide - 1672x941.png", 9966750b5738d1603782d8816c3c036d1458767e5b07c896f432b05ebf3e44be.
+MEASURED words check: K22_t2_words.txt (3666 characters, sha256 06fe8579...e128f, ASCII, no final newline) and my copy of the words between the --- lines of the mail are the same, character for character.
+STATED word swaps (root's standing pick (b), approved): the ordered words failed the ban grep on "clear" once and "opening(s)" three times. Four swaps were made, the first three as in K22 t1, and nothing else changed:
+- "78 px clear horizontal gap" became "78 px plain horizontal gap".
+- "outside size and opening." became "outside size and inner space.".
+- "Both interior openings are" became "Both interior spaces are".
+- "stand 16 px into the opening and" became "stand 16 px into the inner space and" (new in t2).
+- "block" stays, as sent before.
+- The ordered text is in K22_t2_prompt_as_ordered.txt. After the swaps the grep hits only "block".
+MEASURED words sent: K22_t2_prompt.txt, md5 b6b2dd09a445d18c2f92ce5afbecea05, 3672 characters, sent whole (no final newline). Exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the metal, gold line and painted finish of the first picture; change nothing about the style. Light from the upper left. Use only the top-right and bottom-left examples in the second picture for material and corner shapes. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px plain horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. On the guide each border is a narrow band with one slightly larger square block at each of its four corners: the band is the rail and the square blocks are the corner blocks. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. The corner tips of both borders are cut as the second clean reference shows; apart from those cut tips, keep to the guide's outline.
+
+Left (720 x 720 px at x 77, y 110): one hollow square border: a narrow band of dark enamel carrying one straight thin gold line, with four matching gold corner blocks. Each corner block is a 64 x 64 px square at the corner with a circular amber inset; a short straight diagonal clips each corner tip as the top-right example in the second reference shows. All relief, every curl and the amber inset stay inside that 64 x 64 px square; nothing of a corner block reaches along a rail.
+
+Right (720 x 720 px at x 875, y 110): one hollow square border cut from a single unbroken slab of smooth grey stone. Each of its four straight rails is one continuous length of the same stone from corner block to corner block. It has four matching squared corner blocks, each a 64 x 64 px square at the corner, each corner tip cut by one short straight diagonal as the bottom-left example in the second reference shows. Make the straight top edge level with no stepped projections. Match the left piece's outside size and inner space. Both interior spaces are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece the band between the corner blocks is 48 px wide, the same on all four sides, as the layout guide shows; the corner blocks stand 16 px into the inner space and nowhere else. Keep 592 px of plain straight edge between the corner blocks along all four sides, smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the gold line straight and the grey stone evenly toned. No curls, gems, block joints, moss patches, rivets, studs, cracks, chips, blotches, highlights or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with a crisp dark edge line between bright gold and magenta so there is no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+----
+MEASURED key: median of the top 30 rows (251, 3, 251). Over 12 px from the paint: mean (251.16, 3.01, 250.64), sd (0.70, 0.79, 0.67), min (236,1,238), max (254,34,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (249.4,3.5,251.0), TR (251.8,6.0,250.8), BL (249.9,3.9,249.7), BR (251.1,5.5,251.1). Spread (2.4, 2.5, 1.4).
+MEASURED pieces (key within 60 of (251,3,251)): 2 pieces (154,534 and 154,405 px). There are no specks and no other enclosed holes.
+MEASURED piece order as painted, left to right: 1 gold over dark enamel (left), 2 grey stone (right), as asked.
+MEASURED boxes (the take has 940 rows, the guide 941):
+- Left (gold): returned x 75-798, y 108-822 (724 x 715); guide x 77-797, y 110-830 (721 x 721). Shift: L -2, T -2, R +1, B -8.
+- Right (stone): returned x 874-1597, y 108-822 (724 x 715); guide x 875-1595, y 110-830. Shift: L -1, T -2, R +2, B -8.
+- IoU with the guide: left 0.6437 (19,570 px only in the guide, 42,423 only in the take); right 0.6430 (19,588 and 42,570).
+- The gap between the pieces is x 799-873, 75 px against 78.
+MEASURED rail outer edges (at the rail middles) sit inside the guide's outline, and the corner blocks stand 6-8 px proud of them outward:
+- Left piece rails: top y 114, bottom y 816, left x 83, right x 790.
+- Right piece rails: top y 114, bottom y 816, left x 882, right x 1589.
+MEASURED band width, outer to inner edge at each rail's middle, guide 48 on all four sides:
+- Left gold: top 58 (rows 114-171), bottom 59 (758-816), left 58 (x 83-140), right 58 (733-790).
+- Right stone: top 57 (114-170), bottom 59 (758-816), left 57 (882-938), right 59 (1531-1589).
+- Over each rail's middle the width holds within 1 px.
+MEASURED corner blocks:
+- Square blocks with clipped tips, about 83 x 83 px over their outside (against 64 x 64).
+- Each stands about 18 px into the inner space (median of the inner notch; the guide 16-17) and 6-8 px proud outward of the rails.
+- Along each rail, the block reaches 17-19 px past the inner corner of the space (guide 16-17). From the box edge, the block runs 83 px along each rail on both pieces (75 px from the rail's outer edge).
+- All four blocks on each piece match by eye. All relief and the amber inset stay in the gold blocks; nothing of a block runs along a rail.
+MEASURED plain run per rail by my measure (the straight band between the blocks, outline within 2 px of the rail's width):
+- Left gold: top x 158-715 = 558 px (9.62 times its 58 px band), bottom 558 (9.46 times 59), left y 190-739 = 550 (9.48 times 58), right 550 (9.48).
+- Right stone: top x 956-1513 = 558 (9.79 times 57), bottom 558 (9.46 times 59), left 550 (9.65 times 57), right 549-550 (9.32 times 59).
+- Against the gate (plain run at least 9.25 times the band's depth): all eight rails clear it on shape by my measure, the closest at 9.32. Against the guide's 592 they are 34-42 px short.
+MEASURED marks on the rails (column means over the band, 4 px in from its edges, against a 31 px running median, with the end 16 px left out):
+- Gold rails: no column departs by more than 4.7 L, so no joint or mark across the band. Column-mean sd 3.3-4.1 L.
+- Gold rails, strict 5 x 5 grain test (failing at 8 L): the fine enamel mottle fails it often; the longest clean stretch is 25-79 px.
+- Stone rails: no dark joint. There are 4-12 bright columns per rail departing 8-13.7 L (veins and highlights in the stone). Column-mean sd 6.8-9.0 L, slow range over 31 px 10.7-20.2 L.
+- Stone, strict 5 x 5 grain test: fails nearly every column (mottled and veined texture); the longest clean stretch is 0-2 px.
+- UNKNOWN: whether knight_builder_a's mark test counts the stone's veins as marks.
+- On the stone's top and bottom rails, the same offsets 27-33 px from the rail start both carry a bright departure. Whether it is one mark found twice is UNKNOWN.
+MEASURED gold band across (top rail, column mean over x 300-599):
+- From the outside in: one blend row (114), dark 115, a gold rim of 8 rows (116-123), dark 124-125, enamel 126-160, dark 161, a gold rim of 7 rows (162-168), dark 169, blend 170.
+- So the band carries two gold edge lines, one at each edge, and no single central line.
+- The enamel darkens toward both gold rims (L 49 at its middle to 17-25 at its edges).
+MEASURED interiors, both pure key:
+- Left: x 140-732, y 171-757, one space (346,375 px). Right: x 938-1531, y 171-757, one space (346,224 px).
+- 3 px in from the inner outline, the means are (251.13,2.97,250.58) and (251.17,3.01,250.59). The largest |dRGB| from the key is 26 and 28; none is over 30.
+MEASURED corner tips: clipped on all 8 outer corners by a straight 45-degree cut reaching 17-18 px along each edge (the outline steps in 3 px per 3 rows). By eye the cuts are as in CO7.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of the guide's (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0. The edges go through one blend row, then a near-black edge row, e.g. at x 450 (163,13,151), (19,0,7), then gold.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): no hits.
+What I saw at 1:1, on 500 x 250 windows of both top-left corners and the gold bottom rail (MEASURED by eye):
+- Left: dark enamel rails framed by a bright gold rim on each edge, with a faint fine mottle. Four square gold corner blocks with clipped tips, each with a round amber cabochon and four small studs inside the block. No curls on the rails.
+- Right: one continuous grey stone border with no block joints. The stone is mottled and veined with pale highlights, a bevelled lighter edge and a dark edge line. Four square clipped corner blocks of the same stone, a little proud of the rails.
+- Key: flat magenta inside and round both pieces, no halo, no shadow.
+What in the words did not work (MEASURED):
+- "48 px wide": the bands came 57-59. "64 x 64 px" blocks came about 83.
+- The rails sit 4-14 px inside the guide's outline, the bottom 14 px. The size came 940 high against 941.
+- "one straight thin gold line": the band has a gold rim on each edge, not one line.
+- "smooth grey stone ... evenly toned": the stone is mottled and veined (column sd 6.8-9.0 L).
+- What came as asked: the curls left the rails, the stone has no joints, the shape-plain runs clear 9.25 times the measured band on all eight rails, and the interiors, tips and key are right.

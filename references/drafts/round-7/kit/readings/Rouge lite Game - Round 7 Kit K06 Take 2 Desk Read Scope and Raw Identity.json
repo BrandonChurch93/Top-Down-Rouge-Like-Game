@@ -1,0 +1,42 @@
+{
+  "label": "K06-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "panel.parchment.frame": [
+      76,
+      109,
+      797,
+      831
+    ],
+    "card.frame.default": [
+      874,
+      109,
+      1596,
+      832
+    ]
+  },
+  "guide_basis": "Take 1 edit input and its frozen boxes; the prompt names the thin box and holds the heavy border unchanged.",
+  "raw_path": "Rouge lite Game - Round 7 Kit K06 Take 2 Raw - 1672x941.png",
+  "sha256": "fae5f707fb3d1ec59683e76984f925cde32fb12be9c1d10c053d99617f2b4a2a",
+  "selection": [
+    "panel.parchment.frame:frame",
+    "card.frame.default:frame"
+  ],
+  "full_sheet_cutter_binding": [
+    "panel.parchment.frame:frame",
+    "card.frame.default:frame"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

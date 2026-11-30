@@ -1,0 +1,1622 @@
+[
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "upright_phone 120x56",
+    "scope": "STATED narrow",
+    "dims_px": [
+      360,
+      168
+    ],
+    "joins": [
+      68,
+      291
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 26.252766658600457,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.6070961879802281,
+            21.177642739702094,
+            2.7158653002990447
+          ],
+          [
+            0.4175719081245272,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 50.61125151197389,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (149 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.5834870452719316,
+            50.61125151197389,
+            2.7158653002990447
+          ],
+          [
+            1.755442321606432,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 50.1199740244638,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (149 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.6946484502906117,
+            50.1199740244638,
+            2.7158653002990447
+          ],
+          [
+            0.9648866462280661,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "upright_phone 361x56",
+    "scope": "STATED wide / Buy",
+    "dims_px": [
+      1083,
+      168
+    ],
+    "joins": [
+      68,
+      1014
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 26.252766658600457,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.6070961879802281,
+            21.177642739702094,
+            2.7158653002990447
+          ],
+          [
+            0.4175719081245272,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 50.1634416990118,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (631 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.7250298186740621,
+            50.1634416990118,
+            2.7158653002990447
+          ],
+          [
+            2.121118730478312,
+            26.252766658600457,
+            3.630495088251152
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 50.489521594532,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (631 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.5425023022546047,
+            50.489521594532,
+            2.81034168419184
+          ],
+          [
+            0.7121155488066858,
+            26.252766658600457,
+            5.620287685777036
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "sideways_phone 120x52",
+    "scope": "STATED narrow",
+    "dims_px": [
+      360,
+      156
+    ],
+    "joins": [
+      63,
+      296
+    ],
+    "rim_y": [
+      25,
+      130
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 28.230402781808284,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.7087685462659329,
+            22.872703211904774,
+            3.1219139281298984
+          ],
+          [
+            0.30377990456945375,
+            28.230402781808284,
+            3.0647541388748043
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 51.774607878593244,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (155 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.7815266461385648,
+            51.774607878593244,
+            3.1219139281298984
+          ],
+          [
+            0.6636063722393007,
+            28.230402781808284,
+            3.0647541388748043
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 51.161935424491745,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (155 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.85233514374967,
+            51.161935424491745,
+            3.1219139281298984
+          ],
+          [
+            1.2111770036247376,
+            28.230402781808284,
+            3.0647541388748043
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "sideways_phone 272x52",
+    "scope": "STATED wide",
+    "dims_px": [
+      816,
+      156
+    ],
+    "joins": [
+      63,
+      752
+    ],
+    "rim_y": [
+      25,
+      130
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 28.230402781808284,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.7087685462659329,
+            22.872703211904774,
+            3.1219139281298984
+          ],
+          [
+            0.30377990456945375,
+            28.230402781808284,
+            3.0647541388748043
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 51.084546398245735,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (459 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.7010710311859166,
+            51.084546398245735,
+            3.1219139281298984
+          ],
+          [
+            1.208168794614511,
+            28.230402781808284,
+            3.467460925798819
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 52.6256942472892,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (459 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            3.696686608355801,
+            52.6256942472892,
+            3.1219139281298984
+          ],
+          [
+            2.3053448830149645,
+            28.230402781808284,
+            3.0647541388748043
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "sideways_phone 272x56",
+    "scope": "STATED Buy exception",
+    "dims_px": [
+      816,
+      168
+    ],
+    "joins": [
+      68,
+      747
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 26.252766658600457,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.6070961879802281,
+            21.177642739702094,
+            2.7158653002990447
+          ],
+          [
+            0.4175719081245272,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 49.69277057040152,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (453 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.6403608955596133,
+            49.69277057040152,
+            2.7158653002990447
+          ],
+          [
+            1.2056983688044545,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 50.094446831282774,
+        "check11": "FAIL",
+        "key_hue_pixels": 1,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (453 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            3.619670149120457,
+            50.094446831282774,
+            3.3314994091789676
+          ],
+          [
+            2.292417925549237,
+            26.252766658600457,
+            2.8355185498505513
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "ipad 120x56",
+    "scope": "STATED narrow",
+    "dims_px": [
+      240,
+      112
+    ],
+    "joins": [
+      46,
+      194
+    ],
+    "rim_y": [
+      18,
+      93
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 31.975164900271984,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.9267261240566533,
+            30.841666323552808,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            3.444545912273539
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 55.42996469071495,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (148 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.602240775319634,
+            55.42996469071495,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            3.444545912273539
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 54.8042596326828,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (148 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.4592868190270467,
+            54.8042596326828,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            3.444545912273539
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "ipad 400x56",
+    "scope": "PROPOSAL wide",
+    "dims_px": [
+      800,
+      112
+    ],
+    "joins": [
+      46,
+      754
+    ],
+    "rim_y": [
+      18,
+      93
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 31.975164900271984,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.9267261240566533,
+            30.841666323552808,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            3.444545912273539
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 55.862402171703934,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (708 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.0881113380834657,
+            55.862402171703934,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            3.444545912273539
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 54.45235793529629,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (708 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.9931630078331027,
+            54.45235793529629,
+            3.4214106298209925
+          ],
+          [
+            1.9894427925713527,
+            31.975164900271984,
+            4.24106549118068
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "computer 168x78",
+    "scope": "STATED narrow",
+    "dims_px": [
+      168,
+      78
+    ],
+    "joins": [
+      32,
+      136
+    ],
+    "rim_y": [
+      13,
+      65
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 37.44146157050524,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.9026636469123394,
+            37.44146157050524,
+            7.318485842679092
+          ],
+          [
+            1.7675250070147865,
+            32.65590740420081,
+            6.448566674107644
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 56.171334003471245,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (208 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.0189110402534585,
+            56.171334003471245,
+            7.318485842679092
+          ],
+          [
+            1.7675250070147865,
+            37.048144068744975,
+            6.448566674107644
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 56.388012126700026,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (208 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.3607258612780613,
+            56.388012126700026,
+            7.318485842679092
+          ],
+          [
+            2.9710589848489173,
+            39.231002820227175,
+            6.448566674107644
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "starting caps",
+    "cap_depth_px": [
+      83,
+      84
+    ],
+    "use": "computer 560x78",
+    "scope": "PROPOSAL wide",
+    "dims_px": [
+      560,
+      78
+    ],
+    "joins": [
+      32,
+      528
+    ],
+    "rim_y": [
+      13,
+      65
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.23161977156818,
+      170.0313172642479,
+      15.84693905253156
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 37.44146157050524,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.9026636469123394,
+            37.44146157050524,
+            7.318485842679092
+          ],
+          [
+            1.7675250070147865,
+            32.65590740420081,
+            6.448566674107644
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 56.00814059147648,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (992 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.5929565039943694,
+            56.00814059147648,
+            7.318485842679092
+          ],
+          [
+            1.7675250070147865,
+            36.93006401161314,
+            6.448566674107644
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 57.18562935354564,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (992 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.3135808915393286,
+            57.18562935354564,
+            7.318485842679092
+          ],
+          [
+            2.473235637547562,
+            35.69226049948872,
+            6.448566674107644
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "upright_phone 120x56",
+    "scope": "STATED narrow",
+    "dims_px": [
+      360,
+      168
+    ],
+    "joins": [
+      105,
+      235
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 1.0111037450012332,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.44482838978173816,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            0.5028176424924713,
+            0.4035598673804214,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.8093184575643602,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (87 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.7838368407182152,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            1.8093184575643602,
+            0.7302840259060683,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 1.0111037450012332,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (87 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.5855178960894549,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            0.5996119905457971,
+            0.6071884757723117,
+            1.0111037450012332
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "upright_phone 361x56",
+    "scope": "STATED wide / Buy",
+    "dims_px": [
+      1083,
+      168
+    ],
+    "joins": [
+      105,
+      958
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 1.0111037450012332,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.44482838978173816,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            0.5028176424924713,
+            0.4035598673804214,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.3335492151855948,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (569 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.5842932101310816,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            1.3335492151855948,
+            0.5656477981552033,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 1.8267998956547484,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (569 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.4911137257524723,
+            1.8267998956547484,
+            0.8451089584114686
+          ],
+          [
+            1.2841690472715332,
+            1.3892720240196663,
+            1.0111037450012332
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "sideways_phone 120x52",
+    "scope": "STATED narrow",
+    "dims_px": [
+      360,
+      156
+    ],
+    "joins": [
+      97,
+      244
+    ],
+    "rim_y": [
+      25,
+      130
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 0.97096006533065,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.4841267943178519,
+            0.5900594574815299,
+            0.7755730003571025
+          ],
+          [
+            0.6191242720634421,
+            0.45306691661634246,
+            0.97096006533065
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 2.725684481556426,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (98 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.27306654767431,
+            0.6443116206978872,
+            0.7755730003571025
+          ],
+          [
+            2.725684481556426,
+            1.68106394063992,
+            0.97096006533065
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 2.0796058097992676,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (98 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.1903295057950305,
+            0.8447164860652334,
+            0.7755730003571025
+          ],
+          [
+            1.377483240293168,
+            1.2155442463967838,
+            2.0796058097992676
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "sideways_phone 272x52",
+    "scope": "STATED wide",
+    "dims_px": [
+      816,
+      156
+    ],
+    "joins": [
+      97,
+      700
+    ],
+    "rim_y": [
+      25,
+      130
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 0.97096006533065,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.4841267943178519,
+            0.5900594574815299,
+            0.7755730003571025
+          ],
+          [
+            0.6191242720634421,
+            0.45306691661634246,
+            0.97096006533065
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.8177118319979495,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (402 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.8083044987837349,
+            1.1184112615837687,
+            0.7755730003571025
+          ],
+          [
+            1.0790892243366206,
+            1.8177118319979495,
+            0.97096006533065
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 4.70404999251938,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (402 by 70 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            4.70404999251938,
+            1.9713124246310214,
+            3.04341560810063
+          ],
+          [
+            1.838748941376887,
+            2.211483127980621,
+            2.9202594772157613
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "sideways_phone 272x56",
+    "scope": "STATED Buy exception",
+    "dims_px": [
+      816,
+      168
+    ],
+    "joins": [
+      105,
+      691
+    ],
+    "rim_y": [
+      27,
+      140
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 1.0111037450012332,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.44482838978173816,
+            0.7025035596671181,
+            0.8451089584114686
+          ],
+          [
+            0.5028176424924713,
+            0.4035598673804214,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.8627427675064547,
+        "check11": "PASS",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (391 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.71957169065609,
+            0.844843587703979,
+            0.8451089584114686
+          ],
+          [
+            1.8627427675064547,
+            1.45419351637811,
+            1.0111037450012332
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 3.70537701346385,
+        "check11": "FAIL",
+        "key_hue_pixels": 2,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (391 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            2.501514513296819,
+            2.7191513530727067,
+            1.4520478951790459
+          ],
+          [
+            2.4529552026573866,
+            0.6973970965605036,
+            3.70537701346385
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "ipad 120x56",
+    "scope": "STATED narrow",
+    "dims_px": [
+      240,
+      112
+    ],
+    "joins": [
+      70,
+      157
+    ],
+    "rim_y": [
+      18,
+      93
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 1.0314487526375766,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.39575595890158594,
+            0.6068369431238368,
+            0.6415221008839619
+          ],
+          [
+            0.4544977291555998,
+            0.46154673253490724,
+            1.0314487526375766
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.7445217495880732,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (87 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.6926851729859999,
+            0.6649823192640452,
+            0.5627204511434177
+          ],
+          [
+            1.7445217495880732,
+            0.8282672519851648,
+            1.0314487526375766
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 1.0314487526375766,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (87 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.9475098122386286,
+            0.8094746297835035,
+            0.8027634904287363
+          ],
+          [
+            0.6742490869549127,
+            0.9214991757124772,
+            1.0314487526375766
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "ipad 400x56",
+    "scope": "PROPOSAL wide",
+    "dims_px": [
+      800,
+      112
+    ],
+    "joins": [
+      70,
+      717
+    ],
+    "rim_y": [
+      18,
+      93
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 1.0314487526375766,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.39575595890158594,
+            0.6068369431238368,
+            0.6415221008839619
+          ],
+          [
+            0.4544977291555998,
+            0.46154673253490724,
+            1.0314487526375766
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.8894330638350147,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (647 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.45289726922283713,
+            0.6068369431238368,
+            0.6546905688352169
+          ],
+          [
+            1.6156952580537471,
+            1.8894330638350147,
+            1.7396648813098439
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 3.18034669266313,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (647 by 75 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.0684371832822135,
+            1.3180415709021105,
+            2.1655442261101783
+          ],
+          [
+            1.8698300107181125,
+            0.8328188224650325,
+            3.18034669266313
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "computer 168x78",
+    "scope": "STATED narrow",
+    "dims_px": [
+      168,
+      78
+    ],
+    "joins": [
+      49,
+      110
+    ],
+    "rim_y": [
+      13,
+      65
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 0.6712038242367231,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.5407373521338831,
+            0.6712038242367231,
+            0.6527903218089821
+          ],
+          [
+            0.5966769971568816,
+            0.6583890454912351,
+            0.5616076323813813
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.361345568093705,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (122 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            0.7821303757954461,
+            1.0215765214170869,
+            0.7405158363923076
+          ],
+          [
+            1.3446674650554742,
+            1.361345568093705,
+            0.5616076323813813
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 1.40434412181345,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (122 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.33585326393407,
+            1.2893622651927465,
+            0.7387705471611972
+          ],
+          [
+            0.7572003336951885,
+            1.0927530164113828,
+            1.40434412181345
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "caps": "reslice",
+    "cap_depth_px": [
+      127,
+      152
+    ],
+    "use": "computer 560x78",
+    "scope": "PROPOSAL wide",
+    "dims_px": [
+      560,
+      78
+    ],
+    "joins": [
+      49,
+      502
+    ],
+    "rim_y": [
+      13,
+      65
+    ],
+    "native_rims": [
+      32,
+      33
+    ],
+    "native_mean_srgb": [
+      242.3823062032302,
+      170.2092480920599,
+      15.842791515496724
+    ],
+    "variants": {
+      "Own Run": {
+        "peak": 0.6712038242367231,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [],
+        "band_peaks": [
+          [
+            0.5407373521338831,
+            0.6712038242367231,
+            0.6527903218089821
+          ],
+          [
+            0.5966769971568816,
+            0.6583890454912351,
+            0.5616076323813813
+          ]
+        ]
+      },
+      "K04 Iron Field": {
+        "peak": 1.5258872832841441,
+        "check11": "PASS",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K04 Iron Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from floor.iron (906 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            1.029557926641756,
+            1.0781705243315145,
+            0.6158207877281897
+          ],
+          [
+            1.5258872832841441,
+            0.995498573243726,
+            0.5616076323813813
+          ]
+        ]
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 2.124924709846493,
+        "check11": "FAIL",
+        "key_hue_pixels": 0,
+        "notes": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (32 px top, 33 px bottom of 204) cropped from fill.goldleaf (906 by 104 px of it), brought to the face's mean #f2aa10"
+        ],
+        "band_peaks": [
+          [
+            2.124924709846493,
+            1.1500358784554785,
+            0.7409631600910829
+          ],
+          [
+            0.4020240185188091,
+            1.7407276879948441,
+            1.3404145121200428
+          ]
+        ]
+      }
+    }
+  }
+]

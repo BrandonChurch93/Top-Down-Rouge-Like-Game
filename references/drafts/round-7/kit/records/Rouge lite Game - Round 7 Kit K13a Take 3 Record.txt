@@ -1,0 +1,68 @@
+K13a Take 3 log (gold face in-place edit of K13a Take 1)
+Time (America/Boise): Mon Nov 30 06:46:20 MST 2026
+Picture: K13a take 3 (button.gold normal: gold face repainted in place on K13a take 1; rim, rivets, end caps, outline, and flat magenta background kept from take 1)
+Raw file: Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png
+Raw file sha256 (MEASURED): db328f0dc1d9c2b0f7bf9ae8c1a98f75f9a25e2422887b592c93466fa2b388b9 (1,472,717 bytes, untouched raw PNG as returned)
+1:1 side-by-side crop: Rouge lite Game - Round 7 Kit K13a Take 3 Plates 1to1 Side by Side - 4192x316.png
+1:1 crop sha256 (MEASURED): b0ff5b43cfd7207c5c3ccf1c100dcdc9924c74907339165fdc152efb45285a50
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Model: default image-generation model (model argument omitted, same default as K15 Take 3 and K13a Take 1) [STATED]
+- Aspect ratio: 16:9 (widest supported tool option, same as K13a Take 1) [STATED]
+- Background: opaque [STATED]
+- Size asked: 16:9 matching input 2172 x 724 wide 3:1 canvas [STATED]
+- Size returned: 2172 x 724 PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Pictures handed in (1): r7/outbox/k13a_t1/Rouge lite Game - Round 7 Kit K13a Take 1 Raw - 2172x724.png (sha256 6d7656d2d9331998c8e7bb10ca1bbbd87a050472aed0c12e3096eba67e849eeb) [MEASURED]
+- UI17-1 handed in: NO [STATED]. Handed in Take 1 alone (same as K15 Take 3) because Take 1 already carries the exact UI17-1 gold hue, beveled octagonal outline, and symmetric rivets, whereas handing in UI17-1 risked pulling UI17-1's coarse hammered blotches, 16:9 framing, or screen text back into the edit.
+- Failed calls: 0; total takes used for this changed way: 1 (Take 3 only; no second take painted) [STATED]
+- Prompt in full (verbatim):
+Edit image 1 in place on the same wide 3:1 landscape canvas: repaint ONLY the interior flat gold face of the horizontal button plate, keeping the entire flat solid pure magenta (#FF00FF) background, the plate's exact position, exact width and height, exact straight horizontal outline, exact 45-degree chamfered octagonal corners, exact double-beveled outer gold-and-bronze rim with its crisp black outer border and thin inner bevel line, and both symmetrical round domed gold rivets inside the left and right end caps completely unchanged and identical to image 1. Repaint the entire interior gold face — continuously from the inner rim behind the left rivet all the way across the long middle to the inner rim behind the right rivet — as one completely plain, smooth, flat-lit, even warm burnished gold surface matching the warm mid-gold hue of image 1: uniform brightness and uniform warm gold colour along its entire length and around both rivets, with only very fine, subtle, even metallic grain. Eliminate all coarse hammered dimples, blotches, and embossed facets, eliminate all bright specular hotspots, eliminate all darker shadowing at the left and right ends, and leave zero vertical band, seam, halo, or change in shading or brightness where either end cap's rivet and chamfered corner stop and the long straight middle begins. Keep the top and bottom rim edges perfectly straight, level, and parallel, and keep both end caps and rivets exact horizontal mirror images in shape and tone. Keep the face completely blank with no extra rivets, no studs, no cracks, no notches, no words, no letters, no numbers, no icons, no symbols, and no vial anywhere. Keep the background completely flat solid pure magenta (#FF00FF) with zero drop shadows, zero cast shadows, zero vignette, and zero glow outside the plate.
+
+Measurements (all MEASURED on untouched K13a Take 3 Raw PNG vs K13a Take 1 Raw PNG):
+
+1. What changed outside the inner gold face (Take 3 vs Take 1):
+- Like K15 Take 3, the generative model subtly re-encoded the full canvas while keeping the plate position, size, and outline locked to the exact pixel.
+- Plate box (half-open): Take 1 = [75, 260, 2097, 464] (2,022 x 204 px); Take 3 = [75, 260, 2097, 464] (2,022 x 204 px). Box shift = 0 px on all four sides; silhouette IoU = 0.997637 (0.2363% mismatch, 961 px).
+- Magenta background (outside union of Take 1 and Take 3 foreground masks, 1,165,838 px): key median shifted slightly from rgb(251, 4, 250) to rgb(250, 7, 250); max abs RGB diff = 39, p99 = 5.0, p95 = 4.0, median = 3.0, mean = 2.73; 2,224 / 1,165,838 pixels (0.2%) differ by > 5 RGB.
+- Rivets (r = 28 px circles centered at x = 56 and x = 1966 inside plate, y = 102): kept exact symmetric positions and dome highlight, brightened slightly to match the even mid-gold face.
+  - Left rivet: mean RGB [162.5, 99.5, 27.5] -> [176.7, 119.2, 27.4]; max abs diff = 96, p99 = 79.5, median = 27.0, mean = 30.93.
+  - Right rivet: mean RGB [163.4, 98.5, 25.9] -> [177.5, 119.0, 27.9]; max abs diff = 107, p99 = 79.0, median = 23.0, mean = 29.30.
+- Outer top and bottom beveled rims (between x = 86 and x = 1937 inside plate): kept the same double-beveled geometry and black outer outline, with coarse hammered texture along the inner lip smoothed slightly.
+  - Top outer rim (y = 0..27): mean RGB (y = 4..25) [196.4, 153.2, 82.8] -> [185.8, 152.6, 80.6]; max abs diff = 158, p99 = 60.0, median = 15.0, mean = 19.02.
+  - Bottom outer rim (y = 176..203): mean RGB (y = 179..200) [142.3, 82.2, 28.3] -> [140.6, 86.4, 29.5]; max abs diff = 164, p99 = 96.0, median = 14.0, mean = 25.31.
+- End caps outer bevel and face around rivets (outer 84 px each side, excluding rivet circle): darkened hammered shadows behind both rivets were smoothed to match the even gold face, improving left-vs-right cap symmetry.
+  - Left cap (x < 86, excl. rivet): max abs diff = 170, p99 = 93.0, median = 17.0, mean = 25.26.
+  - Right cap (x >= 1937, excl. rivet): max abs diff = 138, p99 = 81.1, median = 15.0, mean = 23.56.
+- All pixels outside the inner gold face rectangle [75+84, 260+32, 2097-84, 464-32] (1,312,968 px): max abs diff = 200, p99 = 58.0, p95 = 20.0, median = 3.0, mean = 5.15; 9.6% differ by > 5 RGB (almost all on the plate rim and cap background rather than the magenta field).
+
+2. Plain run and gold face uniformity (Check 4):
+- Inner gold face between rims (y = 28..176 inside the 204-px plate, GaussianBlur 3x3 sigma 0.65, CIE76 against middle-20% row-wise median profile, 3-px opening):
+  - Take 3: dev96 <= 8.0 holds for 1,851 / 2,022 px [86, 1937] (caps 86 / 85 px; 1,851 px vs 1,465 px ordered = +26.3% spare). Over x = 84..1938, dev96 median = 2.53, p90 = 3.27.
+  - Take 1 comparison under the exact same measure: 0 / 2,022 px at dev96 <= 8.0 (dev96 median = 13.28, p90 = 21.26).
+- Middle half (y = 51..153): 1,851 / 2,022 px [86, 1937] at dev96 <= 8.0 (Take 1: 5 px).
+- Full 204-px height (including top bevel rim y = 0..28 and bottom bevel rim y = 177..203): dev96_all median = 9.44, p90 = 14.98 because the preserved outer bevel rim carries highlights along rows y = 5..28 and y = 177..198; every single inner-face row y = 29..176 is <= 8.0 across the full 1,851 px run.
+- 10-slice RGB mean L->R across inner face (x = 90..1932, y = 32..172):
+  - Take 1: [231,147,25] | [242,163,31] | [239,159,28] | [237,156,27] | [238,156,26] | [239,158,27] | [240,159,27] | [238,156,26] | [235,151,24] | [216,129,18] (30+ RGB drop at ends)
+  - Take 3: [242,170,16] | [243,171,16] | [243,171,16] | [242,170,15] | [243,171,16] | [243,171,16] | [242,170,16] | [242,170,16] | [242,169,15] | [240,167,16] (within +/-2 RGB end to end)
+
+3. Check 11 join of cap and run (KIT-PARTS.md rev 3.2: middle half split into 3 vertical bands, column-to-column mean CIE76 within +/-2 pt of join, pass <= 2.0 dE):
+- Rivet shadow clearance (middle rows y = 75..129, column mean dE vs center gold): drops cleanly below 2.5 dE at x = 86 px on the left (dE = 2.34; x = 84 is still 11.93 on the rivet shadow) and d = 87 px on the right (dE = 2.50; d = 84 is 6.59).
+- Simulated as laid by code at 3 px/pt (height 168 px for 56 pt button, narrow 540 x 168 px and wide 1140 x 168 px, center run cropped without stretch, +/-6 px window around join):
+  - At cap = 84 px (inside the rivet shadow edge): middle band catches the rivet shadow (narrow L = 37.27, R = 27.29; wide L = 37.81, R = 26.38), while top and bottom bands are already 0.91 to 2.78 dE (vs 10.63 to 25.70 dE on Take 1).
+  - At cap = 104 px (slice moved 20 px into plain metal past the rivet shadow per Check 11, leaving 1,814 px plain run vs 1,465 px ordered):
+    - Narrow laid (540 x 168): left max = 0.936 dE [0.685, 0.618, 0.936] (PASS <= 2.0); right max = 1.932 dE [1.801, 1.733, 1.932] (PASS <= 2.0).
+    - Wide laid (1140 x 168): left max = 1.766 dE [1.180, 1.593, 1.766] (PASS <= 2.0); right max = 1.860 dE [0.577, 1.860, 1.701] (PASS <= 2.0).
+  - For comparison, Take 1 at cap = 100 px fails badly on both sides and both widths: narrow L = 20.10, R = 20.01 dE; wide L = 23.87, R = 21.10 dE.
+
+4. Additional kitcut7 rev 2 checks on untouched Take 3 Raw (MEASURED; official rev 4+ cut to be run by knight_builder_a):
+- Check 1a Background corner medians spread: 5.000 RGB (TL [250, 7, 251], TR [252, 10, 251], BL [251, 5, 249], BR [252, 7, 251]; 1 level over kitcut7 rev 2's 4.0 line; flagged plainly). 16-px frame p99 spread: 9.000 RGB (pass <= 12.0).
+- Check 1b Key colour: rgb(250, 7, 250), in asked magenta hue band (pass).
+- Check 2 Connected pieces: 1 (K13a standalone; pass for single piece). Margin to canvas: 75 px (pass > 0).
+- Check 3 Fringe test: kitcut7 rev 2 flagged 6 dark anti-aliased edge pixels on row y = 202 (1 px inside the bottom black outer outline, RGB ~[77, 6, 67], V = 0.302 barely above 0.30). At 2-px erosion: 0 pixels in key hue.
+- Check 5 Mirror end caps (kitcut7 rev 2): PASS — p90 CIE76 = 8.848 (<= 10.0, improved from 16.334 FAIL on Take 1), alpha mismatch = 0.013% (<= 5%), cap width diff = 0.000 px (<= 6 px).
+- Check 6 Reading (OCR): Tesseract on extracted plate returns empty string '' (0 tokens); kitcut7 rev 2 multi-pass OCR returned 1 false-positive token (down from 6 on Take 1). Visual 1:1 check confirms zero letters, numbers, words, icons, symbols, or vial anywhere.
+- Check 7 Size floor: short side = 204 px (pass >= 180 px).
+
+5. Visual 1:1 inspection (left cap, middle, right cap):
+- The gold face is one continuous, smooth, fine-grained burnished gold surface from behind the left rivet across the full run to behind the right rivet, with no hotspot, no darker ends, no shading step where either end cap meets the middle, and clean transitions into the inner gold rim line.

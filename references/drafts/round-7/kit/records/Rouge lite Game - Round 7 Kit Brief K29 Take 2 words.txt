@@ -1,0 +1,7 @@
+Edit the supplied picture in place. Change ONLY two things: the outer bevel of the dark iron plaque at the top (x 74 to 1596, y 79 to 287) and the thin bright gold inner trim line around the trough of the rounded groove at bottom left (x 57 to 767, y 653 to 859).
+
+On the plaque, keep the outer bevel dark iron metal to its last edge row all the way round, along the top, the bottom, both ends and all four chamfered corners, with a crisp dark edge line against the flat #FF00FF magenta background: no purple, pink or magenta tint in any bevel and no soft halo into the key. Keep its face, its thin gold rim line and the light from the upper left as they are.
+
+On the rounded groove, make that thin gold inner trim line the same plain dark iron as the rest of the groove, so that no gold is left on it, and keep its trough empty and dark.
+
+Keep every piece's exact outline, size and position. Do NOT move, resize, recolour or alter the tapered-end frame in the middle (x 134 to 1535, y 367 to 574), the tapered-end plate at bottom right (x 819 to 1610, y 654 to 859), or the flat #FF00FF magenta background anywhere. Add nothing. Keep every surface completely blank: no letters, numerals, words, symbols or extra objects. No shadow, glow, texture or gradient on the flat #FF00FF magenta background.

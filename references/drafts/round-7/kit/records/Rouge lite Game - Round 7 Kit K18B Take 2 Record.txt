@@ -1,0 +1,25 @@
+K18B take 2 - path dash alone, twice the floor - record (look_developer_a)
+STATED: root's order: one take; standing swaps apply; hold after it until root answers (K07 t2 gold border to follow).
+MEASURED: words file K18B_t2_words.txt (2198 chars, sha256 03767fc3..., ASCII, no final newline) matches the mail's words character for character. Painted from the file.
+MEASURED: banned-word grep (lock|open|clear|current|disab|press|focus) clean; no swaps made. Prompt sent = words file exactly (K18B_t2_prompt.txt, md5 60cd21b010fd52c9de61d45ebec2d5ee).
+MEASURED: full words sent: in K18B_t2_prompt.txt in this tar.
+MEASURED: pictures sent in order, sha256 checked against root's list and matching: 1 Round 4 UI17-1 Clean 1671x941 (d3bcec1e...); 2 Round 6 UI69-2_m6 take 2 Clean 1448x1086 webp (f34822ff...); 3 Round 6 UI71-1_m2 Clean 1672x941 webp (b6cda2de...); 4 Round 7 Kit K18B Take 2 Layout Guide 1672x941 (804ef5d8...).
+STATED: generator: house image generator, default model; settings aspect 16:9, background opaque.
+MEASURED: call 09:20:50 MT, return by 09:21:11 MT. Failed calls: 0.
+MEASURED: size asked 1672x941 (16:9); returned 1672x941, opaque RGB. Raw untouched: md5 07d36c7e4138bca616f8e404066fe721, sha256 a91d827f8d5cb9379a16483b87763ab7d8a0a4ef42c05ac568eb71861b25bbda.
+MEASURED: key (median top 30 rows) RGB (252,4,250). Far key (12 px clear of paint) mean (251.75,3.67,250.30), sd (0.62,0.73,0.64), min (239,1,239), max (254,36,254).
+MEASURED: 8x8 corner means (249.9,3.5,250.0) (252.8,6.3,251.9) (250.8,5.4,249.5) (252.0,5.4,250.9); spread (2.9,2.8,2.4).
+MEASURED: pieces (|RGB-key| sum >60): 1 (95270 px), expected 1. Holes 0.
+MEASURED: dash box [597, 359, 477, 223] (x 597-1073, y 359-581) beside guide [596, 290, 480, 360]. Width 477 vs 480 (-3); height 223 vs 360 (-137, 62% of the guide); left edge +1, top +69, bottom 581 vs 649 (-68). Centred vertically on the guide (centre y 470 vs 469.5).
+MEASURED: width-to-height ratio 2.139 vs 1.333 (+60.4%). Not 4:3.
+MEASURED: short side 223 px vs the 180 px floor: above the floor by 43 px, but not at twice the floor (360).
+MEASURED: IoU with guide 0.656; guide px not painted 50062; painted px outside guide 0.
+MEASURED: shape: straight top run (within 1 px of y0) x 694-977, 284 px (guide's straight top run 750-921, 172 px, at row 291). Ends fit semicircles of radius h/2 = 111.5: left mean |dev| 0.67 px, max 4.05; right mean 0.58, max 4.05. Parallel sides and semicircular ends: yes, at the wrong height.
+MEASURED: rim: outer dark edge line 2 px (L 32,12 at col 835), then a raised gold rim about 17-18 px wide, then a dark groove (L 26,22 at 18-19 px in), then the face. Same on the left end at row 470. The dash is a framed lozenge, not a plain dash.
+MEASURED: face (25 px in from the edge) mean RGB (244.4,178.2,8.1), sd (5.6,9.2,4.9). L tenths end to end 143.9 144.6 145.6 146.3 144.8 144.1 144.3 142.9 141.2 138.4 (range 7.9, right end darker). L tenths top to bottom 148.5 148.8 147.6 145.5 143.7 142.0 141.1 140.3 139.5 138.4 (range 10.1, a top-to-bottom shade).
+MEASURED: magenta deeper than 2 px into the piece: 0 px. Outer edge column 835: key -> (231,8,225) -> (62,2,34) -> (28,7,3) -> gold; bottom gold -> (40,9,4) -> (19,0,10) -> (187,14,160) -> key. One 1-2 px blend row each side.
+MEASURED: guide grey (within 8 of 128, 5x5 solid): 0 px.
+MEASURED: raw OCR (tesseract --psm 11): empty, no text read.
+MEASURED: 1:1 view K18B_t2_view_1to1_dash_and_key.png (crop x 580-1089, y 340-599 of the raw, from a copy): fine even grain on the face, no rivets, gems, flecks or letters; crisp dark outer edge onto clean key; inner groove ring all round.
+STATED (my read, PROPOSAL-level): what did not work: "exact 4:3 width to height" and "fills its grey shape exactly" did not hold the height; the generator kept the long-dash proportion of the third reference (about 2.1:1) and added a framed rim from the second reference, so the guide's 360 px height was lost.
+UNKNOWN: whether root counts the 223 px short side (above the 180 floor) as enough for this piece.

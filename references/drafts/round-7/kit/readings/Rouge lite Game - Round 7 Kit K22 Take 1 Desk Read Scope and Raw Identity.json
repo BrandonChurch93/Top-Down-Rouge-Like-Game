@@ -1,0 +1,37 @@
+{
+  "label": "K22",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.cosmetic:frame_3": [
+      77,
+      110,
+      797,
+      830
+    ],
+    "card.frame.cosmetic:frame_4": [
+      875,
+      110,
+      1595,
+      830
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K22 Take 1 Raw - 1672x941.png",
+  "sha256": "e9d664852889947137d6b0c75939a47ee4b63b1e1a2f17ffd9f75c1d3dd6794a",
+  "selection": [
+    "card.frame.cosmetic:frame_3",
+    "card.frame.cosmetic:frame_4"
+  ]
+}

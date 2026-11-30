@@ -1,0 +1,28 @@
+K28 take 1, quick readings by look_developer_a (CIE L*a*b* D65, script k28read.py; corner and centre patches 128 x 128 px). The cutter's readings are the ones that count.
+MEASURED:
+- whole: RGB [238.7, 162.0, 28.5] L*a*b* [72.38, 19.0, 71.78]
+- TL 128x128: RGB [239.3, 162.8, 28.1] L*a*b* [72.65, 18.85, 72.07]
+- TR 128x128: RGB [236.0, 158.0, 26.5] L*a*b* [71.12, 19.92, 71.16]
+- BL 128x128: RGB [234.3, 156.7, 26.0] L*a*b* [70.6, 19.93, 70.78]
+- BR 128x128: RGB [231.7, 153.3, 25.1] L*a*b* [69.51, 20.56, 70.03]
+- centre 128x128: RGB [238.9, 161.7, 28.2] L*a*b* [72.33, 19.25, 71.84]
+- quarter top-left: mean L* 73.91, minus whole +1.52
+- quarter top-right: mean L* 72.53, minus whole +0.15
+- quarter bottom-left: mean L* 71.92, minus whole -0.47
+- quarter bottom-right: mean L* 71.18, minus whole -1.20
+- 4x4 L*: 74.14 74.38 73.26 71.93 / 73.36 73.74 73.21 71.73 / 72.54 72.15 72.20 71.05 / 71.56 71.42 71.05 70.42; spread 3.96
+- edge band top 64px minus centre half: +0.29
+- edge band bottom 64px minus centre half: -2.04
+- edge band left 64px minus centre half: -1.48
+- edge band right 64px minus centre half: -2.33
+- seam search: largest adjacent column jump 1.19 (median 0.77) at x 1526; row jump 1.24 (median 0.79) at y 726
+- 32px blocks beyond 3 sd: 2 of 1536; (256,32) L* 78.8, (288,32) L* 78.7
+- best-fit plane: -2.05 L* across width, -3.24 top to bottom
+- UI17-1 gold face plain patch (x200-330, y375-455, left of the word): RGB [194.3, 126.5, 32.4] L*a*b* [57.93, 18.86, 55.92]
+- whole minus UI17-1 patch: dL* +14.45 da* +0.13 db* +15.86, dE76 21.5
+By eye (MEASURED by looking at the whole picture shrunk and at two 900 x 700 windows at 1:1, top-left and bottom-right): an even, bright yellow-orange gold over the whole picture. The relief is a fine crumpled or hammered foil. I saw no object, seam, frame, rivet, rim, letter-like mark, glow or sparkle. The two bright 32 px blocks at (256-320, 32-64) are grain highlights, not objects.
+Readings against the order:
+- Colour: the whole picture is dE76 21.5 from a plain patch of UI17-1's button face (L* +14.5, b* +15.9; a* the same). It is brighter and more saturated than UI17-1's gold, so "match this gold" is not met by my reading.
+- Even light: the quarters run from +1.52 L* (top-left) to -1.20 (bottom-right). The best-fit plane is -2.05 L* across the width and -3.24 top to bottom, and the 4x4 spread is 3.96 L* (K04 take 1: 0.44). The right and bottom 64 px bands are 2.33 and 2.04 L* darker than the centre half. The BR corner is 2.8 L* under the centre. That is a soft fall-off from the upper left, not a vignette ring.
+- Seams: no step stands out from the grain (largest column jump 1.19 against a median of 0.77; largest row jump 1.24 against 0.79).
+UNKNOWN: whether the relief's size matches UI17-1's face, whose dimples look finer by eye. Whether the tone can be brought to UI17-1's gold by code before cropping. Both are root's or the cutter's call.

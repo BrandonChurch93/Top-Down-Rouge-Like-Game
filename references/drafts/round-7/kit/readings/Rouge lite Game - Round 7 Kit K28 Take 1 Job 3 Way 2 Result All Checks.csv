@@ -1,0 +1,270 @@
+scope,check,verdict,value,line,details
+K13a t2 frozen-cut replay,1 Background (a) one colour: corner medians spread,pass,4.0,4.0,tolerance 0.0; RGB levels
+K13a t2 frozen-cut replay,1 Background (a) one colour: 16px frame p99 spread,pass,10.0,12.0,tolerance 0.0; RGB levels
+K13a t2 frozen-cut replay,1 Background (b) key asked for: measured key in asked hue band,pass,"rgb(251, 4, 250) (dist from literal 5.0 RGB, reading only)","asked (255, 0, 255) hue band",tolerance 0; 
+K13a t2 frozen-cut replay,2 Cut: connected pieces,pass,1,1,tolerance 0; pieces
+K13a t2 frozen-cut replay,2 Cut: piece touches canvas,pass,74,>0,tolerance 0; px
+K13a t2 frozen-cut replay,3 Fringe: visible pixels in key hue,pass,0,0,tolerance 0; pixels
+K13a t2 frozen-cut replay,3 Fringe: dark visible key at contour,pass,0,0,tolerance 0; pixels
+K13a t2 frozen-cut replay,4 Plain run,fail,6.529182879377432,7.918918918918919,tolerance 0.0; run per height or band
+K13a t2 frozen-cut replay,4 Plain run: interior marks,pass,0,0,tolerance 0; confirmed interruptions
+K13a t2 frozen-cut replay,5 Mirror: end caps (low-pass p90 CIE76),pass,8.48344612121582,10.0,tolerance 0.0; delta E
+K13a t2 frozen-cut replay,5 Mirror: end caps (alpha mismatch),pass,0.12794995735001422,5.0,tolerance 0.0; percent
+K13a t2 frozen-cut replay,5 Mirror: cap widths,pass,0.13178294573643412,0.15,tolerance 0.0; of piece height
+K13a t2 frozen-cut replay,6 Reading: OCR,pass,0,0,tolerance 0; confirmed hits
+K13a t2 frozen-cut replay,7 Slices: measured in the extracted piece,pass,"{'axis': 'x', 'plain': [156, 1834], 'pooled_plain': [156, 1834], 'cap_widths': [156, 190], 'cap_endpoints': 'measured', 'paint_interruptions': []}","actual pixel boundaries, not plan substitutes",tolerance 0; half-open px
+K13a t2 frozen-cut replay,7 Size floor: keyed short side,pass,258.0,180.0,tolerance 0.0; px
+K13a t2 frozen-cut replay,8 Delivery: measured slice exports,UNKNOWN,,,tolerance None; 
+K13a t2 frozen-cut replay,9 Way 1,NOT APPLICABLE,,,tolerance None; 
+K13a t2 frozen-cut replay,10 Way 3,NOT APPLICABLE,,,tolerance None; 
+K13a t2 frozen-cut replay,11 Cap/run join at phone size,fail,19.747761842077317,≤2,tolerance 0; CIE76 dE
+K13a t2 frozen-cut replay,12 Selected tab,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,1 Background key,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,2 Cut: whole floor stays whole,pass,1,1,tolerance 0; piece
+K28 t1 whole-field order,3 Fringe,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,4 Floor: maximum cell-tone deviation (8x6),pass,4.051079750061035,5.0,tolerance 0.4; delta E
+K28 t1 whole-field order,4 Floor: deepest edge/corner darkening,pass,3.265380859375,4.0,tolerance 0.4; L* levels
+K28 t1 whole-field order,4 Floor: broad seam,pass,0.7647629380226135,1.2,tolerance 0.12; delta E per px
+K28 t1 whole-field order,4 Floor: largest salient coherent region,pass,0.07521311442057291,0.5,tolerance 0.1; percent of canvas
+K28 t1 whole-field order,5 Floor: far-apart crop tone,fail,4.8008317947387695,4.0,tolerance 0.4; delta E
+K28 t1 whole-field order,5 Floor: far-apart crop grain,pass,8.094648962068836,28.0,tolerance 2.0; percent relative difference
+K28 t1 whole-field order,4 Floor: native even-edge crop,UNKNOWN,,,tolerance None; 
+K28 t1 whole-field order,6 Reading: OCR,pass,0,0,tolerance 0; confirmed hits
+K28 t1 whole-field order,7 Slices: measured in the extracted piece,pass,"{'kind': 'floor', 'source_crop': [35, 0, 1339, 861], 'floor_even_edge_proposal': {'line_Lstar': 1.0, 'strip_px': 16, 'reference': 'mean L* of middle 40% of raw picture on each axis', 'reference_mean_Lstar': 72.71805429038113, 'full_box_edges_delta_Lstar': {'top': 0.2192, 'bottom': -1.8924, 'left': -2.0247, 'right': -2.6492}, 'edge_insets_delta_Lstar': {'0': {'top': 0.2192, 'bottom': -1.8924, 'left': -2.0247, 'right': -2.6492}, '16': {'top': 0.5065, 'bottom': -2.1252, 'left': -1.7576, 'right': -2.4575}, '32': {'top': 0.5884, 'bottom': -1.9086, 'left': -1.2974, 'right': -2.0572}, '48': {'top': 0.3396, 'bottom': -2.0276, 'left': -0.5447, 'right': -1.9097}, '64': {'top': 1.0156, 'bottom': -2.7569, 'left': -0.1332, 'right': -1.4407}, '80': {'top': 0.9635, 'bottom': -2.2019, 'left': 0.3036, 'right': -1.5468}, '96': {'top': 1.577, 'bottom': -1.353, 'left': 0.9082, 'right': -1.8398}, '112': {'top': 1.4504, 'bottom': -1.6123, 'left': 0.8348, 'right': -2.2849}, '128': {'top': 0.5398, 'bottom': -1.4328, 'left': 0.0202, 'right': -2.1233}}, 'top_only_insets_delta_Lstar': {'0': 0.21915710392886467, '16': 0.44957673970156975, '32': 0.4873352887560287, '48': 0.14014518681460686, '64': 0.7622704051265572, '80': 0.6478970390885479, '96': 1.2630298875102852, '112': 1.188939575585664, '128': 0.4958940190404064}, 'criterion': 'PROPOSAL by root; absolute difference from common centre mean', 'box': [35, 0, 1339, 861], 'box_edges_delta_Lstar': {'top': 0.549, 'bottom': -0.9943, 'left': -0.9781, 'right': -0.9947}, 'status': 'measured', 'grid_box': [48, 0, 1328, 848], 'search': 'largest centre-retaining box on 16 px inset grid; exhaustive ±15 px refinement around its winner; no global 1 px optimum claimed', 'global_maximum_proved': False, 'upper_bound_larger_box_candidates': 4207272300}}","actual pixel boundaries, not plan substitutes",tolerance 0; half-open px
+K28 t1 whole-field order,8 Slice set,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,9 Way 1,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,10 Way 3,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,11 Phone join,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,12 Selected tab,NOT APPLICABLE,,,tolerance None; 
+K28 t1 whole-field order,Native field and canvas,PASS,"[1536, 1024]","[1536, 1024]",
+K28 t1 whole-field order,Whole native field qualifies on native even-edge line,FAIL,"[35, 0, 1339, 861]","[0, 0, 1536, 1024]",Do not adopt a smaller crop: entire painted field is ordered. Diagnostic composition uses full raw only.
+K04 t1 retained comparator,1 Background key,not applicable,,,tolerance None; 
+K04 t1 retained comparator,2 Cut: whole floor stays whole,pass,1,1,tolerance 0; piece
+K04 t1 retained comparator,3 Fringe,not applicable,,,tolerance None; 
+K04 t1 retained comparator,4 Floor: maximum cell-tone deviation (8x6),pass,0.36654412746429443,5.0,tolerance 0.4; delta E
+K04 t1 retained comparator,4 Floor: deepest edge/corner darkening,pass,0.244140625,4.0,tolerance 0.4; L* levels
+K04 t1 retained comparator,4 Floor: broad seam,pass,0.19264976680278778,1.2,tolerance 0.12; delta E per px
+K04 t1 retained comparator,4 Floor: largest salient coherent region,pass,0.0,0.5,tolerance 0.1; percent of canvas
+K04 t1 retained comparator,5 Floor: far-apart crop tone,pass,0.22467093169689178,4.0,tolerance 0.4; delta E
+K04 t1 retained comparator,5 Floor: far-apart crop grain,pass,7.5367088659781185,28.0,tolerance 2.0; percent relative difference
+K04 t1 retained comparator,6 Reading: OCR,tie,3,0,tolerance 0; recognized tokens
+K04 t1 retained comparator,7 Slices: measured in the extracted piece,pass,"{'kind': 'floor', 'source_crop': [0, 0, 1536, 1024], 'floor_even_edge_proposal': {'line_Lstar': 1.0, 'strip_px': 16, 'reference': 'mean L* of middle 40% of raw picture on each axis', 'reference_mean_Lstar': 12.583765017936102, 'full_box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'edge_insets_delta_Lstar': {'0': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, '16': {'top': -0.0547, 'bottom': -0.3988, 'left': -0.0986, 'right': -0.1192}, '32': {'top': 0.1795, 'bottom': -0.367, 'left': -0.3007, 'right': -0.0581}, '48': {'top': 0.4142, 'bottom': -0.3062, 'left': -0.0962, 'right': 0.0013}, '64': {'top': 0.3303, 'bottom': -0.3562, 'left': 0.0801, 'right': -0.1058}, '80': {'top': 0.377, 'bottom': -0.1854, 'left': 0.0728, 'right': 0.0073}, '96': {'top': 0.2802, 'bottom': -0.2253, 'left': 0.0151, 'right': -0.0033}, '112': {'top': 0.0948, 'bottom': -0.2283, 'left': -0.0754, 'right': -0.0165}, '128': {'top': 0.1415, 'bottom': -0.1063, 'left': 0.1166, 'right': 0.0321}}, 'top_only_insets_delta_Lstar': {'0': -0.07726041272230155, '16': -0.05545703366346366, '32': 0.16060831353120797, '48': 0.3877042452996253, '64': 0.2904448628927554, '80': 0.3587371329968452, '96': 0.259405247420597, '112': 0.08060373072875393, '128': 0.11574315235071175}, 'criterion': 'PROPOSAL by root; absolute difference from common centre mean', 'box': [0, 0, 1536, 1024], 'box_edges_delta_Lstar': {'top': -0.0773, 'bottom': -0.3456, 'left': -0.0804, 'right': -0.3024}, 'status': 'measured', 'search': 'full native canvas qualifies; global optimum'}}","actual pixel boundaries, not plan substitutes",tolerance 0; half-open px
+K13a t2 way 2 exports,7 Boxes agree with measured caps,PASS,"[156, 190]","[156, 190]",
+K13a t2 way 2 exports,"8 Caps, continuous run, measured rim and face tone",PASS,3,3,
+upright_phone 120x56 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 168]","[360, 168]",
+upright_phone 120x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 120x56 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+upright_phone 120x56 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 120x56 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[102, 236, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 120x56 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 120x56 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,3.408487403452306,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 120x56 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 168]","[360, 168]",
+upright_phone 120x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 120x56 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,15670,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (89 by 78 px of it), brought to the face's mean #ea961c""]"
+upright_phone 120x56 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 120x56 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 236, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 120x56 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 120x56 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,16.630813129771315,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 120x56 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 168]","[360, 168]",
+upright_phone 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 120x56 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,15674,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (89 by 78 px of it), brought to the face's mean #ea961c""]"
+upright_phone 120x56 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 120x56 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 236, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 120x56 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 120x56 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,13.72728191144919,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 361x56 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[1083, 168]","[1083, 168]",
+upright_phone 361x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 361x56 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+upright_phone 361x56 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 361x56 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[102, 959, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 361x56 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 361x56 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,3.408487403452306,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 361x56 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[1083, 168]","[1083, 168]",
+upright_phone 361x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 361x56 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,100224,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (571 by 78 px of it), brought to the face's mean #ea961c""]"
+upright_phone 361x56 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 361x56 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 959, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 361x56 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 361x56 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,17.73518903822804,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 361x56 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[1083, 168]","[1083, 168]",
+upright_phone 361x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+upright_phone 361x56 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,100257,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (571 by 78 px of it), brought to the face's mean #ea961c""]"
+upright_phone 361x56 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+upright_phone 361x56 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 959, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+upright_phone 361x56 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+upright_phone 361x56 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,14.772240612079218,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 120x52 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 156]","[360, 156]",
+sideways_phone 120x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 120x52 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+sideways_phone 120x52 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 120x52 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[94, 245, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 120x52 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 120x52 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,3.60972644639319,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 120x52 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 156]","[360, 156]",
+sideways_phone 120x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 120x52 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,16453,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (101 by 73 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 120x52 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 120x52 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[94, 245, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 120x52 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 120x52 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,17.54933044858669,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 120x52 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[360, 156]","[360, 156]",
+sideways_phone 120x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 120x52 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,16454,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (101 by 73 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 120x52 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 120x52 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[94, 245, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 120x52 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 120x52 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,17.864882283160455,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x52 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 156]","[816, 156]",
+sideways_phone 272x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x52 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+sideways_phone 272x52 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x52 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[94, 701, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x52 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x52 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,3.60972644639319,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x52 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 156]","[816, 156]",
+sideways_phone 272x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x52 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,66141,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (405 by 73 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 272x52 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x52 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[94, 701, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x52 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x52 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,18.290507518348708,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x52 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 156]","[816, 156]",
+sideways_phone 272x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x52 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,66159,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (405 by 73 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 272x52 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x52 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[94, 701, 23, 132]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x52 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x52 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,22.873602667816996,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x56 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 168]","[816, 168]",
+sideways_phone 272x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x56 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+sideways_phone 272x56 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x56 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[102, 692, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x56 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x56 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,3.408487403452306,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x56 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 168]","[816, 168]",
+sideways_phone 272x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x56 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,69011,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (393 by 78 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 272x56 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x56 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 692, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x56 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x56 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,18.590178254811665,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+sideways_phone 272x56 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[816, 168]","[816, 168]",
+sideways_phone 272x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+sideways_phone 272x56 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,69022,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (393 by 78 px of it), brought to the face's mean #ea961c""]"
+sideways_phone 272x56 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+sideways_phone 272x56 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[102, 692, 25, 142]","Three source slices, two exact cap/run boundaries and two face limits",
+sideways_phone 272x56 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+sideways_phone 272x56 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,18.379025079146164,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 120x56 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[240, 112]","[240, 112]",
+ipad 120x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+ipad 120x56 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+ipad 120x56 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 120x56 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[68, 158, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 120x56 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 120x56 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,4.135168558536267,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 120x56 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[240, 112]","[240, 112]",
+ipad 120x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+ipad 120x56 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,7017,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (90 by 78 px of it), brought to the face's mean #ea961c""]"
+ipad 120x56 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 120x56 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[68, 158, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 120x56 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 120x56 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,17.26286324110338,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 120x56 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[240, 112]","[240, 112]",
+ipad 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+ipad 120x56 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,7017,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (90 by 78 px of it), brought to the face's mean #ea961c""]"
+ipad 120x56 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 120x56 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[68, 158, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 120x56 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 120x56 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,17.258810383242825,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 400x56 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[800, 112]","[800, 112]",
+ipad 400x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+ipad 400x56 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+ipad 400x56 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 400x56 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[68, 718, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 400x56 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 400x56 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,4.135168558536267,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 400x56 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[800, 112]","[800, 112]",
+ipad 400x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+ipad 400x56 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,50670,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (650 by 78 px of it), brought to the face's mean #ea961c""]"
+ipad 400x56 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 400x56 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[68, 718, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 400x56 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 400x56 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,18.711907644297263,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+ipad 400x56 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[800, 112]","[800, 112]",
+ipad 400x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+ipad 400x56 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,50691,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (650 by 78 px of it), brought to the face's mean #ea961c""]"
+ipad 400x56 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+ipad 400x56 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[68, 718, 17, 95]","Three source slices, two exact cap/run boundaries and two face limits",
+ipad 400x56 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+ipad 400x56 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,16.25574855153379,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 168x78 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[168, 78]","[168, 78]",
+computer 168x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+computer 168x78 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+computer 168x78 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 168x78 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[47, 111, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 168x78 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 168x78 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,5.249604778751949,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 168x78 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[168, 78]","[168, 78]",
+computer 168x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+computer 168x78 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,3454,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (128 by 108 px of it), brought to the face's mean #ea961c""]"
+computer 168x78 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 168x78 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[47, 111, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 168x78 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 168x78 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,18.31859703282039,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 168x78 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[168, 78]","[168, 78]",
+computer 168x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+computer 168x78 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,3456,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (128 by 108 px of it), brought to the face's mean #ea961c""]"
+computer 168x78 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 168x78 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[47, 111, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 168x78 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 168x78 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,12.897413935884234,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 560x78 / Own Run,"1–2 One plate, canvas dimensions as laid",PASS,"[560, 78]","[560, 78]",
+computer 560x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+computer 560x78 / Own Run,4 Way 2 face kept inside painted rim boundaries,PASS,0,No changed px outside face; field evenness checks in the native rows,[]
+computer 560x78 / Own Run,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 560x78 / Own Run,7–8 Cap/run and rim bounds as laid,PASS,"[47, 503, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 560x78 / Own Run,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 560x78 / Own Run,"11 Cap/run join, 13 pairs each band",FAIL,5.249604778751949,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 560x78 / K04 Iron Field,"1–2 One plate, canvas dimensions as laid",PASS,"[560, 78]","[560, 78]",
+computer 560x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+computer 560x78 / K04 Iron Field,4 Way 2 face kept inside painted rim boundaries,PASS,24604,No changed px outside face; field evenness checks in the native rows,"[""K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (912 by 108 px of it), brought to the face's mean #ea961c""]"
+computer 560x78 / K04 Iron Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 560x78 / K04 Iron Field,7–8 Cap/run and rim bounds as laid,PASS,"[47, 503, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 560x78 / K04 Iron Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 560x78 / K04 Iron Field,"11 Cap/run join, 13 pairs each band",FAIL,15.539498477156354,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+computer 560x78 / K28 Gold Leaf Field,"1–2 One plate, canvas dimensions as laid",PASS,"[560, 78]","[560, 78]",
+computer 560x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+computer 560x78 / K28 Gold Leaf Field,4 Way 2 face kept inside painted rim boundaries,PASS,24621,No changed px outside face; field evenness checks in the native rows,"[""K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (912 by 108 px of it), brought to the face's mean #ea961c""]"
+computer 560x78 / K28 Gold Leaf Field,5 Cap and rim pixels and alpha unchanged,PASS,"[True, True]","[True, True]",
+computer 560x78 / K28 Gold Leaf Field,7–8 Cap/run and rim bounds as laid,PASS,"[47, 503, 12, 66]","Three source slices, two exact cap/run boundaries and two face limits",
+computer 560x78 / K28 Gold Leaf Field,"9–10, 12, 14",NOT APPLICABLE,,"Not Way 1, Way 3, a selected tab, or an icon sheet",
+computer 560x78 / K28 Gold Leaf Field,"11 Cap/run join, 13 pairs each band",FAIL,11.97807421555846,≤2 dE PROPOSAL; non-phone rows use same ±6 px for comparison,
+upright_phone 120x56 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+upright_phone 120x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+upright_phone 120x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+upright_phone 361x56 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+upright_phone 361x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+upright_phone 361x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 120x52 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 120x52 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 120x52 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x52 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x52 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x52 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x56 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+sideways_phone 272x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 120x56 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 120x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 120x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 400x56 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 400x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+ipad 400x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 168x78 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 168x78 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 168x78 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 560x78 / Own Run,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 560x78 / K04 Iron Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+computer 560x78 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,All variants read at their laid size
+K13a t2 Way 2,13 Method change after two takes,STATED,2,"Retain existing take, replace centre by code; no new image take",

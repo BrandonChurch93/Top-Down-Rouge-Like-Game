@@ -1,0 +1,39 @@
+K17A take 2 - edit of K17A take 1, Dread surround tone and light only - record (look_developer_a)
+MEASURED: returned 1672 x 941, opaque RGB, the same as take 1. Raw untouched: md5 674cfe87e754a866b477bf1d0b5ddb3d, sha256 6f1537a75b7867aef8d309ffc5076c7f3215ca1b34e2492ae3e2d0f54a24294e.
+STATED: root's order: one take, an edit in place; the border and the channel stand at take 1; standing swaps apply; hold afterwards until root answers.
+MEASURED: the words file K17A_t2_words_v2.txt (1459 bytes, sha256 f36801ad1ed212f719f687dffb4a594e9779c5c19c59d06df3318f282cc0d7e4, ASCII, one final newline) matches the mail's words character for character. The mail's blank line before the closing --- is not in the file. Painted from the file.
+MEASURED: banned-word grep clean; no swaps. Words sent = the file with its final newline dropped (1458 chars, md5 d2c0af68a2af21c8864cfdf4ebc34c06), in K17A_t2_prompt.txt; the file as ordered is K17A_t2_prompt_as_ordered.txt.
+MEASURED: full words sent: K17A_t2_prompt.txt in this tar.
+MEASURED: picture handed in (one): Rouge lite Game - Round 7 Kit K17A Take 1 Raw - 1672x941.png, sha256 58bd5f5c5b5ee5fc6afbfafb9931b407c8d9bdb905c77d1b746caa346b202ede (checked before the call, matches; md5 ad9e54c3, the same as my take 1 raw).
+STATED: generator: house image generator, default model (model argument left out); aspect_ratio 16:9, background opaque.
+MEASURED: clock 09:41:49 MT before; call 09:42:02 MT; returned by 09:42:29 MT. Failed calls: 0.
+MEASURED: size asked: 16:9 (no pixel size in the words; take 1 canvas 1672 x 941); returned 1672 x 941.
+MEASURED: key (median of top 30 rows) RGB (251,7,250); take 1 (251,3,250). Far key mean (251.12,7.06,250.56), sd (0.71,1.02,0.62), min (237,3,238), max (253,41,253).
+MEASURED: 8x8 corner means (249.0,6.7,251.0) (252.2,10.2,251.3) (250.2,7.9,249.6) (251.7,9.1,251.5); spread (3.2,3.5,1.9).
+MEASURED: pieces (|RGB-key| sum >60): 3, no specks (take 1: 3).
+MEASURED: order as painted, top to bottom and left to right: 1 plate.row border (top), 2 bar.boss.dread surround (bottom left), 3 bar.escape.track channel (bottom right). As take 1.
+MEASURED: boxes, take 2 beside take 1: border [235, 131, 1202, 338] vs [235, 132, 1202, 337]; surround [96, 606, 690, 188] vs [96, 606, 690, 189]; channel [869, 612, 709, 182] vs [869, 612, 708, 182]. All within 1 px.
+MEASURED: changed px (max channel |d| against take 1) inside the surround box [96, 606, 690, 189] (130,410 px) / outside it (1,442,942 px): >0 130,322 / 1,440,671; >4 84,149 / 431,207; >12 35,625 / 60,741; >30 15,556 / 17,866; >60 7,130 / 4,719.
+MEASURED: changed px inside the border's box [235, 132, 1202, 337] (405,074 px): >4 162,320; >12 45,444; >30 14,926; >60 4,557. Of its paint, 29.5% changed >12 and 9.7% >30 (mean |d| 12.9); 270 outline px differ.
+MEASURED: changed px inside the channel's box [869, 612, 708, 182] (128,856 px): >4 58,266; >12 14,288; >30 2,932; >60 162. Of its paint, 16.3% changed >12 and 3.4% >30 (mean |d| 8.0); 141 outline px differ.
+MEASURED: key outside all three boxes, changed >12: 1,009 px (>30: 8). The key's G moved 3 -> 7.
+MEASURED: so the sheet was re-rendered. The border and channel look like take 1 but are not pixel-kept.
+MEASURED: surround paint: 28.3% changed >12 (12.3% >30); mean RGB (64.4,54.4,47.5) -> (57.4,50.6,42.5); 134 outline px differ.
+MEASURED: border interior remains pure key: x 289-1381, y 184-414, one space of 251,224 px (take 1 251,407), no other holes; 3 px in, mean (251.11,6.90,250.60), max |d| 19, none >30.
+MEASURED: rivets: 6 brass rivets kept, at (154.5,648) (134,700.5) (154.5,753.5) on the left and (725.5,648) (746.5,700.5) (724.5,753.5) on the right, each 21-23 x 23-24 px. Take 1 had them within 1-3 px of these places. Still one chevron per end.
+MEASURED: surround along x 165-713, L tenths, take 2 against take 1 (in brackets):
+- Top rim rows 609-619: 56.7-58.8, range 2.1, slow 31-px range 4.02 (121.5-134.0, range 12.5, slow 21.01). The bright rim streak of take 1 (rows about 611-613, L up to 246 at x 440) is gone; those rows are now dark iron, L about 41-77 at x 440.
+- Bottom rim rows 779-790: range 2.4, slow 4.37 (6.1 / 14.08).
+- Top gold line rows 624-630: range 7.0 (5.9). Bottom gold line rows 769-775: range 5.4 (6.9).
+- Well rows 635-765: 38.5-39.5, range 1.0, slow 1.56 (1.9 / 2.41).
+MEASURED: plain middle by the stricter profile test (9 x 9 smoothed column against the middle's profile, under 20 L): x 165-712 = 548 px (take 1: 377, broken by the rim streaks). Need max(360, 2 x 189) = 378: margin +170. At 12 L it is x 166-711 = 546 px (take 1: 54).
+MEASURED: the outer silver bevel remains bright at the very edge rows (about 606-608 and 791-793), as an edge, not a streak along the rail.
+MEASURED: guide grey: none. Magenta-hued paint deeper than 2 px: 0.
+MEASURED: raw OCR (tesseract --psm 11, whole raw): 2 hits, each a box the size of a bottom piece (the outlines read as letters). "GE" conf 45 at x 96 y 602 w 703 h 257 and "co" conf 40 at x 948 y 602 w 622 h 257 (take 1: "[Ee" and "aa", same boxes). Nothing local.
+MEASURED (1:1 view, K17A_t2_view_1to1_panels.png, made from a copy). Row 1: top border left end, top border middle, top border right end, surround left end, surround middle. Row 2: surround right end, channel left end, channel middle, channel right end, key top-left corner. Row 3: take 1 surround left end, middle and right end, for comparison.
+- Top border: as take 1, mottled dark iron with a gold inner line and clipped tips; the interior is flat key.
+- Surround: the rims are now an even dark iron with a thin silver outer edge. The thin gold line is even and the well is flat dark. The six polished brass rivets are kept in chevrons and the angled caps kept.
+- Channel: as take 1, an arrow-pointed gold-lined channel with grey iron rims.
+- Key: flat, with no halo or shadow.
+STATED (my read): what did not work in the words: "Do NOT move, resize, recolour or alter" the border and channel did not hold pixel for pixel: the sheet was re-rendered, with 29.5% / 16.3% of their paint changing by more than 12 and 1 px edge shifts. The surround words worked: the streaks are gone and the run is 548 px.
+UNKNOWN: the cutter's check values on this take, and whether the darker surround rims (about 57 L against 126 at take 1) still read as matching the kit.

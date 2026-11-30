@@ -1,0 +1,212 @@
+scope,check,verdict,value,line,details
+Frozen cut original,1 Background (a) one colour: corner medians spread,fail,5.0,4.0,tolerance 0.0; RGB levels
+Frozen cut original,1 Background (a) one colour: 16px frame p99 spread,pass,9.0,12.0,tolerance 0.0; RGB levels
+Frozen cut original,1 Background (b) key asked for: measured key in asked hue band,pass,"rgb(250, 7, 250) (dist from literal 7.0 RGB, reading only)","asked (255, 0, 255) hue band",tolerance 0; 
+Frozen cut original,2 Cut: connected pieces,pass,1,1,tolerance 0; pieces
+Frozen cut original,2 Cut: piece touches canvas,pass,75,>0,tolerance 0; px
+Frozen cut original,3 Fringe: visible pixels in key hue,fail,6,0,tolerance 0; pixels
+Frozen cut original,3 Fringe: dark visible key at contour,pass,0,0,tolerance 0; pixels
+Frozen cut original,4 Plain run,pass,9.183168316831683,7.918918918918919,tolerance 0.0; run per height or band
+Frozen cut original,4 Plain run: interior marks,pass,0,0,tolerance 0; confirmed interruptions
+Frozen cut original,5 Mirror: end caps (low-pass p90 CIE76),pass,6.927364826202393,10.0,tolerance 0.0; delta E
+Frozen cut original,5 Mirror: end caps (alpha mismatch),pass,0.19549634349431613,5.0,tolerance 0.0; percent
+Frozen cut original,5 Mirror: cap widths,pass,0.004901960784313725,0.15,tolerance 0.0; of piece height
+Frozen cut original,6 Reading: OCR,pass,0,0,tolerance 0; confirmed hits
+Frozen cut original,7 Slices: measured in the extracted piece,pass,"{'axis': 'x', 'plain': [83, 1938], 'pooled_plain': [83, 1938], 'cap_widths': [83, 84], 'cap_endpoints': 'measured', 'paint_interruptions': []}","actual pixel boundaries, not plan substitutes",tolerance 0; half-open px
+Frozen cut original,7 Size floor: keyed short side,pass,204.0,180.0,tolerance 0.0; px
+Frozen cut original,8 Delivery: measured slice exports,pass,3,3,tolerance 0; slices
+Frozen cut original,9 Way 1,NOT APPLICABLE,,,tolerance None; 
+Frozen cut original,10 Way 3,NOT APPLICABLE,,,tolerance None; 
+Frozen cut original,11 Cap/run join at phone size,fail,51.797728458456035,≤2,tolerance 0; CIE76 dE
+Frozen cut original,12 Selected tab,NOT APPLICABLE,,,tolerance None; 
+rev 5 / original / 120x52,11 Phone join,FAIL,51.797728458456035,2,"[[1.1098378027834275, 51.797728458456035, 3.1219139281298984], [1.7565503711814072, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / original / 120x56,11 Phone join,FAIL,51.11887678525027,2,"[[1.2470163914330856, 51.11887678525027, 2.7158653002990447], [0.9264928723664998, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / original / 272x52,11 Phone join,FAIL,50.93429515577744,2,"[[1.1365533052230758, 50.93429515577744, 3.1219139281298984], [1.1738052177389322, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / original / 272x56,11 Phone join,FAIL,50.53801756404341,2,"[[1.0338317599880424, 50.53801756404341, 2.7158653002990447], [1.9500320877109292, 26.252766658600457, 3.050838670589193]]"
+rev 5 / original / 361x56,11 Phone join,FAIL,50.812380591203485,2,"[[1.9029837037557844, 50.812380591203485, 2.7158653002990447], [1.0593452650153312, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / feather / 120x52,11 Phone join,FAIL,28.230402781808284,2,"[[0.7087685462659329, 22.872703211904774, 3.1219139281298984], [0.30377990456945375, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / feather / 120x56,11 Phone join,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / feather / 272x52,11 Phone join,FAIL,28.230402781808284,2,"[[0.7087685462659329, 22.872703211904774, 3.1219139281298984], [0.30377990456945375, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / feather / 272x56,11 Phone join,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / feather / 361x56,11 Phone join,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / mirror / 120x52,11 Phone join,FAIL,51.797728458456035,2,"[[1.1098378027834275, 51.797728458456035, 3.1219139281298984], [1.5339543294809679, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / mirror / 120x56,11 Phone join,FAIL,51.11887678525027,2,"[[1.2470163914330856, 51.11887678525027, 2.7158653002990447], [1.7315834538772414, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / mirror / 272x52,11 Phone join,FAIL,50.93429515577744,2,"[[1.1365533052230758, 50.93429515577744, 3.1219139281298984], [1.5869384280362775, 28.230402781808284, 3.0647541388748043]]"
+rev 5 / mirror / 272x56,11 Phone join,FAIL,50.53801756404341,2,"[[1.0338317599880424, 50.53801756404341, 2.7158653002990447], [1.0338317599880424, 26.252766658600457, 2.8355185498505513]]"
+rev 5 / mirror / 361x56,11 Phone join,FAIL,50.812380591203485,2,"[[1.9029837037557844, 50.812380591203485, 2.7158653002990447], [2.4474378429350017, 26.252766658600457, 3.2260348402380536]]"
+rev 5 / reslice / 120x52,11 Phone join,PASS,1.4671499966554307,2,"[[0.7298272952757155, 1.0857869046228479, 1.196270672652557], [1.4671499966554307, 1.3435055014688098, 0.97096006533065]]"
+rev 5 / reslice / 120x56,11 Phone join,PASS,1.4986754764625894,2,"[[0.8606759002373319, 1.202081587402189, 1.4986754764625894], [1.3880668120623298, 1.2174481975406968, 1.093809186019428]]"
+rev 5 / reslice / 272x52,11 Phone join,PASS,1.8463453934141065,2,"[[0.5084123960026995, 0.6749172081439249, 0.7755730003571025], [1.8463453934141065, 1.3666221729368686, 0.97096006533065]]"
+rev 5 / reslice / 272x56,11 Phone join,PASS,1.8455760139915753,2,"[[0.5306214568249125, 0.7025035596671181, 0.8451089584114686], [1.8455760139915753, 1.4780178479078827, 1.091233130949825]]"
+rev 5 / reslice / 361x56,11 Phone join,PASS,1.5341806298383174,2,"[[0.9229791389731185, 0.7025035596671181, 0.8451089584114686], [1.5341806298383174, 0.704187461156746, 1.0111037450012332]]"
+Frozen rev 5 first 4 5 7 11 reslice,4 Plain run,pass,8.628712871287128,7.918918918918919,"{'exact_placed_run': [127, 1870], 'detected_contiguous_plain': [127, 1870], 'marks': [], 'measured_run_px': 1743, 'measured_depth_px': 202, 'ordered_run_px': 1465, 'ordered_depth_px': 185}"
+Frozen rev 5 first 4 5 7 11 reslice,4 Marks,pass,0,0,
+Frozen rev 5 first 4 5 7 11 reslice,5 Cap tone p90,pass,6.530298709869385,10.0,
+Frozen rev 5 first 4 5 7 11 reslice,5 Cap alpha mismatch,pass,0.11894797127626767,5.0,
+Frozen rev 5 first 4 5 7 11 reslice,5 Cap width delta,pass,0.12254901960784313,0.15,
+Frozen rev 5 first 4 5 7 11 reslice,7 Slice positions,pass,"[127, 1870]",ordered half-open positions,
+Frozen rev 5 first 4 5 7 11 reslice,7 Size floor,pass,204.0,180.0,
+Current compose / starting caps / upright_phone 120x56 / Own Run,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 120x56 / Own Run,11 Join in the phone window,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / upright_phone 120x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 120x56 / K04 Iron Field,11 Join in the phone window,FAIL,50.61125151197389,2,"[[1.5834870452719316, 50.61125151197389, 2.7158653002990447], [1.755442321606432, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / upright_phone 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 120x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,50.1199740244638,2,"[[0.6946484502906117, 50.1199740244638, 2.7158653002990447], [0.9648866462280661, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / upright_phone 361x56 / Own Run,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 361x56 / Own Run,11 Join in the phone window,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / upright_phone 361x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 361x56 / K04 Iron Field,11 Join in the phone window,FAIL,50.1634416990118,2,"[[0.7250298186740621, 50.1634416990118, 2.7158653002990447], [2.121118730478312, 26.252766658600457, 3.630495088251152]]"
+Current compose / starting caps / upright_phone 361x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / upright_phone 361x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,50.489521594532,2,"[[1.5425023022546047, 50.489521594532, 2.81034168419184], [0.7121155488066858, 26.252766658600457, 5.620287685777036]]"
+Current compose / starting caps / sideways_phone 120x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 120x52 / Own Run,11 Join in the phone window,FAIL,28.230402781808284,2,"[[0.7087685462659329, 22.872703211904774, 3.1219139281298984], [0.30377990456945375, 28.230402781808284, 3.0647541388748043]]"
+Current compose / starting caps / sideways_phone 120x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 120x52 / K04 Iron Field,11 Join in the phone window,FAIL,51.774607878593244,2,"[[1.7815266461385648, 51.774607878593244, 3.1219139281298984], [0.6636063722393007, 28.230402781808284, 3.0647541388748043]]"
+Current compose / starting caps / sideways_phone 120x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 120x52 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,51.161935424491745,2,"[[0.85233514374967, 51.161935424491745, 3.1219139281298984], [1.2111770036247376, 28.230402781808284, 3.0647541388748043]]"
+Current compose / starting caps / sideways_phone 272x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 272x52 / Own Run,11 Join in the phone window,FAIL,28.230402781808284,2,"[[0.7087685462659329, 22.872703211904774, 3.1219139281298984], [0.30377990456945375, 28.230402781808284, 3.0647541388748043]]"
+Current compose / starting caps / sideways_phone 272x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 272x52 / K04 Iron Field,11 Join in the phone window,FAIL,51.084546398245735,2,"[[0.7010710311859166, 51.084546398245735, 3.1219139281298984], [1.208168794614511, 28.230402781808284, 3.467460925798819]]"
+Current compose / starting caps / sideways_phone 272x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / sideways_phone 272x52 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,52.6256942472892,2,"[[3.696686608355801, 52.6256942472892, 3.1219139281298984], [2.3053448830149645, 28.230402781808284, 3.0647541388748043]]"
+Current compose / starting caps / sideways_phone 272x56 / Own Run,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / sideways_phone 272x56 / Own Run,11 Join in the phone window,FAIL,26.252766658600457,2,"[[0.6070961879802281, 21.177642739702094, 2.7158653002990447], [0.4175719081245272, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / sideways_phone 272x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / sideways_phone 272x56 / K04 Iron Field,11 Join in the phone window,FAIL,49.69277057040152,2,"[[0.6403608955596133, 49.69277057040152, 2.7158653002990447], [1.2056983688044545, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / sideways_phone 272x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,1,0,
+Current compose / starting caps / sideways_phone 272x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,50.094446831282774,2,"[[3.619670149120457, 50.094446831282774, 3.3314994091789676], [2.292417925549237, 26.252766658600457, 2.8355185498505513]]"
+Current compose / starting caps / ipad 120x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 120x56 / Own Run,11 Join in the phone window,FAIL,31.975164900271984,2,"[[0.9267261240566533, 30.841666323552808, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 3.444545912273539]]"
+Current compose / starting caps / ipad 120x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 120x56 / K04 Iron Field,11 Join in the phone window,FAIL,55.42996469071495,2,"[[1.602240775319634, 55.42996469071495, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 3.444545912273539]]"
+Current compose / starting caps / ipad 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 120x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,54.8042596326828,2,"[[1.4592868190270467, 54.8042596326828, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 3.444545912273539]]"
+Current compose / starting caps / ipad 400x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 400x56 / Own Run,11 Join in the phone window,FAIL,31.975164900271984,2,"[[0.9267261240566533, 30.841666323552808, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 3.444545912273539]]"
+Current compose / starting caps / ipad 400x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 400x56 / K04 Iron Field,11 Join in the phone window,FAIL,55.862402171703934,2,"[[1.0881113380834657, 55.862402171703934, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 3.444545912273539]]"
+Current compose / starting caps / ipad 400x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / ipad 400x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,54.45235793529629,2,"[[0.9931630078331027, 54.45235793529629, 3.4214106298209925], [1.9894427925713527, 31.975164900271984, 4.24106549118068]]"
+Current compose / starting caps / computer 168x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 168x78 / Own Run,11 Join in the phone window,FAIL,37.44146157050524,2,"[[0.9026636469123394, 37.44146157050524, 7.318485842679092], [1.7675250070147865, 32.65590740420081, 6.448566674107644]]"
+Current compose / starting caps / computer 168x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 168x78 / K04 Iron Field,11 Join in the phone window,FAIL,56.171334003471245,2,"[[1.0189110402534585, 56.171334003471245, 7.318485842679092], [1.7675250070147865, 37.048144068744975, 6.448566674107644]]"
+Current compose / starting caps / computer 168x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 168x78 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,56.388012126700026,2,"[[1.3607258612780613, 56.388012126700026, 7.318485842679092], [2.9710589848489173, 39.231002820227175, 6.448566674107644]]"
+Current compose / starting caps / computer 560x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 560x78 / Own Run,11 Join in the phone window,FAIL,37.44146157050524,2,"[[0.9026636469123394, 37.44146157050524, 7.318485842679092], [1.7675250070147865, 32.65590740420081, 6.448566674107644]]"
+Current compose / starting caps / computer 560x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 560x78 / K04 Iron Field,11 Join in the phone window,FAIL,56.00814059147648,2,"[[1.5929565039943694, 56.00814059147648, 7.318485842679092], [1.7675250070147865, 36.93006401161314, 6.448566674107644]]"
+Current compose / starting caps / computer 560x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / starting caps / computer 560x78 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,57.18562935354564,2,"[[1.3135808915393286, 57.18562935354564, 7.318485842679092], [2.473235637547562, 35.69226049948872, 6.448566674107644]]"
+Current compose / reslice / upright_phone 120x56 / Own Run,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 120x56 / Own Run,11 Join in the phone window,PASS,1.0111037450012332,2,"[[0.44482838978173816, 0.7025035596671181, 0.8451089584114686], [0.5028176424924713, 0.4035598673804214, 1.0111037450012332]]"
+Current compose / reslice / upright_phone 120x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 120x56 / K04 Iron Field,11 Join in the phone window,PASS,1.8093184575643602,2,"[[0.7838368407182152, 0.7025035596671181, 0.8451089584114686], [1.8093184575643602, 0.7302840259060683, 1.0111037450012332]]"
+Current compose / reslice / upright_phone 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 120x56 / K28 Gold Leaf Field,11 Join in the phone window,PASS,1.0111037450012332,2,"[[0.5855178960894549, 0.7025035596671181, 0.8451089584114686], [0.5996119905457971, 0.6071884757723117, 1.0111037450012332]]"
+Current compose / reslice / upright_phone 361x56 / Own Run,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 361x56 / Own Run,11 Join in the phone window,PASS,1.0111037450012332,2,"[[0.44482838978173816, 0.7025035596671181, 0.8451089584114686], [0.5028176424924713, 0.4035598673804214, 1.0111037450012332]]"
+Current compose / reslice / upright_phone 361x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 361x56 / K04 Iron Field,11 Join in the phone window,PASS,1.3335492151855948,2,"[[0.5842932101310816, 0.7025035596671181, 0.8451089584114686], [1.3335492151855948, 0.5656477981552033, 1.0111037450012332]]"
+Current compose / reslice / upright_phone 361x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / upright_phone 361x56 / K28 Gold Leaf Field,11 Join in the phone window,PASS,1.8267998956547484,2,"[[1.4911137257524723, 1.8267998956547484, 0.8451089584114686], [1.2841690472715332, 1.3892720240196663, 1.0111037450012332]]"
+Current compose / reslice / sideways_phone 120x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 120x52 / Own Run,11 Join in the phone window,PASS,0.97096006533065,2,"[[0.4841267943178519, 0.5900594574815299, 0.7755730003571025], [0.6191242720634421, 0.45306691661634246, 0.97096006533065]]"
+Current compose / reslice / sideways_phone 120x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 120x52 / K04 Iron Field,11 Join in the phone window,FAIL,2.725684481556426,2,"[[0.27306654767431, 0.6443116206978872, 0.7755730003571025], [2.725684481556426, 1.68106394063992, 0.97096006533065]]"
+Current compose / reslice / sideways_phone 120x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 120x52 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,2.0796058097992676,2,"[[1.1903295057950305, 0.8447164860652334, 0.7755730003571025], [1.377483240293168, 1.2155442463967838, 2.0796058097992676]]"
+Current compose / reslice / sideways_phone 272x52 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 272x52 / Own Run,11 Join in the phone window,PASS,0.97096006533065,2,"[[0.4841267943178519, 0.5900594574815299, 0.7755730003571025], [0.6191242720634421, 0.45306691661634246, 0.97096006533065]]"
+Current compose / reslice / sideways_phone 272x52 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 272x52 / K04 Iron Field,11 Join in the phone window,PASS,1.8177118319979495,2,"[[0.8083044987837349, 1.1184112615837687, 0.7755730003571025], [1.0790892243366206, 1.8177118319979495, 0.97096006533065]]"
+Current compose / reslice / sideways_phone 272x52 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / sideways_phone 272x52 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,4.70404999251938,2,"[[4.70404999251938, 1.9713124246310214, 3.04341560810063], [1.838748941376887, 2.211483127980621, 2.9202594772157613]]"
+Current compose / reslice / sideways_phone 272x56 / Own Run,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / sideways_phone 272x56 / Own Run,11 Join in the phone window,PASS,1.0111037450012332,2,"[[0.44482838978173816, 0.7025035596671181, 0.8451089584114686], [0.5028176424924713, 0.4035598673804214, 1.0111037450012332]]"
+Current compose / reslice / sideways_phone 272x56 / K04 Iron Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / sideways_phone 272x56 / K04 Iron Field,11 Join in the phone window,PASS,1.8627427675064547,2,"[[0.71957169065609, 0.844843587703979, 0.8451089584114686], [1.8627427675064547, 1.45419351637811, 1.0111037450012332]]"
+Current compose / reslice / sideways_phone 272x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,FAIL,2,0,
+Current compose / reslice / sideways_phone 272x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,3.70537701346385,2,"[[2.501514513296819, 2.7191513530727067, 1.4520478951790459], [2.4529552026573866, 0.6973970965605036, 3.70537701346385]]"
+Current compose / reslice / ipad 120x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 120x56 / Own Run,11 Join in the phone window,PASS,1.0314487526375766,2,"[[0.39575595890158594, 0.6068369431238368, 0.6415221008839619], [0.4544977291555998, 0.46154673253490724, 1.0314487526375766]]"
+Current compose / reslice / ipad 120x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 120x56 / K04 Iron Field,11 Join in the phone window,PASS,1.7445217495880732,2,"[[0.6926851729859999, 0.6649823192640452, 0.5627204511434177], [1.7445217495880732, 0.8282672519851648, 1.0314487526375766]]"
+Current compose / reslice / ipad 120x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 120x56 / K28 Gold Leaf Field,11 Join in the phone window,PASS,1.0314487526375766,2,"[[0.9475098122386286, 0.8094746297835035, 0.8027634904287363], [0.6742490869549127, 0.9214991757124772, 1.0314487526375766]]"
+Current compose / reslice / ipad 400x56 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 400x56 / Own Run,11 Join in the phone window,PASS,1.0314487526375766,2,"[[0.39575595890158594, 0.6068369431238368, 0.6415221008839619], [0.4544977291555998, 0.46154673253490724, 1.0314487526375766]]"
+Current compose / reslice / ipad 400x56 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 400x56 / K04 Iron Field,11 Join in the phone window,PASS,1.8894330638350147,2,"[[0.45289726922283713, 0.6068369431238368, 0.6546905688352169], [1.6156952580537471, 1.8894330638350147, 1.7396648813098439]]"
+Current compose / reslice / ipad 400x56 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / ipad 400x56 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,3.18034669266313,2,"[[1.0684371832822135, 1.3180415709021105, 2.1655442261101783], [1.8698300107181125, 0.8328188224650325, 3.18034669266313]]"
+Current compose / reslice / computer 168x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 168x78 / Own Run,11 Join in the phone window,PASS,0.6712038242367231,2,"[[0.5407373521338831, 0.6712038242367231, 0.6527903218089821], [0.5966769971568816, 0.6583890454912351, 0.5616076323813813]]"
+Current compose / reslice / computer 168x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 168x78 / K04 Iron Field,11 Join in the phone window,PASS,1.361345568093705,2,"[[0.7821303757954461, 1.0215765214170869, 0.7405158363923076], [1.3446674650554742, 1.361345568093705, 0.5616076323813813]]"
+Current compose / reslice / computer 168x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 168x78 / K28 Gold Leaf Field,11 Join in the phone window,PASS,1.40434412181345,2,"[[1.33585326393407, 1.2893622651927465, 0.7387705471611972], [0.7572003336951885, 1.0927530164113828, 1.40434412181345]]"
+Current compose / reslice / computer 560x78 / Own Run,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 560x78 / Own Run,11 Join in the phone window,PASS,0.6712038242367231,2,"[[0.5407373521338831, 0.6712038242367231, 0.6527903218089821], [0.5966769971568816, 0.6583890454912351, 0.5616076323813813]]"
+Current compose / reslice / computer 560x78 / K04 Iron Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 560x78 / K04 Iron Field,11 Join in the phone window,PASS,1.5258872832841441,2,"[[1.029557926641756, 1.0781705243315145, 0.6158207877281897], [1.5258872832841441, 0.995498573243726, 0.5616076323813813]]"
+Current compose / reslice / computer 560x78 / K28 Gold Leaf Field,3 Visible key-hue pixels,PASS,0,0,
+Current compose / reslice / computer 560x78 / K28 Gold Leaf Field,11 Join in the phone window,FAIL,2.124924709846493,2,"[[2.124924709846493, 1.1500358784554785, 0.7409631600910829], [0.4020240185188091, 1.7407276879948441, 1.3404145121200428]]"
+Current compose / starting caps / upright_phone 120x56 / Own Run,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / upright_phone 120x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / upright_phone 120x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / upright_phone 361x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / upright_phone 361x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / upright_phone 361x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 120x52 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 120x52 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 120x52 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x52 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x52 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x52 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / sideways_phone 272x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / ipad 120x56 / Own Run,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / ipad 120x56 / K04 Iron Field,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / ipad 120x56 / K28 Gold Leaf Field,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / ipad 400x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / ipad 400x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / ipad 400x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / computer 168x78 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / computer 168x78 / K04 Iron Field,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / computer 168x78 / K28 Gold Leaf Field,6 Reading: OCR,fail,1,0,
+Current compose / starting caps / computer 560x78 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / computer 560x78 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / starting caps / computer 560x78 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / upright_phone 120x56 / Own Run,6 Reading: OCR,fail,1,0,
+Current compose / reslice / upright_phone 120x56 / K04 Iron Field,6 Reading: OCR,fail,1,0,
+Current compose / reslice / upright_phone 120x56 / K28 Gold Leaf Field,6 Reading: OCR,fail,1,0,
+Current compose / reslice / upright_phone 361x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / upright_phone 361x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / upright_phone 361x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 120x52 / Own Run,6 Reading: OCR,fail,1,0,
+Current compose / reslice / sideways_phone 120x52 / K04 Iron Field,6 Reading: OCR,fail,1,0,
+Current compose / reslice / sideways_phone 120x52 / K28 Gold Leaf Field,6 Reading: OCR,fail,1,0,
+Current compose / reslice / sideways_phone 272x52 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 272x52 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 272x52 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 272x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 272x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / sideways_phone 272x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 120x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 120x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 120x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 400x56 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 400x56 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / ipad 400x56 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 168x78 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 168x78 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 168x78 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 560x78 / Own Run,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 560x78 / K04 Iron Field,6 Reading: OCR,pass,0,0,
+Current compose / reslice / computer 560x78 / K28 Gold Leaf Field,6 Reading: OCR,pass,0,0,
+Order,13 Method change,STATED,One edit of Take 1,One take assigned,
+Order,14 Icon sheet,NOT APPLICABLE,,This is a single button plate,

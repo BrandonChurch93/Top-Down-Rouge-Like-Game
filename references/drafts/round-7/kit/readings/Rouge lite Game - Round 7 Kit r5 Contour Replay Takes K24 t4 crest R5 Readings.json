@@ -1,0 +1,746 @@
+{
+  "schema": "kitcut7-provisional-1",
+  "summary": {
+    "picture": "K24",
+    "source": "Rouge lite Game - Round 7 Kit K24 Take 4 Crest Raw - 1672x941.png",
+    "take": 4,
+    "size": [
+      1672,
+      941
+    ],
+    "asked_canvas": [
+      1672,
+      941
+    ],
+    "key": [
+      3,
+      247,
+      11
+    ],
+    "asked_key": [
+      0,
+      255,
+      0
+    ],
+    "verdict": "fail",
+    "checks": [
+      {
+        "check": "1 Background (a) one colour: corner medians spread",
+        "value": 3.0,
+        "line": 4.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            3,
+            247,
+            11
+          ],
+          "corner_medians": [
+            [
+              4,
+              246,
+              12
+            ],
+            [
+              3,
+              248,
+              9
+            ],
+            [
+              4,
+              249,
+              10
+            ],
+            [
+              2,
+              248,
+              10
+            ]
+          ],
+          "corner_pair_max": 3.0,
+          "corner_to_frame_max": 2.0,
+          "corner_px": 6,
+          "frame_px": 16,
+          "proposal": "PROPOSAL: <= 4.0 RGB across 6x6 corner medians (pairwise and vs 16px frame median) allows 1-3 level generator corner jitter while catching a 5-level wrong corner, 12-level halves, ramps, and symmetric dark corners."
+        }
+      },
+      {
+        "check": "1 Background (a) one colour: 16px frame p99 spread",
+        "value": 4.0,
+        "line": 12.0,
+        "tolerance": 0.0,
+        "unit": "RGB levels",
+        "verdict": "pass",
+        "details": {
+          "measured_key_rgb": [
+            3,
+            247,
+            11
+          ],
+          "frame_px": 16,
+          "frame_p99": 4.0,
+          "frame_max": 20.0,
+          "proposal": "PROPOSAL: <= 12.0 RGB at p99 inside the 16px outer frame allows normal generator border noise and 1px canvas-edge compression while catching split halves, ramps, and heavy corner darkening."
+        }
+      },
+      {
+        "check": "1 Background (b) key asked for: measured key in asked hue band",
+        "value": "rgb(3, 247, 11) (dist from literal 11.0 RGB, reading only)",
+        "line": "asked (0, 255, 0) hue band",
+        "tolerance": 0,
+        "unit": "",
+        "verdict": "pass",
+        "details": {
+          "asked_rgb": [
+            0,
+            255,
+            0
+          ],
+          "measured_key_rgb": [
+            3,
+            247,
+            11
+          ],
+          "distance_from_literal_rgb": 11.0,
+          "hue_band": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3
+          },
+          "proposal": "PROPOSAL: measured key must fall inside asked hue +/-18 deg with S>=0.55 and V>=0.3; distance from literal is printed as a reading only so clean off-literal magenta like [250,4,250] passes while wrong hues like green fail."
+        }
+      },
+      {
+        "check": "2 Cut: connected pieces",
+        "value": 1,
+        "line": 1,
+        "tolerance": 0,
+        "unit": "pieces",
+        "verdict": "pass",
+        "details": {
+          "tiny_component_sizes": [],
+          "min_piece_area_px": 9,
+          "measured_key_rgb": [
+            3,
+            247,
+            11
+          ],
+          "mask_band_rgb": 23,
+          "proposal": "PROPOSAL: mask band = min(48, ceil(max(frame_p99, frame_max)) + 3) = 23 RGB around measured key (3, 247, 11) (equals 3 on noiseless synthetic fields and adapts to real field noise without swallowing foreground)."
+        }
+      },
+      {
+        "check": "2 Cut: piece touches canvas",
+        "value": 21,
+        "line": ">0",
+        "tolerance": 0,
+        "unit": "px",
+        "verdict": "pass",
+        "details": {
+          "asked_clear_px": 48,
+          "minimum_bbox_gap_px": null
+        }
+      }
+    ],
+    "thresholds": {
+      "run": 2,
+      "plate_shape": 3.0,
+      "edge_shape": 13.0,
+      "mirror": 10.0,
+      "mirror_tol": 1.0,
+      "alpha": 1.0,
+      "floor": 0.4,
+      "seam": 0.12,
+      "obj": 0.1,
+      "grain": 2.0
+    },
+    "version": "kitcut7-r5",
+    "cutter_sha256": "7371d0b2e234c653c3c2d9bfa4361d099d6a797fe8a1969ddbd7882687cdd744",
+    "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+    "diagnostic_source_alpha": false
+  },
+  "parts": [
+    {
+      "piece": "panel.crest",
+      "state": "crest",
+      "file": "panel.crest.webp",
+      "picture": "K24",
+      "take": 4,
+      "source": "Rouge lite Game - Round 7 Kit K24 Take 4 Crest Raw - 1672x941.png",
+      "source_sha256": "a35f7838484dfe81d973143e24809728c5dde58be23723ec5d399a60367d4da5",
+      "source_box": [
+        22,
+        256,
+        1650,
+        685
+      ],
+      "source_box_r4": [
+        21,
+        256,
+        1650,
+        686
+      ],
+      "size": [
+        1628,
+        429
+      ],
+      "asked_size": [
+        1400,
+        380
+      ],
+      "slices": {
+        "kind": "fixed"
+      },
+      "key": [
+        3,
+        247,
+        11
+      ],
+      "asked_key": [
+        0,
+        255,
+        0
+      ],
+      "checks": [
+        {
+          "check": "3 Fringe: visible pixels in key hue",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "pass",
+          "details": {
+            "radius_deg": 18,
+            "min_saturation": 0.55,
+            "min_value": 0.3,
+            "solved": 4879,
+            "ambiguous": 51,
+            "alpha_px": 4879,
+            "max_recompose_channel_error": 3.996,
+            "measured_key_rgb": [
+              3,
+              247,
+              11
+            ],
+            "edge_residual_tol": 18.0,
+            "dark_key": {
+              "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+              "dark_before": 47,
+              "dark_opaque_before": 20,
+              "dark_after": 0,
+              "dark_recovered": 47,
+              "dark_core_kept": 0,
+              "median_dark_before_rgb": [
+                11.0,
+                60.5,
+                0.0
+              ],
+              "r4_dark_after": 0
+            },
+            "contour_r5": {
+              "contour_px": 7589,
+              "donor_unavailable": 0,
+              "cut_a": 2572,
+              "recoloured_b": 2343,
+              "rule_b_eligible": 2385,
+              "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+              "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+              "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+              "deepest_cut": 1.4142135623730951,
+              "deepest_recolour": 2.0,
+              "highest_cut_alpha": 255,
+              "largest_cut_projection_residual_RGB": 36.469170827054896,
+              "farthest_used_donor_px": 2.0
+            },
+            "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+          }
+        },
+        {
+          "check": "3 Fringe: dark visible key at contour",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "pixels",
+          "verdict": "pass",
+          "details": {
+            "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+            "dark_before": 47,
+            "dark_opaque_before": 20,
+            "dark_after": 0,
+            "dark_recovered": 47,
+            "dark_core_kept": 0,
+            "median_dark_before_rgb": [
+              11.0,
+              60.5,
+              0.0
+            ],
+            "r4_dark_after": 0
+          }
+        },
+        {
+          "check": "4 Plain run",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "fixed piece"
+        },
+        {
+          "check": "5 Mirror",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "fixed piece"
+        },
+        {
+          "check": "6 Reading: OCR",
+          "value": 3,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "confirmed hits",
+          "verdict": "fail",
+          "details": {
+            "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+            "findings": [
+              {
+                "probe": "gray",
+                "text": "SAL,",
+                "confidence": 53.6,
+                "contrast": 194.0,
+                "box": [
+                  43,
+                  221,
+                  361,
+                  132
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "fis",
+                "confidence": 44.9,
+                "contrast": 192.0,
+                "box": [
+                  494,
+                  251,
+                  107,
+                  127
+                ]
+              },
+              {
+                "probe": "gray",
+                "text": "Shh",
+                "confidence": 56.1,
+                "contrast": 186.0,
+                "box": [
+                  1037,
+                  221,
+                  546,
+                  148
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "WS",
+                "confidence": 46.4,
+                "contrast": 186.45,
+                "box": [
+                  276,
+                  77,
+                  42,
+                  16
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "a",
+                "confidence": 32.3,
+                "contrast": 180.04999999999973,
+                "box": [
+                  697,
+                  46,
+                  65,
+                  40
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "SS",
+                "confidence": 70.5,
+                "contrast": 165.79999999999987,
+                "box": [
+                  874,
+                  47,
+                  51,
+                  23
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "xl",
+                "confidence": 46.5,
+                "contrast": 147.6500000000001,
+                "box": [
+                  887,
+                  59,
+                  66,
+                  38
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "4)",
+                "confidence": 35.9,
+                "contrast": 172.0,
+                "box": [
+                  1206,
+                  64,
+                  36,
+                  56
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "SS",
+                "confidence": 62.0,
+                "contrast": 114.25,
+                "box": [
+                  198,
+                  153,
+                  46,
+                  16
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Wi",
+                "confidence": 30.0,
+                "contrast": 165.35,
+                "box": [
+                  609,
+                  126,
+                  62,
+                  47
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "ay",
+                "confidence": 51.6,
+                "contrast": 138.3499999999998,
+                "box": [
+                  972,
+                  136,
+                  31,
+                  32
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "VILE",
+                "confidence": 31.6,
+                "contrast": 196.0,
+                "box": [
+                  1438,
+                  146,
+                  109,
+                  46
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "SS",
+                "confidence": 50.2,
+                "contrast": 231.0,
+                "box": [
+                  54,
+                  210,
+                  187,
+                  22
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "NS",
+                "confidence": 67.0,
+                "contrast": 167.0,
+                "box": [
+                  399,
+                  146,
+                  68,
+                  54
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "IZ",
+                "confidence": 45.6,
+                "contrast": 201.0,
+                "box": [
+                  1025,
+                  152,
+                  95,
+                  74
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "VEL",
+                "confidence": 53.1,
+                "contrast": 190.0,
+                "box": [
+                  1126,
+                  126,
+                  116,
+                  69
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "SS",
+                "confidence": 70.1,
+                "contrast": 141.59999999999974,
+                "box": [
+                  1504,
+                  242,
+                  75,
+                  33
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "fy",
+                "confidence": 48.4,
+                "contrast": 99.14999999999999,
+                "box": [
+                  527,
+                  320,
+                  5,
+                  12
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Y",
+                "confidence": 90.1,
+                "contrast": 150.9000000000001,
+                "box": [
+                  361,
+                  321,
+                  34,
+                  33
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Z)ZZ",
+                "confidence": 77.7,
+                "contrast": 149.0,
+                "box": [
+                  429,
+                  318,
+                  98,
+                  55
+                ]
+              },
+              {
+                "probe": "contrast",
+                "text": "Ya",
+                "confidence": 30.9,
+                "contrast": 201.29999999999995,
+                "box": [
+                  905,
+                  333,
+                  48,
+                  21
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ads",
+                "confidence": 31.8,
+                "contrast": 194.0,
+                "box": [
+                  15,
+                  221,
+                  580,
+                  149
+                ]
+              },
+              {
+                "probe": "block",
+                "text": "Ta",
+                "confidence": 40.2,
+                "contrast": 186.0,
+                "box": [
+                  1037,
+                  221,
+                  554,
+                  148
+                ]
+              }
+            ],
+            "confirmed_recurrences": [],
+            "confirmed_compact": [
+              {
+                "probe": "compact",
+                "text": "g",
+                "confidence": 86.897545,
+                "box": [
+                  1158,
+                  78,
+                  74,
+                  105
+                ],
+                "polarity": 1
+              },
+              {
+                "probe": "compact",
+                "text": "j",
+                "confidence": 92.683784,
+                "box": [
+                  1109,
+                  78,
+                  177,
+                  138
+                ],
+                "polarity": -1
+              },
+              {
+                "probe": "compact",
+                "text": "Z",
+                "confidence": 77.324356,
+                "box": [
+                  1312,
+                  117,
+                  105,
+                  91
+                ],
+                "polarity": -1
+              }
+            ],
+            "probe_seconds": {
+              "gray": 0.154,
+              "contrast": 0.254,
+              "block": 0.156,
+              "compact 332,78": 0.113,
+              "compact 444,78": 0.124,
+              "compact 520,78": 0.089,
+              "compact 1022,78": 0.078,
+              "compact 1129,78": 0.078,
+              "compact 1158,78": 0.077,
+              "compact 1238,78": 0.079,
+              "compact 212,90": 0.08,
+              "compact 513,91": 0.08,
+              "compact 1341,90": 0.078,
+              "compact 401,103": 0.08,
+              "compact 291,106": 0.081,
+              "compact 1264,109": 0.081,
+              "compact 612,132": 0.081,
+              "compact 471,256": 0.083,
+              "compact 1037,256": 0.083,
+              "compact 1383,262": 0.078,
+              "compact 347,78": 0.082,
+              "compact 963,78": 0.087,
+              "compact 1109,78": 0.082,
+              "compact 212,115": 0.08,
+              "compact 1312,117": 0.077
+            },
+            "elapsed_s": 2.51,
+            "timeout_per_probe_s": 48,
+            "rev1": {
+              "verdict": "fail",
+              "value": 7,
+              "legacy_label": null,
+              "symmetric_small_end_marks": [],
+              "timeout_each_s": 12
+            },
+            "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+            "box_space": "piece-local"
+          }
+        },
+        {
+          "check": "7 Slices: measured in the extracted piece",
+          "value": {
+            "kind": "fixed"
+          },
+          "line": "actual pixel boundaries, not plan substitutes",
+          "tolerance": 0,
+          "unit": "half-open px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor: keyed short side",
+          "value": 429.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "8 Slice set",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "fixed piece or field, whole crop delivered"
+        },
+        {
+          "check": "9 Way 1",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "no run"
+        },
+        {
+          "check": "10 Way 3",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "no run"
+        },
+        {
+          "check": "11 Phone join",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "no run"
+        },
+        {
+          "check": "12 Selected tab",
+          "value": null,
+          "line": null,
+          "tolerance": null,
+          "unit": "",
+          "verdict": null,
+          "applicable": false,
+          "details": "only selected tabs"
+        }
+      ],
+      "verdict": "fail",
+      "finder_rev1_same_extracted_pixels": [],
+      "upper_left_light": "STATED: light comes from the upper left; a flipped cap never matches fleck for fleck.",
+      "review_unknown": [],
+      "fallback_if_short": null
+    }
+  ]
+}

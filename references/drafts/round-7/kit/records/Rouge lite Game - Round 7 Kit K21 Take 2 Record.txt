@@ -1,0 +1,57 @@
+K21 take 2: an edit in place of K21 take 1, meant to change only the right border's four oak rails. look_developer_a.
+MEASURED: size returned 1672 x 941 RGB, opaque, the size asked. Raw md5 9ec078745e0da5728eef93565f1ad62a, sha256 9aa5bf118b3da30da0d9c849a11904b4c328a0d88832ff1f430d5bb93ea8a901. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 09:18:38 MT while the words were made ready and 09:18:43 MT just before the call; 09:19:07 MT after it returned. Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked: 1672 x 941 (the base's size).
+STATED failed calls: none. Takes of K21 t2: 1.
+MEASURED picture handed in (only one): "Rouge lite Game - Round 7 Kit K21 Take 1 Raw - 1672x941.png", sha256 fdb24a34f151d34b80dbbc3f43afddb57d3eeee6780a1276e92e48344ee23d4b. It matches root's and is byte-identical to my own K21 t1 raw.
+MEASURED words check: K21_t2_words.txt (1446 characters, sha256 1559c02e...b43549, ASCII, no final newline) and my copy of the words between the --- lines of the mail are the same, character for character.
+STATED word swap (root's standing pick (b)): the ordered words failed the ban grep once, on "opening".
+- "either hollow interior opening)" became "either hollow interior space)". Nothing else changed.
+- The ordered text is in K21_t2_prompt_as_ordered.txt. After the swap the grep has no hits.
+MEASURED words sent: K21_t2_prompt.txt, md5 ff0c0e05df0060a4dc08edd241eefb4d, 1444 characters, sent whole. Exactly:
+----
+Edit the supplied picture in place. Change ONLY the right-hand hollow border's four straight wood rails between its four iron corner straps: top rail (x 962 to 1509, y 112 to 166, 548 x 55 px), bottom rail (x 965 to 1505, y 764 to 821, 541 x 58 px), left rail (x 877 to 931, y 202 to 734, 55 x 533 px), and right rail (x 1537 to 1592, y 201 to 734, 56 x 534 px). Recolour and smooth those four wood rails to dark brown oak that is smooth, flat-lit and completely even in brightness and colour from corner strap to corner strap, with only fine subdued lengthwise wood grain running straight along each rail and zero cracks, zero splits, zero knots, zero dark streaks, zero bright orange patches, zero pooled light or dark patches, zero shadow and zero vignetting anywhere along any rail. Keep each rail's exact pixel outline, exact width, exact position and crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the wood and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the right border's four iron corner straps or their round rivets, the left-hand iron hollow border, or the flat #FF00FF magenta background anywhere (outer ground or either hollow interior space). Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+----
+MEASURED key: median of the top 30 rows (251, 12, 250). In take 1 it was (251, 3, 250), so the whole ground shifted +9 in green. Over 12 px from the paint: mean (251.09, 11.86, 250.21), sd (0.67, 1.22, 0.64), min (237,7,238), max (254,46,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (249.7,11.7,250.8), TR (251.7,14.6,251.1), BL (249.5,13.0,249.4), BR (251.2,14.2,251.1). Spread (2.2, 2.9, 1.7).
+MEASURED pieces (key within 60 of (251,12,250)): 2 pieces (149,905 and 151,789 px); no specks; no other enclosed holes.
+MEASURED boxes beside take 1:
+- Left iron: [76, 108, 721, 717] (x 76-796, y 108-824). Take 1: [76, 108, 721, 717]. The same.
+- Right oak: [874, 108, 722, 717] (x 874-1595, y 108-824). Take 1: [874, 108, 722, 717]. The same.
+- Paint masks: 607 px painted only in take 1 and 1,120 only in take 2, all along the outlines.
+MEASURED changed px outside the four wood-rail boxes [962,112,548,55], [965,764,541,58], [877,202,55,533] and [1537,201,56,534] (max channel |d| against take 1):
+- Over 0: 1,452,090 (nearly every px, the ground's green shift). Over 5: 1,405,125. Over 10: 221,635. Over 20: 43,622. Over 40: 9,909.
+- Of the 43,622 over 20: left iron border 34,655; right border outside the rail boxes 8,967; ground 0.
+- The right border's 8,967 are 1,427-1,690 in each of the four 81 x 81 strap squares and 2,728 in the wood ends between the rail boxes and the straps.
+- For comparison, inside the rail boxes: 93,925 over 20.
+MEASURED left iron border changes: mean |dRGB| per channel (12.7, 11.4, 10.6) and a mean shift of (+5.8, +7.0, +2.9) (brighter and a touch greener). 22.5% of its px changed by more than 20.
+- The outline, bracket extents and rivets hold (rivet dark rings 33-34 x 33 px at the same centres within 0.5 px).
+- My measures on it, take 2 against take 1:
+- Bands 54/57/56/55 against 54/57/56/56.
+- Shape-plain runs 561/561/555/555, the same as take 1.
+- Column-mean sd 5.2-8.2 L against 4.9-7.5 L.
+- Columns departing over 8 L from a 31 px median: 1-10 per rail against 4-6.
+- UNKNOWN: whether it still passes the cutter's check 4. It is a fresh render of the same design, not take 1's pixels.
+MEASURED right oak rails, take 2 against take 1:
+- Rail mean RGB: top (96.8,51.3,11.6) against (142.8,76.2,26.7); bottom (94.6,50.6,11.5) against (145.0,77.2,26.4); left (98.6,51.0,11.0) against (144.2,72.6,21.5); right (101.6,54.0,12.3) against (143.1,72.5,20.7). A darker brown.
+- Column-mean L in tenths along each rail ranges 2.4 (top), 1.3 (bottom), 1.5 (left) and 1.5 (right) L, against 10.6, 11.7, 8.7 and 4.2 in take 1.
+- No column departs more than 1.7 L from a 31 px running median (take 1 up to 7.5).
+- Shape-plain runs: top 556 px (10.11 times its 55 px band), bottom 552 (9.52 times 58), left 560 (10.00 times 56), right 551 (9.67 times 57).
+- Strict 5 x 5 grain test (failing at 8 L): longest clean stretches 59, 144, 238 and 503 px; at 12 L, 383, 414, 532 and 533 px. Take 1 had 0-2.
+MEASURED right iron straps and rivets: the same shapes and places. Rivet dark rings are 30 x 30-31 px at (909.5,143.5), (1560.5,144.5), (909.5,785.0) and (1560.5,785.5), within 1.5 px of take 1. The straps are re-rendered: 1,427-1,690 px each changed by more than 20.
+MEASURED interiors, both pure key (of the new key):
+- Left: 357,077 px, mean (251.02,11.35,250.07). Right: 359,833 px, mean (251.14,12.03,250.27).
+- The largest |dRGB| from the key 3 px in is 26 and 20; none is over 30. Against the old key (251,3,250) both are 8-9 off in green.
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 1 hit, "ae" conf 46, box x 76 y 108 w 1520 h 717 (both outlines together), as in take 1. Nothing local.
+What I saw at 1:1, on windows of the top-left iron corner and the top-right oak corner set side by side with take 1 (MEASURED by eye):
+- Left iron border: the same design, brackets and rivets. The hammered pattern and rust flecks are redrawn in new places, and the iron is a little lighter.
+- Right oak top rail: an even mid-dark brown with fine straight lengthwise grain, no cracks or orange patches.
+- Bottom, left and right rails: the same as the top, even and fine.
+- Right iron corner straps and rivets: the same look, shape and place, finely redrawn. The small dark step under each strap's inner corner is still there.
+- Key: flat magenta inside and round both pieces, no halo, but greener than take 1's: (251,12,250) against (251,3,250).
+What in the words did not work (MEASURED):
+- "Do NOT ... recolour or alter ... the left-hand iron hollow border, or the flat #FF00FF magenta background anywhere": the whole picture is re-rendered. The iron border changed in 22.5% of its px by more than 20, the straps by about 1,500 px each, and the whole ground shifted +9 in green.
+- What came as asked: the oak rails are darker, even and finely grained.

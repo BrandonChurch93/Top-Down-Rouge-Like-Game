@@ -1,0 +1,53 @@
+K14 Gold Edit Take 1 log (in-place edit of K14 Take 2 raw turning the top rectangular plate face from dark iron to warm burnished gold; bottom two pieces kept unchanged)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 09:14:02 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 09:15:10 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K14 Gold Edit Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 10d2820c7a92390eea233bacef3d488f6ace06141f4159ea1899e020ce25c5f2 (1,696,907 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (exact match to K14 Take 2 raw canvas) [MEASURED]
+- Pictures handed in (2 pictures, exact order):
+  1. Rouge lite Game - Round 7 Kit K14 Take 2 Raw - 1672x941.png (sha256 0e2db1c4e97480b1e66336dd3a612124dc6d4a25587131b8205a009c57889aeb) [MEASURED]
+  2. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+- Words check: K14_gold_edit_words.txt (sha256 bc9572b9db7aa5cc0be162820f02d2954dac5101886d19b5b8df6a1b2de7789c) matched the mail words between the --- lines character-for-character (1,368 chars) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Edit the first picture in place. Change ONLY the top-row rectangular dark iron plate into a warm burnished gold-faced rectangular plate matching the gold metal finish and upper-left light of the second clean reference, keeping its exact pixel outline, exact size, exact position, exact 45-degree cut corners, and zero rivets. Change the top plate's inner face from dark iron to smooth, flat-lit warm burnished gold, and keep its outer bevelled rim dark bronze-gold with a crisp thin bright gold inner line. Keep the whole gold face and every rim line completely smooth and even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near the ends, and no coarse dimples, blotches, bright hotspots, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer rim crisp to its last edge row with no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the bottom-left square iron plate, the bottom-right hollow border, or the flat #FF00FF magenta background anywhere. Every face stays completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K14 Gold Edit Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(250, 13, 250) (note +10 G channel global drift vs K14 Take 2's rgb(251, 3, 250)) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 12.0, 251.0], TR [252.0, 14.0, 252.0], BL [250.0, 11.0, 249.0], BR [252.0, 12.0, 251.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 9.00 RGB (pass <= 12.0; frame max 31.0) [MEASURED]
+- Piece count: 3 separate connected pieces, 0 specks [MEASURED]
+- Top plate box and outline IoU against K14 Take 2 raw:
+  - Top plate (button.small.gold:normal): [99, 134, 1573, 355] (1,474 x 221) vs K14 Take 2 [99, 134, 1573, 355] (1,474 x 221) — dX0 0, dY0 0, dW 0, dH 0, silhouette IoU 0.999591 [MEASURED]
+  - Bottom-left square plate: [163, 501, 451, 788] (288 x 287) vs K14 Take 2 [163, 501, 451, 789] (288 x 288) — dH -1, silhouette IoU 0.995563 [MEASURED]
+  - Bottom-right hollow border: [612, 488, 1510, 791] (898 x 303) vs K14 Take 2 [612, 488, 1510, 792] (898 x 304) — dH -1, silhouette IoU 0.992191 [MEASURED]
+- Changed pixels outside top plate box ([99, 134, 1573, 355]; total outside pixels = 1,247,598):
+  - max_abs_RGB > 0: 1,247,331 px (99.98%; driven by global +10 G magenta re-encoding drift; median 10.0 RGB, p95 = 12.0, p99 = 44.0, max = 150) [MEASURED]
+  - max_abs_RGB > 2: 1,234,411 px (98.94%) | > 5: 1,187,796 px (95.21%) | > 10: 244,807 px (19.62%) | > 20: 32,893 px (2.64%) | > 40: 14,263 px (1.14%) [MEASURED]
+  - Region breakdown: Bottom-left square plate (area 82,944 px: >0=82,728, >5=48,850, >10=16,673, >20=7,846, med 6.0, p95 36.0, max 147); Bottom-right hollow border (area 272,992 px: >0=272,948, >5=254,423, >10=58,874, >20=24,804, med 9.0, p95 35.0, max 150) [MEASURED]
+- Plain run and run / height against 5.500 (GaussianBlur 3x3 sigma 0.65, CIE76, 3-px opening, H = 221 px; face center median rgb(242, 159, 34)):
+  - Row-reference (middle 60% cols median per row, dev96 <= 8 dE):
+    - Middle half (25%-75%, 110 px): 1,393 px [24, 1417], run / height = 6.303 (PASS >= 5.500; med_p96 = 4.61 dE; dev50 <= 8 = 1,428 px) [MEASURED]
+    - 22-px inset (rows 22..199, 177 px): 1,371 px [46, 1417], run / height = 6.204 (PASS >= 5.500; med_p96 = 4.52 dE) [MEASURED]
+    - 30-px inset (rows 30..191, 161 px): 1,377 px [39, 1416], run / height = 6.231 (PASS >= 5.500; med_p96 = 4.53 dE) [MEASURED]
+    - 54/54 horizontal cut window (x 54..1420, span 1,366 px): inner face inset_22px = 1,366 / 1,366 px (run / height = 6.181, med_p96 = 4.74 dE, max_p96 = 7.69 <= 8.0); full height including dark-iron outer rim (rows 0..221) = 70 px at dev96 <= 8 (med_p96 = 6.72, p95_p96 = 9.58, max_p96 = 14.43) [MEASURED]
+  - Flat-reference (single band median across rows & middle 60% cols, dev96 <= 8 dE — sensitive to subtle vertical top-to-bottom warm light falloff): middle half 365 px (run / height = 1.652, med_p96 = 6.62 dE) [MEASURED]
+- Raw Tesseract OCR: top plate 'ia niaaniearaiiinalel' (horizontal rim/face grain noise, zero text), bottom-left square '', bottom-right hollow 'aaa' (horizontal rim noise, zero text) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Top gold face: Smooth, fine-grained warm burnished gold across the full 1,474 x 221 width with subtle upper-to-lower warm light falloff, completely blank, zero rivets, zero dimples, zero cracks, zero hotspots, zero blotches, and zero vial.
+- Rim: Kept K14 Take 2's exact dark grey-iron bevelled outer rim (did not shift to dark bronze-gold) with its crisp dark inner groove and thin bright gold inner accent line, crisp to the last edge row against magenta with no halo.
+- Corners: Exact 45-degree chamfered corners matching K14 Take 2 pixel-for-pixel (outline IoU 0.999591) with clean miter seams and zero rivets.
+- Key: Clean flat uniform magenta (corner spread 3.00 RGB, frame p99 9.00 RGB) with zero shadow, glow, or specks, though shifted globally by +10 G to rgb(250, 13, 250).
+- Whether the bottom two pieces stayed unchanged: Visually identical in shape, material, position, and blankness to K14 Take 2 (IoU 0.995563 and 0.992191), though pixel-level values shifted from full-sheet re-encoding (median 6-9 RGB on the two bottom pieces and +10 G on the magenta key), so K14 Take 2 remains the source for the bottom two pieces.
+
+What in the words did not work (STATED):
+- The outer bevelled rim stayed dark iron grey instead of shifting to dark bronze-gold, the gold face kept a subtle vertical top-to-bottom brightness falloff (flat-ref run 365 px vs row-ref 1,393 px), and the full-sheet edit shifted the magenta key by +10 G (to rgb(250, 13, 250)) and re-encoded pixels outside the top plate (99.98% > 0 RGB, median 10.0 RGB).

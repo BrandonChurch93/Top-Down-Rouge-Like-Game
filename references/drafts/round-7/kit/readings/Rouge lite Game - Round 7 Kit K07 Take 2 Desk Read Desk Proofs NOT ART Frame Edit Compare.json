@@ -1,0 +1,95 @@
+{
+  "overlap_px": [
+    1602,
+    981
+  ],
+  "source_sha256": [
+    "08111aad6ab4cc625789d5688616989c636fa36297a5eb0f5d9e1f99373e72a6",
+    "858ae5711312679bf1d70bcc02d1eeadeac5a4bb03efbba8a7bd4e97d00af608"
+  ],
+  "test": "At identical raw coordinates, max channel RGB difference on a take-1 paint mask, with summed absolute RGB distance from measured take-1 key over 60.",
+  "pieces": {
+    "left": {
+      "source_boxes_xyxy": [
+        [
+          68,
+          133,
+          764,
+          831
+        ],
+        [
+          68,
+          134,
+          764,
+          831
+        ]
+      ],
+      "t1_paint_px": 117864,
+      "over": {
+        "4": 104578,
+        "12": 56823,
+        "20": 31561,
+        "30": 20472,
+        "60": 11153
+      },
+      "over_12_pct": 48.210649562207294,
+      "mean_max_channel_diff": 21.375899341614062,
+      "Frozen Cut bright_hits": [
+        {
+          "raw_xy": [
+            719,
+            786
+          ],
+          "rgba": [
+            80,
+            17,
+            95,
+            255
+          ]
+        }
+      ],
+      "R5 Cut NOT ART bright_hits": [
+        {
+          "raw_xy": [
+            719,
+            786
+          ],
+          "rgba": [
+            80,
+            17,
+            95,
+            255
+          ]
+        }
+      ]
+    },
+    "right": {
+      "source_boxes_xyxy": [
+        [
+          838,
+          133,
+          1535,
+          831
+        ],
+        [
+          838,
+          134,
+          1534,
+          831
+        ]
+      ],
+      "t1_paint_px": 118458,
+      "over": {
+        "4": 116494,
+        "12": 110527,
+        "20": 101449,
+        "30": 73502,
+        "60": 28382
+      },
+      "over_12_pct": 93.30480001350689,
+      "mean_max_channel_diff": 47.418561853146265,
+      "Frozen Cut bright_hits": [],
+      "R5 Cut NOT ART bright_hits": []
+    }
+  }
+}

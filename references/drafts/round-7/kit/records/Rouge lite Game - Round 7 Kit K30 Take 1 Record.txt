@@ -1,0 +1,24 @@
+K30 (badge:iron, badge:gold, pill.dark:pill, six pips), take 1. look_developer_a.
+Time: TZ=America/Boise date read 07:23:57 MT before the first call. That call was refused by the tool before generating, because aspect 3:2 is not among its choices (1:1, 3:4, 4:3, 9:16, 16:9). It returned no picture, so it is not a take. Re-run with aspect 4:3: date read 07:24:04 MT before, 07:24:41 MT after it returned. Mon Nov 30, 2026.
+Generator: generate_image, model left to the tool's default (UNKNOWN). Aspect asked 4:3 (the nearest offered; the order's 1536 x 1024 is 3:2). Size asked in the words: 1536 x 1024. Size returned: 1536 x 1024 RGB (MEASURED). Raw md5 39234d5974ddeb9fa82bef1ff3f4a100.
+Handed in, in this order:
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png" (root's attachment, md5 ddcef310).
+- image 2: "Rouge lite Game - Round 6 UI58-1_m1 - Clean - 1672x941.webp" (md5 8152d0de), handed in as a PNG made from it unchanged, pixel for pixel.
+- image 3: "Rouge lite Game - Round 6 UI76-1_m1 - Clean - 1671x941.webp" (md5 74f981b0), handed in the same way.
+No captions were sent.
+Failed calls: 1 (refused for the aspect, as above). Takes of K30: 1.
+Words sent, exactly:
+----
+Match this metal, gold line, rivets and wear; change nothing about the style. Light from upper left. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. On one 1536 x 1024 px sheet, use one flat even magenta background, pure #FF00FF, with no texture, gradient, shadow, glow or sparkle. Leave at least 48 px of plain key around the edge and between pieces. Nothing touches. From top to bottom place: a dark iron plate 1340 x 180 px; a gold-faced plate of the same shape and size; a dark rounded plate with a thin gold line, 1130 x 190 px; then one row of six square 180 x 180 px marks, left to right: solid diamond, the same diamond with a sunken dark face inside its rim, solid star shape, the same star shape with a sunken dark face inside its rim, solid dot, the same dot with a sunken dark face inside its rim. Each of the six is solid through: no hole through any of them, and the background shows nowhere inside its outline. Keep each pair the same outer shape and preserve the square proportions. On the first three pieces keep both ends as mirror images, with a long plain middle: 1196 px on each of the first two and 947 px on the third. Keep the tone even end to end, including at the ends of each plain span. No rivet, gem, crack, knot, highlight or other single mark in the middle that you could find twice. Keep bright rims crisp to the last edge row with no key colour mixed into them. All faces blank, no letters, numerals, words, added symbols or heraldry, no vial, no extra objects, and no cast shadow, glow, sparkle or dust on the key.
+----
+Built from: K30-ORDER.md's PROPOSAL take 1 quotation, word for word, except one change, which I told root in two lines before the call (07:23):
+- "outline diamond / outline star shape / outline dot" became "the same [shape] with a sunken dark face inside its rim".
+- Added: "Each of the six is solid through: no hole through any of them, and the background shows nowhere inside its outline."
+- Reason: a see-through empty pip would leave a closed hole of key, and a thin star rim tapers into wedges, as K24 t3 did.
+Grep before the call: none of the banned state words.
+What the picture did that was not asked:
+- Each of the six pips sits on its own square dark-iron tile, with a gold inner line and four corner rivets. So each piece is a tile about 224 x 232, not a bare 180 x 180 shape, and the mark on it is about 150-160 px. The empty marks are thin gold outlines on the tile's dark face, so they are solid through because of the tile.
+- The "dark rounded plate" came back with cut (angled) ends like the badges, not rounded, and with one brass rivet at each end.
+- Both badges have an iron rim with cut corners and two brass rivets at each end. The gold badge is a gold face inside the same iron rim.
+- Gaps: the pip tiles are 16-18 px apart, and the rows 31 and 39 px apart, against at least 48 asked. All edge margins are 52 px or more.
+- Sizes: the badges are 1427 x 200 against 1340 x 180, and the pill 1164 x 166 against 1130 x 190.

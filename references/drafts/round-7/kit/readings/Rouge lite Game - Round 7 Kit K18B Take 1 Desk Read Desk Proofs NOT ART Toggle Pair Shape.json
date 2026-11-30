@@ -1,0 +1,48 @@
+{
+  "Frozen Cut": {
+    "files": [
+      "toggle.track.off.webp",
+      "toggle.track.on.webp"
+    ],
+    "sizes": [
+      [
+        396,
+        199
+      ],
+      [
+        394,
+        199
+      ]
+    ],
+    "centred_without_resizing_iou": 0.994658134917801,
+    "best_integer_offset_iou": 0.994658134917801,
+    "offset_relative_to_centred": [
+      0,
+      0
+    ],
+    "alpha_threshold": 128
+  },
+  "R5 Cut NOT ART": {
+    "files": [
+      "toggle.track.off.webp",
+      "toggle.track.on.webp"
+    ],
+    "sizes": [
+      [
+        395,
+        198
+      ],
+      [
+        394,
+        198
+      ]
+    ],
+    "centred_without_resizing_iou": 0.9946135931762655,
+    "best_integer_offset_iou": 0.9947275922671354,
+    "offset_relative_to_centred": [
+      1,
+      0
+    ],
+    "alpha_threshold": 128
+  }
+}

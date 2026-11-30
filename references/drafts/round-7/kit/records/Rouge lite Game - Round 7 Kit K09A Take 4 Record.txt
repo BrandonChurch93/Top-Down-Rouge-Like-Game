@@ -1,0 +1,67 @@
+K09A (stat plate alone on a 3:1 sheet), take 4: the second try of take 3's way, everything the same. look_developer_a.
+MEASURED: size returned 2172 x 724 RGB, opaque, the size asked. Raw md5 70a288e1a128d645dd575177207ecdff, sha256 041ba7ed56158230264ca4eba2d5e13f168dfdd5e17c5d3a730e94f8f1ad4284. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:48:11 MT just before the call and 08:48:39 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 2172 x 724.
+STATED failed calls: none. Takes of K09A t4: 1.
+Handed in, in this order (MEASURED sha256, the same files as take 3 and matching root's new attachments):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 7 Kit K09A Take 3 Layout Guide - 2172x724.png", d74c679ed52e69d24c32aeae95d0175100f93e6f12df81abceaacdafff4258aa.
+MEASURED words: sent from the same file as take 3 (md5 b2996a41d3a2f917a3a1f96d936d4682), with the last newline dropped as in take 3; 2033 characters sent, character for character. Ban grep: none.
+Words sent, exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One wide 3:1 landscape picture, 2172 x 724 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else, with at least 48 px of plain magenta at each edge of the picture.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (2076 x 230 px at x 48, y 247; nine times as long as it is tall): one blank dark iron plate: a dark iron face inside a bevelled dark iron rim with a thin gold inner line, each of its four corners cut at 45 degrees, the cut reaching 34 px along each edge. Each end is only about 40 px long, and between the two ends runs one long plain middle about 1990 px long.
+
+No rivets or studs anywhere. Keep the top and bottom edges straight and parallel, make the two ends exact mirror images of each other in shape and tone, and keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from one end to the other, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, sparkle, texture, gradient or floor on the flat #FF00FF magenta background.
+----
+MEASURED key: median of the top 30 rows (251, 3, 250). Over 12 px from the paint: mean (250.57, 3.40, 250.00), sd (0.69, 0.79, 0.69), min (237,1,239), max (253,32,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (248.7,3.2,249.7), TR (251.7,4.9,251.2), BL (249.4,4.4,248.7), BR (251.3,5.8,250.5). Spread (3.0, 2.6, 2.5).
+MEASURED pieces (key within 60 of (251,3,250)): 1 piece and 1 single-pixel speck, the canvas corner pixel (0,723), RGB (235,34,236), as in takes 3, K03A and K03C. No enclosed holes.
+MEASURED box:
+- Returned: x 47-2124, y 247-476 (2078 x 230).
+- Guide: x 48-2124, y 247-477.
+- Shift: L -1, T 0, R 0, B -1, the same as take 3.
+- IoU 0.9929: 3225 px only in the guide and 154 only in the take.
+MEASURED corner cuts: 38-39 px along each edge, against 34. The top row runs x 85-2086 and the bottom row x 86-2085.
+MEASURED gold line:
+- At x 1086, the top line is rows 264-268 (bright 265-266) and the bottom line rows 454-458 (bright 455-456).
+- A near-black row lies on each side of the line: rows 263 and 270 at the top, rows 453 and 459 at the bottom. Row 270 is (0,0,2) at x 1086.
+- At y 361, the line sits at columns 64-66 and 2105-2107.
+MEASURED end length (outer end edge to where the inner face runs at full height inside the line): left 49 px (x 47-95), right 48 px (x 2077-2124).
+MEASURED plain run (my usual pre-check, the stretch with no feature):
+- Inner face at full height inside the line, rows 269-453: x 96-2076, 1981 px. Height 230: run/height 8.613, +0.502 on 8.111 and +0.360 on 8.253.
+- Middle half, rows 315-407: x 67-2104, 2038 px. Run/height 8.861, +0.750 on 8.111 and +0.608 on 8.253.
+MEASURED stricter grain test (the same as take 3's: a 5 x 5 smoothed face against its median row profile, failing at 8 L): 19 columns fail, and the longest clean stretch is 1806 px (x 96-1901). Take 3 had 689.
+MEASURED evenness over x 96-2076, rows 269-453:
+- L tenths 30.6, 29.8, 29.9, 30.2, 29.9, 30.1, 29.9, 30.3, 30.3, 31.2; sd 0.40.
+- Largest column deviation against a 15 px mean 1.08; slow range over 101 px 2.10.
+- Middle half: sd 0.41, slow range 2.10.
+- Near the ends, x 70-100 averages L 33.2 and x 2072-2102 33.5.
+MEASURED face colour (rows 274-448, x 300-1869): mean RGB (34.6, 30.7, 27.4), sd (3.6, 3.8, 4.3).
+MEASURED ends mirror: the left 120 px against the mirrored right 120 px, mean |dRGB| 21.0 (grain); the shape mirrors within 1 px.
+MEASURED rivets or studs: none. Gold-hued px in the face away from the line: 0.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0. The outer edge is one blend row: at x 1086 the top is (255,1,255), (202,11,196), (48,0,41), and the bottom is (0,1,0), (56,4,61), (218,9,216).
+MEASURED key-hue px inside the piece, more than 2 px from its outline (HSV hue within 30 degrees of the key's 300.2):
+- Pure hue rule (any px with any chroma): 8354 in take 4, against 15065 in take 3 by the same rule. The darkest is (1,0,1), at many places, for example (62,347), (2103,356) and (356,263).
+- These are the near-black line rows and grain whose red and blue sit 1 above green.
+- With HSV saturation 0.5 or more as well: 1238 in take 4, against 116 in take 3. 1178 of take 4's are near-black (R+G+B 30 or less).
+- They sit 4-5, 16-18 and 24 px in from the outline: the dark rows beside the gold line and the inner edge of the rim.
+- With chroma 5 or more and saturation 0.5 or more: 566 in take 4, against 45 in take 3.
+- The pixel the cutter named in take 3, (1833,472), is (9,2,7) there and (18,10,15) here.
+- UNKNOWN: the cutter's exact rule. None of my rules gives its single pixel for take 3, so I cannot say what it counts here. Every one of my rules counts more such px in take 4 than in take 3 once saturation is required.
+MEASURED rim flecks: the rim rows outside the gold line (249-262 and 461-474, x 100-2069) hold 2366 warm rust-orange px in 90 flecks of 6 px or more. Take 3 had 0 by the same rule.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): no hits.
+What I saw at 1:1, on 900 x 260 windows of both ends (MEASURED by eye):
+- Ends: mirror images with 45-degree cuts, the steel bevel and the gold line following the cut, and no rivets.
+- Face: an even dark charcoal iron with a fine grain, finer and quieter than take 3's crackle. No blotch, band or mark.
+- Rim: a steel-grey bevel with a purple-grey cast and small rust-orange flecks along the top and bottom rims, and a clean gold line with dark rows either side.
+- Key: flat magenta to the paint, no halo.
+What in the words did not work (MEASURED):
+- "no ... flecks": rust flecks on the rim, 90 of them.
+- The cut came 38-39 against 34.
+- Key-hue near-black px came more often than in take 3 by my rules.
+- The size, the place (within 1 px), no rivets, the face and the run came as asked; the face is quieter than take 3's.

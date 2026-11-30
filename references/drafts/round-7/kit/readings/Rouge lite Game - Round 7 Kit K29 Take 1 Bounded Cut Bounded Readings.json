@@ -1,0 +1,1277 @@
+{
+  "piece": "plate.pointed",
+  "source_file": "plate.pointed.webp",
+  "cut_sha256": "5eb4704f0f12e4b18f75e31e5f8eee09c2eebaf30aadd8fc7137c75022981a22",
+  "source_box_xyxy": [
+    820,
+    654,
+    1611,
+    859
+  ],
+  "source_size_px": [
+    791,
+    205
+  ],
+  "stock_checks": [
+    {
+      "check": "3 Fringe: visible pixels in key hue",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "pass",
+      "details": {
+        "radius_deg": 18,
+        "min_saturation": 0.55,
+        "min_value": 0.3,
+        "solved": 1532,
+        "ambiguous": 56,
+        "alpha_px": 1532,
+        "max_recompose_channel_error": 9.863,
+        "measured_key_rgb": [
+          250,
+          3,
+          251
+        ],
+        "edge_residual_tol": 32.0,
+        "dark_key": {
+          "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+          "dark_before": 1306,
+          "dark_opaque_before": 1103,
+          "dark_after": 0,
+          "dark_recovered": 1306,
+          "dark_core_kept": 1,
+          "median_dark_before_rgb": [
+            26.0,
+            1.0,
+            23.0
+          ],
+          "r4_dark_after": 0
+        },
+        "contour_r5": {
+          "contour_px": 3200,
+          "donor_unavailable": 0,
+          "cut_a": 1057,
+          "recoloured_b": 1625,
+          "rule_b_eligible": 1625,
+          "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+          "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+          "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+          "deepest_cut": 1.0,
+          "deepest_recolour": 2.0,
+          "highest_cut_alpha": 152,
+          "largest_cut_projection_residual_RGB": 48.57787806020092,
+          "farthest_used_donor_px": 2.23606797749979
+        },
+        "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+      }
+    },
+    {
+      "check": "3 Fringe: dark visible key at contour",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "pass",
+      "details": {
+        "proposal": "Frozen r4 dark hue check re-read on kitcut7-r5; zero allowed.",
+        "dark_before": 1306,
+        "dark_opaque_before": 1103,
+        "dark_after": 0,
+        "dark_recovered": 1306,
+        "dark_core_kept": 1,
+        "median_dark_before_rgb": [
+          26.0,
+          1.0,
+          23.0
+        ],
+        "r4_dark_after": 0
+      }
+    },
+    {
+      "check": "4 Plain run",
+      "value": 2.926829268292683,
+      "line": 2.2333333333333334,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          95,
+          695
+        ],
+        "pooled_run": [
+          95,
+          695
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            95,
+            695
+          ],
+          "grain_hot_Lab": 3.488825798034668,
+          "grain_component_peak_areas_px": [
+            8.0,
+            13.0,
+            10.0
+          ],
+          "compact_area_line_px": 34.5,
+          "compact_p90_Lab_line": 8.06905448436737,
+          "dark_residual_Lstar_line": 2.110098361968994,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 600,
+        "solid_depth": 205,
+        "broad_median": 0.25399497151374817,
+        "broad_max": 34.73701095581055,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 148,
+        "central_p95_unsmoothed_Lab": 6.267979145050049,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 3.0,
+        "alpha50_height_definition": "rows at least 1% solid",
+        "extracted_bbox_height_px": 205,
+        "measured_run_px": 600,
+        "measured_depth_px": 205,
+        "ordered_run_px": 402,
+        "ordered_depth_px": 180
+      }
+    },
+    {
+      "check": "4 Plain run: interior marks",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          95,
+          695
+        ],
+        "grain_hot_Lab": 3.488825798034668,
+        "grain_component_peak_areas_px": [
+          8.0,
+          13.0,
+          10.0
+        ],
+        "compact_area_line_px": 34.5,
+        "compact_p90_Lab_line": 8.06905448436737,
+        "dark_residual_Lstar_line": 2.110098361968994,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "5 Mirror: true cap endpoints",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": "UNKNOWN",
+      "details": {
+        "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates.",
+        "inferred_cap_widths": [
+          95,
+          96
+        ],
+        "support_window_px": 95.935,
+        "reason": "one or both endpoint candidates not supported in the outer cap region"
+      }
+    },
+    {
+      "check": "6 Reading: OCR",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed hits",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+        "findings": [
+          {
+            "probe": "gray",
+            "text": "hu",
+            "confidence": 43.4,
+            "contrast": 183.04999999999995,
+            "box": [
+              738,
+              111,
+              32,
+              35
+            ]
+          },
+          {
+            "probe": "gray",
+            "text": "\u201cy",
+            "confidence": 61.5,
+            "contrast": 214.05,
+            "box": [
+              690,
+              176,
+              15,
+              16
+            ]
+          }
+        ],
+        "confirmed_recurrences": [],
+        "confirmed_compact": [],
+        "probe_seconds": {
+          "gray": 0.101,
+          "contrast": 0.1,
+          "block": 0.088
+        },
+        "elapsed_s": 0.313,
+        "timeout_per_probe_s": 38,
+        "rev1": {
+          "verdict": "fail",
+          "value": 1,
+          "legacy_label": null,
+          "symmetric_small_end_marks": [],
+          "timeout_each_s": 12
+        },
+        "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof.",
+        "box_space": "piece-local"
+      }
+    },
+    {
+      "check": "7 Slices: measured in the extracted piece",
+      "value": {
+        "axis": "x",
+        "plain": [
+          95,
+          695
+        ],
+        "pooled_plain": [
+          95,
+          695
+        ],
+        "cap_widths": null,
+        "cap_endpoints": "UNKNOWN",
+        "paint_interruptions": []
+      },
+      "line": "actual pixel boundaries, not plan substitutes",
+      "tolerance": 0,
+      "unit": "half-open px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "7 Size floor: keyed short side",
+      "value": 205.0,
+      "line": 180.0,
+      "tolerance": 0.0,
+      "unit": "px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "8 Delivery: measured slice exports",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": "UNKNOWN",
+      "details": "No clean bounded slice set, size floor missed, or the ordered piece is not bound"
+    },
+    {
+      "check": "9 Way 1",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "ordered way 2, not 1"
+    },
+    {
+      "check": "10 Way 3",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "ordered way 2, not 3"
+    },
+    {
+      "check": "11 Cap/run join at phone size",
+      "verdict": "UNKNOWN",
+      "value": null,
+      "line": "\u22642",
+      "tolerance": 0,
+      "unit": "CIE76 dE",
+      "details": {
+        "proposal": "PROPOSAL \u00a76 check 11: 3 px/pt; middle half split into three bands; successive column means within \u00b12 pt of each join must be \u22642 CIE76 dE.",
+        "reason": "True cap endpoints not established; no fallback treated as a measured join"
+      }
+    },
+    {
+      "check": "12 Selected tab",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "only selected tabs"
+    }
+  ],
+  "search_bounds": [
+    96,
+    150
+  ],
+  "stock_support_px": 95.935,
+  "stock_cap_candidates": [
+    95,
+    96
+  ],
+  "support_formula": ".085 \u00d7 cropped width + .14 \u00d7 cropped height; outer candidate region plus one pooling sigma.",
+  "whole_ends_alpha50_px": [
+    99,
+    100
+  ],
+  "whole_end_basis": "First eight columns matching the middle alpha>=128 vertical profile at each side.",
+  "first_whole_depth": 100,
+  "proposal_support_widened_to_px": 100,
+  "grain_sha256": null,
+  "grain_gain": null,
+  "lay": "As painted only, no Way 2 face replacement",
+  "depths": {
+    "99": {
+      "cap_px": 99,
+      "whole_end": false,
+      "native_run_px": 593,
+      "order_px": 402,
+      "native_ratio": 2.892682926829268,
+      "checks": [
+        {
+          "check": "4 Plain run",
+          "value": 2.892682926829268,
+          "line": 2.2333333333333334,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "exact_placed_run": [
+              99,
+              692
+            ],
+            "detected_contiguous_plain": [
+              99,
+              692
+            ],
+            "marks": [],
+            "measured_run_px": 593,
+            "measured_depth_px": 205,
+            "ordered_run_px": 402,
+            "ordered_depth_px": 180
+          }
+        },
+        {
+          "check": "4 Marks",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "marks",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap tone p90",
+          "value": 2.626354932785034,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "CIE76 dE",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap alpha mismatch",
+          "value": 1.929636487671767,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "%",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap width delta",
+          "value": 0.0,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of paint height",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Slice positions",
+          "value": [
+            99,
+            692
+          ],
+          "line": "ordered half-open positions",
+          "tolerance": 0,
+          "unit": "source px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor",
+          "value": 205.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "check8_can_export": false,
+      "slice_geometry_under_assumption": true,
+      "check8_slice_boxes": {
+        "left_cap": [
+          0,
+          0,
+          99,
+          205
+        ],
+        "run": [
+          99,
+          0,
+          692,
+          205
+        ],
+        "right_cap": [
+          692,
+          0,
+          791,
+          205
+        ]
+      },
+      "check10_row_diagnostic": {
+        "status": "NOT APPLICABLE: ordered Way 2, not 3."
+      },
+      "check11_full_phone": [
+        {
+          "use_pt": [
+            100,
+            20
+          ],
+          "result": "PASS",
+          "peak": 1.7936593303626387,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 29,
+              "bands": [
+                {
+                  "max_dE": 1.152434115988445,
+                  "columns": [
+                    28,
+                    29
+                  ],
+                  "rows": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "max_dE": 0.7835820422529228,
+                  "columns": [
+                    28,
+                    29
+                  ],
+                  "rows": [
+                    25,
+                    35
+                  ]
+                },
+                {
+                  "max_dE": 0.6823326366926804,
+                  "columns": [
+                    27,
+                    28
+                  ],
+                  "rows": [
+                    35,
+                    45
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 271,
+              "bands": [
+                {
+                  "max_dE": 1.7936593303626387,
+                  "columns": [
+                    270,
+                    271
+                  ],
+                  "rows": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "max_dE": 1.4516964428700494,
+                  "columns": [
+                    270,
+                    271
+                  ],
+                  "rows": [
+                    25,
+                    35
+                  ]
+                },
+                {
+                  "max_dE": 1.2352031971492305,
+                  "columns": [
+                    277,
+                    278
+                  ],
+                  "rows": [
+                    35,
+                    45
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            117,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.1197085516681566,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.6091047592678998,
+                  "columns": [
+                    34,
+                    35
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.081619404497016,
+                  "columns": [
+                    40,
+                    41
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.6913814872449604,
+                  "columns": [
+                    42,
+                    43
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 313,
+              "bands": [
+                {
+                  "max_dE": 1.1197085516681566,
+                  "columns": [
+                    312,
+                    313
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.081619404497016,
+                  "columns": [
+                    309,
+                    310
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.6913814872449604,
+                  "columns": [
+                    307,
+                    308
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            225,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.2122457259875894,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.7489749479595819,
+                  "columns": [
+                    37,
+                    38
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 0.8669525583480773,
+                  "columns": [
+                    41,
+                    42
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.8019213318519914,
+                  "columns": [
+                    41,
+                    42
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 637,
+              "bands": [
+                {
+                  "max_dE": 0.9406366187931507,
+                  "columns": [
+                    636,
+                    637
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.2122457259875894,
+                  "columns": [
+                    636,
+                    637
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.7836950785441107,
+                  "columns": [
+                    634,
+                    635
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            300,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.2467272379910754,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.7461665259912927,
+                  "columns": [
+                    37,
+                    38
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 0.8479559157550156,
+                  "columns": [
+                    41,
+                    42
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 1.2467272379910754,
+                  "columns": [
+                    41,
+                    42
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 862,
+              "bands": [
+                {
+                  "max_dE": 0.714767868193934,
+                  "columns": [
+                    863,
+                    864
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.0707655691513542,
+                  "columns": [
+                    861,
+                    862
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 1.2467272379910754,
+                  "columns": [
+                    857,
+                    858
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "100": {
+      "cap_px": 100,
+      "whole_end": true,
+      "native_run_px": 591,
+      "order_px": 402,
+      "native_ratio": 2.8829268292682926,
+      "checks": [
+        {
+          "check": "4 Plain run",
+          "value": 2.8829268292682926,
+          "line": 2.2333333333333334,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "exact_placed_run": [
+              100,
+              691
+            ],
+            "detected_contiguous_plain": [
+              100,
+              691
+            ],
+            "marks": [],
+            "measured_run_px": 591,
+            "measured_depth_px": 205,
+            "ordered_run_px": 402,
+            "ordered_depth_px": 180
+          }
+        },
+        {
+          "check": "4 Marks",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "marks",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap tone p90",
+          "value": 2.6304831504821777,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "CIE76 dE",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap alpha mismatch",
+          "value": 1.910949742021785,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "%",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap width delta",
+          "value": 0.0,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of paint height",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Slice positions",
+          "value": [
+            100,
+            691
+          ],
+          "line": "ordered half-open positions",
+          "tolerance": 0,
+          "unit": "source px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor",
+          "value": 205.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "check8_can_export": true,
+      "slice_geometry_under_assumption": true,
+      "check8_slice_boxes": {
+        "left_cap": [
+          0,
+          0,
+          100,
+          205
+        ],
+        "run": [
+          100,
+          0,
+          691,
+          205
+        ],
+        "right_cap": [
+          691,
+          0,
+          791,
+          205
+        ]
+      },
+      "check10_row_diagnostic": {
+        "status": "NOT APPLICABLE: ordered Way 2, not 3."
+      },
+      "check11_full_phone": [
+        {
+          "use_pt": [
+            100,
+            20
+          ],
+          "result": "PASS",
+          "peak": 1.78315878404555,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 29,
+              "bands": [
+                {
+                  "max_dE": 1.333552831324833,
+                  "columns": [
+                    28,
+                    29
+                  ],
+                  "rows": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "max_dE": 0.8201771539112455,
+                  "columns": [
+                    30,
+                    31
+                  ],
+                  "rows": [
+                    25,
+                    35
+                  ]
+                },
+                {
+                  "max_dE": 0.6767401133943542,
+                  "columns": [
+                    28,
+                    29
+                  ],
+                  "rows": [
+                    35,
+                    45
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 271,
+              "bands": [
+                {
+                  "max_dE": 1.78315878404555,
+                  "columns": [
+                    270,
+                    271
+                  ],
+                  "rows": [
+                    15,
+                    25
+                  ]
+                },
+                {
+                  "max_dE": 1.5271628912263564,
+                  "columns": [
+                    270,
+                    271
+                  ],
+                  "rows": [
+                    25,
+                    35
+                  ]
+                },
+                {
+                  "max_dE": 1.1380926087162488,
+                  "columns": [
+                    277,
+                    278
+                  ],
+                  "rows": [
+                    35,
+                    45
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            117,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.417061338488644,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.8821839084588159,
+                  "columns": [
+                    37,
+                    38
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.3364825562922036,
+                  "columns": [
+                    40,
+                    41
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.8513357839045431,
+                  "columns": [
+                    35,
+                    36
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 313,
+              "bands": [
+                {
+                  "max_dE": 1.417061338488644,
+                  "columns": [
+                    312,
+                    313
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.3364825562922036,
+                  "columns": [
+                    309,
+                    310
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.7786387487087454,
+                  "columns": [
+                    312,
+                    313
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            225,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.5753612732941846,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.8040930800464069,
+                  "columns": [
+                    34,
+                    35
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 0.7724038631212483,
+                  "columns": [
+                    42,
+                    43
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 1.1928174086518855,
+                  "columns": [
+                    42,
+                    43
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 637,
+              "bands": [
+                {
+                  "max_dE": 1.3200550304457137,
+                  "columns": [
+                    636,
+                    637
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 1.5753612732941846,
+                  "columns": [
+                    636,
+                    637
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 0.7282441566864122,
+                  "columns": [
+                    637,
+                    638
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use_pt": [
+            300,
+            26
+          ],
+          "result": "PASS",
+          "peak": 1.050925339531712,
+          "bands_complete": 6,
+          "joins": [
+            {
+              "join": 38,
+              "bands": [
+                {
+                  "max_dE": 0.8040930800464069,
+                  "columns": [
+                    34,
+                    35
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 0.8827527222672515,
+                  "columns": [
+                    42,
+                    43
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 1.0246578341395498,
+                  "columns": [
+                    42,
+                    43
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 862,
+              "bands": [
+                {
+                  "max_dE": 0.5059736741954423,
+                  "columns": [
+                    863,
+                    864
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                {
+                  "max_dE": 0.8827527222672515,
+                  "columns": [
+                    856,
+                    857
+                  ],
+                  "rows": [
+                    32,
+                    45
+                  ]
+                },
+                {
+                  "max_dE": 1.050925339531712,
+                  "columns": [
+                    861,
+                    862
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

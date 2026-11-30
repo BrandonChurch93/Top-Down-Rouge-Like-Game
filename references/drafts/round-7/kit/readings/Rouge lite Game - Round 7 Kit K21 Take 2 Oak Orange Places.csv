@@ -1,0 +1,29 @@
+card,part,kind,size_units,corner,orange_px_in_corner_box_MEASURED,card_ruler_x,card_ruler_y,card_picture_x,card_picture_y,seat_place_written_by_horse_builder_a,cut_x_mapped,cut_y_mapped,cut_orange_px_in_that_corner_MEASURED,cut_centroid_x,cut_centroid_y,raw_sheet_x,raw_sheet_y
+Card07,frame_2.oak.w4,piece,250x300,top-left,0,,,,,,,,12,60.3,54.4,934.3,163.4
+Card07,frame_2.oak.w4,piece,250x300,top-right,1,808.0,121.0,868.0,181.0,,653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card07,frame_2.oak.w4,piece,250x300,bottom-left,4,119.5,956.0,179.5,1016.0,,63.4,642.9,27,59.6,653.4,933.6,762.4
+Card07,frame_2.oak.w4,piece,250x300,bottom-right,8,807.9,956.1,867.9,1016.1,,653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card19,frame_2.oak.w3,piece,250x300,top-left,0,,,,,,,,12,60.3,54.4,934.3,163.4
+Card19,frame_2.oak.w3,piece,250x300,top-right,1,808.0,121.0,868.0,181.0,,653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card19,frame_2.oak.w3,piece,250x300,bottom-left,4,119.5,956.0,179.5,1016.0,,63.4,642.9,27,59.6,653.4,933.6,762.4
+Card19,frame_2.oak.w3,piece,250x300,bottom-right,8,807.9,956.1,867.9,1016.1,,653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card44,frame_2.oak.w4,piece,340x520,top-left,0,,,,,,,,12,60.3,54.4,934.3,163.4
+Card44,frame_2.oak.w4,piece,340x520,top-right,1,1078.0,121.0,1138.0,181.0,,653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card44,frame_2.oak.w4,piece,340x520,bottom-left,4,119.5,1616.0,179.5,1676.0,,63.4,642.9,27,59.6,653.4,933.6,762.4
+Card44,frame_2.oak.w4,piece,340x520,bottom-right,8,1077.9,1616.1,1137.9,1676.1,,653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card50,frame_2.oak.w4,control no join,112x111,top-left,0,,,,,"at about x 393 y 120, x 120 y 385, x 393 y 385 (three corners: top right, bottom left, bottom right)",,,12,60.3,54.4,934.3,163.4
+Card50,frame_2.oak.w4,control no join,112x111,top-right,1,394.0,121.0,454.0,181.0,"at about x 393 y 120, x 120 y 385, x 393 y 385 (three corners: top right, bottom left, bottom right)",653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card50,frame_2.oak.w4,control no join,112x111,bottom-left,4,119.5,389.0,179.5,449.0,"at about x 393 y 120, x 120 y 385, x 393 y 385 (three corners: top right, bottom left, bottom right)",63.4,642.9,27,59.6,653.4,933.6,762.4
+Card50,frame_2.oak.w4,control no join,112x111,bottom-right,8,393.9,389.1,453.9,449.1,"at about x 393 y 120, x 120 y 385, x 393 y 385 (three corners: top right, bottom left, bottom right)",653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card69,frame_2.oak.w4,piece,361x140,top-left,0,,,,,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",,,12,60.3,54.4,934.3,163.4
+Card69,frame_2.oak.w4,piece,361x140,top-right,1,1141.0,121.0,1201.0,181.0,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card69,frame_2.oak.w4,piece,361x140,bottom-left,4,119.5,476.0,179.5,536.0,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",63.4,642.9,27,59.6,653.4,933.6,762.4
+Card69,frame_2.oak.w4,piece,361x140,bottom-right,8,1140.9,476.1,1200.9,536.1,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card72,frame_2.oak.w3,piece,361x140,top-left,0,,,,,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",,,12,60.3,54.4,934.3,163.4
+Card72,frame_2.oak.w3,piece,361x140,top-right,1,1141.0,121.0,1201.0,181.0,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card72,frame_2.oak.w3,piece,361x140,bottom-left,4,119.5,476.0,179.5,536.0,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",63.4,642.9,27,59.6,653.4,933.6,762.4
+Card72,frame_2.oak.w3,piece,361x140,bottom-right,8,1140.9,476.1,1200.9,536.1,"about x 120 y 120, x 1140 y 120, x 120 y 475, x 1140 y 475",653.0,643.2,38,654.4,643.8,1528.4,752.8
+Card79,frame_2.oak.w3,piece,340x520,top-left,0,,,,,"about x 120 y 125, x 1085 y 125, x 120 y 1580, x 1085 y 1580",,,12,60.3,54.4,934.3,163.4
+Card79,frame_2.oak.w3,piece,340x520,top-right,1,1078.0,121.0,1138.0,181.0,"about x 120 y 125, x 1085 y 125, x 120 y 1580, x 1085 y 1580",653.2,66.6,10,660.3,60.7,1534.3,169.7
+Card79,frame_2.oak.w3,piece,340x520,bottom-left,4,119.5,1616.0,179.5,1676.0,"about x 120 y 125, x 1085 y 125, x 120 y 1580, x 1085 y 1580",63.4,642.9,27,59.6,653.4,933.6,762.4
+Card79,frame_2.oak.w3,piece,340x520,bottom-right,8,1077.9,1616.1,1137.9,1676.1,"about x 120 y 125, x 1085 y 125, x 120 y 1580, x 1085 y 1580",653.0,643.2,38,654.4,643.8,1528.4,752.8

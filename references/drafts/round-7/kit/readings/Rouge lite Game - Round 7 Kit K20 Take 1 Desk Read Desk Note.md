@@ -1,0 +1,7 @@
+# Rouge lite Game: K20 take 1, evolved border and wax seal
+
+MEASURED: R5 clears all 1,193 frozen bright green fringe hits (991 border, 202 wax); no dark or confirmed OCR. The border's native plain rails are 544/544/545/545 px (top/bottom/left/right), ratios 6.112/6.182/6.193/6.193 against 5.5, no confirmed rail marks. The shorter spans from the holder's strict grain test are not the same gate as the cutter's pooled plain-run reading.
+
+MEASURED: R5 keeps the intended alpha opening at [300,198,844,743), 295,933 out of 295,935 pixels fully clear. Its generic four-neighbour count includes six extra single-pixel pockets; five touch the outside diagonally, and one at raw (466,121) is isolated under eight-neighbour counting too. The rail crop depths are 88/88/89/88 px (left/right/top/bottom), measured from the full flared box; holder's straight midpoint paint reads are 78–80 px against 96 asked. They are different measurements.
+
+MEASURED: Frozen has four measured corner boxes (reflected p90 29.106 dE and alpha difference 1.069%); r5's bottom extreme gives two zero-width corner limbs, so its Check 5 and assembled slice set remain UNKNOWN. Way 4 at the default 8 pt band, not an approved scale, peaks at 13.052 dE on both phone uses and 42.844 on computer, with incomplete windows on larger layouts. No bounded corner pass is asserted. The fixed wax seal is 324×329 px after r5 (1.520% narrower than a 1:1 ratio) and fits its named square bounds without stretching or joins. Neither read is an approval.

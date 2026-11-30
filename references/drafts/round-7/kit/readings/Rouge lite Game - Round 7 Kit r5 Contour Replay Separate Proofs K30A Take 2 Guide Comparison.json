@@ -1,0 +1,157 @@
+{
+  "raw_size": [
+    1602,
+    981
+  ],
+  "guide_size": [
+    1672,
+    941
+  ],
+  "guide_basis": "Root JSON box converted from xywh; PNG grey-component boxes shown separately.",
+  "guide_json_sha256": "d1dcfb35e02289febfb2add4fe5fd95c8298cc014ba573fb7ee6916b29e86559",
+  "guide_png_sha256": "090c7c7bc6c6d7cf4b65a1de63e4102c5cd34d5c5bfb313896d9596838c7c381",
+  "exact_gray_pixels": 0,
+  "components": 0,
+  "largest_gray_component": 0,
+  "locations_xy": [],
+  "boxes": [
+    {
+      "painted_part": "badge:iron",
+      "frozen_file": "badge.iron.webp",
+      "guide_xyxy": [
+        56,
+        88,
+        1616,
+        283
+      ],
+      "guide_png_xyxy": [
+        58,
+        90,
+        1614,
+        281
+      ],
+      "raw_xyxy": [
+        52,
+        111,
+        1551,
+        291
+      ],
+      "raw_offset": [
+        -4,
+        23,
+        -65,
+        8
+      ],
+      "normalized_xyxy": [
+        54.272159800249696,
+        106.47400611620796,
+        1618.7715355805244,
+        279.1345565749236
+      ],
+      "normalized_offset": [
+        -1.727840199750304,
+        18.47400611620796,
+        2.7715355805244144,
+        -3.865443425076421
+      ],
+      "png_normalized_offset": [
+        -3.727840199750304,
+        16.47400611620796,
+        4.771535580524414,
+        -1.8654434250764211
+      ]
+    },
+    {
+      "painted_part": "badge:gold",
+      "frozen_file": "badge.gold.webp",
+      "guide_xyxy": [
+        56,
+        371,
+        1616,
+        566
+      ],
+      "guide_png_xyxy": [
+        58,
+        373,
+        1614,
+        564
+      ],
+      "raw_xyxy": [
+        52,
+        388,
+        1551,
+        568
+      ],
+      "raw_offset": [
+        -4,
+        17,
+        -65,
+        2
+      ],
+      "normalized_xyxy": [
+        54.272159800249696,
+        372.17940876656473,
+        1618.7715355805244,
+        544.8399592252804
+      ],
+      "normalized_offset": [
+        -1.727840199750304,
+        1.179408766564734,
+        2.7715355805244144,
+        -21.16004077471962
+      ],
+      "png_normalized_offset": [
+        -3.727840199750304,
+        -0.8205912334352661,
+        4.771535580524414,
+        -19.16004077471962
+      ]
+    },
+    {
+      "painted_part": "pill.dark:pill",
+      "frozen_file": "pill.dark.webp",
+      "guide_xyxy": [
+        136,
+        654,
+        1536,
+        854
+      ],
+      "guide_png_xyxy": [
+        139,
+        657,
+        1533,
+        851
+      ],
+      "raw_xyxy": [
+        130,
+        665,
+        1473,
+        866
+      ],
+      "raw_offset": [
+        -6,
+        11,
+        -63,
+        12
+      ],
+      "normalized_xyxy": [
+        135.68039950062425,
+        637.8848114169216,
+        1537.36329588015,
+        830.6890927624873
+      ],
+      "normalized_offset": [
+        -0.31960049937575263,
+        -16.115188583078407,
+        1.3632958801499626,
+        -23.31090723751265
+      ],
+      "png_normalized_offset": [
+        -3.3196004993757526,
+        -19.115188583078407,
+        4.363295880149963,
+        -20.31090723751265
+      ]
+    }
+  ]
+}

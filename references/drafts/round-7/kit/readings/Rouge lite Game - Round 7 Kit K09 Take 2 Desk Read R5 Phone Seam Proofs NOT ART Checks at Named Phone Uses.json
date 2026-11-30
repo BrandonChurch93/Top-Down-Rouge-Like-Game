@@ -1,0 +1,57 @@
+{
+  "plate.stat:plate": {
+    "verdict": "FAIL",
+    "peak": 8.921956691561176,
+    "observed_peak_including_incomplete_bands": 8.921956691561176,
+    "start_caps": [
+      29,
+      29
+    ],
+    "footprints_pt": [
+      [
+        313,
+        53
+      ],
+      [
+        360,
+        48
+      ]
+    ],
+    "bounded_search": {
+      "verdict": "INELIGIBLE",
+      "reason": "The already-too-short plain run can only shrink if either cap grows.",
+      "starting_plain_ratio": 7.446153846153846,
+      "minimum_plain_ratio": 8.11111111111111
+    }
+  },
+  "chip:unselected": {
+    "verdict": "FAIL",
+    "peak": 72.6290312963802,
+    "observed_peak_including_incomplete_bands": 72.6290312963802,
+    "start_caps": [
+      32,
+      32
+    ],
+    "footprints_pt": [
+      [
+        56,
+        32
+      ]
+    ]
+  },
+  "chip:selected": {
+    "verdict": "FAIL",
+    "peak": 5.5635009977350816,
+    "observed_peak_including_incomplete_bands": 5.5635009977350816,
+    "start_caps": [
+      62,
+      60
+    ],
+    "footprints_pt": [
+      [
+        56,
+        32
+      ]
+    ]
+  }
+}

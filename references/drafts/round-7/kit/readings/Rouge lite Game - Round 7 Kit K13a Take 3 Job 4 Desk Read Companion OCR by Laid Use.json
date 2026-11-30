@@ -1,0 +1,2212 @@
+{
+  "Current compose / starting caps / upright_phone 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 92.272369,
+          "box": [
+            47,
+            67,
+            23,
+            38
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.106,
+        "contrast": 0.085,
+        "block": 0.084,
+        "compact 47,67": 0.08,
+        "compact 291,67": 0.083
+      },
+      "elapsed_s": 0.451,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / upright_phone 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.107,
+        "contrast": 0.084,
+        "block": 0.081,
+        "compact 47,67": 0.081,
+        "compact 291,67": 0.083
+      },
+      "elapsed_s": 0.451,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / upright_phone 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.105,
+        "contrast": 0.083,
+        "block": 0.084,
+        "compact 47,67": 0.082,
+        "compact 291,67": 0.082
+      },
+      "elapsed_s": 0.449,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / upright_phone 361x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 44.7,
+          "contrast": 190.0,
+          "box": [
+            10,
+            120,
+            39,
+            34
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "yy",
+          "confidence": 38.1,
+          "contrast": 218.0,
+          "box": [
+            1034,
+            120,
+            38,
+            36
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.094,
+        "contrast": 0.093,
+        "block": 0.089
+      },
+      "elapsed_s": 0.303,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 2,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / upright_phone 361x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 44.7,
+          "contrast": 190.0,
+          "box": [
+            10,
+            120,
+            39,
+            34
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "yy",
+          "confidence": 38.1,
+          "contrast": 218.0,
+          "box": [
+            1034,
+            120,
+            38,
+            36
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.094,
+        "contrast": 0.093,
+        "block": 0.09
+      },
+      "elapsed_s": 0.303,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 2,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / upright_phone 361x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 44.7,
+          "contrast": 190.0,
+          "box": [
+            10,
+            120,
+            39,
+            34
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "yy",
+          "confidence": 38.1,
+          "contrast": 218.0,
+          "box": [
+            1034,
+            120,
+            38,
+            36
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.096,
+        "contrast": 0.092,
+        "block": 0.087
+      },
+      "elapsed_s": 0.302,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 2,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 120x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 87.4,
+          "contrast": 183.14999999999986,
+          "box": [
+            8,
+            112,
+            38,
+            31
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Yy",
+          "confidence": 37.2,
+          "contrast": 208.0,
+          "box": [
+            315,
+            112,
+            36,
+            33
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.086,
+        "contrast": 0.086,
+        "block": 0.08,
+        "compact 47,62": 0.125,
+        "compact 296,63": 0.127
+      },
+      "elapsed_s": 0.514,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 120x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 87.4,
+          "contrast": 183.14999999999986,
+          "box": [
+            8,
+            112,
+            38,
+            31
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Yy",
+          "confidence": 37.2,
+          "contrast": 208.0,
+          "box": [
+            315,
+            112,
+            36,
+            33
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.083,
+        "contrast": 0.087,
+        "block": 0.08,
+        "compact 47,62": 0.125,
+        "compact 296,63": 0.125
+      },
+      "elapsed_s": 0.513,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 120x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "SS",
+          "confidence": 87.4,
+          "contrast": 183.14999999999986,
+          "box": [
+            8,
+            112,
+            38,
+            31
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Yy",
+          "confidence": 37.2,
+          "contrast": 208.0,
+          "box": [
+            315,
+            112,
+            36,
+            33
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.083,
+        "contrast": 0.088,
+        "block": 0.081,
+        "compact 47,62": 0.125,
+        "compact 296,63": 0.089
+      },
+      "elapsed_s": 0.478,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.087,
+        "contrast": 0.088,
+        "block": 0.087
+      },
+      "elapsed_s": 0.278,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.088,
+        "contrast": 0.086,
+        "block": 0.086
+      },
+      "elapsed_s": 0.276,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.088,
+        "contrast": 0.085,
+        "block": 0.082
+      },
+      "elapsed_s": 0.273,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.085,
+        "contrast": 0.087,
+        "block": 0.089
+      },
+      "elapsed_s": 0.279,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.086,
+        "contrast": 0.084,
+        "block": 0.087
+      },
+      "elapsed_s": 0.276,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / sideways_phone 272x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.085,
+        "contrast": 0.083,
+        "block": 0.09
+      },
+      "elapsed_s": 0.276,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 88.486649,
+          "box": [
+            32,
+            45,
+            15,
+            25
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.078,
+        "block": 0.079,
+        "compact 32,45": 0.079,
+        "compact 194,45": 0.078
+      },
+      "elapsed_s": 0.398,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 81.628708,
+          "box": [
+            32,
+            45,
+            14,
+            25
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.079,
+        "contrast": 0.079,
+        "block": 0.076,
+        "compact 32,45": 0.079,
+        "compact 194,45": 0.076
+      },
+      "elapsed_s": 0.394,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 81.628708,
+          "box": [
+            32,
+            45,
+            14,
+            25
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.077,
+        "contrast": 0.076,
+        "block": 0.077,
+        "compact 32,45": 0.08,
+        "compact 194,45": 0.078
+      },
+      "elapsed_s": 0.392,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 400x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.087,
+        "contrast": 0.086,
+        "block": 0.082
+      },
+      "elapsed_s": 0.269,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 400x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "2)",
+          "confidence": 48.1,
+          "contrast": 197.54999999999973,
+          "box": [
+            18,
+            40,
+            28,
+            38
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.086,
+        "contrast": 0.087,
+        "block": 0.088
+      },
+      "elapsed_s": 0.273,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / ipad 400x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "(2)",
+          "confidence": 48.2,
+          "contrast": 184.0,
+          "box": [
+            18,
+            40,
+            32,
+            38
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.085,
+        "contrast": 0.09,
+        "block": 0.091
+      },
+      "elapsed_s": 0.279,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 168x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.078,
+        "block": 0.08,
+        "compact 22,31": 0.079,
+        "compact 136,31": 0.08
+      },
+      "elapsed_s": 0.401,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 168x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "a",
+          "confidence": 86.432655,
+          "box": [
+            22,
+            31,
+            10,
+            18
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.076,
+        "contrast": 0.077,
+        "block": 0.077,
+        "compact 22,31": 0.077,
+        "compact 136,31": 0.076
+      },
+      "elapsed_s": 0.387,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 168x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "a",
+          "confidence": 86.432655,
+          "box": [
+            22,
+            31,
+            10,
+            18
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.078,
+        "contrast": 0.078,
+        "block": 0.078,
+        "compact 22,31": 0.076,
+        "compact 136,31": 0.077
+      },
+      "elapsed_s": 0.39,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 560x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 49.9,
+          "contrast": 181.04999999999995,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 66.2,
+          "contrast": 176.69999999999982,
+          "box": [
+            0,
+            20,
+            33,
+            58
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "3",
+          "confidence": 51.5,
+          "contrast": 141.30000000000018,
+          "box": [
+            485,
+            7,
+            75,
+            69
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.084,
+        "block": 0.079
+      },
+      "elapsed_s": 0.25,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 560x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 42.9,
+          "contrast": 181.04999999999995,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 80.4,
+          "contrast": 178.0,
+          "box": [
+            0,
+            20,
+            32,
+            58
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.079,
+        "contrast": 0.082,
+        "block": 0.077
+      },
+      "elapsed_s": 0.244,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / starting caps / computer 560x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 42.9,
+          "contrast": 181.04999999999995,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 78.2,
+          "contrast": 178.0,
+          "box": [
+            0,
+            20,
+            32,
+            58
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "3",
+          "confidence": 54.8,
+          "contrast": 147.0,
+          "box": [
+            485,
+            7,
+            75,
+            69
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.078,
+        "contrast": 0.086,
+        "block": 0.077
+      },
+      "elapsed_s": 0.248,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 89.652557,
+          "box": [
+            47,
+            67,
+            23,
+            38
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.081,
+        "contrast": 0.083,
+        "block": 0.081,
+        "compact 47,67": 0.079,
+        "compact 291,67": 0.079
+      },
+      "elapsed_s": 0.414,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 89.652557,
+          "box": [
+            47,
+            67,
+            23,
+            38
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.081,
+        "contrast": 0.08,
+        "block": 0.08,
+        "compact 47,67": 0.078,
+        "compact 291,67": 0.077
+      },
+      "elapsed_s": 0.409,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 89.652557,
+          "box": [
+            47,
+            67,
+            23,
+            38
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.082,
+        "contrast": 0.079,
+        "block": 0.079,
+        "compact 47,67": 0.079,
+        "compact 291,67": 0.079
+      },
+      "elapsed_s": 0.407,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 361x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.089,
+        "contrast": 0.092,
+        "block": 0.15
+      },
+      "elapsed_s": 0.368,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 361x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.089,
+        "contrast": 0.094,
+        "block": 0.123
+      },
+      "elapsed_s": 0.341,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / upright_phone 361x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.088,
+        "contrast": 0.091,
+        "block": 0.153
+      },
+      "elapsed_s": 0.365,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 120x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 90.562805,
+          "box": [
+            47,
+            62,
+            18,
+            35
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.105,
+        "contrast": 0.128,
+        "block": 0.116,
+        "compact 47,62": 0.083,
+        "compact 296,63": 0.08
+      },
+      "elapsed_s": 0.528,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 120x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 90.562805,
+          "box": [
+            47,
+            62,
+            18,
+            35
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.105,
+        "contrast": 0.084,
+        "block": 0.083,
+        "compact 47,62": 0.082,
+        "compact 296,63": 0.099
+      },
+      "elapsed_s": 0.465,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 120x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 1,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "fail",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [
+        {
+          "probe": "compact",
+          "text": "2",
+          "confidence": 90.562805,
+          "box": [
+            47,
+            62,
+            18,
+            35
+          ],
+          "polarity": -1
+        }
+      ],
+      "probe_seconds": {
+        "gray": 0.117,
+        "contrast": 0.115,
+        "block": 0.118,
+        "compact 47,62": 0.099,
+        "compact 296,63": 0.13
+      },
+      "elapsed_s": 0.591,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.143,
+        "contrast": 0.085,
+        "block": 0.085
+      },
+      "elapsed_s": 0.33,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.089,
+        "contrast": 0.087,
+        "block": 0.083
+      },
+      "elapsed_s": 0.277,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.083,
+        "contrast": 0.084,
+        "block": 0.084
+      },
+      "elapsed_s": 0.273,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.087,
+        "contrast": 0.092,
+        "block": 0.082
+      },
+      "elapsed_s": 0.281,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.086,
+        "contrast": 0.087,
+        "block": 0.082
+      },
+      "elapsed_s": 0.273,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / sideways_phone 272x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "xX",
+          "confidence": 30.1,
+          "contrast": 188.04999999999995,
+          "box": [
+            10,
+            120,
+            40,
+            34
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.084,
+        "contrast": 0.09,
+        "block": 0.092
+      },
+      "elapsed_s": 0.284,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.077,
+        "block": 0.081,
+        "compact 32,45": 0.087,
+        "compact 194,45": 0.079
+      },
+      "elapsed_s": 0.411,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.078,
+        "contrast": 0.078,
+        "block": 0.082,
+        "compact 32,45": 0.078,
+        "compact 194,45": 0.086
+      },
+      "elapsed_s": 0.408,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.079,
+        "contrast": 0.082,
+        "block": 0.078,
+        "compact 32,45": 0.077,
+        "compact 194,45": 0.079
+      },
+      "elapsed_s": 0.4,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 400x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.082,
+        "contrast": 0.086,
+        "block": 0.081
+      },
+      "elapsed_s": 0.261,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 400x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.079,
+        "contrast": 0.085,
+        "block": 0.079
+      },
+      "elapsed_s": 0.255,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / ipad 400x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.088,
+        "block": 0.083
+      },
+      "elapsed_s": 0.262,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 168x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.079,
+        "contrast": 0.078,
+        "block": 0.078,
+        "compact 22,31": 0.082,
+        "compact 136,31": 0.078
+      },
+      "elapsed_s": 0.397,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 168x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.078,
+        "contrast": 0.079,
+        "block": 0.077,
+        "compact 22,31": 0.078,
+        "compact 136,31": 0.077
+      },
+      "elapsed_s": 0.393,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 168x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.078,
+        "contrast": 0.079,
+        "block": 0.076,
+        "compact 22,31": 0.078,
+        "compact 136,31": 0.077
+      },
+      "elapsed_s": 0.391,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 560x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 48.3,
+          "contrast": 180.0999999999999,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 65.9,
+          "contrast": 176.6999999999999,
+          "box": [
+            0,
+            20,
+            33,
+            58
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.082,
+        "contrast": 0.084,
+        "block": 0.079
+      },
+      "elapsed_s": 0.252,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 560x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 48.3,
+          "contrast": 180.0999999999999,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 65.9,
+          "contrast": 176.6999999999999,
+          "box": [
+            0,
+            20,
+            33,
+            58
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.082,
+        "block": 0.08
+      },
+      "elapsed_s": 0.249,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "Current compose / reslice / computer 560x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "J)",
+          "confidence": 48.3,
+          "contrast": 180.0999999999999,
+          "box": [
+            530,
+            7,
+            30,
+            64
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "le",
+          "confidence": 65.9,
+          "contrast": 176.6999999999999,
+          "box": [
+            0,
+            20,
+            33,
+            58
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "3",
+          "confidence": 57.8,
+          "contrast": 144.0,
+          "box": [
+            485,
+            7,
+            75,
+            69
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.084,
+        "block": 0.081
+      },
+      "elapsed_s": 0.253,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+rail,use,band,first_pair_x,stop_pair_x,n,unknown,median,p95,greatest
+chip.selected,both-min-56x32,band1,,,0,0,,,
+chip.selected,both-min-56x32,band2,,,0,0,,,
+chip.selected,both-min-56x32,band3,,,0,0,,,
+chip.selected,both-min-56x32,pooled,,,0,0,,,

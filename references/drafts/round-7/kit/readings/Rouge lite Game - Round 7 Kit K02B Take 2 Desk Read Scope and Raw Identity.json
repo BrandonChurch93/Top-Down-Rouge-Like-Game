@@ -1,0 +1,36 @@
+{
+  "label": "K02B-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "divider": [
+      136,
+      135,
+      1536,
+      351
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K02B Take 2 Raw - 1672x941.png",
+  "sha256": "dec35eb21d7b4bbcc83abf2b2375b8f06cd5257966a65a09210dcfb4ec002a26",
+  "selection": [
+    "divider:divider"
+  ],
+  "full_sheet_cutter_binding": [
+    "divider:divider",
+    "tooltip:plate",
+    "tooltip:pointer"
+  ],
+  "painted_binding": "Bound to named scope. Toggle pair additionally verified by hand-over position."
+}

@@ -1,0 +1,1000 @@
+{
+  "raw_y": 922,
+  "raw_x_halfopen": [
+    136,
+    1400
+  ],
+  "pixels_cut": 1264,
+  "rule": "Only raw row 922 between the first and last transparent samples of row 921 inside the measured hole.",
+  "r4_opaque_or_blended": 1264,
+  "r5_opaque_or_blended": 1264,
+  "r4_rgb_changed_vs_raw": 807,
+  "r5_rgb_changed_vs_raw": 807,
+  "r5_rule_a_on_row": 0,
+  "r5_rule_b_on_row": 806,
+  "projected_key_fraction_min_median_max": [
+    -0.1036482075718555,
+    0.11468061861705833,
+    0.25325724130505006
+  ],
+  "median_raw_921": [
+    235.0,
+    22.0,
+    227.0
+  ],
+  "median_raw_922": [
+    71.0,
+    5.0,
+    46.0
+  ],
+  "r5_frame_box": [
+    49,
+    52,
+    1488,
+    969
+  ],
+  "new_slice_read": {
+    "kind": "hollow",
+    "hole": [
+      48,
+      48,
+      1390,
+      871
+    ],
+    "run": {
+      "top": [
+        107,
+        1316
+      ],
+      "bottom": [
+        124,
+        1315
+      ],
+      "left": [
+        99,
+        822
+      ],
+      "right": [
+        100,
+        821
+      ]
+    },
+    "rail_interruptions": {
+      "top": [],
+      "bottom": [],
+      "left": [],
+      "right": []
+    },
+    "band_widths": {
+      "top": 48,
+      "bottom": 46,
+      "left": 48,
+      "right": 49
+    },
+    "corners": {
+      "TL": [
+        85,
+        85
+      ],
+      "TR": [
+        86,
+        85
+      ],
+      "BL": [
+        87,
+        86
+      ],
+      "BR": [
+        88,
+        86
+      ]
+    },
+    "corner_sample": [
+      85,
+      85
+    ]
+  },
+  "new_run_and_mirror": [
+    {
+      "check": "4 Hollow middle: key coverage",
+      "value": 99.72457277996787,
+      "line": 99.0,
+      "tolerance": 0.0,
+      "unit": "percent",
+      "verdict": "pass",
+      "details": {
+        "hole_box": [
+          48,
+          48,
+          1390,
+          871
+        ]
+      }
+    },
+    {
+      "check": "4 Plain run: top",
+      "value": 25.1875,
+      "line": 11.333333333333334,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          107,
+          1316
+        ],
+        "pooled_run": [
+          107,
+          1316
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            107,
+            1316
+          ],
+          "grain_hot_Lab": 39.863563537597656,
+          "grain_component_peak_areas_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "compact_area_line_px": 0.0,
+          "compact_p90_Lab_line": 39.863563537597656,
+          "dark_residual_Lstar_line": 9.561537742614746,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 1209,
+        "solid_depth": 49,
+        "broad_median": 2.0012450218200684,
+        "broad_max": 18.16203498840332,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 147,
+        "central_p95_unsmoothed_Lab": 11.888850212097168,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 13.0,
+        "measured_run_px": 1209,
+        "measured_depth_px": 48,
+        "ordered_run_px": 1224,
+        "ordered_depth_px": 108
+      }
+    },
+    {
+      "check": "4 Rail marks: top",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          107,
+          1316
+        ],
+        "grain_hot_Lab": 39.863563537597656,
+        "grain_component_peak_areas_px": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "compact_area_line_px": 0.0,
+        "compact_p90_Lab_line": 39.863563537597656,
+        "dark_residual_Lstar_line": 9.561537742614746,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "4 Plain run: bottom",
+      "value": 25.891304347826086,
+      "line": 11.333333333333334,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          124,
+          1315
+        ],
+        "pooled_run": [
+          124,
+          1315
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            124,
+            1315
+          ],
+          "grain_hot_Lab": 37.53804397583008,
+          "grain_component_peak_areas_px": [
+            0.0,
+            0.0,
+            7.0,
+            4.0,
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            0.0,
+            10.0,
+            0.0,
+            8.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "compact_area_line_px": 12.0,
+          "compact_p90_Lab_line": 68.66836547851562,
+          "dark_residual_Lstar_line": 8.943734169006348,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 1191,
+        "solid_depth": 47,
+        "broad_median": 1.8750741481781006,
+        "broad_max": 19.568038940429688,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 135,
+        "central_p95_unsmoothed_Lab": 14.360633850097656,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 13.0,
+        "measured_run_px": 1191,
+        "measured_depth_px": 46,
+        "ordered_run_px": 1224,
+        "ordered_depth_px": 108
+      }
+    },
+    {
+      "check": "4 Rail marks: bottom",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          124,
+          1315
+        ],
+        "grain_hot_Lab": 37.53804397583008,
+        "grain_component_peak_areas_px": [
+          0.0,
+          0.0,
+          7.0,
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0,
+          0.0,
+          10.0,
+          0.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0
+        ],
+        "compact_area_line_px": 12.0,
+        "compact_p90_Lab_line": 68.66836547851562,
+        "dark_residual_Lstar_line": 8.943734169006348,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "4 Plain run: left",
+      "value": 15.0625,
+      "line": 6.592592592592593,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          99,
+          822
+        ],
+        "pooled_run": [
+          99,
+          822
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            99,
+            822
+          ],
+          "grain_hot_Lab": 41.827552795410156,
+          "grain_component_peak_areas_px": [
+            2.0,
+            92.0,
+            8.0,
+            10.0,
+            9.0,
+            8.0,
+            15.0,
+            0.0,
+            0.0,
+            10.0,
+            0.0,
+            28.0,
+            8.0,
+            5.0,
+            0.0
+          ],
+          "compact_area_line_px": 30.0,
+          "compact_p90_Lab_line": 66.18867874145508,
+          "dark_residual_Lstar_line": 9.413559913635254,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 723,
+        "solid_depth": 49,
+        "broad_median": 2.241888999938965,
+        "broad_max": 30.420652389526367,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 91,
+        "central_p95_unsmoothed_Lab": 15.276989936828613,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 13.0,
+        "measured_run_px": 723,
+        "measured_depth_px": 48,
+        "ordered_run_px": 712,
+        "ordered_depth_px": 108
+      }
+    },
+    {
+      "check": "4 Rail marks: left",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          99,
+          822
+        ],
+        "grain_hot_Lab": 41.827552795410156,
+        "grain_component_peak_areas_px": [
+          2.0,
+          92.0,
+          8.0,
+          10.0,
+          9.0,
+          8.0,
+          15.0,
+          0.0,
+          0.0,
+          10.0,
+          0.0,
+          28.0,
+          8.0,
+          5.0,
+          0.0
+        ],
+        "compact_area_line_px": 30.0,
+        "compact_p90_Lab_line": 66.18867874145508,
+        "dark_residual_Lstar_line": 9.413559913635254,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "4 Plain run: right",
+      "value": 14.714285714285714,
+      "line": 6.592592592592593,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          100,
+          821
+        ],
+        "pooled_run": [
+          100,
+          821
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            100,
+            821
+          ],
+          "grain_hot_Lab": 44.27458190917969,
+          "grain_component_peak_areas_px": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          "compact_area_line_px": 0.0,
+          "compact_p90_Lab_line": 64.99660968780518,
+          "dark_residual_Lstar_line": 8.913040161132812,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 721,
+        "solid_depth": 50,
+        "broad_median": 2.336333751678467,
+        "broad_max": 28.652873992919922,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 81,
+        "central_p95_unsmoothed_Lab": 13.195526123046875,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 13.0,
+        "measured_run_px": 721,
+        "measured_depth_px": 49,
+        "ordered_run_px": 712,
+        "ordered_depth_px": 108
+      }
+    },
+    {
+      "check": "4 Rail marks: right",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          100,
+          821
+        ],
+        "grain_hot_Lab": 44.27458190917969,
+        "grain_component_peak_areas_px": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "compact_area_line_px": 0.0,
+        "compact_p90_Lab_line": 64.99660968780518,
+        "dark_residual_Lstar_line": 8.913040161132812,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "5 Mirror: painted corner acceptance",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": "UNKNOWN",
+      "details": {
+        "proposal": "PROPOSAL: read four true corner crops at 1:1 using the inner-hole bevel endpoints; do not treat rails in the inferred cap crops as parts of the corner. Record shape, low-pass p90 and depth delta. The cap line is not a validated colour threshold for four differently lit corners. On painted frames the acceptance verdict remains UNKNOWN pending the lead and Planner's 1:1 look and a real known-bad corner comparator.",
+        "corner_dimensions": [
+          [
+            85,
+            85
+          ],
+          [
+            86,
+            85
+          ],
+          [
+            87,
+            86
+          ],
+          [
+            88,
+            86
+          ]
+        ],
+        "common_crop_px": [
+          85,
+          85
+        ],
+        "endpoint_method": "first three consecutive open pixels at each inner-hole extreme",
+        "measured_lowpass_p90_Lab": 46.56266403198242,
+        "measured_alpha_mismatch_pct": 2.900302114803625,
+        "measured_endpoint_delta_over_band": 0.06521739130434782
+      }
+    }
+  ],
+  "new_check11": {
+    "check": "11 Cap/run join at phone size",
+    "verdict": "fail",
+    "value": 12.25357909641305,
+    "line": "\u22642",
+    "tolerance": 0,
+    "unit": "CIE76 dE",
+    "details": {
+      "proposal": "PROPOSAL \u00a76 check 11: 3 px/pt; middle half split into three bands; successive column means within \u00b12 pt of each join must be \u22642 CIE76 dE.",
+      "tests": [
+        {
+          "use": "361x758pt_top",
+          "cap_px": [
+            87,
+            88
+          ],
+          "bands": [
+            {
+              "join": 77,
+              "bands": [
+                {
+                  "max_dE": 8.214371643457191,
+                  "columns": [
+                    76,
+                    77
+                  ],
+                  "rows": [
+                    18,
+                    31
+                  ]
+                },
+                {
+                  "max_dE": 12.25357909641305,
+                  "columns": [
+                    71,
+                    72
+                  ],
+                  "rows": [
+                    31,
+                    44
+                  ]
+                },
+                null
+              ]
+            },
+            {
+              "join": 1005,
+              "bands": [
+                {
+                  "max_dE": 7.267868981158066,
+                  "columns": [
+                    1004,
+                    1005
+                  ],
+                  "rows": [
+                    18,
+                    31
+                  ]
+                },
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "use": "361x758pt_bottom",
+          "cap_px": [
+            87,
+            88
+          ],
+          "bands": [
+            {
+              "join": 77,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 4.917485818304565,
+                  "columns": [
+                    81,
+                    82
+                  ],
+                  "rows": [
+                    45,
+                    57
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 1005,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 10.327326801704674,
+                  "columns": [
+                    1004,
+                    1005
+                  ],
+                  "rows": [
+                    45,
+                    57
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use": "361x758pt_left",
+          "cap_px": [
+            85,
+            86
+          ],
+          "bands": [
+            {
+              "join": 75,
+              "bands": [
+                {
+                  "max_dE": 4.409630684151173,
+                  "columns": [
+                    72,
+                    73
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                null,
+                null
+              ]
+            },
+            {
+              "join": 2198,
+              "bands": [
+                {
+                  "max_dE": 7.572141328238549,
+                  "columns": [
+                    2197,
+                    2198
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "use": "361x758pt_right",
+          "cap_px": [
+            85,
+            86
+          ],
+          "bands": [
+            {
+              "join": 75,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 5.043492595970896,
+                  "columns": [
+                    72,
+                    73
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 2198,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 10.885971512629181,
+                  "columns": [
+                    2197,
+                    2198
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use": "734x357pt_top",
+          "cap_px": [
+            87,
+            88
+          ],
+          "bands": [
+            {
+              "join": 77,
+              "bands": [
+                {
+                  "max_dE": 5.847938570468559,
+                  "columns": [
+                    76,
+                    77
+                  ],
+                  "rows": [
+                    18,
+                    31
+                  ]
+                },
+                {
+                  "max_dE": 12.25357909641305,
+                  "columns": [
+                    71,
+                    72
+                  ],
+                  "rows": [
+                    31,
+                    44
+                  ]
+                },
+                null
+              ]
+            },
+            {
+              "join": 2124,
+              "bands": [
+                {
+                  "max_dE": 8.023548943979234,
+                  "columns": [
+                    2123,
+                    2124
+                  ],
+                  "rows": [
+                    18,
+                    31
+                  ]
+                },
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "use": "734x357pt_bottom",
+          "cap_px": [
+            87,
+            88
+          ],
+          "bands": [
+            {
+              "join": 77,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 5.000886166377237,
+                  "columns": [
+                    83,
+                    84
+                  ],
+                  "rows": [
+                    45,
+                    57
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 2124,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 4.86670550917122,
+                  "columns": [
+                    2118,
+                    2119
+                  ],
+                  "rows": [
+                    45,
+                    57
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "use": "734x357pt_left",
+          "cap_px": [
+            85,
+            86
+          ],
+          "bands": [
+            {
+              "join": 75,
+              "bands": [
+                {
+                  "max_dE": 4.409630684151173,
+                  "columns": [
+                    72,
+                    73
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                null,
+                null
+              ]
+            },
+            {
+              "join": 995,
+              "bands": [
+                {
+                  "max_dE": 6.34848984093271,
+                  "columns": [
+                    997,
+                    998
+                  ],
+                  "rows": [
+                    19,
+                    32
+                  ]
+                },
+                null,
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "use": "734x357pt_right",
+          "cap_px": [
+            85,
+            86
+          ],
+          "bands": [
+            {
+              "join": 75,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 6.012393628134105,
+                  "columns": [
+                    74,
+                    75
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            },
+            {
+              "join": 995,
+              "bands": [
+                null,
+                null,
+                {
+                  "max_dE": 7.5755734122284055,
+                  "columns": [
+                    994,
+                    995
+                  ],
+                  "rows": [
+                    45,
+                    58
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        "Narrowest frame phone box absent from order/layouts; 25 pt rail depth is a PROPOSAL."
+      ],
+      "fit": "own center crop or mirror-repeat at 3 px/pt, never stretch; frame edges from measured bevel bounds"
+    }
+  },
+  "status": "Separate instructed choke; not the r5 cut or an approval."
+}

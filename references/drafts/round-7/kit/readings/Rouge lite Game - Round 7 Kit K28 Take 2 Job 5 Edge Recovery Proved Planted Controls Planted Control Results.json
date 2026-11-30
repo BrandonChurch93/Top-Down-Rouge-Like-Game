@@ -1,0 +1,180 @@
+[
+  {
+    "control": "Clean piece",
+    "planted": 0,
+    "expected_remaining": 0,
+    "check3": "PASS",
+    "recovered": 0,
+    "deepest_recovered_px": null,
+    "remaining_failing": 0,
+    "deeper_than_2_px": 0,
+    "eligible_without_donor": 0,
+    "fitted_alpha_px": 0,
+    "alpha_lowered_px": 0,
+    "alpha_preserved_px": 0,
+    "greatest_alpha_drop_u8": 0,
+    "farthest_donor_px": null,
+    "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+    "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+  },
+  {
+    "control": "One pixel ring",
+    "planted": 300,
+    "expected_remaining": 0,
+    "check3": "PASS",
+    "recovered": 300,
+    "deepest_recovered_px": 1.0,
+    "remaining_failing": 0,
+    "deeper_than_2_px": 0,
+    "eligible_without_donor": 0,
+    "fitted_alpha_px": 300,
+    "alpha_lowered_px": 300,
+    "alpha_preserved_px": 0,
+    "greatest_alpha_drop_u8": 180,
+    "farthest_donor_px": 1.4142135623730951,
+    "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+    "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+  },
+  {
+    "control": "Two pixel ring",
+    "planted": 592,
+    "expected_remaining": 0,
+    "check3": "PASS",
+    "recovered": 592,
+    "deepest_recovered_px": 2.0,
+    "remaining_failing": 0,
+    "deeper_than_2_px": 0,
+    "eligible_without_donor": 0,
+    "fitted_alpha_px": 592,
+    "alpha_lowered_px": 592,
+    "alpha_preserved_px": 0,
+    "greatest_alpha_drop_u8": 180,
+    "farthest_donor_px": 2.8284271247461903,
+    "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+    "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+  },
+  {
+    "control": "Two pixel ring around a hole",
+    "planted": 852,
+    "expected_remaining": 0,
+    "check3": "PASS",
+    "recovered": 852,
+    "deepest_recovered_px": 2.0,
+    "remaining_failing": 0,
+    "deeper_than_2_px": 0,
+    "eligible_without_donor": 0,
+    "fitted_alpha_px": 852,
+    "alpha_lowered_px": 852,
+    "alpha_preserved_px": 0,
+    "greatest_alpha_drop_u8": 180,
+    "farthest_donor_px": 2.8284271247461903,
+    "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+    "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+  },
+  {
+    "control": "Four pixels inside",
+    "planted": 10,
+    "expected_remaining": 10,
+    "check3": "FAIL",
+    "recovered": 0,
+    "deepest_recovered_px": null,
+    "remaining_failing": 10,
+    "deeper_than_2_px": 10,
+    "eligible_without_donor": 0,
+    "fitted_alpha_px": 0,
+    "alpha_lowered_px": 0,
+    "alpha_preserved_px": 0,
+    "greatest_alpha_drop_u8": 0,
+    "farthest_donor_px": null,
+    "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+    "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+  },
+  {
+    "control": "Full cut four-pixel patch",
+    "switch": false,
+    "check3": {
+      "check": "3 Fringe: visible pixels in key hue",
+      "value": 10,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "fail",
+      "details": {
+        "radius_deg": 18,
+        "min_saturation": 0.55,
+        "min_value": 0.3,
+        "solved": 0,
+        "ambiguous": 10,
+        "alpha_px": 0,
+        "max_recompose_channel_error": 0.0,
+        "measured_key_rgb": [
+          255,
+          0,
+          255
+        ],
+        "edge_residual_tol": 8.0,
+        "dark_key": {
+          "proposal": "PROPOSAL: extend the existing \u00b118\u00b0 key-hue, S\u2265.55 check below the old V=.30 floor only within 4 px of the alpha contour, including inner holes. Ignore V<8/255 where hue is quantized. Recover flagged edge RGB from the nearest solid non-key contour neighbor, within 8 px, keeping alpha and all other samples unchanged; any candidate left visible fails at 0. Interior matching color is untouched.",
+          "dark_before": 0,
+          "dark_opaque_before": 0,
+          "dark_after": 0,
+          "dark_recovered": 0,
+          "dark_core_kept": 0,
+          "median_dark_before_rgb": null
+        },
+        "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+      }
+    }
+  },
+  {
+    "control": "Full cut four-pixel patch",
+    "switch": true,
+    "check3": {
+      "check": "3 Fringe: visible pixels in key hue",
+      "value": 10,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "pixels",
+      "verdict": "fail",
+      "details": {
+        "radius_deg": 18,
+        "min_saturation": 0.55,
+        "min_value": 0.3,
+        "solved": 0,
+        "ambiguous": 10,
+        "alpha_px": 0,
+        "max_recompose_channel_error": 0.0,
+        "measured_key_rgb": [
+          255,
+          0,
+          255
+        ],
+        "edge_residual_tol": 8.0,
+        "dark_key": {
+          "proposal": "PROPOSAL: extend the existing \u00b118\u00b0 key-hue, S\u2265.55 check below the old V=.30 floor only within 4 px of the alpha contour, including inner holes. Ignore V<8/255 where hue is quantized. Recover flagged edge RGB from the nearest solid non-key contour neighbor, within 8 px, keeping alpha and all other samples unchanged; any candidate left visible fails at 0. Interior matching color is untouched.",
+          "dark_before": 0,
+          "dark_opaque_before": 0,
+          "dark_after": 0,
+          "dark_recovered": 0,
+          "dark_core_kept": 0,
+          "median_dark_before_rgb": null
+        },
+        "edge_key_recovery": {
+          "recovered": 0,
+          "deepest_recovered_px": null,
+          "remaining_failing": 10,
+          "deeper_than_2_px": 10,
+          "eligible_without_donor": 0,
+          "fitted_alpha_px": 0,
+          "alpha_lowered_px": 0,
+          "alpha_preserved_px": 0,
+          "greatest_alpha_drop_u8": 0,
+          "farthest_donor_px": null,
+          "distance": "Euclidean distance to nearest transparent sample; padded at outer edge; holes are included",
+          "alpha_rule": "Raw = key + coverage \u00d7 (nearest solid RGB \u2212 key), fit residual \u22642 RGB levels; alpha never raised; preserve existing alpha for an ambiguous fit"
+        },
+        "proposal": "PROPOSAL: fringe band uses measured key hue +/-18 deg with S>=0.55 and V>=0.3 so neon key spill fails at 0 px while dark iron and dull purple body tones survive."
+      }
+    }
+  }
+]

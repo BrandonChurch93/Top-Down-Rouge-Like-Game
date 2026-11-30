@@ -1,0 +1,72 @@
+{
+  "plate.stat.plate": {
+    "measured_caps": [
+      96,
+      96
+    ],
+    "cases": [
+      {
+        "use": "upright-max-313x53",
+        "size_pt": [
+          313,
+          53
+        ],
+        "verdict": "FAIL",
+        "peak": 2.4065362856473826,
+        "observed_peak_including_incomplete_bands": 2.4065362856473826
+      },
+      {
+        "use": "sideways-max-360x48",
+        "size_pt": [
+          360,
+          48
+        ],
+        "verdict": "FAIL",
+        "peak": 3.7087562144592328,
+        "observed_peak_including_incomplete_bands": 3.7087562144592328
+      }
+    ],
+    "limited_check11": "FAIL",
+    "unknown": "Both phone minima are unknown.",
+    "frozen_verdict_unchanged": true
+  },
+  "chip.unselected": {
+    "measured_caps": [
+      74,
+      75
+    ],
+    "cases": [
+      {
+        "use": "both-min-56x32",
+        "size_pt": [
+          56,
+          32
+        ],
+        "verdict": "FAIL",
+        "peak": 18.6920852738096,
+        "observed_peak_including_incomplete_bands": 18.6920852738096
+      }
+    ],
+    "limited_check11": "FAIL",
+    "unknown": "Both phone maxima are unknown.",
+    "frozen_verdict_unchanged": true
+  },
+  "chip.selected": {
+    "measured_caps": null,
+    "cases": [
+      {
+        "use": "both-min-56x32",
+        "size_pt": [
+          56,
+          32
+        ],
+        "verdict": "UNKNOWN",
+        "peak": null,
+        "observed_peak_including_incomplete_bands": null
+      }
+    ],
+    "limited_check11": "UNKNOWN",
+    "unknown": "Both phone maxima are unknown; no measured native cap endpoints.",
+    "frozen_verdict_unchanged": true
+  }
+}

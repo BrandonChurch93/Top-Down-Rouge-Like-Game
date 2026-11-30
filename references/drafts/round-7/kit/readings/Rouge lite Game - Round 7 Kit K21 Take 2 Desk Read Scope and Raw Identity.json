@@ -1,0 +1,42 @@
+{
+  "label": "K21-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.cosmetic:frame_1": [
+      77,
+      110,
+      797,
+      830
+    ],
+    "card.frame.cosmetic:frame_2": [
+      875,
+      110,
+      1595,
+      830
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K21 Take 2 Raw - 1672x941.png",
+  "sha256": "9aa5bf118b3da30da0d9c849a11904b4c328a0d88832ff1f430d5bb93ea8a901",
+  "selection": [
+    "card.frame.cosmetic:frame_1",
+    "card.frame.cosmetic:frame_2"
+  ],
+  "full_sheet_cutter_binding": [
+    "card.frame.cosmetic:frame_1",
+    "card.frame.cosmetic:frame_2"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

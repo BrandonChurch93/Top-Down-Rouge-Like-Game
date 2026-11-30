@@ -1,0 +1,2495 @@
+[
+  {
+    "use": "upright_phone 120x56",
+    "scope": "STATED narrow",
+    "dimensions_px": [
+      360,
+      168
+    ],
+    "cap_run_bounds": [
+      102,
+      236
+    ],
+    "rim_face_y_px": [
+      25,
+      142
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 3.408487403452306,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.2732058776351716,
+                "columns": [
+                  98,
+                  99
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 2.4551567773840945,
+                "columns": [
+                  107,
+                  108
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 1.5863606918358164,
+                "columns": [
+                  100,
+                  101
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 236,
+            "bands": [
+              {
+                "max_dE": 1.81577204252616,
+                "columns": [
+                  230,
+                  231
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 3.408487403452306,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 2.0060448360778644,
+                "columns": [
+                  230,
+                  231
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 3.4537601470947266
+      },
+      "K04 Iron Field": {
+        "peak": 16.630813129771315,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (89 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.9358365011602303,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 11.427455392034279,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 9.222751612223375,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 236,
+            "bands": [
+              {
+                "max_dE": 8.69088690864837,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 16.630813129771315,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 9.001236734725124,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 15670,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 13.72728191144919,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (89 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.670629972248475,
+                "columns": [
+                  107,
+                  108
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 9.069383483232036,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 5.730726260584748,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 236,
+            "bands": [
+              {
+                "max_dE": 3.2264864735021295,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 13.72728191144919,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 10.23517838566808,
+                "columns": [
+                  235,
+                  236
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 15674,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "upright_phone 361x56",
+    "scope": "STATED wide / Buy",
+    "dimensions_px": [
+      1083,
+      168
+    ],
+    "cap_run_bounds": [
+      102,
+      959
+    ],
+    "rim_face_y_px": [
+      25,
+      142
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 3.408487403452306,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.2732058776351716,
+                "columns": [
+                  98,
+                  99
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 2.4551567773840945,
+                "columns": [
+                  107,
+                  108
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 1.5863606918358164,
+                "columns": [
+                  100,
+                  101
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 959,
+            "bands": [
+              {
+                "max_dE": 1.81577204252616,
+                "columns": [
+                  953,
+                  954
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 3.408487403452306,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 2.0060448360778644,
+                "columns": [
+                  953,
+                  954
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 0.6069448590278625
+      },
+      "K04 Iron Field": {
+        "peak": 17.73518903822804,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (571 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.5954986415921315,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 9.89863153898911,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 8.645033365594983,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 959,
+            "bands": [
+              {
+                "max_dE": 8.74349196165775,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 17.73518903822804,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 9.195136279180515,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 100224,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 14.772240612079218,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (571 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 12.200762347780246,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 14.772240612079218,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 11.655175473074229,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 959,
+            "bands": [
+              {
+                "max_dE": 3.261737473627687,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 12.61439439022145,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 11.29629499451244,
+                "columns": [
+                  958,
+                  959
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 100257,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "sideways_phone 120x52",
+    "scope": "STATED narrow",
+    "dimensions_px": [
+      360,
+      156
+    ],
+    "cap_run_bounds": [
+      94,
+      245
+    ],
+    "rim_face_y_px": [
+      23,
+      132
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 3.60972644639319,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 2.207102845874352,
+                "columns": [
+                  90,
+                  91
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 2.6960226774880955,
+                "columns": [
+                  99,
+                  100
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 1.7326366622768317,
+                "columns": [
+                  92,
+                  93
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 245,
+            "bands": [
+              {
+                "max_dE": 1.7884118071844497,
+                "columns": [
+                  243,
+                  244
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 3.60972644639319,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 2.7675292306763524,
+                "columns": [
+                  239,
+                  240
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 2.9720468521118164
+      },
+      "K04 Iron Field": {
+        "peak": 17.54933044858669,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (101 by 73 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 2.207102845874352,
+                "columns": [
+                  90,
+                  91
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 11.518909135245197,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 9.651110071861995,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 245,
+            "bands": [
+              {
+                "max_dE": 9.706952538160438,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 17.54933044858669,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 9.570060324265327,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 16453,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 17.864882283160455,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (101 by 73 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 5.1429869562842265,
+                "columns": [
+                  97,
+                  98
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 7.541240014067054,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 3.6114619383839113,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 245,
+            "bands": [
+              {
+                "max_dE": 5.0834926547478485,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 17.864882283160455,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 12.596142533967692,
+                "columns": [
+                  244,
+                  245
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 16454,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "sideways_phone 272x52",
+    "scope": "STATED wide",
+    "dimensions_px": [
+      816,
+      156
+    ],
+    "cap_run_bounds": [
+      94,
+      701
+    ],
+    "rim_face_y_px": [
+      23,
+      132
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 3.60972644639319,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 2.207102845874352,
+                "columns": [
+                  90,
+                  91
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 2.6960226774880955,
+                "columns": [
+                  99,
+                  100
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 1.7326366622768317,
+                "columns": [
+                  92,
+                  93
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 701,
+            "bands": [
+              {
+                "max_dE": 1.7884118071844497,
+                "columns": [
+                  699,
+                  700
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 3.60972644639319,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 2.756513313189243,
+                "columns": [
+                  695,
+                  696
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 0.968931257724762
+      },
+      "K04 Iron Field": {
+        "peak": 18.290507518348708,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (405 by 73 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 2.207102845874352,
+                "columns": [
+                  90,
+                  91
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 9.401824323150823,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 8.12590893053526,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 701,
+            "bands": [
+              {
+                "max_dE": 7.338582092688005,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 18.290507518348708,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 8.50414358568069,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 66141,
+        "mean_tone_shift": 0.5177872776985168
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 22.873602667816996,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (405 by 73 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 94,
+            "bands": [
+              {
+                "max_dE": 15.252122517301439,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 16.618863964062076,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 22.873602667816996,
+                "columns": [
+                  93,
+                  94
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          },
+          {
+            "join": 701,
+            "bands": [
+              {
+                "max_dE": 9.170518459894765,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  39,
+                  65
+                ]
+              },
+              {
+                "max_dE": 20.361735889596165,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  65,
+                  91
+                ]
+              },
+              {
+                "max_dE": 17.39526659140388,
+                "columns": [
+                  700,
+                  701
+                ],
+                "rows": [
+                  91,
+                  117
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 66159,
+        "mean_tone_shift": 0.6044050455093384
+      }
+    }
+  },
+  {
+    "use": "sideways_phone 272x56",
+    "scope": "STATED Buy exception",
+    "dimensions_px": [
+      816,
+      168
+    ],
+    "cap_run_bounds": [
+      102,
+      692
+    ],
+    "rim_face_y_px": [
+      25,
+      142
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 3.408487403452306,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.2732058776351716,
+                "columns": [
+                  98,
+                  99
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 2.4551567773840945,
+                "columns": [
+                  107,
+                  108
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 1.5863606918358164,
+                "columns": [
+                  100,
+                  101
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 692,
+            "bands": [
+              {
+                "max_dE": 1.81577204252616,
+                "columns": [
+                  686,
+                  687
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 3.408487403452306,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 2.0060448360778644,
+                "columns": [
+                  686,
+                  687
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 0.575391411781311
+      },
+      "K04 Iron Field": {
+        "peak": 18.590178254811665,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (393 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 2.2732058776351716,
+                "columns": [
+                  98,
+                  99
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 9.781314526049284,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 7.565093788519087,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 692,
+            "bands": [
+              {
+                "max_dE": 9.322699610244882,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 18.590178254811665,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 8.918089507042916,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 69011,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 18.379025079146164,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (393 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 102,
+            "bands": [
+              {
+                "max_dE": 14.036705480865516,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 16.16711341616314,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 15.743229141814393,
+                "columns": [
+                  101,
+                  102
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          },
+          {
+            "join": 692,
+            "bands": [
+              {
+                "max_dE": 10.556481181390717,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  42,
+                  70
+                ]
+              },
+              {
+                "max_dE": 14.066973909341227,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  70,
+                  98
+                ]
+              },
+              {
+                "max_dE": 18.379025079146164,
+                "columns": [
+                  691,
+                  692
+                ],
+                "rows": [
+                  98,
+                  126
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 69022,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "ipad 120x56",
+    "scope": "STATED narrow",
+    "dimensions_px": [
+      240,
+      112
+    ],
+    "cap_run_bounds": [
+      68,
+      158
+    ],
+    "rim_face_y_px": [
+      17,
+      95
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 4.135168558536267,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.2013336246923356,
+                "columns": [
+                  65,
+                  66
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 3.0402175965751703,
+                "columns": [
+                  71,
+                  72
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 2.5678079514634278,
+                "columns": [
+                  66,
+                  67
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 158,
+            "bands": [
+              {
+                "max_dE": 1.8371493902161902,
+                "columns": [
+                  154,
+                  155
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 4.135168558536267,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 3.475385222593186,
+                "columns": [
+                  153,
+                  154
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 3.4537601470947266
+      },
+      "K04 Iron Field": {
+        "peak": 17.26286324110338,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (90 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.2013336246923356,
+                "columns": [
+                  65,
+                  66
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 11.862214161862115,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 9.232880415566166,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 158,
+            "bands": [
+              {
+                "max_dE": 10.766654436425863,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 17.26286324110338,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 9.1562933956348,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 7017,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 17.258810383242825,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (90 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.7349447830539484,
+                "columns": [
+                  74,
+                  75
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 9.8317931148523,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 5.8053532625492075,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 158,
+            "bands": [
+              {
+                "max_dE": 5.494443393509267,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 17.258810383242825,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 13.09734515924852,
+                "columns": [
+                  157,
+                  158
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 7017,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "ipad 400x56",
+    "scope": "PROPOSAL wide",
+    "dimensions_px": [
+      800,
+      112
+    ],
+    "cap_run_bounds": [
+      68,
+      718
+    ],
+    "rim_face_y_px": [
+      17,
+      95
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 4.135168558536267,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.2013336246923356,
+                "columns": [
+                  65,
+                  66
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 3.0402175965751703,
+                "columns": [
+                  71,
+                  72
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 2.5678079514634278,
+                "columns": [
+                  66,
+                  67
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 718,
+            "bands": [
+              {
+                "max_dE": 1.8371493902161902,
+                "columns": [
+                  714,
+                  715
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 4.135168558536267,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 3.475385222593186,
+                "columns": [
+                  713,
+                  714
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 0.6069448590278625
+      },
+      "K04 Iron Field": {
+        "peak": 18.711907644297263,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (650 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.2013336246923356,
+                "columns": [
+                  65,
+                  66
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 10.181490858622732,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 6.503188192508154,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 718,
+            "bands": [
+              {
+                "max_dE": 9.567818399644034,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 18.711907644297263,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 9.696088125688975,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 50670,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 16.25574855153379,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (650 by 78 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 68,
+            "bands": [
+              {
+                "max_dE": 3.474794803118304,
+                "columns": [
+                  69,
+                  70
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 5.834518334017954,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 12.91746199728176,
+                "columns": [
+                  67,
+                  68
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          },
+          {
+            "join": 718,
+            "bands": [
+              {
+                "max_dE": 5.59353070071332,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  28,
+                  47
+                ]
+              },
+              {
+                "max_dE": 14.940293922795872,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  47,
+                  66
+                ]
+              },
+              {
+                "max_dE": 16.25574855153379,
+                "columns": [
+                  717,
+                  718
+                ],
+                "rows": [
+                  66,
+                  84
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 50691,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "computer 168x78",
+    "scope": "STATED narrow",
+    "dimensions_px": [
+      168,
+      78
+    ],
+    "cap_run_bounds": [
+      47,
+      111
+    ],
+    "rim_face_y_px": [
+      12,
+      66
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 5.249604778751949,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 2.9486356254941066,
+                "columns": [
+                  42,
+                  43
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 3.090894231895908,
+                "columns": [
+                  49,
+                  50
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 3.1184486347233444,
+                "columns": [
+                  53,
+                  54
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 111,
+            "bands": [
+              {
+                "max_dE": 1.9116924827984052,
+                "columns": [
+                  116,
+                  117
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 5.249604778751949,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 5.062381702351797,
+                "columns": [
+                  116,
+                  117
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 3.4537601470947266
+      },
+      "K04 Iron Field": {
+        "peak": 18.31859703282039,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (128 by 108 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 2.9486356254941066,
+                "columns": [
+                  42,
+                  43
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 9.93983585631399,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 9.768474052658208,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 111,
+            "bands": [
+              {
+                "max_dE": 9.750046848306255,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 18.31859703282039,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 7.775821619408437,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 3454,
+        "mean_tone_shift": 0.629347562789917
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 12.897413935884234,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (128 by 108 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 10.166331620035951,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 9.504048187533634,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 10.516182895802581,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 111,
+            "bands": [
+              {
+                "max_dE": 8.036769363476083,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 12.897413935884234,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 6.526940268755042,
+                "columns": [
+                  110,
+                  111
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 3456,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  },
+  {
+    "use": "computer 560x78",
+    "scope": "PROPOSAL wide",
+    "dimensions_px": [
+      560,
+      78
+    ],
+    "cap_run_bounds": [
+      47,
+      503
+    ],
+    "rim_face_y_px": [
+      12,
+      66
+    ],
+    "lays": {
+      "Own Run": {
+        "peak": 5.249604778751949,
+        "check11": "FAIL",
+        "field": [],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 2.9486356254941066,
+                "columns": [
+                  42,
+                  43
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 3.090894231895908,
+                "columns": [
+                  49,
+                  50
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 3.1184486347233444,
+                "columns": [
+                  53,
+                  54
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 503,
+            "bands": [
+              {
+                "max_dE": 1.9116924827984052,
+                "columns": [
+                  508,
+                  509
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 5.249604778751949,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 5.062381702351797,
+                "columns": [
+                  508,
+                  509
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 0,
+        "mean_tone_shift": 0.6069448590278625
+      },
+      "K04 Iron Field": {
+        "peak": 15.539498477156354,
+        "check11": "FAIL",
+        "field": [
+          "K04 Iron Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from floor.iron (912 by 108 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 2.9486356254941066,
+                "columns": [
+                  42,
+                  43
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 9.316035749702062,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 9.91439028054746,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 503,
+            "bands": [
+              {
+                "max_dE": 9.759424403953922,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 15.539498477156354,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 8.022268640502837,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 24604,
+        "mean_tone_shift": 1.0334303379058838
+      },
+      "K28 Gold Leaf Field": {
+        "peak": 11.97807421555846,
+        "check11": "FAIL",
+        "field": [
+          "K28 Gold Leaf Field: way 2: face between rim lines (37 px top, 39 px bottom of 258) cropped from fill.goldleaf (912 by 108 px of it), brought to the face's mean #ea961c"
+        ],
+        "band_windows": [
+          {
+            "join": 47,
+            "bands": [
+              {
+                "max_dE": 11.97807421555846,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 11.630809730516814,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 11.946362124731055,
+                "columns": [
+                  46,
+                  47
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          },
+          {
+            "join": 503,
+            "bands": [
+              {
+                "max_dE": 11.898942776705045,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  19,
+                  32
+                ]
+              },
+              {
+                "max_dE": 5.245370097631249,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  32,
+                  45
+                ]
+              },
+              {
+                "max_dE": 8.723914317367823,
+                "columns": [
+                  502,
+                  503
+                ],
+                "rows": [
+                  45,
+                  58
+                ]
+              }
+            ]
+          }
+        ],
+        "changed_pixels": 24621,
+        "mean_tone_shift": 0.4054395854473114
+      }
+    }
+  }
+]

@@ -1,0 +1,683 @@
+{
+  "source_sha256": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+  "field": {
+    "fill.goldleaf": {
+      "path": "cutter_r5_work/Runs/K28 t2/R5 Cut/fill.goldleaf.webp",
+      "sha256": "f9980227a4dbe2ae194d72a0892e9e3c63ca4bd86be4d16cbb2b4c2bcce04ae9",
+      "strength": 0.35
+    }
+  },
+  "cuts": {
+    "Left Tip": [
+      0,
+      104
+    ],
+    "Left Bar": [
+      104,
+      596
+    ],
+    "Centre Diamond and Shoulders": [
+      596,
+      797
+    ],
+    "Right Bar": [
+      797,
+      1289
+    ],
+    "Right Tip": [
+      1289,
+      1393
+    ]
+  },
+  "use": [
+    {
+      "use": [
+        "Phone Upright",
+        329,
+        18,
+        3
+      ],
+      "joins": [
+        {
+          "join": "left tip",
+          "boundary_px": 27,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.5655362748736903,
+            "p95": 2.9447162752147507,
+            "greatest": 3.3087988558060863
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.5966525854207871,
+            "p95": 1.5966525854207871,
+            "greatest": 1.5966525854207871
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": null
+        },
+        {
+          "join": "left diamond",
+          "boundary_px": 468,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.350919562625705,
+            "p95": 4.958340805957724,
+            "greatest": 5.408967555992187
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 3.5330942649231014,
+            "p95": 3.5330942649231014,
+            "greatest": 3.5330942649231014
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": 5.498308641781411
+        },
+        {
+          "join": "right diamond",
+          "boundary_px": 519,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.4489655623403048,
+            "p95": 7.199514562145727,
+            "greatest": 7.6792652686273
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.3618623435426473,
+            "p95": 1.3618623435426473,
+            "greatest": 1.3618623435426473
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": 5.489709917963951
+        },
+        {
+          "join": "right tip",
+          "boundary_px": 960,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 2.287939286119313,
+            "p95": 3.2264127057901093,
+            "greatest": 3.269476351928439
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 2.6523840880412646,
+            "p95": 2.6523840880412646,
+            "greatest": 2.6523840880412646
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": null
+        }
+      ],
+      "notes": [
+        "divider: way 3: the run (147 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35",
+        "divider: way 3: the run (147 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+      ]
+    },
+    {
+      "use": [
+        "Phone Sideways",
+        400,
+        18,
+        3
+      ],
+      "joins": [
+        {
+          "join": "left tip",
+          "boundary_px": 27,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.0699837729747688,
+            "p95": 2.9447162752147507,
+            "greatest": 3.3087988558060863
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.688187173264735,
+            "p95": 1.688187173264735,
+            "greatest": 1.688187173264735
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": null
+        },
+        {
+          "join": "left diamond",
+          "boundary_px": 574,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.029061303556197,
+            "p95": 4.958340805957724,
+            "greatest": 5.408967555992187
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.6285315249539098,
+            "p95": 1.6285315249539098,
+            "greatest": 1.6285315249539098
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": 5.498308641781411
+        },
+        {
+          "join": "right diamond",
+          "boundary_px": 625,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.068121165813144,
+            "p95": 7.199514562145727,
+            "greatest": 7.6792652686273
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.867434435219334,
+            "p95": 1.867434435219334,
+            "greatest": 1.867434435219334
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": 5.489709917963951
+        },
+        {
+          "join": "right tip",
+          "boundary_px": 1173,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 2.196637213619982,
+            "p95": 3.2264127057901093,
+            "greatest": 3.269476351928439
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 2.196637213619982,
+            "p95": 2.196637213619982,
+            "greatest": 2.196637213619982
+          },
+          "narrow_rows": [
+            24,
+            30
+          ],
+          "worst_observed": null
+        }
+      ],
+      "notes": [
+        "divider: way 3: the run (182 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35",
+        "divider: way 3: the run (183 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+      ]
+    },
+    {
+      "use": [
+        "iPad Reference",
+        480,
+        20,
+        2
+      ],
+      "joins": [
+        {
+          "join": "left tip",
+          "boundary_px": 20,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.2208637650649432,
+            "p95": 3.7717685239948544,
+            "greatest": 4.437956706323067
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 0.984059487595949,
+            "p95": 0.984059487595949,
+            "greatest": 0.984059487595949
+          },
+          "narrow_rows": [
+            18,
+            22
+          ],
+          "worst_observed": null
+        },
+        {
+          "join": "left diamond",
+          "boundary_px": 461,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.19595220065844,
+            "p95": 7.823212255710558,
+            "greatest": 9.238711844282774
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.021919218106999,
+            "p95": 1.021919218106999,
+            "greatest": 1.021919218106999
+          },
+          "narrow_rows": [
+            18,
+            22
+          ],
+          "worst_observed": 8.154860494275905
+        },
+        {
+          "join": "right diamond",
+          "boundary_px": 499,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.2537595850296683,
+            "p95": 9.808802230949937,
+            "greatest": 14.182355679619608
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.2537595850296683,
+            "p95": 1.2537595850296683,
+            "greatest": 1.2537595850296683
+          },
+          "narrow_rows": [
+            18,
+            22
+          ],
+          "worst_observed": 8.109203169383845
+        },
+        {
+          "join": "right tip",
+          "boundary_px": 940,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.7920061947641523,
+            "p95": 4.3584015781783165,
+            "greatest": 4.387252761526063
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.5845630543553268,
+            "p95": 1.5845630543553268,
+            "greatest": 1.5845630543553268
+          },
+          "narrow_rows": [
+            18,
+            22
+          ],
+          "worst_observed": null
+        }
+      ],
+      "notes": [
+        "divider: way 3: the run (220 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35",
+        "divider: way 3: the run (220 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+      ]
+    },
+    {
+      "use": [
+        "Computer Reference",
+        640,
+        24,
+        1
+      ],
+      "joins": [
+        {
+          "join": "left tip",
+          "boundary_px": 12,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 0.6110035580096,
+            "p95": 4.49328960385068,
+            "greatest": 5.013027839325472
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 3.65282419889967,
+            "p95": 3.65282419889967,
+            "greatest": 3.65282419889967
+          },
+          "narrow_rows": [
+            11,
+            14
+          ],
+          "worst_observed": null
+        },
+        {
+          "join": "left diamond",
+          "boundary_px": 308,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.8749046301429169,
+            "p95": 9.461674298976712,
+            "greatest": 11.95691147775117
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 0.8163084491757446,
+            "p95": 0.8163084491757446,
+            "greatest": 0.8163084491757446
+          },
+          "narrow_rows": [
+            11,
+            14
+          ],
+          "worst_observed": 3.7832839181255937
+        },
+        {
+          "join": "right diamond",
+          "boundary_px": 331,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 1.1653529445415078,
+            "p95": 9.51810122721286,
+            "greatest": 15.125641935298127
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 1.377308468250478,
+            "p95": 1.377308468250478,
+            "greatest": 1.377308468250478
+          },
+          "narrow_rows": [
+            11,
+            14
+          ],
+          "worst_observed": 4.6769392325261006
+        },
+        {
+          "join": "right tip",
+          "boundary_px": 628,
+          "full": {
+            "n": 0,
+            "unknown": 39,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "exact": {
+            "n": 0,
+            "unknown": 3,
+            "median": null,
+            "p95": null,
+            "greatest": null
+          },
+          "narrow_core": {
+            "n": 13,
+            "unknown": 0,
+            "median": 2.174533071630249,
+            "p95": 5.094489516704819,
+            "greatest": 5.992744182456456
+          },
+          "narrow_exact": {
+            "n": 1,
+            "unknown": 0,
+            "median": 0.8106256377777202,
+            "p95": 0.8106256377777202,
+            "greatest": 0.8106256377777202
+          },
+          "narrow_rows": [
+            11,
+            14
+          ],
+          "worst_observed": null
+        }
+      ],
+      "notes": [
+        "divider: way 3: the run (296 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35",
+        "divider: way 3: the run (297 pt) is laid from the row colours of its 492 px painted plain run; the grain of fill.goldleaf multiplied in at 0.35"
+      ]
+    }
+  ],
+  "scope": "PROPOSAL: two separately laid Way 3 bars using their own quiet paint, with unchanged native tip and centre crops. Not an override of the whole-piece cutter verdict."
+}

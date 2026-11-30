@@ -1,0 +1,42 @@
+{
+  "label": "K07-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1602,
+    981
+  ],
+  "actual_return_frame": [
+    1602,
+    982
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.dark": [
+      68,
+      133,
+      764,
+      831
+    ],
+    "card.frame.gold": [
+      838,
+      133,
+      1535,
+      831
+    ]
+  },
+  "guide_basis": "Take 1 edit input and its frozen boxes; the prompt names the gold box and holds iron unchanged. No pixel dimensions were sent to the generator.",
+  "raw_path": "Rouge lite Game - Round 7 Kit K07 Take 2 Raw - 1602x982.png",
+  "sha256": "858ae5711312679bf1d70bcc02d1eeadeac5a4bb03efbba8a7bd4e97d00af608",
+  "selection": [
+    "card.frame.dark:frame",
+    "card.frame.gold:frame"
+  ],
+  "full_sheet_cutter_binding": [
+    "card.frame.dark:frame",
+    "card.frame.gold:frame"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

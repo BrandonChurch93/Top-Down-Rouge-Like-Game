@@ -1,0 +1,37 @@
+{
+  "label": "K17B",
+  "take": 1,
+  "locked_order_frame": [
+    1536,
+    1024
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "key.wide": [
+      174,
+      365,
+      1094,
+      575
+    ],
+    "bar.boss.twin": [
+      1268,
+      325,
+      1498,
+      615
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K17B Take 1 Raw - 1672x941.png",
+  "sha256": "e16eba027ee9dbb482fc00914632bc2a6de3fcb89ececb6ad2134f81d4c02feb",
+  "selection": [
+    "key.wide:cap",
+    "bar.boss.twin:divider"
+  ]
+}

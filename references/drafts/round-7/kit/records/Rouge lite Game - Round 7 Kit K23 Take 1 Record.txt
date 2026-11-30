@@ -1,0 +1,61 @@
+K23 Take 1 log (card.frame.cosmetic:frame_5 and card.frame.cosmetic:frame_6, painted with K23 Take 1 Layout Guide)
+Size returned (MEASURED): 1,670 x 941 px opaque RGB PNG (2 px narrower than 1,672 x 941 asked) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:40:02 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:41:04 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K23 Take 1 Raw - 1670x941.png [STATED]
+Raw file sha256 (MEASURED): 5fb9d8668223125f45c535fb1382795668dee2883e33911d9920435e13b4fa33 (1,607,879 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,670 x 941 px opaque RGB PNG (frame scale vs guide: sx = 0.998804, sy = 1.000000) [MEASURED]
+- Pictures handed in (3, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 3 CO7 - Clean - 1672x941.png (sha256 2ff10f0eda414dac364772315d5544c743052f2bca63fa91aa6adc628a8643b3) [MEASURED]
+  3. Rouge lite Game - Round 7 Kit K23 Take 1 Layout Guide - 1672x941.png (sha256 cd3c5f12c886df5f2eb4eac8164727dfc86430905d5e67e71515ab44430db31d) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the painterly finish and shading of the first picture; change nothing about the style. Light from the upper left. Use only the bottom-middle and bottom-right examples in the second picture for material and corner shapes. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px clear horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. The corner tips of both borders are cut as the second clean reference shows; the layout guide marks only each piece's overall size and place.
+
+Left (720 x 720 px at x 77, y 110): one hollow square brown leather border with four matching brass corner caps. The outside edges of each cap meet at a right angle cut off by a short straight diagonal as the bottom-middle example in the second reference shows; any seam or small brass stud sits entirely inside the corner cap, never along a straight rail.
+
+Right (720 x 720 px at x 875, y 110): one hollow square border of pale bone with four matching leather-wrapped corner joins. At each corner two perpendicular straight rails end at a short straight diagonal cut as the bottom-right example in the second reference shows, with a low flush leather wrap contained inside the corner block. No projecting tines. Match the left piece's outside size and opening. Both interior openings are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece the band is about 64 px wide all the way round; keep 592 px of plain straight edge between corners along all four sides, smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the leather and bone texture subdued and even. No stitches, studs, rivets, repeated lash marks, cracks, chips, blotches, light patches or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+
+Measurements on untouched K23 Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(252, 3, 251) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 4.0, 252.0], TR [253.0, 5.0, 251.0], BL [252.0, 2.0, 250.0], BR [252.0, 4.0, 252.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0; adaptive mask band 35.0) [MEASURED]
+- Piece count and order (left to right): 2 pieces, 0 specks (<500 px), 2 intended closed holes [MEASURED]:
+  1. Left: card.frame.cosmetic:frame_5 (brown leather with brass corner caps)
+  2. Right: card.frame.cosmetic:frame_6 (pale bone with leather-wrapped corners)
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside foreground and 0 pixels inside foreground; no guide grey shows anywhere [MEASURED / STATED]
+- Piece 1 (left, card.frame.cosmetic:frame_5):
+  - Returned box: [76, 109, 796, 829], size 720 x 720 px (short 720 >= 180 PASS) [MEASURED]
+  - Guide native box: [77, 110, 798, 831], size 721 x 721 px (dX0 -1, dY0 -1, dW -1 / -0.14%, dH -1 / -0.14%) [MEASURED]
+  - Hollow interior opening: [142, 174, 729, 764], size 587 x 590 px (area 346,287 px); rail widths L 66, R 67, T 65, B 65 px [MEASURED]
+  - Interior pure-key check: YES, pure key — eroded core median [252.0, 3.0, 250.0] vs outer [252.0, 3.0, 251.0], p99 = 2.00 RGB, max = 8.00 RGB, 0 non-key specks [MEASURED]
+  - Corner tips clipped as in CO7: YES — all four brass corner caps clipped by a short ~20-22 px straight diagonal [MEASURED / STATED]
+  - Raw key-hue in fg: 4,781 (max_d 2.00 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: 'a\n|\ni' (hollow-frame edge false-positive; zero text painted) [MEASURED / STATED]
+- Piece 2 (right, card.frame.cosmetic:frame_6):
+  - Returned box: [872, 108, 1596, 830], size 724 x 722 px (short 722 >= 180 PASS) [MEASURED]
+  - Guide native box: [875, 110, 1596, 831], size 721 x 721 px (dX0 -3, dY0 -2, dW +3 / +0.42%, dH +1 / +0.14%) [MEASURED]
+  - Hollow interior opening: [939, 174, 1529, 764], size 590 x 590 px (area 347,610 px); rail widths L 67, R 67, T 66, B 66 px [MEASURED]
+  - Interior pure-key check: YES, pure key — eroded core median [252.0, 3.0, 250.0] vs outer [252.0, 3.0, 251.0], p99 = 2.00 RGB, max = 6.00 RGB (2 isolated inner-corner anti-aliasing px at 6-px bbox inset, 0 specks) [MEASURED]
+  - Corner tips clipped as in CO7: YES — all four corners cut by a short straight diagonal with flush diagonal leather wraps and no projecting tines [STATED]
+  - Raw key-hue in fg: 4,587 (max_d 2.00 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: 'Ee' (hollow-frame edge false-positive; zero text painted) [MEASURED / STATED]
+- Margins and gap: L 76, P1->P2 gap 76, R 74, T 108, B 111 px [MEASURED]
+
+Visual reading at 1:1 (STATED):
+- Piece 1 (frame_5, brown leather): Clean square hollow brown leather frame (~66 px rails) with subdued even grain, four matching clipped-tip brass corner caps each holding one small brass dome stud strictly inside the cap, crisp dark edges, zero rivets/stitches along straight rails, pure-key interior.
+- Piece 2 (frame_6, pale bone): Clean square hollow pale bone frame (~67 px rails) matching Piece 1's size and opening, four clipped-tip corners with flush crossed brown leather wrap joins and no projecting tines, subdued even bone texture, crisp dark edges, pure-key interior.
+- Key background: Flat uniform magenta outside and inside both frames right up to every dark outline with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Canvas returned 1,670 x 941 px (-2 px width), and the brass corner caps on Piece 1 and diagonal leather wraps on Piece 2 extend ~100-115 px along each rail from the outer corners rather than fitting inside a 64 px square corner block, leaving ~490-510 px of clear plain straight rail instead of 592 px.

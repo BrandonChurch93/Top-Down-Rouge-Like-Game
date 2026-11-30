@@ -1,0 +1,55 @@
+K26 Take 1 log (seven blank caps and Ready frame, two rows of four on flat magenta)
+Time (America/Boise): Mon Nov 30 06:54:30 MST 2026
+Picture: K26 take 1 (8 whole pieces: cap.round, cap.bumper, cap.trigger, cap.small on row 1; cap.stick, cap.dpad, key.square, frame.ready on row 2)
+Raw file: Rouge lite Game - Round 7 Kit K26 Take 1 Raw - 1672x941.png
+Raw file sha256 (MEASURED): 3d83f5c7653c51f1b4040ff59d868519be02f334a568edb3020baa5e2896f00c (1,718,805 bytes, untouched raw PNG as returned)
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Model: default image-generation model (model argument omitted, same default as K13/K15) [STATED]
+- Aspect ratio: 16:9 [STATED]
+- Background: opaque [STATED]
+- Size asked: 1672 x 941 (16:9 landscape, two rows of 4 separated pieces, >= 48 px magenta gaps and edge margins) [STATED]
+- Size returned: 1672 x 941 PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Pictures handed in (1): Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+- Reference used to guide words only (not handed in): Rouge lite Game - Round 6 UI56-1 take 2 - Clean - 852x1846.webp (sha256 7f767df87f0093fa0f0a542d8c080c7f601fdbda7b020fba471b94b672491fa2) [MEASURED]. Reason: UI56-1 take 2 is a vertical 852x1846 battle scene carrying UI words, numbers, green grass, a spear, five item stars, and a soft yellow outer glow around the highlighted slot. Handing in UI17-1 clean alone matched K26's 16:9 landscape shape and dark-iron/gold metal craft while keeping battle-screen clutter, glow, and text out of the sheet. From 3x inspection of the highlighted Ready slot in UI56-1 take 2 (row 1, slot 2 of the top-left 2x5 item grid), the four-point star sits on the top-right corner [MEASURED by eye], and the double gold frame sits on a thin recessed dark-bronze groove so both gold lines form one connected metal piece.
+- Trigger-word avoidance: kept controller, gamepad, keyboard, key, button, dpad, d-pad, trigger, bumper, stick, ready, letter names, and state words (pressed, disabled, locked, focused, listening) out of the prompt, describing every piece by geometric shape and metal craft instead [STATED].
+- Failed calls: 0; total takes used so far: 1 (Take 1 only) [STATED]
+- Prompt in full (verbatim):
+A clean 2D fantasy-RPG UI asset sprite sheet on a completely flat, solid, even pure magenta (#FF00FF) background (no gradient, no texture, no vignette, no floor, no cast shadow, no drop shadow, and no glow anywhere on the magenta). Use image 1 strictly as a material and metal-craft style reference: match its exact forged dark charcoal-iron metal, thin crisp warm burnished-gold inner rim line, burnished gold metal, subtle light wear, and soft upper-left lighting, with zero rivets, zero studs, and zero gems on any piece. Paint EXACTLY EIGHT separate, completely blank standalone flat shapes arranged neatly in TWO horizontal rows of FOUR pieces on a wide 16:9 landscape canvas (1672 x 941 layout), with generous empty flat pure magenta (#FF00FF) gaps of at least 60 pixels between every piece and at least 60 pixels from all four edges of the picture so no piece touches another or the canvas edge. Every piece is shown in a flat straight-on orthographic front view like a flatbed scan (perfectly level and square to the frame, zero tilt, zero curve, zero perspective, zero depth of field), ending at a crisp dark metal outer outline directly against flat #FF00FF magenta with all shading kept strictly inside each piece's outline. Every dark-iron piece has a beveled dark-iron outer rim with a crisp thin burnished-gold line just inside the rim, enclosing a completely plain, smooth, even flat dark charcoal-iron face slightly darker than the rim so future overlaid marks can read clearly. TOP ROW (4 dark-iron blank shapes, left to right): (1) a plain circular disc (about 300 x 300 proportions); (2) a wide, shallow horizontal arch-pill shape with smoothly rounded upper corners and a straighter bottom edge with small rounded bottom corners (about 440 x 250 proportions); (3) an upright vertical tab shape taller than it is wide, smoothly rounded across the top and straighter along the bottom with slight corner rounding (about 320 x 380 proportions); (4) a compact horizontal oval-stadium shape with smoothly rounded semicircular left and right ends (about 320 x 220 proportions). BOTTOM ROW (4 blank shapes, left to right): (5) a circular dark-iron concave top shape with a raised beveled dark-iron outer ring, crisp thin burnished-gold inner rim line, and a smooth gently dished plain dark charcoal-iron circular center (about 320 x 320 proportions); (6) a symmetrical plus-shaped (+) dark-iron cross with four identical plain straight arms of equal length and equal width and slightly rounded outer corners, traced by a continuous beveled dark-iron rim and thin gold inner line, with an even plain dark face across all four arms (about 320 x 320 proportions); (7) a plain square dark-iron tile with slightly rounded corners (about 300 x 300 proportions); (8) a hollow open square burnished-gold double border frame (about 400 x 400 proportions) with slightly rounded corners matching the square slots in image 1: two thin crisp solid burnished-gold square frame lines separated by a narrow recessed dark-bronze groove so both gold lines form one single solid connected frame piece, with ONE small plain solid crisp burnished-gold four-point star physically attached directly onto the top-right corner as a connected metal part of the frame (no floating detached star, no glow, no halo, no light rays, no sparkles), and with the entire square interior hole inside the frame completely empty flat solid pure magenta (#FF00FF) showing cleanly through (no item, no dark interior box, no extra stars). STRICT EXCLUSIONS: Every single face is 100% blank and plain — zero letters, zero numbers, zero arrows, zero triangles, zero symbols, zero heraldry, zero icons, zero logos, zero scratches that look like writing, zero rivets, zero studs, zero gems, zero vials, zero dust, zero sparkles, and zero glow anywhere in the image.
+
+Measurements (all MEASURED on untouched K26 Take 1 Raw PNG, 1672 x 941):
+
+1. Key colour evenness (Check 1a & 1b):
+- Four corner 6x6 medians: TL [250.5, 3.0, 252.0], TR [252.5, 5.0, 252.0], BL [251.0, 3.0, 249.0], BR [251.0, 3.5, 251.0].
+- Corner spread (max channel): 3.00 RGB (pass <= 4.0).
+- Estimated key RGB: [251.0, 3.25, 251.5] -> HSV H = 299.88 deg (300 +/- 18), S = 0.987 (>= 0.55), V = 0.986 (>= 0.30) (pass magenta hue band).
+- 16-px outer frame p99 diff from key: 9.75 RGB (pass <= 12.0; max 32.75).
+- Ready frame (P8) interior hollow magenta opening (68,086 px eroded 4 px from inner gold border): median RGB [250.0, 3.0, 250.0], diff vs outer key p50 = 1.50 RGB, p99 = 3.50 RGB, max = 11.75 RGB.
+
+2. Piece count, boxes vs asked sizes, and short-side floor (Checks 2 & 7):
+- Connected pieces (8-connectivity on ~outer_bg, dist_key <= 40 or magenta hue band): 8 exact pieces, 0 stray specks. (Tested at dist_key <= 30, <= 40, <= 50: count = 8 in all three; piece sizes shift by <= 2 px.)
+- Half-open bounding boxes (at outer key mask dist_key <= 40 | magenta band):
+  - P1 cap.round:cap    [59, 116, 355, 419]   -> 296 x 303 px (asked 300 x 300; short side 296 px >= 180)
+  - P2 cap.bumper:cap   [406, 162, 841, 368]  -> 435 x 206 px (asked 440 x 250; short side 206 px >= 180)
+  - P3 cap.trigger:cap  [898, 91, 1167, 420]  -> 269 x 329 px (asked 320 x 380; short side 269 px >= 180)
+  - P4 cap.small:cap    [1227, 162, 1612, 370] -> 385 x 208 px (asked 320 x 220; short side 208 px >= 180)
+  - P5 cap.stick:cap    [60, 526, 373, 848]   -> 313 x 322 px (asked 320 x 320; short side 313 px >= 180)
+  - P6 cap.dpad:cap     [445, 517, 784, 848]  -> 339 x 331 px (asked 320 x 320; short side 331 px >= 180)
+  - P7 key.square:cap   [871, 531, 1174, 829] -> 303 x 298 px (asked 300 x 300; short side 298 px >= 180)
+  - P8 frame.ready:frame [1261, 495, 1613, 839] -> 352 x 344 px (asked 400 x 400; short side 344 px >= 180; connected top-right four-point star included in single component; hollow magenta opening 72,273 px at dist_key <= 45)
+- All 8 short sides fall between 206 px and 344 px (all >= 180 px floor).
+
+3. Gaps between pieces and margins to canvas edge:
+- Least gap between any two pieces: 51 px (between P1 cap.round and P2 cap.bumper, horizontal gap 51 px; exact pixel Euclidean gap 51.0 px; passes >= 48 px asked).
+- Margins to canvas edges: left 59 px, top 91 px, right 59 px, bottom 93 px; least margin to edge = 59 px (passes >= 48 px asked and > 0 cutter check).
+
+4. Key-hue fringe check (Check 3 pre-check):
+- Outside dist_key <= 45, strictly interior pixels eroded 2 px from magenta boundaries have 0 key-hue pixels (H 300 +/- 18, S >= 0.55, V >= 0.30) across all 8 pieces; eroded 1 px has 1 to 8 anti-aliased boundary pixels per piece (0 interior magenta leaks). Final Check 3 belongs to knight_builder_a's cutter.
+
+5. Piece craft, symmetry, and no-writing check (Check 6 & visual inspection at 1:1):
+- 1:1 visual inspection of all 8 pieces: every dark-iron cap face is completely blank, smooth, even dark charcoal iron (center median RGB 37-45, std 2.2-3.4 on flat caps), with thin gold inner rim line, light wear, upper-left lighting, and 0 letters, 0 numbers, 0 arrows, 0 symbols, 0 logos, 0 icons, 0 rivets, 0 studs, 0 gems, 0 vials, 0 cast shadows, and 0 outer glow.
+- cap.stick (P5): raised dark-iron outer ring + thin gold inner line around a clearly shaded shallow concave dished blank center.
+- cap.dpad (P6): symmetrical plus-shaped cross with four matched plain arms — measured arm widths: top 130 px, bottom 130 px, left 129 px, right 129 px; measured arm protrusion lengths: top 102 px, bottom 102 px, left 104 px, right 105 px.
+- frame.ready (P8): square burnished-gold double border frame with narrow dark-bronze recessed groove forming one single solid connected frame piece, one plain solid four-point gold star attached directly to the top-right corner (matching UI56-1 take 2), and completely empty flat magenta inside.
+- Tesseract full-image (--psm 11, tsv) check: 0 tokens on any blank cap interior; raw geometric rim outlines triggered 8 low/border-edge hits only ('ea', 'aan', 'wy' at conf 31-43 on curved iron outer borders; ')', '|', '|' on 2-4 px wide vertical rim lines; 'i' at conf 49 on d-pad arm edge; '[|' at conf 31 on the empty gold frame border). Confirmed 0 real letters, symbols, or writing anywhere in the picture.

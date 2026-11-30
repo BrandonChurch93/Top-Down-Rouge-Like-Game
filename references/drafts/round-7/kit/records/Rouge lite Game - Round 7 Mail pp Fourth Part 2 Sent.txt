@@ -1,0 +1,79 @@
+From the Rouge lite Game chat (root), 10:00 AM MT, Mon Nov 30. Fourth mail, part 2 of 2: the per-picture report, K01 to K31. It is painter_ef's table from the Desk Notes (9:43 AM MT). Root rewrote the blocks for K08, K09, K17, K29 and K31 from the reads that landed since, and put its pick numbers (part 1, section 4) where the table said the ruling was unknown to its writer. Nothing here is an approval.
+Legend: c = check; r4 = the frozen cutter; r5 = revision 5; t = take; 2nd cut = the slice line moved into the plain run (check 11's first remedy); a/b or "a vs b" = measured against its line; actual = the real lay; comp = the centre-crop comparator.
+MEASURED = knight_builder_a, from the named Desk Note in r6/kit/inbox/; STATED = kit_parts.json, ROOT-PICKS-R7.md, RETAKE-TABLE.md or root's notes; UNKNOWN = no file fills it.
+
+K01: panel.frame:frame (STATED 1), t3 (x_kba_K01_t3_read).
+Fault (3 tries): c11 MEASURED 12.582 r4/12.254 r5 vs STATED 2 dE; c5 UNKNOWN. Root's working pick 1/4.
+
+K02: header.plate:plate, divider:divider, tooltip:plate, tooltip:pointer (STATED 4), K02A t1, K02B t2/t1.
+header.plate passes r5 89/89 2nd cut (x_kba_K02A_t1_read: MEASURED 1.080/1.926 vs 2). divider fault (2 tries, x_kba_K02B_t2_read): c4 MEASURED 0/2.0, side 492/492 vs 422, c5/8/11 UNKNOWN, phone 7.679. tooltip:plate fault (1 try, x_kba_K02B_t1_read): c5/8/11 UNKNOWN, rails 45/45/44/46 vs 60. pointer fault (1 try): r5 c6 OCR 1/0. Root's working picks 26, 41.
+
+K03: section.strip:iron, section.strip:gold, node.badge:badge, timer.flourish:flourish, bar.boss.notch:notch (STATED 5), K03A/B/C/D t1.
+iron fault (1 try, x_kba_K03A_t1_read): r5 2078x214 (111/111, mid 1856) clears fringe and mirror MEASURED 1.643/1.806 vs 2; frozen 2078x215 (112/112, mid 1854) fails c3 2 bright/0; phone join UNKNOWN (full windows fail 28.275/24.131 and 30.474/24.341; cap-trimmed 1.452/1.576 and 165/165 equal 1.929 are proposals). gold passes r5 150/150 2nd cut (x_kba_K03C_t1_secondcut: mid 1779, join 1.742/2). badge passes frozen/r5, flourish passes r5 (x_kba_K03B_t1_read, 1602x981; frozen failed c3 20/2). notch passes frozen/r5 (x_kba_K03D_t1_read, 981x1602, 192x1055/1054). Root's working pick 43.
+
+K04: floor.iron:floor (STATED 1), t1 (rev4). Passes frozen floor (tone 0.367/5, seam 0.193/1.2, grain 7.537%/28%; r5 UNKNOWN). Root's working pick 15.
+
+K05: floor.parchment:floor (STATED 1), t1 (rev4). Passes frozen floor (tone 2.191/5, seam 0.455/1.2, grain 1.712%/28%; r5 UNKNOWN). Root's working pick 15.
+
+K06: panel.parchment.frame:frame, card.frame.default:frame (STATED 2), t2/t1.
+parchment fault (2 tries, x_kba_K06_t2_read): left fails c4 both cuts MEASURED 11/29=0.379 vs 10 (alpha 2.551%/2.5%); corners/joins UNKNOWN (phone 18.107). default fault (1 try, x_kba_K06_t1_read): c4 passes 14.929..16.050/9.25, TL 232, corners/joins UNKNOWN (phone 16.366). Root's working pick 25.
+
+K07: card.frame.dark:frame, card.frame.gold:frame (STATED 2), t1/t2.
+dark fault (1 try, x_kba_K07_t1_read, 1602x981): c4 passes 13.818..14.140/10, corners/joins UNKNOWN (phone 17.145). gold fault (2 tries, x_kba_K07_t2_read, 1602x982): passes c4 all 4 rails 13.333..14.116/10 and fringe/OCR 0, corners/joins UNKNOWN (phone 8.178). Root's working pick 24.
+
+K08: slot:slot, well.art:well, bar.boss.track:track, bar.xp.track:track, scroll:track, scroll:thumb (STATED 6), t1/t2 (x_kba_K08_t2_read, x_kba_K08_t1t2_slot_well). Rewritten by root.
+slot passes r4/r5 at t1 (t2: r4 22 bright). well passes r5 at t2 (t1: r5 c3 1 dark/0; r4 bright 237 t1, 197 t2). 4 faults (2 tries, at t2): boss full window MEASURED 56.606 (exact joins 0.833/0.931, c5 2.186/2.001); xp full window 16.926 (joins 1.059/1.404, c5 1.289/1.503); scroll:track c5 12.714/15.200 vs 10 (end marks 4/3 to 0/0); thumb c5 13.190/15.446 vs 10 at t1's cap depths, r5 3 end marks. Root's working pick 37.
+
+K09: plate.stat:plate, chip:unselected, chip:selected, bubble.count:bubble (STATED 4), K09A t3 (t4 kept), K09 t2/t1.
+chip:selected passes r5 62/63 2nd cut (x_kba_K09_t2_read, 1.932/2); bubble passes r5. chip:unselected fault (2 tries): r5 c3 1 dark/0. plate.stat fault (4 tries; stands at K09A t3, x_kba_K09A_t3_read): 54/54 passes joins 1.404 actual/1.724 comp, run 8.603/8.111; r5 c3 1 dark/0 (t4: 8 dark; 51/51 joins 1.152/1.760). Root's working picks 40, 41, 43.
+
+K13: button.gold:normal, button.iron:normal (STATED 2), K13a/b t3 (x_kba_r5_replay).
+2 faults (3 tries): gold c1 5/4, r5 c3 3 dark/0 (127/152 joins 1.846; root's working pick 5/7); iron r5 c7 179/180 (88/87 joins 1.238).
+
+K14: button.small.iron:normal, button.small.gold:normal, button.iconbox:normal, field.text:field (STATED 4), t2 (3), gold edit t1.
+small iron passes r5 54/54 2nd cut (x_kba_K14_t2_read: 1.838/2, run 6.205/5.5); iconbox passes r5 (287x287). small gold fault (1 try, x_kba_K14_gold_edit_t1_read): r5 c1..8 pass, 112/112 actual 1.188 passes, comp 3.396/2 fails, iron rim. field fault (2 tries): frozen c4 passes 25.212/13, r5 top fails 1.455 (2.633%/2.5%), bounded 46/47/62/61 phone 9.246 (x_kba_K14_t2_bounded). Root's working picks 17, 27.
+
+K15: tab:unselected, tab:selected, pips:square_filled, pips:square_empty (STATED 4), t1 (3), t3 selected.
+2 pips pass frozen/r5 (root's working pick 15). tab:unselected fault (1 try): c11 7.960 r4/7.443 r5 vs 2, r5 c3 1 dark. tab:selected fault (3 tries): c11 3.318/4.118 vs 2.
+
+K17: bar.boss.dread:band, bar.boss.twin:divider, bar.escape.track:track, plate.row:row, key.wide:cap (STATED 5), K17A t1/t2, K17B t1. Rewritten by root.
+twin passes r5, key.wide passes r5 66/66 2nd cut (x_kba_K17B_t1_read: 1.740/0.935 vs 2). dread fault (2 tries, t2, x_kba_K17A_t2_read): c10 MEASURED 10/186 (worst 15.188 vs 5.277), c5 3.351, 102/102 windows 1.594. plate.row (t2, x_kba_K17A_row_K29_plaque): r5 rails pass (top 21.431/18; t1 12.510), corners/joins UNKNOWN. escape fault (1 try, t1, x_kba_K17A_t1_bounded): arrow ends; stock support 85.520 px; widened 92/92: c5 6.845 passes, c10 18/124, c11 16.173; second try is K17C (new picture, drafted). Root's working pick 36.
+
+K18: knob.round:knob, toggle.track:off, toggle.track:on, stepper.plate:plate, ribbon.caption:ribbon, path.dash:travelled (STATED 6), K18A t1, K18B t1/t2.
+knob (r5), toggle:off (frozen/r5), toggle:on (r5), stepper.plate (r5 57/57, 1.268/1.888/2) pass. path.dash passes frozen/r5 cutter (2 tries, x_kba_K18B_t2_read: 477x223 r4/475x221 r5 vs 180, 0 fringe/OCR; +60.43% off 4:3, lozenge). ribbon.caption fault (1 try): c5/8/11 UNKNOWN, bounded 80/79/63/65 peak 31.600 (x_kba_K18B_t1_bounded; no repaint in RETAKE-TABLE.md). Root's working picks 23, 33, 41.
+
+K19: ribbon.red:ribbon, banner.danger:banner (STATED 2), K19A/B t1.
+ribbon.red passes r5 c1..8 and 122/122 actual (1.775/2; old comp failed); banner.danger passes r5 c1..8 and 164/164 (1.893/1.725/2). Root's working pick 41.
+
+K20: card.frame.evolved:frame, seal:seal (STATED 2), t1.
+seal passes r5 (x_kba_K20_t1_read). evolved fault (1 try): c4 passes 6.112..6.193/5.5, r5 c5/8/11 UNKNOWN, bounded 115/115/119/118 phones 11.393/4.752 (x_kba_K20_t1_bounded; no repaint in RETAKE-TABLE.md). Root's working picks 33, 41.
+
+K21: card.frame.cosmetic:frame_1, card.frame.cosmetic:frame_2 (STATED 2), t1/t2.
+iron fault (1 try, x_kba_K21_t1_read): c4 passes 9.305..9.737/9.25, 1 dark r5/0, corners/joins UNKNOWN (t2 iron failed frozen left 4.949). oak fault (2 tries, x_kba_K21_t2_read): r5 bottom 9.000 and right 8.966 fail 9.25, 1 dark r5, corners/joins UNKNOWN (phone 35.278). Root's working pick 18.
+
+K22: card.frame.cosmetic:frame_3, card.frame.cosmetic:frame_4 (STATED 2), t2 (x_kba_K22_t2_read, 1672x940).
+2 faults (2 tries): 8 rails fail c4 (gold 8.453..8.698, stone 8.246..8.810 vs 9.25; stone r5 dark 1/0; corners/joins UNKNOWN). Root's working pick 16.
+
+K23: card.frame.cosmetic:frame_5, card.frame.cosmetic:frame_6 (STATED 2), t2 (x_kba_K23_t2_read).
+2 faults (2 tries): 8 rails fail c4 (leather 8.371..8.763, bone 3.066..8.517 vs 9.25; corners/joins UNKNOWN). Root's working pick 16.
+
+K24: node:cleared, node:current, node:open, node:locked, panel.crest:crest (STATED 5), t1/t4.
+5 faults: 4 nodes (1 try) fail c2 1 island/0 (root's working pick 12), current fails r5 c6 OCR 1/0; crest (4 tries) fails c6 OCR 3/0. Root's working pick 41.
+
+K26: cap.round:cap, cap.bumper:cap, cap.trigger:cap, cap.small:cap, cap.stick:cap, cap.dpad:cap, key.square:cap, frame.ready:frame (STATED 8), t1.
+7 pass r5 (root's working pick 8/11); cap.dpad fault (1 try): r5 c6 OCR 1/0.
+
+K28: fill.goldleaf:field (STATED 1), t2. Passes frozen/r5 floor (tone 1.807/5, seam 0.657/1.2, grain 2.213%/28%; root's working pick 9).
+
+K29: bar.groove.track:track, plaque.land:plaque, bar.health.track:track, plate.pointed:plate (STATED 4), t1/t2 (x_kba_K29_t1_read, x_kba_K29_t1_bounded, x_kba_K17A_row_K29_plaque, x_kba_K29_t2_read). Written by root.
+health stands at t1: r5 run 1177, 5.686/4.856, caps 111/112, c5 2.942. groove stands at t2: run 556, 2.686/2.000, c5 2.169, gold line gone (2279 to 2 px). plate.pointed stands at t1: stock support 95.935 px cannot hold the ends; widened 100/100: run 591/402, c5 2.630, phone worst 1.783/2. plaque fault (2 tries, stands at t2): r5 c3 1 dark/0 at raw (78,255) (t1: 50 dark, all at raw y 284); run 7.005/5.078, c5 2.393. Stock c11 UNKNOWN on health, groove, plaque. Root's working picks 38, 44.
+
+K30: badge:iron, badge:gold, pill.dark:pill, pips:diamond_filled, pips:diamond_empty, pips:star_filled, pips:star_empty, pips:dot_filled, pips:dot_empty (STATED 9), K30A/B t2.
+9 faults (2 tries): badges fail c5 (iron 15.263/15.669, gold 12.985/12.963 vs 10; gold r5 short 179/180); pill.dark c11 UNKNOWN; 6 pips fail c1 (no key) and c2 (77/6), dot_empty OCR 1/0. Root's working pick 41.
+
+K31: ring.medallion:ring, header.bar:bar (STATED 2), t1 (x_kba_K31_t1_read, x_kba_K31_t1_bounded; sheet 1024x1536). Second block rewritten by root.
+ring.medallion passes frozen/r5 (MEASURED 831x841 r4/829x841 r5 vs 180, 1.43% off circle, 1 hollow, 0 fringe/OCR; band 58 to 60 px vs guide 84). header.bar passes by 2nd cut 42/42: run 650/407, c5 2.576, phone 1.787/1.837 vs 2 (41 px fails 2.030/2.210); Way 2 face not laid. Root's working pick 39.
+
+Counts at standing takes (STATED 86 pieces, 25 pictures; root's sum from painter_ef's 9:43 AM count plus the rulings since; being recounted):
+Passes: 36; shown with a fault or with a row the stock cutter cannot score: 50; not painted: 0 (total 86).
+Unsure (painter_ef's six, as at 9:43 AM): K03 section.strip:iron (fault; 165/165 passes 1.929), K07 card.frame.gold:frame (fault; stock passes t2, corners/joins UNKNOWN), K14 button.small.gold:normal (fault; actual 1.188 passes, comp 3.396 fails, iron rim), K18 path.dash:travelled (pass; cutter passes t2, +60.43% off 4:3), K19 ribbon.red:ribbon (pass; actual 1.775 passes, old comp failed), K31 ring.medallion:ring (pass; cutter passes, 1.43% off circle, thinner band).

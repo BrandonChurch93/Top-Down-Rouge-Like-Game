@@ -1,0 +1,7850 @@
+{
+  "R4": {
+    "short_side": 159,
+    "size_floor": 180,
+    "start_caps": [
+      96,
+      96
+    ],
+    "start": {
+      "verdict": "FAIL",
+      "peak": 3.7087562144592328,
+      "observed_peak_including_incomplete_bands": 3.7087562144592328
+    },
+    "bounded_check11_only": {
+      "verdict": "PASS",
+      "limit": {
+        "start_fits": true,
+        "max_native_cap_at_other_start": [
+          829,
+          829
+        ],
+        "uses": [
+          {
+            "rail": "plate.stat",
+            "use": "313x53",
+            "W": 939,
+            "H": 159,
+            "scale": 1.0,
+            "laid_cap_budget": 925,
+            "initial_caps_laid": [
+              96,
+              96
+            ]
+          },
+          {
+            "rail": "plate.stat",
+            "use": "360x48",
+            "W": 1080,
+            "H": 144,
+            "scale": 0.9056603773584906,
+            "laid_cap_budget": 1066,
+            "initial_caps_laid": [
+              87,
+              87
+            ]
+          }
+        ],
+        "formula": "round(left*scale) + round(right*scale) <= laid width - 14; each cap at least 7 laid px and a nonempty native run. Same footprints as revision 4."
+      },
+      "proposals": "4 native px grid with exact one-end terminals; total inward shift, then max single shift, then left position. No proof for untested sub-grid pairs.",
+      "first_11_pass": {
+        "caps": [
+          104,
+          100
+        ],
+        "peak": 1.762111328040814,
+        "recheck": [],
+        "check_4_5_7": [
+          {
+            "check": "4 Plain run",
+            "value": 8.861842105263158,
+            "line": 8.11111111111111,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                104,
+                1451
+              ],
+              "detected_contiguous_plain": [
+                104,
+                1451
+              ],
+              "marks": [],
+              "measured_run_px": 1347,
+              "measured_depth_px": 152,
+              "ordered_run_px": 1460,
+              "ordered_depth_px": 180
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 7.909383773803711,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.16115169746454663,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.025157232704402517,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              104,
+              1451
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 159.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "fail",
+            "details": null
+          }
+        ],
+        "start_and_candidate_imaging_comparable": true,
+        "repeat_peak": 1.762111328040814
+      },
+      "total_fit_grid": 17022,
+      "visited": 8,
+      "pruned_cap_pairs": 5,
+      "full_seam_trials": 3,
+      "trial_11_passes": [
+        {
+          "caps": [
+            104,
+            100
+          ],
+          "peak": 1.762111328040814,
+          "recheck": [],
+          "check_4_5_7": [
+            {
+              "check": "4 Plain run",
+              "value": 8.861842105263158,
+              "line": 8.11111111111111,
+              "tolerance": 0.0,
+              "unit": "run per height or band",
+              "verdict": "pass",
+              "details": {
+                "exact_placed_run": [
+                  104,
+                  1451
+                ],
+                "detected_contiguous_plain": [
+                  104,
+                  1451
+                ],
+                "marks": [],
+                "measured_run_px": 1347,
+                "measured_depth_px": 152,
+                "ordered_run_px": 1460,
+                "ordered_depth_px": 180
+              }
+            },
+            {
+              "check": "4 Marks",
+              "value": 0,
+              "line": 0,
+              "tolerance": 0,
+              "unit": "marks",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap tone p90",
+              "value": 7.909383773803711,
+              "line": 10.0,
+              "tolerance": 0.0,
+              "unit": "CIE76 dE",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap alpha mismatch",
+              "value": 0.16115169746454663,
+              "line": 5.0,
+              "tolerance": 0.0,
+              "unit": "%",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap width delta",
+              "value": 0.025157232704402517,
+              "line": 0.15,
+              "tolerance": 0.0,
+              "unit": "of paint height",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Slice positions",
+              "value": [
+                104,
+                1451
+              ],
+              "line": "ordered half-open positions",
+              "tolerance": 0,
+              "unit": "source px",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Size floor",
+              "value": 159.0,
+              "line": 180.0,
+              "tolerance": 0.0,
+              "unit": "px",
+              "verdict": "fail",
+              "details": null
+            }
+          ],
+          "start_and_candidate_imaging_comparable": true,
+          "repeat_peak": 1.762111328040814
+        }
+      ],
+      "axis_and_equal_shift_trials": [
+        {
+          "caps": [
+            96,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            100
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            100,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            100,
+            100
+          ],
+          "verdict": "FAIL",
+          "peak": 2.944757800072792
+        },
+        {
+          "caps": [
+            96,
+            104
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            104,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            108
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            108,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            104,
+            104
+          ],
+          "verdict": "PASS",
+          "peak": 1.762111328040814
+        },
+        {
+          "caps": [
+            96,
+            112
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            112,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            116
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            116,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            108,
+            108
+          ],
+          "verdict": "PASS",
+          "peak": 1.8995194634419514
+        },
+        {
+          "caps": [
+            96,
+            120
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            120,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            124
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            124,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            112,
+            112
+          ],
+          "verdict": "PASS",
+          "peak": 1.999975732587407
+        },
+        {
+          "caps": [
+            96,
+            128
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            128,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            132
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            132,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            116,
+            116
+          ],
+          "verdict": "PASS",
+          "peak": 1.8904234796120332
+        },
+        {
+          "caps": [
+            96,
+            136
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            136,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            140
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            140,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            120,
+            120
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8005746753131358
+        },
+        {
+          "caps": [
+            96,
+            144
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            144,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            148
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            148,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            124,
+            124
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3693689575620063
+        },
+        {
+          "caps": [
+            96,
+            152
+          ],
+          "verdict": "FAIL",
+          "peak": 2.76213149182355
+        },
+        {
+          "caps": [
+            152,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            156
+          ],
+          "verdict": "FAIL",
+          "peak": 3.047483772542111
+        },
+        {
+          "caps": [
+            156,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            128,
+            128
+          ],
+          "verdict": "FAIL",
+          "peak": 2.226050879557458
+        },
+        {
+          "caps": [
+            96,
+            160
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7298165293371888
+        },
+        {
+          "caps": [
+            160,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            164
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            164,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            132,
+            132
+          ],
+          "verdict": "FAIL",
+          "peak": 2.239636756200658
+        },
+        {
+          "caps": [
+            96,
+            168
+          ],
+          "verdict": "FAIL",
+          "peak": 3.3745317238643544
+        },
+        {
+          "caps": [
+            168,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            172
+          ],
+          "verdict": "FAIL",
+          "peak": 3.70651030982193
+        },
+        {
+          "caps": [
+            172,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            136,
+            136
+          ],
+          "verdict": "PASS",
+          "peak": 1.8934832415404388
+        },
+        {
+          "caps": [
+            96,
+            176
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            176,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            180
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            180,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            140,
+            140
+          ],
+          "verdict": "FAIL",
+          "peak": 2.52296224545677
+        },
+        {
+          "caps": [
+            96,
+            184
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            184,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            188
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            188,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            144,
+            144
+          ],
+          "verdict": "PASS",
+          "peak": 1.8274274177319167
+        },
+        {
+          "caps": [
+            96,
+            192
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            192,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            196
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            196,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            148,
+            148
+          ],
+          "verdict": "FAIL",
+          "peak": 2.4023380248275488
+        },
+        {
+          "caps": [
+            96,
+            200
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            200,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            204
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            204,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            152,
+            152
+          ],
+          "verdict": "FAIL",
+          "peak": 2.686508342467552
+        },
+        {
+          "caps": [
+            96,
+            208
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            208,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            212
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            212,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            156,
+            156
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0456515135292612
+        },
+        {
+          "caps": [
+            96,
+            216
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            216,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            220
+          ],
+          "verdict": "FAIL",
+          "peak": 3.1878750310260457
+        },
+        {
+          "caps": [
+            220,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            160,
+            160
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7070645722795055
+        },
+        {
+          "caps": [
+            96,
+            224
+          ],
+          "verdict": "FAIL",
+          "peak": 3.678539554790127
+        },
+        {
+          "caps": [
+            224,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            228
+          ],
+          "verdict": "FAIL",
+          "peak": 2.667392647834897
+        },
+        {
+          "caps": [
+            228,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            164,
+            164
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2087103369870627
+        },
+        {
+          "caps": [
+            96,
+            232
+          ],
+          "verdict": "FAIL",
+          "peak": 2.618097433772536
+        },
+        {
+          "caps": [
+            232,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            236
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            236,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            168,
+            168
+          ],
+          "verdict": "FAIL",
+          "peak": 3.372810064930573
+        },
+        {
+          "caps": [
+            96,
+            240
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            240,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            244
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            244,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            172,
+            172
+          ],
+          "verdict": "FAIL",
+          "peak": 3.6910099793645066
+        },
+        {
+          "caps": [
+            96,
+            248
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            248,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            252
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8313118845325076
+        },
+        {
+          "caps": [
+            252,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            176,
+            176
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0412860552209766
+        },
+        {
+          "caps": [
+            96,
+            256
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            256,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            260
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            260,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            180,
+            180
+          ],
+          "verdict": "FAIL",
+          "peak": 2.139536467527661
+        },
+        {
+          "caps": [
+            96,
+            264
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            264,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            268
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            268,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            184,
+            184
+          ],
+          "verdict": "PASS",
+          "peak": 1.5595437507959917
+        },
+        {
+          "caps": [
+            96,
+            272
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            272,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            276
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            276,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            188,
+            188
+          ],
+          "verdict": "PASS",
+          "peak": 1.5031100596302764
+        },
+        {
+          "caps": [
+            96,
+            280
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            280,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            284
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            284,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            192,
+            192
+          ],
+          "verdict": "PASS",
+          "peak": 1.3908293552477022
+        },
+        {
+          "caps": [
+            96,
+            288
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            288,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            292
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            292,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            196,
+            196
+          ],
+          "verdict": "PASS",
+          "peak": 1.4911057982609301
+        },
+        {
+          "caps": [
+            96,
+            296
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            296,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            300
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            300,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            200,
+            200
+          ],
+          "verdict": "PASS",
+          "peak": 1.6653782205778893
+        },
+        {
+          "caps": [
+            96,
+            304
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6315956824085514
+        },
+        {
+          "caps": [
+            304,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            308
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            308,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            204,
+            204
+          ],
+          "verdict": "PASS",
+          "peak": 1.5940434329255229
+        },
+        {
+          "caps": [
+            96,
+            312
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            312,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.953023143223797
+        },
+        {
+          "caps": [
+            96,
+            316
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            316,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            208,
+            208
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2545858621103783
+        },
+        {
+          "caps": [
+            96,
+            320
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            320,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            324
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            324,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            212,
+            212
+          ],
+          "verdict": "FAIL",
+          "peak": 3.3826278837215766
+        },
+        {
+          "caps": [
+            96,
+            328
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            328,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            332
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            332,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            216,
+            216
+          ],
+          "verdict": "FAIL",
+          "peak": 2.4977090435422564
+        },
+        {
+          "caps": [
+            96,
+            336
+          ],
+          "verdict": "FAIL",
+          "peak": 2.942476498634118
+        },
+        {
+          "caps": [
+            336,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            340
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8871918056281096
+        },
+        {
+          "caps": [
+            340,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            220,
+            220
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0734047152092825
+        },
+        {
+          "caps": [
+            96,
+            344
+          ],
+          "verdict": "FAIL",
+          "peak": 2.761830067456985
+        },
+        {
+          "caps": [
+            344,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            348
+          ],
+          "verdict": "FAIL",
+          "peak": 3.149634167633166
+        },
+        {
+          "caps": [
+            348,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            224,
+            224
+          ],
+          "verdict": "FAIL",
+          "peak": 3.714693963620803
+        },
+        {
+          "caps": [
+            96,
+            352
+          ],
+          "verdict": "FAIL",
+          "peak": 3.722661519722347
+        },
+        {
+          "caps": [
+            352,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            356
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            356,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            228,
+            228
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8117464616852663
+        },
+        {
+          "caps": [
+            96,
+            360
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            360,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            364
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0647177914719386
+        },
+        {
+          "caps": [
+            364,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            232,
+            232
+          ],
+          "verdict": "FAIL",
+          "peak": 2.589194698830954
+        },
+        {
+          "caps": [
+            96,
+            368
+          ],
+          "verdict": "FAIL",
+          "peak": 3.153699209833613
+        },
+        {
+          "caps": [
+            368,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            372
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7015673495571995
+        },
+        {
+          "caps": [
+            372,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            236,
+            236
+          ],
+          "verdict": "FAIL",
+          "peak": 2.1884997891429783
+        },
+        {
+          "caps": [
+            96,
+            376
+          ],
+          "verdict": "FAIL",
+          "peak": 2.773755289655015
+        },
+        {
+          "caps": [
+            376,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            380
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            380,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            240,
+            240
+          ],
+          "verdict": "FAIL",
+          "peak": 2.5498160571391093
+        },
+        {
+          "caps": [
+            96,
+            384
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6455104988681066
+        },
+        {
+          "caps": [
+            384,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            388
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            388,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            244,
+            244
+          ],
+          "verdict": "FAIL",
+          "peak": 2.0213571880782246
+        },
+        {
+          "caps": [
+            96,
+            392
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            392,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            396
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            396,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            248,
+            248
+          ],
+          "verdict": "PASS",
+          "peak": 1.7458661538467442
+        },
+        {
+          "caps": [
+            96,
+            400
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            400,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            404
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            404,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            252,
+            252
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7203144122482534
+        },
+        {
+          "caps": [
+            96,
+            408
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            408,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            412
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            412,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 4.084382221505089
+        },
+        {
+          "caps": [
+            256,
+            256
+          ],
+          "verdict": "PASS",
+          "peak": 1.6837920986708597
+        },
+        {
+          "caps": [
+            96,
+            416
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            416,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            420
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            420,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            260,
+            260
+          ],
+          "verdict": "FAIL",
+          "peak": 2.294898406102665
+        },
+        {
+          "caps": [
+            96,
+            424
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            424,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            428
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            428,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            264,
+            264
+          ],
+          "verdict": "PASS",
+          "peak": 1.897446140247533
+        },
+        {
+          "caps": [
+            96,
+            432
+          ],
+          "verdict": "FAIL",
+          "peak": 2.665057416425344
+        },
+        {
+          "caps": [
+            432,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            436
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            436,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            268,
+            268
+          ],
+          "verdict": "FAIL",
+          "peak": 2.5771142873131208
+        },
+        {
+          "caps": [
+            96,
+            440
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7878208156826996
+        },
+        {
+          "caps": [
+            440,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            444
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            444,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            272,
+            272
+          ],
+          "verdict": "FAIL",
+          "peak": 2.4768918616158775
+        },
+        {
+          "caps": [
+            96,
+            448
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            448,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            452
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            452,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            276,
+            276
+          ],
+          "verdict": "FAIL",
+          "peak": 2.345838754759465
+        },
+        {
+          "caps": [
+            96,
+            456
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            456,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            460
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            460,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            280,
+            280
+          ],
+          "verdict": "FAIL",
+          "peak": 2.755925760663196
+        },
+        {
+          "caps": [
+            96,
+            464
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            464,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            468
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            468,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            284,
+            284
+          ],
+          "verdict": "FAIL",
+          "peak": 2.633993378739437
+        },
+        {
+          "caps": [
+            96,
+            472
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            472,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            476
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            476,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            288,
+            288
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2604721644012793
+        },
+        {
+          "caps": [
+            96,
+            480
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            480,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            484
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            484,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            292,
+            292
+          ],
+          "verdict": "FAIL",
+          "peak": 2.562982532590625
+        },
+        {
+          "caps": [
+            96,
+            488
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            488,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            492
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            492,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.77425198775217
+        },
+        {
+          "caps": [
+            296,
+            296
+          ],
+          "verdict": "FAIL",
+          "peak": 2.042302230624916
+        },
+        {
+          "caps": [
+            96,
+            496
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            496,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            500
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            500,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            300,
+            300
+          ],
+          "verdict": "PASS",
+          "peak": 1.917425186952995
+        },
+        {
+          "caps": [
+            96,
+            504
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            504,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            508
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            508,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            304,
+            304
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2411240129320196
+        },
+        {
+          "caps": [
+            96,
+            512
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            512,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            516
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            516,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            308,
+            308
+          ],
+          "verdict": "FAIL",
+          "peak": 3.12640966304187
+        },
+        {
+          "caps": [
+            96,
+            520
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7837193011114696
+        },
+        {
+          "caps": [
+            520,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            524
+          ],
+          "verdict": "FAIL",
+          "peak": 3.004765094276413
+        },
+        {
+          "caps": [
+            524,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            312,
+            312
+          ],
+          "verdict": "FAIL",
+          "peak": 3.9071569163488364
+        },
+        {
+          "caps": [
+            96,
+            528
+          ],
+          "verdict": "FAIL",
+          "peak": 3.1304284589989386
+        },
+        {
+          "caps": [
+            528,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            532
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7445461264706394
+        },
+        {
+          "caps": [
+            532,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            316,
+            316
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3245252402051504
+        },
+        {
+          "caps": [
+            96,
+            536
+          ],
+          "verdict": "FAIL",
+          "peak": 3.374072830950735
+        },
+        {
+          "caps": [
+            536,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            540
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            540,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            320,
+            320
+          ],
+          "verdict": "FAIL",
+          "peak": 2.115582364240805
+        },
+        {
+          "caps": [
+            96,
+            544
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            544,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            548
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            548,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            324,
+            324
+          ],
+          "verdict": "FAIL",
+          "peak": 2.0820770179118884
+        },
+        {
+          "caps": [
+            96,
+            552
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            552,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            556
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            556,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            328,
+            328
+          ],
+          "verdict": "FAIL",
+          "peak": 2.1881114466812366
+        },
+        {
+          "caps": [
+            96,
+            560
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8582607683616623
+        },
+        {
+          "caps": [
+            560,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            564
+          ],
+          "verdict": "FAIL",
+          "peak": 2.850616044671979
+        },
+        {
+          "caps": [
+            564,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            332,
+            332
+          ],
+          "verdict": "FAIL",
+          "peak": 2.048954208991797
+        },
+        {
+          "caps": [
+            96,
+            568
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            568,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            572
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            572,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            336,
+            336
+          ],
+          "verdict": "FAIL",
+          "peak": 2.9439901348136925
+        },
+        {
+          "caps": [
+            96,
+            576
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2011029569950034
+        },
+        {
+          "caps": [
+            576,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            580
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2923585264781416
+        },
+        {
+          "caps": [
+            580,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            340,
+            340
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8871918056281096
+        },
+        {
+          "caps": [
+            96,
+            584
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            584,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            588
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            588,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            344,
+            344
+          ],
+          "verdict": "FAIL",
+          "peak": 2.761830067456985
+        },
+        {
+          "caps": [
+            96,
+            592
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            592,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            596
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            596,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            348,
+            348
+          ],
+          "verdict": "FAIL",
+          "peak": 3.149634167633166
+        },
+        {
+          "caps": [
+            96,
+            600
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            600,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            604
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            604,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            352,
+            352
+          ],
+          "verdict": "FAIL",
+          "peak": 3.666117380970441
+        },
+        {
+          "caps": [
+            96,
+            608
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            608,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            612
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            612,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            356,
+            356
+          ],
+          "verdict": "FAIL",
+          "peak": 2.354958641641319
+        },
+        {
+          "caps": [
+            96,
+            616
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            616,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            620
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            620,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            360,
+            360
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6250077205246716
+        },
+        {
+          "caps": [
+            96,
+            624
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            624,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            628
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            628,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            364,
+            364
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0838420708555785
+        },
+        {
+          "caps": [
+            96,
+            632
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            632,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            636
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            636,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            368,
+            368
+          ],
+          "verdict": "FAIL",
+          "peak": 3.192125692525541
+        },
+        {
+          "caps": [
+            96,
+            640
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            640,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            644
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            644,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            372,
+            372
+          ],
+          "verdict": "FAIL",
+          "peak": 2.860366522547302
+        },
+        {
+          "caps": [
+            96,
+            648
+          ],
+          "verdict": "FAIL",
+          "peak": 3.6112153157005173
+        },
+        {
+          "caps": [
+            648,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            652
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            652,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            376,
+            376
+          ],
+          "verdict": "FAIL",
+          "peak": 2.810248433706602
+        },
+        {
+          "caps": [
+            96,
+            656
+          ],
+          "verdict": "FAIL",
+          "peak": 2.906312022097437
+        },
+        {
+          "caps": [
+            656,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            660
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            660,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            380,
+            380
+          ],
+          "verdict": "FAIL",
+          "peak": 3.202315198676886
+        },
+        {
+          "caps": [
+            96,
+            664
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            664,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            668
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            668,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            384,
+            384
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6455104988681066
+        },
+        {
+          "caps": [
+            96,
+            672
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            672,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            676
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            676,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            388,
+            388
+          ],
+          "verdict": "PASS",
+          "peak": 1.8691374849474438
+        },
+        {
+          "caps": [
+            96,
+            680
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            680,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            684
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            684,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            392,
+            392
+          ],
+          "verdict": "PASS",
+          "peak": 1.6048630107290027
+        },
+        {
+          "caps": [
+            96,
+            688
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            688,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            692
+          ],
+          "verdict": "FAIL",
+          "peak": 2.773026336812183
+        },
+        {
+          "caps": [
+            692,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            396,
+            396
+          ],
+          "verdict": "PASS",
+          "peak": 1.691900021828178
+        },
+        {
+          "caps": [
+            96,
+            696
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            696,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            700
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            700,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            400,
+            400
+          ],
+          "verdict": "PASS",
+          "peak": 1.4200839642550354
+        },
+        {
+          "caps": [
+            96,
+            704
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            704,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            708
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            708,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            404,
+            404
+          ],
+          "verdict": "FAIL",
+          "peak": 2.787100705673043
+        },
+        {
+          "caps": [
+            96,
+            712
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            712,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            716
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            716,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            408,
+            408
+          ],
+          "verdict": "FAIL",
+          "peak": 2.72113914431194
+        },
+        {
+          "caps": [
+            96,
+            720
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            720,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            724
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            724,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            412,
+            412
+          ],
+          "verdict": "FAIL",
+          "peak": 4.084382221505089
+        },
+        {
+          "caps": [
+            96,
+            728
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            728,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            732
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            732,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            416,
+            416
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0456814895968347
+        },
+        {
+          "caps": [
+            96,
+            736
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            736,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            740
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            740,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            420,
+            420
+          ],
+          "verdict": "FAIL",
+          "peak": 3.4524272840358163
+        },
+        {
+          "caps": [
+            96,
+            744
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            744,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            748
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            748,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            424,
+            424
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3710689398335996
+        },
+        {
+          "caps": [
+            96,
+            752
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            752,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            756
+          ],
+          "verdict": "FAIL",
+          "peak": 2.890082419234806
+        },
+        {
+          "caps": [
+            756,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            428,
+            428
+          ],
+          "verdict": "PASS",
+          "peak": 1.4560403941836146
+        },
+        {
+          "caps": [
+            96,
+            760
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            760,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            764
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            764,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            432,
+            432
+          ],
+          "verdict": "FAIL",
+          "peak": 2.615348727337155
+        },
+        {
+          "caps": [
+            96,
+            768
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8639870004201966
+        },
+        {
+          "caps": [
+            768,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            772
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0390871088059805
+        },
+        {
+          "caps": [
+            772,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            436,
+            436
+          ],
+          "verdict": "PASS",
+          "peak": 1.876387938879932
+        },
+        {
+          "caps": [
+            96,
+            776
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            776,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            780
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            780,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            440,
+            440
+          ],
+          "verdict": "FAIL",
+          "peak": 2.942168364612726
+        },
+        {
+          "caps": [
+            96,
+            784
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            784,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            788
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            788,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            444,
+            444
+          ],
+          "verdict": "FAIL",
+          "peak": 2.1250944662221363
+        },
+        {
+          "caps": [
+            96,
+            792
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            792,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            796
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            796,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            448,
+            448
+          ],
+          "verdict": "PASS",
+          "peak": 1.4338164460456515
+        },
+        {
+          "caps": [
+            96,
+            800
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            800,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            804
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8255468274878823
+        },
+        {
+          "caps": [
+            804,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            452,
+            452
+          ],
+          "verdict": "PASS",
+          "peak": 1.18718589884087
+        },
+        {
+          "caps": [
+            96,
+            808
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            808,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            812
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            812,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            456,
+            456
+          ],
+          "verdict": "PASS",
+          "peak": 0.9692269622568009
+        },
+        {
+          "caps": [
+            96,
+            816
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            816,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            820
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            820,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            460,
+            460
+          ],
+          "verdict": "PASS",
+          "peak": 1.870065687701506
+        },
+        {
+          "caps": [
+            96,
+            824
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            824,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            828
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6104411444471878
+        },
+        {
+          "caps": [
+            828,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        },
+        {
+          "caps": [
+            96,
+            829
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0456814895968347
+        },
+        {
+          "caps": [
+            829,
+            96
+          ],
+          "verdict": "FAIL",
+          "peak": 3.7087562144592328
+        }
+      ],
+      "best_axis_or_equal_shift": {
+        "caps": [
+          456,
+          456
+        ],
+        "verdict": "PASS",
+        "peak": 0.9692269622568009
+      }
+    },
+    "eligibility": "FAIL size floor no matter where native cap lines move"
+  },
+  "R5": {
+    "short_side": 158,
+    "size_floor": 180,
+    "start_caps": [
+      95,
+      95
+    ],
+    "start": {
+      "verdict": "FAIL",
+      "peak": 3.585089139759816,
+      "observed_peak_including_incomplete_bands": 3.585089139759816
+    },
+    "bounded_check11_only": {
+      "verdict": "PASS",
+      "limit": {
+        "start_fits": true,
+        "max_native_cap_at_other_start": [
+          824,
+          824
+        ],
+        "uses": [
+          {
+            "rail": "plate.stat",
+            "use": "313x53",
+            "W": 939,
+            "H": 159,
+            "scale": 1.0063291139240507,
+            "laid_cap_budget": 925,
+            "initial_caps_laid": [
+              96,
+              96
+            ]
+          },
+          {
+            "rail": "plate.stat",
+            "use": "360x48",
+            "W": 1080,
+            "H": 144,
+            "scale": 0.9113924050632911,
+            "laid_cap_budget": 1066,
+            "initial_caps_laid": [
+              87,
+              87
+            ]
+          }
+        ],
+        "formula": "round(left*scale) + round(right*scale) <= laid width - 14; each cap at least 7 laid px and a nonempty native run. Same footprints as revision 4."
+      },
+      "proposals": "4 native px grid with exact one-end terminals; total inward shift, then max single shift, then left position. No proof for untested sub-grid pairs.",
+      "first_11_pass": {
+        "caps": [
+          107,
+          99
+        ],
+        "peak": 1.7585348694206482,
+        "recheck": [],
+        "check_4_5_7": [
+          {
+            "check": "4 Plain run",
+            "value": 8.848684210526315,
+            "line": 8.11111111111111,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                107,
+                1452
+              ],
+              "detected_contiguous_plain": [
+                107,
+                1452
+              ],
+              "marks": [],
+              "measured_run_px": 1345,
+              "measured_depth_px": 152,
+              "ordered_run_px": 1460,
+              "ordered_depth_px": 180
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 7.690242290496826,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.14175117217315453,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.05063291139240506,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              107,
+              1452
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 158.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "fail",
+            "details": null
+          }
+        ],
+        "start_and_candidate_imaging_comparable": true,
+        "repeat_peak": 1.7585348694206482
+      },
+      "total_fit_grid": 16838,
+      "visited": 13,
+      "pruned_cap_pairs": 7,
+      "full_seam_trials": 6,
+      "trial_11_passes": [
+        {
+          "caps": [
+            107,
+            99
+          ],
+          "peak": 1.7585348694206482,
+          "recheck": [],
+          "check_4_5_7": [
+            {
+              "check": "4 Plain run",
+              "value": 8.848684210526315,
+              "line": 8.11111111111111,
+              "tolerance": 0.0,
+              "unit": "run per height or band",
+              "verdict": "pass",
+              "details": {
+                "exact_placed_run": [
+                  107,
+                  1452
+                ],
+                "detected_contiguous_plain": [
+                  107,
+                  1452
+                ],
+                "marks": [],
+                "measured_run_px": 1345,
+                "measured_depth_px": 152,
+                "ordered_run_px": 1460,
+                "ordered_depth_px": 180
+              }
+            },
+            {
+              "check": "4 Marks",
+              "value": 0,
+              "line": 0,
+              "tolerance": 0,
+              "unit": "marks",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap tone p90",
+              "value": 7.690242290496826,
+              "line": 10.0,
+              "tolerance": 0.0,
+              "unit": "CIE76 dE",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap alpha mismatch",
+              "value": 0.14175117217315453,
+              "line": 5.0,
+              "tolerance": 0.0,
+              "unit": "%",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap width delta",
+              "value": 0.05063291139240506,
+              "line": 0.15,
+              "tolerance": 0.0,
+              "unit": "of paint height",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Slice positions",
+              "value": [
+                107,
+                1452
+              ],
+              "line": "ordered half-open positions",
+              "tolerance": 0,
+              "unit": "source px",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Size floor",
+              "value": 158.0,
+              "line": 180.0,
+              "tolerance": 0.0,
+              "unit": "px",
+              "verdict": "fail",
+              "details": null
+            }
+          ],
+          "start_and_candidate_imaging_comparable": true,
+          "repeat_peak": 1.7585348694206482
+        }
+      ],
+      "axis_and_equal_shift_trials": [
+        {
+          "caps": [
+            95,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            99
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            99,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            99,
+            99
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6620493001480723
+        },
+        {
+          "caps": [
+            95,
+            103
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            103,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            107
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            107,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            103,
+            103
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2451414127730938
+        },
+        {
+          "caps": [
+            95,
+            111
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            111,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            115
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            115,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            107,
+            107
+          ],
+          "verdict": "PASS",
+          "peak": 1.7094502972549814
+        },
+        {
+          "caps": [
+            95,
+            119
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            119,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            123
+          ],
+          "verdict": "FAIL",
+          "peak": 3.68611593845523
+        },
+        {
+          "caps": [
+            123,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            111,
+            111
+          ],
+          "verdict": "PASS",
+          "peak": 1.7457910672024755
+        },
+        {
+          "caps": [
+            95,
+            127
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            127,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            131
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            131,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            115,
+            115
+          ],
+          "verdict": "FAIL",
+          "peak": 2.034007860174547
+        },
+        {
+          "caps": [
+            95,
+            135
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            135,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            139
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            139,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            119,
+            119
+          ],
+          "verdict": "FAIL",
+          "peak": 2.1613610301863804
+        },
+        {
+          "caps": [
+            95,
+            143
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            143,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            147
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            147,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            123,
+            123
+          ],
+          "verdict": "FAIL",
+          "peak": 3.6806820558805438
+        },
+        {
+          "caps": [
+            95,
+            151
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            151,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            155
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            155,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            127,
+            127
+          ],
+          "verdict": "PASS",
+          "peak": 1.6957008534715614
+        },
+        {
+          "caps": [
+            95,
+            159
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            159,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            163
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            163,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            131,
+            131
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2479266470666297
+        },
+        {
+          "caps": [
+            95,
+            167
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            167,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            171
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            171,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            135,
+            135
+          ],
+          "verdict": "PASS",
+          "peak": 1.3963200861981495
+        },
+        {
+          "caps": [
+            95,
+            175
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            175,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            179
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            179,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            139,
+            139
+          ],
+          "verdict": "PASS",
+          "peak": 1.895159615748255
+        },
+        {
+          "caps": [
+            95,
+            183
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            183,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            187
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            187,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            143,
+            143
+          ],
+          "verdict": "PASS",
+          "peak": 1.5946366238751717
+        },
+        {
+          "caps": [
+            95,
+            191
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            191,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            195
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            195,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            147,
+            147
+          ],
+          "verdict": "PASS",
+          "peak": 1.7891207988335514
+        },
+        {
+          "caps": [
+            95,
+            199
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            199,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            203
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            203,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            151,
+            151
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7132192290162154
+        },
+        {
+          "caps": [
+            95,
+            207
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            207,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            211
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            211,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            155,
+            155
+          ],
+          "verdict": "FAIL",
+          "peak": 2.633308511881381
+        },
+        {
+          "caps": [
+            95,
+            215
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            215,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            219
+          ],
+          "verdict": "FAIL",
+          "peak": 3.4809071380934618
+        },
+        {
+          "caps": [
+            219,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            159,
+            159
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2509659965268987
+        },
+        {
+          "caps": [
+            95,
+            223
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            223,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            227
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            227,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            163,
+            163
+          ],
+          "verdict": "FAIL",
+          "peak": 2.724006682205269
+        },
+        {
+          "caps": [
+            95,
+            231
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            231,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            235
+          ],
+          "verdict": "FAIL",
+          "peak": 3.1079881020531768
+        },
+        {
+          "caps": [
+            235,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            167,
+            167
+          ],
+          "verdict": "FAIL",
+          "peak": 2.5146509655072484
+        },
+        {
+          "caps": [
+            95,
+            239
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            239,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            243
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            243,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            171,
+            171
+          ],
+          "verdict": "FAIL",
+          "peak": 2.930713227337129
+        },
+        {
+          "caps": [
+            95,
+            247
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            247,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            251
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            251,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            175,
+            175
+          ],
+          "verdict": "FAIL",
+          "peak": 2.9727107001588284
+        },
+        {
+          "caps": [
+            95,
+            255
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            255,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            259
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            259,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            179,
+            179
+          ],
+          "verdict": "PASS",
+          "peak": 1.514182023387311
+        },
+        {
+          "caps": [
+            95,
+            263
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            263,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            267
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            267,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            183,
+            183
+          ],
+          "verdict": "PASS",
+          "peak": 1.2537358238939018
+        },
+        {
+          "caps": [
+            95,
+            271
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            271,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            275
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            275,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            187,
+            187
+          ],
+          "verdict": "PASS",
+          "peak": 1.7976315952015052
+        },
+        {
+          "caps": [
+            95,
+            279
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            279,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            283
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            283,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            191,
+            191
+          ],
+          "verdict": "PASS",
+          "peak": 1.8727452389403791
+        },
+        {
+          "caps": [
+            95,
+            287
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            287,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            291
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            291,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            195,
+            195
+          ],
+          "verdict": "PASS",
+          "peak": 1.9450318810136107
+        },
+        {
+          "caps": [
+            95,
+            295
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            295,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            299
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            299,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            199,
+            199
+          ],
+          "verdict": "PASS",
+          "peak": 1.7184909899939436
+        },
+        {
+          "caps": [
+            95,
+            303
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            303,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            307
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            307,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            203,
+            203
+          ],
+          "verdict": "PASS",
+          "peak": 1.7517175252885646
+        },
+        {
+          "caps": [
+            95,
+            311
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            311,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            315
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            315,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            207,
+            207
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8270223420859235
+        },
+        {
+          "caps": [
+            95,
+            319
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            319,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            323
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            323,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            211,
+            211
+          ],
+          "verdict": "FAIL",
+          "peak": 2.969798136319953
+        },
+        {
+          "caps": [
+            95,
+            327
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            327,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            331
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            331,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            215,
+            215
+          ],
+          "verdict": "FAIL",
+          "peak": 2.0512053900813236
+        },
+        {
+          "caps": [
+            95,
+            335
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            335,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            339
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            339,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            219,
+            219
+          ],
+          "verdict": "FAIL",
+          "peak": 3.4809071380934618
+        },
+        {
+          "caps": [
+            95,
+            343
+          ],
+          "verdict": "FAIL",
+          "peak": 3.023936072947962
+        },
+        {
+          "caps": [
+            343,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            347
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            347,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            223,
+            223
+          ],
+          "verdict": "FAIL",
+          "peak": 2.935012004132611
+        },
+        {
+          "caps": [
+            95,
+            351
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            351,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            355
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            355,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            227,
+            227
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8940933500908708
+        },
+        {
+          "caps": [
+            95,
+            359
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            359,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            363
+          ],
+          "verdict": "FAIL",
+          "peak": 3.151219991903596
+        },
+        {
+          "caps": [
+            363,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            231,
+            231
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7396191874119924
+        },
+        {
+          "caps": [
+            95,
+            367
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            367,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            371
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            371,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            235,
+            235
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2004187046476305
+        },
+        {
+          "caps": [
+            95,
+            375
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            375,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            379
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            379,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            239,
+            239
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8678489975492254
+        },
+        {
+          "caps": [
+            95,
+            383
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            383,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            387
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            387,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            243,
+            243
+          ],
+          "verdict": "PASS",
+          "peak": 1.6249729048623625
+        },
+        {
+          "caps": [
+            95,
+            391
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            391,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            395
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            395,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            247,
+            247
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3825177770611097
+        },
+        {
+          "caps": [
+            95,
+            399
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            399,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            403
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            403,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            251,
+            251
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3870684825454975
+        },
+        {
+          "caps": [
+            95,
+            407
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            407,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            411
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            411,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.626109770176827
+        },
+        {
+          "caps": [
+            255,
+            255
+          ],
+          "verdict": "PASS",
+          "peak": 1.589152745744985
+        },
+        {
+          "caps": [
+            95,
+            415
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            415,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            419
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            419,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            259,
+            259
+          ],
+          "verdict": "PASS",
+          "peak": 1.8680996631151603
+        },
+        {
+          "caps": [
+            95,
+            423
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            423,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            427
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            427,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            263,
+            263
+          ],
+          "verdict": "FAIL",
+          "peak": 2.2906632457191893
+        },
+        {
+          "caps": [
+            95,
+            431
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            431,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            435
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            435,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            267,
+            267
+          ],
+          "verdict": "FAIL",
+          "peak": 2.769952732784544
+        },
+        {
+          "caps": [
+            95,
+            439
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            439,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            443
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            443,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            271,
+            271
+          ],
+          "verdict": "FAIL",
+          "peak": 2.187827969958231
+        },
+        {
+          "caps": [
+            95,
+            447
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            447,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            451
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            451,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            275,
+            275
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2870260296295535
+        },
+        {
+          "caps": [
+            95,
+            455
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            455,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            459
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            459,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            279,
+            279
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2022309363553836
+        },
+        {
+          "caps": [
+            95,
+            463
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            463,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            467
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            467,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            283,
+            283
+          ],
+          "verdict": "PASS",
+          "peak": 1.9138227195802002
+        },
+        {
+          "caps": [
+            95,
+            471
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            471,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            475
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            475,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            287,
+            287
+          ],
+          "verdict": "FAIL",
+          "peak": 3.5103082534493484
+        },
+        {
+          "caps": [
+            95,
+            479
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            479,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            483
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            483,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            291,
+            291
+          ],
+          "verdict": "FAIL",
+          "peak": 3.2382861711781437
+        },
+        {
+          "caps": [
+            95,
+            487
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            487,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            491
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            491,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            295,
+            295
+          ],
+          "verdict": "PASS",
+          "peak": 1.7004247389247522
+        },
+        {
+          "caps": [
+            95,
+            495
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            495,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            499
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            499,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            299,
+            299
+          ],
+          "verdict": "FAIL",
+          "peak": 2.1451688095782453
+        },
+        {
+          "caps": [
+            95,
+            503
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            503,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            507
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            507,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            303,
+            303
+          ],
+          "verdict": "FAIL",
+          "peak": 2.449287800104517
+        },
+        {
+          "caps": [
+            95,
+            511
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            511,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            515
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            515,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            307,
+            307
+          ],
+          "verdict": "FAIL",
+          "peak": 2.845143032311572
+        },
+        {
+          "caps": [
+            95,
+            519
+          ],
+          "verdict": "FAIL",
+          "peak": 3.31188745634615
+        },
+        {
+          "caps": [
+            519,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            523
+          ],
+          "verdict": "FAIL",
+          "peak": 3.1109090206234087
+        },
+        {
+          "caps": [
+            523,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            311,
+            311
+          ],
+          "verdict": "FAIL",
+          "peak": 3.1438253364776183
+        },
+        {
+          "caps": [
+            95,
+            527
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            527,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            531
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            531,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            315,
+            315
+          ],
+          "verdict": "FAIL",
+          "peak": 2.514016261979373
+        },
+        {
+          "caps": [
+            95,
+            535
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            535,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            539
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            539,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            319,
+            319
+          ],
+          "verdict": "PASS",
+          "peak": 1.902409506480962
+        },
+        {
+          "caps": [
+            95,
+            543
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            543,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            547
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            547,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            323,
+            323
+          ],
+          "verdict": "PASS",
+          "peak": 1.38648706509564
+        },
+        {
+          "caps": [
+            95,
+            551
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            551,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            555
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            555,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            327,
+            327
+          ],
+          "verdict": "PASS",
+          "peak": 1.8768846150715095
+        },
+        {
+          "caps": [
+            95,
+            559
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            559,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            563
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            563,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            331,
+            331
+          ],
+          "verdict": "FAIL",
+          "peak": 2.6390041138663136
+        },
+        {
+          "caps": [
+            95,
+            567
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            567,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            571
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            571,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            335,
+            335
+          ],
+          "verdict": "PASS",
+          "peak": 1.9379265804238905
+        },
+        {
+          "caps": [
+            95,
+            575
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            575,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            579
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            579,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            339,
+            339
+          ],
+          "verdict": "FAIL",
+          "peak": 3.183005347596683
+        },
+        {
+          "caps": [
+            95,
+            583
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            583,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            587
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            587,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            343,
+            343
+          ],
+          "verdict": "FAIL",
+          "peak": 2.983894376819944
+        },
+        {
+          "caps": [
+            95,
+            591
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            591,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            595
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            595,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            347,
+            347
+          ],
+          "verdict": "FAIL",
+          "peak": 2.9225578996574417
+        },
+        {
+          "caps": [
+            95,
+            599
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            599,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            603
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            603,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            351,
+            351
+          ],
+          "verdict": "FAIL",
+          "peak": 2.7633606357788216
+        },
+        {
+          "caps": [
+            95,
+            607
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            607,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            611
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            611,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            355,
+            355
+          ],
+          "verdict": "FAIL",
+          "peak": 2.0939089981996135
+        },
+        {
+          "caps": [
+            95,
+            615
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            615,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            619
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            619,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            359,
+            359
+          ],
+          "verdict": "FAIL",
+          "peak": 2.8430008189590628
+        },
+        {
+          "caps": [
+            95,
+            623
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            623,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            627
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            627,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            363,
+            363
+          ],
+          "verdict": "FAIL",
+          "peak": 3.138693719756355
+        },
+        {
+          "caps": [
+            95,
+            631
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            631,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            635
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            635,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            367,
+            367
+          ],
+          "verdict": "FAIL",
+          "peak": 2.344348377438299
+        },
+        {
+          "caps": [
+            95,
+            639
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            639,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            643
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            643,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            371,
+            371
+          ],
+          "verdict": "FAIL",
+          "peak": 2.936241120415508
+        },
+        {
+          "caps": [
+            95,
+            647
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            647,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            651
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            651,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            375,
+            375
+          ],
+          "verdict": "FAIL",
+          "peak": 3.3202863321332794
+        },
+        {
+          "caps": [
+            95,
+            655
+          ],
+          "verdict": "FAIL",
+          "peak": 3.03488076952734
+        },
+        {
+          "caps": [
+            655,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            659
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            659,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            379,
+            379
+          ],
+          "verdict": "FAIL",
+          "peak": 3.4874210796993705
+        },
+        {
+          "caps": [
+            95,
+            663
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            663,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            667
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            667,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            383,
+            383
+          ],
+          "verdict": "FAIL",
+          "peak": 2.4383858947858497
+        },
+        {
+          "caps": [
+            95,
+            671
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            671,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            675
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            675,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            387,
+            387
+          ],
+          "verdict": "PASS",
+          "peak": 1.7243249717997335
+        },
+        {
+          "caps": [
+            95,
+            679
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            679,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            683
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            683,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            391,
+            391
+          ],
+          "verdict": "FAIL",
+          "peak": 2.15908073604677
+        },
+        {
+          "caps": [
+            95,
+            687
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            687,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            691
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0898425331071806
+        },
+        {
+          "caps": [
+            691,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            395,
+            395
+          ],
+          "verdict": "FAIL",
+          "peak": 2.5913975323421274
+        },
+        {
+          "caps": [
+            95,
+            695
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            695,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            699
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            699,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            399,
+            399
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3161855778001605
+        },
+        {
+          "caps": [
+            95,
+            703
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0334594187502657
+        },
+        {
+          "caps": [
+            703,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            707
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            707,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            403,
+            403
+          ],
+          "verdict": "FAIL",
+          "peak": 2.594164137131824
+        },
+        {
+          "caps": [
+            95,
+            711
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            711,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            715
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            715,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            407,
+            407
+          ],
+          "verdict": "FAIL",
+          "peak": 3.0281119877907803
+        },
+        {
+          "caps": [
+            95,
+            719
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            719,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            723
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            723,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            411,
+            411
+          ],
+          "verdict": "FAIL",
+          "peak": 3.626109770176827
+        },
+        {
+          "caps": [
+            95,
+            727
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            727,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            731
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            731,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            415,
+            415
+          ],
+          "verdict": "FAIL",
+          "peak": 2.788267301377583
+        },
+        {
+          "caps": [
+            95,
+            735
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            735,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            739
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            739,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            419,
+            419
+          ],
+          "verdict": "FAIL",
+          "peak": 3.228029347514236
+        },
+        {
+          "caps": [
+            95,
+            743
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            743,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            747
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            747,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            423,
+            423
+          ],
+          "verdict": "PASS",
+          "peak": 1.337417465702036
+        },
+        {
+          "caps": [
+            95,
+            751
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            751,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            755
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            755,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            427,
+            427
+          ],
+          "verdict": "PASS",
+          "peak": 1.4790835101131392
+        },
+        {
+          "caps": [
+            95,
+            759
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            759,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            763
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            763,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            431,
+            431
+          ],
+          "verdict": "FAIL",
+          "peak": 2.3863794996730183
+        },
+        {
+          "caps": [
+            95,
+            767
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            767,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            771
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            771,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            435,
+            435
+          ],
+          "verdict": "FAIL",
+          "peak": 2.715845749963881
+        },
+        {
+          "caps": [
+            95,
+            775
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            775,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            779
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            779,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            439,
+            439
+          ],
+          "verdict": "PASS",
+          "peak": 1.9744295922370696
+        },
+        {
+          "caps": [
+            95,
+            783
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            783,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            787
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            787,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            443,
+            443
+          ],
+          "verdict": "PASS",
+          "peak": 1.852089050715584
+        },
+        {
+          "caps": [
+            95,
+            791
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            791,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            795
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            795,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            447,
+            447
+          ],
+          "verdict": "PASS",
+          "peak": 1.4356024168688735
+        },
+        {
+          "caps": [
+            95,
+            799
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            799,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            803
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            803,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            451,
+            451
+          ],
+          "verdict": "PASS",
+          "peak": 1.377284439281798
+        },
+        {
+          "caps": [
+            95,
+            807
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            807,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            811
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            811,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            455,
+            455
+          ],
+          "verdict": "PASS",
+          "peak": 1.8389223608027059
+        },
+        {
+          "caps": [
+            95,
+            815
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            815,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            819
+          ],
+          "verdict": "FAIL",
+          "peak": 3.001695050743334
+        },
+        {
+          "caps": [
+            819,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            459,
+            459
+          ],
+          "verdict": "FAIL",
+          "peak": 2.137433920446454
+        },
+        {
+          "caps": [
+            95,
+            823
+          ],
+          "verdict": "FAIL",
+          "peak": 3.410165298802813
+        },
+        {
+          "caps": [
+            823,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        },
+        {
+          "caps": [
+            95,
+            824
+          ],
+          "verdict": "FAIL",
+          "peak": 3.672652579671999
+        },
+        {
+          "caps": [
+            824,
+            95
+          ],
+          "verdict": "FAIL",
+          "peak": 3.585089139759816
+        }
+      ],
+      "best_axis_or_equal_shift": {
+        "caps": [
+          183,
+          183
+        ],
+        "verdict": "PASS",
+        "peak": 1.2537358238939018
+      }
+    },
+    "eligibility": "FAIL size floor no matter where native cap lines move"
+  }
+}

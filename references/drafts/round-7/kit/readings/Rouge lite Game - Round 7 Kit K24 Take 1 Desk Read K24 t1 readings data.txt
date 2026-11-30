@@ -1,0 +1,16 @@
+picture 1672x941; key = within 60 (sum |dRGB|) of #00FF00; foreground pieces over 2000 px: 5; specks 21-2000 px: 0
+piece box x 63-415, y 99-452: 353 x 354 px
+piece box x 461-811, y 100-452: 351 x 353 px
+piece box x 855-1205, y 100-452: 351 x 353 px
+piece box x 1254-1606, y 99-452: 353 x 354 px
+piece box x 165-1507, y 544-871: 1343 x 328 px
+edge gaps piece 1: left 63, top 99, right 1256, bottom 488
+edge gaps piece 2: left 461, top 100, right 860, bottom 488
+edge gaps piece 3: left 855, top 100, right 466, bottom 488
+edge gaps piece 4: left 1254, top 99, right 65, bottom 488
+edge gaps piece 5: left 165, top 544, right 164, bottom 69
+least gap between pieces (pixel to pixel): 45 px (between pieces in the list order (2, 3))
+least gap to the picture edge: 63 px
+key area (over 12 px from any non-key pixel): 902904 px; mean RGB [2.72, 248.86, 5.64]; sd [0.64, 0.66, 0.79]; min [1, 241, 2]; max [20, 252, 18]; share exactly #00FF00 0.000
+3 px inner ring of pieces: 26430 px, green-dominant (G over R and B by 40+): 8811 (33.3%)
+filled: 35.5% of the picture (order asks 63%)

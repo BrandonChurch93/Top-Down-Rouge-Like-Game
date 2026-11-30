@@ -1,0 +1,68 @@
+K20 Take 1 log (card.frame.evolved:frame and seal:seal, green key, painted with K20 Take 1 Layout Guide Revision 2)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:47:31 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:49:09 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K20 Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 552c7d953542efc7f2237b0f386f043d48b43b5a83be26b2e417192c2bfaa7c2 (1,462,692 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (3, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI59-1_m4 - Clean - 1672x941.webp (sha256 867408b6764b2563356522ee11e5900514d7f437590a2e4708f39873ad52a5cc) [MEASURED]
+  3. Rouge lite Game - Round 7 Kit K20 Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 d88c3b8edb6c440be8acfb4b27d8cc832ba4c87ac5049a6cc9123901fb62f8cb) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the subtle painted metal style, thin gold line and light of the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, of perfectly flat green #00FF00, holding two pieces and nothing else: on the left one hollow square border, on the right one round wax piece. Leave 211 px of plain green at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 210 px clear horizontal gap between the two pieces. Each piece stands alone directly on the flat #00FF00 green background with nothing behind or around it, nothing touching it, and green showing right up to its own outline.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything green on the guide stays plain green. The corner shapes of the border follow the second clean reference; the layout guide marks only the border's overall size, place and band width.
+
+Left (720 x 720 px at x 211, y 110): one hollow square border with a deep red band 96 px wide and narrow gold lines, with the red and gold rail profile and corner bevel of the central border in the second clean reference (ignore its fill, the wax piece on its top, the weapon, all words, printed symbols and its liquid-looking light). At each of the four corners, join the straight red rails with the same inward-swept arc edged by a thin gold bevel; all four corners are the same, each about 96 px long. Between the corners, each of the four sides is one plain straight edge 528 px long. The opening is one uninterrupted area of the exact same flat green #00FF00 as the outside, right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Right (320 x 320 px at x 1141, y 310): one standalone crimson wax piece, width to height 1:1, with an overall circular outline, slight ripples on that outline, and a completely blank face, in the crimson wax colour and rippled edge of the red wax crest on the top-left panel of the first clean reference (take nothing from its face). No square backing, additional rim or mount.
+
+On the border, keep each 528 px plain edge smooth, flat-lit and completely even in brightness and colour from corner to corner, with parallel rim lines, only very fine subtle grain, and zero vignetting or darker or brighter patch near the corners. All ornament stays at the corners: no rivet, stud, crack, gem, fleck, dent, blotch, bright hotspot, sheen band or any mark that could be found twice on any straight span. Nothing sits on or interrupts the top rail. Keep every outer and inner edge crisp to its last edge row: no green in the red, the gold or the wax and no soft halo into the key. The wax face is completely blank. No letters, numerals, words, symbols, icons, heraldry, extra subjects or vial. No shadow, glow, light rays, dust, sparkle, texture, gradient or floor on the flat #00FF00 green background. Shading stays inside the pieces.
+
+Measurements on untouched K20 Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(3, 249, 4) [MEASURED]
+- Corner 6x6 medians: TL [2.0, 248.0, 5.0], TR [2.0, 249.0, 4.0], BL [2.0, 250.0, 3.0], BR [3.0, 250.0, 4.0] [MEASURED]
+- Corner spread: 2.00 RGB (pass <= 4.0); 16-px frame p99 spread: 3.00 RGB (pass <= 12.0; frame max 15.0; adaptive mask band 24.0) [MEASURED]
+- Piece count and order L->R: 2 separate connected pieces, 0 specks; Left = card.frame.evolved:frame, Right = seal:seal [MEASURED / STATED]
+- Margins and gap: L 211, horizontal gap 199, R 216 px | P1 T 108, B 109 px | P2 T 301, B 310 px [MEASURED]
+- Piece 1 (Left, card.frame.evolved:frame):
+  - Returned box: [211, 108, 933, 832], size 722 x 724 px (short 722 >= 180 PASS) [MEASURED]
+  - vs Rev 2 guide [210, 109, 932, 831] (722 x 722): dX0 +1, dY0 -1, dW 0 (0.00%), dH +2 (+0.28%) [MEASURED]
+  - vs prompt core [211, 110, 931, 830] (720 x 720): dX0 0, dY0 -2, dW +2 (+0.28%), dH +4 (+0.56%) [MEASURED]
+  - Border band width on each straight side at midpoints: Top 78 px, Bottom 80 px, Left 79 px, Right 79 px (requested 96 px; outer corner flare tips protrude 11-12 px past the straight rail outer edges, so outer-corner-to-inner-opening depth is 90-91 px) [MEASURED]
+  - Opening purity: PURE KEY — single hollow green opening [301, 198, 843, 742] = 542 x 544 px (area 294,307 px), core median rgb(3, 249, 4) matching outer key rgb(3, 249, 4), core p99 diff 2.00, max diff 5.00, 0 non-key pixels inside inner rect; zero backing, shadow, crosspiece, or inset [MEASURED / STATED]
+  - Four-corner match: YES — 120 x 120 px flipped-to-TL silhouette mismatch TL-TR 0.160%, TL-BL 0.556%, TL-BR 0.618%, TR-BR 0.556%; all four corners share the same inward-swept gold-bevelled arc and flare tips [MEASURED / STATED]
+  - Top rail interruption check: NOTHING sits on or breaks the top rail — straight top outer edge range = 0 px across x 331..813 [MEASURED / STATED]
+  - Plain length of each of the four straight edges by usual pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, dev96 <= 8.0, 3-px opening) on each straight band's middle half:
+    - Top (band 78 px, rows 19..59): dev96 <= 8.0 run = 60 / 722 px [313, 373] (mid-528p dev96 med 7.74, p90 10.40, max 15.06; dev50 <= 8.0 run = 465 px / 610 px on inner red rows 16..62) [MEASURED]
+    - Bottom (band 80 px, rows 20..60): dev96 <= 8.0 run = 64 / 722 px [362, 426] (mid-528p dev96 med 6.48, p90 9.33, max 12.32; dev50 <= 8.0 run = 622 px [52, 674]) [MEASURED]
+    - Left (band 79 px, rows 19..60): dev96 <= 8.0 run = 55 / 724 px [306, 361] (mid-528p dev96 med 7.24, p90 10.83, max 16.75; dev50 <= 8.0 run = 498 px / 615 px on inner red rows 16..63) [MEASURED]
+    - Right (band 79 px, rows 19..60): dev96 <= 8.0 run = 70 / 724 px [519, 589] (mid-528p dev96 med 6.58, p90 9.57, max 12.27; dev50 <= 8.0 run = 607 px [61, 668]) [MEASURED]
+    - Cause of short strict dev96 <= 8.0 runs: lively painterly brushstroke contrast inside the red band pushes per-column p96 CIE76 to 7-11 across the full span even though overall tone (dev50 <= 8.0 across 607-622 px) is flat with zero vignetting or ornament [MEASURED / STATED]
+  - Green inside border (solid fg, excluding hollow opening): 0 pixels beyond 2.0 px of outline (strict HSV green max_d 2.00 px, wide green max_d 2.00 px — outer/inner AA boundary only) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 2 (Right, seal:seal):
+  - Returned box: [1132, 301, 1456, 631], size 324 x 330 px (short 324 >= 180 PASS); W:H = 0.9818 vs 1:1 (diff -0.0182) [MEASURED]
+  - vs Rev 2 guide [1138, 308, 1464, 632] (326 x 324): dX0 -6, dY0 -7, dW -2 (-0.61%), dH +6 (+1.85%) [MEASURED]
+  - vs prompt core [1141, 310, 1461, 630] (320 x 320): dX0 -9, dY0 -9, dW +4 (+1.25%), dH +10 (+3.12%) [MEASURED]
+  - Blank face check: COMPLETELY BLANK — uniform crimson wax dish (inner-face median rgb(148, 13, 10), std [11.62, 3.48, 2.88], circularity 0.8687), zero crest, emblem, text, backing, or mount [MEASURED / STATED]
+  - Green inside wax piece: 0 pixels beyond 2.0 px of outline (strict max_d 1.41 px, wide max_d 2.00 px — AA edge only) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside solid foreground and 0 pixels inside solid foreground; zero guide grey shows anywhere [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Corners: Four matching concave inward-swept corners with crisp warm-gold bevels and sharp flared tips matching UI59-1_m4's central border profile.
+- Rails: Four straight, unbroken deep-red rails (78-80 px wide) with crisp parallel outer and inner gold bevel lines, zero rivets or ornament, nothing on the top rail, and slightly lively painterly red brushstroke grain (even overall tone, zero vignetting).
+- Opening: Pure uninterrupted flat green #00FF00 right up to the crisp inner gold edge line, zero shadow, zero backing, zero inset.
+- Wax piece: Clean standalone circular crimson wax seal (324 x 330 px) with realistic glossy rippled wax rim and completely blank inner crimson dish, zero crest/text/backing.
+- Key: Ultra-clean flat uniform green right up to crisp outer and inner edges with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- The red band painted with slightly coarser painterly brushstroke contrast than "only very fine subtle grain" (keeping dev50 <= 8 across 607-622 px, but causing strict dev96 <= 8 runs to break to 55-70 px), and the straight-rail band width came back 78-80 px instead of 96 px because the 11-12 px outward corner flare tips absorbed part of the 90-91 px outer-to-opening depth.

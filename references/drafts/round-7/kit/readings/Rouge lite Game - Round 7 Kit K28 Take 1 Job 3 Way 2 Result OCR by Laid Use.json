@@ -1,0 +1,2918 @@
+{
+  "upright_phone 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "SS",
+          "confidence": 62.7,
+          "contrast": 121.0,
+          "box": [
+            53,
+            0,
+            49,
+            11
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.237,
+        "contrast": 0.085,
+        "block": 0.082,
+        "compact 297,65": 0.081,
+        "compact 47,68": 0.078
+      },
+      "elapsed_s": 0.578,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "upright_phone 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "SS",
+          "confidence": 65.7,
+          "contrast": 85.29999999999998,
+          "box": [
+            335,
+            34,
+            12,
+            10
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "mY",
+          "confidence": 55.2,
+          "contrast": 57.0,
+          "box": [
+            243,
+            109,
+            79,
+            36
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.192,
+        "contrast": 0.087,
+        "block": 0.099,
+        "compact 297,65": 0.078,
+        "compact 47,68": 0.079
+      },
+      "elapsed_s": 0.554,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "upright_phone 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "SS",
+          "confidence": 65.7,
+          "contrast": 85.29999999999998,
+          "box": [
+            335,
+            34,
+            12,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ee",
+          "confidence": 43.1,
+          "contrast": 41.25,
+          "box": [
+            305,
+            44,
+            16,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "eh",
+          "confidence": 30.7,
+          "contrast": 42.0,
+          "box": [
+            211,
+            113,
+            20,
+            8
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Nie",
+          "confidence": 31.1,
+          "contrast": 99.0,
+          "box": [
+            25,
+            107,
+            101,
+            37
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ey",
+          "confidence": 50.6,
+          "contrast": 59.04999999999973,
+          "box": [
+            257,
+            109,
+            65,
+            36
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.191,
+        "contrast": 0.095,
+        "block": 0.097,
+        "compact 297,65": 0.079,
+        "compact 47,68": 0.08
+      },
+      "elapsed_s": 0.56,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "upright_phone 361x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "=N",
+          "confidence": 75.5,
+          "contrast": 90.39999999999999,
+          "box": [
+            1019,
+            27,
+            19,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 63.7,
+          "contrast": 74.59999999999998,
+          "box": [
+            31,
+            107,
+            17,
+            7
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ee",
+          "confidence": 37.0,
+          "contrast": 143.0,
+          "box": [
+            20,
+            15,
+            866,
+            141
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "AO",
+          "confidence": 37.9,
+          "contrast": 38.0,
+          "box": [
+            904,
+            130,
+            34,
+            14
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ee",
+          "confidence": 31.4,
+          "contrast": 72.0,
+          "box": [
+            955,
+            127,
+            87,
+            18
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.111,
+        "contrast": 0.087,
+        "block": 0.169
+      },
+      "elapsed_s": 0.394,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "upright_phone 361x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "YY",
+          "confidence": 49.6,
+          "contrast": 154.0,
+          "box": [
+            947,
+            115,
+            129,
+            51
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.098,
+        "contrast": 0.145,
+        "block": 0.091
+      },
+      "elapsed_s": 0.359,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "upright_phone 361x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "=N",
+          "confidence": 75.5,
+          "contrast": 90.39999999999999,
+          "box": [
+            1019,
+            27,
+            19,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 63.7,
+          "contrast": 74.59999999999998,
+          "box": [
+            31,
+            107,
+            17,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "ee",
+          "confidence": 54.3,
+          "contrast": 34.60000000000001,
+          "box": [
+            298,
+            125,
+            19,
+            5
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "7a",
+          "confidence": 40.5,
+          "contrast": 57.0,
+          "box": [
+            348,
+            126,
+            19,
+            12
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "Mey",
+          "confidence": 53.7,
+          "contrast": 57.150000000000006,
+          "box": [
+            404,
+            121,
+            21,
+            18
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "Ps",
+          "confidence": 46.3,
+          "contrast": 71.14999999999996,
+          "box": [
+            623,
+            134,
+            28,
+            5
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "oe",
+          "confidence": 45.5,
+          "contrast": 46.94999999999999,
+          "box": [
+            737,
+            129,
+            17,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ty",
+          "confidence": 62.5,
+          "contrast": 208.09999999999997,
+          "box": [
+            33,
+            5,
+            18,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "SSI",
+          "confidence": 40.5,
+          "contrast": 36.0,
+          "box": [
+            226,
+            25,
+            63,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "st",
+          "confidence": 47.6,
+          "contrast": 54.0,
+          "box": [
+            674,
+            27,
+            31,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "PG",
+          "confidence": 53.3,
+          "contrast": 43.0,
+          "box": [
+            44,
+            27,
+            58,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Jen",
+          "confidence": 31.7,
+          "contrast": 43.95000000000002,
+          "box": [
+            78,
+            41,
+            21,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 30.1,
+          "contrast": 36.0,
+          "box": [
+            222,
+            44,
+            21,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ee",
+          "confidence": 38.0,
+          "contrast": 51.0,
+          "box": [
+            480,
+            27,
+            51,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oct",
+          "confidence": 31.3,
+          "contrast": 50.0,
+          "box": [
+            881,
+            33,
+            29,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Xa",
+          "confidence": 43.0,
+          "contrast": 45.44999999999999,
+          "box": [
+            956,
+            37,
+            16,
+            17
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "f-",
+          "confidence": 31.3,
+          "contrast": 151.29999999999998,
+          "box": [
+            16,
+            57,
+            13,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "wy,",
+          "confidence": 39.5,
+          "contrast": 59.0,
+          "box": [
+            63,
+            54,
+            32,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "A",
+          "confidence": 39.2,
+          "contrast": 47.900000000000006,
+          "box": [
+            176,
+            57,
+            16,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Gay.",
+          "confidence": 42.2,
+          "contrast": 65.0,
+          "box": [
+            373,
+            46,
+            40,
+            26
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oh",
+          "confidence": 45.2,
+          "contrast": 32.0,
+          "box": [
+            481,
+            53,
+            17,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ne",
+          "confidence": 37.8,
+          "contrast": 54.099999999999966,
+          "box": [
+            623,
+            61,
+            37,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sm",
+          "confidence": 41.3,
+          "contrast": 58.849999999999994,
+          "box": [
+            863,
+            57,
+            23,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Ae",
+          "confidence": 41.1,
+          "contrast": 54.900000000000006,
+          "box": [
+            223,
+            72,
+            31,
+            13
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ie",
+          "confidence": 42.5,
+          "contrast": 48.0,
+          "box": [
+            396,
+            72,
+            37,
+            21
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "es",
+          "confidence": 40.9,
+          "contrast": 47.0,
+          "box": [
+            565,
+            87,
+            37,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "i",
+          "confidence": 60.5,
+          "contrast": 44.0,
+          "box": [
+            583,
+            94,
+            7,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sy",
+          "confidence": 61.7,
+          "contrast": 40.0,
+          "box": [
+            67,
+            112,
+            22,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "S92.",
+          "confidence": 37.9,
+          "contrast": 62.0,
+          "box": [
+            369,
+            99,
+            40,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Fisk",
+          "confidence": 39.4,
+          "contrast": 44.5,
+          "box": [
+            432,
+            93,
+            28,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Nn",
+          "confidence": 36.9,
+          "contrast": 44.54999999999998,
+          "box": [
+            527,
+            96,
+            18,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "pth,",
+          "confidence": 37.2,
+          "contrast": 61.0,
+          "box": [
+            556,
+            86,
+            40,
+            29
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "wt",
+          "confidence": 32.9,
+          "contrast": 54.0,
+          "box": [
+            604,
+            104,
+            36,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "PE",
+          "confidence": 32.7,
+          "contrast": 61.75,
+          "box": [
+            689,
+            103,
+            58,
+            17
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Oe",
+          "confidence": 44.7,
+          "contrast": 42.0,
+          "box": [
+            985,
+            102,
+            38,
+            18
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "2",
+          "confidence": 31.8,
+          "contrast": 57.0,
+          "box": [
+            188,
+            119,
+            23,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ig",
+          "confidence": 42.8,
+          "contrast": 47.29999999999998,
+          "box": [
+            635,
+            118,
+            10,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ae",
+          "confidence": 44.5,
+          "contrast": 58.0,
+          "box": [
+            938,
+            112,
+            44,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "fs",
+          "confidence": 65.8,
+          "contrast": 44.0,
+          "box": [
+            259,
+            127,
+            21,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "EL",
+          "confidence": 49.4,
+          "contrast": 54.0,
+          "box": [
+            461,
+            122,
+            28,
+            18
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ae",
+          "confidence": 31.3,
+          "contrast": 51.54999999999998,
+          "box": [
+            636,
+            135,
+            24,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "eS",
+          "confidence": 38.5,
+          "contrast": 60.849999999999966,
+          "box": [
+            766,
+            133,
+            48,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a?",
+          "confidence": 37.9,
+          "contrast": 60.649999999999864,
+          "box": [
+            925,
+            124,
+            26,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Fi",
+          "confidence": 43.4,
+          "contrast": 47.0,
+          "box": [
+            956,
+            124,
+            7,
+            13
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "jee",
+          "confidence": 31.4,
+          "contrast": 74.0,
+          "box": [
+            76,
+            131,
+            91,
+            13
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "PZ",
+          "confidence": 31.2,
+          "contrast": 57.0,
+          "box": [
+            298,
+            125,
+            69,
+            19
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ss",
+          "confidence": 35.2,
+          "contrast": 61.14999999999996,
+          "box": [
+            506,
+            123,
+            10,
+            5
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "SES",
+          "confidence": 51.7,
+          "contrast": 65.0,
+          "box": [
+            780,
+            129,
+            31,
+            11
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ey",
+          "confidence": 41.4,
+          "contrast": 76.0,
+          "box": [
+            965,
+            127,
+            77,
+            18
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.116,
+        "contrast": 0.412,
+        "block": 0.151
+      },
+      "elapsed_s": 0.713,
+      "timeout_per_probe_s": 38,
+      "rev1": {
+        "verdict": "fail",
+        "value": 6,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 120x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "block",
+          "text": "SS",
+          "confidence": 46.4,
+          "contrast": 109.25,
+          "box": [
+            334,
+            32,
+            14,
+            9
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "e",
+          "confidence": 65.3,
+          "contrast": 205.35,
+          "box": [
+            29,
+            65,
+            26,
+            19
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "e",
+          "confidence": 48.4,
+          "contrast": 214.7,
+          "box": [
+            304,
+            65,
+            33,
+            19
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.083,
+        "contrast": 0.085,
+        "block": 0.123,
+        "compact 301,61": 0.084,
+        "compact 47,64": 0.079
+      },
+      "elapsed_s": 0.465,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "fail",
+        "value": 1,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 120x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.082,
+        "block": 0.104,
+        "compact 301,61": 0.078,
+        "compact 47,64": 0.077
+      },
+      "elapsed_s": 0.43,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 120x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "ff",
+          "confidence": 47.8,
+          "contrast": 201.99999999999997,
+          "box": [
+            24,
+            26,
+            25,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oe",
+          "confidence": 41.0,
+          "contrast": 58.54999999999998,
+          "box": [
+            135,
+            25,
+            30,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "aie\u201d,",
+          "confidence": 30.8,
+          "contrast": 61.0,
+          "box": [
+            137,
+            70,
+            35,
+            16
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "9",
+          "confidence": 36.1,
+          "contrast": 180.0,
+          "box": [
+            6,
+            60,
+            52,
+            50
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ie",
+          "confidence": 34.0,
+          "contrast": 67.0,
+          "box": [
+            139,
+            114,
+            32,
+            14
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.089,
+        "contrast": 0.126,
+        "block": 0.093,
+        "compact 301,61": 0.079,
+        "compact 47,64": 0.08
+      },
+      "elapsed_s": 0.478,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 5,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x52 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 32.6,
+          "contrast": 69.5,
+          "box": [
+            31,
+            99,
+            13,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "HY",
+          "confidence": 55.0,
+          "contrast": 154.54999999999973,
+          "box": [
+            760,
+            106,
+            51,
+            50
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Q-",
+          "confidence": 73.9,
+          "contrast": 201.05,
+          "box": [
+            29,
+            64,
+            45,
+            20
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.1,
+        "contrast": 0.095,
+        "block": 0.148
+      },
+      "elapsed_s": 0.362,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x52 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 32.6,
+          "contrast": 69.5,
+          "box": [
+            31,
+            99,
+            13,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "HY",
+          "confidence": 31.9,
+          "contrast": 166.0,
+          "box": [
+            598,
+            110,
+            209,
+            39
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Pes?)",
+          "confidence": 32.1,
+          "contrast": 142.69999999999982,
+          "box": [
+            701,
+            64,
+            93,
+            28
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "<n",
+          "confidence": 44.2,
+          "contrast": 55.0,
+          "box": [
+            46,
+            114,
+            109,
+            20
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ey",
+          "confidence": 37.7,
+          "contrast": 78.45000000000005,
+          "box": [
+            706,
+            119,
+            72,
+            16
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.092,
+        "contrast": 0.096,
+        "block": 0.174
+      },
+      "elapsed_s": 0.381,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 5,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x52 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 32.6,
+          "contrast": 69.5,
+          "box": [
+            31,
+            99,
+            13,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "er",
+          "confidence": 62.2,
+          "contrast": 31.55000000000001,
+          "box": [
+            166,
+            120,
+            18,
+            5
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "oe",
+          "confidence": 31.6,
+          "contrast": 43.95,
+          "box": [
+            604,
+            123,
+            17,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 33.3,
+          "contrast": 58.599999999999966,
+          "box": [
+            226,
+            4,
+            37,
+            5
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "et",
+          "confidence": 42.1,
+          "contrast": 29.0,
+          "box": [
+            470,
+            4,
+            25,
+            5
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "iff",
+          "confidence": 59.1,
+          "contrast": 101.75,
+          "box": [
+            18,
+            27,
+            12,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sy",
+          "confidence": 34.5,
+          "contrast": 80.94999999999993,
+          "box": [
+            41,
+            20,
+            39,
+            18
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "se",
+          "confidence": 33.6,
+          "contrast": 43.0,
+          "box": [
+            318,
+            24,
+            20,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "As",
+          "confidence": 35.5,
+          "contrast": 45.0,
+          "box": [
+            384,
+            29,
+            36,
+            13
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "LS",
+          "confidence": 39.1,
+          "contrast": 50.79999999999991,
+          "box": [
+            29,
+            39,
+            25,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "es",
+          "confidence": 41.3,
+          "contrast": 39.89999999999998,
+          "box": [
+            72,
+            38,
+            19,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ap",
+          "confidence": 46.6,
+          "contrast": 54.349999999999994,
+          "box": [
+            238,
+            42,
+            23,
+            18
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ae",
+          "confidence": 33.1,
+          "contrast": 41.44999999999999,
+          "box": [
+            403,
+            46,
+            29,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Pe",
+          "confidence": 46.6,
+          "contrast": 34.29999999999998,
+          "box": [
+            421,
+            52,
+            10,
+            5
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "aS",
+          "confidence": 45.8,
+          "contrast": 40.5,
+          "box": [
+            543,
+            51,
+            11,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "SAE",
+          "confidence": 32.9,
+          "contrast": 105.55000000000004,
+          "box": [
+            59,
+            51,
+            52,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "es",
+          "confidence": 46.6,
+          "contrast": 40.0,
+          "box": [
+            157,
+            58,
+            22,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "hp",
+          "confidence": 41.0,
+          "contrast": 48.049999999999955,
+          "box": [
+            263,
+            67,
+            37,
+            20
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "A",
+          "confidence": 30.3,
+          "contrast": 66.0,
+          "box": [
+            396,
+            61,
+            15,
+            28
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "95",
+          "confidence": 41.9,
+          "contrast": 52.0,
+          "box": [
+            445,
+            74,
+            26,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Se",
+          "confidence": 39.0,
+          "contrast": 47.05000000000001,
+          "box": [
+            454,
+            83,
+            15,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ot",
+          "confidence": 34.3,
+          "contrast": 31.0,
+          "box": [
+            511,
+            74,
+            14,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "eS",
+          "confidence": 34.0,
+          "contrast": 72.44999999999999,
+          "box": [
+            220,
+            94,
+            28,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Pe",
+          "confidence": 30.6,
+          "contrast": 55.0,
+          "box": [
+            228,
+            84,
+            39,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oe",
+          "confidence": 34.6,
+          "contrast": 37.89999999999999,
+          "box": [
+            559,
+            95,
+            15,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ston",
+          "confidence": 31.9,
+          "contrast": 78.0,
+          "box": [
+            80,
+            101,
+            28,
+            18
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Dae:",
+          "confidence": 32.4,
+          "contrast": 52.0,
+          "box": [
+            163,
+            109,
+            45,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "A",
+          "confidence": 40.6,
+          "contrast": 46.0,
+          "box": [
+            427,
+            104,
+            19,
+            13
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Det",
+          "confidence": 32.5,
+          "contrast": 60.55000000000001,
+          "box": [
+            385,
+            120,
+            35,
+            10
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.109,
+        "contrast": 0.309,
+        "block": 0.096
+      },
+      "elapsed_s": 0.543,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "=N",
+          "confidence": 75.5,
+          "contrast": 90.39999999999999,
+          "box": [
+            752,
+            27,
+            19,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 63.7,
+          "contrast": 74.59999999999998,
+          "box": [
+            31,
+            107,
+            17,
+            7
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Pd",
+          "confidence": 38.4,
+          "contrast": 47.0,
+          "box": [
+            751,
+            53,
+            42,
+            15
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ee",
+          "confidence": 36.9,
+          "contrast": 43.1999999999999,
+          "box": [
+            23,
+            107,
+            67,
+            17
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "A",
+          "confidence": 43.6,
+          "contrast": 38.0,
+          "box": [
+            637,
+            130,
+            34,
+            14
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ey",
+          "confidence": 44.8,
+          "contrast": 72.0,
+          "box": [
+            688,
+            127,
+            87,
+            18
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.101,
+        "contrast": 0.085,
+        "block": 0.124
+      },
+      "elapsed_s": 0.33,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "fail",
+        "value": 2,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.087,
+        "contrast": 0.093,
+        "block": 0.087
+      },
+      "elapsed_s": 0.285,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "sideways_phone 272x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "=N",
+          "confidence": 75.5,
+          "contrast": 90.39999999999999,
+          "box": [
+            752,
+            27,
+            19,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "2x",
+          "confidence": 63.7,
+          "contrast": 74.59999999999998,
+          "box": [
+            31,
+            107,
+            17,
+            7
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "ge",
+          "confidence": 54.1,
+          "contrast": 37.099999999999994,
+          "box": [
+            165,
+            125,
+            18,
+            5
+          ]
+        },
+        {
+          "probe": "gray",
+          "text": "Meg",
+          "confidence": 51.9,
+          "contrast": 49.0,
+          "box": [
+            270,
+            130,
+            22,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ty",
+          "confidence": 62.5,
+          "contrast": 208.09999999999997,
+          "box": [
+            33,
+            5,
+            18,
+            15
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ee",
+          "confidence": 37.1,
+          "contrast": 216.39999999999992,
+          "box": [
+            255,
+            0,
+            33,
+            19
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "POLE",
+          "confidence": 41.3,
+          "contrast": 65.54999999999995,
+          "box": [
+            616,
+            21,
+            50,
+            13
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Aff",
+          "confidence": 73.9,
+          "contrast": 227.14999999999995,
+          "box": [
+            25,
+            19,
+            20,
+            28
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ie",
+          "confidence": 34.9,
+          "contrast": 47.05000000000001,
+          "box": [
+            78,
+            41,
+            15,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "LAE",
+          "confidence": 40.5,
+          "contrast": 55.049999999999955,
+          "box": [
+            194,
+            24,
+            60,
+            17
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "BE,",
+          "confidence": 48.7,
+          "contrast": 49.75,
+          "box": [
+            268,
+            28,
+            34,
+            19
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ae",
+          "confidence": 33.1,
+          "contrast": 51.0,
+          "box": [
+            459,
+            41,
+            30,
+            14
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "f-",
+          "confidence": 31.3,
+          "contrast": 151.29999999999998,
+          "box": [
+            16,
+            57,
+            13,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sat",
+          "confidence": 38.1,
+          "contrast": 77.0,
+          "box": [
+            92,
+            64,
+            41,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Exe",
+          "confidence": 39.8,
+          "contrast": 42.05000000000001,
+          "box": [
+            176,
+            47,
+            30,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Li",
+          "confidence": 30.7,
+          "contrast": 52.0,
+          "box": [
+            303,
+            38,
+            18,
+            19
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "is",
+          "confidence": 40.9,
+          "contrast": 44.0,
+          "box": [
+            615,
+            50,
+            20,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "fe",
+          "confidence": 64.6,
+          "contrast": 56.44999999999999,
+          "box": [
+            265,
+            60,
+            44,
+            28
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "as",
+          "confidence": 60.5,
+          "contrast": 68.0,
+          "box": [
+            81,
+            74,
+            32,
+            20
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "NS",
+          "confidence": 54.4,
+          "contrast": 77.04999999999998,
+          "box": [
+            141,
+            86,
+            20,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sy",
+          "confidence": 56.6,
+          "contrast": 40.0,
+          "box": [
+            67,
+            112,
+            22,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Be:",
+          "confidence": 55.2,
+          "contrast": 45.0,
+          "box": [
+            380,
+            89,
+            18,
+            16
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "storms",
+          "confidence": 45.6,
+          "contrast": 52.0,
+          "box": [
+            126,
+            127,
+            29,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ap:",
+          "confidence": 37.3,
+          "contrast": 59.79999999999998,
+          "box": [
+            175,
+            114,
+            19,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 36.7,
+          "contrast": 54.5,
+          "box": [
+            273,
+            110,
+            21,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "aw",
+          "confidence": 41.0,
+          "contrast": 45.5,
+          "box": [
+            322,
+            118,
+            27,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "of",
+          "confidence": 31.0,
+          "contrast": 56.0,
+          "box": [
+            462,
+            119,
+            12,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Ze",
+          "confidence": 58.0,
+          "contrast": 54.0,
+          "box": [
+            266,
+            130,
+            26,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "3X",
+          "confidence": 45.4,
+          "contrast": 58.0,
+          "box": [
+            318,
+            124,
+            38,
+            17
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Es",
+          "confidence": 43.4,
+          "contrast": 45.900000000000006,
+          "box": [
+            510,
+            135,
+            17,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "LY",
+          "confidence": 56.6,
+          "contrast": 182.0,
+          "box": [
+            743,
+            124,
+            63,
+            32
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.111,
+        "contrast": 0.309,
+        "block": 0.094
+      },
+      "elapsed_s": 0.541,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "fail",
+        "value": 10,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 120x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.106,
+        "block": 0.089,
+        "compact 32,45": 0.077,
+        "compact 198,45": 0.078
+      },
+      "elapsed_s": 0.437,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 120x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "block",
+          "text": "G3)",
+          "confidence": 36.4,
+          "contrast": 157.0,
+          "box": [
+            0,
+            7,
+            240,
+            100
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.085,
+        "contrast": 0.082,
+        "block": 0.085,
+        "compact 32,45": 0.076,
+        "compact 198,45": 0.08
+      },
+      "elapsed_s": 0.414,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 120x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "(am",
+          "confidence": 46.7,
+          "contrast": 61.05000000000001,
+          "box": [
+            30,
+            15,
+            28,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ar",
+          "confidence": 40.4,
+          "contrast": 51.05000000000001,
+          "box": [
+            45,
+            22,
+            32,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oe:",
+          "confidence": 34.1,
+          "contrast": 57.0,
+          "box": [
+            91,
+            41,
+            31,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Ne",
+          "confidence": 37.9,
+          "contrast": 143.14999999999992,
+          "box": [
+            3,
+            69,
+            23,
+            10
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "G3)",
+          "confidence": 42.6,
+          "contrast": 165.0,
+          "box": [
+            0,
+            7,
+            240,
+            100
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.082,
+        "contrast": 0.104,
+        "block": 0.112,
+        "compact 32,45": 0.12,
+        "compact 198,45": 0.078
+      },
+      "elapsed_s": 0.505,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 5,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 400x56 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 42.2,
+          "contrast": 158.0,
+          "box": [
+            657,
+            0,
+            11,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "eee",
+          "confidence": 46.5,
+          "contrast": 75.0,
+          "box": [
+            280,
+            102,
+            386,
+            6
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "ES",
+          "confidence": 32.6,
+          "contrast": 35.25,
+          "box": [
+            21,
+            72,
+            38,
+            12
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.083,
+        "contrast": 0.256,
+        "block": 0.091
+      },
+      "elapsed_s": 0.445,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 3,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 400x56 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "oe",
+          "confidence": 31.1,
+          "contrast": 159.2,
+          "box": [
+            574,
+            0,
+            17,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ee",
+          "confidence": 43.3,
+          "contrast": 77.0,
+          "box": [
+            533,
+            102,
+            131,
+            6
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ier",
+          "confidence": 43.0,
+          "contrast": 157.0,
+          "box": [
+            736,
+            0,
+            63,
+            50
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "oe",
+          "confidence": 42.1,
+          "contrast": 196.9,
+          "box": [
+            21,
+            46,
+            33,
+            14
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.098,
+        "contrast": 0.239,
+        "block": 0.088
+      },
+      "elapsed_s": 0.439,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 4,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "ipad 400x56 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "ls",
+          "confidence": 47.0,
+          "contrast": 63.59999999999998,
+          "box": [
+            30,
+            15,
+            19,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 33.1,
+          "contrast": 42.54999999999998,
+          "box": [
+            616,
+            19,
+            12,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 35.2,
+          "contrast": 60.599999999999966,
+          "box": [
+            668,
+            19,
+            14,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "he",
+          "confidence": 36.7,
+          "contrast": 47.0,
+          "box": [
+            52,
+            21,
+            21,
+            12
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "me",
+          "confidence": 34.0,
+          "contrast": 42.0,
+          "box": [
+            90,
+            22,
+            15,
+            10
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "a",
+          "confidence": 36.6,
+          "contrast": 45.80000000000001,
+          "box": [
+            254,
+            31,
+            25,
+            9
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "6",
+          "confidence": 39.3,
+          "contrast": 52.64999999999998,
+          "box": [
+            187,
+            49,
+            16,
+            8
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "oe",
+          "confidence": 31.0,
+          "contrast": 51.400000000000006,
+          "box": [
+            257,
+            41,
+            15,
+            7
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Bhs",
+          "confidence": 30.4,
+          "contrast": 45.8,
+          "box": [
+            268,
+            79,
+            41,
+            13
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Fe",
+          "confidence": 34.0,
+          "contrast": 57.0,
+          "box": [
+            581,
+            82,
+            74,
+            11
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "Sy",
+          "confidence": 34.5,
+          "contrast": 63.04999999999998,
+          "box": [
+            751,
+            85,
+            14,
+            10
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.087,
+        "contrast": 0.194,
+        "block": 0.085
+      },
+      "elapsed_s": 0.381,
+      "timeout_per_probe_s": 37,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 11,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 168x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.08,
+        "contrast": 0.1,
+        "block": 0.087,
+        "compact 22,31": 0.084,
+        "compact 139,31": 0.081
+      },
+      "elapsed_s": 0.437,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 168x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.088,
+        "contrast": 0.081,
+        "block": 0.083,
+        "compact 22,31": 0.083,
+        "compact 139,31": 0.079
+      },
+      "elapsed_s": 0.419,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 168x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.081,
+        "contrast": 0.081,
+        "block": 0.079,
+        "compact 22,31": 0.079,
+        "compact 139,31": 0.082
+      },
+      "elapsed_s": 0.405,
+      "timeout_per_probe_s": 35,
+      "rev1": {
+        "verdict": "pass",
+        "value": 0,
+        "legacy_label": null,
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 560x78 / Own Run": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "Va",
+          "confidence": 35.7,
+          "contrast": 160.35,
+          "box": [
+            0,
+            0,
+            38,
+            33
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "EOE",
+          "confidence": 37.4,
+          "contrast": 152.0,
+          "box": [
+            370,
+            38,
+            87,
+            40
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.077,
+        "contrast": 0.118,
+        "block": 0.097
+      },
+      "elapsed_s": 0.3,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 2,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 560x78 / K04 Iron Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "Vai",
+          "confidence": 41.9,
+          "contrast": 160.35,
+          "box": [
+            0,
+            0,
+            38,
+            33
+          ]
+        },
+        {
+          "probe": "contrast",
+          "text": "ee",
+          "confidence": 36.6,
+          "contrast": 146.0,
+          "box": [
+            0,
+            31,
+            60,
+            47
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.081,
+        "contrast": 0.125,
+        "block": 0.097
+      },
+      "elapsed_s": 0.311,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 2,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  },
+  "computer 560x78 / K28 Gold Leaf Field": {
+    "check": "6 Reading: OCR",
+    "value": 0,
+    "line": 0,
+    "tolerance": 0,
+    "unit": "confirmed hits",
+    "verdict": "pass",
+    "details": {
+      "proposal": "PROPOSAL: confirm a token only by two distinct probes with at least 65% smaller-box overlap and one confidence >=55, or an isolated opaque-face glyph at confidence >=55 (37 grayscale residual, 12\u201366% of height with min 14 px, 0.25\u20131.35 aspect, 13\u201372% box coverage). Reason: reject legible letters without scoring grain as characters. Comparators: untouched K13b t2 has no confirmed hit; K13 t2 fragment 03 reads 1,284; the placed A is a separate pilot diagnostic, NOT ART.",
+      "findings": [
+        {
+          "probe": "contrast",
+          "text": "Sg",
+          "confidence": 35.3,
+          "contrast": 64.5,
+          "box": [
+            384,
+            39,
+            24,
+            9
+          ]
+        }
+      ],
+      "confirmed_recurrences": [],
+      "confirmed_compact": [],
+      "probe_seconds": {
+        "gray": 0.081,
+        "contrast": 0.096,
+        "block": 0.102
+      },
+      "elapsed_s": 0.288,
+      "timeout_per_probe_s": 36,
+      "rev1": {
+        "verdict": "UNKNOWN",
+        "value": 1,
+        "legacy_label": "tie",
+        "symmetric_small_end_marks": [],
+        "timeout_each_s": 12
+      },
+      "caution": "Review legible suspects even without automated confirmation; absence of detection is not proof."
+    }
+  }
+}

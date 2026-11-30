@@ -1,0 +1,72 @@
+K14 Take 1 log (button.small.iron:normal, button.iconbox:normal, field.text:field, painted with Layout Guide Revision 2)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:32:33 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:33:52 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K14 Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 68f30154f54ce8768f4a46858a81eed9f0226d4484b566d519af8d6d00c5f724 (1,614,548 bytes, untouched raw PNG; kept at r7/k14_t1/K14_t1_raw.png for follow-up edit) [MEASURED / STATED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (4, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI68-3_m1_c take 4 - Clean - 794x1722.webp (sha256 0fe62bde1914cfa1d860feb5bca13317283c506c0396ecfb87e92e8529640029) [MEASURED]
+  3. Rouge lite Game - Round 6 UI69-3_m7_c take 2 - Clean - 794x1741.webp (sha256 2d248f6639b0dc39dcb0053bb04f2c56b3204bc5214815197708a90831a3c9e0) [MEASURED]
+  4. Rouge lite Game - Round 7 Kit K14 Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 730d319bc63f84cd5d35d06529e290eb6d51528f81bfea8655eac07c1f624a10) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding three separate pieces and nothing else, with 100 px of plain magenta at the left and right edges of the top piece, 134 px at the top and bottom edges, 133 px between the top row and the bottom row, and 161 px left, 160 px between pieces, and 161 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row (1472 x 220 px at x 100, y 134): one blank dark iron rectangular plate with a bevelled dark iron rim and thin gold inner line, with no rivets or studs anywhere. Each of its four corners is cut at 45 degrees, the cut reaching 38 px along each edge. Each end is only about 55 px long, and between the two ends runs one long plain middle about 1362 px long. Keep the top and bottom edges straight and parallel, make the two ends exact mirror images of each other in shape and tone, and keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain.
+
+Bottom row, left (290 x 290 px at x 161, y 502; exact 1:1 true square): one blank dark iron square plate like the small square box in the second clean reference (ignore the mark on its face and everything else there): a smooth dark iron face inside a bevelled dark iron rim with a thin gold inner line, each of its four corners cut at 45 degrees (the cut reaching 45 px along each edge), with no rivets or studs anywhere.
+
+Bottom row, right (900 x 320 px at x 611, y 487; exact 45:16 hollow border): one hollow rectangular border of dark iron with a thin gold inner line (taking only the rim and corner finish from the third clean reference; ignore its solid face, words and rivets). Its four matching 90-degree mitered corners are each about 60 px square, joined by straight even plain top and bottom rails about 780 px long and straight even plain left and right rails about 200 px long. The entire interior opening inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Across all three pieces, leave zero shadow, zero vignetting and zero darker or brighter patch near the ends or corners, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. Every face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K14 Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 3.0, 252.0], TR [253.0, 7.0, 252.0], BL [251.0, 2.0, 250.0], BR [251.5, 4.0, 251.0] [MEASURED]
+- Corner spread: 5.00 RGB (TR green 7.0 vs BL green 2.0; 1.0 RGB above 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0; adaptive mask band 35.0) [MEASURED]
+- Piece count and order (left to right, top to bottom): 3 pieces, 0 specks (<500 px), 1 intended closed hole (inside Piece 3 hollow border) [MEASURED]:
+  1. Top: button.small.iron:normal
+  2. Bottom-left: button.iconbox:normal
+  3. Bottom-right: field.text:field
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside metal; 1:1 visual inspection confirms no guide grey slab or outline shows anywhere (2,100 pixels inside metal near 128,128,128 are natural weathered steel highlights on the bevelled outer iron rims) [MEASURED / STATED]
+- Frame scale vs guide (1,672 x 941 -> 1,672 x 941): sx = 1.000000, sy = 1.000000 [MEASURED]
+- Piece 1 (top, button.small.iron:normal):
+  - Returned box: [99, 135, 1573, 354], size 1,474 x 219 px (short 219 >= 180 PASS) [MEASURED]
+  - Guide box: [100, 134, 1573, 355], size 1,473 x 221 px (dX0 -1, dY0 +1, dW +1 / +0.07%, dH -2 / -0.90%) [MEASURED]
+  - Plain run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, dev96 <= 8.0, 3-px opening):
+    - Middle half (y = 54..165): 1,431 / 1,474 px [22, 1453], caps 22 / 21, run/H = 6.534 vs 5.500 (PASS; dev96 med 2.31, p90 2.93, max 7.85) [MEASURED]
+    - Inner face (y = 30..189): 1,405 / 1,474 px [35, 1440], caps 35 / 34, run/H = 6.416 vs 5.500 (PASS; dev96 med 2.32, p90 2.82, max 7.64) [MEASURED]
+    - 10-slice RGB L->R: [39,35,31] to [40,35,32] to [39,35,31] (within +/-1 RGB end to end) [MEASURED]
+  - Raw key-hue in metal: 3,224 (max_d 1.41 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 2 (bottom-left, button.iconbox:normal):
+  - Returned box: [162, 501, 450, 791], size 288 x 290 px (short 288 >= 180 PASS; aspect 0.993) [MEASURED]
+  - Guide box: [161, 502, 452, 793], size 291 x 291 px (dX0 +1, dY0 -1, dW -3 / -1.03%, dH -1 / -0.34%) [MEASURED]
+  - Raw key-hue in metal: 992 (max_d 1.41 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '3' (shape/rim false-positive; zero text painted) [MEASURED / STATED]
+- Piece 3 (bottom-right, field.text:field):
+  - Returned box: [612, 488, 1511, 802], size 899 x 314 px (short 314 >= 180 PASS) [MEASURED]
+  - Guide box: [611, 487, 1512, 808], size 901 x 321 px (dX0 +1, dY0 +1, dW -2 / -0.22%, dH -7 / -2.18%) [MEASURED]
+  - Hollow interior opening: box [654, 529, 1469, 760], size 815 x 231 px (area 188,264 px); rail widths L 42, R 42, T 41, B 42 px [MEASURED]
+  - Hollow interior pure-key check: YES, pure key — eroded interior core median [251.0, 3.0, 250.0] matches outer key median [251.0, 3.0, 250.0] with p99 = 2.00 RGB, max = 4.00 RGB, and 0 non-key specks inside [MEASURED]
+  - Raw key-hue in metal: 4,484 (max_d 2.24 px, 1 px beyond 2.0 px at rim edge) [MEASURED]
+  - Raw Tesseract OCR: 'iz' (hollow-frame edge false-positive; zero text painted) [MEASURED / STATED]
+- Margins and gaps: top piece L 99, R 99, T 135; row gaps P1->P2 147, P1->P3 134; bottom row P2 L 162, P2->P3 gap 162, P3 R 161, P2 B 150, P3 B 139 [MEASURED]
+
+Visual reading at 1:1 (STATED):
+- Piece 1 (button.small.iron:normal): Smooth, completely blank flat-lit dark iron plate with fine subtle grain, crisp bevelled dark iron outer rim, thin gold inner line, symmetric 45-degree cut corners, and zero rivets, studs, blotches, text, or vials.
+- Piece 2 (button.iconbox:normal): Clean near-perfect square dark iron plate matching Piece 1's bevelled iron rim, thin gold inner line, fine-grained blank face, and 45-degree cut corners, with zero marks, rivets, or vials.
+- Piece 3 (field.text:field): Crisp hollow dark iron rectangular border with matching 90-degree mitered corners (fine gold miter diagonal line), thin gold inner line, even weathered iron rails (~42 px thick), zero rivets, and an uninterrupted pure-key magenta interior opening right up to the inner outline.
+- Key background: Flat uniform magenta right up to every outer and inner outline with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Piece 3's hollow border painted thinner 41-42 px rails instead of filling the guide's 60 px band (yielding an 815 x 231 interior opening vs 780 x 200 on the guide), and the top-right 6x6 corner green channel drifted to 7.0 vs 2.0 at bottom-left (5.00 RGB corner spread vs 4.0 target).

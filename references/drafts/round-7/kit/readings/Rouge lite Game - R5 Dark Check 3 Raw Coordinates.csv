@@ -1,0 +1,10 @@
+basis,picture,take,painted_piece,cutter_file,raw_x,raw_y,r,g,b,alpha,euclidean_distance_px,nearest_alpha_zero_raw_xy,outline,cut_sha256
+MEASURED,K09,2,chip unselected,chip.unselected.webp,971,566,10,5,12,255,4.0,"971,570",outer bottom,e3dc1ac86d09e6333b78459046b812d88b13d6e9da39bbfdd943d753eda4afcc
+MEASURED,K13a,3,gold button,button.gold.webp,112,443,9,1,9,255,3.605551,"109,445; 110,446",outer lower-left chamfer,ba59b19e81123c47e68dbfef7605301e65d96c78b9814f66b0447860252c37fb
+MEASURED,K13a,3,gold button,button.gold.webp,128,458,8,2,7,255,3.605551,"125,460; 126,461",outer lower-left chamfer,ba59b19e81123c47e68dbfef7605301e65d96c78b9814f66b0447860252c37fb
+MEASURED,K13a,3,gold button,button.gold.webp,240,459,6,0,8,255,4.0,"240,463",outer bottom,ba59b19e81123c47e68dbfef7605301e65d96c78b9814f66b0447860252c37fb
+MEASURED,K15,1,tab unselected,tab.unselected.webp,1465,281,14,4,12,255,3.605551,"1468,283; 1467,284",outer lower-right chamfer,248a57e5fe6d916739ddf753d38a7915dbc0ef4ff47a822671ebf14fd9a7198c
+MEASURED,K21,1,iron frame,card.frame.cosmetic.frame_1.webp,788,188,9,4,8,255,4.0,"792,188",outer right,8371672b58374a4f9f05d2c6f15cdb5a7c0763152329391f1a1373da49986c16
+MEASURED,K21,2,iron frame,card.frame.cosmetic.frame_1.webp,131,189,11,4,9,255,4.0,"135,189","left rail, inner hole edge",551bbb318f6ad3ee8c3d7990b3f8cff21ca2dd11bed67c7bb54f9fd53ccf6c34
+MEASURED,K21,2,oak frame,card.frame.cosmetic.frame_2.webp,878,193,14,2,11,255,4.0,"874,193",outer left,5335d880178c653d0e8db9109441f50e800b8ff22885b0e390c920ea6a19b02f
+MEASURED,K22,2,grey stone frame,card.frame.cosmetic.frame_3.webp,1587,184,11,4,11,255,4.0,"1591,184",outer right,13646e6d51ff9e78fb43baed45f7ccb4134f6e189d51df0ef094b4ea45baea50

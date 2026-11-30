@@ -1,0 +1,27 @@
+K30A take 2, pre-check by look_developer_a. The cutter's readings are the ones that count. MEASURED, key within 60 of the picture's own key (250,3,251).
+- 3 pieces; no specks; no closed holes; magenta-hued paint deeper than 2 px: 0.
+- Key: mean (250.2, 2.8, 250.6), sd under 0.9.
+- Order as painted, top to bottom: badge:iron, badge:gold, pill.dark:pill.
+Guide box against returned box, in raw pixels (the picture is 1602 x 981, not 1672 x 941):
+- iron: guide x 56, y 88, 1561 x 196; returned x 52, y 111, 1499 x 181. Offset (-4, +23); width -62 (-4.0%); height -15 (-7.7%).
+- gold: guide x 56, y 371, 1561 x 196; returned x 52, y 388, 1499 x 180. Offset (-4, +17); width -62 (-4.0%); height -16 (-8.2%).
+- pill: guide x 136, y 654, 1400 x 200; returned x 129, y 665, 1344 x 201. Offset (-7, +11); width -56 (-4.0%); height +1 (+0.5%).
+The same, with the guide scaled to the returned 1602 x 981 (x 0.958, y 1.043):
+- iron: offset (-2, +19); width +0.2%; height -11.4%.
+- gold: offset (-2, +1); width +0.2%; height -11.9%.
+- pill: offset (-1, -17); width +0.2%; height -3.6%.
+So the guide's widths and x places were followed almost exactly in the picture's own frame; the heights came back short.
+Gaps: margins left 52, right 51, top 111, bottom 115. Between pieces: 97 (iron to gold) and 98 (gold to pill).
+Plain run (the columns where the piece is within 2 px of its full height):
+- iron: x 90-1511, 1422 px; height 180; run/height 7.90 (gate 6.644).
+- gold: the same, 1422 / 180 = 7.90.
+- pill: x 210-1390, 1181 px; height 200; 5.905 (gate 4.984).
+Face evenness (brightness of a 40 px band through the middle, along the run):
+- iron: sd 1.14; slow range over 101 px 1.59.
+- gold: sd 2.84; slow range 8.43.
+- pill: sd 1.29; slow range 2.65.
+Guide grey: no 5 x 5 patch of flat guide grey (128,128,128 within 8) anywhere. 1002 scattered pixels fall within 8 of it, inside the iron rims' steel. By eye at 1:1 there is no grey slab, outline or shape from the guide.
+By eye at 1:1 on 900 x 540 windows:
+- The badge corners are cut at 45 degrees, with no ears, notches, rivets or studs. The pill's ends are half circles, with a gold line following its whole outline.
+- The iron rims are steel grey with rust flecks; the dark faces are an even fine grain. The gold face is an even fine grain with no blotch or hot spot, but its brightness wanders slowly by a few levels: tenths of the run from left to right average 130, 136, 136, 133, 131, 132, 133, 132, 129, 130 (the slow range of 8.4); with no visible step.
+- The ends are mirror images. No letters, symbols, vial, glow or shadow on the key.

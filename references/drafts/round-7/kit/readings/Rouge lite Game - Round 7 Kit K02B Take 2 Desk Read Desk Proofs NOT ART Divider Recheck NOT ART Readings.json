@@ -1,0 +1,118 @@
+{
+  "R4": {
+    "divider": {
+      "size": [
+        1395,
+        213
+      ],
+      "diamond_half_open": [
+        609,
+        786
+      ],
+      "diamond_rule": "alpha >=128 vertical coverage >33 px",
+      "bar_mid_row": 107,
+      "core_rows": [
+        98,
+        116
+      ],
+      "line": 426,
+      "sides": [
+        {
+          "end": 1,
+          "alpha_width_band_straight": [
+            95,
+            607
+          ],
+          "sampled": [
+            105,
+            597
+          ],
+          "dev96_p90": 1.2819384336471558,
+          "longest_run": 492,
+          "longest_run_x": [
+            105,
+            597
+          ],
+          "worst_x": 588
+        },
+        {
+          "end": 2,
+          "alpha_width_band_straight": [
+            788,
+            1300
+          ],
+          "sampled": [
+            798,
+            1290
+          ],
+          "dev96_p90": 1.3299219608306885,
+          "longest_run": 492,
+          "longest_run_x": [
+            798,
+            1290
+          ],
+          "worst_x": 798
+        }
+      ],
+      "test": "PROPOSAL: 18-row core, 3\u00d73 0.65 smoothing, CIE76 from per-row opaque median, per-column p96<=8, 3px opening; 10 px excluded at either bar end."
+    }
+  },
+  "R5": {
+    "divider": {
+      "size": [
+        1393,
+        211
+      ],
+      "diamond_half_open": [
+        608,
+        785
+      ],
+      "diamond_rule": "alpha >=128 vertical coverage >33 px",
+      "bar_mid_row": 106,
+      "core_rows": [
+        97,
+        115
+      ],
+      "line": 422,
+      "sides": [
+        {
+          "end": 1,
+          "alpha_width_band_straight": [
+            94,
+            606
+          ],
+          "sampled": [
+            104,
+            596
+          ],
+          "dev96_p90": 1.2819384336471558,
+          "longest_run": 492,
+          "longest_run_x": [
+            104,
+            596
+          ],
+          "worst_x": 587
+        },
+        {
+          "end": 2,
+          "alpha_width_band_straight": [
+            787,
+            1299
+          ],
+          "sampled": [
+            797,
+            1289
+          ],
+          "dev96_p90": 1.3299219608306885,
+          "longest_run": 492,
+          "longest_run_x": [
+            797,
+            1289
+          ],
+          "worst_x": 797
+        }
+      ],
+      "test": "PROPOSAL: 18-row core, 3\u00d73 0.65 smoothing, CIE76 from per-row opaque median, per-column p96<=8, 3px opening; 10 px excluded at either bar end."
+    }
+  }
+}

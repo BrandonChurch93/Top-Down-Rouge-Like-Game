@@ -1,0 +1,16 @@
+K30 take 1, pre-check by look_developer_a (k30read.py in this tar, key within 60 of #FF00FF). The cutter's readings are the ones that count.
+MEASURED:
+- 9 pieces over 2000 px; no specks; no closed holes of key in any piece.
+- Order as painted, top to bottom and left to right, matches the order:
+- 1. badge:iron, box x 55-1481, y 52-251: 1427 x 200.
+- 2. badge:gold, x 55-1480, y 282-481: 1426 x 200.
+- 3. pill.dark:pill, x 185-1348, y 520-685: 1164 x 166.
+- 4-9. The pip tiles at y 734-965, each 223-226 x 232: diamond solid x 56-281, diamond empty 298-520, star solid 538-760, star empty 776-999, dot solid 1016-1238, dot empty 1255-1479.
+- Gaps: margins left 55, top 52, right 54, bottom 58. Rows 1-2: 31; 2-3: 39; 3-4: 49. Pip tiles 17/18/16/17/17. The least gap is 16 (between tiles 5 and 6).
+- Key over 12 px from paint: mean (248.1, 2.5, 251.0), sd under 1.0, min (237,0,241), max (252,17,253).
+- 3 px inner ring: 34.4% magenta-hued (R and B over G by 40+, |R-B|<70), the ordinary edge blend as on K24.
+- Magenta-hued paint more than 2 px inside: 0.
+By eye at 1:1 on 900 x 460 windows:
+- The badge and pill ends are mirror images. The plain middles are an even dark or gold field with a faint all-over crackle; I found no single rivet, gem or knot in a middle.
+- The iron rims show grey steel with rust flecks; I saw no magenta tint in them. No letters, numerals, words or symbols, and no vial. No glow, shadow or sparkle on the key.
+- The pips' points and corners are crisp, with no thin wedge of key. The outer key corners between the tiles are plain right-angle bevels.

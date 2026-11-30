@@ -1,0 +1,20 @@
+whole: RGB [236.8, 155.2, 24.3] L*a*b* [70.56, 21.7, 71.25]
+TL 128x128: RGB [236.8, 155.9, 24.3] L*a*b* [70.72, 21.37, 71.33]
+TR 128x128: RGB [234.7, 152.8, 23.3] L*a*b* [69.73, 22.07, 70.73]
+BL 128x128: RGB [234.5, 152.8, 23.4] L*a*b* [69.72, 22.0, 70.67]
+BR 128x128: RGB [233.8, 151.7, 23.4] L*a*b* [69.38, 22.25, 70.41]
+centre 128x128: RGB [236.3, 154.0, 23.5] L*a*b* [70.21, 22.13, 71.14]
+quarter top-left: mean L* 71.21, minus whole +0.66
+quarter top-right: mean L* 70.68, minus whole +0.13
+quarter bottom-left: mean L* 70.17, minus whole -0.39
+quarter bottom-right: mean L* 70.16, minus whole -0.39
+4x4 L*: 71.51 71.42 71.04 70.45 / 70.94 70.98 70.75 70.48 / 70.47 70.60 70.23 70.50 / 69.70 69.91 70.22 69.70; spread 1.81
+edge band top 64px minus centre half: +0.29
+edge band bottom 64px minus centre half: -1.25
+edge band left 64px minus centre half: -0.67
+edge band right 64px minus centre half: -0.88
+seam search: largest adjacent column jump 1.22 (median 0.80) at x 719; row jump 1.30 (median 0.81) at y 534
+32px blocks beyond 3 sd: 5 of 1536; (160,0) L* 75.3, (576,96) L* 75.1, (352,224) L* 75.3, (960,224) L* 75.5, (1504,224) L* 65.6
+best-fit plane: -0.55 L* across width, -1.60 top to bottom
+UI17-1 gold face plain patch (x200-330, y375-455, left of the word): RGB [194.3, 126.5, 32.4] L*a*b* [57.93, 18.86, 55.92]
+whole minus UI17-1 patch: dL* +12.63 da* +2.84 db* +15.33, dE76 20.1

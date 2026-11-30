@@ -1,0 +1,160 @@
+{
+  "divider": {
+    "contour": {
+      "contour_px": 5586,
+      "donor_unavailable": 0,
+      "cut_a": 500,
+      "recoloured_b": 2629,
+      "rule_b_eligible": 2631,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 155,
+      "largest_cut_projection_residual_RGB": 74.81911048844276,
+      "farthest_used_donor_px": 5.0990195135927845
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 1405,
+        "count_r5": 971,
+        "worst_r4": 109.74315221605114,
+        "worst_r5": 44.04993245875719,
+        "r4_worst_raw_xy": [
+          1457,
+          253
+        ],
+        "r5_worst_raw_xy": [
+          914,
+          216
+        ],
+        "compared": 5586,
+        "crop_center_raw_xy": [
+          1457,
+          253
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 1446,
+        "count_r5": 1021,
+        "worst_r4": 86.61484138984878,
+        "worst_r5": 86.61484138984878,
+        "r4_worst_raw_xy": [
+          1492,
+          238
+        ],
+        "r5_worst_raw_xy": [
+          1492,
+          238
+        ],
+        "compared": 5586,
+        "crop_center_raw_xy": [
+          1492,
+          238
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 1423,
+        "count_r5": 1017,
+        "worst_r4": 80.9848805731379,
+        "worst_r5": 77.2459806638935,
+        "r4_worst_raw_xy": [
+          154,
+          241
+        ],
+        "r5_worst_raw_xy": [
+          1492,
+          238
+        ],
+        "compared": 5586,
+        "crop_center_raw_xy": [
+          154,
+          241
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          139,
+          137,
+          1534,
+          350
+        ],
+        "size": [
+          1395,
+          213
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "divider:divider",
+        "cutter_file": "divider.webp",
+        "cutter_state": "divider",
+        "delta_return_minus_prompt_box": [
+          3,
+          2,
+          -2,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          3.0,
+          2.0,
+          -2.0,
+          -1.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          140,
+          138,
+          1533,
+          349
+        ],
+        "size": [
+          1393,
+          211
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "divider:divider",
+        "cutter_file": "divider.webp",
+        "cutter_state": "divider",
+        "delta_return_minus_prompt_box": [
+          4,
+          3,
+          -3,
+          -2
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          4.0,
+          3.0,
+          -3.0,
+          -2.0
+        ]
+      }
+    }
+  }
+}

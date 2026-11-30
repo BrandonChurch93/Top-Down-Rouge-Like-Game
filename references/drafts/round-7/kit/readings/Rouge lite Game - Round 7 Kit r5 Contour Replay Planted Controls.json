@@ -1,0 +1,27 @@
+{
+  "verdict": "PASS",
+  "tested": [
+    "over-half outer and hole contour cut",
+    "exact-half retained",
+    "under-half and V >= 8 recovered",
+    "existing despill recovered",
+    "V < 8 unchanged",
+    "deeper than 2 px unchanged",
+    "all surviving alpha unchanged"
+  ],
+  "measured": {
+    "contour_px": 128,
+    "donor_unavailable": 0,
+    "cut_a": 2,
+    "recoloured_b": 4,
+    "rule_b_eligible": 4,
+    "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+    "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+    "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+    "deepest_cut": 1.0,
+    "deepest_recolour": 1.0,
+    "highest_cut_alpha": 110,
+    "largest_cut_projection_residual_RGB": 0.0,
+    "farthest_used_donor_px": 1.0
+  }
+}

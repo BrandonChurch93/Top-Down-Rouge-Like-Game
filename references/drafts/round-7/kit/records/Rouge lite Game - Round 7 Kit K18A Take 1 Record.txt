@@ -1,0 +1,75 @@
+K18A (stepper plate alone on a 3:1 sheet), take 1. look_developer_a.
+MEASURED: size returned 2172 x 724 RGB, opaque, the size asked. Raw md5 64dc011d228e63b0bfaa6d3a7192cdb0, sha256 6096c10800332508ebacefcbfc8f1f53c824de2635c25a2b67cf749cf8b3cc91. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:51:24 MT just before the call and 08:51:47 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 2172 x 724.
+STATED failed calls: none. Takes of K18A t1: 1.
+Handed in, in this order (MEASURED sha256, all matching root's mail):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 6 UI69-2_m6 take 2 - Clean - 1448x1086.webp", f34822ff5933b467edc8dc6be62178b8bd37185e14064c22ac20b151624a9179.
+- image 3: "Rouge lite Game - Round 7 Kit K18A Take 1 Layout Guide - 2172x724.png", 8a1f8718bdab4aa621f7f5ccad860b7e080fa3223cfadd2b526cbe4d221df127.
+MEASURED words check:
+- K18A_t1_words.txt (2283 bytes, ASCII only) and my copy of the words between the --- lines of the mail are the same, character for character.
+- Sent from K18A_t1_prompt.txt (md5 b9dd3861d539923cbeeb1483bd618ca8, a copy of the attached file) with the last newline dropped: 2282 characters.
+- Ban grep: none. No word swaps were needed.
+Words sent, exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque wide 3:1 landscape picture, 2172 x 724 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else, with 48 px of plain magenta at the left and right edges and 244 px at the top and bottom edges. The piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (2076 x 236 px at x 48, y 244): one blank dark iron plate matching the bevelled dark iron rim and clipped-corner outline of the two dark horizontal plates on the lower right of the second clean reference (ignore the words, the marks on their faces and everything else there). Each end is a straight upright edge with both corners cut at 45 degrees (the cut reaching 40 px along each edge), the two ends exact mirror images about 71 px wide each. Between the two end caps runs one long plain middle about 1934 px long with straight parallel top and bottom edges. No rivets or studs anywhere.
+
+Keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from one end cap to the other, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+----
+MEASURED key: median of the top 30 rows (250, 3, 250). Over 12 px from the paint: mean (250.15, 3.18, 250.29), sd (0.69, 0.80, 0.65), min (235,0,236), max (253,33,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (248.3,3.8,250.4), TR (251.2,5.4,251.0), BL (249.1,4.1,248.4), BR (249.9,5.6,250.4). Spread (2.9, 1.8, 2.6).
+MEASURED pieces (key within 60 of (250,3,250)): 1 piece, no specks, no enclosed holes.
+MEASURED box:
+- Returned: x 45-2126, y 244-479 (2082 x 236).
+- Guide: x 48-2124, y 244-480 (2077 x 237).
+- Shift: L -3, T 0, R +2, B -1.
+- IoU 0.9937: 2358 px only in the guide and 747 only in the take.
+MEASURED corner cuts: 44-45 px along each edge, against the guide's 39 (its top row runs x 87-2084) and the words' 40. The take's top row runs x 90-2082, the bottom row x 89-2082, the left column y 288-434 and the right y 288-435.
+MEASURED build: there are no separate end caps. One steel rim with a single gold line runs all round, cut at 45 degrees at all four corners. The face inside the line is one field from end to end.
+MEASURED gold line:
+- At x 1086, the top line is rows 261-264 (bright 262-263) and the bottom line rows 456-461 (bright 457-460), so the bottom line is about twice as thick.
+- At y 361, the line sits at columns 62-65 and 2106-2110, with a second gold strip at 2118-2120 in the right rim.
+- The face's top rows under the line are dark, rising from L 4 at row 267 to about 27 by row 276 (at x 1086). This is an inner shadow about 10 rows deep. The bottom has none: rows 445-454 hold L 29-36.
+MEASURED end length (outer end edge to where the inner face runs at full height inside the line): left 54 px (x 45-98) and right 53 px (x 2074-2126), against caps of about 71 (STATED, the mail).
+MEASURED plain run, the stretch with no feature (my usual pre-check):
+- Inner face at full height inside the line, rows 265-454: x 99-2073, 1975 px. Height 236: run/height 8.369, +2.293 on the gate 6.076. Against the asked middle of about 1934: +41 px.
+- Middle half, rows 312-407: x 66-2105, 2040 px. Run/height 8.644, +2.568 on 6.076.
+MEASURED stricter grain test (a 5 x 5 smoothed face against its median row profile, failing at 8 L): 1 column fails, and the longest clean stretch is 1974 px (x 99-2072).
+MEASURED evenness over x 99-2073:
+- Face rows 265-454: L tenths 33.4, 33.3, 33.2, 33.3, 33.1, 33.1, 33.2, 33.2, 33.2, 32.9; sd 0.13. Largest column deviation against a 15 px mean 1.08; slow range over 101 px 1.08.
+- Middle half: tenths 36.0, 35.5, 35.6, 35.7, 35.4, 35.5, 35.7, 35.6, 35.5, 35.1; sd 0.22, slow range 1.69.
+- Near the ends, x 70-100 averages L 38.5 and x 2072-2102 38.2 (the ends take in the bright line). Inside the face (x 300-1869) the mean is 33.9.
+MEASURED face colour (rows 270-449, x 300-1869): mean RGB (36.6, 34.7, 30.5), sd (4.4, 4.5, 4.7).
+MEASURED ends mirror: the left 120 px against the mirrored right 120 px, mean |dRGB| 25.3 (grain and rim flecks).
+MEASURED rivets or studs: none. Gold-hued px in the face away from the line (rows 272-449, x 100-2069): 0.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of (128,128,128)).
+MEASURED magenta:
+- Magenta-hued paint deeper than 2 px: 0.
+- At x 1086, the top edge runs (244,4,238), (255,11,255), (143,8,135), (7,0,8), (84,90,87): one blend row, then a near-black edge row.
+- The bottom edge runs (16,16,19), (4,3,6), (0,0,0), (105,4,99), (255,9,249): one blend row.
+MEASURED key-hue px inside the piece (HSV hue within 30 degrees of the key's 300.0):
+- Counted with the same script as K09A t4 (huecheck.py, inside = piece eroded 3 px, i.e. more than 2 px from the outline).
+- Any chroma: 6288. Chroma 3 or more: 5744; chroma 10 or more: 1147.
+- HSV saturation 0.3 or more: 136; 0.5 or more: 55; 0.7 or more: 30.
+- The darkest pixel is (1,0,1) at (2090,283), 22 px in, in the dark corner of the face under the line at the right end.
+- By a distance rule (more than 2.0 px from the outline, so the 2.2-2.9 px ring counts too), with chroma 5 or more and saturation 0.5 or more: 72. Depths: 2 px 11, 3 px 40, 5-6 px 15, 24 px 6.
+- UNKNOWN: the cutter's own rule, so whether it passes.
+MEASURED rim flecks: the rim rows outside the gold line (246-259 and 463-476, x 100-2069) hold 3327 warm rust-orange px in 146 flecks of 6 px or more.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): no letters or numerals in the face. Hits are 1-5 px tall dashes and "=" on the top and bottom rims (rows 253-254 and 461-462), "oe" on a 119 x 1 box at (1108,462), and "i", "|" and "i!" at the left and right rims (x 48-56 and 2111). All lie on rim flecks and bevel lines.
+What I saw at 1:1 (MEASURED by eye, crops of both ends):
+- Ends: mirror images with 45-degree cuts, a wide steel bevel and the gold line following every cut, and no rivets.
+- Face: an even dark charcoal with a fine pebbled grain like leather, quiet, no band or blotch. A dark inner shadow lies under the top line.
+- Rim: grey steel with many small rust-orange flecks top and bottom, and a bright gold line, thicker along the bottom.
+- Key: flat magenta to the paint, no halo.
+What in the words did not work (MEASURED):
+- The two end caps of about 71 px did not come as separate caps; the frame runs round the ends with a 53-54 px end.
+- The run was 1975, against about 1934 asked. It passes over the gate 6.076 by 2.293.
+- "no ... flecks": 146 rust flecks on the rim.
+- "zero shadow": an inner shadow about 10 rows deep under the top line.
+- The cut was 44-45 against 40. The box is 3 px wide on the left and 2 on the right.
+- The gold line is uneven: the bottom is twice the top.

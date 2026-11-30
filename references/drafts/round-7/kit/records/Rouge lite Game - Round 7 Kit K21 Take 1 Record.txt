@@ -1,0 +1,87 @@
+K21 (two hollow borders on one 16:9 sheet: dark iron and dark oak), take 1, a first try. look_developer_a.
+MEASURED: size returned 1672 x 941 RGB, opaque, the size asked. Raw md5 dba5311f77d37b9d5e730d30b0abf287, sha256 fdb24a34f151d34b80dbbc3f43afddb57d3eeee6780a1276e92e48344ee23d4b. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 09:03:45 MT while the words were made ready and 09:03:50 MT just before the call; 09:04:21 MT after it returned. Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 1672 x 941.
+STATED failed calls: none. Takes of K21 t1: 1.
+Handed in, in this order (MEASURED sha256, all matching root's mail):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 3 CO7 - Clean - 1672x941.png", 2ff10f0eda414dac364772315d5544c743052f2bca63fa91aa6adc628a8643b3.
+- image 3: "Rouge lite Game - Round 7 Kit K21 Take 1 Layout Guide Revision 4 - 1672x941.png", 554e66a175c2f983fb5a6d5688e4941035c6f43e554e1ed6987173ec78f21bc5.
+MEASURED words check: K21_t1_words_rev4.txt (3765 characters, sha256 72959d66...0431069, ASCII, no final newline) and my copy of the words between the --- lines of the mail are the same, character for character.
+STATED word swaps (root's standing pick (b)): the ordered words failed the ban grep on "clear" once and "opening(s)" three times. Four swaps were made, the same as K22 t2, and nothing else changed:
+- "78 px clear horizontal gap" became "78 px plain horizontal gap".
+- "outside size and opening." became "outside size and inner space.".
+- "Both interior openings are" became "Both interior spaces are".
+- "stand 24 px into the opening and" became "stand 24 px into the inner space and".
+- "block" stays. The ordered text is in K21_t1_prompt_as_ordered.txt. After the swaps the grep hits only "block".
+MEASURED words sent: K21_t1_prompt.txt, md5 7bf6bc8d791a34e9a94436d730e639ae, 3771 characters, sent whole. Exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the metal, trim and painted finish of the first picture; change nothing in the style. Light from the upper left. Use only the top-left and top-middle examples in the second picture for material and corner shapes. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px plain horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. On the guide each border is a narrow band with one slightly larger square block at each of its four corners: the band is the rail and the square blocks are the corner blocks. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. Keep to the guide's outline on both borders.
+
+Left (720 x 720 px at x 77, y 110): one hollow square dark iron border in the dark iron material of the top-left example in the second reference, with four matching heavy square dark iron corner brackets. Each corner bracket is a 64 x 64 px square at the corner with two straight outside edges meeting at a right angle and one round domed rivet head, 24 px across, at its centre. All relief, every bevel and the rivet head stay inside that 64 x 64 px square; nothing of a corner bracket reaches along a rail.
+
+Right (720 x 720 px at x 875, y 110): one hollow square dark brown oak border in the dark oak material of the top-middle example in the second reference. Each of its four straight wood rails is one continuous length of smooth dark oak from corner block to corner block. It has four matching dark iron corner straps, each a 64 x 64 px square at the corner with two straight outside edges meeting at a right angle, a diagonal inner edge, and one round domed rivet head, 24 px across, at its centre. All iron strap work and the rivet head stay inside that 64 x 64 px square; nothing of a corner strap reaches along a rail. Match the left piece's outside size and inner space. Both interior spaces are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On each piece the band between the corner blocks is 40 px wide, the same on all four sides, as the layout guide shows; the corner blocks stand 24 px into the inner space and nowhere else. Keep 592 px of plain straight edge between the corner blocks along all four sides, smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the dark iron evenly toned and the oak grain subdued, fine and lengthwise. No other rivets or studs, and no carved leaves, acorns, nuts, curls, gems, block joints, cracks, chips, blotches, highlights or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with a crisp dark edge line against magenta so there is no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+----
+MEASURED key: median of the top 30 rows (251, 3, 250). Over 12 px from the paint: mean (250.80, 2.89, 250.12), sd (0.69, 0.75, 0.68), min (236,1,237), max (253,34,253).
+MEASURED corner spread: the 8 x 8 corner means are TL (248.8,2.8,250.7), TR (251.7,4.6,250.4), BL (249.0,4.2,248.9), BR (251.1,4.6,250.6). Spread (2.9, 1.8, 1.8).
+MEASURED pieces (key within 60 of (251,3,250)): 2 pieces (150,929 and 150,252 px). There are no specks and no other enclosed holes.
+MEASURED piece order as painted, left to right: 1 dark iron (left), 2 oak with iron corner straps (right), as asked.
+MEASURED boxes:
+- Left (iron): returned x 76-796, y 108-824 (721 x 717); guide x 77-797, y 110-830 (721 x 721). Shift: L -1, T -2, R -1, B -6.
+- Right (oak): returned x 874-1595, y 108-824 (722 x 717); guide x 875-1595, y 110-830. Shift: L -1, T -2, R 0, B -6.
+- IoU with the guide: left 0.6112 (12,909 px only in the guide, 50,528 only in the take); right 0.6453 (9,257 and 47,567).
+- The gap between the pieces is x 797-873, 77 px against 78.
+MEASURED rail outer edges at the rail middles, and how far the corner blocks stand proud of them outward:
+- Left rails: top y 113, bottom y 820, left x 80, right x 792. The blocks stand 4-5 px proud.
+- Right rails: top y 112, bottom y 821, left x 877, right x 1593. The blocks stand 2-4 px proud.
+MEASURED band width, outer to inner edge at each rail's middle (guide 40 on all four sides):
+- Left iron: top 54 (rows 113-166), bottom 57 (764-820), left 56 (x 80-135), right 56 (737-792).
+- Right oak: top 55 (112-166), bottom 58 (764-821), left 55 (877-931), right 57 (1537-1593).
+- Over each rail's middle the width holds within 1-2 px.
+MEASURED corner blocks, how far each reaches along its two rails (where the outline is more than 3 px thicker than the band, counted from the box's outer edge; guide 64):
+- Left iron brackets: 80 px along the top and bottom rails at all four corners, and 81 px along the left and right rails. They stand 20-22 px into the inner space (guide 24-25) and reach 20-22 px past its inner corner along each rail (guide 24-25).
+- Right oak straps: along the top 81 / 81, the bottom 74 / 75, the left 78 / 78 and the right 79 / 78. Their inner edge is a diagonal, so the notch in the space is a triangle; they reach 16-20 px past its inner corner along each rail.
+MEASURED corners match:
+- Left: yes, the four brackets match within 1 px of extent, with their rivets centred.
+- Right: by eye the four straps match in shape. Their reach along the rails differs by up to 7 px (the bottom pair reaches less along the bottom rail).
+- The tips are square, not clipped (1-3 px of rounding at the very corner), as the words asked: "two straight outside edges meeting at a right angle".
+MEASURED rivets (dark ring of each domed head, read along a row and a column through its middle):
+- Left: TL centre (114.5,147.0), 32 x 33 px; TR (757.5,147.0), 32 x 33; BL (114.5,784.0), 34 x 33; BR (758.0,784.0), 33 x 33.
+- Left: the block centres are about (115.5,147.5), (756,147.5), (115.5,784) and (756,784), so the rivets sit on centre within 2 px.
+- Right: TL centre (910.0,144.5), 29 x 30 px; TR (1561.0,144.5), 29 x 30; BL (909.5,785.5), 30 x 30; BR (1561.0,786.5), 29 x 30. Each sits about 3-5 px off its block's middle toward the outside corner.
+- 24 px across was asked: they are 29-34.
+MEASURED by eye at 1:1, on crops of the top-left corners, the right piece's top-right corner and both bottom rails: no rivet, stud, carving, leaf or acorn on any straight span.
+UNKNOWN: a machine count of round heads on the spans. My circle finder fires on the iron's hammered pattern and the oak's grain, so its counts (8-14 per rail) are noise, and I do not report them as rivets.
+MEASURED plain run per rail by my measure (the straight band between the blocks, outline within 2 px of the rail's width):
+- Left iron: top x 156-716 = 561 px (10.39 times its 54 px band), bottom 561 (9.84 times 57), left y 189-743 = 555 (9.91 times 56), right 555 (9.91 times 56).
+- Right oak: top x 957-1513 = 557 (10.13 times 55), bottom x 953-1509 = 557 (9.60 times 58), left y 195-737 = 543 (9.87 times 55), right y 187-745 = 559 (9.81 times 57).
+- Against the gate (plain run at least 9.25 times the band's depth): all eight rails clear it on shape, the closest at 9.60. Against the guide's 592 they are 31-49 px short.
+MEASURED marks on the rails (column means over the band, 4 px in from its edges, against a 31 px running median, with the end 16 px left out):
+- Left iron: 4-6 columns per rail depart 8.7-12.3 L, the bright and dark spots of a hammered, cross-hatched pattern. Column-mean sd 6.1-7.7 L.
+- Left iron, strict 5 x 5 grain test (failing at 8 L): fails nearly every column; the longest clean stretch is 1-2 px.
+- Right oak: no column departs by more than 7.5 L, so no joint or crossing mark. Column-mean sd 6.9-9.3 L (slow change along the grain). The strict 5 x 5 grain test fails nearly every column (the grain).
+- UNKNOWN: whether knight_builder_a's mark test counts the iron's hammered pattern or the oak's dark grain cracks as marks.
+MEASURED colour:
+- Iron rail mean RGB (87.2, 70.4, 59.2), a warm rusty grey, with rust-orange edges.
+- Oak rail mean RGB (143.5, 73.8, 24.3), a bright orange-brown rather than the dark brown oak asked.
+MEASURED interiors, both pure key:
+- Left: x 136-736, y 167-763, one space (357,105 px). Right: x 931-1536, y 167-764, one space (360,133 px).
+- 3 px in from the inner outline, the means are (250.76,2.81,249.93) and (250.81,2.96,250.21). The largest |dRGB| from the key is 20 and 25; none is over 30.
+MEASURED guide grey: none (no 5 x 5 patch within 8 of the guide's (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 1 hit, "ae" conf 46, box x 76 y 109 w 1520 h 716, i.e. both outlines together. Nothing local.
+What I saw at 1:1 (MEASURED by eye):
+- Left: dark rusty iron rails with a fine hammered cross-hatch, rust-orange along both rim lines and a lighter top bevel. Four heavy square brackets with square corners, each with a large polished domed rivet in the middle and small rust marks round it.
+- Right: orange-brown oak rails with coarse lengthwise grain and dark grain cracks. Four dark iron corner straps with square outside corners, a diagonal inner edge and a domed rivet. A small dark step shows where the two rail ends meet under each strap's inner corner.
+- Key: flat magenta inside and round both pieces, no halo, no shadow.
+What in the words did not work (MEASURED):
+- "40 px wide": the bands came 54-58, about as wide as with 48 asked.
+- "64 x 64 px" blocks came 74-81 along the rails, and "24 px across" rivets came 29-34.
+- The pieces came 6 px short at the bottom.
+- "dark brown oak ... grain subdued, fine": the oak came bright orange-brown with coarse grain and dark cracks.
+- "dark iron evenly toned": the iron is hammered and rust-edged.
+- What came as asked: no rivets or carving on the spans; the shape-plain runs clear 9.25 times the measured band on all eight rails; the interiors, square corners, rivet placing on the iron and the key.

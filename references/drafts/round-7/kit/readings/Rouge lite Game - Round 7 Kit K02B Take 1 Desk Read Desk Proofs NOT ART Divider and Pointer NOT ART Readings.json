@@ -1,0 +1,202 @@
+{
+  "R4": {
+    "divider": {
+      "size": [
+        1395,
+        213
+      ],
+      "diamond_half_open": [
+        608,
+        786
+      ],
+      "diamond_rule": "alpha >=128 vertical coverage >33 px",
+      "bar_mid_row": 107,
+      "core_rows": [
+        98,
+        116
+      ],
+      "line": 426,
+      "sides": [
+        {
+          "end": 1,
+          "alpha_width_band_straight": [
+            95,
+            607
+          ],
+          "sampled": [
+            105,
+            597
+          ],
+          "dev96_p90": 11.341262817382812,
+          "longest_run": 102,
+          "longest_run_x": [
+            156,
+            258
+          ],
+          "worst_x": 494
+        },
+        {
+          "end": 2,
+          "alpha_width_band_straight": [
+            788,
+            1301
+          ],
+          "sampled": [
+            798,
+            1291
+          ],
+          "dev96_p90": 11.309610366821289,
+          "longest_run": 81,
+          "longest_run_x": [
+            826,
+            907
+          ],
+          "worst_x": 802
+        }
+      ],
+      "test": "PROPOSAL: 18-row core, 3\u00d73 0.65 smoothing, CIE76 from per-row opaque median, per-column p96<=8, 3px opening; 10 px excluded at either bar end."
+    },
+    "pointer": {
+      "cut_wh": [
+        240,
+        219
+      ],
+      "fit_60_px": [
+        60,
+        55
+      ],
+      "alpha128_row_widths": [
+        236,
+        140,
+        43
+      ],
+      "confirmed_ocr": 0,
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "Vv",
+          "confidence": 49.5,
+          "contrast": 85.0,
+          "box": [
+            0,
+            0,
+            240,
+            219
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Vv",
+          "confidence": 49.5,
+          "contrast": 85.0,
+          "box": [
+            0,
+            0,
+            240,
+            219
+          ]
+        }
+      ]
+    }
+  },
+  "R5": {
+    "divider": {
+      "size": [
+        1393,
+        211
+      ],
+      "diamond_half_open": [
+        607,
+        785
+      ],
+      "diamond_rule": "alpha >=128 vertical coverage >33 px",
+      "bar_mid_row": 106,
+      "core_rows": [
+        97,
+        115
+      ],
+      "line": 422,
+      "sides": [
+        {
+          "end": 1,
+          "alpha_width_band_straight": [
+            94,
+            606
+          ],
+          "sampled": [
+            104,
+            596
+          ],
+          "dev96_p90": 11.341262817382812,
+          "longest_run": 102,
+          "longest_run_x": [
+            155,
+            257
+          ],
+          "worst_x": 493
+        },
+        {
+          "end": 2,
+          "alpha_width_band_straight": [
+            787,
+            1300
+          ],
+          "sampled": [
+            797,
+            1290
+          ],
+          "dev96_p90": 11.309610366821289,
+          "longest_run": 81,
+          "longest_run_x": [
+            825,
+            906
+          ],
+          "worst_x": 801
+        }
+      ],
+      "test": "PROPOSAL: 18-row core, 3\u00d73 0.65 smoothing, CIE76 from per-row opaque median, per-column p96<=8, 3px opening; 10 px excluded at either bar end."
+    },
+    "pointer": {
+      "cut_wh": [
+        239,
+        217
+      ],
+      "fit_60_px": [
+        60,
+        54
+      ],
+      "alpha128_row_widths": [
+        235,
+        140,
+        44
+      ],
+      "confirmed_ocr": 1,
+      "findings": [
+        {
+          "probe": "gray",
+          "text": "Vv",
+          "confidence": 55.2,
+          "contrast": 89.0,
+          "box": [
+            0,
+            0,
+            239,
+            217
+          ]
+        },
+        {
+          "probe": "block",
+          "text": "Vv",
+          "confidence": 55.2,
+          "contrast": 89.0,
+          "box": [
+            0,
+            0,
+            239,
+            217
+          ]
+        }
+      ]
+    }
+  }
+}

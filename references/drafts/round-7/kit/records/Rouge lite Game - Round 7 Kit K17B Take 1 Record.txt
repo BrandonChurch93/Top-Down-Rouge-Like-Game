@@ -1,0 +1,60 @@
+K17B Take 1 log (key.wide:cap and bar.boss.twin:divider, magenta key, painted with K17B Take 1 Layout Guide Revision 2)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:44:50 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:46:16 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K17B Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): e16eba027ee9dbb482fc00914632bc2a6de3fcb89ececb6ad2134f81d4c02feb (1,412,618 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (2, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 7 Kit K17B Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 39e452ad9e49def1c32a086a8e328b0ee2d6ba808664b877275a7ecd9d011296) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding two separate pieces side by side and nothing else, with 174 px of plain magenta at the left edge, 174 px between the two pieces, 174 px at the right edge, 365 px above and 366 px below the left piece, and 325 px above and 326 px below the right piece. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Left (920 x 210 px at x 174, y 365): one blank wide dark iron plate with a bevelled dark iron rim and a thin gold inner line, with two mirror-image end caps about 42 px wide each whose outer tips are straight upright edges with 24 px 45-degree diagonal corner cuts. Between the two end caps runs one plain straight middle 836 px long where the top and bottom edges stay straight and parallel and nothing changes. No rivets or studs anywhere.
+
+Right (230 x 290 px at x 1268, y 325; exact 23:29 width to height): one separate solid metallic gold bevelled diamond with four straight sides and four crisp pointed corners, a completely blank face, no rivets or studs anywhere, and no separate bar or other shape behind it.
+
+Across both pieces, keep every plain face and rim smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near ends or corners, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. Both faces are completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K17B Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [251.0, 3.0, 252.0], TR [252.0, 5.0, 251.0], BL [250.0, 2.5, 249.0], BR [252.0, 4.0, 252.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 31.0; adaptive mask band 34.0) [MEASURED]
+- Piece count and order L->R: 2 separate connected pieces, 0 specks, 0 closed holes; Left = key.wide:cap, Right = bar.boss.twin:divider [MEASURED / STATED]
+- Margins and gap: L 173, horizontal gap 168, R 173 px | P1 T 364, B 366 px | P2 T 324, B 324 px [MEASURED]
+- Piece 1 (Left, key.wide:cap):
+  - Returned box: [173, 364, 1098, 575], size 925 x 211 px (short 211 >= 180 PASS) [MEASURED]
+  - vs Rev 2 guide full non-magenta bounds [171, 362, 1097, 578] (926 x 216): dX0 +2, dY0 +2, dW -1 (-0.11%), dH -5 (-2.31%) [MEASURED]
+  - vs prompt core [174, 365, 1094, 575] (920 x 210): dX0 -1, dY0 -1, dW +5 (+0.54%), dH +1 (+0.48%) [MEASURED]
+  - Plain run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, dev96 <= 8.0, 3-px opening) against 3.389:
+    - Middle half (y = 52..159): 881 / 925 px [22, 903], caps 22 / 22, run/H = 4.175 vs 3.389 (PASS; dev96 med 2.62, p90 3.34, max 7.18) [MEASURED]
+    - Inner face (y = 28..183): 863 / 925 px [31, 894], caps 31 / 31, run/H = 4.090 vs 3.389 (PASS; dev96 med 2.56, p90 3.10, max 7.39) [MEASURED]
+  - Left-vs-right silhouette mirror mismatch: 0.129%; 8-slice RGB L->R: [45,45,42] to [46,45,43] (+/-1 RGB end to end) [MEASURED]
+  - Magenta-key strict pixels inside foreground: 0 beyond 2.0 px of outline (max_d 1.41 px, outer AA edge only) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 2 (Right, bar.boss.twin:divider):
+  - Returned box: [1266, 324, 1499, 617], size 233 x 293 px (short 233 >= 180 PASS) [MEASURED]
+  - vs Rev 2 guide full non-magenta bounds [1266, 323, 1501, 618] (235 x 295): dX0 0, dY0 +1, dW -2 (-0.85%), dH -2 (-0.68%) [MEASURED]
+  - vs prompt core [1268, 325, 1498, 615] (230 x 290): dX0 -2, dY0 -1, dW +3 (+1.30%), dH +3 (+1.03%) [MEASURED]
+  - Width-to-height ratio vs 23:29 (0.7931): 233:293 = 0.7952 (diff +0.0021, +0.27%) [MEASURED]
+  - Diamond symmetry mismatch: L-R 0.267%, T-B 0.231% [MEASURED]
+  - Magenta-key strict pixels inside foreground: 0 beyond 2.0 px of outline (max_d 1.41 px, outer AA edge only) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside foreground; 1,015 pixels inside foreground are painted metallic iron bevel highlights on P1's rim, with zero guide grey showing anywhere [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- key.wide:cap (Left): Even dark charcoal iron face inside a crisp thin warm-gold inner line and bevelled dark iron rim with clean mirrored 45-degree corner-cut end caps, zero rivets, zero text, zero vignetting, and long straight uniform middle.
+- bar.boss.twin:divider (Right): Solid bevelled metallic gold diamond with four straight sides, four crisp pointed corners, dark bronze outer edge line separating cleanly from magenta, completely blank face, zero rivets, and nothing behind it.
+- Key: Flat uniform magenta right up to crisp dark-edged metal rims with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Every visual, proportion, blankness, symmetry, and plain-run instruction held cleanly; only microscopic +/-2 to 5 px rim/tip drift vs the guide and prompt core boxes occurred (horizontal gap 168 px vs 174 px).

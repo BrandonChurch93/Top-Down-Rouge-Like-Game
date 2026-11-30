@@ -1,0 +1,130 @@
+{
+  "Frozen Cut": {
+    "4": {
+      "intended_largest": {
+        "box": [
+          300,
+          198,
+          844,
+          742
+        ],
+        "area": 295356,
+        "fully_clear": 294070
+      },
+      "incidental": []
+    },
+    "8": {
+      "intended_largest": {
+        "box": [
+          300,
+          198,
+          844,
+          742
+        ],
+        "area": 295356,
+        "fully_clear": 294070
+      },
+      "incidental": []
+    }
+  },
+  "R5 Cut NOT ART": {
+    "4": {
+      "intended_largest": {
+        "box": [
+          300,
+          198,
+          844,
+          743
+        ],
+        "area": 295935,
+        "fully_clear": 295933
+      },
+      "incidental": [
+        {
+          "box": [
+            266,
+            111,
+            267,
+            112
+          ],
+          "area": 1,
+          "fully_clear": 1
+        },
+        {
+          "box": [
+            466,
+            121,
+            467,
+            122
+          ],
+          "area": 1,
+          "fully_clear": 1
+        },
+        {
+          "box": [
+            244,
+            148,
+            245,
+            149
+          ],
+          "area": 1,
+          "fully_clear": 1
+        },
+        {
+          "box": [
+            909,
+            155,
+            910,
+            156
+          ],
+          "area": 1,
+          "fully_clear": 1
+        },
+        {
+          "box": [
+            218,
+            161,
+            219,
+            162
+          ],
+          "area": 1,
+          "fully_clear": 1
+        },
+        {
+          "box": [
+            213,
+            773,
+            214,
+            774
+          ],
+          "area": 1,
+          "fully_clear": 1
+        }
+      ]
+    },
+    "8": {
+      "intended_largest": {
+        "box": [
+          300,
+          198,
+          844,
+          743
+        ],
+        "area": 295935,
+        "fully_clear": 295933
+      },
+      "incidental": [
+        {
+          "box": [
+            466,
+            121,
+            467,
+            122
+          ],
+          "area": 1,
+          "fully_clear": 1
+        }
+      ]
+    }
+  }
+}

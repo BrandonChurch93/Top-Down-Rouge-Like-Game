@@ -1,0 +1,80 @@
+K13b Take 3 log (dark-iron face in-place edit of K13b Take 2)
+Time (America/Boise): Mon Nov 30 07:15:15 MST 2026
+Picture: K13b take 3 (button.iron normal: dark charcoal-iron face repainted in place on K13b take 2; rim, rivets, end caps, outline, and flat magenta background kept from take 2)
+Edit base chosen: K13b take 2 (r7/outbox/k13b_t2/Rouge lite Game - Round 7 Kit K13b Take 2 Raw - 2172x724.png) over K13b take 1 [STATED]. Take 2 read far better at the cutter (clean standalone 2,172 x 724 plate 1,985 x 180 passing Checks 1a/1b/3/7 with corner spread 3.000, frame p99 10.000, 0 px fringe, 0.256% alpha mismatch, 1.000 px cap width diff, failing only Check 4 plain run 0.000 and Check 5 mirror p90 11.232 due to coarse hammered dimples; whereas Take 1 copied UI17-1 header/footer and failed corners, piece count, fringe, and OCR) [MEASURED from readings_K13b_t2.txt and K13b_t1.txt].
+Raw file: Rouge lite Game - Round 7 Kit K13b Take 3 Raw - 2172x724.png
+Raw file sha256 (MEASURED): fdd9c1be5a24898bfcd49bc449d219a065e9ab06d8db21cb23378ccb675ce18d (1,452,863 bytes, untouched raw PNG as returned)
+1:1 side-by-side crop: Rouge lite Game - Round 7 Kit K13b Take 3 Plates 1to1 Side by Side - 4106x305.png
+1:1 crop sha256 (MEASURED): e00bfed8bedb73326a4a0e1da1fe7a9cc5622f70d3167dbba1e6af87c6e41845
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Model: default image-generation model (model argument omitted, same default as K13a Take 3 and K15 Take 3) [STATED]
+- Aspect ratio: 16:9 (widest supported tool option, same as K13a Take 3 and K13b Take 2) [STATED]
+- Background: opaque [STATED]
+- Size asked: 16:9 matching input 2,172 x 724 wide 3:1 canvas [STATED]
+- Size returned: 2,172 x 724 PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Pictures handed in (1): r7/outbox/k13b_t2/Rouge lite Game - Round 7 Kit K13b Take 2 Raw - 2172x724.png (sha256 789174792dbb137e8f747181cb60886e3902208fe83860d0583a318a4e2353ff) [MEASURED]
+- UI17-1 handed in: NO [STATED]. Handed in Take 2 alone (same as K13a Take 3) because Take 2 already carries the exact dark charcoal-iron hue, gold-edged beveled octagonal outline, and symmetric rivets, whereas handing in UI17-1 risked pulling coarse hammered texture, 16:9 framing, or screen text back into the edit.
+- Failed calls: 0; total takes used for this edit: 1 (Take 3 only; no retake painted) [STATED]
+- Prompt in full (verbatim):
+Edit image 1 in place on the same wide 3:1 landscape canvas: repaint ONLY the interior flat dark-iron face of the horizontal button plate, keeping the entire flat solid pure magenta (#FF00FF) background, the plate's exact position, exact width and exact full height (do not shrink the plate's height by even a single pixel), exact straight horizontal outline, exact 45-degree chamfered octagonal corners, exact beveled dark-steel-and-burnished-gold outer rim with its crisp black outer border and thin inner rim line, and both symmetrical round domed gold rivets inside the left and right end caps completely unchanged and identical to image 1. Repaint the entire interior dark-iron face — continuously from the inner rim behind the left rivet all the way across the long middle to the inner rim behind the right rivet — as one completely plain, smooth, flat-lit, even dark charcoal-iron metal surface matching the dark charcoal-iron mid-tone of image 1: uniform brightness and uniform dark charcoal-iron colour along its entire length and around both rivets, with only very fine, subtle, even metallic grain. Eliminate all coarse hammered dimples, blotches, dark spots, pale patches, and embossed facets so nothing in the middle stands out or could be found twice; eliminate all bright specular hotspots; eliminate all darker shadowing at the left and right ends; and leave zero vertical band, seam, halo, or change in shading or brightness where either end cap's rivet and chamfered corner stop and the long straight middle begins. Keep the top and bottom rim edges perfectly straight, level, and parallel, and keep both end caps and rivets exact horizontal mirror images in shape and tone. Keep the face completely blank with no extra rivets, no studs, no cracks, no scratches, no notches, no words, no letters, no numbers, no icons, no symbols, and no vial anywhere. Keep the background completely flat solid pure magenta (#FF00FF) with zero drop shadows, zero cast shadows, zero vignette, and zero glow outside the plate.
+
+Measurements (all MEASURED on untouched K13b Take 3 Raw PNG vs K13b Take 2 Raw PNG):
+
+1. What changed outside the inner dark-iron face (Take 3 vs Take 2):
+- Like K13a Take 3, the generative model subtly re-encoded the full canvas while keeping the plate position, width, and outline locked (and gaining 1 px in height cleanly above the 180 px floor).
+- Plate box (half-open): Take 2 = [94, 272, 2079, 452] (1,985 x 180 px); Take 3 = [94, 271, 2079, 452] (1,985 x 181 px). Box shift = 0 px left, 0 px right, 0 px bottom, -1 px top; silhouette IoU = 0.991846 (0.8154% mismatch, 2,892 px).
+- Magenta background (outside union of Take 2 and Take 3 foreground masks, 1,217,852 px): key median shifted uniformly in the green channel from rgb(251, 4, 251) to rgb(250, 15, 250) (still cleanly inside the asked magenta hue band); max abs RGB diff = 38, p99 = 14.0, p95 = 13.0, median = 12.0, mean = 11.59 (the +12 green shift accounts for 99.92% of pixels differing by > 5 RGB across the uniform field).
+- Rivets (r = 24 px circles centered at x = 50, y = 91 and x = 1933, y = 92 inside the 1,985 x 181 plate, 50 px from left edge and 51 px from right edge): kept exact symmetric positions and dome highlights, with very small tone shift.
+  - Left rivet: mean RGB [105.7, 77.0, 42.5] -> [108.0, 81.6, 46.0]; max abs diff = 120, p99 = 69.0, median = 10.0, mean = 13.72.
+  - Right rivet: mean RGB [106.0, 76.4, 41.1] -> [108.5, 80.3, 43.9]; max abs diff = 127, p99 = 79.0, median = 10.0, mean = 15.27.
+- Outer top and bottom beveled rims (between x = 85 and x = 1900 inside plate): kept the same beveled dark-steel-and-gold geometry and black outer outline.
+  - Top outer rim (y = 0..24): mean RGB (y = 4..21) [180.7, 149.2, 119.6] -> [176.5, 146.7, 117.2]; max abs diff = 146, p99 = 105.0, median = 20.0, mean = 30.57.
+  - Bottom outer rim (y = 156..180): mean RGB (y = 159..175) [144.4, 95.4, 35.9] -> [148.0, 97.4, 35.9]; max abs diff = 188, p99 = 141.0, median = 15.0, mean = 35.03.
+- End caps outer bevel and face around rivets (outer 85 px each side, excluding r = 24 px rivet circle): coarse hammered texture behind both rivets was smoothed into the even dark charcoal-iron face.
+  - Left cap (x < 85, excl. rivet): max abs diff = 163, p99 = 100.0, median = 11.0, mean = 17.02.
+  - Right cap (x >= 1900, excl. rivet): max abs diff = 169, p99 = 97.1, median = 11.0, mean = 15.46.
+- All pixels outside the inner dark-iron face rectangle [94+85, 271+26, 2079-85, 452-26] (1,338,393 px): max abs diff = 188, p99 = 75.0, p95 = 14.0, median = 12.0, mean = 13.14 (driven by the uniform +12 green shift on the magenta field).
+
+2. Plain run and dark-iron face uniformity (Check 4):
+- Inner dark-iron face between rims (y = 26..155 inside the 181-px plate, GaussianBlur 3x3 sigma 0.65, CIE76 against middle-20% row-wise median profile, 3-px opening):
+  - Take 3: dev96 <= 8.0 holds for 1,830 / 1,985 px [78, 1908] (caps 78 / 77 px; 1,830 px vs 1,465 px ordered = +24.9% / +365 px spare). Over x = 85..1900, dev96 median = 1.91, p90 = 2.29, max = 3.33.
+  - Take 2 comparison under the exact same measure: 34 / 1,985 px at dev96 <= 8.0 (dev96 median = 8.28, p90 = 11.69, max = 22.43).
+- Middle half (y = 45..136): 1,830 / 1,985 px [78, 1908] at dev96 <= 8.0, dev96 median = 1.82, p90 = 2.23, max = 3.40 (Take 2: 58 px, median = 7.11, p90 = 10.38).
+- Full 181-px height (including top bevel rim y = 0..25 and bottom bevel rim y = 156..180): dev96_all median = 14.22, p90 = 21.33 because the preserved mottled gold-and-steel outer bevel rim carries highlights along rows y = 4..21 and y = 159..175; every single inner-face row y = 26..155 is <= 3.33 dE across the full 1,830 px run.
+- 10-slice RGB mean L->R across inner face (x = 90..1895, y = 30..151):
+  - Take 2: [63,61,59] | [65,62,60] | [66,62,60] | [65,62,60] | [62,59,57] | [64,61,58] | [64,61,60] | [63,60,58] | [64,60,57] | [63,60,57]
+  - Take 3: [61,61,60] | [61,61,60] | [61,61,60] | [61,61,60] | [61,61,60] | [61,61,60] | [62,61,61] | [62,61,61] | [62,61,60] | [62,62,61] (within +/-1 RGB end to end across 1,805 px)
+
+3. Check 11 join of cap and run (KIT-PARTS.md rev 3.2: middle half split into 3 vertical bands, column-to-column mean CIE76 within +/-2 pt of join, pass <= 2.0 dE):
+- Rivet shadow clearance (middle rows y = 66..114, column mean dE vs center dark iron): drops cleanly below 2.5 dE at x = 78 px on the left (dE = 2.39; x = 74 is 11.03 on the rivet shadow) and d = 78 px on the right (dE = 0.74; d = 74 is 8.19); by x = 82 px both sides are <= 1.11 dE.
+- Simulated as laid by code at 3 px/pt (height 168 px for 56 pt button, five widths 540, 660, 780, 960, 1140 x 168 px, center run cropped without stretch, +/-6 px window around join):
+  - At cap = 80 px (touching rivet shadow edge): fails on the rivet shadow (worst 14.251 dE).
+  - At cap = 90 px (plain run = 1,805 px): PASS across all five widths, worst = 1.448 dE (540: L 1.358, R 0.829; 1140: L 0.851, R 0.891).
+  - At cap = 100 px (plain run = 1,785 px): PASS across all five widths, worst = 1.484 dE:
+    - 540 x 168: L max = 1.198 dE [1.185, 1.198, 0.823]; R max = 0.872 dE [0.760, 0.855, 0.872].
+    - 660 x 168: L max = 1.258 dE [1.091, 1.258, 0.823]; R max = 1.124 dE [0.760, 0.855, 1.124].
+    - 780 x 168: L max = 1.091 dE [1.091, 0.695, 0.823]; R max = 1.484 dE [0.760, 0.855, 1.484].
+    - 960 x 168: L max = 1.091 dE [1.091, 1.078, 0.823]; R max = 1.212 dE [0.785, 0.855, 1.212].
+    - 1140 x 168: L max = 1.091 dE [1.091, 0.995, 0.823]; R max = 0.855 dE [0.760, 0.855, 0.540].
+  - At cap = 110 px (plain run = 1,765 px vs 1,465 px ordered): PASS across all five widths, worst = 1.242 dE:
+    - 540 x 168: L max = 0.753 dE [0.753, 0.630, 0.560]; R max = 1.011 dE [0.925, 1.011, 0.881].
+    - 660 x 168: L max = 0.862 dE [0.700, 0.862, 0.682]; R max = 0.841 dE [0.688, 0.841, 0.614].
+    - 780 x 168: L max = 0.905 dE [0.794, 0.630, 0.905]; R max = 1.242 dE [0.601, 1.242, 0.770].
+    - 960 x 168: L max = 1.213 dE [0.700, 1.213, 0.862]; R max = 0.938 dE [0.658, 0.841, 0.938].
+    - 1140 x 168: L max = 0.700 dE [0.700, 0.630, 0.486]; R max = 1.052 dE [0.601, 1.052, 0.614].
+  - Also passes at cap = 120 px (worst 1.306 dE) and cap = 130 px (worst 1.532 dE).
+  - For comparison, Take 2 at cap = 100 px fails badly: worst = 8.941 dE (540: L 4.010, R 4.068; 1140: L 8.941, R 4.464).
+
+4. Additional kitcut7 rev 2 checks on untouched Take 3 Raw (MEASURED; official cut to be run by knight_builder_a):
+- Check 1a Background corner medians spread: 4.000 RGB (TL [249, 15, 250], TR [251, 16, 251], BL [250, 13, 250], BR [251, 17, 251]; PASS <= 4.0). 16-px frame p99 spread: 9.000 RGB (PASS <= 12.0).
+- Check 1b Key colour: rgb(250, 15, 250), in asked magenta hue band (PASS).
+- Check 2 Connected pieces: 1 (K13b standalone; expected for single-variant sheet). Margin to canvas: 93 px (PASS > 0).
+- Check 3 Fringe test: kitcut7 rev 2 flagged 153 edge pixels in key hue on its pre-save RGBA (123 pixels on the saved lossless WebP; only 8 with alpha >= 128). Every single one sits on the outer silhouette edge (100% within <= 2.00 px of the outer edge; 119/123 within <= 1.50 px, almost all on the single bottom anti-aliased edge row y = 179..180 plus 5 px on the far right edge x = 1983). Beyond 2.0 px from the silhouette edge: 0 pixels in key hue.
+- Check 5 Mirror end caps (kitcut7 rev 2): TIE on p90 CIE76 = 10.592 dE (within the 1.0 tolerance around 10.0; improved from 11.232 FAIL on Take 2), PASS on alpha mismatch = 0.019% (<= 5.0%, improved from 0.256%), PASS on cap width diff = 1.000 px (<= 6.0 px).
+- Check 6 Reading (OCR): raw Tesseract on extracted plate returns empty string '' (0 tokens); kitcut7 rev 2 multi-pass OCR returned 1 tie false-positive token ("0" at confidence 44.5 in box [0, 0, 57, 58] over the round left gold rivet). Visual 1:1 check confirms zero letters, numbers, words, icons, symbols, or vial anywhere.
+- Check 7 Size floor: short side = 181 px (PASS >= 180 px; +1 px above Take 2's 180 px).
+
+5. Visual 1:1 inspection (left cap, middle, right cap):
+- The dark charcoal-iron face is one continuous, smooth, matte fine-grained dark-iron surface from behind the left rivet across the full run to behind the right rivet, with no hammered dimples, no blotches, no hotspots, no darker ends, no shading step where either end cap meets the middle, and nothing distinctive that could be found twice. Both round gold rivets, the 45-degree chamfered octagonal corners, the inner rim line, and the beveled dark-steel-and-gold outer rim match Take 2 cleanly.

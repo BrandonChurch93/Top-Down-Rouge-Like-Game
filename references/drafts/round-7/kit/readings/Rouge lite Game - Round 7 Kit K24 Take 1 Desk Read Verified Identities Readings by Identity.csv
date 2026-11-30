@@ -1,0 +1,6 @@
+identity,file,frozen_filename,source_box,measured_width,measured_height,asked_width,asked_height,delta_width,delta_height,fringe_hits,dark_contour_hits,ocr_hits,ocr_verdict,short_side_floor_verdict,frozen_verdict
+node:cleared,node.cleared.webp,node.locked.webp,63 98 416 453,353,355,340,340,13,15,94,0,0,pass,pass,fail
+node:current,node.current.webp,node.current.webp,461 99 812 453,351,354,340,340,11,14,105,0,0,pass,pass,fail
+node:open,node.open.webp,node.cleared.webp,855 100 1206 453,351,353,340,340,11,13,9,0,0,pass,pass,fail
+node:locked,node.locked.webp,node.open.webp,1254 99 1607 453,353,354,340,340,13,14,12,0,0,pass,pass,fail
+panel.crest:crest,panel.crest.webp,panel.crest.webp,165 544 1508 873,1343,329,1400,380,-57,-51,281,0,0,pass,pass,fail

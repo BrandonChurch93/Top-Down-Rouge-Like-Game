@@ -1,0 +1,72 @@
+K08 Take 1 log (two squares, two upright strips, two horizontal frames)
+Call time (America/Boise): Mon Nov 30 07:34:27 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 07:35:56 MST 2026 [MEASURED]
+Picture: K08 take 1 (slot:slot, well.art:well, scroll:track, scroll:thumb, bar.boss.track:track, bar.xp.track:track on one flat magenta sheet)
+Raw file: Rouge lite Game - Round 7 Kit K08 Take 1 Raw - 1671x941.png
+Raw file sha256 (MEASURED): e166facc67b31e8a08ec3731e11c4c21dfa5ad626ed408aa57a6942b6b506d7d (1,972,980 bytes, untouched raw PNG as returned)
+
+Two-line note on Take 1 wording change made before painting (STATED):
+1. Replaced "narrow" on the two upright strips and "thin" on the second horizontal channel with stout visual proportions (190 x 540, 600 x 190, 650 x 190 — anchored against the 400 x 400 square, never skinny or slender) so none of the four short-side dimensions would dip below the 180 px floor as K09 take 1 did.
+2. Added smooth, flat-lit, fine-grained metal wording (no coarse hammered dimples, blotches, hotspots, or darker ends) plus "or vial" in the exclusion line to prevent the hammered-gold mottling seen on K09/K13a take 1 and honor Project Planner's no-vial rule.
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Generator / model: default image-generation model (model argument omitted, same default as K09 Take 1, K26 Take 1, K13b Take 3) [STATED]
+- Settings: aspect_ratio = "16:9", background = "opaque" [STATED]
+- Size asked: 1672 x 941 px (16:9) [STATED]
+- Size returned: 1671 x 941 px PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 (Take 1 only; holding take 2 pending cutter reading and root direction) [STATED]
+- Pictures handed in (3 clean files, UI17-1 first, all verified by sha256) [MEASURED]:
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af)
+  2. Rouge lite Game - Round 6 UI56-1 take 2 - Clean - 852x1846.webp (sha256 7f767df87f0093fa0f0a542d8c080c7f601fdbda7b020fba471b94b672491fa2)
+  3. Rouge lite Game - Round 6 UI69-2_m6 take 2 - Clean - 1448x1086.webp (sha256 f34822ff5933b467edc8dc6be62178b8bd37185e14064c22ac20b151624a9179)
+- Full words sent (verbatim):
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle surface style in the first clean reference, lit from upper left. One 1672 x 941 px picture on perfectly flat magenta #FF00FF, with at least 48 px of plain magenta at each canvas edge. Each piece stands alone. Nothing sits behind or around it, and the magenta shows right up to its own outline. No mounting squares, tiles or extra rims.
+
+Top row, left to right, aligned at the top: a 400 x 400 px dark square with a thin iron and gold edge and an empty dark face; a 580 x 580 px sunk dark iron square with an empty dark face; a stout dark iron upright rectangular strip, 190 x 540 px (nearly half as wide as the 400 x 400 square and almost as tall as the 580 x 580 square, never skinny); a stout burnished gold upright rectangular strip of the exact same 190 x 540 px size and outline. Each square has four equal straight sides meeting at sharp right angles and each upright strip has straight, flat horizontal ends perpendicular to its straight vertical sides. Leave a clear 48 px horizontal magenta gap between the two squares, another 48 px gap between the sunk square and the dark upright strip, and another 48 px gap between the two upright strips.
+
+Bottom row, left to right and aligned at the top, starts 48 px below the lowest edge of the top row. Leave a clear 48 px horizontal magenta gap between its two chunky horizontal frames: first, a 600 x 190 px heavy iron-and-gold horizontal frame with an empty dark recessed channel (a full 190 px tall, nearly half the height of the 400 x 400 square, never slender), each end a straight upright flat tip joined to its long horizontal sides by short diagonal bevel cuts; second, a 650 x 190 px iron-framed horizontal channel with an empty dark interior channel (also a full 190 px tall, never slender) and matching ends, each shaped by four straight bevel sides meeting in outward diamond points. Nothing touches. No arrows, notches or coloured fill.
+
+Each upright strip has at least 360 px of straight plain middle, top to bottom. The two horizontal middle spans are at least 366 px and 362 px respectively. Mirror the paint at opposing ends, not in the middle. In each middle keep the face and rail lines smooth, flat-lit, and completely even in tone from end to end with only very fine subtle metallic grain — no coarse hammered dimples, blotches, mottled facets, brighter hotspots, darker ends, rivets, gems, cracks, flecks, dents, wide highlights or any mark that could be found twice. Keep every metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. No letters, numerals, words, added symbols, heraldry, extra objects, or vial. No shadow, glow, sparkle, texture, gradient or floor on the key.
+
+Pre-check measurements on untouched K08 Take 1 Raw (all MEASURED):
+
+1. Background and key colour:
+- Key RGB (16-px outer frame median): rgb(250, 3, 251).
+- Corner 6x6 medians: TL [249.0, 3.5, 252.0], TR [252.0, 4.5, 252.0], BL [251.0, 3.0, 250.5], BR [252.0, 4.0, 252.0].
+- Corner spread (max pairwise and vs 16-px frame median): 3.00 RGB (pass <= 4.0).
+- 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 33.0; adaptive mask band 36.0 RGB).
+
+2. Connected pieces, order as painted (top row left to right, then bottom row left to right), boxes, sizes, margins, and gaps:
+- Connected piece count (8-connected foreground outside outer flood-fill): 6 (exact; 0 specks).
+- Piece order as painted (matches K08-ORDER.md exactly):
+  1. slot:slot (top row, first): box [60, 147, 475, 561], size 415 x 414 px (short side 414 >= 180 px; ratio 1.002; asked 400 x 400).
+  2. well.art:well (top row, second): box [520, 72, 1085, 614], size 565 x 542 px (short side 542 >= 180 px; ratio 1.042; asked 580 x 580).
+  3. scroll:track (top row, third): box [1141, 74, 1348, 613], size 207 x 539 px (short side 207 >= 180 px; ratio 0.384; asked 180 x 540).
+  4. scroll:thumb (top row, fourth): box [1405, 74, 1611, 613], size 206 x 539 px (short side 206 >= 180 px; ratio 0.382; asked 180 x 540). Matches Piece 3 within 1 px width and 0 px height.
+  5. bar.boss.track:track (bottom row, first): box [50, 669, 784, 860], size 734 x 191 px (short side 191 >= 180 px; ratio 3.843; asked 600 x 180).
+  6. bar.xp.track:track (bottom row, second): box [810, 669, 1629, 860], size 819 x 191 px (short side 191 >= 180 px; ratio 4.288; asked 650 x 180).
+- All six pieces pass the 180 px Check 7 short-side floor (191 to 542 px).
+- Canvas edge margins: Left 50 px (P5), Top 72 px (P2), Bottom 81 px (P5/P6), Right 42 px (P6 right diamond tip at x = 1,629 in 1,671 px width; 6 px under 48 px ask, completely clear of edge).
+- Pairwise bounding-box gaps: P1-P2 = 45 px (3 px under 48), P2-P3 = 56 px, P3-P4 = 57 px, P1-P5 = 108 px, P2-P5 = 55 px, P2-P6 = 55 px, P3-P6 = 56 px, P4-P6 = 56 px, P5-P6 = 26 px (between P5 right edge at 784 and P6 left diamond tip at 810; 22 px under 48 px ask, cleanly separated with no touching).
+
+3. Key-hue fringe, OCR, and plain-run pre-checks:
+- Key-hue fringe on raw un-eroded foreground mask (hue ~300 +/-18 deg, S >= 0.55, V >= 0.30): 0 interior key-hue pixels beyond 2.0 px of silhouette edge on all 6 pieces (raw outer anti-aliased edge pixels only: P1 1,644 max_d 1.00 px; P2 1,884 max_d 2.00 px; P3 1,459 max_d 2.00 px; P4 1,405 max_d 1.00 px; P5 1,075 max_d 1.41 px; P6 1,074 max_d 1.41 px). Official cutter unmixing/edge reading to be run by knight_builder_a.
+- Raw Tesseract OCR: empty string '' (0 tokens) on P1, P2, P4, P5, P6; on P3 raw Tesseract produced punctuation noise ('i\n!\n| {\n| ]') from the straight vertical dark-iron border edge (1:1 visual check confirms P3 is completely blank).
+- Middle-half plain-run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 against middle-20% median profile, dev96 <= 8.0, 3-px opening):
+  - Piece 3 (scroll:track, vertical 207 x 539): 492 / 539 px [23, 515] (caps 23 / 24 px; +132 px above 360 px ordered; mid dev96 med 2.20, p90 3.21, max 4.00; 8-slice RGB T->B [42,37,36] to [36,32,30]).
+  - Piece 4 (scroll:thumb, vertical 206 x 539): 200 / 539 px [201, 401] (mid dev96 med 6.19, p90 9.28, max 11.97; 8-slice RGB T->B ramps smoothly from [239,164,34] at top to [220,139,20] at bottom under upper-left lighting).
+  - Piece 5 (bar.boss.track:track, horizontal 734 x 191): 684 / 734 px [25, 709] (caps 25 / 25 px; +318 px above 366 px ordered; mid dev96 med 1.67, p90 1.99, max 2.80; 8-slice RGB L->R [36,32,31] to [35,31,30]).
+  - Piece 6 (bar.xp.track:track, horizontal 819 x 191): 705 / 819 px [56, 761] (caps 56 / 58 px; +343 px above 362 px ordered; mid dev96 med 1.76, p90 2.19, max 3.14; 8-slice RGB L->R [36,31,30] to [36,31,30]).
+
+4. Visual 1:1 inspection and anything painted that was not asked (STATED):
+- Vial check: ZERO vials anywhere in the picture.
+- Blank-face and outline check: all six pieces stand alone on pure flat magenta with zero mounting tiles, zero extra rims, zero letters/numbers/symbols/arrows/notches/coloured bar fill/rivets, and zero shadows or glow on the key.
+- Piece 1 (slot:slot, 415 x 414): near-exact 1:1 square with crisp dark iron rim, thin inner gold line, and matte dark empty face; sat vertically centered in the top row (y = 147..561) rather than top-aligned with Piece 2 (y = 72).
+- Piece 2 (well.art:well, 565 x 542): recessed dark iron beveled square with inner top-left shadow and blank dark interior; slightly wider than tall by 23 px (ratio 1.042 vs strict 1:1).
+- Piece 3 (scroll:track, 207 x 539): clean flat-ended dark iron upright strip with thin inner gold line and very even matte dark face.
+- Piece 4 (scroll:thumb, 206 x 539): clean flat-ended burnished gold upright strip matching Piece 3's height exactly (539 px) and width within 1 px (206 vs 207), fine grain without coarse hammered dimples, but carries a gentle top-to-bottom brightness ramp (~19 RGB brighter at top than bottom) that lowers its strict dev96 <= 8.0 plain run to 200 px.
+- Piece 5 (bar.boss.track:track, 734 x 191): heavy dark iron frame with thin inner gold line, blunt upright flat ends joined by short diagonal bevel cuts, and dead-even matte empty dark channel; came back 134 px wider than asked (734 vs 600 px).
+- Piece 6 (bar.xp.track:track, 819 x 191): iron-framed channel with four-sided pointed diamond ends and dead-even matte empty dark channel; came back 169 px wider than asked (819 vs 650 px), which tightened the P5-P6 horizontal gap to 26 px and the right canvas margin at P6's tip to 42 px.
+
+5. Cutter readings: pending official run by knight_builder_a. Holding take 2 until cutter reading and root instruction.

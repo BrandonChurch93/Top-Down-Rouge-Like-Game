@@ -1,0 +1,55 @@
+K02B Take 2 log (in-place edit of K02B Take 1 raw to smooth divider.gold:divider's two horizontal gold bars; tooltip:plate and tooltip:pointer kept as Take 1)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 09:11:50 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 09:12:51 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K02B Take 2 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): dec35eb21d7b4bbcc83abf2b2375b8f06cd5257966a65a09210dcfb4ec002a26 (1,352,359 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (exact match to Take 1 raw canvas) [MEASURED]
+- Picture handed in (1 picture only):
+  1. Rouge lite Game - Round 7 Kit K02B Take 1 Raw - 1672x941.png (sha256 8500fa518c7c3b2452fa1e852972e85749e1b7180e59920c11281bc7b33f7a3d) [MEASURED]
+- Words check: K02B_t2_words.txt (sha256 7e37ba85532f154c030b113a0deb764a1a032ab3857e6f0e2953079ae4865c75) matched the mail words between the --- lines character-for-character (1,210 chars) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Edit the supplied picture in place. Change ONLY the top-row divider's two horizontal gold bars, one on the left of the centre diamond (x 139 to 745, y 228 to 258, 607 x 31 px) and one on the right of the centre diamond (x 927 to 1533, y 228 to 258, 607 x 31 px). Make each gold bar one smooth, even, flat-lit warm gold face from the centre diamond to its pointed tip, completely uniform in brightness and colour from end to end, with no mottling, blotch, scratch, dark band, shadow, vignetting, bright spot, hotspot or highlight variation anywhere along its length. Keep each bar's exact pixel outline, exact size, exact position, exact pointed tip and crisp dark edge line against the flat #FF00FF magenta background so there is no magenta in the gold and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the divider's centre diamond (x 746 to 926), the bottom-left hollow tooltip plate, the bottom-right tooltip pointer, or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K02B Take 2 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 5, 250) [MEASURED]
+- Corner 6x6 medians: TL [251.0, 4.0, 251.5], TR [253.0, 7.0, 252.0], BL [251.0, 4.0, 249.0], BR [252.0, 8.0, 252.0] [MEASURED]
+- Corner spread: 4.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0) [MEASURED]
+- Piece count: 3 separate connected pieces, 0 specks [MEASURED]
+- Each piece's box beside Take 1's box (with silhouette IoU vs Take 1):
+  1. divider.gold:divider (Top): T2 [139, 137, 1534, 350] (1,395 x 213) vs T1 [139, 137, 1534, 350] (1,395 x 213) — dX0 0, dY0 0, dW 0, dH 0, IoU 0.996535 [MEASURED]
+  2. tooltip:plate (Bottom-Left): T2 [225, 483, 985, 798] (760 x 315) vs T1 [225, 483, 984, 798] (759 x 315) — dX0 0, dY0 0, dW +1, dH 0, IoU 0.991023 [MEASURED]
+  3. tooltip:pointer (Bottom-Right): T2 [1208, 536, 1448, 755] (240 x 219) vs T1 [1208, 536, 1448, 755] (240 x 219) — dX0 0, dY0 0, dW 0, dH 0, IoU 0.997627 [MEASURED]
+- Changed pixels outside the two bar boxes ([139, 228, 607, 31] and [927, 228, 607, 31]; total outside pixels = 1,535,718):
+  - max_abs_RGB > 0: 1,484,908 px (96.69%; global re-encoding shift, median diff 1.0 RGB, p95 = 8.0, p99 = 30.0, max = 120) [MEASURED]
+  - max_abs_RGB > 2: 221,881 px (14.45%) | > 5: 109,183 px (7.11%) | > 10: 58,827 px (3.83%) | > 20: 24,831 px (1.62%) | > 40: 9,714 px (0.63%) [MEASURED]
+  - Region breakdown: Centre diamond (>0: 37,928, >10: 10,408, med 5.0, max 114); Tooltip plate (>0: 233,046, >10: 36,403, med 2.0, max 120); Tooltip pointer (>0: 52,163, >10: 10,929, med 4.0, max 102) [MEASURED]
+- Left and right gold bars' contiguous quiet runs at 8 dE vs 422 px gate (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, 3-px opening; bar y 230..258, H = 28 px, span = 607 px):
+  - Left gold bar (x 139..746):
+    - Middle half (25%-75%, 14 px): dev96 <= 8 run = 533 px [213, 746] (PASS >= 422; med_p96 = 0.97 dE; dev50 <= 8 = 558 px; vs Take 1: 51 px) [MEASURED]
+    - 18-px center core: dev96 <= 8 run = 518 px [228, 746] (PASS >= 422; med_p96 = 1.01 dE; dev50 <= 8 = 546 px; vs Take 1: 51 px) [MEASURED]
+    - 4-px inset (20 px): dev96 <= 8 run = 512 px [234, 746] (PASS >= 422; med_p96 = 1.09 dE; dev50 <= 8 = 538 px; vs Take 1: 56 px) [MEASURED]
+  - Right gold bar (x 927..1534):
+    - Middle half (25%-75%, 14 px): dev96 <= 8 run = 531 px [927, 1458] (PASS >= 422; med_p96 = 1.00 dE; dev50 <= 8 = 553 px; vs Take 1: 63 px) [MEASURED]
+    - 18-px center core: dev96 <= 8 run = 517 px [928, 1445] (PASS >= 422; med_p96 = 1.06 dE; dev50 <= 8 = 546 px; vs Take 1: 75 px) [MEASURED]
+    - 4-px inset (20 px): dev96 <= 8 run = 511 px [928, 1439] (PASS >= 422; med_p96 = 1.14 dE; dev50 <= 8 = 539 px; vs Take 1: 38 px) [MEASURED]
+- Raw Tesseract OCR: divider 'eect' (thin-bar shape false-positive, zero text), tooltip:plate '|', tooltip:pointer 'Vv' (shape false-positives, zero text painted) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Left gold bar: Completely smooth, even warm gold from the centre diamond to the crisp pointed tip with zero mottling or blotches, keeping Take 1's exact silhouette and crisp dark outer line, though flatter in bevel shading than Take 1's bevelled bar.
+- Right gold bar: Matches the left gold bar identically in smooth flat-lit warm gold tone, crisp pointed tip, exact outline, and dark edge against magenta, with zero mottling or blotches.
+- Centre diamond: Visually matches Take 1's textured bevelled gold diamond in place with exact outline and blank face (only minor global re-encoding pixel drift).
+- Tooltip plate: Visually matches Take 1's hollow dark-iron-and-gold rectangular border and pure-magenta opening in place (only minor global re-encoding drift; Take 1 plate stands per order).
+- Tooltip pointer: Visually matches Take 1's downward-pointing dark-iron-and-gold triangle in place with exact 0-px box shift (only minor global re-encoding drift; Take 1 pointer stands per order).
+- Key: Uniform flat magenta (corner spread 4.00 RGB, slight +2 G re-encoding drift from Take 1's rgb(251,3,250) to rgb(251,5,250)) with zero shadow, glow, or specks.
+
+What in the words did not work (STATED):
+- The edit smoothed both bars cleanly past 511-533 px at 8 dE, but flattened their internal top-bottom bevel shading relative to the textured centre diamond and introduced the usual full-sheet re-encoding drift (96.69% of pixels outside the two bar boxes shifted > 0 RGB, median 1.0 RGB, 3.83% > 10 RGB).

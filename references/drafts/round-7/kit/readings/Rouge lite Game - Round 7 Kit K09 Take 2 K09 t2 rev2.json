@@ -1,0 +1,4 @@
+{"canvas":[1672,941],"pieces":[
+ {"name":"plate.stat:plate","shape":"cutrect","box":[48,74,1576,204],"cut":30},
+ {"name":"chip:unselected","shape":"cutrect","box":[186,352,1300,220],"cut":36},
+ {"name":"chip:selected","shape":"cutrect","box":[186,646,1300,220],"cut":36}]}

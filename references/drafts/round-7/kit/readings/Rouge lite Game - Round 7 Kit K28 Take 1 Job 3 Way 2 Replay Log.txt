@@ -1,0 +1,27 @@
+K28 whole field 149e142f76b7510b3ddeab01e4c10a1d4265581e9c2db4224830461c6f88aab4 [35, 0, 1339, 861]
+K28 3 Fringe None None None
+K28 4 Floor: maximum cell-tone deviation (8x6) pass 4.051079750061035 5.0
+K28 4 Floor: deepest edge/corner darkening pass 3.265380859375 4.0
+K28 4 Floor: broad seam pass 0.7647629380226135 1.2
+K28 4 Floor: largest salient coherent region pass 0.07521311442057291 0.5
+K28 5 Floor: far-apart crop tone fail 4.8008317947387695 4.0
+K28 5 Floor: far-apart crop grain pass 8.094648962068836 28.0
+K28 4 Floor: native even-edge crop UNKNOWN None None
+K28 6 Reading: OCR pass 0 0
+K28 7 Slices: measured in the extracted piece pass {'kind': 'floor', 'source_crop': [35, 0, 1339, 861], 'floor_even_edge_proposal': {'line_Lstar': 1.0, 'strip_px': 16, 'reference': 'mean L* of middle 40% of raw picture on each axis', 'reference_mean_Lstar': 72.71805429038113, 'full_box_edges_delta_Lstar': {'top': 0.2192, 'bottom': -1.8924, 'left': -2.0247, 'right': -2.6492}, 'edge_insets_delta_Lstar': {'0': {'top': 0.2192, 'bottom': -1.8924, 'left': -2.0247, 'right': -2.6492}, '16': {'top': 0.5065, 'bottom': -2.1252, 'left': -1.7576, 'right': -2.4575}, '32': {'top': 0.5884, 'bottom': -1.9086, 'left': -1.2974, 'right': -2.0572}, '48': {'top': 0.3396, 'bottom': -2.0276, 'left': -0.5447, 'right': -1.9097}, '64': {'top': 1.0156, 'bottom': -2.7569, 'left': -0.1332, 'right': -1.4407}, '80': {'top': 0.9635, 'bottom': -2.2019, 'left': 0.3036, 'right': -1.5468}, '96': {'top': 1.577, 'bottom': -1.353, 'left': 0.9082, 'right': -1.8398}, '112': {'top': 1.4504, 'bottom': -1.6123, 'left': 0.8348, 'right': -2.2849}, '128': {'top': 0.5398, 'bottom': -1.4328, 'left': 0.0202, 'right': -2.1233}}, 'top_only_insets_delta_Lstar': {'0': 0.21915710392886467, '16': 0.44957673970156975, '32': 0.4873352887560287, '48': 0.14014518681460686, '64': 0.7622704051265572, '80': 0.6478970390885479, '96': 1.2630298875102852, '112': 1.188939575585664, '128': 0.4958940190404064}, 'criterion': 'PROPOSAL by root; absolute difference from common centre mean', 'box': [35, 0, 1339, 861], 'box_edges_delta_Lstar': {'top': 0.549, 'bottom': -0.9943, 'left': -0.9781, 'right': -0.9947}, 'status': 'measured', 'grid_box': [48, 0, 1328, 848], 'search': 'largest centre-retaining box on 16 px inset grid; exhaustive ±15 px refinement around its winner; no global 1 px optimum claimed', 'global_maximum_proved': False, 'upper_bound_larger_box_candidates': 4207272300}} actual pixel boundaries, not plan substitutes
+K28 8 Slice set None None None
+K28 9 Way 1 None None None
+K28 10 Way 3 None None None
+K28 11 Phone join None None None
+K28 12 Selected tab None None None
+rim, tone 37 39 [233.93967177042268, 150.49693840128882, 28.15201246905657] [69.05491638183594, 23.024490356445312, 68.95458221435547]
+upright_phone 120x56 [('Own Run', 'FAIL', 3.408, 3.4537601470947266), ('K04 Iron Field', 'FAIL', 16.631, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 13.727, 0.4054395854473114)]
+upright_phone 361x56 [('Own Run', 'FAIL', 3.408, 0.6069448590278625), ('K04 Iron Field', 'FAIL', 17.735, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 14.772, 0.4054395854473114)]
+sideways_phone 120x52 [('Own Run', 'FAIL', 3.61, 2.9720468521118164), ('K04 Iron Field', 'FAIL', 17.549, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 17.865, 0.4054395854473114)]
+sideways_phone 272x52 [('Own Run', 'FAIL', 3.61, 0.968931257724762), ('K04 Iron Field', 'FAIL', 18.291, 0.5177872776985168), ('K28 Gold Leaf Field', 'FAIL', 22.874, 0.6044050455093384)]
+sideways_phone 272x56 [('Own Run', 'FAIL', 3.408, 0.575391411781311), ('K04 Iron Field', 'FAIL', 18.59, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 18.379, 0.4054395854473114)]
+ipad 120x56 [('Own Run', 'FAIL', 4.135, 3.4537601470947266), ('K04 Iron Field', 'FAIL', 17.263, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 17.259, 0.4054395854473114)]
+ipad 400x56 [('Own Run', 'FAIL', 4.135, 0.6069448590278625), ('K04 Iron Field', 'FAIL', 18.712, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 16.256, 0.4054395854473114)]
+computer 168x78 [('Own Run', 'FAIL', 5.25, 3.4537601470947266), ('K04 Iron Field', 'FAIL', 18.319, 0.629347562789917), ('K28 Gold Leaf Field', 'FAIL', 12.897, 0.4054395854473114)]
+computer 560x78 [('Own Run', 'FAIL', 5.25, 0.6069448590278625), ('K04 Iron Field', 'FAIL', 15.539, 1.0334303379058838), ('K28 Gold Leaf Field', 'FAIL', 11.978, 0.4054395854473114)]
+laid OCR: []

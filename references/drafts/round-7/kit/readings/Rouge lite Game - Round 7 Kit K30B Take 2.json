@@ -1,0 +1,7 @@
+{"canvas":[1672,941],"pieces":[
+ {"name":"pips:diamond_filled","shape":"diamond","box":[260,174,210,210]},
+ {"name":"pips:diamond_empty","shape":"diamond","box":[731,174,210,210]},
+ {"name":"pips:star_filled","shape":"star5","box":[1202,174,210,210]},
+ {"name":"pips:star_empty","shape":"star5","box":[260,558,210,210]},
+ {"name":"pips:dot_filled","shape":"circle","box":[731,558,210,210]},
+ {"name":"pips:dot_empty","shape":"circle","box":[1202,558,210,210]}]}

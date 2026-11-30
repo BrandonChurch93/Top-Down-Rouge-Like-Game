@@ -1,0 +1,236 @@
+{
+  "Frozen Cut Row": {
+    "emitted_state": "row",
+    "by_rail": {
+      "top": {
+        "local_span": [
+          54,
+          1147
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 288,
+            "shape": 0.01886792480945587,
+            "tone_de": 1.7449041604995728,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1382,
+            "shape": 0.01886792480945587,
+            "tone_de": 1.7836827039718628,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          331,
+          1341
+        ]
+      },
+      "bottom": {
+        "local_span": [
+          54,
+          1147
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 288,
+            "shape": 0.02185586653649807,
+            "tone_de": 1.3351037502288818,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1382,
+            "shape": 0.02185586653649807,
+            "tone_de": 0.9565945863723755,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          331,
+          1341
+        ]
+      },
+      "left": {
+        "local_span": [
+          52,
+          284
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 182,
+            "shape": 0.0181818176060915,
+            "tone_de": 1.5747240781784058,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 415,
+            "shape": 0.0181818176060915,
+            "tone_de": 1.1956158876419067,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          227,
+          373
+        ]
+      },
+      "right": {
+        "local_span": [
+          52,
+          284
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 182,
+            "shape": 0.01785714365541935,
+            "tone_de": 1.3487064838409424,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 415,
+            "shape": 0.01785714365541935,
+            "tone_de": 2.748899221420288,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          227,
+          373
+        ]
+      }
+    }
+  },
+  "R5 Cut NOT ART Row": {
+    "emitted_state": "row",
+    "by_rail": {
+      "top": {
+        "local_span": [
+          53,
+          1146
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 288,
+            "shape": 0.01923076994717121,
+            "tone_de": 1.8126165866851807,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1382,
+            "shape": 0.01923076994717121,
+            "tone_de": 1.8238855600357056,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          332,
+          1340
+        ]
+      },
+      "bottom": {
+        "local_span": [
+          53,
+          1146
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 288,
+            "shape": 0.02301136404275894,
+            "tone_de": 1.327088713645935,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1382,
+            "shape": 0.02301136404275894,
+            "tone_de": 0.9478989243507385,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          332,
+          1340
+        ]
+      },
+      "left": {
+        "local_span": [
+          51,
+          283
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 182,
+            "shape": 0.018518518656492233,
+            "tone_de": 1.5449590682983398,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 415,
+            "shape": 0.018518518656492233,
+            "tone_de": 1.160630464553833,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          228,
+          373
+        ]
+      },
+      "right": {
+        "local_span": [
+          51,
+          283
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 182,
+            "shape": 0.0181818176060915,
+            "tone_de": 1.3627324104309082,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 415,
+            "shape": 0.0181818176060915,
+            "tone_de": 2.765960454940796,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          228,
+          373
+        ]
+      }
+    }
+  }
+}

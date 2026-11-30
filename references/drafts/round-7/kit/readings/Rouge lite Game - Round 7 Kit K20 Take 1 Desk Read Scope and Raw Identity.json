@@ -1,0 +1,37 @@
+{
+  "label": "K20",
+  "take": 1,
+  "locked_order_frame": [
+    1536,
+    1024
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.evolved": [
+      211,
+      110,
+      931,
+      830
+    ],
+    "seal": [
+      1141,
+      310,
+      1461,
+      630
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K20 Take 1 Raw - 1672x941.png",
+  "sha256": "552c7d953542efc7f2237b0f386f043d48b43b5a83be26b2e417192c2bfaa7c2",
+  "selection": [
+    "card.frame.evolved:frame",
+    "seal:seal"
+  ]
+}

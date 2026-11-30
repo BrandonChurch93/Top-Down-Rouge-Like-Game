@@ -1,0 +1,64 @@
+K19A (red ribbon alone on a 3:1 sheet, green key), take 1. look_developer_a.
+MEASURED: size returned 2172 x 724 RGB, opaque, the size asked. Raw md5 c981a83b63362369e6536b07e22f1161, sha256 524bb340fc64ee1ec0f31442b632252bf653a73f4738d8b2ffe72e78f7299de8. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:42:05 MT just before the call and 08:42:33 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 2172 x 724.
+STATED failed calls: none. Takes of K19A: 1.
+Handed in, in this order (MEASURED sha256, matching root's):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 6 UI62-1 - Clean - 852x1846.webp", 7301fa2073fccf9c83863490f387e0047773c0c2345f206b283baeb9c3e21008, handed in as the webp.
+- image 3: "Rouge lite Game - Round 7 Kit K19A Take 1 Layout Guide - 2172x724.png", 95ae28616304b5c8425bda4ed589d997f105d08a46dbe7e446ed888d6aa56baa.
+STATED: the words were root's, sent exactly, nothing added or left out (2667 characters; the file's last newline not sent). Grep for the banned state words before the call: none.
+Words sent, exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the subtle painted style, thin gold line and light of the first clean reference; change nothing about the style. Light from the upper left. One opaque wide 3:1 landscape picture, 2172 x 724 px, of perfectly flat green #00FF00, holding one single piece and nothing else, with 48 px of plain green at the left and right edges and 254 px at the top and bottom edges. The piece stands alone directly on the flat #00FF00 green background with nothing behind or around it, nothing touching it, and green showing right up to its own outline.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything green on the guide stays plain green.
+
+The piece (2076 x 216 px at x 48, y 254; nearly ten times as long as it is tall): one blank red cloth ribbon with the red cloth colour and narrow gold edging of the red cloth under the title in the second clean reference (ignore the pole, the crest, the hanging middle point, all words and everything else there). A narrow gold edge runs along the top and the bottom of the cloth. Each end is a forked tail: an inward V cut 86 px deep, its point on the ribbon's middle line, between two pointed cloth tips at the top and bottom corners. The two ends are exact mirror images of each other in shape and tone; each end is only about 147 px long, and between the two ends runs one long plain middle about 1780 px long.
+
+The ribbon lies completely flat and straight in one single layer from tip to tip. No rivet or stud anywhere, and nothing mounted on, hung from or attached to the ribbon. Keep the top and bottom edges straight and parallel, and keep the whole cloth face and both gold edges smooth, flat-lit and completely even in brightness and colour from one end to the other, with only very fine subtle cloth grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no creases, wrinkles, blotches, mottled patches, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer edge crisp to its last edge row: no green in the cloth or the gold and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, dust, sparkle, texture, gradient or floor on the flat #00FF00 green background.
+----
+MEASURED key: median of the top 30 rows (4, 249, 4). Over 12 px from the paint: mean (3.89, 248.84, 3.19), sd (0.67, 0.64, 0.69), min (1,240,0), max (19,253,13).
+MEASURED corner spread: the 8 x 8 corner means are TL (4.6,248.1,4.4), TR (3.9,248.5,3.3), BL (3.4,249.4,2.5), BR (2.8,249.6,2.8). Spread (1.8, 1.5, 1.9).
+MEASURED pieces (key within 60 of (4,249,4)): 1 piece. No speck and no holes.
+MEASURED box:
+- Returned: x 47-2124, y 252-470 (2078 x 219).
+- Guide: x 48-2123, y 254-470 (2076 x 217 as counted).
+- Shift: left -1, top -2, right +1, bottom 0. The ribbon is 2 px wider and 2 rows taller.
+- Outline overlap (IoU) 0.9892: 3 px only in the guide and 4727 only in the take.
+MEASURED ends and V points:
+- Left V point at x 130, y 359: 83 px deep from the left tip edge (x 47), 2 px above the middle line (y 361).
+- Right V point at x 2040, y 361: 84 px deep from the right tip edge (x 2124), on the middle line.
+- The guide's V is 85 px deep, its point at y 361. Asked 86.
+- The tips are sharp, at the top and bottom corners: the top row runs x 48-2123 and the bottom row x 47-2123.
+- Each end, from its tip edge to where the cloth runs full height between the gold edges, is 94 px long (x 47-140 and 2031-2124). The gold V edging lies in that span. The order's "about 147" counts more.
+MEASURED mirror: the outline depth row by row, left against right, differs by a mean of 0.42 px (max 1). Tone: both ends average L 72.0; the mean |dL| of the left end against the mirrored right is 6.4 (grain). So the two ends mirror each other.
+MEASURED gold edges:
+- Top rows 254-261 and bottom rows 460-466 at x 1086, each with a dark rim row outside it (253; 467-469). The gold also runs along both sides of each V.
+- Top mean RGB (240.1,163.5,61.4), slow range along x 200-1969 over 101 px 7.58 L. Bottom (240.4,185.3,45.6), slow range 7.81 L.
+MEASURED inner face: red cloth, rows 263-459 (197 rows).
+MEASURED plain run (my usual pre-check: columns where the whole band is red cloth):
+- Inner face, rows 263-459: x 141-2030, 1890 px. Run/height 8.630 at the returned 219 (8.750 at 216), +2.189 on 6.441.
+- Middle half, rows 312-410: x 142-2029, 1888 px. Run/height 8.621, +2.180 on 6.441.
+MEASURED stricter grain test, for the cutter: a 5 x 5 smoothed face against its median row profile, with a column failing at 8 L or more. It fails 207 columns, and the longest clean stretch is 151 px. That is the cloth's coarse felt grain.
+MEASURED evenness, x 141-2030, rows 263-459:
+- L tenths 58.8, 59.6, 59.5, 59.3, 58.9, 59.2, 59.3, 59.4, 59.2, 58.7; sd 0.28.
+- Largest column deviation against a 15 px mean 1.35; slow range over 101 px 1.50.
+- Middle half: sd 0.43, slow range 2.09.
+- Next to the V edging, x 141-171 averages L 57.7 and x 2000-2030 57.8, against the middle's 59.0.
+MEASURED face colour (rows 267-455, x 300-1869): mean RGB (166.4, 4.6, 8.3), sd (11.2, 2.6, 3.2).
+MEASURED green in the cloth or gold: none 2 px or more inside the outline. 37 green-hued px lie in the 1 px edge row (the blend row). At x 1086 the top edge is (5,255,6), (0,187,5), (124,83,0), and the bottom (89,53,0), (23,184,7), (4,255,3).
+MEASURED guide grey: none (no 5 x 5 patch within 10 of the guide's (128,128,128)).
+MEASURED rivets, studs or attachments: none seen; no other shape on the sheet.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 4 hits, all 1-2 px high dashes on the bottom gold edge (y 465): "—" conf 71 at x 256, "—" 24 at x 499, "oe" 32 at x 1350, "——" 0 at x 1469. None on the face.
+What I saw at 1:1, on 900 x 255 windows of both ends (MEASURED by eye):
+- Ends: clean forked tails, mirror images, the V point on the middle line.
+- Tails: sharp pointed tips top and bottom, each edged in gold along the cut.
+- Face: flat-lit deep red cloth with a fine felt grain over the whole length. It has no crease, fold, shadow or mark, but the grain is coarser than "very fine".
+- Gold edges: narrow bright gold bands top and bottom with a fine gilt sheen that varies a little along the length, and a thin dark outer line.
+- Key: flat green to the outline, no halo.
+What in the words did not work (MEASURED):
+- "only very fine subtle cloth grain": the felt grain is coarse enough to fail my strict test (longest clean stretch 151 px).
+- "completely even" gold edges: they vary by 7.6-7.8 L over 101 px.
+- The box came 2 rows taller than the guide.
+- The rest came as asked: the shape, V depth, mirror, run, key and no green in the cloth.

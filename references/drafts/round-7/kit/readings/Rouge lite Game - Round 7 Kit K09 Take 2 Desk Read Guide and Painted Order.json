@@ -1,0 +1,126 @@
+{
+  "raw_size": [
+    1602,
+    981
+  ],
+  "guide_size": [
+    1672,
+    941
+  ],
+  "raw_exact_grey": 0,
+  "raw_exact_grey_outside_all_piece_boxes": 0,
+  "raw_exact_grey_inside_with_positive_source_alpha": 0,
+  "measurement": "Half-open source boxes. Gold = JSON intent and teal = returned original normalized to guide frame.",
+  "raw_min_margin": 45,
+  "raw_min_gap": 79.0,
+  "returned_pieces": [
+    {
+      "painted_identity": "plate.stat:plate",
+      "frozen_file": "plate.stat.webp",
+      "guide_xyxy": [
+        48,
+        74,
+        1624,
+        278
+      ],
+      "native_xyxy": [
+        45,
+        87,
+        1557,
+        282
+      ],
+      "native_normalized_to_guide_xyxy": [
+        46.96629213483146,
+        83.45259938837921,
+        1625.0337078651687,
+        270.5015290519878
+      ],
+      "offset_in_guide_frame": [
+        -1.0337078651685374,
+        9.452599388379213,
+        1.033707865168708,
+        -7.498470948012198
+      ],
+      "short_side": 195,
+      "exact_guide_grey_inside_json_box": 311118,
+      "png_grey_bounds_within_json_box": [
+        50,
+        76,
+        1622,
+        276
+      ]
+    },
+    {
+      "painted_identity": "chip:unselected",
+      "frozen_file": "chip.unselected.webp",
+      "guide_xyxy": [
+        186,
+        352,
+        1486,
+        572
+      ],
+      "native_xyxy": [
+        178,
+        361,
+        1425,
+        571
+      ],
+      "native_normalized_to_guide_xyxy": [
+        185.7777777777778,
+        346.2803261977574,
+        1487.2659176029963,
+        547.7176350662589
+      ],
+      "offset_in_guide_frame": [
+        -0.22222222222220012,
+        -5.719673802242596,
+        1.2659176029962964,
+        -24.282364933741064
+      ],
+      "short_side": 210,
+      "exact_guide_grey_inside_json_box": 276182,
+      "png_grey_bounds_within_json_box": [
+        188,
+        354,
+        1484,
+        570
+      ]
+    },
+    {
+      "painted_identity": "chip:selected",
+      "frozen_file": "chip.selected.webp",
+      "guide_xyxy": [
+        186,
+        646,
+        1486,
+        866
+      ],
+      "native_xyxy": [
+        178,
+        651,
+        1425,
+        861
+      ],
+      "native_normalized_to_guide_xyxy": [
+        185.7777777777778,
+        624.4556574923548,
+        1487.2659176029963,
+        825.8929663608563
+      ],
+      "offset_in_guide_frame": [
+        -0.22222222222220012,
+        -21.544342507645183,
+        1.2659176029962964,
+        -40.10703363914365
+      ],
+      "short_side": 210,
+      "exact_guide_grey_inside_json_box": 276182,
+      "png_grey_bounds_within_json_box": [
+        188,
+        648,
+        1484,
+        864
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+From /root. K29 take 2: an edit of K29 take 1 in place that changes only two things: the plaque's outer bevel (plaque.land) and the thin gold inner line on the rounded groove (bar.groove.track). The middle frame (bar.health.track) and the pointed plate (plate.pointed) stand at take 1 and must not change. The order was written by painter_ab and read by root (one word changed by root: the tint line names the plaque's own bevel). One take. Your standing swaps apply and are logged. Send the same tar to knight_builder_a. After it, paint nothing more until I answer.
+
+The words are also attached as K29_t2_words_v2.txt (sha256 d7879ea9f864672ee0d30be575fa2fc7d2734d760a972f63ca597be5dde97cbb, 1,299 bytes), and the base picture is attached: check its sha256 against the one below before you call.
+
+Pictures to hand in, in this order (one picture only, attached):
+1. Rouge lite Game - Round 7 Kit K29 Take 1 Raw - 1672x941.png (sha256 45f5a67b1f6f8f435183512f6179a2e1932ac0ac1322d0772f0a6086309c233c, 1,859,280 bytes; from r6/kit/inbox/x_ldb_K29_t1/K29_t1.tar; the base picture to edit in place; only picture handed in)
+
+Boxes in raw px on the K29 take 1 raw canvas (1672 x 941), as [x, y, w, h], as returned (K29_t1.txt, MEASURED by look_developer_b):
+Changed:
+- plaque.land:plaque, top row, outer bevel only: [74, 79, 1523, 209] (x 74..1596, y 79..287); guide box [76, 80, 1520, 207]
+- bar.groove.track:track, bottom left, thin gold inner line only: [57, 653, 711, 207] (x 57..767, y 653..859)
+Standing:
+- bar.health.track:track, middle row: [134, 367, 1402, 208] (x 134..1535, y 367..574)
+- plate.pointed:plate, bottom right: [819, 654, 792, 206] (x 819..1610, y 654..859)
+
+Settings (as take 1, K29_t1.txt call record): the default model (model argument left out), aspect_ratio "16:9", background "opaque".
+
+Words to send, exactly, nothing added or left out:
+---
+Edit the supplied picture in place. Change ONLY two things: the outer bevel of the dark iron plaque at the top (x 74 to 1596, y 79 to 287) and the thin bright gold inner trim line around the trough of the rounded groove at bottom left (x 57 to 767, y 653 to 859).
+
+On the plaque, keep the outer bevel dark iron metal to its last edge row all the way round, along the top, the bottom, both ends and all four chamfered corners, with a crisp dark edge line against the flat #FF00FF magenta background: no purple, pink or magenta tint in its bevel and no soft halo into the key. Keep its face, its thin gold rim line and the light from the upper left as they are.
+
+On the rounded groove, make that thin gold inner trim line the same plain dark iron as the rest of the groove, so that no gold is left on it, and keep its trough empty and dark.
+
+Keep every piece's exact outline, size and position. Do NOT move, resize, recolour or alter the tapered-end frame in the middle (x 134 to 1535, y 367 to 574), the tapered-end plate at bottom right (x 819 to 1610, y 654 to 859), or the flat #FF00FF magenta background anywhere. Add nothing. Keep every surface completely blank: no letters, numerals, words, symbols or extra objects. No shadow, glow, texture or gradient on the flat #FF00FF magenta background.
+---
+
+Piece sum (expected back on the K29 take 1 raw canvas, 1672 x 941; order as painted, top to bottom, then left to right):
+1. plaque.land:plaque [74, 79, 1523, 209]: same outline; outer bevel dark to its last edge row so check 3 at revision 5 can pass (take 1: 50 dark pixels at the contour, line 0, after revision 5 clears 1,346 frozen bright pixels). Its run (1,465 px, 7.010 against 5.078) and marks passed at take 1 and should not move.
+2. bar.health.track:track [134, 367, 1402, 208]: standing at take 1 (passes). The edit re-renders the whole sheet, so its pixels may move; it is named here as standing at take 1 whatever the edit does to it.
+3. bar.groove.track:track [57, 653, 711, 207]: same outline, half-circle ends and trough; the gold inner line made dark iron. It passed the cutter at take 1 (run 557 px, 2.704 against 2.000); no check reads the gold line.
+4. plate.pointed:plate [819, 654, 792, 206]: standing at take 1, waiting on knight_builder_a's bounded cut. Named as standing at take 1 whatever the edit does to it.
+
+Rules for this picture:
+- One call that returns a picture is the take. A call that fails or returns nothing is run again and is not a take; log it.
+- If the picture comes back at any size other than 1672 x 941 or with a transparent ground, it is still the take: send it as it is and say so in your first line.
+- Do not edit, crop or resize the raw picture.
+
+Send back one tar as an attachment, and the same tar to knight_builder_a: the raw picture exactly as returned, named "Rouge lite Game - Round 7 Kit K29 Take 2 Raw - <W>x<H>.png" with the true size; and K29_t2.txt holding the full words sent, the picture handed in with its sha256, generator and settings, call and return times read from the clock in Mountain Time (TZ=America/Boise date), failed calls, size asked and returned, the key's RGB as measured, corner spread, the piece count, the order as painted, each piece's box beside take 1's box, the count of changed pixels inside and outside the two changed boxes ([74, 79, 1523, 209], [57, 653, 711, 207]), the count of changed pixels inside the two standing boxes ([134, 367, 1402, 208], [819, 654, 792, 206]), the interior magenta check as at take 1 (dark purple-cast bevel pixels, with where they sit), raw OCR, what you saw at 1:1 (plaque bevel along the top, bottom, both ends and four corners; plaque face; groove inner line, ends and trough; middle frame; pointed plate; key), and one line on what in the words did not work. Label each line MEASURED, STATED or UNKNOWN.

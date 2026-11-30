@@ -1,0 +1,40 @@
+{
+  "label": "K02B",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "divider": [
+      136,
+      135,
+      1536,
+      351
+    ],
+    "tooltip:plate": [
+      224,
+      486,
+      984,
+      806
+    ],
+    "tooltip:pointer": [
+      1208,
+      538,
+      1448,
+      755
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K02B Take 1 Raw - 1672x941.png",
+  "sha256": "8500fa518c7c3b2452fa1e852972e85749e1b7180e59920c11281bc7b33f7a3d",
+  "selection": [
+    "divider:divider",
+    "tooltip:plate",
+    "tooltip:pointer"
+  ]
+}

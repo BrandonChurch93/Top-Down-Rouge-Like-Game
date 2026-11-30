@@ -1,0 +1,24 @@
+picture 1536x1024; key = within 60 (sum |dRGB|) of #FF00FF; foreground pieces over 2000 px: 9; specks 21-2000 px: 0
+piece box x 55-1481, y 52-251: 1427 x 200 px
+piece box x 55-1480, y 282-481: 1426 x 200 px
+piece box x 185-1348, y 520-685: 1164 x 166 px
+piece box x 56-281, y 734-965: 226 x 232 px
+piece box x 298-520, y 734-965: 223 x 232 px
+piece box x 538-760, y 734-965: 223 x 232 px
+piece box x 776-999, y 734-965: 224 x 232 px
+piece box x 1016-1238, y 734-965: 223 x 232 px
+piece box x 1255-1479, y 734-965: 225 x 232 px
+edge gaps piece 1: left 55, top 52, right 54, bottom 772
+edge gaps piece 2: left 55, top 282, right 55, bottom 542
+edge gaps piece 3: left 185, top 520, right 187, bottom 338
+edge gaps piece 4: left 56, top 734, right 1254, bottom 58
+edge gaps piece 5: left 298, top 734, right 1015, bottom 58
+edge gaps piece 6: left 538, top 734, right 775, bottom 58
+edge gaps piece 7: left 776, top 734, right 536, bottom 58
+edge gaps piece 8: left 1016, top 734, right 297, bottom 58
+edge gaps piece 9: left 1255, top 734, right 56, bottom 58
+least gap between pieces (pixel to pixel): 16 px (between pieces in the list order (5, 6))
+least gap to the picture edge: 52 px
+key area (over 12 px from any non-key pixel): 395206 px; mean RGB [248.11, 2.47, 251.04]; sd [0.97, 0.94, 0.76]; min [237, 0, 241]; max [252, 17, 253]; share exactly #FF00FF 0.000
+3 px inner ring of pieces: 41216 px, green-dominant (R and B over G by 40+, |R-B|<70): 14161 (34.4%)
+filled: 64.4% of the picture (order lists 57%)

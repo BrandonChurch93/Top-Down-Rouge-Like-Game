@@ -1,0 +1,74 @@
+{
+  "label": "K08-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1671,
+    941
+  ],
+  "actual_return_frame": [
+    1671,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "slot": [
+      60,
+      147,
+      475,
+      561
+    ],
+    "well.art": [
+      520,
+      72,
+      1085,
+      614
+    ],
+    "scroll:track": [
+      1141,
+      74,
+      1348,
+      613
+    ],
+    "scroll:thumb": [
+      1405,
+      74,
+      1611,
+      613
+    ],
+    "bar.boss.track": [
+      50,
+      669,
+      784,
+      860
+    ],
+    "bar.xp.track": [
+      810,
+      669,
+      1629,
+      860
+    ]
+  },
+  "guide_basis": "Take 1 edit input. Position distinguishes the two scrolls; the cutter filenames stay as emitted.",
+  "raw_path": "Rouge lite Game - Round 7 Kit K08 Take 2 Raw - 1671x941.png",
+  "sha256": "ef60ea9c020624265c2668eea08dfb7417160f8e9dd8148c3b558ba1792c37eb",
+  "selection": [
+    "slot:slot",
+    "well.art:well",
+    "scroll:track",
+    "scroll:thumb",
+    "bar.boss.track:track",
+    "bar.xp.track:track"
+  ],
+  "full_sheet_cutter_binding": [
+    "slot:slot",
+    "well.art:well",
+    "scroll:track",
+    "scroll:thumb",
+    "bar.boss.track:track",
+    "bar.xp.track:track"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

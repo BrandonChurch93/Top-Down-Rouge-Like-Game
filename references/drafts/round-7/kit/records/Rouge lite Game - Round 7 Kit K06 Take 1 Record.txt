@@ -1,0 +1,74 @@
+K06 Take 1 log (panel.parchment.frame:frame thin iron-and-gold and card.frame.default:frame heavier iron-and-gold, magenta key, Layout Guide Revision 3)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 09:08:23 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 09:09:35 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K06 Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): ffbbc491d41f60e4482d2f75a979bd5673ddc7a3e5f2abcd65797ceed44a14cf (1,379,980 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (4, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI72-1_m1 - Clean - 1672x941.webp (sha256 637a18295f203d024eb515b079288ebb00bbb5c8ced4941bead8e26280efb54a) [MEASURED]
+  3. Rouge lite Game - Round 6 UI77-1_m1 take 2 - Clean - 852x1846.webp (sha256 c0129ba1aebd1fa743140e643e800fa2553bc825eaf097c17bae5c1bcffdc789) [MEASURED]
+  4. Rouge lite Game - Round 7 Kit K06 Take 1 Layout Guide Revision 3 - 1672x941.png (sha256 03c32e706ff8cc9f6144658ee202813112f15a82357759f50c9c865f5e83db36) [MEASURED]
+- Words check: K06_t1_words_rev3.txt (sha256 da18ee26b8c744e4ab14e98b228d0df7f98a7e896de6abc2bebc107c631fe9c0) matched the mail words between the --- lines character-for-character (3,404 chars) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and painted finish of the first picture; change nothing in the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF. Leave 77 px of plain magenta at the left and right edges, 110 px at the top edge, 111 px at the bottom edge, and a 78 px clear horizontal gap between the left and right pieces. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind or around it, nothing touching it, and flat #FF00FF magenta showing right up to its own inner and outer outlines.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. On the guide each border is a plain uniform band with square 90-degree corners and no corner blocks. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta. Keep to the guide's outline on both borders.
+
+Left (720 x 720 px at x 77, y 110): one hollow square thin iron-and-gold border matching the thin border weight around the upper-right box of the second picture and the upper-centre box of the third picture (ignore their fills, inner art, words and everything else there). It has a uniform 30 px band on all four sides and four matching 90-degree mitered corners with no corner blocks. Every corner detail stays within 60 px of the outer corner along each rail.
+
+Right (720 x 720 px at x 875, y 110): one hollow square heavier dark iron-and-gold border matching the heavier border weight around the middle panel in the first picture (ignore its inner art, words and everything else there). It has a uniform 40 px band on all four sides and four matching 90-degree mitered corners with no corner blocks. Every corner detail stays within 64 px of the outer corner along each rail. Match the left piece's outside size. Both interior openings are one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+On the left piece the band is 30 px wide on all four sides, as the layout guide shows; keep 600 px of plain straight edge between the 60 px corner zones along all four sides. On the right piece the band is 40 px wide on all four sides, as the layout guide shows; keep 592 px of plain straight edge between the 64 px corner zones along all four sides. Keep every rail smooth, flat-lit and completely even in brightness and colour from end to end, with parallel rim lines and zero vignetting or darker or brighter patch near corners. Keep the dark iron and thin gold line straight and evenly toned. No rivets, studs, curls, gems, cracks, chips, blotches, highlights, sheen bands or any mark that could be found twice between corners. Keep every outer and inner edge crisp to its last edge row, with a crisp dark edge line between bright gold and magenta so there is no magenta in the material and no soft halo into the key. No letters, numerals, words, symbols, heraldry, extra objects or vial. No gradient, texture, floor, shadow, glow, light rays, dust or sparkles on the flat #FF00FF magenta background. Shading stays inside the pieces.
+
+Measurements on untouched K06 Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 3.0, 251.0], TR [252.0, 6.0, 252.0], BL [250.0, 3.0, 249.0], BR [251.5, 4.0, 252.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0; adaptive mask band 35.0) [MEASURED]
+- Piece count and order L->R: 2 separate connected pieces, 0 specks; Left = panel.parchment.frame:frame (thin iron-and-gold), Right = card.frame.default:frame (heavier iron-and-gold) [MEASURED / STATED]
+- Margins and gap: L 76, horizontal gap 77, R 76 px | P1 T 109, B 110 px | P2 T 109, B 109 px [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside solid foreground; 143 pixels inside solid foreground are normal iron bevel highlights; zero flat guide grey shows anywhere at 1:1 [MEASURED / STATED]
+- Full-image interior magenta (> 2.0 px from key): 0 px (2 magenta-hue pixels > 2.0 px across full sheet; edge AA <= 2.0 px only) [MEASURED]
+
+Piece 1 (Left, panel.parchment.frame:frame — thin iron-and-gold hollow border):
+- Returned box: [76, 109, 797, 831], size 721 x 722 px [MEASURED]
+- vs Guide box [77, 110, 798, 831] (721 x 721): dX0 -1, dY0 -1, dW 0 (0.00%), dH +1 (+0.14%) [MEASURED]
+- Band widths on all four sides (midpoints, guide 30/31/30/31, asked 30 px): Top 30 px, Bottom 31 px, Left 30 px, Right 31 px (exact match to guide; straightness range 0-1 px over middle 520 px) [MEASURED]
+- Corner detail reach along each rail (target <= 60 px): geometric miter intersection only — Top 30/31 px, Bottom 30/31 px, Left 31/31 px, Right 31/31 px (zero corner blocks, true 90-degree square mitered corners; 80x80 corner mismatch TL-TR 1.250%, TL-BL 0.953%, TL-BR 1.734%) [MEASURED / STATED]
+- Rail plain runs (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, middle half of band, 3-px opening; gate 10.0x band):
+  - Top (depth 30): strict dev96 <= 8 run = 17 / 721 px [631, 648] (0.57x); dev50 <= 8 run = 177 px [513, 690] (5.90x) [MEASURED]
+  - Bottom (depth 31): strict dev96 <= 8 run = 41 / 721 px [312, 353] (1.32x); dev50 <= 8 run = 240 px [260, 500] (7.74x) [MEASURED]
+  - Left (depth 30): strict dev96 <= 8 run = 17 / 722 px [177, 194] (0.57x); dev50 <= 8 run = 243 px [397, 640] (8.10x) [MEASURED]
+  - Right (depth 31): strict dev96 <= 8 run = 9 / 722 px [160, 169] (0.29x); dev50 <= 8 run = 133 px [569, 702] (4.29x) [MEASURED]
+  - Note: dark-iron core inset 8 px from edges (14 px thick) has median column p96 = 8.79 dE (p50 = 4.31 dE) due to hammered/scuffed iron mottling along the strip [MEASURED]
+- Interior purity: PURE KEY — single hollow magenta opening [106, 140, 767, 800] = 661 x 660 px (area 435,610 px), core median rgb(251, 3, 250) matching outer key rgb(251, 3, 250), core p99 diff 2.00, max diff 8.00, 0 non-key inside inner rect [MEASURED / STATED]
+- Raw Tesseract OCR: 'a' (edge/grain false-positive, zero text painted) [MEASURED / STATED]
+
+Piece 2 (Right, card.frame.default:frame — heavier dark iron-and-gold hollow border):
+- Returned box: [874, 109, 1596, 832], size 722 x 723 px [MEASURED]
+- vs Guide box [875, 110, 1596, 831] (721 x 721): dX0 -1, dY0 -1, dW +1 (+0.14%), dH +2 (+0.28%) [MEASURED]
+- Band widths on all four sides (midpoints, guide 40/41/40/41, asked 40 px): Top 42 px, Bottom 44 px, Left 41 px, Right 41 px (straightness range 0-1 px over middle 520 px) [MEASURED]
+- Corner detail reach along each rail (target <= 64 px): square 90-degree mitered outer corners with small 45-degree inner corner bevel cuts reaching Top 43/42 px, Bottom 42/42 px, Left 44/46 px, Right 43/46 px (no outer corner blocks; 80x80 corner mismatch TL-TR 0.109%, TL-BL 1.203%, TL-BR 1.375%) [MEASURED / STATED]
+- Rail plain runs (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, middle half of band, 3-px opening; gate 9.25x band):
+  - Top (depth 42): strict dev96 <= 8 run = 16 / 722 px [520, 536] (0.38x); dev50 <= 8 run = 241 px [468, 709] (5.74x) [MEASURED]
+  - Bottom (depth 44): strict dev96 <= 8 run = 42 / 722 px [389, 431] (0.95x); dev50 <= 8 run = 608 px [102, 710] (13.82x) [MEASURED]
+  - Left (depth 41): strict dev96 <= 8 run = 14 / 723 px [142, 156] (0.34x); dev50 <= 8 run = 166 px [209, 375] (4.05x) [MEASURED]
+  - Right (depth 41): strict dev96 <= 8 run = 9 / 723 px [100, 109] (0.22x); dev50 <= 8 run = 154 px [19, 173] (3.76x) [MEASURED]
+  - Note: dark-iron core inset 11 px from edges (20 px thick) has median column p96 = 9.22 dE (p50 = 4.40 dE) due to hammered/scuffed iron mottling along the strip [MEASURED]
+- Interior purity: PURE KEY — single hollow magenta opening [915, 151, 1556, 788] = 641 x 637 px (area 407,651 px), core median rgb(251, 3, 250) matching outer key rgb(251, 3, 250), core p99 diff 2.00, max diff 7.00, 0 non-key inside inner rect [MEASURED / STATED]
+- Raw Tesseract OCR: '@' (edge/grain false-positive, zero text painted) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- panel.parchment.frame:frame (Left): Razor-straight thin 30-31 px dark iron border with crisp outer and inner thin gold lines, exact 90-degree square mitered corners (no corner blocks), pure flat magenta interior, zero rivets, but visibly hammered/scuffed dark iron mottling and gentle tonal drift along the rails.
+- card.frame.default:frame (Right): Razor-straight heavier 41-44 px dark iron border with crisp outer and inner thin gold lines, four matching 90-degree mitered outer corners with small 45-degree inner corner bevels (staying within 46 px), pure flat magenta interior, zero rivets, but similarly hammered/scuffed iron mottling and tonal variation along rails.
+- Key: Flat uniform magenta right up to sharp dark outlines on both outer and inner edges of both frames, with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Band widths and straightness followed the Revision 3 guide cleanly (30-31 px Left, 41-44 px Right), but the model painted coarse hammered/scuffed iron mottling and mild tonal drift inside both dark-iron rail strips (median core p96 ~8.8-9.2 dE) that broke strict dev96 <= 8 plain runs to 9-42 px, and added small 45-degree inner corner chamfers on the right border despite asking for square 90-degree inner corners.

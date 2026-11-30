@@ -1,0 +1,30 @@
+{
+  "label": "K09A-t4",
+  "take": 4,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    2172,
+    724
+  ],
+  "actual_return_frame": [
+    2172,
+    724
+  ],
+  "guide_intent_xyxy": {
+    "plate.stat": [
+      48,
+      247,
+      2124,
+      477
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K09A Take 4 Raw - 2172x724.png",
+  "sha256": "041ba7ed56158230264ca4eba2d5e13f168dfdd5e17c5d3a730e94f8f1ad4284",
+  "selection": [
+    "plate.stat:plate"
+  ]
+}

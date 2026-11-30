@@ -1,0 +1,26 @@
+{
+  "source_run_half_open": [
+    103,
+    587
+  ],
+  "rows_total": 189,
+  "opaque_rows_measured": 186,
+  "rows_end_change_gt_own_grain": 21,
+  "largest_end_to_end_dE_row_and_its_grain": [
+    18.889338304386076,
+    169,
+    6.597759257088971
+  ],
+  "largest_slow_spread_dE_row_and_its_grain": [
+    39.60022141053833,
+    8,
+    16.39204172660536
+  ],
+  "grain_dE_p95_in_each_row_pooled": {
+    "n": 186,
+    "unknown": 0,
+    "median": 3.337088398662786,
+    "p95": 8.232241195459382,
+    "greatest": 16.39204172660536
+  }
+}

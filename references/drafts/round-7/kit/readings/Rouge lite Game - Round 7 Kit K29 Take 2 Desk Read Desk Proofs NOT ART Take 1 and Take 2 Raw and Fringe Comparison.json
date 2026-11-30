@@ -1,0 +1,207 @@
+{
+  "raw_sha256": [
+    "45f5a67b1f6f8f435183512f6179a2e1932ac0ac1322d0772f0a6086309c233c",
+    "d00b02fc767729fb4e6c20bc4e858b552b1402efb9c77a5382d359ad4e0c4ba1"
+  ],
+  "test": "Same raw coordinates. Take 1 paint mask is summed absolute RGB distance from its measured key >60; unscaled max channel delta.",
+  "trim_test": "Count on raw keyed paint in each own frozen box; OpenCV HSV H 10..35, S>=70, V>=180.",
+  "pieces": {
+    "plaque.land": {
+      "positions": {
+        "Frozen t1": [
+          74,
+          78,
+          1597,
+          289
+        ],
+        "Frozen t2": [
+          74,
+          78,
+          1597,
+          288
+        ],
+        "R5 t1": [
+          75,
+          79,
+          1597,
+          288
+        ],
+        "R5 t2": [
+          74,
+          78,
+          1597,
+          288
+        ]
+      },
+      "t1_paint_px": 317855,
+      "delta_counts": {
+        "4": 110314,
+        "12": 53609,
+        "20": 43348,
+        "40": 23758
+      },
+      "pct_gt12": 16.86586651145963,
+      "pct_gt40": 7.474477356027119,
+      "r5_dark_counts": [
+        50,
+        1
+      ],
+      "r5_new_dark_hits": [
+        {
+          "raw_xy": [
+            78,
+            255
+          ],
+          "depth": 3.605551275463989,
+          "rgba": [
+            9,
+            1,
+            7,
+            255
+          ]
+        }
+      ],
+      "r5_prior_coords_still_dark": 0
+    },
+    "bar.health.track": {
+      "positions": {
+        "Frozen t1": [
+          134,
+          367,
+          1536,
+          575
+        ],
+        "Frozen t2": [
+          134,
+          367,
+          1536,
+          575
+        ],
+        "R5 t1": [
+          135,
+          367,
+          1535,
+          575
+        ],
+        "R5 t2": [
+          135,
+          367,
+          1535,
+          574
+        ]
+      },
+      "t1_paint_px": 267566,
+      "delta_counts": {
+        "4": 68984,
+        "12": 36488,
+        "20": 27103,
+        "40": 14623
+      },
+      "pct_gt12": 13.637009186518467,
+      "pct_gt40": 5.465193634467758,
+      "r5_dark_counts": [
+        0,
+        0
+      ],
+      "r5_new_dark_hits": []
+    },
+    "bar.groove.track": {
+      "positions": {
+        "Frozen t1": [
+          57,
+          653,
+          768,
+          860
+        ],
+        "Frozen t2": [
+          57,
+          653,
+          768,
+          860
+        ],
+        "R5 t1": [
+          58,
+          654,
+          768,
+          860
+        ],
+        "R5 t2": [
+          58,
+          653,
+          768,
+          860
+        ]
+      },
+      "t1_paint_px": 138110,
+      "delta_counts": {
+        "4": 41742,
+        "12": 23736,
+        "20": 17339,
+        "40": 7676
+      },
+      "pct_gt12": 17.18630077474477,
+      "pct_gt40": 5.557888639490261,
+      "r5_dark_counts": [
+        0,
+        0
+      ],
+      "r5_new_dark_hits": [],
+      "take_2_bright_warm_raw_xy": [
+        [
+          279,
+          659
+        ],
+        [
+          279,
+          660
+        ]
+      ],
+      "bright_warm_px": [
+        2279,
+        2
+      ]
+    },
+    "plate.pointed": {
+      "positions": {
+        "Frozen t1": [
+          819,
+          653,
+          1611,
+          860
+        ],
+        "Frozen t2": [
+          819,
+          653,
+          1611,
+          860
+        ],
+        "R5 t1": [
+          820,
+          654,
+          1611,
+          859
+        ],
+        "R5 t2": [
+          819,
+          653,
+          1611,
+          859
+        ]
+      },
+      "t1_paint_px": 143344,
+      "delta_counts": {
+        "4": 48814,
+        "12": 17964,
+        "20": 10317,
+        "40": 1895
+      },
+      "pct_gt12": 12.532090635115525,
+      "pct_gt40": 1.3219946422591806,
+      "r5_dark_counts": [
+        0,
+        0
+      ],
+      "r5_new_dark_hits": []
+    }
+  }
+}

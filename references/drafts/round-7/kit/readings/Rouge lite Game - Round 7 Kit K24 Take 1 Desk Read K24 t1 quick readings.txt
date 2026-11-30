@@ -1,0 +1,26 @@
+K24 take 1, quick readings by look_developer_a (script k24read.py, in this tar). The cutter's readings are the ones that count.
+MEASURED:
+- picture 1672x941; key = within 60 (sum |dRGB|) of #00FF00; foreground pieces over 2000 px: 5; specks 21-2000 px: 0
+- piece box x 63-415, y 99-452: 353 x 354 px
+- piece box x 461-811, y 100-452: 351 x 353 px
+- piece box x 855-1205, y 100-452: 351 x 353 px
+- piece box x 1254-1606, y 99-452: 353 x 354 px
+- piece box x 165-1507, y 544-871: 1343 x 328 px
+- edge gaps piece 1: left 63, top 99, right 1256, bottom 488
+- edge gaps piece 2: left 461, top 100, right 860, bottom 488
+- edge gaps piece 3: left 855, top 100, right 466, bottom 488
+- edge gaps piece 4: left 1254, top 99, right 65, bottom 488
+- edge gaps piece 5: left 165, top 544, right 164, bottom 69
+- least gap between pieces (pixel to pixel): 45 px (between pieces in the list order (2, 3))
+- least gap to the picture edge: 63 px
+- key area (over 12 px from any non-key pixel): 902904 px; mean RGB [2.72, 248.86, 5.64]; sd [0.64, 0.66, 0.79]; min [1, 241, 2]; max [20, 252, 18]; share exactly #00FF00 0.000
+- 3 px inner ring of pieces: 26430 px, green-dominant (G over R and B by 40+): 8811 (33.3%)
+- filled: 35.5% of the picture (order asks 63%)
+- Pieces in list order: 1 red wax node, 2 gold node, 3 iron node with a gold rim, 4 plain dark iron node, 5 crest.
+- Box gaps between the nodes (key columns between the boxes): 1-2 45 px, 2-3 43 px, 3-4 48 px. Row to crest: 91 px. Two gaps are under the 48 asked.
+- Fill by piece boxes: 59.8% (4 x 353 x 354 plus 1343 x 328, over 1672 x 941). The 35.5% above counts piece pixels only (the order asks 63%).
+- Sizes: the nodes are 351-353 x 353-354 (asked 340, so +4%), all four within 2 px of each other. The crest is 1343 x 328 (asked 1400 x 380: -4% wide, -14% high). It is still above its largest use (765 px) and is scaled whole.
+- Key: (3, 249, 6) rather than exactly #00FF00, but even (sd under 1 in each channel; range 241-252 in G). No pixel in the key area is exactly #00FF00.
+- Fringe: in the 3 px inner ring of the pieces, 33.3% of pixels are green-dominant. That is the anti-aliased edge blending into the key. It is for the cutter's check 3; I did not judge it.
+By eye (MEASURED by looking at the whole picture and at four windows of about 900 x 400 at 1:1): five pieces, all separate, none touching another or the edge. All four nodes have the same wavy round outline, differing only in material as asked: red wax, gold, iron with a thin gold inner ring, plain dark iron. The crest is a plain red wax seal with a raised wavy rim and a gold laurel spray of four leaf pairs each side; the sprays look mirrored. I saw no letter, number, symbol, star, tick, padlock, chain or emblem on any face. The fine light scratches on the faces do not read as writing to me. No glow, rays, sparkles, cast shadow, dotted road, badge or scenery.
+UNKNOWN: whether the 43-45 px gaps fail the cutter (I read them as under the order's 48). Whether the crest's smaller height matters (code measures and scales whole).

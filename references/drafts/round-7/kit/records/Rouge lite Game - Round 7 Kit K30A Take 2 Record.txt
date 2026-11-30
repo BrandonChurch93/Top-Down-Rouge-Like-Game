@@ -1,0 +1,25 @@
+K30 sheet A (badge:iron, badge:gold, pill.dark:pill), take 2. look_developer_a. CHANGE OF METHOD from take 1, per root's rulings of about 07:40:
+- The three plates are on their own sheet.
+- Root's layout guide is handed in last.
+- Sizes and places are root's; ends by geometry, no rivets; even-metal words.
+Time: TZ=America/Boise date read 07:45:31 MT just before the call and 07:46:10 MT after it returned, Mon Nov 30, 2026.
+Generator: generate_image, model left to the tool's default (UNKNOWN). Aspect asked 16:9; no other settings. Size asked in the words: 1672 x 941. Size returned: 1602 x 981 RGB (MEASURED). This is NOT 16:9 (1.633); the first time this tool has returned a size other than the one asked at 16:9. Raw md5 a3a6dabb9d1fe7288698d38007f0e971.
+Handed in, in this order:
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png".
+- image 2: "Rouge lite Game - Round 6 UI58-1_m1 - Clean - 1672x941.webp", as a PNG made from it pixel for pixel.
+- image 3 (last): "Rouge lite Game - Round 7 Kit K30A Take 2 Layout Guide - 1672x941.png" (root's, md5 8a00bb95). MEASURED guide boxes: x 56-1616, y 88-283 (1561 x 196); x 56-1616, y 371-566; x 136-1535, y 654-853 (1400 x 200). The two plates are 1 px wider and taller than the stated 1560 x 195, from an inclusive fill.
+Failed calls: none. Takes of K30: 2 (t1 on one sheet; this is sheet A's first).
+Words sent, exactly:
+----
+Match this metal, gold line and wear; change nothing about the style. Light from upper left. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. On one 1672 x 941 px sheet, use one flat even magenta background, pure #FF00FF, with no texture, gradient, shadow, glow or sparkle. Leave at least 56 px of plain key around the edge and about 87 px between the plates. Nothing touches. From top to bottom place three long plates: a dark iron plate 1560 x 195 px, about eight times as long as it is tall, at x 56, y 88; a gold-faced plate of the same shape and size at x 56, y 371; a dark pill 1400 x 200 px, seven times as long as it is tall, at x 136, y 654, whose two ends are exact half circles, with a thin gold line following its whole outline. On the first two plates each of the four corners is cut off at 45 degrees, the cut reaching 40 px along each edge; each end is only about 60 px long, and between the ends runs one long plain middle about 1440 px long. On the pill the plain middle runs about 1200 px between its two half circles. No ears, no notches, no rivets or studs anywhere on these three plates. Keep both ends of each plate mirror images. Every face is smooth, flat-lit, fine-grained metal, even in tone from one end to the other: no coarse hammered dimples, no mottle, no blotches, no hot spots, no darker or lighter ends; the gold face above all is one even gold all the way along. No rivet, gem, crack, knot, highlight or other single mark in the middle that you could find twice. Keep bright rims crisp to the last edge row with no key colour mixed into them. All faces blank, no letters, numerals, words, added symbols or heraldry, no vial, no extra objects, and no cast shadow, glow, sparkle or dust on the key.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+----
+Built from: my K30 t2 sheet A proposal (07:32) with root's changes:
+- Sizes and places as in the guide, and the proportions in words.
+- 45-degree cut corners of 40 px; ends about 60 px.
+- "No ears, no notches, no rivets or studs"; "rivets" taken out of the first sentence.
+- The even-metal sentence, after look_developer_b's K08 words.
+- Root's guide sentences, word for word.
+Margins in the words: "at least 56 px ... about 87 px between the plates", the guide's own numbers, in place of my 64. Grep before the call: none of the banned state words.
+What did not work: the picture size (1602 x 981 against 1672 x 941). The two plates came back 180/181 tall, against 195 asked and right at the 180 floor. Everything else: see the readings.

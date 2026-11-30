@@ -1,0 +1,50 @@
+{
+  "label": "K17A-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1536,
+    1024
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "plate.row": [
+      235,
+      132,
+      1437,
+      469
+    ],
+    "bar.boss.dread": [
+      96,
+      606,
+      786,
+      795
+    ],
+    "bar.escape.track": [
+      869,
+      612,
+      1577,
+      794
+    ]
+  },
+  "guide_basis": "Take 1 edit input and its frozen boxes. The words change the Dread surround only.",
+  "raw_path": "Rouge lite Game - Round 7 Kit K17A Take 2 Raw - 1672x941.png",
+  "sha256": "6f1537a75b7867aef8d309ffc5076c7f3215ca1b34e2492ae3e2d0f54a24294e",
+  "selection": [
+    "plate.row:row",
+    "bar.boss.dread:band",
+    "bar.escape.track:track"
+  ],
+  "full_sheet_cutter_binding": [
+    "plate.row:row",
+    "bar.boss.dread:band",
+    "bar.escape.track:track"
+  ],
+  "painted_binding": "Bound to named scope. Toggle pair additionally verified by hand-over position."
+}

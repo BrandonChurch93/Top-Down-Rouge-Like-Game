@@ -1,0 +1,21 @@
+K30B take 2, pre-check by look_developer_a. The cutter's readings are the ones that count.
+MEASURED. Pieces are taken as alpha > 127, because the raw has no key colour. (An RGB threshold would class the dark iron faces as black background.)
+- 6 pieces; no specks at all; no enclosed holes. Every mark is a lone shape with no tile, plate or backing.
+- Alpha: inside the marks, 252-254 (not a full 255). In the 2 px edge ring, 5th/50th/95th percentile 145/244/255.
+- Outside the marks there is a faint haze of alpha 1-2 with RGB 0. It is 21,273 px at alpha 1-127; of these, 11,066 lie more than 3 px out and 6,753 more than 6 px out, reaching up to 267 px from a mark. It is invisible over magenta at 1:1 (see the PREVIEW), but it is a near-zero dark spread on the "key".
+Order as painted: top row diamond solid, diamond empty, star solid; bottom row star empty, dot solid, dot empty. This is the order's order.
+Guide box against returned box (x, y, w, h):
+| Mark | Guide | Returned | Native offset, size error | Scaled to 1602x981 (x 0.958, y 1.043) | w/h |
+|---|---|---|---|---|---|
+| diamond solid | 260,174,210,210 | 227,163,231,233 | (-33,-11), w +10.0%, h +11.0% | (-22,-18), w +14.8%, h +6.4% | 0.991 |
+| diamond empty | 731,174,210,210 | 685,163,231,233 | (-46,-11), w +10.0%, h +11.0% | (-15,-18), w +14.8%, h +6.4% | 0.991 |
+| star solid | 1202,179,210,200 | 1132,163,242,232 | (-70,-16), w +15.2%, h +16.0% | (-20,-24), w +20.3%, h +11.3% | 1.043 |
+| star empty | 260,563,210,200 | 221,553,243,236 | (-39,-10), w +15.7%, h +18.0% | (-28,-34), w +20.8%, h +13.2% | 1.030 |
+| dot solid | 731,558,210,210 | 686,559,228,232 | (-45,+1), w +8.6%, h +10.5% | (-14,-23), w +13.3%, h +6.0% | 0.983 |
+| dot empty | 1202,558,210,210 | 1136,559,229,232 | (-66,+1), w +9.0%, h +10.5% | (-16,-23), w +13.8%, h +6.0% | 0.987 |
+All six are well over the 180 floor (smallest 228). The least gap between marks is 150 px; the least to an edge is 161.
+Guide grey: no 5 x 5 patch of (128,128,128) within 8; 190 scattered pixels are within 8, in the steel flecks. Nothing of the guide is seen at 1:1.
+By eye at 1:1 (900 x 700 windows of the PREVIEW over magenta, made by code from the raw's own alpha, for looking only):
+- Solid marks are even hammered gold with a bevelled rim. Empty marks are a gold rim around a dark iron face that fills the whole inside. The star points are broad, with no thin wedges.
+- Not asked: small bright steel flecks, like tiny nail heads or scratches, sit on the rims of every mark (about 4-8 per mark, mostly at corners). The solid dot has a long faint diagonal scratch; the solid diamond has a faint vertical fold.
+- No letters, numerals, symbols or vial.

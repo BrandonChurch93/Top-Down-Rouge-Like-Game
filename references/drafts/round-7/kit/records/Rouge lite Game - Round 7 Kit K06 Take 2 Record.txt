@@ -1,0 +1,55 @@
+K06 Take 2 log (in-place edit of K06 Take 1 raw straightening ONLY the left-hand thin hollow border panel.parchment.frame:frame; right-hand heavier border stands at Take 1)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Failed calls (STATED / MEASURED): 1 failed call (not a take, returned no picture): called Mon Nov 30 09:24:33 MST 2026, terminated with RPC network error StatusCode.UNKNOWN ("h2 protocol error: error reading a body from connection"); 0 files written.
+Call time of Take 2 (America/Boise): Mon Nov 30 09:25:03 MST 2026 [MEASURED]
+Return time of Take 2 (America/Boise): Mon Nov 30 09:26:21 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K06 Take 2 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): fae5f707fb3d1ec59683e76984f925cde32fb12be9c1d10c053d99617f2b4a2a (1,318,446 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 1 (09:24:33 MST RPC h2 protocol error, no image returned); total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (exact match to K06 Take 1 raw canvas) [MEASURED]
+- Picture handed in (1 picture only):
+  1. Rouge lite Game - Round 7 Kit K06 Take 1 Raw - 1672x941.png (sha256 ffbbc491d41f60e4482d2f75a979bd5673ddc7a3e5f2abcd65797ceed44a14cf) [MEASURED]
+- Words check: K06_t2_words.txt (sha256 da3fa786a7f31bf4f84a50a370ee06b30fb7d03f79ce2cbfaba0cd808e5444da) matched the mail words between the --- lines character-for-character (1,251 chars) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Edit the supplied picture in place. Change ONLY the left-hand hollow border, the thinner of the two (outer box x 76 to 797, y 109 to 831): make each of its four straight rails ruler-straight and exactly the same width along its whole length from corner to corner, so that both edges of every rail are perfectly straight parallel lines with zero steps, zero bulges, zero taper, zero wobble and zero nicks, and with a crisp dark edge line against the flat #FF00FF magenta on the outer side and on the inner side, so there is no magenta in the metal and no soft halo into the key. Keep its rails' width, its dark iron finish, its thin gold rim line, its plain square mitered corners, its position and its size exactly as they are, and keep its iron face smooth, flat-lit and even in brightness and colour from corner to corner, with zero pooled light or dark patches.
+
+Do NOT move, resize, recolour or alter the right-hand hollow border, or the flat #FF00FF magenta background anywhere (outer ground or either hollow interior space). Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K06 Take 2 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 4, 251) [MEASURED]
+- Corner 6x6 medians: TL [250.5, 4.0, 252.0], TR [252.0, 6.0, 252.0], BL [252.0, 4.0, 251.0], BR [252.0, 6.0, 252.0] [MEASURED]
+- Corner spread: 2.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 35.0) [MEASURED]
+- Piece count: 2 separate connected pieces, 0 specks, 0 interior magenta pixels > 2 px inside either border [MEASURED]
+- Each piece's box beside its Take 1 box (with silhouette IoU vs Take 1):
+  1. Left thin border (panel.parchment.frame:frame): T2 [75, 110, 796, 830] (721 x 720) vs T1 [76, 110, 797, 831] (721 x 721) — dX0 -1, dY0 0, dW 0, dH -1, silhouette IoU 0.963688 (shift of 1 px left) [MEASURED]
+  2. Right heavy border (card.frame.default:frame): T2 [874, 109, 1596, 831] (722 x 722) vs T1 [874, 109, 1596, 832] (722 x 723) — dX0 0, dY0 0, dW 0, dH -1, silhouette IoU 0.994284 [MEASURED]
+- Count of changed pixels outside the thin border's box ([76, 109, 797, 831]; total outside pixels = 1,052,790):
+  - max_abs_RGB > 0: 957,064 px (90.91%; global re-encoding drift, median 1.0 RGB, p95 = 15.0, p99 = 48.0, max = 158) [MEASURED]
+  - max_abs_RGB > 2: 149,040 px (14.16%) | > 5: 104,069 px (9.89%) | > 10: 72,177 px (6.86%) | > 20: 38,165 px (3.63%) | > 40: 15,075 px (1.43%) [MEASURED]
+  - Right-hand heavier border breakdown ([874, 109, 1596, 832], area 522,006 px): >0: 473,296, >2: 125,054, >5: 98,985, >10: 70,530, >20: 37,436, median 1.0 RGB, p95 = 28.0, max = 158 (visually matches Take 1 in place; stands at Take 1 per order) [MEASURED / STATED]
+- Both hollow interiors pure key check:
+  - Left thin border hollow opening: [105, 139, 767, 800] (662 x 661, area 437,259 px), eroded core median rgb(251, 4, 251), core p99 vs outer key = 2.00 RGB (max 6.00); pure magenta key throughout (323 non-key pixels in bounding box are solely the right-rail inner AA column x=766) [MEASURED]
+  - Right heavy border hollow opening: [915, 150, 1556, 788] (641 x 638, area 408,619 px), eroded core median rgb(251, 4, 251), core p99 vs outer key = 2.00 RGB (max 9.00); pure magenta key throughout (339 non-key pixels in bounding box are the four small 45-degree inner corner bevels) [MEASURED]
+- Left thin border edge-by-edge rail straightness and tone smoothness (straight span 50 px inset from corners, 620-621 px):
+  - Top rail: outer edge 0 steps (621/621 px), inner edge 0 steps (621/621 px), constant 29 px width (621/621 px); tone dev96 <= 8 dE = 621/621 px (med_p96 = 1.59 dE) [MEASURED]
+  - Bottom rail: outer edge 0 steps (621/621 px), inner edge 0 steps (621/621 px), constant 30 px width (621/621 px); tone dev96 <= 8 dE = 621/621 px (med_p96 = 1.54 dE) [MEASURED]
+  - Left rail: outer edge 0 steps (620/620 px), inner edge 0 steps (620/620 px; fixes Take 1's 1-px inner step), constant 30 px width (620/620 px); tone dev96 <= 8 dE = 620/620 px (med_p96 = 1.47 dE) [MEASURED]
+  - Right rail: outer edge 0 steps (620/620 px; fixes Take 1's 10 outer steps); inner edge sits on a single uniform sub-pixel anti-aliased transition column x = 766 (y 200..700: x=765 solid magenta min [255,13,252], x=766 uniform AA med [181,15,191] min [171,12,180] max [193,18,200] std [4.3,1.0,4.0], x=767 solid dark max [37,0,51]), so the geometric edge is straight with zero real 1-px steps, though binary thresholds near R=180 or lum=128 chatter between 29 and 30 px width (55 threshold flips at R>180, 45 at lum<128); tone dev96 <= 8 dE = 620/620 px (med_p96 = 1.94 dE) [MEASURED]
+- Raw Tesseract OCR: left border 'a', right border '||' (straight-frame shape false-positives, zero text painted) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Thin border Top rail: Perfectly ruler-straight parallel outer and inner dark outlines against magenta with zero steps, zero bulges, zero nicks, smooth even flat-lit dark charcoal iron center, and crisp thin bright gold lines on both outer and inner sides of the iron strip.
+- Thin border Bottom rail: Perfectly ruler-straight parallel outer and inner dark outlines matching the top rail in width (30 px), smooth even flat-lit dark iron, and dual thin bright gold trim lines, zero steps or defects.
+- Thin border Left rail: Perfectly ruler-straight parallel outer and inner dark outlines (30 px constant width), smooth even dark iron, dual thin bright gold trim lines, zero steps, zero nicks.
+- Thin border Right rail: Visually ruler-straight parallel outer and inner dark outlines (29-30 px with uniform sub-pixel anti-aliasing along x=766, zero visible steps or wobble), smooth even dark iron, dual thin bright gold trim lines.
+- Thin border Corners: All four corners (TL, TR, BL, BR) are crisp 90-degree square mitered corners with neat diagonal gold miter seams, zero rivets, zero nicks, and zero halo into magenta.
+- Heavier border (right): Visually matches Take 1's mottled dark-iron-and-gold border with 45-degree inner corner bevels in place, with minor global re-encoding pixel drift (stands at Take 1 per order).
+- Key: Clean flat uniform magenta (rgb(251, 4, 251), corner spread 2.00 RGB) on outer ground and inside both hollow openings, zero shadow, glow, halo, or specks.
+
+What in the words did not work (STATED):
+- The edit shifted the left thin border 1 px left (x 76 -> 75, bottom y 831 -> 830), added a thin gold rim line along the outer iron edge in addition to the inner gold rim line, flattened the dark iron grain much further than Take 1's mottled iron, left the right rail's inner AA column x=766 straddling R=181 / lum=129 (chattering on mid-range binary thresholds), and introduced global re-encoding drift on the right border (90.91% of pixels outside the left box > 0 RGB, median 1.0 RGB).

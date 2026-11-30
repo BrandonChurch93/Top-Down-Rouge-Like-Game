@@ -1,0 +1,5 @@
+Edit image 1, a game interface panel frame on a flat magenta (#FF00FF) background. Keep exactly as they are: the picture's size; the flat, even magenta background and the empty magenta middle of the frame; the frame's outer size and place in the picture; the four corner blocks as they are, with their rivets, rust, wear and cut corners; the thin gold inner line.
+
+Change only the four straight edges between the corner blocks. Repaint them in the same dark iron with the same thin gold line, but even from one corner block to the other: fine, even grain and light, and even wear only. No single rust blotch, notch, dent, ornament, crack, bright scratch or other mark that stands out from the rest of the edge; every stretch of an edge looks like every other stretch. Each edge's outer and inner outline is straight and parallel. Where an edge meets a corner block, its tone and rust carry on without a step.
+
+No letters, numbers or symbols anywhere. Nothing on the magenta: no shadow, no glow, no gradient, no texture. Flat front view, like a scan; edges straight and square to the picture. Landscape picture, 1536 x 1024 pixels.

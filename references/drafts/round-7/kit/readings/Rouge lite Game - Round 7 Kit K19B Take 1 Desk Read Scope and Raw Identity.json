@@ -1,0 +1,30 @@
+{
+  "label": "K19B",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "banner.danger": [
+      100,
+      360,
+      1572,
+      581
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K19B Take 1 Raw - 1672x941.png",
+  "sha256": "ac58c7103627ba8797dd71462023f3dd1112ffcd3c54069c69e1135fc4182b1a",
+  "selection": [
+    "banner.danger:banner"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "label": "K18A",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    2172,
+    724
+  ],
+  "actual_return_frame": [
+    2172,
+    724
+  ],
+  "guide_intent_xyxy": {
+    "stepper.plate": [
+      48,
+      244,
+      2124,
+      480
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K18A Take 1 Raw - 2172x724.png",
+  "sha256": "6096c10800332508ebacefcbfc8f1f53c824de2635c25a2b67cf749cf8b3cc91",
+  "selection": [
+    "stepper.plate:plate"
+  ]
+}

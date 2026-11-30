@@ -1,0 +1,5 @@
+Edit this picture. Keep everything exactly as it is: the same crest, same size, same place in the picture, same red wax seal, same gold laurel, same light, same flat pure green (#00FF00) background. Change only one thing.
+
+Along the outer outline of each laurel spray, where two neighbouring leaves meet, the background shows as a narrow V that ends in a sharp point. Fill the narrow bottom of every such V with the same dark gold as the shaded leaf edges, so each meeting is rounded and any background that still shows between two leaves is at least 12 px wide. Do this on the top and bottom edges of both sprays.
+
+Do not add leaves, stalks, holes or any gap of background inside the crest. No green anywhere in the paint. The background stays one flat, even colour with no shadow, no glow, no gradient. The seal's face stays plain, with no letters, numerals or symbols. Landscape picture, 1672 x 941 pixels.

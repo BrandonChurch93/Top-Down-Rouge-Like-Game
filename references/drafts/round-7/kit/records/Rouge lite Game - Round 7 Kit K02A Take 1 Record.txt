@@ -1,0 +1,76 @@
+K02A (header plate alone on a 3:1 sheet), take 1. look_developer_a.
+MEASURED: size returned 2172 x 724 RGB, opaque, the size asked. Raw md5 2bb4e94aacd9ef90ca267fba6726fb13, sha256 6160df7952fb5df9d6e4cdd3632d1d664efe274fa520637dcf9159c1c85d04ae. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:35:09 MT just before the call and 08:35:41 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked in the words: 2172 x 724.
+STATED failed calls: none. Takes of K02A: 1.
+Handed in, in this order (MEASURED sha256, matching root's):
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af.
+- image 2: "Rouge lite Game - Round 6 UI59-3_m1 - Clean - 851x1847.webp", 79d954d0f42e2f3df3e6f4f4a5ed57580963f45ccbe67d11843c9ee7c0004c58, handed in as the webp, not converted.
+- image 3: "Rouge lite Game - Round 7 Kit K02A Take 1 Layout Guide - 2172x724.png", 892dd6c179335d92659a844d92ecaf26c4184c8c435d4d95cc4e768155fdf737.
+STATED: the words were root's, sent exactly, nothing added or left out (2700 characters; the file's last newline not sent). Grep for the banned state words before the call: none.
+Words sent, exactly:
+----
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque wide 3:1 landscape picture, 2172 x 724 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else, with 48 px of plain magenta at the left and right edges and 254 px at the top and bottom edges. The piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (2076 x 216 px at x 48, y 254; nearly ten times as long as it is tall): one blank dark iron title plate like the dark iron plate behind the top title in the second clean reference (ignore all words, the red wax seal, the gold laurels, the small bottom-centre diamond and everything else there): a dark iron face inside a bevelled dark iron rim with a thin gold inner line, each end cut straight across with both corners cut at 45 degrees (the cut reaching 30 px along each edge). Inside each of the four chamfered corners sits one small round domed gold rivet, about 28 px across, centred about 48 px in from the end edge and 42 px in from the top or bottom edge; each end cap is only about 114 px long, and between the two ends runs one long plain middle about 1848 px long.
+
+No other rivet or stud anywhere, and nothing mounted on or attached to the plate. Keep the top and bottom edges straight and parallel, make the two ends exact mirror images of each other in shape and tone, and keep the whole face and every rim line smooth, flat-lit and completely even in brightness and colour from one end cap to the other, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends or around the rivets, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+----
+MEASURED key: median of the top 30 rows (250, 3, 249). Over 12 px from the paint: mean (249.77, 3.43, 249.16), sd (0.70, 0.79, 0.69), min (236,1,237), max (253,34,252).
+MEASURED corner spread: the 8 x 8 corner means are TL (248.3,3.8,249.2), TR (251.3,5.3,250.3), BL (249.4,4.3,248.5), BR (251.0,5.3,250.0). Spread (3.0, 1.5, 1.8).
+MEASURED pieces (key within 60 of (250,3,249)): 1 piece. No speck and no enclosed holes.
+MEASURED box:
+- Returned: x 47-2124, y 255-468 (2078 x 214).
+- Guide: x 48-2124, y 254-470 (2077 x 217 as counted; the order states 216).
+- Shift: left -1 (1 px wider), top +1, right 0, bottom -2. The plate came 3 rows short of the guide.
+- Outline overlap (IoU) 0.9834: 7292 px only in the guide and 145 only in the take. Most of the guide-only px are the missing top and bottom rows.
+MEASURED corner cuts: 34-37 px along each edge, against 30 asked.
+- The top row runs x 82-2089 and the bottom row x 84-2088.
+- The end columns run y 289-433 (left) and 290-432 (right).
+- The guide's top row runs x 77-2094.
+MEASURED gold line: rows 273-276 at the top and 445-449 at the bottom (at x 1086), and columns 65-67 at the left and 2104-2106 at the right. It follows the cuts. The inner face inside it is y 277-444.
+MEASURED rivets (gold blobs, R-B > 50 and R > 90, inside the line):
+- Top left: centre (98.1, 305.7), 25 x 26 px.
+- Bottom left: centre (97.7, 415.0), 25 x 26 px.
+- Top right: centre (2073.0, 305.4), 25 x 26 px.
+- Bottom right: centre (2072.8, 414.8), 25 x 26 px.
+- Against the order (28 px, centred 48 px in from the end and 42 px from the top or bottom edge): they are about 25-26 px across, 51 px in from each end edge (x 47 and 2124), and 50.7 px below the top edge (y 255) and 53 px above the bottom edge (y 468). So they sit about 3 px farther in from the ends and 9-11 px farther in from the edges.
+- They mirror within 0.4 px left to right and lie within 0.3 px of a shared row.
+- The 4 small gold pieces at the line's cut corners (about 20 x 20) are the line itself.
+MEASURED no other rivet or stud: no other gold blob inside the line.
+MEASURED plain run (my usual pre-check, the stretch with no feature):
+- Inner face (rows 278-443, between the rivets): x 111-2060, 1950 px. Height 214: run/height 9.112, +1.418 on 7.694. Ends 64 px each to the run.
+- Middle half (rows 319-402, which pass between each end's two rivets): x 101-2070, 1970 px. Run/height 9.206, +1.512 on 7.694. The rows just graze the rivets' top and bottom rows.
+- Row 277, next to the line, has scattered warm px that break the run at about 432 px if it is counted; I left it out as the line's blend row.
+MEASURED stricter grain test, for the cutter:
+- The test: a 5 x 5 smoothed face against its own median row profile, with a column failing at a deviation of 8 L or more.
+- Over x 111-2060 it fails 161 columns, and the longest clean stretch is 679 px (x 739-1417).
+- The fails are the face's pale hairline crackle and the brighter left part.
+MEASURED evenness over x 111-2060, rows 278-443:
+- L tenths 37.1, 35.0, 34.4, 34.0, 33.5, 33.4, 34.2, 34.1, 34.5, 34.7; sd 0.99. Largest column deviation against a 15 px mean 1.67; slow range over 101 px 4.8, highest near x 165 and lowest near x 1121.
+- Middle half: tenths 41.1, 38.0, 37.5, 37.1, 36.7, 36.3, 37.5, 37.0, 37.7, 38.0; sd 1.25, slow range 5.7.
+- The left end of the face is brighter: x 115-140 averages L 42.0 and x 2030-2055 39.1, against about 34-37 in the middle.
+- Top to bottom the face is shaded like an inset: rows 278-300 average L 22.7, the middle 37.6 and rows 420-443 31.2.
+MEASURED face colour (rows 282-439, x 300-1869): mean RGB (39.0, 34.5, 32.1), sd (5.7, 5.6, 5.6).
+MEASURED around the rivets: a ring 18-30 px from each centre averages L 28.8 (top left), 34.6 (bottom left), 27.4 (top right) and 32.3 (bottom right), against the face's 35.2. That is a shadow ring 6-8 levels darker round the top rivets and 1-3 round the bottom ones.
+MEASURED ends mirror: the left 120 px against the mirrored right 120 px, mean |dRGB| 20.4. The shape mirrors within 1-2 px.
+MEASURED guide grey: none (no 5 x 5 patch within 10 of the guide's (118,138,118), nor within 8 of (128,128,128)).
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0. The outer edge is one blend row: at x 1086 the top is (255,10,255) then (142,6,133) then (8,0,0), and the bottom is (0,4,0) then (62,7,56) then (217,11,207).
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): 20 hits, all along the line and rim, none on the face's middle.
+- Dashes and "=": 18 of them, boxes 2-6 px high on rows 265-269 (top line and rim) and 455-461 (bottom).
+- "@" conf 91 at x 2062 y 293 w 23 h 16, which is the top-right rivet.
+- "||" conf 66 at x 2110 y 294, which is the right rim.
+What I saw at 1:1, on 900 x 245 windows of the left end, the middle and the right end (MEASURED by eye):
+- Ends: mirror images, cut straight across with both corners at 45 degrees; the steel-grey bevel and the gold line follow the cut.
+- Rivets: four small, round, domed, polished gold rivets with a bright highlight upper left and a dark ring, two in each end, placed in the corners inside the line.
+- Face: dark charcoal iron with faint pale hairline crackle, an inset shadow under the top line and a slightly brighter left end.
+- Rim: a crisp steel-grey bevel, its bottom face carrying small warm rust-brown flecks along the length, and a clean thin gold line.
+- Key: flat magenta to the paint, no halo.
+What in the words did not work (MEASURED):
+- "zero darker or brighter patch near the ends or around the rivets": the left end is brighter (slow range 4.8 L) and the top rivets have a shadow ring 6-8 L.
+- "fills the grey shape exactly": the plate is 3 rows short.
+- The rivets came 9-11 px farther from the edges, and the cuts at 34-37 against 30.
+- "no ... flecks": flecks on the bottom rim.
+- The run, the box width, the four rivets alone and the key came as asked.

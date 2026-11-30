@@ -1,0 +1,130 @@
+[
+  {
+    "raw_xy": [
+      338,
+      472
+    ],
+    "same_rgba": [
+      16,
+      7,
+      14,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      483,
+      472
+    ],
+    "same_rgba": [
+      8,
+      3,
+      10,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      487,
+      472
+    ],
+    "same_rgba": [
+      11,
+      4,
+      9,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      792,
+      472
+    ],
+    "same_rgba": [
+      8,
+      3,
+      8,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      793,
+      472
+    ],
+    "same_rgba": [
+      8,
+      3,
+      7,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      795,
+      472
+    ],
+    "same_rgba": [
+      7,
+      3,
+      8,
+      255
+    ],
+    "frozen_depth": 4.123105625617661,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      1436,
+      472
+    ],
+    "same_rgba": [
+      16,
+      7,
+      16,
+      255
+    ],
+    "frozen_depth": 4.123105625617661,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  },
+  {
+    "raw_xy": [
+      1877,
+      472
+    ],
+    "same_rgba": [
+      9,
+      4,
+      10,
+      255
+    ],
+    "frozen_depth": 5.0,
+    "r5_depth": 4.0,
+    "old_eligible": true,
+    "r5_eligible": true
+  }
+]

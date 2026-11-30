@@ -1,0 +1,23 @@
+K30 sheet B (six pips), take 2. look_developer_a. Same method as sheet A take 2 (own sheet, root's layout guide handed in last), per root's ruling of about 07:50.
+Time: TZ=America/Boise date read 07:51:30 MT just before the call and 07:52:16 MT after it returned, Mon Nov 30, 2026.
+Generator: generate_image, model left to the tool's default (UNKNOWN). Aspect asked 16:9; no other settings (no background field was sent, as in every call except K01 t3, which sent "opaque"). Size asked in the words: 1672 x 941. Size returned: 1602 x 981, RGBA (MEASURED). Raw md5 8b052358aaeeb54462650d15e8b9cc1c.
+NOT ASKED: the picture came back with a transparent background, and no magenta anywhere. 86.7% of pixels have alpha 0 (their RGB is 0-10). The marks have alpha 252-254 inside and a soft alpha edge. See the readings.
+Handed in, in this order:
+- image 1: "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png".
+- image 2: "Rouge lite Game - Round 6 UI58-1_m1 - Clean - 1672x941.webp", as a PNG made from it pixel for pixel.
+- image 3: "Rouge lite Game - Round 6 UI76-1_m1 - Clean - 1671x941.webp", the same way.
+- image 4 (last): "Rouge lite Game - Round 7 Kit K30B Take 2 Layout Guide - 1672x941.png" (root's, md5 27b8aff4; its JSON K30B_t2.json is in this tar).
+MEASURED guide boxes: x 260/731/1202 at y 174, 210 x 210, except the star at 1202, which is 210 x 200 at y 179. Bottom row y 558, 210 x 210, except the star at 260, which is 210 x 200 at y 563. The JSON lists the stars' boxes as 210 x 210; the drawn star fills 200 of them.
+Failed calls: none. Takes of K30: 3 (t1 one sheet; t2 sheet A; this, sheet B's first).
+Words sent, exactly:
+----
+Match this metal, gold line and wear; change nothing about the style. Light from upper left. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. On one 1672 x 941 px sheet, use one flat even magenta background, pure #FF00FF, with no texture, gradient, shadow, glow or sparkle. Paint six small gold marks, each 210 px across and each as tall as it is wide, in two rows of three: the rows at y 174 and y 558, the columns at x 260, 731 and 1202, with wide plain key between neighbours, between the rows and to every edge. Top row, left to right: solid diamond; the same diamond as a raised gold rim around a sunken dark iron face; solid star with five broad points. Bottom row, left to right: the same star as a raised gold rim around a sunken dark iron face; solid dot; the same dot as a raised gold rim around a sunken dark iron face. Each mark is a lone cut-out shape standing on the magenta: no tile, plate, slot, frame or backing behind it, and the magenta reaches right up to the mark's own outline. Each mark is solid through: no hole through it, and the background shows nowhere inside its outline; the dark face fills the whole inside of its rim. Keep each pair the same outer shape. Keep bright rims crisp to the last edge row with no key colour mixed into them. All faces blank, no letters, numerals, words, added symbols or heraldry, no vial, no extra objects, and no cast shadow, glow, sparkle or dust on the key.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+----
+Built from: my K30 t2 sheet B proposal (07:32), with root's changes:
+- 210 px stated in the words, with the places.
+- "each mark is as tall as it is wide".
+- The guide sentences, word for word.
+"at least 160 px of plain key" became "wide plain key", since the guide fixes the places. Grep before the call: none of the banned state words.
+What did not work: the background (transparent, not magenta), the picture size (1602 x 981), and the size of the marks (8.6% to 15.7% over the guide's width, natively). The guide's places were followed only roughly.

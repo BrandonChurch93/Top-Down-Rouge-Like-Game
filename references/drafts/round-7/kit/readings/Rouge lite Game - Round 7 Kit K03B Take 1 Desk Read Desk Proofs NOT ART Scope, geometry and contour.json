@@ -1,0 +1,403 @@
+{
+  "raw": "Rouge lite Game - Round 7 Kit K03B Take 1 Raw - 1602x981.png",
+  "sha256": "5cc97c287aa0af00b657c3c124149e68f925294257bb00825bcac3967734bd04",
+  "guide_source": "STATED guide boxes from holder; actual Revision 2 guide PNG not in hand-over",
+  "guide_size": [
+    1672,
+    941
+  ],
+  "return_size": [
+    1602,
+    981
+  ],
+  "identity": "Painted left is node badge, right timer flourish",
+  "exact_grey": 0,
+  "near_grey_each_channel_within_12": 0,
+  "exact_grey_outside_piece_boxes": 0,
+  "parts": {
+    "node.badge": {
+      "guide_intent_xyxy": [
+        396,
+        350,
+        636,
+        590
+      ],
+      "return_native_xyxy": [
+        322,
+        351,
+        574,
+        608
+      ],
+      "native_normalized_to_guide_xyxy": [
+        336.0699126092385,
+        336.6880733944954,
+        599.0811485642947,
+        583.2089704383283
+      ],
+      "guide_normalized_to_return_xyxy": [
+        379.4210526315789,
+        364.87778958554725,
+        609.3732057416267,
+        615.0797024442082
+      ],
+      "r4_box_delta_vs_native_guide": [
+        -74,
+        1,
+        -62,
+        18
+      ],
+      "r4_box_delta_in_guide_frame": [
+        -59.930087390761514,
+        -13.311926605504595,
+        -36.91885143570528,
+        -6.791029561671735
+      ],
+      "r4_size": [
+        252,
+        257
+      ],
+      "r5_size": [
+        251,
+        255
+      ],
+      "r5_box": [
+        323,
+        352,
+        574,
+        607
+      ],
+      "r4_body": {
+        "alpha128_local_bounds": [
+          1,
+          1,
+          252,
+          256
+        ],
+        "alpha128_area": 50051,
+        "visible_alpha128_components": 1,
+        "closed_hole_area_px": 0
+      },
+      "r5_body": {
+        "alpha128_local_bounds": [
+          0,
+          0,
+          251,
+          255
+        ],
+        "alpha128_area": 50049,
+        "visible_alpha128_components": 1,
+        "closed_hole_area_px": 0
+      },
+      "r5_delta": {
+        "contour_px": 1430,
+        "donor_unavailable": 0,
+        "cut_a": 416,
+        "recoloured_b": 546,
+        "rule_b_eligible": 547,
+        "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+        "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+        "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+        "deepest_cut": 1.4142135623730951,
+        "deepest_recolour": 1.4142135623730951,
+        "highest_cut_alpha": 134,
+        "largest_cut_projection_residual_RGB": 40.3954254993208,
+        "farthest_used_donor_px": 1.4142135623730951
+      },
+      "ground_proofs": [
+        {
+          "ground": "Dark iron",
+          "rgb": [
+            36,
+            39,
+            43
+          ],
+          "count_r4": 364,
+          "count_r5": 194,
+          "worst_r4": 48.700113085888646,
+          "worst_r5": 48.700113085888646,
+          "r4_worst_raw_xy": [
+            505,
+            592
+          ],
+          "r5_worst_raw_xy": [
+            505,
+            592
+          ],
+          "compared": 1430,
+          "crop_center_raw_xy": [
+            505,
+            592
+          ]
+        },
+        {
+          "ground": "Parchment",
+          "rgb": [
+            214,
+            188,
+            139
+          ],
+          "count_r4": 285,
+          "count_r5": 205,
+          "worst_r4": 48.45333578848279,
+          "worst_r5": 48.45333578848279,
+          "r4_worst_raw_xy": [
+            505,
+            592
+          ],
+          "r5_worst_raw_xy": [
+            505,
+            592
+          ],
+          "compared": 1430,
+          "crop_center_raw_xy": [
+            505,
+            592
+          ]
+        },
+        {
+          "ground": "Mid green",
+          "rgb": [
+            93,
+            133,
+            82
+          ],
+          "count_r4": 250,
+          "count_r5": 202,
+          "worst_r4": 48.700113085888646,
+          "worst_r5": 48.700113085888646,
+          "r4_worst_raw_xy": [
+            505,
+            592
+          ],
+          "r5_worst_raw_xy": [
+            505,
+            592
+          ],
+          "compared": 1430,
+          "crop_center_raw_xy": [
+            505,
+            592
+          ]
+        }
+      ],
+      "supplemental_composited_hue": {
+        "scope": "PROPOSAL observation only; composite RGB 41,44,47, hue 300 +/-18 degrees, S >= .18, R-G >=6, B-G >=1",
+        "r4": {
+          "count": 2,
+          "highest_saturation": {
+            "raw_xy": [
+              416,
+              602
+            ],
+            "composite_rgb": [
+              42,
+              30,
+              41
+            ]
+          }
+        },
+        "r5": {
+          "count": 0,
+          "highest_saturation": null
+        }
+      }
+    },
+    "timer.flourish": {
+      "guide_intent_xyxy": [
+        908,
+        362,
+        1276,
+        578
+      ],
+      "return_native_xyxy": [
+        854,
+        360,
+        1274,
+        601
+      ],
+      "native_normalized_to_guide_xyxy": [
+        891.3158551810238,
+        345.3211009174312,
+        1329.6679151061176,
+        576.4943934760449
+      ],
+      "guide_normalized_to_return_xyxy": [
+        869.9856459330142,
+        377.38788522848034,
+        1222.578947368421,
+        602.5696068012752
+      ],
+      "r4_box_delta_vs_native_guide": [
+        -54,
+        -2,
+        -2,
+        23
+      ],
+      "r4_box_delta_in_guide_frame": [
+        -16.684144818976165,
+        -16.67889908256882,
+        53.66791510611756,
+        -1.5056065239550662
+      ],
+      "r4_size": [
+        420,
+        241
+      ],
+      "r5_size": [
+        419,
+        240
+      ],
+      "r5_box": [
+        855,
+        361,
+        1274,
+        601
+      ],
+      "r4_body": {
+        "alpha128_local_bounds": [
+          1,
+          1,
+          420,
+          241
+        ],
+        "alpha128_area": 14241,
+        "visible_alpha128_components": 1,
+        "closed_hole_area_px": 0
+      },
+      "r5_body": {
+        "alpha128_local_bounds": [
+          0,
+          0,
+          419,
+          240
+        ],
+        "alpha128_area": 14209,
+        "visible_alpha128_components": 1,
+        "closed_hole_area_px": 0
+      },
+      "r5_delta": {
+        "contour_px": 2210,
+        "donor_unavailable": 0,
+        "cut_a": 679,
+        "recoloured_b": 614,
+        "rule_b_eligible": 614,
+        "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+        "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+        "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+        "deepest_cut": 1.0,
+        "deepest_recolour": 2.0,
+        "highest_cut_alpha": 255,
+        "largest_cut_projection_residual_RGB": 35.13957113530738,
+        "farthest_used_donor_px": 2.23606797749979
+      },
+      "ground_proofs": [
+        {
+          "ground": "Dark iron",
+          "rgb": [
+            36,
+            39,
+            43
+          ],
+          "count_r4": 640,
+          "count_r5": 344,
+          "worst_r4": 65.94837773888494,
+          "worst_r5": 59.82387987885144,
+          "r4_worst_raw_xy": [
+            871,
+            477
+          ],
+          "r5_worst_raw_xy": [
+            1062,
+            467
+          ],
+          "compared": 2210,
+          "crop_center_raw_xy": [
+            871,
+            477
+          ]
+        },
+        {
+          "ground": "Parchment",
+          "rgb": [
+            214,
+            188,
+            139
+          ],
+          "count_r4": 517,
+          "count_r5": 353,
+          "worst_r4": 89.54417112572334,
+          "worst_r5": 78.32277349624776,
+          "r4_worst_raw_xy": [
+            872,
+            477
+          ],
+          "r5_worst_raw_xy": [
+            880,
+            477
+          ],
+          "compared": 2210,
+          "crop_center_raw_xy": [
+            872,
+            477
+          ]
+        },
+        {
+          "ground": "Mid green",
+          "rgb": [
+            93,
+            133,
+            82
+          ],
+          "count_r4": 493,
+          "count_r5": 346,
+          "worst_r4": 91.89122376856109,
+          "worst_r5": 77.11767985484622,
+          "r4_worst_raw_xy": [
+            872,
+            477
+          ],
+          "r5_worst_raw_xy": [
+            880,
+            477
+          ],
+          "compared": 2210,
+          "crop_center_raw_xy": [
+            872,
+            477
+          ]
+        }
+      ],
+      "supplemental_composited_hue": {
+        "scope": "PROPOSAL observation only; composite RGB 41,44,47, hue 300 +/-18 degrees, S >= .18, R-G >=6, B-G >=1",
+        "r4": {
+          "count": 23,
+          "highest_saturation": {
+            "raw_xy": [
+              871,
+              477
+            ],
+            "composite_rgb": [
+              142,
+              0,
+              116
+            ]
+          }
+        },
+        "r5": {
+          "count": 4,
+          "highest_saturation": {
+            "raw_xy": [
+              957,
+              486
+            ],
+            "composite_rgb": [
+              98,
+              34,
+              80
+            ]
+          }
+        }
+      }
+    }
+  }
+}

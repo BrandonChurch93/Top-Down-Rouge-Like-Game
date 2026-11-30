@@ -1,0 +1,10 @@
+painted_order,painted_piece,frozen_file,frozen_file_sha256,source_box,size,closed_alpha_holes,frozen_key_hue,frozen_ocr,frozen_part_verdict
+1,badge.iron,badge.iron.webp,6dfd99035dd66750189a3c12b9ece3d9f086cc7355ba9485a4c0b652b53fae7e,"[55, 53, 1481, 252]","(1426, 199)",0,1,0,fail
+2,badge.gold,badge.gold.webp,50dd9243a40bc7544b22ce66db672f4dbcf7bf611495e674e931217a96c14924,"[55, 283, 1481, 482]","(1426, 199)",0,1,0,fail
+3,pill.dark,pill.dark.webp,00a6d03aa98dde9b3a26e272ed7c2acaf6d24a38bae8c2721b1d61c27f0d7cef,"[186, 521, 1349, 686]","(1163, 165)",0,0,0,fail
+4,pips.diamond_filled,pips.dot_filled.webp,d1e2448ecb5b7ca17ab8fb2430547debeddae190581b9fb23d22f8c92d757dd5,"[57, 734, 282, 966]","(225, 232)",0,0,0,pass
+5,pips.diamond_empty,pips.diamond_filled.webp,9882035fac44257abeee97e90b45cf16f45efaae50103aba39b10dfeb447a7db,"[298, 734, 521, 966]","(223, 232)",0,14,0,fail
+6,pips.star_filled,pips.diamond_empty.webp,e31c7fb430229f534d1ed7e5249c516a3f2c4cbc929a0fd3c142be651f1f6d3e,"[538, 734, 761, 966]","(223, 232)",0,0,0,pass
+7,pips.star_empty,pips.star_empty.webp,6692a45f6544dd518817216267d6b7c3a634bba4c05ad74b76c1e3b916b6cf3c,"[776, 734, 1000, 966]","(224, 232)",0,1,2,fail
+8,pips.dot_filled,pips.star_filled.webp,0b8518fad899edaac760256ff078c9dfb1a5f625a0649983f493f5e2077eb951,"[1016, 734, 1239, 966]","(223, 232)",0,2,0,fail
+9,pips.dot_empty,pips.dot_empty.webp,628d913dc9e60d2828616490edf46121172c62d147ba09a7b140e37aac5dce1e,"[1255, 734, 1480, 966]","(225, 232)",0,0,0,pass

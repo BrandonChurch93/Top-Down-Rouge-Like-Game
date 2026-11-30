@@ -1,0 +1,10 @@
+near,far,status
+62,60,join fails or incomplete
+62,61,join fails or incomplete
+63,60,join fails or incomplete
+63,61,join fails or incomplete
+62,62,join fails or incomplete
+64,60,join fails or incomplete
+63,62,join fails or incomplete
+64,61,join fails or incomplete
+62,63,pass

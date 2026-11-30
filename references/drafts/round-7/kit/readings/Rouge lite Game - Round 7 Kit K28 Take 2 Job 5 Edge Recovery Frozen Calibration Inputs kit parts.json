@@ -1,0 +1,4573 @@
+{
+ "note": "Kit parts order, version 3.2 (since 3.1: final ruling numbers as labels; L2, L15, L16 (b) of RULINGS-5.md Part 6; no picture, K number, paint size or piece name changed): in line with the lead's rulings LR238 to LR246, G1 to G20, G21, G22, and F12, I2, I3, I11. Drawn sizes in pt (computer in px at 1 px per pt, 1.40 times the pt sizes). Paint sizes in px. KIT-PARTS.md is written from this file.",
+ "shapes": {
+  "upright_phone": "393 x 852 pt at 3x; design box x 16 to 377, y 60 to 818",
+  "sideways_phone": "852 x 393 pt at 3x; design box x 59 to 793, y 12 to 369",
+  "ipad": "1024 x 768 pt at 2x; design box x 10 to 1014, y 32 to 743",
+  "computer": "1920 x 1080 px at 1 px per pt; every LR223 and LR240 number times 1.40"
+ },
+ "key_colours": {
+  "default": "magenta #FF00FF for iron, gold, parchment and cyan pieces",
+  "red_pieces": "green #00FF00 for red, crimson and orange-red pieces",
+  "floors": "none: painted edge to edge",
+  "other": "the reference chat may use another flat colour where its own cut tool is proved on it, and says so in the record"
+ },
+ "states_made_by_code": {
+  "pressed": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6)).",
+  "disabled": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2)).",
+  "locked": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)).",
+  "focused": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)).",
+  "selected glow": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5)).",
+  "dim layer": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
+ },
+ "summary": {
+  "parts": 64,
+  "states": 164,
+  "states_painted": 79,
+  "painted_pieces": 86,
+  "kit_pictures": 25,
+  "icon_pictures": 10,
+  "small_icons": 83,
+  "medals": 9,
+  "icons_cut_from_passed_sheets": 30,
+  "icons_standing_cut_outs": 24,
+  "pickup_reference_drawings": 1,
+  "freed_picture_numbers": [
+   "K10",
+   "K11",
+   "K12",
+   "K16",
+   "K25",
+   "K27"
+  ],
+  "pieces_by_way": {
+   "own run, fixed or floor": 55,
+   "G22 way 1": 5,
+   "G22 way 2": 2,
+   "G22 way 3": 8,
+   "G22 way 4": 16
+  },
+  "pieces_left_not_met": 0,
+  "pieces_whose_run_has_under_10_percent_spare": 5,
+  "states_by_code": 85,
+  "generator_pictures": 35
+ },
+ "pictures": [
+  {
+   "picture": "K01",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.85,
+   "pieces": [
+    "panel.frame:frame 1440x928"
+   ]
+  },
+  {
+   "picture": "K02",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.48,
+   "pieces": [
+    "divider:divider 1080x180",
+    "header.plate:plate 1576x180",
+    "tooltip:plate 760x320",
+    "tooltip:pointer 200x180"
+   ]
+  },
+  {
+   "picture": "K03",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.48,
+   "pieces": [
+    "section.strip:iron 1576x182",
+    "section.strip:gold 1576x182",
+    "node.badge:badge 230x230",
+    "bar.boss.notch:notch 180x340",
+    "timer.flourish:flourish 340x200"
+   ]
+  },
+  {
+   "picture": "K04",
+   "key_colour": "none (painted edge to edge)",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 1.0,
+   "pieces": [
+    "floor.iron:floor 1536x1024"
+   ]
+  },
+  {
+   "picture": "K05",
+   "key_colour": "none (painted edge to edge)",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 1.0,
+   "pieces": [
+    "floor.parchment:floor 1536x1024"
+   ]
+  },
+  {
+   "picture": "K06",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "panel.parchment.frame:frame 720x720",
+    "card.frame.default:frame 720x720"
+   ]
+  },
+  {
+   "picture": "K07",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.dark:frame 720x720",
+    "card.frame.gold:frame 720x720"
+   ]
+  },
+  {
+   "picture": "K08",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.58,
+   "pieces": [
+    "slot:slot 400x400",
+    "well.art:well 580x580",
+    "bar.boss.track:track 600x180",
+    "scroll:track 180x540",
+    "scroll:thumb 180x540",
+    "bar.xp.track:track 650x180"
+   ]
+  },
+  {
+   "picture": "K09",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.57,
+   "pieces": [
+    "plate.stat:plate 1576x180",
+    "chip:unselected 1260x220",
+    "chip:selected 1260x220",
+    "bubble.count:bubble 230x230"
+   ]
+  },
+  {
+   "picture": "K13",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.37,
+   "pieces": [
+    "button.gold:normal 1576x185",
+    "button.iron:normal 1576x180"
+   ]
+  },
+  {
+   "picture": "K14",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.68,
+   "pieces": [
+    "button.small.iron:normal 1440x240",
+    "button.small.gold:normal 1440x240",
+    "button.iconbox:normal 290x290",
+    "field.text:field 900x320"
+   ]
+  },
+  {
+   "picture": "K15",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.58,
+   "pieces": [
+    "tab:unselected 1440x294",
+    "tab:selected 1440x294",
+    "pips:square_filled 180x180",
+    "pips:square_empty 180x180"
+   ]
+  },
+  {
+   "picture": "K17",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.54,
+   "pieces": [
+    "bar.boss.dread:band 630x210",
+    "bar.boss.twin:divider 230x290",
+    "bar.escape.track:track 600x180",
+    "plate.row:row 1200x340",
+    "key.wide:cap 720x190"
+   ]
+  },
+  {
+   "picture": "K18",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.63,
+   "pieces": [
+    "knob.round:knob 180x180",
+    "toggle.track:off 390x204",
+    "toggle.track:on 390x204",
+    "stepper.plate:plate 1576x236",
+    "ribbon.caption:ribbon 1300x300",
+    "path.dash:travelled 240x180"
+   ]
+  },
+  {
+   "picture": "K19",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.46,
+   "pieces": [
+    "ribbon.red:ribbon 1576x202",
+    "banner.danger:banner 1576x255"
+   ]
+  },
+  {
+   "picture": "K20",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.39,
+   "pieces": [
+    "card.frame.evolved:frame 720x720",
+    "seal:seal 320x320"
+   ]
+  },
+  {
+   "picture": "K21",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_1 720x720",
+    "card.frame.cosmetic:frame_2 720x720"
+   ]
+  },
+  {
+   "picture": "K22",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_3 720x720",
+    "card.frame.cosmetic:frame_4 720x720"
+   ]
+  },
+  {
+   "picture": "K23",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.66,
+   "pieces": [
+    "card.frame.cosmetic:frame_5 720x720",
+    "card.frame.cosmetic:frame_6 720x720"
+   ]
+  },
+  {
+   "picture": "K24",
+   "key_colour": "green #00FF00",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.63,
+   "pieces": [
+    "node:cleared 340x340",
+    "node:current 340x340",
+    "node:open 340x340",
+    "node:locked 340x340",
+    "panel.crest:crest 1400x380"
+   ]
+  },
+  {
+   "picture": "K26",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.54,
+   "pieces": [
+    "cap.round:cap 300x300",
+    "cap.bumper:cap 440x250",
+    "cap.trigger:cap 320x380",
+    "cap.small:cap 320x220",
+    "cap.stick:cap 320x320",
+    "cap.dpad:cap 320x320",
+    "key.square:cap 300x300",
+    "frame.ready:frame 400x400"
+   ]
+  },
+  {
+   "picture": "K28",
+   "key_colour": "none (painted edge to edge)",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 1.0,
+   "pieces": [
+    "fill.goldleaf:field 1536x1024"
+   ]
+  },
+  {
+   "picture": "K29",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1672,
+    941
+   ],
+   "filled": 0.52,
+   "pieces": [
+    "bar.groove.track:track 540x180",
+    "plaque.land:plaque 1576x268",
+    "bar.health.track:track 1090x180",
+    "plate.pointed:plate 600x180"
+   ]
+  },
+  {
+   "picture": "K30",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1536,
+    1024
+   ],
+   "filled": 0.57,
+   "pieces": [
+    "badge:iron 1340x180",
+    "badge:gold 1340x180",
+    "pill.dark:pill 1130x190",
+    "pips:diamond_filled 180x180",
+    "pips:diamond_empty 180x180",
+    "pips:star_filled 180x180",
+    "pips:star_empty 180x180",
+    "pips:dot_filled 180x180",
+    "pips:dot_empty 180x180"
+   ]
+  },
+  {
+   "picture": "K31",
+   "key_colour": "magenta #FF00FF",
+   "canvas_px": [
+    1024,
+    1536
+   ],
+   "filled": 0.68,
+   "pieces": [
+    "ring.medallion:ring 900x900",
+    "header.bar:bar 680x390"
+   ]
+  }
+ ],
+ "icons": [
+  {
+   "cls": "Evolved weapons",
+   "count": 18,
+   "label": "STATED SHEETS-PLAN WE-EV6 to WE-EV10",
+   "source": "Round 4 `WE-EV6` to `WE-EV10`: 18 cut-outs, 1254 x 1254, clear background (MEASURED on WE-EV6-1)",
+   "order": "none: the Round 4 cut-outs stand (LR238 (7))",
+   "new_pictures": 0
+  },
+  {
+   "cls": "Fused weapons",
+   "count": 6,
+   "label": "STATED WE-FU3, WE-FU4",
+   "source": "Round 4 `WE-FU3`, `WE-FU4`: 6 cut-outs, clear background (MEASURED on WE-FU3-1)",
+   "order": "none: the Round 4 cut-outs stand (LR238 (7))",
+   "new_pictures": 0
+  },
+  {
+   "cls": "Base weapons",
+   "count": 18,
+   "label": "STATED WE1 to WE5 (4, 4, 4, 3, 3); 18 `card.weapon` keys (MEASURED)",
+   "source": "the passed Round 3 sheets `WE1 Icons` to `WE5 Icons` (five sheets, 1672 x 941, several icons on one backing; not opened by me)",
+   "order": "cut from the five passed sheets first. Only an icon whose cut fails the fringe test is painted again, as an edit with the passed sheet handed in, so the passed look does not drift (LR238 (7))",
+   "new_pictures": 0
+  },
+  {
+   "cls": "Relics",
+   "count": 12,
+   "label": "STATED PA1, PA2; 12 `card.relic` keys (MEASURED)",
+   "source": "the passed Round 3 sheets `PA1`, `PA2` (six on a sheet; not opened by me)",
+   "order": "cut from the two passed sheets first; a failed cut is painted again as an edit with the passed sheet handed in (LR238 (7))",
+   "new_pictures": 0
+  },
+  {
+   "cls": "Mutation elements",
+   "count": 6,
+   "label": "STATED six elements",
+   "names": [
+    "Steel",
+    "Fire",
+    "Frost",
+    "Storm",
+    "Holy",
+    "Blight"
+   ],
+   "source": "none (seen only inside Stable UI76-1_m1). The 18 stage pictures are the horse pictures of Round 4 `MU5` to `MU7`, placed in an art well as they are."
+  },
+  {
+   "cls": "Currency",
+   "count": 2,
+   "label": "MEASURED (gold is the one currency seen)",
+   "names": [
+    "coin",
+    "coin stack"
+   ],
+   "source": "none (the pilot cut a coin by brightness, rough)"
+  },
+  {
+   "cls": "Stats",
+   "count": 17,
+   "label": "10 upgrades and 3 singles STATED (SCREENS-menus); the names of the 10 are read from the Upgrades table; hourglass, skull and level star MEASURED on UI62-1; hits taken, Critical chance and Chest luck STATED G5 (SCREENS-run lines 731, 733)",
+   "names": [
+    "upgrade 1 to 10 (ten icons, names from the Upgrades table)",
+    "Revive",
+    "hourglass (time)",
+    "skull (kills)",
+    "level star",
+    "hits taken (a dented shield)",
+    "Critical chance",
+    "Chest luck"
+   ],
+   "source": "none (seen only inside UI72 and UI62). Extra Reroll and Chest redraw are not drawn here: each is the one drawing of the `reroll` and `redraw` button icons (G5)"
+  },
+  {
+   "cls": "Status marks",
+   "count": 5,
+   "label": "STATED G1 (GAME-PLAN-systems lines 172 to 181, 555)",
+   "names": [
+    "Bleed (a falling drop)",
+    "Burn (a flame)",
+    "Chill (a snowflake)",
+    "Shock (a spark)",
+    "Rot (a cracked spore)"
+   ],
+   "source": "none (STATED GAME-PLAN-systems line 181: no status icon is drawn on any sheet so far). Each in its element's hue and bold enough for the small size over a foe; not the element icon made small. Told apart by shape. No icon for Smite or Freeze (G2)"
+  },
+  {
+   "cls": "Roast Haunch (the healing pickup and the Heal card's picture)",
+   "count": 1,
+   "label": "STATED G21, G6",
+   "names": [
+    "Roast Haunch"
+   ],
+   "source": "none. The PA4 heart vial is withdrawn (G21; MEASURED by the lead: 4.69% of its pixels within dE76 20 of the danger colours).",
+   "order": "one new drawing, alone on its own picture (PROPOSAL; G21 allows alone or a picture of fewer cells): warm brown meat on a bone, no red. It is drawn at pickup paint size, in a cell at least 512 px (MEASURED: the vial cut from PA4 is 283 x 375 px, so the haunch is no smaller than a passed pickup), in the view and style of the passed pickup sheet PA4, which is handed in as the look picture (PROPOSAL). This one drawing is the pickup's reference on the field and the Heal card's picture. It is not one of twelve on an icon picture."
+  },
+  {
+   "cls": "Button icons",
+   "count": 20,
+   "label": "PROPOSAL list from the pictures opened; left arrow, X, gear, pause and info STATED LR242. A worded button in a menu carries no icon; in a run the six repeated choice tools (Skip, Reroll, Hold, Banish, Redraw, Retry) carry their icon before the word (G17 as amended by I2)",
+   "names": [
+    "left arrow (Back)",
+    "X (Close)",
+    "gear",
+    "pause mark",
+    "info mark",
+    "resume",
+    "restart",
+    "quit door",
+    "stats",
+    "reroll (also the Extra Reroll stat)",
+    "hold",
+    "banish",
+    "skip",
+    "redraw (also the Chest redraw stat)",
+    "refund",
+    "turn left",
+    "turn right",
+    "step left",
+    "step right (also the mark at the end of a row that opens)",
+    "retry"
+   ],
+   "source": "none (the pilot cut gear, restart, door, play and pause, rough)"
+  },
+  {
+   "cls": "Marks",
+   "count": 15,
+   "label": "PROPOSAL list; padlock STATED LR239 (2), LR243 (1); chest mark and controller lost STATED G3 and the run gap list (SCREENS-run lines 1238, 1103)",
+   "names": [
+    "padlock",
+    "tick",
+    "cross",
+    "warning",
+    "plus",
+    "arrow",
+    "lord crown",
+    "boss skull",
+    "found mark",
+    "chain link",
+    "guide arrow",
+    "gate",
+    "star",
+    "chest mark (a small closed chest)",
+    "controller lost (a whole controller with a slash)"
+   ],
+   "source": "none"
+  },
+  {
+   "cls": "Menu icons",
+   "count": 12,
+   "label": "PROPOSAL; group names STATED GAME-PLAN-settings. Used on a tab only where word and icon both fit (LR244 (2)). Outfitter in place of the Loadout door: G11",
+   "names": [
+    "Sound",
+    "Display",
+    "Danger Marks",
+    "Controls",
+    "Gameplay",
+    "Save",
+    "Level select",
+    "Upgrades",
+    "Store",
+    "Stable",
+    "Codex",
+    "Outfitter (an armour stand)"
+   ],
+   "source": "none (seen only inside UI69-2 and UI68-3)"
+  },
+  {
+   "cls": "Input icons",
+   "count": 6,
+   "label": "PROPOSAL; need STATED SCREENS-run Screen 15 (the active input icon)",
+   "names": [
+    "mouse",
+    "mouse held",
+    "finger press",
+    "WASD cluster",
+    "arrow cluster",
+    "left stick"
+   ],
+   "source": "none"
+  },
+  {
+   "cls": "Achievement medals",
+   "count": 9,
+   "label": "MEASURED (0 of 9 on UI79-1_m1)",
+   "source": "none (seen only inside UI79-1_m1)"
+  }
+ ],
+ "runs_with_short_spare": [
+  {
+   "part": "header.plate",
+   "piece": "plate",
+   "what": "run covers the widest use with 2.6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+  },
+  {
+   "part": "button.iron",
+   "piece": "normal",
+   "what": "run covers the widest use with 6.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+  },
+  {
+   "part": "chip",
+   "piece": "unselected",
+   "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+  },
+  {
+   "part": "chip",
+   "piece": "selected",
+   "what": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+  },
+  {
+   "part": "plate.stat",
+   "piece": "plate",
+   "what": "run covers the widest use with 8.1% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)"
+  }
+ ],
+ "parts": [
+  {
+   "id": "panel.frame",
+   "family": "panels",
+   "what": "Border of a modal panel: iron band, thin gold inner line, a rivet at each corner. The centre is empty.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Settings, every confirm prompt, Revive, Controller lost, Level detail, Resume, Store and Outfitter preview, Import and Export, Remap keys",
+   "size_label": "Design boxes STATED LR241 (2), (3): upright x 16 to 377, y 60 to 818; sideways x 59 to 793, y 12 to 369; iPad x 10 to 1014, y 32 to 743. Panel sizes inside them PROPOSAL. Border band about 25 pt: MEASURED by the pilot.",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      1440,
+      928
+     ],
+     "corner_px": 108,
+     "edge_run_px": [
+      1224,
+      712
+     ],
+     "run_asked_at_6_px_per_pt": [
+      4488,
+      4646
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      4.0
+     ],
+     "plain_run": "corners about 108 px; plain top and bottom edges 1224 px long, plain side edges 712 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 4.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1224 px (top, bottom) and 712 px (sides)",
+     "picture": "K01"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (48,48,750,632); pilot parts.json panel_frame",
+   "exists": "only with words on it; the pilot cut one (mostly clean)",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 758",
+    "sideways_phone": "up to 734 x 357",
+    "ipad": "up to 720 x 640",
+    "computer_px": "up to 1100 x 900"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "floor.iron",
+   "family": "floors",
+   "what": "The dark field inside panels, dark cards, rows: even dark iron and leather, no darker edges.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "inside every dark panel, card, tile and row",
+   "size_label": "PROPOSAL",
+   "pieces": [
+    {
+     "piece": "floor",
+     "kind": "floor",
+     "paint_px": [
+      1536,
+      1024
+     ],
+     "plain_run": "the whole picture is plain field",
+     "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
+     "picture": "K04"
+    }
+   ],
+   "key_colour": "none (painted edge to edge)",
+   "look": "UI17-1 inside box (48,48,750,632), between the words",
+   "exists": "never drawn alone",
+   "drawn_pt": {
+    "upright_phone": "cropped to the panel",
+    "sideways_phone": "cropped",
+    "ipad": "cropped",
+    "computer_px": "cropped"
+   },
+   "how_cut": "cropped by code, never stretched or tiled"
+  },
+  {
+   "id": "floor.parchment",
+   "family": "floors",
+   "what": "The parchment field inside level-up cards, the Upgrades detail panel, note strips, Armoury art tile.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Evolution, Upgrades, Codex Armoury, Store preview notes",
+   "size_label": "PROPOSAL",
+   "pieces": [
+    {
+     "piece": "floor",
+     "kind": "floor",
+     "paint_px": [
+      1536,
+      1024
+     ],
+     "plain_run": "the whole picture is plain field",
+     "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
+     "picture": "K05"
+    }
+   ],
+   "key_colour": "none (painted edge to edge)",
+   "look": "UI17-1 inside box (790,490,1110,880)",
+   "exists": "never drawn alone",
+   "drawn_pt": {
+    "upright_phone": "cropped to the card",
+    "sideways_phone": "cropped",
+    "ipad": "cropped",
+    "computer_px": "cropped"
+   },
+   "how_cut": "cropped by code, never stretched or tiled"
+  },
+  {
+   "id": "panel.parchment.frame",
+   "family": "cards",
+   "what": "Thin border for parchment panels that are not cards (detail panel, note strip, art tile).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Upgrades detail, Evolution note strip, Armoury detail, Level detail notes",
+   "size_label": "MEASURED by eye on UI72-1_m1 and UI77-1_m1, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      600,
+      600
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2587,
+      3247
+     ],
+     "px_per_pt": 4.3,
+     "repeats": [
+      2.8,
+      3.5
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.8 times (top and bottom) and 3.5 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
+     "picture": "K06"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI72-1_m1 right panel; UI77-1_m1 art tile",
+   "exists": "only with words and art",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 300",
+    "sideways_phone": "up to 380 x 300",
+    "ipad": "up to 420 x 520",
+    "computer_px": "up to 520 x 640"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "panel.crest",
+   "family": "seals",
+   "what": "Wax seal with a laurel spray each side; sits on the top edge of a panel or header.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Level-up, Chest, Evolution, Store, Settings, Controller lost, Victory",
+   "size_label": "upright MEASURED by the pilot (552 x 146 px on an 852 px source); the rest PROPOSAL",
+   "pieces": [
+    {
+     "piece": "crest",
+     "kind": "fixed",
+     "paint_px": [
+      1400,
+      380
+     ],
+     "largest_use_px": 765,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "pilot parts.json crest (150,226,702,372); UI17-1 top of box (48,48,750,632)",
+   "exists": "exists, patched by the pilot",
+   "drawn_pt": {
+    "upright_phone": "255 x 67",
+    "sideways_phone": "200 x 53",
+    "ipad": "300 x 80",
+    "computer_px": "420 x 110"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "seal",
+   "family": "seals",
+   "what": "Round crimson wax seal, blank face. Carries the level number, a card mark or a star by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD level badge, level-up cards, evolved card, headers",
+   "size_label": "MEASURED by eye on UI56-1 take 2 and UI58, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "seal",
+     "kind": "fixed",
+     "paint_px": [
+      320,
+      320
+     ],
+     "largest_use_px": 132,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K20"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "UI17-1 level pill box (1415,130,1620,186), left end",
+   "exists": "only with a number or star on it",
+   "drawn_pt": {
+    "upright_phone": "28 to 44",
+    "sideways_phone": "28 to 44",
+    "ipad": "32 to 56",
+    "computer_px": "36 to 64"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "divider",
+   "family": "panels",
+   "what": "Thin gold rule with a small diamond ornament in the middle.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause, Level detail, Settings, cards, Victory, Defeat",
+   "size_label": "upright MEASURED by the pilot (534 x 40 px source); the rest PROPOSAL",
+   "pieces": [
+    {
+     "piece": "divider",
+     "kind": "plate",
+     "paint_px": [
+      1080,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 3168,
+     "run_ordered_px": 360,
+     "px_per_pt": 9.0,
+     "run_over_widest_use": 0.083,
+     "plain_run": "plain run 360 px; each end cap about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section; also the centre diamond, cut as its own piece and set at the middle, with a plain run on each side of it",
+     "run_rule": "G22 way 3",
+     "picture": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json divider (160,462,694,502)",
+   "exists": "exists (pilot cut, rough edges)",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 18",
+    "sideways_phone": "up to 400 x 18",
+    "ipad": "up to 480 x 20",
+    "computer_px": "up to 640 x 24"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "header.plate",
+   "family": "panels",
+   "what": "Title plate behind a screen's name. Ornate ends, plain middle. The name itself is set in the typeface by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Chest, Evolution and Fusion, Victory, Defeat, Revive",
+   "size_label": "MEASURED by eye on UI58 and UI59-3_m1, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "plate",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 3168,
+     "run_ordered_px": 1385,
+     "px_per_pt": 2.5,
+     "run_over_widest_use": 1.026,
+     "plain_run": "plain run 1385 px; each end cap about 95 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1385 px",
+     "run_rule": "run covers the widest use with 2.6% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 2.6,
+     "picture": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI59-3_m1 (EVOLUTION plate); UI58-1_m1",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 56",
+    "sideways_phone": "up to 360 x 48",
+    "ipad": "up to 480 x 72",
+    "computer_px": "up to 560 x 88"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "header.bar",
+   "family": "panels",
+   "what": "Full-width strip across the top of a view that replaces the whole screen. Holds the left-arrow icon box at its left end, the name, and the coin pill.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Store, Outfitter (Upgrades, Loadout, Stable), Codex, Settings, World map, Land view",
+   "size_label": "PROPOSAL (height MEASURED by eye on UI75-3_m2 and UI75-1_m1)",
+   "pieces": [
+    {
+     "piece": "bar",
+     "kind": "plate",
+     "paint_px": [
+      680,
+      390
+     ],
+     "run_asked_at_6_px_per_pt": 9051,
+     "run_ordered_px": 407,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 0.049,
+     "plain_run": "plain run 407 px; each end cap about 136 px",
+     "way": 2,
+     "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
+     "cutter_delivers": "two end caps that match and 407 px of plain run with its rim lines, from which code reads the rim lines and the tone of the face",
+     "run_rule": "G22 way 2",
+     "picture": "K31"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI75-1_m1 top strip; UI75-3_m2",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "393 x 56",
+    "sideways_phone": "852 x 44",
+    "ipad": "1024 x 64",
+    "computer_px": "1920 x 72"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept"
+  },
+  {
+   "id": "section.strip",
+   "family": "panels",
+   "what": "Short heading strip inside a list. Two looks: dark iron and gold.",
+   "states": [
+    {
+     "state": "iron",
+     "how": "painted"
+    },
+    {
+     "state": "gold",
+     "how": "painted"
+    }
+   ],
+   "screens": "Victory (GOLD, Damage by weapon), Store (Found weapons), Level detail, Settings groups, Codex",
+   "size_label": "MEASURED by eye on UI62-1 and UI75-1_m1, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "iron",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      182
+     ],
+     "run_asked_at_6_px_per_pt": 3168,
+     "run_ordered_px": 1430,
+     "px_per_pt": 5.1,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1430 px; each end cap about 72 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1430 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K03"
+    },
+    {
+     "piece": "gold",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      182
+     ],
+     "run_asked_at_6_px_per_pt": 3168,
+     "run_ordered_px": 1430,
+     "px_per_pt": 5.1,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 1430 px; each end cap about 72 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1430 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI62-1 (GOLD header, Damage by weapon); UI75-1_m1 (Found weapons)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 32",
+    "sideways_phone": "up to 400 x 28",
+    "ipad": "up to 480 x 36",
+    "computer_px": "up to 560 x 40"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
+  },
+  {
+   "id": "tooltip",
+   "family": "pills",
+   "what": "Small dark plate with a pointer that faces the thing it explains. Does not dim the screen and has no button. The plate is a hollow border; `floor.iron` is cropped in behind it.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Lock tips on the World map (lands), the Land view (levels) and the Main menu (rows); control help in Settings",
+   "size_label": "PROPOSAL. Use STATED LR243 (3).",
+   "pieces": [
+    {
+     "piece": "plate",
+     "kind": "hollow border",
+     "paint_px": [
+      760,
+      320
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      640,
+      200
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2218,
+      475
+     ],
+     "px_per_pt": 5.0,
+     "repeats": [
+      2.6,
+      1.8
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 640 px long, plain side edges 200 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.6 times (top and bottom) and 1.8 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 640 px (top, bottom) and 200 px (sides)",
+     "picture": "K02"
+    },
+    {
+     "piece": "pointer",
+     "kind": "fixed",
+     "paint_px": [
+      200,
+      180
+     ],
+     "largest_use_px": 60,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K02"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI70 lock plate (entry UI70-2 asks for a dark-iron UI17-1 lock plate)",
+   "exists": "only with words; the hanging plaque and the centred lock panel are retired looks (LR243 (4))",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 44 to 96",
+    "sideways_phone": "up to 329 x 44 to 96",
+    "ipad": "up to 360 x 44 to 96",
+    "computer_px": "up to 420 x 48 to 110"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind; fixed piece, scaled whole. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "button.gold",
+   "family": "buttons",
+   "what": "Main action plate: gold face, iron rim, rivets at the ends.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "every screen with a main action: Resume, Collect, Continue, Next level, Start, Buy, Ride out, Rise again, Take over, Play",
+   "size_label": "STATED LR223; computer STATED LR241 (1). Buy 361 x 56 and 272 x 56 STATED SCREENS-menus line 541. Widest use on the iPad (400) and the computer (560) PROPOSAL until the layouts exist. A two-line button is the same piece scaled whole to 72 high.",
+   "pieces": [
+    {
+     "piece": "normal",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      185
+     ],
+     "run_asked_at_6_px_per_pt": 2640,
+     "run_ordered_px": 1465,
+     "px_per_pt": 3.3,
+     "run_over_widest_use": 1.103,
+     "plain_run": "plain run 1465 px; each end cap about 55 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1465 px",
+     "run_rule": "met, painted at 3.3 px per pt, not 6, so the run fits one picture",
+     "picture": "K13"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (157,361,650,468); Round 5 UI47-1 for focused, disabled, locked",
+   "exists": "only with words; the pilot cut clean end caps",
+   "drawn_pt": {
+    "upright_phone": "120 to 361 x 56",
+    "sideways_phone": "120 to 272 x 52",
+    "ipad": "120 or more x 56",
+    "computer_px": "168 or more x 78"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "button.iron",
+   "family": "buttons",
+   "what": "Second action plate: dark iron face, thin gold line.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    },
+    {
+     "state": "used up",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Pause (Restart, Settings, Quit), Level-up tools (Reroll, Hold, Banish, Skip), Chest (Redraw, Skip), Not now, Fall, Abandon run, Main menu footer, the second button of every prompt",
+   "size_label": "STATED LR223, LR240 (9), LR241 (1). Widest use on the iPad (400) and the computer (560) PROPOSAL.",
+   "pieces": [
+    {
+     "piece": "normal",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 2640,
+     "run_ordered_px": 1475,
+     "px_per_pt": 3.5,
+     "run_over_widest_use": 1.065,
+     "plain_run": "plain run 1475 px; each end cap about 50 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1475 px",
+     "run_rule": "run covers the widest use with 6.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 6.5,
+     "picture": "K13"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (182,488,622,572); pilot btn_iron (436,1651,776,1757)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "120 to 361 x 52",
+    "sideways_phone": "120 to 272 x 52",
+    "ipad": "120 or more x 52",
+    "computer_px": "168 or more x 73"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "button.small.iron",
+   "family": "buttons",
+   "what": "Small dark iron plate for a side action inside a row, banner or card. No rivets.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Refund, Retry save, Export code, Reset to defaults, other row and banner actions",
+   "size_label": "STATED LR240 (4), LR241 (1). Never a screen's main or second action. Widest use PROPOSAL.",
+   "pieces": [
+    {
+     "piece": "normal",
+     "kind": "plate",
+     "paint_px": [
+      1440,
+      240
+     ],
+     "run_asked_at_6_px_per_pt": 1320,
+     "run_ordered_px": 1320,
+     "px_per_pt": 6.0,
+     "run_over_widest_use": 1.1,
+     "plain_run": "plain run 1320 px; each end cap about 60 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1320 px",
+     "run_rule": "met",
+     "picture": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI69-2_m6 take 2 banner buttons; Round 5 UI22-1 Redraw",
+   "exists": "only with words and icons",
+   "drawn_pt": {
+    "upright_phone": "64 to 170 x 40, touch 48 high",
+    "sideways_phone": "64 to 170 x 40, touch 48 high",
+    "ipad": "64 to 200 x 40, touch 48 high",
+    "computer_px": "90 to 280 x 56"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "button.small.gold",
+   "family": "buttons",
+   "what": "Small gold-faced plate for the buying action inside a row or card. No rivets.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Loadout and Store rows and cards (small Buy)",
+   "size_label": "STATED LR240 (4), LR241 (1). Never a screen's main or second action. Widest use PROPOSAL.",
+   "pieces": [
+    {
+     "piece": "normal",
+     "kind": "plate",
+     "paint_px": [
+      1440,
+      240
+     ],
+     "run_asked_at_6_px_per_pt": 1320,
+     "run_ordered_px": 1320,
+     "px_per_pt": 6.0,
+     "run_over_widest_use": 1.1,
+     "plain_run": "plain run 1320 px; each end cap about 60 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1320 px",
+     "run_rule": "met",
+     "picture": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI69-2_m6 take 2 banner buttons; Round 5 UI22-1 Redraw",
+   "exists": "only with words and icons",
+   "drawn_pt": {
+    "upright_phone": "64 to 170 x 40, touch 48 high",
+    "sideways_phone": "64 to 170 x 40, touch 48 high",
+    "ipad": "64 to 200 x 40, touch 48 high",
+    "computer_px": "90 to 280 x 56"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "button.iconbox",
+   "family": "buttons",
+   "what": "Square iron box with a gold line and cut corners; holds one icon and no word: Pause, gear, the left arrow (Back), the X (Close), info.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "HUD Pause; Main menu gear; Back (left arrow) at the left end of every header bar; Close (X) at the top right of every panel that asks no question; info",
+   "size_label": "STATED LR240 (5), LR241 (1), LR242 (1), (2)",
+   "pieces": [
+    {
+     "piece": "normal",
+     "kind": "fixed",
+     "paint_px": [
+      290,
+      290
+     ],
+     "largest_use_px": 144,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json pause_box (731,50,841,156) on the HUD source; Round 6 UI68-3_m1_c gear box",
+   "exists": "only with a glyph (pilot patched one)",
+   "drawn_pt": {
+    "upright_phone": "48 x 48 (Pause, gear, Back); 40 x 40 (Close, info), touch 48 x 48",
+    "sideways_phone": "48 x 48 (Pause, gear, Back); 40 x 40 (Close, info), touch 48 x 48",
+    "ipad": "48 x 48 (Pause, gear, Back); 40 x 40 (Close, info), touch 48 x 48",
+    "computer_px": "67 x 67 (Pause, gear, Back); 56 x 56 (Close, info)"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "tab",
+   "family": "buttons",
+   "what": "Tab plate. Unselected is dark iron; selected is gold-faced. Neither plate carries a rivet or stud; both end in the same cut corners.",
+   "states": [
+    {
+     "state": "unselected",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Pause, Store (six), Settings groups (three by two upright, one row of six sideways, a rail on the iPad and the computer), Outfitter, Codex",
+   "size_label": "STATED LR223, LR244 (1), LR241 (1). Label always a word, 15 pt or more (LR244 (2)). Widest use PROPOSAL (180 upright, 220 iPad, 308 computer). The label stands 16 pt or more from the plate's left and right edges in both states; selecting a tab never changes its width or moves its label; a row that cannot give that becomes a grid of fewer columns with equal cells (STATED L15).",
+   "pieces": [
+    {
+     "piece": "unselected",
+     "kind": "plate",
+     "paint_px": [
+      1440,
+      294
+     ],
+     "run_asked_at_6_px_per_pt": 1452,
+     "run_ordered_px": 1369,
+     "px_per_pt": 5.6,
+     "run_over_widest_use": 1.101,
+     "plain_run": "plain run 1369 px; each end cap about 35 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1369 px",
+     "run_rule": "met, painted at 5.6 px per pt, not 6, so the run fits one picture",
+     "picture": "K15"
+    },
+    {
+     "piece": "selected",
+     "kind": "plate",
+     "paint_px": [
+      1440,
+      294
+     ],
+     "run_asked_at_6_px_per_pt": 1452,
+     "run_ordered_px": 1369,
+     "px_per_pt": 5.6,
+     "run_over_widest_use": 1.101,
+     "plain_run": "plain run 1369 px; each end cap about 35 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1369 px; no rivet or stud on it: inside the face, more than 68 px from any edge of the 1440 x 294 px piece (12 pt at 52 pt high), the plate is plain run only (PROPOSAL for the test, L15); its two ends are the cut corners of the unselected plate",
+     "run_rule": "met, painted at 5.6 px per pt, not 6, so the run fits one picture",
+     "picture": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json tab_selected (106,660,426,737) and tab_unselected (440,658,756,737); the selected plate without its rivets, its ends the cut corners of the unselected plate (L15)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "88 or more x 52 (Store 115 x 52)",
+    "sideways_phone": "88 or more x 52",
+    "ipad": "88 or more x 52",
+    "computer_px": "123 or more x 73"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "chip",
+   "family": "buttons",
+   "what": "Small pill button for filters and sub-tabs.",
+   "states": [
+    {
+     "state": "unselected",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Codex (land filters, sub-tabs), Store sub-filters",
+   "size_label": "STATED LR240 (6), LR241 (1)",
+   "pieces": [
+    {
+     "piece": "unselected",
+     "kind": "plate",
+     "paint_px": [
+      1260,
+      220
+     ],
+     "run_asked_at_6_px_per_pt": 924,
+     "run_ordered_px": 1040,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 1.085,
+     "plain_run": "plain run 1040 px; each end cap about 110 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1040 px",
+     "run_rule": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.5,
+     "picture": "K09"
+    },
+    {
+     "piece": "selected",
+     "kind": "plate",
+     "paint_px": [
+      1260,
+      220
+     ],
+     "run_asked_at_6_px_per_pt": 924,
+     "run_ordered_px": 1040,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 1.085,
+     "plain_run": "plain run 1040 px; each end cap about 110 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1040 px",
+     "run_rule": "run covers the widest use with 8.5% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.5,
+     "picture": "K09"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI78-1_m1 filter row; UI79-1_m1 sub-tabs",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "56 or more x 32, touch 48 high",
+    "sideways_phone": "56 or more x 32, touch 48 high",
+    "ipad": "56 or more x 36, touch 48 high",
+    "computer_px": "78 or more x 45"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "bar.health.track",
+   "family": "bars",
+   "what": "Health bar frame: iron with pointed ends and a dark well. No fill, no numbers.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD, Pause, Defeat",
+   "size_label": "MEASURED by eye, plus or minus 20%. STATED: level badge and health span x 15 to 504 of 1179 px (SCREENS-run Screen 3).",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "plate",
+     "paint_px": [
+      1090,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 1414,
+     "run_ordered_px": 874,
+     "px_per_pt": 6.9,
+     "run_over_widest_use": 0.55,
+     "plain_run": "plain run 874 px; each end cap about 108 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 874 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K29"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (785,45,1625,118)",
+   "exists": "only with fill and numbers",
+   "drawn_pt": {
+    "upright_phone": "about 120 x 20",
+    "sideways_phone": "about 130 x 20",
+    "ipad": "about 200 x 26",
+    "computer_px": "about 300 x 34"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
+  },
+  {
+   "id": "bar.xp.track",
+   "family": "bars",
+   "what": "Experience bar frame: thin iron channel with a diamond at each end.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD",
+   "size_label": "upright STATED (x 10 to 1168 of 1179 px, about 35 px high, SCREENS-run Screen 3); the rest PROPOSAL from the same rule",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "plate",
+     "paint_px": [
+      650,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 8957,
+     "run_ordered_px": 362,
+     "px_per_pt": 11.5,
+     "run_over_widest_use": 0.023,
+     "plain_run": "plain run 362 px; each end cap about 144 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 362 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (785,140,1420,175); Round 6 UI56-1 take 2 top edge",
+   "exists": "only with fill",
+   "drawn_pt": {
+    "upright_phone": "386 x 12",
+    "sideways_phone": "about 836 x 12",
+    "ipad": "about 1008 x 14",
+    "computer_px": "about 1900 x 16"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "bar.boss.track",
+   "family": "bars",
+   "what": "Boss bar frame: heavier iron and gold, blunt end caps, dark well. No notches, no fill.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss fight, Defeat snapshot",
+   "size_label": "width STATED (674 of 1179 px, SCREENS-run Screen 3); heights and other shapes MEASURED by eye, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "plate",
+     "paint_px": [
+      600,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 3583,
+     "run_ordered_px": 366,
+     "px_per_pt": 9.0,
+     "run_over_widest_use": 0.075,
+     "plain_run": "plain run 366 px; each end cap about 117 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 366 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (boss bar); UI57-1_m2 (plain bar)",
+   "exists": "only with fill, notches and a name",
+   "drawn_pt": {
+    "upright_phone": "225 x 16",
+    "sideways_phone": "about 300 x 16",
+    "ipad": "about 420 x 20",
+    "computer_px": "about 760 x 26"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "bar.boss.notch",
+   "family": "bars",
+   "what": "Gold tick that straddles the boss bar at a phase mark. Code places it at 2/3 and 1/3.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD lord fight, Defeat snapshot, Level detail best-lord bar",
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "notch",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      340
+     ],
+     "largest_use_px": 78,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2; UI83-1_m2",
+   "exists": "only on a filled bar",
+   "drawn_pt": {
+    "upright_phone": "about 4 x 22",
+    "sideways_phone": "about 4 x 22",
+    "ipad": "about 5 x 26",
+    "computer_px": "about 6 x 34"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "bar.boss.dread",
+   "family": "bars",
+   "what": "Second outer band for a Dread boss: wider frame with riveted end blocks, empty window for the plain bar.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Dread boss fight",
+   "size_label": "MEASURED by eye on UI57-1_m3, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "band",
+     "kind": "plate",
+     "paint_px": [
+      630,
+      210
+     ],
+     "run_asked_at_6_px_per_pt": 3724,
+     "run_ordered_px": 420,
+     "px_per_pt": 6.1,
+     "run_over_widest_use": 0.122,
+     "plain_run": "plain run 420 px; each end cap about 105 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 420 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m3 (Dread bar)",
+   "exists": "only around a filled bar",
+   "drawn_pt": {
+    "upright_phone": "about 241 x 28",
+    "sideways_phone": "about 316 x 28",
+    "ipad": "about 440 x 34",
+    "computer_px": "about 790 x 44"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "bar.boss.twin",
+   "family": "bars",
+   "what": "Gold diamond divider for the middle of a Twin bar.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Twin boss fight",
+   "size_label": "MEASURED by eye on UI57-1_m7, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "divider",
+     "kind": "fixed",
+     "paint_px": [
+      230,
+      290
+     ],
+     "largest_use_px": 72,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m7 (Twin bar)",
+   "exists": "only on a filled bar",
+   "drawn_pt": {
+    "upright_phone": "about 14 x 24",
+    "sideways_phone": "about 14 x 24",
+    "ipad": "about 18 x 30",
+    "computer_px": "about 24 x 40"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "bar.escape.track",
+   "family": "bars",
+   "what": "Thin Runner escape bar frame: gold line channel with small diamond ends.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD Runner fight",
+   "size_label": "MEASURED by eye on UI57-1_m4, plus or minus 30%; width follows the boss bar (STATED)",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "plate",
+     "paint_px": [
+      600,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 3583,
+     "run_ordered_px": 366,
+     "px_per_pt": 18.0,
+     "run_over_widest_use": 0.037,
+     "plain_run": "plain run 366 px; each end cap about 117 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 366 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI57-1_m4 (escape bar)",
+   "exists": "only with fill",
+   "drawn_pt": {
+    "upright_phone": "225 x 8",
+    "sideways_phone": "about 300 x 8",
+    "ipad": "about 420 x 10",
+    "computer_px": "about 760 x 12"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "bar.groove.track",
+   "family": "bars",
+   "what": "Plain rounded groove: the track for sliders and progress bars.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings sliders, Achievements progress, Level detail",
+   "size_label": "height STATED LR240 (2), LR241 (1); lengths PROPOSAL",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "plate",
+     "paint_px": [
+      540,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 2112,
+     "run_ordered_px": 360,
+     "px_per_pt": 22.5,
+     "run_over_widest_use": 0.049,
+     "plain_run": "plain run 360 px; each end cap about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K29"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (slider); UI79-1_m1 (progress)",
+   "exists": "only with fill and knob",
+   "drawn_pt": {
+    "upright_phone": "up to 240 x 8",
+    "sideways_phone": "up to 240 x 8",
+    "ipad": "up to 320 x 8",
+    "computer_px": "up to 448 x 11"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "timer.flourish",
+   "family": "bars",
+   "what": "Small gold sparkle that sits each side of the run clock on computer. Painted once, mirrored by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD (computer, and iPad if room)",
+   "size_label": "MEASURED by eye on UI65-1_m3, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "flourish",
+     "kind": "fixed",
+     "paint_px": [
+      340,
+      200
+     ],
+     "largest_use_px": 62,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI65-1_m3 beside 07:42",
+   "exists": "only beside numbers",
+   "drawn_pt": {
+    "upright_phone": "not used",
+    "sideways_phone": "not used",
+    "ipad": "about 22 x 14",
+    "computer_px": "about 44 x 26"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "pips",
+   "family": "bars",
+   "what": "Small marks that count: rank diamond, rank star, stage dot, and the square for a rank bought for good on the Upgrades rows. Each as filled and empty.",
+   "states": [
+    {
+     "state": "diamond filled",
+     "how": "painted"
+    },
+    {
+     "state": "diamond empty",
+     "how": "painted"
+    },
+    {
+     "state": "star filled",
+     "how": "painted"
+    },
+    {
+     "state": "star empty",
+     "how": "painted"
+    },
+    {
+     "state": "dot filled",
+     "how": "painted"
+    },
+    {
+     "state": "dot empty",
+     "how": "painted"
+    },
+    {
+     "state": "square filled",
+     "how": "painted"
+    },
+    {
+     "state": "square empty",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up cards, HUD slots, Pause, Stable mutation rows, Chest tiles (diamond, star, dot); Upgrades rows (square); Chill stacks over a foe and under the boss bar (dot)",
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "diamond_filled",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "diamond_empty",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "star_filled",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "star_empty",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "dot_filled",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "dot_empty",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K30"
+    },
+    {
+     "piece": "square_filled",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K15"
+    },
+    {
+     "piece": "square_empty",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 36,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K15"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json pip (304,838,333,868); Round 6 UI58 (diamonds); UI76-1_m1 (dots)",
+   "exists": "exists small (pilot cut, rough)",
+   "drawn_pt": {
+    "upright_phone": "6 to 10",
+    "sideways_phone": "6 to 10",
+    "ipad": "8 to 12",
+    "computer_px": "10 to 16"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "knob.round",
+   "family": "controls",
+   "what": "Round gold knob. One knob serves the slider and the toggle.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings",
+   "size_label": "STATED LR240 (1), (2), LR241 (1). The touch rectangle is the row (toggle) or the groove's length by 48 high (slider).",
+   "pieces": [
+    {
+     "piece": "knob",
+     "kind": "fixed",
+     "paint_px": [
+      180,
+      180
+     ],
+     "largest_use_px": 84,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (slider knob, toggle knob)",
+   "exists": "exists only on a full slider and an On toggle",
+   "drawn_pt": {
+    "upright_phone": "28",
+    "sideways_phone": "28",
+    "ipad": "28",
+    "computer_px": "39"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "toggle.track",
+   "family": "controls",
+   "what": "Toggle pill, blank. Off is dark iron; on is gold-faced. The word On or Off is set by code beside it.",
+   "states": [
+    {
+     "state": "off",
+     "how": "painted"
+    },
+    {
+     "state": "on",
+     "how": "painted"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings (10 on-off rows)",
+   "size_label": "STATED LR240 (1), LR241 (1). The row, 52 or more high, is the touch rectangle.",
+   "pieces": [
+    {
+     "piece": "off",
+     "kind": "fixed",
+     "paint_px": [
+      390,
+      204
+     ],
+     "largest_use_px": 180,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K18"
+    },
+    {
+     "piece": "on",
+     "kind": "fixed",
+     "paint_px": [
+      390,
+      204
+     ],
+     "largest_use_px": 180,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 and UI69-3_m6_c take 2 (On only)",
+   "exists": "On exists with a word inside; Off has never been drawn",
+   "drawn_pt": {
+    "upright_phone": "60 x 32",
+    "sideways_phone": "60 x 32",
+    "ipad": "64 x 34",
+    "computer_px": "84 x 45"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "stepper.plate",
+   "family": "controls",
+   "what": "Value plate for a stepper: iron plate with room for an arrow at each end. Arrows are icons.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "arrow pressed",
+     "how": "by code"
+    },
+    {
+     "state": "arrow at end",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings (12 choice rows), Remap keys",
+   "size_label": "STATED LR240 (3), LR241 (1)",
+   "pieces": [
+    {
+     "piece": "plate",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      236
+     ],
+     "run_asked_at_6_px_per_pt": 1452,
+     "run_ordered_px": 1434,
+     "px_per_pt": 5.4,
+     "run_over_widest_use": 1.105,
+     "plain_run": "plain run 1434 px; each end cap about 70 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1434 px",
+     "run_rule": "met, painted at 5.4 px per pt, not 6, so the run fits one picture",
+     "picture": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (Text size row)",
+   "exists": "only with arrows and a value",
+   "drawn_pt": {
+    "upright_phone": "150 to 220 x 40; each arrow touch 48 x 48",
+    "sideways_phone": "150 to 220 x 40",
+    "ipad": "150 to 220 x 44",
+    "computer_px": "210 to 308 x 56"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "scroll",
+   "family": "controls",
+   "what": "Scroll bar: a thin dark track and a gold thumb (two pieces). No arrow caps. One look on every list that scrolls. On touch it shows the place only; the list is dragged.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "held",
+     "how": "by code"
+    }
+   ],
+   "screens": "every list that scrolls: Settings, Store, Outfitter, Codex, Level detail, Victory damage list, Pause list",
+   "size_label": "STATED LR240 (8) and I11: 6 pt on the phones, 8 pt on the iPad, 12 px on the computer. 12 and not 1.40 times, because with a mouse the bar itself is dragged; on touch the list is dragged and the bar only shows the place. Lengths PROPOSAL.",
+   "pieces": [
+    {
+     "piece": "track",
+     "kind": "upright strip",
+     "paint_px": [
+      180,
+      540
+     ],
+     "run_asked_at_6_px_per_pt": 4243,
+     "run_ordered_px": 360,
+     "px_per_pt": 21.0,
+     "run_over_widest_use": 0.019,
+     "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
+    },
+    {
+     "piece": "thumb",
+     "kind": "upright strip",
+     "paint_px": [
+      180,
+      540
+     ],
+     "run_asked_at_6_px_per_pt": 2121,
+     "run_ordered_px": 360,
+     "px_per_pt": 21.0,
+     "run_over_widest_use": 0.037,
+     "plain_run": "plain run 360 px, top to bottom; each end about 90 px",
+     "way": 3,
+     "made": "G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept",
+     "cutter_delivers": "two end caps that match and 360 px of plain run, from which code reads the cross-section",
+     "run_rule": "G22 way 3",
+     "picture": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-2_m6 take 2 (no caps)",
+   "exists": "exists without words; the Store picture's arrow caps are retired (LR240 (8))",
+   "drawn_pt": {
+    "upright_phone": "6 pt wide",
+    "sideways_phone": "6 pt wide",
+    "ipad": "8 pt wide",
+    "computer_px": "12 px wide"
+   },
+   "how_cut": "scaled whole to its width; the ends keep their shape; nothing is stretched. G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `floor.iron` multiplied in at low strength; the painted end caps are kept; G22 way 3: the run is laid by code from the piece's own cross-section (the median colour of each row of its painted plain run), with the grain of `fill.goldleaf` multiplied in at low strength; the painted end caps are kept"
+  },
+  {
+   "id": "field.text",
+   "family": "controls",
+   "what": "Text box: a thin gold line border, hollow. The sunk dark well is `floor.iron` cropped in behind it, darkened with an inner shadow by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    },
+    {
+     "state": "error",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings Save (Import paste box, Export code box)",
+   "size_label": "STATED LR240 (7), LR241 (1); widths PROPOSAL",
+   "pieces": [
+    {
+     "piece": "field",
+     "kind": "hollow border",
+     "paint_px": [
+      900,
+      320
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      780,
+      200
+     ],
+     "run_asked_at_6_px_per_pt": [
+      3036,
+      1188
+     ],
+     "px_per_pt": 6.0,
+     "repeats": [
+      3.5,
+      5.4
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 780 px long, plain side edges 200 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.5 times (top and bottom) and 5.4 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 780 px (top, bottom) and 200 px (sides)",
+     "picture": "K14"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI69-3_m7 (import code box); Round 5 UI34-1 m2",
+   "exists": "only with text",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 52 or more",
+    "sideways_phone": "up to 400 x 52 or more",
+    "ipad": "up to 480 x 52 or more",
+    "computer_px": "up to 672 x 73 or more"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "pill.dark",
+   "family": "pills",
+   "what": "Dark pill with a gold line: holds an icon and a number or a short count.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD gold and kills, Main menu coins, Store balance, Level-up 1 of 3, World map 3/10, Codex counts, Chest +150",
+   "size_label": "widths STATED (gold pill 214 px, kill pill 184 px of 1179, SCREENS-run Screen 3); heights MEASURED by eye",
+   "pieces": [
+    {
+     "piece": "pill",
+     "kind": "plate",
+     "paint_px": [
+      1130,
+      190
+     ],
+     "run_asked_at_6_px_per_pt": 943,
+     "run_ordered_px": 947,
+     "px_per_pt": 5.9,
+     "run_over_widest_use": 1.121,
+     "plain_run": "plain run 947 px; each end cap about 91 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 947 px",
+     "run_rule": "met",
+     "picture": "K30"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (1150,780,1388,865)",
+   "exists": "only with a coin and number",
+   "drawn_pt": {
+    "upright_phone": "61 to 120 x 28",
+    "sideways_phone": "61 to 120 x 28",
+    "ipad": "up to 140 x 32",
+    "computer_px": "up to 200 x 40"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "badge",
+   "family": "pills",
+   "what": "Small label tab on a card. Two looks: dark iron (Weapon, Relic) and gold (New, Mutation, Evolve Ready, Found, Supplies, Evolution, Fusion, Equipped, Owned). Its word grows with Text size, and the plate with it.",
+   "states": [
+    {
+     "state": "iron",
+     "how": "painted"
+    },
+    {
+     "state": "gold",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up, Chest, Evolution choice, Store, Stable, Loadout, Main menu (New)",
+   "size_label": "Heights at the three Text sizes STATED L2 and the lead's 3:06 AM mail (20, 25, 30 pt on the phones; the iPad and the computer in proportion). Widths MEASURED by eye on UI58, plus or minus 20%. The computer figures shown are the version 1 by-eye ones; the run check uses the larger 1.40 times the iPad's: 34, 43, 51 px. MEASURED by script: At 150% the badge is 30 pt high on the phones (90 px at 3x), 36 pt on the iPad (72 px at 2x) and 51 px on the computer. The piece is painted 180 px high: 2.0 times its largest use on a screen, so it is never scaled up. The plate grows whole with its word, so its shape stays the same or gets shorter for its height; the widest use stays 6.0 heights long and the painted run is 1196 px, 6.64 heights: run over widest use 1.107, the 10% spare kept. One figure falls: px per pt of the largest drawn size goes from 7.4 at 100% to 4.9 at 150%, under the `about 6` of LR238 (4). The script's own rule, run on the 150% size, would ask 1576 x 212 px (5.8 px per pt, the most one picture holds): a paint size change, so it is not made here (the lead's 2:05 AM mail) and is put to the lead in section 7.",
+   "pieces": [
+    {
+     "piece": "iron",
+     "kind": "plate",
+     "paint_px": [
+      1340,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 924,
+     "run_ordered_px": 1196,
+     "px_per_pt": 7.4,
+     "run_over_widest_use": 1.107,
+     "plain_run": "plain run 1196 px; each end cap about 72 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1196 px",
+     "run_rule": "met",
+     "picture": "K30"
+    },
+    {
+     "piece": "gold",
+     "kind": "plate",
+     "paint_px": [
+      1340,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 924,
+     "run_ordered_px": 1196,
+     "px_per_pt": 7.4,
+     "run_over_widest_use": 1.107,
+     "plain_run": "plain run 1196 px; each end cap about 72 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1196 px",
+     "run_rule": "met",
+     "picture": "K30"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 parchment card tab inside (790,490,1110,880); Round 6 UI58-1_m1",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "44 to 120 x 20 at Text size 100%, 25 high at 125%, 30 high at 150% (the width grows in step, to 180 at most)",
+    "sideways_phone": "44 to 120 x 20 at Text size 100%, 25 high at 125%, 30 high at 150% (the width grows in step, to 180 at most)",
+    "ipad": "52 to 140 x 24 at 100%, 30 high at 125%, 36 high at 150% (width to 210 at most)",
+    "computer_px": "56 to 160 x 28 at 100%, 35 high at 125%, 42 high at 150% (width to 240 at most)"
+   },
+   "text_size": {
+    "grows_with_text_size": true,
+    "text_pt": [
+     12,
+     15,
+     18
+    ],
+    "percent": [
+     100,
+     125,
+     150
+    ],
+    "height_pt": {
+     "upright_phone": [
+      20,
+      25,
+      30
+     ],
+     "sideways_phone": [
+      20,
+      25,
+      30
+     ],
+     "ipad": [
+      24,
+      30,
+      36
+     ],
+     "computer_px_used_for_the_check": [
+      34,
+      43,
+      51
+     ]
+    },
+    "largest_use_on_a_screen_px": 90,
+    "painted_height_px": 180,
+    "painted_over_largest_use": 2.0,
+    "run_over_widest_use_at_150": 1.107,
+    "px_per_pt_of_largest_drawn_size_at_100": 7.4,
+    "px_per_pt_of_largest_drawn_size_at_150": 4.9,
+    "paint_size_6_px_per_pt_at_150_would_ask": [
+     1576,
+     212
+    ]
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "ribbon.red",
+   "family": "ribbons",
+   "what": "Red cloth ribbon with forked tails, for the line under a big title.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Victory",
+   "size_label": "MEASURED by eye on UI62-1, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "ribbon",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      202
+     ],
+     "run_asked_at_6_px_per_pt": 3432,
+     "run_ordered_px": 1301,
+     "px_per_pt": 3.9,
+     "run_over_widest_use": 0.552,
+     "plain_run": "plain run 1301 px; each end cap about 137 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1301 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K19"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI62-1 under the title",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 329 x 40",
+    "sideways_phone": "up to 420 x 36",
+    "ipad": "up to 520 x 52",
+    "computer_px": "up to 600 x 64"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
+  },
+  {
+   "id": "plate.pointed",
+   "family": "pills",
+   "what": "Name plate with pointed ends: boss name, phase tag, item name, One health for both.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss fight, Chest tiles, Store item name, Stable name, Evolution",
+   "size_label": "widths STATED (351 px growing to 674 px of 1179, SCREENS-run Screen 3); heights MEASURED by eye",
+   "pieces": [
+    {
+     "piece": "plate",
+     "kind": "plate",
+     "paint_px": [
+      600,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 3583,
+     "run_ordered_px": 402,
+     "px_per_pt": 6.0,
+     "run_over_widest_use": 0.123,
+     "plain_run": "plain run 402 px; each end cap about 99 px",
+     "way": 2,
+     "made": "G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept",
+     "cutter_delivers": "two end caps that match and 402 px of plain run with its rim lines, from which code reads the rim lines and the tone of the face",
+     "run_rule": "G22 way 2",
+     "picture": "K29"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (boss name plate, Phase 1 of 3 tag); UI17-1 box (1415,130,1620,186)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "117 to 225 x 26; phase tag about 100 x 20",
+    "sideways_phone": "117 to 300 x 26",
+    "ipad": "up to 420 x 30",
+    "computer_px": "up to 760 x 36"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 2: the face is cropped from `floor.iron`, matched by code to the tone of the piece's own face; the end caps and the rim lines are kept"
+  },
+  {
+   "id": "ribbon.caption",
+   "family": "ribbons",
+   "what": "Iron ribbon with gold trim, one or two lines, hollow; `floor.iron` is cropped in behind it. The game's only passing notice.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Teaching captions, Found-weapon banner, Level clear, boss got away, chest guide plate, pick-mode lines, helper lines",
+   "size_label": "Height STATED F12: at least 36 pt, and it grows to keep 8 pt above and below its words (two lines, or a larger text size); this replaces LR314's 36 pt for one line or two. Computer 1.40 times (LR241 (1)). Widths PROPOSAL (MEASURED by eye on UI86-3_m2 and UI64-1_m2). MEASURED by arithmetic: two lines of 12 pt at 1.2 need 44.8 pt; at text size 150% they need 59.2 pt, inside the 72 pt side edge the run figure rests on. Round 6 entry UI86-1: one common iron ribbon for all seven (STATED).",
+   "pieces": [
+    {
+     "piece": "ribbon",
+     "kind": "hollow border",
+     "paint_px": [
+      1300,
+      300
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      1180,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": [
+      3538,
+      317
+     ],
+     "px_per_pt": 5.0,
+     "repeats": [
+      2.3,
+      1.3
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 1180 px long, plain side edges 180 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.3 times (top and bottom) and 1.3 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1180 px (top, bottom) and 180 px (sides)",
+     "picture": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI86-3_m2 (Hits can leave pools...); UI64-1_m2 found banner; UI85-3_m1_c",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 36 or more",
+    "sideways_phone": "up to 520 x 36 or more",
+    "ipad": "up to 560 x 36 or more",
+    "computer_px": "up to 720 x 50 or more"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "banner.danger",
+   "family": "ribbons",
+   "what": "Boss warning banner: danger-red plate with chevron ends. Also the Escaping plate.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD boss warning (Boss, Giant, Dread boss, Runner, Lord), Runner Escaping",
+   "size_label": "MEASURED by eye on Round 5 UI29-3 and UI57-1_m6, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "banner",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      255
+     ],
+     "run_asked_at_6_px_per_pt": 3960,
+     "run_ordered_px": 1305,
+     "px_per_pt": 3.4,
+     "run_over_widest_use": 0.551,
+     "plain_run": "plain run 1305 px; each end cap about 135 px",
+     "way": 1,
+     "made": "G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle",
+     "cutter_delivers": "two end caps that match and a plain run of 1305 px (0.55 of the widest use; half is needed)",
+     "run_rule": "G22 way 1",
+     "picture": "K19"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 5 UI29-3 (GIANT BOAR RAIDER); Round 6 UI57-1_m6 (Escaping)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 361 x 64",
+    "sideways_phone": "up to 520 x 56",
+    "ipad": "up to 600 x 76",
+    "computer_px": "up to 800 x 96"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. G22 way 1: the centre is the painted run and its mirror image, joined at the piece's middle"
+  },
+  {
+   "id": "plaque.land",
+   "family": "pills",
+   "what": "Land name plaque on the world map.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    },
+    {
+     "state": "selected",
+     "how": "by code"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "World map (8 lands)",
+   "size_label": "52 pt STATED LR223 (tapped row), LR241 (1); widths PROPOSAL",
+   "pieces": [
+    {
+     "piece": "plaque",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      268
+     ],
+     "run_asked_at_6_px_per_pt": 1584,
+     "run_ordered_px": 1361,
+     "px_per_pt": 5.1,
+     "run_over_widest_use": 1.1,
+     "plain_run": "plain run 1361 px; each end cap about 107 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1361 px",
+     "run_rule": "met, painted at 5.1 px per pt, not 6, so the run fits one picture",
+     "picture": "K29"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI70-1 and UI70-3",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "120 or more x 52",
+    "sideways_phone": "120 or more x 52",
+    "ipad": "140 or more x 52",
+    "computer_px": "168 or more x 73"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "frame.ready",
+   "family": "pills",
+   "what": "Gold double frame with a corner star that sits over a slot when its item can evolve.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "HUD slots, Pause, Level-up tray",
+   "size_label": "STATED: on phones Ready is a gold double frame and corner star, the word only on computer and iPad (SCREENS-run Screen 3)",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "fixed",
+     "paint_px": [
+      400,
+      400
+     ],
+     "largest_use_px": 192,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI56-1 take 2 (slot with Ready)",
+   "exists": "only over a filled slot",
+   "drawn_pt": {
+    "upright_phone": "24 to 64, as the slot",
+    "sideways_phone": "24 to 64",
+    "ipad": "28 to 72",
+    "computer_px": "36 to 80"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "bubble.count",
+   "family": "pills",
+   "what": "Small round counter plate (tool charges, a count on an icon).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up tools, Chest Redraw, the waiting-cards count",
+   "size_label": "MEASURED by eye on UI58, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "bubble",
+     "kind": "fixed",
+     "paint_px": [
+      230,
+      230
+     ],
+     "largest_use_px": 66,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K09"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI58-3_m1 tool counters",
+   "exists": "only with a number",
+   "drawn_pt": {
+    "upright_phone": "18 to 22",
+    "sideways_phone": "18 to 22",
+    "ipad": "22 to 26",
+    "computer_px": "24 to 28"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "card.frame.default",
+   "family": "cards",
+   "what": "The standard level-up card border (the default Card Frame). One border serves the tall card and the wide row card.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "dimmed",
+     "how": "by code"
+    },
+    {
+     "state": "held",
+     "how": "by code"
+    }
+   ],
+   "screens": "Level-up, Chest (as item card), Pause card view, Codex Armoury",
+   "size_label": "MEASURED by eye on UI58-3_m1, UI58-4_m1, UI58-1_m1, plus or minus 20%. STATED: all cards wear one frame; kind shows in badges (LR8, SCREENS-run line 81).",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K06"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (790,490,1110,880)",
+   "exists": "only with art and words",
+   "drawn_pt": {
+    "upright_phone": "361 x 112 to 140 (row card)",
+    "sideways_phone": "about 250 x 300",
+    "ipad": "about 300 x 480",
+    "computer_px": "about 340 x 520"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "card.frame.dark",
+   "family": "cards",
+   "what": "Dark card and tile border: iron with a gold line. Serves relic cards, choice cards, Store stock cards, chest tiles, mount tiles, Bestiary and Armoury tiles. A locked one is darkened with the padlock and can still be selected (LR243 (1)).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "by code"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    },
+    {
+     "state": "owned",
+     "how": "by code"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Level-up (relic), Evolution choice, Store, Chest, Loadout, Stable, Codex, Codex entry portrait",
+   "size_label": "PROPOSAL",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      600,
+      600
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2224,
+      2224
+     ],
+     "px_per_pt": 5.0,
+     "repeats": [
+      2.8,
+      2.8
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.8 times (top and bottom) and 2.8 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
+     "picture": "K07"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (1150,545,1612,705); Round 6 UI75-1_m1 stock card",
+   "exists": "only with art and words",
+   "drawn_pt": {
+    "upright_phone": "any, 96 x 96 or more",
+    "sideways_phone": "any",
+    "ipad": "any",
+    "computer_px": "any"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "card.frame.gold",
+   "family": "cards",
+   "what": "Gold card border for the one card that leads a screen (Resume card).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Main menu Resume card, Resume panel",
+   "size_label": "MEASURED by eye on UI68-3_m1_c and UI82-1_m1_c, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      600,
+      600
+     ],
+     "run_asked_at_6_px_per_pt": [
+      3247,
+      1135
+     ],
+     "px_per_pt": 4.3,
+     "repeats": [
+      3.5,
+      1.2
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 600 px long, plain side edges 600 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.5 times (top and bottom) and 1.2 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 600 px (top, bottom) and 600 px (sides)",
+     "picture": "K07"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI82-1_m1_c; UI68-3_m1_c",
+   "exists": "only with art and words",
+   "drawn_pt": {
+    "upright_phone": "361 x 96 to 160",
+    "sideways_phone": "up to 400 x 120",
+    "ipad": "up to 520 x 200",
+    "computer_px": "up to 640 x 220"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "card.frame.evolved",
+   "family": "cards",
+   "what": "Evolved-form card border: red and gold, ornate, with a socket for the seal. The moving glow is an effect, not this part.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Evolution and Fusion result, Chest (evolved item)",
+   "size_label": "MEASURED by eye on UI59-1_m4, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "frame",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 96,
+     "edge_run_px": [
+      528,
+      528
+     ],
+     "run_asked_at_6_px_per_pt": [
+      1927,
+      2587
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 96 px; plain top and bottom edges 528 px long, plain side edges 528 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 528 px (top, bottom) and 528 px (sides)",
+     "picture": "K20"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI59-1_m4",
+   "exists": "only with art and words",
+   "drawn_pt": {
+    "upright_phone": "about 300 x 360",
+    "sideways_phone": "about 240 x 280",
+    "ipad": "about 340 x 440",
+    "computer_px": "about 380 x 480"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "card.frame.cosmetic",
+   "family": "cards_cosmetic",
+   "what": "The six bought Card Frames (Store tab Card Frames): six pieces, one frame each. Same cut as the default frame so any card can wear any of them.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "dimmed",
+     "how": "by code"
+    },
+    {
+     "state": "held",
+     "how": "by code"
+    }
+   ],
+   "screens": "Level-up, Store (Card Frames tab), Pause card view",
+   "size_label": "STATED: six cosmetic borders (SHEETS-PLAN CO7); their names and colours UNKNOWN (not read)",
+   "pieces": [
+    {
+     "piece": "frame_1",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K21"
+    },
+    {
+     "piece": "frame_2",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K21"
+    },
+    {
+     "piece": "frame_3",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K22"
+    },
+    {
+     "piece": "frame_4",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K22"
+    },
+    {
+     "piece": "frame_5",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K23"
+    },
+    {
+     "piece": "frame_6",
+     "kind": "hollow border",
+     "paint_px": [
+      720,
+      720
+     ],
+     "corner_px": 64,
+     "edge_run_px": [
+      592,
+      592
+     ],
+     "run_asked_at_6_px_per_pt": [
+      2171,
+      2957
+     ],
+     "px_per_pt": 4.0,
+     "repeats": [
+      2.2,
+      3.0
+     ],
+     "plain_run": "corners about 64 px; plain top and bottom edges 592 px long, plain side edges 592 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 2.2 times (top and bottom) and 3.0 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 592 px (top, bottom) and 592 px (sides)",
+     "picture": "K23"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 3 CO7 clean sheet (1672 x 941), not opened by me",
+   "exists": "drawn as whole cards on one Round 3 sheet; no blank border exists",
+   "drawn_pt": {
+    "upright_phone": "as card.frame.default",
+    "sideways_phone": "as card.frame.default",
+    "ipad": "as card.frame.default",
+    "computer_px": "as card.frame.default"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "slot",
+   "family": "cards",
+   "what": "Item slot: dark square with a thin iron and gold edge, empty.",
+   "states": [
+    {
+     "state": "empty",
+     "how": "painted"
+    },
+    {
+     "state": "filled",
+     "how": "by code"
+    },
+    {
+     "state": "ready",
+     "how": "by code"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    }
+   ],
+   "screens": "HUD (6 + 6), Pause, Level-up tray, Resume trays, Defeat, Victory, Resume card (empty slot at low opacity)",
+   "size_label": "HUD 24 pt STATED (about 73 px of 1179, SCREENS-run Screen 3); Pause MEASURED by the pilot (144 x 136 px on an 852 px source)",
+   "pieces": [
+    {
+     "piece": "slot",
+     "kind": "fixed",
+     "paint_px": [
+      400,
+      400
+     ],
+     "largest_use_px": 192,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "UI17-1 box (792,208,910,325); pilot slot (115,783,259,919)",
+   "exists": "only with an item in it (pilot patched one)",
+   "drawn_pt": {
+    "upright_phone": "24 HUD; up to 64 in Pause",
+    "sideways_phone": "24 HUD; up to 56",
+    "ipad": "28 HUD; up to 72",
+    "computer_px": "36 HUD; up to 80"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "well.art",
+   "family": "cards",
+   "what": "Sunk square that holds a card's picture.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Level-up cards, Store cards, Upgrades rows, Achievements rows",
+   "size_label": "MEASURED by eye on UI58, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "well",
+     "kind": "fixed",
+     "paint_px": [
+      580,
+      580
+     ],
+     "largest_use_px": 288,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K08"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI58-3_m1 (dark iron square on each card)",
+   "exists": "only with art",
+   "drawn_pt": {
+    "upright_phone": "48 to 96",
+    "sideways_phone": "48 to 96",
+    "ipad": "64 to 140",
+    "computer_px": "64 to 160"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "plate.row",
+   "family": "cards",
+   "what": "Row border for lists: setting row, stat row, damage row, upgrade row, achievement row, boss row. Hollow; `floor.iron` is cropped in behind it.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "selected",
+     "how": "by code"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "disabled",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Settings, Pause, Victory, Defeat, Upgrades, Loadout, Codex, Level detail, storage banner, extra-tab notice",
+   "size_label": "52 pt floor STATED LR223 (tapped row); computer STATED LR241 (1); widths PROPOSAL",
+   "pieces": [
+    {
+     "piece": "row",
+     "kind": "hollow border",
+     "paint_px": [
+      1200,
+      340
+     ],
+     "corner_px": 60,
+     "edge_run_px": [
+      1080,
+      220
+     ],
+     "run_asked_at_6_px_per_pt": [
+      4092,
+      396
+     ],
+     "px_per_pt": 6.0,
+     "repeats": [
+      3.4,
+      1.6
+     ],
+     "plain_run": "corners about 60 px; plain top and bottom edges 1080 px long, plain side edges 220 px long; the middle is key colour",
+     "way": 4,
+     "made": "G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen",
+     "run_rule": "G22 way 4: an edge is mirrored and repeated up to 3.4 times (top and bottom) and 1.6 times (sides) on the largest use",
+     "cutter_delivers": "four corners that match and four straight plain edges: 1080 px (top, bottom) and 220 px (sides)",
+     "picture": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json row_plate (90,764,733,936); Round 6 UI69-3_m6_c take 2",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "361 x 52 to 80",
+    "sideways_phone": "up to 500 x 52",
+    "ipad": "up to 640 x 52 to 80",
+    "computer_px": "up to 896 x 73 to 112"
+   },
+   "how_cut": "hollow border: the corners keep their shape; the floor is cropped in behind. G22 way 4: each straight edge is the painted run, mirrored and repeated; proved on the pilot's panel (K01); the edges go to way 3 if a repeat can be seen"
+  },
+  {
+   "id": "plate.stat",
+   "family": "cards",
+   "what": "Stat plate with shaped ends: a short plate that holds an icon and a number.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Pause stats, Victory stat tiles, Defeat",
+   "size_label": "upright MEASURED by the pilot (678 x 115 px on an 852 px source); the rest PROPOSAL",
+   "pieces": [
+    {
+     "piece": "plate",
+     "kind": "plate",
+     "paint_px": [
+      1576,
+      180
+     ],
+     "run_asked_at_6_px_per_pt": 2772,
+     "run_ordered_px": 1460,
+     "px_per_pt": 3.0,
+     "run_over_widest_use": 1.081,
+     "plain_run": "plain run 1460 px; each end cap about 57 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 1460 px",
+     "run_rule": "run covers the widest use with 8.1% to spare, not the 10% asked (the 180 px floor and the picture's width leave no more)",
+     "spare_percent": 8.1,
+     "picture": "K09"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "pilot parts.json stat_plate (88,513,766,628)",
+   "exists": "only with words",
+   "drawn_pt": {
+    "upright_phone": "up to 313 x 53",
+    "sideways_phone": "up to 360 x 48",
+    "ipad": "up to 420 x 60",
+    "computer_px": "up to 520 x 72"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "ring.medallion",
+   "family": "cards",
+   "what": "Round gold frame, empty: holds the Store preview picture and the achievement medals.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "by code"
+    }
+   ],
+   "screens": "Store preview, Achievements, Stable",
+   "size_label": "MEASURED by eye on UI75-1_m1 and UI79-1_m1, plus or minus 20%",
+   "pieces": [
+    {
+     "piece": "ring",
+     "kind": "fixed",
+     "paint_px": [
+      900,
+      900
+     ],
+     "largest_use_px": 480,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K31"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI75-1_m1 preview; UI79-1_m1 medals",
+   "exists": "only with art",
+   "drawn_pt": {
+    "upright_phone": "44 to 160",
+    "sideways_phone": "44 to 140",
+    "ipad": "56 to 220",
+    "computer_px": "56 to 260"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "node",
+   "family": "map",
+   "what": "Level node on a land view, blank face. Four looks: cleared (red wax), current (gold), open (iron and gold), locked (dark iron).",
+   "states": [
+    {
+     "state": "cleared",
+     "how": "painted"
+    },
+    {
+     "state": "current",
+     "how": "painted"
+    },
+    {
+     "state": "open",
+     "how": "painted"
+    },
+    {
+     "state": "locked",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "focused",
+     "how": "by code"
+    }
+   ],
+   "screens": "Land view (80 levels over 8 lands)",
+   "size_label": "52 to 56 pt on the phones STATED F12 (LR312); F12 names the phones only, so the iPad and the computer figures are as before, MEASURED by eye on UI71-3_m1_c, plus or minus 20%. Touch floor 48 pt STATED LR223.",
+   "pieces": [
+    {
+     "piece": "cleared",
+     "kind": "fixed",
+     "paint_px": [
+      340,
+      340
+     ],
+     "largest_use_px": 168,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
+    },
+    {
+     "piece": "current",
+     "kind": "fixed",
+     "paint_px": [
+      340,
+      340
+     ],
+     "largest_use_px": 168,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
+    },
+    {
+     "piece": "open",
+     "kind": "fixed",
+     "paint_px": [
+      340,
+      340
+     ],
+     "largest_use_px": 168,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
+    },
+    {
+     "piece": "locked",
+     "kind": "fixed",
+     "paint_px": [
+      340,
+      340
+     ],
+     "largest_use_px": 168,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K24"
+    }
+   ],
+   "key_colour": "green #00FF00",
+   "look": "Round 6 UI71-1_m2; UI71-3_m1_c; UI81-3_m2_c",
+   "exists": "only with numbers, ticks and padlocks",
+   "drawn_pt": {
+    "upright_phone": "52 to 56",
+    "sideways_phone": "52 to 56",
+    "ipad": "52 to 64",
+    "computer_px": "67 to 90"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "node.badge",
+   "family": "map",
+   "what": "Small round plate that hangs on a node and holds one mark (found weapon, lord crown, boss).",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "Land view, Achievements rows (dye swatch)",
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "badge",
+     "kind": "fixed",
+     "paint_px": [
+      230,
+      230
+     ],
+     "largest_use_px": 66,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K03"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI71-1_m2 beside the nodes",
+   "exists": "only with a mark",
+   "drawn_pt": {
+    "upright_phone": "18 to 22",
+    "sideways_phone": "18 to 22",
+    "ipad": "22 to 26",
+    "computer_px": "24 to 30"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "path.dash",
+   "family": "map",
+   "what": "One dash of the dotted road between nodes, painted once in gold (travelled). The road ahead is the same dash with its colour taken down and darkened by code. Code lays dashes along the road.",
+   "states": [
+    {
+     "state": "travelled",
+     "how": "painted"
+    },
+    {
+     "state": "ahead",
+     "how": "by code"
+    }
+   ],
+   "screens": "Land view",
+   "size_label": "MEASURED by eye, plus or minus 30%",
+   "pieces": [
+    {
+     "piece": "travelled",
+     "kind": "fixed",
+     "paint_px": [
+      240,
+      180
+     ],
+     "largest_use_px": 30,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K18"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "Round 6 UI71-1_m2 dashed path",
+   "exists": "only painted into the land view",
+   "drawn_pt": {
+    "upright_phone": "about 10 x 4 each",
+    "sideways_phone": "about 10 x 4 each",
+    "ipad": "about 10 x 4 each",
+    "computer_px": "about 14 x 5 each"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.round",
+   "family": "glyphs",
+   "what": "Round controller face-button cap, blank. Letter or shape set by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      300,
+      300
+     ],
+     "largest_use_px": 84,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.bumper",
+   "family": "glyphs",
+   "what": "Bumper cap (LB, RB, L1, R1, L, R), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      440,
+      250
+     ],
+     "largest_use_px": 126,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.trigger",
+   "family": "glyphs",
+   "what": "Trigger cap (LT, RT, L2, R2, ZL, ZR), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      320,
+      380
+     ],
+     "largest_use_px": 100,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.small",
+   "family": "glyphs",
+   "what": "Small oval cap (Menu, Options, +), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      320,
+      220
+     ],
+     "largest_use_px": 100,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.stick",
+   "family": "glyphs",
+   "what": "Stick-top cap (left stick, right stick), blank; direction arrows by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      320,
+      320
+     ],
+     "largest_use_px": 84,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "cap.dpad",
+   "family": "glyphs",
+   "what": "D-pad cross, blank; the lit arm is tinted by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      320,
+      320
+     ],
+     "largest_use_px": 84,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "key.square",
+   "family": "glyphs",
+   "what": "Keyboard key cap, square, blank. Letter set by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    },
+    {
+     "state": "empty",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "fixed",
+     "paint_px": [
+      300,
+      300
+     ],
+     "largest_use_px": 84,
+     "plain_run": "none needed: scaled whole",
+     "run_rule": "met: nothing stretches",
+     "way": 0,
+     "made": "scaled whole",
+     "cutter_delivers": "the whole piece",
+     "picture": "K26"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "fixed piece, scaled whole"
+  },
+  {
+   "id": "key.wide",
+   "family": "glyphs",
+   "what": "Keyboard key cap, wide (Enter, Space, Esc, Tab, PageUp), blank.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    },
+    {
+     "state": "pressed",
+     "how": "by code"
+    },
+    {
+     "state": "listening",
+     "how": "by code"
+    },
+    {
+     "state": "empty",
+     "how": "by code"
+    }
+   ],
+   "screens": "button prompts on every screen (computer, iPad with a controller or keys), Settings Remap keys",
+   "size_label": "PROPOSAL. STATED: the glyphs show the device's own button names (GAME-PLAN-text line 647).",
+   "pieces": [
+    {
+     "piece": "cap",
+     "kind": "plate",
+     "paint_px": [
+      720,
+      190
+     ],
+     "run_asked_at_6_px_per_pt": 634,
+     "run_ordered_px": 644,
+     "px_per_pt": 5.9,
+     "run_over_widest_use": 1.13,
+     "plain_run": "plain run 644 px; each end cap about 38 px",
+     "way": 0,
+     "made": "own run: the centre is cropped from the piece's painted plain run",
+     "cutter_delivers": "two end caps that match and a plain run of 644 px",
+     "run_rule": "met",
+     "picture": "K17"
+    }
+   ],
+   "key_colour": "magenta #FF00FF",
+   "look": "none: no opened picture shows a button prompt",
+   "exists": "never drawn",
+   "drawn_pt": {
+    "upright_phone": "20 to 28 high",
+    "sideways_phone": "20 to 28 high",
+    "ipad": "24 to 32 high",
+    "computer_px": "24 to 40 high"
+   },
+   "how_cut": "scaled whole to its height; the end caps keep their shape; nothing is stretched. Own run: the centre is cropped from the piece's painted plain run"
+  },
+  {
+   "id": "fill.goldleaf",
+   "family": "floors",
+   "what": "Plain gold-leaf field. Tried once as the fill of the big gold words (LEVEL UP, TREASURE, EVOLUTION, VICTORY, DEFEAT, PAUSED), which are set in the typeface by code.",
+   "states": [
+    {
+     "state": "normal",
+     "how": "painted"
+    }
+   ],
+   "screens": "big gold words on Level-up, Chest, Evolution, Victory, Defeat, Pause (a trial: the lead keeps it or the three-layer colour ramp, by eye)",
+   "size_label": "STATED LR246 (2)",
+   "pieces": [
+    {
+     "piece": "field",
+     "kind": "floor",
+     "paint_px": [
+      1536,
+      1024
+     ],
+     "plain_run": "the whole picture is plain field",
+     "run_rule": "met: cropped, never stretched",
+     "way": 0,
+     "made": "cropped by code",
+     "cutter_delivers": "the whole picture, checked for even light and no objects",
+     "picture": "K28"
+    }
+   ],
+   "key_colour": "none (painted edge to edge)",
+   "look": "UI17-1 gold button face, box (157,361,650,468), without its rivets and rim",
+   "exists": "never drawn alone",
+   "drawn_pt": {
+    "upright_phone": "cropped to the letters",
+    "sideways_phone": "cropped to the letters",
+    "ipad": "cropped to the letters",
+    "computer_px": "cropped to the letters"
+   },
+   "how_cut": "cropped by code, never stretched or tiled"
+  }
+ ],
+ "built_from_parts": [
+  {
+   "thing": "Slider",
+   "built_from": "`bar.groove.track` + the gold fill by code + `knob.round`",
+   "note": "8 slider rows (STATED GAME-PLAN-settings). Groove 8 high, knob 28; the touch rectangle is the groove's length by 48 high (LR240 (2)). The value is text by code."
+  },
+  {
+   "thing": "Toggle",
+   "built_from": "`toggle.track` (off, on) + `knob.round`",
+   "note": "10 on-off rows (STATED). 60 x 32, iPad 64 x 34. The knob moves and the word On or Off sits beside the pill; the whole row is the touch rectangle (LR240 (1), LR239 (5))."
+  },
+  {
+   "thing": "Stepper",
+   "built_from": "`stepper.plate` + the `step left` and `step right` icons",
+   "note": "12 choice rows (STATED). Each arrow has a 48 x 48 touch rectangle. An arrow at the end of the range is disabled by code (LR240 (3))."
+  },
+  {
+   "thing": "Back",
+   "built_from": "`button.iconbox` + the `left arrow` icon",
+   "note": "At the left end of the header bar of every view that replaces the whole screen. 48 x 48 pt, 67 x 67 px on the computer. No word (LR242 (1))."
+  },
+  {
+   "thing": "Close",
+   "built_from": "`button.iconbox` + the `X` icon",
+   "note": "At the top right of every panel that asks no question. Drawn 40 x 40, touch 48 x 48 (LR242 (2), LR240 (5)). A prompt has two worded buttons and no arrow or X (LR242 (3))."
+  },
+  {
+   "thing": "Confirm prompt",
+   "built_from": "`panel.frame` + `floor.iron` + two worded buttons",
+   "note": "Main: `button.gold`. Second: `button.iron`. Delete save step two: `button.danger`. End the run and Restart: `button.warn`. The dim layer behind is by code."
+  },
+  {
+   "thing": "Lock tip",
+   "built_from": "`tooltip` (plate and pointer) + the `padlock` icon",
+   "note": "Only where the screen has no detail area: lands on the World map, levels on the Land view, rows of the Main menu. The pointer faces the locked thing. No dim, no button (LR243 (3))."
+  },
+  {
+   "thing": "Settings group picker",
+   "built_from": "`tab` (unselected, selected)",
+   "note": "Three by two on the upright phone, one row of six on the sideways phone, a rail on the iPad and the computer. The label is always a word (LR244 (2), (3)). The selected plate has no rivets; the label stands 16 pt or more from the plate's left and right edges in both states; selecting never changes a tab's width or moves its label; a row that cannot give that becomes a grid of fewer columns with equal cells (L15)."
+  },
+  {
+   "thing": "Level-up tools and chest tools",
+   "built_from": "`button.iron` + an icon + `bubble.count`",
+   "note": "Reroll, Hold, Banish, Skip; Redraw, Skip. 52 high, two by two on the upright phone. Used up is the disabled look by code (LR240 (9)). The icon sits before the word; Retry carries its icon the same way (I2)."
+  },
+  {
+   "thing": "Storage banner and the extra-tab notice",
+   "built_from": "`plate.row` + the `warning` icon + two `button.small.iron`",
+   "note": "Retry save and Export code; Take over. The words sit above the buttons on the upright phone. It stays up; it is not a passing notice (G9)."
+  },
+  {
+   "thing": "Passing notice",
+   "built_from": "`ribbon.caption`",
+   "note": "Teaching captions, the found-weapon banner, Level clear, `{boss} got away.`. The plan has no toast."
+  },
+  {
+   "thing": "Level badge",
+   "built_from": "`seal` + `pill.dark`",
+   "note": "The number is text by code."
+  },
+  {
+   "thing": "Gold pill, kill pill, counters, the key legend's backing",
+   "built_from": "`pill.dark` + an icon",
+   "note": "G13 for the key legend."
+  },
+  {
+   "thing": "NEW badge",
+   "built_from": "`badge` (gold)",
+   "note": "G20."
+  },
+  {
+   "thing": "Element tag",
+   "built_from": "`badge` (iron) + an element icon",
+   "note": "Six elements."
+  },
+  {
+   "thing": "Dye swatch on an Achievements row",
+   "built_from": "`node.badge` as the rim + a round crop of the dye's own picture",
+   "note": "By code (G13)."
+  },
+  {
+   "thing": "Bottom dock (upright Store, upright Loadout)",
+   "built_from": "`header.bar` turned upside down over `floor.iron`",
+   "note": "By code (G13)."
+  },
+  {
+   "thing": "Mark at the end of a row that opens",
+   "built_from": "the `step right` icon",
+   "note": "Turned a quarter by code where the row opens downward (G13)."
+  },
+  {
+   "thing": "Empty key slot in Remap keys",
+   "built_from": "`key.square` or `key.wide`, dimmed, with a dash",
+   "note": "By code (G13)."
+  },
+  {
+   "thing": "Empty slot on the Resume card",
+   "built_from": "`slot` at low opacity",
+   "note": "The same as the Pause tray (G14)."
+  },
+  {
+   "thing": "Codex entry portrait frame",
+   "built_from": "`card.frame.dark`",
+   "note": "G13."
+  },
+  {
+   "thing": "Dark shapes of things not yet met",
+   "built_from": "the thing's own art darkened; on a level seal `node.badge` + the weapon's icon darkened",
+   "note": "By code (G13). No question mark is ordered (G16)."
+  },
+  {
+   "thing": "Chest panel",
+   "built_from": "`header.plate` + `card.frame.dark` tiles + `plate.pointed` + buttons + `pill.dark`",
+   "note": "The chest, its light and its coins stay painted art and effects."
+  },
+  {
+   "thing": "Evolution panel",
+   "built_from": "`header.plate` + `card.frame.evolved` + `panel.parchment.frame` + `button.gold`",
+   "note": "The swirl stays an effect."
+  },
+  {
+   "thing": "Store card",
+   "built_from": "`card.frame.dark` + `well.art` or `ring.medallion` + `badge`",
+   "note": "Owned, price, locked: words and icons by code."
+  },
+  {
+   "thing": "Supplies cards",
+   "built_from": "the card frame + the Roast Haunch drawing (Heal) or the `coin stack` icon (Gold)",
+   "note": "G6, G21. The haunch is the one drawing that is also the pickup's reference (section 3)."
+  },
+  {
+   "thing": "Best-lord bar",
+   "built_from": "`bar.boss.track` + the red fill by code + `bar.boss.notch`",
+   "note": "Level detail."
+  },
+  {
+   "thing": "Timer",
+   "built_from": "text by code, plus `timer.flourish` on the computer",
+   "note": "The one timed bar is the Runner escape bar."
+  }
+ ],
+ "made_by_code": [
+  {
+   "thing": "The three bar fills: red (health, boss, best-lord), cyan (experience), gold (escape, progress, sliders)",
+   "how": "Not painted (G22 (5)). Each is a ramp from top to bottom with a gloss line in the top third; code reads the colours from the passed kit sheet `UI17-1`. The look does not depend on the fill's length. The colour values are UNKNOWN here: I did not read them from the sheet."
+  },
+  {
+   "thing": "Centres too long for one picture",
+   "how": "Made one of four ways from the painted piece (G22 (1) to (4)); section 8 says which, piece by piece. No grained surface is stretched (LR238 (3))."
+  },
+  {
+   "thing": "Pressed",
+   "how": "the piece moved down 1 pt and darkened 12%, its glow off (LR239 (2)). How a press feels is a build check (LR239 (6))."
+  },
+  {
+   "thing": "Disabled",
+   "how": "the piece with its colour taken down and darkened; its label still at least 3 to 1 against the plate (LR239 (2))."
+  },
+  {
+   "thing": "Locked",
+   "how": "disabled plus the padlock icon; it can still be selected (LR239 (2), LR243 (1)). Its lock line shows in the detail area where the screen has one, else in the `tooltip` (LR243 (2), (3))."
+  },
+  {
+   "thing": "Focus ring",
+   "how": "a gold line 3 pt wide with a dark line 1 pt wide outside it, drawn 3 pt outside the metal edge (LR239 (3)). At least 3 to 1 against what is behind it: [WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)."
+  },
+  {
+   "thing": "Selected glow",
+   "how": "a soft gold glow round the piece, from the piece's own outline; a selected tab is also gold-faced and its label darkens (LR239 (5))."
+  },
+  {
+   "thing": "Dim layer",
+   "how": "black at 60% with a blur of 3 pt behind a panel; the blur's cost on a phone is a build check (LR239 (4))."
+  },
+  {
+   "thing": "No state by colour alone",
+   "how": "A toggle moves its knob and sets On or Off beside the pill; a selected tab is gold-faced and its label darkens; a locked thing carries the padlock (LR239 (5); [WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color))."
+  },
+  {
+   "thing": "`button.danger` (Delete save, step two only)",
+   "how": "The `button.iron` piece with its face recoloured inside its mask, the painted light and shade kept; the mean of the face within CIE76 dE 2 of `#CC2C16`; white label. Never in a run (G8 as amended by I3; LR301)."
+  },
+  {
+   "thing": "`button.warn` (End the run, Restart)",
+   "how": "The `button.iron` piece with its face tinted inside its mask to a muted crimson-iron; the mean of the face within CIE76 dE 6 of `#5D2B28`, the painted light and shade kept; cream label at 4.5 to 1 or more; `Cancel` or `Keep riding` focused by default (G7)."
+  },
+  {
+   "thing": "Touch steering ring",
+   "how": "A pale cream line 3 pt wide at about 65% with a dark line 1 pt wide outside it at about 35%; the inside black at 10%. Diameters 116, 145 and 174 pt. No red, no gold (LR245)."
+  },
+  {
+   "thing": "Touch steering knob",
+   "how": "A dark iron disc at about 75% with a pale cream rim 2 pt wide; 40% of the ring: 46, 58 and 70 pt (LR245)."
+  },
+  {
+   "thing": "Every word and number",
+   "how": "Set by code in the typeface, the big gold words too (LEVEL UP, TREASURE, EVOLUTION, VICTORY, DEFEAT, PAUSED), with the three-layer gold treatment; `fill.goldleaf` (K28) is tried once as the letter fill (LR246)."
+  },
+  {
+   "thing": "A panel's darker edge and a sunk well",
+   "how": "An inner shadow by code over the cropped floor (LR238 (2))."
+  },
+  {
+   "thing": "Road ahead on the map",
+   "how": "The travelled `path.dash` with its colour taken down and darkened."
+  },
+  {
+   "thing": "Edge-marker backing",
+   "how": "One small solid neutral backing for every edge marker, by code. On it: the `guide arrow` and the `chest mark` (G3; STATED GAME-PLAN-settings line 133). No shrine mark (G4)."
+  },
+  {
+   "thing": "Bestiary footer rules",
+   "how": "A gold line 1 pt wide by code (G13)."
+  },
+  {
+   "thing": "Bestiary land row",
+   "how": "One row of `chip`; where nine do not fit it scrolls sideways with the cut chip showing at the edge (G19). Layout, no new part."
+  },
+  {
+   "thing": "Guarded hatch on the boss bar; paused escape bar stripes",
+   "how": "Slanted stripes by code, clipped to the fill."
+  },
+  {
+   "thing": "Lagging health, low-health pulse, experience gain flash",
+   "how": "Tints of the fills, by code."
+  },
+  {
+   "thing": "Mount health bar under the mount",
+   "how": "About 3 pt high: a red rectangle with a dark edge."
+  },
+  {
+   "thing": "Red edge on a boss warning",
+   "how": "A red edge fade by code."
+  }
+ ],
+ "retired_looks": [
+  {
+   "look": "Painted pressed, disabled, locked or focused plates",
+   "served_by": "by code from the one painted piece",
+   "ruling": "LR239 (2), (6)"
+  },
+  {
+   "look": "Worded Back plate (arrow and BACK)",
+   "served_by": "`button.iconbox` + left arrow",
+   "ruling": "LR242 (1)"
+  },
+  {
+   "look": "Centred lock panel with a large padlock (UI80-3_m4)",
+   "served_by": "the detail area, else the `tooltip`",
+   "ruling": "LR243 (4)"
+  },
+  {
+   "look": "Hanging lock plaque on chains",
+   "served_by": "the `tooltip`",
+   "ruling": "LR243 (4)"
+  },
+  {
+   "look": "Square Settings tiles on the iPad",
+   "served_by": "`tab`",
+   "ruling": "LR244 (3)"
+  },
+  {
+   "look": "Checkbox",
+   "served_by": "the toggle; the `tick` icon marks cleared and owned",
+   "ruling": "the plan has no checkbox (0 uses, MEASURED)"
+  },
+  {
+   "look": "Toast",
+   "served_by": "`ribbon.caption`",
+   "ruling": "the plan has no toast (0 uses, MEASURED)"
+  },
+  {
+   "look": "Painted words (LEVEL UP, TREASURE and the rest)",
+   "served_by": "the typeface by code",
+   "ruling": "LR246 (1)"
+  },
+  {
+   "look": "Painted touch ring and knob (picture K25)",
+   "served_by": "by code",
+   "ruling": "LR245, G15"
+  },
+  {
+   "look": "Painted orange-red Delete plate",
+   "served_by": "`button.danger` by code",
+   "ruling": "G8, LR301"
+  },
+  {
+   "look": "Arrow caps on a scroll bar (Store picture)",
+   "served_by": "one bar with no caps",
+   "ruling": "LR240 (8)"
+  }
+ ],
+ "pilot_pictures": [
+  "K01",
+  "K04",
+  "K05",
+  "K13",
+  "K15"
+ ]
+}

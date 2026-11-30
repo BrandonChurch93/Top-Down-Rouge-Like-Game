@@ -1,0 +1,312 @@
+{
+  "hash": "890f8dde276d24ff96def3ecadd9ffbc6530a1ce3fcb568007c68185da487226",
+  "r4_xyxy": [
+    394,
+    274,
+    586,
+    1329
+  ],
+  "r5_xyxy": [
+    394,
+    275,
+    586,
+    1329
+  ],
+  "guide_intent": [
+    370,
+    286,
+    570,
+    1386
+  ],
+  "guide_basis": "STATED box from holder; no guide PNG in hand-over",
+  "guide_size": [
+    941,
+    1672
+  ],
+  "raw_size": [
+    981,
+    1602
+  ],
+  "r4_return_scaled_to_guide_frame": [
+    377.93476044852196,
+    285.97253433208493,
+    562.1060142711519,
+    1387.0711610486892
+  ],
+  "r5_return_scaled_to_guide_frame": [
+    377.93476044852196,
+    287.01622971285894,
+    562.1060142711519,
+    1387.0711610486892
+  ],
+  "margins_LRTB_px": [
+    394,
+    395,
+    274,
+    273
+  ],
+  "bright_grey_exact": 0,
+  "grey_within_12_each_channel": 0,
+  "ground_proofs": [
+    {
+      "ground": "Dark iron",
+      "rgb": [
+        36,
+        39,
+        43
+      ],
+      "count_r4": 1573,
+      "count_r5": 1272,
+      "worst_r4": 64.20989733896647,
+      "worst_r5": 64.20989733896647,
+      "r4_worst_raw_xy": [
+        461,
+        279
+      ],
+      "r5_worst_raw_xy": [
+        461,
+        279
+      ],
+      "compared": 4528,
+      "crop_center_raw_xy": [
+        461,
+        279
+      ]
+    },
+    {
+      "ground": "Parchment",
+      "rgb": [
+        214,
+        188,
+        139
+      ],
+      "count_r4": 1531,
+      "count_r5": 1324,
+      "worst_r4": 66.97795837482104,
+      "worst_r5": 66.97795837482104,
+      "r4_worst_raw_xy": [
+        461,
+        279
+      ],
+      "r5_worst_raw_xy": [
+        461,
+        279
+      ],
+      "compared": 4528,
+      "crop_center_raw_xy": [
+        461,
+        279
+      ]
+    },
+    {
+      "ground": "Mid green",
+      "rgb": [
+        93,
+        133,
+        82
+      ],
+      "count_r4": 1442,
+      "count_r5": 1316,
+      "worst_r4": 66.99976189592384,
+      "worst_r5": 66.99976189592384,
+      "r4_worst_raw_xy": [
+        461,
+        279
+      ],
+      "r5_worst_raw_xy": [
+        461,
+        279
+      ],
+      "compared": 4528,
+      "crop_center_raw_xy": [
+        461,
+        279
+      ]
+    }
+  ],
+  "r5_contour": {
+    "contour_px": 4528,
+    "donor_unavailable": 0,
+    "cut_a": 693,
+    "recoloured_b": 1095,
+    "rule_b_eligible": 1097,
+    "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+    "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+    "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+    "deepest_cut": 1.0,
+    "deepest_recolour": 1.4142135623730951,
+    "highest_cut_alpha": 137,
+    "largest_cut_projection_residual_RGB": 45.3493310687046,
+    "farthest_used_donor_px": 2.0
+  },
+  "versions": {
+    "R4": {
+      "size": [
+        192,
+        1055
+      ],
+      "shape": {
+        "top_knob_max_width": 192,
+        "mid_shaft_median_width": 120.0,
+        "bottom_knob_max_width": 192,
+        "closed_hole_area": 0,
+        "connected_components": 1,
+        "top_bottom_alpha128_xor_count": 890,
+        "alpha128_xor_percent_of_union": 0.6371615526696354,
+        "alpha128_xor_percent_of_box": 0.43937598736176936,
+        "knob_reflection_shared_opaque_median_dE": 14.090144157409668,
+        "knob_reflection_shared_opaque_p90_dE": 46.260704040527344,
+        "tone_scope": "diagnostic pointwise comparison only; upper-left light remains ordered on both knobs"
+      },
+      "scale_examples": [
+        {
+          "use": "Both phone uses",
+          "layout_width_height": [
+            4,
+            22
+          ],
+          "device_scale": 3,
+          "fit_box_px": [
+            12,
+            66
+          ],
+          "isotropic_ratio": 0.0625,
+          "unrounded_size_px": [
+            12.0,
+            65.9375
+          ],
+          "rounded_size_px": [
+            12,
+            66
+          ]
+        },
+        {
+          "use": "iPad",
+          "layout_width_height": [
+            5,
+            26
+          ],
+          "device_scale": 2,
+          "fit_box_px": [
+            10,
+            52
+          ],
+          "isotropic_ratio": 0.04928909952606635,
+          "unrounded_size_px": [
+            9.46350710900474,
+            52.0
+          ],
+          "rounded_size_px": [
+            9,
+            52
+          ]
+        },
+        {
+          "use": "Computer",
+          "layout_width_height": [
+            6,
+            34
+          ],
+          "device_scale": 1,
+          "fit_box_px": [
+            6,
+            34
+          ],
+          "isotropic_ratio": 0.03125,
+          "unrounded_size_px": [
+            6.0,
+            32.96875
+          ],
+          "rounded_size_px": [
+            6,
+            33
+          ]
+        }
+      ]
+    },
+    "R5": {
+      "size": [
+        192,
+        1054
+      ],
+      "shape": {
+        "top_knob_max_width": 192,
+        "mid_shaft_median_width": 120.0,
+        "bottom_knob_max_width": 192,
+        "closed_hole_area": 0,
+        "connected_components": 1,
+        "top_bottom_alpha128_xor_count": 582,
+        "alpha128_xor_percent_of_union": 0.4172581408353766,
+        "alpha128_xor_percent_of_box": 0.28759487666034156,
+        "knob_reflection_shared_opaque_median_dE": 13.995418548583984,
+        "knob_reflection_shared_opaque_p90_dE": 46.515907287597656,
+        "tone_scope": "diagnostic pointwise comparison only; upper-left light remains ordered on both knobs"
+      },
+      "scale_examples": [
+        {
+          "use": "Both phone uses",
+          "layout_width_height": [
+            4,
+            22
+          ],
+          "device_scale": 3,
+          "fit_box_px": [
+            12,
+            66
+          ],
+          "isotropic_ratio": 0.0625,
+          "unrounded_size_px": [
+            12.0,
+            65.875
+          ],
+          "rounded_size_px": [
+            12,
+            66
+          ]
+        },
+        {
+          "use": "iPad",
+          "layout_width_height": [
+            5,
+            26
+          ],
+          "device_scale": 2,
+          "fit_box_px": [
+            10,
+            52
+          ],
+          "isotropic_ratio": 0.04933586337760911,
+          "unrounded_size_px": [
+            9.472485768500949,
+            52.0
+          ],
+          "rounded_size_px": [
+            9,
+            52
+          ]
+        },
+        {
+          "use": "Computer",
+          "layout_width_height": [
+            6,
+            34
+          ],
+          "device_scale": 1,
+          "fit_box_px": [
+            6,
+            34
+          ],
+          "isotropic_ratio": 0.03125,
+          "unrounded_size_px": [
+            6.0,
+            32.9375
+          ],
+          "rounded_size_px": [
+            6,
+            33
+          ]
+        }
+      ]
+    }
+  }
+}

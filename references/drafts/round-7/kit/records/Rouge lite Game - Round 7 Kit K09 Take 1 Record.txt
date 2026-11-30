@@ -1,0 +1,67 @@
+K09 Take 1 log (stat plate, two chips, count bubble)
+Call time (America/Boise): Mon Nov 30 07:23:45 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 07:25:09 MST 2026 [MEASURED]
+Picture: K09 take 1 (plate.stat:plate, chip:unselected, bubble.count:bubble, chip:selected on one 1,672 x 941 flat magenta sheet)
+Raw file: Rouge lite Game - Round 7 Kit K09 Take 1 Raw - 1672x941.png
+Raw file sha256 (MEASURED): 4ee92cb879c43e9bad80451a0cbdaa7652f5120df559258363397c871ea0dbc6 (1,931,238 bytes, untouched raw PNG as returned)
+
+Order check (STATED):
+- No fault found in K09-ORDER.md that required changing the Take 1 quotation or the hand-in table; painted strictly as written using only the exact quoted Take 1 words and all three clean references in the hand-in table.
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Generator / model: default image-generation model (model argument omitted, same default as K26 Take 1, K13a Take 3, K13b Take 3) [STATED]
+- Settings: aspect_ratio = "16:9", background = "opaque" [STATED]
+- Size asked: 1672 x 941 px (16:9) [STATED]
+- Size returned: 1672 x 941 px PNG [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 (Take 1 only; holding take 2 pending cutter reading and root instruction) [STATED]
+- Pictures handed in (3, exact order and files from K09-ORDER.md hand-in table, all verified by sha256) [MEASURED]:
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af)
+  2. Rouge lite Game - Round 6 UI78-1_m1 - Clean - 1672x941.webp (sha256 1416d6d78d34c212dbe0b07be7136d5eb6be22510ae446cd5f3d3acc76d55a47)
+  3. Rouge lite Game - Round 6 UI58-3_m1 take 2 - Clean - 852x1846.webp (sha256 ebb12c616771f982b339b38e231bf3ecd819bf7f5144110257a9ead1d7e9f661)
+- Full words sent (verbatim Take 1 quotation from K09-ORDER.md line 41):
+Match this metal, gold line, rivets and wear; change nothing about the style. Light from the upper left. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. On one 1672 x 941 px sheet, use one flat, even magenta background, pure #FF00FF, with no gradient, no texture, no vignette, no floor, no cast shadow, no glow, no sparkles and no dust on it. Leave at least 48 px of plain magenta at every edge and at least 60 px between pieces where space allows; nothing touches. Top row: one blank dark iron plate with shaped ends, 1576 x 180 px (8.76:1), with mirrored end caps and a 1460 px plain middle. Middle row, left to right: one blank dark iron rounded plate, 1260 x 220 px (5.73:1), with mirrored end caps and a 1040 px plain middle, beside one blank dark round plate, 230 x 230 px (1:1 true circle). Bottom row, aligned under the middle-row plate: one blank gold-faced rounded plate of the exact same 1260 x 220 px size and outline, with mirrored end caps and a 1040 px plain middle. On all three plates keep straight, parallel edges and an even plain middle from cap to cap with uniform tone and no rivet, gem, crack, dent, sheen band or mark in the middle that could be found twice. Keep every outer rim crisp to the outermost edge row with no magenta key colour mixed into the metal. All four faces are blank: no letters, numbers, words, symbols, heraldry, scratches that look like writing, or vial. Shading stays inside each piece's outline.
+
+Pre-check measurements on untouched K09 Take 1 Raw (all MEASURED):
+
+1. Background and key colour:
+- Key RGB (16-px outer frame median): rgb(250, 3, 251) (hue 299.76 deg, in asked magenta hue band).
+- Corner 6x6 medians: TL [250, 3, 252], TR [251, 4, 251], BL [250, 3, 249], BR [251, 3, 251].
+- Corner spread (max pairwise and vs 16-px frame median): 3.00 RGB (pass <= 4.0).
+- 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 32.0; adaptive mask band 35.0 RGB).
+
+2. Connected pieces, order as painted (left to right, top to bottom), sizes, margins, and gaps:
+- Connected piece count (8-connected foreground outside outer flood-fill): 4 (exact; 0 specks).
+- Piece order as painted (left to right, top to bottom):
+  1. plate.stat:plate (top row): box [60, 109, 1611, 268], size 1,551 x 159 px (aspect 9.75:1; asked 1,576 x 180 px; straight bar body is ~132 px tall between the flared diamond-shaped end caps; margins L 60, R 61, T 109 px). NOTE: 159 px short side is 21 px below the 180 px Check 7 size floor.
+  2. chip:unselected (middle row, left): box [78, 362, 1245, 580], size 1,167 x 218 px (aspect 5.35:1; asked 1,260 x 220 px; margins L 78 px; short side 218 >= 180 px).
+  3. bubble.count:bubble (middle row, right): box [1309, 333, 1594, 622], size 285 x 289 px (aspect 0.986:1; asked 230 x 230 px; margins R 78 px; short side 285 >= 180 px).
+  4. chip:selected (bottom row, left, aligned under Piece 2): box [77, 643, 1245, 860], size 1,168 x 217 px (aspect 5.38:1; asked 1,260 x 220 px; margins L 77, B 81 px; short side 217 >= 180 px).
+- Canvas edge margins: min 60 px (L 60, R 61, T 109, B 81; all >= 48 px).
+- Piece-to-piece bounding-box gaps: P1-P2 = 94 px vertical, P1-P3 = 65 px vertical, P2-P3 = 64 px horizontal, P2-P4 = 63 px vertical, P3-P4 = 67.4 px diagonal (64 horiz, 21 vert); min gap = 63 px (all >= 48 px; nothing touches).
+- Chip pair match (Piece 2 vs Piece 4): width diff = 1 px (1,167 vs 1,168), height diff = 1 px (218 vs 217), X-alignment diff L = -1 px / R = 0 px, center-aligned silhouette mismatch = 0.599%.
+
+3. Key-hue fringe, OCR, and inner-face plain-run pre-checks:
+- Key-hue fringe (hue 299.76 +/-18 deg, S >= 0.55, V >= 0.30) on raw un-eroded foreground mask:
+  - Piece 1: 2,881 edge pixels (max edge dist 2.00 px; 0 beyond 2.0 px).
+  - Piece 2: 2,460 edge pixels (max edge dist 1.41 px; 0 beyond 2.0 px).
+  - Piece 3: 750 edge pixels (max edge dist 1.41 px; 0 beyond 2.0 px).
+  - Piece 4: 2,233 edge pixels (max edge dist 1.41 px; 0 beyond 2.0 px).
+  - Note: all raw key-hue pixels sit strictly on the 1 to 2 px anti-aliased outer outline; zero interior key-hue spill. Official cutter unmixing/edge clearing to be measured by knight_builder_a.
+- OCR (raw Tesseract on each masked piece): empty string '' (0 tokens) on all 4 pieces.
+- Inner-face plain run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 against middle-20% row-wise median, dev96 <= 8.0, 3-px opening):
+  - Piece 1 (plate.stat:plate, 1,551 x 159): middle half (y = 39..119) holds dev96 <= 8.0 for 1,371 / 1,551 px [90, 1461] (caps 90 / 90 px; mid-80% dev96 med 2.81, p90 4.01, max 5.55; 10-slice RGB L->R [36,31,28] to [32,28,24]). Over full inner dark-iron face including inner top/bottom bevel shadows (y = 36..123): 596 / 1,551 px (med 3.21, p90 5.08, max 9.51).
+  - Piece 2 (chip:unselected, 1,167 x 218): both middle half (y = 54..163) and inner face (y = 26..192) hold dev96 <= 8.0 for 1,026 / 1,167 px [71, 1097] (caps 71 / 70 px; inner dev96 med 3.23, p90 4.46, max 5.62; 10-slice RGB L->R [43,38,35] to [39,34,31]). Note: 1,026 px is 14 px shy of the 1,040 px ordered run because total returned width is 1,167 px vs 1,260 px asked.
+  - Piece 4 (chip:selected, 1,168 x 217): middle half holds dev96 <= 8.0 for only 5 / 1,168 px (inner face 6 / 1,168 px; dev96 med 13.07, p90 22.80, max 32.16; 10-slice RGB L->R rises from [219,127,12] at left to [246,164,24] left-center and drops to [216,123,11] at right due to coarse hammered gold mottling and darker end shading).
+- Quick 110-px cap mirror check (pre-cut, before cutter cap measurement): Piece 1 alpha mismatch 0.278% / p90 27.41 dE; Piece 2 alpha mismatch 0.748% / p90 25.62 dE; Piece 4 alpha mismatch 1.090% / p90 32.00 dE (driven by directional upper-left specular highlights along the outer beveled rims).
+
+4. Visual 1:1 inspection and anything painted that was not asked:
+- Vial check: ZERO vials anywhere in the picture [STATED].
+- Blank-face check: all four faces are completely blank with zero letters, numbers, words, symbols, icons, heraldry, or writing-like scratches, and zero shadows or glow on the magenta background [STATED].
+- Piece 1 (plate.stat:plate): dark iron beveled plate with thin inner gold line and pointed diamond-flared end caps carrying one round domed gold rivet inside each end cap; straight bar is ~132 px tall and flared caps reach 159 px tall (21 px shorter than the 180 px floor); fine dark-iron grain across middle. (Note: K09-ORDER.md UNKNOWN 1 note suggested no rivets on stat_plate, while the Take 1 quotation opened with "Match this metal, gold line, rivets and wear" and forbade rivets only in the middle, so rivets appeared inside the shaped end caps.)
+- Piece 2 (chip:unselected): chamfered octagonal dark-iron pill plate with beveled steel outer rim, thin gold inner line, two symmetric gold end-cap rivets, and a clean fine-grained dark-iron face; returned 93 px narrower than asked (1,167 vs 1,260 px).
+- Piece 3 (bubble.count:bubble): blank dark-iron round counter plate (285 x 289 px, 4 px taller than wide) with beveled dark-steel outer rim and thin inner gold ring; clean circular form, no rivets.
+- Piece 4 (chip:selected): chamfered octagonal gold-faced pill plate matching Piece 2's outline within 0.599%, with two symmetric gold end-cap rivets, an all-gold outer rim (matching UI78-1_m1's gold filter chip rather than a dark-iron outer rim), and coarse hammered gold texture with a brighter left-center hotspot and darker ends (not flat-even across the middle).
+
+5. One line on what in the words did not work and what changed (or would change if ordered):
+- In the Take 1 words, "Match this metal, gold line, rivets and wear" plus the UI17-1 / UI78-1 hammered-gold look caused Piece 4 (chip:selected) to come back with coarse hammered mottling and darker ends (plain run 5 px), Piece 1 (plate.stat) to come back at 159 px height (< 180 px floor) with end-cap rivets, and Pieces 2 and 4 to come back 93 px narrower than asked (1,167/1,168 vs 1,260 px); nothing was changed yet because Take 1 was painted strictly as written and Take 2 is held pending the cutter reading and root's direction.

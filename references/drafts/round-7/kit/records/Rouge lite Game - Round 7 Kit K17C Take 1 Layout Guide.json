@@ -1,0 +1,20 @@
+{
+ "canvas": [
+  1672,
+  941
+ ],
+ "pieces": [
+  {
+   "name": "bar.escape.track:track",
+   "shape": "diamondbar",
+   "box": [
+    76,
+    355,
+    1520,
+    230
+   ],
+   "bar": 134,
+   "dw": 96
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+  "path.dash": {
+    "contour": {
+      "contour_px": 2270,
+      "donor_unavailable": 0,
+      "cut_a": 648,
+      "recoloured_b": 688,
+      "rule_b_eligible": 689,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.4142135623730951,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 144,
+      "largest_cut_projection_residual_RGB": 48.77601832509068,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 756,
+        "count_r5": 371,
+        "worst_r4": 111.93989156706014,
+        "worst_r5": 68.37009815623854,
+        "r4_worst_raw_xy": [
+          603,
+          437
+        ],
+        "r5_worst_raw_xy": [
+          1046,
+          542
+        ],
+        "compared": 2270,
+        "crop_center_raw_xy": [
+          603,
+          437
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 647,
+        "count_r5": 456,
+        "worst_r4": 69.70430623124774,
+        "worst_r5": 69.70430623124774,
+        "r4_worst_raw_xy": [
+          600,
+          456
+        ],
+        "r5_worst_raw_xy": [
+          600,
+          456
+        ],
+        "compared": 2270,
+        "crop_center_raw_xy": [
+          600,
+          456
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 622,
+        "count_r5": 458,
+        "worst_r4": 71.9632789430509,
+        "worst_r5": 68.37009815623854,
+        "r4_worst_raw_xy": [
+          1064,
+          429
+        ],
+        "r5_worst_raw_xy": [
+          1046,
+          542
+        ],
+        "compared": 2270,
+        "crop_center_raw_xy": [
+          1064,
+          429
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          597,
+          359,
+          1074,
+          582
+        ],
+        "size": [
+          477,
+          223
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "path.dash:travelled",
+        "cutter_file": "path.dash.webp",
+        "cutter_state": "travelled",
+        "delta_return_minus_prompt_box": [
+          1,
+          69,
+          -2,
+          -68
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          1.0,
+          69.0,
+          -2.0,
+          -68.0
+        ],
+        "fixed": {
+          "aspect": 2.1390134529147984,
+          "aspect_delta_percent": 60.42600896860988,
+          "uses": [
+            {
+              "use": [
+                "Phone Upright",
+                10,
+                4,
+                3
+              ],
+              "real_px": [
+                26,
+                12
+              ]
+            },
+            {
+              "use": [
+                "Phone Sideways",
+                10,
+                4,
+                3
+              ],
+              "real_px": [
+                26,
+                12
+              ]
+            },
+            {
+              "use": [
+                "iPad Reference",
+                10,
+                4,
+                2
+              ],
+              "real_px": [
+                17,
+                8
+              ]
+            },
+            {
+              "use": [
+                "Computer Reference",
+                14,
+                5,
+                1
+              ],
+              "real_px": [
+                11,
+                5
+              ]
+            }
+          ]
+        }
+      },
+      "R5": {
+        "source_box": [
+          598,
+          360,
+          1073,
+          581
+        ],
+        "size": [
+          475,
+          221
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "path.dash:travelled",
+        "cutter_file": "path.dash.webp",
+        "cutter_state": "travelled",
+        "delta_return_minus_prompt_box": [
+          2,
+          70,
+          -3,
+          -69
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          2.0,
+          70.0,
+          -3.0,
+          -69.0
+        ],
+        "fixed": {
+          "aspect": 2.1493212669683257,
+          "aspect_delta_percent": 61.19909502262444,
+          "uses": [
+            {
+              "use": [
+                "Phone Upright",
+                10,
+                4,
+                3
+              ],
+              "real_px": [
+                26,
+                12
+              ]
+            },
+            {
+              "use": [
+                "Phone Sideways",
+                10,
+                4,
+                3
+              ],
+              "real_px": [
+                26,
+                12
+              ]
+            },
+            {
+              "use": [
+                "iPad Reference",
+                10,
+                4,
+                2
+              ],
+              "real_px": [
+                17,
+                8
+              ]
+            },
+            {
+              "use": [
+                "Computer Reference",
+                14,
+                5,
+                1
+              ],
+              "real_px": [
+                11,
+                5
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

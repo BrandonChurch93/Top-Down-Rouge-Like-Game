@@ -1,0 +1,9 @@
+Image 1 is the look to keep: a panel crest, a round seal of plain red wax with a gold laurel spray to each side. Paint this same crest again, in the same style, wax, gold and light. Image 2 is the look reference, a game interface kit sheet: match this metal, gold line, rivets and wear; change nothing about the style.
+
+Paint one game interface part, alone and centred, on one flat, even pure green (#00FF00) background: one flat, even colour with no gradient, no texture, no vignette, no floor, no cast shadow, no glow on it. At least 48 px of the flat colour between the crest and every edge of the picture; the crest touches nothing.
+
+The crest is a long piece about 1560 px wide and 424 px high: the round seal of plain red wax in the middle, with a raised wavy rim and no mark on it, and a gold laurel spray reaching out to each side. The two sprays are mirror images. Make the laurel fuller and taller than in image 1, so the whole crest fills that 1560 x 424 shape.
+
+The outline of the whole crest is smooth and closed. Each leaf joins the stem solidly, with no thin wedge or sliver of background between a leaf and the stem or between two leaves; wherever the background shows between parts, the gap is at least 12 px wide. No pierced hole through the piece. No green anywhere in the paint: the wax is red, the laurel gold.
+
+The seal's face is plain, with no letters, numerals, symbols, heraldry or scratches that look like writing. Light from the upper left, as in the reference. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust; shading stays inside the piece's outline. Landscape picture, 1672 x 941 pixels.

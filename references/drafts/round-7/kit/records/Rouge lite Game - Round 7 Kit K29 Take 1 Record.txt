@@ -1,0 +1,64 @@
+K29 Take 1 log (plaque.land:plaque, bar.health.track:track, bar.groove.track:track, and plate.pointed:plate on one 1672 x 941 px sheet, v3 layout guide)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG, no alpha channel (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 09:37:28 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 09:38:38 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K29 Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 45f5a67b1f6f8f435183512f6179a2e1932ac0ac1322d0772f0a6086309c233c (1,859,280 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9), opaque [STATED]
+- Size returned: 1,672 x 941 px, RGB mode, opaque (has_alpha = False) [MEASURED]
+- Pictures handed in (4 pictures, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI70-1 - Clean - 1672x941.webp (sha256 a7e6ad4ce393951a01e7f357ea3d634c4a08b759b868410b2b9f942de6e725e7) [MEASURED]
+  3. Rouge lite Game - Round 6 UI56-1 take 2 - Clean - 852x1846.webp (sha256 7f767df87f0093fa0f0a542d8c080c7f601fdbda7b020fba471b94b672491fa2) [MEASURED]
+  4. Rouge lite Game - Round 7 Kit K29 Take 1 v3 Layout Guide - 1672x941.png (sha256 bff8c034d4175387d1c238b297c9bb48400994b3f8b17fa2b756db43c60c74ae) [MEASURED]
+- Words check: K29_t1_words_v3.txt (sha256 32f8fa01f58f5c39544c35b839a67a1fedff4f11b1c55ec09605428043cce9da, 4,409 ASCII bytes) matched the mail words between the --- lines byte-for-byte [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing of the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding four blank horizontal pieces arranged in three rows and nothing else, with 80 px of plain magenta at the top edge, 80 px between Row 1 and Row 2, 80 px between Row 2 and Row 3, 80 px at the bottom edge, 76 px at the left and right edges on Row 1, 133 px at the left edge and 134 px at the right edge on Row 2, and 64 px at the left edge, 64 px between the two Row 3 pieces, and 64 px at the right edge on Row 3. Each piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: the four grey shapes on it mark the four pieces, with their exact outlines, sizes and places. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Row 1 top (1520 x 207 px at x 76, y 80): one blank dark iron horizontal plaque with thin gold rim trim and bevelled 31 px chamfered corners, matching the silhouette, dark iron weight and thin gold trim of the second clean reference (ignore all words and everything else in that scene). Its two chamfered ends are exact mirror images of each other in outline and material, each end only about 83 px long, and between the two ends runs one long plain middle about 1354 px long (with 1458 px of straight rim between the 31 px bevels) with straight parallel top and bottom rim lines.
+
+Row 2 middle (1405 x 207 px at x 133, y 367): one blank dark iron horizontal channel frame with thin gold rim trim and an empty dark sunken interior well, matching the tapered-end horizontal frame near the top right of the first clean reference (ignore its coloured fill, numbers and everything else in that scene). Each end tapers cleanly to a single centred point, with both ends exact mirror images of each other in outline and material, each tapered end only about 124 px long, and between the two ends runs one long plain middle about 1157 px long with straight parallel top and bottom rim lines and an empty, even dark sunken well with no coloured fill.
+
+Row 3 bottom left (700 x 207 px at x 64, y 654): one plain dark iron recessed horizontal groove whose two ends are exact half circles matching each other as mirror images in outline and material (each semicircular end only about 104 px long), joined by straight parallel top and bottom edges enclosing an empty dark sunken trough about 492 px long, with no coloured fill.
+
+Row 3 bottom right (780 x 207 px at x 828, y 654): one blank dark iron horizontal plate with thin gold rim trim, matching the tapered-end dark iron plate in the first clean reference and the third clean reference (ignore all words and everything else in those scenes). Each end tapers cleanly to a single centred point, with both ends exact mirror images of each other in outline and material, each tapered end only about 104 px long, and between the two ends runs one long plain middle about 572 px long with straight parallel top and bottom rim lines.
+
+No rivets or studs anywhere on any of the four pieces. Keep the brightness of the two ends close on every piece, without a hot bright bevel at one end. Along the whole plain middle of all four pieces keep the dark iron face, every sunken trough and every rim line smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep the outer metal rim of all four pieces crisp to its last edge row: no magenta in the metal and no soft halo into the key. Every surface on all four pieces is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or red vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K29 Take 1 Raw:
+- Opacity / alpha: opaque RGB PNG (no alpha channel) [MEASURED]
+- Key RGB (16-px outer frame median): rgb(250, 3, 251) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 3.0, 251.0], TR [251.0, 6.0, 252.0], BL [251.0, 3.0, 250.5], BR [252.0, 4.0, 252.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 34.0) [MEASURED]
+- Piece count: 4 separate connected pieces (4 expected), 0 specks [MEASURED]
+- Piece order as painted (left to right, top to bottom) [MEASURED / STATED]:
+  1. plaque.land:plaque (Row 1, top)
+  2. bar.health.track:track (Row 2, middle)
+  3. bar.groove.track:track (Row 3, bottom left)
+  4. plate.pointed:plate (Row 3, bottom right)
+- Each piece's box as returned beside the guide's boxes (format [x, y, w, h] and [x0, y0, x1, y1], plus silhouette IoU vs guide, L-R mirror diff, and plain runs at dev96 <= 8 dE):
+  1. plaque.land:plaque: returned [74, 79, 1523, 209] ([74,79,1597,288]) vs guide [76, 80, 1520, 207] ([76,80,1596,287]) — d=(-2, -1, +3, +2), IoU 0.9890, L-R mirror diff 0.025%; inner plain run mid50 = 1,482 px (run/H 7.091, med_p96 2.72 dE), 26-px inset = 1,464 px (run/H 7.005 vs 5.078 gate; full-H with outer bevel 177 px, med_p96 5.10 dE) [MEASURED]
+  2. bar.health.track:track: returned [134, 367, 1402, 208] ([134,367,1536,575]) vs guide [133, 367, 1405, 207] ([133,367,1538,574]) — d=(+1, 0, -3, +1), IoU 0.9912, L-R mirror diff 0.073%; inner plain run mid50 = 1,234 px (run/H 5.933, med_p96 2.54 dE), 26-px inset = 1,178 px (run/H 5.663 vs 4.856 gate; full-H with outer bevel 99 px, med_p96 5.73 dE) [MEASURED]
+  3. bar.groove.track:track: returned [57, 653, 711, 207] ([57,653,768,860]) vs guide [64, 654, 700, 207] ([64,654,764,861]) — d=(-7, -1, +11, 0), IoU 0.9787, L-R mirror diff 0.243%; inner plain run mid50 = 635 px (run/H 3.068, med_p96 2.37 dE), 26-px inset = 583 px (run/H 2.816 vs 2.000 gate; full-H with outer bevel 77 px, med_p96 6.24 dE) [MEASURED]
+  4. plate.pointed:plate: returned [819, 654, 792, 206] ([819,654,1611,860]) vs guide [828, 654, 780, 207] ([828,654,1608,861]) — d=(-9, 0, +12, -1), IoU 0.9724, L-R mirror diff 0.237%; inner plain run mid50 = 645 px (run/H 3.131, med_p96 2.54 dE), 26-px inset = 599 px (run/H 2.908 vs 2.233 gate; full-H with outer bevel 62 px, med_p96 5.89 dE) [MEASURED]
+- Margins and gaps: Top 79 px, Row 1-Row 2 gap 79 px, Row 2-Row 3 gap 78 px, Bottom 81 px; Row 1 L 74 / R 75 px; Row 2 L 134 / R 136 px; Row 3 L 57 / gap 51 / R 61 px (all >= 48 px) [MEASURED]
+- Whether any guide grey shows: 0 pixels within 6 RGB of guide grey (128,128,128) outside the four painted pieces, and zero flat guide grey slab or guide outline visible anywhere at 1:1 (1,135 specular iron pixels inside the bevelled metal rims incidentally cross near rgb(128,128,128)) [MEASURED / STATED]
+- Interior magenta check (> 2 px inside foreground): 6 dark purple-cast bevel pixels (RGB 57..81, 43..52, 62..69; 4 on P1 bottom outer bevel y=276..278, 2 on P4 lower-right outer bevel y=772..774), zero visible magenta blotches inside any face [MEASURED / STATED]
+- Raw Tesseract OCR: P1 '', P2 'WN ha\nV7\nfics Ue ee eos a na a ae ne ao ea Bo Sees oe i? oe ee oe, i' (long horizontal bevel-grain noise, zero text), P3 'G2' (stadium shape noise, zero text), P4 'Ez' (tapered tip noise, zero text) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- P1 plaque.land:plaque: Crisp dark iron rectangular plaque with 45-degree bevelled chamfered corners matching the v3 guide closely, thin bright gold inner rim line, smooth even fine-grained dark charcoal face from end to end, exact L-R mirrored ends, zero rivets, zero text, zero blotches, and crisp outer dark edge.
+- P2 bar.health.track:track: Crisp tapered pointed-end dark iron frame matching the v3 guide closely (0.073% L-R mirror diff), thin bright gold inner rim line, smooth even dark charcoal sunken interior well with zero coloured fill, zero rivets, and zero text (recessed well looks similar in depth/weight to P4 rather than noticeably deeper).
+- P3 bar.groove.track:track: Clean stadium/pill dark iron groove with smooth symmetric half-circle ends and straight parallel top/bottom edges enclosing an even dark charcoal trough with zero coloured fill, zero rivets, and zero text; however, it also picked up a thin bright gold inner trim line around the trough despite the prompt asking for plain dark iron without gold trim.
+- P4 plate.pointed:plate: Clean tapered pointed-end dark iron plate matching P2's style and the v3 guide's compact proportions, thin bright gold inner rim line, smooth even fine-grained dark charcoal face, symmetric pointed tips, zero rivets, zero text, and zero vial.
+- Key: Clean flat uniform magenta (rgb(250, 3, 251), corner spread 3.00 RGB, frame p99 10.00 RGB) with zero shadow, glow, dust, guide grey, or specks.
+
+What in the words did not work (STATED):
+- Piece 3 (bar.groove.track:track) gained a thin gold inner trim line despite the prompt asking for plain dark iron with no gold trim, the two Row 3 pieces widened 11-12 px past their guide widths (trimming Row 3 margins/gap to 57/51/61 px), the outer iron bevel rims kept light hammered mottling (plus 6 faint dark purple-cast bevel pixels on P1/P4), and P2's sunken well looks close in depth to P4's plate face.

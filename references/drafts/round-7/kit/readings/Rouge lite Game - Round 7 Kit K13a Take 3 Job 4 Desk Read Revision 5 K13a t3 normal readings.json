@@ -1,0 +1,4237 @@
+{
+  "take": "K13a_t3",
+  "part": "button.gold",
+  "state": "normal",
+  "size": [
+    2022,
+    204
+  ],
+  "source_sha256": "db328f0dc1d9c2b0f7bf9ae8c1a98f75f9a25e2422887b592c93466fa2b388b9",
+  "ordered": {
+    "piece": "normal",
+    "kind": "plate",
+    "paint_px": [
+      1576,
+      185
+    ],
+    "run_asked_at_6_px_per_pt": 2640,
+    "run_ordered_px": 1465,
+    "px_per_pt": 3.3,
+    "run_over_widest_use": 1.103,
+    "plain_run": "plain run 1465 px; each end cap about 55 px",
+    "way": 0,
+    "made": "own run: the centre is cropped from the piece's painted plain run",
+    "cutter_delivers": "two end caps that match and a plain run of 1465 px",
+    "run_rule": "met, painted at 3.3 px per pt, not 6, so the run fits one picture",
+    "picture": "K13",
+    "id": "button.gold"
+  },
+  "phone_uses": {
+    "stated": {
+      "upright_phone": "120 to 361 x 56",
+      "sideways_phone": "120 to 272 x 52",
+      "ipad": "120 or more x 56",
+      "computer_px": "168 or more x 78"
+    },
+    "proposal": "Both orientations\u2019 named single-line bounds; 272\u00d756 pt Buy retained for gold."
+  },
+  "rev4_gates": [
+    {
+      "check": "4 Plain run",
+      "value": 9.183168316831683,
+      "line": 7.918918918918919,
+      "tolerance": 0.0,
+      "unit": "run per height or band",
+      "verdict": "pass",
+      "details": {
+        "run": [
+          83,
+          1938
+        ],
+        "pooled_run": [
+          83,
+          1938
+        ],
+        "mark_probe": {
+          "status": "measured",
+          "box_coordinates": "piece-local xywh",
+          "marks": [],
+          "sampled_interval": [
+            83,
+            1938
+          ],
+          "grain_hot_Lab": 4.840135097503662,
+          "grain_component_peak_areas_px": [
+            153.0,
+            161.0,
+            371.0,
+            202.0,
+            284.0,
+            165.0,
+            198.0,
+            198.0,
+            231.0
+          ],
+          "compact_area_line_px": 693.0,
+          "compact_p90_Lab_line": 9.385752737522125,
+          "dark_residual_Lstar_line": 1.575440764427185,
+          "dark_row_coverage_line": 0.72
+        },
+        "reading": 1855,
+        "solid_depth": 202,
+        "broad_median": 0.4551190435886383,
+        "broad_max": 45.280799865722656,
+        "point_limit_Lab": 9.0,
+        "alpha_mismatch_limit": 0.025,
+        "ornament_candidate_columns": 167,
+        "central_p95_unsmoothed_Lab": 9.109369277954102,
+        "proposal": "PROPOSAL: ordered run / ordered height stays fixed. Pool along paint to separate its grains from a sustained field, alpha-profile break or cap: 9 Lab, 2.5% alpha, three columns; outer 8.5% compact ornament uses 12 L*, 4.5% of height on both axes and 0.2% of height squared in area. Comparators: untouched K13b t2 keeps its run; neither K13 t1 half can reach its ratio even at full width.",
+        "observed_perturbation_px": 3.0,
+        "alpha50_height_definition": "rows at least 1% solid",
+        "extracted_bbox_height_px": 204,
+        "measured_run_px": 1855,
+        "measured_depth_px": 202,
+        "ordered_run_px": 1465,
+        "ordered_depth_px": 185
+      }
+    },
+    {
+      "check": "4 Plain run: interior marks",
+      "value": 0,
+      "line": 0,
+      "tolerance": 0,
+      "unit": "confirmed interruptions",
+      "verdict": "pass",
+      "details": {
+        "proposal": "PROPOSAL: a local mark must exceed both the run's native grain area (3 times the p75 block peak) and its native contrast (1.25 times the p90 of component p90s); a coherent dark cross-depth line is tested separately against the p98.5 local dark residual, at least 72% of solid depth and 3 times the background p98 column coverage. Reason: a localized ornament or thin crack can be hidden by pooling, unlike a coherent mark-free face. Comparators: untouched K13b t2 and its diagnostic mid-run rivet / 2 px crack copies, NOT ART.",
+        "status": "measured",
+        "box_coordinates": "piece-local xywh",
+        "marks": [],
+        "sampled_interval": [
+          83,
+          1938
+        ],
+        "grain_hot_Lab": 4.840135097503662,
+        "grain_component_peak_areas_px": [
+          153.0,
+          161.0,
+          371.0,
+          202.0,
+          284.0,
+          165.0,
+          198.0,
+          198.0,
+          231.0
+        ],
+        "compact_area_line_px": 693.0,
+        "compact_p90_Lab_line": 9.385752737522125,
+        "dark_residual_Lstar_line": 1.575440764427185,
+        "dark_row_coverage_line": 0.72
+      }
+    },
+    {
+      "check": "5 Mirror: end caps (low-pass p90 CIE76)",
+      "value": 6.927364826202393,
+      "line": 10.0,
+      "tolerance": 0.0,
+      "unit": "delta E",
+      "verdict": "pass",
+      "details": {
+        "alpha_mismatch_percent": 0.19549634349431613,
+        "cap_width_delta_over_height": 0.004901960784313725,
+        "lowpass_p90_Lab": 6.927364826202393,
+        "raw_cap_px": [
+          83,
+          84
+        ],
+        "common_crop_px": 83,
+        "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+      }
+    },
+    {
+      "check": "5 Mirror: end caps (alpha mismatch)",
+      "value": 0.19549634349431613,
+      "line": 5.0,
+      "tolerance": 0.0,
+      "unit": "percent",
+      "verdict": "pass",
+      "details": {
+        "alpha_mismatch_percent": 0.19549634349431613,
+        "cap_width_delta_over_height": 0.004901960784313725,
+        "lowpass_p90_Lab": 6.927364826202393,
+        "raw_cap_px": [
+          83,
+          84
+        ],
+        "common_crop_px": 83,
+        "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+      }
+    },
+    {
+      "check": "5 Mirror: cap widths",
+      "value": 0.004901960784313725,
+      "line": 0.15,
+      "tolerance": 0.0,
+      "unit": "of piece height",
+      "verdict": "pass",
+      "details": {
+        "alpha_mismatch_percent": 0.19549634349431613,
+        "cap_width_delta_over_height": 0.004901960784313725,
+        "lowpass_p90_Lab": 6.927364826202393,
+        "raw_cap_px": [
+          83,
+          84
+        ],
+        "common_crop_px": 83,
+        "proposal": "PROPOSAL: compare actual reflected caps only: shape mismatch at most 5%, end width difference at most 0.15 of paint height, low-pass colour p90 at most 10 Lab. These test geometry and material rather than repeated flecks. Comparators: K13b t2 supports two true matching caps; K13 t2 fragment 03 does not support paired true caps and carries coins and text. Without endpoints, do not score half-plates."
+      }
+    },
+    {
+      "check": "7 Slices: measured in the extracted piece",
+      "value": {
+        "axis": "x",
+        "plain": [
+          83,
+          1938
+        ],
+        "pooled_plain": [
+          83,
+          1938
+        ],
+        "cap_widths": [
+          83,
+          84
+        ],
+        "cap_endpoints": "measured",
+        "paint_interruptions": []
+      },
+      "line": "actual pixel boundaries, not plan substitutes",
+      "tolerance": 0,
+      "unit": "half-open px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "7 Size floor: keyed short side",
+      "value": 204.0,
+      "line": 180.0,
+      "tolerance": 0.0,
+      "unit": "px",
+      "verdict": "pass",
+      "details": null
+    },
+    {
+      "check": "8 Delivery: measured slice exports",
+      "value": 3,
+      "line": 3,
+      "tolerance": 0,
+      "unit": "slices",
+      "verdict": "pass",
+      "details": {
+        "boxes": {
+          "left_cap": [
+            0,
+            0,
+            83,
+            204
+          ],
+          "run": [
+            83,
+            0,
+            1938,
+            204
+          ],
+          "right_cap": [
+            1938,
+            0,
+            2022,
+            204
+          ]
+        },
+        "diagnostic_only": true
+      }
+    },
+    {
+      "check": "11 Cap/run join at phone size",
+      "verdict": "fail",
+      "value": 51.797728458456035,
+      "line": "\u22642",
+      "tolerance": 0,
+      "unit": "CIE76 dE",
+      "details": {
+        "proposal": "PROPOSAL \u00a76 check 11: 3 px/pt; middle half split into three bands; successive column means within \u00b12 pt of each join must be \u22642 CIE76 dE.",
+        "tests": [
+          {
+            "use": "120x52pt",
+            "cap_px": [
+              83,
+              84
+            ],
+            "bands": [
+              {
+                "join": 63,
+                "bands": [
+                  {
+                    "max_dE": 1.1098378027834275,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      39,
+                      65
+                    ]
+                  },
+                  {
+                    "max_dE": 51.797728458456035,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      65,
+                      91
+                    ]
+                  },
+                  {
+                    "max_dE": 3.1219139281298984,
+                    "columns": [
+                      57,
+                      58
+                    ],
+                    "rows": [
+                      91,
+                      117
+                    ]
+                  }
+                ]
+              },
+              {
+                "join": 296,
+                "bands": [
+                  {
+                    "max_dE": 1.7565503711814072,
+                    "columns": [
+                      295,
+                      296
+                    ],
+                    "rows": [
+                      39,
+                      65
+                    ]
+                  },
+                  {
+                    "max_dE": 28.230402781808284,
+                    "columns": [
+                      296,
+                      297
+                    ],
+                    "rows": [
+                      65,
+                      91
+                    ]
+                  },
+                  {
+                    "max_dE": 3.0647541388748043,
+                    "columns": [
+                      302,
+                      303
+                    ],
+                    "rows": [
+                      91,
+                      117
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "120x56pt",
+            "cap_px": [
+              83,
+              84
+            ],
+            "bands": [
+              {
+                "join": 68,
+                "bands": [
+                  {
+                    "max_dE": 1.2470163914330856,
+                    "columns": [
+                      67,
+                      68
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 51.11887678525027,
+                    "columns": [
+                      67,
+                      68
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 2.7158653002990447,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              },
+              {
+                "join": 291,
+                "bands": [
+                  {
+                    "max_dE": 0.9264928723664998,
+                    "columns": [
+                      290,
+                      291
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 26.252766658600457,
+                    "columns": [
+                      291,
+                      292
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 2.8355185498505513,
+                    "columns": [
+                      297,
+                      298
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "272x52pt",
+            "cap_px": [
+              83,
+              84
+            ],
+            "bands": [
+              {
+                "join": 63,
+                "bands": [
+                  {
+                    "max_dE": 1.1365533052230758,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      39,
+                      65
+                    ]
+                  },
+                  {
+                    "max_dE": 50.93429515577744,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      65,
+                      91
+                    ]
+                  },
+                  {
+                    "max_dE": 3.1219139281298984,
+                    "columns": [
+                      57,
+                      58
+                    ],
+                    "rows": [
+                      91,
+                      117
+                    ]
+                  }
+                ]
+              },
+              {
+                "join": 752,
+                "bands": [
+                  {
+                    "max_dE": 1.1738052177389322,
+                    "columns": [
+                      751,
+                      752
+                    ],
+                    "rows": [
+                      39,
+                      65
+                    ]
+                  },
+                  {
+                    "max_dE": 28.230402781808284,
+                    "columns": [
+                      752,
+                      753
+                    ],
+                    "rows": [
+                      65,
+                      91
+                    ]
+                  },
+                  {
+                    "max_dE": 3.0647541388748043,
+                    "columns": [
+                      758,
+                      759
+                    ],
+                    "rows": [
+                      91,
+                      117
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "272x56pt",
+            "cap_px": [
+              83,
+              84
+            ],
+            "bands": [
+              {
+                "join": 68,
+                "bands": [
+                  {
+                    "max_dE": 1.0338317599880424,
+                    "columns": [
+                      69,
+                      70
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 50.53801756404341,
+                    "columns": [
+                      67,
+                      68
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 2.7158653002990447,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              },
+              {
+                "join": 747,
+                "bands": [
+                  {
+                    "max_dE": 1.9500320877109292,
+                    "columns": [
+                      746,
+                      747
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 26.252766658600457,
+                    "columns": [
+                      747,
+                      748
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 3.050838670589193,
+                    "columns": [
+                      746,
+                      747
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "use": "361x56pt",
+            "cap_px": [
+              83,
+              84
+            ],
+            "bands": [
+              {
+                "join": 68,
+                "bands": [
+                  {
+                    "max_dE": 1.9029837037557844,
+                    "columns": [
+                      67,
+                      68
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 50.812380591203485,
+                    "columns": [
+                      67,
+                      68
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 2.7158653002990447,
+                    "columns": [
+                      62,
+                      63
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              },
+              {
+                "join": 1014,
+                "bands": [
+                  {
+                    "max_dE": 1.0593452650153312,
+                    "columns": [
+                      1013,
+                      1014
+                    ],
+                    "rows": [
+                      42,
+                      70
+                    ]
+                  },
+                  {
+                    "max_dE": 26.252766658600457,
+                    "columns": [
+                      1014,
+                      1015
+                    ],
+                    "rows": [
+                      70,
+                      98
+                    ]
+                  },
+                  {
+                    "max_dE": 2.8355185498505513,
+                    "columns": [
+                      1020,
+                      1021
+                    ],
+                    "rows": [
+                      98,
+                      126
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "incomplete": [],
+        "fit": "own center crop or mirror-repeat at 3 px/pt, never stretch; frame edges from measured bevel bounds"
+      }
+    },
+    {
+      "check": "12 Selected tab",
+      "value": null,
+      "line": null,
+      "tolerance": null,
+      "unit": "",
+      "verdict": null,
+      "applicable": false,
+      "details": "only selected tabs"
+    }
+  ],
+  "starts": [],
+  "grouped": {
+    "plate": {
+      "start_caps": [
+        83,
+        84
+      ],
+      "start_4_5_7": [
+        {
+          "check": "4 Plain run",
+          "value": 9.183168316831683,
+          "line": 7.918918918918919,
+          "tolerance": 0.0,
+          "unit": "run per height or band",
+          "verdict": "pass",
+          "details": {
+            "exact_placed_run": [
+              83,
+              1938
+            ],
+            "detected_contiguous_plain": [
+              83,
+              1938
+            ],
+            "marks": [],
+            "measured_run_px": 1855,
+            "measured_depth_px": 202,
+            "ordered_run_px": 1465,
+            "ordered_depth_px": 185
+          }
+        },
+        {
+          "check": "4 Marks",
+          "value": 0,
+          "line": 0,
+          "tolerance": 0,
+          "unit": "marks",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap tone p90",
+          "value": 6.927364826202393,
+          "line": 10.0,
+          "tolerance": 0.0,
+          "unit": "CIE76 dE",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap alpha mismatch",
+          "value": 0.19549634349431613,
+          "line": 5.0,
+          "tolerance": 0.0,
+          "unit": "%",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "5 Cap width delta",
+          "value": 0.004901960784313725,
+          "line": 0.15,
+          "tolerance": 0.0,
+          "unit": "of paint height",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Slice positions",
+          "value": [
+            83,
+            1938
+          ],
+          "line": "ordered half-open positions",
+          "tolerance": 0,
+          "unit": "source px",
+          "verdict": "pass",
+          "details": null
+        },
+        {
+          "check": "7 Size floor",
+          "value": 204.0,
+          "line": 180.0,
+          "tolerance": 0.0,
+          "unit": "px",
+          "verdict": "pass",
+          "details": null
+        }
+      ],
+      "original": {
+        "verdict": "FAIL",
+        "peak": 51.797728458456035,
+        "baseline": [
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.17691599233364397,
+            "p95": 0.48681930685495634,
+            "greatest": 0.6562378792356809
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.22450364624987418,
+            "p95": 0.5778162585119525,
+            "greatest": 0.7914798594046903
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.22633989839256097,
+            "p95": 0.516062748314045,
+            "greatest": 0.8429934631424046
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 654,
+            "unknown": 0,
+            "median": 0.2130351992907898,
+            "p95": 0.5335431239171675,
+            "greatest": 0.8429934631424046
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.20157995365351433,
+            "p95": 0.45316386872005204,
+            "greatest": 0.6376910959562084
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.2526604071357204,
+            "p95": 0.5513419564097917,
+            "greatest": 0.8445999067206109
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.21145812428570637,
+            "p95": 0.5456752093294835,
+            "greatest": 0.9133244191060744
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 624,
+            "unknown": 0,
+            "median": 0.21833102908018348,
+            "p95": 0.5168390599511714,
+            "greatest": 0.9133244191060744
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.21591172540927034,
+            "p95": 0.5459919666306994,
+            "greatest": 0.9700113849069042
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.2204908153363037,
+            "p95": 0.5269413396343429,
+            "greatest": 0.7914798594046903
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.2203181714965684,
+            "p95": 0.5265094959652058,
+            "greatest": 0.8429934631424046
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 2022,
+            "unknown": 0,
+            "median": 0.21866348634532262,
+            "p95": 0.5302084454622262,
+            "greatest": 0.9700113849069042
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.2129758631315652,
+            "p95": 0.5256183248032121,
+            "greatest": 0.9399828523000665
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.23582069925876598,
+            "p95": 0.5379047296761792,
+            "greatest": 0.8445999067206109
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.22482967245124735,
+            "p95": 0.5392738271911239,
+            "greatest": 0.9750667917329657
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 1992,
+            "unknown": 0,
+            "median": 0.22323253423795764,
+            "p95": 0.5318506461901935,
+            "greatest": 0.9750667917329657
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.20722707319729503,
+            "p95": 0.5274484286454388,
+            "greatest": 1.467119790653659
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.22704006485367273,
+            "p95": 0.5356036740936364,
+            "greatest": 0.926777168721992
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.22798170751554447,
+            "p95": 0.5103330010240964,
+            "greatest": 0.8126937775585481
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 2793,
+            "unknown": 0,
+            "median": 0.2199019256912383,
+            "p95": 0.5287568874360875,
+            "greatest": 1.467119790653659
+          }
+        ],
+        "rails": [
+          {
+            "rail": "plate",
+            "verdict": "FAIL",
+            "peak": 51.797728458456035,
+            "observed_peak_including_incomplete_bands": 51.797728458456035
+          }
+        ]
+      },
+      "feather": {
+        "verdict": "FAIL",
+        "peak": 28.230402781808284,
+        "baseline": [
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.20227575857260854,
+            "p95": 0.4928615974659866,
+            "greatest": 0.7511896657677314
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.21302728964419995,
+            "p95": 0.5112602483430704,
+            "greatest": 1.053188259798552
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.2331220065106252,
+            "p95": 0.5665677315926383,
+            "greatest": 0.9709985904275498
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 654,
+            "unknown": 0,
+            "median": 0.21829666762274313,
+            "p95": 0.5264276878192198,
+            "greatest": 1.053188259798552
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.2017062689686496,
+            "p95": 0.48168491025183713,
+            "greatest": 0.9428893862915187
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.23344126459286318,
+            "p95": 0.49826673234678204,
+            "greatest": 0.9175286418196493
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.2516704814440286,
+            "p95": 0.6035691936577725,
+            "greatest": 1.0293898364132807
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 624,
+            "unknown": 0,
+            "median": 0.23441552636915924,
+            "p95": 0.5422910676547171,
+            "greatest": 1.0293898364132807
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.20572059770239023,
+            "p95": 0.5056384113349182,
+            "greatest": 0.9011115476278634
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.21115923905588346,
+            "p95": 0.4969760825377359,
+            "greatest": 1.0963068773952722
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.22312574062095522,
+            "p95": 0.5310529323085561,
+            "greatest": 0.9709985904275498
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 2022,
+            "unknown": 0,
+            "median": 0.21181520295480294,
+            "p95": 0.5131587061175421,
+            "greatest": 1.0963068773952722
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.20550874366395927,
+            "p95": 0.5062204421999184,
+            "greatest": 1.1780953999273605
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.21715520612194872,
+            "p95": 0.4869921053077953,
+            "greatest": 0.9175286418196493
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.23789766725154032,
+            "p95": 0.5546447549392619,
+            "greatest": 1.0293898364132807
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 1992,
+            "unknown": 0,
+            "median": 0.21732871606658005,
+            "p95": 0.5190044688834684,
+            "greatest": 1.1780953999273605
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.2057298750640602,
+            "p95": 0.4962948537506973,
+            "greatest": 1.1780953999273605
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.216498125438468,
+            "p95": 0.48880393732552624,
+            "greatest": 0.957828001004924
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.23070486598696793,
+            "p95": 0.5505694191597503,
+            "greatest": 1.0293898364132807
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 2793,
+            "unknown": 0,
+            "median": 0.216498125438468,
+            "p95": 0.5128781629908787,
+            "greatest": 1.1780953999273605
+          }
+        ],
+        "rails": [
+          {
+            "rail": "plate",
+            "verdict": "FAIL",
+            "peak": 28.230402781808284,
+            "observed_peak_including_incomplete_bands": 28.230402781808284
+          }
+        ]
+      },
+      "mirror": {
+        "verdict": "FAIL",
+        "peak": 51.797728458456035,
+        "baseline": [
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.19993975792797491,
+            "p95": 0.5268289796911875,
+            "greatest": 0.6562378792356809
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.22803122088761188,
+            "p95": 0.6117885446003106,
+            "greatest": 0.7914798594046903
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 218,
+            "unknown": 0,
+            "median": 0.24785344314443394,
+            "p95": 0.5849438429930328,
+            "greatest": 0.761834870523378
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 289,
+            "n": 654,
+            "unknown": 0,
+            "median": 0.22664024701840463,
+            "p95": 0.579361396251524,
+            "greatest": 0.7914798594046903
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.22638752168211207,
+            "p95": 0.49393667561877913,
+            "greatest": 0.6376910959562084
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.25263906670251346,
+            "p95": 0.554350777078344,
+            "greatest": 0.7352742907890955
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 208,
+            "unknown": 0,
+            "median": 0.2118004291794394,
+            "p95": 0.5737182298515145,
+            "greatest": 0.9133244191060744
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 284,
+            "n": 624,
+            "unknown": 0,
+            "median": 0.2261250204900463,
+            "p95": 0.5530612825061076,
+            "greatest": 0.9133244191060744
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band1",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.2182427633610654,
+            "p95": 0.5525107775233521,
+            "greatest": 0.9700113849069042
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band2",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.22708471968936242,
+            "p95": 0.5330329052018195,
+            "greatest": 0.7914798594046903
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band3",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 674,
+            "unknown": 0,
+            "median": 0.22412225448365775,
+            "p95": 0.5714699180287889,
+            "greatest": 0.761834870523378
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "pooled",
+            "first_pair_x": 71,
+            "stop_pair_x": 745,
+            "n": 2022,
+            "unknown": 0,
+            "median": 0.2251534191462276,
+            "p95": 0.5518516513864657,
+            "greatest": 0.9700113849069042
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.21710072511292888,
+            "p95": 0.5249661016161821,
+            "greatest": 0.8687854220338305
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.24176117827562926,
+            "p95": 0.5411035117501363,
+            "greatest": 0.7938208189992044
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 664,
+            "unknown": 0,
+            "median": 0.22411048354372673,
+            "p95": 0.5718665979348212,
+            "greatest": 0.9750667917329657
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 740,
+            "n": 1992,
+            "unknown": 0,
+            "median": 0.22508634040586456,
+            "p95": 0.5403783309685952,
+            "greatest": 0.9750667917329657
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band1",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.21086250339400295,
+            "p95": 0.5158928811227669,
+            "greatest": 1.467119790653659
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band2",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.2319083498155542,
+            "p95": 0.5596126903518046,
+            "greatest": 0.926777168721992
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band3",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 931,
+            "unknown": 0,
+            "median": 0.23031009120144838,
+            "p95": 0.5293606733241983,
+            "greatest": 0.7720225470608606
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "pooled",
+            "first_pair_x": 76,
+            "stop_pair_x": 1007,
+            "n": 2793,
+            "unknown": 0,
+            "median": 0.22640741142058166,
+            "p95": 0.5423902831980533,
+            "greatest": 1.467119790653659
+          }
+        ],
+        "rails": [
+          {
+            "rail": "plate",
+            "verdict": "FAIL",
+            "peak": 51.797728458456035,
+            "observed_peak_including_incomplete_bands": 51.797728458456035
+          }
+        ]
+      },
+      "reslice": {
+        "verdict": "PASS",
+        "limit": {
+          "start_fits": true,
+          "max_native_cap_at_other_start": [
+            336,
+            338
+          ],
+          "uses": [
+            {
+              "rail": "plate",
+              "use": "120x52",
+              "W": 360,
+              "H": 156,
+              "scale": 0.7647058823529411,
+              "laid_cap_budget": 346,
+              "initial_caps_laid": [
+                63,
+                64
+              ]
+            },
+            {
+              "rail": "plate",
+              "use": "120x56",
+              "W": 360,
+              "H": 168,
+              "scale": 0.8235294117647058,
+              "laid_cap_budget": 346,
+              "initial_caps_laid": [
+                68,
+                69
+              ]
+            },
+            {
+              "rail": "plate",
+              "use": "272x52",
+              "W": 816,
+              "H": 156,
+              "scale": 0.7647058823529411,
+              "laid_cap_budget": 802,
+              "initial_caps_laid": [
+                63,
+                64
+              ]
+            },
+            {
+              "rail": "plate",
+              "use": "272x56",
+              "W": 816,
+              "H": 168,
+              "scale": 0.8235294117647058,
+              "laid_cap_budget": 802,
+              "initial_caps_laid": [
+                68,
+                69
+              ]
+            },
+            {
+              "rail": "plate",
+              "use": "361x56",
+              "W": 1083,
+              "H": 168,
+              "scale": 0.8235294117647058,
+              "laid_cap_budget": 1069,
+              "initial_caps_laid": [
+                68,
+                69
+              ]
+            }
+          ],
+          "formula": "round(left*scale) + round(right*scale) <= laid width - 14; each cap at least 7 laid px and a nonempty native run. Same footprints as revision 4."
+        },
+        "proposals": "4 native px grid with exact one-end terminals; total inward shift, then max single shift, then left position. No proof for untested sub-grid pairs.",
+        "first_11_pass": {
+          "caps": [
+            95,
+            152
+          ],
+          "peak": 1.8616595457587868,
+          "recheck": [
+            {
+              "check": "4 Plain run",
+              "value": 8.787128712871286,
+              "line": 7.918918918918919,
+              "tolerance": 0.0,
+              "unit": "run per height or band",
+              "verdict": "pass",
+              "details": {
+                "exact_placed_run": [
+                  95,
+                  1870
+                ],
+                "detected_contiguous_plain": [
+                  95,
+                  1870
+                ],
+                "marks": [],
+                "measured_run_px": 1775,
+                "measured_depth_px": 202,
+                "ordered_run_px": 1465,
+                "ordered_depth_px": 185
+              }
+            },
+            {
+              "check": "4 Marks",
+              "value": 0,
+              "line": 0,
+              "tolerance": 0,
+              "unit": "marks",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap tone p90",
+              "value": 6.538913726806641,
+              "line": 10.0,
+              "tolerance": 0.0,
+              "unit": "CIE76 dE",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap alpha mismatch",
+              "value": 0.16630736064059132,
+              "line": 5.0,
+              "tolerance": 0.0,
+              "unit": "%",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap width delta",
+              "value": 0.27941176470588236,
+              "line": 0.15,
+              "tolerance": 0.0,
+              "unit": "of paint height",
+              "verdict": "fail",
+              "details": null
+            },
+            {
+              "check": "7 Slice positions",
+              "value": [
+                95,
+                1870
+              ],
+              "line": "ordered half-open positions",
+              "tolerance": 0,
+              "unit": "source px",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Size floor",
+              "value": 204.0,
+              "line": 180.0,
+              "tolerance": 0.0,
+              "unit": "px",
+              "verdict": "pass",
+              "details": null
+            }
+          ]
+        },
+        "first_4_5_7_11_pass": {
+          "caps": [
+            127,
+            152
+          ],
+          "peak": 1.8463453934141065,
+          "recheck": [
+            {
+              "check": "4 Plain run",
+              "value": 8.628712871287128,
+              "line": 7.918918918918919,
+              "tolerance": 0.0,
+              "unit": "run per height or band",
+              "verdict": "pass",
+              "details": {
+                "exact_placed_run": [
+                  127,
+                  1870
+                ],
+                "detected_contiguous_plain": [
+                  127,
+                  1870
+                ],
+                "marks": [],
+                "measured_run_px": 1743,
+                "measured_depth_px": 202,
+                "ordered_run_px": 1465,
+                "ordered_depth_px": 185
+              }
+            },
+            {
+              "check": "4 Marks",
+              "value": 0,
+              "line": 0,
+              "tolerance": 0,
+              "unit": "marks",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap tone p90",
+              "value": 6.530298709869385,
+              "line": 10.0,
+              "tolerance": 0.0,
+              "unit": "CIE76 dE",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap alpha mismatch",
+              "value": 0.11894797127626767,
+              "line": 5.0,
+              "tolerance": 0.0,
+              "unit": "%",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap width delta",
+              "value": 0.12254901960784313,
+              "line": 0.15,
+              "tolerance": 0.0,
+              "unit": "of paint height",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Slice positions",
+              "value": [
+                127,
+                1870
+              ],
+              "line": "ordered half-open positions",
+              "tolerance": 0,
+              "unit": "source px",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Size floor",
+              "value": 204.0,
+              "line": 180.0,
+              "tolerance": 0.0,
+              "unit": "px",
+              "verdict": "pass",
+              "details": null
+            }
+          ]
+        },
+        "total_fit_grid": 2082,
+        "visited": 412,
+        "pruned_cap_pairs": 153,
+        "full_seam_trials": 259,
+        "trial_11_passes": [
+          {
+            "caps": [
+              95,
+              152
+            ],
+            "peak": 1.8616595457587868,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.787128712871286,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    95,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    95,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1775,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.538913726806641,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.16630736064059132,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.27941176470588236,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  95,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              99,
+              152
+            ],
+            "peak": 1.836704606927513,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.767326732673267,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    99,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    99,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1771,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.482665061950684,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.15842281288505544,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.25980392156862747,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  99,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              103,
+              152
+            ],
+            "peak": 1.8996015369756287,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.747524752475247,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    103,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    103,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1767,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.588669300079346,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.1512520306985603,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.24019607843137256,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  103,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              107,
+              152
+            ],
+            "peak": 1.951038058396506,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.727722772277227,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    107,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    107,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1763,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.599208831787109,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.14470228843989497,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.22058823529411764,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  107,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              111,
+              152
+            ],
+            "peak": 1.8640583676123141,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.707920792079207,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    111,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    111,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1759,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.545980930328369,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.13869625520110956,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.20098039215686275,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  111,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              115,
+              152
+            ],
+            "peak": 1.8174893254868982,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.688118811881187,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    115,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    115,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1755,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.542394638061523,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.13316892725030827,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.18137254901960784,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  115,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              119,
+              152
+            ],
+            "peak": 1.8230760156786754,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.668316831683168,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    119,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    119,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1751,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.533321857452393,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.1280652658540056,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.16176470588235295,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "fail",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  119,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              127,
+              152
+            ],
+            "peak": 1.8463453934141065,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.628712871287128,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    127,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    127,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1743,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.530298709869385,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.11894797127626767,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.12254901960784313,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  127,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          }
+        ],
+        "axis_and_equal_shift_trials": [
+          {
+            "caps": [
+              83,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 51.797728458456035
+          },
+          {
+            "caps": [
+              83,
+              88
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80423719692007
+          },
+          {
+            "caps": [
+              87,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              87,
+              88
+            ],
+            "verdict": "FAIL",
+            "peak": 28.194349150351574
+          },
+          {
+            "caps": [
+              83,
+              92
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82033718054031
+          },
+          {
+            "caps": [
+              91,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              96
+            ],
+            "verdict": "FAIL",
+            "peak": 51.79634210507468
+          },
+          {
+            "caps": [
+              95,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              91,
+              92
+            ],
+            "verdict": "FAIL",
+            "peak": 28.06250779193729
+          },
+          {
+            "caps": [
+              83,
+              100
+            ],
+            "verdict": "FAIL",
+            "peak": 51.793249197537385
+          },
+          {
+            "caps": [
+              99,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              104
+            ],
+            "verdict": "FAIL",
+            "peak": 51.76964282063853
+          },
+          {
+            "caps": [
+              103,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              95,
+              96
+            ],
+            "verdict": "FAIL",
+            "peak": 3.1397255812282143
+          },
+          {
+            "caps": [
+              83,
+              108
+            ],
+            "verdict": "FAIL",
+            "peak": 51.75505746857959
+          },
+          {
+            "caps": [
+              107,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              112
+            ],
+            "verdict": "FAIL",
+            "peak": 51.744632574773185
+          },
+          {
+            "caps": [
+              111,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              99,
+              100
+            ],
+            "verdict": "FAIL",
+            "peak": 2.687036010065156
+          },
+          {
+            "caps": [
+              83,
+              116
+            ],
+            "verdict": "FAIL",
+            "peak": 51.798418801890755
+          },
+          {
+            "caps": [
+              115,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              120
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80187545084878
+          },
+          {
+            "caps": [
+              119,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              103,
+              104
+            ],
+            "verdict": "FAIL",
+            "peak": 2.980368997879572
+          },
+          {
+            "caps": [
+              83,
+              124
+            ],
+            "verdict": "FAIL",
+            "peak": 51.7444083874582
+          },
+          {
+            "caps": [
+              123,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              128
+            ],
+            "verdict": "FAIL",
+            "peak": 51.746404122213875
+          },
+          {
+            "caps": [
+              127,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              107,
+              108
+            ],
+            "verdict": "FAIL",
+            "peak": 2.9851609181819323
+          },
+          {
+            "caps": [
+              83,
+              132
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80159692480911
+          },
+          {
+            "caps": [
+              131,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              136
+            ],
+            "verdict": "FAIL",
+            "peak": 51.786382368715564
+          },
+          {
+            "caps": [
+              135,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              111,
+              112
+            ],
+            "verdict": "FAIL",
+            "peak": 2.399977251840335
+          },
+          {
+            "caps": [
+              83,
+              140
+            ],
+            "verdict": "FAIL",
+            "peak": 51.811021950963074
+          },
+          {
+            "caps": [
+              139,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              144
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82193981519846
+          },
+          {
+            "caps": [
+              143,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              115,
+              116
+            ],
+            "verdict": "FAIL",
+            "peak": 2.5474987714681565
+          },
+          {
+            "caps": [
+              83,
+              148
+            ],
+            "verdict": "FAIL",
+            "peak": 51.81477942533052
+          },
+          {
+            "caps": [
+              147,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              152
+            ],
+            "verdict": "FAIL",
+            "peak": 51.797728458456035
+          },
+          {
+            "caps": [
+              151,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              119,
+              120
+            ],
+            "verdict": "FAIL",
+            "peak": 2.1328931714651227
+          },
+          {
+            "caps": [
+              83,
+              156
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80423719692007
+          },
+          {
+            "caps": [
+              155,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              160
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82033718054031
+          },
+          {
+            "caps": [
+              159,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              123,
+              124
+            ],
+            "verdict": "FAIL",
+            "peak": 2.5537844073308746
+          },
+          {
+            "caps": [
+              83,
+              164
+            ],
+            "verdict": "FAIL",
+            "peak": 51.79634210507468
+          },
+          {
+            "caps": [
+              163,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              168
+            ],
+            "verdict": "FAIL",
+            "peak": 51.793249197537385
+          },
+          {
+            "caps": [
+              167,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              127,
+              128
+            ],
+            "verdict": "FAIL",
+            "peak": 2.510451252188067
+          },
+          {
+            "caps": [
+              83,
+              172
+            ],
+            "verdict": "FAIL",
+            "peak": 51.76964282063853
+          },
+          {
+            "caps": [
+              171,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              176
+            ],
+            "verdict": "FAIL",
+            "peak": 51.75505746857959
+          },
+          {
+            "caps": [
+              175,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              131,
+              132
+            ],
+            "verdict": "FAIL",
+            "peak": 3.006896189702076
+          },
+          {
+            "caps": [
+              83,
+              180
+            ],
+            "verdict": "FAIL",
+            "peak": 51.744632574773185
+          },
+          {
+            "caps": [
+              179,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              184
+            ],
+            "verdict": "FAIL",
+            "peak": 51.798418801890755
+          },
+          {
+            "caps": [
+              183,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              135,
+              136
+            ],
+            "verdict": "FAIL",
+            "peak": 2.4014824616936314
+          },
+          {
+            "caps": [
+              83,
+              188
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80187545084878
+          },
+          {
+            "caps": [
+              187,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              192
+            ],
+            "verdict": "FAIL",
+            "peak": 51.7444083874582
+          },
+          {
+            "caps": [
+              191,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              139,
+              140
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3951976622835627
+          },
+          {
+            "caps": [
+              83,
+              196
+            ],
+            "verdict": "FAIL",
+            "peak": 51.746404122213875
+          },
+          {
+            "caps": [
+              195,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              200
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80159692480911
+          },
+          {
+            "caps": [
+              199,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              143,
+              144
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3163228238772686
+          },
+          {
+            "caps": [
+              83,
+              204
+            ],
+            "verdict": "FAIL",
+            "peak": 51.786382368715564
+          },
+          {
+            "caps": [
+              203,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              208
+            ],
+            "verdict": "FAIL",
+            "peak": 51.811021950963074
+          },
+          {
+            "caps": [
+              207,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              147,
+              148
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3746785199733402
+          },
+          {
+            "caps": [
+              83,
+              212
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82193981519846
+          },
+          {
+            "caps": [
+              211,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              216
+            ],
+            "verdict": "FAIL",
+            "peak": 51.81477942533052
+          },
+          {
+            "caps": [
+              215,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              151,
+              152
+            ],
+            "verdict": "PASS",
+            "peak": 1.8585517870157093,
+            "recheck": [
+              {
+                "check": "4 Plain run",
+                "value": 8.509900990099009,
+                "line": 7.918918918918919,
+                "tolerance": 0.0,
+                "unit": "run per height or band",
+                "verdict": "pass",
+                "details": {
+                  "exact_placed_run": [
+                    151,
+                    1870
+                  ],
+                  "detected_contiguous_plain": [
+                    151,
+                    1870
+                  ],
+                  "marks": [],
+                  "measured_run_px": 1719,
+                  "measured_depth_px": 202,
+                  "ordered_run_px": 1465,
+                  "ordered_depth_px": 185
+                }
+              },
+              {
+                "check": "4 Marks",
+                "value": 0,
+                "line": 0,
+                "tolerance": 0,
+                "unit": "marks",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap tone p90",
+                "value": 6.482079029083252,
+                "line": 10.0,
+                "tolerance": 0.0,
+                "unit": "CIE76 dE",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap alpha mismatch",
+                "value": 0.09801430282789414,
+                "line": 5.0,
+                "tolerance": 0.0,
+                "unit": "%",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "5 Cap width delta",
+                "value": 0.004901960784313725,
+                "line": 0.15,
+                "tolerance": 0.0,
+                "unit": "of paint height",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Slice positions",
+                "value": [
+                  151,
+                  1870
+                ],
+                "line": "ordered half-open positions",
+                "tolerance": 0,
+                "unit": "source px",
+                "verdict": "pass",
+                "details": null
+              },
+              {
+                "check": "7 Size floor",
+                "value": 204.0,
+                "line": 180.0,
+                "tolerance": 0.0,
+                "unit": "px",
+                "verdict": "pass",
+                "details": null
+              }
+            ]
+          },
+          {
+            "caps": [
+              83,
+              220
+            ],
+            "verdict": "FAIL",
+            "peak": 51.797728458456035
+          },
+          {
+            "caps": [
+              219,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              224
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80423719692007
+          },
+          {
+            "caps": [
+              223,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              155,
+              156
+            ],
+            "verdict": "FAIL",
+            "peak": 2.4328366057321538
+          },
+          {
+            "caps": [
+              83,
+              228
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82033718054031
+          },
+          {
+            "caps": [
+              227,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              232
+            ],
+            "verdict": "FAIL",
+            "peak": 51.79634210507468
+          },
+          {
+            "caps": [
+              231,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              159,
+              160
+            ],
+            "verdict": "FAIL",
+            "peak": 2.5388169285084987
+          },
+          {
+            "caps": [
+              83,
+              236
+            ],
+            "verdict": "FAIL",
+            "peak": 51.793249197537385
+          },
+          {
+            "caps": [
+              235,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              240
+            ],
+            "verdict": "FAIL",
+            "peak": 51.76964282063853
+          },
+          {
+            "caps": [
+              239,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              163,
+              164
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3536689599165643
+          },
+          {
+            "caps": [
+              83,
+              244
+            ],
+            "verdict": "FAIL",
+            "peak": 51.75505746857959
+          },
+          {
+            "caps": [
+              243,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              248
+            ],
+            "verdict": "FAIL",
+            "peak": 51.744632574773185
+          },
+          {
+            "caps": [
+              247,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              167,
+              168
+            ],
+            "verdict": "FAIL",
+            "peak": 2.20588623202437
+          },
+          {
+            "caps": [
+              83,
+              252
+            ],
+            "verdict": "FAIL",
+            "peak": 51.798418801890755
+          },
+          {
+            "caps": [
+              251,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              256
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80187545084878
+          },
+          {
+            "caps": [
+              255,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              171,
+              172
+            ],
+            "verdict": "FAIL",
+            "peak": 2.225459810376056
+          },
+          {
+            "caps": [
+              83,
+              260
+            ],
+            "verdict": "FAIL",
+            "peak": 51.7444083874582
+          },
+          {
+            "caps": [
+              259,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              264
+            ],
+            "verdict": "FAIL",
+            "peak": 51.746404122213875
+          },
+          {
+            "caps": [
+              263,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              175,
+              176
+            ],
+            "verdict": "FAIL",
+            "peak": 2.418389385515923
+          },
+          {
+            "caps": [
+              83,
+              268
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80159692480911
+          },
+          {
+            "caps": [
+              267,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              272
+            ],
+            "verdict": "FAIL",
+            "peak": 51.786382368715564
+          },
+          {
+            "caps": [
+              271,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              179,
+              180
+            ],
+            "verdict": "FAIL",
+            "peak": 2.6517245284802033
+          },
+          {
+            "caps": [
+              83,
+              276
+            ],
+            "verdict": "FAIL",
+            "peak": 51.811021950963074
+          },
+          {
+            "caps": [
+              275,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              280
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82193981519846
+          },
+          {
+            "caps": [
+              279,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              183,
+              184
+            ],
+            "verdict": "FAIL",
+            "peak": 2.525995238707018
+          },
+          {
+            "caps": [
+              83,
+              284
+            ],
+            "verdict": "FAIL",
+            "peak": 51.81477942533052
+          },
+          {
+            "caps": [
+              283,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              288
+            ],
+            "verdict": "FAIL",
+            "peak": 51.797728458456035
+          },
+          {
+            "caps": [
+              287,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              187,
+              188
+            ],
+            "verdict": "FAIL",
+            "peak": 2.857765595283617
+          },
+          {
+            "caps": [
+              83,
+              292
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80423719692007
+          },
+          {
+            "caps": [
+              291,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              296
+            ],
+            "verdict": "FAIL",
+            "peak": 51.82033718054031
+          },
+          {
+            "caps": [
+              295,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              191,
+              192
+            ],
+            "verdict": "FAIL",
+            "peak": 2.8351774665802707
+          },
+          {
+            "caps": [
+              83,
+              300
+            ],
+            "verdict": "FAIL",
+            "peak": 51.79634210507468
+          },
+          {
+            "caps": [
+              299,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              304
+            ],
+            "verdict": "FAIL",
+            "peak": 51.793249197537385
+          },
+          {
+            "caps": [
+              303,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              195,
+              196
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3171075310946874
+          },
+          {
+            "caps": [
+              83,
+              308
+            ],
+            "verdict": "FAIL",
+            "peak": 51.76964282063853
+          },
+          {
+            "caps": [
+              307,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              312
+            ],
+            "verdict": "FAIL",
+            "peak": 51.75505746857959
+          },
+          {
+            "caps": [
+              311,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              199,
+              200
+            ],
+            "verdict": "FAIL",
+            "peak": 2.4133077508930634
+          },
+          {
+            "caps": [
+              83,
+              316
+            ],
+            "verdict": "FAIL",
+            "peak": 51.744632574773185
+          },
+          {
+            "caps": [
+              315,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              320
+            ],
+            "verdict": "FAIL",
+            "peak": 51.798418801890755
+          },
+          {
+            "caps": [
+              319,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              203,
+              204
+            ],
+            "verdict": "FAIL",
+            "peak": 2.3194681185088233
+          },
+          {
+            "caps": [
+              83,
+              324
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80187545084878
+          },
+          {
+            "caps": [
+              323,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              328
+            ],
+            "verdict": "FAIL",
+            "peak": 51.7444083874582
+          },
+          {
+            "caps": [
+              327,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              207,
+              208
+            ],
+            "verdict": "FAIL",
+            "peak": 2.7815151845232062
+          },
+          {
+            "caps": [
+              83,
+              332
+            ],
+            "verdict": "FAIL",
+            "peak": 51.746404122213875
+          },
+          {
+            "caps": [
+              331,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              336
+            ],
+            "verdict": "FAIL",
+            "peak": 51.80159692480911
+          },
+          {
+            "caps": [
+              335,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              336,
+              84
+            ],
+            "verdict": "FAIL",
+            "peak": 28.230402781808284
+          },
+          {
+            "caps": [
+              83,
+              338
+            ],
+            "verdict": "FAIL",
+            "peak": 51.793249197537385
+          }
+        ],
+        "best_axis_or_equal_shift": {
+          "caps": [
+            151,
+            152
+          ],
+          "verdict": "PASS",
+          "peak": 1.8585517870157093,
+          "recheck": [
+            {
+              "check": "4 Plain run",
+              "value": 8.509900990099009,
+              "line": 7.918918918918919,
+              "tolerance": 0.0,
+              "unit": "run per height or band",
+              "verdict": "pass",
+              "details": {
+                "exact_placed_run": [
+                  151,
+                  1870
+                ],
+                "detected_contiguous_plain": [
+                  151,
+                  1870
+                ],
+                "marks": [],
+                "measured_run_px": 1719,
+                "measured_depth_px": 202,
+                "ordered_run_px": 1465,
+                "ordered_depth_px": 185
+              }
+            },
+            {
+              "check": "4 Marks",
+              "value": 0,
+              "line": 0,
+              "tolerance": 0,
+              "unit": "marks",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap tone p90",
+              "value": 6.482079029083252,
+              "line": 10.0,
+              "tolerance": 0.0,
+              "unit": "CIE76 dE",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap alpha mismatch",
+              "value": 0.09801430282789414,
+              "line": 5.0,
+              "tolerance": 0.0,
+              "unit": "%",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "5 Cap width delta",
+              "value": 0.004901960784313725,
+              "line": 0.15,
+              "tolerance": 0.0,
+              "unit": "of paint height",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Slice positions",
+              "value": [
+                151,
+                1870
+              ],
+              "line": "ordered half-open positions",
+              "tolerance": 0,
+              "unit": "source px",
+              "verdict": "pass",
+              "details": null
+            },
+            {
+              "check": "7 Size floor",
+              "value": 204.0,
+              "line": 180.0,
+              "tolerance": 0.0,
+              "unit": "px",
+              "verdict": "pass",
+              "details": null
+            }
+          ]
+        }
+      },
+      "after_shift_measured": {
+        "verdict": "PASS",
+        "peak": 1.8463453934141065,
+        "baseline": [
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band1",
+            "first_pair_x": 105,
+            "stop_pair_x": 237,
+            "n": 132,
+            "unknown": 0,
+            "median": 0.20644344817162863,
+            "p95": 0.4979866106419377,
+            "greatest": 0.6865777509355819
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band2",
+            "first_pair_x": 105,
+            "stop_pair_x": 237,
+            "n": 132,
+            "unknown": 0,
+            "median": 0.24008033876404639,
+            "p95": 0.5925070948000247,
+            "greatest": 0.7324241334176786
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "band3",
+            "first_pair_x": 105,
+            "stop_pair_x": 237,
+            "n": 132,
+            "unknown": 0,
+            "median": 0.21565806928319603,
+            "p95": 0.5337874833935802,
+            "greatest": 0.7999568228172556
+          },
+          {
+            "rail": "plate",
+            "use": "120x52",
+            "band": "pooled",
+            "first_pair_x": 105,
+            "stop_pair_x": 237,
+            "n": 396,
+            "unknown": 0,
+            "median": 0.22546448362202232,
+            "p95": 0.5314280775543119,
+            "greatest": 0.7999568228172556
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band1",
+            "first_pair_x": 113,
+            "stop_pair_x": 228,
+            "n": 115,
+            "unknown": 0,
+            "median": 0.20170027604309002,
+            "p95": 0.46954785181152897,
+            "greatest": 0.7106411606193979
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band2",
+            "first_pair_x": 113,
+            "stop_pair_x": 228,
+            "n": 115,
+            "unknown": 0,
+            "median": 0.222665690936556,
+            "p95": 0.5757472006036986,
+            "greatest": 0.7076974853631163
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "band3",
+            "first_pair_x": 113,
+            "stop_pair_x": 228,
+            "n": 115,
+            "unknown": 0,
+            "median": 0.21357355835779293,
+            "p95": 0.5869197511432044,
+            "greatest": 0.7265279773519827
+          },
+          {
+            "rail": "plate",
+            "use": "120x56",
+            "band": "pooled",
+            "first_pair_x": 113,
+            "stop_pair_x": 228,
+            "n": 345,
+            "unknown": 0,
+            "median": 0.21180102647586346,
+            "p95": 0.5353478059649478,
+            "greatest": 0.7265279773519827
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band1",
+            "first_pair_x": 105,
+            "stop_pair_x": 693,
+            "n": 588,
+            "unknown": 0,
+            "median": 0.20582267671729462,
+            "p95": 0.5238971112629143,
+            "greatest": 0.8483985226649386
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band2",
+            "first_pair_x": 105,
+            "stop_pair_x": 693,
+            "n": 588,
+            "unknown": 0,
+            "median": 0.2296749101872644,
+            "p95": 0.5256668143849613,
+            "greatest": 0.7928556996086461
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "band3",
+            "first_pair_x": 105,
+            "stop_pair_x": 693,
+            "n": 588,
+            "unknown": 0,
+            "median": 0.22585198501565212,
+            "p95": 0.5069123471656387,
+            "greatest": 0.7999568228172556
+          },
+          {
+            "rail": "plate",
+            "use": "272x52",
+            "band": "pooled",
+            "first_pair_x": 105,
+            "stop_pair_x": 693,
+            "n": 1764,
+            "unknown": 0,
+            "median": 0.22195820344237827,
+            "p95": 0.5210749305764156,
+            "greatest": 0.8483985226649386
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band1",
+            "first_pair_x": 113,
+            "stop_pair_x": 684,
+            "n": 571,
+            "unknown": 0,
+            "median": 0.21010172305644054,
+            "p95": 0.5172847033584755,
+            "greatest": 0.8138283567637867
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band2",
+            "first_pair_x": 113,
+            "stop_pair_x": 684,
+            "n": 571,
+            "unknown": 0,
+            "median": 0.23532820233640764,
+            "p95": 0.5583335567505285,
+            "greatest": 0.7076974853631163
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "band3",
+            "first_pair_x": 113,
+            "stop_pair_x": 684,
+            "n": 571,
+            "unknown": 0,
+            "median": 0.22516020460950814,
+            "p95": 0.5441250298011542,
+            "greatest": 0.792051302302136
+          },
+          {
+            "rail": "plate",
+            "use": "272x56",
+            "band": "pooled",
+            "first_pair_x": 113,
+            "stop_pair_x": 684,
+            "n": 1713,
+            "unknown": 0,
+            "median": 0.22423070162874148,
+            "p95": 0.5388405804046348,
+            "greatest": 0.8138283567637867
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band1",
+            "first_pair_x": 113,
+            "stop_pair_x": 951,
+            "n": 838,
+            "unknown": 0,
+            "median": 0.21573632936685488,
+            "p95": 0.5375558551406047,
+            "greatest": 1.2637065410657107
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band2",
+            "first_pair_x": 113,
+            "stop_pair_x": 951,
+            "n": 838,
+            "unknown": 0,
+            "median": 0.23333867487519955,
+            "p95": 0.536784482208154,
+            "greatest": 0.8387216452747857
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "band3",
+            "first_pair_x": 113,
+            "stop_pair_x": 951,
+            "n": 838,
+            "unknown": 0,
+            "median": 0.2257423013202584,
+            "p95": 0.5259604869111675,
+            "greatest": 1.020815750750916
+          },
+          {
+            "rail": "plate",
+            "use": "361x56",
+            "band": "pooled",
+            "first_pair_x": 113,
+            "stop_pair_x": 951,
+            "n": 2514,
+            "unknown": 0,
+            "median": 0.22507396547424746,
+            "p95": 0.5300664656933785,
+            "greatest": 1.2637065410657107
+          }
+        ],
+        "rails": [
+          {
+            "rail": "plate",
+            "verdict": "PASS",
+            "peak": 1.8463453934141065,
+            "observed_peak_including_incomplete_bands": 1.8463453934141065
+          }
+        ]
+      }
+    }
+  },
+  "note": "Diagnostic, no filing or art approval."
+}

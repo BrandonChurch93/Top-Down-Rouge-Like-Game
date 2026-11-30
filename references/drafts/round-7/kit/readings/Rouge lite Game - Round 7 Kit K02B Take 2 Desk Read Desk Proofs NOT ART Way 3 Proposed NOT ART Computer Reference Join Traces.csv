@@ -1,0 +1,209 @@
+join,band,x,y0,y1,dE
+left tip,1,6,6,10,
+left tip,1,7,6,10,
+left tip,1,8,6,10,
+left tip,1,9,6,10,
+left tip,1,10,6,10,
+left tip,1,11,6,10,
+left tip,1,12,6,10,
+left tip,1,13,6,10,
+left tip,1,14,6,10,
+left tip,1,15,6,10,
+left tip,1,16,6,10,
+left tip,1,17,6,10,
+left tip,1,18,6,10,
+left tip,2,6,10,14,
+left tip,2,7,10,14,
+left tip,2,8,10,14,
+left tip,2,9,10,14,
+left tip,2,10,10,14,
+left tip,2,11,10,14,
+left tip,2,12,10,14,
+left tip,2,13,10,14,
+left tip,2,14,10,14,
+left tip,2,15,10,14,
+left tip,2,16,10,14,
+left tip,2,17,10,14,
+left tip,2,18,10,14,
+left tip,3,6,14,18,
+left tip,3,7,14,18,
+left tip,3,8,14,18,
+left tip,3,9,14,18,
+left tip,3,10,14,18,
+left tip,3,11,14,18,
+left tip,3,12,14,18,
+left tip,3,13,14,18,
+left tip,3,14,14,18,
+left tip,3,15,14,18,
+left tip,3,16,14,18,
+left tip,3,17,14,18,
+left tip,3,18,14,18,
+left tip,narrow core,6,11,14,4.146797446867488
+left tip,narrow core,7,11,14,3.194989101767422
+left tip,narrow core,8,11,14,5.013027839325472
+left tip,narrow core,9,11,14,3.7594205326389267
+left tip,narrow core,10,11,14,2.2903039612300566
+left tip,narrow core,11,11,14,3.65282419889967
+left tip,narrow core,12,11,14,0.6110035580096
+left tip,narrow core,13,11,14,0.6110035580096
+left tip,narrow core,14,11,14,0.5552445019385798
+left tip,narrow core,15,11,14,0.0078125
+left tip,narrow core,16,11,14,0.27538372599299726
+left tip,narrow core,17,11,14,0.0
+left tip,narrow core,18,11,14,0.1492887981631447
+left diamond,1,302,6,10,
+left diamond,1,303,6,10,
+left diamond,1,304,6,10,
+left diamond,1,305,6,10,
+left diamond,1,306,6,10,
+left diamond,1,307,6,10,
+left diamond,1,308,6,10,
+left diamond,1,309,6,10,
+left diamond,1,310,6,10,
+left diamond,1,311,6,10,
+left diamond,1,312,6,10,
+left diamond,1,313,6,10,
+left diamond,1,314,6,10,1.9824950594617994
+left diamond,2,302,10,14,
+left diamond,2,303,10,14,
+left diamond,2,304,10,14,
+left diamond,2,305,10,14,
+left diamond,2,306,10,14,
+left diamond,2,307,10,14,
+left diamond,2,308,10,14,
+left diamond,2,309,10,14,
+left diamond,2,310,10,14,3.7832839181255937
+left diamond,2,311,10,14,3.041730906255044
+left diamond,2,312,10,14,3.329902546412624
+left diamond,2,313,10,14,1.4296612398414508
+left diamond,2,314,10,14,1.0847972691487555
+left diamond,3,302,14,18,
+left diamond,3,303,14,18,
+left diamond,3,304,14,18,
+left diamond,3,305,14,18,
+left diamond,3,306,14,18,
+left diamond,3,307,14,18,
+left diamond,3,308,14,18,
+left diamond,3,309,14,18,
+left diamond,3,310,14,18,
+left diamond,3,311,14,18,
+left diamond,3,312,14,18,
+left diamond,3,313,14,18,
+left diamond,3,314,14,18,1.7029556443941882
+left diamond,narrow core,302,11,14,3.129827899421387
+left diamond,narrow core,303,11,14,0.9071340524012308
+left diamond,narrow core,304,11,14,0.860626419276755
+left diamond,narrow core,305,11,14,1.8749046301429169
+left diamond,narrow core,306,11,14,0.7988699923038884
+left diamond,narrow core,307,11,14,0.8163084491757446
+left diamond,narrow core,308,11,14,11.95691147775117
+left diamond,narrow core,309,11,14,7.798182846460417
+left diamond,narrow core,310,11,14,2.0975204114384303
+left diamond,narrow core,311,11,14,2.119786624137011
+left diamond,narrow core,312,11,14,3.7386794029380326
+left diamond,narrow core,313,11,14,1.630838211541538
+left diamond,narrow core,314,11,14,1.8284735442460749
+right diamond,1,325,6,10,
+right diamond,1,326,6,10,
+right diamond,1,327,6,10,
+right diamond,1,328,6,10,
+right diamond,1,329,6,10,
+right diamond,1,330,6,10,
+right diamond,1,331,6,10,
+right diamond,1,332,6,10,
+right diamond,1,333,6,10,
+right diamond,1,334,6,10,
+right diamond,1,335,6,10,
+right diamond,1,336,6,10,
+right diamond,1,337,6,10,
+right diamond,2,325,10,14,3.9336443678090802
+right diamond,2,326,10,14,1.8808700386925525
+right diamond,2,327,10,14,4.6769392325261006
+right diamond,2,328,10,14,
+right diamond,2,329,10,14,
+right diamond,2,330,10,14,
+right diamond,2,331,10,14,
+right diamond,2,332,10,14,
+right diamond,2,333,10,14,
+right diamond,2,334,10,14,
+right diamond,2,335,10,14,
+right diamond,2,336,10,14,
+right diamond,2,337,10,14,
+right diamond,3,325,14,18,
+right diamond,3,326,14,18,
+right diamond,3,327,14,18,
+right diamond,3,328,14,18,
+right diamond,3,329,14,18,
+right diamond,3,330,14,18,
+right diamond,3,331,14,18,
+right diamond,3,332,14,18,
+right diamond,3,333,14,18,
+right diamond,3,334,14,18,
+right diamond,3,335,14,18,
+right diamond,3,336,14,18,
+right diamond,3,337,14,18,
+right diamond,narrow core,325,11,14,5.779740755156037
+right diamond,narrow core,326,11,14,2.882046748009029
+right diamond,narrow core,327,11,14,3.4407105461308833
+right diamond,narrow core,328,11,14,5.254899521554803
+right diamond,narrow core,329,11,14,15.125641935298127
+right diamond,narrow core,330,11,14,1.377308468250478
+right diamond,narrow core,331,11,14,0.27678365970323654
+right diamond,narrow core,332,11,14,0.6097905747113118
+right diamond,narrow core,333,11,14,1.1653529445415078
+right diamond,narrow core,334,11,14,0.3027926481213632
+right diamond,narrow core,335,11,14,0.1492887981631447
+right diamond,narrow core,336,11,14,0.39420904089378955
+right diamond,narrow core,337,11,14,0.3055017790048
+right tip,1,622,6,10,
+right tip,1,623,6,10,
+right tip,1,624,6,10,
+right tip,1,625,6,10,
+right tip,1,626,6,10,
+right tip,1,627,6,10,
+right tip,1,628,6,10,
+right tip,1,629,6,10,
+right tip,1,630,6,10,
+right tip,1,631,6,10,
+right tip,1,632,6,10,
+right tip,1,633,6,10,
+right tip,1,634,6,10,
+right tip,2,622,10,14,
+right tip,2,623,10,14,
+right tip,2,624,10,14,
+right tip,2,625,10,14,
+right tip,2,626,10,14,
+right tip,2,627,10,14,
+right tip,2,628,10,14,
+right tip,2,629,10,14,
+right tip,2,630,10,14,
+right tip,2,631,10,14,
+right tip,2,632,10,14,
+right tip,2,633,10,14,
+right tip,2,634,10,14,
+right tip,3,622,14,18,
+right tip,3,623,14,18,
+right tip,3,624,14,18,
+right tip,3,625,14,18,
+right tip,3,626,14,18,
+right tip,3,627,14,18,
+right tip,3,628,14,18,
+right tip,3,629,14,18,
+right tip,3,630,14,18,
+right tip,3,631,14,18,
+right tip,3,632,14,18,
+right tip,3,633,14,18,
+right tip,3,634,14,18,
+right tip,narrow core,622,11,14,0.855068731626705
+right tip,narrow core,623,11,14,0.855068731626705
+right tip,narrow core,624,11,14,1.461848668411329
+right tip,narrow core,625,11,14,1.1306087828970848
+right tip,narrow core,626,11,14,0.4063527087443207
+right tip,narrow core,627,11,14,0.8106256377777202
+right tip,narrow core,628,11,14,2.174533071630249
+right tip,narrow core,629,11,14,4.495653072870397
+right tip,narrow core,630,11,14,3.890966078733173
+right tip,narrow core,631,11,14,3.2755767846703208
+right tip,narrow core,632,11,14,2.8384007036864087
+right tip,narrow core,633,11,14,5.992744182456456
+right tip,narrow core,634,11,14,3.855070998014881

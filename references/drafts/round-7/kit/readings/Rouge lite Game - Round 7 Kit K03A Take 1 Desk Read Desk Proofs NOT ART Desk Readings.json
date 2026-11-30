@@ -1,0 +1,1079 @@
+{
+  "raw_sha256": "1ae668cd8ea2e394c32f78a1e91255577f075db05ca9662b80e512f0b5343421",
+  "returned_r4_xyxy": [
+    47,
+    254,
+    2125,
+    469
+  ],
+  "returned_r5_xyxy": [
+    47,
+    255,
+    2125,
+    469
+  ],
+  "prompt_box_xyxy": [
+    48,
+    254,
+    2124,
+    470
+  ],
+  "guide_png_status": "UNKNOWN: holder describes rendered box; guide PNG not in the hand-over",
+  "prompt_minimum_margin_px": 48,
+  "prompt_spec": {
+    "rivet_diameter_px": 56,
+    "rivet_center_px_from_nearest_end": 70,
+    "suggested_cap_px": 110,
+    "plain_run_about_px": 1850
+  },
+  "raw_exact_guide_grey": 0,
+  "raw_exact_grey_outside_piece_box": 0,
+  "r5_decision": {
+    "contour_px": 8849,
+    "donor_unavailable": 0,
+    "cut_a": 3913,
+    "recoloured_b": 3950,
+    "rule_b_eligible": 3950,
+    "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+    "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+    "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+    "deepest_cut": 1.0,
+    "deepest_recolour": 2.0,
+    "highest_cut_alpha": 128,
+    "largest_cut_projection_residual_RGB": 35.79249793012741,
+    "farthest_used_donor_px": 2.0
+  },
+  "ground_proof": [
+    {
+      "ground": "Dark iron",
+      "rgb": [
+        36,
+        39,
+        43
+      ],
+      "count_r4": 2358,
+      "count_r5": 188,
+      "worst_r4": 70.41924742102056,
+      "worst_r5": 51.3979458168588,
+      "r4_worst_raw_xy": [
+        2080,
+        255
+      ],
+      "r5_worst_raw_xy": [
+        2110,
+        440
+      ],
+      "compared": 8849,
+      "crop_center_raw_xy": [
+        2080,
+        255
+      ]
+    },
+    {
+      "ground": "Parchment",
+      "rgb": [
+        214,
+        188,
+        139
+      ],
+      "count_r4": 276,
+      "count_r5": 192,
+      "worst_r4": 56.04669001711289,
+      "worst_r5": 56.04669001711289,
+      "r4_worst_raw_xy": [
+        2110,
+        440
+      ],
+      "r5_worst_raw_xy": [
+        2110,
+        440
+      ],
+      "compared": 8849,
+      "crop_center_raw_xy": [
+        2110,
+        440
+      ]
+    },
+    {
+      "ground": "Mid green",
+      "rgb": [
+        93,
+        133,
+        82
+      ],
+      "count_r4": 2207,
+      "count_r5": 192,
+      "worst_r4": 56.051067417761324,
+      "worst_r5": 56.051067417761324,
+      "r4_worst_raw_xy": [
+        2110,
+        440
+      ],
+      "r5_worst_raw_xy": [
+        2110,
+        440
+      ],
+      "compared": 8849,
+      "crop_center_raw_xy": [
+        2110,
+        440
+      ]
+    }
+  ],
+  "parts": {
+    "R4": {
+      "cut_size": [
+        2078,
+        215
+      ],
+      "cap_widths_px": [
+        112,
+        112
+      ],
+      "plain_run_half_open": [
+        112,
+        1966
+      ],
+      "plain_run_px": 1854,
+      "rivets": [
+        {
+          "which": "left",
+          "center_raw": [
+            127.90855803048066,
+            359.57561547479486
+          ],
+          "threshold_mask_centroid_raw": [
+            127.88317757009345,
+            357.7484423676012
+          ],
+          "width_px": 47,
+          "height_px": 47,
+          "raw_xyxy": [
+            105,
+            337,
+            152,
+            384
+          ],
+          "area_px": 1706,
+          "equal_area_diameter_px": 46.60629424571522,
+          "from_nearest_end_px": 80.90855803048066,
+          "above_center_line_px": 1.4243845252051557,
+          "same_depth_median_reference_annulus_delta_Lab": [
+            -2.4932861328125,
+            -0.34375,
+            0.40625
+          ],
+          "annulus_residual_p90_dE": 6.500974178314209
+        },
+        {
+          "which": "right",
+          "center_raw": [
+            2043.3825424721733,
+            359.5202108963093
+          ],
+          "threshold_mask_centroid_raw": [
+            2042.8540983606558,
+            356.9
+          ],
+          "width_px": 47,
+          "height_px": 47,
+          "raw_xyxy": [
+            2020,
+            337,
+            2067,
+            384
+          ],
+          "area_px": 1707,
+          "equal_area_diameter_px": 46.61995176813166,
+          "from_nearest_end_px": 80.61745752782667,
+          "above_center_line_px": 1.4797891036906776,
+          "same_depth_median_reference_annulus_delta_Lab": [
+            -3.03955078125,
+            -0.40625,
+            0.046875
+          ],
+          "annulus_residual_p90_dE": 7.248565673828125
+        }
+      ],
+      "way1_lays": [
+        {
+          "layout": "Phone Upright",
+          "footprint_pt": [
+            361,
+            32
+          ],
+          "scale": 3,
+          "laid_px": [
+            1083,
+            96
+          ],
+          "laid_cap_widths_px": [
+            50,
+            50
+          ],
+          "actual_way1": true,
+          "native_run": 1854,
+          "needed_native_run_px": 2201.5104166666665,
+          "ratio_of_native_run_to_needed": 0.8421490927157018,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.5466999814848372,
+              "p95": 11.479427571580327,
+              "greatest": 25.43595009549579,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.6787843952632073,
+                "p95": 1.254164546139453,
+                "greatest": 1.3180956740145915
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.4886830584184252,
+                "p95": 1.1745427620824556,
+                "greatest": 1.3180956740145915
+              },
+              "full_peak_first_column": 45,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.5891954636202014,
+              "p95": 1.1424072449452485,
+              "greatest": 1.2941186638538127,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.3563998862936602,
+                "p95": 1.2003467860977974,
+                "greatest": 1.2941186638538127
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.5891954636202014,
+                "p95": 1.1424072449452485,
+                "greatest": 1.2941186638538127
+              },
+              "full_peak_first_column": 540,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.7401887030653428,
+              "p95": 12.75496995887996,
+              "greatest": 20.17087942274075,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.1210621752928027,
+                "p95": 1.4800821469401133,
+                "greatest": 1.5199732549009257
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.5844182087842182,
+                "p95": 1.2310392919987898,
+                "greatest": 1.5199732549009257
+              },
+              "full_peak_first_column": 1036,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 276 pt long at this height and this use needs 328 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "Phone Sideways",
+          "footprint_pt": [
+            400,
+            28
+          ],
+          "scale": 3,
+          "laid_px": [
+            1200,
+            84
+          ],
+          "laid_cap_widths_px": [
+            44,
+            44
+          ],
+          "actual_way1": true,
+          "native_run": 1854,
+          "needed_native_run_px": 2846.190476190476,
+          "ratio_of_native_run_to_needed": 0.6513970219173498,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.6225033318888696,
+              "p95": 8.094481853677014,
+              "greatest": 30.371213251070667,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.5739770507972505,
+                "p95": 1.3009556573626884,
+                "greatest": 1.3817310580921816
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.5621718784045293,
+                "p95": 1.1261021466358991,
+                "greatest": 1.3817310580921816
+              },
+              "full_peak_first_column": 40,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.3234323950613525,
+              "p95": 0.8052339055432147,
+              "greatest": 1.4195972369533678,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.3234323950613525,
+                "p95": 0.8052339055432147,
+                "greatest": 1.4195972369533678
+              },
+              "full_peak_first_column": 606,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.8713527773298617,
+              "p95": 12.892725179814624,
+              "greatest": 25.16842617401765,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.1049081041324484,
+                "p95": 1.4497415080995737,
+                "greatest": 1.4880563307625876
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.6199604404949283,
+                "p95": 1.1908947620980863,
+                "greatest": 1.4880563307625876
+              },
+              "full_peak_first_column": 1158,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 241 pt long at this height and this use needs 371 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "iPad Reference",
+          "footprint_pt": [
+            480,
+            36
+          ],
+          "scale": 2,
+          "laid_px": [
+            960,
+            72
+          ],
+          "laid_cap_widths_px": [
+            38,
+            38
+          ],
+          "actual_way1": true,
+          "native_run": 1854,
+          "needed_native_run_px": 2639.722222222222,
+          "ratio_of_native_run_to_needed": 0.7023466273808271,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.6946313417121673,
+              "p95": 12.391994156353558,
+              "greatest": 32.38527035490985,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.7539860974656692,
+                "p95": 1.3807961542886225,
+                "greatest": 1.4504417161578396
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.5549373927227216,
+                "p95": 1.2479051483964805,
+                "greatest": 1.4504417161578396
+              },
+              "full_peak_first_column": 34,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.5470184202444258,
+              "p95": 1.215785305856947,
+              "greatest": 1.2768283263272198,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.5470184202444258,
+                "p95": 1.215785305856947,
+                "greatest": 1.2768283263272198
+              },
+              "full_peak_first_column": 478,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.9273993742808547,
+              "p95": 12.987474191817228,
+              "greatest": 25.841725456500715,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.1898482407142619,
+                "p95": 1.432321758450492,
+                "greatest": 1.4592632604211841
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.5751348466702574,
+                "p95": 1.3115177638611322,
+                "greatest": 1.4592632604211841
+              },
+              "full_peak_first_column": 924,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 310 pt long at this height and this use needs 442 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "Computer Reference",
+          "footprint_pt": [
+            560,
+            40
+          ],
+          "scale": 1,
+          "laid_px": [
+            560,
+            40
+          ],
+          "laid_cap_widths_px": [
+            21,
+            21
+          ],
+          "actual_way1": true,
+          "native_run": 1854,
+          "needed_native_run_px": 2784.25,
+          "ratio_of_native_run_to_needed": 0.6658884798419682,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.68418656212419,
+              "p95": 14.19303939465016,
+              "greatest": 30.647893770863178,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.6364432638000312,
+                "p95": 5.9223649561791,
+                "greatest": 6.509689588665664
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.505830426969368,
+                "p95": 1.3758494616296901,
+                "greatest": 6.509689588665664
+              },
+              "full_peak_first_column": 18,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.40912834351843397,
+              "p95": 0.8290003543495388,
+              "greatest": 0.9395610574628707,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.40912834351843397,
+                "p95": 0.8290003543495388,
+                "greatest": 0.9395610574628707
+              },
+              "full_peak_first_column": 274,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.1834701526994662,
+              "p95": 15.546022033691,
+              "greatest": 31.168212320880215,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.998597075731149,
+                "p95": 4.794105506867692,
+                "greatest": 5.215828665882864
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.5759307727526768,
+                "p95": 1.980703238607195,
+                "greatest": 5.215828665882864
+              },
+              "full_peak_first_column": 540,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 345 pt long at this height and this use needs 518 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        }
+      ]
+    },
+    "R5": {
+      "cut_size": [
+        2078,
+        214
+      ],
+      "cap_widths_px": [
+        111,
+        111
+      ],
+      "plain_run_half_open": [
+        111,
+        1967
+      ],
+      "plain_run_px": 1856,
+      "rivets": [
+        {
+          "which": "left",
+          "center_raw": [
+            127.90855803048066,
+            359.57561547479486
+          ],
+          "threshold_mask_centroid_raw": [
+            127.88317757009345,
+            357.7484423676012
+          ],
+          "width_px": 47,
+          "height_px": 47,
+          "raw_xyxy": [
+            105,
+            337,
+            152,
+            384
+          ],
+          "area_px": 1706,
+          "equal_area_diameter_px": 46.60629424571522,
+          "from_nearest_end_px": 80.90855803048066,
+          "above_center_line_px": 1.9243845252051557,
+          "same_depth_median_reference_annulus_delta_Lab": [
+            -2.496337890625,
+            -0.34375,
+            0.40625
+          ],
+          "annulus_residual_p90_dE": 6.500974178314209
+        },
+        {
+          "which": "right",
+          "center_raw": [
+            2043.3825424721733,
+            359.5202108963093
+          ],
+          "threshold_mask_centroid_raw": [
+            2042.8540983606558,
+            356.9
+          ],
+          "width_px": 47,
+          "height_px": 47,
+          "raw_xyxy": [
+            2020,
+            337,
+            2067,
+            384
+          ],
+          "area_px": 1707,
+          "equal_area_diameter_px": 46.61995176813166,
+          "from_nearest_end_px": 80.61745752782667,
+          "above_center_line_px": 1.9797891036906776,
+          "same_depth_median_reference_annulus_delta_Lab": [
+            -3.03955078125,
+            -0.40625,
+            0.0390625
+          ],
+          "annulus_residual_p90_dE": 7.248565673828125
+        }
+      ],
+      "way1_lays": [
+        {
+          "layout": "Phone Upright",
+          "footprint_pt": [
+            361,
+            32
+          ],
+          "scale": 3,
+          "laid_px": [
+            1083,
+            96
+          ],
+          "laid_cap_widths_px": [
+            50,
+            50
+          ],
+          "actual_way1": true,
+          "native_run": 1856,
+          "needed_native_run_px": 2191.2708333333335,
+          "ratio_of_native_run_to_needed": 0.8469970812218937,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.6349175264097654,
+              "p95": 8.575239961212162,
+              "greatest": 28.27483812895317,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.31798460650507065,
+                "p95": 1.1862578876832215,
+                "greatest": 1.2827326967030162
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.594612937421019,
+                "p95": 1.2368207535833635,
+                "greatest": 1.452378296505363
+              },
+              "full_peak_first_column": 46,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.572585319503316,
+              "p95": 1.0434598880839179,
+              "greatest": 1.6433272907093774,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.42530476852672966,
+                "p95": 0.7303017542477053,
+                "greatest": 0.7641903082167026
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.572585319503316,
+                "p95": 1.0434598880839179,
+                "greatest": 1.6433272907093774
+              },
+              "full_peak_first_column": 539,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.7815117542042113,
+              "p95": 10.67089925216885,
+              "greatest": 24.13054731569398,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.043654106038168,
+                "p95": 1.1994374172337656,
+                "greatest": 1.2167466740332764
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.6355991969498755,
+                "p95": 1.2520914174040891,
+                "greatest": 1.452378296505363
+              },
+              "full_peak_first_column": 1035,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 278 pt long at this height and this use needs 328 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "Phone Sideways",
+          "footprint_pt": [
+            400,
+            28
+          ],
+          "scale": 3,
+          "laid_px": [
+            1200,
+            84
+          ],
+          "laid_cap_widths_px": [
+            44,
+            44
+          ],
+          "actual_way1": true,
+          "native_run": 1856,
+          "needed_native_run_px": 2832.9523809523807,
+          "ratio_of_native_run_to_needed": 0.655146910508976,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.6029430808039581,
+              "p95": 13.10201011767406,
+              "greatest": 30.47444265168132,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.31984714533447134,
+                "p95": 1.4379353626841749,
+                "greatest": 1.5621673868341421
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.5620317679408353,
+                "p95": 1.4860863144129617,
+                "greatest": 1.576319969035896
+              },
+              "full_peak_first_column": 40,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.4877370316118535,
+              "p95": 1.4903062528941247,
+              "greatest": 1.8059927676052367,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.4877370316118535,
+                "p95": 1.4903062528941247,
+                "greatest": 1.8059927676052367
+              },
+              "full_peak_first_column": 594,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.8726228672651325,
+              "p95": 11.76760767256894,
+              "greatest": 24.3409880901051,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.1421764786358202,
+                "p95": 1.1464095742271272,
+                "greatest": 1.1468799181817169
+              },
+              "scope": "STATED 2 pt at 3 px per pt",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.6758167518127637,
+                "p95": 1.211295925809843,
+                "greatest": 1.576319969035896
+              },
+              "full_peak_first_column": 1158,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 243 pt long at this height and this use needs 371 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "iPad Reference",
+          "footprint_pt": [
+            480,
+            36
+          ],
+          "scale": 2,
+          "laid_px": [
+            960,
+            72
+          ],
+          "laid_cap_widths_px": [
+            37,
+            37
+          ],
+          "actual_way1": true,
+          "native_run": 1856,
+          "needed_native_run_px": 2633.3888888888887,
+          "ratio_of_native_run_to_needed": 0.7047952574840194,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.5941431994622405,
+              "p95": 7.417459022836432,
+              "greatest": 27.68187399980792,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.44349970349621903,
+                "p95": 1.936220867499323,
+                "greatest": 2.102078774610779
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.4927103514317269,
+                "p95": 1.6749477124422927,
+                "greatest": 2.102078774610779
+              },
+              "full_peak_first_column": 34,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.4675496043018817,
+              "p95": 1.096708098493014,
+              "greatest": 1.2481202152256305,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.4675496043018817,
+                "p95": 1.096708098493014,
+                "greatest": 1.2481202152256305
+              },
+              "full_peak_first_column": 474,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.0085653307452005,
+              "p95": 13.955778780022088,
+              "greatest": 22.93647590159791,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 1.1321128469541797,
+                "p95": 1.5330998444698214,
+                "greatest": 1.5776539553048927
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.5035911374063143,
+                "p95": 1.6072889440464733,
+                "greatest": 1.775220546915431
+              },
+              "full_peak_first_column": 924,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 312 pt long at this height and this use needs 443 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        },
+        {
+          "layout": "Computer Reference",
+          "footprint_pt": [
+            560,
+            40
+          ],
+          "scale": 1,
+          "laid_px": [
+            560,
+            40
+          ],
+          "laid_cap_widths_px": [
+            21,
+            21
+          ],
+          "actual_way1": true,
+          "native_run": 1856,
+          "needed_native_run_px": 2771.3,
+          "ratio_of_native_run_to_needed": 0.6697217912171183,
+          "joins": {
+            "cap L": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.7977488428421791,
+              "p95": 15.787834353672244,
+              "greatest": 30.19887315944409,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.7977488428421791,
+                "p95": 6.363820845487274,
+                "greatest": 6.982273290225618
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 24,
+                "unknown": 0,
+                "median": 0.5973975683334733,
+                "p95": 1.7018030682562884,
+                "greatest": 6.982273290225618
+              },
+              "full_peak_first_column": 19,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            },
+            "mirrored middle": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.39348690534721475,
+              "p95": 0.7334699167516743,
+              "greatest": 0.8752412245905944,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.0,
+                "p95": 0.0,
+                "greatest": 0.0
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 39,
+                "unknown": 0,
+                "median": 0.39348690534721475,
+                "p95": 0.7334699167516743,
+                "greatest": 0.8752412245905944
+              },
+              "full_peak_first_column": 285,
+              "full_peak_entirely_in_painted_cap": false,
+              "status": "PASS"
+            },
+            "cap R": {
+              "n": 39,
+              "unknown": 0,
+              "median": 0.8614668721360591,
+              "p95": 15.61045943361861,
+              "greatest": 26.773867579622166,
+              "exact_join": {
+                "n": 3,
+                "unknown": 0,
+                "median": 0.7657660791648914,
+                "p95": 5.079561926072259,
+                "greatest": 5.558872575728634
+              },
+              "scope": "PROPOSAL comparable +/-6 laid px only",
+              "cap_trimmed_window": {
+                "n": 18,
+                "unknown": 0,
+                "median": 0.6055473551222391,
+                "p95": 2.371083858039671,
+                "greatest": 5.558872575728634
+              },
+              "full_peak_first_column": 540,
+              "full_peak_entirely_in_painted_cap": true,
+              "status": "FAIL"
+            }
+          },
+          "notes": [
+            "section.strip: way 1: its plain run is 347 pt long at this height and this use needs 518 pt; the centre is the run and its mirror image, joined at the middle"
+          ]
+        }
+      ]
+    }
+  }
+}

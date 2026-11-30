@@ -1,0 +1,19 @@
+# Rouge lite Game: round 7 experimental contour replay
+
+MEASURED: The cut tables compare 48 frozen r4 identities against the separate kitcut7-r5 script. The original revision 5 join record stands. The K15 take 3 comparator is the single selected tab in the desk's record; the raw sheet was cut whole to keep peer checks possible. The K24 take 1 delivery covers the four nodes, not the crest. The unchanged, unkeyed K28 field has no key-contour count; its three reference cards are not a key-fringe test.
+
+## Contour proof
+
+MEASURED: Across 191,708 matched samples per ground, the numbers more than 12 CIE76 dE off the donor-to-ground segment were 46,721 to 18,490 on dark iron, 39,655 to 21,401 on parchment, and 44,920 to 21,020 on mid green. Every keyed piece's count dropped on every ground. That does not mean the remaining outliers are key: the reference is the straight segment between the nearest acceptable donor and the ground in Lab, not an art verdict. Each side uses sRGB alpha composition and the same donor and original two-pixel domain, including samples r5 removes. When a worst spot moved, the proof also shows its new location at 4×. No keyed piece lacked a donor.
+
+MEASURED: Bright key-hue remainder was zero on all 47 keyed pieces. The separate low-value check gained three hits on K13a take 3, one on the K15 take 1 unselected tab, and one on the K08 well; zero tolerance therefore still rejects those contours. No deeper pixel changed and all retained alpha values are exact. Nineteen parts lost some samples with old alpha at least 250 (187 total); the projection is a colour test, not evidence that all removed material was background. No visible component count changed.
+
+## Verdicts and readbacks
+
+- **New failures on previously passing individual checks**: K30 take 1 painted star-filled pip, K24 take 1 current node and K26 take 1 D-pad each gained an OCR hit. The star-filled pip is the only overall pass-to-fail. Other individual check regressions: K13b take 3 short side 181 to 179 px; K30A take 2 gold badge short side 180 to 179 px; K15 take 2 selected tab corner match; and the three low-value hue checks above.
+- **K01 take 3**: Frame 1440×918 to 1439×917, bright fringe 7 to 0. The inner line on raw y=922 survived r5 because the raw key projection on the targeted span was at most 0.253. The separate one-row choke removes 1,264 pixels at raw x [136,1400), with new slices and proofs; the phone peak still measures 12.254 dE.
+- **K09 take 1**: The count bubble passed the cutter's applicable checks after fringe 3 to 0; size 285×289 to 285×287, OCR stayed 0, and there were no new check failures. Under the two named phone maxima the r4 stat plate peak was 3.709 and the r5 start 3.585 dE. The first grid join pass for both maxima occurs at r4 caps 104/100 and r5 caps 107/99 (1.762 and 1.759 dE respectively); the extraction remains 159 and 158 px short-side against the 180 px floor. Unselected and selected chip failures remain.
+- **K08 take 1**: Bright key counts by painted order, slot/well/dark track/gold thumb/boss bar/XP bar: 0/237/1/581/28/13 to 0/0/0/0/0/0. The low-value well hit is separate. The two bars are UNKNOWN in the r5 cutter because it does not do the Way 3 lays, not passing. Scroll names in the table follow painted order, not the old filenames.
+- **K30A take 2**: Raw returned half-open boxes and their return scaled to the guide canvas are in the attached guide comparison. Exact guide grey in the returned pixels: 0. R5 bright fringe 1/3/891 to 0/0/0. Cap tone p90 went 15.263/12.985/4.452 to 15.669/12.963/4.537 dE; neither badge passes, and the pill is UNKNOWN where its phone test is not resolved.
+
+The paired audit table includes verdicts and numerically moved readings; full check details, lane and OCR records are in the before/after JSON. Only changed regular cuts are exported, with available slices. The K01 choke and K09 proposals are in separate folders and do not replace either cut.

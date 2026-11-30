@@ -1,0 +1,16 @@
+{
+  "raw_path": "Rouge lite Game - Round 7 Kit K03A Take 1 Raw - 2172x724.png",
+  "sha256": "1ae668cd8ea2e394c32f78a1e91255577f075db05ca9662b80e512f0b5343421",
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_run_canvas": [
+    2172,
+    724
+  ],
+  "selection": "section.strip:iron",
+  "original_code": "K03",
+  "label": "K03A",
+  "take": 1
+}

@@ -1,0 +1,18 @@
+K28 fill.goldleaf:field, take 2 (root's order of about 7:00 MT: the same way as take 1, with the evenness made plain). look_developer_a.
+Time: TZ=America/Boise date read 07:03:28 MT just before the call and 07:04:27 MT after it returned, Mon Nov 30, 2026.
+Generator: generate_image with the model left to the tool's default (the tool does not report the model's name: UNKNOWN). Aspect asked 4:3; no other settings. Size asked in the words: 1536 x 1024. Size returned: 1536 x 1024 RGB (MEASURED).
+Handed in: image 1 = "Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png", the same file as in take 1. Nothing else.
+Failed calls: none. Takes: 2.
+Words sent, exactly:
+----
+Image 1 is the look reference, a game interface kit sheet: match this gold; change nothing about the style. The material to paint is only its gold leaf: the plain gold face of the large button at the upper left, between its two end rivets and inside its dark rim, away from the word on it.
+
+Paint one game interface surface texture. Fill the whole picture with the surface, edge to edge: that plain gold-leaf face, the same warm gold and the same fine hammered, mottled relief all over. One even tone from edge to edge and corner to corner: no vignette, no darker or lighter edge or corner, no large cloud of tone, no bright patch, no shine band. The leaf's fine crackle and grain are the same size everywhere. Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference. No seams, no objects, no frame, no border, no rivets, no rim, no dark line, no button edge. The surface is plain, with nothing that reads as a letter, number or symbol, and no heraldry or scratches that look like writing. Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust, no vial. A crop from any part of the picture looks like a crop from any other part. Landscape picture, 1536 x 1024 pixels.
+----
+Changed from take 1 (root's words, nothing else):
+- "no darker edges or corners, no vignette, no bright patch, no shine band" became "One even tone from edge to edge and corner to corner: no vignette, no darker or lighter edge or corner, no large cloud of tone, no bright patch, no shine band".
+- Added "The leaf's fine crackle and grain are the same size everywhere".
+- The light line now stands on its own: "Even light across the whole picture, with the fine surface relief lit softly from the upper left as in the reference".
+- "no letters, numbers, symbols, heraldry or scratches that look like writing" became "nothing that reads as a letter, number or symbol, and no heraldry or scratches that look like writing".
+- Added "no vial".
+What did not work: the bottom edge is still 1.25 L* under the middle (outside 1 L*). The gold is still brighter than UI17-1's face (dE76 20.1). See the readings.

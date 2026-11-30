@@ -1,0 +1,37 @@
+{
+  "label": "K23",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1670,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.cosmetic:frame_5": [
+      77,
+      110,
+      797,
+      830
+    ],
+    "card.frame.cosmetic:frame_6": [
+      875,
+      110,
+      1595,
+      830
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K23 Take 1 Raw - 1670x941.png",
+  "sha256": "5fb9d8668223125f45c535fb1382795668dee2883e33911d9920435e13b4fa33",
+  "selection": [
+    "card.frame.cosmetic:frame_5",
+    "card.frame.cosmetic:frame_6"
+  ]
+}

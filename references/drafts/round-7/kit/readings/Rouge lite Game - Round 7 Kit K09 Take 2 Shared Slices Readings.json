@@ -1,0 +1,586 @@
+{
+  "base_caps": {
+    "unselected": [
+      32,
+      32
+    ],
+    "selected": [
+      62,
+      60
+    ]
+  },
+  "native_cap_sum_budgets": {
+    "unselected": 262,
+    "selected": 258
+  },
+  "total_possible_pairs": 9453,
+  "order": "All integer pairs, from widest existing caps outward into the run, ascending sum, then max shift, then left depth. Both states share the same pair.",
+  "searches": {
+    "full recorded": {
+      "winner": null,
+      "visited": 9453,
+      "cap_pruned": 319,
+      "native_checks": null
+    },
+    "full own-run": {
+      "winner": [
+        62,
+        63
+      ],
+      "visited": 9,
+      "cap_pruned": 0,
+      "native_checks": {
+        "unselected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.389423076923077,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1183
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1183
+              ],
+              "marks": [],
+              "measured_run_px": 1121,
+              "measured_depth_px": 208,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.033300399780273,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.01723543605653223,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.004807692307692308,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1183
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 208.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ],
+        "selected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.363636363636363,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1183
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1183
+              ],
+              "marks": [],
+              "measured_run_px": 1121,
+              "measured_depth_px": 209,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.749945640563965,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.23207839092315627,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.004784688995215311,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1183
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 209.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ]
+      }
+    },
+    "ornament_limited own-run": {
+      "winner": [
+        62,
+        60
+      ],
+      "visited": 1,
+      "cap_pruned": 0,
+      "native_checks": {
+        "unselected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.403846153846154,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1186
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1186
+              ],
+              "marks": [],
+              "measured_run_px": 1124,
+              "measured_depth_px": 208,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.1182146072387695,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.01787629603146228,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.009615384615384616,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1186
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 208.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ],
+        "selected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.37799043062201,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1186
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1186
+              ],
+              "marks": [],
+              "measured_run_px": 1124,
+              "measured_depth_px": 209,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.792557716369629,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.22289586305278175,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.009569377990430622,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1186
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 209.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ]
+      }
+    },
+    "exact own-run": {
+      "winner": [
+        62,
+        60
+      ],
+      "visited": 1,
+      "cap_pruned": 0,
+      "native_checks": {
+        "unselected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.403846153846154,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1186
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1186
+              ],
+              "marks": [],
+              "measured_run_px": 1124,
+              "measured_depth_px": 208,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.1182146072387695,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.01787629603146228,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.009615384615384616,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1186
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 208.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ],
+        "selected": [
+          {
+            "check": "4 Plain run",
+            "value": 5.37799043062201,
+            "line": 4.7272727272727275,
+            "tolerance": 0.0,
+            "unit": "run per height or band",
+            "verdict": "pass",
+            "details": {
+              "exact_placed_run": [
+                62,
+                1186
+              ],
+              "detected_contiguous_plain": [
+                62,
+                1186
+              ],
+              "marks": [],
+              "measured_run_px": 1124,
+              "measured_depth_px": 209,
+              "ordered_run_px": 1040,
+              "ordered_depth_px": 220
+            }
+          },
+          {
+            "check": "4 Marks",
+            "value": 0,
+            "line": 0,
+            "tolerance": 0,
+            "unit": "marks",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap tone p90",
+            "value": 4.792557716369629,
+            "line": 10.0,
+            "tolerance": 0.0,
+            "unit": "CIE76 dE",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap alpha mismatch",
+            "value": 0.22289586305278175,
+            "line": 5.0,
+            "tolerance": 0.0,
+            "unit": "%",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "5 Cap width delta",
+            "value": 0.009569377990430622,
+            "line": 0.15,
+            "tolerance": 0.0,
+            "unit": "of paint height",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Slice positions",
+            "value": [
+              62,
+              1186
+            ],
+            "line": "ordered half-open positions",
+            "tolerance": 0,
+            "unit": "source px",
+            "verdict": "pass",
+            "details": null
+          },
+          {
+            "check": "7 Size floor",
+            "value": 209.0,
+            "line": 180.0,
+            "tolerance": 0.0,
+            "unit": "px",
+            "verdict": "pass",
+            "details": null
+          }
+        ]
+      }
+    }
+  },
+  "recorded_unselected_spike": {
+    "join": "right",
+    "band": 2,
+    "y0": 40,
+    "y1": 56,
+    "x": 158,
+    "next_x": 159,
+    "dE": 72.6290312963802,
+    "inside_ornament_limited": false,
+    "inside_proportional": true,
+    "exact": false,
+    "pair_mean_rgb_on_shared_opaque_rows": [
+      [
+        24.1875,
+        3.8125,
+        2.375
+      ],
+      [
+        176.1875,
+        103.125,
+        14.6875
+      ]
+    ],
+    "pair_estimated_native_centres_px_from_right_end": [
+      19.766666666666666,
+      17.633333333333333
+    ],
+    "right_cap_laid_half_open": [
+      153,
+      168
+    ],
+    "not_the_join": true,
+    "right_join_exact": 3.2335440115560647
+  },
+  "inputs": {
+    "unselected": "e3dc1ac86d09e6333b78459046b812d88b13d6e9da39bbfdd943d753eda4afcc",
+    "selected": "e6e55b6856965fb6628a1aa622e8d63851b72ae3db1c850f874129399b181e3c"
+  }
+}

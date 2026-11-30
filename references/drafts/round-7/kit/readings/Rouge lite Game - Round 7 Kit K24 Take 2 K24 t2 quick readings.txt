@@ -1,0 +1,10 @@
+K24 take 2 (crest alone), quick readings by look_developer_a. The cutter's readings are the ones that count.
+MEASURED (k24read.py, key = within 60 of #00FF00):
+- One piece over 2000 px; no specks 21-2000 px; no enclosed key region (no pierced hole).
+- Piece box x 19-1652, y 256-684: 1634 x 429 px, 3.81 wide to tall (asked 3.68). Fills 1634/1672 = 98% of the width.
+- Margins: left 19, right 19, top 256, bottom 256. Left and right are under the 48 asked.
+- Key over 12 px from any paint: mean RGB (3.55, 248.38, 5.91), sd (0.70, 0.65, 1.08), min (1,238,2), max (21,252,18). Same key as take 1 (2.72, 248.86, 5.64).
+- 3 px inner ring: 35.1% green-dominant (take 1 crest and nodes together 33.3%): ordinary edge blend.
+- My stand-in for the cutter's check 3 (paint pixels with G over R and B by 40+, more than 2 px from key at key (3,249,5) within 60): take 2 has 3 such pixels, at (1256,376), (209,421), (1462,422), deepest 2.24 px. The same check on take 1's crest gives 13 (the cutter counted 14), deepest 4.1 px.
+- Gaps narrower than about 12 px (key removed by a 6-step closing): 22 clusters of about 150 px each, at the V between neighbouring leaves on the outer outline, top and bottom of each spray.
+By eye at 1:1 and 8x: the leaves now join the stem solid; the dark gold under-paint fills every leaf-stem angle, so take 1's wedges are gone. The 3 pixels are the very tips of the V notches between two neighbouring leaves, where the key tapers to a point between dark outlines. The seal is plain red wax with a wavy rim, no mark. No green in the paint, no glow or shadow on the key, no letters, numerals or symbols. The sprays are near mirror images (5 leaves above and 5 below each).

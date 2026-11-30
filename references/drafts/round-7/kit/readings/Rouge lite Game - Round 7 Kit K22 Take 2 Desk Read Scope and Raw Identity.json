@@ -1,0 +1,38 @@
+{
+  "label": "K22-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    940
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.cosmetic:frame_3": [
+      77,
+      110,
+      797,
+      830
+    ],
+    "card.frame.cosmetic:frame_4": [
+      875,
+      110,
+      1595,
+      830
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K22 Take 2 Raw - 1672x940.png",
+  "sha256": "084eb57b9a5ed7d79380fc6b03d64a225293083a1b15f8619a6ea99dc87c9bad",
+  "selection": [
+    "card.frame.cosmetic:frame_3",
+    "card.frame.cosmetic:frame_4"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

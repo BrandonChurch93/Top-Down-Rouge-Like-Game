@@ -1,0 +1,38 @@
+{
+  "label": "K07",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1602,
+    981
+  ],
+  "guide_intent_xyxy": {
+    "card.frame.dark": [
+      77,
+      110,
+      797,
+      830
+    ],
+    "card.frame.gold": [
+      875,
+      110,
+      1595,
+      830
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K07 Take 1 Raw - 1602x981.png",
+  "sha256": "08111aad6ab4cc625789d5688616989c636fa36297a5eb0f5d9e1f99373e72a6",
+  "selection": [
+    "card.frame.dark:frame",
+    "card.frame.gold:frame"
+  ],
+  "painted_binding": "The hand-over and prompt name the left and right shapes. The frozen and replay filename assignments are retained as emitted and cross-referenced in Readings.json."
+}

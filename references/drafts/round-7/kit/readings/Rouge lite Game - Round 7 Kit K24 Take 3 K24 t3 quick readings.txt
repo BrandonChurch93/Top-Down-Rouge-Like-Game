@@ -1,0 +1,9 @@
+K24 take 3 (crest alone), quick readings by look_developer_a. The cutter's readings are the ones that count.
+MEASURED (k24read.py, key within 60 of #00FF00; stand-ins as in take 2):
+- Picture 1673 x 940. One piece over 2000 px; no specks 21-2000 px.
+- Piece box x 41-1630, y 248-691: 1590 x 444, 3.58 wide to tall. Margins: left 41, right 42, top 248, bottom 248 (asked 96 on the left and right).
+- PIERCED HOLES: 6 closed regions of key inside the crest. Sizes in px, at their (x,y) centres: 194 at (284,426), 200 at (1385,428), 304 at (1287,493), 276 at (383,493), 115 at (1156,504), 80 at (515,505). There are also a few 1 px closed key pixels.
+- Check 3 stand-in: 32 green-hued pixels deeper than 2 px, the deepest 3.6 px (take 2: 3, the deepest 2.24). They sit at the tips of the slivers and at the V tips, both sprays.
+- Gaps narrower than about 12 px: 31 clusters (take 2: 22).
+- Key: mean (3.29, 248.36, 6.62), sd under 1.0. Same key as before.
+By eye at 1:1 and 8x (crop in the tar): each hole is a crescent sliver of key between a leaf's own short stalk and the main stem. The V's between leaves are still pointed. The seal is plain, with no green in the paint, no letters or symbols, and no glow or shadow on the key. Take 3 is worse than take 2 on every edge check.

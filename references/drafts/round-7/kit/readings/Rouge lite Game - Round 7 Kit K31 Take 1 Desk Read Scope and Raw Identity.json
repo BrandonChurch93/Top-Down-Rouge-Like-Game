@@ -1,0 +1,42 @@
+{
+  "label": "K31",
+  "take": 1,
+  "locked_order_frame": [
+    1024,
+    1536
+  ],
+  "latest_guide_frame": [
+    1024,
+    1536
+  ],
+  "actual_return_frame": [
+    1024,
+    1536
+  ],
+  "guide_intent_xyxy": {
+    "ring.medallion": [
+      94,
+      103,
+      930,
+      939
+    ],
+    "header.bar": [
+      145,
+      1043,
+      878,
+      1433
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K31 Take 1 Raw - 1024x1536.png",
+  "sha256": "a305164aaed251e543478fcf326f1e3fa289787146eac398969aa139b3a1687d",
+  "selection": [
+    "ring.medallion:ring",
+    "header.bar:bar"
+  ],
+  "full_sheet_cutter_binding": [
+    "ring.medallion:ring",
+    "header.bar:bar"
+  ],
+  "painted_binding": "Bound to named scope. Toggle pair additionally verified by hand-over position."
+}

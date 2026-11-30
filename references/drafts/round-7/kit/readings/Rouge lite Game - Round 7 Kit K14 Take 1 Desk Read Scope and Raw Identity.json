@@ -1,0 +1,40 @@
+{
+  "label": "K14",
+  "take": 1,
+  "locked_order_frame": [
+    1536,
+    1024
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "button.small.iron": [
+      100,
+      134,
+      1572,
+      354
+    ],
+    "button.iconbox": [
+      161,
+      502,
+      451,
+      792
+    ],
+    "field.text": [
+      611,
+      487,
+      1511,
+      807
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K14 Take 1 Raw - 1672x941.png",
+  "sha256": "68f30154f54ce8768f4a46858a81eed9f0226d4484b566d519af8d6d00c5f724",
+  "selection": [
+    "button.small.iron:normal",
+    "button.iconbox:normal",
+    "field.text:field"
+  ]
+}

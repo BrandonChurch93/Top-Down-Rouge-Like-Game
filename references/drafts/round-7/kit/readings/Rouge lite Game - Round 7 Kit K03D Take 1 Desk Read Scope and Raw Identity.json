@@ -1,0 +1,16 @@
+{
+  "raw_path": "Rouge lite Game - Round 7 Kit K03D Take 1 Raw - 981x1602.png",
+  "sha256": "890f8dde276d24ff96def3ecadd9ffbc6530a1ce3fcb568007c68185da487226",
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_pose_canvas": [
+    941,
+    1672
+  ],
+  "selection": "bar.boss.notch:notch",
+  "original_code": "K03",
+  "label": "K03D",
+  "take": 1
+}

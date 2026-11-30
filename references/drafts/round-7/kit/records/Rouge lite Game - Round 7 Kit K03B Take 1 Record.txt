@@ -1,0 +1,59 @@
+K03B Take 1 log (node badge and timer flourish, painted with Layout Guide Revision 2)
+Size returned (MEASURED): 1,602 x 981 px PNG (size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:21:11 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:22:19 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K03B Take 1 Raw - 1602x981.png [STATED]
+Raw file sha256 (MEASURED): 5cc97c287aa0af00b657c3c124149e68f925294257bb00825bcac3967734bd04 (1,285,311 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,602 x 981 px PNG (frame scale vs 1,672 x 941 guide: sx = 0.958134, sy = 1.042508) [MEASURED]
+- Pictures handed in (3, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI71-1_m2 - Clean - 1672x941.webp (sha256 b6cda2deef06146d72c94683b073e54c640b4b83eb817175d487423da58734f6) [MEASURED]
+  3. Rouge lite Game - Round 7 Kit K03B Take 1 Layout Guide Revision 2 - 1672x941.png (sha256 86b7e503f1056cafb6cc3a14803d26e9fca84d9b94edd2e1c8cedc31dfc4ef7b) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. Match the metal, the gold and the painted finish of the first clean reference; change nothing about the style. Light from the upper left. One 1672 x 941 px landscape picture of perfectly flat magenta #FF00FF, holding two separate small pieces and nothing else. Each piece stands alone directly on the flat magenta with nothing behind or around it: no tile, no plaque, no backing, no frame, no bar, and plain magenta right up to each piece's own outline. The two pieces do not touch: about 270 px of plain magenta lies between them, and at least 340 px between either piece and the edge of the picture.
+
+The last picture is only a layout guide: the two grey shapes on it mark the two pieces, with their exact outlines, sizes and places. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Left piece (a circle 240 px across): one blank round plate like the small pale gold round discs that hang beside the map's nodes in the second clean reference (take only the disc itself; ignore the black marks on the discs, the brown seals, the numbers and everything else there). A perfectly circular flat plate with a smooth, plain pale gold face, a thin dark brown line just inside a thin bright gold rim line, and a narrow dark brown outer rim. The face is completely blank and even, with only very fine subtle grain: no mark, no letter, no numeral, no symbol, no icon, no heraldry, no scratch, no stud, no gem, no hole.
+
+Right piece (368 px wide, 216 px tall): one small solid gold metal ornament. At its right end, a slim four-point star with slightly hollowed sides, 130 px wide and 216 px tall; from the star's left point one straight slim gold spike runs to the left and tapers evenly to a sharp tip 238 px away. The star and the spike are one piece of solid warm burnished gold with a thin dark bronze outline and a soft ridge along the middle of each arm. It is metal, not light: no glow, no rays, no sparkle, no dust, no halo, and no second spike.
+
+Keep every outline crisp to its last edge row: no magenta in the paint and no soft halo into the magenta. No shadow, glow, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K03B Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(252, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [251.0, 3.0, 251.0], TR [252.5, 6.0, 252.0], BL [252.0, 3.0, 249.0], BR [252.0, 3.5, 250.5] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 31.0; adaptive mask band 34.0) [MEASURED]
+- Piece count: 2 connected pieces (left to right: badge, flourish) [MEASURED]
+- Specks (<500 px) and closed holes: 0 specks, 0 closed holes [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside foreground and 0 pixels inside foreground; no guide grey shows anywhere [MEASURED / STATED]
+- Frame scale between guide (1,672 x 941) and returned (1,602 x 981): sx = 0.958134, sy = 1.042508 [MEASURED]
+- Piece 1 (left, node badge):
+  - Returned box: [322, 351, 574, 608], size 252 x 257 px, area 50,475 px [MEASURED]
+  - Guide native box: [396, 350, 636, 590], size 240 x 240 px | scale returned/native = 1.0500 x 1.0708 (dX0 -74, dY0 +1, dW +12 / +5.00%, dH +17 / +7.08%) [MEASURED]
+  - Guide scaled box (to 1602x981): [379.4, 364.9, 609.4, 615.1], size 230.0 x 250.2 px | scale returned/scaled = 1.0959 x 1.0272 (dX0 -57.4, dY0 -13.9, dW +22.0 / +9.59%, dH +6.8 / +2.72%) [MEASURED]
+  - Short side vs 180 px: 252 px >= 180 px (PASS) [MEASURED]
+  - Raw key-hue pixels in fg: 551 (max_d 1.41 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 2 (right, timer flourish):
+  - Returned box: [854, 360, 1274, 601], size 420 x 241 px, area 14,907 px [MEASURED]
+  - Guide native box: [908, 362, 1276, 578], size 368 x 216 px | scale returned/native = 1.1413 x 1.1157 (dX0 -54, dY0 -2, dW +52 / +14.13%, dH +25 / +11.57%) [MEASURED]
+  - Guide scaled box (to 1602x981): [870.0, 377.4, 1222.6, 602.6], size 352.6 x 225.2 px | scale returned/scaled = 1.1912 x 1.0702 (dX0 -16.0, dY0 -17.4, dW +67.4 / +19.12%, dH +15.8 / +7.02%) [MEASURED]
+  - Short side vs 180 px: 241 px >= 180 px (PASS) [MEASURED]
+  - Raw key-hue pixels in fg: 879 (max_d 2.00 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '—}' (shape false-positive on tapered spike and star; zero text painted) [MEASURED / STATED]
+- Gaps and canvas margins: P1-P2 gap = 280 px; canvas margins L 322, R 328, T 351, B 373 px [MEASURED]
+
+Visual reading at 1:1 (STATED):
+- Piece 1 (node badge): Clean, blank pale-gold disc with fine grain, crisp thin dark-brown inner ring, bright gold rim line, narrow dark-brown outer rim, gentle upper-left lighting, zero marks/studs/holes/vials, and a slight 2% vertical oval (252 x 257 px).
+- Piece 2 (timer flourish): Crisp solid burnished-gold four-point star with hollowed sides, faceted central ridges, thin dark-bronze outline, and one straight tapering left spike to a sharp point; zero glow, zero halo, zero sparkle, zero second spike, zero text.
+- Key background: Flat uniform magenta right up to both crisp outlines with zero shadow, zero glow, zero guide grey, zero specks, and zero closed holes.
+
+What in the words did not work (STATED):
+- The guide box dimensions and "fills its grey shape exactly, edge to edge" did not hold exact pixel size or strict 1:1 circle aspect (returned canvas 1,602 x 981; pieces grew +5% to +14% over native guide and shifted 54-74 px left, giving a 252 x 257 px disc and L/R margins of 322/328 px vs 340 px asked).

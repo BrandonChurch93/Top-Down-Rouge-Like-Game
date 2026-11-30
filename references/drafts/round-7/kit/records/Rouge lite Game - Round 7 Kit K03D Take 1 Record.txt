@@ -1,0 +1,50 @@
+K03D Take 1 log (boss notch, 9:16 portrait, painted with K03D Take 1 Layout Guide)
+Size returned (MEASURED): 981 x 1,602 px PNG (size asked: 941 x 1,672 px; exact transpose of the 1,602 x 981 16:9 return) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:23:45 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:24:46 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K03D Take 1 Raw - 981x1602.png [STATED]
+Raw file sha256 (MEASURED): 890f8dde276d24ff96def3ecadd9ffbc6530a1ce3fcb568007c68185da487226 (1,299,139 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "9:16", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 941 x 1,672 px (9:16) [STATED]
+- Size returned: 981 x 1,602 px PNG (frame scale vs 941 x 1,672 guide: sx = 1.042508, sy = 0.958134) [MEASURED]
+- Pictures handed in (2, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 7 Kit K03D Take 1 Layout Guide - 941x1672.png (sha256 214435762235fc9960a16dabb88f41e7090c62ff8d79075ceeab6d23059f87a7) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; no tilt, no curve, no perspective, no depth of field. Match the gold metal and the painted finish of the first clean reference; change nothing about the style. Light from the upper left. One tall 9:16 portrait picture, 941 x 1672 px, of perfectly flat magenta #FF00FF, holding one single piece and nothing else. The piece stands alone directly on the flat magenta with nothing behind or around it: no bar, no track, no plate, no frame, and plain magenta right up to the piece's own outline, with at least 280 px of plain magenta between the piece and every edge of the picture.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+The piece (200 px wide and 1100 px tall, upright in the middle of the picture): one slim upright solid gold post. A straight plain gold shaft 130 px wide, softly rounded across its width like a rod seen from the front, runs straight up and down; it ends at the top and at the bottom in one smooth round gold knob 200 px across. The two knobs are the same size and shape, exact mirror images of each other top and bottom. The whole post is one piece of solid warm burnished gold with a thin dark bronze outline, smooth and even from knob to knob, with only very fine subtle metallic grain: no band, ring, collar, groove, gem, stud, notch or mark anywhere along it. The piece is completely blank: no letters, numerals, words, symbols, icons, heraldry or scratches that look like writing.
+
+Keep the outline crisp to its last edge row: no magenta in the metal and no soft halo into the magenta. No shadow, glow, sparkle, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K03D Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(252, 3, 251) [MEASURED]
+- Corner 6x6 medians: TL [251.0, 3.5, 251.5], TR [253.0, 4.0, 251.0], BL [251.5, 3.0, 249.0], BR [252.0, 5.0, 252.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 31.0; adaptive mask band 34.0) [MEASURED]
+- Piece count: 1 connected piece [MEASURED]
+- Specks (<500 px) and closed holes: 0 specks, 0 closed holes [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside foreground and 0 pixels inside foreground; no guide grey shows anywhere [MEASURED / STATED]
+- Frame scale between guide (941 x 1,672) and returned (981 x 1,602): sx = 1.042508, sy = 0.958134 [MEASURED]
+- Piece 1 (boss notch):
+  - Returned box: [394, 274, 586, 1329], size 192 x 1,055 px, area 139,930 px [MEASURED]
+  - Guide native box: [370, 286, 570, 1386], size 200 x 1,100 px | scale returned/native = 0.9600 x 0.9591 (dX0 +24, dY0 -12, dW -8 / -4.00%, dH -45 / -4.09%) [MEASURED]
+  - Guide scaled box (to 981x1602): [385.7, 274.0, 594.2, 1328.0], size 208.5 x 1,053.9 px | scale returned/scaled = 0.9209 x 1.0010 (dX0 +8.3, dY0 0.0, dW -16.5 / -7.91%, dH +1.1 / +0.10%) [MEASURED]
+  - Uniform-fit note: piece scaled isotropically by the long-axis canvas ratio 1602/1672 = 0.9581 (returning 0.9600 x 0.9591 of native guide, preserving aspect W/H = 0.1820 vs guide 0.1818), while the canvas padded the short axis from ~902 to 981 px [MEASURED].
+  - Short side vs 180 px: 192 px >= 180 px (PASS) [MEASURED]
+  - Profile widths: top knob max 192 px, mid shaft 120 px, bottom knob max 192 px; top-vs-bottom vertical mirror silhouette mismatch 0.247% [MEASURED]
+  - Canvas margins: L 394, R 395, T 274, B 273 px (centered to 1 px) [MEASURED]
+  - Raw key-hue pixels in fg: 1,291 (max_d 1.41 px, 0 beyond 2.0 px) [MEASURED]
+  - Raw Tesseract OCR: '|' (shape false-positive on vertical post; zero text painted) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Piece 1 (boss notch): Clean, solid upright burnished-gold post with straight cylindrical front-lit shaft, two equal smooth round knobs top and bottom (0.247% silhouette mirror diff, both carrying consistent upper-left highlight), crisp thin dark-bronze outline, fine subtle metallic grain, and zero bands, rings, collars, grooves, studs, gems, text, or vials.
+- Key background: Flat uniform magenta right up to the crisp bronze outline with zero shadow, zero glow, zero guide grey, zero specks, and zero closed holes.
+
+What in the words did not work (STATED):
+- Only the requested 941 x 1,672 canvas size and 280 px top/bottom margin floor did not hold strictly: the generator returned 981 x 1,602 (uniformly scaling the piece to 0.96x of native guide -> 192 x 1,055 px and leaving top/bottom margins at 274/273 px, 6-7 px under 280 px); every visual and structural instruction held cleanly.

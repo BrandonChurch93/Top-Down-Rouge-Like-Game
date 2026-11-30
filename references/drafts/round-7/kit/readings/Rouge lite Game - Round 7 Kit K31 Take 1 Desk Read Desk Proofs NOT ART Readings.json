@@ -1,0 +1,452 @@
+{
+  "ring.medallion": {
+    "contour": {
+      "contour_px": 8738,
+      "donor_unavailable": 0,
+      "cut_a": 2186,
+      "recoloured_b": 3820,
+      "rule_b_eligible": 3828,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 255,
+      "largest_cut_projection_residual_RGB": 51.17661859006108,
+      "farthest_used_donor_px": 2.8284271247461903
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 2446,
+        "count_r5": 970,
+        "worst_r4": 93.1744412061262,
+        "worst_r5": 77.5889039633028,
+        "r4_worst_raw_xy": [
+          547,
+          883
+        ],
+        "r5_worst_raw_xy": [
+          677,
+          903
+        ],
+        "compared": 8738,
+        "crop_center_raw_xy": [
+          547,
+          883
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 1964,
+        "count_r5": 1178,
+        "worst_r4": 82.30693547248201,
+        "worst_r5": 82.30693547248201,
+        "r4_worst_raw_xy": [
+          677,
+          903
+        ],
+        "r5_worst_raw_xy": [
+          677,
+          903
+        ],
+        "compared": 8738,
+        "crop_center_raw_xy": [
+          677,
+          903
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 2154,
+        "count_r5": 1173,
+        "worst_r4": 82.70094130238661,
+        "worst_r5": 82.70094130238661,
+        "r4_worst_raw_xy": [
+          677,
+          903
+        ],
+        "r5_worst_raw_xy": [
+          677,
+          903
+        ],
+        "compared": 8738,
+        "crop_center_raw_xy": [
+          677,
+          903
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          92,
+          102,
+          923,
+          943
+        ],
+        "size": [
+          831,
+          841
+        ],
+        "holes": {
+          "count": 1,
+          "area_px": 401226,
+          "open_box": [
+            151,
+            160,
+            862,
+            885
+          ],
+          "rails_LRTB": [
+            59,
+            61,
+            58,
+            58
+          ],
+          "fully_clear_pixels": 400223
+        },
+        "painted_identity": "ring.medallion:ring",
+        "cutter_file": "ring.medallion.webp",
+        "cutter_state": "ring",
+        "delta_return_minus_prompt_box": [
+          -2,
+          -1,
+          -7,
+          4
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          -2.0,
+          -1.0,
+          -7.0,
+          4.0
+        ],
+        "fixed": {
+          "aspect": 0.9881093935790726,
+          "aspect_delta_percent": -1.189060642092743,
+          "uses": [
+            {
+              "use": [
+                "Phone Upright",
+                160,
+                160,
+                3
+              ],
+              "real_px": [
+                474,
+                480
+              ]
+            },
+            {
+              "use": [
+                "Phone Sideways",
+                140,
+                140,
+                3
+              ],
+              "real_px": [
+                415,
+                420
+              ]
+            },
+            {
+              "use": [
+                "iPad Reference",
+                220,
+                220,
+                2
+              ],
+              "real_px": [
+                435,
+                440
+              ]
+            },
+            {
+              "use": [
+                "Computer Reference",
+                260,
+                260,
+                1
+              ],
+              "real_px": [
+                257,
+                260
+              ]
+            }
+          ]
+        }
+      },
+      "R5": {
+        "source_box": [
+          93,
+          102,
+          922,
+          943
+        ],
+        "size": [
+          829,
+          841
+        ],
+        "holes": {
+          "count": 1,
+          "area_px": 401261,
+          "open_box": [
+            151,
+            160,
+            862,
+            885
+          ],
+          "rails_LRTB": [
+            58,
+            60,
+            58,
+            58
+          ],
+          "fully_clear_pixels": 401254
+        },
+        "painted_identity": "ring.medallion:ring",
+        "cutter_file": "ring.medallion.webp",
+        "cutter_state": "ring",
+        "delta_return_minus_prompt_box": [
+          -1,
+          -1,
+          -8,
+          4
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          -1.0,
+          -1.0,
+          -8.0,
+          4.0
+        ],
+        "fixed": {
+          "aspect": 0.985731272294887,
+          "aspect_delta_percent": -1.4268727705113005,
+          "uses": [
+            {
+              "use": [
+                "Phone Upright",
+                160,
+                160,
+                3
+              ],
+              "real_px": [
+                473,
+                480
+              ]
+            },
+            {
+              "use": [
+                "Phone Sideways",
+                140,
+                140,
+                3
+              ],
+              "real_px": [
+                414,
+                420
+              ]
+            },
+            {
+              "use": [
+                "iPad Reference",
+                220,
+                220,
+                2
+              ],
+              "real_px": [
+                434,
+                440
+              ]
+            },
+            {
+              "use": [
+                "Computer Reference",
+                260,
+                260,
+                1
+              ],
+              "real_px": [
+                256,
+                260
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "header.bar": {
+    "contour": {
+      "contour_px": 4480,
+      "donor_unavailable": 0,
+      "cut_a": 777,
+      "recoloured_b": 1612,
+      "rule_b_eligible": 1614,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 134,
+      "largest_cut_projection_residual_RGB": 36.6950540934502,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 514,
+        "count_r5": 351,
+        "worst_r4": 65.80434973878124,
+        "worst_r5": 43.89992814522134,
+        "r4_worst_raw_xy": [
+          145,
+          1047
+        ],
+        "r5_worst_raw_xy": [
+          878,
+          1431
+        ],
+        "compared": 4480,
+        "crop_center_raw_xy": [
+          145,
+          1047
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 406,
+        "count_r5": 356,
+        "worst_r4": 60.90449575860194,
+        "worst_r5": 60.90449575860194,
+        "r4_worst_raw_xy": [
+          147,
+          1044
+        ],
+        "r5_worst_raw_xy": [
+          147,
+          1044
+        ],
+        "compared": 4480,
+        "crop_center_raw_xy": [
+          147,
+          1044
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 459,
+        "count_r5": 356,
+        "worst_r4": 60.61172023075153,
+        "worst_r5": 60.61172023075153,
+        "r4_worst_raw_xy": [
+          147,
+          1044
+        ],
+        "r5_worst_raw_xy": [
+          147,
+          1044
+        ],
+        "compared": 4480,
+        "crop_center_raw_xy": [
+          147,
+          1044
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          144,
+          1043,
+          880,
+          1433
+        ],
+        "size": [
+          736,
+          390
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "header.bar:bar",
+        "cutter_file": "header.bar.webp",
+        "cutter_state": "bar",
+        "delta_return_minus_prompt_box": [
+          -1,
+          0,
+          2,
+          0
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          -1.0,
+          0.0,
+          2.0,
+          0.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          145,
+          1043,
+          879,
+          1433
+        ],
+        "size": [
+          734,
+          390
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "header.bar:bar",
+        "cutter_file": "header.bar.webp",
+        "cutter_state": "bar",
+        "delta_return_minus_prompt_box": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

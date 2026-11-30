@@ -1,0 +1,34 @@
+{
+  "label": "K18B-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "path.dash": [
+      596,
+      290,
+      1076,
+      650
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K18B Take 2 Raw - 1672x941.png",
+  "sha256": "a91d827f8d5cb9379a16483b87763ab7d8a0a4ef42c05ac568eb71861b25bbda",
+  "selection": [
+    "path.dash:travelled"
+  ],
+  "full_sheet_cutter_binding": [
+    "path.dash:travelled"
+  ],
+  "painted_binding": "Bound to named scope. Toggle pair additionally verified by hand-over position."
+}

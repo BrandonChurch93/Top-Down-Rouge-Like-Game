@@ -1,0 +1,950 @@
+{
+  "slot": {
+    "contour": {
+      "contour_px": 3292,
+      "donor_unavailable": 0,
+      "cut_a": 951,
+      "recoloured_b": 1097,
+      "rule_b_eligible": 1097,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 96,
+      "largest_cut_projection_residual_RGB": 32.10720505272447,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 757,
+        "count_r5": 147,
+        "worst_r4": 81.83062101406621,
+        "worst_r5": 37.758893879595234,
+        "r4_worst_raw_xy": [
+          314,
+          147
+        ],
+        "r5_worst_raw_xy": [
+          194,
+          148
+        ],
+        "compared": 3292,
+        "crop_center_raw_xy": [
+          314,
+          147
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 807,
+        "count_r5": 234,
+        "worst_r4": 45.12934718300046,
+        "worst_r5": 45.12934718300046,
+        "r4_worst_raw_xy": [
+          159,
+          148
+        ],
+        "r5_worst_raw_xy": [
+          159,
+          148
+        ],
+        "compared": 3292,
+        "crop_center_raw_xy": [
+          159,
+          148
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 864,
+        "count_r5": 199,
+        "worst_r4": 56.55974955688392,
+        "worst_r5": 42.54483203557104,
+        "r4_worst_raw_xy": [
+          315,
+          147
+        ],
+        "r5_worst_raw_xy": [
+          466,
+          148
+        ],
+        "compared": 3292,
+        "crop_center_raw_xy": [
+          315,
+          147
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          60,
+          146,
+          475,
+          561
+        ],
+        "size": [
+          415,
+          415
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "slot:slot",
+        "cutter_file": "slot.webp",
+        "cutter_state": "slot",
+        "delta_return_minus_prompt_box": [
+          0,
+          -1,
+          0,
+          0
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          61,
+          147,
+          474,
+          560
+        ],
+        "size": [
+          413,
+          413
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "slot:slot",
+        "cutter_file": "slot.webp",
+        "cutter_state": "slot",
+        "delta_return_minus_prompt_box": [
+          1,
+          0,
+          -1,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          1.0,
+          0.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "well.art": {
+    "contour": {
+      "contour_px": 4402,
+      "donor_unavailable": 0,
+      "cut_a": 734,
+      "recoloured_b": 1942,
+      "rule_b_eligible": 1942,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 144,
+      "largest_cut_projection_residual_RGB": 22.476513648864294,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 1327,
+        "count_r5": 323,
+        "worst_r4": 82.2605390217305,
+        "worst_r5": 45.15015894124157,
+        "r4_worst_raw_xy": [
+          778,
+          73
+        ],
+        "r5_worst_raw_xy": [
+          522,
+          74
+        ],
+        "compared": 4402,
+        "crop_center_raw_xy": [
+          778,
+          73
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 1150,
+        "count_r5": 355,
+        "worst_r4": 50.01947634216179,
+        "worst_r5": 45.15015894124157,
+        "r4_worst_raw_xy": [
+          1066,
+          73
+        ],
+        "r5_worst_raw_xy": [
+          521,
+          74
+        ],
+        "compared": 4402,
+        "crop_center_raw_xy": [
+          1066,
+          73
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 1296,
+        "count_r5": 358,
+        "worst_r4": 56.988589728182184,
+        "worst_r5": 45.022040644094375,
+        "r4_worst_raw_xy": [
+          1047,
+          73
+        ],
+        "r5_worst_raw_xy": [
+          521,
+          74
+        ],
+        "compared": 4402,
+        "crop_center_raw_xy": [
+          1047,
+          73
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          520,
+          72,
+          1085,
+          613
+        ],
+        "size": [
+          565,
+          541
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "well.art:well",
+        "cutter_file": "well.art.webp",
+        "cutter_state": "well",
+        "delta_return_minus_prompt_box": [
+          0,
+          0,
+          0,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          520,
+          73,
+          1084,
+          613
+        ],
+        "size": [
+          564,
+          540
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "well.art:well",
+        "cutter_file": "well.art.webp",
+        "cutter_state": "well",
+        "delta_return_minus_prompt_box": [
+          0,
+          1,
+          -1,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "scroll:track": {
+    "contour": {
+      "contour_px": 2961,
+      "donor_unavailable": 0,
+      "cut_a": 554,
+      "recoloured_b": 1480,
+      "rule_b_eligible": 1480,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 161,
+      "largest_cut_projection_residual_RGB": 21.16758461265814,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 444,
+        "count_r5": 330,
+        "worst_r4": 61.951545739459654,
+        "worst_r5": 31.79763606459316,
+        "r4_worst_raw_xy": [
+          1346,
+          75
+        ],
+        "r5_worst_raw_xy": [
+          1328,
+          75
+        ],
+        "compared": 2961,
+        "crop_center_raw_xy": [
+          1346,
+          75
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 451,
+        "count_r5": 367,
+        "worst_r4": 54.735394423974945,
+        "worst_r5": 54.735394423974945,
+        "r4_worst_raw_xy": [
+          1142,
+          76
+        ],
+        "r5_worst_raw_xy": [
+          1142,
+          76
+        ],
+        "compared": 2961,
+        "crop_center_raw_xy": [
+          1142,
+          76
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 480,
+        "count_r5": 363,
+        "worst_r4": 52.30735376994037,
+        "worst_r5": 52.30735376994037,
+        "r4_worst_raw_xy": [
+          1142,
+          76
+        ],
+        "r5_worst_raw_xy": [
+          1142,
+          76
+        ],
+        "compared": 2961,
+        "crop_center_raw_xy": [
+          1142,
+          76
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          1141,
+          74,
+          1348,
+          613
+        ],
+        "size": [
+          207,
+          539
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "scroll:track",
+        "cutter_file": "scroll.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          1141,
+          74,
+          1347,
+          612
+        ],
+        "size": [
+          206,
+          538
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "scroll:track",
+        "cutter_file": "scroll.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          0.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "scroll:thumb": {
+    "contour": {
+      "contour_px": 2960,
+      "donor_unavailable": 0,
+      "cut_a": 281,
+      "recoloured_b": 1458,
+      "rule_b_eligible": 1458,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 100,
+      "largest_cut_projection_residual_RGB": 35.38179412919165,
+      "farthest_used_donor_px": 2.0
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 1939,
+        "count_r5": 487,
+        "worst_r4": 73.9640207366242,
+        "worst_r5": 60.81102075322275,
+        "r4_worst_raw_xy": [
+          1609,
+          424
+        ],
+        "r5_worst_raw_xy": [
+          1453,
+          75
+        ],
+        "compared": 2960,
+        "crop_center_raw_xy": [
+          1609,
+          424
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 2011,
+        "count_r5": 556,
+        "worst_r4": 81.00128651152122,
+        "worst_r5": 70.5515346606206,
+        "r4_worst_raw_xy": [
+          1405,
+          150
+        ],
+        "r5_worst_raw_xy": [
+          1410,
+          74
+        ],
+        "compared": 2960,
+        "crop_center_raw_xy": [
+          1405,
+          150
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 2011,
+        "count_r5": 556,
+        "worst_r4": 81.00128651152122,
+        "worst_r5": 70.5515346606206,
+        "r4_worst_raw_xy": [
+          1405,
+          150
+        ],
+        "r5_worst_raw_xy": [
+          1410,
+          74
+        ],
+        "compared": 2960,
+        "crop_center_raw_xy": [
+          1405,
+          150
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          1404,
+          74,
+          1611,
+          613
+        ],
+        "size": [
+          207,
+          539
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "scroll:thumb",
+        "cutter_file": "scroll.thumb.webp",
+        "cutter_state": "thumb",
+        "delta_return_minus_prompt_box": [
+          -1,
+          0,
+          0,
+          0
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          1405,
+          74,
+          1610,
+          612
+        ],
+        "size": [
+          205,
+          538
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "scroll:thumb",
+        "cutter_file": "scroll.thumb.webp",
+        "cutter_state": "thumb",
+        "delta_return_minus_prompt_box": [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          0.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "bar.boss.track": {
+    "contour": {
+      "contour_px": 3386,
+      "donor_unavailable": 0,
+      "cut_a": 387,
+      "recoloured_b": 2122,
+      "rule_b_eligible": 2124,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 140,
+      "largest_cut_projection_residual_RGB": 102.20789718331838,
+      "farthest_used_donor_px": 2.23606797749979
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 778,
+        "count_r5": 108,
+        "worst_r4": 67.6281538014606,
+        "worst_r5": 21.430943167540573,
+        "r4_worst_raw_xy": [
+          589,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          133,
+          669
+        ],
+        "compared": 3386,
+        "crop_center_raw_xy": [
+          589,
+          669
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 770,
+        "count_r5": 114,
+        "worst_r4": 52.29342303752298,
+        "worst_r5": 52.29342303752298,
+        "r4_worst_raw_xy": [
+          666,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          666,
+          669
+        ],
+        "compared": 3386,
+        "crop_center_raw_xy": [
+          666,
+          669
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 824,
+        "count_r5": 114,
+        "worst_r4": 52.29342303752298,
+        "worst_r5": 52.29342303752298,
+        "r4_worst_raw_xy": [
+          666,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          666,
+          669
+        ],
+        "compared": 3386,
+        "crop_center_raw_xy": [
+          666,
+          669
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          50,
+          668,
+          784,
+          859
+        ],
+        "size": [
+          734,
+          191
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "bar.boss.track:track",
+        "cutter_file": "bar.boss.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          -1.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          51,
+          668,
+          783,
+          859
+        ],
+        "size": [
+          732,
+          191
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "bar.boss.track:track",
+        "cutter_file": "bar.boss.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          1,
+          -1,
+          -1,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      }
+    }
+  },
+  "bar.xp.track": {
+    "contour": {
+      "contour_px": 3490,
+      "donor_unavailable": 0,
+      "cut_a": 679,
+      "recoloured_b": 1982,
+      "rule_b_eligible": 1984,
+      "kept_alpha": "bit-for-bit r4 alpha on all retained samples",
+      "fraction": "unclamped scalar projection in native sRGB from donor (0) to key (1); cut iff >0.5",
+      "donor": "nearest other unchanged raw non-key pixel with r4 alpha >=250, Euclidean, same piece",
+      "deepest_cut": 1.0,
+      "deepest_recolour": 2.0,
+      "highest_cut_alpha": 143,
+      "largest_cut_projection_residual_RGB": 105.17922099082863,
+      "farthest_used_donor_px": 2.23606797749979
+    },
+    "ground_proofs": [
+      {
+        "ground": "Dark iron",
+        "rgb": [
+          36,
+          39,
+          43
+        ],
+        "count_r4": 1058,
+        "count_r5": 109,
+        "worst_r4": 75.06648478274658,
+        "worst_r5": 31.3173741716558,
+        "r4_worst_raw_xy": [
+          1094,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          1359,
+          669
+        ],
+        "compared": 3490,
+        "crop_center_raw_xy": [
+          1094,
+          669
+        ]
+      },
+      {
+        "ground": "Parchment",
+        "rgb": [
+          214,
+          188,
+          139
+        ],
+        "count_r4": 1241,
+        "count_r5": 122,
+        "worst_r4": 67.06780467290986,
+        "worst_r5": 67.06780467290986,
+        "r4_worst_raw_xy": [
+          879,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          879,
+          669
+        ],
+        "compared": 3490,
+        "crop_center_raw_xy": [
+          879,
+          669
+        ]
+      },
+      {
+        "ground": "Mid green",
+        "rgb": [
+          93,
+          133,
+          82
+        ],
+        "count_r4": 1288,
+        "count_r5": 122,
+        "worst_r4": 62.451355413405516,
+        "worst_r5": 62.451355413405516,
+        "r4_worst_raw_xy": [
+          1454,
+          669
+        ],
+        "r5_worst_raw_xy": [
+          1454,
+          669
+        ],
+        "compared": 3490,
+        "crop_center_raw_xy": [
+          1454,
+          669
+        ]
+      }
+    ],
+    "versions": {
+      "R4": {
+        "source_box": [
+          809,
+          668,
+          1629,
+          859
+        ],
+        "size": [
+          820,
+          191
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "bar.xp.track:track",
+        "cutter_file": "bar.xp.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          -1.0,
+          -1.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "R5": {
+        "source_box": [
+          810,
+          668,
+          1629,
+          859
+        ],
+        "size": [
+          819,
+          191
+        ],
+        "holes": {
+          "count": 0,
+          "area_px": 0
+        },
+        "painted_identity": "bar.xp.track:track",
+        "cutter_file": "bar.xp.track.webp",
+        "cutter_state": "track",
+        "delta_return_minus_prompt_box": [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        "delta_return_normalized_to_guide_minus_prompt_box": [
+          0.0,
+          -1.0,
+          0.0,
+          -1.0
+        ]
+      }
+    }
+  }
+}

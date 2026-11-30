@@ -1,0 +1,9 @@
+# Rouge lite Game: K31 take 1, gold ring and iron header
+
+MEASURED: The header clears length in both cuts at 704/390 = 1.805 against 407/390 = 1.044, but fails the stock mark check (six frozen, four r5). In r5 all four flags are within 15 px of the ends, at raw x158–159, x864–865, x868 and x875. They are narrow cross-depth dark lines on the end trim, not marks detected in the middle face or isolated glints in the gold rims. The pooled span runs edge to edge, with a maximum 2.407 dE against 9, so it does not identify a transition into a real cap.
+
+STATED: The locked Way 2 asks for two matching end caps and a 407 px plain run including rim lines; only the middle face is replaced from floor.iron. MEASURED: Neither cut finds true cap endpoints, so the usable slice set and phone join remain UNKNOWN. No fallback caps, Way 2 lay or join verdict are supplied. The whole r5 header cut is 734×390, versus 736×390 frozen and the 733×390 guide.
+
+MEASURED: The ring is a whole cut, 829×841 r5 and 831×841 frozen, both above the 180 px short-side floor. R5 is 1.43% narrower than a circle of equal height. There is one clear hollow; the r5 cardinal band depths are 58/60/58/58 px L/R/T/B. STATED: The holder's separate 72-ray raw probe reads 57–63 px against the guide's 84 px. The order calls for a whole fixed cut, not slices or stretching, and does not set a band-width threshold. At the largest stated slots, unstretched r5 fits are 473×480 and 414×420 real px on phones, 434×440 iPad, and 256×260 computer. No aesthetic acceptance is claimed.
+
+MEASURED: Exact 1024×1536 return, two correctly placed pieces, key (251,3,250), corner spread 3.00/4.00, frame p99 9/12, zero bright or dark fringe and zero confirmed OCR in both cuts. The guide and locked order use different nominal paint sizes; neither cut resizes the return.

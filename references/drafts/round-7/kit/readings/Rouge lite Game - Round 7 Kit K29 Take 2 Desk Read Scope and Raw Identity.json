@@ -1,0 +1,58 @@
+{
+  "label": "K29-t2",
+  "take": 2,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    1672,
+    941
+  ],
+  "actual_return_frame": [
+    1672,
+    941
+  ],
+  "guide_intent_xyxy": {
+    "plaque.land": [
+      74,
+      79,
+      1597,
+      288
+    ],
+    "bar.health.track": [
+      134,
+      367,
+      1536,
+      575
+    ],
+    "bar.groove.track": [
+      57,
+      653,
+      768,
+      860
+    ],
+    "plate.pointed": [
+      819,
+      654,
+      1611,
+      860
+    ]
+  },
+  "guide_basis": "The in-place edit named the take 1 raw footprint of all four pieces, converted here to half-open bounds.",
+  "raw_path": "Rouge lite Game - Round 7 Kit K29 Take 2 Raw - 1672x941.png",
+  "sha256": "d00b02fc767729fb4e6c20bc4e858b552b1402efb9c77a5382d359ad4e0c4ba1",
+  "selection": [
+    "plaque.land:plaque",
+    "bar.health.track:track",
+    "bar.groove.track:track",
+    "plate.pointed:plate"
+  ],
+  "full_sheet_cutter_binding": [
+    "plaque.land:plaque",
+    "bar.health.track:track",
+    "bar.groove.track:track",
+    "plate.pointed:plate"
+  ],
+  "painted_binding": "Four v3 positions establish identity. Stock auto-binding outputs are kept in separate folders; only the temporary assignment input is overridden for the position-bound reads."
+}

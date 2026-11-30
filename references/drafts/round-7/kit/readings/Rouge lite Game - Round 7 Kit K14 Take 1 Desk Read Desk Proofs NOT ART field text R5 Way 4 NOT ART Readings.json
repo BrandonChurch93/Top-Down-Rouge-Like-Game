@@ -1,0 +1,417 @@
+{
+  "scope": "PROPOSAL: frozen frame composer default 8 layout-unit target band; 13 adjacent pairs and three shared-solid-row bands at each corner and rail boundary. Not an approved frame thickness or frozen Check 11.",
+  "uses": [
+    {
+      "use": [
+        "Phone Upright",
+        329,
+        52,
+        3
+      ],
+      "top_band": 8.0,
+      "boundary_scale": 0.6,
+      "notes": [
+        "frame: an edge run (163 pt across, 47 pt down at this band) is shorter than this use (313 by 36 pt); it is mirrored and repeated"
+      ],
+      "rails": {
+        "top": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4598251241328457,
+              "p95": 4.585445041142141,
+              "greatest": 7.4913383147830945
+            }
+          },
+          {
+            "seam": 962,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.1051163466949974,
+              "p95": 4.900779881597403,
+              "greatest": 21.21581213736953
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4908497391031375,
+              "p95": 3.749243300593153,
+              "greatest": 7.992866714949687
+            }
+          },
+          {
+            "seam": 962,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.6370143498262633,
+              "p95": 5.209313203836214,
+              "greatest": 11.923244467813541
+            }
+          }
+        ],
+        "left": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.1190936776078855,
+              "p95": 3.4555035957550544,
+              "greatest": 5.56317036083893
+            }
+          },
+          {
+            "seam": 132,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4924846772664544,
+              "p95": 5.467437481662872,
+              "greatest": 14.421975232062227
+            }
+          }
+        ],
+        "right": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.3431175207228923,
+              "p95": 3.531889090183214,
+              "greatest": 8.673287341089898
+            }
+          },
+          {
+            "seam": 132,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4507501651739005,
+              "p95": 5.097207387798425,
+              "greatest": 20.320463829327682
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": [
+        "Phone Sideways",
+        400,
+        52,
+        3
+      ],
+      "top_band": 8.0,
+      "boundary_scale": 0.6,
+      "notes": [
+        "frame: an edge run (163 pt across, 47 pt down at this band) is shorter than this use (384 by 36 pt); it is mirrored and repeated"
+      ],
+      "rails": {
+        "top": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.2415295903923242,
+              "p95": 4.539403184219466,
+              "greatest": 7.4913383147830945
+            }
+          },
+          {
+            "seam": 1175,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.134885489683895,
+              "p95": 7.750781572093272,
+              "greatest": 21.21581213736953
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.3185368863445202,
+              "p95": 3.4469682523678786,
+              "greatest": 4.527080880433759
+            }
+          },
+          {
+            "seam": 1175,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.6934087508503664,
+              "p95": 8.274615602511938,
+              "greatest": 11.923244467813541
+            }
+          }
+        ],
+        "left": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.1190936776078855,
+              "p95": 3.4555035957550544,
+              "greatest": 5.56317036083893
+            }
+          },
+          {
+            "seam": 132,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4924846772664544,
+              "p95": 5.467437481662872,
+              "greatest": 14.421975232062227
+            }
+          }
+        ],
+        "right": [
+          {
+            "seam": 24,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.3431175207228923,
+              "p95": 3.531889090183214,
+              "greatest": 8.673287341089898
+            }
+          },
+          {
+            "seam": 132,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4507501651739005,
+              "p95": 5.097207387798425,
+              "greatest": 20.320463829327682
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": [
+        "iPad Reference",
+        480,
+        52,
+        2
+      ],
+      "top_band": 8.0,
+      "boundary_scale": 0.4,
+      "notes": [
+        "frame: an edge run (163 pt across, 47 pt down at this band) is shorter than this use (464 by 36 pt); it is mirrored and repeated"
+      ],
+      "rails": {
+        "top": [
+          {
+            "seam": 16,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.6520472211126014,
+              "p95": 7.479004757651703,
+              "greatest": 19.47991650718231
+            }
+          },
+          {
+            "seam": 944,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.143460787698396,
+              "p95": 18.508665581055244,
+              "greatest": 20.476643352210655
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "seam": 16,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.485009956077634,
+              "p95": 4.352506497908929,
+              "greatest": 4.896055316627098
+            }
+          },
+          {
+            "seam": 944,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.3926986103472028,
+              "p95": 11.049079983107589,
+              "greatest": 13.501322597356003
+            }
+          }
+        ],
+        "left": [
+          {
+            "seam": 16,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.4075705367956868,
+              "p95": 7.619011242693545,
+              "greatest": 18.237547274486435
+            }
+          },
+          {
+            "seam": 88,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.7782859605737713,
+              "p95": 14.742498989191333,
+              "greatest": 16.8593652776455
+            }
+          }
+        ],
+        "right": [
+          {
+            "seam": 16,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.8268979601628572,
+              "p95": 7.701828744207399,
+              "greatest": 11.898122056506262
+            }
+          },
+          {
+            "seam": 88,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 1.895859702419462,
+              "p95": 11.046433777482282,
+              "greatest": 16.99478273667196
+            }
+          }
+        ]
+      }
+    },
+    {
+      "use": [
+        "Computer Reference",
+        672,
+        73,
+        1
+      ],
+      "top_band": 8.0,
+      "boundary_scale": 0.2,
+      "notes": [
+        "frame: an edge run (163 pt across, 47 pt down at this band) is shorter than this use (656 by 57 pt); it is mirrored and repeated"
+      ],
+      "rails": {
+        "top": [
+          {
+            "seam": 8,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 3.1929144033086887,
+              "p95": 16.347910364615565,
+              "greatest": 25.162848513483127
+            }
+          },
+          {
+            "seam": 664,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 3.3422009810665796,
+              "p95": 22.470698852694163,
+              "greatest": 26.86291345480712
+            }
+          }
+        ],
+        "bottom": [
+          {
+            "seam": 8,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.2040014485079236,
+              "p95": 16.993335109216396,
+              "greatest": 21.598912795010932
+            }
+          },
+          {
+            "seam": 664,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.796018056279282,
+              "p95": 23.078841531584004,
+              "greatest": 33.4056908165474
+            }
+          }
+        ],
+        "left": [
+          {
+            "seam": 8,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.3420682850044177,
+              "p95": 17.932860599835426,
+              "greatest": 21.25407309064424
+            }
+          },
+          {
+            "seam": 65,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.3855644968749012,
+              "p95": 24.65517308417607,
+              "greatest": 29.08838260306044
+            }
+          }
+        ],
+        "right": [
+          {
+            "seam": 8,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.2052238456752287,
+              "p95": 16.64385932461059,
+              "greatest": 27.028310610429035
+            }
+          },
+          {
+            "seam": 65,
+            "measure": {
+              "n": 39,
+              "unknown": 0,
+              "median": 2.863163017964845,
+              "p95": 24.132337085542012,
+              "greatest": 29.343708847756417
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

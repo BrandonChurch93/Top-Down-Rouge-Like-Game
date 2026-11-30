@@ -1,0 +1,267 @@
+{
+  "Frozen Cut Field": {
+    "emitted_state": "field",
+    "by_rail": {
+      "top": {
+        "local_span": [
+          33,
+          865
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 644,
+            "shape": 0.03455368056893349,
+            "tone_de": 7.855193138122559,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1477,
+            "shape": 0.03455368056893349,
+            "tone_de": 5.686383247375488,
+            "structural": true
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          708,
+          1414
+        ]
+      },
+      "bottom": {
+        "local_span": [
+          172,
+          821
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 783,
+            "shape": 0.029000412672758102,
+            "tone_de": 2.016019582748413,
+            "structural": true
+          },
+          {
+            "inclusive_edge_px": 1433,
+            "shape": 0.00041135333594866097,
+            "tone_de": 2.2027244567871094,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 14,
+        "tone_columns": 0,
+        "structural_columns": 2,
+        "central_span_half_open": [
+          708,
+          1414
+        ]
+      },
+      "left": {
+        "local_span": [
+          33,
+          271
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 520,
+            "shape": 0.029411764815449715,
+            "tone_de": 1.6846227645874023,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 759,
+            "shape": 0.029411764815449715,
+            "tone_de": 3.6316933631896973,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          584,
+          696
+        ]
+      },
+      "right": {
+        "local_span": [
+          33,
+          271
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 520,
+            "shape": 0.048019204288721085,
+            "tone_de": 2.399007797241211,
+            "structural": true
+          },
+          {
+            "inclusive_edge_px": 759,
+            "shape": 0.04021608829498291,
+            "tone_de": 4.538298606872559,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          584,
+          696
+        ]
+      }
+    },
+    "enclosed_below_alpha_128": [
+      {
+        "raw_box_xyxy": [
+          645,
+          521,
+          1477,
+          759
+        ],
+        "area_px": 198001
+      }
+    ]
+  },
+  "R5 Cut NOT ART Field": {
+    "emitted_state": "field",
+    "by_rail": {
+      "top": {
+        "local_span": [
+          442,
+          490
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 1053,
+            "shape": 0.026326613500714302,
+            "tone_de": 1.448664903640747,
+            "structural": true
+          },
+          {
+            "inclusive_edge_px": 1102,
+            "shape": 0.026326613500714302,
+            "tone_de": 2.785736083984375,
+            "structural": true
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 80,
+        "tone_columns": 0,
+        "structural_columns": 43,
+        "central_span_half_open": [
+          708,
+          1414
+        ]
+      },
+      "bottom": {
+        "local_span": [
+          77,
+          821
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 688,
+            "shape": 0.0,
+            "tone_de": 4.222436904907227,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 1433,
+            "shape": 0.0,
+            "tone_de": 2.2688987255096436,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          708,
+          1414
+        ]
+      },
+      "left": {
+        "local_span": [
+          33,
+          271
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 520,
+            "shape": 0.029411764815449715,
+            "tone_de": 1.6224124431610107,
+            "structural": false
+          },
+          {
+            "inclusive_edge_px": 759,
+            "shape": 0.029411764815449715,
+            "tone_de": 3.7959647178649902,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          584,
+          695
+        ]
+      },
+      "right": {
+        "local_span": [
+          52,
+          271
+        ],
+        "limits": [
+          {
+            "inclusive_edge_px": 539,
+            "shape": 0.029411764815449715,
+            "tone_de": 2.50803542137146,
+            "structural": true
+          },
+          {
+            "inclusive_edge_px": 759,
+            "shape": 0.029411764815449715,
+            "tone_de": 4.547825813293457,
+            "structural": false
+          }
+        ],
+        "marks": [],
+        "alpha_columns": 0,
+        "tone_columns": 0,
+        "structural_columns": 0,
+        "central_span_half_open": [
+          584,
+          695
+        ]
+      }
+    },
+    "enclosed_below_alpha_128": [
+      {
+        "raw_box_xyxy": [
+          615,
+          489,
+          616,
+          490
+        ],
+        "area_px": 1
+      },
+      {
+        "raw_box_xyxy": [
+          645,
+          521,
+          1477,
+          759
+        ],
+        "area_px": 198016
+      }
+    ]
+  }
+}

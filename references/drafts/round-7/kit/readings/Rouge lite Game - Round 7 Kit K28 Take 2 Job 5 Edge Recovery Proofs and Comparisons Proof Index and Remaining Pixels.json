@@ -1,0 +1,667 @@
+[
+  {
+    "picture": "K24",
+    "identity": "node:cleared",
+    "native_px": [
+      353,
+      355
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      1,
+      1,
+      348,
+      261
+    ],
+    "changed_only_pixels": 94,
+    "phone": {
+      "Phone upright phone sideways phone 156x156px.png": {
+        "drawn_px": [
+          156,
+          156
+        ],
+        "box_pt": [
+          52,
+          52
+        ],
+        "scope": "STATED square"
+      },
+      "Phone upright phone sideways phone 168x168px.png": {
+        "drawn_px": [
+          168,
+          168
+        ],
+        "box_pt": [
+          56,
+          56
+        ],
+        "scope": "STATED square"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K24",
+    "identity": "node:current",
+    "native_px": [
+      351,
+      354
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      5,
+      1,
+      347,
+      346
+    ],
+    "changed_only_pixels": 105,
+    "phone": {
+      "Phone upright phone sideways phone 156x156px.png": {
+        "drawn_px": [
+          156,
+          156
+        ],
+        "box_pt": [
+          52,
+          52
+        ],
+        "scope": "STATED square"
+      },
+      "Phone upright phone sideways phone 168x168px.png": {
+        "drawn_px": [
+          168,
+          168
+        ],
+        "box_pt": [
+          56,
+          56
+        ],
+        "scope": "STATED square"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K24",
+    "identity": "node:locked",
+    "native_px": [
+      353,
+      354
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      128,
+      0,
+      347,
+      166
+    ],
+    "changed_only_pixels": 12,
+    "phone": {
+      "Phone upright phone sideways phone 156x156px.png": {
+        "drawn_px": [
+          156,
+          156
+        ],
+        "box_pt": [
+          52,
+          52
+        ],
+        "scope": "STATED square"
+      },
+      "Phone upright phone sideways phone 168x168px.png": {
+        "drawn_px": [
+          168,
+          168
+        ],
+        "box_pt": [
+          56,
+          56
+        ],
+        "scope": "STATED square"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K24",
+    "identity": "node:open",
+    "native_px": [
+      351,
+      353
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      0,
+      4,
+      312,
+      325
+    ],
+    "changed_only_pixels": 9,
+    "phone": {
+      "Phone upright phone sideways phone 156x156px.png": {
+        "drawn_px": [
+          156,
+          156
+        ],
+        "box_pt": [
+          52,
+          52
+        ],
+        "scope": "STATED square"
+      },
+      "Phone upright phone sideways phone 168x168px.png": {
+        "drawn_px": [
+          168,
+          168
+        ],
+        "box_pt": [
+          56,
+          56
+        ],
+        "scope": "STATED square"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K24",
+    "identity": "panel.crest:crest",
+    "native_px": [
+      1343,
+      329
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      8,
+      0,
+      1334,
+      329
+    ],
+    "changed_only_pixels": 267,
+    "phone": {
+      "Phone upright phone 765x201px.png": {
+        "drawn_px": [
+          765,
+          201
+        ],
+        "box_pt": [
+          255,
+          67
+        ],
+        "scope": "MEASURED in the order"
+      },
+      "Phone sideways phone 600x159px.png": {
+        "drawn_px": [
+          600,
+          159
+        ],
+        "box_pt": [
+          200,
+          53
+        ],
+        "scope": "PROPOSAL"
+      }
+    },
+    "remaining_raw_xy": [
+      [
+        312,
+        706
+      ],
+      [
+        1357,
+        707
+      ],
+      [
+        465,
+        717
+      ],
+      [
+        466,
+        717
+      ],
+      [
+        1205,
+        717
+      ],
+      [
+        1206,
+        717
+      ],
+      [
+        1207,
+        717
+      ],
+      [
+        465,
+        718
+      ],
+      [
+        466,
+        718
+      ],
+      [
+        1206,
+        718
+      ],
+      [
+        1207,
+        718
+      ],
+      [
+        1320,
+        723
+      ],
+      [
+        1321,
+        723
+      ],
+      [
+        1321,
+        724
+      ]
+    ]
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.trigger:cap",
+    "native_px": [
+      270,
+      331
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      27,
+      12,
+      226,
+      55
+    ],
+    "changed_only_pixels": 15,
+    "phone": {
+      "Phone upright phone sideways phone 49x60px.png": {
+        "drawn_px": [
+          49,
+          60
+        ],
+        "box_pt": [
+          16.333333333333332,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 69x84px.png": {
+        "drawn_px": [
+          69,
+          84
+        ],
+        "box_pt": [
+          23.0,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.round:cap",
+    "native_px": [
+      297,
+      305
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      291,
+      107,
+      292,
+      108
+    ],
+    "changed_only_pixels": 1,
+    "phone": {
+      "Phone upright phone sideways phone 58x60px.png": {
+        "drawn_px": [
+          58,
+          60
+        ],
+        "box_pt": [
+          19.333333333333332,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 82x84px.png": {
+        "drawn_px": [
+          82,
+          84
+        ],
+        "box_pt": [
+          27.333333333333332,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.bumper:cap",
+    "native_px": [
+      437,
+      207
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      39,
+      9,
+      386,
+      32
+    ],
+    "changed_only_pixels": 14,
+    "phone": {
+      "Phone upright phone sideways phone 127x60px.png": {
+        "drawn_px": [
+          127,
+          60
+        ],
+        "box_pt": [
+          42.333333333333336,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 177x84px.png": {
+        "drawn_px": [
+          177,
+          84
+        ],
+        "box_pt": [
+          59.0,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.small:cap",
+    "native_px": [
+      386,
+      209
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      15,
+      12,
+      357,
+      51
+    ],
+    "changed_only_pixels": 6,
+    "phone": {
+      "Phone upright phone sideways phone 111x60px.png": {
+        "drawn_px": [
+          111,
+          60
+        ],
+        "box_pt": [
+          37.0,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 155x84px.png": {
+        "drawn_px": [
+          155,
+          84
+        ],
+        "box_pt": [
+          51.666666666666664,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "frame.ready:frame",
+    "native_px": [
+      353,
+      346
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      75,
+      318,
+      289,
+      319
+    ],
+    "changed_only_pixels": 3,
+    "phone": {
+      "Phone upright phone sideways phone 72x72px.png": {
+        "drawn_px": [
+          72,
+          72
+        ],
+        "box_pt": [
+          24,
+          24
+        ],
+        "scope": "STATED square"
+      },
+      "Phone upright phone sideways phone 192x192px.png": {
+        "drawn_px": [
+          192,
+          192
+        ],
+        "box_pt": [
+          64,
+          64
+        ],
+        "scope": "STATED square"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.dpad:cap",
+    "native_px": [
+      339,
+      333
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      25,
+      102,
+      321,
+      103
+    ],
+    "changed_only_pixels": 125,
+    "phone": {
+      "Phone upright phone sideways phone 61x60px.png": {
+        "drawn_px": [
+          61,
+          60
+        ],
+        "box_pt": [
+          20.333333333333332,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 86x84px.png": {
+        "drawn_px": [
+          86,
+          84
+        ],
+        "box_pt": [
+          28.666666666666668,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "cap.stick:cap",
+    "native_px": [
+      313,
+      324
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      47,
+      45,
+      284,
+      68
+    ],
+    "changed_only_pixels": 5,
+    "phone": {
+      "Phone upright phone sideways phone 58x60px.png": {
+        "drawn_px": [
+          58,
+          60
+        ],
+        "box_pt": [
+          19.333333333333332,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 81x84px.png": {
+        "drawn_px": [
+          81,
+          84
+        ],
+        "box_pt": [
+          27.0,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K26",
+    "identity": "key.square:cap",
+    "native_px": [
+      305,
+      300
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      28,
+      1,
+      278,
+      2
+    ],
+    "changed_only_pixels": 179,
+    "phone": {
+      "Phone upright phone sideways phone 61x60px.png": {
+        "drawn_px": [
+          61,
+          60
+        ],
+        "box_pt": [
+          20.333333333333332,
+          20
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      },
+      "Phone upright phone sideways phone 85x84px.png": {
+        "drawn_px": [
+          85,
+          84
+        ],
+        "box_pt": [
+          28.333333333333332,
+          28
+        ],
+        "scope": "PROPOSAL height; width UNKNOWN, natural aspect for proof only"
+      }
+    },
+    "remaining_raw_xy": []
+  },
+  {
+    "picture": "K13a",
+    "identity": "button.gold:normal",
+    "native_px": [
+      2022,
+      204
+    ],
+    "proof_tiles": "K04, K05, RGB 19/20/21, RGB 242/243/240; frozen top, recovery bottom",
+    "changed_only_origin_box": [
+      307,
+      202,
+      1165,
+      203
+    ],
+    "changed_only_pixels": 6,
+    "phone": {
+      "Phone sideways narrow 360x156px.png": {
+        "drawn_px": [
+          360,
+          156
+        ],
+        "box_pt": [
+          120,
+          52
+        ],
+        "scope": "STATED"
+      },
+      "Phone sideways wide 816x156px.png": {
+        "drawn_px": [
+          816,
+          156
+        ],
+        "box_pt": [
+          272,
+          52
+        ],
+        "scope": "STATED"
+      },
+      "Phone sideways Buy 816x168px.png": {
+        "drawn_px": [
+          816,
+          168
+        ],
+        "box_pt": [
+          272,
+          56
+        ],
+        "scope": "STATED"
+      },
+      "Phone upright narrow 360x168px.png": {
+        "drawn_px": [
+          360,
+          168
+        ],
+        "box_pt": [
+          120,
+          56
+        ],
+        "scope": "STATED"
+      },
+      "Phone upright wide 1083x168px.png": {
+        "drawn_px": [
+          1083,
+          168
+        ],
+        "box_pt": [
+          361,
+          56
+        ],
+        "scope": "STATED"
+      },
+      "Two-line 72 pt high": "STATED height; exact box width UNKNOWN, no proof for that state."
+    },
+    "remaining_raw_xy": []
+  }
+]

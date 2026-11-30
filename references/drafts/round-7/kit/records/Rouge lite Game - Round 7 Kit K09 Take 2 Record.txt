@@ -1,0 +1,74 @@
+K09 Take 2 log (stat plate and two chips, painted with Layout Guide Revision 2)
+Call time (America/Boise): Mon Nov 30 07:51:19 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 07:52:55 MST 2026 [MEASURED]
+Picture: K09 take 2 (plate.stat:plate, chip:unselected, chip:selected on one flat magenta sheet; count bubble held from take 1 per root ruling)
+Raw file: Rouge lite Game - Round 7 Kit K09 Take 2 Raw - 1602x981.png
+Raw file sha256 (MEASURED): 5eeedf081e09b0175117b241fdf834eb7c5305b4713f7bf5e381a97f16de2379 (1,958,804 bytes, untouched raw PNG as returned)
+Layout guide PNG included in tar: Rouge lite Game - Round 7 Kit K09 Take 2 Layout Guide Revision 2 - 1672x941.png (sha256 610252a473e7d5c1080cdb5818175d80baaa400a72c591b5129c8cd6859b6c8c) [MEASURED]
+Layout guide JSON included in tar: K09_t2_rev2.json (sha256 70e6c5b6e463d2d68cd63f2260e16a879af51b7361f04727ab832b94f16fc1c8) [MEASURED]
+
+Call record (STATED / MEASURED / UNKNOWN):
+- Generator / model: default image-generation model (model argument omitted) [STATED]
+- Settings: aspect_ratio = "16:9", background = "opaque" [STATED]
+- Size asked: 1672 x 941 px (16:9) [STATED]
+- Size returned: 1602 x 981 px PNG (scale vs 1672 x 941 guide: sx = 0.958134, sy = 1.042508) [MEASURED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used for K09 take 2: 1 [STATED]
+- Pictures handed in (3, exact approved order: UI17-1 first, UI78-1_m1 second, Revision 2 guide last; bubble picture omitted) [MEASURED]:
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af)
+  2. Rouge lite Game - Round 6 UI78-1_m1 - Clean - 1672x941.webp (sha256 1416d6d78d34c212dbe0b07be7136d5eb6be22510ae446cd5f3d3acc76d55a47)
+  3. Rouge lite Game - Round 7 Kit K09 Take 2 Layout Guide Revision 2 - 1672x941.png (sha256 610252a473e7d5c1080cdb5818175d80baaa400a72c591b5129c8cd6859b6c8c)
+- Full words sent (verbatim approved words with root's three Revision 2 amendments):
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One 1672 x 941 px picture on perfectly flat magenta #FF00FF, with at least 48 px of plain magenta at each canvas edge and no piece touching another.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row, centered horizontally (1576 x 204 px at x 48, y 74; nearly eight times as long as it is tall): one blank dark iron plate with a thin gold inner line, each of its four corners cut at 45 degrees, the cut reaching 30 px along each edge; each end is only about 34 px long, and between the ends runs one long plain middle about 1500 px long.
+
+Middle row, centered horizontally below the top plate (1300 x 220 px at x 186, y 352, with a 74 px magenta gap below the top plate): one blank dark iron plate with a thin gold inner line, each of its four corners cut at 45 degrees for 36 px along each edge; each end is only about 40 px long; between the ends runs one long plain middle about 1220 px long.
+
+Bottom row, aligned directly under the middle-row plate (1300 x 220 px at x 186, y 646, with a 74 px magenta gap below the middle plate): one blank warm burnished gold-faced plate of the exact same 1300 x 220 px size, outline and 36 px 45-degree cut corners, matching the gold look in the second clean reference (ignore all words and frames there); each end is only about 40 px long; between the ends runs one long plain middle about 1220 px long.
+
+No rivets or studs anywhere on any of the three plates. On all three plates keep top and bottom edges straight and parallel, mirror the rim paint at opposing ends, and keep every interior face and rim line smooth, flat-lit and completely even in brightness and colour right up to the cut corners — especially on the bottom gold face — with only very fine subtle metallic grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse hammered dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer metal rim crisp to its last edge row: no magenta in the metal and no soft halo into the key. All three faces are completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, sparkle, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Pre-check measurements on untouched K09 Take 2 Raw (all MEASURED):
+
+1. Returned canvas, background, key colour, and guide grey check:
+- Returned canvas size: 1,602 x 981 px (guide 1,672 x 941 px; frame scale sx = 0.958134, sy = 1.042508).
+- Key RGB (16-px outer frame median): rgb(249, 3, 250).
+- Corner 6x6 medians: TL [250.0, 4.0, 251.5], TR [251.5, 4.5, 252.0], BL [249.0, 2.0, 248.0], BR [250.0, 4.0, 250.0].
+- Corner spread (max pairwise and vs 16-px frame median): 4.00 RGB (pass <= 4.0).
+- 16-px frame p99 spread: 9.00 RGB (pass <= 12.0; frame max 29.0; adaptive mask band 32.0 RGB).
+- Guide grey check: 0 pixels within <= 12 RGB of (128, 128, 128) appear anywhere outside the three painted pieces; 1:1 visual inspection confirms zero grey guide slab, outline, or fill shows anywhere (the 3,189 pixels inside the painted foreground near 128,128,128 are natural weathered steel highlights on the iron outer bevel rims).
+
+2. Connected pieces, order as painted (top to bottom), and Guide vs Returned boxes (native and scaled to returned 1,602 x 981 frame):
+- Connected piece count (8-connected foreground outside outer flood-fill): 3 (exact; 0 specks).
+- Piece 1: plate.stat:plate (top row)
+  - Returned box:       [45, 87, 1557, 282], size 1,512 x 195 px (short side 195 >= 180 px; ratio 7.754; margins L 45, R 45, T 87 px).
+  - Guide native box:   [48, 74, 1624, 278], size 1,576 x 204 px | diff dX0 = -3, dY0 = +13, dW = -64 (-4.06%), dH = -9 (-4.41%).
+  - Guide scaled box:   [46.0, 77.1, 1556.0, 289.8], size 1,510.0 x 212.7 px | diff dX0 = -1.0, dY0 = +9.9, dW = +2.0 (+0.13%), dH = -17.7 (-8.31%).
+- Piece 2: chip:unselected (middle row)
+  - Returned box:       [178, 361, 1425, 571], size 1,247 x 210 px (short side 210 >= 180 px; ratio 5.938; margins L 178, R 177 px).
+  - Guide native box:   [186, 352, 1486, 572], size 1,300 x 220 px | diff dX0 = -8, dY0 = +9, dW = -53 (-4.08%), dH = -10 (-4.55%).
+  - Guide scaled box:   [178.2, 367.0, 1423.8, 596.3], size 1,245.6 x 229.4 px | diff dX0 = -0.2, dY0 = -6.0, dW = +1.4 (+0.11%), dH = -19.4 (-8.44%).
+- Piece 3: chip:selected (bottom row)
+  - Returned box:       [178, 651, 1425, 861], size 1,247 x 210 px (short side 210 >= 180 px; ratio 5.938; margins L 178, R 177, B 120 px).
+  - Guide native box:   [186, 646, 1486, 866], size 1,300 x 220 px | diff dX0 = -8, dY0 = +5, dW = -53 (-4.08%), dH = -10 (-4.55%).
+  - Guide scaled box:   [178.2, 673.5, 1423.8, 902.8], size 1,245.6 x 229.4 px | diff dX0 = -0.2, dY0 = -22.5, dW = +1.4 (+0.11%), dH = -19.4 (-8.44%).
+- Vertical gaps between pieces: P1-P2 = 79 px, P2-P3 = 80 px (both > 48 px).
+- Canvas margins: L 45, R 45 px on P1 (3 px under 48 px ask due to 1,602 px frame scaling of 48 px -> 46.0 px); T 87, B 120 px.
+- Chip pair match (Piece 2 vs Piece 3): width diff = 0 px (1,247 vs 1,247), height diff = 0 px (210 vs 210), X-alignment diff L = 0 px / R = 0 px, center-aligned silhouette mismatch = 0.098%.
+
+3. Key-hue fringe, OCR, and plain-run pre-checks:
+- Key-hue fringe on raw un-eroded foreground mask (hue ~300 +/-18 deg, S >= 0.55, V >= 0.30): 0 interior key-hue pixels beyond 2.0 px of any piece outline (raw outer anti-aliased edge pixels only: P1 3,221 max_d 1.41 px; P2 2,414 max_d 1.41 px; P3 2,544 max_d 2.00 px). Official cutter unmixing/edge reading to be run by knight_builder_a.
+- Raw Tesseract OCR: empty string '' (0 tokens) on all 3 pieces.
+- Inner-face plain-run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 against middle-20% row-wise median, dev96 <= 8.0, 3-px opening):
+  - Piece 1 (plate.stat:plate, 1,512 x 195): middle half holds dev96 <= 8.0 for 1,468 / 1,512 px [22, 1490] (caps 22 / 22; run/H = 7.528; inner dev96 med 2.31, p90 2.98); inner face (y = 30..165) holds 1,448 / 1,512 px [32, 1480] (caps 32 / 32; run/H = 7.426; med 2.29, p90 2.86, max 4.26; 10-slice RGB L->R [36,31,29] to [34,29,27], within +/-2 RGB end to end).
+  - Piece 2 (chip:unselected, 1,247 x 210): middle half holds dev96 <= 8.0 for 1,202 / 1,247 px [22, 1224] (caps 22 / 23; run/H = 5.724 vs 4.727 gate; med 2.13, p90 2.60); inner face (y = 30..180) holds 1,175 / 1,247 px [36, 1211] (caps 36 / 36; run/H = 5.595; med 2.12, p90 2.50, max 3.14; 10-slice RGB L->R [34,29,27] to [33,29,26], within +/-1 RGB end to end).
+  - Piece 3 (chip:selected, gold, 1,247 x 210): middle half holds dev96 <= 8.0 for 1,068 / 1,247 px [106, 1174] (run/H = 5.086 vs 4.727 gate; med 4.38, p90 5.67); inner face (y = 30..180) holds 1,107 / 1,247 px [82, 1189] (run/H = 5.271 vs 4.727 gate; med 4.53, p90 5.86; 10-slice RGB L->R [227,152,37] to [233,158,38] to [227,151,37]).
+
+4. Visual 1:1 inspection and anything painted that was not asked (STATED):
+- Vial check: ZERO vials anywhere in the picture.
+- Guide grey check: ZERO grey guide shapes, slabs, or outlines show anywhere in the picture.
+- All three plates have zero rivets, zero studs, zero letters/numbers/symbols/icons, zero shadows/glow on the magenta background, clean 45-degree cut corners, matching dark-iron beveled outer rims with crisp thin gold inner lines (including Piece 3, which now shares the exact same dark-iron outer rim and 0.098%-matched outline as Piece 2), and smooth fine-grained even faces right up to the cut corners.
+- Nothing unasked appeared on the faces; the only size deviations are the generator's 1,602 x 981 frame return (-4.19% width, +4.25% height) combined with the ~8.4% vertical height shrink relative to the scaled guide frame (matching the K30 sheet A trial), which still leaves all three heights cleanly above 180 px (195, 210, 210 px) and keeps Piece 1's left/right margin at 45 px (3 px below 48 px).

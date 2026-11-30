@@ -1,0 +1,7 @@
+Edit the supplied picture in place. Change ONLY the tone and light of one piece, the broad dark iron surround at bottom left, keeping its outline exactly as it is.
+
+Bottom left, the broad dark iron surround with three brass rivets in a chevron at each end (x 96 to 785, y 606 to 794, 690 x 189 px): keep its exact outline, size and position, its two angled end caps, its six rivets and its empty dark well, and make its top and bottom rims, its thin gold line and its well smooth, flat-lit and completely even in brightness and colour from one rivet chevron to the other, with only very fine subtle metallic grain, zero bright rim streaks, zero pooled light or dark patches, zero shadow and zero vignetting.
+
+Keep every outer and inner metal rim of the surround crisp to its last edge row, with a crisp dark metal edge line between bright gold and the flat #FF00FF magenta background so there is no magenta in the metal and no soft halo into the key.
+
+Do NOT move, resize, recolour or alter the hollow dark iron border with clipped corner tips in the top row (x 235 to 1436, y 132 to 468) or its interior space, the narrow gold-lined channel at bottom right (x 869 to 1576, y 612 to 793), or the flat #FF00FF magenta background anywhere. Keep every surface completely blank: no letters, numerals, words, symbols, icons, heraldry or extra objects. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.

@@ -1,0 +1,26 @@
+{
+  "label": "K02A",
+  "take": 1,
+  "locked_order_frame": [
+    1672,
+    941
+  ],
+  "latest_guide_frame": [
+    2172,
+    724
+  ],
+  "guide_intent_xyxy": {
+    "header.plate": [
+      48,
+      254,
+      2124,
+      470
+    ]
+  },
+  "guide_basis": "Prompt dimensions and placement, not holder bitmap bounds",
+  "raw_path": "Rouge lite Game - Round 7 Kit K02A Take 1 Raw - 2172x724.png",
+  "sha256": "6160df7952fb5df9d6e4cdd3632d1d664efe274fa520637dcf9159c1c85d04ae",
+  "selection": [
+    "header.plate:plate"
+  ]
+}

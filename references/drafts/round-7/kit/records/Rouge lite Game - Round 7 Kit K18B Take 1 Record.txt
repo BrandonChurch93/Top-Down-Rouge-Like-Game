@@ -1,0 +1,82 @@
+K18B Take 1 log (ribbon.caption:ribbon, knob.round:knob, toggle.track:off, toggle.track:on, path.dash:travelled; magenta key, painted with K18B Take 1 Layout Guide)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:51:08 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:52:46 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K18B Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): 6754bff79e37bc4751d4d281a31844207ddae3bd341d8cdee1b825186396669a (1,682,727 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (5, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI86-3_m2 take 2 - Clean - 852x1846.webp (sha256 7e1504a0be058ac924870292a8dfa429d75c0f3ca454c75ceaed222aceeee318) [MEASURED]
+  3. Rouge lite Game - Round 6 UI69-2_m6 take 2 - Clean - 1448x1086.webp (sha256 f34822ff5933b467edc8dc6be62178b8bd37185e14064c22ac20b151624a9179) [MEASURED]
+  4. Rouge lite Game - Round 6 UI71-1_m2 - Clean - 1672x941.webp (sha256 b6cda2deef06146d72c94683b073e54c640b4b83eb817175d487423da58734f6) [MEASURED]
+  5. Rouge lite Game - Round 7 Kit K18B Take 1 Layout Guide - 1672x941.png (sha256 c51edec86ff6fe3b52c589a1dbc7609a16fe400bd78eeabb84c07eeb9b25203d) [MEASURED]
+- Words file check: K18B_t1_words.txt (sha256 8129efd213b777b0ec8438d04fa49f2e6b3b0599cf193b52554484e87b1c084d) matched the mail words between the --- lines character-for-character (3,815 chars) [MEASURED]
+- Full words sent (verbatim, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the dark iron metal, thin gold line and subtle metal style in the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 picture, 1672 x 941 px, on perfectly flat magenta #FF00FF, holding five separate pieces in two rows and nothing else, with 145 px of plain magenta at the top edge, 146 px between the top row and the bottom row, 146 px at the bottom edge, 186 px left and right of the top piece, and 85 px left, 85 px, 84 px, 85 px between pieces, and 85 px right on the bottom row. Every piece stands alone directly on the flat #FF00FF magenta background with nothing behind it and nothing touching it.
+
+The last picture is only a layout guide: each grey shape on it marks one piece, with its exact outline, size and place. Paint each piece so that it fills its grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything magenta on the guide stays plain magenta.
+
+Top row, alone (1300 x 300 px at x 186, y 145): one hollow dark iron rectangular border with thin gold trim matching the rim and clipped-corner outline of the horizontal dark bar near the top of the second clean reference (ignore its words, its dark fill and the rest of the scene). Its four matching 90-degree mitered corners are each about 60 px square with a short 24 px 45-degree diagonal cut clipping each outer corner tip. Between the corners run two plain 1180 px horizontal rails and two plain 180 px vertical rails, straight and even end to end. The border's band is 60 px wide all the way round. The entire interior opening inside the border is one uninterrupted area of the exact same flat magenta #FF00FF right up to the inner outline, with no backing, no shadow, no crosspiece and no inset.
+
+Bottom row, left to right (four separate blank pieces matching the gold and iron finishes of the third clean reference and the short dash shape of the fourth clean reference; ignore all words, marks and everything else in those two scenes):
+First (200 x 200 px at x 85, y 593; exact 1:1): one blank round bevelled metallic gold disc with a crisp circular outline.
+Second and third (two matching pill-shaped plates of the exact same size and outline, each 390 x 204 px, exact 65:34 width to height, with straight parallel horizontal sides and a half circle at each end): the second (at x 370, y 591) has a blank dark iron face inside a bevelled dark iron rim with a thin gold inner line; the third (at x 844, y 591) has a blank metallic gold face inside a matching bevelled rim. Neither pill has any disc or extra part attached to it.
+Fourth (268 x 201 px at x 1319, y 592; exact 4:3 width to height): one single short blank metallic gold dash with straight parallel horizontal sides joined by two semicircular ends.
+
+No rivets or studs anywhere on any of the five pieces. Across all five pieces, keep every plain rail and face smooth, flat-lit and completely even in brightness and colour from end to end, with only very fine subtle metallic grain, zero shadow, zero vignetting, zero darker or brighter patch near corners or ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, sheen bands or any mark that could be found twice. Keep every outer and inner metal rim crisp to its last edge row, with a crisp dark metal edge line between bright gold and magenta so there is no magenta in the metal and no soft halo into the key. Every face is completely blank: no letters, numerals, words, symbols, heraldry, scratches that look like writing, extra objects or vial. No shadow, glow, light rays, sparkles, dust, texture, gradient or floor on the flat #FF00FF magenta background.
+
+Measurements on untouched K18B Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(251, 3, 250) [MEASURED]
+- Corner 6x6 medians: TL [250.0, 3.0, 251.0], TR [252.0, 5.0, 252.0], BL [251.0, 2.0, 249.0], BR [252.0, 4.0, 251.0] [MEASURED]
+- Corner spread: 3.00 RGB (pass <= 4.0); 16-px frame p99 spread: 10.00 RGB (pass <= 12.0; frame max 31.0; adaptive mask band 34.0) [MEASURED]
+- Piece count and order (top to bottom, left to right): 5 separate connected pieces, 0 specks; Top: ribbon.caption:ribbon; Bottom L->R: knob.round:knob, toggle.track:off, toggle.track:on, path.dash:travelled [MEASURED / STATED]
+- Row margins and gaps: top_T 143, top_L 184, top_R 184, vertical gap 148, bot_B 147 px; bottom row horizontal L 85, g12 81, g23 80, g34 81, R 87 px [MEASURED]
+- Piece 1 (Top, ribbon.caption:ribbon):
+  - Returned box: [184, 143, 1488, 445], size 1,304 x 302 px (short 302 >= 180 PASS) [MEASURED]
+  - vs Guide full [183, 142, 1489, 448] (1,306 x 306): dX0 +1, dY0 +1, dW -2 (-0.15%), dH -4 (-1.31%) [MEASURED]
+  - vs Prompt core [186, 145, 1486, 445] (1,300 x 300): dX0 -2, dY0 -2, dW +4 (+0.31%), dH +2 (+0.67%) [MEASURED]
+  - Interior purity: PURE KEY — single hollow magenta opening [242, 199, 1430, 387] = 1,188 x 188 px (area 222,176 px), core median rgb(251, 3, 250) matching outer key rgb(251, 3, 250), core p99 diff 2.00, max diff 9.00, 0 non-key pixels inside inner rect; zero backing, shadow, crosspiece, or inset [MEASURED / STATED]
+  - Band widths at midpoints: Top 56, Bottom 59, Left 58, Right 58 px (target 60 px) [MEASURED]
+  - Magenta inside solid fg: 0 beyond 2.0 px of outline (max_d 2.00 px, AA edge only) [MEASURED]
+  - Raw Tesseract OCR: '> iy) e Seas 44 <7 LL BEF ee: seg sae .\n\n|\n\n| |\n\n| \\}\ni\n| |\n| YW\n\n] eee ——————————————e |' (border-line false-positive; zero text painted) [MEASURED / STATED]
+- Piece 2 (Bottom 1, knob.round:knob):
+  - Returned box: [85, 593, 283, 794], size 198 x 201 px (short 198 >= 180 PASS; W:H = 0.9851 vs 1:1) [MEASURED]
+  - vs Guide full [82, 590, 288, 796] (206 x 206): dX0 +3, dY0 +3, dW -8 (-3.88%), dH -5 (-2.43%) [MEASURED]
+  - vs Prompt core [85, 593, 285, 793] (200 x 200): dX0 0, dY0 0, dW -2 (-1.00%), dH +1 (+0.50%) [MEASURED]
+  - Magenta inside solid fg: 0 beyond 2.0 px (max_d 2.00 px); raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 3 (Bottom 2, toggle.track:off):
+  - Returned box: [364, 594, 760, 793], size 396 x 199 px (short 199 >= 180 PASS; W:H = 1.9899 vs 65:34 = 1.9118, +4.09%) [MEASURED]
+  - vs Guide full [367, 588, 763, 798] (396 x 210): dX0 -3, dY0 +6, dW 0 (0.00%), dH -11 (-5.24%) [MEASURED]
+  - vs Prompt core [370, 591, 760, 795] (390 x 204): dX0 -6, dY0 +3, dW +6 (+1.54%), dH -5 (-2.45%) [MEASURED]
+  - Magenta inside solid fg: 0 beyond 2.0 px (max_d 2.00 px); raw Tesseract OCR: '' (empty) [MEASURED]
+- Piece 4 (Bottom 3, toggle.track:on):
+  - Returned box: [840, 594, 1234, 793], size 394 x 199 px (short 199 >= 180 PASS; W:H = 1.9799 vs 65:34 = 1.9118, +3.56%) [MEASURED]
+  - vs Guide full [841, 588, 1237, 798] (396 x 210): dX0 -1, dY0 +6, dW -2 (-0.51%), dH -11 (-5.24%) [MEASURED]
+  - vs Prompt core [844, 591, 1234, 795] (390 x 204): dX0 -4, dY0 +3, dW +4 (+1.03%), dH -5 (-2.45%) [MEASURED]
+  - Magenta inside solid fg: 0 beyond 2.0 px (max_d 2.00 px); raw Tesseract OCR: '' (empty) [MEASURED]
+- Pill pair match check (toggle.track:off vs toggle.track:on):
+  - YES — sizes 396 x 199 px vs 394 x 199 px (same height, 2 px width diff), aligned silhouette IoU = 0.9928, mask mismatch = 0.648%; NEITHER pill has any disc or extra part attached [MEASURED / STATED]
+- Piece 5 (Bottom 4, path.dash:travelled):
+  - Returned box: [1315, 617, 1585, 771], size 270 x 154 px (short 154 < 180 FLOOR — SHORT BY 26 PX; W:H = 1.7532 vs 4:3 = 1.3333, +31.49%) [MEASURED]
+  - vs Guide full [1316, 589, 1590, 796] (274 x 207): dX0 -1, dY0 +28, dW -4 (-1.46%), dH -53 (-25.60%) [MEASURED]
+  - vs Prompt core [1319, 592, 1587, 793] (268 x 201): dX0 -4, dY0 +25, dW +2 (+0.75%), dH -47 (-23.38%) [MEASURED]
+  - Magenta inside solid fg: 0 beyond 2.0 px (max_d 2.00 px); raw Tesseract OCR: 'rr' (grain false-positive; zero text painted) [MEASURED / STATED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside solid foreground; 2,674 pixels inside solid foreground are painted metallic dark-iron bevel highlights on P1, P3, and P4, with zero guide grey showing anywhere [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- ribbon.caption:ribbon (Top): Clean hollow dark iron border with 45-degree clipped outer corners, subtle dark-iron bevel, crisp thin inner gold trim line, uniform 56-59 px bands, zero rivets, and pure flat magenta interior opening.
+- knob.round:knob (Bottom 1): Crisp blank round bevelled metallic gold disc (198 x 201 px) with dark outer edge line cleanly separating gold from magenta, zero marks or rivets.
+- toggle.track:off (Bottom 2): Blank dark charcoal iron pill (396 x 199 px) inside a bevelled dark iron rim and thin gold inner line, matching toggle.track:on in outline with no disc attached.
+- toggle.track:on (Bottom 3): Blank warm metallic gold pill (394 x 199 px) inside a matching bevelled dark iron rim and thin gold inner line, matching toggle.track:off in outline with no disc attached.
+- path.dash:travelled (Bottom 4): Clean blank bevelled metallic gold pill-dash with straight sides and semicircular ends, zero marks, and crisp dark outer rim, but vertically thinner than the guide (270 x 154 px, below the 180 px short-side floor).
+- Key: Flat uniform magenta right up to crisp dark-edged metal rims on all five pieces with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Describing the fifth piece as a "short dash" alongside the slim map-dash reference (UI71-1_m2) caused it to render 47 px shorter vertically than its 268 x 201 grey guide shape (270 x 154 px, W:H 1.753 vs 4:3, short side 154 < 180 px), while the other four pieces followed the guide cleanly.

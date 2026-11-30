@@ -1,0 +1,56 @@
+K03C (gold-faced heading strip), take 1: an edit in place of K03A take 1. look_developer_a.
+MEASURED: size returned 2172 x 724 RGB, the size asked. Raw md5 7d8ad452897791182d6d91e5dc8b74e8, sha256 461853fa4dccf52d4a8eb0abdf5de1f2d80ea604e5c63fe6d8c0569e50000a50. The raw is not edited, cropped or resized.
+MEASURED (clock): TZ=America/Boise date read 08:20:43 MT just before the call and 08:21:17 MT after it returned, Mon Nov 30, 2026.
+STATED generator and settings: generate_image, model argument left out (default; its name is UNKNOWN), aspect_ratio "16:9", background "opaque". No other settings. Size asked: 2172 x 724, the size of image 1. The words give no pixel size.
+STATED failed calls: none. Takes of K03C: 1.
+Handed in, in this order (MEASURED sha256):
+- image 1: "Rouge lite Game - Round 7 Kit K03A Take 1 Raw - 2172x724.png", 1ae668cd8ea2e394c32f78a1e91255577f075db05ca9662b80e512f0b5343421, byte-identical to my K03A raw.
+- image 2: "Rouge lite Game - Round 7 Kit K13a Take 3 Raw - 2172x724.png", db328f0dc1d9c2b0f7bf9ae8c1a98f75f9a25e2422887b592c93466fa2b388b9 (root's attachment).
+No guide and no UI17-1.
+STATED: the words were root's, sent exactly, nothing added or left out. Grep for the banned state words before the call: none.
+Words sent, exactly:
+----
+Edit image 1 in place on the same wide 3:1 landscape canvas: repaint ONLY the dark interior face of the long horizontal strip, keeping the entire flat solid pure magenta (#FF00FF) background, the strip's exact position, exact width and height, exact straight outline, exact 45-degree cut corners, exact bevelled steel-grey outer rim with its crisp dark outer border, and both round domed gold studs near the two ends completely unchanged and identical to image 1.
+
+Repaint the entire interior face, continuously from the inner rim behind the left stud all the way across the long middle to the inner rim behind the right stud, as one completely plain, smooth, flat-lit, even warm burnished gold surface, the same warm mid-gold as the long plain face of image 2: uniform brightness and uniform warm gold colour along its entire length and around both studs, with only very fine, subtle, even metallic grain. The thin gold line that runs just inside the rim becomes a thin dark bronze line in the same place and of the same width.
+
+Take only the gold colour and its plain even finish from image 2. Take nothing else from image 2: not its outline, size, position, rim, corners or studs.
+
+Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends or around the studs, no ring around either stud, and no coarse dimples, blotches, mottled facets, bright hotspots, sheen bands, cracks, flecks, dents or any mark that could be found twice. Keep the top and bottom edges perfectly straight, level and parallel, and keep the two ends exact mirror images of each other in shape and tone. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry or scratches that look like writing. No shadow, glow, sparkle, texture or gradient on the magenta background, no magenta in the metal and no soft halo into the magenta.
+----
+MEASURED key: median of the top 30 rows (251, 7, 249). Over 12 px from the paint: mean (250.75, 6.91, 249.67), sd (0.71, 1.04, 0.67), min (238,3,240), max (253,38,253). G is up about 4 on K03A's (250,3,250).
+MEASURED corner spread: the 8 x 8 corner means are TL (248.8,6.5,250.1), TR (250.7,9.1,250.1), BL (248.9,7.4,247.9), BR (251.6,9.9,251.0). Spread (2.8, 3.4, 3.1).
+MEASURED pieces (key within 60 of (251,7,249)): 1 piece and 1 single-pixel speck. The speck is the picture's bottom-left corner pixel (0,723), RGB (234,38,235), 62 from the key: a darker key pixel at the canvas corner, not paint. No enclosed holes.
+MEASURED box: K03A t1 x 47-2124, y 254-468; K03C t1 x 47-2125, y 254-468. Shift left 0, top 0, right +1, bottom 0. Outline overlap (intersection over union of the two masks) 0.9993: 81 px only in K03A and 217 only in K03C.
+MEASURED change outside the face (sum |dRGB| against K03A t1):
+- Key: median 5, mean 4.8, none over 60. This is the G shift.
+- Rim (paint outside the inner-face box x 70-2101, y 277-442): median 39, mean 86.6, 37.3% of px over 60. The rim was redrawn: same steel-grey bevel and outline, but its streaks and flecks moved. The rim box also takes in the old gold line, now dark.
+- Studs (r < 24 from K03A's centres): median 40, mean 72, 39.6% over 60. Redrawn in place, with the same domed gold look.
+MEASURED studs, radial profile of the difference from the face colour around K03A's centres:
+- The dome's edge stays at r 22-23 in both, so about 46-47 px across, unchanged.
+- K03C adds a distinct dark ring from r 23 to about r 29, about 6 px wide, falling to face colour by r 31-33. In K03A the faint ring faded from r 23 to about 33.
+- A ring 28-44 px from each centre averages L 137.0 (left) and 135.0 (right), against the face's 140.4: -3.4 and -5.4 levels.
+MEASURED line: the thin line inside the rim is now a dark bronze or near-black double line. Rows 271-279 at the top and 442-450 at the bottom, at x 1086; columns 63-71 and 2101-2109 at y 361. K03A's gold line was at rows 274-276 and 443-448. Same place, a little wider.
+MEASURED face: the gold face spans x 73-2105 and y 273-447 at the middle lines.
+MEASURED evenness, between the studs, x 152-2019, rows 284-437:
+- L tenths 141.2, 141.2, 140.5, 140.5, 140.7, 140.3, 140.2, 140.2, 140.0, 140.1.
+- sd 0.69; largest dip or spike against a 15 px mean 1.43; slow range over 101 px 1.65.
+- Middle half rows 322-400: sd 0.92, slow range 1.85.
+- Channel tenths: R 245.0-246.4, G 168.9-170.9, B 5.6-6.5.
+- Near the ends: x 85-100 averages 137.5 and x 2075-2090 134.4, against the middle's 140.5. These are just inside the inner line, beside the studs.
+MEASURED plain run: between the studs, x 152-2019, 1868 px; height 215 (215 rows, y 254-468); run/height 8.688 against 7.857. The full-height outline is unchanged.
+MEASURED face colour against K13a take 3's (plain middle, x 300-1869):
+- K03C t1: y 290-431, mean RGB (245.9, 169.7, 5.9), sd (2.2, 3.3, 2.0).
+- K13a t3: y 295-429, mean RGB (242.5, 170.4, 15.8), sd (2.7, 3.6, 2.7).
+- Lab (floorcheck.py): K03C (74.97, 17.68, 77.80) against K13a (74.76, 15.96, 76.28). dE76 2.31.
+MEASURED guide grey: none (no 5 x 5 patch of (128,128,128) within 8). No guide was handed in.
+MEASURED raw OCR (tesseract 5.5.0, --psm 11, whole raw): no hits at all.
+MEASURED magenta: magenta-hued paint deeper than 2 px: 0.
+What I saw at 1:1, on 900 x 240 windows of both ends, with K03A beside it (MEASURED by eye):
+- Ends: mirror images, the same 45-degree cut corners and outline as K03A.
+- Studs: the same domed gold studs in the same places, each now with a distinct dark ring round it.
+- Face: one even warm mid-gold with a very fine grain. No blotch, hot spot, sheen band or mark.
+- Line: a thin dark bronze double line just inside the rim, following the cut corners.
+- Rim: the same steel-grey bevel with light streaks, redrawn in detail; crisp outer border.
+- Key: flat magenta, slightly greener than K03A's (G 7 against 3).
+What in the words did not work (MEASURED): "no ring around either stud". Each stud came back with a distinct dark ring about 6 px wide, and "completely unchanged" did not hold for the rim and studs, which were redrawn in detail (median dRGB 39-40) though not in shape. The rest came as asked.

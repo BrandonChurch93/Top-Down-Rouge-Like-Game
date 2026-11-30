@@ -1,0 +1,55 @@
+K19B Take 1 log (banner.danger:banner, green key, painted with K19B Take 1 Layout Guide)
+Size returned (MEASURED): 1,672 x 941 px opaque RGB PNG (exact match to size asked: 1,672 x 941 px) [MEASURED / STATED]
+Call time (America/Boise): Mon Nov 30 08:42:42 MST 2026 [MEASURED]
+Return time (America/Boise): Mon Nov 30 08:43:40 MST 2026 [MEASURED]
+Raw file: Rouge lite Game - Round 7 Kit K19B Take 1 Raw - 1672x941.png [STATED]
+Raw file sha256 (MEASURED): ac58c7103627ba8797dd71462023f3dd1112ffcd3c54069c69e1135fc4182b1a (1,445,165 bytes, untouched raw PNG) [MEASURED]
+
+Call record:
+- Generator and settings: default image-generation model (model argument omitted), aspect_ratio "16:9", background "opaque" [STATED]
+- Seed: UNKNOWN (not exposed or returned by the image tool) [UNKNOWN]
+- Failed calls: 0; total takes used: 1 [STATED]
+- Size asked: 1,672 x 941 px (16:9) [STATED]
+- Size returned: 1,672 x 941 px opaque RGB PNG (frame scale vs guide: sx = 1.000000, sy = 1.000000) [MEASURED]
+- Pictures handed in (3, exact order):
+  1. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (sha256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af) [MEASURED]
+  2. Rouge lite Game - Round 6 UI57-1_m6 - Clean - 1671x941.webp (sha256 1b08819ac2ffe9276f7ddfac1f95d437afc52902244519001fc48282c5a9187c) [MEASURED]
+  3. Rouge lite Game - Round 7 Kit K19B Take 1 Layout Guide - 1672x941.png (sha256 c07b0a90cac1a6b1022d3d8d146a863aa757cb04467b7733f48425d1d608bc1b) [MEASURED]
+- Full words sent (verbatim from LDB_K19B_t1.txt, nothing added or left out) [STATED]:
+Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. Match the subtle painted metal style, thin gold line and light of the first clean reference; change nothing about the style. Light from the upper left. One opaque 16:9 landscape picture, 1672 x 941 px, of perfectly flat green #00FF00, holding one single piece and nothing else, with 100 px of plain green at the left and right edges and about 360 px at the top and bottom edges. The piece stands alone directly on the flat #00FF00 green background with nothing behind or around it, nothing touching it, and green showing right up to its own outline.
+
+The last picture is only a layout guide: the grey shape on it marks the piece, with its exact outline, size and place. Paint the piece so that it fills the grey shape exactly, edge to edge. Paint no grey shape, slab or outline of the guide itself. Everything green on the guide stays plain green.
+
+The piece (1472 x 220 px at x 100, y 360; nearly seven times as long as it is tall): one blank deep-red plate with the dark red face and thin gold accent line of the red plate with notched ends in the second clean reference (ignore its lettering, painted arrows and everything else there): a deep-red face inside a thin gold trim line that follows the whole outline. Each end is cut into the outline as two straight diagonal edges meeting at a shallow inward point 44 px deep, on the plate's middle line, between two pointed corners at the top and bottom. The two ends are exact mirror images of each other in shape and tone; each end is only about 117 px long, and between the two ends runs one long plain middle about 1238 px long.
+
+No rivet or stud anywhere, and no marks at the ends of the face or anywhere else on it. Keep the top and bottom edges straight and parallel, and keep the whole face and the gold trim line smooth, flat-lit and completely even in brightness and colour from one end to the other, with only very fine subtle grain. Leave zero shadow, zero vignetting and zero darker or brighter patch near the ends, and no coarse dimples, blotches, mottled facets, bright hotspots, gems, cracks, flecks, dents, folds, sheen bands or any mark that could be found twice. Keep the outer edge crisp to its last edge row: no green in the plate or the gold and no soft halo into the key. The face is completely blank: no letters, numerals, words, symbols, icons, heraldry, scratches that look like writing, or vial. No shadow, glow, light rays, dust, sparkle, texture, gradient or floor on the flat #00FF00 green background.
+
+Measurements on untouched K19B Take 1 Raw:
+- Key RGB (16-px outer frame median): rgb(3, 249, 4) [MEASURED]
+- Corner 6x6 medians: TL [3.0, 249.0, 6.0], TR [2.0, 249.0, 4.0], BL [4.0, 251.0, 4.0], BR [2.0, 250.0, 4.0] [MEASURED]
+- Corner spread: 2.00 RGB (pass <= 4.0); 16-px frame p99 spread: 4.00 RGB (pass <= 12.0; frame max 19.0; adaptive mask band 24.0) [MEASURED]
+- Piece count: 1 connected piece (banner.danger:banner); 0 specks; 0 closed holes [MEASURED]
+- Piece box vs guide box:
+  - Returned box: [97, 358, 1576, 583], size 1,479 x 225 px (short 225 >= 180 PASS); margins L 97, R 96, T 358, B 358 px [MEASURED]
+  - Guide box: [100, 360, 1572, 581], size 1,472 x 221 px (dX0 -3, dY0 -2, dW +7 / +0.48%, dH +4 / +1.81%) [MEASURED]
+- End lengths, inward point depth/height, mirror check, and marks at ends:
+  - Left end: inward notch depth 45 px at local y = 111 (plate mid 112.5), notch vertical height 207 px (local rows 9..215); end length to plain middle start = 62 px [MEASURED]
+  - Right end: inward notch depth 46 px at local y = 111 (plate mid 112.5), notch vertical height 212 px (local rows 6..217); end length to plain middle end = 66-67 px [MEASURED]
+  - Mirror check: YES — left-vs-right silhouette mirror mismatch = 0.133% [MEASURED]
+  - Marks on face at the ends: NONE — zero painted arrows, rivets, studs, or marks anywhere on the face [STATED]
+- Plain run pre-check (GaussianBlur 3x3 sigma 0.65, CIE76 vs middle-20% row median, dev96 <= 8.0, 3-px opening) against 5.118:
+  - Middle half (y = 56..169): 1,350 / 1,479 px [62, 1412], caps 62 / 67, run/H = 6.000 vs 5.118 (PASS; dev96 med 4.42, p90 5.64, max 7.93) [MEASURED]
+  - Inner face (y = 30..195): 1,351 / 1,479 px [62, 1413], caps 62 / 66, run/H = 6.004 vs 5.118 (PASS; dev96 med 4.50, p90 5.64, max 7.99) [MEASURED]
+  - 10-slice RGB L->R: [131,6,6] -> [133,6,6] -> [129,6,6] (within +/-2 RGB end to end) [MEASURED]
+- Guide grey check (<= 12 RGB of 128,128,128): 0 pixels outside foreground and 0 pixels inside foreground; no guide grey shows anywhere [MEASURED / STATED]
+- Green inside plate or gold: 0 interior green-hue pixels beyond 2.0 px of outline (strict HSV green total 1,858 max_d 1.00 px; wide green total 3,446 max_d 1.41 px — strictly 1-px outer AA edge only) [MEASURED]
+- Raw Tesseract OCR: ') ree |' (grain/notched-edge false-positive; zero text painted) [MEASURED / STATED]
+
+Visual reading at 1:1 (STATED):
+- Ends: Clean mirrored inward notches (45-46 px deep, centered on midline, crisp pointed corners) with zero marks, zero arrows, and zero rivets at either end.
+- Face: Completely blank, even deep crimson red with fine subtle painterly grain and zero vignetting, shadows, blotches, hotspots, text, or vials.
+- Gold trim: Thin crisp burnished-gold border line following the full notched outline cleanly with dark edge definition and zero green bleed into the gold.
+- Key: Ultra-flat uniform bright green right up to the crisp outer edge with zero shadow, zero glow, zero guide grey, and zero specks.
+
+What in the words did not work (STATED):
+- Every visual, colour, symmetry, and plain-run instruction held cleanly; the only tiny drift is the piece returning +7 px wide and +4 px tall vs the guide (1,479 x 225 vs 1,472 x 221, leaving L/R green margins at 97/96 px instead of 100 px).

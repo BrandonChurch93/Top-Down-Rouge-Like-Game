@@ -1,0 +1,9 @@
+Image 1 is the look reference, a game interface kit sheet: match this metal, gold line, rivets and wear; change nothing about the style.
+
+Paint five game interface parts on one flat, even pure green (#00FF00) background: one flat, even colour with no gradient, no texture, no vignette, no floor, no cast shadow, no glow on it. At least 48 px of the flat colour between pieces and at the picture's edge; no piece touches another or the edge.
+
+Top row, left to right: four map node medallions, the same piece four times, same size and outline, side by side, each about 340 x 340 px. The outline is that of the red wax seal at the top of the large panel in the reference: a round seal with a soft wavy rim, seen flat from the front. The four differ only in what they are made of: (1) red sealing wax, the same red wax as the reference's seal; (2) polished gold, the gold of the large button in the reference; (3) dark iron with a thin gold rim; (4) plain dark iron, the iron of the panel's border. Every face is blank and plain: no padlock, no keyhole, no chain, no tick, no number, no star, no emblem.
+
+Below the row, centred and alone: one panel crest, about 1400 x 380 px: a round seal of plain red wax with a raised rim and no mark on it, with a gold laurel spray reaching out to each side, as at the top of the large panel in the reference. The two sprays are mirror images.
+
+The faces are plain, with no letters, numbers, symbols, heraldry or scratches that look like writing. Light from the upper left, as in the reference. Flat front view, like a scan; edges straight and square to the picture; no tilt, no curve, no perspective, no depth of field. No glow, no light rays, no sparkles, no dust; shading stays inside the piece's outline. No dotted road, no hanging badge, no scenery. Landscape picture, 1672 x 941 pixels.
