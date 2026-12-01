@@ -1,0 +1,12 @@
+(`SCREENS-run.md:892`)  ->  (`game-plan/SCREENS-run.md` line 892)
+(`GAME-PLAN-text.md:156` and `:157`)  ->  (`game-plan/GAME-PLAN-text.md` lines 156 and 157)
+(`SCREENS-menus.md:477`)  ->  (`game-plan/SCREENS-menus.md` line 477)
+`KIT-GAP-RULINGS.md:19`  ->  `research/round7/lead/KIT-GAP-RULINGS.md` line 19
+(LR102, `LEAD-RULINGS.md:159`)  ->  (LR102, line 159 of this file)
+practice M7 is the strongest finding of the file  ->  question M7 of the practice file (`research/round7/reports/menu_practice_reader/practice.md`) is its strongest finding
+serves Title, Main and Pause (M21)  ->  serves Title, Main and Pause (LR398)
+the only gold number is the run's (R23)  ->  the only gold number is the run's (LR356)
+it stands outside the prompt (R32)  ->  it stands outside the prompt (LR365)
+(exact rules H7)  ->  (exact rule H7 of `game-plan/GAME-PLAN-exact-rules.md`)
+`Take over` (H6)  ->  `Take over` (exact rule H6)
+It never takes focus (I7)  ->  It never takes focus (exact rule I7)

@@ -1,0 +1,5 @@
+# Held for the next mail to the reference chat (started 6:01 PM MT, Mon Nov 30, 2026)
+
+1. G2R-4 (`g2/RULINGS-G2.md`): the compose tool slices a hollow frame where the kit's run begins when that lies past the corner number (up to 1.5 times). Two things for the kit:
+   - `panel.frame` (K01 take 3) is listed as a fault, "The joins failed the phone-size test." With a slice at the corner number (85 to 88 px) the end of the corner plate lies in the run and shows as a chevron at each mirrored join; with the slice at the run's start (124/100/124/96 px) it does not (pictures `research/round7/compose/proof/run_reach/panel_frame_before.webp` and `_after.webp`). Question: did the phone-size join test cut at the corner number? If so, read the joins again with the slice at the run's start before the piece is painted again.
+   - `card.frame.cosmetic` frame_1 and frame_4: a thin dark line where the mirrored run meets itself (the grain is lit from one side). Pictures `card_frame_cosmetic_1_before.webp` and `_after.webp` in the same folder. To be read as a kit fault at phone size.
