@@ -1,6 +1,6 @@
 # SCHEMA: what a layout file may say
 
-Owner: `/root/compose_tool_builder`. Written Nov 30, 2026, 1:30 AM MT, as the contract for the layout library
+Owner: `/root/compose_tool_builder`. Written Nov 30, 2026, 1:27 AM MT, as the contract for the layout library
 (`dk/`) and the screen modules; last added to Nov 30, 2026, 2:05 AM MT (section 10 lists every addition; nothing
 was taken away or changed in meaning). Everything here is built: `compose.py` accepts all of it. Nothing here is
 silently ignored. If a line must change, the tool builder messages `/root/layout_library_builder` first.
@@ -50,7 +50,7 @@ File name: `<screen>_<shape>.json`, the shape's name last, so `board.py <screen>
 | `role` | what kind of control it is, section 3. No role: decoration | `"role": "secondary"` |
 | `bleed` | `true`: this piece of art or decoration may leave the design box. Its decoration children inherit it. It never frees a control, a `read` or a text | `"bleed": true` |
 | `opacity` | 0 to 1 | `"opacity": 0.65` |
-| `rotate` | degrees clockwise about the box's centre | `"rotate": 180` |
+| `rotate` | degrees clockwise about the box's centre. Every check reads a turned element by the upright box around its turned corners; the fit of its words is read with the turn taken off (the rows at this file's end) | `"rotate": 180` |
 | `flip` | `"h"` or `"v"`: mirrored | `"flip": "h"` |
 | `effect` | a named glow or shadow from `styles.json` `effects`: `glow_gold`, `glow_gold_soft`, `plate_shadow`, `panel_shadow`, `glow_cyan`, `glow_red` | `"effect": "plate_shadow"` |
 | `source` | where the box comes from in the plan; copied into the measures | `"source": "SCREENS-menus.md line 541"` |
@@ -67,6 +67,7 @@ Fill and plain shapes by code:
 | `fill` | a CSS colour or gradient that fills the box (or the shape) | `"fill": "rgba(6,5,3,0.6)"` |
 | `shape` | `rect` (default when there is a `fill`, `stroke` or `radius`), `ellipse`, `ring`, `line` | `"shape": "ellipse"` |
 | `radius` | corner radius of a `rect`; also rounds a picture | `"radius": 6` |
+| `cut` | the four corners of a `rect` cut at 45 degrees, this many pt in from each corner (since 12:07 AM MT, Dec 1, 2026; ruling 25 (d)); for fill, line, inner shadow and a picture; on a `part` it cuts the part's focus ring and nothing else (since 1:27 AM MT, Dec 1). Not with `radius` on one element (a MISS). See the rows at the end | `"cut": 3` |
 | `stroke`, `stroke_w` | line colour and width. On `rect`, `ellipse` and `ring` the line is drawn inside the box, so the box is the outer edge. A `ring` is an ellipse with a line and no fill | `"shape": "ring", "stroke": "rgba(244,236,216,.65)", "stroke_w": 3` |
 | `points` | for `line`: `[x1, y1, x2, y2]`; no `box`. `stroke_w` is its thickness, `dash` (`[on, off]`) makes it dashed, `cap` is `butt` or `round` | `{"shape": "line", "points": [20, 300, 373, 300], "stroke": "#c9a24a", "stroke_w": 1}` |
 | `inner_shadow` | `true` or a number of pt: a dark soft edge inside the box | `"inner_shadow": 4` |
@@ -79,7 +80,7 @@ The dim layer (`LR-K2` (4)):
 
 | key | meaning | example |
 |---|---|---|
-| `dim` | `true`: black at 60% over everything drawn before it, inside the box (behind a prompt over a menu). `"play"`: black 75%, over live play. `"panel"`: black 45%, behind a prompt over a run panel. No blur (G2R-13 point 34; the rows at this file's end) | `{"name": "dim", "dim": true, "box": [0, 0, 393, 852], "bleed": true}` |
+| `dim` | `true`: black at 60% over everything drawn before it, inside the box (behind a prompt over a menu). `"play"`: black 75%, over live play. `"panel"`: black 45%, behind a prompt over a run panel. `"victory"`: black 50%, Victory's ground over the field (P2-14). No blur (G2R-13 point 34; the rows at this file's end) | `{"name": "dim", "dim": true, "box": [0, 0, 393, 852], "bleed": true}` |
 
 Pictures (painted art):
 
@@ -143,7 +144,7 @@ One element holds one text. A line in two styles is two elements.
 
 | key | meaning |
 |---|---|
-| `clip` | `true`: children are cut at this box |
+| `clip` | `true`: children are cut at this box, on all four sides. `"y"`: cut at the box's top and foot only, so a tile's rim, focus ring and glow are drawn whole to the left and right (P2-52; a list that scrolls up and down). `"x"`: cut at the two sides only (a row that scrolls sideways). Since 1:27 AM MT, Dec 1, 2026; the rows at this file's end |
 | `content_h` | the full height of what the list holds. Children's boxes are measured from the top of that content |
 | `scroll` | how far the list is scrolled down (default 0) |
 | `content_w`, `scroll_x` | the same sideways (no bar is drawn sideways; `LR-K7` (3) forbids a row of tabs that scrolls) |
@@ -167,7 +168,7 @@ touch numbers times 1.40 (`LR-K4` (1)); there is no touch test there, and the 11
 | `tab` | 52 high, 88 wide or more; label 15 or more, 1 or 2 lines | 73 by 123 | the box | `tab` (`selected`, `unselected`) | `{"role": "tab", "part": "tab", "state": "selected", "box": [16, 116, 115, 52], ...}` |
 | `row` | 52 high or more | 73 | the box | `plate.row`, `card.frame.*`, `plaque.land`, `node` | `{"role": "row", "part": "plate.row", "box": [0, 0, 349, 64], "children": [...]}` |
 | `chip` | 32 high (iPad 36), 56 wide or more | 45 by 78 | box grown to 48 high | `chip` | `{"role": "chip", "part": "chip", "state": "unselected", "box": [16, 120, 72, 32], ...}` |
-| `pause` | 48 by 48, at the shape's Pause box | 67 by 67 | the box | `button.iconbox` | `{"role": "pause", "part": "button.iconbox", "box": [329, 60, 48, 48], "icon": "icon.pause", "icon_h": 24}` |
+| `pause` | 48 by 48 on the phones, 64 by 64 on the iPad (P2-44, `hud 7` pick (c)), at the shape's Pause box | 76 by 76 | the box | `button.iconbox` | `{"role": "pause", "part": "button.iconbox", "box": [329, 60, 48, 48], "icon": "icon.pause", "icon_h": 24}` |
 | `iconbox` | 48 by 48 (gear, Back) | 67 by 67 | the box | `button.iconbox` | `{"role": "iconbox", "part": "button.iconbox", "box": [16, 64, 48, 48], "icon": "icon.back", "icon_h": 24}` |
 | `icon` | 40 by 40 (close, info) | 56 by 56 | 48 by 48 centred on it | `button.iconbox` | `{"role": "icon", "part": "button.iconbox", "box": [321, 126, 40, 40], "icon": "icon.close", "icon_h": 20}` |
 | `toggle` | track 60 by 32 (iPad 64 by 34), knob 28 | 84 by 45, knob 39 | the `row` it sits in | drawn by the tool | `{"role": "toggle", "box": [285, 10, 60, 32], "on": true}` |
@@ -243,6 +244,8 @@ because the order gives words and no ids). Each is a placeholder drawn by code u
 | `small_dim` | Vollkorn Bold | dimmer light | second-rank small text on dark |
 | `small_bold` | Vollkorn Bold | light | small labels on dark |
 | `small_gold` | Vollkorn Bold | gold | small marks on dark |
+| `badge_gold` | Vollkorn Bold | the painted gold of a badge's word, `#faf13e` | the gold word on a dark badge (since Dec 1, 2026) |
+| `hud_clock_outline` | Vollkorn Bold | cream with a dark outline all round | the HUD's bare clock (P2-15, `hud 3`); read against its own outline (the rows at this file's end) |
 | `small_good` | Vollkorn Bold | green | a gain on dark |
 | `small_danger` | Vollkorn Bold | pale red | a warning on dark |
 | `small_cyan` | Vollkorn Bold | cyan | experience on dark |
@@ -265,7 +268,7 @@ wrapping inside the box (less `pad`) for more, `line-height` 1.2 unless given. T
 |---|---|
 | picture size | not the shape's exact px |
 | design box (`LR-K4`) | a control, a `read`, a text, or any element without `bleed` leaves it: upright phone x 16 to 377, y 60 to 818; sideways phone x 59 to 793, y 12 to 369; iPad x 10 to 1014, y 32 to 743; computer the whole screen |
-| Pause box | a `pause` is not at: upright x 329 to 377, y 60 to 108; sideways x 745 to 793, y 12 to 60; iPad x 966 to 1014, y 37 to 85; computer x 1834 to 1901, y 61 to 128 |
+| Pause box | a `pause` is not at: upright x 329 to 377, y 60 to 108; sideways x 745 to 793, y 12 to 60; iPad x 950 to 1014, y 37 to 101; computer x 1825 to 1901, y 61 to 137 (P2-44, `hud 7` pick (c): the box grew to the left and down from its top right corner) |
 | drawn size | a control's plate is smaller than its role asks (section 3) |
 | touch rectangle | under 48 by 48, off the screen, overlapping another, or under 8 pt from another (not on the computer) |
 | text size | under 11 pt (computer 18 px); capital height under 7.5 pt (computer 10.5 px, PROPOSAL: 7.5 times 1.40); under 12 pt in the display face; a label under 15 pt (computer 21 px) |
@@ -505,7 +508,7 @@ Added 10:22 PM MT, Nov 30 (the lead's job D of 9:21 PM MT, and a fault found by 
 | the rivet check on a seated plate | `button content clear of its rivets` ends the run at the rivet's outer edge (`seat` outer) on the trailing side instead of `clear_from` right. From this change on the check also reads the words and icons of a button's children (a tool's word, a cap's letter), on every button |
 | G2R-13 Part 1, the first group, in the tool since 11:14 PM MT, Nov 30, 2026 (ordered by the lead at 10:25 PM, with the corrections of 10:36 PM and G2R-13a of 10:41 PM) | the rows below. Proof: `python3 proof/check_g13.py`, `out/proof/G13.md` |
 | one voice (point 6) | every style of `styles.json` is on the display face, Vollkorn. The eleven `small*` and `ink_*` styles that were Noto Sans are Vollkorn Bold 700; `label` is 700. New styles: `text` (Vollkorn Medium 500, light: running text of more than one line on dark) and `ink_running` (600, ink: the same on parchment; PROPOSAL). `styles.json` `"fallback_face": true`: Noto Sans stands behind Vollkorn in the page for a sign Vollkorn lacks. The check `small text is Noto Sans` is gone |
-| the ink (point 6) | the treatment `ink` is rgb(28, 20, 12), `#1c140c` |
+| the ink (point 6) | the treatment `ink` was rgb(28, 20, 12), `#1c140c`; since 1:27 AM MT, Dec 1, 2026 it is rgb(7, 1, 0), `#070100` (G2R-13 Part 2; the rows at this file's end) |
 | `"dim": true`, `"dim": "play"`, `"dim": "panel"` (point 34; corrections 15 and 16) | `true`: `styles.json` `dim_layer`, black 60%, behind a prompt over a menu. `"play"`: `dim_layer_play`, black 75%, over live play (Level up, Chest, Evolve, Pause). `"panel"`: `dim_layer_panel`, black 45%, behind a prompt over a run panel (the Banish prompt over the hand; the word is a PROPOSAL). No blur on any. The word after `"dim"` is the end of a `dim_layer_<word>` key of `styles.json`; any other word stops the tool, exit 2. A number in `"dim"` stops the tool, as before (to darken a picture use `"darken"`) |
 | `"kind"` on a button (table 13; PROPOSAL of the tool builder, accepted by the lead at 10:36 PM MT) | optional, on an element of role `primary`, `secondary` or `small`: `hero`, `hero_title` (the Title's own hero), `second2`, `dock`, `tool`. The button's height is then tested against the kind's row of `rules.json` shape `kinds` in place of its role's, this size or more; the least width is tested only where the kind's row names one. An unknown kind, or a kind on another role, stops the tool, exit 2. The role still names the touch rectangle, the states and the rivet check. The kind is written into `controls` of the measures |
 | the heights of table 13, pt (computer px), upright phone, sideways phone, iPad, computer | roles: `primary` 56, 52, 80, 102; `secondary` 52, 52, 68, 90; `small` 40, 40, 48, 72; `tab` 52, 52, 64, 75; `chip` 40, 40, 52, 52; `iconbox` 48, 48, 56, 76. Kinds: `hero` 64, 56, 88, 140; `hero_title` 86, 64, 100, 162; `second2` 72, 60, 84, 118; `dock` 56, 52, 80, 96; `tool` 52, 52, 64, 76. Each is tested as this size or more: check `drawn size, pt` (`px` on the computer). `pause`, `row`, `field`, the toggle, the slider, the stepper and the seal are as before. A plate drawn higher than its pixels gets the note `piece drawn larger than its pixels`, not a MISS |
@@ -522,4 +525,20 @@ Added 10:22 PM MT, Nov 30 (the lead's job D of 9:21 PM MT, and a fault found by 
 | the seat on the gold tool face (point 17 (g)) | `"seat": true` works on `button.gold` as on `button.iron`. `parts.json` `button.gold` `"seat"`: [37, 83, 80, 129] px (on a plate 52 pt high the rivet is 9.52 to 21.37 pt in). Proof: `python3 proof/check_seat.py`, `out/proof/SEAT.md`, `out/proof/seat_tool_gold_upright_phone.webp` |
 | a stepper higher than the standard (point 17 (c); asked by the layout library builder at 11:29 PM MT) | where a stepper's box is higher than `rules.json` `stepper.h`, each arrow keeps the standard size (0.4 of the standard height), its middle half a standard height in from the end and at half the plate's height; the value's room is the plate less two standard heights; the arrows' touch rectangles move with them. At the standard height or under: as before. Proof: `python3 proof/check_stepper.py`, `out/proof/STEPPER.md` |
 | `slice_pt` on a frame element under the part's own (the lead's question of 11:24 PM MT; no change) | all four slices are drawn at `slice_pt` over the part's own `slice_pt`: corners and band scale together, and the part's `floor_inset_pt` and `inner_shadow_pt` are multiplied by the same factor (STATED: `compose.py` `frame()` and the lines after its call). `slice_pt` is the thickness of the slice (the corner cut), not of the painted band inside it: the kit's band per frame is in `proof/KIT-LOADED.md`, table "band px" |
-
+| the cut corner (RULINGS-G2 G2R-13 Part 1, corrections, fourth list, point 25 (d); the lead's order of 11:54 PM MT, Nov 30, 2026), in the tool since 12:07 AM MT, Dec 1, 2026 | the rows below. One new element key, `cut`; nothing else changes. Proof: `python3 proof/check_cut.py`, `out/proof/CUT.md`, `out/proof/cut_upright_phone.webp` |
+| `cut` | a number of pt (computer: px), 0 or more: the four corners of a `rect` cut at 45 degrees, that far in from each corner along both sides. `"cut": 3`. Honoured for `fill` (any CSS fill, a gradient too), for `stroke` (the line lies inside the box, as on a plain rect, and is `stroke_w` thick on the sides and across the cut), for `inner_shadow` (cut with the shape inside the line), and for a `picture` (its own corners, as `radius` rounds them). `cut` 0 is a plain rect. A `cut` of more than half the shorter side is drawn as half of it |
+| `cut` and the box | the box, the touch rectangle and every check are those of the element without `cut` (MEASURED: the measures file with and without the key is the same). A `clip` on an element with `cut` still cuts its children by the box, not by the cut corners |
+| `cut` with `focus` (PROPOSAL of the tool builder) | on an element with `cut`, the tool's focus ring is cut too: the same gold and dark lines at the same distances (`styles.json` `focus_ring`), each as thick across the cut as on the sides. Without `cut` the ring is as it was (round, `focus_ring.radius`). Since 1:27 AM MT, Dec 1, 2026 a `part` takes `cut` too: it cuts the part's focus ring the same way and nothing else (the part's picture is drawn as painted; MEASURED: the page out of focus is the same px for px) |
+| `cut` with `radius` | a MISS: check `corner: cut or radius, not both` (exit 1). The cut is drawn |
+| `cut` where it has no meaning | on `"shape"` `ellipse`, `ring` or `line`; below 0 or not a number; on an element with no `fill`, `stroke`, `inner_shadow`, `picture` or `part`: the tool stops, exit 2, and says why |
+| a sign Vollkorn does not have (G2R-13 Part 1 point 6; the lead's word of 11:54 PM MT, Nov 30, 2026), in the tool since 12:07 AM MT, Dec 1, 2026 | two new notes in the measures file (`notes`; a note is not a miss). `sign drawn in the fallback face`: the text holds a sign its style's face does not have, and Noto Sans, the fallback (`styles.json` `"fallback_face": true`), has it; the note names each sign and its number. `LOOK: sign not in the face`: neither has it, or no fallback is set; the sign is drawn in a face of the machine or as an empty box. Read from the font files' own tables, not from the picture. Proof: `python3 proof/check_signs.py`, `out/proof/SIGNS.md` |
+| under a dim layer (a fault mended at 12:41 AM MT, Dec 1, 2026; found by the Level up writer) | what lies wholly under a dim layer drawn after it is not live (no gap, no overlap is tested) and a text whose middle lies under one is not measured for contrast. This holds for every dim layer: `"dim": true`, `"play"` and `"panel"`. From 11:14 PM MT, Nov 30 until this time `"panel"` was left out by mistake. No layout key changes. Proof: `python3 proof/check_g13.py`, `out/proof/G13.md` |
+| G2R-13 Part 2 (the lead's order of 1:13 AM MT and word of 1:15 AM MT, Dec 1, 2026), in the tool since 1:27 AM MT, Dec 1, 2026. Proof: `proof/check_p2.py`, `out/proof/P2.md` | the eight rows below. No key is taken away and no layout that passed is drawn otherwise (MEASURED: `proof/check_kg6.py`, 50 pictures, on the tool before the colours moved) |
+| `"clip": "y"`, `"clip": "x"` (P2-52) | `"y"`: the region is cut at its top and its foot only; what hangs out to the left and right is drawn whole and is read whole (`vis`, the touch rectangle, gap, overlap, inside the design box). `"x"`: cut at the two sides only. `true`: all four sides, as before. In a `"y"` region `content_w` and `scroll_x` stop the tool (exit 2); in an `"x"` region `content_h`, `scroll` and `scrollbar` do. Any other word stops the tool. The module does not need to widen the box |
+| a turned element (`rotate`; P2-56) | its box, its place, gap, overlap, inside the design box, touch size and contrast are read from the upright box around its turned corners (so a gap reads smaller than the true distance: stricter). The fit of a text that is turned, or stands in a turned element, is read with the turn taken off: `width`, `room_w`, `over_x`, `over_y`, `lines_used` are those of the same text flat (MEASURED at 8 and 20 degrees: the same to 0.05). Such a text carries `flat_box` and `flat_ink` in the measures; its `box`, `vis`, `ink` stay the turned read. `words inside the piece they are on` reads a turned piece too. A turned control is not ruled: it goes to the lead first |
+| an outlined style (`styles.json` treatment with `"halo": true`; P2-15, `hud 3` (2)) | its letters are read against their own outline: the ground is what lies under the letters and around them out to `halo_min_em` of the type size (`rules.json`, 0.06, a working value and a PROPOSAL of the tool builder), with the faces of the letters taken off. Both the middle of that ground and its nearest tenth must reach the floor, so a hairline outline on grass is a MISS (MEASURED on grass `#6f9440` at 24 pt: 0.03 em in all gives 2.76 to 1; the style as it stands, 0.12 em in all, 15.61 to 1). The check line says `letters ... on their own outline`; a note `outline read as the ground` names the text |
+| `hud_clock_outline` | the cream face of `heading` with a dark outline all round, 0.12 em wide in all (0.06 em outside the letter), no drop; colour `#0c0906`. From the HUD writer's read of the paintings (MEASURED by it, 1:44 AM MT, Dec 1: 0.05 to 0.057 em outside the letter on UI57-4_m2, UI57-2_m2 and UI57-1_m2; the dark at a median of `#130e00`); in `styles.json` since 1:49 AM MT. Until then 0.2 em, a working value |
+| `ink` | `#070100`, rgb(7, 1, 0) (the paintings' ink is (4,0,0) to (7,1,0), MEASURED by the lead). Was `#1c140c`. Every `ink_*` style and `number_ink` take it |
+| `badge_gold` | the painted gold word on a dark badge: Vollkorn Bold, `#faf13e` (the middle of the Level up writer's two reads, (251,240,62) and (249,242,62)), the 1 px black drop of `small_gold` |
+| `"dim": "victory"` (P2-14, `victory_dim`) | black of 50%, no blur: Victory's ground over the sharp field. What lies under it is not live, as under every dim layer |
+| the Pause box (P2-44, `hud 7` pick (c); P2-55) | `rules.json` `pause_box`: iPad `[950, 37, 64, 64]`, computer `[1825, 61, 76, 76]` (the top and the right edge kept; grown to the left and down); `sizes.pause` 64 by 64 and 76 by 76. The phones are unchanged. A Pause at the old box misses `Pause at its box` and `drawn size` from this time on |

@@ -26,7 +26,7 @@ PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')
 SHAPES = ('rect', 'ellipse', 'ring', 'line')
 TOP_KEYS = {'screen', 'screen_id', 'shape', 'ref', 'proposals', 'elements', 'text_scale', 'state', 'notes', 'source'}
 EL_KEYS = {'box', 'name', 'role', 'bleed', 'opacity', 'rotate', 'flip', 'effect', 'source', 'children',
-           'fill', 'shape', 'radius', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
+           'fill', 'shape', 'radius', 'cut', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
            'picture', 'crop', 'fit', 'anchor', 'darken',
            'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'well', 'seat', 'padlock', 'kind',
            'icon', 'icon_h', 'icon_side', 'icon_color', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines',
@@ -460,7 +460,7 @@ class Composer:
     def __init__(self, layout_path, args, kit, env):
         self.path = os.path.abspath(layout_path); self.dir = os.path.dirname(self.path); self.args = args; self.kit = kit
         self.name = os.path.splitext(os.path.basename(self.path))[0]
-        self.L = jload(self.path); self.P = kit.P; self.S = env['S']; self.R = env['R']; self.styles_dir = env['styles_dir']; self.caps = env['caps']
+        self.L = jload(self.path); self.P = kit.P; self.S = env['S']; self.R = env['R']; self.styles_dir = env['styles_dir']; self.caps = env['caps']; self.signs = env.get('signs', {})
         bad = set(self.L) - TOP_KEYS
         if bad: raise LayoutError(f'{self.name}: unknown key(s) at the top of the file: {sorted(bad)}')
         if self.L.get('shape') not in self.R['shapes']: raise LayoutError(f'{self.name}: "shape" must be one of {list(self.R["shapes"])}')
@@ -603,6 +603,7 @@ class Composer:
         if wrap: css += f"text-align:{el.get('align', 'center')};"
         if 'fill' in t:
             self.cur['layered'] = tr
+            if t.get('halo'): self.cur['halo'] = tr; self.any_halo = True; ml += ' halo'      # P2-15, hud 3: the outline of these letters is their own ground
             if el.get('hl') or el.get('color'): self.note('colour not applied', who, '"color" and "hl" work on the plain treatments only; this style is drawn in layers')
             # RULINGS-5 L16 (a): each line of the words takes the whole gradient (the picture of the fill is one line high and is repeated down the block)
             per = f' style="background-size:100% {float(el.get("line_height", 1.2)):g}em;background-repeat:repeat-y"' if t.get('fill_per_line', True) else ''
@@ -763,14 +764,47 @@ class Composer:
                       f'{vw * self.k:.0f} by {vh * self.k:.0f} px, {up:.2f} times its own pixels; asked: 1.00 or less (RULINGS-5 L14; a larger file from the art cache)')
         css = f'left:{ox:.3f}px;top:{oy:.3f}px;width:{vw:.3f}px;height:{vh:.3f}px;'
         if el.get('radius'): css += f'border-radius:{el["radius"]}px;'
+        if el.get('cut'):      # ruling 25 (d): the picture's own corners are cut, as "radius" rounds them
+            css += f'clip-path:polygon({self.octagon(0, 0, vw, vh, self.cut_of(el, vw, vh, who))});'
         css += {'h': 'transform:scaleX(-1);', 'v': 'transform:scaleY(-1);'}.get(el.get('flip'), '')
         f = f'filter:brightness({1 - float(el["darken"]):.3f});' if el.get('darken') else ''
         return (f'<div class="v picw" style="{css}"><img src="file://{path}" style="position:absolute;left:{-cx * sx - dx:.3f}px;top:{-cy * sy - dy:.3f}px;'
                 f'width:{iw * sx:.3f}px;height:{ih * sy:.3f}px;{f}"></div>')
 
+    @staticmethod
+    def octagon(x0, y0, x1, y1, c):
+        """the corners of a box with its four corners cut at 45 degrees, c in from each corner along both sides, as a CSS polygon's point list"""
+        c = max(0.0, c); p = [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
+        return ','.join(f'{x:.3f}px {y:.3f}px' for x, y in p)
+
+    def cut_of(self, el, w, h, who):
+        """RULINGS-G2 G2R-13 Part 1, corrections, fourth list, point 25 (d): "cut" on a rect or a picture: its four corners cut at 45 degrees, this many pt
+        (computer px) in from each corner. Never more than half the shorter side. With "radius" on the same element: a MISS; the cut is drawn."""
+        c = el.get('cut')
+        if isinstance(c, bool) or not isinstance(c, (int, float)) or c < 0: raise LayoutError(f'{self.name}: {who}: "cut" is a number of pt, 0 or more (the corner cut at 45 degrees)')
+        if el.get('shape', 'rect') != 'rect': raise LayoutError(f'{self.name}: {who}: "cut" is for a rect or a picture, not for "shape": "{el["shape"]}"')
+        if el.get('radius'):
+            miss = ('corner: cut or radius, not both', who, f'"cut": {c:g} and "radius": {el["radius"]:g} on one element; the cut is drawn', 'one of the two (ruling 25 (d))')
+            if miss not in self.pre: self.pre.append(miss)
+        return min(float(c), w / 2, h / 2)
+
     def shape_html(self, el, w, h, who):
         sh = el.get('shape', 'rect'); css = 'position:absolute;inset:0;'
         if sh not in SHAPES: raise LayoutError(f'{self.name}: {who}: "shape" must be one of {SHAPES}')
+        if el.get('cut') is not None and (sh != 'rect' or el['cut']):
+            # ruling 25 (d): a rect with cut corners. The fill is the box clipped to the eight-sided shape; the line lies inside the box, as on a plain rect, and is
+            # as thick along the cut as along the sides: the shape less the same shape drawn "stroke_w" further in (its cut shorter by 0.586 of the line).
+            c = self.cut_of(el, w, h, who); out = ''; sw = el.get('stroke_w', 1) if 'stroke' in el else 0; outer = self.octagon(0, 0, w, h, c)
+            ci = min(max(0.0, c - sw * (2 - 2 ** 0.5)), max(0.0, w / 2 - sw), max(0.0, h / 2 - sw)); inner = self.octagon(sw, sw, w - sw, h - sw, ci) if (w > 2 * sw and h > 2 * sw) else None
+            if 'fill' in el: out += f'<div class="v" style="position:absolute;inset:0;background:{el["fill"]};clip-path:polygon({outer})"></div>'
+            if el.get('inner_shadow') and inner:
+                n = 4 if el['inner_shadow'] is True else el['inner_shadow']
+                out += (f'<div class="v" style="position:absolute;inset:0;clip-path:polygon({inner})"><div style="position:absolute;inset:{sw:g}px;'
+                        f'box-shadow:inset 0 0 {n:g}px {self.S.get("inner_shadow", "rgba(0,0,0,.6)")}"></div></div>')
+            if sw:
+                ring = f'evenodd,{outer},{outer.split(",")[0]},{inner},{inner.split(",")[0]}' if inner else outer
+                out += f'<div class="v" style="position:absolute;inset:0;background:{el["stroke"]};clip-path:polygon({ring})"></div>'
+            return out
         if sh == 'line':
             x1, y1, x2, y2 = el['_pts']; sw = el.get('stroke_w', 1); dash = el.get('dash')
             return (f'<svg class="v" style="position:absolute;left:0;top:0;overflow:visible" width="{w:g}" height="{h:g}"><line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" '
@@ -824,7 +858,7 @@ class Composer:
         if el.get('note'): self.note('note of the layout', name, str(el['note']))      # the writer's own sentence, copied into the measures
         style = f'left:{x:g}px;top:{y:g}px;width:{w:g}px;height:{h:g}px;'
         if 'opacity' in el: style += f'opacity:{el["opacity"]};'
-        if el.get('rotate'): style += f'transform:rotate({el["rotate"]:g}deg);'
+        if el.get('rotate'): style += f'transform:rotate({el["rotate"]:g}deg);'; self.turned = True
         md = cd if is_ctl else None; visual = ''; label = ''; over = ''; part_e = None; code_states = states; part_own = None
         # ---- what it draws
         if isinstance(el.get('dim'), str) and not isinstance(self.S.get('dim_layer_' + el['dim']), dict):
@@ -834,6 +868,10 @@ class Composer:
             d = self.S['dim_layer' if el['dim'] is True else 'dim_layer_' + el['dim']]
             bl = f'backdrop-filter:blur({d["blur"]}px);-webkit-backdrop-filter:blur({d["blur"]}px)' if d.get('blur') else ''
             visual += f'<div class="v dimlayer" style="position:absolute;inset:0;background:{d["color"]};{bl}"></div>'
+        if 'cut' in el and not any(q in el for q in ('fill', 'stroke', 'inner_shadow', 'picture')):
+            # G2R-13 Part 2, order 1 (1:13 AM MT, Dec 1, 2026): on a part "cut" cuts the tool's focus ring and nothing else (the part's picture is drawn as painted)
+            if 'part' not in el: raise LayoutError(f'{self.name}: {who}: "cut" is for a rect ("fill", "stroke", "inner_shadow"), a picture, or the focus ring of a part; this element has none of them')
+            self.cut_of(el, w, h, who)
         if any(q in el for q in ('fill', 'stroke', 'shape', 'inner_shadow')) or el.get('shape') == 'line':
             if not ('picture' in el and not any(q in el for q in ('fill', 'stroke', 'shape'))): visual += self.shape_html(el, w, h, who)
         if 'picture' in el: visual += self.pic_html(el, w, h, who)
@@ -920,14 +958,29 @@ class Composer:
             rec['has_label'] = txt is not None
         if ring:
             fr = self.S['focus_ring']; off = fr['offset'] + fr['gold_w']; rad = '50%' if (role == 'seal' or el.get('shape') in ('ellipse', 'ring')) else f'{fr["radius"] + off:g}px'
-            over += f'<div class="ring" style="inset:{-off:g}px;border:{fr["gold_w"]:g}px solid {fr["gold"]};border-radius:{rad};box-shadow:0 0 0 {fr["dark_w"]:g}px {fr["dark"]}"></div>'
+            if el.get('cut') and el.get('shape', 'rect') == 'rect':
+                # ruling 25 (d): the focus ring of an element with cut corners is cut with it: the same two lines at the same distances, each as thick along the cut as along the sides
+                c0 = self.cut_of(el, w, h, who); g = 2 - 2 ** 0.5; d2 = off + fr['dark_w']; d1 = off; d0 = fr['offset']
+                def band(a_, b_, col):      # the line between the box grown by a_ and the box grown by b_ (a_ > b_), in the ring's own div, which is the box grown by d2
+                    o_ = self.octagon(d2 - a_, d2 - a_, w + d2 + a_, h + d2 + a_, c0 + a_ * g); i_ = self.octagon(d2 - b_, d2 - b_, w + d2 + b_, h + d2 + b_, c0 + b_ * g)
+                    return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon(evenodd,{o_},{o_.split(",")[0]},{i_},{i_.split(",")[0]})"></div>'
+                over += f'<div class="ring" style="inset:{-d2:g}px">{band(d2, d1, fr["dark"])}{band(d1, d0, fr["gold"])}</div>'
+            else:
+                over += f'<div class="ring" style="inset:{-off:g}px;border:{fr["gold_w"]:g}px solid {fr["gold"]};border-radius:{rad};box-shadow:0 0 0 {fr["dark_w"]:g}px {fr["dark"]}"></div>'
         # ---- children
         kids = ''; ncd = cd + (1 if is_ctl else 0)
-        if el.get('clip'):
+        cm = el.get('clip')
+        if cm not in (None, False, True, 'y', 'x'):
+            raise LayoutError(f'{self.name}: {who}: "clip" is true (all four sides), "y" (the top and the foot only) or "x" (the two sides only); {json.dumps(cm)} is none of them')
+        if cm in ('y', 'x'):      # P2-52: a region that scrolls is cut at its top and its foot only, so a rim, a focus ring and a glow are drawn whole to the left and right
+            for q in (('content_w', 'scroll_x') if cm == 'y' else ('content_h', 'scroll', 'scrollbar')):
+                if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true' + (' or "x"' if cm == 'y' else ' or "y"') + f'; this region is "clip": "{cm}", which does not cut that way')
+        if cm:
+            far = 100000; cut_css = {True: 'overflow:hidden', 'y': f'clip-path:inset(0 {-far}px)', 'x': f'clip-path:inset({-far}px 0)'}[cm]; cut_at = f' data-clip="{cm}"' if cm in ('y', 'x') else ''
             bh, bw = h, w; ch = float(el.get('content_h', bh)); cw = float(el.get('content_w', bw)); sc = float(el.get('scroll', 0)); scx = float(el.get('scroll_x', 0))
             sc = max(0.0, min(sc, max(0.0, ch - bh))); scx = max(0.0, min(scx, max(0.0, cw - bw)))
             inner = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, eid, ax + x - scx, ay + y - sc) for i, c in enumerate(el.get('children', [])))
-            kids = f'<div class="clipbox" style="position:absolute;inset:0;overflow:hidden"><div style="position:absolute;left:{-scx:g}px;top:{-sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div>'
+            kids = f'<div class="clipbox"{cut_at} style="position:absolute;inset:0;{cut_css}"><div style="position:absolute;left:{-scx:g}px;top:{-sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div>'
             if ch > bh + 0.01 and el.get('scrollbar', True):
                 sbw = self.shape['scrollbar_w']; sb = self.S['scrollbar']; th = max(min(bh, sb['min_thumb'] * self.shape.get('scale', 1)), bh * bh / ch); ty = (bh - th) * (sc / (ch - bh))
                 kids += (f'<div class="v sb" style="position:absolute;right:0;top:0;width:{sbw}px;height:{bh:g}px;background:{sb["track"]};border-radius:{sbw / 2}px">'
@@ -935,7 +988,7 @@ class Composer:
                 rec['scrollbar'] = dict(w=sbw, track_h=bh, thumb_h=round(th, 2), thumb_y=round(ty, 2), content_h=ch, scroll=sc)
         else:
             for q in ('content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar'):
-                if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true')
+                if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true' + (', "x"' if q in ('content_w', 'scroll_x') else ', "y"' if q != 'scrollbar' else ' or "y"'))
             kids = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, clip, ax + x, ay + y) for i, c in enumerate(el.get('children', [])))
         self.cur = prev
         f = f'filter:{" ".join(st_css)};' if st_css else ''; mv = f'transform:translateY({dy:g}px);' if dy else ''
@@ -948,7 +1001,7 @@ class Composer:
             elif any(known.get(s, {}).get('label') for s in code_states): body = f'<div class="stw" style="{f}{mv}">{visual}{kids}</div>{label}{over}'
             else: body = f'<div class="stw" style="{f}{mv}">{visual}</div>{label}{kids}{over}'
         else: body = visual + label + kids + over
-        return f'<div class="el" data-id="{eid}" style="{style}">{body}</div>'
+        return f'<div class="el" data-id="{eid}"' + (' data-rot="1"' if el.get('rotate') else '') + f' style="{style}">{body}</div>'
 
     def page(self):
         S = self.S; css = ''
@@ -982,7 +1035,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
 
     JS = """() => { const R = v => Math.round(v*1000)/1000; const rect = e => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(R) };
       const vis = e => { const b = e.getBoundingClientRect(); let l = b.left, t = b.top, r = b.right, bt = b.bottom, p = e.parentElement;
-        while (p) { if (p.classList.contains('clipbox')) { const c = p.getBoundingClientRect(); l = Math.max(l, c.left); t = Math.max(t, c.top); r = Math.min(r, c.right); bt = Math.min(bt, c.bottom) } p = p.parentElement }
+        while (p) { if (p.classList.contains('clipbox')) { const c = p.getBoundingClientRect(), a = p.dataset.clip; if (a !== 'y') { l = Math.max(l, c.left); r = Math.min(r, c.right) } if (a !== 'x') { t = Math.max(t, c.top); bt = Math.min(bt, c.bottom) } } p = p.parentElement }
         return [l, t, Math.max(0, r-l), Math.max(0, bt-t)].map(R) };
       const els = {}, vs = {}, ms = {}; document.querySelectorAll('[data-id]').forEach(e => { els[e.dataset.id] = rect(e); vs[e.dataset.id] = vis(e) });
       document.querySelectorAll('[data-mid]').forEach(e => { ms[e.dataset.mid] = [rect(e), vis(e)] });
@@ -1039,9 +1092,23 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         pg.goto('file://' + hp, wait_until='load'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(80)
         pg.evaluate(self.JS_GROUP); A = self.shot(pg); m = pg.evaluate(self.JS)
         for f in self.flat: f['box'] = m['els'][f['id']]; f['vis'] = m['vs'][f['id']]
+        if getattr(self, 'turned', False):
+            # G2R-13 Part 2, P2-56 (the lead's word of 1:15 AM MT, Dec 1, 2026): a turned element is read by the upright box around its turned corners, which is right for
+            # its place on the screen and wrong for the fit of its words (words and room both grow with the turn). So the page is read once more with every turn
+            # taken off, and the fit of a text that is turned, or stands in a turned element, is taken from that read. Nothing is drawn again.
+            tag = pg.add_style_tag(content='[data-rot]{transform:none!important}'); m0 = pg.evaluate(self.JS); tag.evaluate('e => e.remove()'); z0 = {q['id']: q for q in m0['texts']}
+            for f in self.flat: f['fbox'] = m0['els'][f['id']]
+            for t in m['texts']:
+                q = self.byid[t['id']]; turned = False
+                while q and not turned: turned = bool(q['el'].get('rotate')); q = self.byid.get(q['parent'])
+                if turned and t['id'] in z0:
+                    z = z0[t['id']]; t['flat'] = dict(box=z['box'], ink=z['ink'], group=z['group']); t['room'] = z['room']; t['content'] = z['content']; t['scroll_w'] = z['scroll_w']; t['client_w'] = z['client_w']
         has_text = bool(m['texts']); B = M = None
         if has_text:
             tag = pg.add_style_tag(content=self.CSS_NOTEXT); B = self.shot(pg); tag.evaluate('e => e.remove()')
+            self.Bh = None
+            if getattr(self, 'any_halo', False):      # the render with no letters' faces but with the outlines of the outlined styles: their ground
+                tag = pg.add_style_tag(content=self.CSS_NOTEXT + ' .fx.halo .b{visibility:visible!important}'); self.Bh = self.shot(pg); tag.evaluate('e => e.remove()')
             tag = pg.add_style_tag(content=self.CSS_MASK); M = self.shot(pg)[..., 1].astype(np.float32) / 255
             # a text that lies over another text (a prompt over a dimmed panel): its own letters alone, so the other's are not read as its own
             def hit(a, b): return a[2] > 0 and a[3] > 0 and b[2] > 0 and b[3] > 0 and a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
@@ -1134,21 +1201,30 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         c = np.asarray(rgb, float) / 255; c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
         return c[..., 0] * 0.2126 + c[..., 1] * 0.7152 + c[..., 2] * 0.0722
 
-    def contrast(self, vis, A, B, M):
-        """letters' face colour against what lies under them. -> dict or a string saying why it was not measured"""
-        k = self.k; x, y, w, h = vis
+    def contrast(self, vis, A, B, M, halo=0):
+        """letters' face colour against what lies under them. -> dict or a string saying why it was not measured.
+        halo (px of the render, 0 = none): the letters are of an outlined style, B is the render with their outline and without their faces, and the ground is
+        read under the letters and around them out to this distance, so an outline that does not stand that wide lets the ground beyond it into the read."""
+        k = self.k; x, y, w, h = vis; g_ = 2 + int(math.ceil(halo))
         if w <= 0 or h <= 0: return 'not in view'
-        x0, y0 = max(0, int(x * k) - 2), max(0, int(y * k) - 2); x1, y1 = min(A.shape[1], int(math.ceil((x + w) * k)) + 2), min(A.shape[0], int(math.ceil((y + h) * k)) + 2)
+        x0, y0 = max(0, int(x * k) - g_), max(0, int(y * k) - g_); x1, y1 = min(A.shape[1], int(math.ceil((x + w) * k)) + g_), min(A.shape[0], int(math.ceil((y + h) * k)) + g_)
         mk = M[y0:y1, x0:x1]; a = A[y0:y1, x0:x1].astype(float); b = B[y0:y1, x0:x1].astype(float); letters = mk > 0.5
         if letters.sum() < 12: return 'not in view'
+        under = letters
+        if halo > 0:
+            r_ = int(math.floor(halo)); under = letters.copy(); hh_, ww_ = letters.shape
+            for dy_ in range(-r_, r_ + 1):
+                for dx_ in range(-r_, r_ + 1):
+                    if (dy_ or dx_) and dy_ * dy_ + dx_ * dx_ <= halo * halo:
+                        under[max(0, dy_):hh_ + min(0, dy_), max(0, dx_):ww_ + min(0, dx_)] |= letters[max(0, -dy_):hh_ + min(0, -dy_), max(0, -dx_):ww_ + min(0, -dx_)]
         core = mk > 0.92
         if core.sum() < 24:
             thr = np.quantile(mk[letters], 0.6); core = mk >= max(0.5, thr)
         mm = mk[core][:, None]; face = np.clip((a[core] - (1 - mm) * b[core]) / mm, 0, 255)
         same = float(np.mean(np.abs(a[core] - b[core]))) < 3.0   # the letters cannot be told from the ground: hidden under something, or as good as the same colour
-        frgb = np.median(face, axis=0); fl = float(self.lum(frgb)); gl = self.lum(b[letters]); gm = float(np.median(gl))
+        frgb = np.median(face, axis=0); fl = float(self.lum(frgb)); gl = self.lum(b[under]); gm = float(np.median(gl))
         gw = float(np.percentile(gl, 90 if fl > gm else 10)); ratio = lambda p, q: (max(p, q) + 0.05) / (min(p, q) + 0.05)
-        grgb = np.median(b[letters], axis=0)
+        grgb = np.median(b[under], axis=0)
         return dict(same=same, ratio=round(ratio(fl, gm), 2), worst=round(ratio(fl, gw), 2), face='#%02x%02x%02x' % tuple(int(round(v)) for v in frgb),
                     ground='#%02x%02x%02x' % tuple(int(round(v)) for v in grgb))
 
@@ -1164,7 +1240,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             while f: yield f; f = byid.get(f['parent'])
         def cut_share(f):
             x, y, w, h = f['box']; return 1 - (f['vis'][2] * f['vis'][3]) / (w * h) if w * h > 0 else 0
-        dims = [f for f in self.flat if f['el'].get('dim') is True or f['el'].get('dim') == 'play']
+        dims = [f for f in self.flat if f['el'].get('dim')]      # every dim layer, whatever its word. Until Dec 1, 2026 (found by the Level up writer) "panel" was left out here: what lay under it was held as live and at full contrast
         def under_dim(f):
             vx, vy, vw, vh = f['vis']; cx, cy = vx + vw / 2, vy + vh / 2
             anc = {q['id'] for q in chain(f)}
@@ -1172,20 +1248,24 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
         # ---- text
         texts = []; cmin = R['contrast']
         for t in m['texts']:
+            flat = t.get('flat'); tb, ti, tg = (flat['box'], flat['ink'], flat['group']) if flat else (t['box'], t['ink'], t['group'])      # a turned text: its fit is read with the turn taken off
+            fb = (lambda q: q.get('fbox') or q['box']) if flat else (lambda q: q['box'])
             f = byid[t['id']]; el = f['el']; st = self.S['styles'][el['style']]; cap = self.caps[st['font']] * t['pt']
             scaled = self.ts > 1 and self.grows(el); lines = el.get('lines', 1); allowed = lines + (1 if scaled else 0)
             rx, ry, rw, rh = t['room']; cx, cy, cw_, ch_ = t['content']; wrap = lines > 1 or scaled
             over_x = max(0, rx - cx, (cx + cw_) - (rx + rw)); over_y = 0; used = 1
             if wrap:
-                over_x = max(0, t['scroll_w'] - t['client_w']); used = max(1, round(t['box'][3] / t['line_h']))
-                over_y = max(0, t['box'][3] - min(rh, allowed * t['line_h']) - 0.5)
+                over_x = max(0, t['scroll_w'] - t['client_w']); used = max(1, round(tb[3] / t['line_h']))
+                over_y = max(0, tb[3] - min(rh, allowed * t['line_h']) - 0.5)
             else: over_y = max(0, t['line_h'] - rh - 0.5)   # one line: its line box must fit the height of its box
             owner = f
             while owner and owner['cd'] is None: owner = byid.get(owner['parent'])
             dim_under = under_dim(f); Mt = M
             if B is not None and not dim_under and t['id'] in getattr(self, 'own', {}):
                 ox, oy, own = self.own[t['id']]; Mt = np.zeros_like(M); hh, ww = min(own.shape[0], M.shape[0] - oy), min(own.shape[1], M.shape[1] - ox); Mt[oy:oy + hh, ox:ox + ww] = own[:hh, :ww]
-            con = 'under the dim layer' if dim_under else (self.contrast(t['vis'], A, B, Mt) if B is not None else 'not measured')
+            hal = f.get('halo') and getattr(self, 'Bh', None) is not None; hw = R.get('halo_min_em', 0.06) * t['pt'] if hal else 0
+            con = 'under the dim layer' if dim_under else (self.contrast(t['vis'], A, self.Bh if hal else B, Mt, hw * k) if B is not None else 'not measured')
+            if hal and isinstance(con, dict): con['halo'] = round(hw, 2)
             if isinstance(con, dict) and (con.pop('same') or getattr(self, 'hidden', {}).get(t['id'])):
                 vx, vy, vw, vh = t['vis']; mx, my = vx + vw / 2, vy + vh / 2; mine = {q['id'] for q in chain(f)}
                 top = [q for q in self.flat if q['order'] > f['order'] and q['id'] not in mine and f['id'] not in {z['id'] for z in chain(q)}
@@ -1207,23 +1287,23 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             if ope and ope.get('kind') == 'plate' and ope.get('clear_from'):
                 # G2R-10 point 7 (b): the words and icons of a button's children are its content too (a level up tool lays its word and its cap as children).
                 # On a plate with a seat the run ends at the trailing rivet's outer edge, so a cap standing in the seat is no MISS.
-                ob = owner['box']; s_ = ob[3] / ope['size'][1]; ends = [ope['clear_from'][0] * s_, (ope['seat'][0] if oel.get('seat') and ope.get('seat') else ope['clear_from'][1]) * s_]; gl, gr = t['group']
-                if gr > ob[0] and gl < ob[0] + ob[2] and t['box'][1] + t['box'][3] > ob[1] and t['box'][1] < ob[1] + ob[3]:      # a child that lies outside the plate (a tip) is not its content
+                ob = fb(owner); s_ = ob[3] / ope['size'][1]; ends = [ope['clear_from'][0] * s_, (ope['seat'][0] if oel.get('seat') and ope.get('seat') else ope['clear_from'][1]) * s_]; gl, gr = tg
+                if gr > ob[0] and gl < ob[0] + ob[2] and tb[1] + tb[3] > ob[1] and tb[1] < ob[1] + ob[3]:      # a child that lies outside the plate (a tip) is not its content
                     gap = [gl - (ob[0] + ends[0]), (ob[0] + ob[2] - ends[1]) - gr]
                     add(f'button content clear of its rivets, {unit}', f['name'], f'left {gap[0]:.1f}, right {gap[1]:.1f} (content {gr - gl:.1f} wide, on "{owner["name"]}"; the ends\' art stops {ends[0]:.1f} and {ends[1]:.1f} in'
                         + (', the trailing end at its seat: the rivet\'s outer edge' if oel.get('seat') else '') + ')', f'>= {tol:.2f} each side (1 px of the picture): nothing touches or lies over the art of the plate\'s ends', min(gap) >= tol - 1e-6)
             if pe and pe.get('caps') and not pe.get('fixed') and pe.get('clear_from'):
                 # G2R-5 points 3 and 6: the whole content (icon and word, the letters themselves) against where the plate's end art stops in the rows it stands in
                 # ("clear_from" of parts.json, MEASURED on the piece by load_kit.py). A button: a MISS where it touches or lies over the art. Another plate: told.
-                cf = [c * f['box'][3] / pe['size'][1] for c in pe['clear_from']]; gl, gr = t['group']
-                if el.get('seat') and pe.get('seat'): cf[1] = pe['seat'][0] * f['box'][3] / pe['size'][1]      # G2R-10: the run ends at the trailing rivet's outer edge
-                gap = [gl - (f['box'][0] + cf[0]), (f['box'][0] + f['box'][2] - cf[1]) - gr]; said = f'content {gr - gl:.1f} wide; {f["box"][2] - sum(cf):.1f} between the ends\' art, which stops {cf[0]:.1f} and {cf[1]:.1f} in'
+                cf = [c * fb(f)[3] / pe['size'][1] for c in pe['clear_from']]; gl, gr = tg
+                if el.get('seat') and pe.get('seat'): cf[1] = pe['seat'][0] * fb(f)[3] / pe['size'][1]      # G2R-10: the run ends at the trailing rivet's outer edge
+                gap = [gl - (fb(f)[0] + cf[0]), (fb(f)[0] + fb(f)[2] - cf[1]) - gr]; said = f'content {gr - gl:.1f} wide; {f["box"][2] - sum(cf):.1f} between the ends\' art, which stops {cf[0]:.1f} and {cf[1]:.1f} in'
                 if f['role'] in BUTTON_ROLES:
                     add(f'button content clear of its rivets, {unit}', f['name'], f'left {gap[0]:.1f}, right {gap[1]:.1f} ({said})', f'>= {tol:.2f} each side (1 px of the picture): nothing touches or lies over the art of the plate\'s ends', min(gap) >= tol - 1e-6)
                 elif el.get('lines', 1) == 1 and min(gap) < tol - 1e-6:
                     self.note('label runs onto the ends of its plate', f['name'], f'"{t.get("text") or f.get("words")}": {said}; over an end by {-min(gap):.1f}')
             elif pe is pe0 and pe and pe.get('caps') and not pe.get('fixed') and el.get('lines', 1) == 1:   # a plate with no "clear_from" (a stand-in): a label that runs onto the shaped ends of its plate: told, not failed
-                capw = [c * f['box'][3] / pe['size'][1] for c in pe['caps']]; on = max((f['box'][0] + capw[0]) - cx, (cx + cw_) - (f['box'][0] + f['box'][2] - capw[1]))
+                capw = [c * fb(f)[3] / pe['size'][1] for c in pe['caps']]; on = max((fb(f)[0] + capw[0]) - cx, (cx + cw_) - (fb(f)[0] + fb(f)[2] - capw[1]))
                 if on > 0.5: self.note('label runs onto the ends of its plate', f['name'], f'"{t.get("text") or f.get("words")}" is {cw_:.1f} wide; the plain run between the ends is {f["box"][2] - sum(capw):.1f}; over an end by {on:.1f}')
             large = t['pt'] >= sh['large_text']; dis = any(q.get('disabled') for q in chain(f))   # words inside a disabled control are its label too
             need = cmin['disabled'] if dis else (cmin['large'] if large else cmin['normal'])
@@ -1233,6 +1313,7 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                               label_of=owner['name'] if owner and owner is f else None, label_role=owner['el'].get('role') if owner and owner is f else None,
                               contrast=con if isinstance(con, dict) else None, contrast_note=con if isinstance(con, str) else None, contrast_asked=need, disabled=dis,
                               cut=round(1 - (t['vis'][2] * t['vis'][3]) / max(1e-6, t['box'][2] * t['box'][3]), 2), vis=t['vis'], scales=self.grows(el), line_faces=lf, ink=t['ink'], group=t['group']))
+            if flat: texts[-1]['flat_ink'] = ti; texts[-1]['flat_box'] = tb      # the fit of a turned text is read with the turn taken off: its letters and its box, flat
         ttop, tmin, tlad, tin = self.tab_rule()
         def tstep(v): return min(len(tlad) - 1, sum(1 for q in tlad if q > v + 0.05))      # a size between the least and the lowest step counts as the lowest step
         for t in texts:
@@ -1241,16 +1322,16 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             if t['cap'] < sh['cap_min'] - 0.001: add('capital height', nm, f'{t["cap"]} {unit} = {t["cap_px"]} px', f'>= {sh["cap_min"]} {unit}', False)
             if t['over_x'] > 0.05 or t['over_y'] > 0.05:
                 add('text inside its box', nm, f'"{t["text"]}" is {t["width"]} wide in {t["room_w"]} of room; over by {t["over_x"]} sideways, {t["over_y"]} down ({t["lines_used"]} lines, {t["lines_allowed"]} allowed)', 'no overflow', False)
-            fq = byid[t['id']]; pq = fq['el'].get('part')
-            if pq and not fq['el'].get('rotate') and t['vis'][2] * t['vis'][3] > 0 and fq['box'][3] > 0:
+            fq = byid[t['id']]; pq = fq['el'].get('part'); qb = (fq.get('fbox') or fq['box']) if t.get('flat_ink') else fq['box']; qi = t.get('flat_ink') or t['ink']      # a turned piece: read with the turn taken off
+            if pq and t['vis'][2] * t['vis'][3] > 0 and qb[3] > 0:
                 # Nov 30, 2026 (found by the Saves writer, told by the layout library builder at 1:56 PM MT): a piece is scaled whole into its box, so it can be
                 # drawn narrower than the box, and the words on it, which are set in the box, then hang out of it on both sides. No check saw that.
                 pe_ = self.kit.resolve(pq, fq['states'], nm)[1]
                 if pe_.get('kind', 'piece') == 'piece' and pe_.get('size'):
-                    dw_ = min(fq['box'][2], fq['box'][3] * pe_['size'][0] / pe_['size'][1]); pl_ = fq['box'][0] + (fq['box'][2] - dw_) / 2
-                    ov_ = max(pl_ - t['ink'][0], t['ink'][1] - (pl_ + dw_))
+                    dw_ = min(qb[2], qb[3] * pe_['size'][0] / pe_['size'][1]); pl_ = qb[0] + (qb[2] - dw_) / 2
+                    ov_ = max(pl_ - qi[0], qi[1] - (pl_ + dw_))
                     if ov_ > 0.5:
-                        add('words inside the piece they are on', nm, f'"{t["text"]}" is {t["ink"][1] - t["ink"][0]:.1f} {unit} wide; the piece {pq} is scaled whole and is drawn {dw_:.1f} wide in its {fq["box"][2]:g} by {fq["box"][3]:g} box; '
+                        add('words inside the piece they are on', nm, f'"{t["text"]}" is {qi[1] - qi[0]:.1f} {unit} wide; the piece {pq} is scaled whole and is drawn {dw_:.1f} wide in its {qb[2]:g} by {qb[3]:g} box; '
                             f'the words are over its edge by {ov_:.1f}', 'the words lie inside the piece as drawn (a part that carries a word is a plate with caps and a run)', False)
             if t['line_faces']:
                 d = max(abs(int(t['line_faces'][0][i:i + 2], 16) - int(t['line_faces'][1][i:i + 2], 16)) for i in (1, 3, 5)); lim = R.get('line_face_max_step', 30)
@@ -1259,13 +1340,31 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
                 if t['pt'] < tmin - 0.01: add(f'label size, {unit}', nm, t['pt'], f'>= {tmin:g} on a tab (G2R-13 point 14)', False)
             elif t['label_role'] in LABEL_ROLES and t['pt'] < sh['label_min'] - 0.001: add(f'label size, {unit}', nm, t['pt'], f'>= {sh["label_min"]} on a {t["label_role"]}', False)
             c = t['contrast']
-            if c:
+            if c and c.get('halo'):
+                # P2-15, hud 3 (2): "the outline is drawn wide enough to stand as the numeral's own background, and the check then measures the cream against the
+                # outline". So the letters are read against what lies under and around them out to "halo_min_em" of their size (rules.json, a working value),
+                # and the nearest tenth of that ground is what counts: an outline too thin to stand there lets the ground beyond it in, and that is a MISS.
+                said = f'letters {c["face"]} on their own outline {c["ground"]}: {c["ratio"]} to 1; on the nearest tenth of what lies within {c["halo"]:g} {unit} of the letters: {c["worst"]} to 1'
+                add('contrast of text', nm, said, f'>= {t["contrast_asked"]} to 1 out to {c["halo"]:g} {unit} around the letters (an outlined style: its outline is its ground)', min(c['ratio'], c['worst']) >= t['contrast_asked'] - 0.005)
+                self.note('outline read as the ground', nm, said)
+            elif c:
                 if c['ratio'] < t['contrast_asked'] - 0.005:
                     add('contrast of text', nm, f'{c["ratio"]} to 1 (letters {c["face"]} on {c["ground"]})', f'>= {t["contrast_asked"]} to 1' + (' (disabled label)' if t['disabled'] else (' (large text)' if t['contrast_asked'] == cmin['large'] else '')), False)
                 elif c['worst'] < t['contrast_asked'] - 0.005:
                     self.note('uneven ground under text', nm, f'contrast is {c["ratio"]} to 1 on the middle of the ground but {c["worst"]} to 1 on its nearest tenth; asked {t["contrast_asked"]}')
             elif t['contrast_note'] and t['contrast_note'] not in ('not in view', 'under the dim layer'):
                 self.note('contrast not measured', nm, t['contrast_note'])
+        # G2R-13 point 6 and the lead's word of 11:54 PM MT, Nov 30, 2026: every sign that is not in its style's face is named, so a writer sees which face drew it
+        for t in texts:
+            fam = self.S['styles'][t['style']]['font']; has = self.signs.get(fam)
+            lack = sorted({c for c in (t.get('text') or '') if not c.isspace() and ord(c) >= 32 and ord(c) not in has}) if has else []
+            if lack:
+                fb = 'text' if (fam != 'text' and 'text' in self.S['fonts'] and self.S.get('fallback_face', False)) else None; nm_ = lambda q: os.path.basename(self.S['fonts'][q]['file'])
+                drawn = [c for c in lack if fb and ord(c) in self.signs.get(fb, ())]; lost = [c for c in lack if c not in drawn]; said = []
+                sg = lambda cs: ', '.join(f'"{c}" (U+{ord(c):04X})' for c in cs)
+                if drawn: said.append(f'{sg(drawn)}: drawn in {nm_(fb)}, the fallback face')
+                if lost: said.append(f'{sg(lost)}: ' + (f'not in {nm_(fb)} either; ' if fb else 'no fallback face is set; ') + 'drawn in a face of the machine, or as an empty box')
+                self.note('LOOK: sign not in the face' if lost else 'sign drawn in the fallback face', t['name'], f'{nm_(fam)} does not have ' + '; '.join(said))
         ud = [t['name'] for t in texts if t['contrast_note'] == 'under the dim layer']
         if ud: self.note('contrast not measured', 'screen', f'{len(ud)} texts lie under a dim layer drawn after them; their contrast is not measured: ' + ', '.join(ud)[:300])
         if texts:
@@ -1350,7 +1449,9 @@ img.skin {{ position:absolute; display:block; }} .picw {{ position:absolute; ove
             vx, vy, vw, vh = f['vis']; cutr = cs > 0.001
             for tn, r in rects:
                 if cutr:   # only the part of the list in view takes a tap
-                    cb = byid[f['clip']]['vis'] if f['clip'] else [0, 0, W, H]
+                    cb = list(byid[f['clip']]['vis']) if f['clip'] else [0, 0, W, H]; ca = byid[f['clip']]['el'].get('clip') if f['clip'] else True
+                    if ca == 'y': cb[0], cb[2] = -1e6, 2e6      # a region cut at its top and foot only takes a tap out to its sides
+                    if ca == 'x': cb[1], cb[3] = -1e6, 2e6
                     l, t_, rr, bb = max(r[0], cb[0]), max(r[1], cb[1]), min(r[0] + r[2], cb[0] + cb[2]), min(r[1] + r[3], cb[1] + cb[3]); r = [l, t_, max(0, rr - l), max(0, bb - t_)]
                 touch.append(dict(name=tn, control=f['id'], rect=[round(v, 2) for v in r], cut=cutr, plate=[round(v, 2) for v in f['vis']]))
             c['touch'] = [q['rect'] for q in touch if q['control'] == f['id']]
@@ -1560,13 +1661,13 @@ def find_chrome(arg):
 
 
 def load_env(args):
-    S = jload(os.path.abspath(args.styles)); R = jload(os.path.abspath(args.rules)); sd = os.path.dirname(os.path.abspath(args.styles)); caps = {}
+    S = jload(os.path.abspath(args.styles)); R = jload(os.path.abspath(args.rules)); sd = os.path.dirname(os.path.abspath(args.styles)); caps = {}; signs = {}
     from fontTools.ttLib import TTFont
     for fam, f in S['fonts'].items():
         fp = os.path.join(sd, f['file'])
         if not os.path.exists(fp): raise LayoutError(f'font file missing: {fp}')
-        t = TTFont(fp); caps[fam] = t['OS/2'].sCapHeight / t['head'].unitsPerEm
-    return dict(S=S, R=R, styles_dir=sd, caps=caps)
+        t = TTFont(fp); caps[fam] = t['OS/2'].sCapHeight / t['head'].unitsPerEm; signs[fam] = set(t.getBestCmap() or ())
+    return dict(S=S, R=R, styles_dir=sd, caps=caps, signs=signs)
 
 
 def watch(argv, layouts, limit):

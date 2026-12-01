@@ -169,3 +169,88 @@ Nothing above changed. This section is a record only.
   files byte for byte as before the change.
 - STATED: the sizes in sections above (words 14, 18, 25; clock 22, 28, 40; slots 24, 24, 42, 62) fall with
   G2R-13 Part 1 point 2 and will be replaced after the library's stamp. Until then the code still builds them.
+
+## 11. The Part 2 build (added Dec 1, 1:30 AM MT)
+
+`dk/hud.py` is rebuilt to RULINGS-G2 Part 2: SHARED L2 as amended by P2-15, S5, N2, P2-1, P2-8, P2-30, P2-38,
+P2-44, hud 9, correction 14 (a). Where this section and sections 1 to 10 differ, this section stands. Every call
+of sections 1 to 10 still works; the boxes moved.
+
+### 11.1 New state keys
+
+| key | values | what it does |
+|---|---|---|
+| `run_panel` | `None`, `'level_up'`, `'head'` | What is not drawn while a run panel is open. `'level_up'`: the upright phone loses kills, both slot rows and the boss's block (correction 14 (a)); on the sideways phone nothing of the HUD is drawn, `.over` is empty and `.under` is the field alone, no Pause box (P2-38); the iPad and the computer keep all. `'head'` (a panel with a head plate: chest, evolution, fusion, the choice): the sideways phone loses the clock and the boss's plate, bar and tags (P2-1); the other shapes keep all (P2-2 is not ruled). |
+| `hide` | a tuple of `'clock'`, `'boss'`, `'kills'`, `'slots'` | Leaves those pieces out on any shape, on top of `run_panel`. For P2-2: a writer whose head collides with the boss's block on the upright phone passes `hide=('boss',)` and says so. |
+
+`hud.hidden(S, state)` gives the set that is left out (`{'all'}` under the sideways Level up).
+
+### 11.2 New fixture
+
+`'deep'`: the boss's block at its deepest on the upright phone (P2-2): the Runner `Gold-Thief on a Sand Strider`
+(the catalogue's longest boss name, two lines at `value` in the plate), its bar, the escape bar and the word
+Escaping. Clock, level, health, gold and kills as fixture C. Every lord's name holds on one line (MEASURED: the
+longest, `The Winter Sovereign`, 163.2 pt in a room of 175).
+
+### 11.3 New rooms and calls
+
+| name | what |
+|---|---|
+| `rooms()['level_row']` | The level row as L2 rules it (level, health, clock, gold; on the wide shapes kills too). Its foot is the row's foot (upright phone y 103). The seal and the clock stand over that foot by 4 and 4.5 pt. |
+| `rooms()['stays']` | All that the upright Level up leaves drawn: experience bar, seal, level row, clock, Pause box (upright phone y 60 to 108). |
+| `rooms()['boss_zone']` | Where the boss's block may stand: top edge fixed, foot at the rider's top. Upright phone: right of the slots (x 178 to 377) from y 131. Wide shapes: centred on the clock, from under it, as wide as the slots leave. |
+| `rooms()['boss_name']`, `['boss_bar']`, `['boss_band']`, `['under_bar']`, `['boss']` | The block's boxes for the state's boss, from `screens.boss_bar.block(S, zone, boss)` once it is there; until then this module's stand-in block. With no boss: a lord with a one-line name. |
+| `hud.block(S, boss)` | The same five boxes as a dict (`name`, `bar`, `band`, `under`, `all`). |
+| `hud.deepest_boss(S)` | The box of the deepest block on the shape. |
+| `hud.health_plate(S, state, x, y, width=None)` | The health bar with its numerals as a piece of its own at the HUD's size; `.b` is its box. `hud.health_plate_size(S)` gives (width, height): 65.5 by 21, 130 by 21, 200 by 36, 300 by 52. |
+| `hud.role(S, what)` | The library role of a HUD word on the shape: `word`, `plus`, `value`, `clock`, `boss_name`. |
+| `hud.slot_size(S)` | The HUD's slot: 24, 28, 44, 72 (P2-8). |
+
+`rooms()` and `hud()` give the same boxes at every Text size: nothing in the HUD grows.
+
+### 11.4 The boxes at 100% (MEASURED from `hud.geo(S)`, 1:30 AM MT)
+
+| piece | upright phone | sideways phone | iPad | computer |
+|---|---|---|---|---|
+| experience bar | 16, 60, 309 by 10 | 59, 12, 678 by 10 | 10, 32, 932 by 14 | 20, 12, 1880 by 16 |
+| level row | y 82 to 103 | y 26 to 47 | y 50 to 86 | y 53 to 105 |
+| seal | 16, 78, 29 | 59, 22, 29 | 10, 43, 50 | 20, 43, 72 |
+| level plate | x 30.5 to 122 | x 73.5 to 185 | x 35 to 190 | x 56 to 279 |
+| health (seen) | x 122 to 187.5 | x 185 to 315 | x 190 to 390 | x 279 to 579 |
+| clock | 191.5, 77.5, 61 by 30 | 393.5, 21.5, 65 by 30 | 458, 43, 108.5 by 50 | 886, 44.5, 148.5 by 69 |
+| gold | x 256.5 to 325 | x 536 to 632.5 | x 621 to 777.5 | x 1324 to 1561 |
+| kills | x 256.5 to 325, y 105 to 126 | x 640.5 to 737 | x 785.5 to 942 | x 1572 to 1809 |
+| slots | 16, 117, 154 by 51 | 59, 59, 180.5 by 59.5 | 10, 101, 281.5 by 93.5 | 20, 126, 462 by 153 |
+| boss zone | 178, 131, 199 wide | 247.5, 53.5, 357 wide | 299.5, 95, 425 wide | 493, 116.5, 934 wide |
+| Pause box | 329, 60, 48 | 745, 12, 48 | 950, 37, 64 | 1825, 61, 76 |
+
+### 11.5 What stands in (each marked `STAND-IN` in `dk/hud.py`)
+
+1. The clock's dark plate, until the outlined numeral style is in `styles.json`.
+2. The slot's size is typed in `dk/hud.py` until the library names it.
+3. On the iPad and the computer the level line is whole in `small`; the ruled `value` for its numeral needs a way
+   to set two sizes in one keyed line, or a key for the numeral.
+4. The upright phone's row is laid for L2's longest values (`Level 99`, `+9`, `200 / 200`, `99,999`). The plan's
+   placeholder table still holds `Level 199`, `+99`, `9,999 / 9,999`, `9,999,999`, so the lint with `--longest`
+   counts three misses there until the table or `strings.PENDING_PH` follows L2.
+5. This module's own boss block, until `screens/boss_bar.py` has `block()`.
+
+## 12. After the library's early release (added Dec 1, 1:45 AM MT; nothing above is changed)
+
+Where this section and section 11 differ, this section stands.
+
+- The clock is bare: `head` size in the tool's style `hud_clock_outline` (`styles.json`, since 1:27 AM). No plate.
+  The outline's room is 0.1 of the type size round the numerals, so the clock's box is 1 to 2 wider on the wide
+  shapes than 11.4 says: sideways 393, 21.5, 66 by 30; iPad 457, 43, 109.5 by 50; computer 885, 44.5, 150.5 by 69.
+  The upright box did not move (191.5, 77.5, 61 by 30). STAND-IN 1 of 11.5 is cured.
+- The slot is the library's `S.hud_slot` (24, 28, 44, 72). STAND-IN 2 of 11.5 is cured.
+- The boss's block is `screens/boss_bar.block(S, zone, boss)` (live since 1:33 AM). `hud.block()`,
+  `hud.deepest_boss()`, `hud.rooms()` and the drawing pass it the true shape (its Text size): the boss writer holds
+  the name and the tags still and lets `{boss} got away.` grow. STAND-IN 5 of 11.5 is cured; this module's own
+  block stays as a fallback that is not drawn.
+- MEASURED with the boss writer's block at 100%: the block's foot for fixture C is y 200 upright, 120.5 sideways,
+  199 iPad, 260 computer; at its deepest (`hud.deepest_boss(S)`) y 219.5 upright, the same as C on the other three.
+  These replace the feet in 11.4.
+- The boss dict has a new key `dread` (default False): a Dread of another kind, such as a Dread Runner. The `deep`
+  fixture is kind `runner` with `dread: True`.
+- STAND-INs 3 and 4 of 11.5 stand as written.

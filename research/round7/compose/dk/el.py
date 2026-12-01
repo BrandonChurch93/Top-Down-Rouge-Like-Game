@@ -102,11 +102,14 @@ STYLES = ('title title_red heading item_name button_on_gold button_on_iron butto
 try:        # the tool's own list is the source: a style the tool gains is a style here
     STYLES = sorted(set(STYLES) | set(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'styles.json')))['styles']))
 except (OSError, ValueError, KeyError): pass
-_DISPLAY_ROLES = ('display', 'display2', 'title', 'head', 'section', 'section_pill', 'wallet', 'name', 'name_l', 'label', 'number', 'number_l', 'count')      # Vollkorn (LR232)
-_TEXT_ROLES = ('body', 'small', 'fine')                                        # Noto Sans (LR232)
+_DISPLAY_ROLES = ('display', 'display2', 'title', 'head', 'section', 'section_pill', 'wallet', 'name', 'name_l', 'call', 'label', 'number', 'number_l', 'count')      # Vollkorn (LR232)
+_TEXT_ROLES = ('body', 'lock', 'small', 'fine')                                        # Noto Sans (LR232)
 _TONES_DARK = {None: 'small', 'dim': 'small_dim', 'bold': 'small_bold', 'gold': 'small_gold', 'good': 'small_good',
                'danger': 'small_danger', 'cyan': 'small_cyan'}
-_TONES_INK = {None: 'ink_text', 'tag': 'ink_tag', 'dim': 'ink_tag', 'bold': 'ink_tag', 'danger': 'ink_danger', 'good': 'ink_good'}
+# RULINGS-G2, fourth corrections list 24 (a): on parchment every word is the near-black ink, Bold; no second, brown
+# ink on a card. `ink_text` is that ink at weight 700 with no letter spacing; `ink_tag` (the brown, spaced) is left
+# to the word on a gold-faced badge. The tones tag, dim and bold are kept as names and give the one ink.
+_TONES_INK = {None: 'ink_text', 'tag': 'ink_text', 'dim': 'ink_text', 'bold': 'ink_text', 'danger': 'ink_danger', 'good': 'ink_good'}
 
 
 def style_for(role, on='dark', tone=None):
@@ -128,7 +131,7 @@ def style_for(role, on='dark', tone=None):
         if ink: return 'ink_name'
         if tone not in (None, 'gold'): raise bad
         return 'item_name' if tone == 'gold' else 'heading'
-    if role in ('name', 'name_l', 'hud_name'):
+    if role in ('name', 'name_l', 'hud_name', 'call', 'boss_name'):
         if ink: return 'ink_name'
         if tone not in (None, 'plain'): raise bad
         return 'heading' if tone == 'plain' else 'item_name'
@@ -140,6 +143,9 @@ def style_for(role, on='dark', tone=None):
         if ink: return 'ink_name'
         if tone not in (None, 'plain'): raise bad
         return 'heading' if (tone == 'plain' or role == 'section_pill') else 'item_name'
+    if role == 'boss_tag':
+        if ink or tone not in (None, 'gold'): raise bad
+        return 'item_name' if tone == 'gold' else 'heading'
     if role == 'wallet':
         return 'number_ink' if ink else 'number_gold'
     if role == 'heading':
@@ -149,6 +155,11 @@ def style_for(role, on='dark', tone=None):
     if role == 'hud_tag':
         if ink or tone is not None: raise bad
         return 'small_bold'
+    if role == 'hud_clock' and tone == 'outline':
+        # G2R-13 Part 2, P2-15 (`hud 3`): the bare clock in the outlined numeral style. The tool's style `hud_clock_outline`;
+        # `number` until styles.json holds it
+        if ink: raise bad
+        return 'hud_clock_outline' if 'hud_clock_outline' in STYLES else 'number'
     if role in ('number', 'number_l', 'count', 'mark', 'hud', 'hud_clock', 'value'):
         if ink: return 'number_ink'
         if tone not in (None, 'gold'): raise bad
@@ -332,7 +343,7 @@ def tap_h(S, drawn):
 KEYS = set('''box name role bleed opacity rotate flip effect source children fill shape radius stroke stroke_w points dash
 cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side icon_color text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
-clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10)
+clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
 _kit = None

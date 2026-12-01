@@ -26,12 +26,22 @@ The interface (names fixed Nov 30, 2026):
     strings.retired()           -> {retired key: {'use': the new key, 'ruling', 'line': its row in the file or None}}
     strings.ruled_new()         -> those keys, each with its row and whether the text file holds it now
     strings.placeholders()      -> {placeholder name: longest value}
+    strings.pending()           -> what a ruling changed that the text file does not carry yet (PENDING_TEXT: a key's
+                                   words; PENDING_PH: a placeholder row or its value; RULED_NEW: a new key), each
+                                   with its ruling and whether the file carries it now. get() gives a key whose
+                                   words are pending 'text' the ruled words, 'file_text' the file's, 'pending' the
+                                   ruling. While pending, fill() also takes the old placeholder name (n= for
+                                   {charges}, weapon= for {base_weapon}); when the file lands only the new name fills
+    strings.goal(achievement_id) -> the achievement's goal sentence with its count filled; it fills {goal}
+    strings.old_names(key, fills) -> [(old name, new name)] where these fills still use a pending key's old blank
+    strings.set_pending(False)  -> read the text file as it stands, without PENDING (the plan's gate)
     strings.names.get(id)       -> {'id', 'name', 'line', 'file', 'table', 'row'}; raises strings.UnknownKey
     strings.names.name(id)      -> the name
     strings.names.find(name)    -> list of ids with that name
     strings.names.ids()         -> every id, in file order
     strings.names.of(placeholder) -> the ids whose names can fill {weapon}, {item}, {relic}, {look}, {mount},
-                                   {achievement}, {land}, {stage}, {lord}, {base_boss}
+                                   {achievement}, {land}, {stage}, {lord}, {base_boss}, {base_weapon} (the 18 a relic or a
+                                   chest evolves)
     strings.values(placeholder) -> the words the plan holds that can fill a placeholder: the names above, and for
                                    {boss}, {upgrade}, {rule}, {class}, {element} the lists the placeholder table names
     strings.values_source(placeholder) -> where those words were read
@@ -88,7 +98,16 @@ RULED_NEW = [
     ('menu.save.play_unsaved', 'Play without saving', (132, 16, 2), 'M32 (LR409)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
     ('menu.map.enter', 'ENTER', (132, 16, 1), 'RULINGS-7 TX5', 'menu.map.lock_place', 'The land\'s action in the World Map\'s land tip (RULINGS-6 M37); opens the Land view; room as `menu.land.start`'),
     ('menu.land.found_named', 'Found here: {weapon}', (312, 16, 2), 'M41 (LR418)', 'menu.land.found_hint', 'Takes the place of `menu.land.found_hint` once the level\'s weapon is revealed'),
-    ('menu.stable.equip', 'EQUIP', (132, 16, 1), 'M64 (LR441)', 'menu.stable.equipped', 'Action of an owned mount that is not equipped'),
+    ('menu.stable.equip', 'EQUIP', (92, 27, 1), 'RULINGS-G2 P2-54 (N7, `stable 6`, P2-22; first RULINGS-6 M64, LR441)', 'menu.stable.equipped',
+     'Action of an owned mount that is not equipped: gold `main`. Room PROPOSAL of the text tools builder: the 139 pt plate of P2-22 less its ends (23.3 and 23.0 pt on a `main` 56 high, `dk/widgets.py` plate_ends), 92 pt in whole numbers, the word at the second step of the button ladder (32 x 0.85 is 27.2; 27 in whole numbers); MEASURED `EQUIP` is 101.7 pt at 32 and 85.8 at 27'),
+    ('menu.upgrades.rank_count', '{rank}/5', (55, 18, 1), 'RULINGS-G2 P2-54 (`upgrades UQ7`)', 'menu.upgrades.rank',
+     'A maxed row shows it where the price was, in `number`. Room PROPOSAL of the text tools builder: the price\'s place, as wide as the longest price `99,999` at 18 (MEASURED 54.7 pt); `5/5` is 26.7'),
+    ('run.evolve.recipe', '{base_weapon} + {relic}', (250, 14, 1), 'RULINGS-G2 P2-54 (`evolution O7`, LR76)', 'run.evolve.continue',
+     'Moment 3: the recipe line on its parchment strip, in `small`. The blank is `{base_weapon}`, not the ruling\'s `{weapon}` (PROPOSAL of the text tools builder, by P2-60: a relic evolves a base weapon). Room PROPOSAL: the card\'s 250 pt of `run.fuse.slot_freed`; MEASURED widest fill 228.8 pt at 14, widest real pair 204.7'),
+    ('run.fuse.recipe', '{weapon_a} + {weapon_b}', (250, 14, 2), 'RULINGS-G2 P2-54 (`evolution O7`, LR76)', 'run.fuse.slot_freed',
+     'Moment 3 of a fusion: the recipe line. An evolved weapon can be a parent (`GAME-PLAN-systems.md` line 218), so the blanks stay `{weapon_a}`, `{weapon_b}`. Room PROPOSAL of the text tools builder: 250 pt, two lines; MEASURED widest fill 336.1 pt at 14, widest real pair 264.0'),
+    ('menu.save.incompatible_title', 'SAVE NOT LOADED', (312, 32, 1), 'RULINGS-G2 P2-54 (`remap_keys 10`)', 'menu.save.take_over',
+     'Title of the panel for a save this build cannot read, in `display2` under its seal; stands before `menu.save.incompatible`. Room PROPOSAL of the text tools builder: the prompt\'s 312 pt; MEASURED 294.6 pt at 32'),
     ('menu.settings.needs_steer', 'Needs Mouse control set to Steer', (312, 14, 1), 'M22 (LR399)', 'menu.settings.mouse_steer_hold_required.label', 'Reason line under the dimmed `Hold click to steer`'),
     ('menu.settings.shake_reduced', '0 (Reduce Motion)', None, 'M19 (LR396)', 'menu.settings.screen_shake_pct.label', 'Value of Screen shake while Reduce Motion is active; the row gives no room'),
     ('menu.settings.save_browser', 'Saved in this browser', None, 'RULINGS-7 TX1 (words: RULINGS-6 M19, LR396)', 'menu.settings.save_ok',
@@ -108,6 +127,9 @@ RULED_NEW = [
     ('menu.remap.tab_controller', 'Controller', None, 'M26a (in LR403)', 'menu.remap.tab_keyboard', 'Only if M26a stays: tab of the controller list; the row gives no room'),
     ('menu.remap.capture_pad', 'Press a button, or B to cancel', None, 'M26a (in LR403)', 'menu.remap.tab_controller', 'Only if M26a stays: the capture line of the controller list; the row gives no room'),
 ]
+
+# A new key whose blank a caller may still fill under another name while the key is pending: key -> {blank: the other name}
+_NEW_ALIAS = {'run.evolve.recipe': {'base_weapon': 'weapon'}}          # P2-54 wrote `{weapon} + {relic}`; the blank is `{base_weapon}` (see the row)
 
 # Keys a ruling retired: old key -> (the key that takes its place, the ruling). get() on one raises RetiredKey (an
 # UnknownKey) that names the new key, whether or not the text file still holds the old row.
@@ -153,6 +175,121 @@ def _uncode(cell):
     return m.group(1) if m and '`' not in m.group(1) else None
 
 
+# PENDING: what a ruling changed in a key or a placeholder row the text file holds, or a placeholder row it added, until
+# the text file carries it (asked by the lead, 1:12 AM MT, Dec 1, 2026: RULINGS-G2.md, G2R-13 Part 2, P2-54 and P2-60).
+# get(), fill(), longest(), placeholders() and so the lint read each entry as if the file carried it. Each falls away
+# by itself: a key's words when the file's words are no longer the ones named here as today's; a new placeholder row
+# when the file's table names the placeholder; a changed value when the table's value is no longer the one named here.
+# New KEYS stay in RULED_NEW above. pending() lists all of it. set_pending(False) gives the file as it stands (the
+# plan's gate asks so).
+#   key -> (the file's words today, the ruled words, the ruling, {new placeholder: the old one a caller may still pass})
+PENDING_TEXT = {
+    'run.card.tool_reroll': ('Reroll {n}', 'Reroll {charges}', 'N17 (2)', {'charges': 'n'}),
+    'run.card.tool_banish': ('Banish {n}', 'Banish {charges}', 'N17 (2)', {'charges': 'n'}),
+    'run.card.tool_hold': ('Hold {n}', 'Hold {charges}', 'N17 (2)', {'charges': 'n'}),
+    'run.card.partner_evolves_one': ('Evolves {weapon}', 'Evolves {base_weapon}', 'RULINGS-G2 P2-60', {'base_weapon': 'weapon'}),
+    # SHARED S11: in the pane or foot bar the achievement's name stands on one line (a name: from the catalogue by its
+    # id, no key), and under it the goal and the count. One key, not two: PROPOSAL of the text tools builder.
+    'menu.store.achievement_task': ('{achievement}: {done} of {count}', '{goal} \u2022 {done} of {count}', 'RULINGS-G2 P2-54 (SHARED S11)', {'goal': None}),
+    'run.card.partner_evolves_two': ('Evolves {weapon_a} or {weapon_b}', 'Evolves {base_weapon_a} or {base_weapon_b}', 'RULINGS-G2 P2-60',
+                                     {'base_weapon_a': 'weapon_a', 'base_weapon_b': 'weapon_b'}),
+}
+
+
+def _target(key):
+    """The count an achievement's task line is filled with: the number in its Fills cell (the text file, section 15:
+    `18`, or "`achievement_kill_total`, 250,000 shown with a thousands mark")."""
+    m = re.search(r'\d[\d,]*', re.sub(r'`[^`]*`', '', _rows[key]['fills']))
+    return m.group(0) if m else None
+
+
+def goal(achievement_id):
+    """An achievement's goal sentence: its own line of the text file, `achievement.<id>.task`, its count filled with
+    the target (`Win all 80 levels.`). It fills `{goal}` (RULINGS-G2 P2-54, SHARED S11)."""
+    _load(); key = f'achievement.{achievement_id}.task'
+    if key not in _rows: raise UnknownKey(f'no key "{key}" in {TEXT_FILE}')
+    t = _target(key)
+    return _resolve(_rows[key]['text'], {'count': t} if t else {}, key)
+
+
+def _goals(): _load(); return [goal(m.group(1)) for m in (re.fullmatch(r'achievement\.([a-z0-9_]+)\.task', k) for k in _order) if m]
+
+
+def _longest_goal():
+    g = _goals(); return max(g, key=len) if g else ''
+
+
+def _goal_from_name(vals):
+    """The goal of the achievement whose NAME a caller passed as achievement= (the key's old blank), or None."""
+    ids = names.find(str(vals.get('achievement', '')))
+    try: return goal(ids[0]) if ids else None
+    except UnknownKey: return None
+
+
+def _longest_base_weapon():
+    """The base weapon's name with the most letters, read from the catalogue (the Base ID column of "Armoury and
+    build IDs"); P2-60 names it: `Cinder Hatchets`. The lint fills with the WIDEST name in the style drawn, as for
+    every name (measure.widest_fill reads values('base_weapon'))."""
+    c = [names.name(i) for i in names.of('base_weapon')]
+    return max(c, key=len) if c else 'Cinder Hatchets'
+
+
+#   (placeholder names, longest value or a function that reads it from the plan, what the row says, the ruling,
+#    the table's value the ruling replaces or None for a new row)
+PENDING_PH = [
+    (('charges',), '9', 'Charges left of a card tool: Reroll, Banish, Hold (`starting_rerolls` and `extra_reroll_charges`, `starting_banishes`, `starting_holds`; 2 at most today). '
+                        'One digit is the bound: a setting that lets a tool hold ten charges is a layout change, and the level up layouts are linted again.', 'N17 (1)', None),
+    (('xp',), '9,999', 'Skip\'s experience: `skip_xp_share` of the level\'s cost, 2,551 at run level 199; four digits hold to about run level 400.', 'N17 (3)', '99,999'),
+    (('base_weapon', 'base_weapon_a', 'base_weapon_b'), _longest_base_weapon, 'A base weapon a relic evolves', 'RULINGS-G2 P2-60', None),
+    (('goal',), _longest_goal, 'An achievement\'s goal sentence: its line `achievement.<id>.task` with the count filled (`strings.goal(id)`)', 'RULINGS-G2 P2-54 (SHARED S11)', None),
+]
+PENDING_TEXT['menu.store.achievement_task'][3]['goal'] = _goal_from_name      # a caller that still passes achievement=<the name> gets that achievement's goal
+_pending_on = True; _ph_lazy = {}; _pending_seen = []; _old_used = {}
+
+
+def set_pending(on):
+    """on False: the text file as it stands, without PENDING (RULED_NEW's keys stay). Clears what was read."""
+    global _pending_on, _rows
+    _pending_on = bool(on); _rows = None; names._rows = None
+
+
+def pending():
+    """Every change a ruling made that the text file does not carry, or carries now: [dict(what ('new key', 'words',
+    'placeholder row', 'placeholder value'), name, was, now, ruling, landed (the file carries it), line)]."""
+    _phs(); out = [dict(what='new key', name=r['key'], was=None, now=r['text'], ruling=_rows[r['key']].get('new') or r['row'], landed=r['in_file'], line=_rows[r['key']]['line']) for r in ruled_new()]
+    out += [dict(d) for d in _pending_seen]
+    for d in out:          # how often, in this run, a blank of the key was filled under its old name (the lint prints each: a note now, a failure once the file lands)
+        if d['what'] in ('new key', 'words'): d['old_names_used'] = sum(n for (k, _o, _n), n in _old_used.items() if k == d['name'])
+    return out
+
+
+def old_names(key, vals):
+    """[(old name, new name)]: the blanks of a pending key that these fills give under the old name only."""
+    al = get(key).get('alias') or {}; out = []
+    for new, old in al.items():
+        o = 'achievement' if callable(old) else old
+        if new not in vals and o in vals: out.append((o, new))
+    return out
+
+
+def old_names_used():
+    """{(key, old name, new name): times} for this run."""
+    return dict(_old_used)
+
+
+def _phs():
+    """The placeholder table with the pending rows read (a value read from the catalogue is read here, not in
+    _load(): the names need the keys first)."""
+    _load()
+    if _ph_lazy:
+        lazy = dict(_ph_lazy); _ph_lazy.clear()
+        for nm, f in lazy.items():
+            _ph[nm] = f()
+            for d in _pending_seen:
+                if d['what'] == 'placeholder row' and d['name'] == nm: d['now'] = _ph[nm]
+    return _ph
+
+
 def _load():
     global _rows, _order, _ph, _problems
     if _rows is not None: return
@@ -196,11 +333,28 @@ def _load():
         if key in rows: problems.append((TEXT_FILE, n, f'key twice: {key} (first on line {rows[key]["line"]})')); continue
         rows[key] = dict(key=key, text=txt, room=room, status=d.get('status', ''), fills=d.get('fills', ''), line=n, section=section, kind='text')
         order.append(key)
+    _ph_lazy.clear(); del _pending_seen[:]
+    for key, (was, now_, ruling, alias) in PENDING_TEXT.items():          # words a ruling changed: used until the text file's words change
+        r = rows.get(key); d = dict(what='words', name=key, was=was, now=now_, ruling=ruling, landed=False, line=r['line'] if r else None); _pending_seen.append(d)
+        if r is None: problems.append((TEXT_FILE, 0, f'{key}: {ruling} changes its words, and the text file does not hold the key')); continue
+        if r['text'] == now_: d['landed'] = True; continue
+        if r['text'] != was:
+            d['landed'] = True; problems.append((TEXT_FILE, r['line'], f'{key}: the file\'s words `{r["text"]}` are neither those {ruling} changed (`{was}`) nor those it ruled (`{now_}`); the file\'s are used')); continue
+        if _pending_on: r['file_text'] = was; r['text'] = now_; r['pending'] = ruling; r['alias'] = dict(alias)
+    for nms, val, meaning, ruling, was in PENDING_PH:
+        for nm in nms:
+            d = dict(what='placeholder row' if was is None else 'placeholder value', name=nm, was=was, now=None if callable(val) else val, ruling=ruling, landed=False, line=None, meaning=meaning)
+            _pending_seen.append(d)
+            if (was is None and nm in ph) or (was is not None and ph.get(nm) != was): d['landed'] = True; d['now'] = ph.get(nm); continue
+            if not _pending_on: continue
+            if callable(val): _ph_lazy[nm] = val
+            else: ph[nm] = val
     for key, txt, room, row, after, what in RULED_NEW:          # a key a ruling created: used until the text file holds it
         if key in rows: continue
         mark = row if row.startswith('RULINGS-') else f'RULINGS-6 {row}'
         rows[key] = dict(key=key, text=txt, room=(float(room[0]), float(room[1]), int(room[2])) if room else None, status=f'PROPOSAL ({mark})', fills=what,
                          line=None, section='new by a ruling, not in the text file yet', kind='text', new=mark)
+        if key in _NEW_ALIAS and _pending_on: rows[key]['alias'] = dict(_NEW_ALIAS[key])
         order.append(key)
     global _retired_in_file
     _retired_in_file = {k: rows[k]['line'] for k in RETIRED if k in rows}
@@ -245,7 +399,7 @@ def retired():
 def keys(): _load(); return list(_order)
 
 
-def placeholders(): _load(); return dict(_ph)
+def placeholders(): return dict(_phs())
 
 
 def problems(): _load(); names._load(); return list(_problems) + list(names._problems)
@@ -304,7 +458,20 @@ def _resolve(s, vals, key, pick=None):
 def fill(key, **vars):
     """The words with every placeholder filled. A rank card body takes no fills (it is filled at the start values)."""
     r = get(key)
-    return r['text'] if r['kind'] == 'rank_card' else _resolve(r['text'], vars, key)
+    return r['text'] if r['kind'] == 'rank_card' else _resolve(r['text'], _alias(r, vars), key)
+
+
+def _alias(r, vals):
+    """While a key's new words are pending, a fill given under the placeholder's old name still fills it (so a
+    module written for `Reroll {n}` holds through the change). It ends when the file carries the new words."""
+    al = r.get('alias')
+    if not al: return vals
+    vals = dict(vals)
+    for new, old in al.items():
+        if new in vals: continue
+        v = old(vals) if callable(old) else vals.get(old); o = 'achievement' if callable(old) else old
+        if v is not None: vals[new] = v; _old_used[(r['key'], o, new)] = _old_used.get((r['key'], o, new), 0) + 1
+    return vals
 
 
 def used(key):
@@ -318,9 +485,9 @@ def used(key):
 def longest(key, **override):
     """Each placeholder at its longest value (the placeholder table); a plural in its longest form (most characters
     after filling). override: other values for some placeholders, e.g. longest(key, look='Black and white dye, quartered')."""
-    _load(); r = get(key)
+    r = get(key)
     if r['kind'] == 'rank_card': return r['text']
-    vals = dict(_ph); vals.update(override)
+    vals = dict(_phs()); vals.update(_alias(r, override))
     return _resolve(r['text'], vals, key, pick=lambda forms, var: max(forms.values(), key=lambda f: len(_resolve(f.replace('#', '{' + var + '}'), vals, key, pick=lambda fo, v: max(fo.values(), key=len)))))
 
 
@@ -404,7 +571,11 @@ class _Names:
         self._load(); t = lambda *tabs: [i for i in self._order if self._rows[i]['table'] in tabs]
         kind = lambda *w: [i for i in self._order if self._rows[i]['row'].get('kind and role', '').split(':')[0] in w]
         weapon = t('Weapons', 'Armoury and build IDs')
-        return {'weapon': weapon, 'weapon_a': weapon, 'weapon_b': weapon, 'relic': t('Relics'), 'item': weapon + t('Relics'),
+        base = []          # the base weapons: the Base ID column of "Armoury and build IDs" (a relic evolves one of these; RULINGS-G2 P2-60)
+        for i in self._order:
+            b = self._rows[i]['row'].get('base id', '').strip('`').strip() if self._rows[i]['table'] == 'Armoury and build IDs' else ''
+            if b and b in self._rows and b not in base: base.append(b)
+        return {'base_weapon': base, 'base_weapon_a': base, 'base_weapon_b': base, 'weapon': weapon, 'weapon_a': weapon, 'weapon_b': weapon, 'relic': t('Relics'), 'item': weapon + t('Relics'),
                 'look': t('Armour', 'Dyes', 'Banners', 'Card Frames', 'Horse Cloth'), 'mount': t('Stable'), 'mount_caps': t('Stable'),
                 'achievement': t('Achievements'), 'land': t('Lands (headings)'), 'land_caps': t('Lands (headings)'),
                 'stage': t('Mutation stages'), 'stage_b': t('Mutation stages'), 'lord': kind('Lord'),
@@ -434,6 +605,7 @@ def _values(placeholder):
         # ruled by the lead, 2:23 AM MT, Nov 30: {upgrade} stands inside a sentence, so the capitals names are set in mixed case
         return st + [w.title() for w in txt('menu.upgrades.up_', ('_desc',)) + txt('menu.upgrades.single_', ('_desc', '_note'))], \
             'the starter weapons of `GAME-PLAN-catalogue.md` (Opened by: starter) and the upgrade names `menu.upgrades.up_*` and `menu.upgrades.single_*` of the text file, set in mixed case (ruled by the lead, 2:23 AM MT, Nov 30)'
+    if p == 'goal': return _goals(), 'the text file\'s keys `achievement.<id>.task`, each with its count filled (`strings.goal`)'
     if p == 'rule': return txt('menu.codex.rule_la'), 'the text file\'s keys `menu.codex.rule_la2` to `_la8` (the catalogue has no land rule names)'
     if p == 'element': return txt('card.element.'), 'the text file\'s keys `card.element.*` (the catalogue has no table of elements)'
     if p == 'class':

@@ -244,10 +244,10 @@
     743
    ],
    "pause_box": [
-    966,
+    950,
     37,
-    48,
-    48
+    64,
+    64
    ],
    "sizes": {
     "primary": {
@@ -273,8 +273,8 @@
      "min_w": 56
     },
     "pause": {
-     "w": 48,
-     "h": 48
+     "w": 64,
+     "h": 64
     },
     "iconbox": {
      "w": 56,
@@ -358,10 +358,10 @@
     1080
    ],
    "pause_box": [
-    1834,
+    1825,
     61,
-    67,
-    67
+    76,
+    76
    ],
    "sizes": {
     "primary": {
@@ -387,8 +387,8 @@
      "min_w": 78
     },
     "pause": {
-     "w": 67,
-     "h": 67
+     "w": 76,
+     "h": 76
     },
     "iconbox": {
      "w": 76,
@@ -523,6 +523,8 @@
  "_label_steps_note": "RULINGS-G2 G2R-13 points 14 and 17: a tab's label is the shape's \"tab_label\" size (18, 18, 26, 38) and steps down by these shares, not under the shape's \"tab_label\" min (15, 15, 18, 26: MISS). The steps are the shares at or over the min; a size between the min and the lowest step counts as the lowest step. One size for a row (MISS) and one size for a set, the tabs of one group, in every row (MISS; corrections of 10:36 PM, point 13). In a grid of rows whose columns line up, a column is as wide as its widest word asks. No test from above: a taller tab's word scales with its plate.",
  "line_face_max_step": 30,
  "_line_face_note": "RULINGS-5 L16 (a): the face colour of the first and of the last line of a layered text may differ by this much of 255 in one channel (PROPOSAL; MEASURED 8 at most with each line taking the whole gradient, 56 at least the old way).",
+ "halo_min_em": 0.06,
+ "_halo_note": "P2-15, hud 3 (2): the letters of an outlined style (styles.json treatment with \"halo\") are read against their own outline. The outline must stand this share of the type size around the letters: the ground is read out to there and its nearest tenth counts. A working value (PROPOSAL of the compose tool builder, Dec 1, 2026): 0.06 em is 1.4 pt at 24 pt.",
  "plate_run_from": "ends",
  "_plate_run_note": "RULINGS-5 L16 (b): a plate shorter than its run takes the run's two ends, met at the middle; \"centre\" is the way before it (the middle of the run, which put a hard edge at each cap where the run is not plain to its ends).",
  "stand_ins": {

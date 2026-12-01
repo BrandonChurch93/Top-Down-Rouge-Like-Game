@@ -217,6 +217,43 @@ def glue_last(text, style, size, width_pt, weight=None, tracking_em=None):
     return _glue(_clean(text), _style(style, weight, tracking_em), size, width_pt)
 
 
+def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
+    """RULINGS-G2 G2R-13 Part 2, P2-57: a notice of two lines breaks at a sentence end where each part holds one
+    line, at the sentence end nearest the middle where there is more than one; else the breaker's lines. The sentence
+    ends are the string's own (a full stop, a question mark or an exclamation mark before a space); nothing is typed
+    into a string or a key.
+    -> None where the words hold on one line, take three lines or more, or no sentence end leaves two parts of one
+       line each (then the breaker's lines stand: wrap()); else a dict:
+       lines   [first line, second line]
+       glued   ONE string for the browser: a no-break space (U+00A0) for every space but the one at the break, so
+               the browser can break nowhere else (as glue_last does for point 41). wrap(glued, ...) gives `lines`
+       widths  [width of each line, pt]: the wider of the line drawn plain and drawn with the glue
+       room    the narrowest whole pt of room that holds both lines
+       by_width  True where the plain words, with no glue, break at that sentence end in a box `room` wide (with
+               point 41's pairing on or off): then a layout that lays the words' box that wide gets the break with
+               no key and no glue. False where no width does it (a short first sentence: the browser pulls words
+               of the second up beside it); then only `glued` gives the break"""
+    t = _clean(text); st = _style(style, weight, tracking_em)
+    if len(_wrap(t, st, size, width_pt)) != 2: return None
+    best = None
+    for m in re.finditer(r'[.?!]["\u201d\u2019)]?(?= )', t):
+        a, b = t[:m.end()], t[m.end() + 1:]
+        if not b: continue
+        ga, gb = a.replace(' ', NBSP), b.replace(' ', NBSP); g = ga + ' ' + gb
+        # the widths as drawn with the glue (the typeface kerns a no-break space a little otherwise than a space), and plain: both must hold
+        wa = max(width(ga, style, size, weight, tracking_em), width(a, style, size, weight, tracking_em))
+        wb = max(width(gb, style, size, weight, tracking_em), width(b, style, size, weight, tracking_em))
+        if _over(wa, width_pt) or _over(wb, width_pt): continue
+        got = [l.replace(NBSP, ' ') for l, _ in _wrap(g, st, size, width_pt)]
+        if got != [a, b]: continue          # a hyphen in the second part lets the browser pull a piece of it up: not this end
+        if best is None or abs(wa - wb) < abs(best[2] - best[3]): best = (a, b, wa, wb, g)
+    if best is None: return None
+    a, b, wa, wb, g = best; room = math.ceil(max(wa, wb))
+    if not _over(max(wa, wb), room - 1): room -= 1
+    plain = [l for l, _ in _wrap(t, st, size, room)] == [a, b] and [l.replace(NBSP, ' ') for l, _ in _wrap(_glue(t, st, size, room), st, size, room)] == [a, b]
+    return dict(lines=[a, b], glued=g, widths=[wa, wb], room=room, by_width=plain)
+
+
 def _wrapped(text, style, size, width_pt, weight, tracking_em, pair_last):
     t = _clean(text); st = _style(style, weight, tracking_em)
     if pair_last: return [(l.replace(NBSP, ' '), w) for l, w in _wrap(_glue(t, st, size, width_pt), st, size, width_pt)]
@@ -346,27 +383,18 @@ def size_at(style, size, text_scale=1, element_scales=None, fixed_size=None, gro
     return size + cap
 
 
-# N17 (STATED, dk_decisions/round7/lead/integrate2/NEW-SMALL-RULINGS.md line 98; a PROPOSAL of the lead): the charges of
-# a card tool fill as `{charges}`, longest `9`; Skip's `{xp}` is `9,999` at its longest. key -> (placeholder the text
-# file writes today, the table value the ruling replaces, the ruled longest value). Each entry falls away by itself
-# when the text file carries the ruling: the key no longer writes that placeholder, or the table holds another value.
-_RULED_FILL = {'run.card.tool_reroll': ('n', '99', '9'), 'run.card.tool_banish': ('n', '99', '9'), 'run.card.tool_hold': ('n', '99', '9'),
-               'run.card.tool_skip_xp': ('xp', '99,999', '9,999')}
-
-
 def ruled_fill(key):
-    """-> {placeholder: longest value} where a ruling the text file does not carry yet sets it (N17), else {}."""
-    try: from dk import strings
-    except ImportError: import strings
-    if key not in _RULED_FILL: return {}
-    p, was, now_ = _RULED_FILL[key]
-    return {p: now_} if p in strings.used(key) and strings.placeholders().get(p) == was else {}
+    """Kept for callers of Nov 30: always {} now. A fill a ruling set that the text file does not carry yet (N17:
+    `{charges}`, `{xp}`; P2-60: `{base_weapon}`) lives in dk/strings.py (PENDING_TEXT, PENDING_PH; strings.pending()),
+    so strings.longest(key) and widest_fill(key, ...) give it with no override."""
+    return {}
 
 
 def widest_fill(key, style, size=16, ruled=True):
     """The words of a key with each placeholder at its widest value in the real typeface: the placeholder table's
     longest value, or a wider word read from the plan (strings.values: names of the catalogue and the other lists).
-    ruled=False: the text file as it stands, without a ruling it does not carry yet (N17); the plan's gate asks so.
+    A ruling the text file does not carry yet is read from strings (strings.pending()); for the file as it stands
+    call strings.set_pending(False) first, as the plan's gate does. `ruled` is kept for old callers and not used.
     -> (words, [(placeholder, table value, wider word)])"""
     try: from dk import strings
     except ImportError: import strings
@@ -384,7 +412,6 @@ def widest_fill(key, style, size=16, ruled=True):
         if base == 'item' and 'look' in r['fills'].lower(): cand += strings.values('look')          # "the upgrade, weapon or look name"
         if base == 'item' and 'upgrade' in r['fills'].lower(): cand += strings.values('upgrade')
         if p not in ph: continue
-        if ruled and p in ruled_fill(key): over[p] = ruled_fill(key)[p]; notes.append((p, ph[p], over[p] + ' (N17)')); continue
         tv = ph[p].upper() if capsp else ph[p]
         if capsp: cand = [c.upper() for c in cand]
         if base in _RULED_OUT and ph[p] not in strings.values(p) and ph[p] not in cand and cand:   # the table's value is not one of the words (ruling 3 of 2:23 AM MT)
@@ -529,10 +556,13 @@ def fit_all(out_path=None, quiet=False):
     import datetime, subprocess
     out_path = out_path or os.path.join(ROOT, 'list', 'text_fit.md')
     rows = []; miss_chars = []; wider_names = {}; ruled = []; uses = _layout_uses(); size_diff = []
+    pend_ph = {}          # placeholder rows and values a ruling set that the text file does not carry yet (strings.pending())
+    for d_ in strings.pending():
+        if d_['what'].startswith('placeholder') and not d_['landed']: pend_ph.setdefault(d_['name'], []).append(d_)
     recs = [(k, strings.get(k)) for k in strings.keys()]
     for k, (t, room, why) in _RULED_NEW.items():
         if k not in {x for x, _ in recs}:
-            recs.append((k, dict(key=k, text=t, room=tuple(float(x) for x in room[:2]) + (room[2],), status=f'RULINGS-3 {why}', fills='', line=None, section='', kind='text', new=True)))
+            recs.append((k, dict(key=k, text=t, room=tuple(float(x) for x in room[:2]) + (room[2],), status=f'RULINGS-3 {why}', fills='', line=None, section='', kind='text', new=True, own=True)))
             ruled.append((k, why, 'new key', f'`{t}`, room {room[0]}/{room[1]}/{room[2]}'))
     # L15 (3): the Codex tabs on the upright phone are laid by tab_row(); the room of a label is its tab less 16 pt each side
     codex = None
@@ -552,9 +582,10 @@ def fit_all(out_path=None, quiet=False):
         if k in _RULED_TEXT and r['text'] != _RULED_TEXT[k][0]:
             ruled.append((k, _RULED_TEXT[k][1], f'`{r["text"]}` (line {r["line"]})', f'`{_RULED_TEXT[k][0]}`')); text_over = _RULED_TEXT[k][0]
         w, size, nl = room
-        if ruled_fill(k):
-            for p_, v_ in ruled_fill(k).items(): ruled.append((k, 'N17', f'`{{{p_}}}` at its longest is `{strings.placeholders()[p_]}` (the placeholder table)', f'`{v_}`'))
-        t = text_over or (r['text'] if r.get('new') else strings.longest(k, **ruled_fill(k)))
+        if r.get('pending'): ruled.append((k, r['pending'], f'`{r["file_text"]}` (line {r["line"]})', f'`{r["text"]}`'))
+        for p_ in strings.used(k) if r['kind'] == 'text' else ():
+            for d_ in pend_ph.get(p_, ()): ruled.append((k, d_['ruling'], f'`{{{p_}}}` ' + (f'at its longest is `{d_["was"]}` (the placeholder table)' if d_['was'] else 'is not in the placeholder table'), f'`{{{p_}}}` at its longest is `{d_["now"]}`'))
+        t = text_over or (r['text'] if r.get('own') else strings.longest(k))       # a new key of strings is filled as any other (its blanks at their longest)
         tabkey = is_tab_key(k)
         if k in uses:      # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
             f, el = max(uses[k], key=lambda fe: width(t, fe[1]['style'], size, fe[1].get('weight'), fe[1].get('tracking_em')))
@@ -563,7 +594,7 @@ def fit_all(out_path=None, quiet=False):
                 if e2.get('size') is not None and abs(e2['size'] - size) > 0.01: size_diff.append((k, f2, e2.get('name', ''), e2['size'], size))
         else:
             st = 'tab_selected' if tabkey else style_for(t, size, text_over or (r['text'] if r['kind'] == 'text' else None)); src = None; grows = scales(st)
-        if not (text_over or r.get('new')):
+        if not (text_over or r.get('own')):
             t, wider = widest_fill(k, st, size)
             for x in wider: wider_names.setdefault(x, []).append(k)
             if src is None and not tabkey: st = style_for(t, size, r['text'] if r['kind'] == 'text' else None); grows = scales(st)
@@ -695,7 +726,6 @@ def fit_all(out_path=None, quiet=False):
         o += ['| placeholder | value in the table | word used in its place | why | keys checked with it |', '|---|---|---|---|---|']
         for (p, tv, nm), ks in sorted(wider_names.items()):
             why = 'the table\'s value is not one of the plan\'s words; this is the widest of them' if tv not in strings.values(p) else 'wider in the real typeface'
-            if nm.endswith(' (N17)'): nm = nm[:-6]; why = 'N17 (a PROPOSAL of the lead): the longest value the plan can reach; the text file does not carry it yet'
             o.append(f'| `{{{p}}}` | `{tv}` | `{nm}` | {why} | ' + ', '.join(f'`{k}`' for k in ks) + ' |')
         o.append('')
     o += ['Where the words for each placeholder were read (`strings.values`):', '']
@@ -805,6 +835,9 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         grows = scales(st, el.get('scales'), el.get('fixed_size')); size = size_at(st, el['size'], s, element_scales=grows, shape=L.get('shape'))     # G2R-13 point 11
         kw = dict(weight=el.get('weight'), tracking_em=el.get('tracking_em')); lh = size * el.get('line_height', 1.2)
         nl = el.get('lines', 1); allowed = nl + (1 if (s > 1 and grows) else 0); wraps = nl > 1 or (s > 1 and grows)
+        if wraps and el.get('break') == 'sentence':          # P2-57: a notice's two lines break at a sentence end (PROPOSAL of the key's name: "break": "sentence")
+            sb = sentence_break(words, st, size, rw, **kw)
+            if sb: words = sb['glued']
         if wraps:
             # G2R-13 point 41: a centred paragraph keeps no last word alone (in force when rules.json says "pair_last_word": true, as the tool then draws it)
             lw = line_widths(words, st, size, rw, pair_last=pair and el.get('align', 'center') == 'center', **kw); used = len(lw); wide = max(lw) if lw else 0
@@ -820,6 +853,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
             return dict(file=path, element=who, at=s, what=what, words=words, style=st, size=round(size, 3), box=[x, y, w, h], room_w=round(rw, 2), room_h=round(rh, 2),
                         widest=round(wide, 2), lines_used=used, lines_allowed=allowed, grows=grows, why='; '.join(why) + note)
         return None
+    notes = []          # a pending key filled under a blank's old name (ruled by the lead, 1:17 AM MT, Dec 1: a note now, one line per file; it fails once the text file carries the key)
     for el, who in texts:
         if 'style' not in el or 'size' not in el or 'box' not in el:
             misses.append(dict(file=path, element=who, at=None, what='drawn', words=str(el.get('text', '')), why='words with no "style", "size" or "box"')); continue
@@ -829,6 +863,8 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         try:
             if key:
                 words = strings.fill(key, **(el.get('vars') or {}))
+                for old_, new_ in strings.old_names(key, el.get('vars') or {}):
+                    if (key, old_, new_) not in notes: notes.append((key, old_, new_))
                 if strings.used(key): long_words = widest_fill(key, el['style'], el['size'])[0]
                 if strings.get(key).get('kind') == 'rank_card': long_words = None
             elif 'name_id' in el: words = strings.names.name(el['name_id'])
@@ -877,14 +913,16 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     if not quiet:
         pc = lambda s: f'{s * 100:g}%'
         print(f'{path}: {len(texts)} texts at ' + ', '.join(pc(s) for s in scales_) + (f' (the file is laid out for {pc(float(own))})' if own and not text_scales else '')
-              + f': {len(misses)} miss{"es" if len(misses) != 1 else ""}' + (f', {len(warns)} to look at' if warns else ''))
+              + f': {len(misses)} miss{"es" if len(misses) != 1 else ""}' + (f', {len(warns)} to look at' if warns else '') + (f', {len(notes)} old blank name{"s" if len(notes) != 1 else ""}' if notes else ''))
+        for key_, old_, new_ in notes:
+            print(f'  NOTE: {path}: `{key_}` is filled with the old blank `{old_}=`; the new one is `{new_}=` ({strings.get(key_).get("pending") or strings.get(key_).get("new")}). It fills while the key is pending and fails once the text file carries it')
         for tag, lst in (('MISS', misses), ('LOOK', warns)):
             for m in lst:
                 at = f' at {pc(m["at"])}' if m.get('at') else ''; lv = ' with the longest values' if m['what'] == 'longest values' else ''
                 bx = f' box {[round(v, 2) for v in m["box"]]}, {m["style"]} {m["size"]:g}' + (' (grows)' if m['grows'] else ' (does not grow)') + ':' if 'box' in m else ':'
                 wd = f' "{m["words"]}"' if m.get('words') or 'box' in m else ''
                 print(f'  {tag}{at}{lv}: {m["element"]}:{wd}{bx} {m["why"]}')
-    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_)
+    return dict(file=path, texts=len(texts), misses=misses, warns=warns, scales=scales_, notes=notes)
 
 
 # ---------------------------------------------------------------------------------------------- --card-bodies

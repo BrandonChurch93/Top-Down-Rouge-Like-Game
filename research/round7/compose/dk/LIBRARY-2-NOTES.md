@@ -280,10 +280,40 @@ PROPOSALS of mine still in it, for the lead to rule (each also sits where it is 
 - The `tall` card's name column is centred at the well's right (the Level up writer reads `UI58-1_m1` and
   `UI58-2_m1` so, MEASURED by eye, its mail of 11:10 PM MT).
 
-Not in yet (the second step, after the stamp, with the Level up writer): the upright phone's two-column card
-(20 (b)), the tools in two rows of two with helper lines (20 (c)), the give-way order (20 (e)), one open card at
-125% and 150% (20 (f)), the sideways phone's rail and row (20 (g)). 17 (c)'s "the minus and plus boxes keep their
-size" is the tool's drawing: asked of `/root/compose_tool_builder`, Nov 30, 11:29 PM MT.
+The second step (stamped Dec 1; the fourth list of corrections, points 21 to 25, and the third list's 20 (b)
+to (g)). Built: the upright phone's two-column card (20 (b)); the sideways phone's row (20 (g)) and the bare
+head's `seal='fit'` and `counter_at='under'` for its rail; the hand shown one open (20 (f), 22 (c), (d)):
+`open=`, `w.choice_card_w`, `w.choice_pane`; the air under the riding badges (24 (c)); the wide and the tall
+tile (21, 25, by the tile form helper); the `tool` on `button.small` (23 (a)); one ink on parchment (24 (a));
+the state badge as a gold word on the dark plate (24 (b)).
+Left to the Level up writer, because one screen alone uses them: the tools in two rows of two and the rail's
+stack (20 (c), 22 (f)), the helper lines (22 (a)), the strip's give-way and the HUD band (22 (b), (d)), the
+computer's block (22 (e)), a tool's inside by state, its cap and its count (23 (b), (c)). 22 (g) (no HUD slot
+rows under the sideways Level up) is the HUD writer's.
+
+PROPOSALS of the second step (mine; for the lead to rule):
+
+- The air of 24 (c) is counted to the capitals of the name's first line, not to its line box, and to the kind
+  pill's top where the pill stands under the badges. Why: it is the gap the eye sees; counted to the line box
+  the card would be about 2 pt higher again for the same look.
+- The air is the first thing a hand gives up, before padding (the Level up writer reads the lead so too).
+- A tapped card laid alone, with no `badge_air`, takes 8.
+- The sideways row's well is `S.card_well` (56, the third list's 17 (d)); 20 (g) says 64. One named value per
+  shape; the lead says which.
+- A spent tool is `button.small` in iron, disabled, not `button.iron` disabled. The lead wrote "the spent state
+  stays as built"; built so, a rivet would come with the last charge and the word's room would be counted for a
+  plate it is not drawn on.
+- 24 (b) is built on the choice card (parchment). `w.card` on its dark frames, the tabs' New mark, and every
+  direct `w.badge(gold=True)` of a screen (the Store's New, the achievements' Done, the Evolution's own) keep
+  the gold face: the ruling's reason is the parchment. `w.badge(gold='word')` is there for a writer who is told
+  to follow.
+- The tones `dim` and `tag` on parchment now give the one ink, as `bold` does: a dimmed line on parchment is no
+  longer told by its colour. A writer that needs a line to read as off uses the card's or the row's `dimmed`
+  state.
+- The computer's `badge_air_min` is 3 px (2 pt as px).
+- In the two-column card the left column and the right column's words are centred up and down where the other
+  column rules; the foot stands at the card's foot.
+- A name on two lines keeps the pill's width free on both lines (so no word runs under the pill).
 
 Findings (MEASURED by me unless said):
 
@@ -293,4 +323,4 @@ Findings (MEASURED by me unless said):
   does not hold its words. The in-memory count does not see it where a writer's own box is the room; the lint does.
 
 STAND-INS (K): the counter pill and the section pill on `pill.dark`; the kind pill on the iron badge; a spent
-tool on `button.iron` disabled; the choice card's frame for the painted bevel; a tile's selected and locked marks.
+tool on `button.small` in iron, disabled; the choice card's frame for the painted bevel; a tile's selected and locked marks.

@@ -57,7 +57,7 @@ def plan():
         if l.startswith('## ') or l.startswith('### '): cur = l.lstrip('# ').strip()
         m = re.match(r'\| `([a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)` \|', l)
         if m: at[m.group(1)] = n; sec[m.group(1)] = cur
-    new = {r['key']: r for r in strings.ruled_new() if not r['in_file']}
+    new = {r['key']: r for r in strings.ruled_new() if not r['in_file'] and not r['row'].startswith('RULINGS-G2')}      # the keys of RULINGS-G2 Part 2 are in list/text_file_edits_g2.md (dk.tests.text_file_edits_g2)
     out = []
     for r in new.values():
         a = r['after']; hops = 0

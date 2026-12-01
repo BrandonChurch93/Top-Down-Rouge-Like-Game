@@ -40,6 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))                  # dk_compose/
 sys.path.insert(0, ROOT)
 from dk import measure, strings                                 # noqa: E402
 
+if hasattr(strings, 'set_pending'): strings.set_pending(False)      # the gate reads the text file as it stands: no ruling the file does not carry yet (N17, P2-54, P2-60)
 REPO = strings.REPO                                             # DK_REPO, else the repo this file lies in, else the workspace clone
 OUT = os.path.join(REPO, 'game-plan')
 MODEL = os.path.join(OUT, 'model')

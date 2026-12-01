@@ -507,3 +507,94 @@ md5: `rules.json` ea7ac22bb7bc7ff6ff0be92291201113.
   its list), `python3 proof/check_kg6.py` exit 0 (the stored pictures against the tool of now).
 - md5: `rules.json` 419a563dc3b2f70e0e1cdb585b91a1f0, `load_kit.py` 8e30641c9317c181aa91884cee18406d.
 
+### 12:22 AM MT, Dec 1: the cut corner, `cut` (ruling 25 (d); the lead's order of 11:54 PM, Nov 30); a sign Vollkorn lacks is named
+
+- 12:07:09 AM: `compose.py` moved in (md5 9842e2c31a4839d8709cea41d914fd2a; before: 85ff8dd164ab38ffb481b98b263c5815).
+  Two additions, nothing else draws differently (MEASURED before the move, on the scratch copy: `python3
+  proof/check_kg6.py --tool <the copy>` exit 0, 50 pictures, 0 differ).
+- `cut` on an element: the four corners of a rect cut at 45 degrees, that many pt in from each corner. For `fill`, for
+  `stroke` (inside the box; as thick across the cut as on the sides: the inner shape's cut is shorter by 0.586 of the
+  line), for `inner_shadow`, for a `picture`. More than half the shorter side is drawn as half. `radius` with `cut`: a
+  MISS, `corner: cut or radius, not both`; the cut is drawn. On an ellipse, ring or line, below 0, not a number, or on
+  an element with nothing to cut: exit 2. PROPOSAL of the tool builder: on an element with `cut` and `focus`, the
+  tool's focus ring is cut too (the same two lines at the same distances); without `cut` every ring is as it was.
+- MEASURED: `python3 proof/check_cut.py --old-tool <compose.py as it was>`, 37 lines, 0 not as it must be, 12:21 AM, on
+  upright phone (3 px to the pt) and computer, black on white. Fill at `cut` 1, 3, 8 on a box 60 by 40: ink 2398.00,
+  2382.01, 2272.02 pt2 (asked 2398, 2382, 2272: the box less 2 x cut x cut); every corner row 0.00 px off a straight
+  45 degree edge; no ink outside the box. A line of 1 and of 2 on each cut: 1.00 and 2.00 pt on the sides; across the
+  cut 0.99 and 1.99 on `cut` 3, 0.99 and 2.00 on `cut` 8 (computer: 1.01, 1.95, 1.03, 1.97 px). On `cut` 1 no row
+  crosses the cut alone; there the line's ink is counted against the outer shape less the inner (within 1 in 100).
+  The focus ring of a tile with `cut` 3: gold 3.00 and dark 1.00 on the side, 3.06 and 0.94 across the cut, its outer
+  edge 0.20 px off 45 degrees (the round ring of the same tile without `cut`: 9.20 px off). The measures file with
+  and without `cut`: the same (the lint's box). The tool before stops on the key (exit 2). The page: `out/proof/cut_upright_phone.webp`.
+- A sign that is not in its style's face is named in the measures' notes (G2R-13 point 6; the lead's word of 11:54 PM:
+  "The measures file names every sign that fell back"; it did not until now). `sign drawn in the fallback face` (Noto
+  Sans has it) and `LOOK: sign not in the face` (neither has it, or no fallback is set). Notes, not misses. Read from
+  the font files' tables. MEASURED: `python3 proof/check_signs.py --old-tool <compose.py as it was>`, 9 lines, 0 not as
+  it must be, 12:21 AM. Also MEASURED there: `game-plan/GAME-PLAN-text.md` holds 87 different signs and
+  `GAME-PLAN-catalogue.md` 80; none is missing from Vollkorn, so no word of the plan falls back today.
+- The whole proof set on this `compose.py`, one slot call, done 12:21:21 AM: `python3 proof/run_proofs.py` exit 0 (94
+  lines, 0 not as it must be; `check_cut.py` and `check_signs.py` are in its list), `python3 proof/check_kg6.py` exit 0
+  (50 pictures, 0 differ).
+- A fault of my gate, not of the tool: the first run of the two controls read the old tool from a scratch folder with
+  no `styles.json` beside it and stopped there (exit 2 for the wrong reason). Run again with the old tool beside the
+  styles: both controls as they must be.
+- Not done, told to the lead: a text under a `"dim": "panel"` layer is still measured for contrast through the layer
+  (`true` and `"play"` are not); the tool's focus ring on a part stays round.
+
+### 12:41 AM MT, Dec 1: what lies under `"dim": "panel"` is not live (a fault of the tool, found by the Level up writer)
+
+- The Level up writer MEASURED at 12:45 AM by its clock: `banish_confirm` exit 1 on all 24 pictures; the hand under the
+  Banish prompt was held to full contrast (3.74 and 3.4 against 4.5) and its cards as live (`touch rectangles overlap`).
+  The cause: `compose.py`'s list of dim layers, read by `under_dim` and `not_live`, named `true` and `"play"` and left
+  `"panel"` out when that word came in (11:14 PM, Nov 30). Not meant.
+- 12:41:12 AM: `compose.py` moved in (md5 e17c67668ab31e2f13fef6553b85ae7e; before: 9842e2c31a4839d8709cea41d914fd2a).
+  One line: every element with `"dim"` is a dim layer. Nothing draws differently.
+- MEASURED: `python3 proof/check_g13.py --old-tool <compose.py as it was>` exit 0, 29 lines (3 new). Under each of the
+  three layers, two buttons 5 pt apart, light words on a light ground and a later button lying over one of them: PASS,
+  the two buttons not live. The same page with no layer: MISS on contrast, gap and overlap. The same page under
+  `"panel"` on the tool as it was: MISS.
+- The whole proof set on this `compose.py`, one slot call, done 12:56:45 AM: `python3 proof/run_proofs.py` exit 0 (94
+  lines, 0 not as it must be), `python3 proof/check_kg6.py` exit 0 (50 pictures, 0 differ).
+
+### 1:27 AM MT, Dec 1: G2R-13 Part 2 (the lead's order of 1:13 AM and word of 1:15 AM): a part's cut ring, `"clip": "y"` and `"x"`, a turned text's fit, the outlined numeral, `ink`, `badge_gold`, the Pause box
+
+- 1:27:32 AM: moved in together: `compose.py` (md5 d6245e9fa08fa05369265657b9f8b439; before: e17c67668ab31e2f13fef6553b85ae7e),
+  `styles.json`, `rules.json` (md5 7a0b7cc15f84cb85c5024470a123230a), `SCHEMA.md`. 1:49:41 AM: `styles.json` once
+  more, one number (the outline's width, from the HUD writer's read; md5 7349f6d77ca181b409f5701d2f285a00).
+- Order 1: `cut` on a `part` cuts that part's focus ring and nothing else. Before, it stopped the tool (exit 2).
+- Order 2, `styles.json`: `ink` is `#070100` (was `#1c140c`); new style `badge_gold` (`#faf13e`, Bold, the drop of
+  `small_gold`); new style `hud_clock_outline` (treatment `outline`: the cream face, a dark outline 0.12 em in all,
+  `"halo": true`); new `dim_layer_victory` (black 50%; asked by the library builder for P2-14). The roles `lock` and
+  `call` need no new style (STATED by the library builder, 1:19 AM: they ride on `small`, `small_dim`, `item_name`,
+  `heading`).
+- Order 3, P2-52: `"clip": "y"` cuts a region at its top and foot only, `"x"` at its sides only; `true` unchanged.
+- Order 4, P2-56: a turned element is read by the upright box around its turned corners, as before. Mended: the fit of
+  a turned text (width, room, overflow, lines) is read with the turn taken off, and `words inside the piece they are
+  on` reads a turned piece (before, it skipped it).
+- P2-15, `hud 3` (2): the letters of a style whose treatment has `"halo": true` are read against their own outline and
+  what lies within `halo_min_em` (rules.json, 0.06) of the type size around them; the nearest tenth of that ground
+  counts. PROPOSAL of the tool builder (the floor 0.06 is a working value; the painted outline is 0.05 to 0.057 em
+  outside the letter, MEASURED by the HUD writer).
+- P2-44, `hud 7` pick (c): `rules.json` `pause_box` iPad `[950, 37, 64, 64]`, computer `[1825, 61, 76, 76]`;
+  `sizes.pause` 64 and 76. `proof/rules_proof.json` (the proofs' frozen sizes) is untouched.
+- MEASURED, each in a slot call, under nice:
+  - before the move, the scratch tool with the old colours and rules: `python3 proof/check_kg6.py --tool <scratch>`
+    exit 0, 50 pictures, 0 differ. So nothing that was drawn before is drawn otherwise by the new code.
+  - `python3 proof/check_p2.py --old-tool <compose.py as it was>` exit 0, 28 lines, 0 not as it must be
+    (`out/proof/P2.md`; run three times: on the scratch copy, live at 1:31 AM, live after the width at 1:50 AM).
+    The ring of `plate.row` with `cut` 3 meets its top 6.67 pt in (asked 7.10 within 0.5) and runs at 45 degrees, 0 px
+    off; without `cut` 7 px off; the page out of focus is the same px for px. Clip: ink 8400, 10000, 6000 pt2 for
+    `"y"`, `"x"`, `true` (the tool before: 6000 for `"y"`). Turned by 8 and by 20 degrees: the fit differs from flat
+    by 0.000; the tool before by 7.43, and it missed the turned piece. The clock on grass `#6f9440`: 15.61 to 1 on its
+    outline; plain cream 2.76 to 1 (MISS); a 0.03 em hairline 2.76 to 1 on the nearest tenth (MISS). `ink` drawn
+    rgb(7, 1, 0); `badge_gold` rgb(250, 241, 62); `"dim": "victory"` on white rgb(127, 127, 127). Pause at the new
+    box: no miss on the iPad and the computer; at the old box: `Pause at its box` and `drawn size` miss.
+  - the whole set on the live files, done 1:48:44 AM: `python3 proof/run_proofs.py` exit 0 (95 lines, 0 not as it
+    must be; `check_p2.py` is in the list). After the width: `python3 proof/check_g13.py` exit 0 (28 lines; the ink
+    line reads rgb(7, 1, 0)).
+  - `proof/check_kg6.py --remake` twice (1:30 and 1:54 AM): the stored pictures were made again, because the colours
+    changed and the proof does not compare pictures whose `styles.json` changed. So after the move it shows nothing
+    about the colours; the line above (before the move) is the one that counts.
+- Not done: a true-distance read of gap and overlap for a turned control (the lead's word: not asked for; a turned
+  control goes to the lead first). The outline's colour stays `#0c0906` (the HUD writer: within its read).

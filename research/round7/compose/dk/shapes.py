@@ -55,6 +55,38 @@ _SIZES = {
  'gold_strip_h':  (36, 36, 60, 82),       # the gold strip, the one strongest head of a screen; its word in `head` (G2R-13a point 8: 36 on the phones; iPad, computer PROPOSAL: 1.5 times `head`)
  'pip':           (8,   8,   10,  12),       # kit order, pips (6 to 10; 8 to 12; 10 to 16)
  'pip_l':         (14, 14, 21, 30),       # G2R-13 point 31: a pip where the rank is the thing read
+ 'pip_row':       (10, 10, 14, 20),       # G2R-13 Part 2, P2-55 (`upgrades UQ2`): a rank pip on a row, between the name and the price
+ 'pip_row_pitch': (14, 14, 20, 28),       # the same: from one row pip to the next
+ # ---- G2R-13 Part 2: the named values of P2-8, P2-16, P2-22, P2-32, P2-43, P2-47 and P2-55. 0: the shape has no such value (see the note).
+ 'hud_slot':      (24, 28, 44, 72),       # P2-8 (`hud 6`): a slot of the HUD, two rows of six on every shape
+ 'resume_tile':   (48, 58, 72, 108),      # P2-8 (`title 14`): the Resume panel's named tile
+ 'side_lost_w':   (0, 269, 348, 668),     # P2-16, S7: the side panel of Controller lost (upright: the panel stands at the foot, as wide as the box gives)
+ 'side_fallen_w': (0, 309, 400, 718),     # P2-16: the side panel of FALLEN, as painted, its inner edge 1 L clear of the rider's ring
+ 'equip_w':       (139, 0, 0, 0),         # P2-22: `EQUIP` at a foot bar's trailing end on the upright phone, as painted; the other shapes: w.equip_w(S, word)
+ 'boss_bar_h':    (16, 16, 24, 38),       # P2-32: the boss's bar
+ 'boss_bar_w':    (0, 296, 400, 625),     # P2-32: its length (upright: from the slots to S.boss_bar_x1)
+ 'boss_bar_x1':   (377, 0, 0, 0),         # P2-32: the bar's right end on the upright phone
+ 'supplies_well': (96, 84, 132, 156),     # P2-43: the Supplies hand's well, 1.5 times that shape's card_well
+ 'loadout_preview_min': (120, 120, 120, 120),   # P2-47: the Loadout's preview is never under this. The ruling gives one number; taken for every shape as written
+ 'loadout_preview': (150, 150, 150, 150),       # P2-47: the preview's height where the column scrolls under it (the height `m2` paints). One number in the ruling
+ 'gold_block_h':  (48, 45, 69, 88),       # P2-55 (`chest 9`): the gold block of the chest, Victory and Defeat: 0.86 of the `main` beside it
+ 'hero_start_w':    (308, 235, 311, 530),  # SHARED S1: the Land view's START, as wide as painted (STATED by its writer)
+ 'hero_title_w':  (331, 303, 0, 0),         # SHARED S1: the Title's RIDE and MAIN MENU (STATED by the Title writer; no painting for the iPad and the computer: its column's width there)
+ 'hero_continue_w': (353, 318, 457, 713),  # SHARED S1: the Ending's CONTINUE
+ 'lettering_title_w': (335, 305, 630, 720),  # SHARED S2: the DUSK KNIGHT lettering on the Title, laid by its width (MEASURED by the menus_a drafter)
+ 'lettering_main_w':  (312, 256, 466, 573),
+ 'lettering_main_card_w': (0, 218, 0, 0),    # P2-45: on the sideways Main beside a Resume card, the word alone (STATED by the Title writer)
+ 'action_col_w':  (343, 306, 456, 796),     # the Title's and the Main menu's column of actions, the painted stack (STATED by the Title writer)  # SHARED S2: on the Main menu (MEASURED by the Title writer)
+ 'knight_marker_h': (68, 68, 100, 116),    # SHARED S4: the knight marker, one height on the Land view and the World map
+ 'node_seal':     (52, 56, 92, 128),       # `land_view 1` (menus_b.md line 91): a level's seal across; its number in `number_l`
+ 'buy_tile':      (94, 94, 120, 160),      # `store 7`: the Buy prompt's picture tile on `well.art` (STATED by the Store writer)
+ 'prompt_plain_w': (0, 530, 770, 1016),    # SHARED S7: a plain confirm or notice is as wide as its longest line asks, up to this; upright the full column
+ 'prompt_buy_w':   (0, 470, 635, 1060),    # SHARED S7: the Buy prompt
+ 'prompt_refund_w': (0, 0, 467, 1000),     # SHARED S7: the Refund prompt (the sideways phone is not named)
+ 'pause_h':       (0, 0, 0, 820),          # SHARED S7: Pause's height on the computer
+ 'outfitter_preview_h': (190, 0, 0, 0),    # P2-49: the Outfitter's preview on the upright phone
+ 'pause_w':       (0, 0, 788, 1180),       # SHARED S7: Pause on the iPad and the computer (820 px high there); the left column two fifths
+ 'cap_slot_h':    (29, 29, 29, 43),       # P2-55 (`remap_keys 12`): the key cap inside a slot (48 pt, 72 px), its letters in `small`. The iPad's is the phones' (the ruling names 29 pt and 43 px)
  'card_well':     (64,  56,  88,  104),      # PROPOSAL (w): the picture's well on a choice card (MEASURED by the run measurer on the painted Level up: 64.6 by 62.7 pt on the upright phone)
  'foot_art':      (16,  16,  22,  30),       # PROPOSAL (w): a small picture before a card's foot line (painted: about 16 pt beside a line of 12)
  'cap_h':         (24,  24,  28,  34),       # kit order, key and controller caps (20 to 28; 24 to 32; 24 to 40)
@@ -87,6 +119,8 @@ _SIZES = {
  'ribbon_h':      (36,  36,  36,  50),       # RULINGS-3 F12, LR-U18: ribbon.caption, at least; it grows with its words
  'tab_pad':       (16,  16,  16,  23),       # RULINGS-5 L15 (1): from a tab's left and right edges to its label, at least
  'card_floor':    (8,   8,   10,  14),       # RULINGS-G2 G2R-9 (1): a card's inset before the real pieces; the frame rule never gives less
+ 'badge_air':     (8,   8,   8,   11),       # RULINGS-G2, fourth corrections list 24 (c) (the lead, 11:54 PM MT Nov 30): from the riding badges' feet to the name, where the hand holds with it
+ 'badge_air_min': (2,   2,   2,   3),        # the same: else this. It is the first thing a hand gives up. Computer: PROPOSAL (2 pt as px)
  'pad_min':       (8,   8,   8,   11),       # RULINGS-3 T1 (3): padding is given up down to this
  'art_min':       (48,  48,  48,  67),       # RULINGS-3 T1 (3): then a card's picture down to this
  'stat_h':        (56,  48,  60,  84),       # plate.stat. Upright and iPad MEASURED by the pilot; sideways kit order; computer iPad times 1.40
@@ -117,9 +151,11 @@ _TYPE = {
  'head':      (24, 24, 40, 55),   # a detail's name, a box's own title, a total
  'section':   (16, 16, 26, 39),   # a section head (w.section_head: pill or rules)
  'name_l':        (21, 21, 30, 42),   # the name on a choice card
+ 'call':          (21, 21, 30, 55),   # G2R-13 Part 2, P2-7: a short call to the player on the field (the boss warning's name, `Hold to ride`): `name_l` on three shapes, `head`'s cell on the computer
  'name':          (16, 16, 22, 42),       # a name, on up to two lines (LR316; G2R-13a point 4: one name size, no name is shrunk to its cell)
  'label':     (20, 20, 26, 32),   # a row's label
  'body':          (16, 16, 20, 30),       # running text, a line of facts; in Bold a prompt's lines (G2R-13a point 7)
+ 'lock':          (16, 16, 20, 30),   # G2R-13 Part 2, P2-3: the pair of lines that says how a locked thing is won (the cells of `body`), Bold
  'small':     (14, 14, 18, 26),   # stat lines, helper lines
  'fine':          (12, 12, 16, 26),   # a foot line, a badge's word
  'number':    (18, 18, 24, 38),   # a number that is read (price, count, time)
@@ -143,6 +179,8 @@ _TYPE = {
  'hud':       (14, 14, 18, 26),   # PROPOSAL of the HUD's writer (Nov 30, 12:44 PM): the level word, health, gold, kills. Vollkorn Bold
  'hud_clock': (22, 22, 28, 40),   # PROPOSAL of the HUD's writer: the run clock. Vollkorn Bold
  'hud_name':  (14, 14, 16, 26),   # PROPOSAL of the HUD's writer: the boss's name on its plate, the phase tag. Vollkorn Bold
+ 'boss_name': (16, 16, 22, 34),   # SHARED S5, P2-32: the boss's name on its plate: the cells of `value`, gold, Bold, and it does not grow (LR327 (1)). PROPOSAL: a role of its own, so no module passes a flag
+ 'boss_tag':  (16, 16, 26, 32),   # the tags under the boss's bar: the cells of `section_pill`, fixed (LR327 (1)). PROPOSAL as above
  'hud_tag':   (12, 12, 12, 26),   # PROPOSAL of the HUD's writer: READY over a slot, the +{n} after the level word
 }
 
@@ -150,7 +188,52 @@ _TYPE = {
 # header titles, the title lettering, the HUD. A badge grows, and its plate with it (RULINGS-5 L2). `mark`: SCHEMA.md section 2.2 (words that are part of a picture).
 # Ruled as proposed (RULINGS-5 L2): `head` is fixed (panel and prompt titles are set in capitals, as header titles);
 # `chip`, `value`, `heading`, `count`, `number` and a section strip's `label` grow (mixed case, or a value).
-FIXED = ('display', 'display2', 'title', 'head', 'number_l', 'button', 'button2', 'button_s', 'tab', 'tool', 'mark', 'hud', 'hud_clock', 'hud_name', 'hud_tag')       # ruled: RULINGS-5 L2 (a badge grows)
+VICTORY_DIM = 0.50              # G2R-13 Part 2, P2-14: Victory's ground is the field, sharp, under black of about 50%; no HUD
+PAUSE_LEFT = 0.40               # SHARED S7: of Pause's width on the iPad and the computer the left column takes two fifths
+SEAL_LAP = 0.40                 # P2-9: of a seal that laps a plate's top edge this share stands above the edge (CREST_LAP is the same number)
+PAINTED = {
+ # name: (upright, sideways, iPad, computer px)   who read it, on what
+ 'boss_plate_h':     (25, 25, 36, 53),         # the boss's name plate with one line. Boss writer: UI57-4_m2 raw.tsv row 505, UI57-2_m2 row 496, UI57-1_m2 table row 176
+ 'stat_plate_w':     (106, 164, 235.5, 361),   # Victory's stat plate. Results writer: UI62-1 (MEASURES.md line 19), UI66-3_m4_c raw.tsv 75, UI66-2_m4_c raw.tsv 269, UI66-1_m4 table 149
+ 'stat_plate_h':     (49, 33, 56, 88),
+ 'defeat_stat_w':    (0, 0, 0, 466),           # Defeat's column of three on the computer. Results writer: UI63-1_m3 table.md line 44
+ 'defeat_stat_h':    (0, 0, 0, 62),
+ 'victory_ribbon_w': (232, 135, 194.5, 233),   # the red ribbon under VICTORY. Results writer: upright by eye (one part in ten), raw.tsv 73, 267, table.md 142
+ 'victory_ribbon_h': (55, 33, 75, 86),
+ # the evolution (`evolution O11`). Evolve writer, about 5 pt error; sheets in out/evolution/look/DIFF.md, section "P2-31"
+ 'evolve_part_w':    (148, 154, 227, 379),     # a part card; UI59-3_m1_c and m2 take 2, UI59-4_m2 take 2, UI59-2_m2, UI59-1_m2 take 2
+ 'evolve_part_well': (108, 120, 190, 310),     # the picture's height on it
+ 'evolve_reveal_w':  (298, 215, 370, 600),     # the new card, moment 3; UI59-3_m3 take 2, UI59-4_m3 take 2, UI59-2_m3 take 2, UI59-1_m3
+ 'evolve_reveal_well': (196, 130, 215, 320),
+ 'evolve_rest_w':    (311, 520, 329, 525),     # the card at rest, moment 4; the sideways 520 is the writer's PROPOSAL (no painting)
+ 'evolve_rest_well': (150, 0, 140, 180),
+ 'evolve_part_seal': (20, 21, 28, 39),         # the wax seal on a part card's top edge: half the small head seal
+ 'evolve_choice_w':  (361, 520, 413, 612),     # one offer card; UI84-3, -2, -1; the sideways is the writer's PROPOSAL
+ 'evolve_choice_w2': (361, 363, 361, 563),     # each of two offer cards
+ 'evolve_tilt':      (8, 8, 8, 8),             # degrees: the two parts, away from each other
+ 'evolve_tilt_new':  (5, 5, 5, 5),             # degrees: the new card, moment 3
+ # the chest (`chest 5`, `chest 12`). Chest writer, out/chest/look/DIFF.md, section "Part 2: named values"; by eye (about 5 pt, 15 px) unless it says measurer
+ 'chest_card_w':     (130.5, 122, 194, 314),   # the summary card; UI22 m6; upright by the measurer
+ 'chest_card_gap':   (12, 17, 32, 43),         # between cards; upright ruled (P2-21)
+ 'chest_cards_top':  (229, 137, 248, 390),     # y of the cards' top edge
+ 'chest_w':          (174.5, 172, 214, 430),   # the chest's body; upright by the measurer
+ 'chest_foot':       (724, 375, 682, 942),     # y of the chest's foot; upright by the measurer
+ 'chest_lock_tile':  (90, 80, 131, 200),       # a lock-in tile, square; ruled `chest 12`
+ 'chest_lock_gap':   (14, 30, 42, 85),
+ 'chest_lock_rise':  (14, 10, 10, 10),         # the middle tile stands higher
+ 'chest_lock_foot':  (543, 239, 438, 634),     # y of the outer tiles' foot
+ 'chest_fan_turn':   (8, 8, 8, 8),             # degrees: the fan's outer items, outward
+ 'chest_fan_item':   (149, 93, 150, 248),      # an item's longer side in the fan
+ 'chest_peak_w':     (129, 122, 194, 314),     # the peak's one card; UI23 m1
+ 'chest_peak_w3':    (120.5, 111, 193, 290),   # each of three; UI23 m2
+ 'chest_peak_w5':    (100, 100, 153, 280),     # each of five; UI23 m3
+ 'resume_card_art_w': (118, 88, 150, 210),     # the Resume card's picture (`title 7`). Title writer, its DIFF.md
+ 'resume_card_art_h': (97, 56, 106, 154),
+ 'lost_w_large':     (0, 309, 0, 0),           # Controller lost on the sideways phone at Text size 125% and 150% (`pause 10`). Pause writer, PROPOSAL of its: the same part's painted FALLEN width (R6 UI65-4 m1 take 2); out/controller_lost/look/DIFF.md
+}
+#                    # P2-31: sizes a block left to the painted figure. name: (upright, sideways, iPad, computer), read off the painting by the screen's
+                                # writer with the measurer's table, written in its DIFF.md with the sheet, and asked of the library builder; never typed in a module
+FIXED = ('display', 'display2', 'title', 'head', 'number_l', 'button', 'button2', 'button_s', 'tab', 'tool', 'mark', 'hud', 'hud_clock', 'hud_name', 'hud_tag', 'boss_name', 'boss_tag')       # ruled: RULINGS-5 L2 (a badge grows)
 
 # ---- buttons: kinds, plates and words (RULINGS-G2 G2R-13 Part 1 point 13). (plate height, word size) per shape,
 #      pt (computer px), with the corrections of 10:27 PM (the sideways iron plates are 52: LR223 (3)). The phones' plates are LR223's and LR240's; the iPad's and computer's the painted ones.
@@ -244,6 +327,11 @@ class Shape:
     def shows_focus(self):
         """True when a focus ring and key or controller caps are drawn: the device last used is not touch."""
         return self.device != 'touch'
+
+    def painted(self, name):
+        """A size read off the painting by a screen's writer and named here (G2R-13 Part 2, P2-31)."""
+        if name not in PAINTED: raise ValueError(f'no painted value {name!r} is named yet: its writer reads it off the painting, writes it in its DIFF.md and asks the library builder (P2-31). Named: {sorted(PAINTED)}')
+        return PAINTED[name][self.i]
 
     def pt(self, v):
         """A size the plan gives in pt for touch shapes, as this shape draws it (times 1.40 on the computer)."""

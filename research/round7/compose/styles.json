@@ -172,6 +172,16 @@
    "font": "display",
    "weight": 600,
    "treatment": "ink"
+  },
+  "badge_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "badge_gold"
+  },
+  "hud_clock_outline": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "outline"
   }
  },
  "treatments": {
@@ -243,7 +253,8 @@
    "shadow": "0 1px 1px #000"
   },
   "ink": {
-   "color": "#1c140c"
+   "color": "#070100",
+   "_note": "Dec 1, 2026 (G2R-13 Part 2, order 2; asked by the layout library builder 12:02 AM MT): the paintings' ink is (4,0,0) to (7,1,0) (MEASURED by the lead). Was #1c140c."
   },
   "ink_soft": {
    "color": "#4a3018"
@@ -266,6 +277,21 @@
    "edge": "#ffffff",
    "edge_dy_em": -0.022,
    "fill": "linear-gradient(180deg,#ffffff 20%,#ffffff 60%,#f1ece2 95%)"
+  },
+  "badge_gold": {
+   "color": "#faf13e",
+   "shadow": "0 1px 1px #000",
+   "_note": "Dec 1, 2026: the painted gold word on a dark badge. The Level up writer MEASURED `Mutation` (251,240,62) and `Evolve Ready` (249,242,62); this is the middle."
+  },
+  "outline": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.12,
+   "base_dy_em": 0,
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)",
+   "halo": true,
+   "_note": "Dec 1, 2026 (P2-15, hud 3): cream numerals with a dark outline all round and no plate. \"halo\": the outline is the letters' own ground for the contrast check (rules.json halo_min_em). Width: 0.12 em in all, 0.06 em outside the letter (the HUD writer MEASURED 0.05 to 0.057 em outside on UI57-4_m2, UI57-2_m2, UI57-1_m2, 1:44 AM MT; its PROPOSAL 0.12). Colour: the cream treatment's base, #0c0906 (the HUD writer MEASURED the painted dark at a median of #130e00, core about #050200)."
   }
  },
  "effects": {
@@ -377,6 +403,11 @@
  "dim_layer_panel": {
   "color": "rgba(0,0,0,.45)",
   "blur": 0
+ },
+ "dim_layer_victory": {
+  "color": "rgba(0,0,0,.5)",
+  "blur": 0,
+  "_note": "P2-14 (victory_dim): Victory's ground, the field sharp under black of about 50%."
  },
  "scrollbar": {
   "track": "rgba(6,5,3,.88)",

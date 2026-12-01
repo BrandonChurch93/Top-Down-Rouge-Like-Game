@@ -1,6 +1,6 @@
 # dk: the layout library
 
-Owner: `/root/layout_library_builder`. Version: Nov 30, 11:42 PM MT (RULINGS-G2 G2R-13 Part 1, its corrections and G2R-13a are in: section 0. G2R-5 to G2R-7, G2R-9, G2R-10: section 7a).
+Owner: `/root/layout_library_builder`. Version: Dec 1, 1:35 AM MT (RULINGS-G2 G2R-13 Part 1, its corrections and G2R-13a are in: section 0. Part 2, the early release: section 0a. G2R-5 to G2R-7, G2R-9, G2R-10: section 7a).
 Read this, then read `screens/_example_pause.py` and
 `screens/_example_store.py` top to bottom. That is the ten minutes. `screens/_example_parts.py` is a test bed, not
 a screen: copy from it the calls for settings rows, choice cards, the Resume panel, nodes, the caption ribbon,
@@ -11,12 +11,12 @@ You write one file, `screens/<module>.py`. It says what is on the screen and in 
 sizes, the type, the header, the dock and the panels, so two writers' screens look like one game. The tool
 (`compose.py`, `SCHEMA.md`) draws the layout and checks it.
 
-## 0. The look: RULINGS-G2 G2R-13 Part 1, its corrections and G2R-13a (stamped Nov 30, 11:42 PM MT)
+## 0. The look: RULINGS-G2 G2R-13 Part 1, its corrections and G2R-13a (stamped Dec 1, 1:35 AM MT)
 
 Read this section before any other. Where an older section below says another number or another form, this
 section stands; the older lines are being brought in line. Every number here is the lead's (`g2/RULINGS-G2.md`,
-G2R-13 Part 1 at its points 7 to 45, the three lists of corrections under it (the third: points 17 to 20,
-lines 366 to 396), G2R-13a) unless it says PROPOSAL.
+G2R-13 Part 1 at its points 7 to 45, the four lists of corrections under it (the third: points 17 to 20,
+lines 366 to 396; the fourth: points 21 to 25, from line 398, with the lead's mails of 11:54 and 11:58 PM MT), G2R-13a) unless it says PROPOSAL.
 `python3 -m dk.shapes` prints every named size from the code.
 
 Type (pt; the computer in px). A text takes a role, never a size. Every word is Vollkorn (point 6); the faces
@@ -30,9 +30,11 @@ are the tool's (`styles.json`), not the library's.
 | `head` | 24 | 24 | 40 | 55 | no |
 | `section` | 16 | 16 | 26 | 39 | yes |
 | `name_l` | 21 | 21 | 30 | 42 | yes |
+| `call` | 21 | 21 | 30 | 55 | yes |
 | `name` | 16 | 16 | 22 | 42 | yes |
 | `label` | 20 | 20 | 26 | 32 | yes |
 | `body` | 16 | 16 | 20 | 30 | yes |
+| `lock` | 16 | 16 | 20 | 30 | yes |
 | `small` | 14 | 14 | 18 | 26 | yes |
 | `fine` | 12 | 12 | 16 | 26 | yes |
 | `number` | 18 | 18 | 24 | 38 | yes |
@@ -53,6 +55,8 @@ are the tool's (`styles.json`), not the library's.
 | `hud` | 14 | 14 | 18 | 26 | no |
 | `hud_clock` | 22 | 22 | 28 | 40 | no |
 | `hud_name` | 14 | 14 | 16 | 26 | no |
+| `boss_name` | 16 | 16 | 22 | 34 | no |
+| `boss_tag` | 16 | 16 | 26 | 32 | no |
 | `hud_tag` | 12 | 12 | 12 | 26 | no |
 
 - `name_s` is gone: a name is `name`, on up to two lines (G2R-13a). `section` and `section_pill` are the section
@@ -93,11 +97,18 @@ Buttons (plate height / word size). No writer passes a size.
 | `chip` | 40 / 18 | 40 / 18 | 52 / 26 | 52 / 28 |
 
 - `w.button(S, box, words, kind, icon=, state=, focus=, gold=, helper=)`. `warn` and `danger` are `second`'s plate
-  and word. `second2` takes `helper=` (a line in `fine` under the word); its word is `second`'s size (third list, 17 (d)). `tool`
-  takes `gold=True` while a charge is left and `state='spent'` when none is (STAND-IN: `button.iron`, disabled).
+  and word. `second2` takes `helper=` (a line in `fine` under the word) and `gold=True` (section 0a); its word is `second`'s size (third list, 17 (d)).
+- `tool` (fourth list, 23 (a)): the kit's `button.small` at `S.tool_h`, with no rivets: iron, `gold=True` while a
+  charge is left, `state='spent'` when none is (STAND-IN and PROPOSAL: `button.small` in iron, disabled, so no
+  rivet comes with the last charge). Its run is read from band to band: `w.button_room(S, 'tool', width)` is the
+  width less `w.frame_in(S, 'button.small')` at each end (8 pt; 11 px on the computer), icon or not. No tool has
+  a seat: `w.plate_seat` and its two helpers answer None for it (G2R-10 points 5 and 7 fell). 23 (b), (c): a
+  tool is planned for its widest state and laid for the state it is in (touch: icon, word, count on one line;
+  a cap shown: the cap at the trailing end, the icon first to go, then the word's step). The cap and the count
+  are the screen's own, so that laying is the Level up writer's until a second screen needs it.
 - A word is set at its kind's size, scaled with the plate where its height is another, and steps down 1.0, 0.85,
   0.72, 0.61, never under `S.label_floor` (15, 15, 18 pt; 26 px on the computer). Its room is from rivet to rivet,
-  half of `S.pad_s` clear of each; an icon keeps the whole `S.pad_s` (point 15).
+  half of `S.pad_s` clear of each; an icon keeps the whole `S.pad_s` (point 15). `small` and `tool` have no rivets.
 - One group, one size (point 16): `w.buttons_step(S, rows)` gives the step ('icons', 'words', 'stack') and `.i`,
   the step of the ladder the group stands at. The words step down to 0.72 with the icons on; the icons go only
   after that (correction 15). Equal widths come first where that costs one step or less
@@ -133,12 +144,28 @@ Sizes that moved or are new:
 | `slot_min` | 24 | 24 | 32 | 40 |
 | `card_well` | 64 | 56 | 88 | 104 |
 | `card_band` | 6 | 6 | 8 | 12 |
+| `badge_air` | 8 | 8 | 8 | 11 |
+| `badge_air_min` | 2 | 2 | 2 | 3 |
 | `foot_art` | 16 | 16 | 22 | 30 |
 | `row_h` | 52 | 52 | 62 | 73 |
 | `label_floor` | 15 | 15 | 18 | 26 |
 
 Ruled as named values by the third list, 17 (d): `title_plate_s_h`, `gold_strip_h`, `badge_h` on the computer,
 `card_well`. `card_band` is point 20 (a) (the iPad's and the computer's are the lead's working numbers).
+`badge_air` and `badge_air_min` are the fourth list's 24 (c) (the lead's mail of 11:54 PM MT, Nov 30); the
+computer's 3 px is a PROPOSAL.
+
+Ink (fourth list, 24 (a)): on parchment every word is the one near-black ink, Bold, with no letter spacing
+(`ink_text`): the tones `bold`, `tag` and `dim` are kept as names and give that ink; `danger` and `good` keep
+theirs. The brown `ink_tag` is left to the word on a gold-faced badge. The ink's colour is the tool's key
+(`styles.json`, treatment `ink`).
+
+Badges (24 (b)): `w.badge(S, box, words, gold=, icon=)`. `gold=False`: the dark plate with a cream word (a
+kind). `gold='word'`: the dark plate with the word in gold, an icon before it where it has one (a state on
+parchment: Mutation, Evolve Ready, New). `gold=True`: the gold face with a dark word (`Evolution`; a mark on a
+dark ground, as the Store's and a tab's New). In a choice card's `badges=` a state is `(words, True)` or
+`(words, True, icon)` and is drawn the first way; `(words, 'face')` is the gold face. PROPOSAL: the look
+follows the ground, so `w.card` on its dark frames and a direct `w.badge(gold=True)` are unchanged.
 PROPOSALS of mine (the ruling is silent): `foot_art`, `slot_min`.
 
 The one head part (points 8, 17 to 22): `w.head(S, box, words, form=, small=, seal=, rule=, counter=, among=,
@@ -152,6 +179,10 @@ tone=, word2=)`; ask `w.head_h(S, width, words, ...)` first (`.h` under the top 
   title, within, crest=, counter=, small=, short=, among=)`; the counter is a pill at the plate's right end.
   `chrome.title_banner_h(S, title=, width=, small=, counter=, among=)`.
 - `form='bare'`: the word on its line, the seal alone at its left, the counter at its right (a band).
+  `seal='fit'`: the seal only where the width holds it beside the word at the word's best size; `counter_at=
+  'under'`: the counter pill under the word (the sideways Level up's rail, third list 20 (g)). `head_h` gives
+  `.seal` (whether it stands). A word on two lines takes the whole room of the head: its box is not shrunk to
+  the wrapped word (MEASURED by me, 12:06 AM MT, Dec 1: a rail 144 wide, `run.card.pick_hold`, two lines at 24).
 - `small=True`: the small seal and `display2`. `word2=True`: `display2` under the full seal (a prompt's title).
 - `chrome.panel_width(S, head, small=, word2=, among=, least=)`: the width a centred panel takes for its head (the
   first of 361, 420, 480, 560, 640 pt at which the word stands at the best size the design box gives it;
@@ -168,7 +199,7 @@ painted without a bar). Read `.body` for where the view starts, never `S.header_
 starts at y 152 on the upright phone, 72 sideways, 150 on the iPad, 187 on the computer.
 
 The dim layer (points 34, 35, correction 16), no blur anywhere: `w.dim(S, over, box=)` with `over` `'menu'`
-(black 60%), `'play'` (75%, over live play), `'panel'` (45%, a prompt's own layer over a run panel).
+(black 60%), `'play'` (75%, over live play), `'panel'` (45%, a prompt's own layer over a run panel). `'victory'`: section 0a.
 `chrome.hud(S, state, dim='play')` lays the field, the dim, then the HUD's readouts above it: lay no dim of your
 own then. `chrome.modal(..., over=)`, `chrome.prompt(..., over=)`; `chrome.side_panel(dim='full')` is the play dim.
 
@@ -192,34 +223,85 @@ pass `rows=` to both `tabs_h()` and `tabs()`. Named so far by the lead: the upri
 rows of three, the Outfitter two rows on every shape, the upright Codex one. `.step`, `.mode`, `.size`,
 `.lines`, `.cells`.
 
-Picture tiles (point 29 and the third list, point 19; built by the tile form helper, `dk/tiles.py`):
-`w.tile_grid(S, width, n, cols= or least=/most=, names=, lines=, name_at='under'|'right', ground=, tapped=)`
-gives a grid: cut the room with its `.height`, lay with `.cells(box)` and `.tile(cell, art, name=, lines=,
-selected=, focus=, locked=)`. `w.tile` for one. Every name in `name` on up to two lines, one room for all.
-`name_at` is yours to say, once for the grid, and is needed with words: `'under'` (under the picture, inside the
-rim) or `'right'` (at the picture's right on a wide tile); the library does not guess it, and with words inside
-the rim the picture keeps half the room or more, else the grid gives up a column. The padlock stands at the
-centre of the foot on every tile, 0.18 of the tile's short side high, never under 12 pt. `ground='dim'`: black
-25% over a locked tile's ground, never on the picture; off unless your painting shows it. `w.tile_cell` is gone.
+Picture tiles (point 29, the third list's point 19, the fourth list's points 21 and 25; built by the tile form
+helper, `dk/tiles.py`): `w.tile_grid(S, width, n, cols= or least=/most=, names=, lines=, name_at='under'|'right',
+tall=, high=, foot=, foot_w=, ground=, tapped=)` gives a grid: cut the room with its `.height`, lay with `.cells(box)` and
+`.tile(cell, art, name=, lines=, selected=, focus=, locked=)`. `w.tile` for one. Every name in `name` on up to
+two lines, one room for all. `name_at` is yours to say, once for the grid, and is needed with words; the library
+does not guess it.
+- `'under'`: the words under the picture, inside the rim; the picture keeps half the room or more, else the grid
+  gives up a column (19 (d)).
+- `'right'`: the wide tile (point 21): the picture a square as high as the tile inside its rim, at the leading
+  edge; the words centred in the rest. As high as its words and never under `S.row_min` where it is tapped: at
+  that floor 52 high with a 47 pt picture on the phones and the iPad, 73 with 66 on the computer (MEASURED by
+  the helper). STAND-IN: rim and ground drawn by code in the colours MEASURED on `well.art` (#585051, #272221),
+  the chosen tile's gold line 2 pt; `card.frame.dark` is not used for a tile.
+- `'under'` with `tall=True`: the tall tile (point 25): picture over name over a line, all inside the rim, the
+  wide tile's rim and ground; the picture's room is set by the tile's width and the well's proportion; one
+  height for the grid, the tallest tile's (`high=` raises it, never lowers it); `foot=` keeps room under the
+  words for a thing of the screen's own (the tile's `.foot`). A tall grid never takes fewer columns: where a
+  single word of a name or a line does not hold in the tile's width the plan comes back as wide tiles in two
+  columns, or one (`plan.tall` False, `plan.fell` says why); with `foot=` it falls to ONE column of wide tiles
+  and needs `foot_w=` for that. Where every word holds and a name or a line needs more lines than it may take,
+  the grid stops with a sentence (25 (f)).
+- A button on the one-column wide tile (25 (e)): `name_at='right'`, `cols=1`, `foot=`, `foot_w=`: along the
+  tile the picture, the name, every other line (the price) in a column of its own, then a room `foot_w` wide at
+  the trailing end, as high as the tile inside its rim and never under `S.row_min`; the tile's `.foot` is that
+  room and the screen lays its button in it. In two columns a wide tile takes no button (it stops). The plan
+  gives `.foot_h`, `.foot_w` and `.side_w` (the width of the lines' column, one for the grid); a single
+  `tiles.tile(...)` takes `foot_w=` and `side_w=` the same way (`side_w` left out: what its own lines need).
+- The code-drawn tiles (wide and tall), the chosen tile's gold line and the ground dim have a cut corner of 3 pt
+  (`cut`, `corner(S)` in `dk/tiles.py`, version 7; 25 (d)); none carries `radius`. The tile on `well.art` (a
+  part) keeps its focus ring as it was. `radius` and `cut` on one element is a MISS of the tool: write one.
+- The padlock stands at the centre of the foot on every tile, 0.18 of the tile's short side high, never under
+  12 pt. `ground='dim'`: black 25% over a locked tile's ground, never on the picture; off unless your painting
+  shows it. `w.tile_cell` is gone.
 
-The choice card of a run (point 28, correction 14): `w.choice_card(S, box, name=, art=, kind=, rank=,
-rank_words=, stats=, desc=, foot=, badges=, form=, frame=, among=)`, `w.choice_card_h`, `w.choice_in`,
-`w.choice_form(S)`: `'across'` on the upright phone (the name across the room beside the well, the kind pill at
-that line's right end), `'columns'` elsewhere, `'tall'` asked for cards side by side (the well at the left, the
-name's column at its right, the stat lines under a hairline). Every Card Frame on a choice card is drawn with a band of
-`S.card_band` (6 pt on the phones, 8 on the iPad, 12 px on the computer; third list, 20 (a)): the library writes
-the element's `slice_pt`, the piece's own slice scaled, so a bought frame never changes a card's size. The words
-stand `choice_in` inside the edge: on the phones 10 at the sides, 8 at top and foot. STAND-IN: the kit frame for
-the painted bevel. NOT IN YET (second step, with the Level up writer; only the Level up, Evolve and Chest
-modules re-run for it): the upright phone's two columns (20 (b)), the sideways phone's row and rail (20 (g)),
-one open card at 125% and 150% (20 (f)).
+The choice card of a run (point 28, correction 14, the third list's point 20, the fourth's points 22 and 24):
+`w.choice_card(S, box, name=, art=, kind=, rank=, rank_words=, stats=, desc=, foot=, badges=, form=, open=,
+badge_air=, frame=, among=, corner_w=)`, `w.choice_card_h` (`.h`, `.over`, `.top_h`), `w.choice_in`.
+One form for every card of every hand of a shape, `w.choice_form(S)`:
+- `'across'`, the upright phone (20 (b)): two columns with a hairline between. Left, as wide as the well, the
+  rank words and the pips ask (78 pt at 100%): the well, the rank words, the pips. Right: the name in `name_l` on
+  one line with the kind pill at that line's right end (on two where it must, the pill at the end of the last),
+  the stat lines in `small` Bold at a pitch of 1.1, each on one line where it holds, and under a hairline the
+  foot line or lines in `fine`.
+- `'columns'`, the sideways phone (20 (g)): a row: the well | the name with its pill, the foot under it | the rank
+  words over the pips | a hairline | the stat lines. PROPOSAL: the well is `S.card_well` (56, the third list's
+  17 (d)) where 20 (g) says 64.
+- `'tall'`, asked for (cards side by side on the iPad and the computer, as painted).
+- `open=` (22 (c), (d)): a hand shown ONE OPEN. Which shape and Text size that is, the screen fixes by a count of
+  its heaviest hand, never per hand (the two phones at 125% and 150%, the iPad at 150%, the computer never).
+  `open=False`: closed: the well at the left, the name with its pill, under it the rank words and the pips on
+  one line. `open=True`: the same top, standing where the closed one's does (`.top`, `.top_h`), then a hairline,
+  the stat lines and the foot lines over the card's whole inner width. Upright: give each card's dict its
+  `open` and lay the hand with `w.choice_fit`; each card then has its own height. A wide shape is two halves:
+  the choices closed and stacked at the left, the choice in focus at the right: on the iPad the tall card
+  whole, on the sideways phone `w.choice_pane(S, box, stats=, desc=, foot=)` (`w.choice_pane_h`), a pane with
+  the lines only; the row in focus wears `state='selected'` and the pane wears the same rim by itself.
+  `w.choice_card_w(S, c, art=)` is the width a closed row asks with its name on one line; `least=True` the
+  least it can take (the name on two lines). `w.choice_fit(across=True)` with `open` stops with a sentence.
+- A tapped card is never under `S.row_min`.
+- Badges ride the top edge, half above it (`.over`); wider than the edge, they go inside as a row over the name.
+  `badge_air` (24 (c)): from the riding badges' feet to the name: `S.badge_air` (8) where the hand holds with
+  it, else `S.badge_air_min` (2); one value for all the cards of a hand and the first thing a hand gives up.
+  `w.choice_fit` tries both and gives `fit.badge_air`; a card laid alone takes 8 unless told. PROPOSAL: it is
+  counted to the capitals of the name's first line (what the eye sees), and to the kind pill's top where the
+  pill stands under the badges. It costs height only where the name's column rules the card: MEASURED by me,
+  upright phone 335 wide at 100%, a card of four stat lines and one foot line 125.5 at 2 and 131.5 at 8.
+Every Card Frame on a choice card is drawn with a band of `S.card_band` (6 pt on the phones, 8 on the iPad,
+12 px on the computer; 20 (a)): the library writes the element's `slice_pt`, the piece's own slice scaled, so a
+bought frame never changes a card's size. The words stand `choice_in` inside the edge: on the phones 10 at the
+sides, 8 at top and foot. STAND-IN: the kit frame for the painted bevel.
 A hand: `fit = w.choice_fit(S, room, cards, face='choice', across=)`, then `w.choice_card(S, cell, **fit.kw, **c)`
-for each: one name size and one stat column for the hand, the room over a card for its riding badges kept
-(`fit.over`); side by side the cards are `'tall'`. `corner_w=` (on the card, on `choice_card_h`, in a card's
-dict): room kept free at the right end of the top edge for a thing of the screen's own (a key cap): the badges
-stay centred where the corner then holds it, else move left, else go inside; `.corner` is that box. With no
-`corner_w`, `.corner` is the free edge at the badges' right, or the whole edge. Example: `_example_parts.py`,
-`choice`.
+for each: one name size for the hand, the room over a card for its riding badges kept (`fit.over`); side by
+side the cards are `'tall'`. What a hand gives up, in order: the air under the badges, the padding between the
+cards down to `S.pad_min` (8), the pictures down to `S.art_min` (48; pass `art=` for less). The helper lines
+under the tools and the strip are the screen's (22 (a), (b)).
+`corner_w=` (on the card, on `choice_card_h`, in a card's dict): room kept free at the right end of the top edge
+for a thing of the screen's own (a key cap): the badges stay centred where the corner then holds it, else move
+left, else go inside; `.corner` is that box. With no `corner_w`, `.corner` is the free edge at the badges'
+right, or the whole edge. Example: `_example_parts.py`, `choice` (the phones at 125% and 150% one open).
 `w.build_strip(...)`, `w.strip_panel(...)` (the strip in an iron panel of its own), `w.kind_pill`.
 
 Lists: `w.damage_rows` sets the weapon's name in `name`; where a name's longest word does not stand beside the
@@ -230,6 +312,158 @@ What a writer's module must change, call by call: `chrome.header` (new form; rea
 `head=`; other heights); `w.dim(S, over)`; `w.tabs(rows=)`; `w.section_strip` and `w.section_head` (roles; the
 gold strip's height); `w.icon_box` for the gear (`S.gearbox`); `name_s` (use `name`); every size and type cell
 above. A box cut with a number of your own for any of these stops the build by name: ask the `_h` call.
+
+## 0a. G2R-13 Part 2 (`g2/part2/PART2-RULING.md`, P2-55): the early release (Dec 1, 1:35 AM MT)
+
+What is live of Part 2. The rest of P2-55 comes with the next stamp and is listed at the foot of this section.
+Where this section and section 0 differ, this one stands.
+
+Roles (the type table above has their cells):
+- `lock` (P2-3): 16, 16, 20, 30, Bold: the pair of lines that says how a locked thing is won, wherever it stands
+  (a pane, a foot bar, a card, under a button). `chrome.lock_line` sets both lines in it: the deed bright, the
+  place in the second ink (PROPOSAL: tone `dim`).
+- `call` (P2-7): 21, 21, 30, 55: a short call to the player on the field (`Hold to ride`, the boss warning's
+  name). Gold; tone `plain` is cream. PROPOSAL: it grows with Text size, as `name_l` does.
+- `boss_name` (16, 16, 22, 34) and `boss_tag` (16, 16, 26, 32): the cells of `value` and `section_pill`, fixed
+  (SHARED S5, P2-32; LR327 (1): they do not grow). PROPOSAL: roles of their own, so no module passes a flag.
+- `hud_clock` with `tone='outline'` (P2-15, `hud 3`): the bare clock's outlined numerals; the tool's style
+  `hud_clock_outline` where `styles.json` holds it, `number` until then.
+
+The fact row (P2-4): a label in `body` Bold, a value in `value` Bold, gold or cream, on one line.
+`w.fact_rows(S, box, rows, form=None|'plate'|'cells', gold=True, lined=False, pitch=None, name=)`,
+`w.fact_rows_h(S, width, rows, form=, ...)`; one row: `w.fact_row`, `w.fact_row_h`. `rows` is a list of
+`(label, value)`.
+- `form=None`: bare lines at a pitch of 1.1, the label at the left, the value at the right; `lined=True` draws
+  a hair line between the rows (a stats block).
+- `form='plate'`: each row on its riveted plate, label left, value at the right end (the wide form of
+  `remap_keys 4`).
+- `form='cells'`: the narrow form: a label cell, an upright gold line, the value centred, two lines where needed.
+- The gold lines of Victory and Defeat are fact rows (`victory Q5`): `w.R(label, amount)` now sets the coin
+  before the label, the label in `body` Bold, the amount in `value` Bold; the total in `head` with its figure in
+  `number_l`; a note in `small`. Where one label's longest word does not stand beside the amounts, every row sets
+  its amount under its label. The rows are taller than before: ask `w.result_rows_h`.
+
+The notice plate (P2-5): one plate for every sentence the game says over the field or over a panel (a teach
+caption, the found banner, `got away`, a lesson): `w.notice(S, box, words, lines=2, gold=(), lead=None, name=)`,
+`w.notice_h(S, words, width, lines=2, lead=)`, `w.notice_w(S, words, most=, lead=)` (as wide as its words ask on one
+line, no wider than `most`), `w.notice_in(S, words, width)` (from each end of the plate to its words at that width). The
+words are `body` Bold in cream, centred, with 6 pt of air over and under (`w.NOTICE_AIR`). `words` may be a
+list of two lessons: they stand side by side with an upright line between where both hold on one line each,
+else one under the other with a hair line (P2-41: the first hand on a phone). `gold=[N(...)]` sets those words
+of the sentence in gold (a found weapon's name). `lead=` is a picture or an icon before the words.
+STAND-IN: the kit's `plate.pointed`. MEASURED by me (1:18 AM MT, Dec 1, in memory): one line is 31.5 high on
+the phones, 36 on the iPad at 100%; the ends are 12 upright, 10 sideways, 14 on the iPad, 22 px on the computer.
+`w.caption` and `w.caption_h` are the same plate now (they call it): a caption is taller than it was.
+
+The parchment strip (P2-5): `w.parchment_strip(S, box, words, name=)`, `w.parchment_strip_h(S, words, width)`,
+`w.parchment_strip_w(S, words, most=)`: a line on parchment in `small`, near-black ink (the evolution's recipe).
+STAND-IN: drawn by code, fill #e6b06a (MEASURED by me: the mean of `floor.parchment`), line #4a3018, corner cut 3.
+
+The gold block (P2-55, `chest 9`), one block for the chest, Victory and Defeat: `w.gold_block(S, box, amount,
+war=None, align=)`, `w.gold_block_h(S, war=False)`. A dark pill `S.gold_block_h` high (48, 45, 69, 88) with
+the coin, an upright line and the figure in `number_l`, gold. The war chest's line stands UNDER the pill in
+`small` Bold (count rules, P2-55: `number_l` and a `small` line do not hold inside 48 and 45): with it the
+block is 69, 66, 95, 125 high at 100% (MEASURED by me). `.plate` is the pill's box. STAND-IN: `pill.dark` and
+`icon.coin` for the rimmed pill and the coin stack (K). `S.gold_strip_h` stays (P2-29).
+
+Buttons: `w.button(S, box, words, 'second2', gold=True, helper=)` is the gold face of `second2` (P2-26: the
+one thing to do next on the Main menu): `button.gold`, dark word, the helper in near-black ink. `chrome.skip`
+is `tool` and iron now (SHARED S6, P2-37): `S.tool_h` high; ask `chrome.skip_w(S)`.
+
+Pips in a row (P2-55, `upgrades UQ2`): `w.pips(S, box, filled, total, kind=, row=True)`, `w.pips_w(S, total,
+row=True)`: `S.pip_row` (10, 10, 14, 20) at a pitch of `S.pip_row_pitch` (14, 14, 20, 28).
+
+The dim: `w.dim(S, 'victory')` (P2-14: black 50%, `shapes.VICTORY_DIM`): the tool's layer `"dim": "victory"` (in the
+tool since 1:27 AM MT, Dec 1).
+
+`w.equip_w(S, word)`: the width of `EQUIP` at a foot bar's trailing end (P2-22): 139 on the upright phone, on the
+other shapes what the word and the plate's ends ask at `main` (120, 148, 204 at 100%, MEASURED by me).
+
+Named values of Part 2 and of SHARED.md (S1, S2, S4, S7), `S.<name>`; 0: the shape has none:
+
+| name | upright phone | sideways phone | iPad | computer (px) |
+|---|---|---|---|---|
+| `hud_slot` | 24 | 28 | 44 | 72 |
+| `resume_tile` | 48 | 58 | 72 | 108 |
+| `side_lost_w` | 0 | 269 | 348 | 668 |
+| `side_fallen_w` | 0 | 309 | 400 | 718 |
+| `equip_w` | 139 | 0 | 0 | 0 |
+| `boss_bar_h` | 16 | 16 | 24 | 38 |
+| `boss_bar_w` | 0 | 296 | 400 | 625 |
+| `boss_bar_x1` | 377 | 0 | 0 | 0 |
+| `supplies_well` | 96 | 84 | 132 | 156 |
+| `loadout_preview_min` | 120 | 120 | 120 | 120 |
+| `loadout_preview` | 150 | 150 | 150 | 150 |
+| `gold_block_h` | 48 | 45 | 69 | 88 |
+| `cap_slot_h` | 29 | 29 | 29 | 43 |
+| `pip_row` | 10 | 10 | 14 | 20 |
+| `pip_row_pitch` | 14 | 14 | 20 | 28 |
+| `hero_start_w` | 308 | 235 | 311 | 530 |
+| `hero_continue_w` | 353 | 318 | 457 | 713 |
+| `hero_title_w` | 331 | 303 | 0 | 0 |
+| `lettering_title_w` | 335 | 305 | 630 | 720 |
+| `lettering_main_w` | 312 | 256 | 466 | 573 |
+| `lettering_main_card_w` | 0 | 218 | 0 | 0 |
+| `action_col_w` | 343 | 306 | 456 | 796 |
+| `knight_marker_h` | 68 | 68 | 100 | 116 |
+| `node_seal` | 52 | 56 | 92 | 128 |
+| `buy_tile` | 94 | 94 | 120 | 160 |
+| `prompt_plain_w` | 0 | 530 | 770 | 1016 |
+| `prompt_buy_w` | 0 | 470 | 635 | 1060 |
+| `prompt_refund_w` | 0 | 0 | 467 | 1000 |
+| `pause_w` | 0 | 0 | 788 | 1180 |
+| `pause_h` | 0 | 0 | 0 | 820 |
+| `outfitter_preview_h` | 190 | 0 | 0 | 0 |
+
+`shapes.SEAL_LAP` 0.40 (P2-9). `shapes.PAUSE_LEFT` 0.40 (S7: Pause's left column). `loadout_preview_min` and `loadout_preview`: the ruling gives one number each
+(PROPOSAL: taken for all four shapes). `cap_slot_h` on the iPad: the phones' (PROPOSAL).
+
+The Pause box is the tool's (`rules.json`, since 1:27 AM MT, Dec 1): 48, 48, 64, 76 (`hud 7`); `S.pause_box` reads it.
+
+Sizes read off a painting (P2-31): `S.painted(name)`. The screen's writer reads the size with the measurer's
+table, writes it in its `DIFF.md` with the sheet, and asks me for the row; a module never types it. Named so far:
+
+| name | upright phone | sideways phone | iPad | computer (px) |
+|---|---|---|---|---|
+| `boss_plate_h` | 25 | 25 | 36 | 53 |
+| `stat_plate_w` | 106 | 164 | 235.5 | 361 |
+| `stat_plate_h` | 49 | 33 | 56 | 88 |
+| `defeat_stat_w` | 0 | 0 | 0 | 466 |
+| `defeat_stat_h` | 0 | 0 | 0 | 62 |
+| `victory_ribbon_w` | 232 | 135 | 194.5 | 233 |
+| `victory_ribbon_h` | 55 | 33 | 75 | 86 |
+| `evolve_part_w` | 148 | 154 | 227 | 379 |
+| `evolve_part_well` | 108 | 120 | 190 | 310 |
+| `evolve_reveal_w` | 298 | 215 | 370 | 600 |
+| `evolve_reveal_well` | 196 | 130 | 215 | 320 |
+| `evolve_rest_w` | 311 | 520 | 329 | 525 |
+| `evolve_rest_well` | 150 | 0 | 140 | 180 |
+| `evolve_part_seal` | 20 | 21 | 28 | 39 |
+| `evolve_choice_w` | 361 | 520 | 413 | 612 |
+| `evolve_choice_w2` | 361 | 363 | 361 | 563 |
+| `evolve_tilt` | 8 | 8 | 8 | 8 |
+| `evolve_tilt_new` | 5 | 5 | 5 | 5 |
+| `chest_card_w` | 130.5 | 122 | 194 | 314 |
+| `chest_card_gap` | 12 | 17 | 32 | 43 |
+| `chest_cards_top` | 229 | 137 | 248 | 390 |
+| `chest_w` | 174.5 | 172 | 214 | 430 |
+| `chest_foot` | 724 | 375 | 682 | 942 |
+| `chest_lock_tile` | 90 | 80 | 131 | 200 |
+| `chest_lock_gap` | 14 | 30 | 42 | 85 |
+| `chest_lock_rise` | 14 | 10 | 10 | 10 |
+| `chest_lock_foot` | 543 | 239 | 438 | 634 |
+| `chest_fan_turn` | 8 | 8 | 8 | 8 |
+| `chest_fan_item` | 149 | 93 | 150 | 248 |
+| `chest_peak_w` | 129 | 122 | 194 | 314 |
+| `chest_peak_w3` | 120.5 | 111 | 193 | 290 |
+| `chest_peak_w5` | 100 | 100 | 153 | 280 |
+| `resume_card_art_w` | 118 | 88 | 150 | 210 |
+| `resume_card_art_h` | 97 | 56 | 106 | 154 |
+| `lost_w_large` | 0 | 309 | 0 | 0 |
+
+Not live yet, coming with the next stamp: the second key cap; the well with lined rows; the foot band and Back
+inside a panel's head; two pictures in one tile; `price=` on a button; a prompt's family widths, its note plate
+and its wallet above the dim; `"clip": "y"`; the Level up's P2-38 to P2-43.
 
 ## 1. The contract of a screen module
 
@@ -702,4 +936,4 @@ a screen; if one hurts your screen, report it to the lead.
   `.crest_foot` once the screens that add their own room are in.
 - No reference picture is set for the boards (`'ref'` in a moment); the board says `MISSING: reference`.
 
-Last change: Nov 30, 11:42 PM MT (RULINGS-G2 G2R-13 Part 1, its three lists of corrections, G2R-13a: section 0. The type and button tables; the one head part; the header; the dim layers; one height and equal widths in a pair; section heads; the wallet plate; tabs with one size per set (`dk/tabs2.py`); picture tiles (`dk/tiles.py`); the choice card, the strip, the kind pill; `name_s` gone; the damage rows' name in `name`. The third list of corrections, points 17 to 20 (a): the iPad's row 62, the stepper and the counter pill grow, the computer's HUD roles 26, tabs one row where none is named, the tiles' `name_at`, the choice card's band `S.card_band`; 20 (b) to (g) are not in yet). Before it: Nov 30, 9:25 PM MT (a fault of the library cured, no call changed: `w.button_room` gave the room to a tenth of a point, so a button cut by `w.button_w` could read as a MISS by a few hundredths after the kit was loaded again at 9:16 PM with the tool's `clear_from` numbers; MEASURED 48 such misses in abandon_confirm, buy_confirm, loadout and remap_keys, 0 after. 8:30 PM: `padlock`, `touch_pad` are element keys (`dk/el.py` KEYS). 8:25 PM: the trailing rivet is read from `seat` of parts.json when the tool writes it; `seat=True` on the plate. 8:11 PM: RULINGS-G2 G2R-10: `w.plate_seat`, `w.plate_rivets`, `w.plate_seat_w`, `w.plate_seat_boxes`: where a level up tool's cap stands in the trailing rivet's seat, read on the piece; nothing else changed. 7:39 PM: RULINGS-G2 G2R-9: the frame rule is a floor, the computer's cards keep 14 pt (`S.card_floor`); one room for a card in all its states and for the cards of a set: `w.card_in(S, frame, among)`, `w.card(among=)`, dark and gold are one pair at 12 pt, `S.card_in` is 12; cards of one size at unlike rooms are a MISS; `w.section_strip` keeps one room in both states; a cleared node's number is cream (the seal is red wax now); the Pause example widens its column before it gives up icons. 7:19 PM: RULINGS-G2 G2R-5 to G2R-7, section 7a: a button's content stands between its rivets, read on the piece, or it is a MISS; the cure order `icons`, `words`, `stack` (`w.buttons_step`, `w.buttons_widths`, `chrome.dock(step=)`, `chrome.skip_w`); `S.card_in` and `S.ribbon_pad` are no numbers of their own (`w.frame_in`: dark card 11 pt, gold 12, ribbon 13); `S.panel_in` 19 on both phones; the tooltip keeps its band; the card helpers measure for the cell that is drawn. 6:48 PM: `w.ribbon_in`: the caption ribbon keeps its words and lead inside the band, so `w.caption_h` is higher; `w.section_strip` keeps `S.pad` at the right end where a long heading would not fit between both rivets. 6:38 PM: `chrome.banner_h` is a whole number of points, so the view under a banner stands on the same points as without one. 6:36 PM: the kit's real pieces, section 7a: `w.frame_in` and `w.row_in`: every part on `plate.row` keeps what it holds inside the band, so rows are higher; `w.text_box` of several lines; words keep to the run between a plate's rivets (`w.plate_ends`, `w.button_room`, `w.button_w`, the prompt's side test, `w.section_strip`); `w.bar` fills the track's well (`w.bar_well`); `w.band_pt`, `w.card_in(S, frame)` and `frame=` on the card helpers. 5:46 PM: `chrome.side_panel(within=, side=)`; `w.on_plinth` takes the first room where the picture comes out the same size in both. 5:04 PM: `w.fitted`: a list that keeps the scroll bar's room only where it scrolls; the plinth looked at in a picture on an upright phone and a computer. 4:55 PM: the turning plinth: `w.turning`, `w.on_plinth`, `w.turn_arrows(caps=, at=)`. 4:47 PM: `w.card(words_h=)` and `w.card_words_h`; a tall card's name stands at the foot of its box; `w.toggle_w`; the art well at its own shape. 4:35 PM: `chrome.header(within=)`: the wallet keeps `S.pad` from a bar end inside the page. 3:39 PM: prompt title ruled G2R-1; centred in its room, checked in a picture. 3:17 PM: `w.Scroll(ring=)` keeps the ring clear of the scroll bar. 3:01 PM: `w.slider_row` keeps the groove and a long number inside the row. 2:50 PM: `chrome.prompt`: the title is laid for its key's widest fill. 2:33 PM: `w.Scroll(ring=True)` and the cut-ring `WARN`; `chrome.side_panel` inside `S.page`, with `crest=`; `chrome.prompt(art=)`; `w.caption` laid for its key's widest fill; a selected locked card keeps its glow. Before it, 1:56 PM: a cap that carries a word is drawn on `key.wide`. 1:48 PM: header title on a row of its own, read `.body`; right-set amounts in the result and damage rows; `title_banner(short=True)` in `head` or `name`; `ln.need`; `placeholder(words=False)`; `card` reads the frame's floor. 1:23 PM: the second wave of LIBRARY-2 and `python3 -m dk.uses`).
+Last change: Dec 1, 1:35 AM MT (G2R-13 Part 2, the early release of P2-55: section 0a: the roles `lock`, `call`, `boss_name`, `boss_tag`; the fact row; the notice plate and the parchment strip; the gold block; the gold `second2`; row pips; `w.dim(S, 'victory')`; `chrome.skip` as `tool`; the named values and `S.painted()`. Before it: RULINGS-G2 G2R-13 Part 1, its four lists of corrections, G2R-13a: section 0. The type and button tables; the one head part; the header; the dim layers; one height and equal widths in a pair; section heads; the wallet plate; tabs with one size per set (`dk/tabs2.py`); picture tiles (`dk/tiles.py`); the choice card, the strip, the kind pill; `name_s` gone; the damage rows' name in `name`. The third list of corrections, points 17 to 20 (a): the iPad's row 62, the stepper and the counter pill grow, the computer's HUD roles 26, tabs one row where none is named, the tiles' `name_at`, the choice card's band `S.card_band`. The fourth list, points 21 to 25, and 20 (b) to (g): the wide and the tall tile; the choice card's forms, `open=`, `w.choice_card_w`, `w.choice_pane`, `badge_air`; the bare head's `seal='fit'` and `counter_at='under'`; the `tool` on `button.small`; one ink on parchment; the state badge as a gold word on the dark plate). Before it: Nov 30, 9:25 PM MT (a fault of the library cured, no call changed: `w.button_room` gave the room to a tenth of a point, so a button cut by `w.button_w` could read as a MISS by a few hundredths after the kit was loaded again at 9:16 PM with the tool's `clear_from` numbers; MEASURED 48 such misses in abandon_confirm, buy_confirm, loadout and remap_keys, 0 after. 8:30 PM: `padlock`, `touch_pad` are element keys (`dk/el.py` KEYS). 8:25 PM: the trailing rivet is read from `seat` of parts.json when the tool writes it; `seat=True` on the plate. 8:11 PM: RULINGS-G2 G2R-10: `w.plate_seat`, `w.plate_rivets`, `w.plate_seat_w`, `w.plate_seat_boxes`: where a level up tool's cap stands in the trailing rivet's seat, read on the piece; nothing else changed. 7:39 PM: RULINGS-G2 G2R-9: the frame rule is a floor, the computer's cards keep 14 pt (`S.card_floor`); one room for a card in all its states and for the cards of a set: `w.card_in(S, frame, among)`, `w.card(among=)`, dark and gold are one pair at 12 pt, `S.card_in` is 12; cards of one size at unlike rooms are a MISS; `w.section_strip` keeps one room in both states; a cleared node's number is cream (the seal is red wax now); the Pause example widens its column before it gives up icons. 7:19 PM: RULINGS-G2 G2R-5 to G2R-7, section 7a: a button's content stands between its rivets, read on the piece, or it is a MISS; the cure order `icons`, `words`, `stack` (`w.buttons_step`, `w.buttons_widths`, `chrome.dock(step=)`, `chrome.skip_w`); `S.card_in` and `S.ribbon_pad` are no numbers of their own (`w.frame_in`: dark card 11 pt, gold 12, ribbon 13); `S.panel_in` 19 on both phones; the tooltip keeps its band; the card helpers measure for the cell that is drawn. 6:48 PM: `w.ribbon_in`: the caption ribbon keeps its words and lead inside the band, so `w.caption_h` is higher; `w.section_strip` keeps `S.pad` at the right end where a long heading would not fit between both rivets. 6:38 PM: `chrome.banner_h` is a whole number of points, so the view under a banner stands on the same points as without one. 6:36 PM: the kit's real pieces, section 7a: `w.frame_in` and `w.row_in`: every part on `plate.row` keeps what it holds inside the band, so rows are higher; `w.text_box` of several lines; words keep to the run between a plate's rivets (`w.plate_ends`, `w.button_room`, `w.button_w`, the prompt's side test, `w.section_strip`); `w.bar` fills the track's well (`w.bar_well`); `w.band_pt`, `w.card_in(S, frame)` and `frame=` on the card helpers. 5:46 PM: `chrome.side_panel(within=, side=)`; `w.on_plinth` takes the first room where the picture comes out the same size in both. 5:04 PM: `w.fitted`: a list that keeps the scroll bar's room only where it scrolls; the plinth looked at in a picture on an upright phone and a computer. 4:55 PM: the turning plinth: `w.turning`, `w.on_plinth`, `w.turn_arrows(caps=, at=)`. 4:47 PM: `w.card(words_h=)` and `w.card_words_h`; a tall card's name stands at the foot of its box; `w.toggle_w`; the art well at its own shape. 4:35 PM: `chrome.header(within=)`: the wallet keeps `S.pad` from a bar end inside the page. 3:39 PM: prompt title ruled G2R-1; centred in its room, checked in a picture. 3:17 PM: `w.Scroll(ring=)` keeps the ring clear of the scroll bar. 3:01 PM: `w.slider_row` keeps the groove and a long number inside the row. 2:50 PM: `chrome.prompt`: the title is laid for its key's widest fill. 2:33 PM: `w.Scroll(ring=True)` and the cut-ring `WARN`; `chrome.side_panel` inside `S.page`, with `crest=`; `chrome.prompt(art=)`; `w.caption` laid for its key's widest fill; a selected locked card keeps its glow. Before it, 1:56 PM: a cap that carries a word is drawn on `key.wide`. 1:48 PM: header title on a row of its own, read `.body`; right-set amounts in the result and damage rows; `title_banner(short=True)` in `head` or `name`; `ln.need`; `placeholder(words=False)`; `card` reads the frame's floor. 1:23 PM: the second wave of LIBRARY-2 and `python3 -m dk.uses`).

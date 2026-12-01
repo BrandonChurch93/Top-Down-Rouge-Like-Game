@@ -331,8 +331,10 @@ def _lock_plan(S, width, line, second):
     if isinstance(line, (list, tuple)):
         if len(line) > 2 or second is not None: raise LayoutError('a lock line has one line or two')
         line, second = line[0], (line[1] if len(line) > 1 else None)
-    line = line if isinstance(line, w.L) else w.L(line, 'small', tone='dim', icon='padlock', lines=3)
-    two = None if second is None else second if isinstance(second, w.L) else w.L(second, 'small', tone='dim', lines=2)
+    # G2R-13 Part 2, P2-3: the lock lines are the role `lock` (16, 16, 20, 30, Bold) wherever they stand: the deed in the
+    # plate's bright ink, the place in its second ink
+    line = line if isinstance(line, w.L) else w.L(line, 'lock', icon='padlock', lines=3)
+    two = None if second is None else second if isinstance(second, w.L) else w.L(second, 'lock', tone='dim', lines=2)
     ind = (w.icon_w(line.icon, line.icon_h(S)) + r05(S.pad_s / 2)) if (two is not None and line.icon) else 0
     h1 = line.h(S, width); h2 = two.h(S, width - ind) if two is not None else 0
     return line, two, ind, h1, h2
@@ -704,19 +706,20 @@ def skip_w(S):
     """The width of the Skip button: 2.4 times its height, or what its icon and word need between the plate's
     rivets where that is more (RULINGS-G2 G2R-5 (4a): 132 pt on the phones and the iPad, 185 on the computer).
     Cut Skip's room with this, never with SKIP_ASPECT alone."""
-    return max(r05(S.second_h * SKIP_ASPECT), w.button_w(S, K('run.chest.skip'), 'second', icon='skip'))
+    return max(r05(S.tool_h * SKIP_ASPECT), w.button_w(S, K('run.chest.skip'), 'tool', icon='skip'))
 
 
 def skip(S, within=None, *, focus=None, name='Skip'):
-    """The Skip button of a reveal (RULINGS-6 R25: drawn on every reveal, and it holds the focus): button.iron with
-    the skip icon and `Skip`, S.second_h high and skip_w(S) wide, at the bottom left of the design box (or of
+    """The Skip button of a reveal (RULINGS-6 R25: drawn on every reveal, and it holds the focus): the `tool` kind,
+    iron (SHARED S6, P2-37), with the skip icon and `Skip`, S.tool_h high and skip_w(S) wide, at the bottom left of the design box (or of
     `within`; a room narrower than skip_w(S) gets a button that wide, and the lint says MISS where the word does
     not stand between the rivets). The focus ring is drawn when the device last used is not touch; focus=True or
     False forces it. .b is its box, .rest the room above it."""
     within = within or S.box
-    b = Box(within.x, within.y1 - S.second_h, max(r05(S.second_h * SKIP_ASPECT), min(skip_w(S), within.w)), S.second_h)
+    # SHARED S6, P2-37: Skip is `tool`, iron, on the evolution, the fusion and the chest (52 / 22, 52 / 22, 64 / 28, 76 / 31)
+    b = Box(within.x, within.y1 - S.tool_h, max(r05(S.tool_h * SKIP_ASPECT), min(skip_w(S), within.w)), S.tool_h)
     if not within.contains(b): raise LayoutError(f'Skip is {b.w:g} by {b.h:g} pt and its room is {within.w:g} by {within.h:g}')
-    out = Els([w.button(S, b, K('run.chest.skip'), 'second', icon='skip', focus=S.shows_focus if focus is None else bool(focus), name=name)])
+    out = Els([w.button(S, b, K('run.chest.skip'), 'tool', icon='skip', focus=S.shows_focus if focus is None else bool(focus), name=name)])
     out.b = b; out.rest = Box(within.x, within.y, within.w, max(0, b.y - S.gap - within.y))
     return out
 

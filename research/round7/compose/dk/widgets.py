@@ -153,7 +153,8 @@ def backdrop(S, art=None, floor='floor.iron', darken=None, owed=None):
     return part(S.screen, floor, name='backdrop', bleed=True)
 
 
-DIMS = {'menu': True, 'play': 'play', 'panel': 'panel'}      # the tool's values of `dim` (strengths: styles.json, the tool builder's)
+DIMS = {'menu': True, 'play': 'play', 'panel': 'panel', 'victory': 'victory'}      # 'victory' (P2-14, black 50%): the tool's layer since 1:27 AM MT, Dec 1
+DIM_NOTE = {}      # the tool's values of `dim` (strengths: styles.json, the tool builder's)
 
 
 def dim(S, over='menu', box=None, name='dim layer'):
@@ -166,7 +167,7 @@ def dim(S, over='menu', box=None, name='dim layer'):
     if over not in DIMS: raise LayoutError(f"a dim layer lies over one of {tuple(DIMS)}")
     live = shapes.TOOL_G13
     return el(box or S.screen, name, dim=DIMS[over] if live else True, bleed=True,
-              note=None if (live or over == 'menu') else f'STAND-IN: the dim over {over} drawn as the menu dim until the tool holds "dim": "{DIMS[over]}"')
+              note=DIM_NOTE.get(over) if (live or over == 'menu') else f'STAND-IN: the dim over {over} drawn as the menu dim until the tool holds "dim": "{DIMS[over]}"')
 
 
 # ------------------------------------------------------------------ buttons
@@ -179,7 +180,7 @@ _BTN = {  # kind: role, part, label style, type role (a writer's own plate; not 
  'warn':       ('secondary', 'button.warn', 'button_on_warn', 'button2', 'second_h', None),     # kit order 2: Restart, End the run
  'second2':    ('secondary', 'button.iron', 'button_on_iron', 'button2', 'second2_h', None),    # a word and a helper line under it: helper=
  'dock':       ('secondary', 'button.iron', 'button_on_iron', 'button_s', 'dock_h', None),      # icon at the left: STORE, STABLE, CODEX
- 'tool':       ('secondary', 'button.iron', 'button_on_iron', 'tool', 'tool_h', None),          # a Level up tool; gold=True while a charge is left
+ 'tool':       ('secondary', 'button.small', 'button_on_iron', 'tool', 'tool_h', None),         # a Level up tool: the kit's plate with no rivets (fourth corrections list, 23 (a)); gold=True while a charge is left
  'small':      ('small', 'button.small', 'button_on_iron', 'button_s', 'small_h', 'small_min_w'),
 }
 GOLD_KINDS = ('hero', 'hero_title', 'main')
@@ -431,18 +432,19 @@ def plate_pad(S, pid, h, least, state=None):
 def _btn_plate(S, kind, gold=False):
     """(part id, state, plate height, the least room at each side) of a button kind."""
     role, pid, style, trole, hn, wn = _BTN[kind]
-    if kind == 'tool' and gold: pid = 'button.gold'
-    return pid, (('gold' if gold else 'iron') if kind == 'small' else None), getattr(S, hn), (S.pad if kind == 'small' else S.pad_s / 2)
+    if kind == 'second2' and gold: pid = 'button.gold'          # G2R-13 Part 2, P2-26: table 13's gold face for second2
+    return pid, (('gold' if gold else 'iron') if kind in ('small', 'tool') else None), getattr(S, hn), (S.pad if kind == 'small' else S.pad_s / 2)
 
 
 def _btn_style(kind, gold=False):
-    return 'button_on_gold' if gold and kind in ('small', 'tool') else _BTN[kind][2]
+    return 'button_on_gold' if gold and kind in ('small', 'tool', 'second2') else _BTN[kind][2]
 
 
 def _btn_ends(S, kind, gold=False, h=None, icon=None):
     """What a button's two ends take of its width, in pt: each rivet and its air, or the kind's least room. A word
     stands half of S.pad_s clear of a rivet (RULINGS-G2 G2R-13 point 15); an icon, at the left, the whole S.pad_s."""
     pid, st, bh, least = _btn_plate(S, kind, gold)
+    if kind == 'tool': return 2 * frame_in(S, pid)          # 23 (a): no rivets; the run is read from band to band
     c0, c1 = plate_ends(pid, h or bh, st)
     return max(least, c0 + (S.pad_s if icon else S.pad_s / 2)) + max(least, c1 + S.pad_s / 2)
 
@@ -450,7 +452,9 @@ def _btn_ends(S, kind, gold=False, h=None, icon=None):
 def button_room(S, kind, width, gold=False, h=None, icon=None):
     """The room of a button's content (its word, and its icon with the gap) when its plate is `width` wide: the
     run between the rivets less half of S.pad_s of air at each for a word, S.pad_s for an icon (RULINGS-G2 G2R-5
-    (2), (3), amended by G2R-13 point 15). Ask it before buttons go side by side."""
+    (2), (3), amended by G2R-13 point 15). A tool has no rivets (fourth corrections list, 23 (a)): its room is the
+    plate less frame_in(S, 'button.small') at each end (8 pt; computer 11 px), with or without an icon.
+    Ask it before buttons go side by side."""
     return round(width - _btn_ends(S, kind, gold, h, icon), 3)       # not to a tenth: w.button_w() cuts a plate to the hundredth of this
 
 
@@ -576,35 +580,43 @@ def _tool_kind(kind):
 def button(S, box, w, kind='main', *, icon=None, state=None, focus=False, gold=False, helper=None, name=None, source=None):
     """A worded button. kind (RULINGS-G2 G2R-13 point 13): main (gold, one per view), second (iron), danger, warn,
     small (iron, or gold=True), hero and hero_title (gold; only where Part 2 names them), second2 (iron, with
-    helper=: a line under the word), dock (iron, icon at the left), tool (iron; gold=True while a charge is left;
-    state='spent': no charge left).
+    helper=: a line under the word; gold=True: the gold face and dark ink, for the one control on Main that is the
+    thing to do next, G2R-13 Part 2 P2-26), dock (iron, icon at the left), tool (the kit's `button.small` at S.tool_h, no
+    rivets: iron, gold=True while a charge is left; state='spent': no charge left. Fourth corrections list, 23 (a)).
     The box is the plate; for small it is the touch space, S.tap high or more. No size is passed: the word is set
     at its kind's size, scaled with the plate, and steps down as one with its group (points 14, 16)."""
     if kind not in _BTN: raise LayoutError(f'button kind must be one of {list(_BTN)}, not {kind!r}')
-    if gold and kind not in ('small', 'tool'): raise LayoutError(f'gold=True is for a small button and a tool; a {kind} button has its own plate')
+    if gold and kind not in ('small', 'tool', 'second2'): raise LayoutError(f'gold=True is for a small button, a tool and a second2 (P2-26: the one gold control on Main); a {kind} button has its own plate')
     if (helper is not None) != (kind == 'second2'): raise LayoutError('helper= goes with kind="second2", and second2 needs it (a word and a helper line under it)')
     w = words(w); role, pid, style, trole, hn, wn = _BTN[kind]
     pid = _btn_plate(S, kind, gold)[0]; style = _btn_style(kind, gold)
+    if kind == 'second2' and gold: role = 'primary'                 # P2-26: the thing to do next wears the gold face and dark ink
     plate = box; stand_in = None
     if kind == 'small':
         need(S, box, f'small button "{w.text}" (the box is its touch space)', h=tap_h(S, S.small_h), w=S.small_min_w)
         plate = box.centre(h=S.small_h); state = _states('gold' if gold else 'iron', state)
     else:
         need(S, box, f'{kind} button "{w.text}"', h=getattr(S, hn), w=getattr(S, wn) if wn else None)
-    if kind == 'tool' and state == 'spent':
-        # point 36: a tool with no charge left is the dashed dark plate. K: the kit has no such piece; the iron plate, disabled, stands in
-        pid = 'button.iron'; style = 'button_on_iron'; state = 'disabled'; stand_in = 'the dashed dark plate of a spent tool (G2R-13 point 36): button.iron, disabled, stands in'
+    if kind == 'tool':
+        spent = state == 'spent'
+        if spent:
+            # point 36: a tool with no charge left is the dashed dark plate. K: the kit has no such piece; the tool's own
+            # plate in iron, disabled, stands in (PROPOSAL: the same plate as the live tool, so no rivet comes with the last charge)
+            style = 'button_on_iron'; stand_in = 'the dashed dark plate of a spent tool (G2R-13 point 36): button.small in iron, disabled, stands in'
+        state = _states('iron' if (spent or not gold) else 'gold', 'disabled' if spent else state)
     ih = r05(plate.h / 2) if icon else None
     # G2R-13: the word is set at its kind's size, the largest step of its ladder that the plate holds; the screen then
     # sets every button of a group at the group's smallest step (chrome.Screen: one size in a group)
     sizes = button_sizes(S, kind, plate.h); i = button_step(S, plate.w, w, kind, gold, icon, plate.h)
     size = sizes[-1 if i is None else i]
     if kind == 'second2':
-        hl = _line(helper, 'fine'); lh = r05(size * 1.2 + 0.249); hh = hl.h(S, plate.w - _btn_ends(S, kind, gold, plate.h))
+        hl = _line(helper, 'fine'); lh = r05(size * 1.2 + 0.249)
+        if gold and not hl.style: hl.style = 'ink_text'             # on the gold face the helper line is the one ink
+        hh = hl.h(S, plate.w - _btn_ends(S, kind, gold, plate.h))
         top = plate.centre(h=lh + hh)
         e = el(plate, name or w.text, role=role, part=pid, state=_states(state), focus=focus, source=source, kind=_tool_kind(kind))
         wt = el(top.top(lh), f'{name or w.text} word', style=style, size=size, scales=False, icon=icon_id(icon), icon_h=r05(lh * 0.8) if icon else None)
-        w.put(wt); e.kids = [wt, hl.el(S, top.bottom(hh).inset(_btn_ends(S, kind, gold, plate.h) / 2, 0), name=f'{name or w.text} helper')]
+        w.put(wt); e.kids = [wt, hl.make(S, top.bottom(hh).inset(_btn_ends(S, kind, gold, plate.h) / 2, 0), align='center', name=f'{name or w.text} helper')]
         e['children'] = e.kids; e.word = wt
     else:
         e = el(plate, name or w.text, role=role, part=pid, state=_states(state), focus=focus, style=style,
@@ -1115,12 +1127,29 @@ def badge_h(S):
     return r05(S.badge_h * S.text_scale + 0.249)
 
 
-def badge(S, box, w, *, gold=False, align='left', valign='top', name=None):
-    """A small label tab on a card (New, Owned, Weapon). As wide as its word; the box is its room."""
-    w = words(w); bh = badge_h(S); st = 'ink_tag' if gold else 'small_bold'      # RULINGS-5 L2: the word grows, and the plate with it
-    bw = _badge_w(S, w, gold)
-    e = el(_sized(S, box, bw, bh, align, valign), name or f'badge {w.text}', part='badge', state='gold' if gold else 'iron',
-           style=st, **S.type('badge'))
+from .el import STYLES as _STYLES
+_BADGE_LOOKS = {False: ('iron', 'small_bold'), True: ('gold', 'ink_tag'),
+                'word': ('iron', 'badge_gold' if 'badge_gold' in _STYLES else 'small_gold')}      # `badge_gold`: the tool's style for the painted gold of a state badge's word (24 (b)); `small_gold` until styles.json holds it
+
+
+def _badge_look(gold):
+    if gold is None: gold = False
+    if gold not in _BADGE_LOOKS: raise LayoutError("a badge's gold=: False (the dark plate, a cream word), True (the gold face) or 'word' (the dark plate, the word in gold)")
+    return _BADGE_LOOKS[gold]
+
+
+def _badge_icon_h(S): return r05(S.drawn('badge'))
+
+
+def badge(S, box, w, *, gold=False, icon=None, align='left', valign='top', name=None):
+    """A small label tab on a card (New, Owned, Weapon). As wide as its word; the box is its room.
+    gold: False: the dark plate with a cream word (a kind: Weapon, Relic). 'word': the dark plate with the word in
+    gold (a state on parchment: Mutation, Evolve Ready, New; fourth corrections list, 24 (b)). True: the gold face
+    with a dark word (`Evolution`; a mark on a dark ground). icon: an icon before the word (the Mutation's horseshoe)."""
+    w = words(w); bh = badge_h(S); state, st = _badge_look(gold)      # RULINGS-5 L2: the word grows, and the plate with it
+    bw = _badge_w(S, w, gold, icon)
+    e = el(_sized(S, box, bw, bh, align, valign), name or f'badge {w.text}', part='badge', state=state, style=st, **S.type('badge'))
+    if icon: e.update(icon=icon_id(icon), icon_h=_badge_icon_h(S), gap=r05(S.pad_s / 2))
     return w.put(e)
 
 
@@ -1202,23 +1231,26 @@ def rule(S, box, across=True, name='rule'):
     return rect(Box(box.cx - 0.5, box.y, 1, box.h), INK['rule_v'], name=name)
 
 
-def pips_w(S, total, large=False):
-    """The width `total` pips take; large=True for pips drawn at S.pip_l."""
+def pips_w(S, total, large=False, row=False):
+    """The width `total` pips take; large=True for pips drawn at S.pip_l, row=True for row pips (S.pip_row)."""
     if large: return S.pip_l + (total - 1) * S.pip_pitch
+    if row: return S.pip_row + (total - 1) * S.pip_row_pitch
     p = S.pip
     return total * p + (total - 1) * r05(p / 4)
 
 
-def pips(S, box, filled, total=None, *, kind='diamond', large=False, align='left', valign='center', size=None, name='pips'):
+def pips(S, box, filled, total=None, *, kind='diamond', large=False, row=False, align='left', valign='center', size=None, name='pips'):
     """Marks that count: `filled` of `total`. The box is their room.
     kind: 'diamond' (an item's ranks in a run), 'square' (ranks bought with gold: Upgrades; KIT-RULINGS-2 K15,
     RULINGS-6 M60), 'star', 'dot' (stages). large=True draws them at S.pip_l, where the rank is the thing read
-    (a detail area); S.pip everywhere else."""
+    (a detail area); row=True at S.pip_row and a pitch of S.pip_row_pitch, the rank pips on a row between its name
+    and its price (G2R-13 Part 2, `upgrades UQ2`: 10, 10, 14, 20 at 14, 14, 20, 28); S.pip everywhere else."""
+    if large and row: raise LayoutError('pips: large or row, not both')
     if kind not in ('diamond', 'square', 'star', 'dot'): raise LayoutError('pips kind: diamond, square, star or dot')
     total = filled if total is None else total
     if not 0 <= filled <= total: raise LayoutError(f'pips: {filled} of {total}')
-    p = size or (S.pip_l if large else S.pip)
-    step = S.pip_pitch if (large and not size) else p + r05(p / 4)          # large pips: S.pip_l at a pitch of S.pip_pitch (G2R-13 point 31)
+    p = size or (S.pip_l if large else S.pip_row if row else S.pip)
+    step = S.pip_pitch if (large and not size) else S.pip_row_pitch if (row and not size) else p + r05(p / 4)          # large pips: S.pip_l at a pitch of S.pip_pitch (G2R-13 point 31)
     b = _sized(S, box, p + (total - 1) * step, p, align, valign)
     kids = [part(Box(b.x + i * step, b.y, p, p), 'pips', state=f'{kind} {"filled" if i < filled else "empty"}', name=f'pip {i + 1}')
             for i in range(total)]
@@ -1335,10 +1367,11 @@ def stat_plate(S, box, stats, *, name='stat plate'):
 # ------------------------------------------------------------------ results: gold rows, damage rows, things won, the chest's gold
 class R:
     """One row of results (RULINGS-6 R38 to R40, R44): R(label, amount=None, kind='line', tone=None).
-    kind 'line': the label in `small` at the left, the amount in `count` at the right (a gold line).
-          'total': a rule above; the label in `name` (gold), the amount in `number` (gold) behind the coin.
+    kind 'line': a gold line, the fact row of P2-4: the coin, then the label in `body` Bold at the left, the amount
+                  in `value` Bold at the right, at a pitch of 1.1 (G2R-13 Part 2, `victory Q5`).
+          'total': a rule above; the label in `head` (gold), the amount in `number_l` (gold) behind the coin.
           'head': a heading over rows (`Collected`, `Damage by weapon`), `fine`, dim.
-          'note': a line in `fine`, dim (`Already in your purse`).
+          'note': a line in `small`, dim (`Already in your purse`).
           'detail': a line in `small` that wraps and has no amount (R39: an achievement's count).
     amount: words (F(num(60), 'gold')), or a whole number, which is written as the game writes one.
     tone: for the label ('dim', 'gold', 'good', 'danger'). The amount is gold on a gold line and the plain number
@@ -1354,22 +1387,30 @@ class R:
 
     def parts(self):
         k, t = self.kind, self.tone
-        if k == 'total': return L(self.label, 'name', lines=2), L(self.amount, 'number', tone='gold', icon='coin') if self.amount else None
+        # G2R-13 Part 2, P2-4 and `victory Q5`: a gold line is a fact row (label `body` Bold, amount `value` Bold, the coin on
+        # every line, pitch 1.1); the total in `head` with its figure in `number_l`; the note in `small`
+        P = shapes.LIST_PITCH
+        if k == 'total': return L(self.label, 'head', tone='gold', lines=2), L(self.amount, 'number_l', tone='gold', icon='coin') if self.amount else None
         if k == 'head': return L(self.label, 'fine', tone=t or 'dim', lines=2), None
-        if k == 'note': return L(self.label, 'fine', tone=t or 'dim', lines=2), L(self.amount, 'fine', tone=t or 'dim') if self.amount else None
+        if k == 'note': return L(self.label, 'small', tone=t or 'dim', lines=2), L(self.amount, 'small', tone=t or 'dim') if self.amount else None
         if k == 'detail': return L(self.label, 'small', tone=t, lines=3), None
-        return L(self.label, 'small', tone=t, lines=2), L(self.amount, 'count', tone='gold' if t == 'gold' else None) if self.amount else None
+        return (L(self.label, 'body', tone=t, lines=2, pitch=P, icon='coin' if self.amount else None),
+                L(self.amount, 'value', tone='gold' if t == 'gold' else None, pitch=P) if self.amount else None)
 
 
 def _rr_plan(S, width, rows):
     rs = [(r, *r.parts()) for r in rows if r is not None]
     aw = max([a.width(S) for _, _, a in rs if a] + [0]); gap = r05(S.pad_s / 2); out = []; y = 0
+    # where one label's longest word does not stand beside the amounts, every row sets its amount on a line of its
+    # own under its label, at the right (one form for the rows, as the damage rows do)
+    stack = any(a and (width - aw - S.pad < S.pt(60) or not lab.word_fits(S, width - aw - S.pad)) for _, lab, a in rs)
     for i, (r, lab, a) in enumerate(rs):
-        lw = width - (aw + S.pad if a else 0)
-        if lw < S.pt(60) or not lab.word_fits(S, lw): raise LayoutError(f'result rows: {width:g} pt is too narrow for "{lab.w.text}" beside its amount')
+        lw = width if stack else width - (aw + S.pad if a else 0)
+        if not lab.word_fits(S, lw): raise LayoutError(f'result rows: {width:g} pt is too narrow for "{lab.w.text}"')
         top = (S.pad_s if r.kind == 'total' else S.pad_s if (r.kind == 'head' and i) else 0)
-        h = max(lab.h(S, lw), a.h(S, aw) if a else 0)
-        out.append((r, lab, a, lw, y + top, h, top)); y += top + h + gap
+        lh = lab.h(S, lw); ah = a.h(S, aw) if a else 0
+        h = lh + ah if stack else max(lh, ah)
+        out.append((r, lab, a, lw, y + top, h, top, lh if stack else None)); y += top + h + gap
     return aw, out, (y - gap if out else 0)
 
 
@@ -1385,11 +1426,12 @@ def result_rows(S, box, rows, *, name='result rows'):
     aw, plan, total = _rr_plan(S, box.w, rows)
     if total > box.h + 0.5: raise LayoutError(f'{name} need {total:g} pt and the box is {box.h:g} pt high: cut it with w.result_rows_h()')
     kids = []
-    for r, lab, a, lw, y, h, top in plan:
+    for r, lab, a, lw, y, h, top, lh in plan:
         rb = Box(box.x, box.y + y, box.w, h); n = lab.w.text
         if r.kind == 'total': kids.append(rule(S, Box(box.x, rb.y - top, box.w, top), name=f'rule above {n}'))
-        kids.append(lab.make(S, Box(rb.x, rb.y, lw, h), name=f'{r.kind} {n}'))
-        if a: kids.append(a.make(S, _right(S, a, Box(rb.x1 - aw, rb.y, aw, h)), align='right', name=f'{r.kind} {n} amount'))
+        kids.append(lab.make(S, Box(rb.x, rb.y, lw, h if lh is None else lh), name=f'{r.kind} {n}'))
+        ab = Box(rb.x1 - aw, rb.y, aw, h) if lh is None else Box(rb.x1 - aw, rb.y + lh, aw, h - lh)
+        if a: kids.append(a.make(S, _right(S, a, ab), align='right', name=f'{r.kind} {n} amount'))
     return group(Box(box.x, box.y, box.w, max(total, 1)), kids, name, role='read')
 
 
@@ -1489,36 +1531,51 @@ def won_strip(S, box, items, *, align='center', name='things won'):
 
 
 def _gold_lines(S, amount, war):
-    g = L(K('run.chest.gold', amount=num(amount)), 'number', tone='gold', icon='coin')
-    wl = None if war is None else L(K('run.chest.war_gold', amount=num(war)), 'fine')
+    g = L(K('run.chest.gold', amount=num(amount)), 'number_l', tone='gold')
+    wl = None if war is None else L(K('run.chest.war_gold', amount=num(war)), 'small')
     return g, wl
 
 
+def _gold_coin_h(S): return r05(S.gold_block_h * 0.5)
+
+
 def gold_block_h(S, war=False):
-    """The height of the chest's gold block; war=True with the war chest's line in it."""
-    return r05(2 * row_in(S) + S.line_h('number') + (S.line_h('fine') if war else 0) + 0.249)
+    """The height of the gold block: S.gold_block_h (48, 45, 69, 88: 0.86 of the `main` beside it); war=True with
+    the war chest's line under the plate, in `small`."""
+    return S.gold_block_h + ((r05(S.pad_s / 2) + S.line_h('small')) if war else 0)
 
 
 def gold_block_w(S, amount, war=None):
-    """The width of the chest's gold block: as wide as the longest value of its keys needs (the text file's
-    placeholder table), so the plate has one width whatever was paid and an amount can never outgrow it."""
+    """The width of the gold block: as wide as the longest value of its keys needs (the text file's placeholder
+    table), so the plate has one width whatever was paid and an amount can never outgrow it."""
     g, wl = _gold_lines(S, amount, war)
     far = lambda key, ln: L(Words('free', strings.longest(key), what='the longest value of ' + key), ln.role, tone=ln.tone, icon=ln.icon).width(S)
-    return r05(max(g.width(S), far('run.chest.gold', g), wl.width(S) if wl else 0, far('run.chest.war_gold', wl) if wl else 0) + 2 * row_side(S) + 0.249)
+    plate = max(g.width(S), far('run.chest.gold', g)) + icon_w('icon.coin', _gold_coin_h(S)) + 2 * S.pad_s + 1 + 2 * S.pad
+    return r05(max(plate, wl.width(S) if wl else 0, far('run.chest.war_gold', wl) if wl else 0) + 0.249)
 
 
 def gold_block(S, box, amount, war=None, *, align='center', valign='center', name='chest gold'):
-    """The gold a chest paid (RULINGS-6, Chest): one plate as wide as its words, the coin and `+{amount}` in the
-    face and size of the results' total (`number`, gold); war: the war chest's amount, on one line in `fine` inside
-    the same plate under the number (R23). It is read, not pressed. The box is its room: the plate is set in it by
-    align and valign. Cut the room with gold_block_h() and gold_block_w(). amount 0 is drawn as +0."""
+    """The gold block (G2R-13 Part 2, P2-55, `chest 9`): one block for the chest, Victory and Defeat. A dark pill
+    S.gold_block_h high: the coin, an upright gold line, the figure `+{amount}` in `number_l`, gold. war: the war
+    chest's amount, on one line in `small` Bold under the plate (R23's `fine` is amended). It is read, not pressed.
+    The box is its room: the block is set in it by align and valign. Cut the room with gold_block_h() and
+    gold_block_w(). amount 0 is drawn as +0. .plate is the pill.
+    K: the kit has no coin stack and no pill with a gold and iron rim; `icon.coin` and `pill.dark` stand in."""
     g, wl = _gold_lines(S, amount, war)
-    b = _sized(S, box, gold_block_w(S, amount, war), gold_block_h(S, war is not None), align, valign)
-    if b.h > box.h + TOL: raise LayoutError(f'{name} needs {b.h:g} pt and its room is {box.h:g} pt high: cut it with w.gold_block_h()')
-    iw = b.w - 2 * row_side(S)
-    kids = _stack(S, b.inset(row_side(S), row_in(S)), [(g.h(S, iw), lambda bb: g.make(S, bb, align='center', name=f'{name} amount')),
-                                                 (wl.h(S, iw), lambda bb: wl.make(S, bb, align='center', name=f'{name} war chest')) if wl else None])
-    return el(b, name, role='read', part='plate.row', children=kids)
+    bw = gold_block_w(S, amount, war); bh = gold_block_h(S, war is not None)
+    if bh > box.h + TOL: raise LayoutError(f'{name} needs {bh:g} pt and its room is {box.h:g} pt high: cut it with w.gold_block_h()')
+    b = _sized(S, box, bw, bh, align, valign); ph = S.gold_block_h; ch = _gold_coin_h(S); cw = icon_w('icon.coin', ch)
+    pb = b.top(ph); inner = pb.inset(S.pad, 0)
+    cb = inner.left(cw).centre(h=ch); lx = cb.x1 + S.pad_s
+    kids = [el(cb, f'{name} coin', icon='icon.coin', icon_h=ch),
+            rule(S, Box(lx, pb.y + r05(ph / 4), 1, ph - 2 * r05(ph / 4)), across=False, name=f'{name} line'),
+            g.make(S, Box(lx + 1 + S.pad_s, pb.y, inner.x1 - lx - 1 - S.pad_s, ph), align='center', name=f'{name} amount')]
+    plate = el(pb, f'{name} plate', role='read', part='pill.dark', children=kids,
+               note='STAND-IN: pill.dark and icon.coin stand in for the gold block\'s pill (gold and iron rim) and its coin stack (P2-55, `chest 9`)')
+    out = [plate]
+    if wl: out.append(wl.make(S, Box(b.x, pb.y1 + r05(S.pad_s / 2), b.w, S.line_h('small')), align='center', name=f'{name} war chest'))
+    e = group(b, out, name); e.plate = plate
+    return e
 
 
 # ------------------------------------------------------------------ slots, cards, rows
@@ -1774,15 +1831,32 @@ _ROW_BAND = True               # the row band of the kit's real piece is kept (N
 FRAME_AIR = 0.25                # PROPOSAL: a frame's content keeps this share of S.pad_s (2 pt; computer 2.75) inside the band
 
 
-def _badge_w(S, w, gold=False):
-    return max(S.pt(44), math.ceil(width_of(S, words(w), 'badge', 'ink_tag' if gold else 'small_bold')) + 2 * S.pad_s)
+def _badge_w(S, w, gold=False, icon=None):
+    lead = icon_w(icon_id(icon), _badge_icon_h(S)) + r05(S.pad_s / 2) if icon else 0
+    return max(S.pt(44), math.ceil(width_of(S, words(w), 'badge', _badge_look(gold)[1]) + lead) + 2 * S.pad_s)
+
+
+def _bt(b):
+    """A badge of a list: (words, gold) or (words, gold, icon) -> (words, gold, icon)."""
+    return (b[0], b[1] if len(b) > 1 else False, b[2] if len(b) > 2 else None)
+
+
+def _card_badges(badges):
+    """The badges of a choice card as badge() draws them: on parchment a state (True) is the dark plate with the
+    word in gold, and 'face' the gold face (fourth corrections list, 24 (b))."""
+    out = []
+    for b in badges or ():
+        bw, g, ic = _bt(b)
+        if g not in (None, False, True, 'face', 'word'): raise LayoutError("a choice card's badge: (words, state) or (words, state, icon); state False (a kind), True (a state: the word in gold) or 'face' (the gold face: Evolution)")
+        out.append((bw, 'word' if g in (True, 'word') else True if g == 'face' else False, ic))
+    return out
 
 
 def _badge_flow(S, badges, width):
     """Badges in a row from the left, onto a new row when the row is full. Returns ([(x, y)], height)."""
     x = y = 0; at = []; g = S.pad_s / 2
-    for bw, gold in badges:
-        wd = _badge_w(S, bw, gold)
+    for bw, gold, ic in map(_bt, badges):
+        wd = _badge_w(S, bw, gold, ic)
         if x and x + wd > width + TOL: x = 0; y += badge_h(S) + g
         at.append((x, y)); x += wd + g
     return at, (y + badge_h(S) if badges else 0)
@@ -1790,7 +1864,7 @@ def _badge_flow(S, badges, width):
 
 def _badges(S, box, badges, title):
     at, _ = _badge_flow(S, badges, box.w)
-    return [badge(S, Box(box.x + x, box.y + y, box.w - x, badge_h(S)), bw, gold=g) for (x, y), (bw, g) in zip(at, badges)]
+    return [badge(S, Box(box.x + x, box.y + y, box.w - x, badge_h(S)), bw, gold=g, icon=ic) for (x, y), (bw, g, ic) in zip(at, map(_bt, badges))]
 
 
 def card(S, box, *, frame='dark', art=None, name=None, lines=(), badges=(), state=None, focus=False, tapped=True,
@@ -1873,10 +1947,10 @@ def card(S, box, *, frame='dark', art=None, name=None, lines=(), badges=(), stat
             kids.append(picture(a.inset(2 if well else 0), art, name=f'{title} art', fit='contain'))
         kids += _stack(S, tb, rs, valign='bottom')
     if badges and ride:                     # on the top edge, half above it: over the words' column, or centred on a tall card
-        tot = sum(_badge_w(S, bw, g) for bw, g in badges) + (S.pad_s / 2) * (len(badges) - 1)
+        tot = sum(_badge_w(S, *_bt(b)) for b in badges) + (S.pad_s / 2) * (len(badges) - 1)
         x = (tb.x if wide else inner.cx - tot / 2); y = box.y - badge_h(S) / 2
-        for bw, g in badges:
-            wd = _badge_w(S, bw, g); kids.append(badge(S, Box(x, y, wd, badge_h(S)), bw, gold=g)); x += wd + S.pad_s / 2
+        for bw, g, ic in map(_bt, badges):
+            wd = _badge_w(S, bw, g, ic); kids.append(badge(S, Box(x, y, wd, badge_h(S)), bw, gold=g, icon=ic)); x += wd + S.pad_s / 2
         if x - S.pad_s / 2 > inner.x1 + TOL: raise LayoutError(f'card "{title}": its badges are {tot:g} pt wide and do not ride its top edge: fewer, or ride=False')
     elif badges and not wide: kids += _badges(S, inner, badges, title)       # a tall card: over the top of the picture
     e = _lit(el(box, f'card {title}', role='row' if tapped else None, part=pid, state=_states(state), focus=focus, children=kids))
@@ -2038,7 +2112,10 @@ def choice_fit(S, box, cards, *, across=False, art=None, valign='center', frame=
     card for its riding badges is kept (.over): the picture starts at S.card_well. .kw holds what every card of
     the hand takes:
         fit = w.choice_fit(S, room, cards, face='choice')
-        for cell, c in zip(fit.cells, cards): scr.add(w.choice_card(S, cell, **fit.kw, **c))"""
+        for cell, c in zip(fit.cells, cards): scr.add(w.choice_card(S, cell, **fit.kw, **c))
+    A hand shown one open (fourth corrections list, point 22 (c)): give each card's dict open=True (the one in
+    focus) or open=False; each cell is then as high as its own card. Whether a shape at a Text size is shown one
+    open is fixed by its screen's count, never by the hand."""
     if face == 'choice': return _choice_fit(S, box, cards, across, art, valign, form)
     if face != 'plain': raise LayoutError("choice_fit face: 'plain' (w.card) or 'choice' (w.choice_card)")
     n = len(cards); art0 = art or S.pt(96); ci = card_in(S, frame)       # frame: the frame the cards wear, or a list of the hand's frames; say it where it is not dark or gold
@@ -2070,32 +2147,44 @@ def choice_fit(S, box, cards, *, across=False, art=None, valign='center', frame=
 def _choice_fit(S, box, cards, across, art, valign, form=None):
     n = len(cards); art0 = art or S.card_well; form = 'tall' if across else choice_form(S, form)
     if not n: raise LayoutError('choice_fit: no cards')
+    varied = any(c.get('open') is not None for c in cards)          # a hand shown one open: each card has its own height
+    if varied and across:
+        raise LayoutError('a hand shown one open on a wide shape is two halves (fourth corrections list, point 22 (d)): lay the closed '
+                          'choices stacked at the left (choice_fit with every card open=False, in a box as wide as the widest '
+                          'choice_card_w()) and the choice in focus at the right (the tall card whole, or choice_pane())')
     def plans(a, cw, **kw): return [_choice_plan(S, cw, dict(c, **kw), a, form) for c in cards]
-    def hand(a, gap):
+    def hand(a, gap, air):
         cw = min(c.w for c in box.across(n, gap)) if across else box.w      # side by side: a card is as wide as this gap leaves it
-        ps = plans(a, cw); role = 'name' if any(p.role == 'name' for p in ps) else 'name_l'
-        ps = plans(a, cw, name_role=role); sw = None
+        ps = plans(a, cw, badge_air=air); role = 'name' if any(p.role == 'name' for p in ps) else 'name_l'
+        ps = plans(a, cw, name_role=role, badge_air=air); sw = None
         if not across and any(p.side_w for p in ps):
             sw = math.floor(max(0, min(max(p.side_w for p in ps), min(p.room2 - p.mid_need for p in ps if p.side_w))) * 2) / 2
-            if form == 'across': sw = None           # each card's stat column takes what its rank column leaves
-            ps = plans(a, cw, name_role=role, side_w=sw)
+            if form == 'across' or varied: sw = None           # 'across': each card's stat column takes what its rank column leaves
+            ps = plans(a, cw, name_role=role, side_w=sw, badge_air=air)
         return ps, role, sw
     over = S.pad_s / 4; total = 0
-    tries = [(g, art0) for g in _steps(S.pad, S.pad_min, 1)] + [(S.pad_min, a) for a in _steps(art0, S.art_min, 2)][1:]
+    # what a hand gives up, in order (24 (c); RULINGS-3 T1 (3); 22 (b)): the air under the riding badges (S.badge_air
+    # to S.badge_air_min), the padding between the cards (S.pad to S.pad_min), the pictures (to S.art_min). A hand
+    # whose cards carry badge_air= keeps that value.
+    given = next((c['badge_air'] for c in cards if c.get('badge_air') is not None), None)
+    airs = [given] if given is not None else [S.badge_air, S.badge_air_min]
+    tries = [(S.pad, art0, airs[0])] + [(g, art0, airs[-1]) for g in _steps(S.pad, S.pad_min, 1)] + \
+            [(S.pad_min, a, airs[-1]) for a in _steps(art0, S.art_min, 2)][1:]
     last = None
-    for gap, a in tries:
-        key = (a, gap if across else None)
-        if last is None or last[0] != key: last = (key,) + hand(a, gap)
+    for gap, a, air in tries:
+        key = (a, gap if across else None, air)
+        if last is None or last[0] != key: last = (key,) + hand(a, gap, air)
         ps, role, sw = last[1:]
         h = max(p.h for p in ps); ov = max(p.over for p in ps); g = max(gap, ov + over) if not across else gap
-        total = ov + (h if across else n * h + g * (n - 1))
+        hs = [p.h for p in ps] if varied else [h] * n
+        total = ov + (h if across else sum(hs) + g * (n - 1))
         if total <= box.h + TOL:
             f = Fit(); f.art, f.gap, f.h, f.over, f.name_role, f.side_w = a, g, h, ov, role, sw
             y = (box.y if valign == 'top' else box.y1 - total if valign == 'bottom' else r05(box.cy - total / 2)) + ov
             if across: f.cells = Box(box.x, y, box.w, h).across(n, gap)
-            else: f.cells = [Box(box.x, y + i * (h + g), box.w, h) for i in range(n)]
+            else: f.cells = [Box(box.x, y + sum(hs[:i]) + i * g, box.w, hs[i]) for i in range(n)]
             f.b = union(f.cells); f.b = Box(f.b.x, f.b.y - ov, f.b.w, f.b.h + ov)
-            f.kw = dict(art_size=a, name_role=role, form=form); f.form = form
+            f.kw = dict(art_size=a, name_role=role, form=form, badge_air=air); f.form = form; f.badge_air = air
             if sw is not None: f.kw['side_w'] = sw
             return f
     raise LayoutError(f'{n} choice cards need {total:g} pt and the room is {box.h:g} pt high at text size {S.text_scale:g}, with the gap at '
@@ -2151,35 +2240,16 @@ def _lead_w(S, lead, lead_w):
 
 
 def caption_h(S, w, width, lines=2, *, lead=None, lead_w=None):
-    """The height of a caption ribbon that wide: S.ribbon_h (36 pt) or more, so that ribbon_in(S) stays free above
-    and below its words (ribbon_in(S): the band of the kit's piece and its air, RULINGS-G2 G2R-6 (4)), and above and
-    below its lead where it has one."""
-    lw = _lead_w(S, lead, lead_w); room = width - ((lw + S.pad_s) if lw else 0); ri = ribbon_in(S)
-    return max(S.ribbon_h, r05(S.line_h('fine', _caption_lines(S, words(w), room, lines)) + 2 * ri + 0.249),
-               r05(lw + 2 * ri + 0.249) if lw else 0)
+    """The height of a passing notice that wide: w.notice_h() (G2R-13 Part 2, P2-5: the caption ribbon is the
+    notice plate now; this name is kept for the screens that call it)."""
+    return notice_h(S, w, width, lines, lead=lead, lead_w=lead_w)
 
 
 def caption(S, box, w, *, lines=2, valign='top', lead=None, lead_w=None, name=None):
-    """The caption ribbon (ribbon.caption): the game's one passing notice (teaching captions, land rules, Found
-    weapon). The box is its room and gives its width; the ribbon is caption_h() high and set at the box's top,
-    centre or bottom. Its words lie inside the design box, on up to `lines` lines (one more at a larger text size).
-    lead: a picture (a path of dk.art) or an icon name that stands at the ribbon's left end, before the words (a
-    lesson's key cap or gesture, a found weapon's art); it is square, lead_w across (left out: two lines of the
-    caption's text high). .lead is its box. Give caption_h() the same lead and lead_w."""
-    w = words(w); h = caption_h(S, w, box.w, lines, lead=lead, lead_w=lead_w)
-    if h > box.h + TOL: raise LayoutError(f'the caption needs {h:g} pt and its room is {box.h:g} pt high: cut the room with caption_h()')
-    b = box.top(h) if valign == 'top' else box.bottom(h) if valign == 'bottom' else box.centre(h=h)
-    lw = _lead_w(S, lead, lead_w)
-    if lw:
-        inner = b.inset(_ribbon_side(S), 0); lb = inner.left(lw).centre(h=lw); nm = name or f'caption {w.label()}'
-        tb = Box(lb.x1 + S.pad_s, b.y, inner.x1 - lb.x1 - S.pad_s, b.h)
-        n = _caption_lines(S, w, box.w - lw - S.pad_s, lines)
-        pic = picture(lb, lead, name=f'{nm} lead', fit='contain') if '/' in lead else el(lb, f'{nm} lead', icon=icon_id(lead), icon_h=lb.h)
-        e = el(b, nm, part='ribbon.caption', role='read', children=[pic, text(S, tb, w, 'fine', lines=max(n, 1), align='left', name=f'{nm} words')])
-        e.lead = lb
-        return e
-    n = _caption_lines(S, w, box.w, lines)
-    return text(S, b, w, 'fine', lines=max(n, 1), pad=_ribbon_side(S), name=name or f'caption {w.label()}', part='ribbon.caption', kind='read')
+    """A passing notice: w.notice() (G2R-13 Part 2, P2-5). Rule PN's piece is the notice plate, no longer
+    ribbon.caption, and its sentence is `body` Bold, no longer `fine`; one at a time, 4.0 s and the fade stand.
+    This name is kept for the screens that call it: new code calls w.notice()."""
+    return notice(S, box, w, lines=lines, valign=valign, lead=lead, lead_w=lead_w, name=name or f'caption {words(w).label()}')
 
 
 def sheet_caption_w(S, said):
@@ -2782,8 +2852,16 @@ def head_fit(S, w, width, *, small=False, among=(), style='title', plate=False):
     return role, size, lines
 
 
-def _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word2=False):
+def _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word2=False, counter_at='right'):
     if form not in ('panel', 'plate', 'bare'): raise LayoutError("a head's form: 'panel' (on a panel's top edge), 'plate' (a plate of its own) or 'bare' (the word alone)")
+    if counter_at not in ('right', 'under'): raise LayoutError("counter_at: 'right' (at the word's right) or 'under' (under the word)")
+    if (seal == 'fit' or counter_at == 'under') and form != 'bare': raise LayoutError("seal='fit' and counter_at='under' are the bare head's (a rail: third corrections list, point 20 (g))")
+    if seal == 'fit':
+        # the seal stands at the word's left only where the word then keeps, on one line, the size it has without it
+        A = _head_plan(S, width, w, form, small, False, rule, counter, among, style, word2, counter_at)
+        B = _head_plan(S, width, w, form, small, True, rule, counter, among, style, word2, counter_at)
+        return B if (B.lines == 1 and B.size >= A.size - TOL) else A
+    under = counter_at == 'under' and counter is not None
     t = words(w); P = SimpleNamespace(form=form, t=t, style=style)
     ch = S.crest_s_h if small else (S.crest_plate_h if form == 'plate' else S.crest_h)
     if not seal or form == 'bare': ch = 0
@@ -2808,7 +2886,8 @@ def _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word
     P.sh = P.sw = 0
     if form == 'bare' and seal:                 # the seal alone at the word's left (a band with no panel: the sideways Level up)
         P.sh = S.crest_s_h if small else S.crest_h; P.sw = r05(P.sh * 324 / 329)
-    room = width - P.gap - P.cw_pill - (P.sw + S.pad_s if P.sw else 0)
+    P.under = under
+    room = width - (0 if under else P.gap + P.cw_pill) - (P.sw + S.pad_s if P.sw else 0)
     P.role, P.size, P.lines = head_fit(S, t, room, small=small or word2 or c is not None, among=among, style=style)   # a head that shares its line with a counter is `display2` (point 7)
     P.room = room; P.rule = bool(rule) and form == 'panel'
     cap = P.size * shapes.CAP_H; lh = P.size * (1.0 if P.lines == 1 else 1.05)
@@ -2818,21 +2897,23 @@ def _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word
     base = P.block_y + P.block_h - (lh - cap) / 2
     if P.rule: P.rule_y = base + max(S.pad_s * 0.75, HEAD_RULE * P.size); foot = P.rule_y + S.pip / 2
     else: foot = base + (0 if form == 'panel' else (lh - cap) / 2)
-    if c is not None: foot = max(foot, top + cap / 2 + counter_h(S) / 2)
+    if c is not None and not under: foot = max(foot, top + cap / 2 + counter_h(S) / 2)
     if P.sh: foot = max(foot, P.sh)
+    if under: P.pill_y = r05(foot + S.pad_s / 2 + 0.249); foot = P.pill_y + counter_h(S)       # the pill under the word, half of S.pad_s clear of it
     P.h = r05(foot + 0.249)
     return P
 
 
-def head_h(S, width, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), style='title', word2=False):
+def head_h(S, width, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), style='title', word2=False, counter_at='right'):
     """What a head takes, before it is laid: .h under its top edge (the panel's top edge, or the plate's), .over
     above it (the seal's lap, 0.40 of its height), .size, .role, .lines of the word, .pw the plate's width
     (form='plate'). The same arguments as head(). Give up the rule, then the seal, where the height is short."""
-    P = _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word2)
-    return SimpleNamespace(h=P.h, over=P.over, size=P.size, role=P.role, lines=P.lines, pw=getattr(P, 'pw', None))
+    P = _head_plan(S, width, w, form, small, seal, rule, counter, among, style, word2, counter_at)
+    return SimpleNamespace(h=P.h, over=P.over, size=P.size, role=P.role, lines=P.lines, pw=getattr(P, 'pw', None), seal=bool(P.ch or getattr(P, 'sw', 0)))
 
 
-def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), tone=None, word2=False, name='head'):
+def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter=None, among=(), tone=None, word2=False, name='head',
+          counter_at='right'):
     """The one head part (RULINGS-G2 G2R-13 points 8, 20 to 22). box: its room; its top is the panel's top edge
     (form='panel'), the plate's top edge (form='plate') or the line's top (form='bare'); its width the room.
     form='panel': no plate. The seal with its sprigs stands on the top edge and laps over it by 0.40 of its
@@ -2842,6 +2923,9 @@ def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter
       its air ask, the seal lapping its top edge, the word on it.
     form='bare': the word on its line with no panel and no plate (a band; a head at a Text size with no room):
       the seal alone stands at the word's left (seal=False: the word alone), the counter at its right.
+      seal='fit' (a rail; third corrections list, point 20 (g)): the seal stands only where the word then keeps,
+      on one line, the size it has without it; else the word alone. counter_at='under': the counter pill stands
+      under the word, centred, and the word has the whole width.
     small=True: the small seal and `display2` (the Level up on the upright phone, a prompt on the sideways phone).
     word2=True: the word in `display2` under the seal of full size (a prompt's title, a panel's title inside a view).
     w: the head's words by key: capitals as the text file has them, or a prompt in mixed case in the word's place.
@@ -2850,7 +2934,7 @@ def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter
     The size is set by fit (head_fit); no size is passed. Ask head_h() for the height first.
     Returns the elements; .h, .over, .foot, .size, .role, .lines, .plate, .word (the word's element)."""
     style = 'title_red' if tone == 'danger' else 'title'
-    P = _head_plan(S, box.w, w, form, small, seal, rule, counter, among, style, word2)
+    P = _head_plan(S, box.w, w, form, small, seal, rule, counter, among, style, word2, counter_at)
     out = Head(); out.h, out.over, out.size, out.role, out.lines = P.h, P.over, P.size, P.role, P.lines
     out.foot = box.y + P.h; out.plate = None; out.b = Box(box.x, box.y, box.w, P.h); t = P.t
     lift = cap_lift(style, P.size)
@@ -2879,13 +2963,16 @@ def _head(S, box, w, *, form='panel', small=False, seal=True, rule=True, counter
     if P.ch: out.append(part(Box(box.cx - P.cw / 2, box.y - P.ch * CREST_RISE, P.cw, P.ch), 'panel.crest', name=f'{name} crest', bleed=True))
     st = _ms(style)
     ww = max(measure.width(x.text, st, P.size) if P.lines == 1 else measure.widest(x.text, st, P.size, P.room) for x in _head_far(S, t, style))
-    ww = min(P.room, math.ceil(ww) + 2)
-    x = box.cx - (ww + P.gap + P.cw_pill + (P.sw + S.pad_s if P.sw else 0)) / 2
+    # a word on two lines takes its whole room: a box that hugs the wrapped word can break it once more (the
+    # tool's own break keeps no last word alone), and the lint then reads a third line
+    ww = min(P.room, math.ceil(ww) + 2) if P.lines == 1 else P.room
+    x = box.cx - (ww + (0 if P.under else P.gap + P.cw_pill) + (P.sw + S.pad_s if P.sw else 0)) / 2
     if P.sw:
         out.append(part(Box(r05(x), box.y, P.sw, P.sh), 'seal', name=f'{name} seal')); x += P.sw + S.pad_s
     wb = Box(r05(x), box.y + P.block_y, ww, P.block_h)
     out.word = word(wb, P.lines); out.append(out.word)
-    if P.c is not None:
+    if P.c is not None and P.under: out.append(pill_at(r05(box.cx - P.cw_pill / 2), box.y + P.pill_y + counter_h(S) / 2))
+    elif P.c is not None:
         cap = P.size * shapes.CAP_H
         out.append(pill_at(wb.x1 + P.gap, box.y + P.block_y + (P.lh - cap) / 2 + cap / 2))
     if P.rule:
@@ -2932,7 +3019,7 @@ def kind_pill(S, box, w, *, align='center', valign='center', name=None):
 
 def riding_w(S, badges):
     """The width a row of riding badges takes. badges: a list of (words, gold)."""
-    return sum(_badge_w(S, bw, g) for bw, g in badges) + (S.pad_s / 2) * (len(badges) - 1) if badges else 0
+    return sum(_badge_w(S, *_bt(b)) for b in badges) + (S.pad_s / 2) * (len(badges) - 1) if badges else 0
 
 
 def riding_over(S):
@@ -2954,8 +3041,8 @@ def riding(S, edge, badges, *, align='center', name='badges'):
     if tot > edge.w + TOL: raise LayoutError(f'{name}: {tot:g} pt of badges do not ride an edge of {edge.w:g} pt: ask w.riding_fits() and lay them inside')
     x = edge.x if align == 'left' else edge.x1 - tot if align == 'right' else r05(edge.cx - tot / 2); y = edge.y - bh / 2
     g = Els_()
-    for bw, gold in badges:
-        wd = _badge_w(S, bw, gold); g.append(badge(S, Box(x, y, wd, bh), bw, gold=gold)); x += wd + S.pad_s / 2
+    for bw, gold, ic in map(_bt, badges):
+        wd = _badge_w(S, bw, gold, ic); g.append(badge(S, Box(x, y, wd, bh), bw, gold=gold, icon=ic)); x += wd + S.pad_s / 2
     g.over = riding_over(S); g.free = Box(x, y, max(0, edge.x1 - x), bh)
     return g
 
@@ -3062,13 +3149,13 @@ def card_foot(S, box, foot, *, on='parchment', name='foot'):
 
 
 CHOICE_AIR = (0.5, 0.25)    # G2R-13 correction 14 (f): a choice card's words stand this share of S.pad_s inside the frame's band at the sides (4 pt) and at the top and the foot (2 pt)
-CHOICE_FORMS = ('across', 'columns', 'tall')
+CHOICE_FORMS = ('across', 'columns', 'tall', 'pane')
 
 
 def choice_form(S, form=None):
-    """The form a choice card takes on this shape where none is given: 'across' on the upright phone (the name
-    across the card, correction 14 (e)), 'columns' elsewhere (the painted three columns). 'tall' is asked for
-    (cards side by side on iPad and computer)."""
+    """The form a choice card takes on this shape where none is given: 'across' on the upright phone (two columns:
+    third corrections list, point 20 (b)), 'columns' elsewhere (the sideways phone's row: point 20 (g)). 'tall' is
+    asked for (cards side by side on iPad and computer). 'pane' is choice_pane()'s."""
     if form is None: return 'across' if S.name == 'upright_phone' else 'columns'
     if form not in CHOICE_FORMS: raise LayoutError(f'a choice card form: one of {CHOICE_FORMS}')
     return form
@@ -3090,12 +3177,36 @@ def choice_slice(S, pid):
     return round(own * S.card_band / band, 3) if own and band else None
 
 
+def _name_line(S, nm, kw_, width):
+    """A name with its kind pill at its line's right end, in `width`: the name on one line where it holds beside
+    the pill, else on two (LR316), the pill at the right end of its last line (point 20 (b)). .w, .name_h the
+    name's box; .name_y its top; .pill_cy the pill's middle; .h the whole line's height."""
+    ph = kind_pill_h(S) if kw_ else 0; gk = S.pad_s / 2 if kw_ else 0
+    if nm is None: return SimpleNamespace(w=0, name_h=0, name_y=0, pill_cy=ph / 2, h=ph, lines=0)
+    w1 = max(1, width - kw_ - gk); n = nm.n(S, w1); nh = nm.h(S, w1); lh = nh / n
+    if n == 1: h = max(nh, ph); return SimpleNamespace(w=w1, name_h=nh, name_y=(h - nh) / 2, pill_cy=h / 2, h=h, lines=1)
+    cy = nh - lh / 2
+    return SimpleNamespace(w=w1, name_h=nh, name_y=0, pill_cy=cy, h=max(nh, cy + ph / 2), lines=n)
+
+
+def _cap_top(S, role, line_h):
+    """How far under its line's top a capital's top stands, in pt: Chromium centres the face's own ascent and
+    descent on the line; the capital's top is the face's capital height under its ascent. Read on the font."""
+    st = _ms(_rs(role)); size = S.drawn(role)
+    try:
+        t, _ = measure._tt(measure._style(st)['font']); u = t['head'].unitsPerEm; o = t['OS/2']
+        return line_h / 2 - (o.sTypoAscender - o.sTypoDescender) / 2 * size / u + (o.sTypoAscender - o.sCapHeight) * size / u
+    except Exception: return (line_h - measure.cap_height(st, size)) / 2
+
+
 def _choice_plan(S, width, c, art=None, form=None):
     """How a choice card lays its face in that width. c: a dict of what choice_card() takes."""
-    form = choice_form(S, form or c.get('form')); tall = form == 'tall'
+    form = choice_form(S, form or c.get('form')); tall = form == 'tall'; pane = form == 'pane'; opn = c.get('open')
+    if opn not in (None, True, False): raise LayoutError('open= on a choice card: None (the whole card of its form), False (closed) or True (the open one of a hand shown one open)')
     frame = c.get('frame', 'default'); cx, cy = choice_in(S, frame, c.get('among')); iw = width - 2 * cx
-    P = SimpleNamespace(cx=cx, cy=cy, iw=iw, tall=tall, form=form, beside=False)
-    badges = list(c.get('badges') or ()); P.badges = badges
+    P = SimpleNamespace(cx=cx, cy=cy, iw=iw, tall=tall, form=form, beside=False, items=None, open=opn, top_h=0)
+    badges = _card_badges(c.get('badges')); P.badges = badges
+    air = c.get('badge_air'); P.badge_air = S.badge_air if air is None else air
     # corner_w: room kept free at the right end of the top edge (a key cap; the pressed tool's icon). The badges stay
     # centred on the card where the corner then holds it; else they are centred on the edge less the corner and
     # S.pad_s; where they do not ride that shorter edge they go inside, and the whole edge is free.
@@ -3108,6 +3219,15 @@ def _choice_plan(S, width, c, art=None, form=None):
     P.art = a if c.get('art') else 0; P.art_w = well_w(S, a) if c.get('art') else 0
     nm = c.get('name'); role = c.get('name_role')
     def nml(r): return nm if isinstance(nm, L) or nm is None else L(nm, r, lines=2, pitch=1.0)
+    def lift(r, pill_top=None):
+        """How far under the frame's inner top the name's line must start, so that the capitals of its first line
+        stand P.badge_air under the riding badges' feet (24 (c)); pill_top: the kind pill's top in that line, where
+        the pill stands under the badges."""
+        if not P.rides or nm is None: return 0
+        n = nml(r); foot_ = badge_h(S) - riding_over(S) + P.badge_air - cy
+        need_ = foot_ - _cap_top(S, n.role, n.h(S, 10 ** 6))
+        if pill_top is not None: need_ = max(need_, foot_ - pill_top)
+        return max(0, r05(need_ + 0.249))
     P.stats = _stat_ls(c.get('stats') or ()); d = c.get('desc')
     P.desc = None if d is None else (d if isinstance(d, L) else L(d, 'small', lines=3, pitch=shapes.LIST_PITCH))
     if len(P.stats) > 5: raise LayoutError('a choice card holds five stat lines at most (G2R-13 point 28)')
@@ -3123,7 +3243,7 @@ def _choice_plan(S, width, c, art=None, form=None):
                    kw_ if name else 0, P.rw.width(S) if P.rw else 0)
     one = max([ln.width(S) for ln in P.stats] + [0]); least = max([word_w(ln) for ln in P.stats] + [word_w(P.desc) if P.desc else 0, 0])
     sw = c.get('side_w'); P.name_w = 0
-    if tall:
+    if tall and opn is not False:
         # as painted on the iPad and the computer (UI58-2_m1, UI58-1_m1; asked by the Level up writer): the picture
         # at the left, the name's column at its right; where a word of the name is wider than that room at `name`
         # too, the picture stands over the name
@@ -3133,141 +3253,282 @@ def _choice_plan(S, width, c, art=None, form=None):
         P.beside = bool(P.art) and r is not None and mid_need(r) <= room + TOL
         if P.beside: P.role = r; P.mid_w = room
         else: P.mid_w = iw; P.role = role or ('name_l' if mid_need('name_l') <= iw + TOL else 'name')
-    elif form == 'across':
-        # the name across the room beside the picture, the kind pill at that line's right end; under it the rank's
-        # column (as wide as its pips and its words ask), a hairline, the stat lines (correction 14 (e))
-        room = iw - (P.art_w + S.pad_s if P.art else 0); P.room = room
-        P.name_w = room - (kw_ + S.pad_s / 2 if kw_ else 0)
-        P.role = role or ('name_l' if (not nm or word_w(nml('name_l')) <= P.name_w + TOL) else 'name')
-        left = mid_need(P.role, name=False); has_left = bool(P.rank or P.rw)
-        room2 = room - (S.pad_s + 1 if (side and has_left) else 0); P.room2 = room2; P.mid_need = left
-        if not side: P.side_w = 0
-        elif sw is not None: P.side_w = min(sw, room2 - left)
-        else: P.side_w = room2 - left
-        P.mid_w = left if side else room2
-    else:
-        room = iw - (P.art_w + S.pad_s if P.art else 0); room2 = room - (S.pad_s + 1 if side else 0)
-        if not side: P.side_w = 0; P.role = role or ('name_l' if mid_need('name_l') <= room2 + TOL else 'name')
-        elif sw is not None: P.side_w = min(sw, room2); P.role = role or ('name_l' if mid_need('name_l') <= room2 - P.side_w + TOL else 'name')
-        else:
-            # the name's column takes what its widest thing asks, the stat column the rest. The name keeps `name_l`
-            # where every stat line still holds on one line; else it falls to `name` where that saves them; else
-            # the stat lines wrap and the card grows: the lower card of the two (PROPOSAL)
-            want = max(one, r05(room2 * CARD_SIDE)) if P.stats else r05(room2 * CARD_SIDE)
-            if role: P.role = role
-            elif mid_need('name_l') + one <= room2 + TOL: P.role = 'name_l'
-            elif mid_need('name') + one <= room2 + TOL: P.role = 'name'
-            else: P.role = min(('name_l', 'name'), key=lambda r: _choice_plan(S, width, dict(c, name_role=r), art, form).h)
-            P.side_w = max(least, min(want, room2 - mid_need(P.role)))
-        P.side_w = r05(P.side_w); P.mid_w = room2 - P.side_w; P.room2 = room2; P.mid_need = mid_need(P.role)
-    nm = nml(P.role); P.nm = nm
-    rows = []
-    if badges and not P.rides: rows.append(('badges', _badge_flow(S, badges, P.name_w or P.mid_w)[1] + g))
-    if form == 'across':
-        P.name_h = max(nm.h(S, P.name_w) if nm else 0, kind_pill_h(S) if kw_ else 0)
-        if nm or kw_: rows.append(('name line', P.name_h + g))
-        P.left_h = (P.rw.h(S, P.mid_w) if P.rw else 0) + (S.pip_l + g if P.rank else 0)
-        P.side_h = (P.desc.h(S, P.side_w) + (g if P.stats else 0) if P.desc else 0) + sum(ln.h(S, P.side_w) for ln in P.stats)
-        if P.left_h or P.side_h: rows.append(('under', max(P.left_h, P.side_h)))
-        P.rows = rows; P.mid_h = sum(h for _, h in rows); body = max(P.art, P.mid_h)
-    else:
+        nm = nml(P.role); P.nm = nm
+        rows = []
+        if badges and not P.rides: rows.append(('badges', _badge_flow(S, badges, P.name_w or P.mid_w)[1] + g))
         if nm: rows.append(('name', nm.h(S, P.mid_w)))
         if P.kind is not None: rows.append(('kind', kind_pill_h(S) + g))
         if P.rw: rows.append(('rank words', P.rw.h(S, P.mid_w)))
         if P.rank: rows.append(('rank', S.pip_l + g))
         P.rows = rows; P.mid_h = sum(h for _, h in rows)
         P.side_h = (P.desc.h(S, P.side_w) + (g if P.stats else 0) if P.desc else 0) + sum(ln.h(S, P.side_w) for ln in P.stats)
-        if tall:
-            P.top_h = max(P.art, P.mid_h) if P.beside else P.art + (S.pad_s / 2 if P.art else 0) + P.mid_h
-            body = P.top_h + (S.pad_s + 1 + P.side_h if side else 0)
-        else: body = max(P.art, P.mid_h, P.side_h)
-    P.foot_h, _, _ = _foot_plan(S, iw, c.get('foot'))
-    P.body = body; P.h = r05(max(S.row_h, 2 * cy + body + P.foot_h) + 0.249)
+        P.top_h = max(P.art, P.mid_h + 2 * lift(P.role)) if P.beside else P.art + (S.pad_s / 2 if P.art else 0) + P.mid_h
+        body = P.top_h + (S.pad_s + 1 + P.side_h if side else 0)
+        P.foot_h, _, _ = _foot_plan(S, iw, c.get('foot'))
+        P.body = body; P.h = r05(max(S.row_min, 2 * cy + body + P.foot_h) + 0.249)
+        return P
+
+    # ---- the phones' forms (third corrections list, point 20 (b), (g)) and the hand shown one open (fourth
+    # list, point 22 (c), (d)). Every piece is planned here as (what, x, y, w, h, more), from the top left of the
+    # room inside the frame; choice_card() only draws them, so a closed card and the top of an open one are one code.
+    items = []; P.items = items; pw_ = pips_w(S, P.rank[1], large=True) if P.rank else 0; hair = S.pad_s + 1
+    def kgap(): return kw_ + S.pad_s / 2 if kw_ else 0
+    def pick_role(room):
+        """`name_l`, or `name` where a word of the name is wider than its room beside the pill (LR316)."""
+        if role: return role
+        return 'name_l' if (nm is None or word_w(nml('name_l')) <= room - kgap() + TOL) else 'name'
+    def name_col(width_, x, y):
+        """The badges that do not ride (a row over the name) and the name's line: -> the height they take."""
+        y0 = y; n = P.nm
+        if badges and not P.rides:
+            bh = _badge_flow(S, badges, width_)[1]; items.append(('badges', x, y, width_, bh, None)); y += bh + g
+        if n or kw_:
+            nl = _name_line(S, n, kw_, width_)
+            if n: items.append(('name', x, y + nl.name_y, nl.w, nl.name_h, None))
+            if kw_: items.append(('kind', x + width_ - kw_, y + nl.pill_cy - kind_pill_h(S) / 2, kw_, kind_pill_h(S), None))
+            y += nl.h + g
+        return y - y0
+    def lines_h(width_): return (P.desc.h(S, width_) + (g if P.stats else 0) if P.desc else 0) + sum(ln.h(S, width_) for ln in P.stats)
+    def lines_at(width_, x, y, align='left'):
+        if P.desc:
+            dh = P.desc.h(S, width_); items.append(('desc', x, y, width_, dh, align)); y += dh + (g if P.stats else 0)
+        for i, ln in enumerate(P.stats):
+            lh = ln.h(S, width_); items.append(('stat', x, y, width_, lh, (i, align))); y += lh
+    def shift(i0, dx, dy, i1=None):
+        for i in range(i0, len(items) if i1 is None else i1):
+            k, x, y, w_, h_, m = items[i]; items[i] = (k, x + dx, y + dy, w_, h_, m)
+    def pill_under(x, w_, width_):
+        """The kind pill's top in the name's line where the pill stands under the riding badges (x: its left edge
+        from the frame's inner left); None where it stands clear of them or there is none."""
+        if not (kw_ and P.rides): return None
+        bw_ = riding_w(S, badges); b0 = (P.edge_w - bw_) / 2 - S.pad_s / 2
+        if x + w_ <= b0 or x >= b0 + bw_ + S.pad_s: return None
+        nl = _name_line(S, P.nm, kw_, width_)
+        return nl.pill_cy - kind_pill_h(S) / 2
+    P.side_w = 0; P.mid_w = iw; P.room2 = iw; P.mid_need = 0; foot = c.get('foot'); P.foot_h = 0
+
+    if pane:
+        # the stat lines and the foot lines of the choice in focus, no picture and no name (point 22 (d))
+        P.role = role or 'name_l'; P.nm = None; P.side_w = iw
+        sh = lines_h(iw); lines_at(iw, 0, 0); fh = _foot_plan(S, iw, foot)[0]
+        if fh: items.append(('foot', 0, sh, iw, fh, None))
+        body = sh + fh
+    elif opn is not None:
+        # closed: the picture at the left; the name with its pill; under the name the rank words and the pips on one
+        # line (on two where the line does not hold both). open: the same, a hairline, then the stat lines and the
+        # foot lines over the card's whole inner width (point 22 (c))
+        x0 = P.art_w + S.pad_s if P.art else 0; cw = iw - x0
+        P.role = pick_role(cw); P.nm = nml(P.role); P.name_w = cw - kgap(); P.mid_w = cw
+        colh = name_col(cw, x0, 0)
+        rww = min(cw, P.rw.width(S)) if P.rw else 0
+        if P.rw or P.rank:
+            if rww + (S.pad_s if rww and pw_ else 0) + pw_ <= cw + TOL:
+                rwh = P.rw.h(S, rww) if P.rw else 0; rh = max(rwh, S.pip_l if P.rank else 0)
+                if P.rw: items.append(('rank words', x0, colh + (rh - rwh) / 2, rww, rwh, 'left'))
+                if P.rank: items.append(('rank', x0 + rww + (S.pad_s if rww else 0), colh + (rh - S.pip_l) / 2, pw_, S.pip_l, 'left'))
+            else:
+                rwh = P.rw.h(S, cw); rh = rwh + g + S.pip_l
+                items.append(('rank words', x0, colh, cw, rwh, 'left')); items.append(('rank', x0, colh + rwh + g, pw_, S.pip_l, 'left'))
+            colh += rh
+        elif colh: colh -= g
+        up = lift(P.role, pill_under(x0 + cw - kw_, kw_, cw)); th = max(P.art, colh + up); shift(0, 0, max(up, (th - colh) / 2))
+        if P.art: items.append(('well', 0, (th - P.art) / 2, P.art_w, P.art, None))
+        P.top_h = th; body = th
+        if opn:
+            P.side_w = iw
+            if side:
+                items.append(('hrule', 0, body, iw, hair, None)); body += hair
+                lines_at(iw, 0, body); body += lines_h(iw)
+            fh = _foot_plan(S, iw, foot)[0]
+            if fh: items.append(('foot', 0, body, iw, fh, None)); body += fh
+    elif form == 'across':
+        # two columns with a hairline between them (point 20 (b)). Left: the picture in its well, the rank words,
+        # the pips. Right: the name on one line with the kind pill at that line's right end, the stat lines each on
+        # one line, and under a hairline the foot line or lines
+        rww = P.rw.width(S) if P.rw else 0
+        lw = max(P.art_w, pw_, rww); x1 = lw + hair if lw else 0; rwid = iw - x1
+        P.role = pick_role(rwid); P.nm = nml(P.role); P.name_w = rwid - kgap()
+        ly = 0; i0 = len(items)
+        if P.art: items.append(('well', (lw - P.art_w) / 2, 0, P.art_w, P.art, None)); ly += P.art + (S.pad_s / 2 if (P.rw or P.rank) else 0)
+        if P.rw: rwh = P.rw.h(S, lw); items.append(('rank words', 0, ly, lw, rwh, 'center')); ly += rwh + (g if P.rank else 0)
+        if P.rank: items.append(('rank', (lw - pw_) / 2, ly, pw_, S.pip_l, 'left')); ly += S.pip_l
+        i1 = len(items)
+        ry = name_col(rwid, x1, 0); sh = lines_h(rwid); lines_at(rwid, x1, ry); ry += sh
+        fh = _foot_plan(S, rwid, foot)[0]
+        if not side and not fh and ry: ry -= g
+        up = lift(P.role, pill_under(x1 + rwid - kw_, kw_, rwid)); body = max(ly, up + ry + fh)
+        shift(i0, 0, (body - ly) / 2, i1); shift(i1, 0, max(up, (body - fh - ry) / 2 if not fh else 0))
+        if fh: items.append(('foot', x1, body - fh, rwid, fh, None))
+        if lw: items.append(('vrule', lw, 0, hair, body, None))
+        P.side_w = rwid if side else 0; P.mid_w = lw; P.room2 = rwid
+    else:
+        # the sideways phone's row (point 20 (g)): the picture in its well | the name with the pill at its line's
+        # right end, the foot line or lines under it | the rank words over the pips | a hairline | the stat lines
+        x0 = P.art_w + S.pad_s if P.art else 0
+        rkw = max(pw_, P.rw.width(S) if P.rw else 0)
+        room2 = iw - x0 - (S.pad_s + rkw if rkw else 0) - (hair if side else 0)          # the name's column and the stat column share it
+        def name_need(r): return (word_w(nml(r)) if nm is not None else 0) + kgap()
+        def side_for(r):
+            if not side: return 0
+            if sw is not None: return min(sw, room2)
+            want = max(one, least) if P.stats else r05(room2 * CARD_SIDE)
+            return max(least, min(want, room2 - name_need(r)))
+        if role: P.role = role
+        else: P.role = next((r for r in ('name_l', 'name') if name_need(r) + side_for(r) <= room2 + TOL), 'name')
+        swd = r05(side_for(P.role)); nw = room2 - swd
+        P.nm = nml(P.role); P.name_w = nw - kgap(); P.side_w = swd; P.mid_w = nw; P.room2 = room2; P.mid_need = name_need(P.role)
+        i0 = len(items); nh = name_col(nw, x0, 0); fh = _foot_plan(S, nw, foot)[0]
+        if fh: items.append(('foot', x0, nh, nw, fh, None))
+        elif nh: nh -= g
+        nh += fh; i1 = len(items)
+        xr = x0 + nw + S.pad_s; ry = 0
+        if P.rw: rwh = P.rw.h(S, rkw); items.append(('rank words', xr, 0, rkw, rwh, 'center')); ry += rwh + (g if P.rank else 0)
+        if P.rank: items.append(('rank', xr + (rkw - pw_) / 2, ry, pw_, S.pip_l, 'left')); ry += S.pip_l
+        i2 = len(items); sh = lines_h(swd) if side else 0
+        if side: lines_at(swd, iw - swd, 0)
+        i3 = len(items)
+        up = lift(P.role, pill_under(x0 + nw - kw_, kw_, nw)); body = max(P.art, nh + up, ry, sh)
+        shift(i0, 0, max(up, (body - nh) / 2), i1); shift(i1, 0, (body - ry) / 2, i2); shift(i2, 0, (body - sh) / 2, i3)
+        if P.art: items.append(('well', 0, (body - P.art) / 2, P.art_w, P.art, None))
+        if side: items.append(('vrule', iw - swd - hair, S.pad_s / 2, hair, body - S.pad_s, None))
+    P.body = body; P.h = r05(max(S.row_min if not pane else 0, 2 * cy + body) + 0.249)
     return P
 
 
 def choice_card_h(S, width, c=None, *, art=None, form=None, **kw):
     """The height a choice card needs in that width, and what it leaves over its top edge: .h, .over (the riding
-    badges' half), .rides (False where the badges went back inside), .side_w, .name_role, .form. c: a dict of
-    what choice_card() takes, or give the same as arguments. art: the well's height (S.card_well if not given)."""
+    badges' half), .rides (False where the badges went back inside), .side_w, .name_role, .form, .top_h (the
+    closed part's height inside the frame, with open=). c: a dict of what choice_card() takes, or give the same
+    as arguments. art: the well's height (S.card_well if not given)."""
     P = _choice_plan(S, width, dict(c or {}, **kw), art, form)
-    return SimpleNamespace(h=P.h, over=P.over, rides=P.rides, side_w=P.side_w, mid_w=P.mid_w, name_role=P.role, form=P.form, beside=getattr(P, 'beside', False))
+    return SimpleNamespace(h=P.h, over=P.over, rides=P.rides, side_w=P.side_w, mid_w=P.mid_w, name_role=P.role, form=P.form,
+                           beside=getattr(P, 'beside', False), top_h=P.top_h)
+
+
+def choice_card_w(S, c=None, *, art=None, least=False, **kw):
+    """The width a CLOSED choice card needs with its name on one line beside its pill, and its rank words and pips
+    on one line (the list of a hand shown one open on a wide shape: fourth corrections list, point 22 (d)).
+    least=True: the least width a closed card can take: the name on two lines where it must (its widest word
+    beside the pill), the rank words and the pips still on one line. A screen that fixes its list's width per
+    Text size checks it against this. c: a dict of what choice_card() takes; art: the well's height."""
+    c = dict(c or {}, **kw); cx, _ = choice_in(S, c.get('frame', 'default'))
+    a = art if art is not None else c.get('art_size') or S.card_well
+    x0 = well_w(S, a) + S.pad_s if c.get('art') else 0; nm = c.get('name'); r = c.get('name_role') or 'name_l'
+    n = nm if isinstance(nm, L) or nm is None else L(nm, r, lines=2, pitch=1.0)
+    kw_ = _badge_w(S, c['kind']) if c.get('kind') is not None else 0
+    rw = c.get('rank_words'); rw = None if rw is None else (rw if isinstance(rw, L) else L(rw, 'small', tone='bold', pitch=shapes.LIST_PITCH))
+    pw_ = pips_w(S, c['rank'][1], large=True) if c.get('rank') else 0; rww = rw.width(S) if rw else 0
+    nw_ = 0 if n is None else n.width(S)
+    if n is not None and least:
+        nw_ = max(measure.widest(x.text, _ms(st or _rs(n.role)), S.drawn(n.role), 1) for st in n._sts() for x in n._far(S, st)) + 2
+    need_ = max(nw_ + (kw_ + S.pad_s / 2 if kw_ else 0), rww + (S.pad_s if rww and pw_ else 0) + pw_)
+    return r05(2 * cx + x0 + need_ + 0.499)
+
+
+def choice_pane_h(S, width, c=None, **kw):
+    """The height choice_pane() needs in that width. c: a dict with stats, desc, foot (other keys are not read)."""
+    c = dict(c or {}, **kw)
+    return _choice_plan(S, width, dict(stats=c.get('stats'), desc=c.get('desc'), foot=c.get('foot'), frame=c.get('frame', 'default')), None, 'pane').h
+
+
+def choice_pane(S, box, *, stats=(), desc=None, foot=None, frame='default', label=None):
+    """The pane of a hand shown one open on the sideways phone (fourth corrections list, point 22 (d)): the stat
+    lines and the foot lines of the choice in focus, no picture and no name, on the card's ground with the chosen
+    rim (the row in focus wears state='selected'; the two read as one). Not a control. The words stand at its top;
+    the box may be higher than choice_pane_h() (as high as the hand)."""
+    return choice_card(S, box, stats=stats, desc=desc, foot=foot, frame=frame, form='pane', state='selected', tapped=False,
+                       label=label or 'pane')
 
 
 def choice_card(S, box, *, name=None, art=None, kind=None, rank=None, rank_words=None, stats=(), desc=None, foot=None, badges=(),
                 form=None, side_w=None, name_role=None, art_size=None, frame='default', among=None, state=None, focus=False,
-                tapped=True, label=None, corner_w=None):
-    """The choice card of a run (Level up, Chest, a pick), as painted (RULINGS-G2 G2R-13 point 28, correction 14).
-    name; art: the picture, in its well; kind: words on a small pill (Steel); rank_words: a line over the pips
+                tapped=True, label=None, corner_w=None, open=None, badge_air=None):
+    """The choice card of a run (Level up, Chest, a pick): RULINGS-G2 G2R-13 point 28, correction 14, the third
+    corrections list's point 20 and the fourth's point 22.
+    name; art: the picture, in its well; kind: words on a small pill (Steel); rank_words: a line by the pips
     (`Rank 2 to 3`, `New`); rank=(filled, of): large pips; stats: up to five stat lines in `small` Bold at a pitch
     of 1.1; desc: a description over the stat lines; foot: one or two foot items under a hairline (card_foot());
-    badges: a list of (words, gold) riding the card's top edge, half above it (.over, in pt: leave that much
-    over the card). Where the badges are wider than the edge (a larger Text size) they stand inside as a row
-    over the name: no stop.
+    badges: a list of (words, state) or (words, state, icon) riding the card's top edge, half above it (.over, in
+    pt: leave that much over the card). state False: a kind (Weapon, Relic): the dark plate, a cream word. True: a
+    state (Mutation, Evolve Ready, New): the same dark plate with the word in gold, its icon before the word.
+    'face': the gold face with a dark word, kept for `Evolution` (fourth corrections list, 24 (b)). Where the
+    badges are wider than the edge (a larger Text size) they stand inside as a row over the name: no stop.
+    badge_air: from the riding badges' feet to the capitals of the name, in pt: S.badge_air (8) where the hand
+    holds with it, else S.badge_air_min (2); one value for all the cards of a hand, and the first thing a hand
+    gives up (24 (c)). choice_fit() tries both and gives the one it took; not given: S.badge_air.
     form (choice_form(S): one form for every card of every hand of a shape):
-      'across' (the upright phone): the well at the left; beside it the name in `name_l` across the whole room
-        with the kind pill at that line's right end; under the name the rank's column (as wide as its pips), a
-        hairline, the stat lines, each on one line where it holds.
-      'columns' (the sideways phone, as painted): the well, the name's column (name, kind pill, rank words,
-        pips, centred), a hairline, the stat column.
+      'across' (the upright phone, point 20 (b)): two columns with a hairline between. Left, as wide as the well,
+        the pips and the rank words ask (78 pt at 100%): the well, the rank words, the pips. Right: the name in
+        `name_l` on one line with the kind pill at that line's right end (two lines where it must, the pill at
+        the right end of the last), the stat lines each on one line where they hold, and under a hairline the
+        foot line or lines.
+      'columns' (the sideways phone, point 20 (g)): a row: the well | the name with the pill at its line's
+        right end, the foot line or lines under it | the rank words over the pips | a hairline | the stat lines
+        (side_w wide: not given, as wide as the widest line asks where the name's column still holds its name).
       'tall' (cards side by side on iPad and computer, as painted): the well at the left, the name's column
         (name, kind pill, rank words, pips, centred) at its right; under them a hairline and the stat lines,
         centred. Where a word of the name is wider than the room beside the well even in `name`, the well
         stands over the name's column.
-    side_w: the stat column's width in pt. Not given: the name's (or the rank's) column takes what its widest
-    thing asks and the stat column the rest. name_role: 'name_l' or 'name' for the whole hand: a name falls to
-    `name` only where a word of it is wider than its room. choice_fit(face='choice') gives both and the well's
-    height (art_size; S.card_well), so the cards of a hand agree.
-    state: a state or a list ('selected', 'dimmed', 'disabled'); focus=True: the ring.
-    The words stand choice_in(S, frame) inside the card's edge. .inner the room inside the frame; .over; .rides;
+    open (a hand shown one open, point 22 (c), (d); fixed per shape and Text size by its screen, never per hand):
+      None: the whole card of its form. False: closed: the well at the left; the name with its pill; under the
+      name the rank words and the pips on one line (two where it does not hold both); no stat and no foot
+      lines (give them or not: they are not drawn). True: the same top, standing where the closed one's does,
+      then a hairline, the stat lines and the foot lines over the card's whole inner width ('tall': the tall
+      card whole). choice_card_w() gives a closed card's least width; choice_pane() the pane of two halves.
+    side_w: the stat column's width in pt ('columns'). name_role: 'name_l' or 'name' for the whole hand: a name
+    falls to `name` only where a word of it is wider than its room. choice_fit(face='choice') gives both and the
+    well's height (art_size; S.card_well), so the cards of a hand agree.
+    state: a state or a list ('selected', 'dimmed', 'disabled'); 'selected' is the chosen rim. focus=True: the ring.
+    The words stand choice_in(S) inside the card's edge. .inner the room inside the frame; .over; .rides;
     .corner a free box on the top edge: at the badges' right, or the whole edge where no badge rides it; .well
-    the well's box.
+    the well's box; .top the closed part's box (with open=).
     corner_w: pt kept free at the right end of the top edge for a thing of the screen's own (a key cap, the pressed
     tool's icon). The badges stay centred on the card where the corner then holds corner_w; else they are centred
     on the edge less corner_w and S.pad_s; where they do not ride that shorter edge they go inside as the row
     over the name. .corner is then the edge's right end, corner_w wide and a cap high (S.cap_h, grown), centred
     on the edge; .over is at least half of that. Give choice_card_h() and choice_fit() the same corner_w."""
     c = dict(name=name, art=art, kind=kind, rank=rank, rank_words=rank_words, stats=stats, desc=desc, foot=foot, badges=badges,
-             side_w=side_w, name_role=name_role, frame=frame, among=among, corner_w=corner_w)
+             side_w=side_w, name_role=name_role, frame=frame, among=among, corner_w=corner_w, open=open, badge_air=badge_air)
     P = _choice_plan(S, box.w, c, art_size, form); pid, on = _FRAMES[frame]; on = _floor_on(pid, on); tall = P.tall
     title = label or (P.nm.w.text if P.nm else 'card')
     if P.h > box.h + 0.5: raise LayoutError(f'card "{title}" needs {P.h:g} pt and its box is {box.h:g} pt high: ask w.choice_card_h() or w.choice_fit(face="choice")')
     if tapped: need(S, box, 'tapped card', h=S.row_min)
-    inner = box.inset(P.cx, P.cy); kids = []; body = inner
-    if P.foot_h:
-        fb = Box(inner.x, inner.y1 - P.foot_h, inner.w, P.foot_h); body = Box(inner.x, inner.y, inner.w, inner.h - P.foot_h)
-        kids += card_foot(S, fb, foot, on=on, name=f'{title} foot')
-    g = P.g; wb = None
-    def side_rows(b, align):
-        rs = []
-        if P.desc: rs.append((P.desc.h(S, b.w) + (g if P.stats else 0), lambda bb: P.desc.make(S, bb.top(P.desc.h(S, b.w)), on=on, align=align, name=f'{title} description')))
-        for i, ln in enumerate(P.stats): rs.append((ln.h(S, b.w), lambda bb, ln=ln, i=i: ln.make(S, bb, on=on, align=align, name=f'{title} stat {i + 1}')))
-        return rs
-    def name_line(b):
-        b = b.top(b.h - g); ks = []
-        if P.nm: ks.append(P.nm.make(S, Box(b.x, b.y, P.name_w, b.h), on=on, align='left', name=f'{title} name'))
-        if P.kind is not None: ks.append(kind_pill(S, Box(b.x1 - P.kind_w, b.y, P.kind_w, b.h), P.kind, align='right', name=f'{title} kind'))
-        return group(b, ks, f'{title} name line')
-    def under(b):
-        ks = []; lb = Box(b.x, b.y, P.mid_w, b.h); rows_ = []
-        if P.rw: rows_.append((P.rw.h(S, lb.w), lambda bb: P.rw.make(S, bb, on=on, align='left' if P.side_w else 'center', name=f'{title} rank words')))
-        if P.rank: rows_.append((S.pip_l + g, lambda bb: pips(S, bb, P.rank[0], P.rank[1], large=True, align='left' if P.side_w else 'center', valign='bottom', name=f'{title} rank')))
-        ks += _stack(S, lb, rows_, valign='top')
-        if P.side_w:
-            x = lb.x1 if P.left_h else b.x
-            if P.left_h: ks.append(rule(S, Box(x + S.pad_s / 2, b.y, 1, b.h), across=False, name=f'{title} column rule')); x += S.pad_s + 1
-            sb = Box(x, b.y, b.x1 - x, b.h); ks += _stack(S, sb, side_rows(sb, 'left'), valign='top')
-        return group(b, ks, f'{title} rank and stats')
-    def mk(kind_):
-        if kind_ == 'badges': return lambda b: group(b.top(b.h - g), _badges(S, b.top(b.h - g), P.badges, title), f'{title} badges')
-        if kind_ == 'name line': return name_line
-        if kind_ == 'under': return under
-        if kind_ == 'name': return lambda b: P.nm.make(S, b, on=on, align='center', name=f'{title} name')
-        if kind_ == 'kind': return lambda b: kind_pill(S, b, P.kind, name=f'{title} kind')
-        if kind_ == 'rank words': return lambda b: P.rw.make(S, b, on=on, align='center', name=f'{title} rank words')
-        return lambda b: pips(S, b, P.rank[0], P.rank[1], large=True, align='center', valign='bottom', name=f'{title} rank')
-    rows = [(h, mk(k)) for k, h in P.rows]
-    if tall:
+    inner = box.inset(P.cx, P.cy); kids = []; body = inner; g = P.g; wb = None
+    if P.items is not None:
+        # the phones' forms, the closed and the open card, the pane: drawn piece by piece as planned. A card in a
+        # box higher than it needs keeps its pieces centred (a pane, and an open or closed card: at the top).
+        dy = 0 if (P.form == 'pane' or P.open is not None) else max(0, (inner.h - P.body) / 2)
+        for k, x, y, w_, h_, m in P.items:
+            b = Box(inner.x + x, inner.y + y + dy, w_, h_)
+            if k == 'well': wg = well(S, b, art, name=title); kids += wg; wb = wg.b
+            elif k == 'badges': kids.append(group(b, _badges(S, b, P.badges, title), f'{title} badges'))
+            elif k == 'name': kids.append(P.nm.make(S, b, on=on, align='left', name=f'{title} name'))
+            elif k == 'kind': kids.append(kind_pill(S, b, P.kind, align='right', name=f'{title} kind'))
+            elif k == 'rank words': kids.append(P.rw.make(S, b, on=on, align=m, name=f'{title} rank words'))
+            elif k == 'rank': kids.append(pips(S, b, P.rank[0], P.rank[1], large=True, align='left', name=f'{title} rank'))
+            elif k == 'desc': kids.append(P.desc.make(S, b, on=on, align=m, name=f'{title} description'))
+            elif k == 'stat': kids.append(P.stats[m[0]].make(S, b, on=on, align=m[1], name=f'{title} stat {m[0] + 1}'))
+            elif k == 'foot': kids += card_foot(S, b, foot, on=on, name=f'{title} foot')
+            elif k == 'vrule': kids.append(rule(S, b, across=False, name=f'{title} column rule'))
+            elif k == 'hrule': kids.append(rule(S, b, name=f'{title} rule'))
+        top = Box(inner.x, inner.y, inner.w, P.top_h) if P.open is not None else None
+    else:
+        top = None
+        if P.foot_h:
+            fb = Box(inner.x, inner.y1 - P.foot_h, inner.w, P.foot_h); body = Box(inner.x, inner.y, inner.w, inner.h - P.foot_h)
+            kids += card_foot(S, fb, foot, on=on, name=f'{title} foot')
+        def side_rows(b, align):
+            rs = []
+            if P.desc: rs.append((P.desc.h(S, b.w) + (g if P.stats else 0), lambda bb: P.desc.make(S, bb.top(P.desc.h(S, b.w)), on=on, align=align, name=f'{title} description')))
+            for i, ln in enumerate(P.stats): rs.append((ln.h(S, b.w), lambda bb, ln=ln, i=i: ln.make(S, bb, on=on, align=align, name=f'{title} stat {i + 1}')))
+            return rs
+        def mk(kind_):
+            if kind_ == 'badges': return lambda b: group(b.top(b.h - g), _badges(S, b.top(b.h - g), P.badges, title), f'{title} badges')
+            if kind_ == 'name': return lambda b: P.nm.make(S, b, on=on, align='center', name=f'{title} name')
+            if kind_ == 'kind': return lambda b: kind_pill(S, b, P.kind, name=f'{title} kind')
+            if kind_ == 'rank words': return lambda b: P.rw.make(S, b, on=on, align='center', name=f'{title} rank words')
+            return lambda b: pips(S, b, P.rank[0], P.rank[1], large=True, align='center', valign='bottom', name=f'{title} rank')
+        rows = [(h, mk(k)) for k, h in P.rows]
         y = body.y
         if P.beside:
             wg = well(S, Box(body.x, y, P.art_w, P.top_h).centre(h=P.art), art, name=title); kids += wg; wb = wg.b
@@ -3279,17 +3540,6 @@ def choice_card(S, box, *, name=None, art=None, kind=None, rank=None, rank_words
         if P.stats or P.desc:
             kids.append(rule(S, Box(body.x, y + S.pad_s / 2, body.w, 1), name=f'{title} rule')); y += S.pad_s + 1
             sb = Box(body.x, y, body.w, P.side_h); kids += _stack(S, sb, side_rows(sb, 'center'), valign='top')
-    else:
-        x = body.x
-        if P.art:
-            wg = well(S, Box(x, body.y, P.art_w, body.h).centre(h=P.art), art, name=title); kids += wg; wb = wg.b; x += P.art_w + S.pad_s
-        if P.form == 'across': kids += _stack(S, Box(x, body.y, body.x1 - x, body.h), rows)
-        else:
-            mb = Box(x, body.y, P.mid_w, body.h); kids += _stack(S, mb, rows)
-            if P.stats or P.desc:
-                sb = Box(mb.x1 + S.pad_s + 1, body.y, P.side_w, body.h)
-                kids.append(rule(S, Box(mb.x1 + S.pad_s / 2, body.y + S.pad_s / 2, 1, body.h - S.pad_s), across=False, name=f'{title} column rule'))
-                kids += _stack(S, sb, side_rows(sb, 'left'))
     bh_ = badge_h(S); corner = Box(inner.x, box.y - bh_ / 2, inner.w, bh_)         # no riding badges: the whole edge is free
     if P.rides:
         rg = riding(S, Box(inner.x, box.y, P.edge_w, 0), P.badges, name=f'{title} badges'); kids += rg; corner = rg.free
@@ -3297,10 +3547,234 @@ def choice_card(S, box, *, name=None, art=None, kind=None, rank=None, rank_words
     if P.corner_w: corner = Box(inner.x1 - P.corner_w, box.y - P.corner_h / 2, P.corner_w, P.corner_h)
     e = _lit(el(box, f'card {title}', role='row' if tapped else None, part=pid, state=_states(state), focus=focus, children=kids,
                 slice_pt=choice_slice(S, pid)))
-    e.inner = inner; e.card_room = (P.cx, frame); e.over = P.over; e.rides = P.rides; e.corner = corner; e.well = wb; e.form = P.form
+    e.inner = inner; e.card_room = (P.cx, frame); e.over = P.over; e.rides = P.rides; e.corner = corner; e.well = wb; e.form = P.form; e.top = top
     e['note'] = (f'STAND-IN: the kit frame, drawn with a band of {S.card_band:g} (point 20 (a)), for the painted gold bevel with cut corners '
                  '(G2R-13 correction 14 (f)); every Card Frame is asked painted to that band')
     return e
+
+
+# ------------------------------------------------------------------ G2R-13 Part 2 (P2-55): parts two or more screens share
+# P2-4: a read-only row of facts. A label at the left, its value at the right, nothing to press.
+def _fact(S, row, gold):
+    lab, val = row[0], row[1]; icon = row[2] if len(row) > 2 else None
+    return (lab if isinstance(lab, L) else L(lab, 'body', lines=2),
+            val if isinstance(val, L) else L(val, 'value', tone='gold' if gold else None, icon=icon, lines=2))
+
+
+def _fact_plan(S, width, rows, form, gold, pitch, lined):
+    """One plan for a set of fact rows: (pairs, label width, value width, row heights, the gap between rows)."""
+    if form not in (None, 'plate', 'cells'): raise LayoutError("a fact row's form is None (bare lines), 'plate' or 'cells'")
+    prs = [_fact(S, r, gold) for r in rows]
+    for a, b in prs:
+        if pitch: a.pitch = a.pitch or pitch; b.pitch = b.pitch or pitch
+    side = row_side(S) if form else 0; over = row_in(S) if form else 0
+    iw = width - 2 * side
+    if form == 'cells':
+        # the narrow form (the upright Import prompt): a label cell as wide as the set's longest label, an upright
+        # gold line, the value centred in its cell on up to two lines
+        lw = min(max(a.width(S) for a, b in prs), r05(iw / 2)); vw = iw - lw - 2 * S.pad_s - 1
+    else:
+        vw = min(max(b.width(S) for a, b in prs), r05(iw / 2)); lw = iw - vw - S.pad
+    if lw < 0 or vw < 0: raise LayoutError(f'fact rows do not hold in {width:g} pt')
+    for a, b in prs:
+        for x, xw, what in ((a, lw, 'label'), (b, vw, 'value')):
+            if not x.word_fits(S, xw): raise LayoutError(f'a fact row\'s {what} "{x.w.text}" has a word wider than its {xw:g} pt at text size {S.text_scale:g}: give the row more width')
+            if x.need(S, xw) > x.cap(S): raise LayoutError(f'a fact row\'s {what} "{x.w.text}" needs {x.need(S, xw)} lines in {xw:g} pt at text size {S.text_scale:g}; it may take {x.cap(S)}')
+    hs = [r05(max(a.h(S, lw), b.h(S, vw)) + 2 * over + 0.249) for a, b in prs]
+    gap = S.gap if form else (r05(S.pad_s / 2) + 1 if lined else 0)
+    return prs, lw, vw, hs, gap
+
+
+def fact_rows_h(S, width, rows, *, form=None, gold=True, pitch=None, lined=False):
+    """The height a set of fact rows takes at that width. Give it what you give fact_rows()."""
+    prs, lw, vw, hs, gap = _fact_plan(S, width, rows, form, gold, pitch, lined)
+    return sum(hs) + gap * (len(hs) - 1)
+
+
+def fact_rows(S, box, rows, *, form=None, gold=True, pitch=None, lined=False, name='facts'):
+    """Read-only rows of facts (G2R-13 Part 2, P2-4): a label at the left in `body` Bold, its value at the row's
+    right end in `value` Bold, nothing to press. The Pause's Stats rows, the results' lines of gold, the Import
+    prompt's rows and Settings' Save status rows are this one part. A row that is a control (a switch, a slider, a
+    row that opens) is a setting row, with its label in `label`.
+    rows: [(label, value) or (label, value, icon), ...]: words, or w.L lines of your own (a total: L(.., 'head')
+    and L(.., 'number_l', tone='gold')). gold: the value in gold (the painted Stats and gold lines), else cream.
+    form: None, bare lines; 'plate', each row on plate.row with the label at the left and the value at the right
+    end (the sideways phone, the iPad, the computer of the Import prompt); 'cells', each row on plate.row as a
+    label cell, an upright gold line and the value centred in its cell (the upright Import prompt).
+    pitch: the lines' pitch as a share of the size (shapes.LIST_PITCH, 1.1, on the results; left out 1.2).
+    lined: a hair line between bare rows (the Pause's Stats). Cut the box with fact_rows_h(); one plan gives every
+    row of the set one label width and one value width."""
+    prs, lw, vw, hs, gap = _fact_plan(S, box.w, rows, form, gold, pitch, lined)
+    total = sum(hs) + gap * (len(hs) - 1)
+    if total > box.h + TOL: raise LayoutError(f'{name} needs {total:g} pt and its room is {box.h:g} pt high: cut it with w.fact_rows_h()')
+    out = []; y = box.y; side = row_side(S) if form else 0; over = row_in(S) if form else 0
+    for i, ((a, b), h) in enumerate(zip(prs, hs)):
+        rb = Box(box.x, y, box.w, h); inner = rb.inset(side, over); nm = f'{name} {i + 1}'
+        if form == 'cells':
+            lb = inner.left(lw); vb = inner.right(vw)
+            kids = [a.make(S, lb, name=f'{nm} label'), rule(S, Box(lb.x1 + S.pad_s, inner.y, 1, inner.h), across=False, name=f'{nm} line'),
+                    b.make(S, vb, align='center', name=f'{nm} value')]
+        else:
+            kids = [a.make(S, inner.left(lw), name=f'{nm} label'), b.make(S, inner.right(vw), align='right', name=f'{nm} value')]
+        if form: out.append(el(rb, nm, role='read', part='plate.row', children=kids))
+        else:
+            out.append(group(rb, kids, nm))
+            if lined and i < len(hs) - 1: out.append(rule(S, Box(box.x, y + h + (gap - 1) / 2, box.w, 1), name=f'{nm} rule'))
+        y += h + gap
+    g = group(Box(box.x, box.y, box.w, total), out, name); g.rows = [e for e in out if e.get('name', '').count(' rule') == 0]
+    return g
+
+
+def fact_row_h(S, width, label, value, **kw): return fact_rows_h(S, width, [(label, value)], **kw)
+
+
+def fact_row(S, box, label, value, *, icon=None, name=None, **kw):
+    """One fact row: see fact_rows()."""
+    return fact_rows(S, box, [(label, value, icon)], name=name or f'fact {words(label).label() if not isinstance(label, L) else label.w.label()}', **kw)
+
+
+# P2-5: the notice plate. One plate for every passing notice and every lesson.
+NOTICE_AIR = 6                  # P2-5: 6 pt over and under the words (px on the computer scale with S.pt)
+NOTICE_PART = 'plate.pointed'   # STAND-IN (K): the painted piece is in the kit redraw order (P2-59)
+
+
+def _notice_side(S, h):
+    """From each end of the notice plate to its words: the plate's pointed end with its stud, and its air."""
+    c0, c1 = plate_ends(NOTICE_PART, h)
+    return max(S.pad, r05(max(c0, c1) + S.pad_s / 2 + 0.249))
+
+
+def _notice_plan(S, ws, width, lines, lead, lead_w):
+    """(items, side by side?, the lines of each, height, the inset at each end, the lead's width)."""
+    ws = [words(x) for x in (ws if isinstance(ws, (list, tuple)) else [ws])]
+    if not 1 <= len(ws) <= 2: raise LayoutError('a notice plate holds one sentence, or two lessons')
+    lw = 0 if lead is None else (lead_w or r05(S.line_h('body', 2)))
+    air = S.pt(NOTICE_AIR); cap = math.ceil(lines * S.text_scale)
+    def plan(n_try):
+        h = r05(S.line_h('body', n_try) + 2 * air + 0.249); h = max(h, r05(lw + 2 * air + 0.249) if lw else 0)
+        side = _notice_side(S, h); room = width - 2 * side - ((lw + S.pad_s) if lw else 0)
+        return h, side, room
+    if len(ws) == 2:
+        h, side, room = plan(1); ww = [math.ceil(width_of(S, x, 'body', 'small_bold')) + 2 for x in ws]
+        if sum(ww) + 2 * S.pad + 1 <= room + TOL: return ws, True, [1, 1], h, side, lw
+        for n_try in range(2, 2 * cap + 1):
+            h, side, room = plan(n_try); ns = [lines_of(S, x, 'body', room, 'small_bold') for x in ws]
+            if sum(ns) <= n_try: break
+        if max(ns) > cap or any(measure.widest(x.text, _ms('small_bold'), S.drawn('body'), 1) > room + 1 / 64 for x in ws):
+            raise LayoutError(f'the notice plate {width:g} pt wide does not hold "{ws[0].text}" and "{ws[1].text}" on {cap} lines each at text size {S.text_scale:g}: give it more width')
+        h = r05(S.line_h('body', sum(ns)) + r05(S.pad_s / 2) + 2 * air + 0.249)
+        return ws, False, ns, h, _notice_side(S, h), lw
+    w0 = ws[0]
+    for n_try in range(1, cap + 1):
+        h, side, room = plan(n_try); n = lines_of(S, w0, 'body', room, 'small_bold')
+        if n <= n_try: break
+    if n > cap or measure.widest(w0.text, _ms('small_bold'), S.drawn('body'), 1) > room + 1 / 64:
+        raise LayoutError(f'the notice "{w0.text}" needs {n} lines in {room:g} pt at text size {S.text_scale:g}; it may take {cap}: give the plate more width')
+    return ws, False, [n], h, side, lw
+
+
+def notice_h(S, w, width, lines=2, *, lead=None, lead_w=None):
+    """The height of the notice plate at that width: its words in `body` Bold on up to `lines` lines (one more at
+    a larger Text size) and 6 pt over and under them (P2-5)."""
+    return _notice_plan(S, w, width, lines, lead, lead_w)[3]
+
+
+def notice_in(S, w, width, lines=2, *, lead=None, lead_w=None):
+    """From each end of the notice plate to its words at that width: the pointed end with its stud, and air."""
+    return _notice_plan(S, w, width, lines, lead, lead_w)[4]
+
+
+def notice_w(S, w, *, most=None, lead=None, lead_w=None):
+    """The width a notice plate takes to hold its words on one line (two lessons: side by side), never more than
+    `most`: the plate is as wide as its words where the room is wider (a got-away line over the boss's bar)."""
+    ws = [words(x) for x in (w if isinstance(w, (list, tuple)) else [w])]
+    lw = 0 if lead is None else (lead_w or r05(S.line_h('body', 2)))
+    h = max(r05(S.line_h('body') + 2 * S.pt(NOTICE_AIR) + 0.249), r05(lw + 2 * S.pt(NOTICE_AIR) + 0.249) if lw else 0)
+    need_w = sum(math.ceil(width_of(S, x, 'body', 'small_bold')) + 2 for x in ws) + (2 * S.pad + 1) * (len(ws) - 1) + 2 * _notice_side(S, h) + ((lw + S.pad_s) if lw else 0)
+    need_w = math.ceil(need_w * 2 - TOL) / 2
+    return need_w if most is None else min(need_w, most)
+
+
+def notice(S, box, w, *, lines=2, valign='top', gold=(), lead=None, lead_w=None, name=None):
+    """The notice plate (G2R-13 Part 2, P2-5): the game's one plate for every passing notice and every lesson
+    (teaching captions, land rules, Found weapon, `{boss} got away.`). A solid dark face, a thin gold rim, cut
+    corners, a stud at each end; `plate.pointed` stands in until the kit paints it. Its sentence is `body` Bold,
+    cream, on up to `lines` lines (one more at a larger Text size), 6 pt over and under.
+    w: the sentence; or two lessons [a, b] (the Level up's first hand, P2-41): side by side with an upright gold
+    line between where each holds on one line, else one over the other, the first first.
+    gold: words of the sentence drawn in gold in the same role (a weapon's name: gold=[N('Knight\\'s Lance')]).
+    lead: a picture (a path of dk.art) or an icon name at the plate's left end, before the words (a lesson's key
+    cap or gesture, a found weapon's art), square, lead_w across (left out: two lines of the words high); .lead is
+    its box. The box is its room and gives its width: the plate is notice_h() high, at the box's top, centre or
+    bottom. Ask notice_w() for a plate as wide as its words."""
+    ws, side_by, ns, h, side, lw = _notice_plan(S, w, box.w, lines, lead, lead_w)
+    if h > box.h + TOL: raise LayoutError(f'the notice needs {h:g} pt and its room is {box.h:g} pt high: cut the room with w.notice_h()')
+    b = box.top(h) if valign == 'top' else box.bottom(h) if valign == 'bottom' else box.centre(h=h)
+    nm = name or f'notice {ws[0].label()}'
+    hl = [words(g).text if not isinstance(g, str) else g for g in gold] or None
+    inner = b.inset(side, 0); kids = []; lb = None
+    if lw:
+        lb = inner.left(lw).centre(h=lw)
+        kids.append(picture(lb, lead, name=f'{nm} lead', fit='contain') if '/' in lead else el(lb, f'{nm} lead', icon=icon_id(lead), icon_h=lb.h))
+        inner = Box(lb.x1 + S.pad_s, inner.y, inner.x1 - lb.x1 - S.pad_s, inner.h)
+    def put(bb, x, n, align, i):
+        return text(S, bb, x, 'body', style='small_bold', lines=max(n, 1), align=align, hl=[t for t in (hl or []) if t in x.text] or None,
+                    name=f'{nm} words' + (f' {i + 1}' if len(ws) > 1 else ''))
+    if len(ws) == 2 and side_by:
+        ww = [math.ceil(width_of(S, x, 'body', 'small_bold')) + 2 for x in ws]; free = inner.w - sum(ww) - 2 * S.pad - 1
+        x0 = inner.x + free / 2
+        kids += [put(Box(x0, inner.y, ww[0], inner.h), ws[0], 1, 'left', 0),
+                 rule(S, Box(x0 + ww[0] + S.pad, b.y + S.pt(NOTICE_AIR), 1, b.h - 2 * S.pt(NOTICE_AIR)), across=False, name=f'{nm} line'),
+                 put(Box(x0 + ww[0] + 2 * S.pad + 1, inner.y, ww[1], inner.h), ws[1], 1, 'left', 1)]
+    elif len(ws) == 2:
+        hs = [S.line_h('body', n) for n in ns]; y = b.cy - (sum(hs) + r05(S.pad_s / 2)) / 2
+        for i, (x, n, hh) in enumerate(zip(ws, ns, hs)):
+            kids.append(put(Box(inner.x, y, inner.w, hh), x, n, 'center' if not lw else 'left', i)); y += hh + r05(S.pad_s / 2)
+    else:
+        kids.append(put(inner, ws[0], ns[0], 'center' if not lw else 'left', 0))
+    e = el(b, nm, part=NOTICE_PART, role='read', children=kids,
+           note='STAND-IN: plate.pointed stands in for the notice plate (G2R-13 Part 2, P2-5; the kit redraw order, P2-59)')
+    e.lead = lb; e.side = side
+    return e
+
+
+# P2-5: the parchment strip (the evolution's recipe line). Not a notice.
+PARCH = {'fill': '#e6b06a', 'line': '#4a3018'}      # MEASURED by the library builder (Dec 1, 1:25 AM MT): the mean colour of the kit's floor.parchment; the line is styles.json's `ink_soft`
+STRIP_CUT = 3                                       # as the code-drawn tile's corner (fourth corrections list, 21 (a), 25 (d))
+
+
+def parchment_strip_h(S, w, width, lines=1):
+    """The height of a parchment strip that wide: its words in `small` and S.pad_s / 2 over and under."""
+    ln = L(w, 'small', lines=lines)
+    return r05(ln.h(S, width - 2 * S.pad) + S.pad_s + 0.249)
+
+
+def parchment_strip_w(S, w, most=None):
+    """The width a parchment strip takes for its words on one line; never more than `most`."""
+    need_w = L(w, 'small').width(S) + 2 * S.pad
+    return need_w if most is None else min(need_w, most)
+
+
+def parchment_strip(S, box, w, *, lines=1, name=None):
+    """A strip of the choice card's parchment with cut corners, its words in `small`, the one ink (G2R-13 Part 2,
+    P2-5: the evolution's recipe line stands on it; it is not a notice). Drawn by code as STAND-IN, as the
+    wide tile's ground is; the strip is in the kit redraw order. The box is the strip: cut it with
+    parchment_strip_h() and parchment_strip_w()."""
+    ln = L(w, 'small', lines=lines); nm = name or f'strip {ln.w.label()}'
+    need_h = parchment_strip_h(S, w, box.w, lines)
+    if need_h > box.h + TOL: raise LayoutError(f'{nm} needs {need_h:g} pt and its room is {box.h:g} pt high: cut it with w.parchment_strip_h()')
+    if not ln.word_fits(S, box.w - 2 * S.pad) or ln.need(S, box.w - 2 * S.pad) > ln.cap(S):
+        raise LayoutError(f'{nm}: "{ln.w.text}" does not hold on {ln.cap(S)} line(s) in {box.w - 2 * S.pad:g} pt at text size {S.text_scale:g}')
+    return el(box, nm, role='read', fill=PARCH['fill'], stroke=PARCH['line'], stroke_w=1, cut=S.pt(STRIP_CUT),
+              children=[ln.make(S, box.inset(S.pad, 0), on='parchment', align='center', name=f'{nm} words')],
+              note='STAND-IN: a strip of parchment drawn by code in the mean colour of floor.parchment, until the kit has the piece (P2-5, P2-59)')
+
+
+# P2-22: EQUIP in a foot bar.
+def equip_w(S, w):
+    """The width of `EQUIP` at the trailing end of a foot bar (P2-22): S.equip_w on the upright phone (139 pt, as
+    painted); on the other shapes as wide as the word and the plate's ends ask at that shape's `main`."""
+    return max(S.equip_w, button_w(S, w, 'main')) if S.equip_w else button_w(S, w, 'main')
 
 
 # ------------------------------------------------------------------ parts that live in files of their own
