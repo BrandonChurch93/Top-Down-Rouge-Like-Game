@@ -1,0 +1,19 @@
+still	reading	test	bin	box [left,top,right,bottom)	pixel basis	eye note
+AT3-1_m4_t1	E01	E	fault	847,538,852,546	parent danger inside restore	Red cone clips the lower shield restore edge.
+AT3-1_m4_t1	E02	A/135	not judged	299,530,392,658	shadow versus end of boot	The hard toe ends before the cast shadow.
+AT3-1_m5_t1	E01	E	fault	737,634,776,653	restore outside body	The hold-only edge is still enabled in restore.
+AT3-1_m5_t1	E02	B	not judged	513,489,570,531	body pigment candidate	Red lies on textured cloth, not the cone arc.
+AT3-1_m6_t1	E01	E	fault	690,596,873,668	restore and still-missing edge	Restore catches shield slivers but clips an opaque sole segment.
+AT3-1_m6_t1	E02	A/135	not judged	498,540,665,608	mat edge around cloth	Cloth tips cross the matte where they meet cast shadow.
+AT2-3_m6_t1	E01	E	fault	1190,554,1208,572	restore outside body	Restore follows dark fringe into the former cone.
+AT2-3_m6_t1	E02	B	addressed	1100,509,1203,526	paint_add under gaps	Two red slivers between limbs are inside paint_add.
+AT61-1_m1_t2	E01	E	fault	179,590,250,614	danger inside toe restore	Toe is gear but its restore crosses old pink rim.
+AT61-1_m1_t2	E02	E	fault	385,576,426,586	restore outside body	Second boot strip crosses from hard edge into tinted shadow.
+AT61-1_m1_t2	E03	E	fault	510,486,590,540	mace spike at arc crossing	Outer spike has a painted edge and no restore.
+AT61-1_m1_t2	E04	B	addressed	1032,203,1339,366	outer add patch	Outer arc enters paint_add, including the missing pale rim.
+AT23-6_m4_t1	E01	C	fault	460,227,678,294	body and cue overlap	Green cue key is stamped on solid cape and sleeve.
+AT23-6_m4_t1	E02	E	fault	789,284,837,296	restore outside body	Lamp rim restore runs beyond the cyan body outline.
+AT23-6_m4_t1	E03	B	addressed	731,296,754,303	paint_add at left end	The small red ledge is inside the red add outline.
+AT23-5_m3_t1	E01	C	fault	289,342,360,423	body and cue overlap	Cue raster overlaps solid body at the cloak edges.
+AT23-5_m3_t1	E02	E	fault	440,395,502,430	restore outside body	Restore takes dark fringes where solid protection ends.
+AT23-5_m3_t1	E03	B	addressed	1189,503,1257,543	old arc in paint_add	Red diagonal joins the new add patch at right.

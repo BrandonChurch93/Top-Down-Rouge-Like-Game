@@ -1,0 +1,88 @@
+# KBB36-DECIDED.tsv  knight_builder_b  Rouge lite Game  AT23-4 m3_t1 and m4_t1 _d2 masks. All counts MEASURED by code on the files named here.
+# section	ref	id	KBB35 question	KBB35 decision	box [x0,y0,x1,y1)	px	in body_d2	in paint_d2	in cue_d2	in no mask	what _d2 does
+mask	m3	AT23-4_m3_t1_body_matte_d2.png	size 1672x941 mode L values [0, 255]	sha256 facf2394156e50db2804da774fcfde17f9175f6e7e66ebc4c4c2fe5b792984b2		47111					
+mask	m3	AT23-4_m3_t1_paint_fp_d2.png	size 1672x941 mode L values [0, 255]	sha256 6c59dfb2e0b19a4c7ad009e8536810cb7f45257e59fa77b72a8443d4f56ed251		57895					
+mask	m3	AT23-4_m3_t1_staying_cue_d2.png	size 1672x941 mode L values [0, 255]	sha256 728b536746844f70be222fce329a122f209e31700ab4556bdbef083462f5e488		6325					
+overlap	m3	body&paint=0 cue&paint=0 body&cue=0									
+mask	m4	AT23-4_m4_t1_body_matte_d2.png	size 1671x941 mode L values [0, 255]	sha256 7b375302cf729587f1a632fae4be06240013006a3c58d3d50a53dba3f50a9872		42680					
+mask	m4	AT23-4_m4_t1_paint_fp_d2.png	size 1671x941 mode L values [0, 255]	sha256 76dffee10db56f79071465a10dc8a21fc72b6b2e12fa78793c4e7353b2de95cb		71474					
+mask	m4	AT23-4_m4_t1_staying_cue_d2.png	size 1671x941 mode L values [0]	sha256 bc110cd87867da04e0b7c69282430ac07068956813cf154cf9e1970c556a1343		0					
+overlap	m4	body&paint=0 cue&paint=0 body&cue=0									
+place	m3	m3-A1	A body in paint	body	[554,309,646,344)	1013	1013	0	0	0	taken into body
+place	m3	m3-C1	C cue in paint	cue	[856,276,871,285)	57	0	0	57	0	taken into cue
+place	m3	m3-B1	B mark in body matte	mark	[668,311,702,352)	263	0	263	0	0	taken into paint; shares m3-B2 (mark) 7 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m3	m3-B2	B mark in body matte	mark	[693,347,699,356)	25	0	25	0	0	taken into paint; shares m3-B1 (mark) 7 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m3	m3-B3	B mark in body matte	mark	[684,354,689,357)	12	0	12	0	0	taken into paint
+place	m3	m3-F01	floor held in body matte (no mark)	floor	[435,327,518,381)	1453	0	0	0	1453	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F02	floor held in body matte (no mark)	floor	[302,200,364,236)	847	0	0	0	847	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F03	floor held in body matte (no mark)	floor	[378,257,403,286)	186	0	0	0	186	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F04	floor held in body matte (no mark)	floor	[630,313,660,329)	186	0	0	0	186	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F05	floor held in body matte (no mark)	floor	[466,306,483,323)	155	0	0	0	155	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F06	floor held in body matte (no mark)	floor	[681,200,696,213)	112	0	0	0	112	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F07	floor held in body matte (no mark)	floor	[536,280,550,288)	60	0	0	0	60	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F08	floor held in body matte (no mark)	floor	[442,243,450,252)	51	0	0	0	51	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-F09	floor held in body matte (no mark)	floor	[441,255,450,264)	43	0	0	0	43	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m3	m3-Q10	cue held in body matte	cue	[734,316,743,320)	29	0	0	29	0	taken into cue
+place	m3	m3-M13	body out of body matte (not painted)	body	[382,267,473,326)	2371	2371	0	0	0	taken into body
+place	m3	m3-M14	body out of body matte (not painted)	body	[472,324,520,355)	579	579	0	0	0	taken into body
+place	m3	m3-M16	body out of body matte (not painted)	body	[599,190,640,222)	299	299	0	0	0	taken into body
+place	m3	m3-M17	body out of body matte (not painted)	body	[542,205,612,233)	261	261	0	0	0	taken into body
+place	m3	m3-M19	body out of body matte (not painted)	body	[731,209,787,265)	212	212	0	0	0	taken into body
+place	m3	m3-M20	body out of body matte (not painted)	body	[435,202,482,218)	195	195	0	0	0	taken into body
+place	m3	m3-M22	body out of body matte (not painted)	body	[292,242,339,268)	174	174	0	0	0	taken into body
+place	m3	m3-M23	body out of body matte (not painted)	body	[657,177,684,190)	131	131	0	0	0	taken into body
+place	m3	m3-M26	body out of body matte (not painted)	body	[413,200,434,214)	77	77	0	0	0	taken into body
+place	m3	m3-M28	body out of body matte (not painted)	body	[406,253,431,266)	68	68	0	0	0	taken into body
+place	m3	m3-M31	body out of body matte (not painted)	body	[621,203,626,208)	18	18	0	0	0	taken into body
+place	m3	m3-U18	cannot tell	cannot tell	[509,278,530,308)	256	0	0	0	256	cut out of the paint footprint; in no mask
+place	m3	m3-U38	cannot tell (A?)	cannot tell	[694,337,704,347)	65	0	0	0	65	cut out of the paint footprint; in no mask
+place	m3	m3-U39	cannot tell (A?)	cannot tell	[675,354,687,363)	56	0	0	0	56	cut out of the paint footprint; in no mask
+place	m4	m4-A1	A body in paint	body	[1163,324,1191,336)	150	150	0	0	0	taken into body
+place	m4	m4-A2	A body in paint	body	[1290,306,1329,334)	121	121	0	0	0	taken into body
+place	m4	m4-A3	A body in paint	body	[1065,293,1082,323)	218	218	0	0	0	taken into body
+place	m4	m4-A4	A body in paint	body	[1092,282,1109,291)	90	90	0	0	0	taken into body
+place	m4	m4-B1	B mark outside paint	mark	[1152,348,1163,358)	77	0	77	0	0	taken into paint; shares m4-X1 (body) 46 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-B2	B mark in body matte	mark	[1242,348,1262,358)	167	0	167	0	0	taken into paint; shares m4-F03 (floor) 3 px, m4-X3 (body) 10 px, m4-X8 (floor) 3 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-F01	floor held in body matte (no mark)	floor	[1077,225,1107,245)	261	0	0	0	261	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m4	m4-F02	floor held in body matte (no mark)	floor	[1215,208,1244,227)	211	0	0	0	211	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m4	m4-F03	floor held in body matte (no mark)	floor	[1249,357,1283,364)	153	0	153	0	0	let go of the body matte; floor inside the old footprint widened 8 px, so into paint; shares m4-B2 (mark) 3 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-F04	floor held in body matte (no mark)	floor	[1277,201,1296,212)	99	0	0	0	99	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m4	m4-F05	floor held in body matte (no mark)	floor	[1020,259,1039,267)	91	0	0	0	91	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m4	m4-F06	floor held in body matte (no mark)	floor	[997,263,1005,269)	29	0	0	0	29	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+place	m4	m4-M07	body out of body matte (not painted)	body	[1111,207,1194,245)	1005	1005	0	0	0	taken into body
+place	m4	m4-M11	body out of body matte (not painted)	body	[934,220,967,263)	154	154	0	0	0	taken into body
+place	m4	m4-M12	body out of body matte (not painted)	body	[1259,180,1289,190)	139	139	0	0	0	taken into body
+place	m4	m4-M13	body out of body matte (not painted)	body	[1396,294,1409,313)	130	130	0	0	0	taken into body
+place	m4	m4-M15	body out of body matte (not painted)	body	[1293,189,1327,210)	112	112	0	0	0	taken into body
+place	m4	m4-M19	body out of body matte (not painted)	body	[1040,204,1055,213)	58	58	0	0	0	taken into body
+place	m4	m4-M20	body out of body matte (not painted)	body	[986,211,1008,223)	54	54	0	0	0	taken into body
+place	m4	m4-M21	body out of body matte (not painted)	body	[1362,241,1373,261)	51	51	0	0	0	taken into body
+place	m4	m4-M22	body out of body matte (not painted)	body	[1257,203,1269,208)	46	46	0	0	0	taken into body
+place	m4	m4-U30	cannot tell (A?)	cannot tell	[1119,333,1129,338)	35	0	0	0	35	cut out of the paint footprint; in no mask
+place	m4	m4-U31	cannot tell (A?)	cannot tell	[1108,335,1113,344)	34	0	0	0	34	cut out of the paint footprint; in no mask
+place	m4	m4-U34	cannot tell (A?)	cannot tell	[1109,328,1114,332)	15	0	0	0	15	cut out of the paint footprint; in no mask
+place	m3	m3-X1	item 4: left out of both masks	body	[554,306,649,347)	260	260	0	0	0	taken into body
+place	m3	m3-X2	item 4: left out of both masks	mark	[696,294,756,329)	188	0	188	0	0	taken into paint
+place	m3	m3-X3	item 4: left out of both masks	mark	[653,340,701,360)	161	0	161	0	0	taken into paint
+place	m3	m3-X4	item 4: left out of both masks	mark	[730,307,751,319)	51	0	51	0	0	taken into paint
+place	m3	m3-X5	item 4: left out of both masks	mark	[710,324,716,328)	12	0	12	0	0	taken into paint
+place	m3	m3-X6	item 4: left out of both masks	body	[790,274,796,276)	9	9	0	0	0	taken into body
+place	m3	m3-X7	item 4: left out of both masks	body	[546,303,550,307)	9	9	0	0	0	taken into body
+place	m4	m4-X1	item 4: left out of both masks	body	[1075,323,1208,359)	465	419	46	0	0	taken into body; shares m4-B1 (mark) 46 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-X2	item 4: left out of both masks	body	[1311,323,1361,343)	168	168	0	0	0	taken into body
+place	m4	m4-X3	item 4: left out of both masks	body	[1196,318,1246,352)	152	142	10	0	0	taken into body; shares m4-B2 (mark) 10 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-X4	item 4: left out of both masks	body	[1270,329,1299,356)	123	123	0	0	0	taken into body
+place	m4	m4-X5	item 4: left out of both masks	body	[1083,278,1113,293)	109	109	0	0	0	taken into body
+place	m4	m4-X6	item 4: left out of both masks	body	[1372,313,1381,327)	25	25	0	0	0	taken into body
+place	m4	m4-X7	item 4: left out of both masks	floor	[1250,364,1267,366)	20	0	12	0	8	let go of the body matte; floor inside the old footprint widened 8 px, so into paint
+place	m4	m4-X8	item 4: left out of both masks	floor	[1246,356,1250,363)	15	0	15	0	0	let go of the body matte; floor inside the old footprint widened 8 px, so into paint; shares m4-B2 (mark) 3 px with other decided places: mark there goes to paint (root: the rims go into paint), floor shared with a mark goes with the mark
+place	m4	m4-X9	item 4: left out of both masks	floor	[1276,364,1280,366)	6	0	0	0	6	let go of the body matte; outside the old footprint widened 8 px, so in no mask (stays as the original)
+# cannot-tell list (cut out of the paint footprint PNG; in no mask; stay as the original pixel for pixel)
+cannot-tell	m3	m3-U18	cannot tell	cannot tell	[509,278,530,308)	256					
+cannot-tell	m3	m3-U38	cannot tell (A?)	cannot tell	[694,337,704,347)	65					
+cannot-tell	m3	m3-U39	cannot tell (A?)	cannot tell	[675,354,687,363)	56					
+cannot-tell	m4	m4-U30	cannot tell (A?)	cannot tell	[1119,333,1129,338)	35					
+cannot-tell	m4	m4-U31	cannot tell (A?)	cannot tell	[1108,335,1113,344)	34					
+cannot-tell	m4	m4-U34	cannot tell (A?)	cannot tell	[1109,328,1114,332)	15					
+unwitnessed	m3	paint_fp_d2 px 57895	unwitnessed px 0 (KBB35: 0)	clean px per view {'m5': 18676, 'm1': 48149, 'm2': 48149, 'm4': 556}							
+unwitnessed	m4	paint_fp_d2 px 71474	unwitnessed px 0 (KBB35: 0)	clean px per view {'m5': 50975, 'm1': 29144, 'm2': 29144, 'm3': 10802}							

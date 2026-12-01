@@ -1,0 +1,429 @@
+still	set	scope	reading	half-open box	pixels or reading	answered px	held px	missed px	old paint cut px	place status	basis and disposition	MEASURED clock
+AT3-1_m4_t1	d2	metric	body		170411						3a3334edeecfbb197f0f74d74c0bcd9bedc34f52671d1a4e3689b4fecc11d093	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	footprint		138376						0e916325d20e2ccf60b778e42cf807301a223045e04fff7cc8841bcaab4aa742	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	cue		0						9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore		600						11fbfc092ec064bcfe5c3c3edee213d4c8b9597a12f1e8fb87ef7981d3291967	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	paint_add		0						9ce2d1c4b7c2b900e976d2fdad5679fb8d3dbdd0b994392820f20e70074c4c1c	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	body/cue		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	body		340						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	both_outside		327						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	paint_add		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	parent_outside		340						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore		13						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	take_outside		327						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore_not_body		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore_old_footprint		600						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	A/E	native gear core: shield flange	[801, 525, 855, 583]	755	551	0	204	551	partial	Conservative eye-traced opaque patch intersected with prior changed footprint; not a whole-edge pixel count. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	A opaque gear still in new paint: shield flange	[801, 528, 855, 583]	204						Native conservative gear core intersected with new footprint or paint_add. Not an estimate of the whole visible edge.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	PAINT1	PAINT1 T1 trace	[727, 514, 866, 637]	3477	600	0	2877	600	partial	Broad trace / floor mix; previous component 3477 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 named hold A4	[727, 320, 737, 326]	60	0	60	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 changed px within A4	[727, 320, 737, 326]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 named hold A7	[799, 320, 851, 390]	3640	0	3640	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 changed px within A7	[799, 320, 851, 390]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 named hold A10	[836, 320, 845, 335]	135	0	135	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	place	PAINT1 changed px within A10	[836, 320, 845, 335]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	not judged	PAINT1 no-witness #1	[714, 614, 750, 665]	739	0	0	739	0	missed	Previous component 739 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	parent and painted take native size		[1671, 941]						Parent 6013b385781a25691855525bea9318fc046d8c932039d9145adc3f10e71cd982; painted take 8ed6816593ec51629488c83cbf85e00a03976a3dbdab048f3e31e94f89e1635b.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	matte source and unresolved boundary px		20970						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	maker aggregate held		1875						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	actual old footprint cut		600						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	cut assigned to restore		600						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	restore parent danger #1	[847, 538, 852, 546]	13						At 200% on the old mark-facing edge.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	PB2 old shield and separate old rim	(714, 506, 879, 673)	0						Previously visible old defect is already clear on PAINT1; no addition needed on that defect.	2026-11-30 20:51:43 MST
+AT3-1_m4_t1	d2	metric	overall		fault						Shield restoration contains 13 danger-window pixels on the old rim. A: the restore polygon clears much of the hard flange, but the last opaque boundary is not certified. B: no uncovered, attributable exterior arc found in the unbounded contour read; the restore fault is separate. C: no cue keyed.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	body		193505						73c74acdd5203ccf84d4f2009d18001a30a4330e7285b263f2a9f402f631dc4d	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	footprint		128805						874ef976dceba7d21868b4df3fa2160712fcf13adb1ef22457320fbb8355e1e4	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	cue		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore		34						57b86242e8b888353c2c564a699477ddd9504c56062ce6bce467157e114005e9	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	paint_add		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	body/cue		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	body		1051						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	both_outside		1403						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	paint_add		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	parent_outside		1404						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore		1						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	take_outside		1403						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore_not_body		34						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore_old_footprint		34						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	PAINT1	PAINT1 T1 trace	[897, 493, 909, 565]	575	0	0	575	0	missed	Broad trace / floor mix; previous component 575 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	PAINT1	PAINT1 T2 trace	[826, 575, 888, 612]	274	0	0	274	0	missed	Broad trace / floor mix; previous component 274 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	PAINT1	PAINT1 T3 trace	[736, 634, 776, 653]	47	0	0	47	29	missed	Broad trace / floor mix; previous component 47 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	place	PAINT1 named hold A16	[891, 320, 901, 385]	650	0	650	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	place	PAINT1 changed px within A16	[891, 320, 901, 385]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	place	PAINT1 named hold A22	[510, 476, 584, 547]	5254	0	5254	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	place	PAINT1 changed px within A22	[510, 476, 584, 547]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	PAINT1	PAINT1 a2 unbuffered #1	[773, 635, 780, 641]	12	9	0	3	3	partial	Previous component 12 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	PAINT1 a2 unbuffered #1 newly queued	[773, 635, 780, 641]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	not judged	PAINT1 no-witness #1	[714, 649, 751, 663]	243	0	0	243	20	missed	Previous component 243 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	parent and painted take native size		[1672, 941]						Parent 57bb237073af3bb87c31bcc4ef951576063ef261d52f432e797bf01c6ee69f70; painted take e2de755c3ef6abfc66f67ddd36707787b4fd7c9d0b7f03ba7262e99252ceb56a.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	matte source and unresolved boundary px		22405						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	maker aggregate held		2151						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	actual old footprint cut		34						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	cut assigned to restore		34						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore outside body #1	[737, 649, 750, 653]	20						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore outside body #2	[760, 642, 769, 646]	7						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore outside body #3	[774, 634, 776, 639]	7						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	restore parent danger #1	[739, 652, 740, 653]	1						At 200% on the old mark-facing edge.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	PB2 old angular pink floor block	(725, 480, 927, 665)	0						Previously visible old defect is already clear on PAINT1; no addition needed on that defect.	2026-11-30 20:51:43 MST
+AT3-1_m5_t1	d3	metric	overall		fault						Hold-only instruction violated by nonempty restore outside body. A: kicked-out floor patches are not gear. B: no additional exterior arc proved, and 12 a2 candidate px near the toe are split below. C: no cue keyed.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	body		169944						87d5ac0f34868246872281781890a4d4d7e813585e240d0d5c1696f7d106c7cd	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	footprint		139640						6e7f5ca4826b5a6f6e023a20dd3227184d4a074cb32ef1234ddae0d1ff399c06	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	cue		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore		104						dabcbd9fb9ddb1ed2a125632bf493cd12111b504b4714cd86ea6a307f866ef1e	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	paint_add		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	body/cue		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	body		197						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	both_outside		197						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	paint_add		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	parent_outside		197						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	take_outside		197						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore_not_body		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore_old_footprint		104						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	A/E	native gear core: shield, hard lower trim	[765, 599, 868, 647]	239	99	0	140	99	partial	Conservative eye-traced opaque patch intersected with prior changed footprint; not a whole-edge pixel count. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	A opaque gear still in new paint: shield, hard lower trim	[765, 602, 864, 647]	140						Native conservative gear core intersected with new footprint or paint_add. Not an estimate of the whole visible edge.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	A/E	native gear core: boot, opaque dark sole core	[710, 649, 748, 661]	134	1	0	133	1	partial	Conservative eye-traced opaque patch intersected with prior changed footprint; not a whole-edge pixel count. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	A opaque gear still in new paint: boot, opaque dark sole core	[710, 649, 748, 661]	133						Native conservative gear core intersected with new footprint or paint_add. Not an estimate of the whole visible edge.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	PAINT1	PAINT1 T1 trace	[710, 487, 920, 664]	2899	104	0	2795	104	partial	Broad trace / floor mix; previous component 2899 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	place	PAINT1 named hold A4	[783, 320, 798, 331]	165	0	165	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	place	PAINT1 changed px within A4	[783, 320, 798, 331]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	not judged	PAINT1 no-witness #1	[708, 649, 751, 667]	244	0	0	244	1	missed	Previous component 244 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	parent and painted take native size		[1672, 941]						Parent 6fe6c6ca6fb67acd0b7e81985dfc20050185b22d2eb2d7616258bfca420b322e; painted take 353e28207307beb3834c46ba4df75ae64c93dd4239061486dd4e595a678212a8.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	matte source and unresolved boundary px		21603						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	maker aggregate held		102						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	actual old footprint cut		104						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	cut assigned to restore		104						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	PB2 faint near-shield diagonal	(898, 473, 937, 521)	UNKNOWN						Uncertain attribution or absent witness; no mask-derived verdict.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	PB2 faint near-shield attribution	(814, 507, 944, 722)	UNKNOWN						Uncertain attribution or absent witness; no mask-derived verdict.	2026-11-30 20:51:43 MST
+AT3-1_m6_t1	d2	metric	overall		fault						The restore reaches part of the shield flange, but leaves most of the opaque sole cut. A: body/gear still in the working paint area underneath the sole. B: no confirmed uncovered outer rim; narrow shadow/rim junction remains not judged. C: no cue keyed.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	body		43779						dd7a3c2fa90bd75211a775a41195c0c9b70fb7c2ff9fd01815fdd6f6bd16a077	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	footprint		79740						c23972f44d53996a5fa50b4322415587733d11ab7b4204e1b902a9d980f5c90e	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	cue		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore		189						5d2b9f24bbbf7054383612de117e2e31b38e8cc9f104148d5671e7f8a7d7e2ca	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	paint_add		254						b247ad869c2fe6f5b4fb7c71ff8ab38c59373a3fd7da4f9a0662ff6910da920c	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	body/cue		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	body		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	both_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	paint_add		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	parent_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	take_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore_not_body		189						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore_old_footprint		189						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 T1 trace	[943, 485, 1053, 551]	895	0	0	895	0	missed	Broad trace / floor mix; previous component 895 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 T2 trace	[1187, 554, 1212, 572]	267	0	0	267	186	missed	Broad trace / floor mix; previous component 267 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 T3 trace	[1200, 510, 1211, 528]	150	0	0	150	0	missed	Broad trace / floor mix; previous component 150 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	place	PAINT1 named hold A8	[1062, 560, 1175, 574]	1582	0	1295	287	0	partial	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	place	PAINT1 changed px within A8	[1062, 560, 1175, 574]	287	0	0	287	0	missed	Only its 287 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #1	[416, 488, 712, 548]	8300	8300	0	0	0	answered	Previous component 8258 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #1 newly queued	[416, 488, 712, 548]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #2	[614, 512, 804, 589]	4896	4896	0	0	0	answered	Previous component 3177 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #2 newly queued	[614, 512, 804, 589]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #3	[464, 552, 604, 595]	2336	2336	0	0	0	answered	Previous component 2336 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #3 newly queued	[464, 552, 604, 595]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #4	[813, 497, 893, 538]	1451	1451	0	0	0	answered	Previous component 1451 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #4 newly queued	[813, 497, 893, 538]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #5	[355, 500, 388, 516]	310	310	0	0	0	answered	Previous component 310 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #5 newly queued	[355, 500, 388, 516]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #6	[896, 579, 929, 591]	243	243	0	0	0	answered	Previous component 243 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #6 newly queued	[896, 579, 929, 591]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #7	[427, 551, 457, 569]	144	144	0	0	0	answered	Previous component 144 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #7 newly queued	[427, 551, 457, 569]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #8	[808, 544, 826, 564]	91	91	0	0	0	answered	Previous component 91 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #8 newly queued	[808, 544, 826, 564]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #9	[686, 586, 698, 591]	42	42	0	0	0	answered	Previous component 42 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #9 newly queued	[686, 586, 698, 591]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #10	[852, 563, 867, 568]	28	28	0	0	0	answered	Previous component 28 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #10 newly queued	[852, 563, 867, 568]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #11	[723, 520, 730, 525]	27	27	0	0	0	answered	Previous component 27 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #11 newly queued	[723, 520, 730, 525]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #12	[407, 549, 412, 553]	16	16	0	0	0	answered	Previous component 16 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #12 newly queued	[407, 549, 412, 553]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #13	[792, 497, 799, 500]	15	15	0	0	0	answered	Previous component 15 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #13 newly queued	[792, 497, 799, 500]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 unbuffered #14	[839, 547, 842, 550]	7	7	0	0	0	answered	Previous component 7 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 unbuffered #14 newly queued	[839, 547, 842, 550]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #1	[416, 488, 712, 548]	8300	8300	0	0	0	answered	Previous component 8258 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #1 newly queued	[416, 488, 712, 548]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #2	[614, 512, 804, 589]	4896	4896	0	0	0	answered	Previous component 3177 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #2 newly queued	[614, 512, 804, 589]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #3	[464, 552, 604, 595]	2336	2336	0	0	0	answered	Previous component 2336 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #3 newly queued	[464, 552, 604, 595]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #4	[813, 497, 890, 538]	1399	1399	0	0	0	answered	Previous component 1399 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #4 newly queued	[813, 497, 890, 538]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #5	[355, 500, 388, 516]	310	310	0	0	0	answered	Previous component 310 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #5 newly queued	[355, 500, 388, 516]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #6	[896, 580, 925, 591]	211	211	0	0	0	answered	Previous component 211 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #6 newly queued	[896, 580, 925, 591]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #7	[427, 551, 457, 569]	144	144	0	0	0	answered	Previous component 144 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #7 newly queued	[427, 551, 457, 569]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #8	[808, 544, 826, 564]	91	91	0	0	0	answered	Previous component 91 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #8 newly queued	[808, 544, 826, 564]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #9	[686, 586, 698, 591]	42	42	0	0	0	answered	Previous component 42 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #9 newly queued	[686, 586, 698, 591]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #10	[852, 563, 867, 568]	28	28	0	0	0	answered	Previous component 28 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #10 newly queued	[852, 563, 867, 568]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #11	[723, 520, 730, 525]	27	27	0	0	0	answered	Previous component 27 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #11 newly queued	[723, 520, 730, 525]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #12	[407, 549, 412, 553]	16	16	0	0	0	answered	Previous component 16 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #12 newly queued	[407, 549, 412, 553]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #13	[792, 497, 799, 500]	15	15	0	0	0	answered	Previous component 15 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #13 newly queued	[792, 497, 799, 500]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	PAINT1	PAINT1 a2 buffer3 #14	[839, 547, 842, 550]	7	7	0	0	0	answered	Previous component 7 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PAINT1 a2 buffer3 #14 newly queued	[839, 547, 842, 550]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	not judged	PAINT1 no-witness #1	[892, 485, 1212, 600]	19378	0	0	19378	189	missed	Previous component 19228 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	not judged	PAINT1 no-witness #2	[1200, 510, 1211, 528]	150	0	0	150	0	missed	Previous component 150 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	parent and painted take native size		[1672, 941]						Parent dd5dbd2701b63a7a473350d5ee06610c9e10a186ac696f193591e374f71f7288; painted take 47ff0f86e71aecea43e7bfb288db469359bbff9e42112c95c742e65d84133280.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	matte source and unresolved boundary px		11473						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	maker aggregate held		666						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	actual old footprint cut		189						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	cut assigned to restore		189						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	restore outside body #1	[1190, 554, 1208, 572]	189						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	place	PB2 red inter-leg / right paw wedges	(1085, 477, 1216, 588)	254	254	0	0	0	answered	Exact two assigned add patches; dark under-paw band considered separately.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	PB2 maroon left-paw band	(947, 477, 1085, 587)	UNKNOWN						Uncertain attribution or absent witness; no mask-derived verdict.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	place	PAINT1 cast-shadow seam	(947, 500, 1085, 580)	3638	0	0	3638	0	missed	Pick 135: cast shadow is floor. Old dark-to-bright seam diagnostic (not just seam-edge); current restore masks cannot fix it.	2026-11-30 20:51:43 MST
+AT2-3_m6_t1	d2	metric	overall		fault						Restore would return a dark cone-side fringe which was not accepted as body. A: chalk-dark cast shadow is floor under pick 135; no confident opaque claw patch in the proposed return. B: two red wedges covered by add; shadow vs maroon wash elsewhere not resolved. C: no cue keyed.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	body		141573						89a862ddede1e71ba75b06fdb37ccf3ea2b68f23ab6d4b2df320a0745477cb20	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	footprint		294855						5f30da187f59fe489e2ae968d8fd67ec4546074d53e2cf2f69b7ebd99ab323bc	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	cue		0						5477eb4d72e0bf01a74c13e0a4657d020032610b43523177d555fddf04c86185	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore		688						bbae1cf59eaed20bfb6022dfbeee7d6df048230edc02b2fe24cc7f269be6721c	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	paint_add		3850						589ab131945e2a952ca6e816a4d355b48907168d2098f536af35bc49c6ad149c	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	body/cue		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	body		18						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	both_outside		172						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	paint_add		781						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	parent_outside		174						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore		2						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	take_outside		172						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore_not_body		115						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore_old_footprint		688						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	A/E	native gear core: toecap, hard metallic/sole core	[184, 601, 248, 613]	293	281	0	12	281	partial	Conservative eye-traced opaque patch intersected with prior changed footprint; not a whole-edge pixel count. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	A opaque gear still in new paint: toecap, hard metallic/sole core	[235, 603, 248, 611]	12						Native conservative gear core intersected with new footprint or paint_add. Not an estimate of the whole visible edge.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	A/E	native gear core: mace, opaque lower spike	[553, 586, 561, 593]	29	0	0	29	0	missed	Conservative eye-traced opaque patch intersected with prior changed footprint; not a whole-edge pixel count. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	A opaque gear still in new paint: mace, opaque lower spike	[553, 586, 561, 593]	29						Native conservative gear core intersected with new footprint or paint_add. Not an estimate of the whole visible edge.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 T1 trace	[174, 559, 301, 620]	2461	496	0	1965	496	partial	Broad trace / floor mix; previous component 2461 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 T2 trace	[444, 506, 520, 562]	1935	0	0	1935	0	missed	Broad trace / floor mix; previous component 1935 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 T3 trace	[506, 506, 597, 589]	1148	0	0	1148	0	missed	Broad trace / floor mix; previous component 987 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 T4 trace	[148, 560, 165, 600]	290	0	0	290	0	missed	Broad trace / floor mix; previous component 290 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 T5 trace	[384, 575, 426, 586]	253	0	0	253	114	missed	Broad trace / floor mix; previous component 253 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 unbuffered #1	[1035, 212, 1155, 263]	344	344	0	0	0	answered	Previous component 344 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 unbuffered #1 newly queued	[1035, 212, 1155, 263]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 unbuffered #2	[1194, 280, 1240, 305]	70	70	0	0	0	answered	Previous component 70 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 unbuffered #2 newly queued	[1194, 280, 1240, 305]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 unbuffered #3	[1261, 316, 1267, 321]	11	11	0	0	0	answered	Previous component 11 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 unbuffered #3 newly queued	[1261, 316, 1267, 321]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 unbuffered #4	[1249, 309, 1252, 311]	2	2	0	0	0	answered	Previous component 2 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 unbuffered #4 newly queued	[1249, 309, 1252, 311]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 buffer3 #1	[1035, 212, 1146, 259]	325	325	0	0	0	answered	Previous component 325 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 buffer3 #1 newly queued	[1035, 212, 1146, 259]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 buffer3 #2	[1206, 286, 1240, 305]	44	44	0	0	0	answered	Previous component 44 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 buffer3 #2 newly queued	[1206, 286, 1240, 305]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 buffer3 #3	[1261, 316, 1265, 319]	5	5	0	0	0	answered	Previous component 5 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 buffer3 #3 newly queued	[1261, 316, 1265, 319]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	PAINT1	PAINT1 a2 buffer3 #4	[1249, 309, 1252, 311]	2	2	0	0	0	answered	Previous component 2 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	PAINT1 a2 buffer3 #4 newly queued	[1249, 309, 1252, 311]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	place	PAINT1 exterior strong #1	[1040, 213, 1302, 342]	737	737	0	0	0	answered	Previous native connected patch 737 px; confirmed old rim except any material described separately.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	place	PAINT1 exterior strong #2	[1307, 346, 1329, 361]	44	44	0	0	0	answered	Previous native connected patch 44 px; confirmed old rim except any material described separately.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	place	PAINT1 fixed-window ring #1	[1040, 213, 1302, 342]	737	737	0	0	0	answered	Previous 737 native take danger-window px in old 12 px exterior ring; same evidence as exterior strong if exact parent agrees.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	place	PAINT1 fixed-window ring #2	[1307, 346, 1329, 361]	44	44	0	0	0	answered	Previous 44 native take danger-window px in old 12 px exterior ring; same evidence as exterior strong if exact parent agrees.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	not judged	PAINT1 no-witness #1	[691, 251, 1442, 653]	193749	0	0	193749	0	missed	Previous component 193749 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	parent and painted take native size		[1672, 941]						Parent 8b5f3de689e225b60dde6652a172e8e9fffa16d940ecfb45fbdb27b78ed1e482; painted take e4b94aa2402125e3b706df256e9e9ed1d80fee471fb702130458d155ad9fcde3.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	matte source and unresolved boundary px		14817						Prior trace matte source: fresh independent source-only normalized trace (broad silhouette and gear; not exact boundary). New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	maker aggregate held		175						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	actual old footprint cut		688						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	cut assigned to restore		688						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore outside body #1	[385, 576, 426, 586]	115						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	restore parent danger #1	[236, 608, 239, 610]	2						At 200% on the old mark-facing edge.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	AT61 unwitnessed stone key	(691, 251, 1442, 653)	UNKNOWN						Uncertain attribution or absent witness; no mask-derived verdict.	2026-11-30 20:51:43 MST
+AT61-1_m1_t2	d2	metric	overall		fault						Toe restore includes two danger-window pixels; mace bottom spike still lacks restore. A: old footprint contains part of the hanging mace tip. B: prior 781 arc hits are covered; unwitnessed floor is not cleared by that finding. C: no cue keyed.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body		68041						372f5c110688ff96e28c4b49ac0796765080a3173d47f18d4530fe93b5c70959	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	footprint		30782						8e57788644ccf71c0c6a435dce16d1fa0a2914cdc7f6020abb8d670391216d80	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	cue		1524						7f09bc0c4d4b794ff07bca25cdac918b8678ead5a1d1ce48b87e981bed8792ac	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore		118						3c374a6beb24bdb8a8d7ea53f93df04b3ae0e89757a3778e90101068951c3302	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	paint_add		84						869e7d0981f371c8b360f5eb2d45462d77a643e8af1488466f7b2bef94a7d874	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue		1342						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	both_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	paint_add		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	parent_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	take_outside		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore_not_body		118						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore_old_footprint		118						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 T1 trace	[715, 300, 764, 341]	608	0	0	608	0	missed	Broad trace / floor mix; previous component 608 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 T2 trace	[775, 282, 849, 300]	471	0	0	471	118	missed	Broad trace / floor mix; previous component 471 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 T3 trace	[699, 362, 709, 377]	104	0	0	104	0	missed	Broad trace / floor mix; previous component 104 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	place	PAINT1 named hold A10	[727, 296, 759, 307]	352	0	113	239	0	partial	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	place	PAINT1 changed px within A10	[727, 296, 759, 307]	155	0	0	155	0	missed	Only its 155 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 unbuffered #1	[700, 329, 719, 362]	87	87	0	0	0	answered	Previous component 87 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 unbuffered #1 newly queued	[700, 329, 719, 362]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 unbuffered #2	[762, 296, 795, 308]	87	87	0	0	0	answered	Previous component 87 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 unbuffered #2 newly queued	[762, 296, 795, 308]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 unbuffered #3	[739, 324, 743, 329]	5	5	0	0	0	answered	Previous component 5 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 unbuffered #3 newly queued	[739, 324, 743, 329]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 unbuffered #4	[745, 315, 746, 316]	1	1	0	0	0	answered	Previous component 1 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 unbuffered #4 newly queued	[745, 315, 746, 316]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 buffer3 #1	[700, 356, 703, 359]	6	6	0	0	0	answered	Previous component 6 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 buffer3 #1 newly queued	[700, 356, 703, 359]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	PAINT1	PAINT1 a2 buffer3 #2	[776, 305, 777, 306]	1	1	0	0	0	answered	Previous component 1 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 a2 buffer3 #2 newly queued	[776, 305, 777, 306]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	parent and painted take native size		[1672, 941]						Parent caee7e63b0f93134089da93ee27f68b6c6e310ebdd174f7a1a0d8306cd9d71a1; painted take f8a1157da39857aa0efc90bd0de0e754193097c47058a13a486b90738d5b4465.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	matte source and unresolved boundary px		19186						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	maker aggregate held		266						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	actual old footprint cut		118						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	cut assigned to restore		118						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	restore outside body #1	[789, 284, 837, 296]	118						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #1	[630, 255, 678, 280]	527						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #2	[460, 268, 515, 294]	475						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #3	[479, 227, 514, 257]	223						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #4	[523, 282, 534, 289]	46						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #5	[512, 263, 522, 270]	43						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	body/cue overlap #6	[646, 237, 653, 244]	28						Required zero.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	place	PAINT1 old rim exact unchanged narrow chroma	(701, 278, 775, 329)	137	84	53	0	0	partial	Exact PAINT1 narrow chroma parent match; nested with a1 where applicable.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PB2 both hands/forearms	(701, 278, 775, 329)	84						Previously visible old defect is already clear on PAINT1; no addition needed on that defect.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	PAINT1 toe-side cyan/floor flecks	(688, 352, 730, 389)	0						Native cue occupancy, changed cue 0; local bright continuity checked; uncertain fringe not decided.	2026-11-30 20:51:43 MST
+AT23-6_m4_t1	d2	metric	overall		fault						Body/cue overlap; lamp fringe is enabled in restore; old rim only partly addressed. A: exact underside of mirror remains unresolved; outside-body fringe should not be restored as body. B: exact prior chroma split below. C: cyan cue key overlaps cape/sleeve.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body		39425						052bc7826410ba272e7d04882501ddf4003ec0a8972b0a877a4b74172ec262dd	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	footprint		67418						47c2b41fd0bd22083bc51b429bf873dd86137c281e3c57d4537bf5825044585b	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	cue		7496						3a9af4f8160dc6b8a098a4e221f1e4bdaf47b65d9a1a7e439dd2d1285b9ef980	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore		134						b2d72a54bf7e6d45d257bac900f63a3f42578fe716043afffeaba3efebaecffe	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	paint_add		735						e1aa25b3633410378a91d768f0610c688308346185494993e6d168abced12d6a	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body/cue		233						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	cue/footprint		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	paint_add/body		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore/paint_add		0						Required 0 px in common.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	both_outside		1						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	cue		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	paint_add		51						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	parent_outside		1						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore		0						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	take_outside		1						Fixed Lab dE76<20 window. Parent and take read on full field; tint/material is not automatically mark.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	changed_body_without_restore		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	cue_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	paint_add_changed		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	paint_add_not_footprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore_cue		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore_newfootprint		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore_not_body		134						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore_old_footprint		134						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore_unchanged		0						Binary overlap or exact any-channel native RGB change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 T1 trace	[480, 389, 504, 407]	209	0	0	209	68	missed	Broad trace / floor mix; previous component 209 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 T2 trace	[440, 424, 446, 430]	15	0	0	15	12	missed	Broad trace / floor mix; previous component 15 px. Missed means no matching correction, not n gear px; pure floor remains eligible as floor. Protected but not restored: 0 px.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 named hold A1	[434, 275, 439, 282]	35	0	35	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 changed px within A1	[434, 275, 439, 282]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 named hold A3	[437, 277, 443, 302]	150	0	150	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 changed px within A3	[437, 277, 443, 302]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 named hold A6	[360, 325, 393, 338]	429	0	429	0	0	held	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 changed px within A6	[360, 325, 393, 338]	0	0	0	0	0	not judged	Only its 0 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 A8 blind point	[473, 408, 479, 413]	UNKNOWN						Excluded from judgment; no independently decided split.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 named hold A10	[451, 417, 460, 426]	81	0	71	10	0	partial	Old named hold. Native box occupancy, not a claimed connected patch. Pixels in either paint mask or restore are not a hold.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 changed px within A10	[451, 417, 460, 426]	10	0	0	10	0	missed	Only its 10 original RGB-changed px; cutting future paint does not undo past change.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 unbuffered #1	[1184, 504, 1254, 546]	278	278	0	0	0	answered	Previous component 278 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 unbuffered #1 newly queued	[1184, 504, 1254, 546]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 unbuffered #2	[1426, 591, 1431, 598]	20	20	0	0	0	answered	Previous component 20 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 unbuffered #2 newly queued	[1426, 591, 1431, 598]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 unbuffered #3	[1372, 566, 1381, 569]	13	13	0	0	0	answered	Previous component 13 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 unbuffered #3 newly queued	[1372, 566, 1381, 569]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 unbuffered #4	[1345, 569, 1348, 572]	6	6	0	0	0	answered	Previous component 6 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 unbuffered #4 newly queued	[1345, 569, 1348, 572]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 buffer3 #1	[1184, 504, 1254, 546]	278	278	0	0	0	answered	Previous component 278 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 buffer3 #1 newly queued	[1184, 504, 1254, 546]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 buffer3 #2	[1426, 591, 1431, 598]	20	20	0	0	0	answered	Previous component 20 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 buffer3 #2 newly queued	[1426, 591, 1431, 598]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 buffer3 #3	[1372, 566, 1381, 569]	13	13	0	0	0	answered	Previous component 13 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 buffer3 #3 newly queued	[1372, 566, 1381, 569]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	PAINT1	PAINT1 a2 buffer3 #4	[1345, 569, 1348, 572]	6	6	0	0	0	answered	Previous component 6 px; footprint coverage is not a paint_add or repaint. Relative tint is a candidate only.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 a2 buffer3 #4 newly queued	[1345, 569, 1348, 572]	0						paint_add only, excludes blind point.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 exterior strong #1	[1212, 522, 1250, 541]	51	51	0	0	0	answered	Previous native connected patch 51 px; confirmed old rim except any material described separately.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 exterior strong #2 blind point	[477, 411, 478, 412]	UNKNOWN						No judgment.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 fixed-window ring #1	[1212, 522, 1250, 541]	51	51	0	0	0	answered	Previous 51 native take danger-window px in old 12 px exterior ring; same evidence as exterior strong if exact parent agrees.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 fixed-window ring #2 blind point	[477, 411, 478, 412]	UNKNOWN						No judgment.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	not judged	PAINT1 no-witness #1	[440, 392, 571, 455]	5082	0	0	5082	134	missed	Previous component 5087 px; no donor proof. Nothing outside a named hold is pronounced clean by mask occupancy.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	parent and painted take native size		[1672, 941]						Parent 34b765c83128a89460a04fb110c8695cf595defe62df4e512db9b19d0a26aa4c; painted take d4f3451d83f250129497f7d1938f80ae35cd1aba5d925af5bc74600cc241e0e7.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	matte source and unresolved boundary px		11431						Prior trace matte source: traced on RGB. New set exact unresolved boundary px UNKNOWN; maker held total is separate.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	maker aggregate held		480						STATED. No new per-place hold list or per-place hold raster supplied.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	actual old footprint cut		134						MEASURED old footprint minus union of new footprint and paint_add.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	cut assigned to restore		134						Cannot count as a no-action hold.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore outside body #1	[486, 395, 502, 406]	102						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	restore outside body #2	[440, 424, 448, 430]	32						Restore is not authorized gear at this site.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body/cue overlap #1	[289, 399, 320, 423]	174						Required zero.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body/cue overlap #2	[334, 342, 341, 349]	31						Required zero.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	body/cue overlap #3	[352, 363, 360, 368]	28						Required zero.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	place	PAINT1 long exterior red narrow chroma	(1174, 478, 1275, 556)	194	194	0	0	0	answered	Exact PAINT1 narrow chroma parent match; nested with a1 where applicable.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PB2 wisp continuity at lantern	(525, 352, 576, 404)	1229						Native cue occupancy, changed cue 0; local bright continuity checked; uncertain fringe not decided.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	PAINT1 low cyan key around lantern	(450, 385, 610, 448)	620						Native cue occupancy, changed cue 0; local bright continuity checked; uncertain fringe not decided.	2026-11-30 20:51:43 MST
+AT23-5_m3_t1	d3	metric	overall		fault						Body/cue overlap and two out-of-body fringe returns; blind point excluded from judgment. A: lamp fringes outside the blind point are not proved opaque. B: confirmed outside arc is covered. C: main cyan wisp survives visually; cue key overlaps body.	2026-11-30 20:51:43 MST

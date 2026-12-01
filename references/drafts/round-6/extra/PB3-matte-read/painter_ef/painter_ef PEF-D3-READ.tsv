@@ -1,0 +1,46 @@
+kind	still	patch_id	mask	dir	px	box	verdict	still_bin	whole_outline_flag	notes	label	clock
+still	AT93-1_m6_t2		all		279		agreed	agreed	unflagged_body_concavity_away_from_paint	Unflagged whole-outline body concavity: ~650 px brown mane wedge [675,315,735,360] outside body_matte_d3 (far from paint_fp; neither body nor paint).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT93-1_m6_t2	P01	body	removed	69	[499, 576, 513, 585]	agree	agreed		Cast-shadow floor spur behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT93-1_m6_t2	P02	paint	removed	79	[838, 595, 857, 625]	agree	agreed		1-3 px mixed cleaver-edge rim cut from paint as safe edge hold; no ground mark left.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT93-1_m6_t2	P03	paint	removed	106	[765, 605, 802, 623]	agree	agreed		1-3 px mixed cleaver-blade underside cut from paint as safe edge hold; no ground mark left.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT93-1_m6_t2	P04	paint	removed	11	[803, 622, 811, 627]	agree	agreed		1-2 px mixed cleaver-edge rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT93-1_m6_t2	P05	paint	removed	14	[827, 630, 832, 634]	agree	agreed		1-2 px mixed cleaver-tip rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m1_t1		all		142		agreed	agreed	clean	Whole outline clean; nothing stands against _d3 (1-px isolated speck at [549,579,550,580] negligible).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m1_t1	P06	body	removed	63	[544, 579, 554, 588]	agree	agreed		Cast-shadow floor lobe behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m1_t1	P07	paint	removed	71	[748, 605, 774, 617]	agree	agreed		1-3 px mixed dark toe-outsole vs white cone rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m1_t1	P08	paint	removed	8	[740, 613, 744, 616]	agree	agreed		1-2 px mixed dark sole vs shadow edge cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m2_t1		all		105		agreed	agreed	clean	Whole outline clean; nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m2_t1	P09	paint	removed	105	[740, 602, 775, 619]	agree	agreed		1-3 px mixed toe outsole vs white cone rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m3_t1		all		111		agreed	agreed	clean	Whole outline clean; nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m3_t1	P10	body	removed	84	[540, 578, 551, 588]	agree	agreed		Cast-shadow floor lobe behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m3_t1	P11	paint	removed	27	[756, 607, 767, 613]	agree	agreed		1-2 px mixed leading toe edge vs bright cone rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m4_t1		all		502		agreed	agreed	clean	Whole outline clean; body, staying_cue, and paint_fp cleanly separated (2-px speck at [517,436,518,438] negligible).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P12	body	removed	100	[498, 422, 517, 439]	agree	agreed		Airborne white slash-arc piece removed from body and moved to staying_cue (see P18).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P13	body	removed	38	[541, 579, 548, 587]	agree	agreed		Cast-shadow floor lobe behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P14	paint	added	6	[844, 515, 848, 517]	agree	agreed		6 strong crimson old-cone rim px moved out of staying_cue into paint_fp (see P19).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P15	paint	removed	2	[995, 462, 997, 463]	agree	agreed		2 px mixed staying-arc vs cone rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P16	paint	removed	1	[1011, 467, 1012, 468]	agree	agreed		1 px mixed staying-arc vs cone rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P17	paint	removed	249	[931, 469, 1011, 508]	agree	agreed		1-3 px outer edge of staying white slash arc cut from paint so paint will not eat the staying arc.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P18	cue	added	100	[498, 422, 517, 439]	agree	agreed		Airborne white slash-arc piece added to staying_cue (paired with P12).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m4_t1	P19	cue	removed	6	[844, 515, 848, 517]	agree	agreed		6 strong crimson old-cone rim px removed from staying_cue (paired with P14).	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m5_t1		all		116		agreed	agreed	clean	Whole outline clean; nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m5_t1	P20	body	removed	65	[502, 577, 515, 586]	agree	agreed		Cast-shadow floor lobe behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m5_t1	P21	paint	removed	51	[908, 500, 918, 518]	agree	agreed		1-3 px mixed cleaver-blade edge against dirt cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT1-1_m6_t1		all		616		agreed	agreed	clean	Whole outline clean; scalloped knee-rim restored, nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m6_t1	P22	body	added	566	[455, 494, 480, 542]	agree	agreed		Scalloped brown fur knee-rim of warrior armor restored into body_matte.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m6_t1	P23	paint	removed	34	[760, 596, 769, 608]	agree	agreed		1-2 px mixed front boot toe rim cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m6_t1	P24	paint	removed	1	[758, 608, 759, 609]	agree	agreed		1 px mixed front boot sole edge cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m6_t1	P25	paint	removed	5	[752, 609, 757, 611]	agree	agreed		1-2 px mixed front boot sole edge cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT1-1_m6_t1	P26	paint	removed	10	[734, 612, 739, 614]	agree	agreed		1-2 px mixed front boot sole edge cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m1_t1		all		34		agreed	agreed	clean	Whole outline clean; full fox and both airborne coins intact (4-px speck at [964,554,966,557] negligible).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m1_t1	P27	body	removed	34	[965, 554, 975, 560]	agree	agreed		Small cast-shadow floor spur under heel arch removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m2_t1		all		0		agreed	agreed	clean	Whole outline clean (0 diff vs _d2); nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m3_t1		all		24		agreed	agreed	unflagged_body_concavity_away_from_paint	Unflagged whole-outline body concavity: ~1,500 px light-brown middle of fox bushy tail [999,385,1095,429] (plus 45-px fur island [1038,402,1049,409]) outside body_matte_d3 (far from paint_fp; neither body nor paint).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m3_t1	P28	paint	removed	16	[954, 541, 957, 550]	agree	agreed		1-2 px mixed boot toe edge against crimson/white border cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m3_t1	P29	paint	removed	8	[965, 560, 973, 564]	agree	agreed		1-2 px mixed boot sole edge against lane border cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m4_t1		all		306		agreed	agreed	clean	Whole outline clean; loose pebble removed, full fox and coins intact.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m4_t1	P30	body	removed	102	[1353, 428, 1367, 439]	agree	agreed		Loose ground pebble well outside fox body removed from body_matte.	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m4_t1	P31	paint	removed	204	[748, 425, 777, 482]	agree	agreed		2-3 px mixed boot toe/outsole ink against crimson lane cut from paint as safe edge hold.	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m5_t1		all		129		agreed	agreed	clean	Whole outline clean; heel shadow spur removed (3 tiny 3-13 px residue specks in [1231,616,1249,627] all <=2 px thick and <20 px).	MEASURED	2026-11-30 08:52:12 PM MST
+patch	AT2-5_m5_t1	P32	body	removed	129	[1230, 617, 1252, 627]	agree	agreed		Cast-shadow floor spur behind rear boot heel removed from body (Pick 135).	MEASURED	2026-11-30 08:52:12 PM MST
+still	AT2-5_m6_t1		all		0		agreed	agreed	clean	Whole outline clean (0 diff vs _d2); nothing stands against _d3.	MEASURED	2026-11-30 08:52:12 PM MST

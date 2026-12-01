@@ -1,0 +1,124 @@
+still	item	delta	component box	component px	decision	why	2x plate(s)
+AT2-3_m2_t1	D1-001	body add	394,373,450,407	360	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D1-001-1.jpg
+AT2-3_m2_t1	D1-002	body add	262,399,280,420	107	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D1-002-1.jpg
+AT2-3_m2_t1	D1-004	body add	522,432,528,440	24	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D1-004-1.jpg
+AT2-3_m2_t1	D1-005	body add	540,437,558,468	250	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D1-005-1.jpg
+AT2-3_m2_t1	D1-006	body add	234,488,251,500	66	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D1-006-1.jpg
+AT2-3_m2_t1	D1-007	body add	525,500,563,521	259	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D1-007-1.jpg
+AT2-3_m2_t1	D1-015	body add	555,505,558,511	13	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D1-015-1.jpg
+AT2-3_m2_t1	D1-016	body add	567,504,575,512	32	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D1-016-1.jpg
+AT2-3_m2_t1	D1-027	body add	295,537,305,555	53	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D1-027-1.jpg
+AT2-3_m2_t1	D1-028	body add	353,536,365,542	34	against	Cast-shadow floor was added to the body; a cast shadow is floor under working pick 135.	AT2-3_m2_t1-D1-028-1.jpg
+AT2-3_m2_t1	D1-029	body add	370,536,380,544	54	against	Cast-shadow floor was added to the body; a cast shadow is floor under working pick 135.	AT2-3_m2_t1-D1-029-1.jpg
+AT2-3_m2_t1	D1-031	body add	349,541,366,555	85	against	Cast-shadow floor was added to the body; a cast shadow is floor under working pick 135.	AT2-3_m2_t1-D1-031-1.jpg
+AT2-3_m2_t1	D1-032	body add	425,543,446,567	117	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D1-032-1.jpg
+AT2-3_m2_t1	D2-017	body remove	308,382,328,385	21	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D2-017-1.jpg
+AT2-3_m2_t1	D2-025	body remove	282,388,297,396	21	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D2-025-1.jpg
+AT2-3_m2_t1	D2-045	body remove	290,420,300,428	29	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D2-045-1.jpg
+AT2-3_m2_t1	D2-046	body remove	448,420,459,426	20	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D2-046-1.jpg
+AT2-3_m2_t1	D2-080	body remove	263,478,286,505	235	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D2-080-1.jpg
+AT2-3_m2_t1	D2-097	body remove	345,533,353,540	26	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D2-097-1.jpg
+AT2-3_m2_t1	D2-103	body remove	491,549,502,568	89	against	Changed pixels include an opaque dark claw/figure edge removed from body; not merely its shadow. Component area is not the proven physical subset.	AT2-3_m2_t1-D2-103-1.jpg
+AT2-3_m2_t1	D2-104	body remove	305,555,317,561	34	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D2-104-1.jpg
+AT2-3_m2_t1	D2-106	body remove	330,558,340,561	21	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D2-106-1.jpg
+AT2-3_m2_t1	D2-109	body remove	470,565,492,576	62	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D2-109-1.jpg
+AT2-3_m2_t1	D2-110	body remove	454,569,467,574	22	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D2-110-1.jpg
+AT2-3_m2_t1	D3-001	paint add	1181,459,1250,501	1435	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m2_t1-D3-001-1.jpg
+AT2-3_m2_t1	D3-015	paint add	1216,518,1222,535	72	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m2_t1-D3-015-1.jpg
+AT2-3_m2_t1	D3-018	paint add	1216,525,1300,590	3571	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m2_t1-D3-018-1.jpg
+AT2-3_m2_t1	D3-021	paint add	496,542,503,550	28	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D3-021-1.jpg
+AT2-3_m2_t1	D3-022	paint add	491,549,502,568	89	against	Changed pixels include an opaque dark claw/figure edge removed from body; not merely its shadow. Component area is not the proven physical subset.	AT2-3_m2_t1-D3-022-1.jpg
+AT2-3_m2_t1	D3-023	paint add	470,565,492,576	62	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D3-023-1.jpg
+AT2-3_m2_t1	D4-001	paint remove	771,493,916,496	232	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-001-1.jpg
+AT2-3_m2_t1	D4-004	paint remove	927,493,947,495	25	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-004-1.jpg
+AT2-3_m2_t1	D4-006	paint remove	966,493,984,495	28	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-006-1.jpg
+AT2-3_m2_t1	D4-015	paint remove	1071,493,1166,496	181	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-015-1.jpg
+AT2-3_m2_t1	D4-016	paint remove	1173,493,1216,518	204	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-016-1.jpg
+AT2-3_m2_t1	D4-017	paint remove	578,494,661,495	83	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-017-1.jpg
+AT2-3_m2_t1	D4-031	paint remove	555,505,558,511	13	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D4-031-1.jpg
+AT2-3_m2_t1	D4-032	paint remove	567,504,575,512	32	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m2_t1-D4-032-1.jpg
+AT2-3_m2_t1	D4-037	paint remove	553,515,562,519	26	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m2_t1-D4-037-1.jpg
+AT2-3_m2_t1	D4-043	paint remove	1210,535,1216,544	46	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-043-1.jpg
+AT2-3_m2_t1	D4-046	paint remove	456,570,1216,604	2219	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m2_t1-D4-046-1.jpg;AT2-3_m2_t1-D4-046-2.jpg;AT2-3_m2_t1-D4-046-3.jpg;AT2-3_m2_t1-D4-046-4.jpg
+AT2-3_m4_t1	D1-001	body add	318,362,343,405	532	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-001-1.jpg
+AT2-3_m4_t1	D1-002	body add	507,369,627,421	384	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-002-1.jpg
+AT2-3_m4_t1	D1-003	body add	634,391,692,422	502	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-003-1.jpg
+AT2-3_m4_t1	D1-004	body add	365,394,419,406	98	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-004-1.jpg
+AT2-3_m4_t1	D1-007	body add	344,402,363,406	29	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-007-1.jpg
+AT2-3_m4_t1	D1-009	body add	694,426,763,476	695	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-009-1.jpg
+AT2-3_m4_t1	D1-010	body add	363,460,372,466	21	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-010-1.jpg
+AT2-3_m4_t1	D1-011	body add	315,475,330,484	31	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-011-1.jpg
+AT2-3_m4_t1	D1-013	body add	744,498,754,516	84	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-013-1.jpg
+AT2-3_m4_t1	D1-015	body add	289,504,300,517	56	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-015-1.jpg
+AT2-3_m4_t1	D1-019	body add	628,511,661,538	253	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D1-019-1.jpg
+AT2-3_m4_t1	D1-021	body add	537,515,574,537	303	against	Cast-shadow floor was added to the body; a cast shadow is floor under working pick 135.	AT2-3_m4_t1-D1-021-1.jpg
+AT2-3_m4_t1	D1-022	body add	348,523,374,549	226	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-022-1.jpg
+AT2-3_m4_t1	D1-023	body add	662,530,691,543	78	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-023-1.jpg
+AT2-3_m4_t1	D1-025	body add	584,534,616,545	211	against	Cast-shadow floor was added to the body; a cast shadow is floor under working pick 135.	AT2-3_m4_t1-D1-025-1.jpg
+AT2-3_m4_t1	D1-026	body add	625,546,655,565	107	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D1-026-1.jpg
+AT2-3_m4_t1	D2-001	body remove	483,369,501,373	25	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D2-001-1.jpg
+AT2-3_m4_t1	D2-028	body remove	469,407,493,416	119	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D2-028-1.jpg
+AT2-3_m4_t1	D2-029	body remove	298,410,358,430	490	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D2-029-1.jpg
+AT2-3_m4_t1	D2-044	body remove	395,426,430,444	177	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D2-044-1.jpg
+AT2-3_m4_t1	D2-050	body remove	396,451,410,465	30	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D2-050-1.jpg
+AT2-3_m4_t1	D2-059	body remove	458,489,512,504	339	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D2-059-1.jpg
+AT2-3_m4_t1	D2-064	body remove	390,501,408,506	36	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D2-064-1.jpg
+AT2-3_m4_t1	D2-066	body remove	291,502,352,548	895	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D2-066-1.jpg
+AT2-3_m4_t1	D2-079	body remove	679,560,684,566	17	against	Changed pixels include an opaque dark claw/figure edge removed from body; not merely its shadow. Component area is not the proven physical subset.	AT2-3_m4_t1-D2-079-1.jpg
+AT2-3_m4_t1	D3-001	paint add	1205,469,1237,499	646	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m4_t1-D3-001-1.jpg
+AT2-3_m4_t1	D3-004	paint add	463,495,512,504	208	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D3-004-1.jpg
+AT2-3_m4_t1	D3-014	paint add	1216,525,1311,590	4116	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m4_t1-D3-014-1.jpg
+AT2-3_m4_t1	D3-018	paint add	658,560,686,572	121	agree	Red floor between claw tips belongs to the old lane, not the body.	AT2-3_m4_t1-D3-018-1.jpg
+AT2-3_m4_t1	D4-001	paint remove	767,493,914,496	231	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-001-1.jpg
+AT2-3_m4_t1	D4-002	paint remove	923,493,989,495	105	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-002-1.jpg
+AT2-3_m4_t1	D4-004	paint remove	1008,493,1037,495	43	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-004-1.jpg
+AT2-3_m4_t1	D4-006	paint remove	1059,493,1216,525	457	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-006-1.jpg
+AT2-3_m4_t1	D4-008	paint remove	744,498,754,516	84	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D4-008-1.jpg
+AT2-3_m4_t1	D4-009	paint remove	454,503,499,599	747	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m4_t1-D4-009-1.jpg
+AT2-3_m4_t1	D4-012	paint remove	537,515,574,537	303	against	Paint removed from red-tinted cast-shadow floor under the paw, not a solid limb. Component area is not the proven floor subset.	AT2-3_m4_t1-D4-012-1.jpg
+AT2-3_m4_t1	D4-013	paint remove	642,515,661,532	49	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D4-013-1.jpg
+AT2-3_m4_t1	D4-014	paint remove	662,530,691,543	78	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D4-014-1.jpg
+AT2-3_m4_t1	D4-015	paint remove	1210,533,1216,543	39	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-015-1.jpg
+AT2-3_m4_t1	D4-017	paint remove	584,534,616,545	211	against	Paint removed from red-tinted cast-shadow floor under the paw, not a solid limb. Component area is not the proven floor subset.	AT2-3_m4_t1-D4-017-1.jpg
+AT2-3_m4_t1	D4-018	paint remove	625,546,655,565	107	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m4_t1-D4-018-1.jpg
+AT2-3_m4_t1	D4-021	paint remove	1010,571,1216,603	541	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-021-1.jpg
+AT2-3_m4_t1	D4-022	paint remove	500,597,529,599	40	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-022-1.jpg
+AT2-3_m4_t1	D4-023	paint remove	549,597,745,603	534	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-023-1.jpg
+AT2-3_m4_t1	D4-024	paint remove	746,597,809,603	167	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-024-1.jpg
+AT2-3_m4_t1	D4-025	paint remove	838,597,881,599	61	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-025-1.jpg
+AT2-3_m4_t1	D4-026	paint remove	891,597,1008,602	243	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m4_t1-D4-026-1.jpg
+AT2-3_m5_t1	D1-002	body add	872,415,899,426	89	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-002-1.jpg
+AT2-3_m5_t1	D1-003	body add	476,424,506,446	120	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-003-1.jpg
+AT2-3_m5_t1	D1-005	body add	946,460,961,473	76	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-005-1.jpg
+AT2-3_m5_t1	D1-006	body add	533,476,612,516	1096	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-006-1.jpg
+AT2-3_m5_t1	D1-011	body add	987,523,1032,539	179	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-011-1.jpg
+AT2-3_m5_t1	D1-036	body add	846,555,908,583	544	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D1-036-1.jpg
+AT2-3_m5_t1	D2-015	body remove	746,398,759,405	45	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D2-015-1.jpg
+AT2-3_m5_t1	D2-071	body remove	682,439,734,452	365	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D2-071-1.jpg
+AT2-3_m5_t1	D2-114	body remove	711,507,725,513	20	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D2-114-1.jpg
+AT2-3_m5_t1	D2-121	body remove	698,517,710,521	24	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D2-121-1.jpg
+AT2-3_m5_t1	D2-134	body remove	902,543,918,550	20	against	Changed pixels include an opaque dark claw/figure edge removed from body; not merely its shadow. Component area is not the proven physical subset.	AT2-3_m5_t1-D2-134-1.jpg
+AT2-3_m5_t1	D2-143	body remove	497,554,529,566	213	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D2-143-1.jpg
+AT2-3_m5_t1	D3-001	paint add	1195,460,1248,500	1255	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-001-1.jpg
+AT2-3_m5_t1	D3-002	paint add	390,465,545,491	2905	agree	Added footprint covers visible old mark or its overlap with cast-shadow floor.	AT2-3_m5_t1-D3-002-1.jpg
+AT2-3_m5_t1	D3-003	paint add	1258,471,1285,493	444	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-003-1.jpg
+AT2-3_m5_t1	D3-004	paint add	1045,487,1064,492	65	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-004-1.jpg
+AT2-3_m5_t1	D3-005	paint add	1163,489,1176,493	32	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-005-1.jpg
+AT2-3_m5_t1	D3-011	paint add	711,507,725,513	20	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D3-011-1.jpg
+AT2-3_m5_t1	D3-013	paint add	1216,507,1320,590	5258	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-013-1.jpg
+AT2-3_m5_t1	D3-018	paint add	698,517,710,521	24	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D3-018-1.jpg
+AT2-3_m5_t1	D3-020	paint add	1329,521,1368,557	934	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-020-1.jpg
+AT2-3_m5_t1	D3-025	paint add	332,528,375,567	1195	against	Plain gravel/grass outside the visible old mark and its 8 px margin was added to paint.	AT2-3_m5_t1-D3-025-1.jpg
+AT2-3_m5_t1	D3-026	paint add	879,529,1005,571	1532	agree	Added footprint covers visible old mark or its overlap with cast-shadow floor.	AT2-3_m5_t1-D3-026-1.jpg
+AT2-3_m5_t1	D3-033	paint add	497,550,529,566	265	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D3-033-1.jpg
+AT2-3_m5_t1	D3-038	paint add	914,573,926,579	56	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D3-038-1.jpg
+AT2-3_m5_t1	D4-001	paint remove	363,487,404,502	194	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D4-001-1.jpg
+AT2-3_m5_t1	D4-002	paint remove	533,488,584,516	835	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D4-002-1.jpg
+AT2-3_m5_t1	D4-003	paint remove	968,491,1034,503	212	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D4-003-1.jpg
+AT2-3_m5_t1	D4-005	paint remove	1064,492,1162,496	269	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D4-005-1.jpg
+AT2-3_m5_t1	D4-007	paint remove	1192,493,1216,519	181	agree	Floor, not solid gear, or outer gravel beyond the visible rim margin; agree with removal from the prior mask.	AT2-3_m5_t1-D4-007-1.jpg
+AT2-3_m5_t1	D4-011	paint remove	365,510,451,533	1003	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D4-011-1.jpg
+AT2-3_m5_t1	D4-014	paint remove	652,520,664,524	30	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D4-014-1.jpg
+AT2-3_m5_t1	D4-015	paint remove	987,523,1032,539	179	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D4-015-1.jpg
+AT2-3_m5_t1	D4-016	paint remove	360,534,1217,607	8448	cannot tell	Mixed contour, glow or soft wash; cannot assign the entire exact delta to a single class.	AT2-3_m5_t1-D4-016-1.jpg;AT2-3_m5_t1-D4-016-2.jpg;AT2-3_m5_t1-D4-016-3.jpg;AT2-3_m5_t1-D4-016-4.jpg
+AT2-3_m5_t1	D4-019	paint remove	846,555,908,583	544	agree	Opaque body or gear is retained; not old floor. Applies to a body addition or the corresponding withdrawal from paint.	AT2-3_m5_t1-D4-019-1.jpg
