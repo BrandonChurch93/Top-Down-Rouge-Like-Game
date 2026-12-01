@@ -1,0 +1,500 @@
+entry	piece	screen	shape	layouts	largest box	smallest box	content
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled]	banish_confirm	computer	2	344.5 x 76	344.5 x 76	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	banish_confirm	computer	2	344.5 x 76	344.5 x 76	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled]	banish_confirm	ipad	2	238 x 64	238 x 64	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	banish_confirm	ipad	2	238 x 64	238 x 64	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled]	banish_confirm	sideways_phone	2	158 x 52	158 x 52	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	banish_confirm	sideways_phone	2	158 x 52	158 x 52	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled]	banish_confirm	upright_phone	2	157.5 x 52	157.5 x 52	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	banish_confirm	upright_phone	2	157.5 x 52	157.5 x 52	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: Redraw (#) [button.small/['iron', 'disabled']]	chest	computer	2	356 x 102	356 x 102	run.chest.redraw
+2.7	button.tool.spent | drawn as: Redraw (#) [button.small/['iron', 'disabled']]	chest	ipad	2	230.5 x 80	230.5 x 80	run.chest.redraw
+2.7	button.tool.spent | drawn as: Redraw (#) [button.small/['iron', 'disabled']]	chest	sideways_phone	2	173.5 x 52	173.5 x 52	run.chest.redraw
+2.7	button.tool.spent | drawn as: Redraw (#) [button.small/['iron', 'disabled']]	chest	upright_phone	2	176.5 x 56	176.5 x 56	run.chest.redraw
+2.7	button.tool.spent | drawn as: tool banish [button.small.gold/disabled,button.small.iron/disabled]	level_up	computer	3	344.5 x 76	344.5 x 76	run.card.tool_banish
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled,button.small.iron/disabled]	level_up	computer	5	344.5 x 76	344.5 x 76	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	level_up	computer	4	344.5 x 76	344.5 x 76	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool banish [button.small.gold/disabled,button.small.iron/disabled]	level_up	ipad	3	238 x 64	238 x 64	run.card.tool_banish
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled,button.small.iron/disabled]	level_up	ipad	5	238 x 64	238 x 64	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	level_up	ipad	4	238 x 64	238 x 64	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool banish [button.small.gold/disabled,button.small.iron/disabled]	level_up	sideways_phone	3	158 x 52	158 x 52	run.card.tool_banish
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled,button.small.iron/disabled]	level_up	sideways_phone	5	158 x 52	158 x 52	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	level_up	sideways_phone	4	158 x 52	158 x 52	run.card.tool_reroll
+2.7	button.tool.spent | drawn as: tool banish [button.small.gold/disabled,button.small.iron/disabled]	level_up	upright_phone	3	157.5 x 52	157.5 x 52	run.card.tool_banish
+2.7	button.tool.spent | drawn as: tool hold [button.small.gold/disabled,button.small.iron/disabled]	level_up	upright_phone	5	157.5 x 52	157.5 x 52	run.card.tool_hold
+2.7	button.tool.spent | drawn as: tool reroll [button.small.gold/disabled]	level_up	upright_phone	4	157.5 x 52	157.5 x 52	run.card.tool_reroll
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	boss_bar	computer	2	625 x 50.5	625 x 50.5	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	boss_bar	ipad	2	400 x 32	400 x 32	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	boss_bar	sideways_phone	2	296 x 21.5	296 x 21.5	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	boss_bar	upright_phone	2	199 x 21.5	199 x 21.5	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	hud	computer	1	625 x 50.5	625 x 50.5	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	hud	ipad	1	400 x 32	400 x 32	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	hud	sideways_phone	1	296 x 21.5	296 x 21.5	
+3.25	bar.boss.dread | drawn as: Dread frame (the heavier riveted bar frame) [bar.boss.dread]	hud	upright_phone	1	199 x 21.5	199 x 21.5	
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	banish_confirm	computer	2	185 x 36	185 x 36	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	banish_confirm	ipad	2	116 x 24	116 x 24	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	banish_confirm	sideways_phone	2	91 x 20	91 x 20	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	banish_confirm	upright_phone	2	91 x 20	91 x 20	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	boss_bar	computer	4	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	boss_bar	ipad	4	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	boss_bar	sideways_phone	4	30 x 30	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	boss_bar	upright_phone	4	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	chest	computer	1	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	chest	ipad	1	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	controller_lost	computer	1	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	controller_lost	ipad	1	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	controller_lost	sideways_phone	1	30 x 30	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	controller_lost	upright_phone	1	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	credits	computer	1	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	credits	ipad	1	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	credits	sideways_phone	1	30 x 30	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	credits	upright_phone	1	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolution	computer	5	78 x 78 (layout on disk at 150%)	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolution	ipad	5	48 x 48 (layout on disk at 150%)	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolution	sideways_phone	5	30 x 30 (layout on disk at 150%)	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolution	upright_phone	5	26 x 26 (layout on disk at 150%)	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolve_fuse_choice	computer	4	78 x 78 (layout on disk at 150%)	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	evolve_fuse_choice	ipad	4	48 x 48 (layout on disk at 150%)	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	fusion	computer	4	78 x 78 (layout on disk at 150%)	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	fusion	ipad	4	48 x 48 (layout on disk at 150%)	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	fusion	sideways_phone	4	30 x 30 (layout on disk at 150%)	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	fusion	upright_phone	4	26 x 26 (layout on disk at 150%)	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	hud	computer	12	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	hud	ipad	14	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	hud	sideways_phone	16	30 x 30	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	hud	upright_phone	16	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	land_rules	computer	7	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	land_rules	ipad	7	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	land_rules	sideways_phone	7	30 x 30	30 x 30	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	land_rules	upright_phone	7	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	level_up	computer	12	185 x 36	185 x 36	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: build strip slot # ready frame [frame.ready]	level_up	computer	4	74 x 74	74 x 74	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	level_up	computer	4	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	level_up	ipad	12	116 x 24	116 x 24	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: build strip slot # ready frame [frame.ready]	level_up	ipad	4	52 x 52	52 x 52	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	level_up	ipad	4	48 x 48	44 x 44	
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	level_up	sideways_phone	12	91 x 20	91 x 20	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: build strip slot # ready frame [frame.ready]	level_up	sideways_phone	4	38 x 38	38 x 38	
+3.29	tag.ready | drawn as: badge Evolve Ready [badge/iron]	level_up	upright_phone	12	91 x 20	91 x 20	run.card.badge_evolve_ready
+3.29	tag.ready | drawn as: build strip slot # ready frame [frame.ready]	level_up	upright_phone	4	26 x 26	26 x 26	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	settings	computer	1	78 x 78	78 x 78	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	settings	ipad	1	48 x 48	48 x 48	
+3.29	tag.ready | drawn as: slot # ready frame [frame.ready]	settings	upright_phone	1	26 x 26	26 x 26	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	boss_bar	computer	10	439.5 x 53	276 x 53	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	boss_bar	ipad	10	287.5 x 36	181.5 x 36	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	boss_bar	sideways_phone	10	213 x 25	136.5 x 25	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	boss_bar	upright_phone	10	199 x 44.5	136.5 x 25	
+3.5	plate.pointed | drawn as: revealed [plate.pointed]	codex_armoury	computer	1	822 x 53	822 x 53	menu.codex.found_on_sale
+3.5	plate.pointed | drawn as: revealed [plate.pointed]	codex_armoury	ipad	1	425 x 36	425 x 36	menu.codex.found_on_sale
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	hud	computer	6	603 x 53	276 x 53	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	hud	ipad	6	393 x 36	181.5 x 36	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	hud	sideways_phone	6	290 x 25	136.5 x 25	
+3.5	plate.pointed | drawn as: boss name plate [plate.pointed]	hud	upright_phone	6	199 x 44.5	136.5 x 25	
+3.5	plate.pointed | drawn as: boss note [plate.pointed]	resume_panel	sideways_phone	1	539 x 31.5	539 x 31.5	menu.resume.boss_note
+3.5	plate.pointed | drawn as: stall name plate [plate.pointed]	stable	computer	9	546 x 77	546 x 77	
+3.5	plate.pointed | drawn as: stall name plate [plate.pointed]	stable	ipad	9	397 x 56	397 x 56	
+3.5	plate.pointed | drawn as: stall name plate [plate.pointed]	stable	sideways_phone	9	246 x 37	246 x 37	
+3.5	plate.pointed | drawn as: stall name plate [plate.pointed]	stable	upright_phone	9	246 x 37	246 x 37	
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss [plate.pointed]	teach_captions	computer	1	944 x 53	944 x 53	run.teach.first_boss
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss_alt [plate.pointed]	teach_captions	computer	1	943 x 53	943 x 53	run.teach.first_boss_alt
+3.5	plate.pointed | drawn as: lesson run#teach#first_chest_collect [plate.pointed]	teach_captions	computer	1	360 x 53	360 x 53	run.teach.first_chest_collect
+3.5	plate.pointed | drawn as: lesson run#teach#ride [plate.pointed]	teach_captions	computer	2	634.5 x 83	511.5 x 83	L
+3.5	plate.pointed | drawn as: the first hand's lesson # [plate.pointed]	teach_captions	computer	1	730 x 53	391 x 53	run.teach.first_card_tools
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss [plate.pointed]	teach_captions	ipad	1	632 x 36	632 x 36	run.teach.first_boss
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss_alt [plate.pointed]	teach_captions	ipad	1	631 x 36	631 x 36	run.teach.first_boss_alt
+3.5	plate.pointed | drawn as: lesson run#teach#first_chest_collect [plate.pointed]	teach_captions	ipad	1	242 x 36	242 x 36	run.teach.first_chest_collect
+3.5	plate.pointed | drawn as: lesson run#teach#ride [plate.pointed]	teach_captions	ipad	1	306.5 x 48	306.5 x 48	run.teach.ride
+3.5	plate.pointed | drawn as: the first hand's lesson # [plate.pointed]	teach_captions	ipad	1	489 x 36	263 x 36	run.teach.first_card_tools
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss [plate.pointed]	teach_captions	sideways_phone	1	504 x 31.5	504 x 31.5	run.teach.first_boss
+3.5	plate.pointed | drawn as: lesson run#teach#first_boss_alt [plate.pointed]	teach_captions	sideways_phone	1	503 x 31.5	503 x 31.5	run.teach.first_boss_alt
+3.5	plate.pointed | drawn as: lesson run#teach#first_chest_collect [plate.pointed]	teach_captions	sideways_phone	1	192 x 31.5	192 x 31.5	run.teach.first_chest_collect
+3.5	plate.pointed | drawn as: lesson run#teach#ride [plate.pointed]	teach_captions	sideways_phone	2	223 x 37.5	221.5 x 37.5	run.teach.ride
+3.5	plate.pointed | drawn as: the first hand's lesson # [plate.pointed]	teach_captions	sideways_phone	1	566 x 31.5	566 x 31.5	run.teach.first_card
+3.5	plate.pointed | drawn as: the second hand's lesson # [plate.pointed]	teach_captions	sideways_phone	1	566 x 31.5	566 x 31.5	run.teach.first_card_tools
+3.5	plate.pointed | drawn as: lesson run#teach#first_chest_collect [plate.pointed]	teach_captions	upright_phone	1	196 x 31.5	196 x 31.5	run.teach.first_chest_collect
+3.5	plate.pointed | drawn as: lesson run#teach#ride [plate.pointed]	teach_captions	upright_phone	1	225 x 37.5	225 x 37.5	run.teach.ride
+3.5	plate.pointed | drawn as: the first hand's lesson # [plate.pointed]	teach_captions	upright_phone	1	323 x 31.5	323 x 31.5	run.teach.first_card
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	buy_confirm	computer	2	487 x 721.5	487 x 721.5	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	buy_confirm	ipad	2	424 x 532	424 x 532	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	buy_confirm	sideways_phone	2	329 x 252	329 x 252	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	buy_confirm	upright_phone	2	323 x 299.5	323 x 299.5	
+O1	parchment floor | drawn as: Gilded Spurs foot [floor.parchment]	chest	computer	9	383 x 161.5	252 x 40	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	chest	computer	10	383 x 161.5	252 x 40	
+O1	parchment floor | drawn as: Knight's Lance foot [floor.parchment]	chest	computer	8	383 x 161.5	252 x 40	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	chest	computer	2	302 x 203	252 x 40	
+O1	parchment floor | drawn as: Whetstone foot [floor.parchment]	chest	computer	2	302 x 203	252 x 40	
+O1	parchment floor | drawn as: Gilded Spurs foot [floor.parchment]	chest	ipad	9	197 x 144	197 x 28	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	chest	ipad	10	197 x 144	197 x 28	
+O1	parchment floor | drawn as: Knight's Lance foot [floor.parchment]	chest	ipad	8	197 x 144	197 x 28	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	chest	ipad	2	145.5 x 172	197 x 28	
+O1	parchment floor | drawn as: Whetstone foot [floor.parchment]	chest	ipad	2	145.5 x 172	197 x 28	
+O1	parchment floor | drawn as: Gilded Spurs foot [floor.parchment]	chest	sideways_phone	8	203 x 94	114 x 23.5	
+O1	parchment floor | drawn as: Gilded Spurs, line # rank [None]	chest	sideways_phone	1	95 x 25	95 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	chest	sideways_phone	9	203 x 94	114 x 23.5	
+O1	parchment floor | drawn as: Greatsword, line # rank [None]	chest	sideways_phone	1	95 x 25	95 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Knight's Lance foot [floor.parchment]	chest	sideways_phone	7	203 x 94	114 x 23.5	
+O1	parchment floor | drawn as: Knight's Lance, line # rank [None]	chest	sideways_phone	1	95 x 25	95 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	chest	sideways_phone	1	114 x 23.5	114 x 23.5	
+O1	parchment floor | drawn as: Longbow, line # rank [None]	chest	sideways_phone	1	95 x 25	95 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Whetstone foot [floor.parchment]	chest	sideways_phone	1	114 x 23.5	114 x 23.5	
+O1	parchment floor | drawn as: Whetstone, line # rank [None]	chest	sideways_phone	1	95 x 25	95 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Gilded Spurs foot [floor.parchment]	chest	upright_phone	8	150.5 x 68.5	142 x 23.5	
+O1	parchment floor | drawn as: Gilded Spurs, line # rank [None]	chest	upright_phone	1	99 x 25	99 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	chest	upright_phone	9	267 x 68.5	142 x 23.5	
+O1	parchment floor | drawn as: Greatsword, line # rank [None]	chest	upright_phone	1	99 x 25	99 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Knight's Lance foot [floor.parchment]	chest	upright_phone	7	150.5 x 105	142 x 23.5	
+O1	parchment floor | drawn as: Knight's Lance, line # rank [None]	chest	upright_phone	1	99 x 25	99 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	chest	upright_phone	1	142 x 23.5	142 x 23.5	
+O1	parchment floor | drawn as: Longbow, line # rank [None]	chest	upright_phone	1	99 x 25	99 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: Whetstone foot [floor.parchment]	chest	upright_phone	1	142 x 23.5	142 x 23.5	
+O1	parchment floor | drawn as: Whetstone, line # rank [None]	chest	upright_phone	1	99 x 25	99 x 25	run.chest.rank_change
+O1	parchment floor | drawn as: recipe [None]	evolution	computer	1	369 x 105 (layout on disk at 150%)	369 x 105	run.evolve.recipe
+O1	parchment floor | drawn as: what it used [None]	evolution	computer	2	633 x 105 (layout on disk at 150%)	633 x 105	run.chest.choice_uses_evolve
+O1	parchment floor | drawn as: recipe [None]	evolution	ipad	1	258 x 73 (layout on disk at 150%)	258 x 73	run.evolve.recipe
+O1	parchment floor | drawn as: what it used [None]	evolution	ipad	2	437 x 73 (layout on disk at 150%)	437 x 73	run.chest.choice_uses_evolve
+O1	parchment floor | drawn as: recipe [None]	evolution	sideways_phone	1	199 x 58.5 (layout on disk at 150%)	199 x 58.5	run.evolve.recipe
+O1	parchment floor | drawn as: what it used [None]	evolution	sideways_phone	2	335 x 58.5 (layout on disk at 150%)	335 x 58.5	run.chest.choice_uses_evolve
+O1	parchment floor | drawn as: recipe [None]	evolution	upright_phone	1	202 x 58.5 (layout on disk at 150%)	202 x 58.5	run.evolve.recipe
+O1	parchment floor | drawn as: what it used [None]	evolution	upright_phone	2	255 x 84 (layout on disk at 150%)	255 x 84	run.chest.choice_uses_evolve
+O1	parchment floor | drawn as: recipe [None]	fusion	computer	1	523 x 105 (layout on disk at 150%)	523 x 105	run.fuse.recipe
+O1	parchment floor | drawn as: recipe [None]	fusion	ipad	1	250 x 105.5 (layout on disk at 150%)	250 x 105.5	run.fuse.recipe
+O1	parchment floor | drawn as: recipe [None]	fusion	sideways_phone	1	191 x 84 (layout on disk at 150%)	191 x 84	run.fuse.recipe
+O1	parchment floor | drawn as: recipe [None]	fusion	upright_phone	1	282 x 58.5 (layout on disk at 150%)	282 x 58.5	run.fuse.recipe
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	refund_confirm	computer	2	487 x 721.5	487 x 721.5	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	refund_confirm	ipad	2	424 x 532	424 x 532	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	refund_confirm	sideways_phone	2	329 x 252	329 x 252	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	refund_confirm	upright_phone	2	323 x 299.5	323 x 299.5	
+O1	parchment floor | drawn as: Fireball foot [floor.parchment]	teach_captions	computer	1	383 x 161.5	383 x 161.5	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	teach_captions	computer	1	383 x 161.5	383 x 161.5	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	teach_captions	computer	1	383 x 161.5	383 x 161.5	
+O1	parchment floor | drawn as: Fireball foot [floor.parchment]	teach_captions	ipad	1	197 x 112	197 x 112	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	teach_captions	ipad	1	197 x 112	197 x 112	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	teach_captions	ipad	1	197 x 112	197 x 112	
+O1	parchment floor | drawn as: Fireball foot [floor.parchment]	teach_captions	sideways_phone	1	203 x 94	203 x 94	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	teach_captions	sideways_phone	1	203 x 94	203 x 94	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	teach_captions	sideways_phone	1	203 x 94	203 x 94	
+O1	parchment floor | drawn as: Fireball foot [floor.parchment]	teach_captions	upright_phone	1	150.5 x 74	150.5 x 74	
+O1	parchment floor | drawn as: Greatsword foot [floor.parchment]	teach_captions	upright_phone	1	150.5 x 89.5	150.5 x 89.5	
+O1	parchment floor | drawn as: Longbow foot [floor.parchment]	teach_captions	upright_phone	1	150.5 x 89.5	150.5 x 89.5	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	upgrades	computer	9	487 x 721.5	487 x 721.5	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	upgrades	ipad	9	424 x 532	424 x 532	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	upgrades	sideways_phone	9	329 x 252	329 x 252	
+O1	parchment floor | drawn as: selected purchase [panel.parchment.frame]	upgrades	upright_phone	9	323 x 299.5	323 x 299.5	
+O3	toggle.track off | drawn as: Blood toggle [None]	save_notices	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	save_notices	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	save_notices	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Blood toggle [None]	save_notices	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	save_notices	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	save_notices	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Blood toggle [None]	save_notices	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	save_notices	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	save_notices	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Blood toggle [None]	save_notices	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	save_notices	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	save_notices	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Blood toggle [None]	settings	computer	7	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Controller vibration toggle [None]	settings	computer	1	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	settings	computer	7	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	settings	computer	7	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Highlight enemy attacks toggle [None]	settings	computer	1	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Hold click to steer toggle [None/disabled]	settings	computer	1	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Mute in background toggle [None]	settings	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Pause on focus loss toggle [None]	settings	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Quick chests toggle [None]	settings	computer	2	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Right-stick facing toggle [None]	settings	computer	1	90 x 45	90 x 45	
+O3	toggle.track off | drawn as: Blood toggle [None]	settings	ipad	8	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Controller vibration toggle [None]	settings	ipad	1	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	settings	ipad	8	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	settings	ipad	8	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Highlight enemy attacks toggle [None]	settings	ipad	1	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Mute in background toggle [None]	settings	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Pause on focus loss toggle [None]	settings	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Quick chests toggle [None]	settings	ipad	2	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Right-stick facing toggle [None]	settings	ipad	1	68 x 34	68 x 34	
+O3	toggle.track off | drawn as: Blood toggle [None]	settings	sideways_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Controller vibration toggle [None]	settings	sideways_phone	1	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	settings	sideways_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	settings	sideways_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Highlight enemy attacks toggle [None]	settings	sideways_phone	1	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Mute in background toggle [None]	settings	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Pause on focus loss toggle [None]	settings	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Quick chests toggle [None]	settings	sideways_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Right-stick facing toggle [None]	settings	sideways_phone	1	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Blood toggle [None]	settings	upright_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Controller vibration toggle [None]	settings	upright_phone	1	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Guide arrows toggle [None]	settings	upright_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Health bar under mount toggle [None]	settings	upright_phone	8	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Highlight enemy attacks toggle [None]	settings	upright_phone	1	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Mute in background toggle [None]	settings	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Pause on focus loss toggle [None]	settings	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Quick chests toggle [None]	settings	upright_phone	2	64 x 32	64 x 32	
+O3	toggle.track off | drawn as: Right-stick facing toggle [None]	settings	upright_phone	1	64 x 32	64 x 32	
+O4	node.open | drawn as: seal # [node/cleared,node/current,node/locked]	land_view	computer	11	128 x 128	128 x 128	10
+O4	node.open | drawn as: seal # [node/cleared,node/current,node/locked]	land_view	ipad	10	92 x 92	92 x 92	10
+O4	node.open | drawn as: seal # [node/cleared,node/current,node/locked]	land_view	sideways_phone	10	56 x 56	56 x 56	10
+O4	node.open | drawn as: seal # [node/cleared,node/current,node/locked]	land_view	upright_phone	17	52 x 52	52 x 52	10
+O5	flourish rule | drawn as: well rule, foot (STAND-IN: flourish rule) [divider]	credits	computer	4	395 x 24	395 x 24	
+O5	flourish rule | drawn as: well rule, top (STAND-IN: flourish rule) [divider]	credits	computer	4	395 x 24	395 x 24	
+O5	flourish rule | drawn as: well rule, foot (STAND-IN: flourish rule) [divider]	credits	ipad	4	280 x 20	280 x 20	
+O5	flourish rule | drawn as: well rule, top (STAND-IN: flourish rule) [divider]	credits	ipad	4	280 x 20	280 x 20	
+O5	flourish rule | drawn as: well rule, foot (STAND-IN: flourish rule) [divider]	credits	sideways_phone	4	160 x 18	160 x 18	
+O5	flourish rule | drawn as: well rule, top (STAND-IN: flourish rule) [divider]	credits	sideways_phone	4	160 x 18	160 x 18	
+O5	flourish rule | drawn as: well rule, foot (STAND-IN: flourish rule) [divider]	credits	upright_phone	4	200 x 18	200 x 18	
+O5	flourish rule | drawn as: well rule, top (STAND-IN: flourish rule) [divider]	credits	upright_phone	4	200 x 18	200 x 18	
+O6	ribbon New | drawn as: badge New [badge/iron]	banish_confirm	computer	2	75 x 36	75 x 36	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	banish_confirm	ipad	2	49 x 24	49 x 24	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	banish_confirm	sideways_phone	2	44 x 20	44 x 20	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	banish_confirm	upright_phone	2	44 x 20	44 x 20	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	level_up	computer	12	75 x 36	75 x 36	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	level_up	ipad	12	49 x 24	49 x 24	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	level_up	sideways_phone	12	44 x 20	44 x 20	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	level_up	upright_phone	12	44 x 20	44 x 20	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	teach_captions	computer	2	75 x 36	75 x 36	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	teach_captions	ipad	2	49 x 24	49 x 24	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	teach_captions	sideways_phone	2	44 x 20	44 x 20	run.card.badge_new
+O6	ribbon New | drawn as: badge New [badge/iron]	teach_captions	upright_phone	2	44 x 20	44 x 20	run.card.badge_new
+O7	input signs | drawn as: stick knob [None]	hud	ipad	2	58 x 58	58 x 58	
+O7	input signs | drawn as: stick ring [None]	hud	ipad	2	143 x 143	143 x 143	
+O7	input signs | drawn as: touch stick [None]	hud	ipad	2	203 x 203	203 x 203	
+O7	input signs | drawn as: stick knob [None]	hud	sideways_phone	4	69.5 x 69.5	46.5 x 46.5	
+O7	input signs | drawn as: stick ring [None]	hud	sideways_phone	4	172 x 172	114 x 114	
+O7	input signs | drawn as: touch stick [None]	hud	sideways_phone	4	243.5 x 243.5	162.5 x 162.5	
+O7	input signs | drawn as: stick knob [None]	hud	upright_phone	4	69.5 x 69.5	46.5 x 46.5	
+O7	input signs | drawn as: stick ring [None]	hud	upright_phone	4	172 x 172	114 x 114	
+O7	input signs | drawn as: touch stick [None]	hud	upright_phone	4	243.5 x 243.5	162.5 x 162.5	
+O7	input signs | drawn as: Banish slot # cap B [key.square]	remap_keys	computer	4	43 x 43	43 x 43	B
+O7	input signs | drawn as: Banish slot # cap R [key.square]	remap_keys	computer	1	43 x 43	43 x 43	R
+O7	input signs | drawn as: Banish slot # cap X [cap.round]	remap_keys	computer	1	43 x 43	43 x 43	X
+O7	input signs | drawn as: Banish slot # cap Y [cap.round]	remap_keys	computer	2	43 x 43	43 x 43	Y
+O7	input signs | drawn as: Banish slot # cap empty [key.square/empty]	remap_keys	computer	5	43 x 43	43 x 43	-
+O7	input signs | drawn as: Banish slot # cap △ [cap.round]	remap_keys	computer	1	43 x 43	43 x 43	△
+O7	input signs | drawn as: Hold slot # cap H [key.square]	remap_keys	computer	5	43 x 43	43 x 43	H
+O7	input signs | drawn as: Hold slot # cap L [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	L
+O7	input signs | drawn as: Hold slot # cap L# [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	L1
+O7	input signs | drawn as: Hold slot # cap LB [cap.bumper]	remap_keys	computer	2	69 x 43	69 x 43	LB
+O7	input signs | drawn as: Hold slot # cap empty [key.square/empty]	remap_keys	computer	5	43 x 43	43 x 43	-
+O7	input signs | drawn as: Move Down slot # cap S [key.square]	remap_keys	computer	5	43 x 43	43 x 43	S
+O7	input signs | drawn as: Move Down slot # cap ↓ [key.square]	remap_keys	computer	5	43 x 43	43 x 43	↓
+O7	input signs | drawn as: Move Left slot # cap A [key.square]	remap_keys	computer	5	43 x 43	43 x 43	A
+O7	input signs | drawn as: Move Left slot # cap ← [key.square]	remap_keys	computer	5	43 x 43	43 x 43	←
+O7	input signs | drawn as: Move Right slot # cap D [key.square]	remap_keys	computer	5	43 x 43	43 x 43	D
+O7	input signs | drawn as: Move Right slot # cap → [key.square]	remap_keys	computer	5	43 x 43	43 x 43	→
+O7	input signs | drawn as: Move Up slot # cap W [key.square]	remap_keys	computer	5	43 x 43	43 x 43	W
+O7	input signs | drawn as: Move Up slot # cap ↑ [key.square]	remap_keys	computer	5	43 x 43	43 x 43	↑
+O7	input signs | drawn as: Next Tab slot # cap E [key.square]	remap_keys	computer	5	43 x 43	43 x 43	E
+O7	input signs | drawn as: Next Tab slot # cap PageDown [key.wide]	remap_keys	computer	1	152 x 43	152 x 43	PageDown
+O7	input signs | drawn as: Next Tab slot # cap R [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	R
+O7	input signs | drawn as: Next Tab slot # cap R# [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	R1
+O7	input signs | drawn as: Next Tab slot # cap RB [cap.bumper]	remap_keys	computer	2	69 x 43	69 x 43	RB
+O7	input signs | drawn as: Next Tab slot # cap empty [key.square/empty]	remap_keys	computer	4	43 x 43	43 x 43	-
+O7	input signs | drawn as: Open Settings slot # cap + [cap.small]	remap_keys	computer	1	80 x 43	80 x 43	+
+O7	input signs | drawn as: Open Settings slot # cap G [key.square]	remap_keys	computer	5	43 x 43	43 x 43	G
+O7	input signs | drawn as: Open Settings slot # cap Menu [key.wide]	remap_keys	computer	2	93 x 43	93 x 43	Menu
+O7	input signs | drawn as: Open Settings slot # cap Options [key.wide]	remap_keys	computer	1	121 x 43	121 x 43	Options
+O7	input signs | drawn as: Open Settings slot # cap Tab [key.wide]	remap_keys	computer	1	69 x 43	69 x 43	Tab
+O7	input signs | drawn as: Open Settings slot # cap empty [key.square/empty]	remap_keys	computer	4	43 x 43	43 x 43	-
+O7	input signs | drawn as: Pause slot # cap + [cap.small]	remap_keys	computer	1	80 x 43	80 x 43	+
+O7	input signs | drawn as: Pause slot # cap Esc [key.wide]	remap_keys	computer	5	69 x 43	69 x 43	Esc
+O7	input signs | drawn as: Pause slot # cap Menu [key.wide]	remap_keys	computer	2	93 x 43	93 x 43	Menu
+O7	input signs | drawn as: Pause slot # cap Options [key.wide]	remap_keys	computer	1	121 x 43	121 x 43	Options
+O7	input signs | drawn as: Pause slot # cap P [key.square]	remap_keys	computer	5	43 x 43	43 x 43	P
+O7	input signs | drawn as: Previous Tab slot # cap L [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	L
+O7	input signs | drawn as: Previous Tab slot # cap L# [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	L1
+O7	input signs | drawn as: Previous Tab slot # cap LB [cap.bumper]	remap_keys	computer	2	69 x 43	69 x 43	LB
+O7	input signs | drawn as: Previous Tab slot # cap PageUp [key.wide]	remap_keys	computer	1	115 x 43	115 x 43	PageUp
+O7	input signs | drawn as: Previous Tab slot # cap Q [key.square]	remap_keys	computer	5	43 x 43	43 x 43	Q
+O7	input signs | drawn as: Previous Tab slot # cap empty [key.square/empty]	remap_keys	computer	4	43 x 43	43 x 43	-
+O7	input signs | drawn as: Quick-pick # slot # cap # [key.square]	remap_keys	computer	5	43 x 43	43 x 43	1
+O7	input signs | drawn as: Quick-pick # slot # cap Enter [key.wide]	remap_keys	computer	1	91 x 43	91 x 43	Enter
+O7	input signs | drawn as: Quick-pick # slot # cap Space [key.wide]	remap_keys	computer	1	93 x 43	93 x 43	Space
+O7	input signs | drawn as: Quick-pick # slot # cap empty [key.square/empty]	remap_keys	computer	9	43 x 43	43 x 43	-
+O7	input signs | drawn as: Reroll slot # cap B [key.square]	remap_keys	computer	1	43 x 43	43 x 43	B
+O7	input signs | drawn as: Reroll slot # cap R [key.square,key.square/listening]	remap_keys	computer	4	43 x 43	43 x 43	R
+O7	input signs | drawn as: Reroll slot # cap X [cap.round,cap.round/listening]	remap_keys	computer	2	43 x 43	43 x 43	X
+O7	input signs | drawn as: Reroll slot # cap Y [cap.round]	remap_keys	computer	1	43 x 43	43 x 43	Y
+O7	input signs | drawn as: Reroll slot # cap empty [key.square/empty]	remap_keys	computer	5	43 x 43	43 x 43	-
+O7	input signs | drawn as: Reroll slot # cap □ [cap.round]	remap_keys	computer	1	43 x 43	43 x 43	□
+O7	input signs | drawn as: Skip slot # cap R [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	R
+O7	input signs | drawn as: Skip slot # cap R# [cap.bumper]	remap_keys	computer	1	69 x 43	69 x 43	R1
+O7	input signs | drawn as: Skip slot # cap RB [cap.bumper]	remap_keys	computer	2	69 x 43	69 x 43	RB
+O7	input signs | drawn as: Skip slot # cap S [key.square]	remap_keys	computer	5	43 x 43	43 x 43	S
+O7	input signs | drawn as: Skip slot # cap empty [key.square/empty]	remap_keys	computer	5	43 x 43	43 x 43	-
+O7	input signs | drawn as: Turn Knight Left slot # cap J [key.square]	remap_keys	computer	4	43 x 43	43 x 43	J
+O7	input signs | drawn as: Turn Knight Left slot # cap L# [key.wide]	remap_keys	computer	1	69 x 43	69 x 43	L2
+O7	input signs | drawn as: Turn Knight Left slot # cap LT [key.wide]	remap_keys	computer	2	69 x 43	69 x 43	LT
+O7	input signs | drawn as: Turn Knight Left slot # cap ZL [key.wide]	remap_keys	computer	1	69 x 43	69 x 43	ZL
+O7	input signs | drawn as: Turn Knight Left slot # cap [ [key.square]	remap_keys	computer	5	43 x 43	43 x 43	[
+O7	input signs | drawn as: Turn Knight Left slot # cap ← [key.square]	remap_keys	computer	1	43 x 43	43 x 43	←
+O7	input signs | drawn as: Turn Knight Right slot # cap L [key.square]	remap_keys	computer	4	43 x 43	43 x 43	L
+O7	input signs | drawn as: Turn Knight Right slot # cap R# [key.wide]	remap_keys	computer	1	69 x 43	69 x 43	R2
+O7	input signs | drawn as: Turn Knight Right slot # cap RT [key.wide]	remap_keys	computer	2	69 x 43	69 x 43	RT
+O7	input signs | drawn as: Turn Knight Right slot # cap ZR [key.wide]	remap_keys	computer	1	69 x 43	69 x 43	ZR
+O7	input signs | drawn as: Turn Knight Right slot # cap ] [key.square]	remap_keys	computer	5	43 x 43	43 x 43	]
+O7	input signs | drawn as: Turn Knight Right slot # cap → [key.square]	remap_keys	computer	1	43 x 43	43 x 43	→
+O7	input signs | drawn as: cap A [cap.round]	remap_keys	computer	3	35.5 x 35.5	35.5 x 35.5	A
+O7	input signs | drawn as: cap B [cap.round]	remap_keys	computer	3	35.5 x 35.5	35.5 x 35.5	B
+O7	input signs | drawn as: cap Enter [key.wide]	remap_keys	computer	5	91 x 35.5	91 x 35.5	Enter
+O7	input signs | drawn as: cap Esc [key.wide]	remap_keys	computer	5	63 x 35.5	63 x 35.5	Esc
+O7	input signs | drawn as: cap L [cap.bumper]	remap_keys	computer	1	57 x 35.5	57 x 35.5	L
+O7	input signs | drawn as: cap L# [cap.bumper]	remap_keys	computer	1	57 x 35.5	57 x 35.5	L1
+O7	input signs | drawn as: cap LB [cap.bumper]	remap_keys	computer	2	57 x 35.5	57 x 35.5	LB
+O7	input signs | drawn as: cap R [cap.bumper]	remap_keys	computer	1	57 x 35.5	57 x 35.5	R
+O7	input signs | drawn as: cap R# [cap.bumper]	remap_keys	computer	1	57 x 35.5	57 x 35.5	R1
+O7	input signs | drawn as: cap RB [cap.bumper]	remap_keys	computer	2	58 x 35.5	58 x 35.5	RB
+O7	input signs | drawn as: cap ○ [cap.round]	remap_keys	computer	1	35.5 x 35.5	35.5 x 35.5	○
+O7	input signs | drawn as: cap ✕ [cap.round]	remap_keys	computer	1	35.5 x 35.5	35.5 x 35.5	✕
+O7	input signs | drawn as: Banish slot # cap B [key.square]	remap_keys	ipad	4	29 x 29	29 x 29	B
+O7	input signs | drawn as: Banish slot # cap R [key.square]	remap_keys	ipad	1	29 x 29	29 x 29	R
+O7	input signs | drawn as: Banish slot # cap X [cap.round]	remap_keys	ipad	1	29 x 29	29 x 29	X
+O7	input signs | drawn as: Banish slot # cap Y [cap.round]	remap_keys	ipad	2	29 x 29	29 x 29	Y
+O7	input signs | drawn as: Banish slot # cap empty [key.square/empty]	remap_keys	ipad	5	29 x 29	29 x 29	-
+O7	input signs | drawn as: Banish slot # cap △ [cap.round]	remap_keys	ipad	1	29 x 29	29 x 29	△
+O7	input signs | drawn as: Hold slot # cap H [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	H
+O7	input signs | drawn as: Hold slot # cap L [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	L
+O7	input signs | drawn as: Hold slot # cap L# [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	L1
+O7	input signs | drawn as: Hold slot # cap LB [cap.bumper]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	LB
+O7	input signs | drawn as: Hold slot # cap empty [key.square/empty]	remap_keys	ipad	5	29 x 29	29 x 29	-
+O7	input signs | drawn as: Move Down slot # cap S [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	S
+O7	input signs | drawn as: Move Down slot # cap ↓ [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	↓
+O7	input signs | drawn as: Move Left slot # cap A [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	A
+O7	input signs | drawn as: Move Left slot # cap ← [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	←
+O7	input signs | drawn as: Move Right slot # cap D [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	D
+O7	input signs | drawn as: Move Right slot # cap → [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	→
+O7	input signs | drawn as: Move Up slot # cap W [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	W
+O7	input signs | drawn as: Move Up slot # cap ↑ [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	↑
+O7	input signs | drawn as: Next Tab slot # cap E [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	E
+O7	input signs | drawn as: Next Tab slot # cap PageDown [key.wide]	remap_keys	ipad	1	106 x 29	106 x 29	PageDown
+O7	input signs | drawn as: Next Tab slot # cap R [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	R
+O7	input signs | drawn as: Next Tab slot # cap R# [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	R1
+O7	input signs | drawn as: Next Tab slot # cap RB [cap.bumper]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	RB
+O7	input signs | drawn as: Next Tab slot # cap empty [key.square/empty]	remap_keys	ipad	4	29 x 29	29 x 29	-
+O7	input signs | drawn as: Open Settings slot # cap + [cap.small]	remap_keys	ipad	1	54 x 29	54 x 29	+
+O7	input signs | drawn as: Open Settings slot # cap G [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	G
+O7	input signs | drawn as: Open Settings slot # cap Menu [key.wide]	remap_keys	ipad	2	65 x 29	65 x 29	Menu
+O7	input signs | drawn as: Open Settings slot # cap Options [key.wide]	remap_keys	ipad	1	85 x 29	85 x 29	Options
+O7	input signs | drawn as: Open Settings slot # cap Tab [key.wide]	remap_keys	ipad	1	48 x 29	48 x 29	Tab
+O7	input signs | drawn as: Open Settings slot # cap empty [key.square/empty]	remap_keys	ipad	4	29 x 29	29 x 29	-
+O7	input signs | drawn as: Pause slot # cap + [cap.small]	remap_keys	ipad	1	54 x 29	54 x 29	+
+O7	input signs | drawn as: Pause slot # cap Esc [key.wide]	remap_keys	ipad	5	46.5 x 29	46.5 x 29	Esc
+O7	input signs | drawn as: Pause slot # cap Menu [key.wide]	remap_keys	ipad	2	65 x 29	65 x 29	Menu
+O7	input signs | drawn as: Pause slot # cap Options [key.wide]	remap_keys	ipad	1	85 x 29	85 x 29	Options
+O7	input signs | drawn as: Pause slot # cap P [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	P
+O7	input signs | drawn as: Previous Tab slot # cap L [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	L
+O7	input signs | drawn as: Previous Tab slot # cap L# [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	L1
+O7	input signs | drawn as: Previous Tab slot # cap LB [cap.bumper]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	LB
+O7	input signs | drawn as: Previous Tab slot # cap PageUp [key.wide]	remap_keys	ipad	1	81 x 29	81 x 29	PageUp
+O7	input signs | drawn as: Previous Tab slot # cap Q [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	Q
+O7	input signs | drawn as: Previous Tab slot # cap empty [key.square/empty]	remap_keys	ipad	4	29 x 29	29 x 29	-
+O7	input signs | drawn as: Quick-pick # slot # cap # [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	1
+O7	input signs | drawn as: Quick-pick # slot # cap Enter [key.wide]	remap_keys	ipad	1	64 x 29	64 x 29	Enter
+O7	input signs | drawn as: Quick-pick # slot # cap Space [key.wide]	remap_keys	ipad	1	65 x 29	65 x 29	Space
+O7	input signs | drawn as: Quick-pick # slot # cap empty [key.square/empty]	remap_keys	ipad	9	29 x 29	29 x 29	-
+O7	input signs | drawn as: Reroll slot # cap B [key.square]	remap_keys	ipad	1	29 x 29	29 x 29	B
+O7	input signs | drawn as: Reroll slot # cap R [key.square,key.square/listening]	remap_keys	ipad	4	29 x 29	29 x 29	R
+O7	input signs | drawn as: Reroll slot # cap X [cap.round,cap.round/listening]	remap_keys	ipad	2	29 x 29	29 x 29	X
+O7	input signs | drawn as: Reroll slot # cap Y [cap.round]	remap_keys	ipad	1	29 x 29	29 x 29	Y
+O7	input signs | drawn as: Reroll slot # cap empty [key.square/empty]	remap_keys	ipad	5	29 x 29	29 x 29	-
+O7	input signs | drawn as: Reroll slot # cap □ [cap.round]	remap_keys	ipad	1	29 x 29	29 x 29	□
+O7	input signs | drawn as: Skip slot # cap R [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	R
+O7	input signs | drawn as: Skip slot # cap R# [cap.bumper]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	R1
+O7	input signs | drawn as: Skip slot # cap RB [cap.bumper]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	RB
+O7	input signs | drawn as: Skip slot # cap S [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	S
+O7	input signs | drawn as: Skip slot # cap empty [key.square/empty]	remap_keys	ipad	5	29 x 29	29 x 29	-
+O7	input signs | drawn as: Turn Knight Left slot # cap J [key.square]	remap_keys	ipad	4	29 x 29	29 x 29	J
+O7	input signs | drawn as: Turn Knight Left slot # cap L# [key.wide]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	L2
+O7	input signs | drawn as: Turn Knight Left slot # cap LT [key.wide]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	LT
+O7	input signs | drawn as: Turn Knight Left slot # cap ZL [key.wide]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	ZL
+O7	input signs | drawn as: Turn Knight Left slot # cap [ [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	[
+O7	input signs | drawn as: Turn Knight Left slot # cap ← [key.square]	remap_keys	ipad	1	29 x 29	29 x 29	←
+O7	input signs | drawn as: Turn Knight Right slot # cap L [key.square]	remap_keys	ipad	4	29 x 29	29 x 29	L
+O7	input signs | drawn as: Turn Knight Right slot # cap R# [key.wide]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	R2
+O7	input signs | drawn as: Turn Knight Right slot # cap RT [key.wide]	remap_keys	ipad	2	46.5 x 29	46.5 x 29	RT
+O7	input signs | drawn as: Turn Knight Right slot # cap ZR [key.wide]	remap_keys	ipad	1	46.5 x 29	46.5 x 29	ZR
+O7	input signs | drawn as: Turn Knight Right slot # cap ] [key.square]	remap_keys	ipad	5	29 x 29	29 x 29	]
+O7	input signs | drawn as: Turn Knight Right slot # cap → [key.square]	remap_keys	ipad	1	29 x 29	29 x 29	→
+O7	input signs | drawn as: cap A [cap.round]	remap_keys	ipad	3	28 x 28	28 x 28	A
+O7	input signs | drawn as: cap B [cap.round]	remap_keys	ipad	3	28 x 28	28 x 28	B
+O7	input signs | drawn as: cap Enter [key.wide]	remap_keys	ipad	1	59 x 28	59 x 28	Enter
+O7	input signs | drawn as: cap Esc [key.wide]	remap_keys	ipad	1	45 x 28	45 x 28	Esc
+O7	input signs | drawn as: cap L [cap.bumper]	remap_keys	ipad	1	45 x 28	45 x 28	L
+O7	input signs | drawn as: cap L# [cap.bumper]	remap_keys	ipad	1	45 x 28	45 x 28	L1
+O7	input signs | drawn as: cap LB [cap.bumper]	remap_keys	ipad	2	45 x 28	45 x 28	LB
+O7	input signs | drawn as: cap R [cap.bumper]	remap_keys	ipad	1	45 x 28	45 x 28	R
+O7	input signs | drawn as: cap R# [cap.bumper]	remap_keys	ipad	1	45 x 28	45 x 28	R1
+O7	input signs | drawn as: cap RB [cap.bumper]	remap_keys	ipad	2	45 x 28	45 x 28	RB
+O7	input signs | drawn as: cap ○ [cap.round]	remap_keys	ipad	1	28 x 28	28 x 28	○
+O7	input signs | drawn as: cap ✕ [cap.round]	remap_keys	ipad	1	28 x 28	28 x 28	✕
+O7	input signs | drawn as: controller icon: left stick [cap.stick]	teach_captions	computer	1	35.5 x 35.5	35.5 x 35.5	L
+O7	input signs | drawn as: key cap <key> [key.square]	teach_captions	computer	2	35.5 x 35.5	35.5 x 35.5	1
+O7	input signs | drawn as: tool banish cap B [key.square]	teach_captions	computer	2	35.5 x 35.5	35.5 x 35.5	B
+O7	input signs | drawn as: tool hold cap H [key.square]	teach_captions	computer	2	35.5 x 35.5	35.5 x 35.5	H
+O7	input signs | drawn as: tool reroll cap R [key.square]	teach_captions	computer	2	35.5 x 35.5	35.5 x 35.5	R
+O7	input signs | drawn as: tool skip cap S [key.square]	teach_captions	computer	2	35.5 x 35.5	35.5 x 35.5	S
+O7	input signs | drawn as: touch icon: ring shade [None]	teach_captions	ipad	1	38 x 38	38 x 38	
+O7	input signs | drawn as: touch icon: the knob, pushed [None]	teach_captions	ipad	1	14.5 x 14.5	14.5 x 14.5	
+O7	input signs | drawn as: touch icon: the ring [None]	teach_captions	ipad	1	36 x 36	36 x 36	
+O7	input signs | drawn as: controller icon: left stick [cap.stick]	teach_captions	sideways_phone	1	24 x 24	24 x 24	L
+O7	input signs | drawn as: touch icon: ring shade [None]	teach_captions	sideways_phone	1	27.5 x 27.5	27.5 x 27.5	
+O7	input signs | drawn as: touch icon: the knob, pushed [None]	teach_captions	sideways_phone	1	10 x 10	10 x 10	
+O7	input signs | drawn as: touch icon: the ring [None]	teach_captions	sideways_phone	1	25.5 x 25.5	25.5 x 25.5	
+O7	input signs | drawn as: touch icon: ring shade [None]	teach_captions	upright_phone	1	27.5 x 27.5	27.5 x 27.5	
+O7	input signs | drawn as: touch icon: the knob, pushed [None]	teach_captions	upright_phone	1	10 x 10	10 x 10	
+O7	input signs | drawn as: touch icon: the ring [None]	teach_captions	upright_phone	1	25.5 x 25.5	25.5 x 25.5	
+O9	slot.hud | drawn as: relic slot # [slot]	hud	computer	12	72 x 72	72 x 72	
+O9	slot.hud | drawn as: weapon slot # [slot]	hud	computer	12	72 x 72	72 x 72	
+O9	slot.hud | drawn as: relic slot # [slot]	hud	ipad	14	44 x 44	44 x 44	
+O9	slot.hud | drawn as: weapon slot # [slot]	hud	ipad	14	44 x 44	44 x 44	
+O9	slot.hud | drawn as: relic slot # [slot]	hud	sideways_phone	16	28 x 28	28 x 28	
+O9	slot.hud | drawn as: weapon slot # [slot]	hud	sideways_phone	16	28 x 28	28 x 28	
+O9	slot.hud | drawn as: relic slot # [slot]	hud	upright_phone	16	24 x 24	24 x 24	
+O9	slot.hud | drawn as: weapon slot # [slot]	hud	upright_phone	16	24 x 24	24 x 24	
+O10	plate.lock.stable | drawn as: detail plate [plate.row]	stable	computer	9	438 x 247	438 x 247	
+O10	plate.lock.stable | drawn as: lock line # [None]	stable	computer	3	398 x 36	398 x 36	menu.map.lock_place
+O10	plate.lock.stable | drawn as: padlock on the detail plate [None]	stable	computer	3	72 x 72	72 x 72	
+O10	plate.lock.stable | drawn as: detail plate [plate.row]	stable	ipad	9	496 x 101	496 x 101	
+O10	plate.lock.stable | drawn as: lock line # [None]	stable	ipad	2	266 x 24	266 x 24	menu.map.lock_place
+O10	plate.lock.stable | drawn as: padlock on the detail plate [None]	stable	ipad	2	48 x 48	48 x 48	
+O10	plate.lock.stable | drawn as: detail plate [plate.row]	stable	sideways_phone	9	328 x 73	328 x 73	
+O10	plate.lock.stable | drawn as: lock line # [None]	stable	sideways_phone	2	213 x 19.5	213 x 19.5	menu.map.lock_place
+O10	plate.lock.stable | drawn as: padlock on the detail plate [None]	stable	sideways_phone	2	39 x 39	39 x 39	
+O10	plate.lock.stable | drawn as: foot bar [plate.row]	stable	upright_phone	9	361 x 64	361 x 64	
+RI.22	wing | drawn as: mount cue [None]	evolution	computer	2	659 x 47 (layout on disk at 150%)	659 x 47	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolution	computer	2	53.5 x 41 (layout on disk at 150%)	53.5 x 41	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	evolution	computer	2	763.5 x 58 (layout on disk at 150%)	763.5 x 58	
+RI.22	wing | drawn as: mount cue [None]	evolution	ipad	2	457 x 32.5 (layout on disk at 150%)	457 x 32.5	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolution	ipad	2	42 x 32 (layout on disk at 150%)	42 x 32	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	evolution	ipad	2	535 x 40.5 (layout on disk at 150%)	535 x 40.5	
+RI.22	wing | drawn as: mount cue [None]	evolution	sideways_phone	2	356 x 25.5 (layout on disk at 150%)	356 x 25.5	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolution	sideways_phone	2	31.5 x 24 (layout on disk at 150%)	31.5 x 24	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	evolution	sideways_phone	2	415.5 x 33.5 (layout on disk at 150%)	415.5 x 33.5	
+RI.22	wing | drawn as: mount cue [None]	evolution	upright_phone	2	198.5 x 50.5 (layout on disk at 150%)	198.5 x 50.5	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolution	upright_phone	2	31.5 x 24 (layout on disk at 150%)	31.5 x 24	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	evolution	upright_phone	2	262 x 58.5 (layout on disk at 150%)	262 x 58.5	
+RI.22	wing | drawn as: mount cue [None]	evolve_fuse_choice	computer	5	680.5 x 94 (layout on disk at 150%)	659 x 47	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolve_fuse_choice	computer	5	67 x 52.5 (layout on disk at 150%)	40 x 31	
+RI.22	wing | drawn as: mount cue [None]	evolve_fuse_choice	ipad	5	515.5 x 65 (layout on disk at 150%)	457 x 32.5	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolve_fuse_choice	ipad	5	48 x 37 (layout on disk at 150%)	32 x 25	
+RI.22	wing | drawn as: mount cue [None]	evolve_fuse_choice	sideways_phone	5	430 x 50.5 (layout on disk at 150%)	356 x 37	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolve_fuse_choice	sideways_phone	5	48 x 37.5 (layout on disk at 150%)	24 x 18.5	
+RI.22	wing | drawn as: mount cue [None]	evolve_fuse_choice	upright_phone	5	221 x 76 (layout on disk at 150%)	197 x 50.5	run.chest.choice_mount_one
+RI.22	wing | drawn as: mount cue cut-out # [None]	evolve_fuse_choice	upright_phone	5	48 x 37.5 (layout on disk at 150%)	24 x 18.5	
+RI.22	wing | drawn as: mount cue [None]	fusion	computer	1	608.5 x 94 (layout on disk at 150%)	608.5 x 94	run.chest.choice_mount_two
+RI.22	wing | drawn as: mount cue cut-out # [None]	fusion	computer	1	70 x 41 (layout on disk at 150%)	52 x 41	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	fusion	computer	1	787 x 105 (layout on disk at 150%)	787 x 105	
+RI.22	wing | drawn as: mount cue [None]	fusion	ipad	1	434 x 65 (layout on disk at 150%)	434 x 65	run.chest.choice_mount_two
+RI.22	wing | drawn as: mount cue cut-out # [None]	fusion	ipad	1	54.5 x 32 (layout on disk at 150%)	40.5 x 32	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	fusion	ipad	1	569 x 73 (layout on disk at 150%)	569 x 73	
+RI.22	wing | drawn as: mount cue [None]	fusion	sideways_phone	1	511.5 x 50.5 (layout on disk at 150%)	511.5 x 50.5	run.chest.choice_mount_two
+RI.22	wing | drawn as: mount cue cut-out # [None]	fusion	sideways_phone	1	41 x 24 (layout on disk at 150%)	30.5 x 24	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	fusion	sideways_phone	1	615 x 58.5 (layout on disk at 150%)	615 x 58.5	
+RI.22	wing | drawn as: mount cue [None]	fusion	upright_phone	1	238 x 76 (layout on disk at 150%)	238 x 76	run.chest.choice_mount_two
+RI.22	wing | drawn as: mount cue cut-out # [None]	fusion	upright_phone	1	41 x 24 (layout on disk at 150%)	30.5 x 24	
+RI.22	wing | drawn as: mount cue pill [pill.dark]	fusion	upright_phone	1	262 x 112 (layout on disk at 150%)	262 x 112	
+RI.25	six element marks | drawn as: line <element> icon [None]	stable	computer	9	62 x 62	62 x 62	
+RI.25	six element marks | drawn as: line <element> icon [None]	stable	ipad	9	47 x 47	47 x 47	
+RI.25	six element marks | drawn as: line <element> icon [None]	stable	sideways_phone	9	52 x 52	52 x 52	
+RI.25	six element marks | drawn as: line <element> icon [None]	stable	upright_phone	9	52 x 52	52 x 52	
+RI.26	nine emblems | drawn as: PLACEHOLDER ART OWED: emblem achievement_<id> [None]	codex_achievements	computer	3	76 x 76	76 x 76	ART
+RI.26	nine emblems | drawn as: PLACEHOLDER ART OWED: emblem achievement_<id> [None]	codex_achievements	ipad	3	56 x 56	56 x 56	ART
+RI.26	nine emblems | drawn as: PLACEHOLDER ART OWED: emblem achievement_<id> [None]	codex_achievements	sideways_phone	4	48 x 48	48 x 48	ART
+RI.26	nine emblems | drawn as: PLACEHOLDER ART OWED: emblem achievement_<id> [None]	codex_achievements	upright_phone	4	56 x 56	56 x 56	ART

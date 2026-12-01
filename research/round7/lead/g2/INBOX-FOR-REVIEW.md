@@ -508,3 +508,112 @@ Placeholders it names: Title painting on four shapes; Greatsword rider, two look
 - 2:30 AM, text tools builder, two mails (STATED): `strings.KEY_LONGEST` live (eight keys); `menu.abandon.action` `ABANDON` 132/16/1; `menu.stable.equip` 102/32/1; test_strings PASS, gate `ERRORS: none`, fit-all 0 | 4 | 13, HUD `--longest` 0 misses in 58 files; Chromium tests not rerun since 1:28 AM. `menu.common.confirm` is the only row reading `CONFIRM` and no prompt's action draws it. Keys asked by writers, for the lead to rule: `menu.loadout.mount_line`; Codex's reward label and name, a capitals name key, attack names, an ATTACKS heading, the Keep's land lesson. PROPOSAL `"break": "hl"`. Not yet ruled.
 - 2:31 AM, library builder (STATED): the second STAMP is live since 2:29 AM (aim was 3:10); 3630 layouts counted at three sizes, 13 stops (land_view 12 mid-edit, clean on its recount; chest 1, the writer's own). Numbers that did not hold: P2C-31 keeps the third line on the iPad too; `EQUIP` 157, 147, 195, 274 (ruled P2C-37); P2C-11 64, 60, 88, 113 with the button alone; Buy sideways 125% needs 361.5 of 357 at 470, so the named width widens. PROPOSALS in `dk/LIBRARY-2-NOTES.md`, last section. Not in: Saves' two-word fact value, Title's `second2` forms, Codex's chip. Not yet read by me.
 - 2:39 AM, pause writer (STATED, status only): five modules count exit 0 at the three Text sizes on the second stamp; final render queued, ticket 262.
+
+## From 2:39 AM to 10:11 AM MT, Tue Dec 1, 2026 (written by the lead at 10:11 AM MT, clock read)
+
+From here the record of what came in and what was ruled is the rulings file itself, `part2/PART2-CORRECTIONS-2.md` (the same text stands at the end of `RULINGS-G2.md`): each ruling opens with its time, whose mail it answers and what the lead read or opened. The lines below are made by script from those openings, one per ruling; the words are the rulings' own. Mails are not logged one by one beyond that.
+
+- P2C-45, 3:10 AM: The Loadout and the Outfitter against their sheets. Answers: the Loadout writer's 2:50 AM mail; both `DIFF.md` read; sheets opened by me: the Outfitter's `owned_equip` on the four shapes, the Loadout's `save_a` on the sideways phone, the iPad and the computer and `locked_mount_foc.
+- P2C-46, 3:15 AM: The HUD against its sheets. Answers: the HUD writer's 2:55 and 3:06 AM mails; opened by me: the sheets `hud_longest_values_computer`, `hud_wave_sideways_phone`, `hud_lord_row_upright_phone`; crops of the renders of `hud_longest_values` on the iPad, the comp.
+- P2C-47, 3:15 AM: Small answers to the tools. Answers: .
+- P2C-48, 3:24 AM: The chest's view of five on the phones, seen composed. Answers: the chest writer's 2:53 AM mail; sheets `chest_war_chest_upright_phone` and `chest_war_chest_sideways_phone` opened by me.
+- P2C-49, 3:24 AM: The Evolve or Fuse choice: what lesson 5 fixes, and the one card alone. Answers: the evolve writer's 2:54 and 3:23 AM mails; `COUNT-24.txt` read; sheets `choice_two_changes_upright_phone` and `choice_one_evolution_upright_phone` and the render of the first at 3 px a pt opened by me; the paintings `UI.
+- P2C-50, 3:33 AM: The World map on the computer, and four small things. Answers: the World map writer's 2:56 AM mail; `DIFF.md` read; opened by me: the four `locked_land_tooltip` sheets, `fog_lifting_computer`, `idea_a_vs_realm_save_a_computer`, the Land view's `level_open_computer`; UI70-1 measured.
+- P2C-51, 3:36 AM: The boss's warning and bar, seen composed. Answers: the boss writer's 3:22 AM mail; `boss_warning/look/DIFF.md` read; opened by me: `warning_longest_name_upright_phone_ui64`, `bar_runner_got_away_upright_phone_t100_t150`, `bar_lord_guarded_upright_phone`, `bar_runner_got_.
+- P2C-52, 3:41 AM: Pause, seen composed. Answers: the Pause writer's 3:32 AM mail; `pause/look/DIFF.md` read; opened by me: `pause_build_upright_phone`, `pause_build_ipad`, `pause_stats_computer`, `leave_prompt_sideways_phone`.
+- P2C-53, 3:42 AM: The mount's name plate. Answers: the reference chat's answer to point 18, 3:41 AM, root's reading by eye of the two crops, not a measurement.
+- P2C-54, 3:43 AM: The Evolve choice, the count over the 54 legal cards of the 24 changes. Answers: the Evolve writer's 3:37 AM mail; `evolve_fuse_choice/look/COUNT-24.txt` read: 0 MISS in 12 cells, one form, one width and one place of `Not now` in every cell.
+- P2C-55, 3:43 AM: The compose tool, release 2. Answers: STATED by the tool builder, 3:38 AM: live at `dk_compose_release/compose` since 3:35:41 AM, 62 files; its proofs are in `README.md` lines 631 to 660, read by me.
+- P2C-56, 3:54 AM: The Level up, seen composed on the rebuilt HUD. Answers: the Level up writer's 3:33 AM mail; `COUNT-14.md` read to its end; opened by me: `m23_upright_100`, `m23_ipad_100`, `m23_computer_100`, `m23_upright_150`, the upright and the iPad pictures themselves at full size, and th.
+- P2C-57, 3:54 AM: The rank marks in a slot. Answers: amends P2C-41 (a.
+- P2C-58, 3:55 AM: The health numerals. Answers: the HUD writer's 3:55 AM mail.
+- P2C-59, 4:02 AM: The Build row's damage, again. Answers: the Pause writer's 3:54 AM mail; amends P2C-52 (a.
+- P2C-60, 4:07 AM: The chest, seen composed. Answers: the chest writer's 3:54 AM mail; opened by me: `chest_p22_upright_phone`, `chest_peak_five_ipad`, `chest_summary_redraw_1_computer`, `chest_overflow_upright_phone`.
+- P2C-61, 4:11 AM: The text tools builder's open asks. Answers: its 2:58 AM and 3:55 AM mails; `dk_compose/list/attack_names.md`, `list/tx6_rooms.md` and the head of `list/text_file_edits_g2.md` read by me.
+- P2C-62, 4:14 AM: The Ending writer's four sheets. Answers: `campaign_ending/look/ending_computer.jpg`, `credits/look/first_viewing_ipad.jpg`, `credits/look/later_viewings_upright_phone.jpg`, `app_icon/look/icon_computer.jpg`, each opened by me.
+- P2C-63, 4:15 AM: The boss's pieces, the comparer's question. Answers: `kit-redraw/THIRD-LIST.md`, the two parts appended 2:48 AM, read by me; its crops not opened by me.
+- P2C-64, 4:17 AM: The Saves writer's four pictures. Answers: `import_save/preview_valid_sideways_phone_t150.webp`, `import_save/look/preview_valid_sideways_phone.jpg`, `save_notices/incompatible_sideways_phone_t150.webp`, `delete_save/look/step2_computer.jpg`, each opened by me.
+- P2C-65, 4:35 AM: The Stable and Mount won against their sheets. Answers: the Stable writer's last mail; both `DIFF.md` read whole; sheets opened by me: `stable/look/locked_mount_` on the four shapes, `mutation_preview_` on the two phones, the sideways phone at 125%, `mount_won/look/giant_boar.
+- P2C-66, 4:54 AM: The World map against its sheets. Answers: the writer's 4:12 AM mail; `world_map/look/DIFF.md` read whole; sheets opened by me: `realm_save_a_upright_phone`, `realm_save_a_sideways_phone`, `realm_save_a_ipad`, `idea_a_vs_realm_save_a_computer`, `fog_lifting_compu.
+- P2C-67, 4:57 AM: The tools, after the reference chat's mail 2. Answers: its questions 1, 3, 7, 8, 13; my answers in `lead/mail/TO-REF-CHAT-0456-mail2-answers-a.md` and `-b.md`.
+- P2C-68, 4:59 AM: Pause, after P2C-59 was built. Answers: the Pause writer's 4:46 AM mail; `pause/look/OPEN.md` read; opened by me: `pause_build_upright_phone_t100_t125_t150.jpg`, `pause_build_sideways_phone_t150.webp`.
+- P2C-69, 5:03 AM: The chest again, seen composed after P2C-60. Answers: the chest writer's 4:24 and 4:49 AM mails; `chest/look/DIFF.md` rows 14 to 46 and its Counts read; opened by me: `chest_summary_redraw_1_upright_phone`, `chest_summary_redraw_1_computer`, `chest_peak_five_upright_phone`.
+- P2C-70, 5:10 AM: The Store, section F. Answers: the Store writer's 5:01 AM mail; `store/look/DIFF.md` read whole; opened by me: `tab_banners_sideways_phone`, `tab_armour_sideways_phone`, `tab_weapons_sideways_phone`, `tab_armour_computer`, `tab_armour_ipad`, `tab_armo.
+- P2C-71, 5:10 AM: The longest fill and a box sized to its own words. Answers: the World map writer's 5:03 AM mail; amends P2C-67 (h.
+- P2C-72, 5:18 AM: The Land view, seen composed. Answers: `land_view/look/DIFF.md` of 3:10 AM read whole; opened by me: `level_open` on the four shapes, `level_cleared_upright_phone`, `lord_level_best_bar_upright_phone`; the layouts of `level_open` read.
+- P2C-73, 5:19 AM: Saves, after P2C-64 was built. Answers: the Saves writer's 5:15 AM mail; opened by me: `import_save/look/preview_valid_sideways_phone`, `import_save/look/preview_valid_upright_phone`, `import_save/preview_valid_sideways_phone_t150.webp`, `remap_keys/capture_pa.
+- P2C-74, 5:24 AM: The Store, after P2C-70 was built. Answers: the Store writer's 5:22 AM mail; opened by me: `store/look/tab_dyes_sideways_phone`, the layouts `focus_tab_stock_buy_sideways_phone`, `new_badge_sideways_phone`, `item_achievement_locked_sideways_phone`.
+- P2C-75, 5:24 AM: The knight's height on the computer, two numbers. Answers: the library builder's 5:25 AM mail.
+- P2C-76, 5:26 AM: The Level up, the count of P2C-56. Answers: d.
+- P2C-77, 5:26 AM: A landed kit piece. Answers: the library builder's 5:25 AM mail, the sixth stamp.
+- P2C-78, 5:29 AM: The World map, after P2C-66 was built. Answers: the World map writer's 5:26 AM mail; opened by me: `idea_a_vs_realm_save_a_computer`, `fog_lifting_computer`, `realm_save_a_sideways_phone`, `realm_save_a_upright_phone`; the sideways layout read for its boxes.
+- P2C-79, 5:29 AM: The found banner and the land rules. Answers: the Lessons writer's open lines; `found_banner/look/DIFF.md` and `land_rules/look/DIFF.md` read; opened by me: `found_banner_computer`, `found_banner_upright_phone`, `land_rule_la6_computer`.
+- P2C-80, 5:32 AM: Victory, Defeat and the revive prompt, seen composed. Answers: the Results writer's open lines; `victory/look/DIFF.md` read; opened by me: `victory_first_clear_upright_phone`, `defeat_standard_upright_phone`, `defeat_standard_computer`, `revive_prompt_sideways_phone`.
+- P2C-81, 5:41 AM: Main and the Resume panel, seen composed. Answers: `main_menu/look/DIFF.md` and `resume_panel/look/DIFF.md` read; opened by me: `main_menu/look/saved_upright_phone`, `saved_sideways_phone`, `early_locked_upright_phone`, `resume_panel/look/panel_sideways_phone`; the layou.
+- P2C-82, 5:45 AM: Settings, seen composed. Answers: `settings/look/OPEN.md` and the count's notes in `DIFF.md` read; opened by me: `group_save_upright_phone`, `group_save_sideways_phone`, `group_display_upright_phone`, `save_from_pause_ipad`.
+- P2C-83, 5:45 AM: The World map's focus ring at the row's two ends. Answers: the writer's 5:42 AM mail.
+- P2C-84, 5:49 AM: The Evolve screens, seen composed. Answers: the writer's 5:38 AM mail; `evolve_fuse_choice/look/OPEN.md` P5 to P8 and Q1 to Q9 read; opened by me: `choice_two_changes_ipad`, `evolution_m2_ipad`, `evolution_m4_computer`, `evolution_m4_ipad`, `fusion_m4_upright_phon.
+- P2C-85, 5:57 AM: The Stable after P2C-65, seen composed. Answers: the writer's 5:48 AM mail; `stable/look/OPEN.md` and the count's table in `DIFF.md` read; opened by me: `locked_mount_computer` at 100% and 125%, `locked_mount_ipad`, `locked_mount_sideways_phone`; the layout `locked_mou.
+- P2C-86, 5:57 AM: Results after P2C-80. Answers: the writer's 5:49 AM mail; opened by me: `defeat_standard_computer`, `victory_first_clear_computer`.
+- P2C-87, 5:57 AM: The Land view after P2C-72. Answers: the writer's 5:50 AM mail; `DIFF.md` rows 8 and 17 read; opened by me: `level_open_upright_phone`, `level_open_computer`; the library builder's 5:51 AM mail on the header.
+- P2C-88, 6:08 AM: The case of the words on buttons and tabs. Answers: the text tools builder's audit `dk_compose/list/button_case.md`, read whole; the comparer's look-up `lead/g2/part2/BUTTON-CASE-PAINTED.md` and its four crop sheets `button_case_crops_1.jpg` to `_4.jpg`, all four opened b.
+- P2C-89, 6:16 AM: The chest, third look. Answers: the chest writer's 6:09 AM mail; `chest/look/DIFF.md` rows 23 and 29 read; opened by me: `chest_peak_five_upright_phone`, `chest_peak_five_ipad`, `chest_summary_redraw_1_upright_phone`, `chest_summary_redraw_1_computer`.
+- P2C-90, 6:17 AM: The Stable: the iPad's caps legend, and the widest mount on the computer. Answers: the Stable writer's 6:07 AM mail and the library builder's 6:09 AM mail; `layouts/stable/focus_tile_row_ipad.json`, `earned_mount_ipad.json`, `locked_mount_ipad.json`, `stall_save_a_ipad.json` read; `out/stable/focus_til.
+- P2C-91, 6:27 AM: Main's doors and icons, and the Resume panel on the sideways phone. Answers: the Title writer's 5:51 AM mail; opened by me: `main_menu/look/saved_sideways_phone`, `after_abandon_sideways_phone`, `saved_upright_phone`, the renders `resume_panel/panel_sideways_phone` and `boss_note_sideways_phone`.
+- P2C-92, 6:27 AM: Settings on the sideways phone. Answers: the writer's 5:59 AM mail; opened by me: `settings/look/group_save_sideways_phone`, `save_from_pause_reason_sideways_phone`.
+- P2C-93, 6:40 AM: The library's three. Answers: the builder's 6:33 AM mail; opened by me: the header of `land_view/level_open_upright_phone` cut from render 4 at about 2.8 times, and the order's crop `kit-redraw/order_crops/header.bar.webp`.
+- P2C-94, 6:41 AM: The text tools after P2C-88. Answers: the text tools builder's 6:37 AM mail; read by me: `game-plan/model/check_text.py` lines 88 to 93, `GAME-PLAN-text.md` lines 27 and 528, `BALANCE.md` line 162, the dates and callers of the five files at the top of `dk_co.
+- P2C-96, 6:56 AM: The kit pieces after the reference chat's mail of 6:41 AM. Answers: its F1 to F9; my answers in `lead/mail/TO-REF-CHAT-0655-f1-f9-answers.md`.
+- P2C-95, 6:59 AM: The Loadout against its sheets. Answers: the Loadout writer's mail and `loadout/look/DIFF.md` of 4:22 AM, read whole; opened by me: `save_a` on the four shapes, `locked_mount_focus_sideways_phone`, `save_b_found` on the upright phone and the iPad.
+- P2C-97, 7:22 AM: The Codex, seen composed. Answers: the Codex writer's open lines; the three `DIFF.md` files read; opened by me: `codex_achievements/look/list_save_a_upright_phone`, `_ipad`, `_computer`, `_sideways_phone`, `codex_armoury/look/early_upright_phone`, `codex_.
+- P2C-98, 7:23 AM: Evolve, fuse and the choice after P2C-84 and P2C-88. Answers: the Evolve writer's 6:35 and 7:18 AM mails; `evolve_fuse_choice/look/OPEN.md` R1 to R8 and `evolution/look/COUNT-24.txt` read; opened by me: `fusion_m4_upright_phone`, `evolution_m4_computer`, `evolution_m3_sideways_phon.
+- P2C-99, 7:24 AM: The library's eleventh stamp. Answers: the builder's 7:21 AM mail.
+- P2C-100, 7:35 AM: Results and the revive prompt after the capitals. Answers: the Results writer's mail and `defeat/look/DIFF.md` A2 to A8, `revive_prompt/look/DIFF.md` A2 and A3 read; opened by me: `defeat_standard_ipad`, `defeat_focus_retry_sideways_phone`, `revive_prompt_sideways_phone`, `reviv.
+- P2C-101, 7:39 AM: The lessons and the chest, fourth look. Answers: the lessons writer's 6:46 and 7:27 AM mails, `teach_captions/look/DIFF.md` lines 2, 10, 15, 19, 20a and 23 read; the chest writer's 7:01 AM mail, `chest/look/DIFF.md` rows 14, 32, 39 and 46 read; opened by me: `teach_fir.
+- P2C-102, 7:50 AM: The Store, third look. Answers: the Store writer's 6:47 and 7:29 AM mails; `store/look/DIFF.md` of 7:35 AM read whole; opened by me: `tab_armour_sideways_phone`, `tab_dyes_sideways_phone`, `item_achievement_locked_sideways_phone`, `tab_dyes_computer`.
+- P2C-103, 7:50 AM: The library's twelfth stamp and its three PROPOSALS. Answers: the library builder's 7:44 AM mail.
+- P2C-104, 7:58 AM: The Level up, the pick step's caption. Answers: the writer's 6:48 AM mail; `level_up/look/DIFF.md` and `OPEN.md` read; the twelve sheets `m23_<upright|sideways|ipad|computer>_<100|125|150>.jpg` and the renders `hand_standard`, `hand_pick_banish` and `hand_pick_hold` o.
+- P2C-105, 7:59 AM: Results, the computer's Defeat width and the sideways phone's split. Answers: the Results writer's 7:52 AM mail, its count in memory; `defeat_standard_computer.webp` opened by me at 1263.
+- P2C-106, 8:03 AM: The Land view's closing questions. Answers: the Land view writer's 7:52 AM closing report; `GAME-PLAN-text.md` lines 34 to 60 and 383 to 411, `GAME-PLAN-systems.md` lines 424 to 452 and 666, `LEAD-RULINGS.md` LR129, `screens/land_view.py` lines 77 to 132 and 505 t.
+- P2C-107, 8:04 AM: Settings after the capitals. Answers: the Settings writer's 6:56 AM mail; opened by me: `settings/look/group_save_sideways_phone.jpg`, `save_from_pause_upright_phone.jpg`.
+- P2C-108, 8:04 AM: The compose tool, release 4. Answers: the tool builder's 6:51 AM mail; `dk_compose_release/compose/README.md` lines 728 to 815 read.
+- P2C-109, 8:08 AM: A button's word across the Text sizes: the End the run confirm. Answers: the Pause writer's 7:09 AM mail; opened by me: `end_run_confirm/look/end_run_confirm_ipad.jpg`, `_sideways_phone.jpg`, `_computer.jpg`; `dk/chrome.py` lines 605 to 720 read; the two modules built by me in memory at the t.
+- P2C-110, 8:11 AM: The prompt for a save that cannot be read, and Remap at 150% with a controller. Answers: the Saves writer's 7:01 AM mail; opened by me: `save_notices/incompatible_sideways_phone.webp`, `_computer.webp`, `_upright_phone.webp`, `remap_keys/controller_caps_ipad_t150.webp`; `screens/save_notices.py` lines 59 to.
+- P2C-111, 8:31 AM: Main and the Resume panel, the Title writer's closing questions. Answers: its 7:17 and 7:52 AM mails and the text tools builder's 8:17 AM question; `main_menu/look/DIFF.md` lines 120 to 158 and `resume_panel/look/DIFF.md` lines 109 to 124 read; opened by me: `main_menu/look/saved_sideways_phon.
+- P2C-112, 8:33 AM: Results and the Land view, the last questions. Answers: the Results writer's 8:22 AM mail and the Land view writer's 8:20 AM mail; opened by me: `land_view/featured_event_others_found_upright_phone.webp`.
+- P2C-113, 8:44 AM: The Loadout after P2C-95, the last open counts. Answers: the Loadout writer's 7:19 AM mail; `loadout/look/DIFF.md` read whole; opened by me: `save_a_sideways_phone`, `save_a_ipad`, `save_b_found_sideways_phone`, `save_b_found_ipad`, `heads_ten`.
+- P2C-114, 8:46 AM: The last-two-words glue and a no-break space. Answers: the text tools builder's 8:40 AM mail.
+- P2C-115, 8:47 AM: Evolve, fuse and the choice after P2C-98. Answers: b.
+- P2C-116, 8:47 AM: The Codex after P2C-97. Answers: the Codex writer's 8:42 AM mail; opened by me: `codex_bestiary/look/lord_entry_upright_phone`, `lord_entry_sideways_phone`, `codex_armoury/look/early_upright_phone`, `early_sideways_phone`, `codex_achievements/look/list_.
+- P2C-117, 8:48 AM: The glue and the count after a separator dot. Answers: the text tools builder's 8:47 AM mail.
+- P2C-118, 8:54 AM: Upgrades against its sheets. Answers: the Upgrades writer's `upgrades/look/DIFF.md` of 4:31 AM read, its seven open points; opened by me: `short_gold` on the four shapes; the computer's painting `pc_m1_r5` measured by me on a crop.
+- P2C-119, 8:56 AM: The Loadout's sideways phone with two found weapons across. Answers: the Loadout writer's mail of 8:56 AM; opened by me: `loadout/look/save_b_found_sideways_phone` of 8:54 AM.
+- P2C-120, 9:16 AM: A row of chips or tabs that scrolls sideways. Answers: the Codex writer's 9:00 AM mail; `codex_armoury/look/OPEN.md`, its DIFF W2.
+- P2C-121, 9:18 AM: The Upgrades' ten ranks in view on the computer. Answers: the Upgrades writer's 9:00 AM mail: P2C-118 (a.
+- P2C-122, 9:40 AM: The library's fourteenth stamp. Answers: the builder's 9:38 AM mail.
+- P2C-123, 9:49 AM: The chest's rail of five at 100% on the sideways phone. Answers: the chest writer's 9:48 AM mail; reads P2C-122 (c.
+- P2C-124, 10:06 AM: The compose tool: `pill.pale`'s words, the fade, the one-line band, and what comes next. Answers: the tool builder's blocks of 9:50 AM in `research/round7/compose/README.md` and `SCHEMA.md` lines 562 to 564, read by me; its mails of 9:51 AM.
+- P2C-125, 10:06 AM: Main and the Resume panel are accepted. Answers: the Title writer's 9:57 AM mail; `main_menu/after_abandon_sideways_phone_t150.webp` and `saved_sideways_phone_t150.webp` opened by me.
+- P2C-126, 10:06 AM: The Upgrades after P2C-121. Answers: the Upgrades writer's 10:01 AM mail; `upgrades/look/SIMULATED_ten_in_view_computer.webp` opened by me.
+- P2C-127, 10:06 AM: The Level up, P2C-104. Answers: e.
+- P2C-128, 10:11 AM: The fade is live; the lit chip's glow; which landed pieces the switch takes. Answers: the library builder's mails of 10:08 and 10:09 AM; the tool builder's mail of 10:08 AM; `codex_bestiary/grid_upright_phone.webp` opened by me at its chips; `references/kit/parts/kit_parts_status.json` revision 8 read by.
+
+Mails with the reference chat in that time (files in `lead/mail/`, by their names' hour, MT):
+- `REF-CHAT-0435-mail2a.md`
+- `REF-CHAT-0435-mail2b.md`
+- `REF-CHAT-0956-mail9-DIGEST.md`
+- `REF-CHAT-1000-mail9b.md`
+- `TO-REF-CHAT-0242-kit-redraw-fourth-list.md`
+- `TO-REF-CHAT-0342-name-plate-answers.md`
+- `TO-REF-CHAT-0456-mail2-answers-a.md`
+- `TO-REF-CHAT-0456-mail2-answers-b.md`
+- `TO-REF-CHAT-0655-f1-f9-answers.md`
+- `TO-REF-CHAT-0815-h1-h4-picks-hits-icon.md`
+- `TO-REF-CHAT-0846-mail6-answers.md`
+- `TO-REF-CHAT-0847-mail7-frame-page.md`
+- `TO-REF-CHAT-0937-mail8-answers.md`
+- `TO-REF-CHAT-1009-mail9-answers.md`
+
+Pushes to main by the lead in that time: ca1b18a0 and 502a30bf (the lead folder and the compose tool's release 4). The reference chat's landings 2 to 6 are its own pushes: dbde5ea, 27fe086, 5ed368d, 7f90a1eb, c44d981.
+
+Launched at 10:07 AM MT (the endgame, `lead/integrate3/ENDGAME.md`): `plan_assembler` and `kit_switch_runner` spawned; the nineteen layout writers given `CLOSE-TASK.md`; the five rows writers `ROWS-TASK-2.md`; the seven edit checkers `ROWS-CHECK-TASK.md`; the text tools builder `TEXT-TASK.md`; the look diff collator `STANDINS-TASK.md`; the kit comparer `KIT-HELD-TASK.md`; the two builders `SWITCH-BUILDERS.md`. Mail 9 and 9b of the reference chat answered at 10:10 AM MT (`mail/TO-REF-CHAT-1009-mail9-answers.md`).
