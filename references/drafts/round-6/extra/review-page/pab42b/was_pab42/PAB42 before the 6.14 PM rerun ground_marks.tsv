@@ -1,0 +1,4 @@
+row	done	left	what_done_counts	source
+round5_stills	0	62	List B still rows on Round 5 tiles whose shown picture no longer carries the mark	r6/marks/out/pcd19/MW-LABELS-CHECK.md (PCD19): 62 of the 111 left are on 24 Round 5 tiles
+round6_stills	18	49	List B still rows on Round 6 tiles whose shown picture no longer carries the mark	PCD19: 18 done (AT94-4 1, AT95-1 1, AT114-3 1, AT115-1 1, AT183-1 9, AT184-1 5); 49 left on 18 Round 6 tiles
+preview_rows	6	6	List B preview rows whose clip draws no ground mark today	my reading of r6/preview/site clips.js, clips_family.js, clips_tk.js (PAB42)

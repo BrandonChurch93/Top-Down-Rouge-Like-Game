@@ -1,0 +1,49 @@
+{
+ "b18_sha256": "79357a127d7e3f7f707e835447e5c3ff2c53c33eaee35f82d92f4bd20afca916",
+ "b18b_sha256": "a85611e64712a4a16e3a8e45d5258582842f68667144af1c479be35d16ab71a7",
+ "b18b_bytes": 406810,
+ "pictures_b18": 1569,
+ "pictures_b18b": 1569,
+ "differences": 4,
+ "reverses_to_b18_byte_for_byte": true,
+ "evidenceOnly_count_b18": 79,
+ "evidenceOnly_count_b18b": 83,
+ "top_keys_same": true,
+ "m5c_unchanged": true,
+ "retained_unchanged": true,
+ "data6_b18c_sha256": "bb162691ca258eaa0112efbb04f725ced5f3d78f824637b4654e8ab2c4804db6",
+ "data6_b18c": {
+  "UI86-1": {
+   "plate1_take2_extra_with_evidenceOnly_true": 1,
+   "takes_record_shown": 2,
+   "takes_record_takes": [
+    1,
+    2
+   ]
+  },
+  "UI86-2": {
+   "plate1_take2_extra_with_evidenceOnly_true": 1,
+   "takes_record_shown": 2,
+   "takes_record_takes": [
+    1,
+    2
+   ]
+  },
+  "UI86-3": {
+   "plate1_take2_extra_with_evidenceOnly_true": 1,
+   "takes_record_shown": 2,
+   "takes_record_takes": [
+    1,
+    2
+   ]
+  },
+  "UI86-4": {
+   "plate1_take2_extra_with_evidenceOnly_true": 1,
+   "takes_record_shown": 2,
+   "takes_record_takes": [
+    1,
+    2
+   ]
+  }
+ }
+}

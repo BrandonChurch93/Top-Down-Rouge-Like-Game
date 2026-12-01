@@ -1,0 +1,99 @@
+{
+ "packet": "Blind Line Packet MY",
+ "line": "control on P11 (AT185-1 windup set)",
+ "test": "T5c",
+ "canvas": [
+  3876,
+  724
+ ],
+ "cell": [
+  969,
+  614
+ ],
+ "grey": 128,
+ "places": [
+  {
+   "place": 1,
+   "moment": "AT185-1 W1 take 2",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_W1_t2.png",
+   "src_sha256": "d30a08c3ef3250e200ebf8672667ab4aa153ddb1edc510da83a3a5d6cc906bcd",
+   "mask": "r6/packets/t5-order/masks/AT185-1_W1t2_p11.png",
+   "mask_sha256": "17042c97a46bdb1dc705c04f327465ae67401cb1ff660036f9ecde27cc66fcd5",
+   "new_cut": false,
+   "box_on_picture": [
+    56,
+    279,
+    579,
+    614
+   ],
+   "body_px": 71843,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 2,
+   "moment": "AT185-1 R2",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_R2_t1.png",
+   "src_sha256": "50c79c979bc35bd0530af192f77833c6e189fa438a1dcb3ac3681f211f08e67c",
+   "mask": "r6/packets/t5c/masks/AT185-1_R2_t5c2.png",
+   "mask_sha256": "ff3c71e9288978aaaf406b5d936f860590984c5d1a8d42c2c136a4f6882e64cd",
+   "new_cut": true,
+   "box_on_picture": [
+    1172,
+    59,
+    1594,
+    593
+   ],
+   "body_px": 108158,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 3,
+   "moment": "AT185-1 W3",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_W3_t1.png",
+   "src_sha256": "d6d54124085427f30858c60f91e03dab15fd10dae500ae93e1b44bab00894c81",
+   "mask": "r6/packets/t5-order/masks/AT185-1_W3_p11.png",
+   "mask_sha256": "405ca1aab360f1f637f8bfc889a77193089db2d1379654341470076347f15593",
+   "new_cut": false,
+   "box_on_picture": [
+    53,
+    340,
+    942,
+    611
+   ],
+   "body_px": 68277,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 4,
+   "moment": "AT28-3 m1",
+   "src": "r6/tk/in/AT185-1/pass-ins/Rouge lite Game - Round 5 AT28-3_m1 - Clean - 1672x941.webp",
+   "src_sha256": "6330a74670f97647fe4df1d9da720a87be599833fe295bd436ff37aa9a97909e",
+   "mask": "r6/packets/t5-order/masks/AT185-1_m1_p11.png",
+   "mask_sha256": "db8ea848ec2861b27b3a04c8a71c6491161d6e59a7ce177822caf117f27b7e04",
+   "new_cut": false,
+   "box_on_picture": [
+    122,
+    330,
+    942,
+    588
+   ],
+   "body_px": 71406,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  }
+ ],
+ "control": {
+  "place": 2,
+  "moment": "AT185-1 R2",
+  "stands_for": "AT185-1 W2",
+  "set": "P11 (passed T5a 3 of 3)",
+  "new_cut": true
+ },
+ "strip": "Blind Line Packet MY - Strip - 3876x724.png",
+ "strip_sha256": "1ee02fdee35e05647845a5575735c866742a347c26b43a9a3a8e8803f14eea3a",
+ "QUESTION.txt_sha256": "02c5a3689703993f46721e1cfc58d21dbb249749951b89232f481673f874ccc8",
+ "ANSWER-FORM.txt_sha256": "47cc7558d42c7eb2da5d5587060781f4df8514ea478e190d4923e6e8209c2bdf"
+}

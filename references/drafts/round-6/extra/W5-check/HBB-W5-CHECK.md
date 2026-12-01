@@ -1,0 +1,45 @@
+# HBB-W5-CHECK: Dusk Knight preview state
+
+MEASURED: **3 passed, 6 fault, 0 not judged** across the nine requested lines. W5’s live rendering agrees with E3, and the sampled preview dashes hold exact danger colours over live wash. The preview does not meet the small-size length, every-corner, hollow/separate-dash or timed-close checks. The R6 sheet also does not show the requested 1.50 L of clear radius. This is a count check, not an approval or a look verdict.
+
+## Evidence and bins
+
+MEASURED receipt clock 18:07:00 MST, Nov 30, 2026 (America/Boise). The pack is 7,751,176 B, SHA-256 `9f12d4e23490f4541192fd227983a8223fff6df6cb3f8c6757137ee4396a383d`; all 13 listed members verified. W5 `0884a3e6ec11be9034db786a5737d7207ef0c23e574bccdf2bb202cf109dbab4`, E3 `27db28c6edf67fdd583373efcd9870908e93903e8470dcd55b6f418626cef62d`, issued sheet `2a38bc300aadcadc476a74438a6f7653ea1909c508e6c0dc28ae2714e01c0ae4`. STATED acceptance basis: Planner’s WD2, WD2a, 4:46 PM item 5 and the supplied card excerpt; neither maker’s eight proof bins nor the sheet caption substitutes for a measured reading.
+
+| Line | Bin | Decisive reading |
+|---|---|---|
+| 1. Live regression | passed | 158 fixture/stage/scale cases and four mixed stacks; 0 changed px vs E3. |
+| 2. Dash and gap sizes | fault | 0/674 runs outside ±20% at 96.4 px/L; 109/466 outside at 32.13333 px/L. |
+| 3. Corners | fault | 48/50 authored vertices and post-grow wall intersections painted. One shallow bevel vertex is absent at each scale. |
+| 4. Edge, clean core, hollow ticks | fault | Tick-free preview RGB matches the live edge; zero core/off-edge pixels. A triangle at 32.13333 px/L has three bridged gap locations; isolated chevrons enclose no clear px at either scale. |
+| 5. Over live wash | passed | 2,106 preview px per palette at 96.4 px/L, 522 per palette at 32.13333 px/L; zero off-colour. |
+| 6. 0.15 s closing | fault | No timed closing implementation; 4,050 live rim pixels missing with the 0.15 s proxy. True intermediate frames and their flash bound UNKNOWN. |
+| 7. R6 refuge | fault | Against Planner’s stated 1.50 L clear ask: 98.812955 px / 1.025031 L to the nearest painted pixel centres, bounded by the two live sectors. Maker states 1.03 L after grow. |
+| 8. S4 crossing | passed | First lane live, second preview; each measures 1.80010 L card / 2.74662 L grown, perpendicular through the rider. |
+| 9. Invalid previews | fault | Neutral explicitly refused; wash request ignored without rejection; preview with a blank bevel corner rendered. |
+
+## Tool measurements
+
+- **Live regression (1)**: Both paint entry points were compared on the 26 canonical fixture IDs/variants, including harmless fixtures, Bolt, empty safe frame, wall clipping and both scales. These yielded 158 comparisons and four mixed live-only stacks (stacked/union at both scales). Output RGB, dark/pale masks, overflow and pre-existing singleton stack stats all agree. Comparison to E3 here is regression coverage only, not a P8-E3 tie ruling check.
+- **Every dash and gap (2)**: The checker uses only decoded RGB changes and an independently walked 8-neighbour footprint contour, with each contour point assigned half of its two adjacent links. The diagonal lattice contribution is explicit: run endpoints have at most about 1.41 px combined quantization ambiguity from the boundary transitions alone; stair-stepped arcs are measured as raster contours, not as vector lengths. Lane, cone, disk, ring (outer and hole), straight and curved Bolt, hard polygons and a wall-cut lane are measured at both scales. All 1,140 runs and per-shape extrema have location and values in TSV. The small render is native at 32.13333 px/L, not the sheet’s downsampled image.
+
+| Sampling | Run | Least – greatest | Outside ±20% | Symmetric band required to include all sampled runs |
+|---|---|---|---:|---:|
+| 96.4 px/L | Dash | 26.000–32.000 px / 0.269710–0.331950 L | 0/337 | ±10.65% |
+| 96.4 px/L | Gap | 16.556–21.000 px / 0.171746–0.217842 L | 0/337 | ±14.13% |
+| 32.13333 px/L | Dash | 8.000–36.314 px / 0.248963–1.130095 L | 54/233 | ±276.70% |
+| 32.13333 px/L | Gap | 4.828–27.000 px / 0.150262–0.840249 L | 55/233 | ±320.12% |
+
+  Fitting a side of length (s) with (k) whole dash-gap periods fixes the shared multiplier to (s/(0.50Lk)) if the 3:2 proportions and half-dashes centred on corners are retained. The observed bands above include both fitting and raster effects and are not proposed tolerances. The native extrema in order are ordinary bevel, shallow bevel, hexagon and rectangle; the phone-native extrema are ordinary bevel, lane-wallcut, curved Bolt and lane, respectively. The 1.130095 L dash is on the wall-cut lane’s rounded end from (67,178) to (84,201), and the 0.840249 L gap is on the plain lane’s rounded end from (67,151) to (67,177). These long runs cannot be accounted for by endpoint uncertainty.
+
+- **Corners and edge (3–4)**: Separate authored 3-, 4- and 6-corner cases and the ordinary 5-corner bevel all cover their vertices. The preclipped grown lane covers both wall intersections at both scales. The independent 10° shallow bevel fails at (546,396) and (182,132); the 5×5 native neighbourhood at the former has 0 paint. The EDT dark (first 6 px) and pale (next 3 px) edge test matches actual live RGB, and prior fronts/Bolt lit/rest do not bleed into the tick-free preview. At the smaller scale, three 8-connected outline components each join two independently separated boundary dashes on the triangle. The isolated `hollow=True` tick paints 662 px at 96.4 and 203 px at 32.13333, with 0 enclosed unchanged px in each, verified by flood fill. In the received tool, the default rim RGBs are `#240812` / `#FF9EB5` and the preview matches them; the maker report lists different hex values.
+- **Over live wash (5)**: The independent setup crosses two perpendicular grown lanes. Each of three danger palettes prints 1,404 dark and 702 pale over isolated live wash at 96.4, and 348 dark and 174 pale at 32.13333. All match the preview-only RGB byte for byte and none lack underlying wash.
+- **Closing (6)**: The source names `mark_preview_close_s = 0.15` without using it in rendering and supplies no elapsed-close input. At the four requested time proxies (0, 0.05, 0.10, 0.15 s), spanning existing `progress=0…1` and `time_to_land=0…−0.15`, both rendering paths stay bit-identical to the starting preview and show 4,050 fewer live-edge pixels, with 0 beyond the live edge. These are static observations; not proof against a flash in a closing sequence that does not exist. Explicitly switching to `live` is an abrupt different state, not the ruled closing.
+
+## Issued sheet and negatives
+
+- **R6 at 96.4 px/L (7)**: Native and phone pixels exactly match an in-memory replay of the supplied sheet recipe. Against its unmarked floor the nearest live pixels are at (531,509), (647,509), (531,669), (647,669) in the native viewport with centre (589,589). Both live sectors bound the refuge at 98.812955 px = 1.025031 L to pixel centres; the painted pixel squares begin at 98.114729 px = 1.017788 L. Both preview sectors come within 98.883770 px = 1.025765 L (centres), and there are 25,046 painted px inside the stated 1.50 L radius. **Planner’s stated ask: 1.50 L clear. Maker’s stated result: 1.03 L after the 0.47 L grow.** The line’s fault means the sheet does not meet the 1.50 L clear ask; it does not choose which interpretation Planner should retain.
+- **S4 at 96.4 px/L (8)**: Native and phone sheet panels also bind exactly. Independent card strips of 1.80 L at −20° and +70° with the stated 6 L arena, 0.47 L grow and post-grow clip yield 0 XOR pixels against both isolated footprints. Projected occupied widths: 173.52963 px (1.800100 L) card and 264.77382 px (2.746616 L) grown in each. Fitted crossing: 90.000000°, centre (589.5,589.5), 30,108 card-overlap px and 70,100 grown-overlap px. First-lane exclusive core changes all 213,716 px with live wash. Second-lane exclusive core changes 2,634 of 213,716 px, all exact danger tick RGB, no wash; that does not certify tick hollowness, which fails line 4.
+- **Must-fails (1–9)**: The comparison detects the one-channel live edit, the forced 0.47 L gap (run counts in TSV), the omitted square vertex (3/4), the planted core wash (1 px), half-strength crossing (1,638 wrong px), one brighter pixel plus one outside the footprint, the refuge intruder at radius 77 px, and the narrowed/rotated second S4 lane (1.199946 L at 82.998986°). For line 9, neutral previews raise in both public paths. Both paths accept the actual blank bevel corner (4/5, 0 px in its 5×5 window) and a preview-only request for opaque wash returns with 0 washed px, without explicitly rejecting the request.
+
+No controlled input, published runner, sheet, game asset or Git state was edited. Fixtures and verification replays were in memory only. Repro: with the verified pack under `r6/out/m5c_hbb/hbb_w5/`, run `python3 r6/outbox/hb_m1_work/hbb_w5_check.py`; individual runs, acceptance bins, case controls and coordinates are in the sibling TSV.

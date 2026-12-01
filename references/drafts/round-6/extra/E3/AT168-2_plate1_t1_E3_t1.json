@@ -1,0 +1,32 @@
+{
+  "row": "AT168-2",
+  "plate": "plate 1",
+  "id": "AT168-2_plate1_t1",
+  "land": "LA6",
+  "ppl": 80.0,
+  "squash": 1.0,
+  "tied_tracks": 10,
+  "time_to_land_s": 1.2,
+  "prior_per_mark_file": "/dev/shm/pef_e3/src/AT168-2_plate1_t1_BD7_t1.webp",
+  "prior_per_mark_sha256": "05319844d288ab22c9977a1090ad6b9f6e61e8bdb0069d7d0083b7f673d0d17c",
+  "replay_diff_vs_per_mark_px": 0,
+  "new_grouped_file": "/dev/shm/pef_e3/AT168-2_plate1_t1_E3_t1.webp",
+  "new_grouped_sha256": "4a038d4044cc054e36f36827c435d7809dcca8e64a35564da35dd044a855ff58",
+  "new_grouped_bytes": 1144558,
+  "px_changed_vs_per_mark": 20509,
+  "px_changed_outside_crossing": 0,
+  "visible_lit_darkened_per_mark": 17856,
+  "visible_lit_darkened_grouped": 0,
+  "tool": "r6/tools/mark_paint7_e3.py",
+  "tool_sha256": "27db28c6edf67fdd583373efcd9870908e93903e8470dcd55b6f418626cef62d",
+  "stats": {
+    "dropped_dark_rim_px": 0,
+    "union_px": 268884,
+    "harmful_count": 10,
+    "harmless_count": 0,
+    "max_wash_depth": 10,
+    "wash_capped_px": 69688,
+    "bolt_tie_groups": 1,
+    "bolt_tie_tracks": 10
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "proved_for": "AT1-1 family, regular Hook only, same native far floor; no transfer merely by colour",
+  "roi_xyxy": [
+    864,
+    320,
+    1240,
+    780
+  ],
+  "box_convention": "native x0,y0 inclusive, x1,y1 exclusive",
+  "tolerance_px": 0,
+  "assay": "RGB Gaussian sigma 1.5 px then CIELAB. A candidate has delta a* > +20 and delta b* < -10 against EACH of m8 and m9 independently. No submitted mask used to train or locate the witness window.",
+  "scope": "Lower bound. Identifies colour change in visible far-floor witness, not all low-opacity edges or protected actor/body/weapon pixels. m4/m5 use only proved floor at y>=520 for b, avoiding moving gear/streak.",
+  "controls": [
+    {
+      "path": "r5/clean/AT1-1_m8_t1.webp",
+      "sha256": "614c5deb4b998c839c11af8b14a8e5aa19ecf4908958b4b933051e8b18299dbd"
+    },
+    {
+      "path": "r5/clean/AT1-1_m9_t1.webp",
+      "sha256": "642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4"
+    }
+  ],
+  "known_marked": {
+    "source": "r5/clean/AT1-1_m1_t1.webp",
+    "sha256": "8cfc522994ed224adf6b268d4d76af6794f15dfb19343c72795500979f906160",
+    "detected": [
+      62229,
+      "864,414,1117,752"
+    ],
+    "within_visible_interior_x875_1000_y510_620": 13714,
+    "outside_standard_danger_window": 58293
+  },
+  "held_out_no_mark": {
+    "source": "r5/clean/AT1-1_m7_t1.webp",
+    "sha256": "2f1cd90fa5f7b4e03c9aa0d593b91d61bfd1a9e70e57661d9c9fb7c0c0cb2159",
+    "detected": [
+      0,
+      ""
+    ]
+  }
+}

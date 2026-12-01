@@ -1,0 +1,110 @@
+{
+  "proved_for": "AT1-1 family, regular Hook only, same native far floor; no transfer merely by colour",
+  "roi_xyxy": [
+    864,
+    320,
+    1240,
+    780
+  ],
+  "box_convention": "native x0,y0 inclusive, x1,y1 exclusive",
+  "tolerance_px": 0,
+  "assay": "RGB Gaussian sigma 1.5 px then CIELAB. A candidate has delta a* > +20 and delta b* < -10 against EACH of m8 and m9 independently. No submitted mask used to train or locate the witness window.",
+  "scope": "Lower bound. Identifies colour change in visible far-floor witness, not all low-opacity edges or protected actor/body/weapon pixels. m4/m5 use only proved floor at y>=520 for b, avoiding moving gear/streak.",
+  "controls": [
+    {
+      "path": "r5/clean/AT1-1_m8_t1.webp",
+      "sha256": "614c5deb4b998c839c11af8b14a8e5aa19ecf4908958b4b933051e8b18299dbd"
+    },
+    {
+      "path": "r5/clean/AT1-1_m9_t1.webp",
+      "sha256": "642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4"
+    }
+  ],
+  "known_marked": {
+    "source": "r5/clean/AT1-1_m1_t1.webp",
+    "sha256": "8cfc522994ed224adf6b268d4d76af6794f15dfb19343c72795500979f906160",
+    "detected": [
+      62229,
+      "864,414,1117,752"
+    ],
+    "within_visible_interior_x875_1000_y510_620": 13714,
+    "outside_standard_danger_window": 58293
+  },
+  "held_out_no_mark": {
+    "source": "r5/clean/AT1-1_m7_t1.webp",
+    "sha256": "2f1cd90fa5f7b4e03c9aa0d593b91d61bfd1a9e70e57661d9c9fb7c0c0cb2159",
+    "detected": [
+      0,
+      ""
+    ]
+  },
+  "unproved_UI86": "No same-strip registered clean condition or independent classifier proved for retained Glamour/step/body and third-panel/screen lane. Do not apply a floor threshold from another scene.",
+  "strip_witnesses": {
+    "AT22-4": {
+      "roi_xyxy": [
+        920,
+        479,
+        1370,
+        500
+      ],
+      "positive": {
+        "source": "r5/clean/AT22-4_m1_t1.webp",
+        "sha256": "fade2f9aae896a24753f3ec3ec2f88e08a7d46f9db55401d6b76f20adc6b09b2",
+        "detected": [
+          2445,
+          "920,485,1370,500"
+        ],
+        "outside_standard_danger_window": 1346
+      },
+      "held_out_negatives": [
+        {
+          "source": "r5/clean/AT22-4_m3_t1.webp",
+          "sha256": "7821e6a60564a171503ed6cf9e954c266829ad7dcaf232f27d7906fb846e72e2",
+          "detected": [
+            0,
+            ""
+          ],
+          "outside_standard_danger_window": 0
+        }
+      ],
+      "tolerance_px": 0,
+      "controls": [],
+      "assay": "Absolute Lab a*>35 and b*<10 after sigma 1.5 px; checked against a held-out visibly markless region on the same strip; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only."
+    },
+    "AT22-5": {
+      "roi_xyxy": [
+        470,
+        400,
+        835,
+        468
+      ],
+      "positive": {
+        "source": "r5/clean/AT22-5_m1_t1.webp",
+        "sha256": "33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4",
+        "detected": [
+          5145,
+          "470,430,835,450"
+        ],
+        "outside_standard_danger_window": 4115
+      },
+      "held_out_negatives": [
+        {
+          "source": "r5/clean/AT22-5_m3_t1.webp",
+          "sha256": "78b8860346d996a54f1f5fd5824f38169ce0ddea0be005bcc2318e0728b625e3",
+          "detected": [
+            0,
+            ""
+          ],
+          "outside_standard_danger_window": 0
+        }
+      ],
+      "tolerance_px": 0,
+      "controls": [],
+      "assay": "Absolute Lab a*>35 and b*<10 after sigma 1.5 px; checked against a held-out visibly markless region on the same strip; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only."
+    }
+  },
+  "clock_MT": "2026-11-30 15:37:52 MST",
+  "batch": "09",
+  "input_tsv_sha256": "834665db136eacb8b5355e311f7c96db2d5741ab864d50b62eace90ed065a73d",
+  "input_tar_sha256": "e5a7b0fdcffcecb985a8c11e204fac9afbb2d4724a0951bfbb5c2d8fa4c9c782"
+}

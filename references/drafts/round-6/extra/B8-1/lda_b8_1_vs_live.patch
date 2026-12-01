@@ -1,0 +1,477 @@
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/clips.js b8/site/clips.js
+--- fam2b/site/clips.js	2026-11-30 23:44:10.725054224 +0000
++++ b8/site/clips.js	2026-12-01 00:23:40.856004391 +0000
+@@ -9,7 +9,7 @@
+   keys: {r5: {tell: ['m1', 'm2', 'm3'], strike: ['m4', 'm5', 'm6'], rec: ['m7', 'm8', 'm9'], rest: 'm9'},
+          r6: {tell: ['m1', 'm2', 'm3'], strike: ['m4', 'm5', 'm6'], rec: ['m7', 'm8', 'm9'], rest: 'm9'}},
+   mark: {type: 'cone', reach: 0.75, deg: 55}, noGroundMark: true,   // RULING-MARKS-WHO MW1.3: a regular's Hook, the hit shape only
+-  markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.',
++  markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg, not drawn (MW1.3)), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.',
+   place: {dxL: -0.90, dyL: 0.06, face: 1},         // PROPOSAL: rider inside the Cone so the Graze lands; RULING-M5b R5: a hit stands at 0.90 L from the apex on the axis
+   crowd: 15, crowdNote: '15 Swarmers (alive_min_start)', crowdSprite: ['AT1-1', 'm9'],
+   times: 'tell 0.70 s, strike 0.10 s, recovery 0.32 s; hit shape Cone 0.75 L, 55 deg, not drawn (MW1.3)'},
+@@ -27,7 +27,7 @@
+   keys: {r5: {tell: ['m4'], strike: ['m1'], rec: ['m2', 'm3', 'm4'], snag: ['m5', 'm6', 'm7', 'm8'], rest: 'm4', standIn: true},
+          r6: {tell: ['m4'], strike: ['m1'], rec: ['m2', 'm3', 'm4'], snag: ['m5', 'm6', 'm7', 'm8'], rest: 'm4', standIn: true}},
+   mark: {type: 'cone', reach: 0.75, deg: 55}, noGroundMark: true,   // RULING-MARKS-WHO MW1.3: a regular's Hook, the hit shape only
+-  markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. The Briar Snags root circle is a harmless cue and stays (MW1.5).',
++  markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg, not drawn (MW1.3)), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. The Briar Snags root circle is a harmless cue and stays (MW1.5).',
+   snag: {diaL: 0.90, tell: 0.60, rootKeys: 3, live: 2.00, fade: 0.30, slow: 0.85},
+   place: {dxL: -0.90, dyL: 0.06, face: 1},         // as AT1-1 (the r6 card stages a Graze); RULING-M5b R5: 0.90 L from the apex on the axis
+   crowd: 38, crowdNote: 'PROPOSAL 38 (minute 2)', crowdSprite: ['AT1-3', 'm4'],
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/clips_family.js b8/site/clips_family.js
+--- fam2b/site/clips_family.js	2026-11-30 23:44:10.725054224 +0000
++++ b8/site/clips_family.js	2026-12-01 00:31:54.584004391 +0000
+@@ -176,20 +176,28 @@
+   // clock from the tell start: tell 0.75; strike pose 0.14 (projectile leaves at its first frame); flight 5 L in 0.65 s;
+   // shard tell 0.75 s from the terminal point; shards 0.50 s; ice dust 0.30 s
+   const tB = 0.75, tF = 0.65, tSt = tB + tF, tSs = tSt + 0.75, tSd = tSs + 0.5, tEnd = tSd + 0.30;
+-  F.push({id: 'AT22-5', rmMarks: 'no line before release; the shard lines step their fronts at 0, 50, 90% of the shard tell', markNote: 'Single Bolt on a regular: no ground mark in the game before release (Project Planner\'s ruling MW1.4); the wind-up is the warning and the javelin is seen in flight. The Shatter Shards keep their three thin lines (MW4). Hit shapes, tell and frames unchanged (MW3).', dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the path of the bolt, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
++  // P8-B8 5 (Project Planner's ruling, PART 8): the javelin appears at the painted muzzle of the strike key (m2; the throwing hand: the key's
++  // leading edge, 22% below its top, the tk page's PROPOSAL), over the weapon's ground point (the floor under the hand, at the feet's depth).
++  // The body stands so that this ground point is the bolt's path origin J (the path, T and the rider are unchanged).
++  let H = null, F0 = null, h0L = 0;
++  const place = () => { if (H) return; const k = window.KEYS.r6['AT22-5'].keys.m2; H = [k.w - k.ax, -(k.ay - 0.22 * k.h)]; F0 = [J[0] - H[0], J[1]]; h0L = -H[1] / PPL; };
++  const FADE = () => M1.shot_end_fade_s;
++  F.push({id: 'AT22-5', rmMarks: 'no line before release; the shard lines step their fronts at 0, 50, 90% of the shard tell', markNote: 'Single Bolt on a regular: no ground mark in the game before release (Project Planner\'s ruling MW1.4); the wind-up is the warning and the javelin is seen in flight. The Shatter Shards keep their three thin lines (MW4). Hit shapes, tell and frames unchanged (MW3).', dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'The shot in flight by Project Planner\'s ruling P8-B8, start values: shadow, dark rim and bright line laid by code round the painted missile, tail, the hit disk lifted under its middle. The javelin is painted 0.61 L long at body scale (in R5 AT22-5_m2 clean, cut there without its pink streak) and is drawn at 0.50 L here (shot_body_max_len_L); the game\'s bolt body is its own painted picture (card: "Paint one bolt body and one glint; shadow and flight are moved by the game."). The shards are the larger ice crystal painted in R5 AT22-5_m3 clean, at body scale. Working picks of the lead, not approvals.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the path of the bolt, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shatter Shards, LA5 Flanker, Skirmisher and Sapper (parent: Single Bolt)', floor: 'LA5', classL: 0.70, damage: 'Hit (bolt), Graze (shards, once for the group)', loops: 1,
+-    times: 'Single Bolt: tell 0.75 s (no line on the ground before release; the body\'s wind-up pose is the warning), strike pose 0.14 s, projectile 5.00 L in up to 0.65 s (disk 0.22 L; the released bolt is the only thing drawn), recovery 0.54 s. Shards: tell 0.75 s, three narrow Bolt lines from the terminal point at the bearing and 35 deg either side; three 0.18 L disks to 2.30 L over 0.50 s; 0.30 s of harmless ice dust',
++    times: 'Single Bolt: tell 0.75 s (no line on the ground before release; the body\'s wind-up pose is the warning), strike pose 0.14 s, projectile 5.00 L in up to 0.65 s (hit disk 0.22 L, not drawn; the painted javelin is drawn over it, lifted, with its ground shadow), recovery 0.54 s. Shards: tell 0.75 s, three narrow Bolt lines from the terminal point at the bearing and 35 deg either side, painted as one tied group; three 0.18 L hit disks (not drawn; a painted ice shard over each, rising from the floor) to 2.30 L over 0.50 s; 0.30 s of harmless ice dust',
+     note5: 'Round 5 clean moments m1 (tell at its fullest), m2 (strike), m3 (recovery); m3 take 2 at rest', note6: 'm3 drawn again (AT114-3 m3 take 1, passed); the m3 overlay by code is not shown',
+     extra: 'Gap: the strip has one tell key where section 4 asks for three; m1 is held. Rider PROPOSAL: off the bolt line (0.68 L to the side) and on the +35 deg shard line, so the shard Graze shows. Class PROPOSAL Light 0.70 L.',
+     crowd: 15, crowdNote: 'PROPOSAL 15', crowdSprite: ['AT1-1', 'm9'], mark: {type: 'custom'},
+     segments: () => [lead('m3_t2'), {ph: 'tell', dur: 0.75, keys: ['m1']}, {ph: 'strike', dur: 0.14, keys: ['m2'], live: true},
+       {ph: 'recovery', dur: 0.54, keys: ['m3']}, {ph: 'watch', dur: tEnd - (tB + 0.14 + 0.54), keys: ['m3_t2']}, tail('m3_t2')],
+     fx: {
+-      pos() { return {x: J[0], y: J[1], face: 1, travelL: 0, x0: J[0]}; },
++      pos() { place(); return {x: F0[0], y: F0[1], face: 1, travelL: 0, x0: F0[0]}; },
+       state(s, row, c) {
+         const t = row.t_s - t0Of(c), rm = c.rm; s.fx = {}; let hit = false;
+         if (t >= 0 && t < tB) s.fx.bolt = {p: rm ? L.rmStep(t / tB, true) : t / tB};
+         if (t >= tB && t < tSt) { const q = (t - tB) / tF; s.fx.proj = q; s.damage_live = 1; }
++        if (t >= tSt && t < tSt + FADE()) s.fx.projFade = (t - tSt) / FADE();       // the picture outlives the disk by 0.10 s (P8-B8 5)
++        if (t >= tSd && t < tSd + FADE()) s.fx.shFade = (t - tSd) / FADE();
+         if (t >= tSt && t < tSs) s.fx.shTell = rm ? L.rmStep((t - tSt) / 0.75, true) : (t - tSt) / 0.75;
+         if (t >= tSs && t < tSd) { const q = (t - tSs) / 0.5, qp = Math.max(0, (t - 1 / FPS - tSs) / 0.5); s.fx.shards = q; s.damage_live = 1;
+           const along = 1.2; hit = !c.scratch.shHit && along <= SH * q + 0.09 && along > SH * qp - 0.09; if (hit) c.scratch.shHit = 1; }
+@@ -200,9 +208,15 @@
+       },
+       draw(ctx, s) { const f = s.fx || {};
+         if (f.bolt) L.laneG(ctx, {ox: J[0], oy: J[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt.p, unmarked: true});   // MW1.4: no line before release (LDA-FAM-2, root 4:11 PM MT)
+-        if (f.proj != null) { const dd = BOLT * f.proj; L.diskG(ctx, J[0] + d0[0] * dd * PPL, J[1] + d0[1] * dd * PPL, 0.11, 'rgba(230,57,98,0.85)', '#FF9EB5'); }
++        // P8-B8: the painted javelin in flight over its 0.22 L disk (the disk not drawn), with its shadow, two lines and tail; no line, no floor disk
++        const jav = (sL, alpha, hurts) => L.shot(ctx, {x: J[0] + d0[0] * sL * PPL, y: J[1] + d0[1] * sL * PPL, rL: 0.11, ang: BEAR, hL: M1.shotHeightL(sL, h0L), pic: 'javelin', alpha, hurts});
++        if (f.proj != null) { place(); jav(BOLT * f.proj, 1, true); }
++        if (f.projFade != null) { place(); jav(BOLT, 1 - f.projFade, false); }
+         if (f.shTell != null) SD.forEach(a => L.laneG(ctx, {ox: T[0], oy: T[1], ang: a, lenL: SH, wL: 0.10, alpha: 1, fill: 0.30, p: f.shTell}));
+-        if (f.shards != null) SD.forEach(a => { const d = u(a); L.diskG(ctx, T[0] + d[0] * SH * f.shards * PPL, T[1] + d[1] * SH * f.shards * PPL, 0.09, 'rgba(230,57,98,0.85)', '#FF9EB5'); });
++        // the three shards: a painted ice shard each over its 0.18 L disk, born on the floor (height 0) and rising to the flight height
++        const shard = (a, sL, alpha, hurts) => { const d = u(a); L.shot(ctx, {x: T[0] + d[0] * sL * PPL, y: T[1] + d[1] * sL * PPL, rL: 0.09, ang: a, hL: M1.shotHeightL(sL, 0), pic: 'shard', alpha, hurts}); };
++        if (f.shards != null) SD.forEach(a => shard(a, SH * f.shards, 1, true));
++        if (f.shFade != null) SD.forEach(a => shard(a, SH, 1 - f.shFade, false));
+         if (f.dust != null) { ctx.save(); ctx.globalAlpha = 1 - f.dust; SD.forEach(a => { const d = u(a); for (let j = 0; j < 6; j++) L.diskG(ctx, T[0] + d[0] * (SH - 0.1 * j) * PPL + (j % 2 ? 6 : -6), T[1] + d[1] * (SH - 0.1 * j) * PPL, 0.05, 'rgba(225,240,255,0.8)'); }); ctx.restore(); }
+       }
+     }});
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/clips_tk.js b8/site/clips_tk.js
+--- fam2b/site/clips_tk.js	2026-11-30 23:44:10.725054224 +0000
++++ b8/site/clips_tk.js	2026-12-01 01:07:42.580004391 +0000
+@@ -70,12 +70,12 @@
+     {t: t0 + 0.700, key: 'S1', ph: 'strike'}, {t: t0 + 0.700 + 0.1 / 3, key: 'S2', ph: 'strike'}, {t: t0 + 0.700 + 0.2 / 3, key: 'S3', ph: 'strike'},
+     {t: t0 + 0.800, key: 'R1', ph: 'recovery'}, {t: t0 + 0.800 + 0.32 / 3, key: 'R2', ph: 'recovery'}, {t: t0 + 0.800 + 0.64 / 3, key: 'R3', ph: 'recovery'},
+     {t: t0 + 1.12, key: 'R3', ph: 'rest'}, {t: tRootEnd, key: 'R3', ph: 'tail'}];
+-  F.push({id: 'AT1-3', rmMarks: 'no ground mark, so no mark front to step', r6id: 'AT183-1', family: 'Tell keys, in review', markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. The Briar Snags root circle is a harmless cue and stays (MW1.5).', title: 'Briar Snags on Hook, Briar Thrall',
++  F.push({id: 'AT1-3', rmMarks: 'no ground mark, so no mark front to step', r6id: 'AT183-1', family: 'Tell keys, in review', markNote: 'Hook on a regular: no ground mark in the game (Project Planner\'s ruling MW1.3). The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg, not drawn (MW1.3)), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. The Briar Snags root circle is a harmless cue and stays (MW1.5).', title: 'Briar Snags on Hook, Briar Thrall',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Briar Snags, LA2 Swarmer, Skirmisher and Splitter; tell keys: references/ROUND6-tell-keys.md, AT183-1', floor: 'LA2', classL: 0.55, damage: 'Graze; root circle slows 0.85',
+     times: 'W1/W2/W3 at 0 / 0.28 / 0.56 s (W3 held to 0.70 s); S1/S2/S3 at 0.700 / 0.733 / 0.767 s; R1/R2/R3 at 0.800 / 0.907 / 1.013 s, ends 1.12 s. Root circle 0.90 L by code: snag lock at 0.80 s, root keys at +0 / +0.24 / +0.48 s held to +0.60 s, live 2.00 s, fade 0.30 s, on its own clock',
+     dev: [DEV0, 'Keys: W1 take 1, W2 take 2, W3 take 2, S2 and S3 take 1 (AT183-1); S1 is the kept Round 5 m1 and R1 to R3 the retained Round 5 m2 to m4.',
+       'The roots are the circle by code at the tip of the hit shape, on the root clock from the snag lock at 0.80 s; the drawn root moments (AT93-3 m5 to m8) carry the whole body, so their layers cannot be split and they are not shown. The body clock runs on: after R3 the body holds R3 while the circle lives.',
+-      'W3 row is a tie with blind readers (raised claw); S2 a tie (claw on the centre line of the hit shape); S3 a question to Project Planner.',
++      'W3 row is a tie with blind readers (raised claw); S2 a tie (claw on the centre line of the hit shape).', 'S3 is shown with a fault: T5c, Nov 30: three of three blind readers place it after the next picture (R1). Project Planner rules whether it is drawn again, moved behind R1 or dropped.',
+       'Before the tell the body holds R3 (the strip rest m4) for 0.5 s; after the circle fades it holds R3 for 0.8 s.',
+       'No cone is painted (MW1.3); the hit shape is the Cone 0.75 L, 55 deg of the r6 card. Places and crowd 38 as the r6 card (PROPOSAL there); the rider stands 0.90 L from the apex of the hit shape on its axis, a hit (RULING-M5b R5).'],
+     crowd: 38, crowdNote: 'PROPOSAL 38 (minute 2), as the r6 card', crowdSprite: ['AT1-3', 'R3'], mark: {type: 'custom'},
+@@ -120,17 +120,22 @@
+     {t: t0 + 0.750, key: 'S1', ph: 'strike'}, {t: t0 + 0.750 + 0.14 / 3, key: 'S2', ph: 'strike'}, {t: t0 + 0.750 + 0.28 / 3, key: 'S3', ph: 'strike'},
+     {t: t0 + 0.89, key: 'R1', ph: 'recovery'}, {t: t0 + 1.07, key: 'R2', ph: 'recovery'}, {t: t0 + 1.25, key: 'R3', ph: 'recovery'},
+     {t: t0 + 1.43, key: 'STOP', ph: 'watch'}, {t: tEnd, key: 'STOP', ph: 'tail'}];
+-  let J = null, H = null;   // feet place and the javelin head at release (from the S1 key, set on first use)
++  let J = null, H = null, J0 = null, h0L = 0;   // feet place, the throwing hand at release (from the S1 key, set on first use), the path origin
++  // P8-B8 5 (Project Planner's ruling, PART 8): the javelin appears at the painted muzzle of S1, over the weapon's ground point (the floor under
++  // the hand, at the feet's depth), and eases from the hand's height to the flight height in its first 0.50 L. The body stands so that this
++  // ground point is the path origin J0 (path, T and rider unchanged; before, the hand itself stood on J0).
+   const place = KS => { if (J) return;
+     const k = KS.S1; H = [k.w - k.ax, -(k.ay - 0.22 * k.h)];    // the throwing hand: S1's leading edge, 22% below its top (PROPOSAL)
+-    const J0 = [T[0] - d0[0] * BOLT * PPL, T[1] - d0[1] * BOLT * PPL]; J = [J0[0] - H[0], J0[1] - H[1]]; };
++    J0 = [T[0] - d0[0] * BOLT * PPL, T[1] - d0[1] * BOLT * PPL]; J = [J0[0] - H[0], J0[1]]; h0L = -H[1] / PPL; };
++  const FADE = () => M1.shot_end_fade_s;
+   F.push({id: 'AT22-5', rmMarks: 'no line before release; the shard lines step their fronts at 0, 50, 90% of the shard tell', r6id: 'AT184-1', family: 'Tell keys, in review', markNote: 'Single Bolt on a regular: no ground mark in the game before release (Project Planner\'s ruling MW1.4); the wind-up is the warning and the javelin is seen in flight. The Shatter Shards keep their three thin lines (MW4). Hit shapes, tell and frames unchanged (MW3).', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shatter Shards, LA5 Flanker, Skirmisher and Sapper (parent: Single Bolt); tell keys: references/ROUND6-tell-keys.md, AT184-1', floor: 'LA5', classL: 0.70, damage: 'Hit (bolt), Graze (shards, once)',
+-    times: 'W1/W2/W3 at 0 / 0.30 / 0.60 s (W3 held to 0.75 s); S1/S2/S3 at 0.750 / 0.797 / 0.843 s; R1/R2/R3 at 0.89 / 1.07 / 1.25 s, ends 1.43 s. Javelin leaves at 0.75 s on its own clock: 5.00 L in 0.65 s, then shard tell 0.75 s, shards 0.50 s, ice dust 0.30 s',
++    times: 'W1/W2/W3 at 0 / 0.30 / 0.60 s (W3 held to 0.75 s); S1/S2/S3 at 0.750 / 0.797 / 0.843 s; R1/R2/R3 at 0.89 / 1.07 / 1.25 s, ends 1.43 s. Javelin leaves at 0.75 s on its own clock: 5.00 L in 0.65 s (hit disk 0.22 L, not drawn; the painted javelin over it), then shard tell 0.75 s (three lines, one tied group), shards 0.50 s (0.18 L hit disks, not drawn; a painted ice shard over each), ice dust 0.30 s',
+     dev: [DEV0, 'Keys: W1 take 2 (take 1 is kept, switchable), W2 take 1, W3 the kept Round 5 m1, S1 take 1, S2 the kept Round 5 m2, S3, R1 and R2 take 1, R3 take 2 (shown with its fault: the front foot) (AT184-1).',
+-      'The javelin after release is the clocked danger-colour head by code, from the throwing hand of S1; the spear painted about 2.4 L out in the kept S2 is not used (cut away). The bodies do not carry it.',
++      'The javelin after release is a painted picture, by Project Planner\'s ruling P8-B8 (start values): the javelin painted in flight in R5 AT22-5_m2 clean, cut there without its pink streak; it is painted 0.61 L long at body scale and is drawn at 0.50 L here (shot_body_max_len_L); the game\'s bolt body is its own painted picture (card: "Paint one bolt body and one glint; shadow and flight are moved by the game."). It leaves at the throwing hand of S1 over the floor under the hand. Shadow, dark rim, bright line and tail by code. The shards are the larger ice crystal painted in R5 AT22-5_m3 clean, at body scale. Working picks of the lead, not approvals. The spear painted about 2.4 L out in the kept S2 is not used (cut away). The bodies do not carry it.',
+       'After R3 (1.43 s) the body holds the AT114-3 m3 take 1 still while the shards play out, as the stop inspection still.',
+       'S1 is a tie with blind readers (hand against the shoulder line); R2 a question to Project Planner.',
++      'T5c, Nov 30: passed, 3 of 3 blind readers name no picture out of place.',
+       'Rider 1.2 L out on a shard line so the bolt misses and the shard Graze shows, as the r6 card. Crowd 15 PROPOSAL.'],
+     staging: 'Staging for the upright phone: the bolt flies 30 degrees above level; the laid sheets show the level case. Working pick, not an approval.',
+     crowd: 15, crowdNote: 'PROPOSAL 15', crowdSprite: ['AT1-1', 'm9'], mark: {type: 'custom'},
+@@ -139,13 +144,15 @@
+       pos() { place(window.KEYS.tk['AT22-5'].keys); return {x: J[0], y: J[1], face: 1, travelL: 0, x0: J[0]}; },
+       state(s, row, c) {
+         const t = row.t_s, rm = c.rm, f = s.fx = {}, tk = s.tk = {take: takeOf('AT22-5', row.key), mirrored: 0};
+-        const O = [J[0] + H[0], J[1] + H[1]]; let hit = false;
++        const O = J0; let hit = false;
+         if (t >= t0 && t < tB) f.bolt = rm ? L.rmStep((t - t0) / 0.75, true) : (t - t0) / 0.75;
+         if (t >= tB && t < tSt) { f.proj = (t - tB) / tF; s.damage_live = 1; }
+         if (t >= tSt && t < tSs) f.shTell = rm ? L.rmStep((t - tSt) / 0.75, true) : (t - tSt) / 0.75;
+         if (t >= tSs && t < tSd) { const q = (t - tSs) / 0.5, qp = Math.max(0, (t - 1 / FPS - tSs) / 0.5); f.shards = q; s.damage_live = 1;
+           const along = 1.2; hit = !c.scratch.shHit && along <= SH * q + 0.09 && along > SH * qp - 0.09; if (hit) c.scratch.shHit = 1; }
+         if (t >= tSd && t < tEnd) f.dust = (t - tSd) / 0.30;
++        if (t >= tSt && t < tSt + FADE()) f.projFade = (t - tSt) / FADE();       // the picture outlives the disk by 0.10 s (P8-B8 5)
++        if (t >= tSd && t < tSd + FADE()) f.shFade = (t - tSd) / FADE();
+         s.mark_visible = (f.bolt != null || f.shTell != null || f.proj != null || f.shards != null) ? 1 : 0;
+         s.mark_fill = s.mark_visible ? 0.30 : ''; s.mark_alpha = s.mark_visible ? 1 : 0;
+         if (f.proj != null) { tk.javelin_x = O[0] + d0[0] * BOLT * f.proj * PPL; tk.javelin_y = O[1] + d0[1] * BOLT * f.proj * PPL; } else { tk.javelin_x = ''; tk.javelin_y = ''; }
+@@ -153,21 +160,20 @@
+         s.aux = Object.entries(f).map(([k, v]) => k + ' ' + v.toFixed(2)).join(' ');
+         return {riderHit: hit};
+       },
+-      draw(ctx, s) { const f = s.fx || {}, O = [J[0] + H[0], J[1] + H[1]];
++      draw(ctx, s) { const f = s.fx || {}, O = J0;
+         if (f.bolt != null) L.laneG(ctx, {ox: O[0], oy: O[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt, unmarked: true});   // MW1.4: no line before release
++        // P8-B8: the painted javelin in flight over its 0.22 L disk (the disk not drawn), with its shadow, two lines and tail; no line, no floor disk
++        const jav = (sL, alpha, hurts) => L.shot(ctx, {x: O[0] + d0[0] * sL * PPL, y: O[1] + d0[1] * sL * PPL, rL: 0.11, ang: BEAR, hL: M1.shotHeightL(sL, h0L), pic: 'javelin', alpha, hurts});
++        if (f.proj != null) jav(BOLT * f.proj, 1, true);
++        if (f.projFade != null) jav(BOLT, 1 - f.projFade, false);
+         if (f.shTell != null) SD.forEach(a => L.laneG(ctx, {ox: T[0], oy: T[1], ang: a, lenL: SH, wL: 0.10, alpha: 1, fill: 0.30, p: f.shTell}));
+-        if (f.shards != null) SD.forEach(a => { const d = u(a); L.diskG(ctx, T[0] + d[0] * SH * f.shards * PPL, T[1] + d[1] * SH * f.shards * PPL, 0.09, 'rgba(230,57,98,0.85)', '#FF9EB5'); });
++        // the three shards: a painted ice shard each over its 0.18 L disk, born on the floor (height 0) and rising to the flight height
++        const shard = (a, sL, alpha, hurts) => { const d = u(a); L.shot(ctx, {x: T[0] + d[0] * sL * PPL, y: T[1] + d[1] * sL * PPL, rL: 0.09, ang: a, hL: M1.shotHeightL(sL, 0), pic: 'shard', alpha, hurts}); };
++        if (f.shards != null) SD.forEach(a => shard(a, SH * f.shards, 1, true));
++        if (f.shFade != null) SD.forEach(a => shard(a, SH, 1 - f.shFade, false));
+         if (f.dust != null) { ctx.save(); ctx.globalAlpha = 1 - f.dust; SD.forEach(a => { const d = u(a); for (let j = 0; j < 6; j++) L.diskG(ctx, T[0] + d[0] * (SH - 0.1 * j) * PPL + (j % 2 ? 6 : -6), T[1] + d[1] * (SH - 0.1 * j) * PPL, 0.05, 'rgba(225,240,255,0.8)'); }); ctx.restore(); }
+-        if (f.proj != null && M1.shotLift && s.tk && s.tk.javelin_x !== '') { ctx.save(); L.shotShadow(ctx, s.tk.javelin_x, s.tk.javelin_y, 0.11 * PPL); ctx.restore(); }   // the javelin's ground shadow at its ground point (MW1.4)
+       },
+-      live(s) { const f = s.fx || {}; if (f.proj == null) return [];   // RULING-M5b R5: the head is the shot's hurting shape, as the main page's 0.22 L disk (PROPOSAL)
+-        return [{k: 'disk', x: s.tk.javelin_x, y: s.tk.javelin_y, r: 0.11 * PPL}]; },
+-      over(ctx, s) { const f = s.fx || {}; if (f.proj == null) return;   // the clocked head over the bodies: a danger-colour point, 0.22 L
+-        const x = s.tk.javelin_x, y = s.tk.javelin_y - (M1.shotLift ? M1.shotLiftL * PPL : 0), len = 0.22 * PPL, w = 0.07 * PPL;   // lifted 0.38 L over its shadow (M1.6)
+-        ctx.save(); ctx.translate(x, y); ctx.rotate(BEAR);
+-        ctx.beginPath(); ctx.moveTo(-0.5 * PPL, 0); ctx.lineTo(-len * 0.4, 0); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(90,64,40,0.95)'; ctx.stroke();
+-        ctx.beginPath(); ctx.moveTo(len * 0.6, 0); ctx.lineTo(-len * 0.1, -w); ctx.lineTo(-len * 0.4, 0); ctx.lineTo(-len * 0.1, w); ctx.closePath();
+-        ctx.fillStyle = '#E63962'; ctx.fill(); ctx.lineWidth = M1.shotLift ? M1.shotEdgePx : 2; ctx.strokeStyle = M1.shotLift ? M1.col.dark : '#FF9EB5'; ctx.stroke(); ctx.restore(); }   // edge in the rim colour (MW1.4)
++      // the javelin's hurting shape is its 0.22 L disk, pushed by L.shot() (RULING-M5b R5); the code head of FAM-2b (over()) is gone
+     }});
+ }
+ 
+@@ -192,6 +198,7 @@
+       'The 0.22 s step comes first and no warning is shortened: the lane is laid at its full length on the shared frame of P3 and W1 and its sweep runs the whole 0.95 s tell.',
+       'Body scale: the AT185-1 keys use the AT28-3 camera scale of the r6 card unchanged. R3 take 2 shown; take 1 was read larger than the moment before by two blind readers at game size and is kept, switchable.',
+       'W1 and the S2 chain end are questions to Project Planner; W2, W3 and R3 ties on the torso line.',
++      'T5c, Nov 30: passed, 3 of 3 blind readers name no picture out of place.',
+       'Places PROPOSAL: the vault runs right to left toward the rider. Crowd 15 PROPOSAL. The copy outline is P3 tinted teal-white (PROPOSAL, as the r6 card).'],
+     byEntry: 'By the entry: the AT185-1 and AT28-3 keys are drawn facing right and the code mirrors them to face the lane; P1 to P3 are shown as drawn (P3 faces left). The lane starts at W1\'s front boot.',
+     crowd: 15, crowdNote: 'PROPOSAL 15', crowdSprite: ['AT1-1', 'm9'], mark: {type: 'custom'},
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/engine.js b8/site/engine.js
+--- fam2b/site/engine.js	2026-11-30 22:16:50.857054224 +0000
++++ b8/site/engine.js	2026-12-01 00:31:02.772004391 +0000
+@@ -346,10 +346,10 @@
+ }
+ // a shot in flight (MW1.4, M1.6; PROPOSAL look): a ground shadow at its ground point (x, y), which is also the centre of its hurting disk,
+ // and the shot drawn shotLiftL (0.38 L, mark_paint7.py line 15) above it with its edge in the palette's rim colour, after the bodies
+-function shotShadow(c, x, y, r) { const S = M1.shotShadow; c.beginPath(); c.ellipse(x, y, r * S.rx, r * S.ry, 0, 0, 6.283); c.fillStyle = `rgba(${S.col},${S.alpha})`; c.fill(); }
++function shotShadow(c, x, y, r) { M1.shotShadow(c, {x, y, rL: r / PPL}); }   // P8-B8 1 (m1.js); the shots themselves: LIB.shot = M1.shot
+ function diskG(ctx, x, y, rL, col, edge) { // a shot or shard in flight (edge given: it hurts) or harmless dust (no edge); drawn after the marks
+   const r = rL * PPL, lift = M1.shotLift && edge ? M1.shotLiftL * PPL : 0;
+-  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotEdgePx; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
++  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotRims().dark; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
+   const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, inFlight = !!(edge && M1.shotLift);
+   const draw = inFlight ? (c => shotShadow(c, x, y, r)) : body;
+   if (!M1.push({harmful: false, draw, ga, late: inFlight ? body : null, liveShape: edge ? {k: 'disk', x, y, r} : null})) { ctx.save(); draw(ctx); if (inFlight) body(ctx); ctx.restore(); }
+@@ -375,7 +375,7 @@
+   }
+   return 0.47 - out / PPL;
+ }
+-const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, drawSprite, rmStep, img, coneDepthL};
++const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, shot: (ctx, o) => M1.shot(ctx, o), drawSprite, rmStep, img, coneDepthL};
+ function drawScale(ctx) {
+   ctx.save(); ctx.font = '22px system-ui, sans-serif'; const bw = Math.max(330, Math.ceil(ctx.measureText('1179 x 2556, 60 fps, camera still').width) + 40);
+   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(24, H - 150, bw, 110);
+@@ -411,11 +411,11 @@
+   }});
+   if (clip.fx && clip.fx.bodies) clip.fx.bodies(ctx, s, LIB, KS).forEach(o => list.push(o));
+   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
+-  M1.paintLate(ctx);   // shots in flight, lifted over the bodies (MW1.4, M1.6)
+-  if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+-  // weapon effects (flat)
+-  s.effects.forEach(e => { ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
++  // weapon effects (flat); within shot_clear_radius_L of a drawn shot they draw at effect_in_mark_alpha (P8-B8 7)
++  s.effects.forEach(e => { ctx.save(); const ea = M1.effectShare(e.x, e.y); if (ea !== 1) ctx.globalAlpha = ea; ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
+     if (e.k === 'blade') { ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(0, -7); ctx.lineTo(16, 0); ctx.lineTo(0, 7); ctx.closePath(); ctx.fill(); } else ctx.fillRect(-12, -3, 24, 6); ctx.restore(); });
++  M1.paintLate(ctx);   // shots in flight, lifted, above every body and weapon effect, under the HUD only (P8-B8 6)
++  if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+   drawScale(ctx);
+ }
+ window.PREVIEW = {LIB, buildTimeline, buildStates, render, COPIES, COPY_LABEL, tellKeyFrames, W, H};
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/engine_tk.js b8/site/engine_tk.js
+--- fam2b/site/engine_tk.js	2026-11-30 22:16:50.857054224 +0000
++++ b8/site/engine_tk.js	2026-12-01 00:31:02.772004391 +0000
+@@ -348,10 +348,10 @@
+ }
+ // a shot in flight (MW1.4, M1.6; PROPOSAL look): a ground shadow at its ground point (x, y), which is also the centre of its hurting disk,
+ // and the shot drawn shotLiftL (0.38 L, mark_paint7.py line 15) above it with its edge in the palette's rim colour, after the bodies
+-function shotShadow(c, x, y, r) { const S = M1.shotShadow; c.beginPath(); c.ellipse(x, y, r * S.rx, r * S.ry, 0, 0, 6.283); c.fillStyle = `rgba(${S.col},${S.alpha})`; c.fill(); }
++function shotShadow(c, x, y, r) { M1.shotShadow(c, {x, y, rL: r / PPL}); }   // P8-B8 1 (m1.js); the shots themselves: LIB.shot = M1.shot
+ function diskG(ctx, x, y, rL, col, edge) { // a shot or shard in flight (edge given: it hurts) or harmless dust (no edge); drawn after the marks
+   const r = rL * PPL, lift = M1.shotLift && edge ? M1.shotLiftL * PPL : 0;
+-  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotEdgePx; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
++  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotRims().dark; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
+   const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, inFlight = !!(edge && M1.shotLift);
+   const draw = inFlight ? (c => shotShadow(c, x, y, r)) : body;
+   if (!M1.push({harmful: false, draw, ga, late: inFlight ? body : null, liveShape: edge ? {k: 'disk', x, y, r} : null})) { ctx.save(); draw(ctx); if (inFlight) body(ctx); ctx.restore(); }
+@@ -377,7 +377,7 @@
+   }
+   return 0.47 - out / PPL;
+ }
+-const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, drawSprite, rmStep, img, coneDepthL};
++const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, shot: (ctx, o) => M1.shot(ctx, o), drawSprite, rmStep, img, coneDepthL};
+ function drawScale(ctx) {
+   ctx.save(); ctx.font = '22px system-ui, sans-serif'; const bw = Math.max(330, Math.ceil(ctx.measureText('1179 x 2556, 60 fps, camera still').width) + 40);
+   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(24, H - 150, bw, 110);
+@@ -413,11 +413,11 @@
+   }});
+   if (clip.fx && clip.fx.bodies) clip.fx.bodies(ctx, s, LIB, KS).forEach(o => list.push(o));
+   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
+-  M1.paintLate(ctx);   // shots in flight, lifted over the bodies (MW1.4, M1.6)
+-  if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+-  // weapon effects (flat)
+-  s.effects.forEach(e => { ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
++  // weapon effects (flat); within shot_clear_radius_L of a drawn shot they draw at effect_in_mark_alpha (P8-B8 7)
++  s.effects.forEach(e => { ctx.save(); const ea = M1.effectShare(e.x, e.y); if (ea !== 1) ctx.globalAlpha = ea; ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
+     if (e.k === 'blade') { ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(0, -7); ctx.lineTo(16, 0); ctx.lineTo(0, 7); ctx.closePath(); ctx.fill(); } else ctx.fillRect(-12, -3, 24, 6); ctx.restore(); });
++  M1.paintLate(ctx);   // shots in flight, lifted, above every body and weapon effect, under the HUD only (P8-B8 6)
++  if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+   drawScale(ctx);
+ }
+ window.PREVIEW = {LIB, buildTimeline, buildStates, render, COPIES, COPY_LABEL, tellKeyFrames, W, H};
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/index.html b8/site/index.html
+--- fam2b/site/index.html	2026-11-30 23:44:14.133054224 +0000
++++ b8/site/index.html	2026-12-01 01:07:51.148004391 +0000
+@@ -8,16 +8,17 @@
+ <header><h1>Rouge lite Game: Round 6 moving preview</h1>
+ <p>Silent, for looking only; not a build of the game. Upright phone 1179 by 2556 at 96.4 px per L, 60 frames a second, camera and floor still.
+ Floor, marks, crowd and timing are made by code from each card; the strip pictures give only the bodies.</p>
+-<p><a class="tklink" href="tk.html?v=8b9e0e4677288be2" style="display:block;min-height:48px;padding:12px 0;box-sizing:border-box">Tell keys, in review: three clips built from the new tell keys, on their own page. Not an approval; the clips below are unchanged.</a></p>
++<p><a class="tklink" href="tk.html?v=2ce0ff7851bbaea5" style="display:block;min-height:48px;padding:12px 0;box-sizing:border-box">Tell keys, in review: three clips built from the new tell keys, on their own page. Not an approval; the clips below are unchanged.</a></p>
+ <p class="small">Every body key is moved as one piece with a two-frame cross-fade (the snap is a pure cut). <a id="csv" href="#">Save the frame table (CSV)</a></p>
+ </header>
+ <main id="clips"></main>
+ <pre id="dump" hidden></pre>
+-<script src="clips.js?v=8b932203a8c0bcad"></script>
++<script src="clips.js?v=0d164ef297d595ea"></script>
+ <script src="keys_r5.js?v=f11e03f9255cebf3"></script>
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+-<script src="m1.js?v=1dd2c0878ff4f965"></script>
+-<script src="engine.js?v=93c2fc4a50fc4bbe"></script>
+-<script src="clips_family.js?v=7ced1473f51e65dd"></script>
++<script src="shots.js?v=df0c3851ccfe835c"></script>
++<script src="m1.js?v=988ca9941d38083e"></script>
++<script src="engine.js?v=8be983f0d256c576"></script>
++<script src="clips_family.js?v=81b3c056aa7d0e2b"></script>
+ <script src="app.js?v=776a00b3ec848742"></script>
+ </body></html>
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/m1.js b8/site/m1.js
+--- fam2b/site/m1.js	2026-11-30 22:47:49.185054224 +0000
++++ b8/site/m1.js	2026-12-01 00:34:49.696004391 +0000
+@@ -17,8 +17,10 @@
+   coneInsetL: 0.17,         // cone_front_inset_L: the Cone's front stops 0.17 L short of the far footprint rim
+   DARK: 6, PALE: 3,         // DARK_PX, LIGHT_PX
+   washCap: 2,               // mark_overlap_wash_cap (mark_overlap_paint = "stacked")
+-  ghost: {LA1: 0.34, LA2: 0.24, LA3: 0.30, LA4: 0.50, LA5: 0.50, LA6: 0.22, LA7: 0.28, LA8: 0.50}, // bolt_track_ghost_strength
+-  ghostDefault: 0.34,       // bolt_track_ghost_strength_default (a floor outside LA1..LA8 would take BD1's rule; none here)
++  // BD9 (Project Planner's mail, 4:58 PM MT Nov 30; the BD6 table is withdrawn): bolt_track_ghost_strength 0.50 on LA1, LA2, LA3, LA4, LA6,
++  // LA7 and LA8, and 0.65 on LA5. (BD6 had 0.34, 0.24, 0.30, 0.50, 0.50, 0.22, 0.28, 0.50.)
++  ghost: {LA1: 0.50, LA2: 0.50, LA3: 0.50, LA4: 0.50, LA5: 0.65, LA6: 0.50, LA7: 0.50, LA8: 0.50}, // bolt_track_ghost_strength
++  ghostDefault: 0.50,       // bolt_track_ghost_strength_default (a floor outside LA1..LA8; none here; BD9 gives 0.50 to every land but LA5)
+   lit: 1.0,                 // bolt_track_lit_strength
+   boltMaxWL: 0.25,          // PROPOSAL: a lane no wider than this is a Bolt line (the preview's Bolt lines are 0.14 and 0.10 L)
+   col: {dark: '#240812', pale: '#FF9EB5', wash: '230,57,98'},   // PALETTES.default (dark, pale, fill)
+@@ -30,8 +32,12 @@
+   // MEASURED in this file and engine.js: the preview's cone travelling arc has NO dark surround today (0 px; a pale stroke on a 0.18 wash).
+   // mark_paint7.py gives a front a 3 px surround (7x7 ellipse dilation, line 1117) at 96.4 px per L; root's still tool a fixed 3 px ellipse.
+   // Here: BD7's 2 px at 80 px per L scaled to 96.4 px per L = 2.41 px (root's working question; PROPOSAL). The arc is not changed.
++  // P8-E1 (Project Planner's ruling, PART 8): bolt_lit_surround_L 0.025 L; the preview draws the true width (2.41 px at 96.4 px per L; the
++  // same number BD7's 2 px at 80 px per L gave). cone_arc_surround_L 0.031 L is named here; the preview's cone arc is not changed in this step.
++  bolt_lit_surround_L: 0.025,
++  cone_arc_surround_L: 0.031,
+   arcSurroundPx: 0,
+-  boltSurroundPx: 2 * 96.4 / 80,
++  boltSurroundPx: 0.025 * 96.4,
+   // LDA-BD7-2 (root 3:36 PM MT Nov 30; root's recommendation to Project Planner, not a ruling): how Bolt tracks that land at the same time are drawn.
+   // 'perMark' (A, default): each track whole (faint, surround, lit) in its own mark's slot, ties in start order, so a later track's surround and rim
+   //   may lie over an earlier one's lit stretch. 'merged' (B): the tied tracks are drawn together in the slot of the last of them: every faint
+@@ -39,11 +45,35 @@
+   // Tracks with strictly different landing times stay per mark, soonest on top, in both settings. "Same time" is read as the painter's own
+   // landing rank (1 - p, as the stacking sort below; PROPOSAL: the marks carry no landing time in seconds).
+   tiedTracks: 'perMark',
+-  // shot in flight (RULING-MARKS-WHO MW1.4: "The shot is seen in flight, with its dark edge and ground shadow")
+-  shotLiftL: 0.38,              // mark_paint7.py line 15: "shot_flight_height_L = 0.38 # L lifted above ground shadow (M1.6, LR333 point 7)"
+-  shotEdgePx: 3,                // PROPOSAL: the width the preview already gave the shot's edge (3 px), now in the palette's rim colour
+-  shotShadow: {rx: 1.0, ry: 0.5, alpha: 0.45, col: '0,0,0'},   // PROPOSAL: an ellipse the shot's radius across, half as tall, black at 0.45
+-  shotLift: true,
++  // P8-E3 (Project Planner's ruling, PART 8): bolt_tie_paint = 'grouped'. A tie is Bolt tracks whose shots leave on the same 60 Hz frame (here:
++  // the same landing rank, as before). They are painted as one group in three passes: (1) every faint stretch, each exactly as alone; (2) the
++  // dark surround round the union of the group's lit stretches, no surround pixel on any lit stretch of the group; (3) every lit stretch, each
++  // exactly as alone. No shared outline. The group stands at its landing time, at the place of its track that began last. Only Bolts group.
++  // 'perMark' is kept as the old setting (BD7-2 A), for the must-fail proof.
++  bolt_tie_paint: 'grouped',
++  // P8-B8 (Project Planner's ruling, PART 8): the shot in flight, one look for every enemy missile that can hurt while it flies. Start values,
++  // settings beside shot_flight_height_L (BALANCE-feel.md). Three numbers the ruling gives without a name are named here (marked "named here").
++  shot_flight_height_L: 0.38,   // LR333 point 7; mark_paint7.py line 15
++  shot_shadow_w_share: 1.0,     // 1. shadow as wide as the collision disk ...
++  shot_shadow_h_share: 0.5,     //    ... and half as tall (0.22 x 0.11 L for a bolt, 0.18 x 0.09 L for a shard)
++  shot_shadow_colour: '#101112',// the plan's contact-shadow colour
++  shot_shadow_alpha: 0.45,
++  shot_shadow_feather_L: 0.02,  //    soft edge, laid inside the shadow's outline (the outline stays the disk's width)
++  shot_rim_dark_L: 0.031,       // 2. outside: dark rim in the palette's rim colour (2.99 px at 96.4 px per L)
++  shot_rim_bright_L: 0.021,     //    just inside it, outside the missile's own outline: bright line in the palette's bright colour (2.02 px)
++  shot_rim_min_px: 2,           //    "never under 2 px on any device" (named here)
++  highlight_enemy_attacks: false, //  on: the dark rim doubles to 0.062 L
++  shot_tail_len_L: 0.45,        // 3. tail behind the missile in the palette's core colour ...
++  shot_tail_alpha: 0.60,        //    ... 0.60 at the missile, falling to nothing ...
++  shot_tail_end_share: 1 / 3,   //    ... as wide as the missile at its start, a third of that at its end (named here); no rim, no pulse
++  shot_fit_tolerance_L: 0.04,   // 4. every point of the lifted disk within 0.04 L of a drawn pixel of the shot (counted by the proofs)
++  shot_body_max_len_L: 0.50,    //    a painted missile at most 0.50 L long, the disk under its middle
++  shot_settle_L: 0.50,          // 5. height eases to the flight height within the first 0.50 L of travel (a shard from height 0)
++  shot_end_fade_s: 0.10,        //    the picture may outlive the disk by a fade of 0.10 s (named here)
++  shot_clear_radius_L: 0.45,    // 7. the player's effects within 0.45 L of the drawn missile ...
++  effect_in_mark_alpha: 0.40,   //    ... draw at this share
++  shotLiftL: 0.38,              // kept: the old name of shot_flight_height_L (read by nothing in this build)
++  shotLift: true,               // MW1.4 switch: shots lifted (true) or flat (false); kept
+   growPx: null, frontsOff: false, gOverride: null
+ };
+ M1.growPx = M1.outsetL * PPL;
+@@ -160,21 +190,89 @@
+     ctx.save(); ringClip(ctx, sh, gg - M1.DARK, gg - M1.DARK - M1.PALE); ctx.fillStyle = M1.col.pale; ctx.fill(fp); ctx.restore();
+     // 4. Bolt track (M1.3, BD7), inside the mark's own core: faint stretch, the lit stretch's dark surround, the lit stretch
+     if (m.bolt) {
+-      if (M1.tiedTracks !== 'merged') ['faint', 'surround', 'lit'].forEach(k => track(ctx, m, k, ghost, g));   // A: per mark
+-      else { const grp = tieGroup.get(m);                                                                          // B: merged ties
+-        if (grp[grp.length - 1] === m) ['faint', 'surround', 'lit'].forEach(k => grp.forEach(q => track(ctx, q, k, ghost, g))); }
++      const grp = tieGroup.get(m);
++      if (M1.bolt_tie_paint !== 'grouped' || grp.length < 2) ['faint', 'surround', 'lit'].forEach(k => track(ctx, m, k, ghost, g));   // alone, or perMark
++      else if (grp[grp.length - 1] === m) {   // P8-E3, in the slot of the group's track that began last (the last drawn of the tie)
++        grp.forEach(q => track(ctx, q, 'faint', ghost, g));      // pass 1: every faint stretch, each as alone
++        grp.forEach(q => track(ctx, q, 'surround', ghost, g));   // pass 2: the surround round the union of the lit stretches (each stretch's
++        grp.forEach(q => track(ctx, q, 'lit', ghost, g));        //   surround, all before any lit) ; pass 3: every lit stretch, each as alone,
++      }                                                          //   over all of pass 2, so no surround pixel is left on a lit stretch
+     }
+     ctx.restore();
+   });
+   others.forEach(m => { ctx.save(); ctx.globalAlpha = m.ga == null ? 1 : m.ga; m.draw(ctx); ctx.restore(); });
+-  M1.late = rec.list.filter(m => m.late);   // shots lifted in flight: drawn by paintLate() after the bodies
++  M1.late = rec.list.filter(m => m.late);   // shots lifted in flight: drawn by paintLate() after the bodies and the weapon effects (P8-B8 6)
++  M1.shotsDrawn = rec.list.filter(m => m.shot && m.shot.alpha > 0).map(m => m.shot);   // read by effectShare() (P8-B8 7) and the proofs
+ }
+ function paintLate(ctx) { (M1.late || []).forEach(m => { ctx.save(); ctx.globalAlpha = m.ga == null ? 1 : m.ga; m.late(ctx); ctx.restore(); }); M1.late = []; }
++// ---------- P8-B8: the shot in flight (shadow, two lines, tail, painted missile) ----------
++// o: {x, y} the ground point = the centre of the collision disk (px); rL the disk's radius (L); ang the heading on screen (rad);
++// hL the height this frame (L); pic a name in window.SHOT_PICS (a painted cut-out, never drawn by code); alpha the picture's fade (1 in flight);
++// hurts: the disk is live this frame. The missile's middle sits over the disk's centre (point 4), lifted hL (point 5).
++const SP = {};
++function shotPic(name) {
++  if (SP[name]) return SP[name];
++  const d = window.SHOT_PICS && window.SHOT_PICS[name]; if (!d) return null;
++  const im = new Image(); im.src = d.img; const path = new Path2D();
++  d.poly.forEach((q, i) => (i ? path.lineTo(q[0], q[1]) : path.moveTo(q[0], q[1]))); path.closePath();
++  return (SP[name] = {d, im, path});
++}
++function shotRims() {
++  const dark = Math.max(M1.shot_rim_min_px, M1.shot_rim_dark_L * (M1.highlight_enemy_attacks ? 2 : 1) * PPL), bright = Math.max(M1.shot_rim_min_px, M1.shot_rim_bright_L * PPL);
++  return {dark, bright};
++}
++function shotShadow(c, o) {   // 1. ellipse on the disk's centre, feathered inside its outline
++  const rx = o.rL * M1.shot_shadow_w_share * PPL, ry = o.rL * M1.shot_shadow_h_share * PPL, f = Math.min(rx, M1.shot_shadow_feather_L * PPL);
++  const q = M1.shot_shadow_colour, rgb = [1, 3, 5].map(i => parseInt(q.slice(i, i + 2), 16)).join(',');
++  c.save(); c.translate(o.x, o.y); c.scale(1, ry / rx);
++  const gr = c.createRadialGradient(0, 0, Math.max(0, rx - f), 0, 0, rx);
++  gr.addColorStop(0, `rgba(${rgb},${M1.shot_shadow_alpha})`); gr.addColorStop(1, `rgba(${rgb},0)`);
++  c.fillStyle = gr; c.beginPath(); c.arc(0, 0, rx, 0, TAU); c.fill(); c.restore();
++}
++// the shot's picture (tail, dark rim, bright line, missile) in a small layer at whole-pixel place, then laid with the picture's fade
++function shotBody(c, o, P, mx, my) {
++  const d = P.d, R = shotRims(), tail = M1.shot_tail_len_L * PPL, back = -d.w / 2, half = d.h / 2;
++  const S = Math.ceil(2 * (d.w / 2 + tail + R.dark + R.bright + 4)), ox = Math.floor(mx - S / 2), oy = Math.floor(my - S / 2);
++  const L = layer('shot', S, S), t = L.getContext('2d');
++  t.setTransform(1, 0, 0, 1, 0, 0); t.globalAlpha = 1; t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, S, S);
++  t.translate(mx - ox, my - oy); t.rotate(o.ang);
++  // 3. tail: from the missile's back end, tail long, missile width -> a third, core colour 0.60 -> 0, no rim
++  const gr = t.createLinearGradient(back, 0, back - tail, 0);
++  gr.addColorStop(0, `rgba(${M1.col.wash},${M1.shot_tail_alpha})`); gr.addColorStop(1, `rgba(${M1.col.wash},0)`);
++  t.fillStyle = gr; t.beginPath(); t.moveTo(back, -half); t.lineTo(back - tail, -half * M1.shot_tail_end_share);
++  t.lineTo(back - tail, half * M1.shot_tail_end_share); t.lineTo(back, half); t.closePath(); t.fill();
++  // 2. dark rim outside, bright line inside it, both outside the missile's own outline (exact offsets: round-join strokes of the outline)
++  t.lineJoin = 'round'; t.lineCap = 'round';
++  t.fillStyle = t.strokeStyle = M1.col.dark; t.lineWidth = 2 * (R.bright + R.dark); t.stroke(P.path); t.fill(P.path);
++  t.fillStyle = t.strokeStyle = M1.col.pale; t.lineWidth = 2 * R.bright; t.stroke(P.path); t.fill(P.path);
++  // the painted missile
++  if (P.im.complete && P.im.naturalWidth) { t.imageSmoothingEnabled = true; t.imageSmoothingQuality = 'high'; t.drawImage(P.im, -d.w / 2, -half, d.w, d.h); }
++  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = o.alpha == null ? 1 : o.alpha; c.drawImage(L, ox, oy); c.restore();
++}
++function shot(ctx, o) {
++  const P = shotPic(o.pic), lift = M1.shotLift ? o.hL * PPL : 0, mx = o.x, my = o.y - lift;
++  const geom = {x: o.x, y: o.y, mx, my, ang: o.ang, rPx: o.rL * PPL, w: P ? P.d.w : 0, h: P ? P.d.h : 0, hL: o.hL, alpha: o.alpha == null ? 1 : o.alpha, hurts: !!o.hurts, pic: o.pic};
++  const draw = c => shotShadow(c, o), late = c => { if (P) shotBody(c, o, P, mx, my); };
++  const m = {harmful: false, draw, ga: 1, late, shot: geom, liveShape: o.hurts ? {k: 'disk', x: o.x, y: o.y, r: o.rL * PPL} : null};
++  if (o.alpha != null && o.alpha <= 0) return;
++  if (!push(m)) { ctx.save(); draw(ctx); late(ctx); ctx.restore(); }
++}
++// 4. the shot's height over its travel s (L): eases from h0 to the flight height within shot_settle_L (smoothstep; PROPOSAL curve)
++function shotHeightL(sL, h0L) { const H = M1.shot_flight_height_L, k = Math.max(0, Math.min(1, sL / M1.shot_settle_L)), e = k * k * (3 - 2 * k); return h0L + (H - h0L) * e; }
++// 7. the player's effects give way: the share an effect at (x, y) draws at, given this frame's drawn shots
++function effectShare(x, y) {
++  for (const g of (M1.shotsDrawn || [])) {
++    const c = Math.cos(g.ang), s = Math.sin(g.ang), ax = g.mx - c * g.w / 2, ay = g.my - s * g.w / 2, bx = g.mx + c * g.w / 2, by = g.my + s * g.w / 2;
++    if (segDist(x, y, ax, ay, bx, by) - g.h / 2 <= M1.shot_clear_radius_L * PPL) return M1.effect_in_mark_alpha;
++  }
++  return 1;
++}
+ // live card shapes of one recorded frame (the shapes the hit rule reads)
+ function liveShapes(rec) { const o = []; rec.list.forEach(m => { if (m.liveShape) o.push(m.liveShape); }); return o; }
+ // a do-nothing 2D context, for running a clip's draw to read its marks without painting
+ const NULLCTX = new Proxy({}, {get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; }});
+ 
+-Object.assign(M1, {offsetPath, dist, depthL, touches, begin, end, push, paint, paintLate, liveShapes, NULLCTX, recording: () => !!REC});
++Object.assign(M1, {offsetPath, dist, depthL, touches, begin, end, push, paint, paintLate, liveShapes, NULLCTX, recording: () => !!REC,
++  shot, shotHeightL, shotRims, shotPic, effectShare, shotShadow, shotBody, track});
+ window.M1 = M1;
+ })();
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/shots.js b8/site/shots.js
+--- fam2b/site/shots.js	1970-01-01 00:00:00.000000000 +0000
++++ b8/site/shots.js	2026-12-01 00:28:33.156004391 +0000
+@@ -0,0 +1,3 @@
++// Missile pictures in flight (P8-B8; Project Planner's ruling PART 8): cut-outs of painted pictures, never drawn by code. Made by
++// r6/pv/b8_work/mkmissile.py. poly: the outline of each cut (alpha 0.5) in drawn px, tip along +x, about the middle of its length.
++window.SHOT_PICS = {"javelin": {"img": "shot/AT22-5_javelin.webp?v=4a06cd86e948fd56", "w": 48.2, "h": 4.653793103448276, "lenPx": 48.2, "poly": [[12.964, -2.298], [13.297, -2.302], [13.629, -2.305], [13.871, -2.161], [13.961, -2.087], [14.294, -2.076], [14.626, -2.017], [14.959, -1.952], [15.291, -1.949], [15.623, -1.944], [15.956, -1.946], [16.132, -1.828], [16.288, -1.72], [16.621, -1.71], [16.953, -1.676], [17.286, -1.586], [17.553, -1.496], [17.618, -1.468], [17.95, -1.361], [18.283, -1.358], [18.615, -1.322], [18.948, -1.272], [19.28, -1.269], [19.612, -1.267], [19.837, -1.163], [19.945, -1.104], [20.277, -1.096], [20.61, -1.003], [20.942, -1.0], [21.274, -0.948], [21.6, -0.831], [21.607, -0.827], [21.939, -0.82], [22.272, -0.658], [22.604, -0.655], [22.937, -0.589], [23.165, -0.499], [23.269, -0.451], [23.601, -0.416], [23.934, -0.249], [23.989, -0.166], [23.934, -0.111], [23.601, -0.034], [23.269, 0.016], [22.937, 0.075], [22.681, 0.166], [22.604, 0.2], [22.272, 0.283], [21.939, 0.335], [21.608, 0.499], [21.607, 0.5], [21.274, 0.66], [20.942, 0.661], [20.61, 0.795], [20.277, 0.797], [20.236, 0.831], [19.945, 0.98], [19.612, 1.012], [19.28, 1.059], [18.948, 1.108], [18.767, 1.163], [18.615, 1.211], [18.283, 1.262], [17.95, 1.311], [17.618, 1.344], [17.286, 1.403], [17.148, 1.496], [16.953, 1.614], [16.621, 1.61], [16.288, 1.713], [15.956, 1.794], [15.892, 1.828], [15.623, 1.935], [15.291, 1.929], [14.959, 1.972], [14.626, 2.028], [14.394, 2.161], [14.294, 2.235], [13.961, 2.23], [13.629, 2.324], [13.297, 2.327], [12.964, 2.327], [12.632, 2.3], [12.466, 2.161], [12.299, 2.02], [11.967, 1.94], [11.634, 1.86], [11.597, 1.828], [11.302, 1.677], [10.97, 1.532], [10.893, 1.496], [10.637, 1.4], [10.305, 1.328], [9.972, 1.369], [9.64, 1.475], [9.308, 1.48], [8.975, 1.329], [8.643, 1.228], [8.31, 1.217], [7.978, 1.349], [7.646, 1.43], [7.313, 1.325], [6.981, 1.197], [6.648, 1.253], [6.316, 1.306], [5.983, 1.302], [5.651, 1.301], [5.319, 1.298], [4.986, 1.255], [4.676, 1.163], [4.654, 1.155], [4.321, 1.15], [4.266, 1.163], [3.989, 1.223], [3.657, 1.286], [3.324, 1.237], [3.095, 1.163], [2.992, 1.125], [2.659, 1.114], [2.41, 1.163], [2.327, 1.182], [1.994, 1.221], [1.928, 1.163], [1.662, 1.012], [1.33, 1.037], [0.997, 1.098], [0.665, 1.093], [0.332, 1.089], [0.0, 1.085], [-0.332, 1.082], [-0.665, 1.077], [-0.997, 1.075], [-1.201, 1.163], [-1.33, 1.226], [-1.618, 1.163], [-1.662, 1.152], [-1.707, 1.163], [-1.994, 1.224], [-2.107, 1.163], [-2.327, 1.063], [-2.659, 1.056], [-2.992, 1.053], [-3.249, 1.163], [-3.324, 1.206], [-3.4, 1.163], [-3.657, 1.054], [-3.989, 0.967], [-4.321, 0.996], [-4.654, 1.04], [-4.986, 1.037], [-5.319, 1.035], [-5.651, 1.035], [-5.983, 0.942], [-6.316, 1.025], [-6.648, 1.025], [-6.981, 1.023], [-7.313, 0.997], [-7.646, 0.905], [-7.978, 0.973], [-8.31, 1.012], [-8.643, 1.012], [-8.975, 1.01], [-9.308, 0.967], [-9.64, 0.948], [-9.972, 1.005], [-10.305, 1.003], [-10.637, 1.001], [-10.97, 0.955], [-11.251, 0.831], [-11.302, 0.799], [-11.334, 0.831], [-11.634, 0.996], [-11.967, 0.993], [-12.299, 0.939], [-12.561, 0.831], [-12.632, 0.793], [-12.679, 0.831], [-12.964, 0.978], [-13.297, 0.981], [-13.629, 0.978], [-13.961, 0.974], [-14.294, 0.976], [-14.626, 0.873], [-14.959, 0.965], [-15.291, 0.961], [-15.623, 0.957], [-15.956, 0.954], [-16.288, 0.946], [-16.621, 1.029], [-16.953, 0.976], [-17.286, 0.978], [-17.618, 1.025], [-17.95, 1.022], [-18.283, 1.02], [-18.615, 1.018], [-18.948, 1.016], [-19.28, 1.014], [-19.612, 1.012], [-19.945, 1.01], [-20.277, 1.008], [-20.61, 1.006], [-20.942, 1.005], [-21.274, 1.003], [-21.607, 1.001], [-21.939, 0.936], [-22.272, 0.95], [-22.597, 0.831], [-22.604, 0.827], [-22.937, 0.663], [-23.269, 0.604], [-23.548, 0.499], [-23.601, 0.471], [-23.934, 0.322], [-24.09, 0.166], [-24.1, -0.166], [-23.934, -0.348], [-23.646, -0.499], [-23.601, -0.537], [-23.269, -0.673], [-22.937, -0.73], [-22.784, -0.831], [-22.604, -0.945], [-22.272, -0.998], [-21.939, -0.995], [-21.607, -1.072], [-21.274, -1.07], [-20.942, -1.019], [-20.61, -1.063], [-20.277, -1.059], [-19.945, -1.058], [-19.612, -0.974], [-19.28, -1.106], [-19.075, -1.163], [-18.948, -1.202], [-18.615, -1.199], [-18.557, -1.163], [-18.283, -1.043], [-17.95, -1.0], [-17.618, -0.995], [-17.286, -1.035], [-16.953, -1.032], [-16.621, -1.029], [-16.288, -0.986], [-15.956, -0.929], [-15.623, -0.924], [-15.291, -0.92], [-14.959, -0.914], [-14.626, -0.907], [-14.294, -1.013], [-13.961, -1.011], [-13.629, -1.11], [-13.297, -1.009], [-12.964, -1.006], [-12.632, -1.005], [-12.299, -1.003], [-11.967, -1.001], [-11.634, -0.999], [-11.302, -0.997], [-10.97, -0.994], [-10.637, -0.992], [-10.305, -0.989], [-9.972, -0.986], [-9.64, -0.983], [-9.308, -0.982], [-8.975, -0.903], [-8.643, -0.974], [-8.31, -0.971], [-7.978, -0.968], [-7.646, -0.964], [-7.313, -0.96], [-6.981, -0.956], [-6.648, -0.952], [-6.316, -0.947], [-5.983, -0.943], [-5.651, -0.939], [-5.319, -0.934], [-4.986, -0.929], [-4.654, -0.924], [-4.321, -0.92], [-3.989, -0.914], [-3.657, -0.908], [-3.324, -0.902], [-3.15, -0.831], [-2.992, -0.765], [-2.659, -0.757], [-2.327, -0.787], [-1.994, -0.677], [-1.678, -0.831], [-1.662, -0.845], [-1.33, -1.002], [-0.997, -1.0], [-0.665, -0.845], [-0.36, -0.831], [-0.332, -0.83], [0.0, -0.82], [0.332, -0.81], [0.665, -0.801], [0.997, -0.795], [1.33, -0.787], [1.438, -0.831], [1.662, -0.911], [1.869, -0.831], [1.994, -0.777], [2.086, -0.831], [2.327, -0.958], [2.659, -0.967], [2.992, -0.886], [3.324, -1.042], [3.657, -1.043], [3.989, -0.867], [4.321, -1.082], [4.621, -1.163], [4.654, -1.175], [4.668, -1.163], [4.986, -0.992], [5.319, -1.027], [5.651, -1.026], [5.983, -1.066], [6.316, -1.14], [6.648, -1.136], [6.981, -1.132], [7.313, -1.041], [7.579, -1.163], [7.646, -1.206], [7.978, -1.269], [8.31, -1.348], [8.643, -1.27], [8.871, -1.163], [8.975, -1.104], [9.308, -1.094], [9.609, -1.163], [9.64, -1.172], [9.972, -1.251], [10.305, -1.33], [10.637, -1.329], [10.97, -1.328], [11.302, -1.462], [11.385, -1.496], [11.634, -1.581], [11.967, -1.721], [12.185, -1.828], [12.299, -1.893], [12.632, -2.088], [12.726, -2.161], [12.964, -2.298]]}, "shard": {"img": "shot/AT22-5_shard.webp?v=e67a7200ad03b458", "w": 10.170898550724639, "h": 3.609028517999065, "lenPx": 10.170898550724639, "poly": [[-2.625, -1.642], [-2.297, -1.642], [-1.969, -1.751], [-1.64, -1.805], [-1.312, -1.805], [-0.984, -1.805], [-0.656, -1.805], [-0.328, -1.642], [0.0, -1.642], [0.328, -1.642], [0.329, -1.64], [0.656, -1.476], [0.984, -1.476], [1.312, -1.314], [1.314, -1.312], [1.64, -1.148], [1.969, -1.148], [2.297, -0.986], [2.625, -0.986], [2.627, -0.984], [2.953, -0.875], [3.281, -0.82], [3.609, -0.657], [3.612, -0.656], [3.937, -0.547], [4.265, -0.438], [4.593, -0.329], [4.595, -0.328], [4.921, -0.164], [5.085, 0.0], [4.921, 0.164], [4.595, 0.328], [4.593, 0.329], [4.265, 0.438], [3.937, 0.547], [3.612, 0.656], [3.609, 0.657], [3.281, 0.82], [2.953, 0.875], [2.627, 0.984], [2.625, 0.986], [2.297, 0.986], [1.969, 1.148], [1.64, 1.148], [1.314, 1.312], [1.312, 1.314], [0.984, 1.476], [0.656, 1.476], [0.329, 1.64], [0.328, 1.642], [0.0, 1.642], [-0.328, 1.642], [-0.656, 1.805], [-0.984, 1.805], [-1.312, 1.805], [-1.64, 1.805], [-1.969, 1.805], [-2.297, 1.805], [-2.625, 1.805], [-2.953, 1.805], [-3.281, 1.805], [-3.609, 1.805], [-3.937, 1.805], [-4.265, 1.642], [-4.593, 1.642], [-4.921, 1.642], [-4.923, 1.64], [-4.923, 1.312], [-4.921, 1.31], [-4.812, 0.984], [-4.593, 0.82], [-4.429, 0.656], [-4.265, 0.437], [-4.156, 0.328], [-4.101, 0.0], [-3.937, -0.219], [-3.828, -0.328], [-3.61, -0.656], [-3.609, -0.657], [-3.281, -0.875], [-3.172, -0.984], [-3.117, -1.312], [-2.953, -1.531], [-2.627, -1.64], [-2.625, -1.642]]}};
+diff -ruN '--exclude=img' '--exclude=shot' fam2b/site/tk.html b8/site/tk.html
+--- fam2b/site/tk.html	2026-11-30 23:44:14.129054224 +0000
++++ b8/site/tk.html	2026-12-01 01:07:51.116004391 +0000
+@@ -15,11 +15,12 @@
+ </header>
+ <main id="clips"></main>
+ <pre id="dump" hidden></pre>
+-<script src="clips.js?v=8b932203a8c0bcad"></script>
++<script src="clips.js?v=0d164ef297d595ea"></script>
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+ <script src="keys_tk.js?v=500c89864f875a4c"></script>
+-<script src="m1.js?v=1dd2c0878ff4f965"></script>
+-<script src="engine_tk.js?v=5a9b8b999a96a26f"></script>
+-<script src="clips_tk.js?v=47b4da41c5516cfe"></script>
++<script src="shots.js?v=df0c3851ccfe835c"></script>
++<script src="m1.js?v=988ca9941d38083e"></script>
++<script src="engine_tk.js?v=f4be2043c048d831"></script>
++<script src="clips_tk.js?v=58a800d28e4f4c53"></script>
+ <script src="app_tk.js?v=850d1615b7234b91"></script>
+ </body></html>

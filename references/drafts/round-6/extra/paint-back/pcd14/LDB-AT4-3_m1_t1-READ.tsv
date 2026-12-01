@@ -1,0 +1,5 @@
+clock MT	id	line	bin	reading
+15:45:07 MST	AT4-3_m1_t1	i	not judged	MEASURED: marked parent 6,719; held-out m12 0 against m9 in proved clear-floor patches avoiding late pool and splash. Output 0 inside and 0 outside supplied footprint in measured domain (16,675 inside / 28,585 outside examined). UNKNOWN near toad/pool-side segment with overlapping later effect.
+15:45:07 MST	AT4-3_m1_t1	ii	passed	MEASURED: 39,743 changed RGB pixels total; 0 outside delivered paint mask.
+15:45:07 MST	AT4-3_m1_t1	iii	not judged	MEASURED: 0 in delivered body matte only. No change seen in solid body interior. UNKNOWN for the full body at curved belly outline, where floor/antialiased edge membership is not proved.
+15:45:07 MST	AT4-3_m1_t1	iv	passed	MEASURED visual at 100% and 200%: gravel and straw carry through the horizontal strip and end; no definite seam, smear or repeated motif in inspected edge crops. Belly contact separately unproved.

@@ -1,0 +1,127 @@
+{
+  "proved_for": "AT1-1 family, regular Hook only, same native far floor; no transfer merely by colour",
+  "roi_xyxy": [
+    864,
+    320,
+    1240,
+    780
+  ],
+  "box_convention": "native x0,y0 inclusive, x1,y1 exclusive",
+  "tolerance_px": 0,
+  "assay": "RGB Gaussian sigma 1.5 px then CIELAB. A candidate has delta a* > +20 and delta b* < -10 against EACH of m8 and m9 independently. No submitted mask used to train or locate the witness window.",
+  "scope": "Lower bound. Identifies colour change in visible far-floor witness, not all low-opacity edges or protected actor/body/weapon pixels. m4/m5 use only proved floor at y>=520 for b, avoiding moving gear/streak.",
+  "controls": [
+    {
+      "path": "r5/clean/AT1-1_m8_t1.webp",
+      "sha256": "614c5deb4b998c839c11af8b14a8e5aa19ecf4908958b4b933051e8b18299dbd"
+    },
+    {
+      "path": "r5/clean/AT1-1_m9_t1.webp",
+      "sha256": "642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4"
+    }
+  ],
+  "known_marked": {
+    "source": "r5/clean/AT1-1_m1_t1.webp",
+    "sha256": "8cfc522994ed224adf6b268d4d76af6794f15dfb19343c72795500979f906160",
+    "detected": [
+      62229,
+      "864,414,1117,752"
+    ],
+    "within_visible_interior_x875_1000_y510_620": 13714,
+    "outside_standard_danger_window": 58293
+  },
+  "held_out_no_mark": {
+    "source": "r5/clean/AT1-1_m7_t1.webp",
+    "sha256": "2f1cd90fa5f7b4e03c9aa0d593b91d61bfd1a9e70e57661d9c9fb7c0c0cb2159",
+    "detected": [
+      0,
+      ""
+    ]
+  },
+  "strip_witnesses": {
+    "AT2-5": {
+      "roi_xyxy": [
+        300,
+        480,
+        730,
+        770
+      ],
+      "positive": {
+        "source": "r5/clean/AT2-5_m1_t1.webp",
+        "sha256": "55e2311a53c9d03714a7bcd613c7b607f803b0e496daee10952fa08fea00b883",
+        "detected": [
+          73720,
+          "406,480,730,767"
+        ],
+        "outside_standard_danger_window": 69809
+      },
+      "held_out_negatives": [
+        {
+          "source": "r5/clean/AT2-5_m7_t1.webp",
+          "sha256": "fd9f88d3891e432e91e563e34a6acb2434737ce56f7c4077611ae1ffbab7afe7",
+          "detected": [
+            0,
+            ""
+          ],
+          "outside_standard_danger_window": 0
+        }
+      ],
+      "tolerance_px": 0,
+      "controls": [
+        {
+          "source": "r5/clean/AT2-5_m8_t1.webp",
+          "sha256": "de6cd6f60e0949fe21a202e1fb6035a1aa7f35b64430d1b5f0b4d61f744ac05b"
+        },
+        {
+          "source": "r5/clean/AT2-5_m9_t1.webp",
+          "sha256": "6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473"
+        }
+      ],
+      "assay": "Same chroma rule as main proof; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only."
+    },
+    "AT3-1": {
+      "roi_xyxy": [
+        960,
+        364,
+        1300,
+        825
+      ],
+      "positive": {
+        "source": "r5/clean/AT3-1_m1_t1.webp",
+        "sha256": "082ae6fc3c0402f6a5def2c96a3dc5421da3cb82c26d4f702e2fdb20125e6480",
+        "detected": [
+          87311,
+          "960,389,1225,823"
+        ],
+        "outside_standard_danger_window": 81839
+      },
+      "held_out_negatives": [
+        {
+          "source": "r5/clean/AT3-1_m7_t1.webp",
+          "sha256": "835c2f542a35df87e0d0bde12e93dd487578aae5ac75566969fc236222335688",
+          "detected": [
+            0,
+            ""
+          ],
+          "outside_standard_danger_window": 0
+        }
+      ],
+      "tolerance_px": 0,
+      "controls": [
+        {
+          "source": "r5/clean/AT3-1_m8_t1.webp",
+          "sha256": "ecea4aeaa2cb2f02d1453d60bdddc4c6b396e42b50d28f7ef43cc85635f100d4"
+        },
+        {
+          "source": "r5/clean/AT3-1_m9_t1.webp",
+          "sha256": "cc649e99837ccfebed920a5b94c4d0088bf09c3cdbe0c75512c5e1d253061d6e"
+        }
+      ],
+      "assay": "Same chroma rule as main proof; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only."
+    }
+  },
+  "clock_MT": "2026-11-30 15:30:39 MST",
+  "batch": "03",
+  "input_tsv_sha256": "cb7415d37cbde5c9e0cf330551f020e6434a881d65a279cc9e433221050a09d1",
+  "input_tar_sha256": "f579c41b08ce3e437362525543a7451be7cde22aea167d611b8582a05ad8c42e"
+}

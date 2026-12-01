@@ -1,0 +1,9 @@
+id	status	detail
+W5-SETTINGS	PASS	mark_state=live, dash_L=0.3, gap_L=0.2, close_s=0.15
+W5-LIVE-REGRESSION	PASS	live mark diff vs mark_paint7_e3.py = 0 px
+W5-NO-WASH-IN-PREVIEW	PASS	core_changed=0 px, overflow=0 px, dash_outer=1584 px, dash_pale=684 px
+W5-DASH-ON-EVERY-CORNER	PASS	square corners covered = 4/4
+W5-FULL-STRENGTH-OVER-WASH	PASS	preview dash px on S4 live wash: dark=1809 (bad=0), pale=1005 (bad=0)
+W5-R6-REFUGE-CLEAR	PASS	R6 central refuge unpainted inner disk (r <= 1.00 L) changed px = 0
+W5-MUSTFAIL-NEUTRAL-PREVIEW	PASS	neutral palette preview raised ValueError=True
+W5-MUSTFAIL-BAD-STATE	PASS	invalid mark_state raised ValueError=True

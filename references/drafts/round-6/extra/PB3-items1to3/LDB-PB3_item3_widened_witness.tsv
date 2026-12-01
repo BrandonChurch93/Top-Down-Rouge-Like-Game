@@ -1,0 +1,46 @@
+still	strip	land	scope	eval_px	before_witness	before_share_pct	union_share_pct	px_left	accepted_view_count	accepted_views	reaches_100	staying_cue
+AT1-3_m1_t1	AT1-3	LA2	footprint_less_matte	103588	AT1-3_m3_t1.webp	41.89%	98.92%	1121	6	AT1-3_m3_t1.webp,AT1-3_m4_t1.webp,AT1-3_m5_t1.webp,AT1-3_m6_t1.webp,AT1-3_m7_t1.webp,AT1-3_m8_t1.webp	False	Briar Snags land ground effect (stays; drop only regular cone)
+AT1-3_m2_t1	AT1-3	LA2	footprint_less_matte	60943	AT1-3_m3_t1.webp	52.73%	98.67%	813	6	AT1-3_m3_t1.webp,AT1-3_m4_t1.webp,AT1-3_m5_t1.webp,AT1-3_m6_t1.webp,AT1-3_m7_t1.webp,AT1-3_m8_t1.webp	False	Briar Snags land ground effect (stays; drop only regular cone)
+AT2-3_m1_t1	AT2-3	LA1	footprint_less_matte	93732	AT2-3_m8_t1.webp	76.57%	94.33%	5312	3	AT2-3_m7_t1.webp,AT2-3_m8_t1.webp,AT2-3_m9_t1.webp	False	none
+AT2-3_m2_t1	AT2-3	LA1	footprint_less_matte	88726	AT2-3_m8_t1.webp	75.26%	93.09%	6133	3	AT2-3_m7_t1.webp,AT2-3_m8_t1.webp,AT2-3_m9_t1.webp	False	none
+AT2-3_m3_t1	AT2-3	LA1	footprint_less_matte	83699	AT2-3_m8_t1.webp	77.09%	93.05%	5815	3	AT2-3_m7_t1.webp,AT2-3_m8_t1.webp,AT2-3_m9_t1.webp	False	none
+AT2-3_m4_t1	AT2-3	LA1	footprint_less_matte	97942	AT2-3_m8_t1.webp	77.34%	94.31%	5574	3	AT2-3_m7_t1.webp,AT2-3_m8_t1.webp,AT2-3_m9_t1.webp	False	none
+AT2-3_m5_t1	AT2-3	LA1	footprint_less_matte	86734	AT2-3_m8_t1.webp	79.67%	94.62%	4670	3	AT2-3_m7_t1.webp,AT2-3_m8_t1.webp,AT2-3_m9_t1.webp	False	none
+AT21-1_m1_t1	AT21-1	LA2	footprint_less_matte	47543	AT21-1_m3_t1.webp	88.29%	88.29%	5567	1	AT21-1_m3_t1.webp	False	Briar Snags land ground effect (stays; drop only regular bolt line)
+AT21-2_m1_t1	AT21-2	LA2	footprint_less_matte	22899	AT21-2_m3_t1.webp	69.30%	69.30%	7029	1	AT21-2_m3_t1.webp	False	Briar Snags land ground effect (stays; drop only regular clamp box)
+AT21-2_m2_t1	AT21-2	LA2	footprint_less_matte	25138	AT21-2_m3_t1.webp	66.61%	66.61%	8393	1	AT21-2_m3_t1.webp	False	Briar Snags land ground effect (stays; drop only regular clamp box)
+AT21-3_m1_t1	AT21-3	LA3	footprint_less_matte	95847	none	0.00%	0.00%	95847	0	none	False	Lingering Bile land ground effect (stays; drop only regular cone)
+AT21-3_m2_t1	AT21-3	LA3	footprint_less_matte	34379	AT21-3_m3_t1.webp	81.19%	86.49%	4644	2	AT21-3_m3_t1.webp,AT21-3_m3_t2.webp	False	Lingering Bile land ground effect (stays; drop only regular cone)
+AT21-4_m1_t1	AT21-4	LA3	footprint_less_matte	54589	none	0.00%	0.00%	54589	0	none	False	Lingering Bile land ground effect (stays; drop only regular bolt line)
+AT22-1_m1_t1	AT22-1	LA4	footprint_less_matte	96594	AT22-1_m3_t1.webp	63.85%	63.85%	34920	1	AT22-1_m3_t1.webp	False	Sand Ridges land ground effect (stays; drop only regular charge lane)
+AT22-1_m2_t1	AT22-1	LA4	footprint_less_matte	83035	AT22-1_m3_t1.webp	92.84%	92.84%	5945	1	AT22-1_m3_t1.webp	False	Sand Ridges land ground effect (stays; drop only regular charge lane)
+AT22-2_m1_t1	AT22-2	LA4	footprint_less_matte	115576	AT22-2_m3_t1.webp	97.80%	97.80%	2538	1	AT22-2_m3_t1.webp	False	Sand Ridges land ground effect (stays; drop only regular cone)
+AT22-2_m2_t1	AT22-2	LA4	footprint_less_matte	100167	AT22-2_m3_t1.webp	95.82%	95.82%	4184	1	AT22-2_m3_t1.webp	False	Sand Ridges land ground effect (stays; drop only regular cone)
+AT22-4_m1_t1	AT22-4	LA5	footprint_less_matte	76400	none	0.00%	0.00%	76400	0	none	False	Shatter Shards lines (stays; drop only regular charge lane)
+AT22-4_m2_t1	AT22-4	LA5	footprint_less_matte	51962	AT22-4_m3_t2.webp	84.29%	84.29%	8161	1	AT22-4_m3_t2.webp	False	Shatter Shards lines (stays; drop only regular charge lane)
+AT22-5_m1_t1	AT22-5	LA5	footprint_less_matte	13458	AT22-5_m3_t2.webp	68.00%	68.00%	4306	1	AT22-5_m3_t2.webp	False	Shatter Shards lines (stays; drop only regular bolt line)
+AT23-4_m3_t1	AT23-4	LA7	footprint_less_matte	66491	AT23-4_m5_t1.webp	39.61%	100.00%	0	3	AT23-4_m5_t1.webp,AT23-4_m1_t1.webp,AT23-4_m2_t1.webp	True	Glamour cue / copy & step (stays; drop only regular charge lane)
+AT23-4_m4_t1	AT23-4	LA7	footprint_less_matte	68845	AT23-4_m5_t1.webp	71.63%	100.00%	0	3	AT23-4_m5_t1.webp,AT23-4_m1_t1.webp,AT23-4_m2_t1.webp	True	Glamour cue / copy & step (stays; drop only regular charge lane)
+AT4-1_m1_t1	AT4-1	LA1	footprint_less_matte	34267	AT4-1_m9_t1.webp	86.28%	86.28%	4702	1	AT4-1_m9_t1.webp	False	none
+AT4-1_m2_t1	AT4-1	LA1	footprint_less_matte	36717	AT4-1_m9_t1.webp	88.41%	88.41%	4256	1	AT4-1_m9_t1.webp	False	none
+AT4-1_m3_t1	AT4-1	LA1	footprint_less_matte	37015	none	0.00%	0.00%	37015	0	none	False	none
+AT4-3_m1_t1	AT4-3	LA3	footprint_less_matte	23539	AT4-3_m12_t1.webp (best single)	70.66%	70.66%	6907	1	AT4-3_m12_t1.webp	False	Lingering Bile / acid puddle land ground effect (stays; drop only regular cone)
+AT4-3_m2_t1	AT4-3	LA3	footprint_less_matte	30071	AT4-3_m9_t1.webp	78.06%	78.35%	6509	2	AT4-3_m12_t1.webp,AT4-3_m9_t1.webp	False	Lingering Bile / acid puddle land ground effect (stays; drop only regular cone)
+AT4-3_m3_t1	AT4-3	LA3	footprint_less_matte	29465	AT4-3_m12_t1.webp (best single)	73.85%	73.85%	7704	1	AT4-3_m12_t1.webp	False	Lingering Bile / acid puddle land ground effect (stays; drop only regular cone)
+AT5-1_m1_t1	AT5-1	LA2	footprint_less_matte	70645	AT5-1_m7_t1.webp	78.59%	97.57%	1719	4	AT5-1_m7_t1.webp,AT5-1_m8_t1.webp,AT5-1_m8_t2.webp,AT5-1_m9_t1.webp	False	none
+AT5-1_m2_t1	AT5-1	LA2	footprint_less_matte	49671	AT5-1_m7_t1.webp	77.45%	96.51%	1736	4	AT5-1_m7_t1.webp,AT5-1_m8_t1.webp,AT5-1_m8_t2.webp,AT5-1_m9_t1.webp	False	none
+AT5-1_m3_t1	AT5-1	LA2	footprint_less_matte	57765	AT5-1_m7_t1.webp	79.22%	95.91%	2361	4	AT5-1_m7_t1.webp,AT5-1_m8_t1.webp,AT5-1_m8_t2.webp,AT5-1_m9_t1.webp	False	none
+AT5-1_m5_t1	AT5-1	LA2	footprint_less_matte	57944	AT5-1_m7_t1.webp	81.41%	98.21%	1038	4	AT5-1_m7_t1.webp,AT5-1_m8_t1.webp,AT5-1_m8_t2.webp,AT5-1_m9_t1.webp	False	none
+AT5-1_m6_t2	AT5-1	LA2	footprint_less_matte	61680	AT5-1_m7_t1.webp	80.06%	97.90%	1295	4	AT5-1_m7_t1.webp,AT5-1_m8_t1.webp,AT5-1_m8_t2.webp,AT5-1_m9_t1.webp	False	none
+UI54-1_m6_t1	UI54-1	LA7	footprint_less_matte	16329	none	0.00%	0.00%	16329	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI54-2_m6_t1	UI54-2	LA7	footprint_less_matte	18860	none	0.00%	0.00%	18860	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI54-3_m6_t2	UI54-3	LA7	footprint_less_matte	10739	none	0.00%	0.00%	10739	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI54-4_m6_t1	UI54-4	LA7	footprint_less_matte	15211	none	0.00%	0.00%	15211	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-1_m6_t2	UI86-1	LA7	footprint_less_matte	16648	none	0.00%	0.00%	16648	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-1_plate1_t2	UI86-1	LA7	footprint_less_matte	4973	none	0.00%	0.00%	4973	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-2_m6_t2	UI86-2	LA7	footprint_less_matte	17687	none	0.00%	0.00%	17687	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-2_plate1_t2	UI86-2	LA7	footprint_less_matte	5404	none	0.00%	0.00%	5404	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-3_plate1_t2	UI86-3	LA7	footprint_less_matte	4287	none	0.00%	0.00%	4287	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-4_m6_t2	UI86-4	LA7	footprint_less_matte	15641	none	0.00%	0.00%	15641	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+UI86-4_plate1_t2	UI86-4	LA7	footprint_less_matte	4203	none	0.00%	0.00%	4203	0	none	False	Glamour cue on LA7 UI panel (stays; drop only regular ground mark)
+AT10-1_m5_t1	AT10-1	LA1	whole_frame_bare_floor (0 px footprint)	1401324	AT10-1_m7_t1.webp	92.57%	96.86%	44022	2	AT10-1_m6_t1.webp,AT10-1_m7_t1.webp	False	none (already bare floor)

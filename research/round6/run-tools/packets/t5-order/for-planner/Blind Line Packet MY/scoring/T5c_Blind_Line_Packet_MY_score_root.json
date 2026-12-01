@@ -1,0 +1,61 @@
+{
+ "packet": "Blind Line Packet MY",
+ "test": "T5c",
+ "readers": [
+  {
+   "form": "seat_36 - Blind Line Packet MY - ANSWER-FORM.txt",
+   "reader": "seat_36",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "yes",
+   "q1_from_place": 2,
+   "q1_to_place": 1,
+   "q1_moment": "AT185-1 R2",
+   "q2": "no",
+   "q2_between": null
+  },
+  {
+   "form": "seat_37 - Blind Line Packet MY - ANSWER-FORM.txt",
+   "reader": "seat_37",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "yes",
+   "q1_from_place": 2,
+   "q1_to_place": 1,
+   "q1_moment": "AT185-1 R2",
+   "q2": "yes",
+   "q2_between": [
+    "AT185-1 W1 take 2",
+    "AT185-1 R2"
+   ]
+  },
+  {
+   "form": "seat_38 - Blind Line Packet MY - ANSWER-FORM.txt",
+   "reader": "seat_38",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "yes",
+   "q1_from_place": 2,
+   "q1_to_place": 1,
+   "q1_moment": "AT185-1 R2",
+   "q2": "no",
+   "q2_between": null
+  }
+ ],
+ "n_forms": 3,
+ "kind": "control",
+ "control_moment": "AT185-1 R2",
+ "control_place": 2,
+ "named_it": 3,
+ "verdict": "PASS",
+ "step_missing_notes": [
+  {
+   "reader": "seat_37",
+   "between": [
+    "AT185-1 W1 take 2",
+    "AT185-1 R2"
+   ]
+  }
+ ],
+ "unreadable": []
+}

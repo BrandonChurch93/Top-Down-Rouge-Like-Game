@@ -1,0 +1,376 @@
+--- r6/tools/mark_paint7_bd7.py	2026-11-30 21:49:24.823045431 +0000
++++ r6/tools/mark_paint7_e3.py	2026-12-01 00:22:29.023045431 +0000
+@@ -53,8 +53,19 @@
+ # M1 point 2 / BD3
+ cone_front_inset_L: float = 0.17
+ 
+-# M1 point 3 / BD1 / BD6 (table of eight lands; BD1 rule on any other floor)
++# M1 point 3 / BD1 / BD9 (PP_mail_0458PM_Nov30.md: 0.50 on LA1..LA4, LA6..LA8; 0.65 on LA5; BD6 table withdrawn)
+ bolt_track_ghost_strength: Dict[str, float] = {
++    "LA1": 0.50,
++    "LA2": 0.50,
++    "LA3": 0.50,
++    "LA4": 0.50,
++    "LA5": 0.65,
++    "LA6": 0.50,
++    "LA7": 0.50,
++    "LA8": 0.50,
++}
++bolt_track_ghost_strength_default: float = 0.50
++BD6_GHOST_STRENGTH_WITHDRAWN: Dict[str, float] = {
+     "LA1": 0.34,
+     "LA2": 0.24,
+     "LA3": 0.30,
+@@ -64,16 +75,28 @@
+     "LA7": 0.28,
+     "LA8": 0.50,
+ }
+-bolt_track_ghost_strength_default: float = 0.34
+ bolt_track_lit_strength: float = 1.0
+-# BD7 (RULING-BOARDS-6.md): Bolt lit stretch carries a dark surround in the palette's rim colour
+-# (2 px at 80 px/L, scaling linearly with ppl), laid over faint stretch and under lit stretch.
++
++# P8-E1 (RULING-PART8.md): named surround widths in L (whole px on a still, never under 2 px).
++# Neutral palette policy: a Bolt in the neutral palette is painted without the dark surround.
+ bolt_lit_surround: bool = True
++bolt_lit_surround_L: float = 0.025  # 2 px at 80 and 96.4 px/L
++cone_arc_surround_L: float = 0.031  # 3 px (7x7 ellipse) at 96.4 px/L
++
++# P8-E3 (RULING-PART8.md): Bolt tracks landing on the same 60 Hz simulation frame paint as one group.
++bolt_tie_paint: str = "grouped"  # not a player's option ("grouped" or "per_mark" for regression compare)
++SIM_HZ: float = 60.0
++BOLT_MARKS = {"FX6-1", "FX8-5", "FX8-6"}
+ 
+ 
+ def bolt_lit_surround_px(ppl: float = PPL) -> int:
+-    """BD7 surround radius in px: 2 px at 80 px/L, scaling linearly with ppl."""
+-    return max(1, int(round(2.0 * float(ppl) / 80.0)))
++    """P8-E1 surround radius in px: bolt_lit_surround_L (0.025 L), whole px, never under 2 px."""
++    return max(2, int(round(bolt_lit_surround_L * float(ppl))))
++
++
++def cone_arc_surround_px(ppl: float = PPL) -> int:
++    """P8-E1 cone/front arc surround radius in px: cone_arc_surround_L (0.031 L), whole px, never under 2 px."""
++    return max(2, int(round(cone_arc_surround_L * float(ppl))))
+ 
+ # M1 point 4 / BD4 (second ruling: stacked with wash cap 2; union kept callable for must-fail)
+ mark_overlap_paint: str = "stacked"
+@@ -682,9 +705,26 @@
+     start_order: int = 0
+     mode: str = "honest"
+     ppl: float = PPL
++    land_frame: Optional[int] = None
+     metadata: Dict[str, object] = field(default_factory=dict)
+ 
+ 
++def is_bolt_mark(m: MarkLayers) -> bool:
++    """True when m is a Bolt track (FX6-1, FX8-5, FX8-6, or carries bolt_lit / bolt_rest layers)."""
++    return (
++        canonical_mark(m.mark) in BOLT_MARKS
++        or m.bolt_lit is not None
++        or m.bolt_rest is not None
++    )
++
++
++def landing_frame_60hz(m: MarkLayers, sim_hz: float = SIM_HZ) -> int:
++    """Simulation frame (60 Hz) on which the mark's shot leaves / lands."""
++    if m.land_frame is not None:
++        return int(m.land_frame)
++    return int(round(float(m.time_to_land) * float(sim_hz)))
++
++
+ def _build_layers_from_mask(
+     mark: str,
+     stage: int,
+@@ -717,7 +757,7 @@
+             harmful=harmful, palette=palette, progress=t,
+             ghost_strength=ghost_strength, lit_strength=lit_strength,
+             time_to_land=time_to_land, start_order=start_order,
+-            mode="card" if not harmful else mode,
++            mode="card" if not harmful else mode, ppl=ppl,
+         )
+ 
+     fp = grow_footprint(card_b, outset_L=outset_L, ppl=ppl, wall_mask=wall_mask)
+@@ -1074,6 +1114,7 @@
+         time_to_land=time_to_land,
+         start_order=start_order,
+         mode="honest",
++        ppl=ppl,
+     )
+ 
+ 
+@@ -1092,6 +1133,7 @@
+     width: int = DARK_PX,
+     pale_width: int = LIGHT_PX,
+     opaque_core: bool = False,
++    wall_mask: Optional[np.ndarray] = None,
+ ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+     """Paint one mark onto floor RGB array. Returns (out_rgb, outer_mask, pale_mask, overflow_px)."""
+     d, p, f_col, k = map(rgb, PALETTES[layers.palette])
+@@ -1111,27 +1153,36 @@
+ 
+     if layers.motion is not None:
+         m = np.uint8(layers.motion > 0)
+-        surround = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
++        c_r = cone_arc_surround_px(layers.ppl)
++        c_k = 2 * c_r + 1
++        surround = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (c_k, c_k))) > 0
+         if layers.palette != "neutral":
+             alpha_blend(out, d if not opaque_core else k, surround & core)
+         alpha_blend(out, p if not opaque_core else rgb("#FFF0F4"), (layers.motion > 0) & core)
+ 
+-    # M1 point 3 + BD7: faint stretch has no dark edge; lit stretch has dark surround in rim colour
+-    # (laid over faint stretch and under lit stretch, strictly inside core).
++    # M1 point 3 + BD7 + P8-E1 + P8-E4: faint stretch has no dark edge; lit stretch has dark surround
++    # in rim colour (laid over faint stretch and under lit stretch, strictly inside core; neutral palette
++    # painted without surround). Raw lit mask is dilated before core clipping so a wall cut gets no cap.
+     if layers.bolt_rest is not None and np.any(layers.bolt_rest):
+         alpha_blend(out, p, np.asarray(layers.bolt_rest, dtype=bool) & core, layers.ghost_strength)
+     if layers.bolt_lit is not None and np.any(layers.bolt_lit):
+-        lit_b = np.asarray(layers.bolt_lit, dtype=bool) & core
++        raw_lit = np.asarray(layers.bolt_lit, dtype=bool)
++        lit_b = raw_lit & core
+         if bolt_lit_surround and layers.palette != "neutral" and np.any(lit_b):
+             sur_r = bolt_lit_surround_px(layers.ppl)
+             ksize = 2 * sur_r + 1
+             ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
+-            sur_b = (cv2.dilate(lit_b.astype(np.uint8), ker) > 0) & ~lit_b & core
++            sur_b = (cv2.dilate(raw_lit.astype(np.uint8), ker) > 0) & ~raw_lit & core
+             alpha_blend(out, d, sur_b)
+         alpha_blend(out, p, lit_b, layers.lit_strength)
+ 
+     alpha_blend(out, d, outer)
+     alpha_blend(out, p, pale)
++    if wall_mask is not None:
++        wm = np.asarray(wall_mask, dtype=bool)
++        out[wm] = floor[wm]
++        outer = outer & ~wm
++        pale = pale & ~wm
+     changed = np.any(out != floor, axis=-1)
+     overflow = int(np.count_nonzero(changed & ~mask))
+     return out, outer, pale, overflow
+@@ -1148,26 +1199,34 @@
+     pale_line_px: int = overlap_pale_line_px,
+     dark_px: int = DARK_PX,
+     wash: Optional[float] = None,
++    tie_paint: str = bolt_tie_paint,
++    wall_mask: Optional[np.ndarray] = None,
+ ) -> Tuple[np.ndarray, Dict[str, int]]:
+-    """M1 point 4 / BD4 (second ruling, 1c): Paint overlapping harmful marks.
++    """M1 point 4 / BD4 (second ruling, 1c) / P8-E3: Paint overlapping harmful marks.
+ 
+-    Default overlap_paint="stacked", wash_cap=2, draw_order="soonest_on_top":
++    Default overlap_paint="stacked", wash_cap=2, draw_order="soonest_on_top", tie_paint="grouped":
+       1. Only harmful marks participate (non-harmful marks paint separately at card size).
+-      2. Sorted by (-time_to_land, start_order): soonest-to-land drawn last (on top); ties keep start_order.
+-      3. Each mark is painted whole (wash, fronts, dark outer line, pale inner line, Bolt track),
+-         except its wash is skipped on pixels where `wash_cap` washes already lie (wash_cap=None = uncapped).
+-      4. Fronts, rims, and Bolt tracks are never counted or capped.
++      2. P8-E3: two or more Bolt tracks landing on the same 60 Hz simulation frame form one group.
++         Against other marks the group stands as one mark at its landing time, and among marks
++         landing on that same frame at the place of its track that began last (max start_order).
++         Only Bolt tracks are grouped; tracks on different frames stay each whole (soonest on top);
++         a cone and a Bolt on the same frame keep BD4 point 2.
++      3. Each tied Bolt group is painted with per-track washes (capped at wash_cap) and rims,
++         then three passes: (1) every track's faint stretch, (2) surround round the union of the
++         group's lit stretches with no surround pixel on any lit stretch of the group, (3) every
++         track's lit stretch.
++      4. P8-E4: if wall_mask is supplied, crop after painting so no dark cap sits at a wall edge.
+ 
+     overlap_paint="union" keeps the withdrawn first-ruling union paint callable for must-fail proofs.
++    tie_paint="per_mark" reproduces 364a16e5 per-mark tie behaviour for side-by-side proofs.
+     """
++    if tie_paint not in ("grouped", "per_mark"):
++        raise ValueError(f"Unknown bolt_tie_paint mode: {tie_paint!r} (expected 'grouped' or 'per_mark')")
++
+     out = np.array(floor, dtype=np.uint8, copy=True)
+     harmful_marks = [m for m in marks if m.harmful]
+     harmless_marks = [m for m in marks if not m.harmful]
+ 
+-    if draw_order == "soonest_on_top":
+-        # Largest time_to_land drawn first; smallest time_to_land drawn last (on top); ties keep start_order.
+-        harmful_marks.sort(key=lambda m: (-float(m.time_to_land), int(m.start_order)))
+-
+     stats: Dict[str, int] = {
+         "dropped_dark_rim_px": 0,
+         "union_px": 0,
+@@ -1175,15 +1234,52 @@
+         "harmless_count": len(harmless_marks),
+         "max_wash_depth": 0,
+         "wash_capped_px": 0,
++        "bolt_tie_groups": 0,
++        "bolt_tie_tracks": 0,
+     }
+ 
+     if harmful_marks and overlap_paint == "stacked":
++        # Partition into paint units: singletons or P8-E3 grouped Bolt ties (same 60 Hz frame).
++        units: List[Tuple[List[MarkLayers], float, int]] = []
++        if tie_paint == "grouped":
++            bolt_buckets: Dict[int, List[MarkLayers]] = {}
++            bolt_order: List[int] = []
++            non_bolts: List[MarkLayers] = []
++            for m in harmful_marks:
++                if is_bolt_mark(m):
++                    fr = landing_frame_60hz(m)
++                    if fr not in bolt_buckets:
++                        bolt_buckets[fr] = []
++                        bolt_order.append(fr)
++                    bolt_buckets[fr].append(m)
++                else:
++                    non_bolts.append(m)
++            for m in non_bolts:
++                units.append(([m], float(m.time_to_land), int(m.start_order)))
++            for fr in bolt_order:
++                grp = bolt_buckets[fr]
++                if len(grp) >= 2:
++                    grp_sorted = sorted(grp, key=lambda x: int(x.start_order))
++                    grp_ttl = min(float(x.time_to_land) for x in grp_sorted)
++                    grp_start = max(int(x.start_order) for x in grp_sorted)
++                    units.append((grp_sorted, grp_ttl, grp_start))
++                else:
++                    m0 = grp[0]
++                    units.append(([m0], float(m0.time_to_land), int(m0.start_order)))
++        else:
++            for m in harmful_marks:
++                units.append(([m], float(m.time_to_land), int(m.start_order)))
++
++        if draw_order == "soonest_on_top":
++            units.sort(key=lambda u: (-u[1], u[2]))
++
+         wash_count = np.zeros(out.shape[:2], dtype=np.uint8)
+         union_fp = np.zeros(out.shape[:2], dtype=bool)
+-        el7 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+-        for m in harmful_marks:
++
++        def _paint_wash_and_rims(m: MarkLayers) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+             d, p, f_col, k = map(rgb, PALETTES[m.palette])
+             fp_b = np.asarray(m.footprint, dtype=bool)
++            nonlocal union_fp
+             union_fp |= fp_b
+             outer, pale, core = _rings(fp_b, dark_px=dark_px, pale_px=LIGHT_PX)
+             wash_w = wash if wash is not None else (0.25 + 0.10 * np.clip(m.progress, 0, 1))
+@@ -1201,26 +1297,75 @@
+                 alpha_blend(out, p, core & (m.markings == 2), 0.85)
+             if m.motion is not None:
+                 mo = np.uint8(m.motion > 0)
+-                sur = cv2.dilate(mo, el7) > 0
++                c_r = cone_arc_surround_px(m.ppl)
++                c_k = 2 * c_r + 1
++                el_c = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (c_k, c_k))
++                sur = cv2.dilate(mo, el_c) > 0
+                 alpha_blend(out, d, sur & core)
+                 alpha_blend(out, p, (m.motion > 0) & core)
+             alpha_blend(out, d, outer)
+             alpha_blend(out, p, pale)
+-            if m.bolt_rest is not None and np.any(m.bolt_rest):
+-                alpha_blend(out, p, np.asarray(m.bolt_rest, dtype=bool) & core, m.ghost_strength)
+-            if m.bolt_lit is not None and np.any(m.bolt_lit):
+-                lit_b = np.asarray(m.bolt_lit, dtype=bool) & core
+-                if bolt_lit_surround and m.palette != "neutral" and np.any(lit_b):
+-                    sur_r = bolt_lit_surround_px(m.ppl)
+-                    ksize = 2 * sur_r + 1
+-                    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
+-                    sur_b = (cv2.dilate(lit_b.astype(np.uint8), ker) > 0) & ~lit_b & core
+-                    alpha_blend(out, d, sur_b)
+-                alpha_blend(out, p, lit_b, m.lit_strength)
++            return d, p, core, fp_b
++
++        for grp, _, _ in units:
++            if len(grp) == 1:
++                m = grp[0]
++                d, p, core, _ = _paint_wash_and_rims(m)
++                if m.bolt_rest is not None and np.any(m.bolt_rest):
++                    alpha_blend(out, p, np.asarray(m.bolt_rest, dtype=bool) & core, m.ghost_strength)
++                if m.bolt_lit is not None and np.any(m.bolt_lit):
++                    raw_lit = np.asarray(m.bolt_lit, dtype=bool)
++                    lit_b = raw_lit & core
++                    if bolt_lit_surround and m.palette != "neutral" and np.any(lit_b):
++                        sur_r = bolt_lit_surround_px(m.ppl)
++                        ksize = 2 * sur_r + 1
++                        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
++                        sur_b = (cv2.dilate(raw_lit.astype(np.uint8), ker) > 0) & ~raw_lit & core
++                        alpha_blend(out, d, sur_b)
++                    alpha_blend(out, p, lit_b, m.lit_strength)
++            else:
++                # P8-E3: tied Bolt group — washes & rims per track, then 3 passes:
++                # (1) every track's faint stretch, (2) surround round union of lit stretches,
++                # (3) every track's lit stretch.
++                stats["bolt_tie_groups"] += 1
++                stats["bolt_tie_tracks"] += len(grp)
++                grp_data = []
++                for m in grp:
++                    d, p, core, _ = _paint_wash_and_rims(m)
++                    grp_data.append((m, d, p, core))
++                # Pass 1: every track's faint stretch, each as alone.
++                for m, _, p, core in grp_data:
++                    if m.bolt_rest is not None and np.any(m.bolt_rest):
++                        alpha_blend(out, p, np.asarray(m.bolt_rest, dtype=bool) & core, m.ghost_strength)
++                # Pass 2: surround round the union of the group's lit stretches; never on any lit stretch.
++                union_raw_lit = np.zeros(out.shape[:2], dtype=bool)
++                union_lit = np.zeros(out.shape[:2], dtype=bool)
++                for m, _, _, core in grp_data:
++                    if m.bolt_lit is not None and np.any(m.bolt_lit):
++                        raw_m = np.asarray(m.bolt_lit, dtype=bool)
++                        union_raw_lit |= raw_m
++                        union_lit |= (raw_m & core)
++                for m, d, _, core in grp_data:
++                    if bolt_lit_surround and m.palette != "neutral" and m.bolt_lit is not None and np.any(m.bolt_lit):
++                        raw_m = np.asarray(m.bolt_lit, dtype=bool)
++                        if np.any(raw_m & core):
++                            sur_r = bolt_lit_surround_px(m.ppl)
++                            ksize = 2 * sur_r + 1
++                            ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
++                            sur_b = (cv2.dilate(raw_m.astype(np.uint8), ker) > 0) & ~union_raw_lit & ~union_lit & core
++                            alpha_blend(out, d, sur_b)
++                # Pass 3: every track's lit stretch, each as alone.
++                for m, _, p, core in grp_data:
++                    if m.bolt_lit is not None and np.any(m.bolt_lit):
++                        lit_b = np.asarray(m.bolt_lit, dtype=bool) & core
++                        alpha_blend(out, p, lit_b, m.lit_strength)
++
+         stats["union_px"] = int(union_fp.sum())
+         stats["max_wash_depth"] = int(wash_count.max())
+ 
+     elif harmful_marks and overlap_paint == "union":
++        if draw_order == "soonest_on_top":
++            harmful_marks.sort(key=lambda m: (-float(m.time_to_land), int(m.start_order)))
+         pal = harmful_marks[0].palette
+         d, p, f_col, k = map(rgb, PALETTES[pal])
+         ring_list = [_rings(np.asarray(m.footprint, dtype=bool), dark_px=dark_px, pale_px=pale_line_px) for m in harmful_marks]
+@@ -1243,18 +1388,21 @@
+                 alpha_blend(out, p, core & (m.markings == 2), 0.85)
+             if m.motion is not None:
+                 mo = np.uint8(m.motion > 0)
+-                sur = cv2.dilate(mo, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) > 0
++                c_r = cone_arc_surround_px(m.ppl)
++                c_k = 2 * c_r + 1
++                sur = cv2.dilate(mo, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (c_k, c_k))) > 0
+                 alpha_blend(out, d, sur & core)
+                 alpha_blend(out, p, (m.motion > 0) & core)
+             if m.bolt_rest is not None and np.any(m.bolt_rest):
+                 alpha_blend(out, p, np.asarray(m.bolt_rest, dtype=bool) & core, m.ghost_strength)
+             if m.bolt_lit is not None and np.any(m.bolt_lit):
+-                lit_b = np.asarray(m.bolt_lit, dtype=bool) & core
++                raw_lit = np.asarray(m.bolt_lit, dtype=bool)
++                lit_b = raw_lit & core
+                 if bolt_lit_surround and pal != "neutral" and np.any(lit_b):
+                     sur_r = bolt_lit_surround_px(m.ppl)
+                     ksize = 2 * sur_r + 1
+                     ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
+-                    sur_b = (cv2.dilate(lit_b.astype(np.uint8), ker) > 0) & ~lit_b & core
++                    sur_b = (cv2.dilate(raw_lit.astype(np.uint8), ker) > 0) & ~raw_lit & core
+                     alpha_blend(out, d, sur_b)
+                 alpha_blend(out, p, lit_b, m.lit_strength)
+ 
+@@ -1277,6 +1425,11 @@
+     for m in harmless_marks:
+         out, _, _, _ = paint_single(out, m, width=dark_px, pale_width=LIGHT_PX)
+ 
++    # P8-E4: crop after painting; a crop edge is never a new border.
++    if wall_mask is not None:
++        wm = np.asarray(wall_mask, dtype=bool)
++        out[wm] = floor[wm]
++
+     return out, stats
+ 
+ 

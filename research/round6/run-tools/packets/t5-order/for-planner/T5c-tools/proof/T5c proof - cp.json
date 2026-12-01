@@ -1,0 +1,50 @@
+{
+ "packet": "FAKE control",
+ "test": "T5c",
+ "readers": [
+  {
+   "form": "form1.txt",
+   "reader": "r1",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "yes",
+   "q1_from_place": 2,
+   "q1_to_place": 4,
+   "q1_moment": "fake late",
+   "q2": "no",
+   "q2_between": null
+  },
+  {
+   "form": "form2.txt",
+   "reader": "r2",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "yes",
+   "q1_from_place": 2,
+   "q1_to_place": 4,
+   "q1_moment": "fake late",
+   "q2": "no",
+   "q2_between": null
+  },
+  {
+   "form": "form3.txt",
+   "reader": "r3",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "no",
+   "q1_from_place": null,
+   "q1_to_place": null,
+   "q1_moment": null,
+   "q2": "no",
+   "q2_between": null
+  }
+ ],
+ "n_forms": 3,
+ "kind": "control",
+ "control_moment": "fake late",
+ "control_place": 2,
+ "named_it": 2,
+ "verdict": "PASS",
+ "step_missing_notes": [],
+ "unreadable": []
+}

@@ -1,0 +1,88 @@
+{
+  "proved_for": "AT1-1 family, regular Hook only, same native far floor; no transfer merely by colour",
+  "roi_xyxy": [
+    864,
+    320,
+    1240,
+    780
+  ],
+  "box_convention": "native x0,y0 inclusive, x1,y1 exclusive",
+  "tolerance_px": 0,
+  "assay": "RGB Gaussian sigma 1.5 px then CIELAB. A candidate has delta a* > +20 and delta b* < -10 against EACH of m8 and m9 independently. No submitted mask used to train or locate the witness window.",
+  "scope": "Lower bound. Identifies colour change in visible far-floor witness, not all low-opacity edges or protected actor/body/weapon pixels. m4/m5 use only proved floor at y>=520 for b, avoiding moving gear/streak.",
+  "controls": [
+    {
+      "path": "r5/clean/AT1-1_m8_t1.webp",
+      "sha256": "614c5deb4b998c839c11af8b14a8e5aa19ecf4908958b4b933051e8b18299dbd"
+    },
+    {
+      "path": "r5/clean/AT1-1_m9_t1.webp",
+      "sha256": "642b887b29b409021531a4e680a030cadff743590a66045ecf4cce9439cda4e4"
+    }
+  ],
+  "known_marked": {
+    "source": "r5/clean/AT1-1_m1_t1.webp",
+    "sha256": "8cfc522994ed224adf6b268d4d76af6794f15dfb19343c72795500979f906160",
+    "detected": [
+      62229,
+      "864,414,1117,752"
+    ],
+    "within_visible_interior_x875_1000_y510_620": 13714,
+    "outside_standard_danger_window": 58293
+  },
+  "held_out_no_mark": {
+    "source": "r5/clean/AT1-1_m7_t1.webp",
+    "sha256": "2f1cd90fa5f7b4e03c9aa0d593b91d61bfd1a9e70e57661d9c9fb7c0c0cb2159",
+    "detected": [
+      0,
+      ""
+    ]
+  },
+  "strip_witnesses": {
+    "AT2-3": {
+      "roi_xyxy": [
+        640,
+        550,
+        940,
+        626
+      ],
+      "positive": {
+        "source": "r5/clean/AT2-3_m1_t1.webp",
+        "sha256": "b7c90aa4b21d36eefdb616d7e1644d5cc2e266e98b0e5685b9386641372fa8ea",
+        "detected": [
+          11632,
+          "640,550,940,591"
+        ],
+        "outside_standard_danger_window": 7718
+      },
+      "held_out_negatives": [
+        {
+          "source": "r5/clean/AT2-3_m7_t1.webp",
+          "sha256": "ffae41e279c2f593c764ded901fa6740f9e1954888718236898a0dc85f3ae5c0",
+          "detected": [
+            0,
+            ""
+          ],
+          "outside_standard_danger_window": 0
+        }
+      ],
+      "tolerance_px": 0,
+      "controls": [
+        {
+          "source": "r5/clean/AT2-3_m8_t1.webp",
+          "sha256": "62ef42233e927a1ba578dad7bcd90ccbeae3c0140e88309b3d72354d82d16c91"
+        },
+        {
+          "source": "r5/clean/AT2-3_m9_t1.webp",
+          "sha256": "6b21fff39fd5b2497dfe78fa55459b29a2f8adf41114f35ae584b7e6ffb29d53"
+        }
+      ],
+      "assay": "Same relative chroma rule as main proof; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only.",
+      "paw_guard": "For m4/m5, require same relative Lab on raw RGB against both controls plus R>=185, R-G>=55 and B-G>=5; bright painted rim on floor only, not shadow."
+    }
+  },
+  "clock_MT": "2026-11-30 15:37:49 MST",
+  "batch": "11",
+  "input_tsv_sha256": "38817c1b763930fb2ba0bc4343bb4a878f9a690b7db1da07f79fff184d138c66",
+  "input_tar_sha256": "b2498d6c3f4d9d30144c2b00a4e0926bdd45bc819c8db1873f1ab51b520af245"
+}

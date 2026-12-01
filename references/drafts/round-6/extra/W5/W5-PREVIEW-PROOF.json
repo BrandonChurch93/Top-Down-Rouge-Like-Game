@@ -1,0 +1,50 @@
+{
+  "tool": "r6/tools/mark_paint7_w5.py",
+  "tool_sha256": "0884a3e6ec11be9034db786a5737d7207ef0c23e574bccdf2bb202cf109dbab4",
+  "sheet": "/dev/shm/pef_w5/Rouge lite Game - Round 7 Mark Preview State R6 First Light and S4 Cross Swoop - 1823x2598.png",
+  "sheet_bytes": 6040521,
+  "sheet_sha256": "2a38bc300aadcadc476a74438a6f7653ea1909c508e6c0dc28ae2714e01c0ae4",
+  "all_pass": true,
+  "checks": [
+    {
+      "id": "W5-SETTINGS",
+      "status": "PASS",
+      "detail": "mark_state=live, dash_L=0.3, gap_L=0.2, close_s=0.15"
+    },
+    {
+      "id": "W5-LIVE-REGRESSION",
+      "status": "PASS",
+      "detail": "live mark diff vs mark_paint7_e3.py = 0 px"
+    },
+    {
+      "id": "W5-NO-WASH-IN-PREVIEW",
+      "status": "PASS",
+      "detail": "core_changed=0 px, overflow=0 px, dash_outer=1584 px, dash_pale=684 px"
+    },
+    {
+      "id": "W5-DASH-ON-EVERY-CORNER",
+      "status": "PASS",
+      "detail": "square corners covered = 4/4"
+    },
+    {
+      "id": "W5-FULL-STRENGTH-OVER-WASH",
+      "status": "PASS",
+      "detail": "preview dash px on S4 live wash: dark=1809 (bad=0), pale=1005 (bad=0)"
+    },
+    {
+      "id": "W5-R6-REFUGE-CLEAR",
+      "status": "PASS",
+      "detail": "R6 central refuge unpainted inner disk (r <= 1.00 L) changed px = 0"
+    },
+    {
+      "id": "W5-MUSTFAIL-NEUTRAL-PREVIEW",
+      "status": "PASS",
+      "detail": "neutral palette preview raised ValueError=True"
+    },
+    {
+      "id": "W5-MUSTFAIL-BAD-STATE",
+      "status": "PASS",
+      "detail": "invalid mark_state raised ValueError=True"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "MEASURED: lossless decode; outside the panel-3 picture and caption region 0 changed pixels.",
+  "tile": "UI86-2",
+  "baseline": "/home/user/.perplexity/attachments/d45f531a78734138b65a9ff6c67bea18/UI86-2_plate1_t2.webp",
+  "baseline_sha256": "bef8b495c7f039c7a751f7a27cc3150a859bb143af50f1e45a53556079e3be59",
+  "baseline_provenance": "Root attachment, as filed; checked full SHA-256 against HEADS-14.json; filed path r6/stage14/UI86-heads/UI86-2_plate1_t2.webp.",
+  "layout_basis": "HEADS-14 stated all panels exact; measured zero decoded changes in rows 74:336 against take 1 rows 37:299. Same t1 panel box, 426x262, and centering with Lanczos contain.",
+  "output": "Rouge lite Game - Round 6 UI86-2_plate1 take 3 - Clean - 1292x336.webp",
+  "output_sha256": "e0f8797f66674b90a6b5a908817d978369969ac2aa06073e120b92b3586d6123",
+  "dimensions": [
+    1292,
+    336
+  ],
+  "panel_1_pixel_changes": 0,
+  "panel_2_pixel_changes": 0,
+  "heading_1_pixel_changes": 0,
+  "heading_2_pixel_changes": 0,
+  "heading_3_first_line_pixel_changes": 0,
+  "outside_allowed_pixel_changes": 0,
+  "panel_3_pixel_changes": 111610,
+  "caption_pixel_changes": 1406,
+  "panel_3_xyxy": [
+    866,
+    74,
+    1292,
+    336
+  ],
+  "caption_xyxy": [
+    866,
+    40,
+    1292,
+    74
+  ],
+  "source": "r6/clean/UI86-3_m6_t2.webp",
+  "source_sha256": "3b1a0e6dfe1a5bad51333d146d0d67fd0be41a8dd4773edac0fa2b13ca75aed3",
+  "source_crop_xyxy": [
+    355,
+    685,
+    675,
+    882
+  ],
+  "source_selection": "STATED: Working pick 109 uses the upright picture for this plate because this tile's own moment 6 take 2 carries a painted lane.",
+  "source_observation": "MEASURED visually: the full upright source contains a pale hound-shaped silhouette right of this crop. It is not in this crop. UNKNOWN: whether the full frame meets the copy-gone line. The crop keeps the entire real hound and its shadow and contains no HUD.",
+  "fit": "Pillow ImageOps.contain LANCZOS; centered on the measured RGB 36,36,33 matte",
+  "previous_caption_phrase": "Full warning",
+  "replacement_caption_phrase": "Full wind-up, no ground mark",
+  "source_lane_read": {
+    "pink_px": 0,
+    "continuous_x_with_2_pink_px": 0,
+    "largest_pink_component": null,
+    "exact_danger_palette": {
+      "CD2449": 0,
+      "E63962": 0
+    }
+  },
+  "static_only": "UNKNOWN: copy and wind-up duration cannot be read from a still."
+}

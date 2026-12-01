@@ -1,0 +1,105 @@
+{
+ "r6_reverse_deep_equal": true,
+ "r5_reverse_deep_equal": true,
+ "r5_labels_equal_pef": true,
+ "r6_pictures_unchanged": true,
+ "r5_pictures_unchanged": true,
+ "r6_picture_strings": 8943,
+ "r5_picture_strings": 5265,
+ "r6_tellKeys_unchanged": true,
+ "r6_label_tiles_in_tellKeys": [],
+ "r5_has_tellKeys": false,
+ "top_line_equals_table_r6": true,
+ "top_line_equals_table_r5": true,
+ "top_line": {
+  "6": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 22 pictures done, 107 left. On this page (Round 6): 22 done, 45 left. Moving preview: 12 of its 12 rows draw no mark, 0 still do.",
+  "5": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 22 pictures done, 107 left. On this page (Round 5): 0 done, 62 left. Moving preview: 12 of its 12 rows draw no mark, 0 still do."
+ },
+ "label_tiles_r6": [
+  "AT93-1",
+  "AT94-4",
+  "AT95-1",
+  "AT96-1",
+  "AT97-1",
+  "AT93-3",
+  "AT113-1",
+  "AT96-3",
+  "AT113-2",
+  "AT113-3",
+  "AT114-2",
+  "AT114-3",
+  "AT115-1",
+  "AT115-2",
+  "UI86-1",
+  "UI86-2",
+  "UI86-3",
+  "UI86-4"
+ ],
+ "label_tiles_r5": [
+  "UI54-1",
+  "UI54-2",
+  "UI54-3",
+  "UI54-4",
+  "AT1-1",
+  "AT1-3",
+  "AT2-3",
+  "AT2-5",
+  "AT3-1",
+  "AT4-1",
+  "AT4-3",
+  "AT5-1",
+  "AT21-1",
+  "AT21-2",
+  "AT21-3",
+  "AT21-4",
+  "AT22-1",
+  "AT22-2",
+  "AT22-4",
+  "AT22-5",
+  "AT23-4",
+  "AT23-5",
+  "AT23-6",
+  "AT24-2"
+ ],
+ "noenemy_tiles_r6": [
+  "FX11-1",
+  "FX11-2",
+  "FX11-3",
+  "FX11-4",
+  "FX11-5",
+  "FX11-6",
+  "FX11-7",
+  "FX11-8",
+  "FX11-9",
+  "FX12-1",
+  "FX12-2",
+  "FX12-3",
+  "FX12-4",
+  "FX12-5",
+  "FX12-6"
+ ],
+ "noenemy_tiles_r5": [
+  "FX8-1",
+  "FX8-2",
+  "FX8-3",
+  "FX8-4",
+  "FX8-5",
+  "FX8-6"
+ ],
+ "changed_rows": 65,
+ "outputs": {
+  "/dev/shm/pab42/data6.d5.proposed.js": {
+   "sha256": "25fd3b58f3939b17e2a148762da31f0ecd993bf36de77f48782204b5f05e26fe",
+   "bytes": 9402551
+  },
+  "/dev/shm/pab42/data5.d5.proposed.js": {
+   "sha256": "8278f4a512f3af2516797a0e66ef523193cd852daec71c0b49f56d3a309babbc",
+   "bytes": 3227760
+  }
+ },
+ "patched": {
+  "app6.patched.js": "3afc3660fac5a19ff27e25209e87a19cb67addf5108dcf3ec53e33c15c61ae98",
+  "app5.patched.js": "6e604a2987456c7e5ed89098fa6e814d9fb69918e833df793342367c4b059364"
+ },
+ "only_families": false
+}

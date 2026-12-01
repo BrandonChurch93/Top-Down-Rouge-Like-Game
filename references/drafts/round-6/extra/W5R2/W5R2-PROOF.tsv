@@ -1,0 +1,29 @@
+line	kind	case	status	detail
+1	check	live_parity_vs_e3	PASS	42 cases across both scales, diff_px=0
+2	check	dash_gap_pm20_ppl_96.40	PASS	runs=802, outside=0, dash=[0.2558,0.3521]L, gap=[0.1763,0.2347]L
+3	check	all_corners_ppl_96.40	PASS	28/28 corners painted (incl 10deg + 8.5deg bevels), missed=[]
+4	check	hollow_tick_arm0.25_ppl_96.40	PASS	painted=371px, enclosed_floor=62px
+4	check	hollow_tick_arm0.3_ppl_96.40	PASS	painted=459px, enclosed_floor=150px
+4	check	no_bridges_no_wash_exact_rgb_ppl_96.40	PASS	bridged=[], core_wash_px=0, bad_rgb_shapes=0
+2	check	dash_gap_pm20_ppl_32.13	PASS	runs=798, outside=0, dash=[0.2490,0.3552]L, gap=[0.1632,0.2318]L
+3	check	all_corners_ppl_32.13	PASS	28/28 corners painted (incl 10deg + 8.5deg bevels), missed=[]
+4	check	hollow_tick_arm0.25_ppl_32.13	PASS	painted=108px, enclosed_floor=84px
+4	check	hollow_tick_arm0.3_ppl_32.13	PASS	painted=108px, enclosed_floor=84px
+4	check	no_bridges_no_wash_exact_rgb_ppl_32.13	PASS	bridged=[], core_wash_px=0, bad_rgb_shapes=0
+2	must-fail	must_fail_hbb_0.47L_gap	PASS	caught 18 out-of-band gaps
+2	must-fail	must_fail_maker_0.12L_dash	PASS	caught 44 out-of-band dashes
+3	must-fail	must_fail_blank_corner_refused	PASS	phase-shifted blank corner raised ValueError
+4	must-fail	must_fail_solid_tick_0_enclosed	PASS	solid tick enclosed_floor=0px (caught as non-hollow)
+5	check	full_strength_over_live_wash_ppl_96.40	PASS	mismatched_px=0 across 3 danger palettes
+5	check	full_strength_over_live_wash_ppl_32.13	PASS	mismatched_px=0 across 3 danger palettes
+6	check	closing_0_005_010_015_ppl_96.40	PASS	px=[8800, 10974, 12988, 15040], diff_vs_live_edge_at_0.15s=0, wider=0, brighter=0
+6	check	closing_0_005_010_015_ppl_32.13	PASS	px=[2830, 3390, 4306, 4848], diff_vs_live_edge_at_0.15s=0, wider=0, brighter=0
+6	must-fail	must_fail_negative_time_refused	PASS	time_since_strike_s=-0.01 raised ValueError
+9	must-fail	must_refuse_neutral_single	PASS	WD2a: preview state must use danger_mark_palette, not 'neutral'
+9	must-fail	must_refuse_neutral_overlap	PASS	WD2a: preview state must use danger_mark_palette, not 'neutral'
+9	must-fail	must_refuse_opaque_core_single	PASS	WD2a: preview state forbids wash/core fill (opaque_core=True, preview_wash_alpha=0.0, progress=0.0)
+9	must-fail	must_refuse_wash_overlap_preview_only	PASS	WD2a: preview-only paint_overlap forbids explicit wash=1.0
+9	must-fail	must_refuse_progress_gt_0	PASS	WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.0, progress=0.5)
+9	must-fail	must_refuse_preview_wash_alpha_gt_0	PASS	WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.25, progress=0.0)
+9	must-fail	must_refuse_live_motion_on_preview	PASS	WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.0, progress=0.5)
+9	must-fail	must_refuse_blank_corner_phase_shift	PASS	WD2a: preview corner missing dash (5 uncovered corner(s))

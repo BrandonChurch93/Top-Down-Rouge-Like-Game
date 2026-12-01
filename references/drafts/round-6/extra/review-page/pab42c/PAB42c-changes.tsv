@@ -1,0 +1,20 @@
+page	tile	field	old_text	new_text
+6	UI86-1	extra[3].evidenceOnly (added)		true
+6	UI86-2	extra[3].evidenceOnly (added)		true
+6	UI86-3	extra[3].evidenceOnly (added)		true
+6	UI86-4	extra[3].evidenceOnly (added)		true
+6	AT183-1	tellKeys orderReadings.results[-1].source (added)		T5c forms and scores: r6/packets/t5c/ (scored by root, and again by painter_ab in r6/kit/out/pab43/PAB43-T5c-SCORE.md)
+6	AT184-1	tellKeys orderReadings.results[-1].source (added)		T5c forms and scores: r6/packets/t5c/ (scored by root, and again by painter_ab in r6/kit/out/pab43/PAB43-T5c-SCORE.md)
+6	AT185-1	tellKeys orderReadings.results[-1].source (added)		T5c forms and scores: r6/packets/t5c/ (scored by root, and again by painter_ab in r6/kit/out/pab43/PAB43-T5c-SCORE.md)
+6	AT184-1	tellKeys faceLines note (reworded)	T5c: three blind readers saw the javelin head red on W1 and W2 and blue on AT22-5 m1. By count the head is crimson on W1 and W2 and ice-blue on the kept m1 and m2. The card (TK12) asks for the crimson head of EN18-4 and for the kept m1 and m2 to be recoloured by code; that recolour is not on the page yet.	T5c: three blind readers saw the javelin head red on W1 and W2 and blue on AT22-5 m1. By count the head is crimson on W1 and W2; ice-blue on the kept m1; on the kept m2 too few blue pixels to say (4 px). The card (TK12) asks for the crimson head of EN18-4 and for the kept m1 and m2 to be recoloured by code; that recolour is not on the page yet.
+6	(app.js)	groundLine preview clause	' left. Moving preview: ' + v.done + ' of its ' + (v.done + v.left) + ' rows draw no mark, ' + v.left + ' still do.';	"' left. Moving preview: ' + (v.left === 0 ? 'the mark being removed is no longer drawn on any of its ' + (v.done + v.left) +
+      ' listed clip rows; 0 left.' : 'the mark being removed is no longer drawn on ' + v.done + ' of its ' + (v.done + v.left) +
+      ' listed clip rows; ' + v.left + ' left.') + ' Marks that stay under the ruling (elites, bosses, lords, Shatter Shards) are still drawn.';"
+6	(app.js)	order row source	"        item.append(make('strong', 'order-set', entry.set), ': ', make('span', 'order-result', entry.result));
+"	"        item.append(make('strong', 'order-set', entry.set), ': ', make('span', 'order-result', entry.result));
+        if (entry.source) item.append(make('span', 'order-source', ' Source: ' + entry.source));
+"
+6	(app.js)	order footer	"      body.append(orders, make('p', 'order-file', t.orderReadings.file));
+"	"      const ownSource = t.orderReadings.results.some(e => e.source);
+      body.append(orders, make('p', 'order-file', (ownSource ? 'Source of the rows without their own: ' : '') + t.orderReadings.file));
+"

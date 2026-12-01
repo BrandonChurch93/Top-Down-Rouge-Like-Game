@@ -1,0 +1,94 @@
+{
+  "tile": "AT168-2",
+  "plate": "plate 1",
+  "take_id": "AT168-2_plate1_t1_M4_t1",
+  "file": "/dev/shm/pef_m4/AT168-2_plate1_t1_M4_t1.webp",
+  "file_sha256": "672137a0d3663f3136b5c55b8c3bad156a5e6ce716601c5d34e5777978e93dbd",
+  "file_bytes": 1155628,
+  "sheet": "/dev/shm/pef_m4/Rouge lite Game - Round 6 AT168-2 Plate 1 M4 Bolt Wall Landed E3 and New - 4154x1854.png",
+  "sheet_sha256": "17850775463f050cb4c19f3478bcb0b5594f07673e24fdf32f1e4a9bf9743c8e",
+  "sheet_bytes": 7203115,
+  "tool": "r6/tools/mark_paint7_e3.py",
+  "tool_sha256": "27db28c6edf67fdd583373efcd9870908e93903e8470dcd55b6f418626cef62d",
+  "settings": {
+    "bolt_tie_paint": "grouped",
+    "bolt_track_ghost_strength_LA6": 0.5,
+    "bolt_lit_surround_L": 0.025,
+    "mark_paint_outset_L": 0.47,
+    "scale_px_per_L": 80.0,
+    "squash": 1.0,
+    "arena_radius_L": 6.0
+  },
+  "loop_choice": "odd (gap to bow's left, upper side -32.73 deg to -43.64 deg)",
+  "loop_reason": "No rider is painted on the clean plate (AT168-2_bolt_wall.py: 'the rider is not pictured'); odd loop (loop 1) chosen as default per WD4 point 3 with slot 6 aimed along the bow's 0 deg facing line.",
+  "fault": "NO_PAINTED_RIDER: Clean plate AT168-2_plate1 has no painted rider body (only EN124-2_t2.webp); cannot show the rider riding toward the gap without a drawn plate ordered by Project Planner.",
+  "slot_angles_deg_all_12": {
+    "slot_1": 54.5455,
+    "slot_2": 43.6364,
+    "slot_3": 32.7273,
+    "slot_4": 21.8182,
+    "slot_5": 10.9091,
+    "slot_6": 0.0,
+    "slot_7": -10.9091,
+    "slot_8": -21.8182,
+    "slot_9": -32.7273,
+    "slot_10": -43.6364,
+    "slot_11": -54.5455,
+    "slot_12": -65.4545
+  },
+  "filled_slot_angles_deg_10": {
+    "slot_1": 54.5455,
+    "slot_2": 43.6364,
+    "slot_3": 32.7273,
+    "slot_4": 21.8182,
+    "slot_5": 10.9091,
+    "slot_6": 0.0,
+    "slot_7": -10.9091,
+    "slot_8": -21.8182,
+    "slot_11": -54.5455,
+    "slot_12": -65.4545
+  },
+  "empty_slots": [
+    9,
+    10
+  ],
+  "gap_measurements": {
+    "nominal_4_5L": {
+      "rider_distance_L": 4.5,
+      "card_edge_clear_gap_L": 2.2856,
+      "painted_edge_clear_gap_px": 112.0,
+      "painted_edge_clear_gap_L": 1.4,
+      "ride_to_counted_gap_L": 2.2682,
+      "meets_2_1L_card_rule": true,
+      "meets_1_16L_painted_clear_rule": true
+    },
+    "plate_5_25L": {
+      "rider_distance_L": 5.25,
+      "card_edge_clear_gap_L": 2.7082,
+      "painted_edge_clear_gap_px": 147.25,
+      "painted_edge_clear_gap_L": 1.8406,
+      "ride_to_counted_gap_L": 2.5467,
+      "meets_2_1L_card_rule": true,
+      "meets_1_16L_painted_clear_rule": true
+    }
+  },
+  "rider_distance_from_bow_L": "UNKNOWN on clean plate (no painted rider); measured at WD4 nominal 4.50 L and prior plate 5.25 L",
+  "visible_lit_px_darkened": 0,
+  "px_changed_outside_footprints_vs_clean_plate": 0,
+  "caption_corrections": {
+    "moment_1_name_old": "Tell: Ten locked rays, two gaps",
+    "moment_1_name_new": "Tell: Ten locked rays, one gap of two neighbouring slots",
+    "plate_note_old": "Mark projected onto the plate's ground: px per L 80, squash 1. Entry sets 480 px/6 L from the shared bow muzzle/ring centre and body 1.85 L. Two disjoint open slots at the 5.25 L rider range; rays never extend outside the arena.",
+    "plate_note_new": "Mark projected onto the plate's ground: px per L 80, squash 1. Entry sets 480 px/6 L from the shared bow muzzle/ring centre and body 1.85 L. One gap of two neighbouring empty slots (slots 9 and 10, odd loop, bow's left), two lines over from slot 6 (aimed along the bow's 0 deg line; rider not pictured); card gap 2.29 L (1.40 L unpainted) at 4.5 L and 2.71 L (1.84 L unpainted) at 5.25 L; rays clipped at the 6 L ring wall."
+  },
+  "stats": {
+    "dropped_dark_rim_px": 0,
+    "union_px": 260850,
+    "harmful_count": 10,
+    "harmless_count": 0,
+    "max_wash_depth": 10,
+    "wash_capped_px": 72600,
+    "bolt_tie_groups": 1,
+    "bolt_tie_tracks": 10
+  }
+}

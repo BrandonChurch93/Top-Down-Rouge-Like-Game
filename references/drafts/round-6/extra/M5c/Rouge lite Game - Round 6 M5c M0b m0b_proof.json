@@ -1,0 +1,319 @@
+{
+  "task": "PEF-M0b",
+  "timestamp_mt": "2026-11-30 15:56:46 MST",
+  "caption_line": "no ground mark in the game",
+  "plates": [
+    {
+      "id": "AT94-4_plate1_t2",
+      "script_of_record": "r6/code/takeover_strip_knight_c.py",
+      "input": "r5/clean/AT2-5_m4_t1.webp",
+      "old_plate": "r6/clean/AT94-4_plate1_t2.webp",
+      "out_file": "r6/out/m5c/M0b_no_mark_regulars/AT94-4_plate1_t2_M0.webp",
+      "out_bytes": 630976,
+      "out_sha256": "b98c14dadc6b9ad66f3bd90a810486c57f17c0264fc899862a574614c2930e08",
+      "out_codec": "VP8L",
+      "size": [
+        1227,
+        667
+      ],
+      "caption": "no ground mark in the game",
+      "dropped_mark": "regular cone fan (Back Kick, S1..S3)",
+      "kept_marks": "none",
+      "dropped_footprint_px": 39117,
+      "gate": {
+        "kind": "registered_strip_moment_gate",
+        "strip": "AT2-5",
+        "input_file": "r5/clean/AT2-5_m4_t1.webp",
+        "crop_box": [
+          965,
+          637,
+          1575,
+          930
+        ],
+        "ref_markless_moment": "r5/clean/AT2-5_m8_t1.webp",
+        "ctrl_zero_moment": "r5/clean/AT2-5_m9_t1.webp",
+        "ctrl_marked_moment": "r5/clean/AT2-5_m3_t1.webp",
+        "input_shift_px": [
+          0.168,
+          -0.161
+        ],
+        "input_crop_wash_px": 0,
+        "input_full_frame_wash_px": 60678,
+        "ctrl_zero_crop_wash_px": 0,
+        "ctrl_marked_px": 135358,
+        "ctrl_marked_scope": "full_frame",
+        "bare_pass": true
+      },
+      "checks": {
+        "check1_outside_equal_old": {
+          "new_vs_old_lossless_outside_diff_px": 0,
+          "ctrl_old_inside_footprint_diff_px": 39117,
+          "old_clean_webp_codec": "VP8",
+          "new_vs_old_clean_webp_outside_diff_px": 754287,
+          "new_vs_old_clean_webp_outside_mean_abs": 2.112,
+          "pass": true
+        },
+        "check2_inside_equal_nomark": {
+          "new_vs_nomark_inside_diff_px": 0,
+          "ctrl_old_vs_nomark_inside_diff_px": 39117,
+          "pass": true
+        },
+        "check3_no_dropped_edge_colours": {
+          "new_edge_px": {
+            "rim_240812_w6": 0,
+            "pale_FF9EB5_w10": 0,
+            "total": 0
+          },
+          "ctrl_old_edge_px": {
+            "rim_240812_w6": 21720,
+            "pale_FF9EB5_w10": 8169,
+            "total": 29889
+          },
+          "pass": true
+        },
+        "check4_kept_marks_equal_old": {
+          "applicable": false,
+          "note": "No kept ground mark on this plate; full board frame outside dropped mark verified by check 1.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "bin": "passed"
+    },
+    {
+      "id": "AT95-1_plate1_t2",
+      "script_of_record": "r6/code/takeover_strip_knight.py",
+      "input": "r5/clean/AT3-1_m7_t1.webp",
+      "old_plate": "r6/clean/AT95-1_plate1_t2.webp",
+      "out_file": "r6/out/m5c/M0b_no_mark_regulars/AT95-1_plate1_t2_M0.webp",
+      "out_bytes": 465104,
+      "out_sha256": "bfa5ea0b38a344b80182979aa2de82e9d04875fdb44c9b159a380de42cb15083",
+      "out_codec": "VP8L",
+      "size": [
+        2080,
+        428
+      ],
+      "caption": "no ground mark in the game",
+      "dropped_mark": "regular cone fan (Shield Shove, frames 1..3)",
+      "kept_marks": "none",
+      "dropped_footprint_px": 138459,
+      "gate": {
+        "kind": "registered_strip_moment_gate",
+        "strip": "AT3-1",
+        "input_file": "r5/clean/AT3-1_m7_t1.webp",
+        "crop_box": [
+          985,
+          367,
+          1505,
+          795
+        ],
+        "ref_markless_moment": "r5/clean/AT3-1_m8_t1.webp",
+        "ctrl_zero_moment": "r5/clean/AT3-1_m9_t1.webp",
+        "ctrl_marked_moment": "r5/clean/AT3-1_m3_t1.webp",
+        "input_shift_px": [
+          -0.045,
+          -0.152
+        ],
+        "input_crop_wash_px": 0,
+        "input_full_frame_wash_px": 919,
+        "ctrl_zero_crop_wash_px": 0,
+        "ctrl_marked_px": 77395,
+        "ctrl_marked_scope": "crop_box",
+        "bare_pass": true
+      },
+      "checks": {
+        "check1_outside_equal_old": {
+          "new_vs_old_lossless_outside_diff_px": 0,
+          "ctrl_old_inside_footprint_diff_px": 138459,
+          "old_clean_webp_codec": "VP8L",
+          "new_vs_old_clean_webp_outside_diff_px": 0,
+          "new_vs_old_clean_webp_outside_mean_abs": 0.0,
+          "pass": true
+        },
+        "check2_inside_equal_nomark": {
+          "new_vs_nomark_inside_diff_px": 0,
+          "ctrl_old_vs_nomark_inside_diff_px": 138459,
+          "pass": true
+        },
+        "check3_no_dropped_edge_colours": {
+          "new_edge_px": {
+            "rim_240812_w6": 0,
+            "pale_FF9EB5_w10": 0,
+            "total": 0
+          },
+          "ctrl_old_edge_px": {
+            "rim_240812_w6": 60351,
+            "pale_FF9EB5_w10": 23088,
+            "total": 83439
+          },
+          "pass": true
+        },
+        "check4_kept_marks_equal_old": {
+          "applicable": false,
+          "note": "No kept ground mark on this plate; full board frame outside dropped mark verified by check 1.",
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "bin": "passed"
+    },
+    {
+      "id": "AT114-3_plate1_t1",
+      "script_of_record": "r6/code/AT114-3_plate.py",
+      "input": "r3/refs/LA5_pick.jpg",
+      "old_plate": "r6/clean/AT114-3_plate1_t1.webp",
+      "out_file": "r6/out/m5c/M0b_no_mark_regulars/AT114-3_plate1_t1_M0.webp",
+      "out_bytes": 2130536,
+      "out_sha256": "3997440bd8b2a4c68cdfeabe7583cf8349739811e6b58bfc50345827f2dc8f7b",
+      "out_codec": "VP8L",
+      "size": [
+        1672,
+        941
+      ],
+      "caption": "no ground mark in the game",
+      "dropped_mark": "parent Single Bolt line (5.00 L x 0.22 L, 0 deg)",
+      "kept_marks": "three Shatter Shard Bolt lines (-35, 0, +35 deg, 2.30 L x 0.18 L from STOP) + EN18-4 body",
+      "dropped_footprint_px": 10980,
+      "gate": {
+        "kind": "clean_floor_bare_gate",
+        "input_file": "r3/refs/LA5_pick.jpg",
+        "input_edge_px_in_footprint": {
+          "rim_240812_w6": 0,
+          "pale_FF9EB5_w10": 0,
+          "total": 0
+        },
+        "ctrl_zero_self_diff_px": 0,
+        "ctrl_marked_old_plate_edge_px": {
+          "rim_240812_w6": 5857,
+          "pale_FF9EB5_w10": 2924,
+          "total": 8781
+        },
+        "bare_pass": true
+      },
+      "checks": {
+        "check1_outside_equal_old": {
+          "new_vs_old_lossless_outside_diff_px": 0,
+          "ctrl_old_inside_footprint_diff_px": 10633,
+          "old_clean_webp_codec": "VP8",
+          "new_vs_old_clean_webp_outside_diff_px": 1548250,
+          "new_vs_old_clean_webp_outside_mean_abs": 1.746,
+          "pass": true
+        },
+        "check2_inside_equal_nomark": {
+          "new_vs_nomark_inside_diff_px": 0,
+          "ctrl_old_vs_nomark_inside_diff_px": 10633,
+          "pass": true
+        },
+        "check3_no_dropped_edge_colours": {
+          "new_edge_px": {
+            "rim_240812_w6": 0,
+            "pale_FF9EB5_w10": 0,
+            "total": 0
+          },
+          "ctrl_old_edge_px": {
+            "rim_240812_w6": 5857,
+            "pale_FF9EB5_w10": 2924,
+            "total": 8781
+          },
+          "pass": true
+        },
+        "check4_kept_marks_equal_old": {
+          "applicable": true,
+          "kept_mask_px": 11834,
+          "new_vs_old_kept_diff_px": 0,
+          "ctrl_without_kept_diff_px": 11834,
+          "pass": true,
+          "shard_parent_stop_junction_overlap_px": 334
+        },
+        "all_pass": true
+      },
+      "bin": "passed"
+    },
+    {
+      "id": "AT115-1_plate1_t1",
+      "script_of_record": "r6/code/AT115-1_plate.py",
+      "input": "references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png",
+      "old_plate": "r6/clean/AT115-1_plate1_t1.webp",
+      "out_file": "r6/out/m5c/M0b_no_mark_regulars/AT115-1_plate1_t1_M0.webp",
+      "out_bytes": 794972,
+      "out_sha256": "c14e1edf1a23b9f83c3dc540cec496e0ee4719d6321107600c8115093046f8af",
+      "out_codec": "VP8L",
+      "size": [
+        900,
+        560
+      ],
+      "caption": "no ground mark in the game",
+      "dropped_mark": "regular Single Bolt line (5.00 L x 0.22 L, 15 deg, progress 0.5 + tip tick)",
+      "kept_marks": "Will-o'-Wisp body with Glamour lantern glow (EN30-4/m1.png)",
+      "dropped_footprint_px": 10220,
+      "gate": {
+        "kind": "clean_floor_bare_gate",
+        "input_file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 LA7 - Clean - 1672x941.png",
+        "input_edge_px_in_footprint": {
+          "rim_240812_w6": 0,
+          "pale_FF9EB5_w10": 0,
+          "total": 0
+        },
+        "ctrl_zero_self_diff_px": 0,
+        "ctrl_marked_old_plate_edge_px": {
+          "rim_240812_w6": 5559,
+          "pale_FF9EB5_w10": 2792,
+          "total": 8351
+        },
+        "bare_pass": true
+      },
+      "checks": {
+        "check1_outside_equal_old": {
+          "new_vs_old_lossless_outside_diff_px": 0,
+          "ctrl_old_inside_footprint_diff_px": 10185,
+          "old_clean_webp_codec": "VP8",
+          "new_vs_old_clean_webp_outside_diff_px": 492302,
+          "new_vs_old_clean_webp_outside_mean_abs": 2.612,
+          "pass": true
+        },
+        "check2_inside_equal_nomark": {
+          "new_vs_nomark_inside_diff_px": 0,
+          "ctrl_old_vs_nomark_inside_diff_px": 10185,
+          "pass": true
+        },
+        "check3_no_dropped_edge_colours": {
+          "new_edge_px": {
+            "rim_240812_w6": 0,
+            "pale_FF9EB5_w10": 0,
+            "total": 0
+          },
+          "ctrl_old_edge_px": {
+            "rim_240812_w6": 5559,
+            "pale_FF9EB5_w10": 2792,
+            "total": 8351
+          },
+          "pass": true
+        },
+        "check4_kept_marks_equal_old": {
+          "applicable": true,
+          "kept_mask_px": 1118,
+          "new_vs_old_kept_diff_px": 0,
+          "ctrl_without_kept_diff_px": 1070,
+          "pass": true
+        },
+        "all_pass": true
+      },
+      "bin": "passed"
+    }
+  ],
+  "sheet": {
+    "file": "r6/out/m5c/M0b_no_mark_regulars/Rouge lite Game - Round 6 Four Coded Plates Without The Regular's Ground Mark Before And After Sheet Nov 30 - 1418x1544.jpg",
+    "size": [
+      1418,
+      1544
+    ],
+    "bytes": 571583,
+    "quality": 82,
+    "sha256": "aa2a587e966e2bd2bbfa704d593bda8d09a8646685838a1de5928e292aa121b6"
+  },
+  "summary": {
+    "passed": 4,
+    "fault": 0,
+    "not_judged": 0
+  }
+}

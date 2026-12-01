@@ -1,0 +1,5 @@
+clock MT	id	line	bin	reading
+15:45:07 MST	AT61-1_m1_t2	i	not judged	MEASURED: marked parent 11 relative-chroma pixels in verified common-floor patches; 24,007 in separate absolute-chroma check, m4 clean by eye in these patches and 0 in absolute check. Output 0 residuals inside and outside supplied footprint there (41,289 inside / 154,711 outside examined). UNKNOWN full counts, including where m4 actor covers part of old cone.
+15:45:07 MST	AT61-1_m1_t2	ii	passed	MEASURED: 292,626 changed RGB pixels total; 0 outside delivered paint mask.
+15:45:07 MST	AT61-1_m1_t2	iii	fault	MEASURED: at least 406 changes in unequivocal body/gear interiors: front toe 117 [179,585,225,606); rear toe 177 [443,573,479,584); lantern 112 [526,518,568,576). Maker matte contains 0 changed pixels because it misses these pixels. UNKNOWN full body count.
+15:45:07 MST	AT61-1_m1_t2	iv	passed	MEASURED visual at 100% and 200%: stone joints continue across inspected diagonal edges and tip; no definite floor smear or repeated tile motif seen there. Boot/lantern contact fault is established separately by direct RGB.

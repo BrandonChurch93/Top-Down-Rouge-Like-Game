@@ -1,0 +1,6 @@
+live.csv rows 34944 | touch onsets 180 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 360 | proved True
+cand.csv rows 34944 | touch onsets 180 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 360 | proved True
+candB.csv rows 34944 | touch onsets 180 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 360 | proved True
+live_tk.csv rows 4710 | touch onsets 18 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 36 | proved True
+cand_tk.csv rows 4710 | touch onsets 18 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 36 | proved True
+candB_tk.csv rows 4710 | touch onsets 18 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 36 | proved True

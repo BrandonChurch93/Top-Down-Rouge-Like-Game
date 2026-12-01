@@ -1,0 +1,93 @@
+{
+ "packet": "Blind Line Packet CC",
+ "line": "AT183-1 Change 2",
+ "test": "T5c",
+ "canvas": [
+  3264,
+  583
+ ],
+ "cell": [
+  816,
+  473
+ ],
+ "grey": 128,
+ "places": [
+  {
+   "place": 1,
+   "moment": "AT1-3 m1",
+   "src": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT1-3_m1 - Clean - 1672x941.webp",
+   "src_sha256": "a41df84d516f7dfb2256061ee9440a5424506b93abae68de890e30f3254b6477",
+   "mask": "r6/packets/t5c/masks/AT1-3_m1_t5c2.png",
+   "mask_sha256": "08a4ba33a3e26c3cb4a1a008c87773a672108cc5c7e76d7eb18e0c5bd7a9f62e",
+   "new_cut": true,
+   "box_on_picture": [
+    364,
+    220,
+    1003,
+    608
+   ],
+   "body_px": 88767,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 2,
+   "moment": "AT183-1 S2",
+   "src": "r6/tk/in/AT183-1/hba/at183/takes/AT183-1_S2_t1.png",
+   "src_sha256": "937662f76298aa7c4114ac0191cdd50e7004bc523c8fef68dfcd126426d69bc4",
+   "mask": "r6/packets/t5c/masks/AT183-1_S2_t5c2.png",
+   "mask_sha256": "630f932271d41f29fd3c258fcd38e5276af6e9cc818f8293f88a6dbfd43eaaf1",
+   "new_cut": true,
+   "box_on_picture": [
+    357,
+    215,
+    1093,
+    608
+   ],
+   "body_px": 87611,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 3,
+   "moment": "AT183-1 S3",
+   "src": "r6/tk/in/AT183-1/hba/at183/takes/AT183-1_S3_t1.png",
+   "src_sha256": "fb5da0f76ff9f370c27352115ff79f61ba8193bd02883f89cde8595c201e3ceb",
+   "mask": "r6/packets/t5c/masks/AT183-1_S3_t5c2.png",
+   "mask_sha256": "d96e8599c5eaa52a619b0394e6cce469baf8a1c8ed41a4e4923f1963ddd12035",
+   "new_cut": true,
+   "box_on_picture": [
+    353,
+    224,
+    808,
+    608
+   ],
+   "body_px": 86478,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 4,
+   "moment": "AT1-3 m2",
+   "src": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT1-3_m2 - Clean - 1672x941.webp",
+   "src_sha256": "0c9eabb2db776ad66f940de3b1b4dcb7e11277dc801060c28f0329d6fbb0c14f",
+   "mask": "r6/packets/t5c/masks/AT1-3_m2_t5c.png",
+   "mask_sha256": "1aaf7246eb337751322808c58747a0a3cf93fbd9dfc7945c06812b7a5fe22c46",
+   "new_cut": true,
+   "box_on_picture": [
+    380,
+    271,
+    979,
+    608
+   ],
+   "body_px": 83337,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  }
+ ],
+ "control": null,
+ "strip": "Blind Line Packet CC - Strip - 3264x583.png",
+ "strip_sha256": "fcbae8a7a34cd086dfb836b5abcaf9f6887d0b4a59eb5a73ef4e429e7e9ad5e0",
+ "QUESTION.txt_sha256": "7b7a5bfaf8aa6e2e16b5f072ce66f752a397f5560e92901fa8bc77b50d64e460",
+ "ANSWER-FORM.txt_sha256": "47cc7558d42c7eb2da5d5587060781f4df8514ea478e190d4923e6e8209c2bdf"
+}

@@ -1,0 +1,40 @@
+{
+  "roi_xyxy": [
+    300,
+    245,
+    850,
+    770
+  ],
+  "positive": {
+    "source": "r5/clean/AT2-5_m1_t1.webp",
+    "sha256": "55e2311a53c9d03714a7bcd613c7b607f803b0e496daee10952fa08fea00b883",
+    "detected": [
+      139379,
+      "406,291,850,767"
+    ],
+    "outside_standard_danger_window": 130590
+  },
+  "held_out_negatives": [
+    {
+      "source": "r5/clean/AT2-5_m7_t1.webp",
+      "sha256": "fd9f88d3891e432e91e563e34a6acb2434737ce56f7c4077611ae1ffbab7afe7",
+      "detected": [
+        0,
+        ""
+      ],
+      "outside_standard_danger_window": 0
+    }
+  ],
+  "tolerance_px": 0,
+  "controls": [
+    {
+      "source": "r5/clean/AT2-5_m8_t1.webp",
+      "sha256": "de6cd6f60e0949fe21a202e1fb6035a1aa7f35b64430d1b5f0b4d61f744ac05b"
+    },
+    {
+      "source": "r5/clean/AT2-5_m9_t1.webp",
+      "sha256": "6b5e2b7b961cf7437518547d9e8063b61ec7f3bec31c51381ff7afdd48925473"
+    }
+  ],
+  "assay": "Same relative chroma rule as main proof; x coordinates unchanged, arrays trimmed at x=1660 away from assay and count regions. Measured lower bound in same-strip verified floor only."
+}

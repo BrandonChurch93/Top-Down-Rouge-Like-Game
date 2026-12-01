@@ -1,0 +1,32 @@
+--- a/rr5-deploy/app.js
++++ b/rr5-deploy/app.js
+@@ -376,6 +376,7 @@
+     }
+     if (t.review === 'fault' || t.fault) add('fault', 'Fault: ', t.fault || 'see the large view');
+     if (t.flag) add('flag', 'Flag: ', t.flag);
++    if (t.marksWho) add('nt', '', t.marksWho);
+     if (t.note) add('nt', 'Note: ', t.note);
+     if (t.byCode) add('bc', 'By code: ', t.byCode);
+     if (full && t.words) add('nt', 'Words on it: ', wordsText(t.words));
+@@ -953,12 +954,21 @@
+   }
+ 
+   // ---------------------------------------------------------------- top status
++  function groundLine(g) {
++    var s = g.stills || {}, all = { done: 0, left: 0 }, own = s[g.page] || { done: 0, left: 0 }, v = g.preview || { done: 0, left: 0 };
++    Object.keys(s).forEach(function (r) { all.done += s[r].done; all.left += s[r].left; });
++    return g.lead + ': ' + all.done + (all.done === 1 ? ' picture' : ' pictures') + ' done, ' + all.left + ' left. On this page (Round ' + g.page + '): ' +
++      own.done + ' done, ' + own.left + ' left. Moving preview: ' + (v.left === 0 ? 'the mark being removed is no longer drawn on any of its ' + (v.done + v.left) +
++      ' listed clip rows; 0 left.' : 'the mark being removed is no longer drawn on ' + v.done + ' of its ' + (v.done + v.left) +
++      ' listed clip rows; ' + v.left + ' left.') + " Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.";
++  }
+   function renderStatus() {
+     var st = $('status');
+     st.textContent = '';
+     if (R4 || R5) st.appendChild(el('div', 'line keep', 'Marks and notes last only while this page is open. Press Gather marked before you close or reload it.'));
+     if (R5) renderStatus5(st);
+     else if (pageA() && S.r5) renderStatus5link(st);
++    if (R5 && R5.groundMarks) st.appendChild(el('div', 'line ground-marks', groundLine(R5.groundMarks)));
+     if (pageB()) {
+       var ob = el('div', 'st4 st-other'), ol = el('div', 'line');
+       ol.appendChild(el('b', 'r4b', 'Rounds 3 and 4'));

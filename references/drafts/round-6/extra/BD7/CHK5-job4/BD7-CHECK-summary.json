@@ -1,0 +1,192 @@
+{
+ "job": "HBA-CHK5 job 4 BD7 tool check",
+ "old_tool": "mark_paint7.py f5674436 (g5in/scripts)",
+ "new_tool": "mark_paint7_bd7.py 364a16e5",
+ "a": {
+  "verdict": "PASS",
+  "label": "MEASURED",
+  "single_cases": 3744,
+  "stacked_pair_cases": 506,
+  "px_differ": 0,
+  "scope": "23 non-Bolt marks x stages 0-2 x 4 palettes; ppl 96.4 all 8 lands, 80 (LA1,LA6), 160 (LA1,LA8), 253 (LA4); plus all 253 non-Bolt pairs stacked in default and blue_yellow"
+ },
+ "b": {
+  "verdict": "PASS on containment; width at 96.4 px/L not judged",
+  "label": "MEASURED",
+  "cases": 396,
+  "scope": "FX6-1, FX8-5, FX8-6 x stages 0-2 x 4 palettes x ppl 80/96.4/160/240, 8 lands at 96.4",
+  "results": "every case: 0 changed outside my band (dt<=2ppl/80+0.5), 0 outside footprint, 0 lit px changed, 0 changed px off the rim RGB, 0 round the faint stretch away from the lit, 0 px of the tool band left unpainted, footprints equal old/new; stage 0 has no lit stretch and 0 changed; neutral: 0 changed (tool skips it)",
+  "widths": "top/bottom/tip 2/2/2 at 80 and 96.4, 4/4/4 at 160, 6/6/6 at 240 (one 7 at the FX8-6 stage-1 240 top, a 6.32 diagonal px)",
+  "not_judged": "at 96.4 px/L the rule scaled is 2.41 px, the tool lays round(2.41)=2; gap 0.41 px, an integer-rounding question like the outset one"
+ },
+ "c": {
+  "label": "MEASURED",
+  "MF1_surround_round_faint": "REFUSED: 853 changed outside band, 846 round the faint stretch",
+  "MF2_3px_at_80": "REFUSED: 464 changed outside band, widths 3/3/3",
+  "control_tool": "passes"
+ },
+ "cone_arc": {
+  "label": "MEASURED",
+  "reading": "CONFIRMED: old tool cone travelling-arc surround = cv2 MORPH_ELLIPSE (7,7) fixed in code; measured max distance from the arc 3.16 px (3 px rows, the (3,1) diagonal) at 80, 96.4, 160, 240, 388.6 px/L on FX6-8, FX6-4, FX6-6",
+  "conflict": "rule says the Bolt surround is as wide as the cone arc surround and scales as it does; the cone one is 3 px and does not scale; the tool lays 2 px at 80 and scales. The two halves of the rule cannot both hold. Not settled by me.",
+  "data": [
+   {
+    "ppl": 80.0,
+    "mark": "FX6-8",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 903,
+    "surround_px": 2332
+   },
+   {
+    "ppl": 80.0,
+    "mark": "FX6-4",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 774,
+    "surround_px": 1354
+   },
+   {
+    "ppl": 80.0,
+    "mark": "FX6-6",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 418,
+    "surround_px": 1038
+   },
+   {
+    "ppl": 96.4,
+    "mark": "FX6-8",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 904,
+    "surround_px": 2252
+   },
+   {
+    "ppl": 96.4,
+    "mark": "FX6-4",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 940,
+    "surround_px": 1618
+   },
+   {
+    "ppl": 96.4,
+    "mark": "FX6-6",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 503,
+    "surround_px": 1206
+   },
+   {
+    "ppl": 160.0,
+    "mark": "FX6-8",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 1468,
+    "surround_px": 3383
+   },
+   {
+    "ppl": 160.0,
+    "mark": "FX6-4",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 1548,
+    "surround_px": 2626
+   },
+   {
+    "ppl": 160.0,
+    "mark": "FX6-6",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 824,
+    "surround_px": 1892
+   },
+   {
+    "ppl": 240.0,
+    "mark": "FX6-8",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 2201,
+    "surround_px": 4871
+   },
+   {
+    "ppl": 240.0,
+    "mark": "FX6-4",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 2324,
+    "surround_px": 3890
+   },
+   {
+    "ppl": 240.0,
+    "mark": "FX6-6",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 1227,
+    "surround_px": 2746
+   },
+   {
+    "ppl": 388.6,
+    "mark": "FX6-8",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 3530,
+    "surround_px": 7593
+   },
+   {
+    "ppl": 388.6,
+    "mark": "FX6-4",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 3771,
+    "surround_px": 6234
+   },
+   {
+    "ppl": 388.6,
+    "mark": "FX6-6",
+    "arc_surround_max_px": 3.16,
+    "arc_px": 2010,
+    "surround_px": 4347
+   }
+  ]
+ },
+ "crossing": {
+  "label": "MEASURED",
+  "setup": "two FX8-5 stage-1 tracks stacked, first lands later (ttl 1.0), second sooner (ttl .5) at 90 and 30 deg",
+  "data": {
+   "default": [
+    {
+     "angle": 90,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 24,
+     "lit1_painted_rim_colour": 156
+    },
+    {
+     "angle": 30,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 125,
+     "lit1_painted_rim_colour": 382
+    }
+   ],
+   "red_green": [
+    {
+     "angle": 90,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 24,
+     "lit1_painted_rim_colour": 156
+    },
+    {
+     "angle": 30,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 125,
+     "lit1_painted_rim_colour": 382
+    }
+   ],
+   "blue_yellow": [
+    {
+     "angle": 90,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 24,
+     "lit1_painted_rim_colour": 156
+    },
+    {
+     "angle": 30,
+     "lit1_px": 5678,
+     "lit1_changed_vs_old": 125,
+     "lit1_painted_rim_colour": 382
+    }
+   ]
+  },
+  "reading": "the sooner track (drawn on top) lays its surround in rim colour on 156 (90 deg) / 382 (30 deg) px of the later-landing track lit stretch, the same in all three palettes. The tool paints each mark whole (faint, surround, lit per mark), not all faints then all surrounds then all lits. Under the order root picked at 3:16 these px would stay lit; under the stacked rule as written (root 3:27) they are the allowed class. Not judged."
+ },
+ "neutral": "tool lays no surround on the neutral palette (rule names three palettes; STATED palettes are four). Not judged.",
+ "placement": "the pack holds no sheets: nothing to place-check. The tool footprint is the old tool footprint (equal in every case read), so placement is unchanged by BD7. placement UNKNOWN for the tool as such: no stated place.",
+ "proof_report_scope_STATED": "painter_ef proof: 800x600, default ppl, paint_single only for Bolts, default palette for (b); mine above widens it"
+}

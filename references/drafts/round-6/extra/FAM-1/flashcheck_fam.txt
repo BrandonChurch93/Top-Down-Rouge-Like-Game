@@ -1,0 +1,2 @@
+fam.csv rows 40932 | touch onsets 228 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 456 | proved True
+fam_tk.csv rows 4710 | touch onsets 18 | rows breaking the rule 0 | must-fail (flash one frame late) rows breaking 36 | proved True

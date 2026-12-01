@@ -1,0 +1,397 @@
+mark	stage	ppl	palette	land	lit	changed_px	changed_outside_my_band(dt<=2ppl/80+0.5)	changed_outside_fp	lit_px_changed	changed_not_rim_rgb	changed_round_faint_away_from_lit	tool_band_px_not_rim	width_top/bottom/tip_px	footprint_equal_old_new	verdict	why
+FX6-1	0	80.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	80.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	80.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	80.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	default	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	red_green	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	blue_yellow	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	96.4	neutral	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	160.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	160.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	160.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	160.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	240.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	240.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	240.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	0	240.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX6-1	1	80.0	default	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	1	80.0	red_green	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	1	80.0	blue_yellow	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	1	80.0	neutral	LA1	lit	0	0	0	0	0	0	928	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	default	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	default	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	red_green	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	blue_yellow	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	1	96.4	neutral	LA1	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA2	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA3	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA4	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA5	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA6	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA7	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	96.4	neutral	LA8	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	160.0	default	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	1	160.0	red_green	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	1	160.0	blue_yellow	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	1	160.0	neutral	LA1	lit	0	0	0	0	0	0	3708	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	1	240.0	default	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	1	240.0	red_green	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	1	240.0	blue_yellow	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	1	240.0	neutral	LA1	lit	0	0	0	0	0	0	8316	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	80.0	default	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	2	80.0	red_green	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	2	80.0	blue_yellow	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX6-1	2	80.0	neutral	LA1	lit	0	0	0	0	0	0	1568	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	default	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	default	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	red_green	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	blue_yellow	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX6-1	2	96.4	neutral	LA1	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA2	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA3	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA4	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA5	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA6	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA7	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	96.4	neutral	LA8	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	160.0	default	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	2	160.0	red_green	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	2	160.0	blue_yellow	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX6-1	2	160.0	neutral	LA1	lit	0	0	0	0	0	0	6268	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX6-1	2	240.0	default	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	2	240.0	red_green	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	2	240.0	blue_yellow	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX6-1	2	240.0	neutral	LA1	lit	0	0	0	0	0	0	14076	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	0	80.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	80.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	80.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	80.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	default	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	red_green	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	blue_yellow	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	96.4	neutral	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	160.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	160.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	160.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	160.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	240.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	240.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	240.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	0	240.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-5	1	80.0	default	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	1	80.0	red_green	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	1	80.0	blue_yellow	LA1	lit	928	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	1	80.0	neutral	LA1	lit	0	0	0	0	0	0	928	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	default	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	default	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	red_green	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA1	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA2	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA3	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA4	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA5	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA6	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA7	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	blue_yellow	LA8	lit	1116	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	1	96.4	neutral	LA1	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA2	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA3	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA4	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA5	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA6	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA7	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	96.4	neutral	LA8	lit	0	0	0	0	0	0	1116	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	160.0	default	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	1	160.0	red_green	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	1	160.0	blue_yellow	LA1	lit	3708	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	1	160.0	neutral	LA1	lit	0	0	0	0	0	0	3708	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	1	240.0	default	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	1	240.0	red_green	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	1	240.0	blue_yellow	LA1	lit	8316	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	1	240.0	neutral	LA1	lit	0	0	0	0	0	0	8316	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	80.0	default	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	2	80.0	red_green	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	2	80.0	blue_yellow	LA1	lit	1568	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-5	2	80.0	neutral	LA1	lit	0	0	0	0	0	0	1568	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	default	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	default	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	red_green	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA1	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA2	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA3	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA4	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA5	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA6	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA7	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	blue_yellow	LA8	lit	1888	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-5	2	96.4	neutral	LA1	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA2	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA3	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA4	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA5	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA6	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA7	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	96.4	neutral	LA8	lit	0	0	0	0	0	0	1888	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	160.0	default	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	2	160.0	red_green	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	2	160.0	blue_yellow	LA1	lit	6268	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-5	2	160.0	neutral	LA1	lit	0	0	0	0	0	0	6268	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-5	2	240.0	default	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	2	240.0	red_green	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	2	240.0	blue_yellow	LA1	lit	14076	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-5	2	240.0	neutral	LA1	lit	0	0	0	0	0	0	14076	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	0	80.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	80.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	80.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	80.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	default	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	red_green	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	blue_yellow	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA2	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA3	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA4	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA5	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA6	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA7	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	96.4	neutral	LA8	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	160.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	160.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	160.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	160.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	240.0	default	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	240.0	red_green	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	240.0	blue_yellow	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	0	240.0	neutral	LA1	no lit	0								True	PASS	no lit stretch: 0 changed
+FX8-6	1	80.0	default	LA1	lit	957	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	1	80.0	red_green	LA1	lit	957	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	1	80.0	blue_yellow	LA1	lit	957	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	1	80.0	neutral	LA1	lit	0	0	0	0	0	0	957	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	default	LA1	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA2	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA3	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA4	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA5	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA6	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA7	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	default	LA8	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA1	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA2	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA3	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA4	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA5	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA6	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA7	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	red_green	LA8	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA1	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA2	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA3	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA4	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA5	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA6	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA7	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	blue_yellow	LA8	lit	1160	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	1	96.4	neutral	LA1	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA2	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA3	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA4	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA5	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA6	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA7	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	96.4	neutral	LA8	lit	0	0	0	0	0	0	1160	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	160.0	default	LA1	lit	4012	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	1	160.0	red_green	LA1	lit	4012	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	1	160.0	blue_yellow	LA1	lit	4012	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	1	160.0	neutral	LA1	lit	0	0	0	0	0	0	4012	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	1	240.0	default	LA1	lit	8791	0	0	0	0	0	0	7/6/6	True	PASS	
+FX8-6	1	240.0	red_green	LA1	lit	8791	0	0	0	0	0	0	7/6/6	True	PASS	
+FX8-6	1	240.0	blue_yellow	LA1	lit	8791	0	0	0	0	0	0	7/6/6	True	PASS	
+FX8-6	1	240.0	neutral	LA1	lit	0	0	0	0	0	0	8791	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	80.0	default	LA1	lit	1637	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	2	80.0	red_green	LA1	lit	1637	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	2	80.0	blue_yellow	LA1	lit	1637	0	0	0	0	0	0	2/2/2	True	PASS	
+FX8-6	2	80.0	neutral	LA1	lit	0	0	0	0	0	0	1637	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	default	LA1	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA2	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA3	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA4	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA5	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA6	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA7	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	default	LA8	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA1	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA2	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA3	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA4	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA5	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA6	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA7	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	red_green	LA8	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA1	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA2	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA3	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA4	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA5	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA6	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA7	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	blue_yellow	LA8	lit	1945	0	0	0	0	0	0	2/2/2	True	PASS	width 2/2/2 px vs rule 2*ppl/80=2.41: tool rounds to 2 (gap 0.41 px, within 0.5; not judged by me)
+FX8-6	2	96.4	neutral	LA1	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA2	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA3	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA4	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA5	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA6	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA7	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	96.4	neutral	LA8	lit	0	0	0	0	0	0	1945	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	160.0	default	LA1	lit	6747	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	2	160.0	red_green	LA1	lit	6747	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	2	160.0	blue_yellow	LA1	lit	6747	0	0	0	0	0	0	4/4/4	True	PASS	
+FX8-6	2	160.0	neutral	LA1	lit	0	0	0	0	0	0	6747	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes
+FX8-6	2	240.0	default	LA1	lit	14825	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-6	2	240.0	red_green	LA1	lit	14825	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-6	2	240.0	blue_yellow	LA1	lit	14825	0	0	0	0	0	0	6/6/6	True	PASS	
+FX8-6	2	240.0	neutral	LA1	lit	0	0	0	0	0	0	14825	0/0/0	True	PASS	neutral: tool lays no surround (0 changed); rule names three palettes

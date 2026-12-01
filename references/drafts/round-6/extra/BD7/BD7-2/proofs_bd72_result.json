@@ -1,0 +1,234 @@
+{
+ "rows": {
+  "AT22-5:r6:114": {
+   "perMark": {
+    "lit_px": 0,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.0,
+    "surround_zone_px": 6
+   },
+   "merged": {
+    "lit_px": 0,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.0,
+    "surround_zone_px": 6
+   }
+  },
+  "AT22-5:r6:130": {
+   "perMark": {
+    "lit_px": 1644,
+    "darkened_total": 585,
+    "darkened_by_surround": 52,
+    "lit_px_in_rim_colour": 98,
+    "darkened_with_surround_off": 533,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.087,
+    "surround_zone_px": 484
+   },
+   "merged": {
+    "lit_px": 1644,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 484
+   }
+  },
+  "AT22-5:r6:140": {
+   "perMark": {
+    "lit_px": 2745,
+    "darkened_total": 727,
+    "darkened_by_surround": 52,
+    "lit_px_in_rim_colour": 205,
+    "darkened_with_surround_off": 675,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.4385,
+    "surround_zone_px": 829
+   },
+   "merged": {
+    "lit_px": 2745,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 829
+   }
+  },
+  "AT22-5:r6:158": {
+   "perMark": {
+    "lit_px": 4729,
+    "darkened_total": 728,
+    "darkened_by_surround": 53,
+    "lit_px_in_rim_colour": 205,
+    "darkened_with_surround_off": 675,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.6946,
+    "surround_zone_px": 1438
+   },
+   "merged": {
+    "lit_px": 4729,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 1438
+   }
+  },
+  "AT22-5:r5:140": {
+   "perMark": {
+    "lit_px": 2745,
+    "darkened_total": 727,
+    "darkened_by_surround": 52,
+    "lit_px_in_rim_colour": 205,
+    "darkened_with_surround_off": 675,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.4385,
+    "surround_zone_px": 829
+   },
+   "merged": {
+    "lit_px": 2745,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 829
+   }
+  },
+  "AT22-5:tk:114": {
+   "perMark": {
+    "lit_px": 0,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.0,
+    "surround_zone_px": 4
+   },
+   "merged": {
+    "lit_px": 0,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.0,
+    "surround_zone_px": 4
+   }
+  },
+  "AT22-5:tk:130": {
+   "perMark": {
+    "lit_px": 1681,
+    "darkened_total": 585,
+    "darkened_by_surround": 51,
+    "lit_px_in_rim_colour": 109,
+    "darkened_with_surround_off": 534,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.1176,
+    "surround_zone_px": 497
+   },
+   "merged": {
+    "lit_px": 1681,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 497
+   }
+  },
+  "AT22-5:tk:140": {
+   "perMark": {
+    "lit_px": 2815,
+    "darkened_total": 729,
+    "darkened_by_surround": 51,
+    "lit_px_in_rim_colour": 220,
+    "darkened_with_surround_off": 678,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.4531,
+    "surround_zone_px": 858
+   },
+   "merged": {
+    "lit_px": 2815,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 858
+   }
+  },
+  "AT22-5:tk:158": {
+   "perMark": {
+    "lit_px": 4842,
+    "darkened_total": 729,
+    "darkened_by_surround": 50,
+    "lit_px_in_rim_colour": 220,
+    "darkened_with_surround_off": 679,
+    "tied": "perMark",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 0.7034,
+    "surround_zone_px": 1501
+   },
+   "merged": {
+    "lit_px": 4842,
+    "darkened_total": 0,
+    "darkened_by_surround": 0,
+    "lit_px_in_rim_colour": 0,
+    "darkened_with_surround_off": 0,
+    "tied": "merged",
+    "surroundPx": 2.41,
+    "surround_present_min_frac": 1.0,
+    "surround_zone_px": 1501
+   }
+  }
+ },
+ "B_no_surround_over_lit": {
+  "must_pass_B_all_zero": true,
+  "must_fail_A_some_nonzero": true,
+  "proved": true
+ },
+ "B_surround_kept_round_union": {
+  "min_frac": 1.0,
+  "left_out_frames_with_no_lit_stretch": [
+   "AT22-5:r6:114",
+   "AT22-5:tk:114"
+  ],
+  "rule": ">= 0.95 rim colour in each zone (zones leave out other tracks' lit stretches and surrounds)"
+ },
+ "note": "darkened = any channel > 4 below the pale, on lit px 1 px inside each lit stretch and its core; by surround = darkened with the surround at 2.41 px and not darkened at 0 px, same setting"
+}

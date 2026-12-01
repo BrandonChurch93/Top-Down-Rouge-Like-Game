@@ -1,0 +1,32 @@
+group	id	take	judging_mode	a_plain	spread_plain	tie_plain	a_markless_both_out	shift_1px_judging	resize_spread_judging	spread_judging	tie_judging	d4_verdict
+PB1	AT10-1_m5_t1	AT10-1_m5_t1_bare_t1.webp	markless_both_mattes_out (bare floor: 0 px footprint)	0.0000	0.0000	False	0.0000	0.0000	0.0000	0.0000	False	PASS
+PB1	AT4-3_m1_t1	AT4-3_m1_t1_bare_t1.webp	markless_both_mattes_out	0.4780	0.0238	False	0.7806	0.0069	0.0194	0.0263	False	PASS
+PB1_prior_take	AT61-1_m1_t2	AT61-1_m1_t2_bare_t1.webp	markless_both_mattes_out	0.5534	0.0334	False	1.0509	0.1318	0.0704	0.2023	False	PASS
+PB1	AT61-1_m1_t2	AT61-1_m1_t2_bare_t2.webp	markless_both_mattes_out	0.5223	0.0152	False	1.0559	0.0620	0.0401	0.1020	False	PASS
+PB1	AT6-3_m7_t1	AT6-3_m7_t1_bare_t1.webp	markless_both_mattes_out (bare floor: 0 px footprint)	0.0000	0.0000	False	0.0000	0.0000	0.0000	0.0000	False	PASS
+PB1	AT67-1_m1_t1	AT67-1_m1_t1_bare_t1.webp	markless_both_mattes_out	0.0302	0.0781	False	0.4094	0.0679	0.0102	0.0781	False	PASS
+QueueB_B1	AT1-1_m1_t1	AT1-1_m1_t1_bare_t1.webp	markless_both_mattes_out	2.1183	0.0709	False	1.1146	0.0530	0.0164	0.0694	False	PASS
+QueueB_B1	AT1-1_m2_t1	AT1-1_m2_t1_bare_t1.webp	markless_both_mattes_out	2.6450	0.0501	False	0.6054	0.0461	0.0036	0.0497	False	PASS
+QueueB_B1	AT1-1_m3_t1	AT1-1_m3_t1_bare_t1.webp	markless_both_mattes_out	1.6616	0.1225	False	1.3917	0.0922	0.0304	0.1226	False	PASS
+QueueB_B1	AT1-1_m4_t1	AT1-1_m4_t1_bare_t1.webp	markless_both_mattes_out	2.9205	0.2608	True	0.4438	0.2099	0.0509	0.2607	False	PASS
+QueueB_B1	AT1-1_m5_t1	AT1-1_m5_t1_bare_t1.webp	markless_both_mattes_out	2.9216	0.0558	False	0.4644	0.0470	0.0073	0.0543	False	PASS
+QueueB_B1	AT93-1_m6_t2	AT93-1_m6_t2_bare_t1.webp	markless_both_mattes_out	2.8892	0.0784	False	0.0577	0.0641	0.0142	0.0783	False	PASS
+QueueB_B1	AT2-5_m1_t1	AT2-5_m1_t1_bare_t1.webp	markless_both_mattes_out	3.2044	0.0552	False	1.6248	0.0437	0.0111	0.0548	False	PASS
+QueueB_B1	AT2-5_m2_t1	AT2-5_m2_t1_bare_t1.webp	markless_both_mattes_out	2.1723	0.0464	False	0.8693	0.0432	0.0040	0.0472	False	PASS
+QueueB_B1	AT2-5_m3_t1	AT2-5_m3_t1_bare_t1.webp	markless_both_mattes_out	2.4613	0.0670	False	1.0829	0.0561	0.0105	0.0666	False	PASS
+QueueB_B1	AT2-5_m4_t1	AT2-5_m4_t1_bare_t1.webp	markless_both_mattes_out	2.8932	0.1413	True	1.4426	0.1094	0.0328	0.1422	False	PASS
+QueueB_B2	AT2-5_m5_t1	AT2-5_m5_t1_bare_t1.webp	markless_both_mattes_out	2.3503	0.0441	False	1.3069	0.0367	0.0071	0.0438	False	PASS
+QueueB_B2	AT2-5_m6_t1	AT2-5_m6_t1_bare_t1.webp	markless_both_mattes_out	1.7043	0.0504	False	0.3360	0.0469	0.0037	0.0506	False	PASS
+QueueB_B2	AT3-1_m1_t1	AT3-1_m1_t1_bare_t1.webp	markless_both_mattes_out	0.5299	0.0888	False	1.0344	0.0719	0.0199	0.0918	False	PASS
+QueueB_B2	AT3-1_m2_t1	AT3-1_m2_t1_bare_t1.webp	markless_both_mattes_out	0.9924	0.0535	False	1.1354	0.0478	0.0058	0.0536	False	PASS
+QueueB_B2	AT3-1_m3_t1	AT3-1_m3_t1_bare_t1.webp	markless_both_mattes_out	1.4388	0.0458	False	0.8701	0.0394	0.0064	0.0459	False	PASS
+QueueB_B2	AT3-1_m4_t1	AT3-1_m4_t1_bare_t1.webp	markless_both_mattes_out	1.7590	0.0457	False	0.5847	0.0383	0.0073	0.0456	False	PASS
+QueueB_B2	AT3-1_m5_t1	AT3-1_m5_t1_bare_t1.webp	markless_both_mattes_out	1.6824	0.0433	False	0.0762	0.0359	0.0076	0.0435	False	PASS
+QueueB_B2	AT3-1_m6_t1	AT3-1_m6_t1_bare_t1.webp	markless_both_mattes_out	0.5062	0.1853	False	0.0355	0.1560	0.0293	0.1853	False	PASS
+QueueB_B2	AT23-5_m3_t1	AT23-5_m3_t1_bare_t1.webp	markless_both_mattes_out	1.5689	0.1644	False	0.5718	0.1081	0.0559	0.1640	False	PASS
+QueueB_B2	AT23-6_m3_t1	AT23-6_m3_t1_bare_t1.webp	markless_both_mattes_out	0.5218	0.3426	False	0.2799	0.2457	0.0293	0.2750	False	PASS
+QueueB_B3	AT23-6_m4_t1	AT23-6_m4_t1_bare_t1.webp	markless_both_mattes_out	1.2730	0.4879	False	0.8704	0.3936	0.0857	0.4793	False	PASS
+QueueB_B3	AT1-1_m6_t1	AT1-1_m6_t1_bare_t1.webp	markless_both_mattes_out	2.7173	0.0577	False	0.1563	0.0489	0.0082	0.0570	False	PASS
+QueueB_B3	AT2-3_m6_t1	AT2-3_m6_t1_bare_t1.webp	markless_both_mattes_out	0.0489	0.1635	False	0.4556	0.1546	0.0085	0.1631	False	PASS
+QueueB_B3	AT5-1_m4_t1	AT5-1_m4_t1_bare_t1.webp	markless_both_mattes_out	0.5491	0.1528	False	0.2458	0.1099	0.0477	0.1576	False	PASS
+QueueB_B3	AT24-2_m1_t1	AT24-2_m1_t1_bare_t1.webp	markless_both_mattes_out	0.2462	0.0290	False	0.1042	0.0233	0.0045	0.0278	False	PASS

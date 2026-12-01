@@ -1,0 +1,93 @@
+{
+  "all_pass": true,
+  "old_tool": "r6/tools/mark_paint7_bd7.py",
+  "old_sha256": "364a16e5e864f1c2eca44ee4c28ab95602727d37b86c3f7c63accbe63abe44f7",
+  "new_tool": "r6/tools/mark_paint7_e3.py",
+  "new_sha256": "27db28c6edf67fdd583373efcd9870908e93903e8470dcd55b6f418626cef62d",
+  "tests": [
+    {
+      "id": "E1_settings",
+      "group": "E1",
+      "pass": true,
+      "detail": "bolt_L=0.025 (px@96.4=2,@60=2,@40=2); cone_L=0.031 (px@96.4=3,@40=2)"
+    },
+    {
+      "id": "E3_settings",
+      "group": "E3",
+      "pass": true,
+      "detail": "bolt_tie_paint=grouped, SIM_HZ=60.0"
+    },
+    {
+      "id": "BD9_table",
+      "group": "BD9",
+      "pass": true,
+      "detail": "table={'LA1': 0.5, 'LA2': 0.5, 'LA3': 0.5, 'LA4': 0.5, 'LA5': 0.65, 'LA6': 0.5, 'LA7': 0.5, 'LA8': 0.5}"
+    },
+    {
+      "id": "REG_non_bolt_single",
+      "group": "regression",
+      "pass": true,
+      "detail": "21 non-Bolt fixtures x 3 stages (63 cases) max_diff_px=0"
+    },
+    {
+      "id": "E1_cone_scaled_96p4",
+      "group": "E1",
+      "pass": true,
+      "detail": "FX8-1 cone stages 0,1,2 at 96.4 px/L total_diff_px=0 vs 364a16e5 fixed 7x7"
+    },
+    {
+      "id": "REG_bolt_single_all_lands",
+      "group": "regression",
+      "pass": true,
+      "detail": "72 single-Bolt cases (3 fixtures x 3 stages x 8 lands, BD6) max_diff_px=0"
+    },
+    {
+      "id": "REG_bolt_diff_time_E2",
+      "group": "regression",
+      "pass": true,
+      "detail": "diff_px=0, tie_groups=0 (0.50 s vs 0.90 s)"
+    },
+    {
+      "id": "REG_cone_plus_single_bolt_same_frame",
+      "group": "regression",
+      "pass": true,
+      "detail": "(diff_px, tie_groups) for (0,1) and (1,0) = [(0, 0), (0, 0)]"
+    },
+    {
+      "id": "E1_neutral_bolt_no_surround",
+      "group": "E1",
+      "pass": true,
+      "detail": "neutral_bolt_policy=painted_without_surround, dark_in_core_px=0, diff_vs_364a16e5=0"
+    },
+    {
+      "id": "E3_tie_grouped_crossing_only",
+      "group": "E3",
+      "pass": true,
+      "detail": "groups=1, tracks=2, changed_in_crossing=2485, changed_outside_crossing=0, lit_darkened_grouped=0, lit_darkened_per_mark=2151"
+    },
+    {
+      "id": "E3_group_order_vs_cone",
+      "group": "E3",
+      "pass": true,
+      "detail": "cone_so=1_vs_grp(0,2)_lit_dark=0, cone_so=3_vs_grp(0,2)_lit_dark=592, wash_capped_px=10114"
+    },
+    {
+      "id": "MUST_FAIL_planted_dark_line_on_lit",
+      "group": "must_fail",
+      "pass": true,
+      "detail": "per_mark_planted_lit_darkened=2151 (>0 -> REFUSED); grouped_lit_darkened=0 (PASS)"
+    },
+    {
+      "id": "MUST_FAIL_one_frame_apart_not_grouped",
+      "group": "must_fail",
+      "pass": true,
+      "detail": "frames=(30,31), tie_groups=0, diff_vs_364a16e5=0"
+    },
+    {
+      "id": "E4_wall_cut_tip_no_cap",
+      "group": "E4",
+      "pass": true,
+      "detail": "wall_face_dark_cap=0, wall_face_pale=22/22, side_surround=(top:2,bot:2), wall_spill=0, wrong_crop_before_paint_cap_px=22"
+    }
+  ]
+}

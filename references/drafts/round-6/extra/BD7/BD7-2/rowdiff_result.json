@@ -1,0 +1,146 @@
+{
+ "cand.csv": {
+  "live": "live.csv",
+  "header_same": true,
+  "rows_live": 34944,
+  "rows_cand": 34944,
+  "by_clip": {
+   "AT1-1": {
+    "rows": 1740,
+    "rows_differ": 0
+   },
+   "AT1-2": {
+    "rows": 5688,
+    "rows_differ": 0
+   },
+   "AT1-3": {
+    "rows": 3828,
+    "rows_differ": 0
+   },
+   "AT1-4": {
+    "rows": 4920,
+    "rows_differ": 0
+   },
+   "AT10-2": {
+    "rows": 2952,
+    "rows_differ": 0
+   },
+   "AT18-4": {
+    "rows": 2820,
+    "rows_differ": 0
+   },
+   "AT2-3": {
+    "rows": 1968,
+    "rows_differ": 0
+   },
+   "AT22-5": {
+    "rows": 3048,
+    "rows_differ": 0
+   },
+   "AT28-5": {
+    "rows": 2772,
+    "rows_differ": 0
+   },
+   "AT3-1": {
+    "rows": 2040,
+    "rows_differ": 0
+   },
+   "AT8-4": {
+    "rows": 3168,
+    "rows_differ": 0
+   }
+  }
+ },
+ "cand_tk.csv": {
+  "live": "live_tk.csv",
+  "header_same": true,
+  "rows_live": 4710,
+  "rows_cand": 4710,
+  "by_clip": {
+   "AT1-3": {
+    "rows": 1800,
+    "rows_differ": 0
+   },
+   "AT22-5": {
+    "rows": 1530,
+    "rows_differ": 0
+   },
+   "AT28-5": {
+    "rows": 1380,
+    "rows_differ": 0
+   }
+  }
+ },
+ "candB.csv": {
+  "live": "live.csv",
+  "header_same": true,
+  "rows_live": 34944,
+  "rows_cand": 34944,
+  "by_clip": {
+   "AT1-1": {
+    "rows": 1740,
+    "rows_differ": 0
+   },
+   "AT1-2": {
+    "rows": 5688,
+    "rows_differ": 0
+   },
+   "AT1-3": {
+    "rows": 3828,
+    "rows_differ": 0
+   },
+   "AT1-4": {
+    "rows": 4920,
+    "rows_differ": 0
+   },
+   "AT10-2": {
+    "rows": 2952,
+    "rows_differ": 0
+   },
+   "AT18-4": {
+    "rows": 2820,
+    "rows_differ": 0
+   },
+   "AT2-3": {
+    "rows": 1968,
+    "rows_differ": 0
+   },
+   "AT22-5": {
+    "rows": 3048,
+    "rows_differ": 0
+   },
+   "AT28-5": {
+    "rows": 2772,
+    "rows_differ": 0
+   },
+   "AT3-1": {
+    "rows": 2040,
+    "rows_differ": 0
+   },
+   "AT8-4": {
+    "rows": 3168,
+    "rows_differ": 0
+   }
+  }
+ },
+ "candB_tk.csv": {
+  "live": "live_tk.csv",
+  "header_same": true,
+  "rows_live": 4710,
+  "rows_cand": 4710,
+  "by_clip": {
+   "AT1-3": {
+    "rows": 1800,
+    "rows_differ": 0
+   },
+   "AT22-5": {
+    "rows": 1530,
+    "rows_differ": 0
+   },
+   "AT28-5": {
+    "rows": 1380,
+    "rows_differ": 0
+   }
+  }
+ }
+}

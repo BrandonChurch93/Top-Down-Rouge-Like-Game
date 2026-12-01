@@ -1,0 +1,315 @@
+--- r6/tools/mark_paint7_e3.py	2026-12-01 00:22:29.023045431 +0000
++++ r6/tools/mark_paint7_w5.py	2026-12-01 00:35:25.351045431 +0000
+@@ -88,6 +88,13 @@
+ SIM_HZ: float = 60.0
+ BOLT_MARKS = {"FX6-1", "FX8-5", "FX8-6"}
+ 
++# WD2 / WD2a (RULING-WIDTHS.md, origin main 588d83e6): mark preview state start values.
++mark_state: str = "live"  # "live" or "preview"
++VALID_MARK_STATES: Tuple[str, ...] = ("live", "preview")
++mark_preview_dash_L: float = 0.30   # 28.9 px at 96.4 px/L
++mark_preview_gap_L: float = 0.20    # 19.3 px at 96.4 px/L
++mark_preview_close_s: float = 0.15  # dashes close into full edge over 0.15 s; nothing flashes
++
+ 
+ def bolt_lit_surround_px(ppl: float = PPL) -> int:
+     """P8-E1 surround radius in px: bolt_lit_surround_L (0.025 L), whole px, never under 2 px."""
+@@ -706,6 +713,10 @@
+     mode: str = "honest"
+     ppl: float = PPL
+     land_frame: Optional[int] = None
++    mark_state: str = "live"  # WD2: "live" or "preview"
++    preview_ticks: Optional[np.ndarray] = None  # uint8: 1=dark outer, 2=pale inner (hollow ticks)
++    preview_dash_L: Optional[float] = None
++    preview_gap_L: Optional[float] = None
+     metadata: Dict[str, object] = field(default_factory=dict)
+ 
+ 
+@@ -1126,6 +1137,241 @@
+     return outer, pale, core
+ 
+ 
++def _detect_contour_corners(pts: np.ndarray, ppl: float) -> List[int]:
++    """Detect corner indices on a closed 2D pixel contour (N, 2) using local turning angle."""
++    n = len(pts)
++    w = max(8, int(round(0.10 * float(ppl))))
++    if n < 2 * w + 4:
++        return []
++    p_prev = np.roll(pts, w, axis=0).astype(np.float64)
++    p_next = np.roll(pts, -w, axis=0).astype(np.float64)
++    v1 = pts.astype(np.float64) - p_prev
++    v2 = p_next - pts.astype(np.float64)
++    n1 = np.hypot(v1[:, 0], v1[:, 1])
++    n2 = np.hypot(v2[:, 0], v2[:, 1])
++    valid = (n1 > 1e-6) & (n2 > 1e-6)
++    cos_a = np.ones(n, dtype=np.float64)
++    cos_a[valid] = np.clip((v1[valid, 0] * v2[valid, 0] + v1[valid, 1] * v2[valid, 1]) / (n1[valid] * n2[valid]), -1.0, 1.0)
++    turn_deg = np.degrees(np.arccos(cos_a))
++
++    # Non-maximum suppression around peaks exceeding 28 degrees
++    min_sep = max(w + 2, int(round(0.16 * float(ppl))))
++    cand = np.flatnonzero(turn_deg >= 28.0)
++    if len(cand) == 0:
++        return []
++    order = cand[np.argsort(-turn_deg[cand])]
++    kept: List[int] = []
++    for idx in order:
++        i = int(idx)
++        if all(min((i - k) % n, (k - i) % n) >= min_sep for k in kept):
++            kept.append(i)
++    kept.sort()
++    return kept
++
++
++def _preview_dash_masks(
++    footprint: np.ndarray,
++    *,
++    ppl: float = PPL,
++    dash_L: float = mark_preview_dash_L,
++    gap_L: float = mark_preview_gap_L,
++    dark_px: int = DARK_PX,
++    pale_px: int = LIGHT_PX,
++) -> Tuple[np.ndarray, np.ndarray, Dict[str, int]]:
++    """WD2 / WD2a: Build dashed outer and pale-inner masks along a footprint's live outline.
++
++    - Each dash is a piece of the mark's own edge (dark outer + pale inner, usual widths).
++    - Fitted to each side between corners so that a dash sits squarely on every corner.
++    - On an arc (or cornerless closed curve), dashes follow the arc smoothly.
++    - Returns (dash_outer_mask, dash_pale_mask, metrics).
++    """
++    from scipy.ndimage import distance_transform_edt
++
++    fp = np.asarray(footprint, dtype=bool)
++    h, w = fp.shape
++    outer, pale, _ = _rings(fp, dark_px=dark_px, pale_px=pale_px)
++    if not np.any(fp):
++        empty = np.zeros((h, w), dtype=bool)
++        return empty, empty, {"contours": 0, "corners": 0, "dashes": 0}
++
++    dash_px = max(2.0, float(dash_L) * float(ppl))
++    gap_px = max(2.0, float(gap_L) * float(ppl))
++    period_px = dash_px + gap_px
++
++    contours, _ = cv2.findContours(fp.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
++    contour_mask = np.zeros((h, w), dtype=bool)
++    contour_on = np.zeros((h, w), dtype=bool)
++    total_corners = 0
++    total_dashes = 0
++
++    for cnt in contours:
++        pts = cnt[:, 0, :]  # (N, 2) as (x, y)
++        n = len(pts)
++        if n < 4:
++            continue
++        corners = _detect_contour_corners(pts, ppl)
++        total_corners += len(corners)
++
++        if len(corners) >= 2:
++            # Split contour into sides between consecutive corners; fit integer periods per side
++            # so a full dash straddles every corner symmetrically.
++            n_sides = len(corners)
++            for s_idx in range(n_sides):
++                c0 = corners[s_idx]
++                c1 = corners[(s_idx + 1) % n_sides]
++                if c1 > c0:
++                    idxs = np.arange(c0, c1 + 1)
++                else:
++                    idxs = np.concatenate([np.arange(c0, n), np.arange(0, c1 + 1)])
++                seg = pts[idxs]
++                diffs = np.diff(seg.astype(np.float64), axis=0)
++                ds = np.hypot(diffs[:, 0], diffs[:, 1])
++                cum = np.concatenate([[0.0], np.cumsum(ds)])
++                side_len = float(cum[-1])
++                if side_len < 1e-6:
++                    continue
++                n_gaps = max(1, int(round(side_len / period_px)))
++                scale = side_len / (n_gaps * period_px)
++                d_fit = dash_px * scale
++                g_fit = gap_px * scale
++                p_fit = d_fit + g_fit
++                # Phase along side: [0, d_fit/2] ON, [d_fit/2, d_fit/2 + g_fit] OFF, repeating
++                phase = (cum + 0.5 * d_fit) % p_fit
++                # Explicitly clamp endpoints ON so corners are always covered cleanly
++                is_on = (phase <= d_fit) | (cum <= 0.5 * d_fit + 1e-6) | (cum >= side_len - 0.5 * d_fit - 1e-6)
++                xs, ys = seg[:, 0], seg[:, 1]
++                contour_mask[ys, xs] = True
++                contour_on[ys, xs] |= is_on
++                total_dashes += n_gaps
++        else:
++            # Closed smooth loop (0 or 1 corner, e.g. circle): fit integer periods round the loop
++            seg = np.vstack([pts, pts[0:1]])
++            diffs = np.diff(seg.astype(np.float64), axis=0)
++            ds = np.hypot(diffs[:, 0], diffs[:, 1])
++            cum = np.concatenate([[0.0], np.cumsum(ds[:-1])])
++            loop_len = float(np.sum(ds))
++            n_per = max(2, int(round(loop_len / period_px)))
++            scale = loop_len / (n_per * period_px)
++            d_fit = dash_px * scale
++            p_fit = period_px * scale
++            phase = cum % p_fit
++            is_on = phase <= d_fit
++            xs, ys = pts[:, 0], pts[:, 1]
++            contour_mask[ys, xs] = True
++            contour_on[ys, xs] |= is_on
++            total_dashes += n_per
++
++    if not np.any(contour_mask):
++        empty = np.zeros((h, w), dtype=bool)
++        return empty, empty, {"contours": len(contours), "corners": total_corners, "dashes": total_dashes}
++
++    # Exact Euclidean Voronoi projection from boundary contour into outer + pale edge rings
++    _, (ny, nx) = distance_transform_edt(~contour_mask, return_indices=True)
++    dash_zone = contour_on[ny, nx]
++    dash_outer = outer & dash_zone
++    dash_pale = pale & dash_zone
++    return dash_outer, dash_pale, {
++        "contours": len(contours),
++        "corners": total_corners,
++        "dashes": total_dashes,
++    }
++
++
++def make_chevron_ticks(
++    shape: Tuple[int, int],
++    specs: Sequence[Tuple[float, float, float]],
++    *,
++    ppl: float = PPL,
++    arm_L: float = 0.24,
++    half_angle_deg: float = 42.0,
++    hollow: bool = True,
++) -> np.ndarray:
++    """Build chevron tick mask (uint8: 1=dark outer, 2=pale inner) at (cx, cy, heading_deg) specs.
++
++    - hollow=True (WD2 / WD2a preview): dark outer outline + pale inner outline with unfilled hollow center.
++    - hollow=False (live moving ticks): filled pale chevron with dark outer surround.
++    """
++    h, w = shape
++    out = np.zeros((h, w), dtype=np.uint8)
++    arm_px = max(8.0, float(arm_L) * float(ppl))
++    thick_px = max(5.0, 0.085 * float(ppl))
++    ha = math.radians(half_angle_deg)
++
++    for cx, cy, ang_deg in specs:
++        ang = math.radians(ang_deg)
++        ca, sa = math.cos(ang), math.sin(ang)
++        # Forward tip + two rear outer corners + rear inner notch + two inner arm tips -> 6-point chevron polygon
++        fx, fy = ca, sa
++        rx, ry = -sa, ca
++        tip_x = cx + 0.45 * arm_px * fx
++        tip_y = cy + 0.45 * arm_px * fy
++        back_d = arm_px * math.cos(ha)
++        wing_w = arm_px * math.sin(ha)
++        # Outer chevron polygon
++        p0 = (tip_x, tip_y)
++        p1 = (tip_x - back_d * fx + wing_w * rx, tip_y - back_d * fy + wing_w * ry)
++        p2 = (p1[0] - thick_px * fx, p1[1] - thick_px * fy)
++        p3 = (tip_x - thick_px * fx, tip_y - thick_px * fy)
++        p4 = (tip_x - back_d * fx - wing_w * rx - thick_px * fx, tip_y - back_d * fy - wing_w * ry - thick_px * fy)
++        p5 = (tip_x - back_d * fx - wing_w * rx, tip_y - back_d * fy - wing_w * ry)
++        poly = np.array([[round(x), round(y)] for (x, y) in (p0, p1, p2, p3, p4, p5)], dtype=np.int32)
++
++        single = np.zeros((h, w), dtype=np.uint8)
++        if hollow:
++            # Hollow tick: dark outer stroke around a wider chevron shell, pale stroke inside it, hollow center
++            outer_w = max(5, int(round(0.055 * float(ppl))))
++            inner_w = max(2, int(round(0.025 * float(ppl))))
++            cv2.polylines(single, [poly], True, 1, thickness=outer_w, lineType=cv2.LINE_AA)
++            cv2.polylines(single, [poly], True, 2, thickness=inner_w, lineType=cv2.LINE_AA)
++        else:
++            # Live solid chevron: pale fill with dark outer border
++            cv2.fillPoly(single, [poly], 2)
++            bord = max(3, int(round(0.035 * float(ppl))))
++            cv2.polylines(single, [poly], True, 1, thickness=bord, lineType=cv2.LINE_AA)
++        out[single == 1] = 1
++        out[single == 2] = 2
++    return out
++
++
++def paint_preview(
++    floor: np.ndarray,
++    layers: MarkLayers,
++    *,
++    width: int = DARK_PX,
++    pale_width: int = LIGHT_PX,
++    wall_mask: Optional[np.ndarray] = None,
++) -> Tuple[np.ndarray, np.ndarray, np.ndarray, int]:
++    """WD2 / WD2a: Paint a mark in preview state (dashed outline at live footprint, no wash/front/solid line).
++
++    Uses danger_mark_palette (refuses neutral). Drawn at full strength over floor or live mark wash.
++    """
++    if layers.palette == "neutral":
++        raise ValueError("WD2a: preview state must use danger_mark_palette, not 'neutral'")
++    d, p, _, _ = map(rgb, PALETTES[layers.palette])
++    mask = np.asarray(layers.footprint, dtype=bool)
++    dash_L = mark_preview_dash_L if layers.preview_dash_L is None else float(layers.preview_dash_L)
++    gap_L = mark_preview_gap_L if layers.preview_gap_L is None else float(layers.preview_gap_L)
++    dash_outer, dash_pale, _ = _preview_dash_masks(
++        mask, ppl=layers.ppl, dash_L=dash_L, gap_L=gap_L, dark_px=width, pale_px=pale_width
++    )
++    out = np.array(floor, dtype=np.uint8, copy=True)
++    # Full strength over floor or live wash; NO wash, NO front, NO solid line.
++    alpha_blend(out, d, dash_outer, 1.0)
++    alpha_blend(out, p, dash_pale, 1.0)
++    if layers.preview_ticks is not None:
++        t = np.asarray(layers.preview_ticks)
++        alpha_blend(out, d, (t == 1) & mask, 1.0)
++        alpha_blend(out, p, (t == 2) & mask, 1.0)
++    if wall_mask is not None:
++        wm = np.asarray(wall_mask, dtype=bool)
++        out[wm] = floor[wm]
++        dash_outer = dash_outer & ~wm
++        dash_pale = dash_pale & ~wm
++    changed = np.any(out != floor, axis=-1)
++    overflow = int(np.count_nonzero(changed & ~mask))
++    return out, dash_outer, dash_pale, overflow
++
++
+ def paint_single(
+     floor: np.ndarray,
+     layers: MarkLayers,
+@@ -1136,6 +1382,10 @@
+     wall_mask: Optional[np.ndarray] = None,
+ ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+     """Paint one mark onto floor RGB array. Returns (out_rgb, outer_mask, pale_mask, overflow_px)."""
++    if layers.mark_state not in VALID_MARK_STATES:
++        raise ValueError(f"Unknown mark_state: {layers.mark_state!r} (expected one of {VALID_MARK_STATES})")
++    if layers.mark_state == "preview":
++        return paint_preview(floor, layers, width=width, pale_width=pale_width, wall_mask=wall_mask)
+     d, p, f_col, k = map(rgb, PALETTES[layers.palette])
+     mask = np.asarray(layers.footprint, dtype=bool)
+     outer, pale, core = _rings(mask, dark_px=width, pale_px=pale_width)
+@@ -1222,15 +1472,20 @@
+     """
+     if tie_paint not in ("grouped", "per_mark"):
+         raise ValueError(f"Unknown bolt_tie_paint mode: {tie_paint!r} (expected 'grouped' or 'per_mark')")
++    for m in marks:
++        if m.mark_state not in VALID_MARK_STATES:
++            raise ValueError(f"Unknown mark_state: {m.mark_state!r} (expected one of {VALID_MARK_STATES})")
+ 
+     out = np.array(floor, dtype=np.uint8, copy=True)
+-    harmful_marks = [m for m in marks if m.harmful]
+-    harmless_marks = [m for m in marks if not m.harmful]
++    harmful_marks = [m for m in marks if m.harmful and m.mark_state == "live"]
++    preview_marks = [m for m in marks if m.mark_state == "preview"]
++    harmless_marks = [m for m in marks if not m.harmful and m.mark_state == "live"]
+ 
+     stats: Dict[str, int] = {
+         "dropped_dark_rim_px": 0,
+         "union_px": 0,
+         "harmful_count": len(harmful_marks),
++        "preview_count": len(preview_marks),
+         "harmless_count": len(harmless_marks),
+         "max_wash_depth": 0,
+         "wash_capped_px": 0,
+@@ -1421,6 +1676,11 @@
+     elif harmful_marks:
+         raise ValueError(f"Unknown overlap_paint mode: {overlap_paint!r} (expected 'stacked' or 'union')")
+ 
++    # WD2 / WD2a: Preview marks paint after live marks so every dash and hollow tick lying on a
++    # live mark's wash is drawn over that wash at full strength (no wash, no front, no solid line).
++    for m in preview_marks:
++        out, _, _, _ = paint_preview(out, m, width=dark_px, pale_width=LIGHT_PX)
++
+     # Non-harmful marks paint separately at card size (BD4.6).
+     for m in harmless_marks:
+         out, _, _, _ = paint_single(out, m, width=dark_px, pale_width=LIGHT_PX)

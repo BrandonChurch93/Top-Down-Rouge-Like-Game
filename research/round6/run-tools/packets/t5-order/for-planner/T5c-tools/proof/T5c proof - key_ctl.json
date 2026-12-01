@@ -1,0 +1,1 @@
+{"packet": "FAKE control", "places": [{"place": 1, "moment": "fake a"}, {"place": 2, "moment": "fake late"}, {"place": 3, "moment": "fake c"}, {"place": 4, "moment": "fake d"}], "control": {"place": 2, "moment": "fake late", "stands_for": "fake b"}}

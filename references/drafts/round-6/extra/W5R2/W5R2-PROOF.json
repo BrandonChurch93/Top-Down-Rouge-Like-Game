@@ -1,0 +1,209 @@
+{
+  "tool_sha256": {
+    "mark_paint7_bd7.py": "364a16e5e864f1c2eca44ee4c28ab95602727d37b86c3f7c63accbe63abe44f7",
+    "mark_paint7_e3.py": "27db28c6edf67fdd583373efcd9870908e93903e8470dcd55b6f418626cef62d",
+    "mark_paint7_w5.py": "0884a3e6ec11be9034db786a5737d7207ef0c23e574bccdf2bb202cf109dbab4",
+    "mark_paint7_w5r2.py": "1ba94f7cff8b0663aafdea6108eadc831ff93b175c53b682232743d9c4b365b6"
+  },
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "rows": [
+    {
+      "line": 1,
+      "kind": "check",
+      "case": "live_parity_vs_e3",
+      "status": "PASS",
+      "detail": "42 cases across both scales, diff_px=0"
+    },
+    {
+      "line": 2,
+      "kind": "check",
+      "case": "dash_gap_pm20_ppl_96.40",
+      "status": "PASS",
+      "detail": "runs=802, outside=0, dash=[0.2558,0.3521]L, gap=[0.1763,0.2347]L"
+    },
+    {
+      "line": 3,
+      "kind": "check",
+      "case": "all_corners_ppl_96.40",
+      "status": "PASS",
+      "detail": "28/28 corners painted (incl 10deg + 8.5deg bevels), missed=[]"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "hollow_tick_arm0.25_ppl_96.40",
+      "status": "PASS",
+      "detail": "painted=371px, enclosed_floor=62px"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "hollow_tick_arm0.3_ppl_96.40",
+      "status": "PASS",
+      "detail": "painted=459px, enclosed_floor=150px"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "no_bridges_no_wash_exact_rgb_ppl_96.40",
+      "status": "PASS",
+      "detail": "bridged=[], core_wash_px=0, bad_rgb_shapes=0"
+    },
+    {
+      "line": 2,
+      "kind": "check",
+      "case": "dash_gap_pm20_ppl_32.13",
+      "status": "PASS",
+      "detail": "runs=798, outside=0, dash=[0.2490,0.3552]L, gap=[0.1632,0.2318]L"
+    },
+    {
+      "line": 3,
+      "kind": "check",
+      "case": "all_corners_ppl_32.13",
+      "status": "PASS",
+      "detail": "28/28 corners painted (incl 10deg + 8.5deg bevels), missed=[]"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "hollow_tick_arm0.25_ppl_32.13",
+      "status": "PASS",
+      "detail": "painted=108px, enclosed_floor=84px"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "hollow_tick_arm0.3_ppl_32.13",
+      "status": "PASS",
+      "detail": "painted=108px, enclosed_floor=84px"
+    },
+    {
+      "line": 4,
+      "kind": "check",
+      "case": "no_bridges_no_wash_exact_rgb_ppl_32.13",
+      "status": "PASS",
+      "detail": "bridged=[], core_wash_px=0, bad_rgb_shapes=0"
+    },
+    {
+      "line": 2,
+      "kind": "must-fail",
+      "case": "must_fail_hbb_0.47L_gap",
+      "status": "PASS",
+      "detail": "caught 18 out-of-band gaps"
+    },
+    {
+      "line": 2,
+      "kind": "must-fail",
+      "case": "must_fail_maker_0.12L_dash",
+      "status": "PASS",
+      "detail": "caught 44 out-of-band dashes"
+    },
+    {
+      "line": 3,
+      "kind": "must-fail",
+      "case": "must_fail_blank_corner_refused",
+      "status": "PASS",
+      "detail": "phase-shifted blank corner raised ValueError"
+    },
+    {
+      "line": 4,
+      "kind": "must-fail",
+      "case": "must_fail_solid_tick_0_enclosed",
+      "status": "PASS",
+      "detail": "solid tick enclosed_floor=0px (caught as non-hollow)"
+    },
+    {
+      "line": 5,
+      "kind": "check",
+      "case": "full_strength_over_live_wash_ppl_96.40",
+      "status": "PASS",
+      "detail": "mismatched_px=0 across 3 danger palettes"
+    },
+    {
+      "line": 5,
+      "kind": "check",
+      "case": "full_strength_over_live_wash_ppl_32.13",
+      "status": "PASS",
+      "detail": "mismatched_px=0 across 3 danger palettes"
+    },
+    {
+      "line": 6,
+      "kind": "check",
+      "case": "closing_0_005_010_015_ppl_96.40",
+      "status": "PASS",
+      "detail": "px=[8800, 10974, 12988, 15040], diff_vs_live_edge_at_0.15s=0, wider=0, brighter=0"
+    },
+    {
+      "line": 6,
+      "kind": "check",
+      "case": "closing_0_005_010_015_ppl_32.13",
+      "status": "PASS",
+      "detail": "px=[2830, 3390, 4306, 4848], diff_vs_live_edge_at_0.15s=0, wider=0, brighter=0"
+    },
+    {
+      "line": 6,
+      "kind": "must-fail",
+      "case": "must_fail_negative_time_refused",
+      "status": "PASS",
+      "detail": "time_since_strike_s=-0.01 raised ValueError"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_neutral_single",
+      "status": "PASS",
+      "detail": "WD2a: preview state must use danger_mark_palette, not 'neutral'"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_neutral_overlap",
+      "status": "PASS",
+      "detail": "WD2a: preview state must use danger_mark_palette, not 'neutral'"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_opaque_core_single",
+      "status": "PASS",
+      "detail": "WD2a: preview state forbids wash/core fill (opaque_core=True, preview_wash_alpha=0.0, progress=0.0)"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_wash_overlap_preview_only",
+      "status": "PASS",
+      "detail": "WD2a: preview-only paint_overlap forbids explicit wash=1.0"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_progress_gt_0",
+      "status": "PASS",
+      "detail": "WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.0, progress=0.5)"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_preview_wash_alpha_gt_0",
+      "status": "PASS",
+      "detail": "WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.25, progress=0.0)"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_live_motion_on_preview",
+      "status": "PASS",
+      "detail": "WD2a: preview state forbids wash/core fill (opaque_core=False, preview_wash_alpha=0.0, progress=0.5)"
+    },
+    {
+      "line": 9,
+      "kind": "must-fail",
+      "case": "must_refuse_blank_corner_phase_shift",
+      "status": "PASS",
+      "detail": "WD2a: preview corner missing dash (5 uncovered corner(s))"
+    }
+  ]
+}

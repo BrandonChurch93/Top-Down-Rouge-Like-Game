@@ -1,0 +1,235 @@
+check	bin	reading
+1	passed	MEASURED 237 paths and manifest hashes compared bijectively: 15 top-level files and 222 image files; images byte-identical to original live.
+2	passed	MEASURED Against FAM-2, ['app.js', 'app_tk.js', 'clips.js', 'clips_family.js', 'clips_tk.js', 'index.html', 'tk.html'] change, limited to presentation source and cache stamps. Full ordered Canvas comparisons (clips, logical frame pairs, differences): {'main': (13, 40932, 0), 'tk': (3, 4710, 0)}. Independent native full-scene RGBA sample by the pre-fixed rule: {'main': (13, 56, 0), 'tk': (3, 12, 0)}. Sample frame numbers by clip in TSV.
+3	passed	MEASURED (Clip, total frames, painted regular parent, forced-paint positive, live logic diffs): [('AT2-3', 1968, 0, 708, 0), ('AT3-1', 2040, 0, 708, 0), ('AT22-5', 3048, 0, 540, 0)]. Compared per-frame hit/shape records, timing, phase, damage, flash IDs, rider object, body positions and display status against live. Main Shatter Shards: three lines on every one of 540 tell frame instances. Retained tell-key shards: 270 frame instances. Separate Root Snags is harmless and remains.
+4	passed	MEASURED Exact phrase in the shown bold markNote of every one of the seven regular-parent segments: main/AT1-1, main/AT1-3, main/AT2-3, main/AT22-5, main/AT3-1, tk/AT1-3, tk/AT22-5. Independent caption/timing/notes/deviations/Reduce Motion and both page headers: 10 must-fail/must-pass probes; 19 distinct old findings and 0 candidate findings under the desk’s segmentation (maker states 29 old). Candidate findings: none. Page-level mark header discusses all clips, not each one. The steady outline and RIM are body rendering, not promises of a ground mark.
+5	passed	MEASURED 72 of 174 clip/set/copy captions cite MW, all 72 identify Project Planner; 0 name Brandon. Both headers clean. FAM-2 attribution control has 72 failures.
+6	passed	MEASURED Shown title: Shield Shove, Heavy Shieldbearer (Ogre-Knight, EN1-3). Read-only plan row 1407 agrees with P8-B6: Ogre-Knight, EN1-3.
+7	passed	MEASURED All 10 live-to-candidate file changes come from the union of the four supplied patch inventories; zero added/deleted paths. Strict -p2 apply from live equals strict -p2 delta apply from FAM-2. Changed paths and bytes: app.js 9591 → 9635, app_tk.js 10435 → 10479, clips.js 6817 → 7000, clips_family.js 28084 → 31091, clips_tk.js 23722 → 24341, engine.js 28816 → 29621, engine_tk.js 29129 → 29934, index.html 1493 → 1493, m1.js 11669 → 15738, tk.html 1681 → 1681.
+8	fault	MEASURED 7 distinct caption locations naming an undrawn numeric Cone or Charge lane hit shape checked. The three dedicated timing lines all say “not drawn,” but 3 other caption locations lack that qualifier in the numeric shape line. Each reads: main/AT1-1 markNote: The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. | main/AT1-3 markNote: The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule. | tk/AT1-3 markNote: The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.. Their preceding no-mark sentence gives context, not the requested qualifier on every such line. The tell-key dev statement “No cone is painted” is explicit and treated as equivalent, not a fault.
+trace	passed	MEASURED main/AT1-1,r5,alone {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r5,crowd {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r5,stress {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r5,grey {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r5,rm {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r5,skip4 {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,alone {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,crowd {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,stress {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,grey {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,rm {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-1,r6,skip4 {'n': 145, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,alone {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,crowd {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,stress {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,grey {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,rm {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r5,skip4 {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,alone {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,crowd {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,stress {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,grey {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,rm {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-2,r6,skip4 {'n': 474, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,alone {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,crowd {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,stress {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,grey {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,rm {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r5,skip4 {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,alone {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,crowd {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,stress {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,grey {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,rm {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-3,r6,skip4 {'n': 319, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,alone {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,crowd {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,stress {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,grey {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,rm {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r5,skip4 {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,alone {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,crowd {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,stress {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,grey {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,rm {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT1-4,r6,skip4 {'n': 410, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,alone {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,crowd {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,stress {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,grey {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,rm {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r5,skip4 {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,alone {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,crowd {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,stress {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,grey {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,rm {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT2-3,r6,skip4 {'n': 164, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,alone {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,crowd {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,stress {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,grey {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,rm {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r5,skip4 {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,alone {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,crowd {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,stress {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,grey {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,rm {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT3-1,r6,skip4 {'n': 170, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,alone {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,crowd {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,stress {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,grey {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,rm {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r5,skip4 {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,alone {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,crowd {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,stress {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,grey {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,rm {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT18-4,r6,skip4 {'n': 235, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,alone {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,crowd {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,stress {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,grey {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,rm {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r5,skip4 {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,alone {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,crowd {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,stress {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,grey {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,rm {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT8-4,r6,skip4 {'n': 264, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,alone {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,crowd {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,stress {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,grey {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,rm {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r5,skip4 {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,alone {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,crowd {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,stress {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,grey {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,rm {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT10-2,r6,skip4 {'n': 246, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,alone {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,crowd {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,stress {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,grey {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,rm {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r5,skip4 {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,alone {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,crowd {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,stress {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,grey {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,rm {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT22-5,r6,skip4 {'n': 254, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,alone {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,crowd {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,stress {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,grey {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,rm {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r5,skip4 {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,alone {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,crowd {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,stress {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,grey {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,rm {'n': 231, 'diff': []}
+trace	passed	MEASURED main/AT28-5,r6,skip4 {'n': 231, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,alone {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,crowd {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,stress {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,grey {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,rm {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r5,skip4 {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,alone {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,crowd {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,stress {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,grey {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,rm {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-cone,r6,skip4 {'n': 235, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,alone {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,crowd {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,stress {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,grey {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,rm {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r5,skip4 {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,alone {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,crowd {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,stress {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,grey {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,rm {'n': 264, 'diff': []}
+trace	passed	MEASURED main/FR-lane,r6,skip4 {'n': 264, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,alone {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,crowd {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,stress {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,grey {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,rm {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT1-3,tk,skip4 {'n': 300, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,alone {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,crowd {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,stress {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,grey {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,rm {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT22-5,tk,skip4 {'n': 255, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,alone {'n': 230, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,crowd {'n': 230, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,stress {'n': 230, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,grey {'n': 230, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,rm {'n': 230, 'diff': []}
+trace	passed	MEASURED tk/AT28-5,tk,skip4 {'n': 230, 'diff': []}
+raster	passed	MEASURED main/AT1-1,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 72, 144]}
+raster	passed	MEASURED main/AT1-2,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 236, 473]}
+raster	passed	MEASURED main/AT1-3,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 159, 318]}
+raster	passed	MEASURED main/AT1-4,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 204, 409]}
+raster	passed	MEASURED main/AT2-3,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 81, 163]}
+raster	passed	MEASURED main/AT3-1,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 84, 169]}
+raster	passed	MEASURED main/AT18-4,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 117, 234]}
+raster	passed	MEASURED main/AT8-4,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 131, 263]}
+raster	passed	MEASURED main/AT10-2,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 122, 245]}
+raster	passed	MEASURED main/AT22-5,r6,alone {'n': 8, 'diff': [], 'frames': [0, 30, 126, 253, 60, 130, 140, 158]}
+raster	passed	MEASURED main/AT28-5,r6,alone {'n': 4, 'diff': [], 'frames': [0, 58, 115, 230]}
+raster	passed	MEASURED main/FR-cone,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 117, 234]}
+raster	passed	MEASURED main/FR-lane,r6,alone {'n': 4, 'diff': [], 'frames': [0, 30, 131, 263]}
+raster	passed	MEASURED tk/AT1-3,tk,alone {'n': 4, 'diff': [], 'frames': [0, 30, 149, 299]}
+raster	passed	MEASURED tk/AT22-5,tk,alone {'n': 4, 'diff': [], 'frames': [0, 30, 127, 254]}
+raster	passed	MEASURED tk/AT28-5,tk,alone {'n': 4, 'diff': [], 'frames': [0, 58, 114, 229]}
+file	passed	MEASURED app.js: 9591, 405c473d3040f27b2eb05d48440583d94f69476d7ba8ae50a377600dc23c01da → 9635, 776a00b3ec8487429745eaabccb5aa81dc821857950c4c9368b1c1a3f57a8622
+file	passed	MEASURED app_tk.js: 10435, 8e94ea9a8dc22572d2253721dded329ff83b145d380c6077490be7dc576ab4b7 → 10479, 850d1615b7234b919b81bcd1d9910a587d06f3ad4f9a7ed6cf9cb3fadb151d94
+file	passed	MEASURED clips.js: 6817, 288616ad6503a95d590516925f46683f5afe845b896145f875a89c08639bb260 → 7000, 8b932203a8c0bcadacf4d0f82d82c1a71600efeddacb8d8a01fb79b31d0f059b
+file	passed	MEASURED clips_family.js: 28084, 8bb62e8e9d375d4957da445f965adc3b2495070bd80824b9e6813d5af247de10 → 31091, 7ced1473f51e65dd362c2f76667708d6c9e724c2e4c8a77fb16548296473192d
+file	passed	MEASURED clips_tk.js: 23722, 7c6541205a403e5de42bac0626fd8a4d544c104a0a6e963fa1573a7ecaa1c001 → 24341, 47b4da41c5516cfea3ed034c891e921ea5b278de5395536b929046876a077822
+file	passed	MEASURED engine.js: 28816, a4284f7390fcbe75b70610c15d7f779c2b6fbf519717c5598c49d9fd7b6ca31e → 29621, 93c2fc4a50fc4bbe33a0ae5d5e25fc4a19b23ad8d6ec35fb4ae145885ea91de1
+file	passed	MEASURED engine_tk.js: 29129, 07834556171b7da68b6f1670f456c1b0565af9afe58dc1d9f9fb5e9e596d3ed9 → 29934, 5a9b8b999a96a26fdef87afc3a180aeb37be7134e2bac6de81ebaa82e8267b0f
+file	passed	MEASURED index.html: 1493, 769f89eba2f6c3803716ef43e745ed896dc6cf1816217011ed7e369bdf9262aa → 1493, 6e4295e49c858bf67f249335f5703d0eeca6a29994b3c9f9963c1723b8eac3be
+file	passed	MEASURED m1.js: 11669, f6f318718c877e40d5408a4244ed32f6a140d9c0536dee7fade57a4575d56229 → 15738, 1dd2c0878ff4f965af24613adc12e8b97070861aa0d0da29b2a72471db2c9601
+file	passed	MEASURED tk.html: 1681, 4f261d8a55fe7e7e4014b9ac2a9830b7884bd8dc013be25db2a708758337702b → 1681, 8b9e0e4677288be2dca4acd42baef44bd5ef5006480340530959df18243c3465
+FAM-2 text negative control	passed	MEASURED main | AT1-1 | - Class 0.55 L STATED (Swarmer, BALANCE-feel section 4); crowd 15 STATED (alive_min_start); the Boar Raider place and the rider place are PROPOSAL (rider inside the Cone so the Graze lands); the rider ground pivot stands 0.90 L from the Cone apex on its axis (RULING-M5b R5).
+FAM-2 text negative control	passed	MEASURED main | AT1-1 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED main | AT1-1 | tell 0.70 s, strike 0.10 s, recovery 0.32 s; Cone 0.75 L, 55 deg
+FAM-2 text negative control	passed	MEASURED main | AT1-3 | - Class 0.55 L STATED (Swarmer); crowd 38 PROPOSAL (minute 2); places PROPOSAL; the root ring is by code at the fan tip; AT93-3 overlays by code not shown.
+FAM-2 text negative control	passed	MEASURED main | AT1-3 | Bodies: m5 to m8 drawn again at rest (AT93-3); root ring by code at the fan tip; other keys Round 5; every key one piece (two-frame cross-fade).
+FAM-2 text negative control	passed	MEASURED main | AT1-3 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED main | AT2-3 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED main | AT2-3 | The body travels 1.15 L so the 0.52 L hurtbox front reaches the lane end (PROPOSAL).
+FAM-2 text negative control	passed	MEASURED main | AT2-3 | tell 0.72 s, strike 0.26 s (body travels the lane, hurtbox front 0.52 L deep), recovery 0.45 s; Charge lane FX6-2 1.50 by 0.52 L, two chevrons slide and stop at the far rim
+FAM-2 text negative control	passed	MEASURED main | AT22-5 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED main | AT22-5 | Single Bolt: Bolt line tell 0.75 s with a moving tip, strike pose 0.14 s, projectile 5.00 L in up to 0.65 s (disk 0.22 L), recovery 0.54 s.
+FAM-2 text negative control	passed	MEASURED main | AT3-1 | - Class 1.05 L PROPOSAL (Heavy); crowd 15 PROPOSAL; places PROPOSAL; the Cone origin at the shield face 0.30 L ahead of the feet is PROPOSAL.
+FAM-2 text negative control	passed	MEASURED main | AT3-1 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED main | AT3-1 | tell 0.85 s (pale fan seam pushes out from the shield face to the rim), strike 0.14 s, recovery 0.55 s; Cone 0.90 L, 70 deg, feet fixed
+FAM-2 text negative control	passed	MEASURED tk | AT1-3 | - The roots are the circle by code at the fan tip, on the root clock from the snag lock at 0.80 s; the drawn root moments (AT93-3 m5 to m8) carry the whole body, so their layers cannot be split and they are not shown.
+FAM-2 text negative control	passed	MEASURED tk | AT1-3 | - W3 row is a tie with blind readers (raised claw); S2 a tie (claw on the fan centre line); S3 a question to Project Planner.
+FAM-2 text negative control	passed	MEASURED tk | AT1-3 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+FAM-2 text negative control	passed	MEASURED tk | AT1-3 | Places and crowd 38 as the r6 card (PROPOSAL there); the rider stands 0.90 L from the Cone apex on its axis, a hit (RULING-M5b R5).
+FAM-2 text negative control	passed	MEASURED tk | AT22-5 | Copy: Reduce Motion. Reduce Motion: mark front steps at 0, 50, 90% of the tell, endpoint at release; HitFlash a gentle tint; steady outline instead of the rim flare; body keys, holds and snap still play. 
+numeric label	fault	MEASURED main | AT1-1 | markNote | The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.
+numeric label	passed	MEASURED main | AT1-1 | other caption fields | tell 0.70 s, strike 0.10 s, recovery 0.32 s; hit shape Cone 0.75 L, 55 deg, not drawn (MW1.3)
+numeric label	fault	MEASURED main | AT1-3 | markNote | The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.
+numeric label	passed	MEASURED main | AT2-3 | other caption fields | tell 0.72 s, strike 0.26 s (body travels the hit shape, hurtbox front 0.52 L deep), recovery 0.45 s; hit shape Charge lane FX6-2 1.50 by 0.52 L, not drawn (MW1.3)
+numeric label	passed	MEASURED main | AT3-1 | other caption fields | tell 0.85 s, strike 0.14 s, recovery 0.55 s; hit shape Cone 0.90 L, 70 deg, not drawn (MW1.3), feet fixed
+numeric label	fault	MEASURED tk | AT1-3 | markNote | The wind-up is the warning; the hit shape (Cone 0.75 L, 55 deg), tell, damage and frames are unchanged (MW3), so the rider still flashes by the hit rule.
+numeric label	passed	MEASURED tk | AT1-3 | other caption fields | - No cone is painted (MW1.3); the hit shape is the Cone 0.75 L, 55 deg of the r6 card.

@@ -1,0 +1,72 @@
+diff -ruN '--exclude=img' bd72/site/clips_family.js fam1/site/clips_family.js
+--- bd72/site/clips_family.js	2026-11-30 22:17:08.565054224 +0000
++++ fam1/site/clips_family.js	2026-11-30 23:02:06.269054224 +0000
+@@ -18,7 +18,7 @@
+ // ---------- AT2-3 Cut-in, Pack Flanker (Gargoyle Hound) ----------
+ {
+   const S0 = {x: R.x - 1.1 * PPL, y: R.y}, LEN = 1.5, WL = 0.52, BODY = 0.35, TRAV = LEN - BODY;
+-  F.push({id: 'AT2-3', markNote: "family reference: in the game a regular's Cut-in has no ground mark (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Class 0.70 L PROPOSAL (Light, measured on the body length); crowd 15 PROPOSAL (hounds of the pack); the hound place and the rider place are PROPOSAL. The body travels 1.15 L so the 0.52 L hurtbox front reaches the lane end (PROPOSAL).', 'The wings move with the body (one piece), not as a part of their own.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'No Round 6 change (same as before)', r6id: 'no Round 6 tile', family: 'Cut-in', title: 'Cut-in, Pack Flanker (Gargoyle Hound)',
++  F.push({id: 'AT2-3', markNote: "Cut-in on a regular: no ground mark in the game (RULING-MARKS-WHO MW1.3). The wind-up is the warning; the hit shape, tell, damage and frames are kept. The lane family's reference is FR-lane, G2 Pounce Chain on the Giant Gargoyle Hound (MW7c).", dev: ['One loop at the card times.', 'Class 0.70 L PROPOSAL (Light, measured on the body length); crowd 15 PROPOSAL (hounds of the pack); the hound place and the rider place are PROPOSAL. The body travels 1.15 L so the 0.52 L hurtbox front reaches the lane end (PROPOSAL).', 'The wings move with the body (one piece), not as a part of their own.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'No Round 6 change (same as before)', r6id: 'no Round 6 tile', family: 'Cut-in', title: 'Cut-in, Pack Flanker (Gargoyle Hound)',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Cut-in, Pack Flanker', floor: 'LA1', classL: 0.70, damage: 'Hit', loops: 1,
+     times: 'tell 0.72 s, strike 0.26 s (body travels the lane, hurtbox front 0.52 L deep), recovery 0.45 s; Charge lane FX6-2 1.50 by 0.52 L, two chevrons slide and stop at the far rim',
+     note5: 'Round 5 clean moments m1 to m9 (3 / 3 / 3); no Round 6 change to this strip', note6: 'no Round 6 tile; same as Round 5',
+@@ -39,14 +39,14 @@
+       draw(ctx, s) { if (!s.mark_visible) return;
+         const p = s.phase === 'tell' ? s.p_draw : 1, chev = [0, 1].map(k => Math.min(LEN - 0.16 - k * 0.32, LEN * p - k * 0.32)).filter(v => v > 0.1);
+         L.laneG(ctx, {ox: S0.x, oy: S0.y, ang: 0, lenL: LEN, wL: WL, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : null,
+-          clearL: s.lane_clear_to_L, hurt: s.phase === 'strike' ? [s.lane_clear_to_L, s.travel_x_L + BODY] : null, chev}); }
++          clearL: s.lane_clear_to_L, hurt: s.phase === 'strike' ? [s.lane_clear_to_L, s.travel_x_L + BODY] : null, chev, unmarked: true}); }   // MW1.3: a regular's Cut-in lays no ground mark (LDA-FAM-1)
+     }});
+ }
+ 
+ // ---------- AT3-1 Shield Shove, Heavy Shieldbearer ----------
+ {
+   const O = {x: R.x - 0.75 * PPL, y: R.y + 0.05 * PPL}, SH = 0.30;
+-  F.push({id: 'AT3-1', markNote: "family reference: in the game a regular's Shield Shove has no ground mark (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Class 1.05 L PROPOSAL (Heavy); crowd 15 PROPOSAL; places PROPOSAL; the Cone origin at the shield face 0.30 L ahead of the feet is PROPOSAL.', 'AT95-1 changes m5 and m6 by code only (after FX12-1); not shown.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'Before its Round 6 fixes (AT95-1 is by code, not shown)', r6id: 'AT95-1', family: 'Shield Shove', title: 'Shield Shove, Heavy Shieldbearer (Ogre-Knight, EN1-3)',
++  F.push({id: 'AT3-1', markNote: "Shield Shove on a regular: no ground mark in the game (RULING-MARKS-WHO MW1.3). The wind-up is the warning; the hit shape, tell, damage and frames are kept. The cone family's reference is FR-cone, V5 Banner Reversal on Castellan Vane (MW7c).", dev: ['One loop at the card times.', 'Class 1.05 L PROPOSAL (Heavy); crowd 15 PROPOSAL; places PROPOSAL; the Cone origin at the shield face 0.30 L ahead of the feet is PROPOSAL.', 'AT95-1 changes m5 and m6 by code only (after FX12-1); not shown.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'Before its Round 6 fixes (AT95-1 is by code, not shown)', r6id: 'AT95-1', family: 'Shield Shove', title: 'Shield Shove, Heavy Shieldbearer (Ogre-Knight, EN1-3)',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shield Shove, Heavy Shieldbearer', floor: 'LA1', classL: 1.05, damage: 'Hit', loops: 1,
+     times: 'tell 0.85 s (pale fan seam pushes out from the shield face to the rim), strike 0.14 s, recovery 0.55 s; Cone 0.90 L, 70 deg, feet fixed',
+     note5: 'Round 5 clean moments m1 to m9 (3 / 3 / 3)', note6: 'AT95-1 changes m5 and m6 by code only (after FX12-1), not shown here; bodies as Round 5',
+@@ -59,7 +59,7 @@
+       state(s, row) { s.mark_alpha = s.mark_visible ? strikeFade(s, row) : 0; s.mark_front_px = s.mark_visible ? (s.p_draw || 0) * 0.9 * PPL : 0;
+         return {riderHit: row.phase === 'strike' && row.pf === 0}; },
+       draw(ctx, s) { if (!s.mark_visible) return;
+-        L.coneG(ctx, {ox: O.x + SH * PPL, oy: O.y - 0.06 * PPL, dir: 0, reach: 0.9, deg: 70, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : 1, sweep: s.phase === 'tell' ? 'radial' : ''}); }
++        L.coneG(ctx, {ox: O.x + SH * PPL, oy: O.y - 0.06 * PPL, dir: 0, reach: 0.9, deg: 70, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : 1, sweep: s.phase === 'tell' ? 'radial' : '', unmarked: true}); }   // MW1.3: a regular's Shield Shove lays no ground mark (LDA-FAM-1)
+     }});
+ }
+ 
+@@ -256,6 +256,22 @@
+     }});
+ }
+ 
++// ---------- Family references (RULING-MARKS-WHO MW7c: "Keep the families (cone, lane, box, bolt line) as references, shown on an elite or a giant") ----------
++// LDA-FAM-1. Each is the body's own card attack, from that body's own strip keys (the keys are the same entries, read under a second id), with the
++// mark laid by M1 at the card's numbers, exactly as the strip clip lays it. No body is drawn or changed. Box and Bolt line: no elite, giant, boss or
++// lord body in the key sets has one on its own card, so they have no reference here (the Bolt line keeps AT22-5 and its caption).
++{
++  const ref = (src, o) => { const c = F.find(x => x.id === src); if (!c) return;
++    ['r5', 'r6'].forEach(set => { if (window.KEYS[set] && window.KEYS[set][src]) window.KEYS[set][o.id] = window.KEYS[set][src]; });
++    F.push(Object.assign({}, c, o, {refOf: src})); };
++  ref('AT18-4', {id: 'FR-cone', r6id: 'AT18-4 body', family: 'Family reference: Cone (FX8-1)',
++    title: 'Family reference, Cone: V5 Banner Reversal, Castellan Vane (lord)',
++    markNote: 'family reference: the Cone family on a lord, from his own card: V5 Banner Reversal, Castellan Vane, class Lord (game-plan/ENEMIES-lords.md lines 34, 48, 105). Cone 145 deg to 2.5 L, tell 1.25 s, strike 0.40 s Heavy, recovery 0.96 s (lines 108, 110, 111). No elite or giant in the preview has a Cone on its own card. Bodies: the AT18-4 strip keys.'});
++  ref('AT8-4', {id: 'FR-lane', r6id: 'AT8-4 body', family: 'Family reference: Charge lane (FX6-2)',
++    title: 'Family reference, Charge lane: G2 Pounce Chain, Giant Gargoyle Hound (giant of the Pack Flanker)',
++    markNote: 'family reference: the lane family on a giant, from its own card: G2 Pounce Chain, Giant Gargoyle Hound, giant of the Pack Flanker (game-plan/boss-cards/LA1-borderland-keep.md line 198; game-plan/ENEMIES-bosses.md line 635). Three Charge lanes 1.3 by 2.25 L, 0.45 s apart, each 0.9 s; lunges 2.25 L in 0.30 s; recovery 1.0 s (ENEMIES-bosses.md lines 638 to 642). Bodies: the AT8-4 strip keys.'});
++}
++
+ window.FAMILY = F;
+ window.CLIPS.push(...F);
+ })();
+diff -ruN '--exclude=img' bd72/site/index.html fam1/site/index.html
+--- bd72/site/index.html	2026-11-30 22:53:21.657054224 +0000
++++ fam1/site/index.html	2026-11-30 23:02:16.533054224 +0000
+@@ -18,6 +18,6 @@
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+ <script src="m1.js?v=1dd2c0878ff4f965"></script>
+ <script src="engine.js?v=93c2fc4a50fc4bbe"></script>
+-<script src="clips_family.js?v=881b13ce1d4903ae"></script>
++<script src="clips_family.js?v=a7c120a7c64aeeaf"></script>
+ <script src="app.js?v=405c473d3040f27b"></script>
+ </body></html>

@@ -1,0 +1,3 @@
+# PCD22d: one-sentence Build 18 check
+
+MEASURED 2026-11-30 18:45:50 MST: **passed**. PAB42d differs from PAB42c only by the approved sentence in app.js, “Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.” It names no kind of enemy. The only index change is the app cache key `18b4e5da91` to `d6a4b648fa`; the data remains `bb162691ca`. Both R6 patches and the optional R5 app patch apply with zero fuzz to fresh Build 17 scratch copies. Exact text reversal and cache-key substitution reproduce the prior bytes; Node syntax checks and the exact sentence in the Node DOM stand-in passed. Actual browser rendering is not judged; nothing applied to the review trees.

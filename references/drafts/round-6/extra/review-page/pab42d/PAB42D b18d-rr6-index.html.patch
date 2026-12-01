@@ -1,0 +1,13 @@
+--- a/rr6-deploy/index.html
++++ b/rr6-deploy/index.html
+@@ -8,8 +8,8 @@
+   <title>Rouge lite Game</title>
+   <link rel="icon" href="data:,">
+   <link rel="stylesheet" href="style.css?v=32cff181dd">
+-  <script src="data6.js?v=b0e822c5cd" defer></script>
+-  <script src="app.js?v=745e92cd34" defer></script>
++  <script src="data6.js?v=bb162691ca" defer></script>
++  <script src="app.js?v=d6a4b648fa" defer></script>
+ </head>
+ <body>
+   <a class="skip" href="#tiles">Skip to tiles</a>

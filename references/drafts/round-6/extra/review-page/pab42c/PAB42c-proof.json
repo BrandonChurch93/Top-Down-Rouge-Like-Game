@@ -1,0 +1,78 @@
+{
+ "changed_rows": 11,
+ "patches_apply_to_build17": {
+  "rr6 app.js": true,
+  "rr6 index.html": true,
+  "rr5 app.js": true
+ },
+ "reverse_deep_equal_pab42b": true,
+ "app_reverse_equal_pab42b": true,
+ "pictures_unchanged_vs_pab42b": true,
+ "tellKeys_tiles_changed": [
+  "AT183-1",
+  "AT184-1",
+  "AT185-1"
+ ],
+ "tiles_changed": [
+  "UI86-1",
+  "UI86-2",
+  "UI86-3",
+  "UI86-4"
+ ],
+ "data_counts_equal_tsv": true,
+ "page_errors": [],
+ "page_top_line": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 22 pictures done, 107 left. On this page (Round 6): 22 done, 45 left. Moving preview: the mark being removed is no longer drawn on any of its 12 listed clip rows; 0 left. Marks that stay under the ruling (elites, bosses, lords, Shatter Shards) are still drawn.",
+ "page_top_line_equals_tsv": true,
+ "page_checks": {
+  "UI86-1": {
+   "take3_under_plates": true,
+   "take2_under_evidence": true
+  },
+  "UI86-2": {
+   "take3_under_plates": true,
+   "take2_under_evidence": true
+  },
+  "UI86-3": {
+   "take3_under_plates": true,
+   "take2_under_evidence": true
+  },
+  "UI86-4": {
+   "take3_under_plates": true,
+   "take2_under_evidence": true
+  },
+  "AT183-1": {
+   "row_source_shown": true,
+   "footer_marked": true
+  },
+  "AT184-1": {
+   "row_source_shown": true,
+   "footer_marked": true,
+   "new_note_on_card": true,
+   "old_note_gone": true
+  },
+  "AT185-1": {
+   "row_source_shown": true,
+   "footer_marked": true
+  },
+  "tiles_with_orderReadings": [
+   "AT183-1",
+   "AT184-1",
+   "AT185-1"
+  ]
+ },
+ "outputs": {
+  "/dev/shm/pab42c/data6.b18c.proposed.js": {
+   "sha256": "bb162691ca258eaa0112efbb04f725ced5f3d78f824637b4654e8ab2c4804db6",
+   "bytes": 9407093
+  },
+  "/dev/shm/pab42c/app6.b18c.js": {
+   "sha256": "18b4e5da91d76a4adf97b4a4ec5c86549f7ab045844f2b8be18cac2a30bd3d36",
+   "bytes": 16433
+  },
+  "/dev/shm/pab42c/app5.b18c.js": {
+   "sha256": "6a08e35b0bbe22714f9dfbd0ca3cf2c53d221439bec18e95d1e492407dab9d06",
+   "bytes": 69216
+  }
+ },
+ "index_html_sha256": "63e4627b7aa49cebd1509d1504fc4b68319e102cfedb88535d89bfca8399f7e1"
+}

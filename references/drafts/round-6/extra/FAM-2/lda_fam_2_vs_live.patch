@@ -1,0 +1,310 @@
+diff -ruN '--exclude=img' bd7_base/site/clips_family.js fam2/site/clips_family.js
+--- bd7_base/site/clips_family.js	2026-11-30 22:14:43.637054224 +0000
++++ fam2/site/clips_family.js	2026-11-30 23:21:28.761054224 +0000
+@@ -18,7 +18,7 @@
+ // ---------- AT2-3 Cut-in, Pack Flanker (Gargoyle Hound) ----------
+ {
+   const S0 = {x: R.x - 1.1 * PPL, y: R.y}, LEN = 1.5, WL = 0.52, BODY = 0.35, TRAV = LEN - BODY;
+-  F.push({id: 'AT2-3', markNote: "family reference: in the game a regular's Cut-in has no ground mark (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Class 0.70 L PROPOSAL (Light, measured on the body length); crowd 15 PROPOSAL (hounds of the pack); the hound place and the rider place are PROPOSAL. The body travels 1.15 L so the 0.52 L hurtbox front reaches the lane end (PROPOSAL).', 'The wings move with the body (one piece), not as a part of their own.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'No Round 6 change (same as before)', r6id: 'no Round 6 tile', family: 'Cut-in', title: 'Cut-in, Pack Flanker (Gargoyle Hound)',
++  F.push({id: 'AT2-3', markNote: "Cut-in on a regular: no ground mark in the game (RULING-MARKS-WHO MW1.3). The wind-up is the warning; the hit shape, tell, damage and frames are kept. The lane family's reference is FR-lane, G2 Pounce Chain on the Giant Gargoyle Hound (MW7c).", dev: ['One loop at the card times.', 'Class 0.70 L PROPOSAL (Light, measured on the body length); crowd 15 PROPOSAL (hounds of the pack); the hound place and the rider place are PROPOSAL. The body travels 1.15 L so the 0.52 L hurtbox front reaches the lane end (PROPOSAL).', 'The wings move with the body (one piece), not as a part of their own.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'No Round 6 change (same as before)', r6id: 'no Round 6 tile', family: 'Cut-in', title: 'Cut-in, Pack Flanker (Gargoyle Hound)',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Cut-in, Pack Flanker', floor: 'LA1', classL: 0.70, damage: 'Hit', loops: 1,
+     times: 'tell 0.72 s, strike 0.26 s (body travels the lane, hurtbox front 0.52 L deep), recovery 0.45 s; Charge lane FX6-2 1.50 by 0.52 L, two chevrons slide and stop at the far rim',
+     note5: 'Round 5 clean moments m1 to m9 (3 / 3 / 3); no Round 6 change to this strip', note6: 'no Round 6 tile; same as Round 5',
+@@ -39,14 +39,14 @@
+       draw(ctx, s) { if (!s.mark_visible) return;
+         const p = s.phase === 'tell' ? s.p_draw : 1, chev = [0, 1].map(k => Math.min(LEN - 0.16 - k * 0.32, LEN * p - k * 0.32)).filter(v => v > 0.1);
+         L.laneG(ctx, {ox: S0.x, oy: S0.y, ang: 0, lenL: LEN, wL: WL, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : null,
+-          clearL: s.lane_clear_to_L, hurt: s.phase === 'strike' ? [s.lane_clear_to_L, s.travel_x_L + BODY] : null, chev}); }
++          clearL: s.lane_clear_to_L, hurt: s.phase === 'strike' ? [s.lane_clear_to_L, s.travel_x_L + BODY] : null, chev, unmarked: true}); }   // MW1.3: a regular's Cut-in lays no ground mark (LDA-FAM-1)
+     }});
+ }
+ 
+ // ---------- AT3-1 Shield Shove, Heavy Shieldbearer ----------
+ {
+   const O = {x: R.x - 0.75 * PPL, y: R.y + 0.05 * PPL}, SH = 0.30;
+-  F.push({id: 'AT3-1', markNote: "family reference: in the game a regular's Shield Shove has no ground mark (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Class 1.05 L PROPOSAL (Heavy); crowd 15 PROPOSAL; places PROPOSAL; the Cone origin at the shield face 0.30 L ahead of the feet is PROPOSAL.', 'AT95-1 changes m5 and m6 by code only (after FX12-1); not shown.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'Before its Round 6 fixes (AT95-1 is by code, not shown)', r6id: 'AT95-1', family: 'Shield Shove', title: 'Shield Shove, Heavy Shieldbearer (Orc Shieldbearer)',
++  F.push({id: 'AT3-1', markNote: "Shield Shove on a regular: no ground mark in the game (RULING-MARKS-WHO MW1.3). The wind-up is the warning; the hit shape, tell, damage and frames are kept. The cone family's reference is FR-cone, V5 Banner Reversal on Castellan Vane (MW7c).", dev: ['One loop at the card times.', 'Class 1.05 L PROPOSAL (Heavy); crowd 15 PROPOSAL; places PROPOSAL; the Cone origin at the shield face 0.30 L ahead of the feet is PROPOSAL.', 'AT95-1 changes m5 and m6 by code only (after FX12-1); not shown.', 'Floor: the LA1 ground made by code from the Round 3 pick (r3/refs/LA1_pick.jpg); its texture scale is UNKNOWN.'], tag6: 'Before its Round 6 fixes (AT95-1 is by code, not shown)', r6id: 'AT95-1', family: 'Shield Shove', title: 'Shield Shove, Heavy Shieldbearer (Ogre-Knight, EN1-3)',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shield Shove, Heavy Shieldbearer', floor: 'LA1', classL: 1.05, damage: 'Hit', loops: 1,
+     times: 'tell 0.85 s (pale fan seam pushes out from the shield face to the rim), strike 0.14 s, recovery 0.55 s; Cone 0.90 L, 70 deg, feet fixed',
+     note5: 'Round 5 clean moments m1 to m9 (3 / 3 / 3)', note6: 'AT95-1 changes m5 and m6 by code only (after FX12-1), not shown here; bodies as Round 5',
+@@ -59,7 +59,7 @@
+       state(s, row) { s.mark_alpha = s.mark_visible ? strikeFade(s, row) : 0; s.mark_front_px = s.mark_visible ? (s.p_draw || 0) * 0.9 * PPL : 0;
+         return {riderHit: row.phase === 'strike' && row.pf === 0}; },
+       draw(ctx, s) { if (!s.mark_visible) return;
+-        L.coneG(ctx, {ox: O.x + SH * PPL, oy: O.y - 0.06 * PPL, dir: 0, reach: 0.9, deg: 70, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : 1, sweep: s.phase === 'tell' ? 'radial' : ''}); }
++        L.coneG(ctx, {ox: O.x + SH * PPL, oy: O.y - 0.06 * PPL, dir: 0, reach: 0.9, deg: 70, alpha: s.mark_alpha, fill: s.mark_fill, p: s.phase === 'tell' ? s.p_draw : 1, sweep: s.phase === 'tell' ? 'radial' : '', unmarked: true}); }   // MW1.3: a regular's Shield Shove lays no ground mark (LDA-FAM-1)
+     }});
+ }
+ 
+@@ -176,7 +176,7 @@
+   // clock from the tell start: tell 0.75; strike pose 0.14 (projectile leaves at its first frame); flight 5 L in 0.65 s;
+   // shard tell 0.75 s from the terminal point; shards 0.50 s; ice dust 0.30 s
+   const tB = 0.75, tF = 0.65, tSt = tB + tF, tSs = tSt + 0.75, tSd = tSs + 0.5, tEnd = tSd + 0.30;
+-  F.push({id: 'AT22-5', markNote: "family reference: in the game a regular's Single Bolt has no ground mark (the Shatter Shards keep their three thin lines, MW4) (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the bolt line, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
++  F.push({id: 'AT22-5', markNote: 'Single Bolt on a regular: no ground mark in the game before release (RULING-MARKS-WHO MW1.4); the wind-up is the warning and the javelin is seen in flight. The Shatter Shards keep their three thin lines (MW4). Hit shapes, tell and frames unchanged (MW3).', dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the bolt line, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shatter Shards, LA5 Flanker, Skirmisher and Sapper (parent: Single Bolt)', floor: 'LA5', classL: 0.70, damage: 'Hit (bolt), Graze (shards, once for the group)', loops: 1,
+     times: 'Single Bolt: Bolt line tell 0.75 s with a moving tip, strike pose 0.14 s, projectile 5.00 L in up to 0.65 s (disk 0.22 L), recovery 0.54 s. Shards: tell 0.75 s, three narrow Bolt lines from the terminal point at the bearing and 35 deg either side; three 0.18 L disks to 2.30 L over 0.50 s; 0.30 s of harmless ice dust',
+     note5: 'Round 5 clean moments m1 (tell at its fullest), m2 (strike), m3 (recovery); m3 take 2 at rest', note6: 'm3 drawn again (AT114-3 m3 take 1, passed); the m3 overlay by code is not shown',
+@@ -199,7 +199,7 @@
+         return {riderHit: hit};
+       },
+       draw(ctx, s) { const f = s.fx || {};
+-        if (f.bolt) L.laneG(ctx, {ox: J[0], oy: J[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt.p});
++        if (f.bolt) L.laneG(ctx, {ox: J[0], oy: J[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt.p, unmarked: true});   // MW1.4: no line before release (LDA-FAM-2, root 4:11 PM MT)
+         if (f.proj != null) { const dd = BOLT * f.proj; L.diskG(ctx, J[0] + d0[0] * dd * PPL, J[1] + d0[1] * dd * PPL, 0.11, 'rgba(230,57,98,0.85)', '#FF9EB5'); }
+         if (f.shTell != null) SD.forEach(a => L.laneG(ctx, {ox: T[0], oy: T[1], ang: a, lenL: SH, wL: 0.10, alpha: 1, fill: 0.30, p: f.shTell}));
+         if (f.shards != null) SD.forEach(a => { const d = u(a); L.diskG(ctx, T[0] + d[0] * SH * f.shards * PPL, T[1] + d[1] * SH * f.shards * PPL, 0.09, 'rgba(230,57,98,0.85)', '#FF9EB5'); });
+@@ -256,6 +256,22 @@
+     }});
+ }
+ 
++// ---------- Family references (RULING-MARKS-WHO MW7c: "Keep the families (cone, lane, box, bolt line) as references, shown on an elite or a giant") ----------
++// LDA-FAM-1. Each is the body's own card attack, from that body's own strip keys (the keys are the same entries, read under a second id), with the
++// mark laid by M1 at the card's numbers, exactly as the strip clip lays it. No body is drawn or changed. Box and Bolt line: no elite, giant, boss or
++// lord body in the key sets has one on its own card, so they have no reference here (a gap; AT22-5's Single Bolt is a regular's and lays no line before release).
++{
++  const ref = (src, o) => { const c = F.find(x => x.id === src); if (!c) return;
++    ['r5', 'r6'].forEach(set => { if (window.KEYS[set] && window.KEYS[set][src]) window.KEYS[set][o.id] = window.KEYS[set][src]; });
++    F.push(Object.assign({}, c, o, {refOf: src})); };
++  ref('AT18-4', {id: 'FR-cone', r6id: 'AT18-4 body', family: 'Family reference: Cone (FX8-1)',
++    title: 'Family reference, Cone: V5 Banner Reversal, Castellan Vane (lord)',
++    markNote: 'family reference: the Cone family on a lord, from his own card: V5 Banner Reversal, Castellan Vane, class Lord (game-plan/ENEMIES-lords.md lines 34, 48, 105). Cone 145 deg to 2.5 L, tell 1.25 s, strike 0.40 s Heavy, recovery 0.96 s (lines 108, 110, 111). No elite or giant in the preview has a Cone on its own card. Bodies: the AT18-4 strip keys.'});
++  ref('AT8-4', {id: 'FR-lane', r6id: 'AT8-4 body', family: 'Family reference: Charge lane (FX6-2)',
++    title: 'Family reference, Charge lane: G2 Pounce Chain, Giant Gargoyle Hound (giant of the Pack Flanker)',
++    markNote: 'family reference: the lane family on a giant, from its own card: G2 Pounce Chain, Giant Gargoyle Hound, giant of the Pack Flanker (game-plan/boss-cards/LA1-borderland-keep.md line 198; game-plan/ENEMIES-bosses.md line 635). Three Charge lanes 1.3 by 2.25 L, 0.45 s apart, each 0.9 s; lunges 2.25 L in 0.30 s; recovery 1.0 s (ENEMIES-bosses.md lines 638 to 642). Bodies: the AT8-4 strip keys.'});
++}
++
+ window.FAMILY = F;
+ window.CLIPS.push(...F);
+ })();
+diff -ruN '--exclude=img' bd7_base/site/clips_tk.js fam2/site/clips_tk.js
+--- bd7_base/site/clips_tk.js	2026-11-30 22:14:43.649054224 +0000
++++ fam2/site/clips_tk.js	2026-11-30 22:17:00.973054224 +0000
+@@ -158,15 +158,16 @@
+         if (f.shTell != null) SD.forEach(a => L.laneG(ctx, {ox: T[0], oy: T[1], ang: a, lenL: SH, wL: 0.10, alpha: 1, fill: 0.30, p: f.shTell}));
+         if (f.shards != null) SD.forEach(a => { const d = u(a); L.diskG(ctx, T[0] + d[0] * SH * f.shards * PPL, T[1] + d[1] * SH * f.shards * PPL, 0.09, 'rgba(230,57,98,0.85)', '#FF9EB5'); });
+         if (f.dust != null) { ctx.save(); ctx.globalAlpha = 1 - f.dust; SD.forEach(a => { const d = u(a); for (let j = 0; j < 6; j++) L.diskG(ctx, T[0] + d[0] * (SH - 0.1 * j) * PPL + (j % 2 ? 6 : -6), T[1] + d[1] * (SH - 0.1 * j) * PPL, 0.05, 'rgba(225,240,255,0.8)'); }); ctx.restore(); }
++        if (f.proj != null && M1.shotLift && s.tk && s.tk.javelin_x !== '') { ctx.save(); L.shotShadow(ctx, s.tk.javelin_x, s.tk.javelin_y, 0.11 * PPL); ctx.restore(); }   // the javelin's ground shadow at its ground point (MW1.4)
+       },
+       live(s) { const f = s.fx || {}; if (f.proj == null) return [];   // RULING-M5b R5: the head is the shot's hurting shape, as the main page's 0.22 L disk (PROPOSAL)
+         return [{k: 'disk', x: s.tk.javelin_x, y: s.tk.javelin_y, r: 0.11 * PPL}]; },
+       over(ctx, s) { const f = s.fx || {}; if (f.proj == null) return;   // the clocked head over the bodies: a danger-colour point, 0.22 L
+-        const x = s.tk.javelin_x, y = s.tk.javelin_y, len = 0.22 * PPL, w = 0.07 * PPL;
++        const x = s.tk.javelin_x, y = s.tk.javelin_y - (M1.shotLift ? M1.shotLiftL * PPL : 0), len = 0.22 * PPL, w = 0.07 * PPL;   // lifted 0.38 L over its shadow (M1.6)
+         ctx.save(); ctx.translate(x, y); ctx.rotate(BEAR);
+         ctx.beginPath(); ctx.moveTo(-0.5 * PPL, 0); ctx.lineTo(-len * 0.4, 0); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(90,64,40,0.95)'; ctx.stroke();
+         ctx.beginPath(); ctx.moveTo(len * 0.6, 0); ctx.lineTo(-len * 0.1, -w); ctx.lineTo(-len * 0.4, 0); ctx.lineTo(-len * 0.1, w); ctx.closePath();
+-        ctx.fillStyle = '#E63962'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#FF9EB5'; ctx.stroke(); ctx.restore(); }
++        ctx.fillStyle = '#E63962'; ctx.fill(); ctx.lineWidth = M1.shotLift ? M1.shotEdgePx : 2; ctx.strokeStyle = M1.shotLift ? M1.col.dark : '#FF9EB5'; ctx.stroke(); ctx.restore(); }   // edge in the rim colour (MW1.4)
+     }});
+ }
+ 
+diff -ruN '--exclude=img' bd7_base/site/engine.js fam2/site/engine.js
+--- bd7_base/site/engine.js	2026-11-30 22:14:43.653054224 +0000
++++ fam2/site/engine.js	2026-11-30 22:16:50.857054224 +0000
+@@ -344,10 +344,15 @@
+   };
+   giveMark(ctx, {harmful: true, unmarked: !!o.unmarked, shape: sh, fill: o.fill, alpha: o.alpha, p: null, live: !!liveShape, liveShape, front});
+ }
++// a shot in flight (MW1.4, M1.6; PROPOSAL look): a ground shadow at its ground point (x, y), which is also the centre of its hurting disk,
++// and the shot drawn shotLiftL (0.38 L, mark_paint7.py line 15) above it with its edge in the palette's rim colour, after the bodies
++function shotShadow(c, x, y, r) { const S = M1.shotShadow; c.beginPath(); c.ellipse(x, y, r * S.rx, r * S.ry, 0, 0, 6.283); c.fillStyle = `rgba(${S.col},${S.alpha})`; c.fill(); }
+ function diskG(ctx, x, y, rL, col, edge) { // a shot or shard in flight (edge given: it hurts) or harmless dust (no edge); drawn after the marks
+-  const draw = c => { c.beginPath(); c.arc(x, y, rL * PPL, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = 3; c.strokeStyle = edge; c.stroke(); } };
+-  const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1;
+-  if (!M1.push({harmful: false, draw, ga, liveShape: edge ? {k: 'disk', x, y, r: rL * PPL} : null})) { ctx.save(); draw(ctx); ctx.restore(); }
++  const r = rL * PPL, lift = M1.shotLift && edge ? M1.shotLiftL * PPL : 0;
++  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotEdgePx; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
++  const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, inFlight = !!(edge && M1.shotLift);
++  const draw = inFlight ? (c => shotShadow(c, x, y, r)) : body;
++  if (!M1.push({harmful: false, draw, ga, late: inFlight ? body : null, liveShape: edge ? {k: 'disk', x, y, r} : null})) { ctx.save(); draw(ctx); if (inFlight) body(ctx); ctx.restore(); }
+ }
+ // the card shapes that hurt in this frame, read by running the clip's own draw on a do-nothing context
+ function frameMarks(clip, s) {
+@@ -370,7 +375,7 @@
+   }
+   return 0.47 - out / PPL;
+ }
+-const LIB = {C, coneG, laneG, bandG, diskG, drawSprite, rmStep, img, coneDepthL};
++const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, drawSprite, rmStep, img, coneDepthL};
+ function drawScale(ctx) {
+   ctx.save(); ctx.font = '22px system-ui, sans-serif'; const bw = Math.max(330, Math.ceil(ctx.measureText('1179 x 2556, 60 fps, camera still').width) + 40);
+   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(24, H - 150, bw, 110);
+@@ -406,6 +411,7 @@
+   }});
+   if (clip.fx && clip.fx.bodies) clip.fx.bodies(ctx, s, LIB, KS).forEach(o => list.push(o));
+   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
++  M1.paintLate(ctx);   // shots in flight, lifted over the bodies (MW1.4, M1.6)
+   if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+   // weapon effects (flat)
+   s.effects.forEach(e => { ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
+diff -ruN '--exclude=img' bd7_base/site/engine_tk.js fam2/site/engine_tk.js
+--- bd7_base/site/engine_tk.js	2026-11-30 22:14:43.637054224 +0000
++++ fam2/site/engine_tk.js	2026-11-30 22:16:50.857054224 +0000
+@@ -346,10 +346,15 @@
+   };
+   giveMark(ctx, {harmful: true, unmarked: !!o.unmarked, shape: sh, fill: o.fill, alpha: o.alpha, p: null, live: !!liveShape, liveShape, front});
+ }
++// a shot in flight (MW1.4, M1.6; PROPOSAL look): a ground shadow at its ground point (x, y), which is also the centre of its hurting disk,
++// and the shot drawn shotLiftL (0.38 L, mark_paint7.py line 15) above it with its edge in the palette's rim colour, after the bodies
++function shotShadow(c, x, y, r) { const S = M1.shotShadow; c.beginPath(); c.ellipse(x, y, r * S.rx, r * S.ry, 0, 0, 6.283); c.fillStyle = `rgba(${S.col},${S.alpha})`; c.fill(); }
+ function diskG(ctx, x, y, rL, col, edge) { // a shot or shard in flight (edge given: it hurts) or harmless dust (no edge); drawn after the marks
+-  const draw = c => { c.beginPath(); c.arc(x, y, rL * PPL, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = 3; c.strokeStyle = edge; c.stroke(); } };
+-  const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1;
+-  if (!M1.push({harmful: false, draw, ga, liveShape: edge ? {k: 'disk', x, y, r: rL * PPL} : null})) { ctx.save(); draw(ctx); ctx.restore(); }
++  const r = rL * PPL, lift = M1.shotLift && edge ? M1.shotLiftL * PPL : 0;
++  const body = c => { c.beginPath(); c.arc(x, y - lift, r, 0, 6.283); c.fillStyle = col; c.fill(); if (edge) { c.lineWidth = M1.shotEdgePx; c.strokeStyle = M1.shotLift ? M1.col.dark : edge; c.stroke(); } };
++  const ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, inFlight = !!(edge && M1.shotLift);
++  const draw = inFlight ? (c => shotShadow(c, x, y, r)) : body;
++  if (!M1.push({harmful: false, draw, ga, late: inFlight ? body : null, liveShape: edge ? {k: 'disk', x, y, r} : null})) { ctx.save(); draw(ctx); if (inFlight) body(ctx); ctx.restore(); }
+ }
+ // the card shapes that hurt in this frame, read by running the clip's own draw on a do-nothing context
+ function frameMarks(clip, s) {
+@@ -372,7 +377,7 @@
+   }
+   return 0.47 - out / PPL;
+ }
+-const LIB = {C, coneG, laneG, bandG, diskG, drawSprite, rmStep, img, coneDepthL};
++const LIB = {C, coneG, laneG, bandG, diskG, shotShadow, drawSprite, rmStep, img, coneDepthL};
+ function drawScale(ctx) {
+   ctx.save(); ctx.font = '22px system-ui, sans-serif'; const bw = Math.max(330, Math.ceil(ctx.measureText('1179 x 2556, 60 fps, camera still').width) + 40);
+   ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(24, H - 150, bw, 110);
+@@ -408,6 +413,7 @@
+   }});
+   if (clip.fx && clip.fx.bodies) clip.fx.bodies(ctx, s, LIB, KS).forEach(o => list.push(o));
+   list.sort((a, b) => a.y - b.y).forEach(o => o.draw());
++  M1.paintLate(ctx);   // shots in flight, lifted over the bodies (MW1.4, M1.6)
+   if (clip.fx && clip.fx.over) clip.fx.over(ctx, s, LIB);
+   // weapon effects (flat)
+   s.effects.forEach(e => { ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.a); ctx.fillStyle = e.k === 'blade' ? 'rgba(200,230,255,0.9)' : 'rgba(255,236,170,0.95)';
+diff -ruN '--exclude=img' bd7_base/site/index.html fam2/site/index.html
+--- bd7_base/site/index.html	2026-11-30 22:14:43.653054224 +0000
++++ fam2/site/index.html	2026-11-30 23:21:28.817054224 +0000
+@@ -8,7 +8,7 @@
+ <header><h1>Rouge lite Game: Round 6 moving preview</h1>
+ <p>Silent, for looking only; not a build of the game. Upright phone 1179 by 2556 at 96.4 px per L, 60 frames a second, camera and floor still.
+ Floor, marks, crowd and timing are made by code from each card; the strip pictures give only the bodies.</p>
+-<p><a class="tklink" href="tk.html?v=4f261d8a55fe7e7e" style="display:block;min-height:48px;padding:12px 0;box-sizing:border-box">Tell keys, in review: three clips built from the new tell keys, on their own page. Not an approval; the clips below are unchanged.</a></p>
++<p><a class="tklink" href="tk.html?v=647c739a4aab91bb" style="display:block;min-height:48px;padding:12px 0;box-sizing:border-box">Tell keys, in review: three clips built from the new tell keys, on their own page. Not an approval; the clips below are unchanged.</a></p>
+ <p class="small">Every body key is moved as one piece with a two-frame cross-fade (the snap is a pure cut). <a id="csv" href="#">Save the frame table (CSV)</a></p>
+ </header>
+ <main id="clips"></main>
+@@ -16,8 +16,8 @@
+ <script src="clips.js?v=288616ad6503a95d"></script>
+ <script src="keys_r5.js?v=f11e03f9255cebf3"></script>
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+-<script src="m1.js?v=f6f318718c877e40"></script>
+-<script src="engine.js?v=a4284f7390fcbe75"></script>
+-<script src="clips_family.js?v=8bb62e8e9d375d49"></script>
++<script src="m1.js?v=1dd2c0878ff4f965"></script>
++<script src="engine.js?v=93c2fc4a50fc4bbe"></script>
++<script src="clips_family.js?v=d18b952fc266360d"></script>
+ <script src="app.js?v=405c473d3040f27b"></script>
+ </body></html>
+diff -ruN '--exclude=img' bd7_base/site/m1.js fam2/site/m1.js
+--- bd7_base/site/m1.js	2026-11-30 22:14:43.653054224 +0000
++++ fam2/site/m1.js	2026-11-30 22:47:49.185054224 +0000
+@@ -22,9 +22,32 @@
+   lit: 1.0,                 // bolt_track_lit_strength
+   boltMaxWL: 0.25,          // PROPOSAL: a lane no wider than this is a Bolt line (the preview's Bolt lines are 0.14 and 0.10 L)
+   col: {dark: '#240812', pale: '#FF9EB5', wash: '230,57,98'},   // PALETTES.default (dark, pale, fill)
++  // mark_paint7.py PALETTES (dark rim, pale, fill): the preview shows 'default'; setPalette() switches all paint at once (BD7: one way for all three)
++  palettes: {default: ['#240812', '#FF9EB5', '230,57,98'], red_green: ['#0A1633', '#A6E9FF', '46,134,255'], blue_yellow: ['#260904', '#FFD6C2', '240,80,36']},
++  palette: 'default',
++  // BD7 (Project Planner, 2:43 PM MT Nov 30): the lit stretch of a Bolt's track carries a dark surround in the palette's rim colour, both sides
++  // and round the tip, as wide as the surround of the cone's travelling arc: "2 px on the boards at 80 px per L; it scales as that one does".
++  // MEASURED in this file and engine.js: the preview's cone travelling arc has NO dark surround today (0 px; a pale stroke on a 0.18 wash).
++  // mark_paint7.py gives a front a 3 px surround (7x7 ellipse dilation, line 1117) at 96.4 px per L; root's still tool a fixed 3 px ellipse.
++  // Here: BD7's 2 px at 80 px per L scaled to 96.4 px per L = 2.41 px (root's working question; PROPOSAL). The arc is not changed.
++  arcSurroundPx: 0,
++  boltSurroundPx: 2 * 96.4 / 80,
++  // LDA-BD7-2 (root 3:36 PM MT Nov 30; root's recommendation to Project Planner, not a ruling): how Bolt tracks that land at the same time are drawn.
++  // 'perMark' (A, default): each track whole (faint, surround, lit) in its own mark's slot, ties in start order, so a later track's surround and rim
++  //   may lie over an earlier one's lit stretch. 'merged' (B): the tied tracks are drawn together in the slot of the last of them: every faint
++  //   stretch, then every surround, then every lit stretch, so the lit stretches read as one union with the surround round the union only.
++  // Tracks with strictly different landing times stay per mark, soonest on top, in both settings. "Same time" is read as the painter's own
++  // landing rank (1 - p, as the stacking sort below; PROPOSAL: the marks carry no landing time in seconds).
++  tiedTracks: 'perMark',
++  // shot in flight (RULING-MARKS-WHO MW1.4: "The shot is seen in flight, with its dark edge and ground shadow")
++  shotLiftL: 0.38,              // mark_paint7.py line 15: "shot_flight_height_L = 0.38 # L lifted above ground shadow (M1.6, LR333 point 7)"
++  shotEdgePx: 3,                // PROPOSAL: the width the preview already gave the shot's edge (3 px), now in the palette's rim colour
++  shotShadow: {rx: 1.0, ry: 0.5, alpha: 0.45, col: '0,0,0'},   // PROPOSAL: an ellipse the shot's radius across, half as tall, black at 0.45
++  shotLift: true,
+   growPx: null, frontsOff: false, gOverride: null
+ };
+ M1.growPx = M1.outsetL * PPL;
++M1.setPalette = name => { const q = M1.palettes[name]; M1.palette = name; M1.col = {dark: q[0], pale: q[1], wash: q[2]}; };
+ const TAU = Math.PI * 2, u = a => [Math.cos(a), Math.sin(a)];
+ 
+ // ---------- exact offset paths (card shape grown by d px) ----------
+@@ -94,6 +117,16 @@
+ function layer(name, W, H) { let c = lay[name]; if (!c) { c = lay[name] = document.createElement('canvas'); } if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } return c; }
+ function ringClip(ctx, sh, d0, d1) { const p = new Path2D(); p.addPath(offsetPath(sh, d0)); p.addPath(offsetPath(sh, d1)); ctx.clip(p, 'evenodd'); }
+ function landOf(m) { return m.live ? 0 : (m.p != null ? 1 - m.p : 1); }
++function track(ctx, m, kind, ghost, g) {
++  const sh = m.shape, gg = g > 0 ? g : 0, L0 = sh.a, L1 = sh.b, tip = L0 + (L1 - L0) * m.bolt.lit, a = m.alpha == null ? 1 : m.alpha, sw = M1.boltSurroundPx;
++  ctx.save(); ctx.clip(offsetPath(sh, gg - M1.DARK - M1.PALE));
++  if (kind === 'faint' && L1 > tip) { ctx.globalAlpha = a * ghost; ctx.fillStyle = M1.col.pale; ctx.fill(rectPath(Object.assign({}, sh, {a: tip, b: L1}), 0)); }
++  if (kind === 'surround' && tip > L0 && sw > 0) {   // both sides and round the tip; none behind the shooter end (PROPOSAL)
++    ctx.clip(rectPath(Object.assign({}, sh, {a: L0, b: tip + sw + 2, w: sh.w + 2 * sw + 4}), 0));
++    ctx.globalAlpha = a; ctx.fillStyle = M1.col.dark; ctx.fill(rectPath(Object.assign({}, sh, {a: L0, b: tip}), sw)); }
++  if (kind === 'lit' && tip > L0) { ctx.globalAlpha = a * M1.lit; ctx.fillStyle = M1.col.pale; ctx.fill(rectPath(Object.assign({}, sh, {a: L0, b: tip}), 0)); }
++  ctx.restore();
++}
+ function paint(ctx, rec, opt) {
+   opt = opt || {};
+   const g = M1.gOverride != null ? M1.gOverride * PPL : M1.growPx, W = ctx.canvas.width, H = ctx.canvas.height;
+@@ -104,6 +137,8 @@
+   if (capped) { c1 = layer('c1', W, H); c2 = layer('c2', W, H); tmp = layer('tmp', W, H);
+     [c1, c2].forEach(c => c.getContext('2d').clearRect(0, 0, W, H)); }
+   const ghost = M1.ghost[rec.floor] != null ? M1.ghost[rec.floor] : M1.ghostDefault;
++  const tieGroup = new Map(), byLand = new Map();   // Bolt marks that land at the same time, in the order drawn
++  marks.forEach(m => { if (!m.bolt) return; const k = landOf(m).toFixed(9); if (!byLand.has(k)) byLand.set(k, []); byLand.get(k).push(m); tieGroup.set(m, byLand.get(k)); });
+   marks.forEach(m => {
+     const sh = m.shape, gg = g > 0 ? g : 0, core = offsetPath(sh, gg - M1.DARK - M1.PALE), fp = offsetPath(sh, gg);
+     ctx.save(); ctx.globalAlpha = m.alpha == null ? 1 : m.alpha;
+@@ -123,20 +158,23 @@
+     // 3. dark outer line 6 px and pale inner line 3 px, both inside the footprint
+     ctx.save(); ringClip(ctx, sh, gg, gg - M1.DARK); ctx.fillStyle = M1.col.dark; ctx.fill(fp); ctx.restore();
+     ctx.save(); ringClip(ctx, sh, gg - M1.DARK, gg - M1.DARK - M1.PALE); ctx.fillStyle = M1.col.pale; ctx.fill(fp); ctx.restore();
+-    // 4. Bolt track: pale, inside the core, no dark edge of its own; lit stretch from the shooter to the travelling tip
+-    if (m.bolt) { ctx.save(); ctx.clip(core); const L0 = sh.a, L1 = sh.b, tip = L0 + (L1 - L0) * m.bolt.lit;
+-      if (tip > L0) { ctx.globalAlpha = (m.alpha == null ? 1 : m.alpha) * M1.lit; ctx.fillStyle = M1.col.pale; ctx.fill(rectPath(Object.assign({}, sh, {a: L0, b: tip}), 0)); }
+-      if (L1 > tip) { ctx.globalAlpha = (m.alpha == null ? 1 : m.alpha) * ghost; ctx.fillStyle = M1.col.pale; ctx.fill(rectPath(Object.assign({}, sh, {a: tip, b: L1}), 0)); }
+-      ctx.restore(); }
++    // 4. Bolt track (M1.3, BD7), inside the mark's own core: faint stretch, the lit stretch's dark surround, the lit stretch
++    if (m.bolt) {
++      if (M1.tiedTracks !== 'merged') ['faint', 'surround', 'lit'].forEach(k => track(ctx, m, k, ghost, g));   // A: per mark
++      else { const grp = tieGroup.get(m);                                                                          // B: merged ties
++        if (grp[grp.length - 1] === m) ['faint', 'surround', 'lit'].forEach(k => grp.forEach(q => track(ctx, q, k, ghost, g))); }
++    }
+     ctx.restore();
+   });
+   others.forEach(m => { ctx.save(); ctx.globalAlpha = m.ga == null ? 1 : m.ga; m.draw(ctx); ctx.restore(); });
++  M1.late = rec.list.filter(m => m.late);   // shots lifted in flight: drawn by paintLate() after the bodies
+ }
++function paintLate(ctx) { (M1.late || []).forEach(m => { ctx.save(); ctx.globalAlpha = m.ga == null ? 1 : m.ga; m.late(ctx); ctx.restore(); }); M1.late = []; }
+ // live card shapes of one recorded frame (the shapes the hit rule reads)
+ function liveShapes(rec) { const o = []; rec.list.forEach(m => { if (m.liveShape) o.push(m.liveShape); }); return o; }
+ // a do-nothing 2D context, for running a clip's draw to read its marks without painting
+ const NULLCTX = new Proxy({}, {get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; }});
+ 
+-Object.assign(M1, {offsetPath, dist, depthL, touches, begin, end, push, paint, liveShapes, NULLCTX, recording: () => !!REC});
++Object.assign(M1, {offsetPath, dist, depthL, touches, begin, end, push, paint, paintLate, liveShapes, NULLCTX, recording: () => !!REC});
+ window.M1 = M1;
+ })();
+diff -ruN '--exclude=img' bd7_base/site/tk.html fam2/site/tk.html
+--- bd7_base/site/tk.html	2026-11-30 22:14:43.653054224 +0000
++++ fam2/site/tk.html	2026-11-30 23:21:28.817054224 +0000
+@@ -18,8 +18,8 @@
+ <script src="clips.js?v=288616ad6503a95d"></script>
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+ <script src="keys_tk.js?v=500c89864f875a4c"></script>
+-<script src="m1.js?v=f6f318718c877e40"></script>
+-<script src="engine_tk.js?v=07834556171b7da6"></script>
+-<script src="clips_tk.js?v=7c6541205a403e5d"></script>
++<script src="m1.js?v=1dd2c0878ff4f965"></script>
++<script src="engine_tk.js?v=5a9b8b999a96a26f"></script>
++<script src="clips_tk.js?v=13577f3e0506bd43"></script>
+ <script src="app_tk.js?v=8e94ea9a8dc22572"></script>
+ </body></html>

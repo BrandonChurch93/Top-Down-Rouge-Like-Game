@@ -1,0 +1,169 @@
+{
+ "changed_rows": 40,
+ "r6_reverse_deep_equal_pab42": true,
+ "r5_reverse_deep_equal_pab42": true,
+ "tellKeys_tiles_changed": [
+  "AT183-1",
+  "AT184-1",
+  "AT185-1"
+ ],
+ "tellKeys_other_keys_equal": true,
+ "r6_picture_strings": [
+  8943,
+  8947
+ ],
+ "r6_picture_paths_added": [
+  "assets6/shown/UI86-1_plate1_t3.webp",
+  "assets6/shown/UI86-2_plate1_t3.webp",
+  "assets6/shown/UI86-3_plate1_t3.webp",
+  "assets6/shown/UI86-4_plate1_t3.webp"
+ ],
+ "r6_picture_paths_removed": [],
+ "r5_pictures_unchanged": true,
+ "in_between_order": {
+  "AT184-1": [
+   "AT184-1_W1",
+   "AT184-1_W2",
+   "r5:AT22-5_m1",
+   "AT184-1_S1",
+   "r5:AT22-5_m2",
+   "AT184-1_S3",
+   "AT184-1_R1",
+   "AT184-1_R2",
+   "AT184-1_R3"
+  ],
+  "AT185-1": [
+   "AT185-1_W1",
+   "AT185-1_W2",
+   "AT185-1_W3",
+   "r5:AT28-3_m1",
+   "AT185-1_S1",
+   "AT185-1_S2",
+   "r5:AT28-3_m2",
+   "AT185-1_S4",
+   "r5:AT28-3_m3",
+   "AT185-1_R2",
+   "AT185-1_R3"
+  ]
+ },
+ "patches_apply_to_build17": {
+  "app.js": true,
+  "index.html": true
+ },
+ "r6_assets6_missing": {
+  "build17_data": [],
+  "build18_data": []
+ },
+ "data_counts_equal_tsv": true,
+ "page_errors": [],
+ "page_top_line": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 22 pictures done, 107 left. On this page (Round 6): 22 done, 45 left. Moving preview: 12 of its 12 rows draw no mark, 0 still do.",
+ "page_top_line_equals_tsv": true,
+ "page_checks": {
+  "UI86-1": {
+   "t3_img_in_view": true,
+   "t2_img_in_view": true,
+   "label_on_card": true
+  },
+  "UI86-2": {
+   "t3_img_in_view": true,
+   "t2_img_in_view": true,
+   "label_on_card": true
+  },
+  "UI86-3": {
+   "t3_img_in_view": true,
+   "t2_img_in_view": true,
+   "label_on_card": true
+  },
+  "UI86-4": {
+   "t3_img_in_view": true,
+   "t2_img_in_view": true,
+   "label_on_card": true
+  },
+  "AT183-1": {
+   "fault_on_card": true,
+   "fault_in_order_list": 2
+  },
+  "AT184-1": {
+   "note_on_card": true,
+   "pass_in_view": true,
+   "step_in_view": true
+  },
+  "AT185-1": {
+   "pass_in_view": true,
+   "step_in_view": true
+  },
+  "FX11-1": true,
+  "FX12-6": true
+ },
+ "noenemy_tiles": {
+  "6": [
+   "FX11-1",
+   "FX11-2",
+   "FX11-3",
+   "FX11-4",
+   "FX11-5",
+   "FX11-6",
+   "FX11-7",
+   "FX11-8",
+   "FX11-9",
+   "FX12-1",
+   "FX12-2",
+   "FX12-3",
+   "FX12-4",
+   "FX12-5",
+   "FX12-6"
+  ],
+  "5": [
+   "FX8-1",
+   "FX8-2",
+   "FX8-3",
+   "FX8-4",
+   "FX8-5",
+   "FX8-6"
+  ]
+ },
+ "assets": [
+  {
+   "source": "/dev/shm/kba_b1/Rouge lite Game - Round 6 UI86-1_plate1 take 3 - Clean - 1292x336.webp",
+   "target": "rr6-deploy/assets6/shown/UI86-1_plate1_t3.webp",
+   "staged": "/dev/shm/pab42b/assets6/shown/UI86-1_plate1_t3.webp",
+   "bytes": 462392,
+   "sha256": "e0f8797f66674b90a6b5a908817d978369969ac2aa06073e120b92b3586d6123"
+  },
+  {
+   "source": "/dev/shm/kba_b1/Rouge lite Game - Round 6 UI86-2_plate1 take 3 - Clean - 1292x336.webp",
+   "target": "rr6-deploy/assets6/shown/UI86-2_plate1_t3.webp",
+   "staged": "/dev/shm/pab42b/assets6/shown/UI86-2_plate1_t3.webp",
+   "bytes": 462392,
+   "sha256": "e0f8797f66674b90a6b5a908817d978369969ac2aa06073e120b92b3586d6123"
+  },
+  {
+   "source": "/dev/shm/kba_b1/Rouge lite Game - Round 6 UI86-3_plate1 take 3 - Clean - 1292x336.webp",
+   "target": "rr6-deploy/assets6/shown/UI86-3_plate1_t3.webp",
+   "staged": "/dev/shm/pab42b/assets6/shown/UI86-3_plate1_t3.webp",
+   "bytes": 462392,
+   "sha256": "e0f8797f66674b90a6b5a908817d978369969ac2aa06073e120b92b3586d6123"
+  },
+  {
+   "source": "/dev/shm/kba_b1/Rouge lite Game - Round 6 UI86-4_plate1 take 3 - Clean - 1292x336.webp",
+   "target": "rr6-deploy/assets6/shown/UI86-4_plate1_t3.webp",
+   "staged": "/dev/shm/pab42b/assets6/shown/UI86-4_plate1_t3.webp",
+   "bytes": 462392,
+   "sha256": "e0f8797f66674b90a6b5a908817d978369969ac2aa06073e120b92b3586d6123"
+  }
+ ],
+ "outputs": {
+  "/dev/shm/pab42b/data6.b18.proposed.js": {
+   "sha256": "d9b371b4b252ce67d01b59be9061b71f38ec675ea3ea65059bed6d619c9c5edd",
+   "bytes": 9406569
+  },
+  "/dev/shm/pab42b/data5.b18.proposed.js": {
+   "sha256": "2c2b32bb6b38e3412376da669059967bcbc9f9d1069b2d966daeb1449fca3bd5",
+   "bytes": 3227970
+  }
+ },
+ "patched": {
+  "app.js": "3afc3660fac5a19ff27e25209e87a19cb67addf5108dcf3ec53e33c15c61ae98",
+  "index.html": "857e0356585900175b340b6712fa34e816887256990c2f2c0fc2bed5fe870cdf"
+ }
+}

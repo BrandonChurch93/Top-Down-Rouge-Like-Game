@@ -1,0 +1,70 @@
+{
+ "old_sentence_in_data6": 0,
+ "old_sentence_in_style_css": 0,
+ "app6_vs_b18c": {
+  "same_line_count": true,
+  "lines_changed": 1,
+  "line_no": [
+   42
+  ],
+  "only_the_sentence": true,
+  "reverses_exactly": true
+ },
+ "app6_node_check": true,
+ "app5_vs_b18c": {
+  "same_line_count": true,
+  "lines_changed": 1,
+  "line_no": [
+   963
+  ],
+  "only_the_sentence": true,
+  "reverses_exactly": true
+ },
+ "app5_node_check": true,
+ "index_b18c_rebuilt_sha256": "63e4627b7aa49cebd1509d1504fc4b68319e102cfedb88535d89bfca8399f7e1",
+ "index_b18c_rebuilt_matches_PAB42c": true,
+ "index_vs_b18c": {
+  "only_app_cache_key": true,
+  "app_key_old": "18b4e5da91",
+  "app_key_new": "d6a4b648fa",
+  "data6_key": "bb162691ca"
+ },
+ "patch_set_vs_b18c": {
+  "rr6-app.js": [
+   "-+      ' listed clip rows; ' + v.left + ' left.') + ' Marks that stay under the ruling (elites, bosses, lords, Shatter Shards) are still drawn.';",
+   "++      ' listed clip rows; ' + v.left + ' left.') + \" Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.\";"
+  ],
+  "rr6-index.html": [
+   "-+  <script src=\"app.js?v=18b4e5da91\" defer></script>",
+   "++  <script src=\"app.js?v=d6a4b648fa\" defer></script>"
+  ],
+  "rr5-app.js": [
+   "-+      ' listed clip rows; ' + v.left + ' left.') + ' Marks that stay under the ruling (elites, bosses, lords, Shatter Shards) are still drawn.';",
+   "++      ' listed clip rows; ' + v.left + ' left.') + \" Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.\";"
+  ]
+ },
+ "patches_apply_to_build17": {
+  "rr6 app.js": true,
+  "rr6 index.html": true,
+  "rr5 app.js": true
+ },
+ "page_errors": [],
+ "page_top_line": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 22 pictures done, 107 left. On this page (Round 6): 22 done, 45 left. Moving preview: the mark being removed is no longer drawn on any of its 12 listed clip rows; 0 left. Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.",
+ "page_top_line_equals_PAB42c_with_new_sentence": true,
+ "page_top_line_ends_with_new_sentence": true,
+ "outputs": {
+  "/dev/shm/pab42c/data6.b18c.proposed.js": {
+   "sha256": "bb162691ca258eaa0112efbb04f725ced5f3d78f824637b4654e8ab2c4804db6",
+   "bytes": 9407093
+  },
+  "/dev/shm/pab42d/app6.b18d.js": {
+   "sha256": "d6a4b648fafcd0b8bd8d5c44b2168611eb046ed3cf4d978a6a2fe5016de093de",
+   "bytes": 16426
+  },
+  "/dev/shm/pab42d/app5.b18d.js": {
+   "sha256": "bccf7c16cd34a9f747a619dad15d5470efde1c1d3c4990ed386fdb80584157c3",
+   "bytes": 69209
+  }
+ },
+ "index_html_sha256": "b3f1d8f4e71bc2cafbd9c3b1916f9b0ca8349761922fede5ef472f743007c6be"
+}

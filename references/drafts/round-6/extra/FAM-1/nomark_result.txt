@@ -1,0 +1,5 @@
+nm_main main {'AT1-1': '0 of 1740 frames with a mark', 'AT1-3': '0 of 3828 frames with a mark', 'AT2-3': '0 of 1968 frames with a mark', 'AT3-1': '0 of 2040 frames with a mark', 'AT22-5': '540 of 3048 frames with a mark'}
+nm_main tk {'tk AT1-3': '0 of 1800 frames with a mark', 'tk AT22-5': '0 of 1530 frames with a mark'}
+nm_mf main {'AT1-1': '576 of 1740 frames with a mark', 'AT1-3': '576 of 3828 frames with a mark', 'AT2-3': '708 of 1968 frames with a mark', 'AT3-1': '708 of 2040 frames with a mark', 'AT22-5': '540 of 3048 frames with a mark'}
+nm_mf tk {'tk AT1-3': '288 of 1800 frames with a mark', 'tk AT22-5': '270 of 1530 frames with a mark'}
+clips with Shell Snap or Back Kick in the title (main + tk): [] []

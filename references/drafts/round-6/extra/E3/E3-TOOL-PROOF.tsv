@@ -1,0 +1,15 @@
+id	group	pass	detail
+E1_settings	E1	PASS	bolt_L=0.025 (px@96.4=2,@60=2,@40=2); cone_L=0.031 (px@96.4=3,@40=2)
+E3_settings	E3	PASS	bolt_tie_paint=grouped, SIM_HZ=60.0
+BD9_table	BD9	PASS	table={'LA1': 0.5, 'LA2': 0.5, 'LA3': 0.5, 'LA4': 0.5, 'LA5': 0.65, 'LA6': 0.5, 'LA7': 0.5, 'LA8': 0.5}
+REG_non_bolt_single	regression	PASS	21 non-Bolt fixtures x 3 stages (63 cases) max_diff_px=0
+E1_cone_scaled_96p4	E1	PASS	FX8-1 cone stages 0,1,2 at 96.4 px/L total_diff_px=0 vs 364a16e5 fixed 7x7
+REG_bolt_single_all_lands	regression	PASS	72 single-Bolt cases (3 fixtures x 3 stages x 8 lands, BD6) max_diff_px=0
+REG_bolt_diff_time_E2	regression	PASS	diff_px=0, tie_groups=0 (0.50 s vs 0.90 s)
+REG_cone_plus_single_bolt_same_frame	regression	PASS	(diff_px, tie_groups) for (0,1) and (1,0) = [(0, 0), (0, 0)]
+E1_neutral_bolt_no_surround	E1	PASS	neutral_bolt_policy=painted_without_surround, dark_in_core_px=0, diff_vs_364a16e5=0
+E3_tie_grouped_crossing_only	E3	PASS	groups=1, tracks=2, changed_in_crossing=2485, changed_outside_crossing=0, lit_darkened_grouped=0, lit_darkened_per_mark=2151
+E3_group_order_vs_cone	E3	PASS	cone_so=1_vs_grp(0,2)_lit_dark=0, cone_so=3_vs_grp(0,2)_lit_dark=592, wash_capped_px=10114
+MUST_FAIL_planted_dark_line_on_lit	must_fail	PASS	per_mark_planted_lit_darkened=2151 (>0 -> REFUSED); grouped_lit_darkened=0 (PASS)
+MUST_FAIL_one_frame_apart_not_grouped	must_fail	PASS	frames=(30,31), tie_groups=0, diff_vs_364a16e5=0
+E4_wall_cut_tip_no_cap	E4	PASS	wall_face_dark_cap=0, wall_face_pale=22/22, side_surround=(top:2,bot:2), wall_spill=0, wrong_crop_before_paint_cap_px=22

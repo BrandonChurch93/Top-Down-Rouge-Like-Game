@@ -1,0 +1,27 @@
+--- a/rr6-deploy/app.js
++++ b/rr6-deploy/app.js
+@@ -33,6 +33,12 @@
+   const statuses = { in: 'Complete', partial: 'In review', missing: 'Still to come' };
+   const number = (n, singular, plural = singular + 's') => `${n} ${n === 1 ? singular : plural}`;
+ 
++  function groundLine(g) {
++    var s = g.stills || {}, all = { done: 0, left: 0 }, own = s[g.page] || { done: 0, left: 0 }, v = g.preview || { done: 0, left: 0 };
++    Object.keys(s).forEach(function (r) { all.done += s[r].done; all.left += s[r].left; });
++    return g.lead + ': ' + all.done + (all.done === 1 ? ' picture' : ' pictures') + ' done, ' + all.left + ' left. On this page (Round ' + g.page + '): ' +
++      own.done + ' done, ' + own.left + ' left. Moving preview: ' + v.done + ' of its ' + (v.done + v.left) + ' rows draw no mark, ' + v.left + ' still do.';
++  }
+   function begin() {
+     for (const [word, meaning] of d.legend || []) {
+       $('tileLegend').append(make('dt', '', word), make('dd', '', meaning));
+@@ -45,6 +51,11 @@
+         `${g.name}: ${g.done} of ${number(g.listed,'entry','entries')} · ${number(g.tiles,'tile')} · ${number(g.pictures,'selected picture')} · ${number(g.faults,'fault')}`);
+       progress.id = 'tellProgress';
+       $('progress').after(progress);
++    }
++    if (d.groundMarks) {
++      const gm = make('p', 'ground-marks', groundLine(d.groundMarks));
++      gm.id = 'groundMarks';
++      ($('tellProgress') || $('progress')).after(gm);
+     }
+     $('links').append(link('Round 5 review', d.links.round5), link('Rounds 3 and 4 review', d.links.round34));
+     if (d.links.preview) $('links').append(link('Moving preview', d.links.preview));

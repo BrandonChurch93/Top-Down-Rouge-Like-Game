@@ -1,0 +1,2702 @@
+[
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "UI54-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "UI54-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "UI54-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 16,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 6 still shows a"
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 6 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "UI54-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-1",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-2",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-3",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-4",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-5",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a regular's"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the",
+   "marks. Who gets one is in",
+   "RULING-MARKS-WHO MW1:"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 1,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of the marks.",
+   "Who gets one is in",
+   "RULING-MARKS-WHO MW1: a"
+  ]
+ },
+ {
+  "tile": "FX8-6",
+  "field": "marksWho",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "These are the shapes of",
+   "the marks. Who gets one",
+   "is in"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT1-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT1-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 10,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT2-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT2-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT3-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 3 still show a"
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 5,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 3 still show a"
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 6,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT4-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 9,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 10,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 3 still show a"
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 10,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 14,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 3 still show a"
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 3",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT4-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 17,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 18,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 18,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 to 6 still show a"
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 14,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 to 6",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT5-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 21,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 13,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 14,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-3",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 17,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT21-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-1",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 17,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 14,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 11,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and 2",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 15,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 1 and 2 still show"
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 1 and",
+   "2 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 17,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 12,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 9,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT22-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 13,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 to 5 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 3 to 5 still show a"
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 to 5 still",
+   "show a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 18,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 3 to 5 still show a"
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 14,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 to 5",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT23-4",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 21,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 3 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 3 still shows a"
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 3 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 18,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 3 still shows a"
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 14,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 3 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT23-5",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 20,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 and 4",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 19,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 3 and 4 still show"
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 13,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 and 4",
+   "still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 18,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moments 3 and 4 still show"
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 14,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moments 3 and",
+   "4 still show a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT23-6",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 21,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "Liberation Sans (Arial metrics)",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 10,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 7,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project Planner's"
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "Roboto",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 10,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being",
+   "removed (Brandon, Nov 30).",
+   "Moment 1 still shows a"
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "1280",
+  "px": 214.2,
+  "lines_total": 8,
+  "head_lines": 2,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark being removed",
+   "(Brandon, Nov 30). Moment 1 still",
+   "shows a ground mark. Project"
+  ]
+ },
+ {
+  "tile": "AT24-2",
+  "field": "note",
+  "font": "DejaVu Sans",
+  "width": "390",
+  "px": 153.0,
+  "lines_total": 11,
+  "head_lines": 3,
+  "head_survives": true,
+  "shown": [
+   "Note: Ground mark",
+   "being removed",
+   "(Brandon, Nov 30)."
+  ]
+ }
+]

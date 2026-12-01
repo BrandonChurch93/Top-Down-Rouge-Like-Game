@@ -1,0 +1,4 @@
+job	row	why	label
+job3	(none of the 63 read)	all 63 place-checked, shifts <=0.07 px	MEASURED
+job3	AT122-1_plate1_t1, AT160-2_plate1_t1, AT162-2_plate1_t1, AT164-2_plate1_t1, AT166-2_plate1_t1, AT181-6_plate1_t1	Bolt-line rows left out of job 3 (frozen); read in job 5	STATED
+job4	BD7 tool (no sheets in pack)	no stated place and no sheet; tool footprint equals old tool footprint in all 396 Bolt cases and 0 px differ on non-Bolts	MEASURED

@@ -1,0 +1,14 @@
+sample	bin	reading
+R5 AT1-1 m1	passed	MEASURED rr5-deploy/r5/m/AT1-1_m1.jpg: yes, distinct pink ground cone in front of Boar Raider’s shield and low weapon; W1 tell before release.
+R5 AT1-1 m2	passed	MEASURED rr5-deploy/r5/m/AT1-1_m2.jpg: yes, the cone’s outline and internal progress arc show while the weapon is held back; W2 before release.
+R5 AT1-1 m3	passed	MEASURED rr5-deploy/r5/m/AT1-1_m3.jpg: yes, full filled cone and bright leading edge under raised weapon. The page names W3 at release, not strictly before.
+R5 AT1-1 m4	passed	MEASURED rr5-deploy/r5/m/AT1-1_m4.jpg: yes, the ground cone remains under the forward sweep, distinct from the weapon arc; S1 strike, not before.
+R5 AT1-1 m5	passed	MEASURED rr5-deploy/r5/m/AT1-1_m5.jpg: yes, fading cone remains around the forward thrust; S2 strike, not before.
+R5 AT1-1 m6	passed	MEASURED rr5-deploy/r5/m/AT1-1_m6.jpg: yes, a very faint right-facing ground arc and tint remain as the weapon retracts; S3 strike, not before.
+R5 AT22-5 m1	passed	MEASURED rr5-deploy/r5/m/AT22-5_m1.jpg: yes, a long pink ground Bolt line points into the snowy field while the javelin is still held overhead. The line is a parent tell, not Shatter Shards.
+R5 UI54-4 m6	passed	MEASURED rr5-deploy/r5/m/UI54-4_m6.jpg: yes, a short pink chevron lane leads from the real Gloam Hound. The offset cyan copy is distinct; by-tile assigns the lane to the Cut-in warning after the Glamour step.
+R6 AT113-1 m1	passed	MEASURED rr6-deploy/assets6/older/AT21-1_m1.jpg: yes, a straight pink line ahead of the Thorn Archer’s drawn bow; pre-release Single Bolt. No Briar Snags ring is being counted.
+R6 AT93-3 m1	passed	MEASURED rr6-deploy/assets6/older/AT1-3_m1.jpg: yes, filled pink Hook cone ahead of the Briar Thrall. Caption names Hook S1, the strike itself, not before.
+R6 AT93-3 m2	passed	MEASURED rr6-deploy/assets6/older/AT1-3_m2.jpg: yes, fading pink parent cone in front of the extended claw; the amber Briar Snags ring is separate and stays. Root 1 is after Hook release, not before.
+R6 UI86-4 m6	passed	MEASURED rr6-deploy/assets6/shown/UI86-4_m6_t2.jpg: yes, pink chevron lane forward of the real Gloam Hound. By-tile and the comparison panel identify it as the Cut-in warning after the Glamour step; not the copy.
+R6 UI86-4 comparison plate 1	passed	MEASURED rr6-deploy/assets6/shown/UI86-4_plate1_t2.jpg: yes, right panel only (Real hound, Full warning), the pink lane with chevrons. The left shadowless-copy and middle physical-step panels have no such lane; those Glamour elements stay.

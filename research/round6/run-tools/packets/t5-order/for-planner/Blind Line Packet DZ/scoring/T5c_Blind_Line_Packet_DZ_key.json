@@ -1,0 +1,93 @@
+{
+ "packet": "Blind Line Packet DZ",
+ "line": "AT184-1 Change 1",
+ "test": "T5c",
+ "canvas": [
+  1828,
+  525
+ ],
+ "cell": [
+  457,
+  415
+ ],
+ "grey": 128,
+ "places": [
+  {
+   "place": 1,
+   "moment": "AT184-1 W1",
+   "src": "r6/tk/in/AT184-1/AT184-1_W1_t1.png",
+   "src_sha256": "dcbfedecfe644ffe31c3d9b93486a66fc29053a4f96e3c65ee3bce0b12831fb0",
+   "mask": "r6/packets/t5-order/masks/AT184-1_W1.png",
+   "mask_sha256": "437bb3f7e64c609fe4b9cbb226819b0f5d4537574e24f0d1839d9ee4acb6458e",
+   "new_cut": false,
+   "box_on_picture": [
+    91,
+    308,
+    468,
+    618
+   ],
+   "body_px": 42819,
+   "reserved_window_px": 48,
+   "reserved_window_share": 0.00112
+  },
+  {
+   "place": 2,
+   "moment": "AT184-1 W2",
+   "src": "r6/tk/in/AT184-1/AT184-1_W2_t1.png",
+   "src_sha256": "cdb1275ce07b2690f3865a388ca8aa7511778fa74fa8fe312315148c6fdffcc7",
+   "mask": "r6/packets/t5c/masks/AT184-1_W2_t5c.png",
+   "mask_sha256": "db28d39d063b201bc5bf58c9107876e697d8b35dd42f55c064476a18b6cc7767",
+   "new_cut": true,
+   "box_on_picture": [
+    74,
+    331,
+    440,
+    620
+   ],
+   "body_px": 41052,
+   "reserved_window_px": 61,
+   "reserved_window_share": 0.00149
+  },
+  {
+   "place": 3,
+   "moment": "AT22-5 m1",
+   "src": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT22-5_m1 - Clean - 1672x941.webp",
+   "src_sha256": "33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4",
+   "mask": "r6/packets/t5-order/masks/AT22-5_m1.png",
+   "mask_sha256": "569f2e07f0c4cdc02798c61dae22358a924b610f064f9e9c71c6b7b8facc89da",
+   "new_cut": false,
+   "box_on_picture": [
+    80,
+    285,
+    444,
+    620
+   ],
+   "body_px": 44468,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 4,
+   "moment": "AT22-5 m2",
+   "src": "game/references/drafts/round-5/clean/Rouge lite Game - Round 5 AT22-5_m2 - Clean - 1671x941.webp",
+   "src_sha256": "988ae3ef468c9abc20cf10b4433a86950a481a8ee9958c20c0b208714b2685d0",
+   "mask": "r6/packets/t5-order/masks/AT22-5_m2.png",
+   "mask_sha256": "509fb38e829b7b5aa997790230fdd497839f8360cdba13309dfd55462a3dd41d",
+   "new_cut": false,
+   "box_on_picture": [
+    133,
+    340,
+    479,
+    620
+   ],
+   "body_px": 39147,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  }
+ ],
+ "control": null,
+ "strip": "Blind Line Packet DZ - Strip - 1828x525.png",
+ "strip_sha256": "83562cfd1b38c982c3b0ab88b6c790a679324e95c44c9268773eefe5048400fe",
+ "QUESTION.txt_sha256": "4ec8ce34506ebb05f161ce2dc19622e47d89c6ca74d05eb21f5cecb49be95600",
+ "ANSWER-FORM.txt_sha256": "47cc7558d42c7eb2da5d5587060781f4df8514ea478e190d4923e6e8209c2bdf"
+}

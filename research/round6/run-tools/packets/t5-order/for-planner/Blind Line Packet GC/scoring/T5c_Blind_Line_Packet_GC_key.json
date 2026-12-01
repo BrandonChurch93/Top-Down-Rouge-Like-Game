@@ -1,0 +1,129 @@
+{
+ "packet": "Blind Line Packet GC",
+ "line": "AT185-1 Change 2",
+ "test": "T5c",
+ "canvas": [
+  8922,
+  697
+ ],
+ "cell": [
+  1487,
+  587
+ ],
+ "grey": 128,
+ "places": [
+  {
+   "place": 1,
+   "moment": "AT28-3 m1",
+   "src": "r6/tk/in/AT185-1/pass-ins/Rouge lite Game - Round 5 AT28-3_m1 - Clean - 1672x941.webp",
+   "src_sha256": "6330a74670f97647fe4df1d9da720a87be599833fe295bd436ff37aa9a97909e",
+   "mask": "r6/packets/t5-order/masks/AT185-1_m1_p11.png",
+   "mask_sha256": "db8ea848ec2861b27b3a04c8a71c6491161d6e59a7ce177822caf117f27b7e04",
+   "new_cut": false,
+   "box_on_picture": [
+    122,
+    330,
+    942,
+    588
+   ],
+   "body_px": 71406,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 2,
+   "moment": "AT185-1 S1",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_S1_t1.png",
+   "src_sha256": "9b1a44664a73f606aa02fc977aab2878ce80ffb1c9701520257a255f28f8ba60",
+   "mask": "r6/packets/t5-order/masks/AT185-1_S1.png",
+   "mask_sha256": "428aa071fc6009d208d32459c65ed95a21b039d8099752b5271f44d6f9b86118",
+   "new_cut": false,
+   "box_on_picture": [
+    130,
+    269,
+    1169,
+    589
+   ],
+   "body_px": 99093,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 3,
+   "moment": "AT185-1 S2",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_S2_t1.png",
+   "src_sha256": "13e653f67b37abcfcefad6578f0679149876a6c63c735e886facb91c0e2e756d",
+   "mask": "r6/packets/t5-order/masks/AT185-1_S2.png",
+   "mask_sha256": "d550065c22ec8cc2a8b8fa10ab34987f0aeba9c3f66756a72b11b1bdf30d0245",
+   "new_cut": false,
+   "box_on_picture": [
+    73,
+    318,
+    1480,
+    595
+   ],
+   "body_px": 139493,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 4,
+   "moment": "AT28-3 m2",
+   "src": "r6/tk/in/AT185-1/pass-ins/Rouge lite Game - Round 5 AT28-3_m2 - Clean - 1672x941.webp",
+   "src_sha256": "ef92a461d670f33c9facc1a2aaf3e9ceabc0b0d0e8b31be3cb2fdba395b63c29",
+   "mask": "r6/packets/t5-order/masks/AT185-1_m2.png",
+   "mask_sha256": "79c98fdd272343dfa418bb51a41d10b4e95ea25e2f30824251427dc01104b019",
+   "new_cut": false,
+   "box_on_picture": [
+    806,
+    270,
+    1567,
+    533
+   ],
+   "body_px": 85076,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 5,
+   "moment": "AT185-1 S4",
+   "src": "r6/tk/in/AT185-1/takes/AT185-1_S4_t1.png",
+   "src_sha256": "def4a9f457063988effcbf7f7f742074c1bc0b2a14d7682d39a90efa58a2a3a1",
+   "mask": "r6/packets/t5-order/masks/AT185-1_S4.png",
+   "mask_sha256": "ad6292a3457fc7289e295e7fdc3cd48cc96039f3c6ff5ef07c3d7813e94a7061",
+   "new_cut": false,
+   "box_on_picture": [
+    986,
+    78,
+    1637,
+    584
+   ],
+   "body_px": 112882,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  },
+  {
+   "place": 6,
+   "moment": "AT28-3 m3",
+   "src": "r6/tk/in/AT185-1/pass-ins/Rouge lite Game - Round 5 AT28-3_m3 - Clean - 1672x941.webp",
+   "src_sha256": "286335eb08be0f33117f4d4b862681672bd13d84f5388b5afdcea08b519fff80",
+   "mask": "r6/packets/t5-order/masks/AT185-1_m3.png",
+   "mask_sha256": "316218d5447c8028b1b57bbe78be7fb481f765e2d5af06ea078e7cbf64deeb92",
+   "new_cut": false,
+   "box_on_picture": [
+    1029,
+    81,
+    1593,
+    588
+   ],
+   "body_px": 91802,
+   "reserved_window_px": 0,
+   "reserved_window_share": 0.0
+  }
+ ],
+ "control": null,
+ "strip": "Blind Line Packet GC - Strip - 8922x697.png",
+ "strip_sha256": "75eaae107955db1890b945898124996db848798f2efa789f33061f8ba40f7895",
+ "QUESTION.txt_sha256": "42f626fe3d7e2395e0754b9347dbd6badbbfca9a747db7bf6164afd39ba84a0c",
+ "ANSWER-FORM.txt_sha256": "47cc7558d42c7eb2da5d5587060781f4df8514ea478e190d4923e6e8209c2bdf"
+}

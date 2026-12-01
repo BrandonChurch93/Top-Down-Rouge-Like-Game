@@ -1,0 +1,144 @@
+{
+ "fam.csv": {
+  "against": "bd72.csv",
+  "rows_before": 34944,
+  "rows_after": 40932,
+  "by_clip": {
+   "AT1-1": {
+    "rows_before": 1740,
+    "rows_after": 1740,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT1-2": {
+    "rows_before": 5688,
+    "rows_after": 5688,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT1-3": {
+    "rows_before": 3828,
+    "rows_after": 3828,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT1-4": {
+    "rows_before": 4920,
+    "rows_after": 4920,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT10-2": {
+    "rows_before": 2952,
+    "rows_after": 2952,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT18-4": {
+    "rows_before": 2820,
+    "rows_after": 2820,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT2-3": {
+    "rows_before": 1968,
+    "rows_after": 1968,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT22-5": {
+    "rows_before": 3048,
+    "rows_after": 3048,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT28-5": {
+    "rows_before": 2772,
+    "rows_after": 2772,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT3-1": {
+    "rows_before": 2040,
+    "rows_after": 2040,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT8-4": {
+    "rows_before": 3168,
+    "rows_after": 3168,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "FR-cone": {
+    "rows_before": 0,
+    "rows_after": 2820,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 2820,
+    "cols": {}
+   },
+   "FR-lane": {
+    "rows_before": 0,
+    "rows_after": 3168,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 3168,
+    "cols": {}
+   }
+  }
+ },
+ "fam_tk.csv": {
+  "against": "bd72_tk.csv",
+  "rows_before": 4710,
+  "rows_after": 4710,
+  "by_clip": {
+   "AT1-3": {
+    "rows_before": 1800,
+    "rows_after": 1800,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT22-5": {
+    "rows_before": 1530,
+    "rows_after": 1530,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   },
+   "AT28-5": {
+    "rows_before": 1380,
+    "rows_after": 1380,
+    "rows_differ": 0,
+    "only_before": 0,
+    "only_after": 0,
+    "cols": {}
+   }
+  }
+ }
+}

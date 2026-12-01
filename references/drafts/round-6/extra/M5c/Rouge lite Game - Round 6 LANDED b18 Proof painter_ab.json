@@ -1,0 +1,14 @@
+{
+ "r3_sha256": "de1d44aeca0e74979958f0c57b5a85dc863da74527d95a34bff36124ff2870ea",
+ "r3_bytes": 405926,
+ "b18_sha256": "79357a127d7e3f7f707e835447e5c3ff2c53c33eaee35f82d92f4bd20afca916",
+ "b18_bytes": 406730,
+ "pictures_r3": 1565,
+ "pictures_b18": 1569,
+ "differences": 8,
+ "reverses_to_r3_byte_for_byte": true,
+ "top_keys_same_order": true,
+ "m5c_unchanged": true,
+ "retained_unchanged": true,
+ "round_unchanged": true
+}

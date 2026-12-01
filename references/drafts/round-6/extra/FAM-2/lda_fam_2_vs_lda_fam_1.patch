@@ -1,0 +1,41 @@
+diff -ruN '--exclude=img' fam1/site/clips_family.js fam2/site/clips_family.js
+--- fam1/site/clips_family.js	2026-11-30 23:02:06.269054224 +0000
++++ fam2/site/clips_family.js	2026-11-30 23:21:28.761054224 +0000
+@@ -176,7 +176,7 @@
+   // clock from the tell start: tell 0.75; strike pose 0.14 (projectile leaves at its first frame); flight 5 L in 0.65 s;
+   // shard tell 0.75 s from the terminal point; shards 0.50 s; ice dust 0.30 s
+   const tB = 0.75, tF = 0.65, tSt = tB + tF, tSs = tSt + 0.75, tSd = tSs + 0.5, tEnd = tSd + 0.30;
+-  F.push({id: 'AT22-5', markNote: "family reference: in the game a regular's Single Bolt has no ground mark (the Shatter Shards keep their three thin lines, MW4) (RULING-MARKS-WHO MW1, MW7).", dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the bolt line, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
++  F.push({id: 'AT22-5', markNote: 'Single Bolt on a regular: no ground mark in the game before release (RULING-MARKS-WHO MW1.4); the wind-up is the warning and the javelin is seen in flight. The Shatter Shards keep their three thin lines (MW4). Hit shapes, tell and frames unchanged (MW3).', dev: ['One loop at the card times.', 'Tell gap: the strip has one tell key (m1) where section 4 asks for three; m1 is held.', 'Class 0.70 L PROPOSAL (Light); crowd 15 PROPOSAL; places PROPOSAL: the rider stands 0.68 L off the bolt line, on the +35 deg shard line, so the bolt misses and the shard Graze shows; the projectile leaves on the first strike frame (PROPOSAL).', 'Round 6 set: m3 is AT114-3 m3 take 1 (passed); its overlay by code is not shown.', 'Floor: the LA5 ground made by code from the Round 3 pick (r3/refs/LA5_pick.jpg); there is no clean original of LA5 in git; its texture scale is UNKNOWN.'], tag6: 'After its Round 6 fixes (m3 take 1)', r6id: 'AT114-3', family: 'Shatter Shards', title: 'Shatter Shards on Single Bolt, Rime Javelineer',
+     plan: 'game-plan/ENEMIES-behaviours.md, #### Shatter Shards, LA5 Flanker, Skirmisher and Sapper (parent: Single Bolt)', floor: 'LA5', classL: 0.70, damage: 'Hit (bolt), Graze (shards, once for the group)', loops: 1,
+     times: 'Single Bolt: Bolt line tell 0.75 s with a moving tip, strike pose 0.14 s, projectile 5.00 L in up to 0.65 s (disk 0.22 L), recovery 0.54 s. Shards: tell 0.75 s, three narrow Bolt lines from the terminal point at the bearing and 35 deg either side; three 0.18 L disks to 2.30 L over 0.50 s; 0.30 s of harmless ice dust',
+     note5: 'Round 5 clean moments m1 (tell at its fullest), m2 (strike), m3 (recovery); m3 take 2 at rest', note6: 'm3 drawn again (AT114-3 m3 take 1, passed); the m3 overlay by code is not shown',
+@@ -199,7 +199,7 @@
+         return {riderHit: hit};
+       },
+       draw(ctx, s) { const f = s.fx || {};
+-        if (f.bolt) L.laneG(ctx, {ox: J[0], oy: J[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt.p});
++        if (f.bolt) L.laneG(ctx, {ox: J[0], oy: J[1], ang: BEAR, lenL: BOLT, wL: 0.14, alpha: 1, fill: 0.30, p: f.bolt.p, unmarked: true});   // MW1.4: no line before release (LDA-FAM-2, root 4:11 PM MT)
+         if (f.proj != null) { const dd = BOLT * f.proj; L.diskG(ctx, J[0] + d0[0] * dd * PPL, J[1] + d0[1] * dd * PPL, 0.11, 'rgba(230,57,98,0.85)', '#FF9EB5'); }
+         if (f.shTell != null) SD.forEach(a => L.laneG(ctx, {ox: T[0], oy: T[1], ang: a, lenL: SH, wL: 0.10, alpha: 1, fill: 0.30, p: f.shTell}));
+         if (f.shards != null) SD.forEach(a => { const d = u(a); L.diskG(ctx, T[0] + d[0] * SH * f.shards * PPL, T[1] + d[1] * SH * f.shards * PPL, 0.09, 'rgba(230,57,98,0.85)', '#FF9EB5'); });
+@@ -259,7 +259,7 @@
+ // ---------- Family references (RULING-MARKS-WHO MW7c: "Keep the families (cone, lane, box, bolt line) as references, shown on an elite or a giant") ----------
+ // LDA-FAM-1. Each is the body's own card attack, from that body's own strip keys (the keys are the same entries, read under a second id), with the
+ // mark laid by M1 at the card's numbers, exactly as the strip clip lays it. No body is drawn or changed. Box and Bolt line: no elite, giant, boss or
+-// lord body in the key sets has one on its own card, so they have no reference here (the Bolt line keeps AT22-5 and its caption).
++// lord body in the key sets has one on its own card, so they have no reference here (a gap; AT22-5's Single Bolt is a regular's and lays no line before release).
+ {
+   const ref = (src, o) => { const c = F.find(x => x.id === src); if (!c) return;
+     ['r5', 'r6'].forEach(set => { if (window.KEYS[set] && window.KEYS[set][src]) window.KEYS[set][o.id] = window.KEYS[set][src]; });
+diff -ruN '--exclude=img' fam1/site/index.html fam2/site/index.html
+--- fam1/site/index.html	2026-11-30 23:02:16.533054224 +0000
++++ fam2/site/index.html	2026-11-30 23:21:28.817054224 +0000
+@@ -18,6 +18,6 @@
+ <script src="keys_r6.js?v=7e270ad988e5d352"></script>
+ <script src="m1.js?v=1dd2c0878ff4f965"></script>
+ <script src="engine.js?v=93c2fc4a50fc4bbe"></script>
+-<script src="clips_family.js?v=a7c120a7c64aeeaf"></script>
++<script src="clips_family.js?v=d18b952fc266360d"></script>
+ <script src="app.js?v=405c473d3040f27b"></script>
+ </body></html>

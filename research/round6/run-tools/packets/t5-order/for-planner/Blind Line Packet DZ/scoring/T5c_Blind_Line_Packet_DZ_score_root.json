@@ -1,0 +1,80 @@
+{
+ "packet": "Blind Line Packet DZ",
+ "test": "T5c",
+ "readers": [
+  {
+   "form": "seat_30 - Blind Line Packet DZ - ANSWER-FORM.txt",
+   "reader": "seat_30",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "no",
+   "q1_from_place": null,
+   "q1_to_place": null,
+   "q1_moment": null,
+   "q2": "yes",
+   "q2_between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  },
+  {
+   "form": "seat_31 - Blind Line Packet DZ - ANSWER-FORM.txt",
+   "reader": "seat_31",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "no",
+   "q1_from_place": null,
+   "q1_to_place": null,
+   "q1_moment": null,
+   "q2": "yes",
+   "q2_between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  },
+  {
+   "form": "seat_32 - Blind Line Packet DZ - ANSWER-FORM.txt",
+   "reader": "seat_32",
+   "knew": "nothing",
+   "looked_100": "yes",
+   "q1": "no",
+   "q1_from_place": null,
+   "q1_to_place": null,
+   "q1_moment": null,
+   "q2": "yes",
+   "q2_between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  }
+ ],
+ "n_forms": 3,
+ "kind": "line",
+ "named_none_out_of_place": 3,
+ "named_out": [],
+ "verdict": "PASS",
+ "step_missing_notes": [
+  {
+   "reader": "seat_30",
+   "between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  },
+  {
+   "reader": "seat_31",
+   "between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  },
+  {
+   "reader": "seat_32",
+   "between": [
+    "AT22-5 m1",
+    "AT22-5 m2"
+   ]
+  }
+ ],
+ "unreadable": []
+}

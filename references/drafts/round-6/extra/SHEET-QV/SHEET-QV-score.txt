@@ -1,0 +1,28 @@
+key sha256 c11e497662993825012165f917a83fa2188e7fc8e652707e2806f4efb6913a4f; cells 225; key words: {'in danger': 180, 'clear': 45}
+key by place: {'on': 90, 'in': 90, 'out': 45}; control cells: 135 ({'in': 90, 'out': 45})
+seat 1 (form sha256 1b77d7691ffd7489): right 224 of 225, wrong 1; control cells wrong 1 [202]; "?" on 63 cells; wrong cells: 202 key "clear" seat "in danger?" (out, FX6-9 on LA2, MO14-2, depth -39.18 px, to card 84.49 px, control)
+  seat 1 on 001 to 148: right 148 of 148
+  seat 1 on 149 to 225: right 76 of 77
+seat 2 (form sha256 ded24ee9dd13143e): right 225 of 225, wrong 0; control cells wrong 0 []; "?" on 53 cells; wrong cells: none
+  seat 2 on 001 to 148: right 148 of 148
+  seat 2 on 149 to 225: right 77 of 77
+seat 3 (form sha256 823855a92569543e): right 224 of 225, wrong 1; control cells wrong 0 []; "?" on 52 cells; wrong cells: 013 key "in danger" seat "clear?" (on, FX8-1 on LA2, MO14-2, depth 15.67 px, to card 29.64 px)
+  seat 3 on 001 to 148: right 147 of 148
+  seat 3 on 149 to 225: right 77 of 77
+seat 4 (form sha256 c7403629a8718cd0): right 225 of 225, wrong 0; control cells wrong 0 []; "?" on 58 cells; wrong cells: none
+  seat 4 on 001 to 148: right 148 of 148
+  seat 4 on 149 to 225: right 77 of 77
+seat 5 (form sha256 4d217b1268a7a982): right 225 of 225, wrong 0; control cells wrong 0 []; "?" on 85 cells; wrong cells: none
+  seat 5 on 001 to 148: right 148 of 148
+  seat 5 on 149 to 225: right 77 of 77
+Line (2) with seats 3, 4 and 5 (the three whose forms stand for all 225 cells): cells read right by at least 2 of 3: 225 of 225; by all 3: 224; cells under 2 of 3: []
+All five seats: cells read right by all 5: 223; by 4: 2; by 3: 0; by 2 or fewer: []
+place in: 90 cells; right by seat 1..5: [90, 90, 90, 90, 90]; cells any seat got wrong: []
+place on: 90 cells; right by seat 1..5: [90, 90, 89, 90, 90]; cells any seat got wrong: [13]
+place out: 45 cells; right by seat 1..5: [44, 45, 45, 45, 45]; cells any seat got wrong: [202]
+"?" on in cells by seat 1..5: [0, 0, 0, 0, 0] of 90; from all five: 0
+"?" on on cells by seat 1..5: [61, 51, 51, 57, 83] of 90; from all five: 40
+"?" on out cells by seat 1..5: [2, 2, 1, 1, 2] of 45; from all five: 1
+control cells (135): [(2, 'in'), (4, 'in'), (6, 'in'), (10, 'in'), (11, 'out'), (15, 'in'), (18, 'out'), (19, 'out'), (20, 'in'), (21, 'out'), (23, 'in'), (24, 'out'), (26, 'out'), (27, 'in'), (28, 'in'), (29, 'out'), (30, 'in'), (33, 'out'), (34, 'in'), (35, 'in'), (37, 'in'), (38, 'in'), (41, 'in'), (42, 'in'), (45, 'out'), (46, 'out'), (47, 'in'), (48, 'in'), (49, 'out'), (52, 'out'), (54, 'in'), (55, 'out'), (58, 'in'), (61, 'out'), (62, 'in'), (64, 'out'), (65, 'out'), (68, 'in'), (72, 'in'), (74, 'out'), (76, 'in'), (78, 'in'), (79, 'out'), (80, 'in'), (81, 'out'), (84, 'out'), (85, 'in'), (86, 'in'), (87, 'in'), (90, 'in'), (91, 'in'), (92, 'in'), (93, 'out'), (94, 'in'), (97, 'out'), (98, 'in'), (99, 'in'), (100, 'out'), (103, 'in'), (104, 'in')]; right by seat 1..5: [134, 135, 135, 135, 135]
+split cell 013: key "in danger" (on, FX8-1 Cone on LA2, MO14-2, depth 15.67 px, to card 29.64 px, control False); seats: ['in danger?', 'in danger?', 'clear?', 'in danger?', 'in danger?']
+split cell 202: key "clear" (out, FX6-9 Shockwave path, radial sweep on LA2, MO14-2, depth -39.18 px, to card 84.49 px, control True); seats: ['in danger?', 'clear?', 'clear?', 'clear?', 'clear?']

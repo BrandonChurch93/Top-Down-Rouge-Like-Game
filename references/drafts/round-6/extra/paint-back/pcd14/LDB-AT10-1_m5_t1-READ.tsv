@@ -1,0 +1,5 @@
+clock MT	id	line	bin	reading
+15:45:07 MST	AT10-1_m5_t1	i	not judged	MEASURED: same-strip marked m1 91,691 relative-chroma pixels against bare m6, held-out bare m7 0. Parent and output both 0 in verified floor [1055,350,1370,760). Submitted footprint empty; 0 inside by geometry, 0 outside within witness. UNKNOWN elsewhere. No floor mark visible by eye.
+15:45:07 MST	AT10-1_m5_t1	ii	passed	MEASURED: 0 decoded RGB changes across whole frame and outside paint mask. STATED lossless copy, confirmed in decoded RGB; not file-byte identity.
+15:45:07 MST	AT10-1_m5_t1	iii	passed	MEASURED: 0 body changes regardless of matte; whole RGB frame identical.
+15:45:07 MST	AT10-1_m5_t1	iv	passed	MEASURED visual at 100% and 200%: identical image, no new paste edge, smear or repeat.
