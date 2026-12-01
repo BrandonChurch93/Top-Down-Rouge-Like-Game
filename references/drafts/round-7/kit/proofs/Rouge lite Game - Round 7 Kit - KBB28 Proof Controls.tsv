@@ -1,0 +1,449 @@
+lay	seam	reading	tolerance	bin	want
+L09_pass_tool	top-left	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_pass_tool	top-left	E_T thickness step 0.0 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_tool	top-left	E_C colour step 16.36 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_pass_tool	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_tool	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_pass_tool	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_pass_tool	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_pass_tool	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_pass_tool	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	left-top	E_P edge-line step 0.22 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_pass_tool	left-top	E_T thickness step 0.396 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_pass_tool	left-top	E_C colour step 3.99 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_pass_tool	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_pass_tool	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_pass_tool	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_tool	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_tool	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_pass_tool	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_tool	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_tool	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	top-left	E_P edge-line step 0.232 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_pass_recomp	top-left	E_T thickness step 0.462 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_recomp	top-left	E_C colour step 30.33 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_pass_recomp	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_recomp	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_pass_recomp	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_pass_recomp	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_pass_recomp	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_pass_recomp	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	left-top	E_P edge-line step 0.242 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_pass_recomp	left-top	E_T thickness step 0.132 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_pass_recomp	left-top	E_C colour step 11.82 of 255 (would read: tie)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_pass_recomp	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_pass_recomp	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_pass_recomp	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_recomp	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_pass_recomp	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_pass_recomp	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_pass_recomp	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_pass_recomp	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	top-left	E_P edge-line step 0.52 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	not judged (tie: to three blind readers)	
+L09_short8	top-left	E_T thickness step 0.0 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short8	top-left	E_C colour step 24.85 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	not judged (tie: to three blind readers)	want fault
+L09_short8	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_short8	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short8	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_short8	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_short8	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_short8	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_short8	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	left-top	E_P edge-line step 0.63 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	not judged (tie: to three blind readers)	
+L09_short8	left-top	E_T thickness step 0.528 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	not judged (tie: to three blind readers)	
+L09_short8	left-top	E_C colour step 6.2 of 255 (would read: tie)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	not judged (tie: to three blind readers)	want fault
+L09_short8	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_short8	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_short8	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_short8	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short8	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short8	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_short8	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short8	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short8	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	top-left	E_P edge-line step 10.286 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	fault	
+L09_short24	top-left	E_T thickness step 9.306 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	fault	
+L09_short24	top-left	E_C colour step 15.04 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_short24	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_short24	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short24	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_short24	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_short24	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_short24	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_short24	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	left-top	E_P edge-line step 4.458 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	fault	
+L09_short24	left-top	E_T thickness step 1.188 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	fault	
+L09_short24	left-top	E_C colour step 13.02 of 255 (would read: fault)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_short24	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_short24	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_short24	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_short24	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short24	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_short24	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_short24	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_short24	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_short24	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	top-left	E_P edge-line step 5.982 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	fault	
+L09_long8	top-left	E_T thickness step 6.072 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	fault	
+L09_long8	top-left	E_C colour step 41.05 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_long8	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_long8	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long8	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_long8	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_long8	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_long8	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_long8	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	left-top	E_P edge-line step 6.63 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	fault	
+L09_long8	left-top	E_T thickness step 6.6 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	fault	
+L09_long8	left-top	E_C colour step 29.68 of 255 (would read: fault)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_long8	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_long8	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_long8	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_long8	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long8	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long8	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_long8	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long8	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long8	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	top-left	E_P edge-line step 17.172 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	fault	
+L09_long24	top-left	E_T thickness step 16.962 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	fault	
+L09_long24	top-left	E_C colour step 45.71 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_long24	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed	
+L09_long24	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long24	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_long24	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_long24	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_long24	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_long24	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	left-top	E_P edge-line step 17.678 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	fault	
+L09_long24	left-top	E_T thickness step 17.358 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	fault	
+L09_long24	left-top	E_C colour step 40.16 of 255 (would read: fault)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_long24	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_long24	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_long24	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_long24	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long24	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_long24	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_long24	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_long24	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_long24	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	top-left	E_P edge-line step 1.87 px	pass <= 0.1 or < 0.5; fault > 0.177 and >= 1; tie between (px)	fault	
+L09_shift2	top-left	E_T thickness step 0.0 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_shift2	top-left	E_C colour step 23.8 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.15 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L09_shift2	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.177 and >= 1; tie between (px)	passed	
+L09_shift2	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_shift2	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.15 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_shift2	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_shift2	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed	
+L09_shift2	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed	
+L09_shift2	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	left-top	E_P edge-line step 0.22 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_shift2	left-top	E_T thickness step 0.396 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_shift2	left-top	E_C colour step 3.99 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed	
+L09_shift2	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed	
+L09_shift2	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_shift2	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_shift2	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L09_shift2	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed	
+L09_shift2	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed	
+L09_shift2	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L09_shift2	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	top-left	E_P edge-line step 0.23 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_pass_tool	top-left	E_T thickness step 0.378 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_tool	top-left	E_C colour step 3.85 of 255 (would read: pass)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_pass_tool	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_tool	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_pass_tool	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_pass_tool	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_pass_tool	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_pass_tool	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	left-top	E_P edge-line step 0.034 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_pass_tool	left-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_tool	left-top	E_C colour step 3.85 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_pass_tool	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_tool	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_pass_tool	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_pass_tool	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_tool	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_pass_tool	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_pass_tool	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_tool	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	top-left	E_P edge-line step 0.23 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_pass_recomp	top-left	E_T thickness step 0.378 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_recomp	top-left	E_C colour step 3.84 of 255 (would read: pass)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_pass_recomp	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_recomp	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_pass_recomp	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_pass_recomp	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_pass_recomp	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_pass_recomp	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	left-top	E_P edge-line step 0.034 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_pass_recomp	left-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_recomp	left-top	E_C colour step 3.77 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_pass_recomp	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_pass_recomp	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_pass_recomp	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_pass_recomp	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_pass_recomp	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_pass_recomp	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_pass_recomp	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_pass_recomp	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	top-left	E_P edge-line step 2.756 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	fault	
+L44_short8	top-left	E_T thickness step 2.646 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_short8	top-left	E_C colour step 26.7 of 255 (would read: fault)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_short8	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_short8	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_short8	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_short8	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_short8	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_short8	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_short8	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	left-top	E_P edge-line step 2.542 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	fault	
+L44_short8	left-top	E_T thickness step 2.592 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_short8	left-top	E_C colour step 27.7 of 255 (would read: fault)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_short8	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_short8	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_short8	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_short8	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_short8	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short8	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_short8	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_short8	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short8	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	top-left	E_P edge-line step 25.256 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	fault	
+L44_short24	top-left	E_T thickness step 17.226 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_short24	top-left	E_C colour step 40.09 of 255 (would read: fault)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_short24	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_short24	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_short24	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_short24	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_short24	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_short24	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_short24	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	left-top	E_P edge-line step 20.952 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	fault	
+L44_short24	left-top	E_T thickness step 12.852 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_short24	left-top	E_C colour step 41.36 of 255 (would read: fault)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_short24	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_short24	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_short24	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_short24	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_short24	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_short24	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_short24	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_short24	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_short24	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	top-left	E_P edge-line step 2.238 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	fault	
+L44_long8	top-left	E_T thickness step 2.538 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_long8	top-left	E_C colour step 8.32 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_long8	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_long8	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_long8	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_long8	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_long8	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_long8	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_long8	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	left-top	E_P edge-line step 3.358 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	fault	
+L44_long8	left-top	E_T thickness step 4.698 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_long8	left-top	E_C colour step 9.48 of 255 (would read: tie)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_long8	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_long8	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_long8	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_long8	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_long8	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long8	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_long8	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_long8	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long8	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	top-left	E_P edge-line step 6.722 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	fault	
+L44_long24	top-left	E_T thickness step 6.642 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_long24	top-left	E_C colour step 20.91 of 255 (would read: fault)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_long24	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_long24	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_long24	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_long24	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_long24	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_long24	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_long24	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	left-top	E_P edge-line step 7.128 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	fault	
+L44_long24	left-top	E_T thickness step 7.398 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	fault	
+L44_long24	left-top	E_C colour step 31.09 of 255 (would read: fault)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_long24	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_long24	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_long24	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_long24	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_long24	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_long24	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_long24	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_long24	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_long24	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	top-left	E_P edge-line step 2.128 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	fault	
+L44_shift2	top-left	E_T thickness step 0.378 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_shift2	top-left	E_C colour step 8.69 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	fault	want fault
+L44_shift2	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed	
+L44_shift2	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_shift2	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_shift2	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_shift2	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed	
+L44_shift2	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed	
+L44_shift2	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	left-top	E_P edge-line step 0.088 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_shift2	left-top	E_T thickness step 0.108 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_shift2	left-top	E_C colour step 3.85 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed	
+L44_shift2	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed	
+L44_shift2	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_shift2	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_shift2	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed
+L44_shift2	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed	
+L44_shift2	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed	
+L44_shift2	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)	
+L44_shift2	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed	want passed

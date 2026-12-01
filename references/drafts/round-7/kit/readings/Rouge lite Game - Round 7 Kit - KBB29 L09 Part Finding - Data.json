@@ -1,0 +1,53 @@
+{
+ "scale": 0.6875,
+ "run_len": 625,
+ "need": 1479.27,
+ "copies": 3,
+ "crop_a": 197.86,
+ "painted_step_across_cut": {
+  "at_source_x": 48,
+  "corner_side": [
+   111.6,
+   91.3,
+   71.9
+  ],
+  "run_side": [
+   109.6,
+   89.5,
+   68.2
+  ],
+  "step": [
+   -2.1,
+   -1.8,
+   -3.7
+  ],
+  "max_abs": 3.7
+ },
+ "tool_run_beside_corner": {
+  "source_x": 245.86,
+  "copy": 0,
+  "mirrored": false,
+  "colour": [
+   89.6,
+   70.0,
+   52.2
+  ],
+  "minus_painted": [
+   -20.0,
+   -19.5,
+   -16.0
+  ],
+  "max_abs": 20.0
+ },
+ "ordinary_steps_in_painted_run": {
+  "q75": 5.73,
+  "q95": 8.06,
+  "max": 12.55,
+  "n": 283
+ },
+ "run_vs_px_painted_beside_corner": {
+  "note": "how far the painted run, anywhere along it, is in colour from the px painted beside the corner",
+  "q50": 12.39,
+  "q95": 23.38
+ }
+}

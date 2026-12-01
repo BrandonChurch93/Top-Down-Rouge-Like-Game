@@ -1,0 +1,96 @@
+path	bytes	sha256	why
+/home/user/workspace/r6/outbox/kbb-B8-plates.tar	19630080	9d12e2aa1fe0929a38991602980896ff8fb5325bfd3b6ff20d87ac088c74c6bb	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-KBB28-controls.tar.xz	6682432	664a436d424d577e0117609b83a9d0990aba67aac76ef56a7d07ef73f89c2717	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-KBB29-BlindCornerPacketN-reader.tar.xz	80020	b73159d0b17e2580dd0fe0bd0942b7f80238a2eb4e815551f3dbd60f1f72083a	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-KBB29-code.tar.xz	7780	920e4fefae4f9c3b4a814262dcf6664e2c7d123936dd8582a9e47a2a195e44d9	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-KEY-KBB26-PacketL.tar.xz	1279624	1af02ecb3c5f22c587bfd2e4d1892c7b9bde28d4a443e5d4cdff6410fcba4eb2	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-KEY-KBB27-PacketL-r2.tar.xz	18772	88038a5fee4321a444af4996ffec2c347854e4cd31fd2839f4b8da95f74187ad	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-PacketF-r5-proofs-and-record.tar	204800	1ccfa767b3f5f08bcab4800b30a4c7dbec07a0c07556b0b9611f114d51907045	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-PacketF-r5-readers.tar	12615680	00886bbd4b66e9cadc6ed4485eed04e2d18768c6b960e10db04e0c5a4c0905a4	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-PacketF-r5b-readers.tar	12615680	fe93c5737bf816a1941ff440e2bec41e8df56648bd71e2764b4eb2c11a20701c	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-R4-packetF-proofs-and-record.tar	12871680	94039e85d3628291315c3a5a4f36f58d4d2c7e57495eeb67dac7800c22d9a457	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-R4-packetF-speck-and-pin.tar	81920	8ee265730387caf7d9322d842114e099076d30092267b43e0d7c319a61489c21	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-compose-dryrun.tar	6287360	fd710b4a3e9cbd52ba9212a1e6b43433af115b1654ad400f4f7d5244c4040e2f	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-joinsearch-fix-record.tar	184320	071311fc060ca60b39af685e8f1d89cf9f53ab7c8d1b3b274516af9dff169e7f	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-kit-icon-clean.tar	12308480	2c6462f979ef7cb69afc0d97b7197b8c909dbb0b31a50d93419d10ce7ca793e4	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-kit-icon-cut.tar	6062080	2ed87081a1d674d58cf0328b846861dcccd13226ba5bcc13006e0ab821026334	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-packetC-questions.tar	81920	9d0d9eb4305ee9477d1aaac3a26736eca4301e96e7b6bcaeb5d162300f97a2ae	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-R7-packetC.tar	12533760	17b318b056bfa3c29ad3e059a6208955e129b5c1ad96ee7dd926dd3efea23ab5	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-T1-blind-sheet.tar	8570880	5ad04b2d3bee32c0dfc70c862091b4e8ff6ccfb9fdd6dc1f2d469f2d258d6be7	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-assign14-lex2.tar	10240	fb62cee0b1bb0aab5daa28b194dd6079c9d979990f235c65dfc4df788f8992d6	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-assign14-lexfix.tar	10240	8757dc4eeaa4ea2c3124e6e733900c7407d0459c92ce778cbeacebfb50efdbc0	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-assign14-lines-v2.tar	30720	97d8a4d6f6f5de56374676c8d6c2d8720e2e7247b7771f75d75ac0373ec4d3d5	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-assign14-lines.tar	30720	0ceff9d8ca8f4e7c32e0cb87fa198aa8223ca7e83507846768b2f8d972596752	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-assign14-secondread-ldA.tar	30720	0cec53acf81a02da1ff58d764917575e9d21f0938b3b328a35e96a8795bc260b	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-bodies1.tar	16588800	b566cbea4422f78f5ab84e1a26f7418e6444f7a7276957362b4dc9bda54258b4	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-bodies2-inputs.tar	7587840	4f5caa2c1f218fc09942c4aad80d773050700ac11f856981435a42f677ad585e	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-bodies2.tar	7075840	683ddb32b27cfd04f9495f13fac833f3ebf8719931c32d19bfece5a9437bb1b2	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-bodies3-inputs.tar	5478400	f451269a7f24768a62f47da1b549c3ad629e650fcfbbf7ba2fbab7de5155d9d6	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-bodies3.tar	4280320	c6c411d9d96368b37e49d9cd5dc484cd5a445eec77ffc8070381eef5c5934e05	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes1-inputs.tar	133120	d20e55e191dfa09b94adef05d166b665792f1c007a57261853cedaa967ad9143	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes1.tar	4864000	a534408cf996cd63b245cc5baf5ec4bd032233808c6196096a25c234d54307ee	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes2-inputs.tar	20480	9ef92dfca647dff536e46b334aa0424b25bd1add72c662a2272df023ca9103e9	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes2.tar	890880	5db83817e8492fe012ab7c3b94e592ceef7ce93a58b02f4f1bd1122cac489001	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes3-inputs.tar	20480	39bc0bb6ae6a54dc4543f9c50050e1b53558cc8750aa95f3f97b040ad76dd98f	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-lanes3.tar	839680	07bd6762453e1dc5e82739dd78be1448425f5d15b0a391f652e58802ab2f1b47	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates1.tar	552960	7c5bee19b7162925949040e695d83c30b1e579b52e22504b93483c243ddcc145	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates2.tar	296960	ced17146b41ca64f8f0daa04ddd41cd90dbde017a02342daa7303dcc9600c1b3	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates3.tar	1177600	799d6e3f87f0c23a1d3d5d3c9dced1511c409ab897858d7299f760fdcaf5ff37	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates4-inputs.tar	184320	b5bf559842592875dfc15afbb1b04a58426671014e68989c59fdb519e4f0a8f0	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates4.tar	18135040	aea2355c1b9a36a1338b3e4a9c4108233d7201deb00d33cf22e593d77fb6d94c	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates5-inputs.tar	153600	b2f6ea8745456c0e97524c3decfd9aa1f57cc6f962977a200d7c359c4ca5fdb8	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates5.tar	8990720	6e6e826975f41cfca7f8733bb6caf1f0842312f2e47156bba3003f78e97e61eb	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates6-inputs.tar	10240	6f7624470d21f79a3428e5bc0f0ba84b86e38a6c0da78bf3e0006f48c70661fb	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-plates6.tar	389120	b2b904baf22097946c4ed1c0307a0ac3890eb64e74898640c4518c47e4498370	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-pounces1-masks.tar	30720	d821e75660d1b45bbeaab88d4cb22d089f91c13132e588a8d6ecd7a947e758fe	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-pounces1.tar	2324480	928c5fae90c4971f4546f01b29a2b8dcd3e9ae09e6d0a395fa7276a226cda8bd	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-pounces2-inputs.tar	81920	5bcee504ad91c0f3b874a5f00567cc61e118c515c39f505ab70640308309d503	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-pounces2.tar	2324480	31a533dcca92ec92cc0c56e1c4487e0c3ab327b4e040cc6d7d37cf3893afa661	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake1.tar	3502080	bec56525c592c05386ab6d1b724339abdaaf65be7c3157fb18e75f740d4456df	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake2.tar	8130560	bdf306597b7f7354401b648536abadda8393a5579ae16dd6fda8cf88e56b6b20	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake3-inputs.tar	337920	1e17f8dfd692cf5acf4fff425b4d33c9fab8a7662e293dadf99f03d1fb7d7fc5	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake3.tar	1812480	a1ed9f180f9ac3f22136fd4a8640ab6ca16f286ea01aa669130a19117ab8508c	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake4.tar	1966080	d168b00933f3ec1d88ec71db83989d5ce5c4b04b142da4bddf40f043cd3c6950	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake5.tar	1218560	b6aff46e7a6946607dd8b105e9969adce5bd2bcc4be27773622237fe8efe9515	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake6-inputs.tar	40960	122c0188c97ff9f67c26b425f284f1474067a8c703245cfa9c3dee758a50ad6d	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-retake6.tar	880640	aca022f1fe8cf18ae6d74ddbcaeeee91e38230bee757196c3ff063234b5bd0b3	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips1.tar	2938880	f9ddfc485741c836f5e39d46284d2d15e25178ba7ae5e611173da2c780d58cc7	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips3-inputs.tar	3194880	1f5c329de71b3ffcee5b70c7ce8e514a0603553db47893a74f985cf3b89f2379	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips3.tar	13568000	416c0b6aa16cb8daf5f67b16b4c784e0251b99c9a58223b9f6b318b71b6d9f49	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips4-inputs.tar	40960	bfacd3602df8409cf31511932924f4e6d64be0316738a8982fbf444821725af4	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips4.tar	1464320	b2bdf537e43e597cfbd5a16277524af67ada70643851f151a6647c0aaa2947b8	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips5-inputs.tar	51200	02c072fba5a1752dfd3372aa8fa81fa6a5caea11cf9ebbc4feb0775777e296ea	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips5.tar	1239040	5a29e71991700464ca44410a2ee5fad06974f8e10908e46925e056bb7719cdd4	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips6-inputs.tar	266240	9814bf852f0754dffb24bd00a45727b830a504cb566c0a5c4dc4f50785338efd	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips6.tar	880640	a6ca85d2f58786e000d1c93d8e132493dbd165a2ec7f008356444001d99dbe99	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips7-inputs.tar	225280	53695755b01d01841c97c3e0b4d1cb7ff84260155836b57b9772148648467b7d	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-r6-strips7.tar	829440	62e731e57a927ec804254a9494f5337f19f529a44dfb8582cae7d805c365792f	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/kbb-sweep-UI50-53.tar	4751360	d03323c4d5bb219a2979f0bac652bef8580d36edb254dfcf1bdf646649a0402f	returned archive (root holds by sha256)
+/home/user/workspace/r6/outbox/packetF-r5-readers	12605396	dir	unpacked copy of returned reader tar
+/home/user/workspace/r6/outbox/packetF-r5b-readers	12603690	dir	unpacked copy of returned reader tar
+/tmp/p2.jpg	260698	ae3bedd7842c4f6976ca48140768c4f6090c4f816f9c8047459155b7cd49e8df	scratch render
+/tmp/p20/look361_a.png	684615	5a739a88d6d21942a54728acbdc1c0fb974feae862bf02e46523f92997302737	scratch render
+/tmp/p20/look361_b.png	661293	8e88c986e5d5a6dc50f5b83204657ba484725dcbc62e50f593136e97a0b4783c	scratch render
+/tmp/p21/view_plants.png	126858	2d7f7aa50823b81dc87920bf0079002a78894d759b117be51ec7806fb598f22e	scratch render
+/tmp/p21/view_whole.png	727322	5b9f6d3ec780cb1389bdfd79c2855cb21e7663acb315250a7f3b4efeb402c2ad	scratch render
+/tmp/p22/view2x.png	117734	7e35314736ec5dede00f03c61d3141393b3384add1204579f75ba4fdf7ead67d	scratch render
+/tmp/p22/view3x.png	120180	16b8256713440cd6d5299c1cc951e385aa127aa46541a5661f3351e40cb203d8	scratch render
+/tmp/p22/c2.iron_check_NOT_FOR_SEATS.png	66431	c40740db976070b9f34ef837773b60d7e006fb5ba00cfe2f795add3935900b79	scratch render
+/tmp/p24/v1.png	577098	c8b9dee429412d2e6baaa75eceeaee229d2db9ed24da25eaf15230458192c5c3	scratch render
+/tmp/p24/v2.png	379509	8fe6723bb0ee40876e33fcc664872e421f615b8f30be1b6509d958aafac5b73a	scratch render
+/tmp/p26/g.png	121838	d6d9b4c89b687651281040a20c7a825f8a287fb1b4fda2d831a8204ec825630f	scratch render
+/tmp/p26/look.png	886739	7d35961f31af45c3f8d777932c8d28d76f464f4f4a24de4205e18da06343bc37	scratch render
+/tmp/p27/look.png	581845	14639737cb8b35a7dee060ba11086c29192caa8799d7de1099cfe55bb99b68e9	scratch render
+/tmp/p27/tl_L09.png	34791	a5a426d515cca90e09eb6d10cdce5cd65a8c4ae879a196373097a7448df36b16	scratch render
+/tmp/p27/tl_L44.png	31982	33256d69505a6a90b087b5b0a6ab928f76d23c7a4dd27161d7ea38483f0da15e	scratch render
+/tmp/p28/z_ctl.png	68281	9f7f3061bdf222ea0b2dfd4ef22bb67b6469522528cfdfd92cfb366ab5c5780f	scratch render
+/tmp/p28/z_l09_br.png	40337	9c21b695f2bd840c3c3f4c4c90a2be1f212e22799478d565a923aef4ca8b1984	scratch render
+/tmp/p28/z_l09_tl.png	48344	18d5cf394afc13538cd2df93ae6d5d67af899aada235ca9a078381236d7c86d9	scratch render
+/tmp/p28/z_l29_bl.png	37659	40d29715d1d1739ce007f7df60c15f9c06cb23f6cc52c03defe63ef32b497b72	scratch render
+/tmp/p29/z_l36lb.png	15587	fd4f8e228176f128e219ddef0c98d6db91f16d6a04c7cb7b3b4f09760e231332	scratch render
+/tmp/p29/z_sheet.png	46118	b677ed90261711b1d1751a731fe5274b82fed3c0457ee439ef9c6b6ebd52a408	scratch render
+/tmp/p21/reader-1	3549683	dir	copy of returned reader folder
+/tmp/p22/reader-2	90026	dir	copy of returned reader folder
+/tmp/p23/reader-3	5967558	dir	copy of returned reader folder
+/tmp/p24/reader-4	579047	dir	copy of returned reader folder
+/tmp/p29/BlindCornerPacketN	83636	dir	copy of returned reader folder

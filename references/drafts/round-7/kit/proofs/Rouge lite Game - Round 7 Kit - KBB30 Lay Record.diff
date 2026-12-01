@@ -1,0 +1,14 @@
+--- kbb22_lay.py.orig	2026-11-30 23:29:40.649338334 +0000
++++ kbb22_lay.py	2026-11-30 23:29:54.773338334 +0000
+@@ -45,7 +45,10 @@
+ lays = [L for L in lays if L['part'] in parts_used]
+ def layout(L):
+     sh = R[L['shape']]; k = sh['px_per_pt']; x0, y0, x1, y1 = sh['design_box']; W, H = sh['pt']
+-    x = round((x0 + (x1 - x0 - L['w']) / 2) * k) / k; y = round((y0 + (y1 - y0 - L['h']) / 2) * k) / k
++    # KBB30: whole pt only. The tool's browser draws a frame box at a whole CSS px (pt): a box at 40.667 pt was drawn at 41 pt = 123 px
++    # while this record said round(40.667 * 3) = 122 px (MEASURED, kbb30_place_exp). A whole-pt box makes layout, record and picture agree.
++    x = float(math.floor(x0 + (x1 - x0 - L['w']) / 2 + 0.5)); y = float(math.floor(y0 + (y1 - y0 - L['h']) / 2 + 0.5))
++    assert x == int(x) and y == int(y) and (x * k) == round(x * k) and (y * k) == round(y * k), (L['lay'], x, y, k)
+     return dict(screen=f"KBB22 lay {L['lay']}", screen_id=f"KBB22-{L['lay']}", shape=L['shape'], notes=[],
+                 elements=[dict(name='ground', part=A.ground, box=[0, 0, W, H], bleed=True), dict(name='frame', part=L['part'], box=[x, y, L['w'], L['h']])]), k, (x, y)
+ def geometry(e, w, h, k, tool_sha):

@@ -1,0 +1,257 @@
+lay	seam	reading	tolerance	bin
+L09 card.frame.default 0.6875	top-left	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	top-left	E_T thickness step 0.0 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	top-left	E_C colour step 16.36 of 255 (would read: fault)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	top-right	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.178 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	top-right	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	top-right	E_C colour step 6.57 of 255 (would read: tie)	pass <= 4.97 or < 6; fault > 7.19 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	bottom-left	E_P edge-line step 0.32 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	bottom-left	E_C colour step 11.54 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	bottom-right	E_C colour step 7.17 of 255 (would read: tie)	pass <= 3.69 or < 6; fault > 5.56 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	left-top	E_P edge-line step 0.22 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	left-top	E_T thickness step 0.396 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	left-top	E_C colour step 3.99 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	left-bottom	E_P edge-line step 0.31 px	pass <= 0.18 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	left-bottom	E_T thickness step 0.33 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	left-bottom	E_C colour step 5.94 of 255 (would read: pass)	pass <= 6.12 or < 6; fault > 9.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	right-top	E_P edge-line step 0.066 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	right-top	E_T thickness step 0.066 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	right-top	E_C colour step 1.44 of 255 (would read: pass)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L09 card.frame.default 0.6875	right-bottom	E_P edge-line step 0.22 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	right-bottom	E_T thickness step 0.33 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L09 card.frame.default 0.6875	right-bottom	E_C colour step 7.6 of 255 (would read: tie)	pass <= 5.04 or < 6; fault > 7.85 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L09 card.frame.default 0.6875	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	top-left	E_P edge-line step 0.1 px	pass <= 0.1 or < 0.5; fault > 0.18 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	top-left	E_T thickness step 0.0 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	top-left	E_C colour step 16.82 of 255 (would read: fault)	pass <= 5.03 or < 6; fault > 7.04 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	top-right	E_P edge-line step 0.16 px	pass <= 0.1 or < 0.5; fault > 0.18 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	top-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	top-right	E_C colour step 6.54 of 255 (would read: tie)	pass <= 5.03 or < 6; fault > 7.04 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	bottom-left	E_P edge-line step 0.34 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	bottom-left	E_T thickness step 0.396 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	bottom-left	E_C colour step 11.68 of 255 (would read: tie)	pass <= 3.57 or < 6; fault > 5.74 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	bottom-right	E_P edge-line step 0.18 px	pass <= 0.079 or < 0.5; fault > 0.119 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	bottom-right	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.165 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	bottom-right	E_C colour step 7.15 of 255 (would read: tie)	pass <= 3.57 or < 6; fault > 5.74 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	left-top	E_P edge-line step 0.144 px	pass <= 0.16 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	left-top	E_T thickness step 0.264 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	left-top	E_C colour step 12.61 of 255 (would read: fault)	pass <= 6.31 or < 6; fault > 8.42 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	left-bottom	E_P edge-line step 0.22 px	pass <= 0.16 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	left-bottom	E_T thickness step 0.264 px	pass <= 0.231 or < 0.5; fault > 0.363 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	left-bottom	E_C colour step 11.77 of 255 (would read: tie)	pass <= 6.31 or < 6; fault > 8.42 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	right-top	E_P edge-line step 0.11 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	right-top	E_T thickness step 0.198 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	right-top	E_C colour step 4.17 of 255 (would read: pass)	pass <= 4.91 or < 6; fault > 7.87 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L10 card.frame.default 0.6875	right-bottom	E_P edge-line step 0.142 px	pass <= 0.1 or < 0.5; fault > 0.16 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	right-bottom	E_T thickness step 0.132 px	pass <= 0.099 or < 0.5; fault > 0.231 and >= 1; tie between (px)	passed
+L10 card.frame.default 0.6875	right-bottom	E_C colour step 6.86 of 255 (would read: tie)	pass <= 4.91 or < 6; fault > 7.87 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L10 card.frame.default 0.6875	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	top-left	E_P edge-line step 0.29 px	pass <= 0.123 or < 0.5; fault > 0.181 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	top-left	E_T thickness step 0.486 px	pass <= 0.189 or < 0.5; fault > 0.297 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	top-left	E_C colour step 0.86 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.37 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	top-right	E_P edge-line step 0.33 px	pass <= 0.123 or < 0.5; fault > 0.181 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	top-right	E_T thickness step 0.486 px	pass <= 0.189 or < 0.5; fault > 0.297 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	top-right	E_C colour step 1.22 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.37 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	bottom-left	E_P edge-line step 0.142 px	pass <= 0.166 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	bottom-left	E_T thickness step 0.162 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	bottom-left	E_C colour step 2.62 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.26 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	bottom-right	E_P edge-line step 0.1 px	pass <= 0.166 or < 0.5; fault > 0.24 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	bottom-right	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	bottom-right	E_C colour step 1.62 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.26 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	left-top	E_P edge-line step 0.308 px	pass <= 0.161 or < 0.5; fault > 0.289 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	left-top	E_T thickness step 0.378 px	pass <= 0.243 or < 0.5; fault > 0.405 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	left-top	E_C colour step 1.06 of 255 (would read: pass)	pass <= 2.8 or < 6; fault > 4.0 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	left-bottom	E_P edge-line step 0.17 px	pass <= 0.161 or < 0.5; fault > 0.289 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	left-bottom	E_T thickness step 0.216 px	pass <= 0.243 or < 0.5; fault > 0.405 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	left-bottom	E_C colour step 1.07 of 255 (would read: pass)	pass <= 2.8 or < 6; fault > 4.0 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	right-top	E_P edge-line step 0.04 px	pass <= 0.122 or < 0.5; fault > 0.179 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	right-top	E_T thickness step 0.054 px	pass <= 0.189 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	right-top	E_C colour step 2.02 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.09 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L29 card.frame.cosmetic.2 0.3	right-bottom	E_P edge-line step 0.156 px	pass <= 0.122 or < 0.5; fault > 0.179 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	right-bottom	E_T thickness step 0.216 px	pass <= 0.189 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L29 card.frame.cosmetic.2 0.3	right-bottom	E_C colour step 0.99 of 255 (would read: pass)	pass <= 2.02 or < 6; fault > 3.09 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L29 card.frame.cosmetic.2 0.3	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	top-left	E_P edge-line step 0.26 px	pass <= 0.129 or < 0.5; fault > 0.181 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	top-left	E_T thickness step 0.432 px	pass <= 0.189 or < 0.5; fault > 0.297 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	top-left	E_C colour step 0.85 of 255 (would read: pass)	pass <= 2.29 or < 6; fault > 3.84 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	top-right	E_P edge-line step 0.35 px	pass <= 0.129 or < 0.5; fault > 0.181 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	top-right	E_T thickness step 0.54 px	pass <= 0.189 or < 0.5; fault > 0.297 and >= 1; tie between (px)	not judged (tie: to three blind readers)
+L30 card.frame.cosmetic.2 0.3	top-right	E_C colour step 1.2 of 255 (would read: pass)	pass <= 2.29 or < 6; fault > 3.84 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	not judged (tie: to three blind readers)
+L30 card.frame.cosmetic.2 0.3	bottom-left	E_P edge-line step 0.142 px	pass <= 0.157 or < 0.5; fault > 0.247 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	bottom-left	E_T thickness step 0.162 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	bottom-left	E_C colour step 2.62 of 255 (would read: pass)	pass <= 1.86 or < 6; fault > 3.03 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	bottom-right	E_P edge-line step 0.1 px	pass <= 0.157 or < 0.5; fault > 0.247 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	bottom-right	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	bottom-right	E_C colour step 1.6 of 255 (would read: pass)	pass <= 1.86 or < 6; fault > 3.03 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	left-top	E_P edge-line step 0.0 px	pass <= 0.143 or < 0.5; fault > 0.277 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	left-top	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.429 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	left-top	E_C colour step 2.56 of 255 (would read: pass)	pass <= 2.63 or < 6; fault > 4.2 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	left-bottom	E_P edge-line step 0.174 px	pass <= 0.143 or < 0.5; fault > 0.277 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.429 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	left-bottom	E_C colour step 0.77 of 255 (would read: pass)	pass <= 2.63 or < 6; fault > 4.2 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	right-top	E_P edge-line step 0.034 px	pass <= 0.115 or < 0.5; fault > 0.179 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	right-top	E_T thickness step 0.054 px	pass <= 0.135 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	right-top	E_C colour step 2.48 of 255 (would read: pass)	pass <= 2.09 or < 6; fault > 2.95 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L30 card.frame.cosmetic.2 0.3	right-bottom	E_P edge-line step 0.1 px	pass <= 0.115 or < 0.5; fault > 0.179 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	right-bottom	E_T thickness step 0.162 px	pass <= 0.135 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L30 card.frame.cosmetic.2 0.3	right-bottom	E_C colour step 0.35 of 255 (would read: pass)	pass <= 2.09 or < 6; fault > 2.95 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L30 card.frame.cosmetic.2 0.3	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	top-left	E_P edge-line step 0.0 px	pass <= 0.08 or < 0.5; fault > 0.12 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	top-left	E_T thickness step 0.0 px	pass <= 0.135 or < 0.5; fault > 0.189 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	top-left	E_C colour step 3.44 of 255 (would read: pass)	pass <= 2.6 or < 6; fault > 4.21 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	top-right	E_P edge-line step 0.054 px	pass <= 0.08 or < 0.5; fault > 0.12 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	top-right	E_T thickness step 0.054 px	pass <= 0.135 or < 0.5; fault > 0.189 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	top-right	E_C colour step 1.78 of 255 (would read: pass)	pass <= 2.6 or < 6; fault > 4.21 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-left	E_P edge-line step 0.108 px	pass <= 0.115 or < 0.5; fault > 0.175 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-left	E_T thickness step 0.108 px	pass <= 0.135 or < 0.5; fault > 0.289 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-left	E_C colour step 1.65 of 255 (would read: pass)	pass <= 2.24 or < 6; fault > 3.48 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-right	E_P edge-line step 0.02 px	pass <= 0.115 or < 0.5; fault > 0.175 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-right	E_T thickness step 0.0 px	pass <= 0.135 or < 0.5; fault > 0.289 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	bottom-right	E_C colour step 2.0 of 255 (would read: pass)	pass <= 2.24 or < 6; fault > 3.48 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	left-top	E_P edge-line step 0.088 px	pass <= 0.065 or < 0.5; fault > 0.116 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	left-top	E_T thickness step 0.108 px	pass <= 0.081 or < 0.5; fault > 0.138 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	left-top	E_C colour step 4.94 of 255 (would read: pass)	pass <= 2.92 or < 6; fault > 3.97 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	left-bottom	E_P edge-line step 0.068 px	pass <= 0.065 or < 0.5; fault > 0.116 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	left-bottom	E_T thickness step 0.108 px	pass <= 0.081 or < 0.5; fault > 0.138 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	left-bottom	E_C colour step 2.94 of 255 (would read: pass)	pass <= 2.92 or < 6; fault > 3.97 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	right-top	E_P edge-line step 0.02 px	pass <= 0.081 or < 0.5; fault > 0.144 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	right-top	E_T thickness step 0.0 px	pass <= 0.095 or < 0.5; fault > 0.246 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	right-top	E_C colour step 5.94 of 255 (would read: pass)	pass <= 2.34 or < 6; fault > 3.53 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L34 card.frame.cosmetic.3 0.30337	right-bottom	E_P edge-line step 0.034 px	pass <= 0.081 or < 0.5; fault > 0.144 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	right-bottom	E_T thickness step 0.054 px	pass <= 0.095 or < 0.5; fault > 0.246 and >= 1; tie between (px)	passed
+L34 card.frame.cosmetic.3 0.30337	right-bottom	E_C colour step 3.86 of 255 (would read: pass)	pass <= 2.34 or < 6; fault > 3.53 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L34 card.frame.cosmetic.3 0.30337	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	top-left	E_P edge-line step 0.0 px	pass <= 0.08 or < 0.5; fault > 0.12 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	top-left	E_T thickness step 0.0 px	pass <= 0.135 or < 0.5; fault > 0.189 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	top-left	E_C colour step 3.42 of 255 (would read: pass)	pass <= 2.83 or < 6; fault > 4.06 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	top-right	E_P edge-line step 0.068 px	pass <= 0.08 or < 0.5; fault > 0.12 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	top-right	E_T thickness step 0.108 px	pass <= 0.135 or < 0.5; fault > 0.189 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	top-right	E_C colour step 1.74 of 255 (would read: pass)	pass <= 2.83 or < 6; fault > 4.06 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-left	E_P edge-line step 0.122 px	pass <= 0.115 or < 0.5; fault > 0.169 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-left	E_T thickness step 0.162 px	pass <= 0.135 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-left	E_C colour step 1.68 of 255 (would read: pass)	pass <= 2.23 or < 6; fault > 3.22 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-right	E_P edge-line step 0.02 px	pass <= 0.115 or < 0.5; fault > 0.169 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-right	E_T thickness step 0.0 px	pass <= 0.135 or < 0.5; fault > 0.243 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	bottom-right	E_C colour step 1.98 of 255 (would read: pass)	pass <= 2.23 or < 6; fault > 3.22 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	left-top	E_P edge-line step 0.088 px	pass <= 0.061 or < 0.5; fault > 0.115 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	left-top	E_T thickness step 0.108 px	pass <= 0.081 or < 0.5; fault > 0.135 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	left-top	E_C colour step 5.6 of 255 (would read: pass)	pass <= 3.53 or < 6; fault > 4.72 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	left-bottom	E_P edge-line step 0.082 px	pass <= 0.061 or < 0.5; fault > 0.115 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	left-bottom	E_T thickness step 0.162 px	pass <= 0.081 or < 0.5; fault > 0.135 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	left-bottom	E_C colour step 3.1 of 255 (would read: pass)	pass <= 3.53 or < 6; fault > 4.72 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	right-top	E_P edge-line step 0.082 px	pass <= 0.085 or < 0.5; fault > 0.143 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	right-top	E_T thickness step 0.162 px	pass <= 0.135 or < 0.5; fault > 0.213 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	right-top	E_C colour step 5.86 of 255 (would read: pass)	pass <= 2.23 or < 6; fault > 3.52 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L35 card.frame.cosmetic.3 0.30337	right-bottom	E_P edge-line step 0.122 px	pass <= 0.085 or < 0.5; fault > 0.143 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	right-bottom	E_T thickness step 0.162 px	pass <= 0.135 or < 0.5; fault > 0.213 and >= 1; tie between (px)	passed
+L35 card.frame.cosmetic.3 0.30337	right-bottom	E_C colour step 1.38 of 255 (would read: pass)	pass <= 2.23 or < 6; fault > 3.52 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L35 card.frame.cosmetic.3 0.30337	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	top-left	E_P edge-line step 0.23 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	top-left	E_T thickness step 0.378 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	top-left	E_C colour step 3.85 of 255 (would read: pass)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.266 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	top-right	E_T thickness step 0.216 px	pass <= 0.229 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	top-right	E_C colour step 7.49 of 255 (would read: tie)	pass <= 3.84 or < 6; fault > 6.01 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-left	E_P edge-line step 0.31 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-left	E_T thickness step 0.432 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-left	E_C colour step 9.64 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-right	E_P edge-line step 0.38 px	pass <= 0.24 or < 0.5; fault > 0.369 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-right	E_T thickness step 0.486 px	pass <= 0.351 or < 0.5; fault > 0.586 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	bottom-right	E_C colour step 9.06 of 255 (would read: tie)	pass <= 3.3 or < 6; fault > 5.1 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	left-top	E_P edge-line step 0.034 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	left-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	left-top	E_C colour step 3.85 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	left-bottom	E_P edge-line step 0.19 px	pass <= 0.149 or < 0.5; fault > 0.21 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	left-bottom	E_T thickness step 0.324 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	left-bottom	E_C colour step 5.47 of 255 (would read: pass)	pass <= 3.67 or < 6; fault > 5.14 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	right-top	E_P edge-line step 0.094 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	right-top	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	right-top	E_C colour step 4.25 of 255 (would read: pass)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L44 card.frame.cosmetic.5 0.27835	right-bottom	E_P edge-line step 0.1 px	pass <= 0.173 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	right-bottom	E_T thickness step 0.0 px	pass <= 0.243 or < 0.5; fault > 0.513 and >= 1; tie between (px)	passed
+L44 card.frame.cosmetic.5 0.27835	right-bottom	E_C colour step 10.23 of 255 (would read: tie)	pass <= 3.43 or < 6; fault > 4.71 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L44 card.frame.cosmetic.5 0.27835	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	top-left	E_P edge-line step 0.23 px	pass <= 0.17 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	top-left	E_T thickness step 0.378 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	top-left	E_C colour step 3.89 of 255 (would read: pass)	pass <= 3.49 or < 6; fault > 5.27 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	top-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	top-right	E_P edge-line step 0.15 px	pass <= 0.17 or < 0.5; fault > 0.29 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	top-right	E_T thickness step 0.216 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	top-right	E_C colour step 7.47 of 255 (would read: tie)	pass <= 3.49 or < 6; fault > 5.27 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	top-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	bottom-left	E_P edge-line step 0.29 px	pass <= 0.245 or < 0.5; fault > 0.335 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	bottom-left	E_T thickness step 0.378 px	pass <= 0.351 or < 0.5; fault > 0.532 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	bottom-left	E_C colour step 9.65 of 255 (would read: tie)	pass <= 3.42 or < 6; fault > 5.11 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	bottom-left	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	bottom-right	E_P edge-line step 0.4 px	pass <= 0.245 or < 0.5; fault > 0.335 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	bottom-right	E_T thickness step 0.54 px	pass <= 0.351 or < 0.5; fault > 0.532 and >= 1; tie between (px)	not judged (tie: to three blind readers)
+L45 card.frame.cosmetic.5 0.27835	bottom-right	E_C colour step 9.05 of 255 (would read: tie)	pass <= 3.42 or < 6; fault > 5.11 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	bottom-right	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	not judged (tie: to three blind readers)
+L45 card.frame.cosmetic.5 0.27835	left-top	E_P edge-line step 0.102 px	pass <= 0.16 or < 0.5; fault > 0.218 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	left-top	E_T thickness step 0.162 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	left-top	E_C colour step 3.06 of 255 (would read: pass)	pass <= 3.41 or < 6; fault > 5.13 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	left-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	left-bottom	E_P edge-line step 0.08 px	pass <= 0.16 or < 0.5; fault > 0.218 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	left-bottom	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.351 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	left-bottom	E_C colour step 2.51 of 255 (would read: pass)	pass <= 3.41 or < 6; fault > 5.13 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	left-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	right-top	E_P edge-line step 0.142 px	pass <= 0.169 or < 0.5; fault > 0.299 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	right-top	E_T thickness step 0.162 px	pass <= 0.243 or < 0.5; fault > 0.483 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	right-top	E_C colour step 4.19 of 255 (would read: pass)	pass <= 3.19 or < 6; fault > 5.29 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	right-top	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed
+L45 card.frame.cosmetic.5 0.27835	right-bottom	E_P edge-line step 0.14 px	pass <= 0.169 or < 0.5; fault > 0.299 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	right-bottom	E_T thickness step 0.054 px	pass <= 0.243 or < 0.5; fault > 0.483 and >= 1; tie between (px)	passed
+L45 card.frame.cosmetic.5 0.27835	right-bottom	E_C colour step 8.33 of 255 (would read: tie)	pass <= 3.19 or < 6; fault > 5.29 and >= 12; tie between (of 255)	not judged (colour reading not proved)
+L45 card.frame.cosmetic.5 0.27835	right-bottom	seam (edge lines and thickness)	fault if either reading faults; passed if both pass	passed

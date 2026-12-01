@@ -1,0 +1,75 @@
+lay	part	shape	size (pt)	band scale	run joins	lay bin	seams passed	seams fault	seams not judged	seams not passed
+L01	panel.frame	upright_phone	361 x 758	0.97222	6	fault	5	1	2	top-right: not judged (tie: E_P, E_T); bottom-left: fault; bottom-right: not judged (tie: E_P, E_T)
+L02	panel.frame	sideways_phone	734 x 357	0.97222	4	fault	7	1	0	top-right: fault
+L03	panel.frame	ipad	720 x 640	0.64815	6	not judged	7	0	1	left-bottom: not judged (tie: E_P, E_T)
+L04	panel.frame	computer	1100 x 900	0.32407	10	not judged	6	0	2	bottom-right: not judged (tie: E_T); left-top: not judged (tie: E_P, E_T)
+L05	panel.parchment.frame	upright_phone	361 x 300	0.55	10	passed	8	0	0	-
+L06	panel.parchment.frame	sideways_phone	380 x 300	0.55	10	passed	8	0	0	-
+L07	panel.parchment.frame	ipad	420 x 520	0.36667	14	passed	8	0	0	-
+L08	panel.parchment.frame	computer	520 x 640	0.18333	18	passed	8	0	0	-
+L09	card.frame.default	upright_phone	361 x 112	0.6875	4	fault	3	1	4	top-left: fault; top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C); right-bottom: not judged (tie: E_C)
+L10	card.frame.default	upright_phone	361 x 140	0.6875	4	fault	1	2	5	top-left: fault; top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C); left-top: fault; left-bottom: not judged (tie: E_C); right-bottom: not judged (tie: E_C)
+L11	card.frame.default	sideways_phone	250 x 300	0.6875	4	not judged	3	0	5	top-left: not judged (tie: E_C); bottom-left: not judged (tie: E_C); left-top: not judged (tie: E_C); left-bottom: not judged (tie: E_C); right-bottom: not judged (tie: E_C)
+L12	card.frame.default	ipad	300 x 480	0.45833	8	fault	3	3	2	top-left: fault; top-right: fault; bottom-right: not judged (tie: E_C); right-top: not judged (tie: E_C); right-bottom: fault
+L13	card.frame.default	computer	340 x 520	0.22917	10	fault	0	7	1	top-left: fault; top-right: fault; bottom-left: not judged (tie: E_P, E_T, E_C); bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L14	card.frame.dark	upright_phone	96 x 96	0.26069	4	not judged	4	0	4	bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C); left-top: not judged (tie: E_C); right-top: not judged (tie: E_T)
+L15	card.frame.gold	upright_phone	361 x 96	0.46552	6	passed	8	0	0	-
+L16	card.frame.gold	upright_phone	361 x 160	0.46552	8	passed	8	0	0	-
+L17	card.frame.gold	sideways_phone	400 x 120	0.46552	10	passed	8	0	0	-
+L18	card.frame.gold	ipad	520 x 200	0.31034	14	not judged	6	0	2	right-top: not judged (tie: E_T); right-bottom: not judged (tie: E_T)
+L19	card.frame.gold	computer	640 x 220	0.15517	16	not judged	4	0	4	left-top: not judged (16 ordinary places (< 30)); left-bottom: not judged (16 ordinary places (< 30)); right-top: not judged (16 ordinary places (< 30)); right-bottom: not judged (16 ordinary places (< 30))
+L20	card.frame.evolved	upright_phone	300 x 360	0.34375	18	not judged	5	0	3	top-left: not judged (tie: E_C); left-top: not judged (tie: E_C); right-bottom: not judged (tie: E_C)
+L21	card.frame.evolved	sideways_phone	240 x 280	0.34375	14	fault	6	1	1	top-left: not judged (tie: E_C); top-right: fault
+L22	card.frame.evolved	ipad	340 x 440	0.22917	22	not judged	7	0	1	top-right: not judged (tie: E_C)
+L23	card.frame.evolved	computer	380 x 480	0.11458	24	not judged	0	0	8	top-left: not judged (0 ordinary places (< 30)); top-right: not judged (0 ordinary places (< 30)); bottom-left: not judged (0 ordinary places (< 30)); bottom-right: not judged (0 ordinary places (< 30)); left-top: not judged (2 ordinary places (< 30)); left-bottom: not judged (2 ordinary places (< 30)); right-top: not judged (2 ordinary places (< 30)); right-bottom: not judged (2 ordinary places (< 30))
+L24	card.frame.cosmetic.1	upright_phone	361 x 112	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L25	card.frame.cosmetic.1	upright_phone	361 x 140	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L26	card.frame.cosmetic.1	sideways_phone	250 x 300	0.93103	4	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L27	card.frame.cosmetic.1	ipad	300 x 480	0.62069	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L28	card.frame.cosmetic.1	computer	340 x 520	0.31034	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L29	card.frame.cosmetic.2	upright_phone	361 x 112	0.3	14	passed	8	0	0	-
+L30	card.frame.cosmetic.2	upright_phone	361 x 140	0.3	16	not judged	7	0	1	top-right: not judged (tie: E_T)
+L31	card.frame.cosmetic.2	sideways_phone	250 x 300	0.3	18	not judged	6	0	2	top-right: not judged (tie: E_T); left-bottom: not judged (tie: E_T)
+L32	card.frame.cosmetic.2	ipad	300 x 480	0.2	26	passed	8	0	0	-
+L33	card.frame.cosmetic.2	computer	340 x 520	0.1	28	not judged	0	0	8	top-left: not judged (0 ordinary places (< 30)); top-right: not judged (0 ordinary places (< 30)); bottom-left: not judged (0 ordinary places (< 30)); bottom-right: not judged (0 ordinary places (< 30)); left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L34	card.frame.cosmetic.3	upright_phone	361 x 112	0.30337	14	passed	8	0	0	-
+L35	card.frame.cosmetic.3	upright_phone	361 x 140	0.30337	16	passed	8	0	0	-
+L36	card.frame.cosmetic.3	sideways_phone	250 x 300	0.30337	18	passed	8	0	0	-
+L37	card.frame.cosmetic.3	ipad	300 x 480	0.20225	26	not judged	7	0	1	left-top: not judged (tie: E_C)
+L38	card.frame.cosmetic.3	computer	340 x 520	0.10112	28	not judged	0	0	8	top-left: not judged (0 ordinary places (< 30)); top-right: not judged (0 ordinary places (< 30)); bottom-left: not judged (0 ordinary places (< 30)); bottom-right: not judged (0 ordinary places (< 30)); left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L39	card.frame.cosmetic.4	upright_phone	361 x 112	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L40	card.frame.cosmetic.4	upright_phone	361 x 140	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L41	card.frame.cosmetic.4	sideways_phone	250 x 300	0.93103	4	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L42	card.frame.cosmetic.4	ipad	300 x 480	0.62069	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L43	card.frame.cosmetic.4	computer	340 x 520	0.31034	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L44	card.frame.cosmetic.5	upright_phone	361 x 112	0.27835	16	not judged	4	0	4	top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C); right-bottom: not judged (tie: E_C)
+L45	card.frame.cosmetic.5	upright_phone	361 x 140	0.27835	18	not judged	4	0	4	top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_T, E_C); right-bottom: not judged (tie: E_C)
+L46	card.frame.cosmetic.5	sideways_phone	250 x 300	0.27835	18	not judged	5	0	3	top-left: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_T)
+L47	card.frame.cosmetic.5	ipad	300 x 480	0.18557	28	not judged	5	0	3	top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C)
+L48	card.frame.cosmetic.5	computer	340 x 520	0.09278	32	not judged	0	0	8	top-left: not judged (0 ordinary places (< 30)); top-right: not judged (0 ordinary places (< 30)); bottom-left: not judged (0 ordinary places (< 30)); bottom-right: not judged (0 ordinary places (< 30)); left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L49	card.frame.cosmetic.6	upright_phone	361 x 112	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L50	card.frame.cosmetic.6	upright_phone	361 x 140	0.93103	2	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L51	card.frame.cosmetic.6	sideways_phone	250 x 300	0.93103	4	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L52	card.frame.cosmetic.6	ipad	300 x 480	0.62069	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L53	card.frame.cosmetic.6	computer	340 x 520	0.31034	6	fault	0	8	0	top-left: fault; top-right: fault; bottom-left: fault; bottom-right: fault; left-top: fault; left-bottom: fault; right-top: fault; right-bottom: fault
+L54	tooltip	upright_phone	329 x 44	0.4	8	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L55	tooltip	upright_phone	329 x 96	0.4	12	not judged	4	0	4	left-top: not judged (16 ordinary places (< 30)); left-bottom: not judged (16 ordinary places (< 30)); right-top: not judged (16 ordinary places (< 30)); right-bottom: not judged (16 ordinary places (< 30))
+L56	tooltip	ipad	360 x 44	0.26667	10	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L57	tooltip	ipad	360 x 96	0.26667	14	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L58	tooltip	computer	420 x 48	0.13333	10	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L59	tooltip	computer	420 x 110	0.13333	14	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L60	field.text	upright_phone	329 x 52	0.35	8	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L61	field.text	sideways_phone	400 x 52	0.35	10	not judged	3	0	5	top-left: not judged (tie: E_C); left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L62	field.text	ipad	480 x 52	0.23333	12	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L63	field.text	computer	672 x 73	0.11667	18	not judged (record not proved)	0	0	8	-
+L64	ribbon.caption	upright_phone	361 x 36	0.3	6	not judged	0	0	8	top-left: not judged (tie: E_C); top-right: not judged (tie: E_C); bottom-left: not judged (tie: E_C); bottom-right: not judged (tie: E_C); left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L65	ribbon.caption	sideways_phone	520 x 36	0.3	10	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L66	ribbon.caption	ipad	560 x 36	0.2	10	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L67	ribbon.caption	computer	720 x 50	0.1	14	not judged (record not proved)	0	0	8	-
+L68	plate.row	upright_phone	361 x 52	0.252	10	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L69	plate.row	upright_phone	361 x 80	0.252	12	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L70	plate.row	sideways_phone	500 x 52	0.252	14	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L71	plate.row	ipad	640 x 52	0.168	16	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L72	plate.row	ipad	640 x 80	0.168	18	not judged	4	0	4	left-top: not judged (0 ordinary places (< 30)); left-bottom: not judged (0 ordinary places (< 30)); right-top: not judged (0 ordinary places (< 30)); right-bottom: not judged (0 ordinary places (< 30))
+L73	plate.row	computer	896 x 73	0.084	24	not judged (record not proved)	0	0	8	-
+L74	plate.row	computer	896 x 112	0.084	28	not judged (record not proved)	0	0	8	-

@@ -1,0 +1,65 @@
+lay	part	seam	KBB28 geometry bin	KBB32 geometry-only bin	KBB32 seam bin (with E_C)	KBB28 numbers	KBB32 numbers	numbers equal	note
+L09	card.frame.default	top-left	passed	passed	fault	E_P 0.1, E_T 0.0, E_C 16.36	E_P 0.1, E_T 0.0, E_C 16.36	yes	-
+L09	card.frame.default	top-right	passed	passed	not judged (tie: E_C)	E_P 0.1, E_T 0.132, E_C 6.57	E_P 0.1, E_T 0.132, E_C 6.57	yes	-
+L09	card.frame.default	bottom-left	passed	passed	not judged (tie: E_C)	E_P 0.32, E_T 0.396, E_C 11.54	E_P 0.32, E_T 0.396, E_C 11.54	yes	-
+L09	card.frame.default	bottom-right	passed	passed	not judged (tie: E_C)	E_P 0.18, E_T 0.198, E_C 7.17	E_P 0.18, E_T 0.198, E_C 7.17	yes	-
+L09	card.frame.default	left-top	passed	passed	passed	E_P 0.22, E_T 0.396, E_C 3.99	E_P 0.22, E_T 0.396, E_C 3.99	yes	-
+L09	card.frame.default	left-bottom	passed	passed	passed	E_P 0.31, E_T 0.33, E_C 5.94	E_P 0.31, E_T 0.33, E_C 5.94	yes	-
+L09	card.frame.default	right-top	passed	passed	passed	E_P 0.066, E_T 0.066, E_C 1.44	E_P 0.066, E_T 0.066, E_C 1.44	yes	-
+L09	card.frame.default	right-bottom	passed	passed	not judged (tie: E_C)	E_P 0.22, E_T 0.33, E_C 7.6	E_P 0.22, E_T 0.33, E_C 7.6	yes	-
+L10	card.frame.default	top-left	passed	passed	fault	E_P 0.1, E_T 0.0, E_C 16.82	E_P 0.1, E_T 0.0, E_C 16.82	yes	-
+L10	card.frame.default	top-right	passed	passed	not judged (tie: E_C)	E_P 0.16, E_T 0.198, E_C 6.54	E_P 0.16, E_T 0.198, E_C 6.54	yes	-
+L10	card.frame.default	bottom-left	passed	passed	not judged (tie: E_C)	E_P 0.34, E_T 0.396, E_C 11.68	E_P 0.34, E_T 0.396, E_C 11.68	yes	-
+L10	card.frame.default	bottom-right	passed	passed	not judged (tie: E_C)	E_P 0.18, E_T 0.198, E_C 7.15	E_P 0.18, E_T 0.198, E_C 7.15	yes	-
+L10	card.frame.default	left-top	passed	passed	fault	E_P 0.144, E_T 0.264, E_C 12.61	E_P 0.144, E_T 0.264, E_C 12.61	yes	-
+L10	card.frame.default	left-bottom	passed	passed	not judged (tie: E_C)	E_P 0.22, E_T 0.264, E_C 11.77	E_P 0.22, E_T 0.264, E_C 11.77	yes	-
+L10	card.frame.default	right-top	passed	passed	passed	E_P 0.11, E_T 0.198, E_C 4.17	E_P 0.11, E_T 0.198, E_C 4.17	yes	-
+L10	card.frame.default	right-bottom	passed	passed	not judged (tie: E_C)	E_P 0.142, E_T 0.132, E_C 6.86	E_P 0.142, E_T 0.132, E_C 6.86	yes	-
+L29	card.frame.cosmetic.2	top-left	passed	passed	passed	E_P 0.29, E_T 0.486, E_C 0.86	E_P 0.29, E_T 0.486, E_C 0.86	yes	-
+L29	card.frame.cosmetic.2	top-right	passed	passed	passed	E_P 0.33, E_T 0.486, E_C 1.22	E_P 0.33, E_T 0.486, E_C 1.22	yes	-
+L29	card.frame.cosmetic.2	bottom-left	passed	passed	passed	E_P 0.142, E_T 0.162, E_C 2.62	E_P 0.142, E_T 0.162, E_C 2.62	yes	-
+L29	card.frame.cosmetic.2	bottom-right	passed	passed	passed	E_P 0.1, E_T 0.054, E_C 1.62	E_P 0.1, E_T 0.054, E_C 1.62	yes	-
+L29	card.frame.cosmetic.2	left-top	passed	passed	passed	E_P 0.308, E_T 0.378, E_C 1.06	E_P 0.308, E_T 0.378, E_C 1.06	yes	-
+L29	card.frame.cosmetic.2	left-bottom	passed	passed	passed	E_P 0.17, E_T 0.216, E_C 1.07	E_P 0.17, E_T 0.216, E_C 1.07	yes	-
+L29	card.frame.cosmetic.2	right-top	passed	passed	passed	E_P 0.04, E_T 0.054, E_C 2.02	E_P 0.04, E_T 0.054, E_C 2.02	yes	-
+L29	card.frame.cosmetic.2	right-bottom	passed	passed	passed	E_P 0.156, E_T 0.216, E_C 0.99	E_P 0.156, E_T 0.216, E_C 0.99	yes	-
+L30	card.frame.cosmetic.2	top-left	passed	passed	passed	E_P 0.26, E_T 0.432, E_C 0.85	E_P 0.26, E_T 0.432, E_C 0.85	yes	-
+L30	card.frame.cosmetic.2	top-right	not judged (tie)	not judged (tie)	not judged (tie: E_T)	E_P 0.35, E_T 0.54, E_C 1.2	E_P 0.35, E_T 0.54, E_C 1.2	yes	old tie (0.54 px E_T)
+L30	card.frame.cosmetic.2	bottom-left	passed	passed	passed	E_P 0.142, E_T 0.162, E_C 2.62	E_P 0.142, E_T 0.162, E_C 2.62	yes	-
+L30	card.frame.cosmetic.2	bottom-right	passed	passed	passed	E_P 0.1, E_T 0.054, E_C 1.6	E_P 0.1, E_T 0.054, E_C 1.6	yes	-
+L30	card.frame.cosmetic.2	left-top	passed	passed	passed	E_P 0.0, E_T 0.0, E_C 2.56	E_P 0.0, E_T 0.0, E_C 2.56	yes	-
+L30	card.frame.cosmetic.2	left-bottom	passed	passed	passed	E_P 0.174, E_T 0.324, E_C 0.77	E_P 0.174, E_T 0.324, E_C 0.77	yes	-
+L30	card.frame.cosmetic.2	right-top	passed	passed	passed	E_P 0.034, E_T 0.054, E_C 2.48	E_P 0.034, E_T 0.054, E_C 2.48	yes	-
+L30	card.frame.cosmetic.2	right-bottom	passed	passed	passed	E_P 0.1, E_T 0.162, E_C 0.35	E_P 0.1, E_T 0.162, E_C 0.35	yes	-
+L34	card.frame.cosmetic.3	top-left	passed	passed	passed	E_P 0.0, E_T 0.0, E_C 3.44	E_P 0.0, E_T 0.0, E_C 3.44	yes	-
+L34	card.frame.cosmetic.3	top-right	passed	passed	passed	E_P 0.054, E_T 0.054, E_C 1.78	E_P 0.054, E_T 0.054, E_C 1.78	yes	-
+L34	card.frame.cosmetic.3	bottom-left	passed	passed	passed	E_P 0.108, E_T 0.108, E_C 1.65	E_P 0.108, E_T 0.108, E_C 1.65	yes	-
+L34	card.frame.cosmetic.3	bottom-right	passed	passed	passed	E_P 0.02, E_T 0.0, E_C 2.0	E_P 0.02, E_T 0.0, E_C 2.0	yes	-
+L34	card.frame.cosmetic.3	left-top	passed	passed	passed	E_P 0.088, E_T 0.108, E_C 4.94	E_P 0.088, E_T 0.108, E_C 4.94	yes	-
+L34	card.frame.cosmetic.3	left-bottom	passed	passed	passed	E_P 0.068, E_T 0.108, E_C 2.94	E_P 0.068, E_T 0.108, E_C 2.94	yes	-
+L34	card.frame.cosmetic.3	right-top	passed	passed	passed	E_P 0.02, E_T 0.0, E_C 5.94	E_P 0.02, E_T 0.0, E_C 5.94	yes	-
+L34	card.frame.cosmetic.3	right-bottom	passed	passed	passed	E_P 0.034, E_T 0.054, E_C 3.86	E_P 0.034, E_T 0.054, E_C 3.86	yes	-
+L35	card.frame.cosmetic.3	top-left	passed	passed	passed	E_P 0.0, E_T 0.0, E_C 3.42	E_P 0.0, E_T 0.0, E_C 3.42	yes	-
+L35	card.frame.cosmetic.3	top-right	passed	passed	passed	E_P 0.068, E_T 0.108, E_C 1.74	E_P 0.068, E_T 0.108, E_C 1.74	yes	-
+L35	card.frame.cosmetic.3	bottom-left	passed	passed	passed	E_P 0.122, E_T 0.162, E_C 1.68	E_P 0.122, E_T 0.162, E_C 1.68	yes	-
+L35	card.frame.cosmetic.3	bottom-right	passed	passed	passed	E_P 0.02, E_T 0.0, E_C 1.98	E_P 0.02, E_T 0.0, E_C 1.98	yes	-
+L35	card.frame.cosmetic.3	left-top	passed	passed	passed	E_P 0.088, E_T 0.108, E_C 5.6	E_P 0.088, E_T 0.108, E_C 5.6	yes	-
+L35	card.frame.cosmetic.3	left-bottom	passed	passed	passed	E_P 0.082, E_T 0.162, E_C 3.1	E_P 0.082, E_T 0.162, E_C 3.1	yes	-
+L35	card.frame.cosmetic.3	right-top	passed	passed	passed	E_P 0.082, E_T 0.162, E_C 5.86	E_P 0.082, E_T 0.162, E_C 5.86	yes	-
+L35	card.frame.cosmetic.3	right-bottom	passed	passed	passed	E_P 0.122, E_T 0.162, E_C 1.38	E_P 0.122, E_T 0.162, E_C 1.38	yes	-
+L44	card.frame.cosmetic.5	top-left	passed	passed	passed	E_P 0.23, E_T 0.378, E_C 3.85	E_P 0.23, E_T 0.378, E_C 3.85	yes	-
+L44	card.frame.cosmetic.5	top-right	passed	passed	not judged (tie: E_C)	E_P 0.15, E_T 0.216, E_C 7.49	E_P 0.15, E_T 0.216, E_C 7.49	yes	-
+L44	card.frame.cosmetic.5	bottom-left	passed	passed	not judged (tie: E_C)	E_P 0.31, E_T 0.432, E_C 9.64	E_P 0.31, E_T 0.432, E_C 9.64	yes	-
+L44	card.frame.cosmetic.5	bottom-right	passed	passed	not judged (tie: E_C)	E_P 0.38, E_T 0.486, E_C 9.06	E_P 0.38, E_T 0.486, E_C 9.06	yes	-
+L44	card.frame.cosmetic.5	left-top	passed	passed	passed	E_P 0.034, E_T 0.054, E_C 3.85	E_P 0.034, E_T 0.054, E_C 3.85	yes	-
+L44	card.frame.cosmetic.5	left-bottom	passed	passed	passed	E_P 0.19, E_T 0.324, E_C 5.47	E_P 0.19, E_T 0.324, E_C 5.47	yes	-
+L44	card.frame.cosmetic.5	right-top	passed	passed	passed	E_P 0.094, E_T 0.054, E_C 4.25	E_P 0.094, E_T 0.054, E_C 4.25	yes	-
+L44	card.frame.cosmetic.5	right-bottom	passed	passed	not judged (tie: E_C)	E_P 0.1, E_T 0.0, E_C 10.23	E_P 0.1, E_T 0.0, E_C 10.23	yes	-
+L45	card.frame.cosmetic.5	top-left	passed	passed	passed	E_P 0.23, E_T 0.378, E_C 3.89	E_P 0.23, E_T 0.378, E_C 3.89	yes	-
+L45	card.frame.cosmetic.5	top-right	passed	passed	not judged (tie: E_C)	E_P 0.15, E_T 0.216, E_C 7.47	E_P 0.15, E_T 0.216, E_C 7.47	yes	-
+L45	card.frame.cosmetic.5	bottom-left	passed	passed	not judged (tie: E_C)	E_P 0.29, E_T 0.378, E_C 9.65	E_P 0.29, E_T 0.378, E_C 9.65	yes	-
+L45	card.frame.cosmetic.5	bottom-right	not judged (tie)	not judged (tie)	not judged (tie: E_T, E_C)	E_P 0.4, E_T 0.54, E_C 9.05	E_P 0.4, E_T 0.54, E_C 9.05	yes	old tie (0.54 px E_T)
+L45	card.frame.cosmetic.5	left-top	passed	passed	passed	E_P 0.102, E_T 0.162, E_C 3.06	E_P 0.102, E_T 0.162, E_C 3.06	yes	-
+L45	card.frame.cosmetic.5	left-bottom	passed	passed	passed	E_P 0.08, E_T 0.054, E_C 2.51	E_P 0.08, E_T 0.054, E_C 2.51	yes	-
+L45	card.frame.cosmetic.5	right-top	passed	passed	passed	E_P 0.142, E_T 0.162, E_C 4.19	E_P 0.142, E_T 0.162, E_C 4.19	yes	-
+L45	card.frame.cosmetic.5	right-bottom	passed	passed	not judged (tie: E_C)	E_P 0.14, E_T 0.054, E_C 8.33	E_P 0.14, E_T 0.054, E_C 8.33	yes	-

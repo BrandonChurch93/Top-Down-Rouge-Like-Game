@@ -1,0 +1,22 @@
+frame part (parts.json kind frame)	lays	lays aligned	lays: shape and size (pt)	shapes	lay bins
+bar.boss.dread	0	0	no lay at all	-	-
+button.iconbox	0	0	no lay at all	-	-
+card.frame.cosmetic.1	5	5	L24 upright_phone 361x112; L25 upright_phone 361x140; L26 sideways_phone 250x300; L27 ipad 300x480; L28 computer 340x520	computer, ipad, sideways_phone, upright_phone	fault 5
+card.frame.cosmetic.2	5	5	L29 upright_phone 361x112; L30 upright_phone 361x140; L31 sideways_phone 250x300; L32 ipad 300x480; L33 computer 340x520	computer, ipad, sideways_phone, upright_phone	passed 2, not judged 3
+card.frame.cosmetic.3	5	5	L34 upright_phone 361x112; L35 upright_phone 361x140; L36 sideways_phone 250x300; L37 ipad 300x480; L38 computer 340x520	computer, ipad, sideways_phone, upright_phone	passed 3, not judged 2
+card.frame.cosmetic.4	5	5	L39 upright_phone 361x112; L40 upright_phone 361x140; L41 sideways_phone 250x300; L42 ipad 300x480; L43 computer 340x520	computer, ipad, sideways_phone, upright_phone	fault 5
+card.frame.cosmetic.5	5	5	L44 upright_phone 361x112; L45 upright_phone 361x140; L46 sideways_phone 250x300; L47 ipad 300x480; L48 computer 340x520	computer, ipad, sideways_phone, upright_phone	not judged 5
+card.frame.cosmetic.6	5	5	L49 upright_phone 361x112; L50 upright_phone 361x140; L51 sideways_phone 250x300; L52 ipad 300x480; L53 computer 340x520	computer, ipad, sideways_phone, upright_phone	fault 5
+card.frame.dark	1	1	L14 upright_phone 96x96	upright_phone	not judged 1
+card.frame.default	5	5	L09 upright_phone 361x112; L10 upright_phone 361x140; L11 sideways_phone 250x300; L12 ipad 300x480; L13 computer 340x520	computer, ipad, sideways_phone, upright_phone	fault 4, not judged 1
+card.frame.evolved	4	4	L20 upright_phone 300x360; L21 sideways_phone 240x280; L22 ipad 340x440; L23 computer 380x480	computer, ipad, sideways_phone, upright_phone	fault 1, not judged 3
+card.frame.gold	5	5	L15 upright_phone 361x96; L16 upright_phone 361x160; L17 sideways_phone 400x120; L18 ipad 520x200; L19 computer 640x220	computer, ipad, sideways_phone, upright_phone	passed 3, not judged 2
+field.text	4	3	L60 upright_phone 329x52; L61 sideways_phone 400x52; L62 ipad 480x52; L63 computer 672x73	computer, ipad, sideways_phone, upright_phone	not judged 3, not judged (record not proved) 1
+frame.ready	0	0	no lay at all	-	-
+panel.frame	4	4	L01 upright_phone 361x758; L02 sideways_phone 734x357; L03 ipad 720x640; L04 computer 1100x900	computer, ipad, sideways_phone, upright_phone	fault 2, not judged 2
+panel.parchment.frame	4	4	L05 upright_phone 361x300; L06 sideways_phone 380x300; L07 ipad 420x520; L08 computer 520x640	computer, ipad, sideways_phone, upright_phone	passed 4
+plate.row	7	5	L68 upright_phone 361x52; L69 upright_phone 361x80; L70 sideways_phone 500x52; L71 ipad 640x52; L72 ipad 640x80; L73 computer 896x73; L74 computer 896x112	computer, ipad, sideways_phone, upright_phone	not judged 5, not judged (record not proved) 2
+ribbon.caption	4	3	L64 upright_phone 361x36; L65 sideways_phone 520x36; L66 ipad 560x36; L67 computer 720x50	computer, ipad, sideways_phone, upright_phone	not judged 3, not judged (record not proved) 1
+slot	0	0	no lay at all	-	-
+tooltip	6	6	L54 upright_phone 329x44; L55 upright_phone 329x96; L56 ipad 360x44; L57 ipad 360x96; L58 computer 420x48; L59 computer 420x110	computer, ipad, upright_phone	not judged 6
+well.art	0	0	no lay at all	-	-
