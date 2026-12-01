@@ -1,0 +1,61 @@
+Code: R3.18 (plaque.land, Take 3 of 4 — nine-slice tall plaque with thin gold band and no rivets, per LDB-REDRAW-11)
+Clock read: Tue Dec 1 05:42:55 MST 2026 (TZ=America/Boise)
+Raw file: Rouge lite Game - Round 7 Kit R3.18 Take 3 Raw - 2023x777.png (1,122,168 B, sha256 e89d319bd01fc84f017650fdf21fea3be2651a9cabb2c501b03a0f7233a5d5b5; untouched raw exactly as returned)
+Generator and settings: default image generator (model unset), background="opaque", aspect_ratio omitted so canvas follows Image 1 (2022 x 778)
+Size asked and returned: asked 2022 x 778, returned 2023 x 777 (+1 px wide, -1 px tall)
+Failed calls: 0 failed calls (1 call run, 1 picture returned; call 3 of 4 on R3.18)
+
+Images handed in (in exact order):
+1. r7/LDB_REDRAW_11/refs/R3.18_t3_guide.png (2022 x 778, 7,105 B, sha256 e26a8aa80f5088e07b8bbd4466755566f16c58947075a5a7b9fc4426d3e62d63) — LAYOUT ONLY
+2. r7/LDB_REDRAW_10/takes/R3.18_t2_raw.png (2172 x 724, 1,259,005 B, sha256 3f0109c66d5485025a24ebce5fb5f1b3578dadc3225b1b72a7f46af759dad79d) — THE LOOK ONLY
+3. r7/LDB_REDRAW_3/crops/plaque.land.webp (25,868 B, sha256 8fcc3264a6fc0881ee1dfb26435eaee5f0e24a0f13e142e9f019967dabf72b40) — THE FORM ONLY
+
+Own checks flagged (did not paint again; handed in per standing rule; cutter readings are authoritative):
+1. Band width vs guide: asked 12 px on all four sides, returned 17 px on top/left/right and 18 px on bottom (+5 to +6 px wider; lit gold core 16 px + 1-2 px dark outer edge). At 17 px/band, the 1,928 x 681 px plaque holds 113.4 x 40.1 bands (306.2 x 108.2 pt at 2.7 pt/band), short of the 433 x 153 pt single-lay target for largest Text sizes (351 pt phone, 149 pt iPad).
+2. Canvas size: asked 2022 x 778, returned 2023 x 777 (+1 px W, -1 px H).
+3. Bottom outer edge solid key-hued ambiguous pixels (kitcut7.matte): 0 defringed half-alpha key-hued px, but 698 ambiguous solid pixels (alpha=255, valid key hue) — 697 along the 1 px bottom underside row y=728 (RGB ~ [96, 12, 85]) and 1 at (75, 56).
+4. Painted-gold slope patina waves along top and bottom rails: peak highlight has 0 breaks on all four rails and thirds dE is 0.554 / 0.260 / 0.721 / 0.621 dE, but local cross-band mean luminance has 11 dips > 8 lum on top (max 13.97) and 10 on bottom (max 12.80).
+
+MEASURED readings on R3.18_t3_raw.png (cutter readings count):
+- Canvas: 2023 x 777 px, 1 piece, 0 debris px
+- Piece box vs guide [48, 48, 1973, 729] (1926 x 682):
+  main_mask: [47, 47, 1975, 729] (1929 x 683 px) -> left -1 px, top -1 px, right +2 px, bottom 0 px
+  alpha>=128: [47, 48, 1974, 728] (1928 x 681 px) -> left -1 px, top 0 px, right +1 px, bottom -1 px
+- Band width in px on each side (outer alpha>=128 edge to last gold pixel before dark face; guide asked 12 px):
+  top:    median 17.0 px (mean 17.07, min 17, max 18; 3 places x=432/1011/1589: 17 / 17 / 17 px; outer span 0 px, inner span 1 px; lit gold core 16 px + 1 px dark outer edge)
+  bottom: median 18.0 px (mean 18.00, min 18, max 18; 3 places x=432/1011/1589: 18 / 18 / 18 px; outer span 0 px, inner span 0 px; lit gold core 16 px + 1 px dark outer edge + 1 px magenta-tinted dark underside row y=728)
+  left:   median 17.0 px (mean 17.00, min 17, max 17; 3 places y=183/388/592: 17 / 17 / 17 px; outer span 0 px, inner span 0 px; lit gold core 16 px + 1 px dark outer edge)
+  right:  median 17.0 px (mean 17.00, min 17, max 17; 3 places y=183/388/592: 17 / 17 / 17 px; outer span 0 px, inner span 0 px; lit gold core 16 px + 1 px dark outer edge)
+  across 45-deg corner cuts (cut legs all 38 px vs guide 36 px): TL 16.97 px, TR 16.97 px, BL 18.38 px, BR 18.38 px
+- Guide stroke left: 0 px (0 dark non-magenta pixels outside plaque box, 0 neutral #202020 pixels on outer or inner guide lines; verified visually at 200%)
+- Rivets / ornaments on face: 0 (completely blank face; 0 bright pixels > median + 20 lum)
+- Each rail in thirds (dE76) and 6-slice dE:
+  top    (1,832 px run x 95..1926): thirds 0.554 dE (6-slice 1.607 dE)
+  bottom (1,832 px run x 95..1926): thirds 0.260 dE (6-slice 0.609 dE)
+  left   (  585 px run y 96..680 ): thirds 0.721 dE (6-slice 4.479 dE)
+  right  (  585 px run y 96..680 ): thirds 0.621 dE (6-slice 2.049 dE)
+- Longest run with no structure on each rail:
+  Zero highlight breaks (peak lum local dev <= 10 lum): top 1,832 px (full run, max dev 5.08), bottom 1,832 px (full run, max dev 9.60), left 585 px (full run, max dev 5.57), right 585 px (full run, max dev 7.01)
+  Local cross-band mean lum <= 8 lum and peak <= 10 lum: top 395 px (x 456..850, max local mean dev 13.97), bottom 427 px (x 424..850, max 12.80), left 574 px (y 96..669, max 9.03), right 585 px (y 96..680, max 6.22)
+  Strict 5-lum local sensitivity: top 108 px, bottom 95 px, left 302 px, right 238 px
+- Face spread (overall, 1,878 x 630 px interior excl. 8 px border margin and corner chamfers):
+  mean RGB [19.94, 18.97, 17.82], median RGB [20, 19, 18], std RGB [0.62, 0.63, 0.61]
+  lum mean 19.13, median 19.18, std 0.57, p01 18.18, p99 20.18 (p99-p01 = 2.00 lum), min 16.18, max 21.19
+  dE vs median: p99 1.12 dE, max 1.72 dE
+- Face spread in 3 x 3 grid:
+  max pairwise cell dE = 0.066 dE, lum span across all 9 cells = 0.13 lum (19.07 to 19.20 lum); every cell median RGB = [20, 19, 18]
+  Row 0 (top):    r0c0 lum 19.10 (std 0.58, RGB 19.91/18.94/17.81) | r0c1 lum 19.14 (std 0.60, RGB 19.96/18.97/17.84) | r0c2 lum 19.20 (std 0.60, RGB 20.03/19.03/17.89)
+  Row 1 (middle): r1c0 lum 19.09 (std 0.56, RGB 19.89/18.94/17.78) | r1c1 lum 19.07 (std 0.56, RGB 19.85/18.92/17.78) | r1c2 lum 19.14 (std 0.57, RGB 19.95/18.98/17.81)
+  Row 2 (bottom): r2c0 lum 19.11 (std 0.54, RGB 19.94/18.94/17.78) | r2c1 lum 19.11 (std 0.56, RGB 19.92/18.95/17.82) | r2c2 lum 19.19 (std 0.55, RGB 20.01/19.02/17.85)
+- Ground spread (kitcut7 rev 2 checks all PASS):
+  measured key rgb(246, 4, 251) (dist from literal #FF00FF = 9.0 RGB, valid hue PASS), mask_band 32
+  corner medians spread 3.5 RGB (<= 4.0 PASS)
+  16 px frame p99 9.0 RGB (<= 12.0 PASS; max 29.0 on 2 px canvas border; excl. 2 px border p99 3.0, max 5.0)
+  far background p99 7.0 RGB (excl. 2 px border max 5.0), 0 Note-1 patches (>= 25 px, > 48)
+- Half-alpha key pixels (kitcut7.matte, mask_band 32):
+  5,641 total half-alpha perimeter px (0 < alpha < 255), all 5,641 solved
+  0 defringed half-alpha key-hued px (5,561 on raw before defringing)
+  698 ambiguous / solid key-hued px at alpha >= 128 on defringed RGBA (697 on bottom outer row y=728, 1 at (75, 56))
+
+Words sent in full (verbatim):
+Hand-painted dark fantasy RPG UI asset on a pure flat solid #FF00FF magenta background, exact 2022 x 778 px canvas matching Image 1's dimensions, strictly orthographic front-on flat 2D view. Image 1 (R3.18_t3_guide.png) controls LAYOUT ONLY: paint ONE single tall chamfered-corner nine-slice plaque locked pixel-for-pixel to Image 1's exact outer silhouette (1926 x 682 px, centered level from x 48 to 1973 and y 48 to 729, with four identical 36 px 45-degree cut corners) and Image 1's exact inner gold-band boundary (a very thin, slender 12 px gold bevel band of one uniform width on all four sides and across all four 36 px cut corners). Completely paint over every thin dark #202020 guide line of Image 1 so ZERO guide strokes survive anywhere in the finished painting. Image 2 (R3.18_t2_raw.png) controls THE LOOK ONLY: match Image 2's painted warm antique-gold beveled metal finish, smooth matte dark charcoal-black face tone, and clean mitered cut-corner bevels. Do NOT copy Image 2's rivets, do NOT copy Image 2's proportions, and do NOT copy Image 2's thick rim width — keep the gold band very thin and slender, locked strictly to Image 1's exact 12 px band width round the large dark face. Image 3 (plaque.land.webp) controls THE FORM ONLY: the single chamfered land plaque form only — completely omit all words, all numbers, all rivets, all background scenery, and completely omit the lower count plate. ZERO RIVETS: paint NO rivet, NO stud, NO boss, NO bolt, and NO ornament anywhere on the face or band. CRITICAL NINE-SLICE UNIFORMITY ON ALL FOUR SIDES: all four sides between the four identical cut corners (top, bottom, left, and right) are completely plain, straight, parallel, and unbroken. On every side, the thin 12 px gold bevel band maintains ONE constant tone and ONE constant 12 px width from corner cut to corner cut, with razor-straight parallel outer and inner edges (strictly horizontal top and bottom, strictly vertical left and right) and clean crisp mitered bevels at all four identical cut corners — NO nick, NO wear patch, NO fleck, NO scratch, NO seam, NO gap, and NO step of tone or width anywhere on any side or on the face. CRITICAL FACE UNIFORMITY: the large blank interior face is ONE completely even, flat, smooth matte dark charcoal-black tone from edge to edge and corner to corner — NO vignette, NO lighter middle, NO gradient, and NO grain or texture that reads as a pattern. Soft consistent light from the upper left across the slender gold bevel with NO hot spot travelling along any side. Outside the plaque's clean crisp outer edge, keep pure completely flat solid #FF00FF magenta everywhere. NEVER include any letter, number, symbol, heraldry, or scratch that looks like writing; no icon; no rivet, stud, or boss; no pressed, disabled, locked, or focused look; no glow, rays, sparkles, or dust; no cast shadow or floor outside the piece; no tilt, curve, perspective, or depth of field.

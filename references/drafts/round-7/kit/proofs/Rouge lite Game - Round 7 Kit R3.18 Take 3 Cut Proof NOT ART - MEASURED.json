@@ -1,0 +1,938 @@
+{
+  "take": "R3.18_t3",
+  "piece": "plaque.land",
+  "raw_sha256": "e89d319bd01fc84f017650fdf21fea3be2651a9cabb2c501b03a0f7233a5d5b5",
+  "handover_sha256": "cb96c6069fec2c677c31825a92b3cd80115fb3dd34d430f33ad716da82d43852",
+  "guide_sha256": "e26a8aa80f5088e07b8bbd4466755566f16c58947075a5a7b9fc4426d3e62d63",
+  "native_size": [
+    1927,
+    681
+  ],
+  "key_margins": [
+    48,
+    48,
+    48,
+    48
+  ],
+  "solid_box_inclusive": [
+    48,
+    48,
+    1974,
+    728
+  ],
+  "source_box": [
+    48,
+    48,
+    1975,
+    729
+  ],
+  "guide_box_inclusive": [
+    48,
+    48,
+    1973,
+    729
+  ],
+  "box_minus_guide_px": [
+    0,
+    0,
+    1,
+    -1
+  ],
+  "canvas_native": [
+    2023,
+    777
+  ],
+  "canvas_guide": [
+    2022,
+    778
+  ],
+  "guide_band_px": 12,
+  "guide_trace": {
+    "guide_px": 15132,
+    "registered_px": 15132,
+    "exact": 0,
+    "within_3dE": 0,
+    "deep_exact": 0,
+    "deep_near": 0,
+    "largest_near_component": 0,
+    "basis": "Raw top-left registered shared canvas, no resample. Painted dark overlaps alone cannot identify source layer."
+  },
+  "guide_corner_cut_px": {
+    "TL": [
+      34,
+      34
+    ],
+    "TR": [
+      35,
+      35
+    ],
+    "BL": [
+      35,
+      35
+    ],
+    "BR": [
+      35,
+      35
+    ]
+  },
+  "guard_cut_px": {
+    "L": 36,
+    "R": 36,
+    "T": 36,
+    "B": 36
+  },
+  "rails": {
+    "T": {
+      "band_3_places_px": [
+        16,
+        16,
+        16
+      ],
+      "band_median_px": 16,
+      "band_ratio": 1.3333333333333333,
+      "rim_step_full_probe": 17,
+      "span": [
+        36,
+        1891
+      ],
+      "thirds_dE": 0.5074225068092346,
+      "pooled_run": [
+        165,
+        1767
+      ],
+      "structural_intervals": [
+        [
+          36,
+          41
+        ],
+        [
+          46,
+          105
+        ],
+        [
+          113,
+          122
+        ],
+        [
+          145,
+          165
+        ],
+        [
+          1767,
+          1783
+        ],
+        [
+          1796,
+          1870
+        ],
+        [
+          1886,
+          1891
+        ]
+      ],
+      "opaque_core": {
+        "span": [
+          672,
+          747
+        ],
+        "profile_p95_dE": 2.4904122352600098,
+        "max_dE": 32.784385681152344,
+        "profile_cutoff": 3.0,
+        "opaque_rows": 14
+      }
+    },
+    "B": {
+      "band_3_places_px": [
+        17,
+        17,
+        17
+      ],
+      "band_median_px": 17,
+      "band_ratio": 1.4166666666666667,
+      "rim_step_full_probe": 18,
+      "span": [
+        36,
+        1891
+      ],
+      "thirds_dE": 0.6303791999816895,
+      "pooled_run": [
+        165,
+        1633
+      ],
+      "structural_intervals": [
+        [
+          36,
+          40
+        ],
+        [
+          51,
+          125
+        ],
+        [
+          140,
+          165
+        ],
+        [
+          1633,
+          1635
+        ],
+        [
+          1807,
+          1867
+        ],
+        [
+          1869,
+          1872
+        ],
+        [
+          1885,
+          1891
+        ]
+      ],
+      "opaque_core": {
+        "span": [
+          183,
+          214
+        ],
+        "profile_p95_dE": 2.885831356048584,
+        "max_dE": 20.75246238708496,
+        "profile_cutoff": 3.0,
+        "opaque_rows": 15
+      }
+    },
+    "L": {
+      "band_3_places_px": [
+        16,
+        16,
+        16
+      ],
+      "band_median_px": 16,
+      "band_ratio": 1.3333333333333333,
+      "rim_step_full_probe": 17,
+      "span": [
+        36,
+        645
+      ],
+      "thirds_dE": 0.9578900933265686,
+      "pooled_run": [
+        151,
+        622
+      ],
+      "structural_intervals": [
+        [
+          36,
+          59
+        ],
+        [
+          135,
+          151
+        ],
+        [
+          622,
+          645
+        ]
+      ],
+      "opaque_core": {
+        "span": [
+          169,
+          353
+        ],
+        "profile_p95_dE": 2.685727119445801,
+        "max_dE": 42.85145950317383,
+        "profile_cutoff": 3.0,
+        "opaque_rows": 14
+      }
+    },
+    "R": {
+      "band_3_places_px": [
+        16,
+        16,
+        16
+      ],
+      "band_median_px": 16,
+      "band_ratio": 1.3333333333333333,
+      "rim_step_full_probe": 17,
+      "span": [
+        36,
+        645
+      ],
+      "thirds_dE": 0.8386314511299133,
+      "pooled_run": [
+        153,
+        622
+      ],
+      "structural_intervals": [
+        [
+          36,
+          59
+        ],
+        [
+          131,
+          153
+        ],
+        [
+          622,
+          632
+        ],
+        [
+          638,
+          645
+        ]
+      ],
+      "opaque_core": {
+        "span": [
+          293,
+          360
+        ],
+        "profile_p95_dE": 2.982745885848999,
+        "max_dE": 34.36286163330078,
+        "profile_cutoff": 3.0,
+        "opaque_rows": 14
+      }
+    }
+  },
+  "key_hue": {
+    "removals_by_frozen_matte": 1920,
+    "remaining_positive_alpha_px": 0,
+    "remaining_alpha_ge128_px": 0,
+    "remaining_alpha_ge128_box": [
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "new_removals": 0,
+    "ambiguous_retained": "Key-like paint or ground cannot be distinguished safely by the matte. No hand erasure."
+  },
+  "t2": [],
+  "face_grid": {
+    "Lab": [
+      [
+        6.0444865226745605,
+        0.1487797647714615,
+        0.8459998965263367
+      ],
+      [
+        6.05487585067749,
+        0.16021323204040527,
+        0.8476426005363464
+      ],
+      [
+        6.081728458404541,
+        0.15975750982761383,
+        0.8597673177719116
+      ],
+      [
+        6.016448020935059,
+        0.1408976912498474,
+        0.8518654704093933
+      ],
+      [
+        6.004302024841309,
+        0.142270028591156,
+        0.833367109298706
+      ],
+      [
+        6.031905651092529,
+        0.14372548460960388,
+        0.8636496067047119
+      ],
+      [
+        6.020095348358154,
+        0.16264352202415466,
+        0.8589167594909668
+      ],
+      [
+        6.01986837387085,
+        0.1601133495569229,
+        0.8388952612876892
+      ],
+      [
+        6.047986030578613,
+        0.1559051275253296,
+        0.866208553314209
+      ]
+    ],
+    "max_dE": 0.08365187159738761
+  },
+  "lays": [
+    {
+      "file": "upright-801x96.png",
+      "raster_px": [
+        801,
+        96
+      ],
+      "device": "upright",
+      "declared_size": [
+        267,
+        32
+      ],
+      "scale": 3,
+      "target_median_band_px": 8.1,
+      "actual_band_px": {
+        "T": 8.1,
+        "B": 8.606,
+        "L": 8.1,
+        "R": 8.1
+      },
+      "reach": {
+        "T": {
+          "available_px": 939,
+          "demand_px": 765,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 811,
+          "usable_pooled_short_px": 0
+        },
+        "B": {
+          "available_px": 939,
+          "demand_px": 765,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 743,
+          "usable_pooled_short_px": 22
+        },
+        "L": {
+          "available_px": 308,
+          "demand_px": 60,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 238,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 308,
+          "demand_px": 60,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 237,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "upright-max-1053x126.png",
+      "raster_px": [
+        1053,
+        126
+      ],
+      "device": "upright-max",
+      "declared_size": [
+        351,
+        42
+      ],
+      "scale": 3,
+      "target_median_band_px": 8.1,
+      "actual_band_px": {
+        "T": 8.1,
+        "B": 8.606,
+        "L": 8.1,
+        "R": 8.1
+      },
+      "reach": {
+        "T": {
+          "available_px": 939,
+          "demand_px": 1017,
+          "short_px": 78,
+          "repeat": false,
+          "usable_pooled_px": 811,
+          "usable_pooled_short_px": 206
+        },
+        "B": {
+          "available_px": 939,
+          "demand_px": 1017,
+          "short_px": 78,
+          "repeat": false,
+          "usable_pooled_px": 743,
+          "usable_pooled_short_px": 274
+        },
+        "L": {
+          "available_px": 308,
+          "demand_px": 90,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 238,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 308,
+          "demand_px": 90,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 237,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "iPad-444x226.png",
+      "raster_px": [
+        444,
+        226
+      ],
+      "device": "iPad",
+      "declared_size": [
+        222,
+        113
+      ],
+      "scale": 2,
+      "target_median_band_px": 5.4,
+      "actual_band_px": {
+        "T": 5.4,
+        "B": 5.738,
+        "L": 5.4,
+        "R": 5.4
+      },
+      "reach": {
+        "T": {
+          "available_px": 626,
+          "demand_px": 420,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 541,
+          "usable_pooled_short_px": 0
+        },
+        "B": {
+          "available_px": 626,
+          "demand_px": 420,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 495,
+          "usable_pooled_short_px": 0
+        },
+        "L": {
+          "available_px": 206,
+          "demand_px": 202,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 159,
+          "usable_pooled_short_px": 43
+        },
+        "R": {
+          "available_px": 206,
+          "demand_px": 202,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 158,
+          "usable_pooled_short_px": 44
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "iPad-max-582x298.png",
+      "raster_px": [
+        582,
+        298
+      ],
+      "device": "iPad-max",
+      "declared_size": [
+        291,
+        149
+      ],
+      "scale": 2,
+      "target_median_band_px": 5.4,
+      "actual_band_px": {
+        "T": 5.4,
+        "B": 5.738,
+        "L": 5.4,
+        "R": 5.4
+      },
+      "reach": {
+        "T": {
+          "available_px": 626,
+          "demand_px": 558,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 541,
+          "usable_pooled_short_px": 17
+        },
+        "B": {
+          "available_px": 626,
+          "demand_px": 558,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 495,
+          "usable_pooled_short_px": 63
+        },
+        "L": {
+          "available_px": 206,
+          "demand_px": 274,
+          "short_px": 68,
+          "repeat": false,
+          "usable_pooled_px": 159,
+          "usable_pooled_short_px": 115
+        },
+        "R": {
+          "available_px": 206,
+          "demand_px": 274,
+          "short_px": 68,
+          "repeat": false,
+          "usable_pooled_px": 158,
+          "usable_pooled_short_px": 116
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-2.7-min-331x73.png",
+      "raster_px": [
+        331,
+        73
+      ],
+      "device": "computer-2.7-min",
+      "declared_size": [
+        331,
+        73
+      ],
+      "scale": 1,
+      "target_median_band_px": 2.7,
+      "actual_band_px": {
+        "T": 2.7,
+        "B": 2.869,
+        "L": 2.7,
+        "R": 2.7
+      },
+      "reach": {
+        "T": {
+          "available_px": 313,
+          "demand_px": 319,
+          "short_px": 6,
+          "repeat": false,
+          "usable_pooled_px": 270,
+          "usable_pooled_short_px": 49
+        },
+        "B": {
+          "available_px": 313,
+          "demand_px": 319,
+          "short_px": 6,
+          "repeat": false,
+          "usable_pooled_px": 248,
+          "usable_pooled_short_px": 71
+        },
+        "L": {
+          "available_px": 103,
+          "demand_px": 61,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 103,
+          "demand_px": 61,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-2.7-max-base-415x73.png",
+      "raster_px": [
+        415,
+        73
+      ],
+      "device": "computer-2.7-max-base",
+      "declared_size": [
+        415,
+        73
+      ],
+      "scale": 1,
+      "target_median_band_px": 2.7,
+      "actual_band_px": {
+        "T": 2.7,
+        "B": 2.869,
+        "L": 2.7,
+        "R": 2.7
+      },
+      "reach": {
+        "T": {
+          "available_px": 313,
+          "demand_px": 403,
+          "short_px": 90,
+          "repeat": false,
+          "usable_pooled_px": 270,
+          "usable_pooled_short_px": 133
+        },
+        "B": {
+          "available_px": 313,
+          "demand_px": 403,
+          "short_px": 90,
+          "repeat": false,
+          "usable_pooled_px": 248,
+          "usable_pooled_short_px": 155
+        },
+        "L": {
+          "available_px": 103,
+          "demand_px": 61,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 103,
+          "demand_px": 61,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-2.7-max-text-574x135.png",
+      "raster_px": [
+        574,
+        135
+      ],
+      "device": "computer-2.7-max-text",
+      "declared_size": [
+        574,
+        135
+      ],
+      "scale": 1,
+      "target_median_band_px": 2.7,
+      "actual_band_px": {
+        "T": 2.7,
+        "B": 2.869,
+        "L": 2.7,
+        "R": 2.7
+      },
+      "reach": {
+        "T": {
+          "available_px": 313,
+          "demand_px": 562,
+          "short_px": 249,
+          "repeat": false,
+          "usable_pooled_px": 270,
+          "usable_pooled_short_px": 292
+        },
+        "B": {
+          "available_px": 313,
+          "demand_px": 562,
+          "short_px": 249,
+          "repeat": false,
+          "usable_pooled_px": 248,
+          "usable_pooled_short_px": 314
+        },
+        "L": {
+          "available_px": 103,
+          "demand_px": 123,
+          "short_px": 20,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 44
+        },
+        "R": {
+          "available_px": 103,
+          "demand_px": 123,
+          "short_px": 20,
+          "repeat": false,
+          "usable_pooled_px": 79,
+          "usable_pooled_short_px": 44
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-3.78-min-331x73.png",
+      "raster_px": [
+        331,
+        73
+      ],
+      "device": "computer-3.78-min",
+      "declared_size": [
+        331,
+        73
+      ],
+      "scale": 1,
+      "target_median_band_px": 3.78,
+      "actual_band_px": {
+        "T": 3.78,
+        "B": 4.016,
+        "L": 3.78,
+        "R": 3.78
+      },
+      "reach": {
+        "T": {
+          "available_px": 438,
+          "demand_px": 313,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 378,
+          "usable_pooled_short_px": 0
+        },
+        "B": {
+          "available_px": 438,
+          "demand_px": 313,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 347,
+          "usable_pooled_short_px": 0
+        },
+        "L": {
+          "available_px": 144,
+          "demand_px": 55,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 144,
+          "demand_px": 55,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-3.78-max-base-415x73.png",
+      "raster_px": [
+        415,
+        73
+      ],
+      "device": "computer-3.78-max-base",
+      "declared_size": [
+        415,
+        73
+      ],
+      "scale": 1,
+      "target_median_band_px": 3.78,
+      "actual_band_px": {
+        "T": 3.78,
+        "B": 4.016,
+        "L": 3.78,
+        "R": 3.78
+      },
+      "reach": {
+        "T": {
+          "available_px": 438,
+          "demand_px": 397,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 378,
+          "usable_pooled_short_px": 19
+        },
+        "B": {
+          "available_px": 438,
+          "demand_px": 397,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 347,
+          "usable_pooled_short_px": 50
+        },
+        "L": {
+          "available_px": 144,
+          "demand_px": 55,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 0
+        },
+        "R": {
+          "available_px": 144,
+          "demand_px": 55,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 0
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    },
+    {
+      "file": "computer-3.78-max-text-574x135.png",
+      "raster_px": [
+        574,
+        135
+      ],
+      "device": "computer-3.78-max-text",
+      "declared_size": [
+        574,
+        135
+      ],
+      "scale": 1,
+      "target_median_band_px": 3.78,
+      "actual_band_px": {
+        "T": 3.78,
+        "B": 4.016,
+        "L": 3.78,
+        "R": 3.78
+      },
+      "reach": {
+        "T": {
+          "available_px": 438,
+          "demand_px": 556,
+          "short_px": 118,
+          "repeat": false,
+          "usable_pooled_px": 378,
+          "usable_pooled_short_px": 178
+        },
+        "B": {
+          "available_px": 438,
+          "demand_px": 556,
+          "short_px": 118,
+          "repeat": false,
+          "usable_pooled_px": 347,
+          "usable_pooled_short_px": 209
+        },
+        "L": {
+          "available_px": 144,
+          "demand_px": 117,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 6
+        },
+        "R": {
+          "available_px": 144,
+          "demand_px": 117,
+          "short_px": 0,
+          "repeat": false,
+          "usable_pooled_px": 111,
+          "usable_pooled_short_px": 6
+        }
+      },
+      "cut_basis": "corners at a single common scale, side in one contiguous guarded span; gaps literal",
+      "appearance": "not judged"
+    }
+  ],
+  "passed": [
+    "T2 no qualifying ground contamination",
+    "T4 T actual rail thirds 0.507",
+    "T4 B actual rail thirds 0.630",
+    "T4 L actual rail thirds 0.958",
+    "T4 R actual rail thirds 0.839",
+    "T6 40 px key margin"
+  ],
+  "fault": [
+    "single-run requested geometry has gaps at the logged band"
+  ],
+  "not_judged": [
+    "cap/run and repeat appearance by blind eye; no look approval"
+  ]
+}

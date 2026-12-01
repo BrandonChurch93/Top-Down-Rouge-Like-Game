@@ -216,3 +216,16 @@ Held out of this landing (root, PAB-REDRAW-10 to -14): bar.boss.track R3.22 (a j
 | `redraw/button.danger.plate.png` | R3.1 take 3 | paint run of 676x204 px: T 103-573 of 676 (caps 103/103); B 103-573 of 676 (caps 103/103) | not judged |
 
 A status is not an approval. Only Brandon approves a look.
+
+## Revision 6: the fourth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-16) for root, from JR10 (scored 7:30 AM MT). Three rows of revision 5 change their words only: card.frame.default R1.1 take 3 (the mirrored repeat stands at its six longest uses, read blind in JR10), slider.track R3.9 take 1 (the words beginning HELD are replaced by its JR10 reading), button.danger R3.1 take 3 (its repeated run shows at both longest uses; it stays landed). 2 new pieces land beside them, each the cut the readers read (pick 244). All rows are `not judged`; none is `passed`. A reading is not an approval.
+
+| file | take | slices | status |
+|---|---|---|---|
+| `redraw/bar.boss.track.track.png` | R3.22 take 2 | paint run of 2074x94 px: caps 79/79 native (centre x 79-1995); bands top/bottom 17/17 px | not judged |
+| `redraw/plaque.land.plaque.png` | R3.18 take 3 | native slices 36 px each side (L/R/T/B); bands T 16 B 17 L 16 R 16 px; four 36 px cuts | not judged |
+
+Not in this landing (root, PAB-REDRAW-16): frame.page RT5a take 1 (its band against F5 not yet measured); button.disabled R3.3 take 2 (shows at 1566 x 156 and 1002 x 102 px); plate.row (evidence only; a repaint under F3 is ordered); the three bought frames (call 3); card.frame.evolved (F7).
+
+A status is not an approval. Only Brandon approves a look.
