@@ -82,3 +82,9 @@ His rule (`RULING-MARKS-WHO.md`, MW1): a regular's close swing and a regular's s
 - The picture leads with S3, the one scene that is an ordinary moment of the game with the rider in danger, at phone size and at computer size. S1 follows at phone size, labelled as a stress test, because it is where the chosen paint is at its heaviest and where the readers were least agreed (reading 3, S1, both sizes together: whole outlines easiest 14 of 24 and hardest 6 of 24; one outline easiest 3 of 24 and hardest 17 of 24. S3: whole outlines easiest 21 of 24; one outline hardest 23 of 24). Leaving S1 out would hide the weak place.
 - The pictures are reading 3's own paintings (1c and way 3), without the readers' letters and number strip. The Bolt in S1 is as the readers saw it (W0, before BD7); the picture's subject is the outlines.
 - Order: `ORDER-7-builder.md`, Part A.
+
+## Added 4:57 PM MT, Mon Nov 30 (clock read)
+
+- STATED by the builder, on picture (b)'s foot: reading 2's "whole outlines called easiest 19 of 24" is way 1 alone (whole outlines before the "c" change); reading 3's 35 of 48 is the chosen paint, 1c. The picture's foot says "Whole outlines" for reading 2 and "Whole outlines as chosen" for reading 3 for that reason.
+- Picture (b) after its two foot changes (`honest_paint_5/brandon_overlap_paint.jpg`, 1318 x 2120, written 4:54 PM MT): the foot opened by me at one to one, taken. MEASURED by the builder: everything above the foot is unchanged to the pixel against the file I read at 3:53 PM MT.
+- Board C6 is ruled in `RULING-BOARDS-7.md` (BD9).

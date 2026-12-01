@@ -1,0 +1,26 @@
+# Rows: which attacks get a ground mark, the kit rulings, the way-out width card by card (LR467 to LR471)
+
+For `/root/marks_kit_rows_writer`, from Project Planner (`/root`). Read `/home/user/workspace/dk_decisions/round7/lead/integrate2/ROWS-COMMON.md` first, whole. Your folder: `/home/user/workspace/dk_decisions/round7/marks_kit_rows_writer/`.
+
+## Your rows: 5
+
+| Row | Points | Written from |
+|---|---|---|
+| LR467 | MW1 to MW10 are (1) to (10) | `/home/user/workspace/dk_decisions/round7/lead/g23/RULING-MARKS-WHO.md`, whole (117 lines) |
+| LR468 | KG1 to KG26 are (1) to (26) | `/home/user/workspace/dk_decisions/round7/lead/KIT-RULINGS-2.md`, head (lines 1 to 12), Part 1 (KG22, KG15, KG11) and Part 2 |
+| LR469 | the picks: KP<n> is point (<n>) for the picks the file names | `/home/user/workspace/dk_decisions/round7/lead/KIT-RULINGS-2.md`, Part 1 (KP42) and Part 3 |
+| LR470 | the eleven questions of 4:33 AM are (1) to (11); proposals 6a to 6e are (6a) to (6e) | `/home/user/workspace/dk_decisions/round7/lead/KIT-RULINGS-2.md`, Parts 4 and 5 and "What I owe from this file" |
+| LR471 | WD1 to WD14 are (1) to (14); WD2a is (2a) | `/home/user/workspace/dk_decisions/round7/lead/g23/RULING-WIDTHS.md`, whole (325 lines) |
+
+## Particular to you
+
+- **LR467 rests on Brandon's own words** (his message of Nov 30, 2026; the file gives the clock reading). The row's Ruling cell opens with his message, whole, letter for letter as the file's "His words" section has it, inside quotation marks, with the label HIS and the date. Do not correct his spelling or punctuation. Then MW1 to MW10 as PROPOSALS of the lead that follow his words. The reading of his words (which attacks are "a swing in front of them", which "go across the map") is the lead's and is labelled so, as the file does.
+  - The row says plainly which older rules it overtakes: the plan's line that "these cards also mark most close swings" (`game-plan/ENEMIES-behaviours.md`, "Show the area first", and decision record D5), and the rule of `game-plan/SPINE.md` marked (PP), "every attack that can hurt the knight from more than one length away shows its mark before it lands", for a regular's close strikes and shots. Read the SPINE line itself (`git -C /home/user/workspace/tdr_r6 show origin/main:game-plan/SPINE.md`, search for "more than one length") and quote it exactly; SPINE.md is a record and is not edited, so this row is where the change is written.
+  - MW7 was widened by LR473 to "an elite, a giant, a boss or a lord" (`/home/user/workspace/dk_decisions/round7/lead/g23/RULING-PART8.md`, P8-A6). State MW7 as it now reads and say "(as widened by LR473)". Section B of that file (P8-B1 to P8-B8 = LR474) settles collisions with MW1 to MW9; do not restate it; end the Ruling cell with "(Read with LR474 for the cases MW1 to MW9 left open.)".
+  - Keep the table "Every regular card, before and after" as a sentence of counts and names (which regular attacks keep a mark, which lose it), with every name; the card-by-card table stays in the file.
+  - The file's section "What the other games do" is the competitor line: STATED, search excerpts read, pages not opened in full. Carry its links exactly.
+  - MW9's seven checks stay open until the game is played; the row lists all seven, short.
+- **LR468 to LR470** are rulings to the kit's cutter. Each KG, KP and KQ point is short in the row: the rule and its numbers (every number marked "start" in the file is called a start value in the row), not the story of each take. The three rules that "run through all of it" (file lines 8 to 12) open LR468's Ruling cell. The per-piece tables stay in the file; the row says where. LR469's point numbers are the picks' own numbers and have gaps; say so once in the row.
+- **LR471** is the largest. The row gives: WD1's one meaning of "counts" and "in reach" with the three widths (`EscapeGap` and `boss_safe_gap_L` 2.1 L, `way_out_solid_L` 1.63, `way_out_clear_L` 1.16; take each value and its meaning from the file, not from this line); WD2 and WD2a (beats and the preview's dashes, start values); WD3 (fans); the two cards that CHANGE (WD4, the M4 Bolt Wall; WD5, the W4 Muster Line) with every changed number, old and new; WD6 to WD13 as rules with the counts of sentences changed per file and the cards whose numbers changed, each named with old and new value; WD14's list of what changed, what stays open, and its point 10 (the correction to `RULING-D.md` point 2). The line-by-line old and new sentences stay in the file; the row says "the sentences, old and new, card by card, are in `research/round7/lead/g23/RULING-WIDTHS.md`, sections WD4 to WD13". Under READING.md (b) list every changed number you kept and every one you left to the file.
+  - Six checkers' reports are the MEASURED base (`research/round7/reports/gap_recheck_<group>/REPORT.md`); name them as the file does.
+- Old rows these rulings change, known to the lead (find the others, for READING.md (d)): LR105 (`game-plan/LEAD-RULINGS.md` line 162; the note is given in `RULING-WIDTHS.md` line 110, with the LR number in place of "WD5"); LR324 (the rider's hurt circle) and LR333 are read with LR471; any old row that says a regular's close swing or shot shows a mark (search the old rows for "mark" beside Hook, Cut-in, Shield Shove, Single Bolt, Acid Glob, Shell Snap, Back Kick) is read with LR467.
