@@ -1,0 +1,29 @@
+root, 7:28 PM MT, to look_developer_b: LDB-PAINT-1 (first painting from decided masks).
+Your answer on the cause and the changed way is received and goes to Project Planner as you wrote it. Your AT23-4 m3 and m4 v2 masks are filed and go to a second hand before anything uses them (P8-D2: "no painter uses a matte before it is read").
+
+ATTACHED: PCD_decided_d1_11.tar.xz (57,640 B, sha256 9b56619335e8cc608655434e5137220afc4f41d88f15f3108911494ce2f91b6d). Inside: 25 mask files for 11 stills, DECIDED_11.tsv, THIRD-HAND.tsv, WITNESS-UNION.tsv, SHA256SUMS.
+These are the mattes of record (pick 129): built by the second hand (painter_cd) from its own matte, then read over the whole outline at 200% by a third hand (painter_ef), 11 of 13 passed. The two that did not (AT3-1_m5_t1, AT23-5_m3_t1) follow as _d2 after their re-read. Do not paint those two yet.
+
+The 11: AT3-1_m1_t1, AT3-1_m2_t1, AT3-1_m3_t1, AT3-1_m4_t1, AT3-1_m6_t1, AT2-3_m6_t1, AT5-1_m4_t1, AT23-6_m3_t1, AT23-6_m4_t1, AT24-2_m1_t1, AT61-1_m1_t2.
+Files per still: <still>_body_matte_d1.png, <still>_paint_fp_d1.png, and <still>_staying_cue_d1.png where there is one (AT23-6 m3, AT23-6 m4, AT24-2 m1). Native size (AT3-1 m2 and m4 are 1671 wide, the rest 1672; read each from the file), mode L, 0 or 255.
+paint_fp_d1 is ALREADY the old mark's footprint widened 8 px. Do not widen it again. A place the readers could not tell is in neither mask (DECIDED_11.tsv, column "excluded pixels"): it is not painted and not changed.
+
+THE RULE (LR226 (3), Project Planner's words): "the mask is the old mark's footprint widened 8 px, less the body's matte, running under the shadow; inside it the generator's painted-back take or a copy from another moment of the same strip; outside it the picture equals the original pixel for pixel." And: "The bare-floor picture is saved under its own name beside the tile and named in the tile's record. It is kept."
+
+DO, per still, in the order you already hold (P8-D5: the rows that end with no mark at all first):
+1. Run your paint_from_decided_masks step with these masks. effective_fp = paint_fp less body less staying cue. First check each file against SHA256SUMS.
+2. Inside effective_fp, where a registered witness of the same strip shows the floor: copy it. Witnesses must show the same floor painting and view (P8-D3). WITNESS-UNION.tsv has the second hand's registrations and which stills it rejected (AT61-1 m1 t1 is rejected: a different wall and stone layout).
+3. Where no witness shows the floor (your uncovered_fp): the generator's painted-back take, kept only inside the uncovered part. At most two tries the same way (LR229 (4)); if the second fails the same check, stop on that still and say which check, do not try a third the same way. Keep every take. Before any still that needs more than 2 generator calls, send me the count first (AT61-1_m1_t2 has 135,592 px with no witness; AT5-1_m4_t1 6,312 px; the others 0 to 650 px).
+4. Save the bare-floor picture lossless under a new name; never write over a parent or an earlier take.
+
+SEND BACK, per still (attachments, each at most 3,400,000 B, at most 10 per message):
+- the bare-floor picture and its sha256;
+- MEASURED: px changed outside effective_fp (must be 0), body px changed (0), staying-cue px changed (0), excluded px changed (0);
+- witness share: "witness on N% of the footprint", and the px with no witness;
+- which witness (still name, dx, dy) fed which part, as a small table;
+- the danger-band px left inside the footprint after painting, by your danger.py, and where;
+- generator calls made and takes kept;
+- one before and after sheet at 200% over the footprint.
+You do not judge your own picture. Root sends each one to the witness check and, for the part with no witness, to two proved blind seats (P8-D3). A count is not an approval, and only Brandon approves a look.
+
+ALSO: carry on with Queue C batch 1 v2 and batch 2 mattes by the changed way; they go to the second hand as they arrive. No painting from your own masks.

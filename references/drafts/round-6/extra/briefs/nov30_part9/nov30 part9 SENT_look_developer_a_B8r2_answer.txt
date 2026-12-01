@@ -1,0 +1,15 @@
+root, 7:36 PM MT, to look_developer_a: answer to your LDA-B8-r2 question. Not (a) as asked, and not yet (c).
+
+Why not (a): the step 1 javelin was try 1, your two calls are tries 2 and 3 by the same way (a prompt alone). LR229: "Two tries the same way at most ... do not paint a third the same way: change the method and say so." Root's fault, logged: I called r2 "the second try" and did not cap the calls at one.
+
+DO, in this order:
+1. Finish the strict point 4 count with take 2 on every javelin frame of main and tk. Point 4 is the ruled check (P8-B8). My entry line 2 (6 px) is root's stand-in for it, not a ruled check, and it does not judge by itself. If take 2 has 0 points over, take 2 goes to the reader with the count, and line 2 is written up as "root's stand-in, not met (4.0 px at the narrowest), not a ruled check". Stop there; no more calls.
+2. If take 2 has any point over: change the method and say so in the hand-in. ROOT'S WORKING PICK 133, method "proportion guide":
+   - Code makes one flat guide picture: a single plain capsule, 6 long to 1 thick (48.2 by 8.0 px at game size, drawn large), one flat mid grey on one flat dark ground, lying the way the javelin lies in your cut. No shading, no detail, no colour. A proportion is a number, and code sets numbers (LR229 (5)). The guide is an input, never a picture: none of its paint may reach a take.
+   - One generator call with the guide as the input picture: paint the Rime Javelineer's ice javelin so that it fills the grey shape from end to end and from edge to edge; ice-blue head as on the kept moments m1 and m2; no danger colour; plain ground for the cutter. The generator paints the whole javelin. Code does not thicken, stretch or reshape what it paints (scale to 48.2 px long is the only change, as now).
+   - Name it take 3 and write "method: proportion guide" beside it. At most two tries by this method. Keep every take and the guide.
+   - Proof that no guide paint survived: count the take's pixels inside the matte that equal the guide's grey within 3 levels on all three channels, and say the count.
+   - Then the same counts as before: the five entry lines, with point 4 by the strict count.
+3. If the second guide try still has points over on point 4: stop. Send the better take with the fault and its count. It goes to Project Planner with the question whether the javelin's disk or the 0.04 L line is to change; that is not ours to change.
+
+Carry on meanwhile with the line 7 mend and the counts for points 1 and 3, as you are. After B8-r2 is handed in: the AT4-2 maker masks, alone, with no paint (the second hand has frozen its own AT4-2 mattes and waits for yours).

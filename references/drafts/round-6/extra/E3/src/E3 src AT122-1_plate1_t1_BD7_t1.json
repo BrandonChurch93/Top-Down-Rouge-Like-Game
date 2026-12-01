@@ -1,0 +1,166 @@
+{
+  "id": "AT122-1_plate1_t1",
+  "time": "2026-11-30 15:02:08 MST",
+  "label": "MEASURED; authored family STATED; independent verdict UNKNOWN",
+  "classification": "boss",
+  "prior_take": "r6/out/m5c_hbb/mw1/AT122-1_plate1_t1_MW1_take.webp",
+  "prior_sha256": "d0b3bb656025e49385ccf02566f8ecf81111ac6194cc97deee6f8f2b018b8512",
+  "prior_rgb_replay_diff_px": 0,
+  "painter_sha256": "364a16e5e864f1c2eca44ee4c28ab95602727d37b86c3f7c63accbe63abe44f7",
+  "native_px": [
+    1100,
+    619
+  ],
+  "reduced_after_lay": false,
+  "scale_px_per_L": 60.0,
+  "changed_px": 8830,
+  "changed_outside_surround_px": 0,
+  "changed_visible_lit_px": 65,
+  "changed_over_any_lit_layer_px": 183,
+  "surround_colour_on_changed_pixels": {
+    "pixels": 8830,
+    "darkest_rgb": [
+      32,
+      7,
+      16
+    ],
+    "mean_rgb": [
+      37.0171,
+      9.1729,
+      19.059
+    ],
+    "distinct_rgb": 77
+  },
+  "visible_lit_colour": {
+    "pixels": 34669,
+    "darkest_rgb": [
+      36,
+      8,
+      18
+    ],
+    "mean_rgb": [
+      254.5894,
+      157.7188,
+      180.6944
+    ],
+    "distinct_rgb": 2
+  },
+  "wcag_lit_to_surround": 9.55035,
+  "actual_width_ranges_px": {
+    "left_px": [
+      1.0,
+      2.125
+    ],
+    "right_px": [
+      1.0,
+      2.125
+    ],
+    "tip_px": [
+      0.0,
+      0.75
+    ]
+  },
+  "width_method": "Native RGB, 1/8 px digital rays along both normals and aim from centre of lit raster; only contiguous palette rim in independent band; clips and overlaps count.",
+  "lit_and_band_by_layer": [
+    {
+      "panel": 1,
+      "mark": 1,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 6196,
+      "band_px": 1643,
+      "measured_widths": {
+        "left_px": 2.125,
+        "right_px": 1.0,
+        "tip_px": 0.75
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 2,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 7040,
+      "band_px": 1796,
+      "measured_widths": {
+        "left_px": 2.0,
+        "right_px": 2.0,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 3,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 6196,
+      "band_px": 1643,
+      "measured_widths": {
+        "left_px": 1.0,
+        "right_px": 2.125,
+        "tip_px": 0.75
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 4,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 6196,
+      "band_px": 1643,
+      "measured_widths": {
+        "left_px": 2.125,
+        "right_px": 1.0,
+        "tip_px": 0.75
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 5,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 6600,
+      "band_px": 1794,
+      "measured_widths": {
+        "left_px": 2.0,
+        "right_px": 2.0,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 6,
+      "palette": "default",
+      "ghost": 0.24,
+      "planned_radius_px": 2,
+      "lit_px": 6196,
+      "band_px": 1643,
+      "measured_widths": {
+        "left_px": 1.0,
+        "right_px": 2.125,
+        "tip_px": 0.75
+      }
+    }
+  ],
+  "notes": null,
+  "faults": [
+    "changed RGB on visible lit stretch"
+  ],
+  "files": {
+    "webp": {
+      "path": "/home/user/workspace/r6/out/m5c_hbb/bd7/AT122-1_plate1_t1_BD7_t1.webp",
+      "size": 983926,
+      "sha256": "01d59f8d682eeb954e711d0097eca1209c652636c574e76119aa84efed836bbf"
+    },
+    "npz": {
+      "path": "/home/user/workspace/r6/out/m5c_hbb/bd7/AT122-1_plate1_t1_BD7_t1.npz",
+      "size": 6900,
+      "sha256": "011de08875c480ef2e8729a9f8ddb1da82bb477471530c005a0ed42b671220c3"
+    }
+  }
+}

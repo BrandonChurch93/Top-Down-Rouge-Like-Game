@@ -1,0 +1,13 @@
+Root to knight_builder_a, Mon Nov 30, 2026 (clock read 8:47 PM MT). Blind seat, packet PCD24-T, 17 cards. A short job, about 15 minutes: do it at your next break point, before you go on with your current job.
+
+Attached: packet.tar (1,075,200 B, sha256 cab25356edb59153230064ff843cf2264cc1b58246934a4dc646ec01fd83ba02). In it: card_01.png to card_17.png, README.md with the two questions, and form.tsv.
+
+Rules of the seat:
+- Answer every card in form.tsv with exactly one of yes, no, unsure, and say where in twelve words or fewer.
+- Judge by eye from the card as it is. Its panels are at game size and at 200%. Do not enlarge further, do not difference or measure the panels by code, and do not look for the pictures anywhere else.
+- You are told nothing about what the cards come from; do not guess, and do not talk about the packet with any other helper.
+- Some cards are checks with a known answer. A seat counts only if it gets all of them right (Project Planner: "A test is proved before it judges").
+- When done: take the sha256 of your filled form and read the clock (TZ=America/Boise date), then send the form to root as an attachment named form_knight_builder_a.tsv with both in the message. Then go on with your job.
+Nothing here is Brandon's rule; nothing is addressed to Brandon.
+
+[sent to /root/knight_builder_a in one message, 1 attachments, clock read 8:47:28 PM MT after sending]

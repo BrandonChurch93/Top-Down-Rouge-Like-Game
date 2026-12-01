@@ -1,0 +1,15 @@
+{
+ "e3c_line5": {
+  "calls": {
+   "paint_single": 4239,
+   "paint_overlap": 536,
+   "paint_mark_on_floor": 8
+  },
+  "calls_with_diff": {},
+  "examples": []
+ },
+ "MF10": {
+  "preview_vs_E_px": 49661,
+  "live_vs_E_px": 0
+ }
+}

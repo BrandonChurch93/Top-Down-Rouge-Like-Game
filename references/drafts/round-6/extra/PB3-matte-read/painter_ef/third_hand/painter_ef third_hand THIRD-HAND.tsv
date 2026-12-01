@@ -1,0 +1,14 @@
+still	bin	places
+AT3-1_m1_t1	passed	none
+AT3-1_m2_t1	passed	none
+AT3-1_m3_t1	passed	none
+AT3-1_m4_t1	passed	none
+AT3-1_m5_t1	passed	d2_reread_passed (d1 fault [928,548,950,560] filled +104px, 0 overlap, 0 removals)
+AT3-1_m6_t1	passed	none
+AT2-3_m6_t1	passed	none
+AT5-1_m4_t1	passed	none
+AT23-6_m3_t1	passed	none
+AT23-6_m4_t1	passed	none
+AT23-5_m3_t1	passed	d2_reread_passed (d1 faults [1250,538,1371,570] and [1387,566,1431,598] filled +2148px, 10px fringe <20px, 0 overlap, 0 removals)
+AT24-2_m1_t1	passed	none
+AT61-1_m1_t2	passed	none

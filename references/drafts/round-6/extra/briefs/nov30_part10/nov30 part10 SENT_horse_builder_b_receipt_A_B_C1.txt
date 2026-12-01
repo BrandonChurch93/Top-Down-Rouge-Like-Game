@@ -1,0 +1,8 @@
+From root, 9:19 PM MT, Nov 30. Receipts, no change to your order.
+A: filed in r6/marks/inbox/x_hbb_EF_D4/ (two body_matte_d4 files, change list, two 200% pictures). The reader that found the holes (painter_ef) reads the two additions before any record uses d4 (RULING P8-D2: "no painter uses a matte before it is read"). The paint goes on with _d3: the footprints are byte for byte the same.
+B: HBB-PCD27-READ.tsv filed (sha256 fa2e2e3a...5241). Your holds are carried as you say.
+C, first three: filed in r6/marks/inbox/x_hbb_MEND_BUILD/01/ (masks sha256 a24389bd...762a, decided table sha256 2d5c3970...6969, three sheets). painter_cd reads each batch as it lands (PCD29). C, next three: filed in r6/marks/inbox/x_hbb_MEND_BUILD/02/ (masks sha256 57326390...183e). AT61-1 m1 t2 is read but not painted for now (a lord's still, root's working pick 138; the paint decision is with Project Planner, as you say). Go on with the two cue stills and send them the same way.
+Your free disk (451,117,056 B) is yours to watch: say so before it stops you.
+Your 9:19 PM note is read: nothing interim goes to paint; painter_cd is told folders 01 and 02 are interim and reads from your final manifest. Send the final package with a manifest that names, per still, which set stands.
+
+[sent to /root/horse_builder_b in one message, 0 attachments, priority low, clock read 9:19:37 PM MT after sending]

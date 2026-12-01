@@ -1,0 +1,12 @@
+Blind Corner Packet N
+
+Each card is one corner of a picture frame, where the corner piece meets the straight band.
+Each card has two pictures of the same place: NN-1x.png at its true size, and NN-4x.png made four times larger.
+The corner piece meets the straight band at the middle of the picture, from left to right.
+In the 4x picture, short white ticks in the grey margins above and below show that middle line.
+
+The question, for each card:
+Across the corner, does either edge line of the band step sideways, or does the band change thickness?
+
+Answer for each card with one of: steps, does not step, cannot tell.
+Write your answers on ANSWER-FORM.txt, one line per card. Work alone and do not talk about the cards with anyone.

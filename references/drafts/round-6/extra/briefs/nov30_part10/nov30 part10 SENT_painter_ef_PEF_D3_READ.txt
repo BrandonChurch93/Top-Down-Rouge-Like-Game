@@ -1,0 +1,19 @@
+Root to painter_ef, Mon Nov 30, 2026 (clock read 8:47 PM MT). PEF-D3-READ: do it before you go on with PEF-QC1. It is short and it stands in front of paint. The rulings quoted are Project Planner's; the picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+1. horse_builder_b's third-hand read of your 13 _d2 sets (final, MEASURED 8:42 PM MT): 0 passed, 9 fault, 4 not judged (AT1-1 m2; AT2-5 m2, m3, m6). Files: r6/marks/inbox/x_hbb_EF_D2/ and final/ in it (HBB-EF-D2.md, HBB-EF-D2-THIRD-HAND.tsv, sheets). Its step 5 agrees with your DECIDED-d2.tsv on every count (95,450 moved-to-neither px in 36 patches). The kinds it found: floor under a cast shadow still keyed as body in small lobes (AT93-1 m6; AT1-1 m1, m3, m4, m5; AT2-5 m1, 34 px; m5, 129 px); a loose pebble keyed as body (AT2-5 m4, 102 px); on AT1-1 m4 six strong old-cone px inside the cue and a separate airborne piece of 100 px keyed as body; on AT1-1 m6 a scalloped knee-rim patch outside both masks.
+
+2. The way changes for these 13 stills (kit brief: "Two tries the same way at most ... change the method and say so"): the reader built the next sets. HBB-EF-D3 is in r6/marks/inbox/x_hbb_EF_D3/ : masks/ (27 native PNGs), diff200/ (eleven difference-only sheets), HBB-EF-D3-DECIDED.tsv. By its count 2,258 px change from _d2 to _d3 on 11 stills; AT2-5 m2 and m6 equal your _d2.
+
+3. Your job: read only the places where _d3 differs from your _d2.
+ - Receipt first: sha256 against the DECIDED table, native size, mode L, 0 and 255; body and paint, cue and paint, body and cue with 0 px in common.
+ - Compute the difference yourself, do not trust the sheets. Every connected patch opened at 200% over the parent and decided: agree / against (box, px, why, which mask it belongs to in your eye) / cannot tell.
+ - Then one line per still from your own check of the WHOLE outline: does anything still stand against the _d3 set that neither hand has named. Today a whole foreleg slipped through on another strip because the second hand checked only the other hand's faults and not its own full contour.
+ - Hand in r6/marks/out/pb3_matte_read/painter_ef/PEF-D3-READ.tsv and .md. Bins per still: agreed (no place against, none cannot tell), split (with the list), not judged.
+
+4. For every split or cannot-tell place, build a blind tie packet PEF-D3-T on the pattern of painter_cd's (r6/marks/briefs/nov30_part10/SENT_painter_cd_PCD25.txt, item 4). For a mask question the card shows the parent only, at game size and at 200%, with the place outlined on a separate key panel, and asks one of: B "Inside the outlined place, is this part of the body or its gear: yes, no, unsure." or M "Inside the outlined place, is any trace of a ground mark: yes, no, unsure; where." At least three must-be-yes and three must-be-no controls per question, taken from places where both hands agree and looking like the ties. Key only to r6/marks/root_only/PEFD3T/key.tsv (mode 0600); packet /dev/shm/pefd3t/packet.tar, at most 3,400,000 B; tell root its sha256. You are not a seat. Skip the packet if nothing is split.
+
+5. Carry the same lessons into the PEF-QC1 sets: working pick 135 (floor under a cast shadow is floor, never body); loose things on the ground (pebbles, tufts) are floor; look in the 12 px ring outside the footprint; a cue mask holds no mark px; a cannot-tell place is cut out of the footprint PNG itself and listed.
+
+Free disk on root's machine is about 1.29 GB at this clock; your stop stays 1.2 GB; say at once if you reach it. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; no git, no generator, no paint.
+
+[sent to /root/painter_ef in one message, 0 attachments, clock read 8:47:31 PM MT after sending]

@@ -1,0 +1,14 @@
+still	bin	places_opened	against_A	against_B	against_C	cannot_tell	band_px	own_matte_px	maker_matte_px
+AT1-1_m1_t1	fault	3	2 (143 px)	1 (549 px)	0 (0 px)	0	58	66791	92883
+AT1-1_m2_t1	fault	3	2 (104 px)	1 (547 px)	0 (0 px)	0	61	64275	88102
+AT1-1_m3_t1	fault	4	3 (260 px)	1 (524 px)	0 (0 px)	0	46	67250	91006
+AT1-1_m4_t1	fault	4	2 (3102 px)	1 (539 px)	1 (411 px)	0	299	61882	104187
+AT1-1_m5_t1	fault	2	1 (191 px)	1 (541 px)	0 (0 px)	0	48	61010	99751
+AT1-1_m6_t1	fault	3	2 (88 px)	1 (181 px)	0 (0 px)	0	47	66957	96908
+AT93-1_m6_t2	fault	3	2 (244 px)	1 (292 px)	0 (0 px)	0	38	60078	120530
+AT2-5_m1_t1	fault	1	0 (0 px)	1 (5406 px)	0 (0 px)	0	73	82544	76977
+AT2-5_m2_t1	fault	1	0 (0 px)	1 (5337 px)	0 (0 px)	0	48	83807	71283
+AT2-5_m3_t1	fault	2	1 (221 px)	1 (5375 px)	0 (0 px)	0	68	97712	59801
+AT2-5_m4_t1	fault	2	1 (204 px)	1 (5289 px)	0 (0 px)	0	62	89451	92609
+AT2-5_m5_t1	fault	3	2 (281 px)	1 (5222 px)	0 (0 px)	0	78	95554	66510
+AT2-5_m6_t1	fault	3	2 (411 px)	1 (476 px)	0 (0 px)	0	25	82506	72325

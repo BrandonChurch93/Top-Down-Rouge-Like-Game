@@ -1,0 +1,15 @@
+Blind Corner Packet N: answer form
+Seat name: painter_cd
+
+card 01: steps
+card 02: steps
+card 03: steps
+card 04: does not step
+card 05: does not step
+card 06: does not step
+card 07: steps
+card 08: does not step
+
+How I looked: card 01 both; card 02 both; card 03 both; card 04 both; card 05 both; card 06 both; card 07 both; card 08 both (1:1 and 4x).
+Time taken: 0 minutes 21 seconds, from 16:03:43 to 16:04:04 MST.
+Clock read: 2026-11-30 16:04:04 MST (America/Boise).

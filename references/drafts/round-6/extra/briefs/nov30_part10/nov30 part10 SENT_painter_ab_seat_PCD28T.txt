@@ -1,0 +1,14 @@
+Root to painter_ab, Mon Nov 30, 2026 (clock read 9:19 PM MT). Three things.
+1. Receipt. Your PCD27-U form is filed (sha256 2b9ff4ec...3262). The second form came in at 9:14 PM MT; the packet is scored and your seat counted (six of six checks). Do not open r6/marks/root_only/ or r6/marks/out/pcd27u_result/: you may be seated again on the same stills.
+2. Blind seat, packet PCD28-T, 9 cards, about 10 minutes: do it at your next natural break in PAB49 B, today.
+Packet: /dev/shm/seat_pcd28t/packet.tar (204,800 B, sha256 0441eb11632120c2e7af1382e7f4160abb80df8ed792c1543bc7ab948ac11116). Unpack it into your own scratch. Do not open /dev/shm/pcd28t/, r6/marks/root_only/PCD28T/ or painter_cd's PCD28 files before or after.
+Rules of the seat (the same as last time):
+- Answer every card in form.tsv with exactly one of yes, no, unsure, and say where in twelve words or fewer.
+- Judge by eye from the card as it is. Its panels are the unmarked picture at game size and at 200%, with a location key on a separate panel. Do not enlarge further, do not difference or measure the panels by code, and do not look for the pictures anywhere else.
+- You are told nothing about what the cards come from; do not guess, and do not talk about the packet with any other helper.
+- Some cards are checks with a known answer. A seat counts only if it gets all of them right (Project Planner: "A test is proved before it judges").
+- When done: write the form to r6/kit/out/pab49/form_painter_ab_PCD28T.tsv, take its sha256, read the clock, and mail root one line with both.
+3. PAB49 A is received (build19c.py sha256 e13911e3...61f0; F1, F2, F2b, F2c, F3 as you report; the exit-6 check UNKNOWN). It goes to painter_cd as second hand (PCD23-E), who is asked to build the fixture you did not. Your count finding is taken as root's working pick 148 (not Brandon's rule): the page line names both parts and the ledger carries the 18 as rows of their own kind, so one count stands. Add as PAB49 D, after C: r6/kit/out/pab49/ground_marks_done.proposed.tsv (the 4 rows as they are, plus the 18 with a column "how" = "read free of the mark (PCD19)" against "repainted" for the 4, each with the sha256 of the shown picture) and the one page line it would give ("22 done (4 repainted, 18 read free of the mark), 45 left"). A proposal file only: change no page, no ledger, no data file.
+Then go on with B and C as briefed.
+
+[sent to /root/painter_ab in one message, 0 attachments, priority high, clock read 9:19:37 PM MT after sending]

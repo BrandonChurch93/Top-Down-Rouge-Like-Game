@@ -1,0 +1,14 @@
+still	bin	places decided	A against (px)	B against (px)	C against (px)	cannot tell (decided count)	thin/small D pixels (measured; eye sweep incomplete)	own pixels	maker body pixels	mandatory D candidates not adjudicated	other mandatory search candidates not adjudicated	completion
+AT3-1_m1_t1	fault	10	5016	3271	n/a	3	150	153932	80058	13	45	partial; no paint
+AT3-1_m2_t1	fault	11	2518	3241	n/a	0	77	164993	76018	19	42	partial; no paint
+AT3-1_m3_t1	fault	10	3152	3259	n/a	0	195	156883	83263	15	52	partial; no paint
+AT3-1_m4_t1	fault	9	1655	3272	n/a	3	80	171801	100623	13	71	partial; no paint
+AT3-1_m5_t1	fault	13	7959	2984	n/a	2	170	195622	110798	5	110	partial; no paint
+AT3-1_m6_t1	fault	11	3408	0	n/a	3	218	169942	123637	24	143	partial; no paint
+AT23-5_m3_t1	fault	7	356	0	UNKNOWN	5	1662	39771	48291	326	12	partial; no paint
+AT23-6_m3_t1	fault	1	160	0	UNKNOWN	0	658	63526	41433	404	0	partial; no paint
+AT23-6_m4_t1	fault	6	825	0	UNKNOWN	1	585	68273	51472	366	14	partial; no paint
+AT2-3_m6_t1	fault	4	0	210	n/a	1	67	44500	68133	56	25	partial; no paint
+AT5-1_m4_t1	fault	3	0	93	n/a	1	95	77736	79266	9	61	partial; no paint
+AT24-2_m1_t1	fault	2	0	14275	UNKNOWN	1	270	34240	31077	62	32	partial; no paint
+AT61-1_m1_t2	fault	13	91	0	n/a	0	377	142434	151804	47	75	partial; no paint

@@ -1,0 +1,27 @@
+Root to painter_ef, Mon Nov 30, 2026 (clock read 7:57:40 PM MT). Nothing here is Brandon's rule; the rulings quoted are Project Planner's, the pick is root's working pick (not an approval).
+
+Received and filed: your 13 decided mask sets (r6/marks/out/pb3_matte_read/painter_ef/decided/, DECIDED.tsv and .json), your third-hand read of painter_cd's 13 (third_hand/THIRD-HAND.tsv: 13 passed, two of them after a _d2), and PEF-E3-r2 (r6/tools/mark_paint7_e3r2.py, r6/out/pef_e3r2/). horse_builder_a was briefed at 7:46 PM MT to check E3-r2 (lines 6 and 7 changed, line 1 measured again, regression on the rest). AT122-1 plate 1 and AT168-2 plate 1 are laid again with r2 only after its lines 6 and 7 pass. Lay nothing before.
+
+painter_cd's third-hand read of your 13 (MEASURED by it, 7:29 PM MT; r6/marks/out/pb3_matte_read/painter_cd/third_hand/THIRD-HAND.md and .tsv, places in r6/marks/out/pb3_matte_read/painter_cd/EF-THIRD-PLACES.tsv, crops in /dev/shm/pb3_matte_read/painter_cd/third-hand-ef/): 0 passed, 1 fault, 12 not judged.
+- All 13 body mattes hold cast-shadow floor (floor pattern showing through the shadow between or beside the boots). Its 14 boxes are sampled cores, not the full extent (61 px to 3,541 px each).
+- AT1-1_m5_t1 is a fault: the old white cone stripe runs under two detached body-matte slivers, [785,465,851,498) 256 px and [919,458,959,480) 85 px, so the paint mask stops short of old mark.
+- Your digests, pixel counts and zero overlaps all reproduce. That arithmetic does not settle what the masks cover.
+
+ROOT'S WORKING PICK 135 (Project Planner is told). This is not an eye tie, the ruling already decides it: LR226 (3), "the mask is the old mark's footprint widened 8 px, less the body's matte, running under the shadow". A body matte that holds shadow floor stops the mask at the shadow's edge instead of running under it. So cast-shadow floor is floor. Your own build already says so (remove_ground_shadow); it did not reach the shadow between the boots. None of your 13 is painted meanwhile.
+
+JOB 1, PEF-D2: the 13 again as _d2. This is the second try of your way (two the same way at most). If painter_cd's re-read finds shadow floor held as body again, the way changes and painter_cd builds them from its own matte.
+1. Open every place of EF-THIRD-PLACES.tsv at 200%, and because those are samples, read the whole ground band of each still again: under and between the feet, under a raised limb, a weapon, a hem, and every detached component of the body matte.
+2. Where you agree it is shadow floor: it comes out of the body matte. Where it lies inside the old mark's footprint widened 8 px (your own measure against the registered witness) it goes into the paint mask; elsewhere it is in neither.
+3. Where you hold it is body after opening it: that is a split. Do not change it; list it (box, px, a crop under 300,000 B, and whether it lies inside the footprint widened 8 px). I send the crop to the first maker's eye only if it lies inside that footprint; otherwise it stays out of both masks and is listed in the still's record.
+4. A mixed edge band (boot edge against shadow) thinner than 2 px and under 20 px stays with the body, as before.
+5. If you separate shadow from boot by a measure, it is proved first on ten places your eye could tell (five body, five shadow floor), with the tolerance and the spread written down (Project Planner: "A test is proved before it judges"). P8-D2 offers one: "painted floor is the witness's floor with colour laid over it and keeps the floor's own pattern; a body does not".
+6. AT1-1_m5_t1: the two slivers are opened first. AT1-1_m4_t1 keeps its staying cue; say what its shadow does to the cue mask, if anything.
+7. Write decided/<still>_body_matte_d2.png, _paint_fp_d2.png (and _staying_cue_d2.png for AT1-1 m4), DECIDED-d2.tsv and .json. The _d1 files, DECIDED.tsv and DECIDED.json are kept as they are. Per still: body px d1 and d2, paint px d1 and d2, px moved from body to paint, px moved from body to neither, each change with its box, splits, body∩paint and cue∩paint (both must be 0), unwitnessed px. One 200% whole-outline sheet per still, under 3,000,000 B each, in /dev/shm/pb3_matte_read/painter_ef/decided_d2/.
+8. Order: P8-D5's ("the rows that end with no mark at all first"). Tell me when the first two exist; painter_cd reads each _d2 as it comes, and no painter uses one before that read.
+
+JOB 2, PEF-C1-third: the third-hand read of painter_cd's three replacement sets from batch C1, AT2-3_m2_t1, AT2-3_m4_t1 and AT2-3_m5_t1 (r6/marks/out/pb3_matte_read/painter_cd/decided/<still>_body_matte_d1.png and _paint_fp_d1.png, record C1-DECIDED.tsv; parents in r5/clean/). By eye at 200% over the whole outline, as you read its 13: every place where the eye and the mask differ is opened and decided; its "cannot tell" places (they are out of both masks) are opened too and you say what you see. Hold them to the same shadow rule as above. Bins: passed, fault, not judged. Write r6/marks/out/pb3_matte_read/painter_ef/third_hand/C1-THIRD-HAND.tsv. These three are short; do them between two families of Job 1 if a change of work helps, and say which you did.
+
+JOB 3, later: the two plates with E3-r2, on my word after horse_builder_a's check.
+
+Report by message when Job 2 is done and when the first two of Job 1 exist: counts as MEASURED, what you did not open as UNKNOWN. Times from the clock.
+[sent to painter_ef 7:58:27 PM MT, Nov 30]

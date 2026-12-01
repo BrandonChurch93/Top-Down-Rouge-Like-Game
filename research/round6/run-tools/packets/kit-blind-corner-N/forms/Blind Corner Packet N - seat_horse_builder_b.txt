@@ -1,0 +1,16 @@
+Blind Corner Packet N: answer form
+Seat name: horse_builder_b
+Write one of: steps / does not step / cannot tell
+
+card 01: does not step
+card 02: steps
+card 03: steps
+card 04: does not step
+card 05: does not step
+card 06: does not step
+card 07: steps
+card 08: does not step
+
+How I looked: both the 1:1 and 4x pictures for each of cards 01–08.
+Minutes: about 0.6 minutes (37 seconds from first clock read through the last read).
+Clock read: 16:03:31 MST, Nov 30, 2026 (America/Boise).

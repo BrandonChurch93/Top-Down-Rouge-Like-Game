@@ -1,0 +1,17 @@
+still	box (xyxy exclusive)	pixels (conservative decided core)	condition	decision	observation	RAM evidence	ruling path
+AT1-1_m6_t1	477,563,670,588	139	body	floor or mark	Grass texture remains visible within the cast shadow between boots.	AT1-1_m6_t1-ef3-001.jpg	refer to first maker if second hand differs
+AT93-1_m6_t2	522,570,684,598	2633	body	floor or mark	Unbroken floor pattern inside the cast shadow, apart from boots.	AT93-1_m6_t2-ef3-002.jpg	refer to first maker if second hand differs
+AT2-5_m6_t1	955,566,997,588	548	body	floor or mark	Grass at cone apex stays under shadow, not inside boot.	AT2-5_m6_t1-ef3-003.jpg	refer to first maker if second hand differs
+AT2-5_m6_t1	1110,586,1198,608	1121	body	floor or mark	Ground and grass inside shadow between both boots.	AT2-5_m6_t1-ef3-004.jpg	refer to first maker if second hand differs
+AT1-1_m1_t1	550,568,688,596	3269	body	floor or mark	Floor pattern remains visible in dark cast shadow between boots.	AT1-1_m1_t1-ef3-005.jpg	refer to first maker if second hand differs
+AT1-1_m2_t1	570,553,683,587	427	body	floor or mark	Grass under the shadow between boots, not garment or leather.	AT1-1_m2_t1-ef3-006.jpg	refer to first maker if second hand differs
+AT1-1_m3_t1	554,558,687,595	3541	body	floor or mark	Floor seen through the shadow below both knees.	AT1-1_m3_t1-ef3-007.jpg	refer to first maker if second hand differs
+AT1-1_m4_t1	549,566,681,597	2511	body	floor or mark	Grass and mottling show in the shadow between boots.	AT1-1_m4_t1-ef3-008.jpg	refer to first maker if second hand differs
+AT1-1_m5_t1	529,570,684,597	2965	body	floor or mark	Grass pattern continues through dark shadow between the boots.	AT1-1_m5_t1-ef3-009.jpg	refer to first maker if second hand differs
+AT1-1_m5_t1	785,465,851,498	256	mark in body	floor or mark	White outer cone stripe continues under disconnected body sliver.	AT1-1_m5_t1-ef3-010.jpg	refer to first maker if second hand differs
+AT1-1_m5_t1	919,458,959,480	85	mark in body	floor or mark	White cone border extends to the right of weapon.	AT1-1_m5_t1-ef3-011.jpg	refer to first maker if second hand differs
+AT2-5_m1_t1	1011,557,1166,588	360	body	floor or mark	Visible green floor is darkened under midstride shadow.	AT2-5_m1_t1-ef3-012.jpg	refer to first maker if second hand differs
+AT2-5_m2_t1	1004,550,1165,595	3468	body	floor or mark	Continuous mottled floor behind grounded boot.	AT2-5_m2_t1-ef3-013.jpg	refer to first maker if second hand differs
+AT2-5_m3_t1	1231,573,1274,589	359	body	floor or mark	Green cast-shadow grass to the right of grounded ankle.	AT2-5_m3_t1-ef3-014.jpg	refer to first maker if second hand differs
+AT2-5_m4_t1	1156,589,1207,611	373	body	floor or mark	Floor pattern continues in narrow shadow left of resting boot.	AT2-5_m4_t1-ef3-015.jpg	refer to first maker if second hand differs
+AT2-5_m5_t1	1185,585,1243,609	61	body	floor or mark	Cast shadow trails left of the boot over visible grass.	AT2-5_m5_t1-ef3-016.jpg	refer to first maker if second hand differs

@@ -1,0 +1,222 @@
+{
+  "id": "AT168-2_plate1_t1",
+  "time": "2026-11-30 15:03:31 MST",
+  "label": "MEASURED; authored family STATED; independent verdict UNKNOWN",
+  "classification": "boss",
+  "prior_take": "r6/out/m5c_hbb/stacked/AT168-2_plate1_t1_M1.webp",
+  "prior_sha256": "58e1452c89d5392d5eb440acde7099fe5046a2e15dd30be2dcc8fd39f3142d66",
+  "prior_rgb_replay_diff_px": 0,
+  "painter_sha256": "364a16e5e864f1c2eca44ee4c28ab95602727d37b86c3f7c63accbe63abe44f7",
+  "native_px": [
+    1120,
+    1040
+  ],
+  "reduced_after_lay": false,
+  "scale_px_per_L": 80.0,
+  "changed_px": 12917,
+  "changed_outside_surround_px": 0,
+  "changed_visible_lit_px": 1154,
+  "changed_over_any_lit_layer_px": 1346,
+  "surround_colour_on_changed_pixels": {
+    "pixels": 12917,
+    "darkest_rgb": [
+      6,
+      1,
+      6
+    ],
+    "mean_rgb": [
+      36.1464,
+      8.1447,
+      18.0196
+    ],
+    "distinct_rgb": 44
+  },
+  "visible_lit_colour": {
+    "pixels": 69072,
+    "darkest_rgb": [
+      36,
+      8,
+      18
+    ],
+    "mean_rgb": [
+      251.3411,
+      155.4939,
+      178.2767
+    ],
+    "distinct_rgb": 2
+  },
+  "wcag_lit_to_surround": 9.36106,
+  "actual_width_ranges_px": {
+    "left_px": [
+      0.0,
+      2.25
+    ],
+    "right_px": [
+      1.5,
+      2.625
+    ],
+    "tip_px": [
+      0.0,
+      0.0
+    ]
+  },
+  "width_method": "Native RGB, 1/8 px digital rays along both normals and aim from centre of lit raster; only contiguous palette rim in independent band; clips and overlaps count.",
+  "lit_and_band_by_layer": [
+    {
+      "panel": 1,
+      "mark": 1,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9420,
+      "band_px": 2144,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 2.25,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 2,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9426,
+      "band_px": 2088,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 1.5,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 3,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9426,
+      "band_px": 1954,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 2.5,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 4,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9422,
+      "band_px": 1749,
+      "measured_widths": {
+        "left_px": 2.0,
+        "right_px": 2.25,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 5,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9421,
+      "band_px": 1919,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 2.0,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 6,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9421,
+      "band_px": 1919,
+      "measured_widths": {
+        "left_px": 2.0,
+        "right_px": 2.0,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 7,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9422,
+      "band_px": 1749,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 2.0,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 8,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9426,
+      "band_px": 1954,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 1.625,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 9,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9426,
+      "band_px": 2088,
+      "measured_widths": {
+        "left_px": 0.0,
+        "right_px": 2.625,
+        "tip_px": 0.0
+      }
+    },
+    {
+      "panel": 1,
+      "mark": 10,
+      "palette": "default",
+      "ghost": 0.22,
+      "planned_radius_px": 2,
+      "lit_px": 9420,
+      "band_px": 2144,
+      "measured_widths": {
+        "left_px": 2.25,
+        "right_px": 2.25,
+        "tip_px": 0.0
+      }
+    }
+  ],
+  "notes": null,
+  "faults": [
+    "changed RGB on visible lit stretch"
+  ],
+  "files": {
+    "webp": {
+      "path": "/home/user/workspace/r6/out/m5c_hbb/bd7/AT168-2_plate1_t1_BD7_t1.webp",
+      "size": 1149130,
+      "sha256": "05319844d288ab22c9977a1090ad6b9f6e61e8bdb0069d7d0083b7f673d0d17c"
+    },
+    "npz": {
+      "path": "/home/user/workspace/r6/out/m5c_hbb/bd7/AT168-2_plate1_t1_BD7_t1.npz",
+      "size": 27558,
+      "sha256": "800c280df7b6dc8ea00ceec35320d3b4a56be8f82cffdf92758c5bf848dd29e7"
+    }
+  }
+}

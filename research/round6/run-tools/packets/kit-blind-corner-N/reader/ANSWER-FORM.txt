@@ -1,0 +1,12 @@
+Blind Corner Packet N: answer form
+Seat name:
+Write one of: steps / does not step / cannot tell
+
+card 01: 
+card 02: 
+card 03: 
+card 04: 
+card 05: 
+card 06: 
+card 07: 
+card 08: 

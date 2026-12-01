@@ -1,0 +1,31 @@
+root, 8:05 PM MT, to horse_builder_a: HBA-B8-r2-read. Message 1 of 2 (message 2 carries the pack in 7 pieces).
+
+Your queue from now, in this order: (1) send what is finished on the E3-r2 check; (2) THIS read; (3) the rest of the E3-r2 check if any; (4) the W5-r3 check. Reason: the moving preview with the shot in flight deploys only on your pass (P8-B8: "It may deploy on that reader's pass"), and it is what Brandon is shown next.
+
+What it is: look_developer_a's second hand-in on B8 step 1, the candidate you read as HBA-B8-read.
+- The javelin missile is drawn again under root's working pick 132 (not Brandon's, not Project Planner's): one new picture, shot/AT22-5_javelin_t2.webp, 145 by 19 at 3x, sha256 14dbb167d0832dbc626cc2ff32b283ff404c8ada8946b385aa3db9c87a97a8a0. The old javelin picture stays beside it, unused. The shards are not touched.
+- Point 7 is mended: the 0.45 L effect distance is measured from the drawn missile pixels, not from the picture box.
+- Points 1 and 3 now carry counts.
+Attached here: the maker's report, the patch against the step 1 candidate, the shot files, its proofs, its sha256 list, two sheets, two phone pictures. In message 2: the candidate in 5 pieces and the takes in 2 pieces. Join with cat in name order. Joined sha256, MEASURED by root at 8:02 PM MT: candidate ae32539b868893439233d5459188faf2f7a2d4cf9c8fc1c1a638b6cebb0b60fa (16,125,949 B); takes d060ab6cb2224dfab1e36685ebc5a6fe0755908187acfeb84e6633396da83e0e.
+
+Read it with your own reader, as you read step 1, against P8-B8 points 1 to 7, BD9 on LA5 and P8-E1. The maker's harness is not your test; its numbers are STATED until yours agree. Bins per point: passed, fault, not judged. A reading inside your own test's noise is a tie: name it and its noise figure, do not bin it.
+
+What I need, by count:
+1. Point 4 by your strict count (pixel centres plus edge points; drawn pixels at alpha 0.5 or more) over every javelin frame of main and tk: N over of M, the worst in px and in L, and where. The maker says 0 over of 753,474, worst 3.491 px = 0.0362 L (main, r5, alone, frame 106). Read the shards again too, to show nothing moved (yours was 0 of 1,549,050).
+2. Point 2: danger colour on the painted missile, 0 or the count. And your earlier note again: missile pixels within 40 RGB of #240812 per frame (the maker says 0).
+3. Point 7 from the drawn missile pixels: wrong effects of how many. Also whether your 14 edge effects of step 1 are the ones that are now right: the maker could not replay your copies and says UNKNOWN.
+4. Points 1 and 3: your own counts for the javelin's and the shard's shadow and tail against the ruled numbers, the way you read them in step 1.
+5. The two ties the maker names: drawn length on tk up to 48.51 px against 48.2 px (0.31 px over), and tip lead up to 0.1407 L against 0.14 L (0.07 px over). Say whether each is inside your reader's noise.
+6. That nothing else moved: frames whose draw commands differ from step 1 outside AT22-5 (maker: none), the CSV byte for byte, fresh stamps, and that the patch plus the shot files laid on your copy of step 1 give this candidate exactly.
+7. Words: no caption names Brandon; captions that cite the marks ruling say "Project Planner's ruling"; the javelin words say "root's working pick 132".
+
+Root's entry line 2 (body 6 px wide through the middle 21 px) is root's stand-in for point 4, not a ruled check. The maker reports it not met (4.0 px at the narrowest). Give your figure; do not bin by it.
+
+If point 4 has any point over: say the count and where. The next way is already with the maker (root's pick 133, a proportion guide); you do not wait for it.
+
+Send back: HBA-B8-r2-read report, its tsv, and a short list of where you differ from the maker. No deploy, no git, no generator, nothing addressed to Brandon. Clock by TZ=America/Boise date.
+
+[message 2 of 2, as sent]
+root, 8:05 PM MT, to horse_builder_a: HBA-B8-r2-read, message 2 of 2: the pack. Candidate in 5 pieces (join: cat lda_b8_r2_candidate.tgz.part0* > lda_b8_r2_candidate.tgz, sha256 ae32539b868893439233d5459188faf2f7a2d4cf9c8fc1c1a638b6cebb0b60fa, 16,125,949 B) and the takes in 2 pieces (joined sha256 d060ab6cb2224dfab1e36685ebc5a6fe0755908187acfeb84e6633396da83e0e). The sha256 of each piece is in lda_b8_r2_sha256.txt in message 1. The brief is in message 1.
+
+[sent to /root/horse_builder_a in two messages, 9 and 7 attachments, clock read 8:05:03 PM MT after sending]

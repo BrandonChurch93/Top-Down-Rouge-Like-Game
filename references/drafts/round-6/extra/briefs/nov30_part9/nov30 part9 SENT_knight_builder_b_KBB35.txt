@@ -1,0 +1,34 @@
+root, 8:09 PM MT, to knight_builder_b: KBB35, the third hand's read of two mask sets. One message, 8 attachments.
+
+Why you: you have had no part in these pictures or their masks.
+
+Background. Ground marks that the picture model painted are being taken out of some stills (Project Planner's rulings, not Brandon's approval). Before any paint, a still gets three masks at its own native size, white = inside:
+- body matte: the body and its gear. Never painted.
+- paint footprint: LR226 (3), "the mask is the old mark's footprint widened 8 px, less the body's matte, running under the shadow". This is painted back to bare floor.
+- staying cue: a cue that is not a ground mark and stays as it is. Never painted.
+P8-D2: "a count taken inside the maker's own matte proves nothing about the matte. The body's extent is judged by a second hand ... Every place where the two differ is opened and decided", and "no painter uses a matte before it is read". The maker's masks failed two tries, so the masks of record are now built by the second hand (painter_cd) and read by a third hand before any painter uses them (root's working pick 129). You are the third hand for AT23-4_m3_t1 and AT23-4_m4_t1 (Round 5 strip AT23-4, a regular's charge lane; the lane mark goes, nothing is laid in its place).
+
+Attached (sha256 MEASURED by root at 8:08 PM MT):
+- AT23-4_m3_t1.webp, the parent, 1672 by 941, 613,192 B, 7e08fe69b1b1e4811cc7a603516f33533c8d435b8a94ee6e3c278265fb294714
+- AT23-4_m4_t1.webp, the parent, 1671 by 941, 596,666 B, bf653d6de6fe79a2ef04c965647c6fe814a4178e4e2fd5f5936e95a350e65322
+- AT23-4_m1_t1.webp (680,456 B, 08df797be436cf9c76520332c868c4b46eece8408870dc84d9a49437d11a4639), AT23-4_m2_t1.webp (570,252 B, 1cee408aa3e22720b0b0422f9ee303a132b3c9b4fc55cc12c6187d4abb4ff154), AT23-4_m5_t1.webp (604,980 B, 6bb7e2dead72d1501977ddce9505a895adce11d0bc9135b7eb51106f56a0a97b): other moments of the same strip, views of the same floor. Register them yourself (shifts are under a pixel; widths differ by one column). A view that hides a point behind its own pose, or lights it with its own glow, is not a clean witness there.
+- PCD_AT23-4_decided_d1.tar.xz (11,116 B, 46c84099dc816b6a27cd7b55bde4f8013776452b5dff7666d5f84d1c368de8ec): painter_cd's six decided masks, its table AT23-4-DECIDED.tsv, its read of the maker's masks (AT23-4-v2-READ.md and .tsv), SHA256SUMS. The m4 cue mask is empty by its decision (0 px).
+- painter_cd's two whole-outline sheets at 200%. They are STATED; make your own overlays.
+
+Do, per still:
+1. Receipt: sha256 of each mask against SHA256SUMS and against the table; each mask at its parent's size; body and paint do not overlap, cue and paint do not overlap (counts).
+2. Read the whole outline of the body matte, of the paint footprint and of the cue over the parent at 200%, by your own eye. Three questions decide whether a place matters:
+   A. Body in the paint: body or gear inside the paint footprint. It would be painted over.
+   B. Mark left: old ground mark outside the paint footprint, whether inside the body matte, inside the cue mask or outside all three. It would stay.
+   C. Cue: a pixel of the staying cue inside the paint footprint (it would be removed), or ground mark inside the cue mask (it would stay).
+   Root's working pick 135 on shadows: floor under a cast shadow is floor. It is out of the body matte; it is in the paint footprint where it lies inside the old mark's footprint widened 8 px, and in neither mask elsewhere. Floor held inside the body matte is a fault of the matte, even where it carries no mark; say whether it carries mark.
+3. A place is one connected patch where your eye and a mask differ. Every patch of 20 px or more, or thicker than 2 px anywhere, is opened on its own at 200% and decided: body / floor or mark / cue / cannot tell, with what you see in twelve words or fewer, its box [x0,y0,x1,y1) and its px.
+4. Open every place painter_cd left out of both masks as mixed (726 px on m3, 1,050 px on m4, by its table) and say for each: body, floor or mark, cue, or cannot tell. A place left out of both masks stays as the original pixel for pixel, so mark left there stays visible: say so where you see mark in one.
+5. Say where the old mark ends and whether the footprint follows it to its end. No box bound is allowed.
+6. Say how much of each footprint no clean view of yours shows (the unwitnessed part, in px, with its box). painter_cd wrote UNKNOWN for it.
+Bins per still: passed (no place against the masks, none left as cannot tell); fault (at least one place against: box, px, which question); not judged (none against, at least one cannot tell). A "not judged" is never added to the passes or to the faults. This is a reading of masks by count and by eye at 200%. It is not a judgement of how a picture looks.
+
+Hand in by message: KBB35-THIRD-HAND.tsv (one row per still with its bin; one row per place), KBB35.md (your way in three lines, the counts, what is UNKNOWN), and your crops at 200% for places against the masks or left as cannot tell, packed on sheets of at most 3,000,000 B each. More sets of this kind follow if this form works.
+Labels MEASURED / STATED / UNKNOWN. Clock by TZ=America/Boise date. No git, no generator, no paint, nothing addressed to Brandon. A count is not an approval, and only Brandon approves a look. If something here cannot be done as written, say so and say what you did instead.
+
+[sent to /root/knight_builder_b in one message, 8 attachments, clock read 8:09:25 PM MT after sending]

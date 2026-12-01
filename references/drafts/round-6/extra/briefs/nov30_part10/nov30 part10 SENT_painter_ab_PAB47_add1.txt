@@ -1,0 +1,19 @@
+Root to painter_ab, Mon Nov 30, 2026 (clock read 8:34 PM MT). PAB47, addendum 1: two changes. Working picks of root, not approvals; nothing here is Brandon's rule.
+
+1. Job C (second hand of Queue C batch 2) is taken off you and goes to knight_builder_a, so that the disk plan comes first: landing 23 waits on disk. If you have already opened a still for C, say which, stop there and hand in what you have. Your order is now A (disk plan), then B (STAGE-PLAN-7 revision 5a).
+
+2. Job A, more to list. As before you delete nothing and link nothing; lists and a DRYRUN-first script only.
+ - MEASURED by root at 8:32 PM MT: free on / is 1,274,703,872 B. The landing tools refuse under 1,500,000,000 B (gitland7) and 1,520,435,200 B (stage7): 245,731,328 B short. The dedupe survey's 141,916,729 B is not enough alone, so the plan needs more classes.
+ - MEASURED by root: the attachment folder cannot be relieved archive by archive. Of 141 archives in /home/user/.perplexity/attachments, 2 (61,440 B) have every member byte-equal to a durable workspace file; the other 139 (532,900,944 B; 58 of them, 135,506,196 B, are already hard-linked into the workspace) hold at least one member that exists nowhere else on the durable disk, so they stay. Script r6/state/disk/prune_attachment_tars.py, manifest r6/state/disk/ATTACHMENT-TAR-PRUNE-nov30_2030MT-dryrun.json (per member: size, sha256, the equal workspace file or none). Nothing was removed. You may use the manifest: a loose file in the workspace that is byte-equal to an archive member is a second copy.
+ - Add these classes to r6/state/disk/DISK-PLAN-6.md, each as a list with the bytes that removing it would free (single-link bytes only), what each thing is, and whether a kept script makes it again from kept inputs (name the script and the inputs):
+   (a) r6/tmp (about 1,118 MB on disk, about 240 MB single-link);
+   (b) /tmp (about 80 MB: /tmp/vs, /tmp/kbb21c3, /tmp/dk_clean and others);
+   (c) /home/user/.cache/google-chrome-for-testing-headless/scoped_dir* (about 35 MB, old browser profiles);
+   (d) r6/build15-prep (about 964 MB on disk, about 32 MB single-link);
+   (e) loose copies in the workspace of files that also sit, byte-equal, inside a kept archive (from the manifest above), where the loose copy is not a file of record.
+ - A take, a record, a proof, a sent or received mail, a brief, a ledger: it stays, whatever folder it is in. The house brief says "Log every fault and keep every take."
+ - Do not list /home/user/.cache/ms-playwright (the page tests use it), /home/user/.local, game/, rr5-deploy, rr6-deploy, r6/preview/site, r6/kit/out or r6/marks/out.
+ - End the plan with its total against the 245,731,328 B short, and say plainly if it does not reach it.
+Labels MEASURED / STATED / UNKNOWN; times from the clock (TZ=America/Boise date).
+
+[sent to /root/painter_ab in one message, 0 attachments, clock read 8:34:07 PM MT after sending]

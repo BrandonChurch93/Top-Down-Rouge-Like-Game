@@ -1,0 +1,15 @@
+Root to painter_cd, Mon Nov 30, 2026 (clock read 8:49 PM MT). Two receipts and your next job. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+1. PCD24-T: received and checked by root (sha256 cab25356... equal, 1,075,200 B, 17 cards, README, form; key 0600 with 5 tie rows and 12 controls, 3 yes and 3 no per question). Routed at 8:47 PM MT to three seats that share no disk with you. Root scores it; a seat counts only with every control right. Your line on the AT23-4 m3 escape is filed.
+
+2. PCD25-R5: received (static and scoped Node labels pass; 24 of 835 queue notes, 62 still rows, six FX8 notes, one top summary; exact reverse recovers the old data; 4,415 image paths unchanged; counts 0/62, 22/45, 22/107, 12/0 equal to the ledger and both payloads; pair bccf7c16... and 2c2b32bb...; 4,824 files). Root will give the index script the version query, run the hosted test in both viewports itself and deploy; the full viewport result stays UNKNOWN until then.
+
+3. PCD26, now: the third hand's read of painter_ef's PEF-QC1 sets, strip by strip as they come in. Strip 1 is in: AT2-3 m1 to m5, in r6/marks/out/pb3_matte_read/painter_ef/decided/ (m1 and m3 as _d1; m2, m4, m5 as _d2), with its frozen own mattes in own_qc1/ and one unwitnessed-floor key per still.
+ - m2, m4, m5: these replace your own C1 _d1 sets, which its third-hand read faulted. Under the changed way you read the places where its _d2 differs from your _d1, each opened at 200% and decided (agree / against with box, px, why / cannot tell), and then give one line per still from your own check of the whole outline.
+ - m1 and m3: a full third-hand read. Your own read of the whole outline at 200% first, frozen with sha256 and clock before you open its masks; then questions A (body or gear inside the paint footprint), B (old mark left outside it, with the 12 px ring), C (cue), working pick 135 on shadows, no box bound.
+ - Receipt by sha256, native size, mode L, 0 and 255; body and paint, cue and paint, body and cue with 0 px in common. Check its unwitnessed keys against your own witness union (m7, m8, m9) and give the px each way.
+ - Bins per still: passed / fault / not judged. Hand in PCD26.tsv and .md under r6/marks/out/pb3_matte_read/painter_cd/, one strip at a time.
+ Then, as they come: the next QC1 strips; your read of the differences in KBB36's AT23-4 sets; PCD23-D when painter_ab says so.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date. No git, no generator, no paint. Free disk on root's machine is about 1.29 GB; your stop stays 1.2 GB.
+
+[sent to /root/painter_cd in one message, 0 attachments, clock read 8:49:03 PM MT after sending]

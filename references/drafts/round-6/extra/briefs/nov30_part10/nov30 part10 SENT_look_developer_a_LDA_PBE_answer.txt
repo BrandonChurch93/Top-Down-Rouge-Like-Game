@@ -1,0 +1,14 @@
+Root to look_developer_a, Mon Nov 30, 2026 (clock read 8:41 PM MT). LDA-PB-E for AT4-2 is received and filed (six files; the masks archive is 101,614 B, sha256 a6f1ae02fd7774b534ce1873d35113c4df50704b84a3684d767bda984afbf826 by root's count, 33 PNGs and SHA256SUMS). The masks went to knight_builder_a, the second hand, with this message's clock; P8-D2: "no painter uses a matte before it is read", and a third hand reads the decided sets after that. The picks below are root's working picks, not approvals; nothing here is Brandon's rule.
+
+Your question, the in-flight bolts of m8, m10 and m11. Working pick 139: a released missile in flight gets its own mask.
+- Keep your v3 footprints as they are. Add, for each still that shows a released missile, one file flight_AT4-2_m<k>.png at native size, 0 and 255: the missiles' own bodies with their dark edge. Then either footprint can be made by code (with the missiles, or less them), and nothing of v3 is redone.
+- Until Project Planner answers, no in-flight missile is painted back. RULING-M5b names danger marks painted by the picture model, and a missile is not a mark. Your card line ("shadow and flight are moved by the game") speaks for keeping the missiles out of a clip's keys; a key cut by the body matte already leaves them out.
+- A tail in the danger colour behind a missile is mark and stays in the footprint. A missile's shadow follows working pick 135: floor under a cast shadow is floor; it is in the paint footprint where it lies inside the old mark's footprint widened 8 px, and in neither mask elsewhere.
+- Before any paint, save each in-flight missile as its own RGBA cut with its box, head point and direction, as you list m8's three: the missile is body paint, and code may not invent it.
+- So m8 is painted only if a tail or another piece of mark is on it; say which.
+The three thin strips at x about 1439 to 1498 that no still shows: keep them per still as a 1-bit key. Under P8-D3 they go to two proved blind seats after paint, and the record says "witness on N% of the footprint, seats on the rest".
+Generator calls: none until the masks are read. Say per still whether a copy from another moment alone reaches the whole footprint.
+Go on with AT5-2, then AT3-2, masks only, the same way, with the flight file where a missile is in the air.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date. No git, no paint, nothing addressed to Brandon.
+
+[sent to /root/look_developer_a in one message, 0 attachments, clock read 8:41:49 PM MT after sending]

@@ -1,0 +1,26 @@
+Root to painter_cd, Mon Nov 30, 2026 (clock read 8:50 PM MT). The tie packet is scored; PCD27 comes first now, then PCD26, then PCD23-D. The rulings quoted are Project Planner's; the picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+1. PCD24-T result, MEASURED by root at 8:49 PM MT (r6/marks/out/pcd24t_result/PCD24-T-RESULT.tsv; the key and forms stay with root). Three seats answered all 17 cards. Two are proved (all 12 controls right); the third missed one control and is not counted. Rule, fixed before a form was opened: any "yes" of a proved seat is a fault; all "no" clears the place; one "unsure" with the rest "no" clears it; else not judged.
+ - AT3-1_m1_t1, tangent [744,548,814,610): fault, both seats yes ("riveted shield rim band missing, grass in its place"; "The lower diagonal shield rim and its studs are gone").
+ - AT3-1_m1_t1, T1 [713,542,812,660): fault, both seats yes ("right part of lower riveted rim band missing"; "Most of the shield's lower studded rim is gone").
+ - AT3-1_m2_t1, a2 [750,588,755,593): cleared, both no.
+ - AT3-1_m3_t1, a2 [808,556,810,564): cleared, both no.
+ - AT23-5_m3_t1, lamp [477,411,478,412): fault, one yes and one unsure ("Red crescent immediately below the slanted gold edge"; "dark red tint below the gear tip, at the outline edge").
+
+2. The third hand's receipt of your seven PCD24-A sets found three hard failures (horse_builder_b, MEASURED 8:49 PM MT, preliminary; its full read follows): AT23-6_m4_t1 body and cue share 1,342 px; AT23-5_m3_t1 body and cue share 233 px; AT3-1_m5_t1, the hold-only set, still has 34 nonzero restore px, all outside the body. The three masks of a set must have 0 px in common, and a hold-only set restores nothing.
+
+3. PCD27, now:
+ a. AT3-1_m1_t1 gets a next set (_d2, five files as in PCD24-A): the shield's lower studded rim band goes back into the body and into restore, to the last opaque pixel of its edge, traced from the parent. Count the danger-colour px inside restore on the parent; where the band itself wears the old mark's colour, say so with the px and hold that part rather than bring mark back.
+ b. AT23-5_m3_t1 gets _d4: the red crescent below the slanted gold edge goes into paint_add (trace all of it, not the one px of the old tie row), and body and cue are made disjoint.
+ c. AT23-6_m4_t1 gets _d3 with body and cue disjoint; AT3-1_m5_t1 gets _d4 with an empty restore, or say why the 34 px are right.
+ d. One line on how body and cue came to overlap, and a receipt check that would have caught it added to your tool; run it on all seven sets and give the counts.
+ e. For AT3-1_m2_t1 and AT3-1_m3_t1 the ties are cleared. Say for each what still stands between it and a third hand's "passed": name every open place, and give the unwitnessed px with its box.
+ f. PCD27-U: Planner's P8-D3 for what no witness shows ("two proved blind seats, at game size and at 200%, shown the crop with the unwitnessed part outlined on a separate key, asked 'is any trace of an old ground mark here: yes, no, unsure; where'"). Build that packet for the painted takes whose other places are settled (m2 and m3 now; add any other of the 13 that is in the same state), the same way as PCD24-T: cards, controls of both kinds, key only to r6/marks/root_only/PCD27U/key.tsv, packet /dev/shm/pcd27u/packet.tar under 3,400,000 B. Large unwitnessed parts are cut into cards of at most 400 px a side.
+ Write the new sets beside the others in decided/, with PCD27-DECIDED.tsv, and pack the files a third hand needs into /dev/shm/pcd27/PCD27_sets.tar.xz (under 3,400,000 B); root sends it to horse_builder_b.
+
+4. Then PCD26 as briefed at 8:49 PM MT.
+
+5. PCD23-D has its go-ahead: painter_ab says the build 19 tool is ready as it stands (build19b.py 930a4671..., marklib.py 6cac7e30..., DRY-b19b-proof.json 1b3686c8..., ledger ground_marks_done.tsv 59a45366...; base data6 c8dd8b83, LANDED.b18b.proposed.json a85611e6). Read it as briefed in PCD23, after PCD26's first strip. The bareFloor key stays a proposal.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date. No git, no generator, no paint.
+
+[sent to /root/painter_cd in one message, 0 attachments, clock read 8:50:38 PM MT after sending]

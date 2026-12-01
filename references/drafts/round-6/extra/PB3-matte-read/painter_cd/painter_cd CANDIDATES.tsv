@@ -1,0 +1,2042 @@
+still	box (xyxy exclusive)	pixels	question	decision	candidate
+AT3-1_m1_t1	317,185,772,655	85686	body XOR (A/B)	not adjudicated	D1
+AT3-1_m1_t1	525,322,531,328	23	body XOR (A/B)	not adjudicated	D6
+AT3-1_m1_t1	1276,336,1294,347	65	body XOR (A/B)	not adjudicated	D12
+AT3-1_m1_t1	773,347,777,368	24	body XOR (A/B)	not adjudicated	D13
+AT3-1_m1_t1	511,400,519,406	28	body XOR (A/B)	not adjudicated	D18
+AT3-1_m1_t1	789,438,796,472	51	body XOR (A/B)	not adjudicated	D25
+AT3-1_m1_t1	795,481,800,497	26	body XOR (A/B)	not adjudicated	D29
+AT3-1_m1_t1	680,504,809,666	2972	body XOR (A/B)	not adjudicated	D31
+AT3-1_m1_t1	1219,509,1236,519	72	body XOR (A/B)	not adjudicated	D32
+AT3-1_m1_t1	510,620,527,629	107	body XOR (A/B)	not adjudicated	D35
+AT3-1_m1_t1	510,626,580,643	591	body XOR (A/B)	not adjudicated	D36
+AT3-1_m1_t1	631,645,666,662	156	body XOR (A/B)	not adjudicated	D37
+AT3-1_m1_t1	664,661,679,665	25	body XOR (A/B)	not adjudicated	D39
+AT3-1_m1_t1	740,307,750,320	90	B	not adjudicated	B8
+AT3-1_m1_t1	751,307,761,312	44	B	not adjudicated	B9
+AT3-1_m1_t1	561,311,569,318	21	B	not adjudicated	B14
+AT3-1_m1_t1	570,313,576,320	28	B	not adjudicated	B19
+AT3-1_m1_t1	734,313,739,320	21	B	not adjudicated	B23
+AT3-1_m1_t1	753,316,763,320	24	B	not adjudicated	B32
+AT3-1_m1_t1	514,323,519,328	16	B	not adjudicated	B39
+AT3-1_m1_t1	683,329,688,348	45	B	not adjudicated	B50
+AT3-1_m1_t1	680,336,683,348	22	B	not adjudicated	B57
+AT3-1_m1_t1	654,342,663,348	29	B	not adjudicated	B63
+AT3-1_m1_t1	674,347,678,354	22	B	not adjudicated	B67
+AT3-1_m1_t1	603,348,621,358	82	B	not adjudicated	B68
+AT3-1_m1_t1	762,360,772,369	63	B	not adjudicated	B81
+AT3-1_m1_t1	721,365,728,393	62	B	not adjudicated	B89
+AT3-1_m1_t1	764,373,775,388	108	B	not adjudicated	B96
+AT3-1_m1_t1	611,383,622,393	57	B	not adjudicated	B105
+AT3-1_m1_t1	749,390,761,412	82	B	not adjudicated	B118
+AT3-1_m1_t1	772,391,778,399	28	B	not adjudicated	B119
+AT3-1_m1_t1	732,398,787,475	1651	B	not adjudicated	B128
+AT3-1_m1_t1	707,409,757,581	3671	B	not adjudicated	B138
+AT3-1_m1_t1	603,411,613,422	75	B	not adjudicated	B141
+AT3-1_m1_t1	773,412,778,417	20	B	not adjudicated	B146
+AT3-1_m1_t1	775,429,785,444	62	B	not adjudicated	B161
+AT3-1_m1_t1	707,444,710,460	24	B	not adjudicated	B175
+AT3-1_m1_t1	526,468,531,475	27	B	not adjudicated	B194
+AT3-1_m1_t1	743,468,747,476	19	B	not adjudicated	B195
+AT3-1_m1_t1	746,471,788,565	2213	B	not adjudicated	B198
+AT3-1_m1_t1	620,483,628,487	22	B	not adjudicated	B209
+AT3-1_m1_t1	784,485,788,489	12	B	not adjudicated	B214
+AT3-1_m1_t1	603,486,620,503	117	B	not adjudicated	B216
+AT3-1_m1_t1	620,491,626,502	32	B	not adjudicated	B219
+AT3-1_m1_t1	787,511,796,523	58	B	not adjudicated	B231
+AT3-1_m1_t1	790,525,799,534	60	B	not adjudicated	B237
+AT3-1_m1_t1	686,534,709,571	437	B	not adjudicated	B247
+AT3-1_m1_t1	791,536,797,548	42	B	not adjudicated	B248
+AT3-1_m1_t1	547,547,573,576	224	B	not adjudicated	B253
+AT3-1_m1_t1	787,549,802,560	83	B	not adjudicated	B257
+AT3-1_m1_t1	774,563,783,584	94	B	not adjudicated	B261
+AT3-1_m1_t1	691,571,713,587	133	B	not adjudicated	B267
+AT3-1_m1_t1	760,573,764,578	17	B	not adjudicated	B269
+AT3-1_m1_t1	679,577,684,583	18	B	not adjudicated	B270
+AT3-1_m1_t1	740,583,747,605	80	B	not adjudicated	B273
+AT3-1_m1_t1	705,585,713,592	33	B	not adjudicated	B274
+AT3-1_m1_t1	760,587,767,594	36	B	not adjudicated	B277
+AT3-1_m1_t1	697,592,733,618	333	B	not adjudicated	B280
+AT3-1_m2_t1	199,174,801,652	100780	body XOR (A/B)	not adjudicated	D1
+AT3-1_m2_t1	543,321,550,332	38	body XOR (A/B)	not adjudicated	D2
+AT3-1_m2_t1	740,324,771,343	237	body XOR (A/B)	not adjudicated	D7
+AT3-1_m2_t1	753,348,767,359	79	body XOR (A/B)	not adjudicated	D8
+AT3-1_m2_t1	744,370,777,384	211	body XOR (A/B)	not adjudicated	D9
+AT3-1_m2_t1	753,383,778,397	143	body XOR (A/B)	not adjudicated	D10
+AT3-1_m2_t1	758,393,784,406	102	body XOR (A/B)	not adjudicated	D11
+AT3-1_m2_t1	761,404,779,414	83	body XOR (A/B)	not adjudicated	D13
+AT3-1_m2_t1	762,420,782,431	106	body XOR (A/B)	not adjudicated	D15
+AT3-1_m2_t1	778,430,789,438	64	body XOR (A/B)	not adjudicated	D16
+AT3-1_m2_t1	785,517,805,563	390	body XOR (A/B)	not adjudicated	D17
+AT3-1_m2_t1	519,533,575,583	1229	body XOR (A/B)	not adjudicated	D18
+AT3-1_m2_t1	772,553,794,578	126	body XOR (A/B)	not adjudicated	D20
+AT3-1_m2_t1	572,569,629,649	1194	body XOR (A/B)	not adjudicated	D21
+AT3-1_m2_t1	533,577,579,595	353	body XOR (A/B)	not adjudicated	D22
+AT3-1_m2_t1	735,586,759,613	150	body XOR (A/B)	not adjudicated	D24
+AT3-1_m2_t1	510,618,580,641	730	body XOR (A/B)	not adjudicated	D26
+AT3-1_m2_t1	665,645,737,666	528	body XOR (A/B)	not adjudicated	D33
+AT3-1_m2_t1	629,649,663,661	87	body XOR (A/B)	not adjudicated	D35
+AT3-1_m2_t1	497,307,520,312	61	B	not adjudicated	B1
+AT3-1_m2_t1	528,308,541,320	52	B	not adjudicated	B7
+AT3-1_m2_t1	497,313,517,328	80	B	not adjudicated	B13
+AT3-1_m2_t1	693,322,698,328	17	B	not adjudicated	B22
+AT3-1_m2_t1	497,335,511,350	121	B	not adjudicated	B26
+AT3-1_m2_t1	529,335,536,343	34	B	not adjudicated	B27
+AT3-1_m2_t1	697,334,703,343	20	B	not adjudicated	B28
+AT3-1_m2_t1	654,336,658,340	13	B	not adjudicated	B30
+AT3-1_m2_t1	680,345,687,353	20	B	not adjudicated	B34
+AT3-1_m2_t1	618,348,623,356	23	B	not adjudicated	B36
+AT3-1_m2_t1	501,352,510,359	49	B	not adjudicated	B39
+AT3-1_m2_t1	619,361,637,416	261	B	not adjudicated	B50
+AT3-1_m2_t1	497,363,506,373	47	B	not adjudicated	B51
+AT3-1_m2_t1	718,376,724,384	33	B	not adjudicated	B72
+AT3-1_m2_t1	659,379,664,385	20	B	not adjudicated	B74
+AT3-1_m2_t1	680,391,685,395	13	B	not adjudicated	B86
+AT3-1_m2_t1	722,393,732,409	62	B	not adjudicated	B89
+AT3-1_m2_t1	619,400,622,407	17	B	not adjudicated	B97
+AT3-1_m2_t1	608,402,614,407	20	B	not adjudicated	B98
+AT3-1_m2_t1	682,404,776,578	5675	B	not adjudicated	B104
+AT3-1_m2_t1	729,407,743,430	82	B	not adjudicated	B109
+AT3-1_m2_t1	619,417,625,426	33	B	not adjudicated	B113
+AT3-1_m2_t1	732,426,738,438	36	B	not adjudicated	B120
+AT3-1_m2_t1	497,435,503,442	29	B	not adjudicated	B124
+AT3-1_m2_t1	738,439,747,450	59	B	not adjudicated	B128
+AT3-1_m2_t1	707,443,710,455	21	B	not adjudicated	B132
+AT3-1_m2_t1	743,454,750,459	29	B	not adjudicated	B141
+AT3-1_m2_t1	620,461,632,474	78	B	not adjudicated	B142
+AT3-1_m2_t1	575,467,587,478	34	B	not adjudicated	B148
+AT3-1_m2_t1	755,480,769,503	113	B	not adjudicated	B159
+AT3-1_m2_t1	567,484,571,493	21	B	not adjudicated	B161
+AT3-1_m2_t1	767,507,788,560	385	B	not adjudicated	B181
+AT3-1_m2_t1	694,508,703,517	25	B	not adjudicated	B182
+AT3-1_m2_t1	522,521,529,527	15	B	not adjudicated	B187
+AT3-1_m2_t1	634,560,639,566	16	B	not adjudicated	B208
+AT3-1_m2_t1	692,564,718,593	241	B	not adjudicated	B211
+AT3-1_m2_t1	738,573,742,580	23	B	not adjudicated	B212
+AT3-1_m2_t1	679,580,687,586	27	B	not adjudicated	B217
+AT3-1_m2_t1	743,584,751,595	43	B	not adjudicated	B218
+AT3-1_m2_t1	704,587,731,614	321	B	not adjudicated	B219
+AT3-1_m2_t1	722,602,738,616	64	B	not adjudicated	B223
+AT3-1_m2_t1	698,604,702,609	15	B	not adjudicated	B225
+AT3-1_m3_t1	275,208,781,656	78090	body XOR (A/B)	not adjudicated	D1
+AT3-1_m3_t1	707,322,711,329	17	body XOR (A/B)	not adjudicated	D4
+AT3-1_m3_t1	781,363,787,393	34	body XOR (A/B)	not adjudicated	D7
+AT3-1_m3_t1	790,421,796,446	33	body XOR (A/B)	not adjudicated	D14
+AT3-1_m3_t1	799,479,803,499	25	body XOR (A/B)	not adjudicated	D20
+AT3-1_m3_t1	510,537,524,562	200	body XOR (A/B)	not adjudicated	D26
+AT3-1_m3_t1	510,549,614,647	3421	body XOR (A/B)	not adjudicated	D28
+AT3-1_m3_t1	748,599,763,608	31	body XOR (A/B)	not adjudicated	D41
+AT3-1_m3_t1	510,619,527,628	100	body XOR (A/B)	not adjudicated	D48
+AT3-1_m3_t1	511,625,586,644	742	body XOR (A/B)	not adjudicated	D50
+AT3-1_m3_t1	608,631,647,654	296	body XOR (A/B)	not adjudicated	D51
+AT3-1_m3_t1	641,647,656,659	74	body XOR (A/B)	not adjudicated	D54
+AT3-1_m3_t1	710,659,720,666	31	body XOR (A/B)	not adjudicated	D62
+AT3-1_m3_t1	654,660,689,665	47	body XOR (A/B)	not adjudicated	D64
+AT3-1_m3_t1	692,663,709,666	20	body XOR (A/B)	not adjudicated	D65
+AT3-1_m3_t1	716,307,729,320	99	B	not adjudicated	B2
+AT3-1_m3_t1	750,307,772,319	117	B	not adjudicated	B4
+AT3-1_m3_t1	739,308,746,316	36	B	not adjudicated	B5
+AT3-1_m3_t1	751,315,757,323	26	B	not adjudicated	B15
+AT3-1_m3_t1	758,326,772,349	184	B	not adjudicated	B28
+AT3-1_m3_t1	664,336,673,352	51	B	not adjudicated	B42
+AT3-1_m3_t1	707,345,711,351	17	B	not adjudicated	B48
+AT3-1_m3_t1	764,349,776,361	75	B	not adjudicated	B51
+AT3-1_m3_t1	679,352,687,364	44	B	not adjudicated	B54
+AT3-1_m3_t1	649,354,653,359	14	B	not adjudicated	B55
+AT3-1_m3_t1	650,362,656,368	23	B	not adjudicated	B63
+AT3-1_m3_t1	765,362,782,404	249	B	not adjudicated	B64
+AT3-1_m3_t1	661,365,665,372	20	B	not adjudicated	B65
+AT3-1_m3_t1	720,376,724,385	21	B	not adjudicated	B83
+AT3-1_m3_t1	602,383,614,390	46	B	not adjudicated	B89
+AT3-1_m3_t1	609,401,618,409	31	B	not adjudicated	B103
+AT3-1_m3_t1	779,401,784,408	29	B	not adjudicated	B107
+AT3-1_m3_t1	566,407,573,419	31	B	not adjudicated	B115
+AT3-1_m3_t1	726,406,730,413	15	B	not adjudicated	B118
+AT3-1_m3_t1	719,409,724,418	22	B	not adjudicated	B122
+AT3-1_m3_t1	732,409,800,565	3940	B	not adjudicated	B124
+AT3-1_m3_t1	756,415,765,422	26	B	not adjudicated	B131
+AT3-1_m3_t1	719,418,731,436	136	B	not adjudicated	B136
+AT3-1_m3_t1	777,423,789,435	66	B	not adjudicated	B143
+AT3-1_m3_t1	540,426,570,431	58	B	not adjudicated	B147
+AT3-1_m3_t1	707,437,758,584	3638	B	not adjudicated	B157
+AT3-1_m3_t1	783,436,792,456	52	B	not adjudicated	B158
+AT3-1_m3_t1	779,452,791,468	64	B	not adjudicated	B168
+AT3-1_m3_t1	497,469,508,480	22	B	not adjudicated	B180
+AT3-1_m3_t1	516,472,523,480	25	B	not adjudicated	B181
+AT3-1_m3_t1	788,473,794,478	20	B	not adjudicated	B182
+AT3-1_m3_t1	605,485,611,491	21	B	not adjudicated	B188
+AT3-1_m3_t1	589,491,598,504	34	B	not adjudicated	B191
+AT3-1_m3_t1	514,493,518,498	13	B	not adjudicated	B194
+AT3-1_m3_t1	790,513,803,548	249	B	not adjudicated	B204
+AT3-1_m3_t1	557,527,561,533	14	B	not adjudicated	B210
+AT3-1_m3_t1	634,536,638,541	13	B	not adjudicated	B219
+AT3-1_m3_t1	685,543,709,571	425	B	not adjudicated	B223
+AT3-1_m3_t1	802,545,806,550	18	B	not adjudicated	B224
+AT3-1_m3_t1	542,547,572,579	279	B	not adjudicated	B225
+AT3-1_m3_t1	801,552,806,559	26	B	not adjudicated	B228
+AT3-1_m3_t1	771,562,784,583	102	B	not adjudicated	B233
+AT3-1_m3_t1	792,565,797,569	12	B	not adjudicated	B236
+AT3-1_m3_t1	692,570,712,589	149	B	not adjudicated	B239
+AT3-1_m3_t1	678,578,684,583	19	B	not adjudicated	B242
+AT3-1_m3_t1	740,582,746,602	61	B	not adjudicated	B244
+AT3-1_m3_t1	710,584,716,590	31	B	not adjudicated	B245
+AT3-1_m3_t1	753,586,758,589	11	B	not adjudicated	B246
+AT3-1_m3_t1	760,586,768,595	53	B	not adjudicated	B247
+AT3-1_m3_t1	729,591,736,596	18	B	not adjudicated	B249
+AT3-1_m3_t1	698,592,731,617	311	B	not adjudicated	B251
+AT3-1_m3_t1	724,640,729,643	12	B	not adjudicated	B273
+AT3-1_m4_t1	279,230,851,652	78385	body XOR (A/B)	not adjudicated	D1
+AT3-1_m4_t1	849,331,873,455	413	body XOR (A/B)	not adjudicated	D10
+AT3-1_m4_t1	511,429,516,434	16	body XOR (A/B)	not adjudicated	D11
+AT3-1_m4_t1	860,457,869,496	71	body XOR (A/B)	not adjudicated	D13
+AT3-1_m4_t1	512,461,541,483	231	body XOR (A/B)	not adjudicated	D14
+AT3-1_m4_t1	512,476,517,482	20	body XOR (A/B)	not adjudicated	D16
+AT3-1_m4_t1	727,524,854,657	863	body XOR (A/B)	not adjudicated	D20
+AT3-1_m4_t1	550,539,626,647	3800	body XOR (A/B)	not adjudicated	D21
+AT3-1_m4_t1	510,616,528,629	155	body XOR (A/B)	not adjudicated	D23
+AT3-1_m4_t1	510,629,570,641	447	body XOR (A/B)	not adjudicated	D24
+AT3-1_m4_t1	585,641,638,657	208	body XOR (A/B)	not adjudicated	D25
+AT3-1_m4_t1	641,656,671,665	41	body XOR (A/B)	not adjudicated	D28
+AT3-1_m4_t1	675,660,720,666	96	body XOR (A/B)	not adjudicated	D31
+AT3-1_m4_t1	735,307,740,311	17	B	not adjudicated	B4
+AT3-1_m4_t1	723,307,770,332	397	B	not adjudicated	B5
+AT3-1_m4_t1	766,307,794,320	192	B	not adjudicated	B6
+AT3-1_m4_t1	794,307,823,320	195	B	not adjudicated	B7
+AT3-1_m4_t1	830,309,838,320	56	B	not adjudicated	B11
+AT3-1_m4_t1	726,312,731,319	26	B	not adjudicated	B17
+AT3-1_m4_t1	820,315,827,320	22	B	not adjudicated	B19
+AT3-1_m4_t1	728,333,758,359	271	B	not adjudicated	B33
+AT3-1_m4_t1	610,335,626,368	194	B	not adjudicated	B36
+AT3-1_m4_t1	718,334,728,348	124	B	not adjudicated	B37
+AT3-1_m4_t1	841,337,849,348	33	B	not adjudicated	B44
+AT3-1_m4_t1	788,339,811,377	242	B	not adjudicated	B47
+AT3-1_m4_t1	689,340,692,345	12	B	not adjudicated	B48
+AT3-1_m4_t1	769,340,777,348	21	B	not adjudicated	B50
+AT3-1_m4_t1	844,348,857,367	117	B	not adjudicated	B59
+AT3-1_m4_t1	759,350,803,433	1505	B	not adjudicated	B63
+AT3-1_m4_t1	725,358,762,392	494	B	not adjudicated	B70
+AT3-1_m4_t1	602,363,637,409	382	B	not adjudicated	B73
+AT3-1_m4_t1	621,368,637,384	113	B	not adjudicated	B77
+AT3-1_m4_t1	852,370,864,428	220	B	not adjudicated	B80
+AT3-1_m4_t1	654,379,663,386	30	B	not adjudicated	B87
+AT3-1_m4_t1	718,380,725,385	25	B	not adjudicated	B88
+AT3-1_m4_t1	625,385,633,390	22	B	not adjudicated	B94
+AT3-1_m4_t1	736,395,749,406	47	B	not adjudicated	B108
+AT3-1_m4_t1	641,396,653,405	46	B	not adjudicated	B111
+AT3-1_m4_t1	737,397,773,457	722	B	not adjudicated	B112
+AT3-1_m4_t1	718,403,722,412	21	B	not adjudicated	B117
+AT3-1_m4_t1	820,405,823,412	17	B	not adjudicated	B119
+AT3-1_m4_t1	860,404,865,413	28	B	not adjudicated	B121
+AT3-1_m4_t1	864,404,868,423	24	B	not adjudicated	B122
+AT3-1_m4_t1	721,410,733,423	67	B	not adjudicated	B125
+AT3-1_m4_t1	564,414,571,420	22	B	not adjudicated	B128
+AT3-1_m4_t1	797,415,800,419	11	B	not adjudicated	B129
+AT3-1_m4_t1	825,419,830,431	47	B	not adjudicated	B136
+AT3-1_m4_t1	724,424,734,453	143	B	not adjudicated	B142
+AT3-1_m4_t1	805,424,854,569	2635	B	not adjudicated	B144
+AT3-1_m4_t1	542,426,562,432	55	B	not adjudicated	B147
+AT3-1_m4_t1	860,426,868,435	24	B	not adjudicated	B151
+AT3-1_m4_t1	738,434,746,439	33	B	not adjudicated	B162
+AT3-1_m4_t1	777,443,782,470	47	B	not adjudicated	B169
+AT3-1_m4_t1	857,444,864,455	36	B	not adjudicated	B173
+AT3-1_m4_t1	760,450,824,580	3327	B	not adjudicated	B175
+AT3-1_m4_t1	714,460,773,581	1725	B	not adjudicated	B183
+AT3-1_m4_t1	639,468,651,481	65	B	not adjudicated	B193
+AT3-1_m4_t1	742,471,755,489	166	B	not adjudicated	B195
+AT3-1_m4_t1	613,475,638,505	245	B	not adjudicated	B200
+AT3-1_m4_t1	854,475,858,481	16	B	not adjudicated	B201
+AT3-1_m4_t1	761,476,771,491	55	B	not adjudicated	B202
+AT3-1_m4_t1	851,487,855,493	15	B	not adjudicated	B211
+AT3-1_m4_t1	741,490,757,507	119	B	not adjudicated	B215
+AT3-1_m4_t1	608,500,615,510	28	B	not adjudicated	B220
+AT3-1_m4_t1	514,505,525,514	49	B	not adjudicated	B225
+AT3-1_m4_t1	845,507,852,517	30	B	not adjudicated	B227
+AT3-1_m4_t1	730,515,740,523	46	B	not adjudicated	B232
+AT3-1_m4_t1	549,529,555,535	21	B	not adjudicated	B234
+AT3-1_m4_t1	832,534,842,546	43	B	not adjudicated	B238
+AT3-1_m4_t1	644,539,651,543	17	B	not adjudicated	B239
+AT3-1_m4_t1	681,549,691,562	54	B	not adjudicated	B246
+AT3-1_m4_t1	663,550,667,554	11	B	not adjudicated	B250
+AT3-1_m4_t1	538,552,573,587	358	B	not adjudicated	B251
+AT3-1_m4_t1	571,555,578,570	43	B	not adjudicated	B254
+AT3-1_m4_t1	797,566,802,572	24	B	not adjudicated	B257
+AT3-1_m4_t1	704,568,718,591	96	B	not adjudicated	B258
+AT3-1_m4_t1	788,576,795,582	23	B	not adjudicated	B261
+AT3-1_m4_t1	766,580,779,602	91	B	not adjudicated	B263
+AT3-1_m4_t1	725,584,738,590	57	B	not adjudicated	B264
+AT3-1_m4_t1	724,592,731,604	26	B	not adjudicated	B269
+AT3-1_m4_t1	698,595,702,606	20	B	not adjudicated	B271
+AT3-1_m4_t1	705,596,716,602	32	B	not adjudicated	B272
+AT3-1_m4_t1	717,600,748,626	303	B	not adjudicated	B275
+AT3-1_m4_t1	707,603,712,608	18	B	not adjudicated	B276
+AT3-1_m5_t1	223,223,902,666	112024	body XOR (A/B)	not adjudicated	D1
+AT3-1_m5_t1	902,322,905,452	142	body XOR (A/B)	not adjudicated	D9
+AT3-1_m5_t1	512,429,517,434	18	body XOR (A/B)	not adjudicated	D13
+AT3-1_m5_t1	900,468,910,505	83	body XOR (A/B)	not adjudicated	D15
+AT3-1_m5_t1	867,555,902,587	145	body XOR (A/B)	not adjudicated	D24
+AT3-1_m5_t1	608,307,615,320	59	B	not adjudicated	B2
+AT3-1_m5_t1	646,307,653,310	16	B	not adjudicated	B4
+AT3-1_m5_t1	729,307,735,312	18	B	not adjudicated	B8
+AT3-1_m5_t1	742,307,765,326	168	B	not adjudicated	B9
+AT3-1_m5_t1	813,307,832,321	198	B	not adjudicated	B12
+AT3-1_m5_t1	837,307,842,313	27	B	not adjudicated	B13
+AT3-1_m5_t1	847,307,854,318	50	B	not adjudicated	B14
+AT3-1_m5_t1	865,307,876,316	43	B	not adjudicated	B15
+AT3-1_m5_t1	792,309,810,321	135	B	not adjudicated	B17
+AT3-1_m5_t1	856,309,861,320	43	B	not adjudicated	B18
+AT3-1_m5_t1	892,310,900,318	39	B	not adjudicated	B21
+AT3-1_m5_t1	778,314,786,320	24	B	not adjudicated	B31
+AT3-1_m5_t1	878,316,882,320	15	B	not adjudicated	B32
+AT3-1_m5_t1	738,320,746,328	35	B	not adjudicated	B35
+AT3-1_m5_t1	753,325,760,332	32	B	not adjudicated	B46
+AT3-1_m5_t1	732,330,748,376	272	B	not adjudicated	B56
+AT3-1_m5_t1	756,331,765,352	88	B	not adjudicated	B57
+AT3-1_m5_t1	751,334,758,342	38	B	not adjudicated	B64
+AT3-1_m5_t1	798,334,804,340	24	B	not adjudicated	B65
+AT3-1_m5_t1	858,335,862,347	40	B	not adjudicated	B66
+AT3-1_m5_t1	692,337,705,349	80	B	not adjudicated	B68
+AT3-1_m5_t1	706,340,713,349	31	B	not adjudicated	B73
+AT3-1_m5_t1	624,346,630,355	29	B	not adjudicated	B84
+AT3-1_m5_t1	813,349,816,372	40	B	not adjudicated	B90
+AT3-1_m5_t1	855,348,858,362	31	B	not adjudicated	B91
+AT3-1_m5_t1	749,352,754,357	20	B	not adjudicated	B95
+AT3-1_m5_t1	772,352,794,363	82	B	not adjudicated	B96
+AT3-1_m5_t1	626,355,637,363	37	B	not adjudicated	B101
+AT3-1_m5_t1	871,365,878,381	45	B	not adjudicated	B121
+AT3-1_m5_t1	619,367,623,378	22	B	not adjudicated	B124
+AT3-1_m5_t1	856,367,858,382	28	B	not adjudicated	B127
+AT3-1_m5_t1	772,368,786,379	79	B	not adjudicated	B128
+AT3-1_m5_t1	840,369,845,377	20	B	not adjudicated	B131
+AT3-1_m5_t1	848,368,853,371	11	B	not adjudicated	B132
+AT3-1_m5_t1	652,372,668,384	72	B	not adjudicated	B143
+AT3-1_m5_t1	831,375,838,388	37	B	not adjudicated	B149
+AT3-1_m5_t1	741,380,747,389	27	B	not adjudicated	B155
+AT3-1_m5_t1	772,383,794,394	87	B	not adjudicated	B158
+AT3-1_m5_t1	877,382,900,415	214	B	not adjudicated	B160
+AT3-1_m5_t1	649,390,656,396	24	B	not adjudicated	B170
+AT3-1_m5_t1	824,390,830,400	32	B	not adjudicated	B171
+AT3-1_m5_t1	811,392,889,574	7544	B	not adjudicated	B175
+AT3-1_m5_t1	772,395,777,408	33	B	not adjudicated	B177
+AT3-1_m5_t1	782,401,796,414	63	B	not adjudicated	B190
+AT3-1_m5_t1	818,403,829,414	45	B	not adjudicated	B195
+AT3-1_m5_t1	837,402,846,408	25	B	not adjudicated	B196
+AT3-1_m5_t1	894,408,901,422	47	B	not adjudicated	B203
+AT3-1_m5_t1	813,413,818,425	23	B	not adjudicated	B208
+AT3-1_m5_t1	772,421,779,451	121	B	not adjudicated	B215
+AT3-1_m5_t1	895,421,901,432	22	B	not adjudicated	B216
+AT3-1_m5_t1	603,422,615,428	39	B	not adjudicated	B218
+AT3-1_m5_t1	585,425,591,430	16	B	not adjudicated	B221
+AT3-1_m5_t1	554,426,571,431	52	B	not adjudicated	B223
+AT3-1_m5_t1	580,428,584,431	10	B	not adjudicated	B225
+AT3-1_m5_t1	780,429,793,450	173	B	not adjudicated	B228
+AT3-1_m5_t1	801,432,808,443	34	B	not adjudicated	B236
+AT3-1_m5_t1	892,432,898,448	41	B	not adjudicated	B237
+AT3-1_m5_t1	794,450,800,460	23	B	not adjudicated	B246
+AT3-1_m5_t1	772,453,777,460	24	B	not adjudicated	B248
+AT3-1_m5_t1	794,454,804,466	21	B	not adjudicated	B250
+AT3-1_m5_t1	890,454,898,464	42	B	not adjudicated	B251
+AT3-1_m5_t1	780,458,786,464	24	B	not adjudicated	B253
+AT3-1_m5_t1	802,459,811,472	96	B	not adjudicated	B254
+AT3-1_m5_t1	789,461,792,467	14	B	not adjudicated	B256
+AT3-1_m5_t1	891,468,898,481	46	B	not adjudicated	B262
+AT3-1_m5_t1	516,470,528,477	35	B	not adjudicated	B263
+AT3-1_m5_t1	839,474,844,479	15	B	not adjudicated	B264
+AT3-1_m5_t1	546,476,553,487	31	B	not adjudicated	B265
+AT3-1_m5_t1	777,476,797,486	84	B	not adjudicated	B266
+AT3-1_m5_t1	632,479,637,487	22	B	not adjudicated	B268
+AT3-1_m5_t1	797,482,809,491	49	B	not adjudicated	B273
+AT3-1_m5_t1	890,485,897,496	37	B	not adjudicated	B276
+AT3-1_m5_t1	891,499,897,505	24	B	not adjudicated	B289
+AT3-1_m5_t1	720,501,730,511	32	B	not adjudicated	B291
+AT3-1_m5_t1	799,500,808,507	38	B	not adjudicated	B293
+AT3-1_m5_t1	557,508,566,520	49	B	not adjudicated	B298
+AT3-1_m5_t1	772,509,781,519	50	B	not adjudicated	B299
+AT3-1_m5_t1	799,508,810,519	81	B	not adjudicated	B300
+AT3-1_m5_t1	890,513,896,522	33	B	not adjudicated	B303
+AT3-1_m5_t1	711,514,721,531	58	B	not adjudicated	B305
+AT3-1_m5_t1	785,514,795,520	40	B	not adjudicated	B306
+AT3-1_m5_t1	537,522,551,537	70	B	not adjudicated	B311
+AT3-1_m5_t1	780,522,800,536	105	B	not adjudicated	B313
+AT3-1_m5_t1	513,526,521,536	32	B	not adjudicated	B315
+AT3-1_m5_t1	769,528,809,574	652	B	not adjudicated	B318
+AT3-1_m5_t1	686,533,718,548	83	B	not adjudicated	B321
+AT3-1_m5_t1	504,535,510,547	39	B	not adjudicated	B322
+AT3-1_m5_t1	882,545,892,554	57	B	not adjudicated	B327
+AT3-1_m5_t1	691,547,732,566	267	B	not adjudicated	B329
+AT3-1_m5_t1	694,561,705,568	31	B	not adjudicated	B337
+AT3-1_m5_t1	683,562,692,571	26	B	not adjudicated	B338
+AT3-1_m5_t1	771,575,777,580	19	B	not adjudicated	B342
+AT3-1_m5_t1	786,575,798,584	56	B	not adjudicated	B343
+AT3-1_m5_t1	830,578,835,588	24	B	not adjudicated	B348
+AT3-1_m5_t1	688,582,709,594	53	B	not adjudicated	B349
+AT3-1_m5_t1	802,584,808,590	30	B	not adjudicated	B353
+AT3-1_m5_t1	819,584,826,589	23	B	not adjudicated	B354
+AT3-1_m5_t1	788,590,813,620	263	B	not adjudicated	B358
+AT3-1_m5_t1	829,590,836,602	42	B	not adjudicated	B359
+AT3-1_m5_t1	723,594,732,598	26	B	not adjudicated	B360
+AT3-1_m5_t1	819,594,826,598	21	B	not adjudicated	B361
+AT3-1_m5_t1	702,599,722,613	102	B	not adjudicated	B363
+AT3-1_m5_t1	767,598,778,606	44	B	not adjudicated	B364
+AT3-1_m5_t1	728,607,740,615	43	B	not adjudicated	B366
+AT3-1_m5_t1	766,607,774,627	77	B	not adjudicated	B367
+AT3-1_m5_t1	778,607,784,612	26	B	not adjudicated	B368
+AT3-1_m5_t1	748,614,759,619	29	B	not adjudicated	B375
+AT3-1_m5_t1	737,617,747,622	34	B	not adjudicated	B377
+AT3-1_m5_t1	778,624,782,627	12	B	not adjudicated	B380
+AT3-1_m5_t1	727,626,739,639	47	B	not adjudicated	B383
+AT3-1_m6_t1	258,274,916,652	59418	body XOR (A/B)	not adjudicated	D1
+AT3-1_m6_t1	916,336,920,392	77	body XOR (A/B)	not adjudicated	D11
+AT3-1_m6_t1	1088,405,1117,423	203	body XOR (A/B)	not adjudicated	D15
+AT3-1_m6_t1	512,421,517,424	12	body XOR (A/B)	not adjudicated	D19
+AT3-1_m6_t1	1015,444,1051,455	163	body XOR (A/B)	not adjudicated	D25
+AT3-1_m6_t1	1058,449,1072,461	89	body XOR (A/B)	not adjudicated	D26
+AT3-1_m6_t1	908,470,914,492	33	body XOR (A/B)	not adjudicated	D30
+AT3-1_m6_t1	916,507,939,524	180	body XOR (A/B)	not adjudicated	D33
+AT3-1_m6_t1	507,531,682,663	8118	body XOR (A/B)	not adjudicated	D37
+AT3-1_m6_t1	990,534,1003,546	77	body XOR (A/B)	not adjudicated	D39
+AT3-1_m6_t1	990,559,1012,566	80	body XOR (A/B)	not adjudicated	D45
+AT3-1_m6_t1	1198,561,1214,575	109	body XOR (A/B)	not adjudicated	D46
+AT3-1_m6_t1	892,564,902,574	46	body XOR (A/B)	not adjudicated	D47
+AT3-1_m6_t1	1058,576,1071,593	103	body XOR (A/B)	not adjudicated	D49
+AT3-1_m6_t1	683,584,890,670	2215	body XOR (A/B)	not adjudicated	D51
+AT3-1_m6_t1	909,594,937,602	109	body XOR (A/B)	not adjudicated	D52
+AT3-1_m6_t1	940,604,956,612	89	body XOR (A/B)	not adjudicated	D54
+AT3-1_m6_t1	910,608,934,618	114	body XOR (A/B)	not adjudicated	D55
+AT3-1_m6_t1	510,616,528,629	161	body XOR (A/B)	not adjudicated	D56
+AT3-1_m6_t1	510,633,576,649	616	body XOR (A/B)	not adjudicated	D57
+AT3-1_m6_t1	951,645,970,654	65	body XOR (A/B)	not adjudicated	D58
+AT3-1_m6_t1	1140,672,1168,681	96	body XOR (A/B)	not adjudicated	D59
+AT3-1_m6_t1	1115,684,1136,696	73	body XOR (A/B)	not adjudicated	D60
+AT3-1_m6_t1	1116,692,1145,706	159	body XOR (A/B)	not adjudicated	D61
+AT3-1_m6_t1	675,307,687,313	32	B	not adjudicated	B3
+AT3-1_m6_t1	731,307,743,316	47	B	not adjudicated	B4
+AT3-1_m6_t1	745,307,755,320	61	B	not adjudicated	B6
+AT3-1_m6_t1	751,307,779,320	163	B	not adjudicated	B7
+AT3-1_m6_t1	796,307,805,321	81	B	not adjudicated	B10
+AT3-1_m6_t1	831,307,854,320	98	B	not adjudicated	B11
+AT3-1_m6_t1	864,307,880,320	112	B	not adjudicated	B12
+AT3-1_m6_t1	888,307,896,315	38	B	not adjudicated	B14
+AT3-1_m6_t1	853,309,864,320	66	B	not adjudicated	B17
+AT3-1_m6_t1	898,308,908,320	64	B	not adjudicated	B18
+AT3-1_m6_t1	812,311,836,320	87	B	not adjudicated	B25
+AT3-1_m6_t1	909,311,914,320	36	B	not adjudicated	B27
+AT3-1_m6_t1	643,313,648,320	23	B	not adjudicated	B29
+AT3-1_m6_t1	633,314,637,318	13	B	not adjudicated	B33
+AT3-1_m6_t1	570,317,574,320	10	B	not adjudicated	B39
+AT3-1_m6_t1	736,321,751,334	53	B	not adjudicated	B49
+AT3-1_m6_t1	655,322,665,341	118	B	not adjudicated	B51
+AT3-1_m6_t1	799,322,814,332	47	B	not adjudicated	B54
+AT3-1_m6_t1	776,325,787,333	41	B	not adjudicated	B56
+AT3-1_m6_t1	886,327,902,354	270	B	not adjudicated	B64
+AT3-1_m6_t1	716,328,726,334	25	B	not adjudicated	B68
+AT3-1_m6_t1	904,328,912,346	87	B	not adjudicated	B70
+AT3-1_m6_t1	632,330,637,338	23	B	not adjudicated	B71
+AT3-1_m6_t1	867,335,881,364	156	B	not adjudicated	B88
+AT3-1_m6_t1	717,338,737,354	124	B	not adjudicated	B92
+AT3-1_m6_t1	856,339,864,361	120	B	not adjudicated	B94
+AT3-1_m6_t1	810,341,815,346	16	B	not adjudicated	B95
+AT3-1_m6_t1	668,343,674,350	28	B	not adjudicated	B97
+AT3-1_m6_t1	740,346,749,354	50	B	not adjudicated	B106
+AT3-1_m6_t1	762,347,768,353	28	B	not adjudicated	B107
+AT3-1_m6_t1	846,346,852,360	64	B	not adjudicated	B110
+AT3-1_m6_t1	818,348,853,444	1620	B	not adjudicated	B112
+AT3-1_m6_t1	654,350,666,362	82	B	not adjudicated	B114
+AT3-1_m6_t1	800,350,806,357	21	B	not adjudicated	B116
+AT3-1_m6_t1	877,350,882,361	33	B	not adjudicated	B117
+AT3-1_m6_t1	779,353,792,363	80	B	not adjudicated	B120
+AT3-1_m6_t1	641,354,647,360	24	B	not adjudicated	B121
+AT3-1_m6_t1	906,356,913,363	28	B	not adjudicated	B126
+AT3-1_m6_t1	668,358,674,368	32	B	not adjudicated	B130
+AT3-1_m6_t1	718,361,770,409	451	B	not adjudicated	B133
+AT3-1_m6_t1	800,361,818,378	181	B	not adjudicated	B134
+AT3-1_m6_t1	892,360,896,367	19	B	not adjudicated	B136
+AT3-1_m6_t1	868,362,913,418	834	B	not adjudicated	B138
+AT3-1_m6_t1	632,367,637,373	23	B	not adjudicated	B139
+AT3-1_m6_t1	860,367,865,374	28	B	not adjudicated	B141
+AT3-1_m6_t1	905,367,915,395	123	B	not adjudicated	B144
+AT3-1_m6_t1	658,370,671,380	51	B	not adjudicated	B145
+AT3-1_m6_t1	650,373,656,378	21	B	not adjudicated	B148
+AT3-1_m6_t1	797,377,801,382	13	B	not adjudicated	B152
+AT3-1_m6_t1	764,378,775,391	79	B	not adjudicated	B154
+AT3-1_m6_t1	858,383,865,394	53	B	not adjudicated	B157
+AT3-1_m6_t1	623,385,632,392	39	B	not adjudicated	B158
+AT3-1_m6_t1	805,384,812,391	28	B	not adjudicated	B160
+AT3-1_m6_t1	849,384,858,411	111	B	not adjudicated	B161
+AT3-1_m6_t1	788,391,803,397	64	B	not adjudicated	B168
+AT3-1_m6_t1	865,391,869,429	95	B	not adjudicated	B169
+AT3-1_m6_t1	689,394,710,423	106	B	not adjudicated	B172
+AT3-1_m6_t1	608,397,618,408	44	B	not adjudicated	B175
+AT3-1_m6_t1	806,396,818,408	85	B	not adjudicated	B176
+AT3-1_m6_t1	678,398,705,439	229	B	not adjudicated	B179
+AT3-1_m6_t1	620,402,637,408	42	B	not adjudicated	B185
+AT3-1_m6_t1	781,406,790,414	53	B	not adjudicated	B190
+AT3-1_m6_t1	630,411,638,417	34	B	not adjudicated	B193
+AT3-1_m6_t1	778,410,818,445	439	B	not adjudicated	B194
+AT3-1_m6_t1	607,413,613,419	26	B	not adjudicated	B196
+AT3-1_m6_t1	669,413,675,423	43	B	not adjudicated	B197
+AT3-1_m6_t1	886,415,900,435	94	B	not adjudicated	B202
+AT3-1_m6_t1	718,418,745,430	158	B	not adjudicated	B205
+AT3-1_m6_t1	848,421,904,563	3257	B	not adjudicated	B209
+AT3-1_m6_t1	904,421,910,431	20	B	not adjudicated	B210
+AT3-1_m6_t1	673,427,679,443	45	B	not adjudicated	B214
+AT3-1_m6_t1	802,432,816,446	96	B	not adjudicated	B223
+AT3-1_m6_t1	718,434,731,440	54	B	not adjudicated	B224
+AT3-1_m6_t1	902,435,912,470	164	B	not adjudicated	B226
+AT3-1_m6_t1	828,438,835,447	22	B	not adjudicated	B231
+AT3-1_m6_t1	789,440,863,609	4630	B	not adjudicated	B235
+AT3-1_m6_t1	681,442,704,455	133	B	not adjudicated	B237
+AT3-1_m6_t1	727,444,732,449	19	B	not adjudicated	B239
+AT3-1_m6_t1	640,447,650,464	77	B	not adjudicated	B242
+AT3-1_m6_t1	718,446,726,453	36	B	not adjudicated	B245
+AT3-1_m6_t1	609,448,616,454	28	B	not adjudicated	B247
+AT3-1_m6_t1	626,449,638,464	72	B	not adjudicated	B249
+AT3-1_m6_t1	617,451,623,456	19	B	not adjudicated	B251
+AT3-1_m6_t1	775,450,780,461	34	B	not adjudicated	B254
+AT3-1_m6_t1	784,453,798,466	92	B	not adjudicated	B255
+AT3-1_m6_t1	800,452,811,464	52	B	not adjudicated	B256
+AT3-1_m6_t1	606,460,618,466	26	B	not adjudicated	B265
+AT3-1_m6_t1	616,467,633,473	40	B	not adjudicated	B273
+AT3-1_m6_t1	658,466,662,469	10	B	not adjudicated	B275
+AT3-1_m6_t1	803,467,810,475	42	B	not adjudicated	B276
+AT3-1_m6_t1	608,468,615,472	18	B	not adjudicated	B278
+AT3-1_m6_t1	897,475,904,490	58	B	not adjudicated	B286
+AT3-1_m6_t1	540,478,547,488	40	B	not adjudicated	B288
+AT3-1_m6_t1	780,479,792,496	122	B	not adjudicated	B289
+AT3-1_m6_t1	535,485,541,493	24	B	not adjudicated	B296
+AT3-1_m6_t1	798,485,806,495	47	B	not adjudicated	B297
+AT3-1_m6_t1	621,490,626,498	32	B	not adjudicated	B301
+AT3-1_m6_t1	900,490,906,498	27	B	not adjudicated	B302
+AT3-1_m6_t1	668,493,678,505	44	B	not adjudicated	B304
+AT3-1_m6_t1	895,492,899,502	24	B	not adjudicated	B309
+AT3-1_m6_t1	770,494,774,502	20	B	not adjudicated	B314
+AT3-1_m6_t1	792,496,805,504	38	B	not adjudicated	B317
+AT3-1_m6_t1	552,498,555,502	10	B	not adjudicated	B320
+AT3-1_m6_t1	779,503,790,515	82	B	not adjudicated	B325
+AT3-1_m6_t1	739,504,745,518	48	B	not adjudicated	B329
+AT3-1_m6_t1	768,504,776,515	50	B	not adjudicated	B330
+AT3-1_m6_t1	796,506,808,526	124	B	not adjudicated	B336
+AT3-1_m6_t1	514,508,523,515	26	B	not adjudicated	B337
+AT3-1_m6_t1	715,508,734,523	119	B	not adjudicated	B341
+AT3-1_m6_t1	892,510,901,520	34	B	not adjudicated	B344
+AT3-1_m6_t1	538,512,545,516	19	B	not adjudicated	B345
+AT3-1_m6_t1	763,516,769,538	59	B	not adjudicated	B347
+AT3-1_m6_t1	772,519,799,536	211	B	not adjudicated	B349
+AT3-1_m6_t1	523,520,532,532	44	B	not adjudicated	B350
+AT3-1_m6_t1	745,521,751,525	16	B	not adjudicated	B351
+AT3-1_m6_t1	536,526,543,536	24	B	not adjudicated	B355
+AT3-1_m6_t1	756,528,804,571	523	B	not adjudicated	B358
+AT3-1_m6_t1	884,533,892,558	82	B	not adjudicated	B361
+AT3-1_m6_t1	699,536,735,557	203	B	not adjudicated	B368
+AT3-1_m6_t1	548,546,581,587	543	B	not adjudicated	B371
+AT3-1_m6_t1	685,547,713,577	194	B	not adjudicated	B372
+AT3-1_m6_t1	702,555,710,566	44	B	not adjudicated	B378
+AT3-1_m6_t1	538,560,549,572	45	B	not adjudicated	B379
+AT3-1_m6_t1	775,561,784,566	21	B	not adjudicated	B382
+AT3-1_m6_t1	715,563,720,572	30	B	not adjudicated	B383
+AT3-1_m6_t1	766,563,771,568	17	B	not adjudicated	B384
+AT3-1_m6_t1	772,571,778,581	33	B	not adjudicated	B391
+AT3-1_m6_t1	783,570,793,579	43	B	not adjudicated	B392
+AT3-1_m6_t1	679,579,683,584	13	B	not adjudicated	B399
+AT3-1_m6_t1	767,582,776,592	59	B	not adjudicated	B404
+AT3-1_m6_t1	698,586,701,591	11	B	not adjudicated	B412
+AT3-1_m6_t1	778,586,784,589	16	B	not adjudicated	B413
+AT3-1_m6_t1	742,591,789,637	449	B	not adjudicated	B416
+AT3-1_m6_t1	848,591,856,608	88	B	not adjudicated	B417
+AT3-1_m6_t1	833,593,846,599	42	B	not adjudicated	B419
+AT3-1_m6_t1	697,602,722,616	109	B	not adjudicated	B425
+AT3-1_m6_t1	808,603,814,610	25	B	not adjudicated	B428
+AT3-1_m6_t1	822,604,828,610	22	B	not adjudicated	B429
+AT3-1_m6_t1	754,607,760,614	24	B	not adjudicated	B431
+AT3-1_m6_t1	715,620,726,625	25	B	not adjudicated	B439
+AT3-1_m6_t1	776,623,784,628	32	B	not adjudicated	B441
+AT3-1_m6_t1	729,630,738,640	53	B	not adjudicated	B446
+AT3-1_m6_t1	722,648,730,652	28	B	not adjudicated	B457
+AT23-5_m3_t1	424,129,592,333	13315	body XOR (A/B)	not adjudicated	D1
+AT23-5_m3_t1	384,201,388,204	11	body XOR (A/B)	not adjudicated	D2
+AT23-5_m3_t1	401,200,409,206	30	body XOR (A/B)	not adjudicated	D3
+AT23-5_m3_t1	673,200,681,204	25	body XOR (A/B)	not adjudicated	D5
+AT23-5_m3_t1	735,201,742,205	22	body XOR (A/B)	not adjudicated	D8
+AT23-5_m3_t1	752,200,758,205	21	body XOR (A/B)	not adjudicated	D9
+AT23-5_m3_t1	759,200,764,204	14	body XOR (A/B)	not adjudicated	D10
+AT23-5_m3_t1	766,200,770,204	11	body XOR (A/B)	not adjudicated	D11
+AT23-5_m3_t1	799,201,832,221	186	body XOR (A/B)	not adjudicated	D13
+AT23-5_m3_t1	653,202,659,206	16	body XOR (A/B)	not adjudicated	D18
+AT23-5_m3_t1	776,204,782,210	24	body XOR (A/B)	not adjudicated	D27
+AT23-5_m3_t1	374,207,380,212	19	body XOR (A/B)	not adjudicated	D31
+AT23-5_m3_t1	659,207,664,211	12	body XOR (A/B)	not adjudicated	D32
+AT23-5_m3_t1	733,207,738,212	13	body XOR (A/B)	not adjudicated	D35
+AT23-5_m3_t1	350,209,359,215	29	body XOR (A/B)	not adjudicated	D38
+AT23-5_m3_t1	388,211,396,217	25	body XOR (A/B)	not adjudicated	D42
+AT23-5_m3_t1	664,210,669,214	16	body XOR (A/B)	not adjudicated	D43
+AT23-5_m3_t1	790,211,796,216	22	body XOR (A/B)	not adjudicated	D44
+AT23-5_m3_t1	833,210,843,218	29	body XOR (A/B)	not adjudicated	D45
+AT23-5_m3_t1	886,211,895,217	32	body XOR (A/B)	not adjudicated	D46
+AT23-5_m3_t1	414,214,423,221	27	body XOR (A/B)	not adjudicated	D48
+AT23-5_m3_t1	426,215,433,219	19	body XOR (A/B)	not adjudicated	D49
+AT23-5_m3_t1	380,217,387,222	22	body XOR (A/B)	not adjudicated	D52
+AT23-5_m3_t1	402,216,408,221	24	body XOR (A/B)	not adjudicated	D53
+AT23-5_m3_t1	773,216,785,222	39	body XOR (A/B)	not adjudicated	D54
+AT23-5_m3_t1	799,218,803,223	16	body XOR (A/B)	not adjudicated	D57
+AT23-5_m3_t1	350,221,357,225	19	body XOR (A/B)	not adjudicated	D58
+AT23-5_m3_t1	363,221,373,227	31	body XOR (A/B)	not adjudicated	D59
+AT23-5_m3_t1	761,220,769,226	31	body XOR (A/B)	not adjudicated	D60
+AT23-5_m3_t1	821,225,828,229	22	body XOR (A/B)	not adjudicated	D64
+AT23-5_m3_t1	910,224,920,229	38	body XOR (A/B)	not adjudicated	D65
+AT23-5_m3_t1	410,227,415,231	12	body XOR (A/B)	not adjudicated	D66
+AT23-5_m3_t1	830,227,835,231	13	body XOR (A/B)	not adjudicated	D68
+AT23-5_m3_t1	361,228,366,231	12	body XOR (A/B)	not adjudicated	D70
+AT23-5_m3_t1	745,228,753,234	25	body XOR (A/B)	not adjudicated	D72
+AT23-5_m3_t1	930,228,936,231	14	body XOR (A/B)	not adjudicated	D74
+AT23-5_m3_t1	723,231,727,234	11	body XOR (A/B)	not adjudicated	D75
+AT23-5_m3_t1	355,232,363,239	32	body XOR (A/B)	not adjudicated	D77
+AT23-5_m3_t1	740,233,744,237	11	body XOR (A/B)	not adjudicated	D79
+AT23-5_m3_t1	808,233,813,236	12	body XOR (A/B)	not adjudicated	D80
+AT23-5_m3_t1	706,235,716,245	47	body XOR (A/B)	not adjudicated	D84
+AT23-5_m3_t1	964,235,970,242	26	body XOR (A/B)	not adjudicated	D87
+AT23-5_m3_t1	718,236,722,240	12	body XOR (A/B)	not adjudicated	D89
+AT23-5_m3_t1	756,237,762,242	23	body XOR (A/B)	not adjudicated	D90
+AT23-5_m3_t1	918,236,954,254	193	body XOR (A/B)	not adjudicated	D94
+AT23-5_m3_t1	973,236,978,241	17	body XOR (A/B)	not adjudicated	D95
+AT23-5_m3_t1	359,238,367,244	33	body XOR (A/B)	not adjudicated	D96
+AT23-5_m3_t1	829,238,838,248	44	body XOR (A/B)	not adjudicated	D98
+AT23-5_m3_t1	910,242,915,246	16	body XOR (A/B)	not adjudicated	D104
+AT23-5_m3_t1	694,245,699,248	12	body XOR (A/B)	not adjudicated	D105
+AT23-5_m3_t1	840,244,846,248	18	body XOR (A/B)	not adjudicated	D107
+AT23-5_m3_t1	946,245,951,249	15	body XOR (A/B)	not adjudicated	D108
+AT23-5_m3_t1	350,247,383,260	152	body XOR (A/B)	not adjudicated	D109
+AT23-5_m3_t1	956,246,973,252	58	body XOR (A/B)	not adjudicated	D111
+AT23-5_m3_t1	699,248,702,251	9	body XOR (A/B)	not adjudicated	D112
+AT23-5_m3_t1	770,248,782,257	45	body XOR (A/B)	not adjudicated	D115
+AT23-5_m3_t1	401,251,405,254	11	body XOR (A/B)	not adjudicated	D116
+AT23-5_m3_t1	830,250,838,259	35	body XOR (A/B)	not adjudicated	D118
+AT23-5_m3_t1	389,253,393,256	11	body XOR (A/B)	not adjudicated	D120
+AT23-5_m3_t1	783,253,792,260	41	body XOR (A/B)	not adjudicated	D121
+AT23-5_m3_t1	855,253,860,258	17	body XOR (A/B)	not adjudicated	D122
+AT23-5_m3_t1	892,252,898,256	19	body XOR (A/B)	not adjudicated	D123
+AT23-5_m3_t1	879,254,889,258	28	body XOR (A/B)	not adjudicated	D125
+AT23-5_m3_t1	904,255,919,268	119	body XOR (A/B)	not adjudicated	D126
+AT23-5_m3_t1	702,256,708,260	18	body XOR (A/B)	not adjudicated	D130
+AT23-5_m3_t1	719,256,728,266	56	body XOR (A/B)	not adjudicated	D131
+AT23-5_m3_t1	799,256,803,262	19	body XOR (A/B)	not adjudicated	D132
+AT23-5_m3_t1	861,256,874,266	55	body XOR (A/B)	not adjudicated	D133
+AT23-5_m3_t1	350,259,367,269	98	body XOR (A/B)	not adjudicated	D134
+AT23-5_m3_t1	389,258,393,261	10	body XOR (A/B)	not adjudicated	D135
+AT23-5_m3_t1	762,258,771,267	55	body XOR (A/B)	not adjudicated	D137
+AT23-5_m3_t1	837,259,857,267	75	body XOR (A/B)	not adjudicated	D138
+AT23-5_m3_t1	930,258,944,267	50	body XOR (A/B)	not adjudicated	D139
+AT23-5_m3_t1	394,261,415,268	86	body XOR (A/B)	not adjudicated	D140
+AT23-5_m3_t1	784,260,791,269	41	body XOR (A/B)	not adjudicated	D142
+AT23-5_m3_t1	803,261,811,267	29	body XOR (A/B)	not adjudicated	D143
+AT23-5_m3_t1	890,261,896,266	23	body XOR (A/B)	not adjudicated	D144
+AT23-5_m3_t1	957,261,971,267	49	body XOR (A/B)	not adjudicated	D145
+AT23-5_m3_t1	876,262,882,266	19	body XOR (A/B)	not adjudicated	D147
+AT23-5_m3_t1	897,262,902,267	15	body XOR (A/B)	not adjudicated	D148
+AT23-5_m3_t1	947,265,952,269	15	body XOR (A/B)	not adjudicated	D150
+AT23-5_m3_t1	929,265,980,292	416	body XOR (A/B)	not adjudicated	D151
+AT23-5_m3_t1	375,266,386,271	37	body XOR (A/B)	not adjudicated	D152
+AT23-5_m3_t1	917,267,924,272	29	body XOR (A/B)	not adjudicated	D153
+AT23-5_m3_t1	718,268,726,274	21	body XOR (A/B)	not adjudicated	D154
+AT23-5_m3_t1	758,268,767,271	24	body XOR (A/B)	not adjudicated	D155
+AT23-5_m3_t1	925,268,930,274	26	body XOR (A/B)	not adjudicated	D157
+AT23-5_m3_t1	965,269,968,272	9	body XOR (A/B)	not adjudicated	D158
+AT23-5_m3_t1	353,270,429,311	1184	body XOR (A/B)	not adjudicated	D159
+AT23-5_m3_t1	809,271,814,275	15	body XOR (A/B)	not adjudicated	D160
+AT23-5_m3_t1	841,271,848,275	17	body XOR (A/B)	not adjudicated	D161
+AT23-5_m3_t1	944,270,948,273	12	body XOR (A/B)	not adjudicated	D163
+AT23-5_m3_t1	737,273,743,279	24	body XOR (A/B)	not adjudicated	D164
+AT23-5_m3_t1	772,273,777,278	19	body XOR (A/B)	not adjudicated	D165
+AT23-5_m3_t1	908,272,915,278	25	body XOR (A/B)	not adjudicated	D167
+AT23-5_m3_t1	727,275,732,280	18	body XOR (A/B)	not adjudicated	D169
+AT23-5_m3_t1	760,274,765,277	12	body XOR (A/B)	not adjudicated	D170
+AT23-5_m3_t1	929,275,933,279	12	body XOR (A/B)	not adjudicated	D171
+AT23-5_m3_t1	628,277,633,281	17	body XOR (A/B)	not adjudicated	D172
+AT23-5_m3_t1	765,276,771,280	19	body XOR (A/B)	not adjudicated	D173
+AT23-5_m3_t1	754,279,760,283	19	body XOR (A/B)	not adjudicated	D174
+AT23-5_m3_t1	793,278,798,284	22	body XOR (A/B)	not adjudicated	D175
+AT23-5_m3_t1	705,281,714,285	20	body XOR (A/B)	not adjudicated	D177
+AT23-5_m3_t1	785,281,792,288	24	body XOR (A/B)	not adjudicated	D178
+AT23-5_m3_t1	805,280,812,287	28	body XOR (A/B)	not adjudicated	D179
+AT23-5_m3_t1	976,280,980,287	20	body XOR (A/B)	not adjudicated	D181
+AT23-5_m3_t1	729,283,732,287	12	body XOR (A/B)	not adjudicated	D182
+AT23-5_m3_t1	568,284,578,294	30	body XOR (A/B)	not adjudicated	D183
+AT23-5_m3_t1	858,285,867,290	30	body XOR (A/B)	not adjudicated	D184
+AT23-5_m3_t1	747,287,755,295	34	body XOR (A/B)	not adjudicated	D186
+AT23-5_m3_t1	764,287,776,293	43	body XOR (A/B)	not adjudicated	D187
+AT23-5_m3_t1	289,289,584,458	9483	body XOR (A/B)	not adjudicated	D188
+AT23-5_m3_t1	428,289,435,300	47	body XOR (A/B)	not adjudicated	D189
+AT23-5_m3_t1	938,289,944,296	24	body XOR (A/B)	not adjudicated	D192
+AT23-5_m3_t1	757,290,764,295	29	body XOR (A/B)	not adjudicated	D194
+AT23-5_m3_t1	683,292,688,295	11	body XOR (A/B)	not adjudicated	D197
+AT23-5_m3_t1	742,293,749,300	33	body XOR (A/B)	not adjudicated	D198
+AT23-5_m3_t1	480,295,637,407	3960	body XOR (A/B)	not adjudicated	D199
+AT23-5_m3_t1	732,294,740,299	25	body XOR (A/B)	not adjudicated	D201
+AT23-5_m3_t1	917,295,924,304	38	body XOR (A/B)	not adjudicated	D203
+AT23-5_m3_t1	770,296,775,300	14	body XOR (A/B)	not adjudicated	D204
+AT23-5_m3_t1	837,299,844,302	16	body XOR (A/B)	not adjudicated	D205
+AT23-5_m3_t1	639,300,644,305	14	body XOR (A/B)	not adjudicated	D208
+AT23-5_m3_t1	704,301,709,304	12	body XOR (A/B)	not adjudicated	D209
+AT23-5_m3_t1	725,301,730,306	19	body XOR (A/B)	not adjudicated	D211
+AT23-5_m3_t1	750,300,758,306	32	body XOR (A/B)	not adjudicated	D212
+AT23-5_m3_t1	735,304,748,313	57	body XOR (A/B)	not adjudicated	D217
+AT23-5_m3_t1	770,304,779,310	22	body XOR (A/B)	not adjudicated	D218
+AT23-5_m3_t1	816,304,834,324	133	body XOR (A/B)	not adjudicated	D220
+AT23-5_m3_t1	837,305,842,308	11	body XOR (A/B)	not adjudicated	D221
+AT23-5_m3_t1	973,305,978,310	17	body XOR (A/B)	not adjudicated	D222
+AT23-5_m3_t1	689,306,694,310	13	body XOR (A/B)	not adjudicated	D223
+AT23-5_m3_t1	700,306,708,310	24	body XOR (A/B)	not adjudicated	D224
+AT23-5_m3_t1	708,306,722,316	55	body XOR (A/B)	not adjudicated	D225
+AT23-5_m3_t1	893,306,898,311	19	body XOR (A/B)	not adjudicated	D226
+AT23-5_m3_t1	352,311,355,316	12	body XOR (A/B)	not adjudicated	D227
+AT23-5_m3_t1	750,310,760,317	40	body XOR (A/B)	not adjudicated	D228
+AT23-5_m3_t1	909,311,915,315	19	body XOR (A/B)	not adjudicated	D229
+AT23-5_m3_t1	830,312,837,317	26	body XOR (A/B)	not adjudicated	D234
+AT23-5_m3_t1	940,312,947,318	25	body XOR (A/B)	not adjudicated	D235
+AT23-5_m3_t1	684,314,691,320	26	body XOR (A/B)	not adjudicated	D236
+AT23-5_m3_t1	737,316,742,319	11	body XOR (A/B)	not adjudicated	D238
+AT23-5_m3_t1	749,317,754,321	15	body XOR (A/B)	not adjudicated	D239
+AT23-5_m3_t1	797,319,814,325	53	body XOR (A/B)	not adjudicated	D240
+AT23-5_m3_t1	665,320,671,325	16	body XOR (A/B)	not adjudicated	D241
+AT23-5_m3_t1	833,320,838,325	17	body XOR (A/B)	not adjudicated	D242
+AT23-5_m3_t1	801,323,828,344	170	body XOR (A/B)	not adjudicated	D245
+AT23-5_m3_t1	560,328,583,352	295	body XOR (A/B)	not adjudicated	D251
+AT23-5_m3_t1	788,328,799,333	29	body XOR (A/B)	not adjudicated	D254
+AT23-5_m3_t1	676,333,685,338	30	body XOR (A/B)	not adjudicated	D257
+AT23-5_m3_t1	832,332,838,336	15	body XOR (A/B)	not adjudicated	D259
+AT23-5_m3_t1	841,333,846,337	14	body XOR (A/B)	not adjudicated	D260
+AT23-5_m3_t1	783,337,795,343	36	body XOR (A/B)	not adjudicated	D266
+AT23-5_m3_t1	827,336,833,341	18	body XOR (A/B)	not adjudicated	D267
+AT23-5_m3_t1	847,337,853,341	17	body XOR (A/B)	not adjudicated	D268
+AT23-5_m3_t1	643,339,647,342	11	body XOR (A/B)	not adjudicated	D269
+AT23-5_m3_t1	650,339,655,343	16	body XOR (A/B)	not adjudicated	D270
+AT23-5_m3_t1	837,338,843,343	22	body XOR (A/B)	not adjudicated	D271
+AT23-5_m3_t1	637,344,652,350	53	body XOR (A/B)	not adjudicated	D276
+AT23-5_m3_t1	652,344,661,347	21	body XOR (A/B)	not adjudicated	D277
+AT23-5_m3_t1	710,344,715,347	11	body XOR (A/B)	not adjudicated	D278
+AT23-5_m3_t1	876,347,892,358	84	body XOR (A/B)	not adjudicated	D281
+AT23-5_m3_t1	903,346,907,351	14	body XOR (A/B)	not adjudicated	D282
+AT23-5_m3_t1	917,346,922,351	19	body XOR (A/B)	not adjudicated	D283
+AT23-5_m3_t1	923,347,928,352	18	body XOR (A/B)	not adjudicated	D284
+AT23-5_m3_t1	715,349,723,354	23	body XOR (A/B)	not adjudicated	D287
+AT23-5_m3_t1	812,349,818,353	15	body XOR (A/B)	not adjudicated	D288
+AT23-5_m3_t1	908,348,914,352	15	body XOR (A/B)	not adjudicated	D289
+AT23-5_m3_t1	602,352,605,357	11	body XOR (A/B)	not adjudicated	D291
+AT23-5_m3_t1	733,353,740,358	24	body XOR (A/B)	not adjudicated	D293
+AT23-5_m3_t1	743,352,748,355	11	body XOR (A/B)	not adjudicated	D294
+AT23-5_m3_t1	771,352,777,356	16	body XOR (A/B)	not adjudicated	D295
+AT23-5_m3_t1	968,353,980,358	40	body XOR (A/B)	not adjudicated	D297
+AT23-5_m3_t1	911,354,917,359	20	body XOR (A/B)	not adjudicated	D298
+AT23-5_m3_t1	788,357,793,361	12	body XOR (A/B)	not adjudicated	D300
+AT23-5_m3_t1	940,356,943,360	10	body XOR (A/B)	not adjudicated	D302
+AT23-5_m3_t1	739,358,746,362	20	body XOR (A/B)	not adjudicated	D304
+AT23-5_m3_t1	745,361,763,372	98	body XOR (A/B)	not adjudicated	D307
+AT23-5_m3_t1	826,360,831,364	12	body XOR (A/B)	not adjudicated	D308
+AT23-5_m3_t1	720,362,732,367	31	body XOR (A/B)	not adjudicated	D310
+AT23-5_m3_t1	779,362,786,367	21	body XOR (A/B)	not adjudicated	D311
+AT23-5_m3_t1	932,363,944,371	50	body XOR (A/B)	not adjudicated	D312
+AT23-5_m3_t1	945,362,966,372	108	body XOR (A/B)	not adjudicated	D313
+AT23-5_m3_t1	734,364,740,367	14	body XOR (A/B)	not adjudicated	D314
+AT23-5_m3_t1	765,365,776,371	39	body XOR (A/B)	not adjudicated	D315
+AT23-5_m3_t1	862,364,868,370	22	body XOR (A/B)	not adjudicated	D316
+AT23-5_m3_t1	677,367,688,375	43	body XOR (A/B)	not adjudicated	D317
+AT23-5_m3_t1	964,367,977,376	64	body XOR (A/B)	not adjudicated	D319
+AT23-5_m3_t1	591,368,608,380	131	body XOR (A/B)	not adjudicated	D320
+AT23-5_m3_t1	705,369,712,374	25	body XOR (A/B)	not adjudicated	D321
+AT23-5_m3_t1	668,370,674,376	22	body XOR (A/B)	not adjudicated	D323
+AT23-5_m3_t1	849,370,854,373	11	body XOR (A/B)	not adjudicated	D325
+AT23-5_m3_t1	749,374,755,378	22	body XOR (A/B)	not adjudicated	D330
+AT23-5_m3_t1	861,376,875,388	64	body XOR (A/B)	not adjudicated	D333
+AT23-5_m3_t1	923,376,927,381	14	body XOR (A/B)	not adjudicated	D334
+AT23-5_m3_t1	640,378,932,413	982	body XOR (A/B)	not adjudicated	D335
+AT23-5_m3_t1	694,379,701,383	16	body XOR (A/B)	not adjudicated	D336
+AT23-5_m3_t1	670,381,675,385	15	body XOR (A/B)	not adjudicated	D337
+AT23-5_m3_t1	784,380,797,389	67	body XOR (A/B)	not adjudicated	D338
+AT23-5_m3_t1	839,383,845,388	24	body XOR (A/B)	not adjudicated	D339
+AT23-5_m3_t1	845,382,860,393	67	body XOR (A/B)	not adjudicated	D340
+AT23-5_m3_t1	949,384,952,387	9	body XOR (A/B)	not adjudicated	D343
+AT23-5_m3_t1	814,386,818,389	10	body XOR (A/B)	not adjudicated	D344
+AT23-5_m3_t1	911,387,916,390	13	body XOR (A/B)	not adjudicated	D345
+AT23-5_m3_t1	871,388,881,394	36	body XOR (A/B)	not adjudicated	D346
+AT23-5_m3_t1	882,388,895,397	52	body XOR (A/B)	not adjudicated	D347
+AT23-5_m3_t1	958,392,964,397	18	body XOR (A/B)	not adjudicated	D348
+AT23-5_m3_t1	974,397,980,403	22	body XOR (A/B)	not adjudicated	D349
+AT23-5_m3_t1	942,404,952,411	33	body XOR (A/B)	not adjudicated	D350
+AT23-5_m3_t1	473,408,479,413	19	body XOR (A/B)	not adjudicated	D351
+AT23-5_m3_t1	963,409,978,416	46	body XOR (A/B)	not adjudicated	D352
+AT23-5_m3_t1	945,412,977,423	69	body XOR (A/B)	not adjudicated	D353
+AT23-5_m3_t1	451,417,460,426	28	body XOR (A/B)	not adjudicated	D355
+AT23-5_m3_t1	590,423,885,446	987	body XOR (A/B)	not adjudicated	D357
+AT23-5_m3_t1	684,433,688,438	13	body XOR (A/B)	not adjudicated	D359
+AT23-5_m3_t1	722,432,729,436	22	body XOR (A/B)	not adjudicated	D360
+AT23-5_m3_t1	730,432,737,436	24	body XOR (A/B)	not adjudicated	D361
+AT23-5_m3_t1	676,434,680,437	10	body XOR (A/B)	not adjudicated	D362
+AT23-5_m3_t1	731,434,745,442	47	body XOR (A/B)	not adjudicated	D363
+AT23-5_m3_t1	718,437,732,445	56	body XOR (A/B)	not adjudicated	D364
+AT23-5_m3_t1	448,438,582,519	4772	body XOR (A/B)	not adjudicated	D365
+AT23-5_m3_t1	778,438,786,444	31	body XOR (A/B)	not adjudicated	D368
+AT23-5_m3_t1	743,440,752,447	29	body XOR (A/B)	not adjudicated	D369
+AT23-5_m3_t1	400,442,457,474	694	body XOR (A/B)	not adjudicated	D370
+AT23-5_m3_t1	552,442,557,446	15	body XOR (A/B)	not adjudicated	D371
+AT23-5_m3_t1	559,443,564,450	21	body XOR (A/B)	not adjudicated	D372
+AT23-5_m3_t1	572,442,580,452	32	body XOR (A/B)	not adjudicated	D374
+AT23-5_m3_t1	611,443,626,455	50	body XOR (A/B)	not adjudicated	D375
+AT23-5_m3_t1	664,443,670,448	18	body XOR (A/B)	not adjudicated	D376
+AT23-5_m3_t1	752,443,763,455	81	body XOR (A/B)	not adjudicated	D377
+AT23-5_m3_t1	788,442,793,447	19	body XOR (A/B)	not adjudicated	D378
+AT23-5_m3_t1	711,445,719,455	42	body XOR (A/B)	not adjudicated	D380
+AT23-5_m3_t1	735,445,741,449	18	body XOR (A/B)	not adjudicated	D381
+AT23-5_m3_t1	833,445,842,449	25	body XOR (A/B)	not adjudicated	D382
+AT23-5_m3_t1	593,447,605,454	35	body XOR (A/B)	not adjudicated	D383
+AT23-5_m3_t1	687,447,696,453	28	body XOR (A/B)	not adjudicated	D384
+AT23-5_m3_t1	697,446,707,454	47	body XOR (A/B)	not adjudicated	D385
+AT23-5_m3_t1	890,447,921,455	73	body XOR (A/B)	not adjudicated	D386
+AT23-5_m3_t1	583,448,587,451	10	body XOR (A/B)	not adjudicated	D387
+AT23-5_m3_t1	771,449,784,458	64	body XOR (A/B)	not adjudicated	D388
+AT23-5_m3_t1	788,449,792,453	13	body XOR (A/B)	not adjudicated	D389
+AT23-5_m3_t1	798,449,801,453	10	body XOR (A/B)	not adjudicated	D390
+AT23-5_m3_t1	814,448,832,457	68	body XOR (A/B)	not adjudicated	D392
+AT23-5_m3_t1	837,449,853,462	74	body XOR (A/B)	not adjudicated	D393
+AT23-5_m3_t1	541,450,549,456	22	body XOR (A/B)	not adjudicated	D394
+AT23-5_m3_t1	659,451,672,461	73	body XOR (A/B)	not adjudicated	D395
+AT23-5_m3_t1	740,450,754,460	85	body XOR (A/B)	not adjudicated	D396
+AT23-5_m3_t1	707,453,715,460	24	body XOR (A/B)	not adjudicated	D398
+AT23-5_m3_t1	857,452,863,457	17	body XOR (A/B)	not adjudicated	D399
+AT23-5_m3_t1	680,454,693,461	55	body XOR (A/B)	not adjudicated	D400
+AT23-5_m3_t1	765,454,770,459	18	body XOR (A/B)	not adjudicated	D401
+AT23-5_m3_t1	570,456,581,461	31	body XOR (A/B)	not adjudicated	D402
+AT23-5_m3_t1	692,456,703,464	58	body XOR (A/B)	not adjudicated	D403
+AT23-5_m3_t1	671,458,676,462	15	body XOR (A/B)	not adjudicated	D405
+AT23-5_m3_t1	724,459,731,465	25	body XOR (A/B)	not adjudicated	D406
+AT23-5_m3_t1	828,458,834,464	18	body XOR (A/B)	not adjudicated	D407
+AT23-5_m3_t1	855,459,874,468	78	body XOR (A/B)	not adjudicated	D408
+AT23-5_m3_t1	360,463,371,470	39	body XOR (A/B)	not adjudicated	D410
+AT23-5_m3_t1	657,462,661,465	11	body XOR (A/B)	not adjudicated	D411
+AT23-5_m3_t1	720,463,727,469	22	body XOR (A/B)	not adjudicated	D412
+AT23-5_m3_t1	892,463,907,471	64	body XOR (A/B)	not adjudicated	D413
+AT23-5_m3_t1	955,462,1011,479	127	body XOR (A/B)	not adjudicated	D415
+AT23-5_m3_t1	661,464,675,470	60	body XOR (A/B)	not adjudicated	D416
+AT23-5_m3_t1	729,464,739,469	23	body XOR (A/B)	not adjudicated	D418
+AT23-5_m3_t1	878,465,883,470	17	body XOR (A/B)	not adjudicated	D419
+AT23-5_m3_t1	623,467,628,471	16	body XOR (A/B)	not adjudicated	D423
+AT23-5_m3_t1	699,466,706,471	23	body XOR (A/B)	not adjudicated	D424
+AT23-5_m3_t1	848,467,855,473	27	body XOR (A/B)	not adjudicated	D425
+AT23-5_m3_t1	372,469,387,477	89	body XOR (A/B)	not adjudicated	D426
+AT23-5_m3_t1	489,469,492,473	10	body XOR (A/B)	not adjudicated	D427
+AT23-5_m3_t1	633,468,643,477	45	body XOR (A/B)	not adjudicated	D428
+AT23-5_m3_t1	885,471,891,477	22	body XOR (A/B)	not adjudicated	D429
+AT23-5_m3_t1	711,473,725,479	34	body XOR (A/B)	not adjudicated	D431
+AT23-5_m3_t1	358,476,365,483	25	body XOR (A/B)	not adjudicated	D436
+AT23-5_m3_t1	539,477,546,481	20	body XOR (A/B)	not adjudicated	D437
+AT23-5_m3_t1	881,478,886,482	15	body XOR (A/B)	not adjudicated	D438
+AT23-5_m3_t1	963,481,976,489	42	body XOR (A/B)	not adjudicated	D441
+AT23-5_m3_t1	788,483,797,492	45	body XOR (A/B)	not adjudicated	D443
+AT23-5_m3_t1	614,484,617,487	9	body XOR (A/B)	not adjudicated	D447
+AT23-5_m3_t1	709,486,714,491	16	body XOR (A/B)	not adjudicated	D448
+AT23-5_m3_t1	867,487,877,492	28	body XOR (A/B)	not adjudicated	D449
+AT23-5_m3_t1	953,488,957,491	11	body XOR (A/B)	not adjudicated	D454
+AT23-5_m3_t1	668,490,674,496	21	body XOR (A/B)	not adjudicated	D457
+AT23-5_m3_t1	720,490,725,495	19	body XOR (A/B)	not adjudicated	D458
+AT23-5_m3_t1	662,492,666,496	13	body XOR (A/B)	not adjudicated	D459
+AT23-5_m3_t1	697,492,713,503	61	body XOR (A/B)	not adjudicated	D460
+AT23-5_m3_t1	777,493,813,509	179	body XOR (A/B)	not adjudicated	D461
+AT23-5_m3_t1	762,495,769,500	24	body XOR (A/B)	not adjudicated	D462
+AT23-5_m3_t1	827,495,837,502	32	body XOR (A/B)	not adjudicated	D463
+AT23-5_m3_t1	896,495,900,499	11	body XOR (A/B)	not adjudicated	D464
+AT23-5_m3_t1	929,494,933,497	10	body XOR (A/B)	not adjudicated	D465
+AT23-5_m3_t1	688,496,692,500	11	body XOR (A/B)	not adjudicated	D468
+AT23-5_m3_t1	861,497,867,503	21	body XOR (A/B)	not adjudicated	D469
+AT23-5_m3_t1	658,498,663,504	25	body XOR (A/B)	not adjudicated	D471
+AT23-5_m3_t1	910,498,915,502	15	body XOR (A/B)	not adjudicated	D472
+AT23-5_m3_t1	961,499,967,503	15	body XOR (A/B)	not adjudicated	D473
+AT23-5_m3_t1	920,500,924,503	11	body XOR (A/B)	not adjudicated	D474
+AT23-5_m3_t1	664,503,668,507	12	body XOR (A/B)	not adjudicated	D475
+AT23-5_m3_t1	902,502,909,509	28	body XOR (A/B)	not adjudicated	D477
+AT23-5_m3_t1	766,504,772,508	16	body XOR (A/B)	not adjudicated	D479
+AT23-5_m3_t1	882,504,889,515	35	body XOR (A/B)	not adjudicated	D480
+AT23-5_m3_t1	634,507,657,520	137	body XOR (A/B)	not adjudicated	D481
+AT23-5_m3_t1	702,506,706,510	12	body XOR (A/B)	not adjudicated	D482
+AT23-5_m3_t1	408,508,415,513	27	body XOR (A/B)	not adjudicated	D485
+AT23-5_m3_t1	428,508,434,513	17	body XOR (A/B)	not adjudicated	D486
+AT23-5_m3_t1	958,508,963,513	16	body XOR (A/B)	not adjudicated	D488
+AT23-5_m3_t1	964,508,970,511	14	body XOR (A/B)	not adjudicated	D489
+AT23-5_m3_t1	621,511,631,517	29	body XOR (A/B)	not adjudicated	D490
+AT23-5_m3_t1	670,511,675,515	13	body XOR (A/B)	not adjudicated	D491
+AT23-5_m3_t1	744,510,749,515	15	body XOR (A/B)	not adjudicated	D492
+AT23-5_m3_t1	779,510,795,515	60	body XOR (A/B)	not adjudicated	D493
+AT23-5_m3_t1	893,510,898,513	12	body XOR (A/B)	not adjudicated	D494
+AT23-5_m3_t1	909,510,917,514	20	body XOR (A/B)	not adjudicated	D495
+AT23-5_m3_t1	583,513,588,517	17	body XOR (A/B)	not adjudicated	D496
+AT23-5_m3_t1	699,512,704,515	11	body XOR (A/B)	not adjudicated	D498
+AT23-5_m3_t1	919,512,930,518	33	body XOR (A/B)	not adjudicated	D499
+AT23-5_m3_t1	935,513,953,520	63	body XOR (A/B)	not adjudicated	D500
+AT23-5_m3_t1	411,514,420,518	26	body XOR (A/B)	not adjudicated	D503
+AT23-5_m3_t1	606,515,615,520	20	body XOR (A/B)	not adjudicated	D504
+AT23-5_m3_t1	707,514,714,520	22	body XOR (A/B)	not adjudicated	D505
+AT23-5_m3_t1	727,515,732,520	18	body XOR (A/B)	not adjudicated	D506
+AT23-5_m3_t1	404,516,411,520	24	body XOR (A/B)	not adjudicated	D508
+AT23-5_m3_t1	598,517,604,520	16	body XOR (A/B)	not adjudicated	D509
+AT23-5_m3_t1	867,516,872,520	15	body XOR (A/B)	not adjudicated	D510
+AT23-5_m3_t1	885,516,890,519	13	body XOR (A/B)	not adjudicated	D511
+AT23-5_m3_t1	900,517,905,520	11	body XOR (A/B)	not adjudicated	D512
+AT23-5_m3_t1	453,262,576,363	3492	B	not adjudicated	B1
+AT23-5_m3_t1	481,262,502,293	269	B	not adjudicated	B2
+AT23-5_m3_t1	581,262,589,273	41	B	not adjudicated	B3
+AT23-5_m3_t1	447,302,452,316	20	B	not adjudicated	B19
+AT23-5_m3_t1	505,314,531,339	95	B	not adjudicated	B21
+AT23-5_m3_t1	495,369,504,379	36	B	not adjudicated	B40
+AT23-5_m3_t1	506,368,512,376	22	B	not adjudicated	B41
+AT23-5_m3_t1	470,389,480,397	20	B	not adjudicated	B45
+AT23-5_m3_t1	452,390,461,402	28	B	not adjudicated	B47
+AT23-5_m3_t1	463,411,474,419	22	B	not adjudicated	B56
+AT23-5_m3_t1	1020,436,1033,458	241	B	not adjudicated	B61
+AT23-5_m3_t1	1020,457,1033,485	304	B	not adjudicated	B63
+AT23-6_m3_t1	371,34,1079,357	71292	body XOR (A/B)	not adjudicated	D1
+AT23-6_m3_t1	787,120,795,125	29	body XOR (A/B)	not adjudicated	D3
+AT23-6_m3_t1	919,121,932,128	56	body XOR (A/B)	not adjudicated	D4
+AT23-6_m3_t1	944,120,957,130	48	body XOR (A/B)	not adjudicated	D5
+AT23-6_m3_t1	959,120,964,124	14	body XOR (A/B)	not adjudicated	D6
+AT23-6_m3_t1	990,120,996,123	14	body XOR (A/B)	not adjudicated	D7
+AT23-6_m3_t1	1042,121,1048,126	23	body XOR (A/B)	not adjudicated	D8
+AT23-6_m3_t1	1051,121,1057,125	18	body XOR (A/B)	not adjudicated	D9
+AT23-6_m3_t1	936,122,940,125	11	body XOR (A/B)	not adjudicated	D10
+AT23-6_m3_t1	1023,123,1028,126	13	body XOR (A/B)	not adjudicated	D11
+AT23-6_m3_t1	1031,123,1035,126	11	body XOR (A/B)	not adjudicated	D12
+AT23-6_m3_t1	1122,125,1128,129	17	body XOR (A/B)	not adjudicated	D14
+AT23-6_m3_t1	853,128,859,134	19	body XOR (A/B)	not adjudicated	D16
+AT23-6_m3_t1	886,129,892,134	17	body XOR (A/B)	not adjudicated	D17
+AT23-6_m3_t1	896,128,923,140	146	body XOR (A/B)	not adjudicated	D18
+AT23-6_m3_t1	1032,128,1038,135	29	body XOR (A/B)	not adjudicated	D19
+AT23-6_m3_t1	1039,128,1043,135	22	body XOR (A/B)	not adjudicated	D20
+AT23-6_m3_t1	866,133,870,136	10	body XOR (A/B)	not adjudicated	D21
+AT23-6_m3_t1	934,132,938,137	14	body XOR (A/B)	not adjudicated	D22
+AT23-6_m3_t1	1089,133,1094,136	12	body XOR (A/B)	not adjudicated	D23
+AT23-6_m3_t1	839,135,844,138	11	body XOR (A/B)	not adjudicated	D24
+AT23-6_m3_t1	873,137,886,144	49	body XOR (A/B)	not adjudicated	D25
+AT23-6_m3_t1	1021,137,1028,143	25	body XOR (A/B)	not adjudicated	D26
+AT23-6_m3_t1	1125,136,1130,139	13	body XOR (A/B)	not adjudicated	D27
+AT23-6_m3_t1	770,141,774,144	11	body XOR (A/B)	not adjudicated	D28
+AT23-6_m3_t1	802,141,817,155	104	body XOR (A/B)	not adjudicated	D29
+AT23-6_m3_t1	1135,141,1140,144	12	body XOR (A/B)	not adjudicated	D30
+AT23-6_m3_t1	847,142,858,150	48	body XOR (A/B)	not adjudicated	D31
+AT23-6_m3_t1	775,145,780,148	11	body XOR (A/B)	not adjudicated	D33
+AT23-6_m3_t1	993,145,998,149	12	body XOR (A/B)	not adjudicated	D34
+AT23-6_m3_t1	1090,147,1095,154	27	body XOR (A/B)	not adjudicated	D35
+AT23-6_m3_t1	1132,147,1140,153	34	body XOR (A/B)	not adjudicated	D36
+AT23-6_m3_t1	1141,146,1150,153	46	body XOR (A/B)	not adjudicated	D37
+AT23-6_m3_t1	889,149,897,155	33	body XOR (A/B)	not adjudicated	D38
+AT23-6_m3_t1	1122,148,1132,155	43	body XOR (A/B)	not adjudicated	D39
+AT23-6_m3_t1	818,150,828,155	38	body XOR (A/B)	not adjudicated	D41
+AT23-6_m3_t1	829,152,839,159	30	body XOR (A/B)	not adjudicated	D42
+AT23-6_m3_t1	1039,153,1044,157	12	body XOR (A/B)	not adjudicated	D43
+AT23-6_m3_t1	1066,152,1074,157	26	body XOR (A/B)	not adjudicated	D44
+AT23-6_m3_t1	1080,153,1099,170	147	body XOR (A/B)	not adjudicated	D45
+AT23-6_m3_t1	788,155,792,159	11	body XOR (A/B)	not adjudicated	D46
+AT23-6_m3_t1	802,156,816,164	48	body XOR (A/B)	not adjudicated	D47
+AT23-6_m3_t1	1051,157,1063,164	40	body XOR (A/B)	not adjudicated	D48
+AT23-6_m3_t1	1131,156,1138,162	24	body XOR (A/B)	not adjudicated	D49
+AT23-6_m3_t1	820,158,825,162	17	body XOR (A/B)	not adjudicated	D50
+AT23-6_m3_t1	953,158,958,162	12	body XOR (A/B)	not adjudicated	D51
+AT23-6_m3_t1	1118,159,1132,168	68	body XOR (A/B)	not adjudicated	D52
+AT23-6_m3_t1	944,162,955,171	46	body XOR (A/B)	not adjudicated	D53
+AT23-6_m3_t1	998,162,1003,166	12	body XOR (A/B)	not adjudicated	D54
+AT23-6_m3_t1	924,165,932,171	33	body XOR (A/B)	not adjudicated	D57
+AT23-6_m3_t1	1100,165,1105,169	13	body XOR (A/B)	not adjudicated	D58
+AT23-6_m3_t1	1107,165,1112,169	14	body XOR (A/B)	not adjudicated	D59
+AT23-6_m3_t1	826,167,831,171	14	body XOR (A/B)	not adjudicated	D60
+AT23-6_m3_t1	744,171,754,181	65	body XOR (A/B)	not adjudicated	D63
+AT23-6_m3_t1	954,170,966,183	70	body XOR (A/B)	not adjudicated	D64
+AT23-6_m3_t1	993,171,999,176	16	body XOR (A/B)	not adjudicated	D65
+AT23-6_m3_t1	1059,170,1096,184	203	body XOR (A/B)	not adjudicated	D66
+AT23-6_m3_t1	1093,170,1101,176	27	body XOR (A/B)	not adjudicated	D67
+AT23-6_m3_t1	1122,173,1125,177	10	body XOR (A/B)	not adjudicated	D68
+AT23-6_m3_t1	801,177,808,184	32	body XOR (A/B)	not adjudicated	D71
+AT23-6_m3_t1	839,177,848,184	37	body XOR (A/B)	not adjudicated	D73
+AT23-6_m3_t1	938,176,943,180	12	body XOR (A/B)	not adjudicated	D74
+AT23-6_m3_t1	990,177,998,187	43	body XOR (A/B)	not adjudicated	D75
+AT23-6_m3_t1	1030,177,1037,183	25	body XOR (A/B)	not adjudicated	D76
+AT23-6_m3_t1	1138,177,1142,181	11	body XOR (A/B)	not adjudicated	D77
+AT23-6_m3_t1	863,178,870,184	28	body XOR (A/B)	not adjudicated	D78
+AT23-6_m3_t1	1039,181,1046,186	27	body XOR (A/B)	not adjudicated	D80
+AT23-6_m3_t1	1144,180,1150,185	22	body XOR (A/B)	not adjudicated	D81
+AT23-6_m3_t1	708,183,712,188	17	body XOR (A/B)	not adjudicated	D82
+AT23-6_m3_t1	804,183,815,196	58	body XOR (A/B)	not adjudicated	D83
+AT23-6_m3_t1	828,183,841,190	45	body XOR (A/B)	not adjudicated	D84
+AT23-6_m3_t1	1055,182,1064,189	37	body XOR (A/B)	not adjudicated	D85
+AT23-6_m3_t1	1065,183,1072,190	36	body XOR (A/B)	not adjudicated	D86
+AT23-6_m3_t1	844,185,853,190	30	body XOR (A/B)	not adjudicated	D87
+AT23-6_m3_t1	928,185,933,189	15	body XOR (A/B)	not adjudicated	D88
+AT23-6_m3_t1	1003,184,1009,190	21	body XOR (A/B)	not adjudicated	D89
+AT23-6_m3_t1	818,186,824,191	21	body XOR (A/B)	not adjudicated	D90
+AT23-6_m3_t1	1043,187,1054,195	47	body XOR (A/B)	not adjudicated	D91
+AT23-6_m3_t1	873,188,879,193	16	body XOR (A/B)	not adjudicated	D92
+AT23-6_m3_t1	973,189,990,198	99	body XOR (A/B)	not adjudicated	D93
+AT23-6_m3_t1	841,191,848,197	28	body XOR (A/B)	not adjudicated	D94
+AT23-6_m3_t1	845,191,867,204	126	body XOR (A/B)	not adjudicated	D95
+AT23-6_m3_t1	929,191,935,196	22	body XOR (A/B)	not adjudicated	D96
+AT23-6_m3_t1	994,191,1002,197	34	body XOR (A/B)	not adjudicated	D97
+AT23-6_m3_t1	1120,191,1128,196	29	body XOR (A/B)	not adjudicated	D98
+AT23-6_m3_t1	797,193,802,197	14	body XOR (A/B)	not adjudicated	D99
+AT23-6_m3_t1	828,192,837,198	40	body XOR (A/B)	not adjudicated	D100
+AT23-6_m3_t1	900,193,907,198	25	body XOR (A/B)	not adjudicated	D101
+AT23-6_m3_t1	940,193,948,200	38	body XOR (A/B)	not adjudicated	D102
+AT23-6_m3_t1	960,193,965,196	11	body XOR (A/B)	not adjudicated	D103
+AT23-6_m3_t1	1066,192,1072,197	17	body XOR (A/B)	not adjudicated	D104
+AT23-6_m3_t1	1129,194,1138,200	35	body XOR (A/B)	not adjudicated	D105
+AT23-6_m3_t1	721,196,736,209	134	body XOR (A/B)	not adjudicated	D106
+AT23-6_m3_t1	867,196,874,203	36	body XOR (A/B)	not adjudicated	D107
+AT23-6_m3_t1	952,196,959,206	49	body XOR (A/B)	not adjudicated	D108
+AT23-6_m3_t1	1080,197,1086,203	21	body XOR (A/B)	not adjudicated	D109
+AT23-6_m3_t1	768,198,773,202	15	body XOR (A/B)	not adjudicated	D110
+AT23-6_m3_t1	788,198,793,202	12	body XOR (A/B)	not adjudicated	D111
+AT23-6_m3_t1	815,199,819,202	12	body XOR (A/B)	not adjudicated	D112
+AT23-6_m3_t1	840,198,844,201	10	body XOR (A/B)	not adjudicated	D113
+AT23-6_m3_t1	965,198,973,204	36	body XOR (A/B)	not adjudicated	D114
+AT23-6_m3_t1	975,199,983,205	32	body XOR (A/B)	not adjudicated	D115
+AT23-6_m3_t1	1118,199,1128,204	30	body XOR (A/B)	not adjudicated	D117
+AT23-6_m3_t1	991,202,1020,214	176	body XOR (A/B)	not adjudicated	D121
+AT23-6_m3_t1	1098,203,1103,209	18	body XOR (A/B)	not adjudicated	D122
+AT23-6_m3_t1	931,204,936,208	15	body XOR (A/B)	not adjudicated	D124
+AT23-6_m3_t1	1020,204,1044,216	141	body XOR (A/B)	not adjudicated	D125
+AT23-6_m3_t1	1078,204,1096,217	117	body XOR (A/B)	not adjudicated	D126
+AT23-6_m3_t1	737,207,756,221	131	body XOR (A/B)	not adjudicated	D128
+AT23-6_m3_t1	891,207,899,212	26	body XOR (A/B)	not adjudicated	D129
+AT23-6_m3_t1	952,207,966,217	63	body XOR (A/B)	not adjudicated	D130
+AT23-6_m3_t1	983,207,989,211	16	body XOR (A/B)	not adjudicated	D131
+AT23-6_m3_t1	1070,207,1077,215	36	body XOR (A/B)	not adjudicated	D132
+AT23-6_m3_t1	1146,207,1150,212	16	body XOR (A/B)	not adjudicated	D133
+AT23-6_m3_t1	772,208,779,213	20	body XOR (A/B)	not adjudicated	D134
+AT23-6_m3_t1	943,209,950,216	30	body XOR (A/B)	not adjudicated	D135
+AT23-6_m3_t1	1129,208,1136,213	22	body XOR (A/B)	not adjudicated	D136
+AT23-6_m3_t1	832,211,839,216	23	body XOR (A/B)	not adjudicated	D137
+AT23-6_m3_t1	901,211,909,216	26	body XOR (A/B)	not adjudicated	D138
+AT23-6_m3_t1	926,213,932,219	21	body XOR (A/B)	not adjudicated	D139
+AT23-6_m3_t1	1008,212,1022,219	65	body XOR (A/B)	not adjudicated	D140
+AT23-6_m3_t1	1122,213,1127,219	18	body XOR (A/B)	not adjudicated	D141
+AT23-6_m3_t1	777,217,788,224	40	body XOR (A/B)	not adjudicated	D143
+AT23-6_m3_t1	935,217,941,221	17	body XOR (A/B)	not adjudicated	D144
+AT23-6_m3_t1	789,218,795,226	28	body XOR (A/B)	not adjudicated	D148
+AT23-6_m3_t1	894,218,900,222	16	body XOR (A/B)	not adjudicated	D149
+AT23-6_m3_t1	1081,218,1087,223	17	body XOR (A/B)	not adjudicated	D150
+AT23-6_m3_t1	1094,218,1101,223	21	body XOR (A/B)	not adjudicated	D151
+AT23-6_m3_t1	903,221,926,234	155	body XOR (A/B)	not adjudicated	D152
+AT23-6_m3_t1	945,220,950,226	23	body XOR (A/B)	not adjudicated	D153
+AT23-6_m3_t1	822,222,827,226	12	body XOR (A/B)	not adjudicated	D154
+AT23-6_m3_t1	951,222,956,227	17	body XOR (A/B)	not adjudicated	D157
+AT23-6_m3_t1	1132,222,1144,234	79	body XOR (A/B)	not adjudicated	D158
+AT23-6_m3_t1	787,225,803,237	82	body XOR (A/B)	not adjudicated	D159
+AT23-6_m3_t1	814,225,820,228	14	body XOR (A/B)	not adjudicated	D160
+AT23-6_m3_t1	1082,224,1088,228	15	body XOR (A/B)	not adjudicated	D161
+AT23-6_m3_t1	806,226,812,232	21	body XOR (A/B)	not adjudicated	D162
+AT23-6_m3_t1	987,227,993,230	14	body XOR (A/B)	not adjudicated	D163
+AT23-6_m3_t1	1092,226,1114,233	77	body XOR (A/B)	not adjudicated	D164
+AT23-6_m3_t1	979,230,984,233	12	body XOR (A/B)	not adjudicated	D165
+AT23-6_m3_t1	831,232,836,238	18	body XOR (A/B)	not adjudicated	D166
+AT23-6_m3_t1	1123,232,1132,238	32	body XOR (A/B)	not adjudicated	D167
+AT23-6_m3_t1	796,234,805,240	39	body XOR (A/B)	not adjudicated	D168
+AT23-6_m3_t1	877,235,890,242	52	body XOR (A/B)	not adjudicated	D169
+AT23-6_m3_t1	896,234,912,245	55	body XOR (A/B)	not adjudicated	D170
+AT23-6_m3_t1	925,234,936,244	40	body XOR (A/B)	not adjudicated	D171
+AT23-6_m3_t1	1083,234,1094,244	62	body XOR (A/B)	not adjudicated	D173
+AT23-6_m3_t1	1095,234,1101,239	23	body XOR (A/B)	not adjudicated	D174
+AT23-6_m3_t1	1004,236,1012,243	37	body XOR (A/B)	not adjudicated	D175
+AT23-6_m3_t1	1101,237,1118,256	118	body XOR (A/B)	not adjudicated	D176
+AT23-6_m3_t1	859,238,866,244	27	body XOR (A/B)	not adjudicated	D177
+AT23-6_m3_t1	982,239,998,247	81	body XOR (A/B)	not adjudicated	D180
+AT23-6_m3_t1	1013,239,1054,264	497	body XOR (A/B)	not adjudicated	D181
+AT23-6_m3_t1	808,240,817,246	30	body XOR (A/B)	not adjudicated	D182
+AT23-6_m3_t1	916,241,924,248	22	body XOR (A/B)	not adjudicated	D183
+AT23-6_m3_t1	940,240,944,245	17	body XOR (A/B)	not adjudicated	D184
+AT23-6_m3_t1	967,241,975,249	34	body XOR (A/B)	not adjudicated	D185
+AT23-6_m3_t1	1114,241,1124,252	54	body XOR (A/B)	not adjudicated	D186
+AT23-6_m3_t1	1068,242,1097,264	336	body XOR (A/B)	not adjudicated	D188
+AT23-6_m3_t1	835,244,851,251	72	body XOR (A/B)	not adjudicated	D190
+AT23-6_m3_t1	880,245,892,250	30	body XOR (A/B)	not adjudicated	D191
+AT23-6_m3_t1	900,245,905,250	13	body XOR (A/B)	not adjudicated	D192
+AT23-6_m3_t1	946,245,955,254	39	body XOR (A/B)	not adjudicated	D193
+AT23-6_m3_t1	1134,245,1146,254	61	body XOR (A/B)	not adjudicated	D194
+AT23-6_m3_t1	956,246,962,250	17	body XOR (A/B)	not adjudicated	D195
+AT23-6_m3_t1	1004,247,1015,258	74	body XOR (A/B)	not adjudicated	D196
+AT23-6_m3_t1	980,249,983,253	10	body XOR (A/B)	not adjudicated	D197
+AT23-6_m3_t1	1055,248,1067,257	74	body XOR (A/B)	not adjudicated	D198
+AT23-6_m3_t1	823,251,831,256	26	body XOR (A/B)	not adjudicated	D199
+AT23-6_m3_t1	854,251,864,256	35	body XOR (A/B)	not adjudicated	D200
+AT23-6_m3_t1	905,252,912,257	23	body XOR (A/B)	not adjudicated	D201
+AT23-6_m3_t1	972,252,978,256	19	body XOR (A/B)	not adjudicated	D203
+AT23-6_m3_t1	979,253,988,258	30	body XOR (A/B)	not adjudicated	D204
+AT23-6_m3_t1	990,253,995,259	18	body XOR (A/B)	not adjudicated	D205
+AT23-6_m3_t1	1145,252,1150,259	22	body XOR (A/B)	not adjudicated	D206
+AT23-6_m3_t1	806,254,822,260	57	body XOR (A/B)	not adjudicated	D207
+AT23-6_m3_t1	845,255,853,262	33	body XOR (A/B)	not adjudicated	D208
+AT23-6_m3_t1	883,255,890,261	35	body XOR (A/B)	not adjudicated	D209
+AT23-6_m3_t1	1103,255,1150,283	730	body XOR (A/B)	not adjudicated	D210
+AT23-6_m3_t1	829,256,839,261	40	body XOR (A/B)	not adjudicated	D212
+AT23-6_m3_t1	854,257,860,262	15	body XOR (A/B)	not adjudicated	D214
+AT23-6_m3_t1	892,256,901,261	31	body XOR (A/B)	not adjudicated	D215
+AT23-6_m3_t1	997,261,1004,268	28	body XOR (A/B)	not adjudicated	D216
+AT23-6_m3_t1	820,263,837,270	66	body XOR (A/B)	not adjudicated	D217
+AT23-6_m3_t1	875,262,886,266	34	body XOR (A/B)	not adjudicated	D218
+AT23-6_m3_t1	893,262,901,268	26	body XOR (A/B)	not adjudicated	D219
+AT23-6_m3_t1	1058,262,1063,266	17	body XOR (A/B)	not adjudicated	D220
+AT23-6_m3_t1	591,265,602,273	40	body XOR (A/B)	not adjudicated	D221
+AT23-6_m3_t1	886,264,893,269	29	body XOR (A/B)	not adjudicated	D222
+AT23-6_m3_t1	1094,264,1101,268	20	body XOR (A/B)	not adjudicated	D223
+AT23-6_m3_t1	1032,266,1042,274	50	body XOR (A/B)	not adjudicated	D224
+AT23-6_m3_t1	809,269,814,274	17	body XOR (A/B)	not adjudicated	D226
+AT23-6_m3_t1	992,269,1000,275	31	body XOR (A/B)	not adjudicated	D228
+AT23-6_m3_t1	1046,273,1061,279	49	body XOR (A/B)	not adjudicated	D229
+AT23-6_m3_t1	1095,273,1102,280	28	body XOR (A/B)	not adjudicated	D230
+AT23-6_m3_t1	847,274,855,279	28	body XOR (A/B)	not adjudicated	D231
+AT23-6_m3_t1	1065,274,1070,278	13	body XOR (A/B)	not adjudicated	D232
+AT23-6_m3_t1	858,276,862,281	14	body XOR (A/B)	not adjudicated	D233
+AT23-6_m3_t1	916,279,922,284	21	body XOR (A/B)	not adjudicated	D234
+AT23-6_m3_t1	1131,285,1139,290	30	body XOR (A/B)	not adjudicated	D236
+AT23-6_m3_t1	1127,292,1134,299	34	body XOR (A/B)	not adjudicated	D237
+AT23-6_m3_t1	1138,293,1150,299	47	body XOR (A/B)	not adjudicated	D238
+AT23-6_m3_t1	1106,294,1113,298	24	body XOR (A/B)	not adjudicated	D239
+AT23-6_m3_t1	1114,294,1121,301	30	body XOR (A/B)	not adjudicated	D240
+AT23-6_m3_t1	1051,296,1056,300	12	body XOR (A/B)	not adjudicated	D241
+AT23-6_m3_t1	1066,299,1073,304	23	body XOR (A/B)	not adjudicated	D242
+AT23-6_m3_t1	1071,303,1079,310	31	body XOR (A/B)	not adjudicated	D243
+AT23-6_m3_t1	1058,305,1063,310	15	body XOR (A/B)	not adjudicated	D244
+AT23-6_m3_t1	1146,305,1150,309	12	body XOR (A/B)	not adjudicated	D245
+AT23-6_m3_t1	1087,306,1097,313	41	body XOR (A/B)	not adjudicated	D246
+AT23-6_m3_t1	1078,310,1086,322	60	body XOR (A/B)	not adjudicated	D247
+AT23-6_m3_t1	1117,317,1125,322	33	body XOR (A/B)	not adjudicated	D248
+AT23-6_m3_t1	1110,319,1116,324	22	body XOR (A/B)	not adjudicated	D249
+AT23-6_m3_t1	1079,327,1087,333	34	body XOR (A/B)	not adjudicated	D250
+AT23-6_m3_t1	1097,326,1102,331	13	body XOR (A/B)	not adjudicated	D251
+AT23-6_m3_t1	1099,333,1107,337	26	body XOR (A/B)	not adjudicated	D252
+AT23-6_m3_t1	1136,337,1141,340	11	body XOR (A/B)	not adjudicated	D254
+AT23-6_m3_t1	1013,343,1072,384	516	body XOR (A/B)	not adjudicated	D256
+AT23-6_m3_t1	1146,342,1150,346	13	body XOR (A/B)	not adjudicated	D257
+AT23-6_m3_t1	1068,347,1074,354	28	body XOR (A/B)	not adjudicated	D258
+AT23-6_m3_t1	1088,349,1094,357	28	body XOR (A/B)	not adjudicated	D259
+AT23-6_m3_t1	1132,349,1137,353	12	body XOR (A/B)	not adjudicated	D261
+AT23-6_m3_t1	1079,350,1084,354	14	body XOR (A/B)	not adjudicated	D262
+AT23-6_m3_t1	605,354,618,365	55	body XOR (A/B)	not adjudicated	D263
+AT23-6_m3_t1	1071,357,1081,365	48	body XOR (A/B)	not adjudicated	D264
+AT23-6_m3_t1	1123,358,1132,363	28	body XOR (A/B)	not adjudicated	D265
+AT23-6_m3_t1	655,361,659,365	13	body XOR (A/B)	not adjudicated	D267
+AT23-6_m3_t1	661,360,667,366	22	body XOR (A/B)	not adjudicated	D268
+AT23-6_m3_t1	601,363,607,368	16	body XOR (A/B)	not adjudicated	D269
+AT23-6_m3_t1	624,363,633,370	33	body XOR (A/B)	not adjudicated	D270
+AT23-6_m3_t1	639,364,677,382	161	body XOR (A/B)	not adjudicated	D272
+AT23-6_m3_t1	1089,365,1099,371	30	body XOR (A/B)	not adjudicated	D273
+AT23-6_m3_t1	615,367,622,376	33	body XOR (A/B)	not adjudicated	D274
+AT23-6_m3_t1	640,366,645,370	15	body XOR (A/B)	not adjudicated	D275
+AT23-6_m3_t1	1109,367,1131,376	99	body XOR (A/B)	not adjudicated	D276
+AT23-6_m3_t1	1099,369,1106,374	23	body XOR (A/B)	not adjudicated	D278
+AT23-6_m3_t1	628,371,634,374	15	body XOR (A/B)	not adjudicated	D280
+AT23-6_m3_t1	698,371,704,377	18	body XOR (A/B)	not adjudicated	D281
+AT23-6_m3_t1	736,370,753,374	30	body XOR (A/B)	not adjudicated	D282
+AT23-6_m3_t1	815,370,868,380	217	body XOR (A/B)	not adjudicated	D283
+AT23-6_m3_t1	888,370,1015,381	324	body XOR (A/B)	not adjudicated	D284
+AT23-6_m3_t1	927,373,935,378	30	body XOR (A/B)	not adjudicated	D285
+AT23-6_m3_t1	965,373,970,378	15	body XOR (A/B)	not adjudicated	D286
+AT23-6_m3_t1	1131,373,1137,379	23	body XOR (A/B)	not adjudicated	D287
+AT23-6_m3_t1	685,375,692,381	26	body XOR (A/B)	not adjudicated	D288
+AT23-6_m3_t1	1065,374,1072,379	21	body XOR (A/B)	not adjudicated	D289
+AT23-6_m3_t1	885,376,891,379	14	body XOR (A/B)	not adjudicated	D290
+AT23-6_m3_t1	624,378,646,388	82	body XOR (A/B)	not adjudicated	D291
+AT23-6_m3_t1	706,378,711,382	12	body XOR (A/B)	not adjudicated	D292
+AT23-6_m3_t1	754,379,760,384	21	body XOR (A/B)	not adjudicated	D293
+AT23-6_m3_t1	803,378,808,381	11	body XOR (A/B)	not adjudicated	D294
+AT23-6_m3_t1	858,379,868,389	61	body XOR (A/B)	not adjudicated	D295
+AT23-6_m3_t1	871,379,877,387	28	body XOR (A/B)	not adjudicated	D296
+AT23-6_m3_t1	912,379,926,387	67	body XOR (A/B)	not adjudicated	D297
+AT23-6_m3_t1	827,380,835,389	37	body XOR (A/B)	not adjudicated	D300
+AT23-6_m3_t1	1083,381,1088,385	14	body XOR (A/B)	not adjudicated	D302
+AT23-6_m3_t1	1089,381,1096,386	26	body XOR (A/B)	not adjudicated	D303
+AT23-6_m3_t1	1117,380,1122,385	15	body XOR (A/B)	not adjudicated	D304
+AT23-6_m3_t1	853,383,858,388	17	body XOR (A/B)	not adjudicated	D305
+AT23-6_m3_t1	890,383,897,389	23	body XOR (A/B)	not adjudicated	D306
+AT23-6_m3_t1	696,385,702,390	17	body XOR (A/B)	not adjudicated	D307
+AT23-6_m3_t1	1063,384,1070,390	26	body XOR (A/B)	not adjudicated	D309
+AT23-6_m3_t1	617,387,630,394	53	body XOR (A/B)	not adjudicated	D310
+AT23-6_m3_t1	1005,387,1020,395	71	body XOR (A/B)	not adjudicated	D311
+AT23-6_m3_t1	1034,386,1043,394	47	body XOR (A/B)	not adjudicated	D312
+AT23-6_m3_t1	1075,386,1086,392	42	body XOR (A/B)	not adjudicated	D313
+AT23-6_m3_t1	1097,387,1104,391	21	body XOR (A/B)	not adjudicated	D314
+AT23-6_m3_t1	1145,387,1150,392	16	body XOR (A/B)	not adjudicated	D315
+AT23-6_m3_t1	741,389,746,394	16	body XOR (A/B)	not adjudicated	D316
+AT23-6_m3_t1	759,388,765,394	24	body XOR (A/B)	not adjudicated	D317
+AT23-6_m3_t1	808,389,813,393	12	body XOR (A/B)	not adjudicated	D318
+AT23-6_m3_t1	903,389,912,395	38	body XOR (A/B)	not adjudicated	D319
+AT23-6_m3_t1	1086,389,1091,396	25	body XOR (A/B)	not adjudicated	D320
+AT23-6_m3_t1	1092,389,1097,395	19	body XOR (A/B)	not adjudicated	D321
+AT23-6_m3_t1	1133,389,1139,394	17	body XOR (A/B)	not adjudicated	D322
+AT23-6_m3_t1	626,391,649,411	211	body XOR (A/B)	not adjudicated	D323
+AT23-6_m3_t1	870,391,877,396	25	body XOR (A/B)	not adjudicated	D325
+AT23-6_m3_t1	910,391,927,400	87	body XOR (A/B)	not adjudicated	D326
+AT23-6_m3_t1	782,392,794,408	96	body XOR (A/B)	not adjudicated	D327
+AT23-6_m3_t1	840,392,845,396	12	body XOR (A/B)	not adjudicated	D329
+AT23-6_m3_t1	1000,393,1007,400	25	body XOR (A/B)	not adjudicated	D330
+AT23-6_m3_t1	571,394,581,399	36	body XOR (A/B)	not adjudicated	D331
+AT23-6_m3_t1	746,395,754,400	29	body XOR (A/B)	not adjudicated	D334
+AT23-6_m3_t1	928,394,935,400	23	body XOR (A/B)	not adjudicated	D336
+AT23-6_m3_t1	1058,395,1066,401	26	body XOR (A/B)	not adjudicated	D337
+AT23-6_m3_t1	595,396,617,411	134	body XOR (A/B)	not adjudicated	D338
+AT23-6_m3_t1	649,397,678,407	146	body XOR (A/B)	not adjudicated	D339
+AT23-6_m3_t1	1006,396,1061,412	380	body XOR (A/B)	not adjudicated	D341
+AT23-6_m3_t1	1079,397,1086,404	23	body XOR (A/B)	not adjudicated	D342
+AT23-6_m3_t1	1117,396,1124,402	30	body XOR (A/B)	not adjudicated	D343
+AT23-6_m3_t1	760,399,771,409	47	body XOR (A/B)	not adjudicated	D344
+AT23-6_m3_t1	792,398,809,412	101	body XOR (A/B)	not adjudicated	D345
+AT23-6_m3_t1	1072,399,1077,403	12	body XOR (A/B)	not adjudicated	D346
+AT23-6_m3_t1	617,401,629,411	55	body XOR (A/B)	not adjudicated	D347
+AT23-6_m3_t1	916,401,934,411	92	body XOR (A/B)	not adjudicated	D348
+AT23-6_m3_t1	1096,400,1114,411	86	body XOR (A/B)	not adjudicated	D349
+AT23-6_m3_t1	702,402,707,406	12	body XOR (A/B)	not adjudicated	D350
+AT23-6_m3_t1	892,403,899,408	19	body XOR (A/B)	not adjudicated	D351
+AT23-6_m3_t1	906,402,915,406	28	body XOR (A/B)	not adjudicated	D352
+AT23-6_m3_t1	540,405,552,414	42	body XOR (A/B)	not adjudicated	D353
+AT23-6_m3_t1	812,405,819,411	27	body XOR (A/B)	not adjudicated	D355
+AT23-6_m3_t1	996,405,1007,411	41	body XOR (A/B)	not adjudicated	D357
+AT23-6_m3_t1	523,407,531,415	31	body XOR (A/B)	not adjudicated	D358
+AT23-6_m3_t1	853,406,867,417	84	body XOR (A/B)	not adjudicated	D359
+AT23-6_m3_t1	1008,407,1022,415	53	body XOR (A/B)	not adjudicated	D360
+AT23-6_m3_t1	1129,406,1136,412	30	body XOR (A/B)	not adjudicated	D361
+AT23-6_m3_t1	653,409,663,417	33	body XOR (A/B)	not adjudicated	D362
+AT23-6_m3_t1	730,408,734,413	14	body XOR (A/B)	not adjudicated	D363
+AT23-6_m3_t1	771,409,779,414	24	body XOR (A/B)	not adjudicated	D364
+AT23-6_m3_t1	963,409,969,415	21	body XOR (A/B)	not adjudicated	D365
+AT23-6_m3_t1	989,408,995,413	19	body XOR (A/B)	not adjudicated	D366
+AT23-6_m3_t1	1026,408,1039,419	73	body XOR (A/B)	not adjudicated	D367
+AT23-6_m3_t1	690,411,695,415	16	body XOR (A/B)	not adjudicated	D368
+AT23-6_m3_t1	749,410,757,415	27	body XOR (A/B)	not adjudicated	D369
+AT23-6_m3_t1	759,411,771,419	53	body XOR (A/B)	not adjudicated	D370
+AT23-6_m3_t1	780,410,786,417	24	body XOR (A/B)	not adjudicated	D371
+AT23-6_m3_t1	908,411,915,418	31	body XOR (A/B)	not adjudicated	D372
+AT23-6_m3_t1	992,411,999,418	31	body XOR (A/B)	not adjudicated	D373
+AT23-6_m3_t1	669,412,673,418	17	body XOR (A/B)	not adjudicated	D374
+AT23-6_m3_t1	697,412,706,422	43	body XOR (A/B)	not adjudicated	D375
+AT23-6_m3_t1	804,413,809,417	12	body XOR (A/B)	not adjudicated	D376
+AT23-6_m3_t1	941,412,958,420	79	body XOR (A/B)	not adjudicated	D377
+AT23-6_m3_t1	1084,413,1092,418	28	body XOR (A/B)	not adjudicated	D378
+AT23-6_m3_t1	612,415,617,419	15	body XOR (A/B)	not adjudicated	D379
+AT23-6_m3_t1	722,414,727,418	12	body XOR (A/B)	not adjudicated	D380
+AT23-6_m3_t1	791,415,801,424	55	body XOR (A/B)	not adjudicated	D381
+AT23-6_m3_t1	823,415,828,421	18	body XOR (A/B)	not adjudicated	D382
+AT23-6_m3_t1	829,414,853,428	150	body XOR (A/B)	not adjudicated	D383
+AT23-6_m3_t1	982,415,987,419	12	body XOR (A/B)	not adjudicated	D384
+AT23-6_m3_t1	585,416,605,445	253	body XOR (A/B)	not adjudicated	D385
+AT23-6_m3_t1	866,416,873,422	24	body XOR (A/B)	not adjudicated	D386
+AT23-6_m3_t1	740,418,748,425	37	body XOR (A/B)	not adjudicated	D388
+AT23-6_m3_t1	844,419,864,435	146	body XOR (A/B)	not adjudicated	D389
+AT23-6_m3_t1	715,421,721,424	13	body XOR (A/B)	not adjudicated	D391
+AT23-6_m3_t1	755,420,760,425	15	body XOR (A/B)	not adjudicated	D392
+AT23-6_m3_t1	820,421,825,426	18	body XOR (A/B)	not adjudicated	D393
+AT23-6_m3_t1	860,420,888,447	297	body XOR (A/B)	not adjudicated	D394
+AT23-6_m3_t1	950,420,960,427	39	body XOR (A/B)	not adjudicated	D395
+AT23-6_m3_t1	995,421,1000,426	16	body XOR (A/B)	not adjudicated	D396
+AT23-6_m3_t1	1142,421,1150,427	29	body XOR (A/B)	not adjudicated	D397
+AT23-6_m3_t1	656,422,662,427	18	body XOR (A/B)	not adjudicated	D398
+AT23-6_m3_t1	807,422,815,429	38	body XOR (A/B)	not adjudicated	D400
+AT23-6_m3_t1	930,423,946,432	85	body XOR (A/B)	not adjudicated	D401
+AT23-6_m3_t1	966,422,975,429	42	body XOR (A/B)	not adjudicated	D402
+AT23-6_m3_t1	1032,422,1037,425	13	body XOR (A/B)	not adjudicated	D403
+AT23-6_m3_t1	574,424,585,431	46	body XOR (A/B)	not adjudicated	D404
+AT23-6_m3_t1	693,424,700,432	34	body XOR (A/B)	not adjudicated	D405
+AT23-6_m3_t1	1100,424,1112,431	42	body XOR (A/B)	not adjudicated	D406
+AT23-6_m3_t1	866,426,872,431	22	body XOR (A/B)	not adjudicated	D407
+AT23-6_m3_t1	564,428,574,434	37	body XOR (A/B)	not adjudicated	D408
+AT23-6_m3_t1	676,429,685,435	35	body XOR (A/B)	not adjudicated	D409
+AT23-6_m3_t1	703,428,709,431	13	body XOR (A/B)	not adjudicated	D410
+AT23-6_m3_t1	733,428,745,435	41	body XOR (A/B)	not adjudicated	D411
+AT23-6_m3_t1	744,428,760,438	77	body XOR (A/B)	not adjudicated	D412
+AT23-6_m3_t1	765,429,784,441	121	body XOR (A/B)	not adjudicated	D413
+AT23-6_m3_t1	891,428,897,436	36	body XOR (A/B)	not adjudicated	D414
+AT23-6_m3_t1	1035,429,1040,432	11	body XOR (A/B)	not adjudicated	D415
+AT23-6_m3_t1	536,430,546,436	36	body XOR (A/B)	not adjudicated	D416
+AT23-6_m3_t1	602,431,629,441	122	body XOR (A/B)	not adjudicated	D417
+AT23-6_m3_t1	789,431,800,436	36	body XOR (A/B)	not adjudicated	D418
+AT23-6_m3_t1	822,431,839,441	94	body XOR (A/B)	not adjudicated	D419
+AT23-6_m3_t1	952,432,959,437	22	body XOR (A/B)	not adjudicated	D420
+AT23-6_m3_t1	1117,432,1124,437	22	body XOR (A/B)	not adjudicated	D421
+AT23-6_m3_t1	1140,433,1146,438	20	body XOR (A/B)	not adjudicated	D422
+AT23-6_m3_t1	555,435,559,439	11	body XOR (A/B)	not adjudicated	D423
+AT23-6_m3_t1	709,435,716,439	23	body XOR (A/B)	not adjudicated	D424
+AT23-6_m3_t1	888,434,922,456	249	body XOR (A/B)	not adjudicated	D426
+AT23-6_m3_t1	918,435,925,439	20	body XOR (A/B)	not adjudicated	D427
+AT23-6_m3_t1	846,437,858,446	61	body XOR (A/B)	not adjudicated	D429
+AT23-6_m3_t1	1037,437,1041,442	15	body XOR (A/B)	not adjudicated	D430
+AT23-6_m3_t1	522,438,529,446	33	body XOR (A/B)	not adjudicated	D431
+AT23-6_m3_t1	673,439,679,444	14	body XOR (A/B)	not adjudicated	D432
+AT23-6_m3_t1	739,438,758,446	82	body XOR (A/B)	not adjudicated	D433
+AT23-6_m3_t1	999,439,1005,443	17	body XOR (A/B)	not adjudicated	D435
+AT23-6_m3_t1	1105,439,1123,445	69	body XOR (A/B)	not adjudicated	D436
+AT23-6_m3_t1	603,441,620,447	53	body XOR (A/B)	not adjudicated	D437
+AT23-6_m3_t1	762,441,770,448	40	body XOR (A/B)	not adjudicated	D438
+AT23-6_m3_t1	784,441,790,445	16	body XOR (A/B)	not adjudicated	D439
+AT23-6_m3_t1	941,440,947,444	20	body XOR (A/B)	not adjudicated	D440
+AT23-6_m3_t1	1137,441,1149,446	42	body XOR (A/B)	not adjudicated	D441
+AT23-6_m3_t1	621,442,639,448	53	body XOR (A/B)	not adjudicated	D443
+AT23-6_m3_t1	666,443,674,449	29	body XOR (A/B)	not adjudicated	D444
+AT23-6_m3_t1	955,443,964,451	39	body XOR (A/B)	not adjudicated	D447
+AT23-6_m3_t1	1125,442,1131,446	15	body XOR (A/B)	not adjudicated	D448
+AT23-6_m3_t1	972,445,977,450	16	body XOR (A/B)	not adjudicated	D449
+AT23-6_m3_t1	521,447,527,451	15	body XOR (A/B)	not adjudicated	D450
+AT23-6_m3_t1	566,447,572,452	16	body XOR (A/B)	not adjudicated	D451
+AT23-6_m3_t1	845,447,851,452	19	body XOR (A/B)	not adjudicated	D452
+AT23-6_m3_t1	748,448,760,456	67	body XOR (A/B)	not adjudicated	D453
+AT23-6_m3_t1	777,448,782,451	13	body XOR (A/B)	not adjudicated	D454
+AT23-6_m3_t1	788,448,798,456	61	body XOR (A/B)	not adjudicated	D455
+AT23-6_m3_t1	876,448,886,454	46	body XOR (A/B)	not adjudicated	D456
+AT23-6_m3_t1	917,448,922,454	17	body XOR (A/B)	not adjudicated	D457
+AT23-6_m3_t1	1030,448,1035,453	13	body XOR (A/B)	not adjudicated	D459
+AT23-6_m3_t1	527,450,533,453	14	body XOR (A/B)	not adjudicated	D460
+AT23-6_m3_t1	926,450,944,458	86	body XOR (A/B)	not adjudicated	D462
+AT23-6_m3_t1	1114,451,1121,456	24	body XOR (A/B)	not adjudicated	D463
+AT23-6_m3_t1	798,453,812,460	75	body XOR (A/B)	not adjudicated	D465
+AT23-6_m3_t1	1092,453,1097,457	16	body XOR (A/B)	not adjudicated	D467
+AT23-6_m3_t1	954,454,958,460	17	body XOR (A/B)	not adjudicated	D468
+AT23-6_m3_t1	964,455,968,458	11	body XOR (A/B)	not adjudicated	D469
+AT23-6_m3_t1	1074,455,1078,459	13	body XOR (A/B)	not adjudicated	D470
+AT23-6_m3_t1	708,457,713,460	11	body XOR (A/B)	not adjudicated	D471
+AT23-6_m3_t1	930,457,937,460	16	body XOR (A/B)	not adjudicated	D473
+AT23-6_m4_t1	787,120,795,125	28	body XOR (A/B)	not adjudicated	D1
+AT23-6_m4_t1	914,120,931,128	72	body XOR (A/B)	not adjudicated	D3
+AT23-6_m4_t1	949,120,956,128	31	body XOR (A/B)	not adjudicated	D4
+AT23-6_m4_t1	959,120,963,124	13	body XOR (A/B)	not adjudicated	D5
+AT23-6_m4_t1	989,120,996,123	17	body XOR (A/B)	not adjudicated	D6
+AT23-6_m4_t1	1041,121,1047,126	22	body XOR (A/B)	not adjudicated	D8
+AT23-6_m4_t1	1051,120,1058,125	26	body XOR (A/B)	not adjudicated	D9
+AT23-6_m4_t1	1067,121,1073,124	13	body XOR (A/B)	not adjudicated	D10
+AT23-6_m4_t1	400,122,869,388	45183	body XOR (A/B)	not adjudicated	D11
+AT23-6_m4_t1	1023,123,1028,126	13	body XOR (A/B)	not adjudicated	D13
+AT23-6_m4_t1	1031,123,1035,126	11	body XOR (A/B)	not adjudicated	D14
+AT23-6_m4_t1	886,125,892,135	31	body XOR (A/B)	not adjudicated	D15
+AT23-6_m4_t1	1065,125,1068,129	11	body XOR (A/B)	not adjudicated	D16
+AT23-6_m4_t1	1122,124,1130,129	23	body XOR (A/B)	not adjudicated	D17
+AT23-6_m4_t1	853,129,860,134	26	body XOR (A/B)	not adjudicated	D19
+AT23-6_m4_t1	896,128,923,141	156	body XOR (A/B)	not adjudicated	D20
+AT23-6_m4_t1	1032,128,1038,135	31	body XOR (A/B)	not adjudicated	D22
+AT23-6_m4_t1	1039,128,1043,134	18	body XOR (A/B)	not adjudicated	D23
+AT23-6_m4_t1	1053,131,1059,135	16	body XOR (A/B)	not adjudicated	D24
+AT23-6_m4_t1	933,132,938,137	15	body XOR (A/B)	not adjudicated	D25
+AT23-6_m4_t1	1090,133,1094,136	11	body XOR (A/B)	not adjudicated	D26
+AT23-6_m4_t1	1124,135,1130,139	15	body XOR (A/B)	not adjudicated	D27
+AT23-6_m4_t1	777,137,783,141	16	body XOR (A/B)	not adjudicated	D28
+AT23-6_m4_t1	874,137,885,144	47	body XOR (A/B)	not adjudicated	D29
+AT23-6_m4_t1	1021,137,1027,143	23	body XOR (A/B)	not adjudicated	D30
+AT23-6_m4_t1	769,141,774,144	12	body XOR (A/B)	not adjudicated	D32
+AT23-6_m4_t1	801,141,817,151	78	body XOR (A/B)	not adjudicated	D33
+AT23-6_m4_t1	1135,141,1140,145	16	body XOR (A/B)	not adjudicated	D34
+AT23-6_m4_t1	847,142,858,151	64	body XOR (A/B)	not adjudicated	D35
+AT23-6_m4_t1	1090,147,1095,154	24	body XOR (A/B)	not adjudicated	D39
+AT23-6_m4_t1	1133,146,1150,153	82	body XOR (A/B)	not adjudicated	D40
+AT23-6_m4_t1	818,149,839,159	78	body XOR (A/B)	not adjudicated	D41
+AT23-6_m4_t1	888,148,897,154	32	body XOR (A/B)	not adjudicated	D42
+AT23-6_m4_t1	1122,148,1131,156	46	body XOR (A/B)	not adjudicated	D43
+AT23-6_m4_t1	808,151,814,155	16	body XOR (A/B)	not adjudicated	D45
+AT23-6_m4_t1	1066,153,1072,157	16	body XOR (A/B)	not adjudicated	D46
+AT23-6_m4_t1	1080,153,1099,170	153	body XOR (A/B)	not adjudicated	D47
+AT23-6_m4_t1	803,156,816,164	47	body XOR (A/B)	not adjudicated	D48
+AT23-6_m4_t1	953,157,959,162	20	body XOR (A/B)	not adjudicated	D49
+AT23-6_m4_t1	1118,156,1138,168	102	body XOR (A/B)	not adjudicated	D50
+AT23-6_m4_t1	820,158,825,162	16	body XOR (A/B)	not adjudicated	D51
+AT23-6_m4_t1	1056,158,1063,164	25	body XOR (A/B)	not adjudicated	D52
+AT23-6_m4_t1	1107,159,1113,164	17	body XOR (A/B)	not adjudicated	D53
+AT23-6_m4_t1	997,161,1004,167	27	body XOR (A/B)	not adjudicated	D54
+AT23-6_m4_t1	944,163,955,170	41	body XOR (A/B)	not adjudicated	D55
+AT23-6_m4_t1	1069,163,1075,166	14	body XOR (A/B)	not adjudicated	D56
+AT23-6_m4_t1	925,165,932,171	30	body XOR (A/B)	not adjudicated	D59
+AT23-6_m4_t1	826,167,831,170	11	body XOR (A/B)	not adjudicated	D60
+AT23-6_m4_t1	864,166,869,169	12	body XOR (A/B)	not adjudicated	D61
+AT23-6_m4_t1	1048,166,1054,171	18	body XOR (A/B)	not adjudicated	D62
+AT23-6_m4_t1	1079,166,1084,171	13	body XOR (A/B)	not adjudicated	D63
+AT23-6_m4_t1	1108,166,1112,169	12	body XOR (A/B)	not adjudicated	D64
+AT23-6_m4_t1	805,169,811,173	16	body XOR (A/B)	not adjudicated	D65
+AT23-6_m4_t1	953,170,971,183	96	body XOR (A/B)	not adjudicated	D68
+AT23-6_m4_t1	994,171,999,175	12	body XOR (A/B)	not adjudicated	D69
+AT23-6_m4_t1	1063,170,1096,184	193	body XOR (A/B)	not adjudicated	D70
+AT23-6_m4_t1	888,173,897,179	32	body XOR (A/B)	not adjudicated	D72
+AT23-6_m4_t1	1093,172,1098,176	16	body XOR (A/B)	not adjudicated	D73
+AT23-6_m4_t1	1122,173,1126,177	11	body XOR (A/B)	not adjudicated	D74
+AT23-6_m4_t1	1137,173,1142,181	26	body XOR (A/B)	not adjudicated	D75
+AT23-6_m4_t1	837,174,850,184	52	body XOR (A/B)	not adjudicated	D76
+AT23-6_m4_t1	852,174,856,177	11	body XOR (A/B)	not adjudicated	D77
+AT23-6_m4_t1	801,177,814,196	103	body XOR (A/B)	not adjudicated	D78
+AT23-6_m4_t1	862,177,870,184	38	body XOR (A/B)	not adjudicated	D80
+AT23-6_m4_t1	938,176,943,181	13	body XOR (A/B)	not adjudicated	D81
+AT23-6_m4_t1	990,177,998,187	48	body XOR (A/B)	not adjudicated	D82
+AT23-6_m4_t1	1029,176,1037,182	35	body XOR (A/B)	not adjudicated	D83
+AT23-6_m4_t1	919,181,923,186	16	body XOR (A/B)	not adjudicated	D84
+AT23-6_m4_t1	1039,181,1046,186	27	body XOR (A/B)	not adjudicated	D85
+AT23-6_m4_t1	1104,181,1110,185	16	body XOR (A/B)	not adjudicated	D86
+AT23-6_m4_t1	1144,180,1150,184	22	body XOR (A/B)	not adjudicated	D87
+AT23-6_m4_t1	1055,183,1063,189	31	body XOR (A/B)	not adjudicated	D88
+AT23-6_m4_t1	1065,182,1072,190	32	body XOR (A/B)	not adjudicated	D89
+AT23-6_m4_t1	832,184,841,190	32	body XOR (A/B)	not adjudicated	D90
+AT23-6_m4_t1	843,185,853,191	36	body XOR (A/B)	not adjudicated	D91
+AT23-6_m4_t1	928,185,933,189	14	body XOR (A/B)	not adjudicated	D92
+AT23-6_m4_t1	1111,185,1116,188	13	body XOR (A/B)	not adjudicated	D93
+AT23-6_m4_t1	1044,187,1054,196	44	body XOR (A/B)	not adjudicated	D96
+AT23-6_m4_t1	972,188,1002,198	154	body XOR (A/B)	not adjudicated	D97
+AT23-6_m4_t1	841,191,848,200	43	body XOR (A/B)	not adjudicated	D98
+AT23-6_m4_t1	846,190,865,205	129	body XOR (A/B)	not adjudicated	D99
+AT23-6_m4_t1	929,191,935,196	24	body XOR (A/B)	not adjudicated	D100
+AT23-6_m4_t1	1003,190,1010,195	23	body XOR (A/B)	not adjudicated	D101
+AT23-6_m4_t1	1067,191,1072,196	19	body XOR (A/B)	not adjudicated	D102
+AT23-6_m4_t1	1120,191,1128,196	29	body XOR (A/B)	not adjudicated	D103
+AT23-6_m4_t1	793,193,802,199	27	body XOR (A/B)	not adjudicated	D104
+AT23-6_m4_t1	824,192,837,198	45	body XOR (A/B)	not adjudicated	D105
+AT23-6_m4_t1	896,193,906,198	35	body XOR (A/B)	not adjudicated	D106
+AT23-6_m4_t1	939,193,948,201	45	body XOR (A/B)	not adjudicated	D107
+AT23-6_m4_t1	1129,194,1139,202	52	body XOR (A/B)	not adjudicated	D109
+AT23-6_m4_t1	867,196,875,203	38	body XOR (A/B)	not adjudicated	D110
+AT23-6_m4_t1	951,196,959,204	43	body XOR (A/B)	not adjudicated	D111
+AT23-6_m4_t1	965,198,973,205	41	body XOR (A/B)	not adjudicated	D114
+AT23-6_m4_t1	975,199,983,206	38	body XOR (A/B)	not adjudicated	D115
+AT23-6_m4_t1	1080,198,1088,204	27	body XOR (A/B)	not adjudicated	D117
+AT23-6_m4_t1	1118,199,1127,205	33	body XOR (A/B)	not adjudicated	D118
+AT23-6_m4_t1	991,202,1022,214	187	body XOR (A/B)	not adjudicated	D122
+AT23-6_m4_t1	892,205,899,211	28	body XOR (A/B)	not adjudicated	D123
+AT23-6_m4_t1	931,204,936,208	16	body XOR (A/B)	not adjudicated	D124
+AT23-6_m4_t1	1008,204,1043,219	215	body XOR (A/B)	not adjudicated	D125
+AT23-6_m4_t1	1078,204,1096,218	131	body XOR (A/B)	not adjudicated	D126
+AT23-6_m4_t1	737,206,755,213	67	body XOR (A/B)	not adjudicated	D131
+AT23-6_m4_t1	983,207,988,211	15	body XOR (A/B)	not adjudicated	D132
+AT23-6_m4_t1	1070,206,1077,215	36	body XOR (A/B)	not adjudicated	D133
+AT23-6_m4_t1	1146,207,1150,212	16	body XOR (A/B)	not adjudicated	D134
+AT23-6_m4_t1	839,209,846,213	17	body XOR (A/B)	not adjudicated	D135
+AT23-6_m4_t1	952,209,966,217	50	body XOR (A/B)	not adjudicated	D136
+AT23-6_m4_t1	1122,208,1127,212	12	body XOR (A/B)	not adjudicated	D137
+AT23-6_m4_t1	1129,208,1136,213	25	body XOR (A/B)	not adjudicated	D138
+AT23-6_m4_t1	901,211,908,216	26	body XOR (A/B)	not adjudicated	D139
+AT23-6_m4_t1	943,210,950,216	30	body XOR (A/B)	not adjudicated	D140
+AT23-6_m4_t1	926,214,932,219	20	body XOR (A/B)	not adjudicated	D142
+AT23-6_m4_t1	1117,215,1125,221	26	body XOR (A/B)	not adjudicated	D143
+AT23-6_m4_t1	1142,214,1148,220	21	body XOR (A/B)	not adjudicated	D144
+AT23-6_m4_t1	895,218,900,222	15	body XOR (A/B)	not adjudicated	D146
+AT23-6_m4_t1	945,219,956,227	47	body XOR (A/B)	not adjudicated	D147
+AT23-6_m4_t1	1081,218,1087,223	18	body XOR (A/B)	not adjudicated	D148
+AT23-6_m4_t1	1094,218,1100,223	20	body XOR (A/B)	not adjudicated	D149
+AT23-6_m4_t1	1104,219,1110,224	18	body XOR (A/B)	not adjudicated	D150
+AT23-6_m4_t1	923,220,927,225	12	body XOR (A/B)	not adjudicated	D151
+AT23-6_m4_t1	1135,221,1146,234	72	body XOR (A/B)	not adjudicated	D152
+AT23-6_m4_t1	907,222,923,234	136	body XOR (A/B)	not adjudicated	D154
+AT23-6_m4_t1	816,225,820,228	12	body XOR (A/B)	not adjudicated	D155
+AT23-6_m4_t1	1096,225,1114,232	57	body XOR (A/B)	not adjudicated	D156
+AT23-6_m4_t1	987,227,993,230	14	body XOR (A/B)	not adjudicated	D157
+AT23-6_m4_t1	979,230,985,233	14	body XOR (A/B)	not adjudicated	D160
+AT23-6_m4_t1	992,230,998,235	17	body XOR (A/B)	not adjudicated	D161
+AT23-6_m4_t1	1124,233,1132,238	30	body XOR (A/B)	not adjudicated	D162
+AT23-6_m4_t1	797,235,804,240	27	body XOR (A/B)	not adjudicated	D163
+AT23-6_m4_t1	879,235,887,241	33	body XOR (A/B)	not adjudicated	D164
+AT23-6_m4_t1	897,235,902,240	19	body XOR (A/B)	not adjudicated	D165
+AT23-6_m4_t1	930,234,936,240	23	body XOR (A/B)	not adjudicated	D166
+AT23-6_m4_t1	1000,234,1011,243	50	body XOR (A/B)	not adjudicated	D168
+AT23-6_m4_t1	1010,235,1015,239	12	body XOR (A/B)	not adjudicated	D169
+AT23-6_m4_t1	1083,234,1095,244	68	body XOR (A/B)	not adjudicated	D170
+AT23-6_m4_t1	1096,235,1101,239	15	body XOR (A/B)	not adjudicated	D171
+AT23-6_m4_t1	940,239,944,245	18	body XOR (A/B)	not adjudicated	D172
+AT23-6_m4_t1	1013,238,1055,258	444	body XOR (A/B)	not adjudicated	D173
+AT23-6_m4_t1	1101,239,1114,255	107	body XOR (A/B)	not adjudicated	D174
+AT23-6_m4_t1	742,241,763,257	207	body XOR (A/B)	not adjudicated	D175
+AT23-6_m4_t1	857,241,893,279	440	body XOR (A/B)	not adjudicated	D176
+AT23-6_m4_t1	914,240,920,245	18	body XOR (A/B)	not adjudicated	D177
+AT23-6_m4_t1	928,241,933,244	12	body XOR (A/B)	not adjudicated	D179
+AT23-6_m4_t1	967,240,977,249	54	body XOR (A/B)	not adjudicated	D180
+AT23-6_m4_t1	982,240,996,247	77	body XOR (A/B)	not adjudicated	D181
+AT23-6_m4_t1	1068,242,1097,265	334	body XOR (A/B)	not adjudicated	D184
+AT23-6_m4_t1	1114,242,1124,252	49	body XOR (A/B)	not adjudicated	D185
+AT23-6_m4_t1	945,244,952,250	28	body XOR (A/B)	not adjudicated	D186
+AT23-6_m4_t1	1133,244,1145,254	60	body XOR (A/B)	not adjudicated	D187
+AT23-6_m4_t1	901,246,905,250	11	body XOR (A/B)	not adjudicated	D188
+AT23-6_m4_t1	957,246,961,250	14	body XOR (A/B)	not adjudicated	D189
+AT23-6_m4_t1	1005,248,1013,258	47	body XOR (A/B)	not adjudicated	D190
+AT23-6_m4_t1	1056,248,1066,258	69	body XOR (A/B)	not adjudicated	D191
+AT23-6_m4_t1	949,251,954,255	12	body XOR (A/B)	not adjudicated	D193
+AT23-6_m4_t1	973,251,978,256	16	body XOR (A/B)	not adjudicated	D195
+AT23-6_m4_t1	905,252,914,258	35	body XOR (A/B)	not adjudicated	D196
+AT23-6_m4_t1	936,252,942,257	19	body XOR (A/B)	not adjudicated	D197
+AT23-6_m4_t1	990,253,995,258	14	body XOR (A/B)	not adjudicated	D198
+AT23-6_m4_t1	1114,252,1150,283	546	body XOR (A/B)	not adjudicated	D199
+AT23-6_m4_t1	883,255,890,261	35	body XOR (A/B)	not adjudicated	D200
+AT23-6_m4_t1	980,254,987,258	22	body XOR (A/B)	not adjudicated	D201
+AT23-6_m4_t1	892,257,901,261	25	body XOR (A/B)	not adjudicated	D202
+AT23-6_m4_t1	1025,258,1038,265	49	body XOR (A/B)	not adjudicated	D203
+AT23-6_m4_t1	1103,259,1110,264	22	body XOR (A/B)	not adjudicated	D204
+AT23-6_m4_t1	997,261,1006,268	42	body XOR (A/B)	not adjudicated	D205
+AT23-6_m4_t1	894,263,901,268	27	body XOR (A/B)	not adjudicated	D206
+AT23-6_m4_t1	1057,262,1064,267	23	body XOR (A/B)	not adjudicated	D207
+AT23-6_m4_t1	1088,263,1102,270	60	body XOR (A/B)	not adjudicated	D208
+AT23-6_m4_t1	1103,265,1114,270	39	body XOR (A/B)	not adjudicated	D209
+AT23-6_m4_t1	1033,267,1041,273	36	body XOR (A/B)	not adjudicated	D210
+AT23-6_m4_t1	992,269,1000,276	37	body XOR (A/B)	not adjudicated	D211
+AT23-6_m4_t1	1102,271,1131,282	163	body XOR (A/B)	not adjudicated	D212
+AT23-6_m4_t1	1047,272,1061,280	57	body XOR (A/B)	not adjudicated	D213
+AT23-6_m4_t1	1064,272,1072,278	27	body XOR (A/B)	not adjudicated	D214
+AT23-6_m4_t1	1093,273,1105,281	52	body XOR (A/B)	not adjudicated	D215
+AT23-6_m4_t1	923,276,930,281	22	body XOR (A/B)	not adjudicated	D217
+AT23-6_m4_t1	782,278,1087,375	2322	body XOR (A/B)	not adjudicated	D218
+AT23-6_m4_t1	916,278,922,284	18	body XOR (A/B)	not adjudicated	D219
+AT23-6_m4_t1	1132,285,1140,290	32	body XOR (A/B)	not adjudicated	D221
+AT23-6_m4_t1	1076,291,1082,297	18	body XOR (A/B)	not adjudicated	D223
+AT23-6_m4_t1	1127,292,1134,299	34	body XOR (A/B)	not adjudicated	D224
+AT23-6_m4_t1	1139,293,1150,299	47	body XOR (A/B)	not adjudicated	D225
+AT23-6_m4_t1	1106,294,1121,301	54	body XOR (A/B)	not adjudicated	D226
+AT23-6_m4_t1	725,296,759,324	290	body XOR (A/B)	not adjudicated	D227
+AT23-6_m4_t1	748,296,799,315	371	body XOR (A/B)	not adjudicated	D228
+AT23-6_m4_t1	1065,298,1073,304	33	body XOR (A/B)	not adjudicated	D229
+AT23-6_m4_t1	1130,300,1136,304	18	body XOR (A/B)	not adjudicated	D230
+AT23-6_m4_t1	1105,302,1110,308	20	body XOR (A/B)	not adjudicated	D231
+AT23-6_m4_t1	1087,305,1098,315	55	body XOR (A/B)	not adjudicated	D232
+AT23-6_m4_t1	1109,310,1114,314	12	body XOR (A/B)	not adjudicated	D234
+AT23-6_m4_t1	1110,316,1124,323	53	body XOR (A/B)	not adjudicated	D235
+AT23-6_m4_t1	1096,325,1103,331	26	body XOR (A/B)	not adjudicated	D239
+AT23-6_m4_t1	1080,327,1086,332	18	body XOR (A/B)	not adjudicated	D241
+AT23-6_m4_t1	1099,333,1108,337	28	body XOR (A/B)	not adjudicated	D243
+AT23-6_m4_t1	1137,337,1141,340	10	body XOR (A/B)	not adjudicated	D244
+AT23-6_m4_t1	1143,342,1150,349	27	body XOR (A/B)	not adjudicated	D246
+AT23-6_m4_t1	1067,347,1075,354	31	body XOR (A/B)	not adjudicated	D247
+AT23-6_m4_t1	1088,349,1092,354	15	body XOR (A/B)	not adjudicated	D248
+AT23-6_m4_t1	1071,357,1082,365	50	body XOR (A/B)	not adjudicated	D249
+AT23-6_m4_t1	1123,358,1132,364	30	body XOR (A/B)	not adjudicated	D250
+AT23-6_m4_t1	1064,367,1071,371	22	body XOR (A/B)	not adjudicated	D251
+AT23-6_m4_t1	1088,366,1094,372	24	body XOR (A/B)	not adjudicated	D252
+AT23-6_m4_t1	1109,366,1126,376	74	body XOR (A/B)	not adjudicated	D253
+AT23-6_m4_t1	616,370,620,374	14	body XOR (A/B)	not adjudicated	D255
+AT23-6_m4_t1	627,371,632,375	13	body XOR (A/B)	not adjudicated	D256
+AT23-6_m4_t1	813,370,1044,384	776	body XOR (A/B)	not adjudicated	D257
+AT23-6_m4_t1	754,373,762,384	41	body XOR (A/B)	not adjudicated	D258
+AT23-6_m4_t1	928,373,935,378	24	body XOR (A/B)	not adjudicated	D259
+AT23-6_m4_t1	1124,372,1131,378	24	body XOR (A/B)	not adjudicated	D260
+AT23-6_m4_t1	684,374,692,381	28	body XOR (A/B)	not adjudicated	D261
+AT23-6_m4_t1	1065,374,1072,380	23	body XOR (A/B)	not adjudicated	D262
+AT23-6_m4_t1	1131,374,1137,379	18	body XOR (A/B)	not adjudicated	D263
+AT23-6_m4_t1	696,377,705,385	37	body XOR (A/B)	not adjudicated	D264
+AT23-6_m4_t1	853,379,865,388	61	body XOR (A/B)	not adjudicated	D265
+AT23-6_m4_t1	889,379,907,389	61	body XOR (A/B)	not adjudicated	D266
+AT23-6_m4_t1	601,380,607,383	14	body XOR (A/B)	not adjudicated	D269
+AT23-6_m4_t1	828,381,839,388	45	body XOR (A/B)	not adjudicated	D270
+AT23-6_m4_t1	914,380,925,386	47	body XOR (A/B)	not adjudicated	D271
+AT23-6_m4_t1	982,380,986,384	11	body XOR (A/B)	not adjudicated	D272
+AT23-6_m4_t1	1083,381,1087,385	14	body XOR (A/B)	not adjudicated	D273
+AT23-6_m4_t1	1117,380,1122,385	17	body XOR (A/B)	not adjudicated	D274
+AT23-6_m4_t1	593,382,598,386	14	body XOR (A/B)	not adjudicated	D276
+AT23-6_m4_t1	870,383,875,386	15	body XOR (A/B)	not adjudicated	D277
+AT23-6_m4_t1	797,384,803,388	13	body XOR (A/B)	not adjudicated	D278
+AT23-6_m4_t1	930,385,935,389	12	body XOR (A/B)	not adjudicated	D279
+AT23-6_m4_t1	617,386,629,394	58	body XOR (A/B)	not adjudicated	D281
+AT23-6_m4_t1	696,386,702,390	15	body XOR (A/B)	not adjudicated	D282
+AT23-6_m4_t1	1006,387,1020,395	64	body XOR (A/B)	not adjudicated	D283
+AT23-6_m4_t1	1074,386,1086,392	41	body XOR (A/B)	not adjudicated	D284
+AT23-6_m4_t1	1097,386,1104,391	25	body XOR (A/B)	not adjudicated	D285
+AT23-6_m4_t1	1145,387,1150,392	18	body XOR (A/B)	not adjudicated	D286
+AT23-6_m4_t1	702,388,707,393	13	body XOR (A/B)	not adjudicated	D287
+AT23-6_m4_t1	741,389,746,394	16	body XOR (A/B)	not adjudicated	D288
+AT23-6_m4_t1	759,388,765,393	21	body XOR (A/B)	not adjudicated	D289
+AT23-6_m4_t1	903,389,912,395	43	body XOR (A/B)	not adjudicated	D290
+AT23-6_m4_t1	1086,389,1097,396	49	body XOR (A/B)	not adjudicated	D291
+AT23-6_m4_t1	1133,389,1139,394	19	body XOR (A/B)	not adjudicated	D292
+AT23-6_m4_t1	626,391,650,408	195	body XOR (A/B)	not adjudicated	D293
+AT23-6_m4_t1	870,391,877,397	28	body XOR (A/B)	not adjudicated	D294
+AT23-6_m4_t1	907,391,934,407	153	body XOR (A/B)	not adjudicated	D295
+AT23-6_m4_t1	782,392,794,408	111	body XOR (A/B)	not adjudicated	D297
+AT23-6_m4_t1	803,392,807,397	15	body XOR (A/B)	not adjudicated	D298
+AT23-6_m4_t1	1000,393,1007,400	28	body XOR (A/B)	not adjudicated	D299
+AT23-6_m4_t1	570,394,581,399	38	body XOR (A/B)	not adjudicated	D300
+AT23-6_m4_t1	747,395,755,400	32	body XOR (A/B)	not adjudicated	D303
+AT23-6_m4_t1	1059,394,1066,399	22	body XOR (A/B)	not adjudicated	D305
+AT23-6_m4_t1	650,397,673,407	140	body XOR (A/B)	not adjudicated	D306
+AT23-6_m4_t1	792,397,809,412	124	body XOR (A/B)	not adjudicated	D308
+AT23-6_m4_t1	996,396,1063,414	454	body XOR (A/B)	not adjudicated	D309
+AT23-6_m4_t1	1080,397,1086,403	21	body XOR (A/B)	not adjudicated	D310
+AT23-6_m4_t1	1117,396,1123,402	25	body XOR (A/B)	not adjudicated	D311
+AT23-6_m4_t1	765,398,772,404	24	body XOR (A/B)	not adjudicated	D312
+AT23-6_m4_t1	595,400,616,410	109	body XOR (A/B)	not adjudicated	D314
+AT23-6_m4_t1	617,401,628,409	47	body XOR (A/B)	not adjudicated	D315
+AT23-6_m4_t1	1101,400,1114,411	77	body XOR (A/B)	not adjudicated	D316
+AT23-6_m4_t1	760,402,766,409	27	body XOR (A/B)	not adjudicated	D317
+AT23-6_m4_t1	916,402,932,411	80	body XOR (A/B)	not adjudicated	D318
+AT23-6_m4_t1	812,405,819,411	31	body XOR (A/B)	not adjudicated	D319
+AT23-6_m4_t1	832,404,835,410	14	body XOR (A/B)	not adjudicated	D320
+AT23-6_m4_t1	540,406,552,413	45	body XOR (A/B)	not adjudicated	D321
+AT23-6_m4_t1	692,406,697,410	12	body XOR (A/B)	not adjudicated	D322
+AT23-6_m4_t1	730,407,734,412	14	body XOR (A/B)	not adjudicated	D323
+AT23-6_m4_t1	856,406,867,414	57	body XOR (A/B)	not adjudicated	D324
+AT23-6_m4_t1	1012,407,1022,415	45	body XOR (A/B)	not adjudicated	D325
+AT23-6_m4_t1	1128,406,1136,414	39	body XOR (A/B)	not adjudicated	D326
+AT23-6_m4_t1	653,409,662,416	37	body XOR (A/B)	not adjudicated	D327
+AT23-6_m4_t1	749,410,757,415	21	body XOR (A/B)	not adjudicated	D328
+AT23-6_m4_t1	758,410,772,420	65	body XOR (A/B)	not adjudicated	D329
+AT23-6_m4_t1	780,410,787,416	25	body XOR (A/B)	not adjudicated	D330
+AT23-6_m4_t1	820,410,825,415	13	body XOR (A/B)	not adjudicated	D331
+AT23-6_m4_t1	908,410,915,418	34	body XOR (A/B)	not adjudicated	D332
+AT23-6_m4_t1	963,410,968,415	13	body XOR (A/B)	not adjudicated	D333
+AT23-6_m4_t1	991,411,999,418	32	body XOR (A/B)	not adjudicated	D334
+AT23-6_m4_t1	668,412,673,418	19	body XOR (A/B)	not adjudicated	D335
+AT23-6_m4_t1	804,413,809,418	13	body XOR (A/B)	not adjudicated	D336
+AT23-6_m4_t1	811,412,816,417	13	body XOR (A/B)	not adjudicated	D337
+AT23-6_m4_t1	1027,412,1038,418	46	body XOR (A/B)	not adjudicated	D338
+AT23-6_m4_t1	1081,412,1091,421	44	body XOR (A/B)	not adjudicated	D339
+AT23-6_m4_t1	612,415,617,419	15	body XOR (A/B)	not adjudicated	D340
+AT23-6_m4_t1	698,415,704,420	18	body XOR (A/B)	not adjudicated	D341
+AT23-6_m4_t1	792,415,801,423	42	body XOR (A/B)	not adjudicated	D342
+AT23-6_m4_t1	823,414,858,435	255	body XOR (A/B)	not adjudicated	D343
+AT23-6_m4_t1	862,415,873,423	53	body XOR (A/B)	not adjudicated	D344
+AT23-6_m4_t1	925,415,931,421	21	body XOR (A/B)	not adjudicated	D345
+AT23-6_m4_t1	941,414,958,420	71	body XOR (A/B)	not adjudicated	D346
+AT23-6_m4_t1	981,414,989,420	31	body XOR (A/B)	not adjudicated	D347
+AT23-6_m4_t1	562,417,567,422	19	body XOR (A/B)	not adjudicated	D348
+AT23-6_m4_t1	584,416,602,450	297	body XOR (A/B)	not adjudicated	D349
+AT23-6_m4_t1	740,418,748,426	38	body XOR (A/B)	not adjudicated	D350
+AT23-6_m4_t1	854,419,864,428	58	body XOR (A/B)	not adjudicated	D351
+AT23-6_m4_t1	820,421,825,427	18	body XOR (A/B)	not adjudicated	D353
+AT23-6_m4_t1	860,420,889,446	282	body XOR (A/B)	not adjudicated	D354
+AT23-6_m4_t1	950,420,960,426	37	body XOR (A/B)	not adjudicated	D355
+AT23-6_m4_t1	996,421,1002,426	16	body XOR (A/B)	not adjudicated	D356
+AT23-6_m4_t1	1142,421,1150,428	35	body XOR (A/B)	not adjudicated	D357
+AT23-6_m4_t1	565,423,587,434	88	body XOR (A/B)	not adjudicated	D358
+AT23-6_m4_t1	692,423,700,432	41	body XOR (A/B)	not adjudicated	D359
+AT23-6_m4_t1	807,422,817,429	43	body XOR (A/B)	not adjudicated	D360
+AT23-6_m4_t1	930,423,945,432	85	body XOR (A/B)	not adjudicated	D361
+AT23-6_m4_t1	966,422,975,429	40	body XOR (A/B)	not adjudicated	D362
+AT23-6_m4_t1	1033,422,1037,426	14	body XOR (A/B)	not adjudicated	D363
+AT23-6_m4_t1	1081,422,1086,427	13	body XOR (A/B)	not adjudicated	D364
+AT23-6_m4_t1	1099,424,1109,431	43	body XOR (A/B)	not adjudicated	D365
+AT23-6_m4_t1	866,426,873,430	22	body XOR (A/B)	not adjudicated	D366
+AT23-6_m4_t1	536,429,546,436	40	body XOR (A/B)	not adjudicated	D367
+AT23-6_m4_t1	674,429,685,447	73	body XOR (A/B)	not adjudicated	D368
+AT23-6_m4_t1	733,429,742,435	29	body XOR (A/B)	not adjudicated	D369
+AT23-6_m4_t1	748,429,753,434	16	body XOR (A/B)	not adjudicated	D370
+AT23-6_m4_t1	765,429,784,440	122	body XOR (A/B)	not adjudicated	D371
+AT23-6_m4_t1	890,428,897,435	35	body XOR (A/B)	not adjudicated	D372
+AT23-6_m4_t1	956,428,963,436	33	body XOR (A/B)	not adjudicated	D373
+AT23-6_m4_t1	603,431,629,441	116	body XOR (A/B)	not adjudicated	D375
+AT23-6_m4_t1	669,431,674,436	13	body XOR (A/B)	not adjudicated	D376
+AT23-6_m4_t1	790,431,801,436	41	body XOR (A/B)	not adjudicated	D377
+AT23-6_m4_t1	822,431,839,442	107	body XOR (A/B)	not adjudicated	D378
+AT23-6_m4_t1	531,433,535,438	12	body XOR (A/B)	not adjudicated	D379
+AT23-6_m4_t1	548,432,555,437	20	body XOR (A/B)	not adjudicated	D380
+AT23-6_m4_t1	751,432,760,439	40	body XOR (A/B)	not adjudicated	D381
+AT23-6_m4_t1	1117,432,1124,444	44	body XOR (A/B)	not adjudicated	D382
+AT23-6_m4_t1	555,435,559,439	11	body XOR (A/B)	not adjudicated	D383
+AT23-6_m4_t1	622,435,658,450	217	body XOR (A/B)	not adjudicated	D384
+AT23-6_m4_t1	709,435,715,439	17	body XOR (A/B)	not adjudicated	D385
+AT23-6_m4_t1	805,434,810,438	15	body XOR (A/B)	not adjudicated	D386
+AT23-6_m4_t1	888,435,909,456	155	body XOR (A/B)	not adjudicated	D387
+AT23-6_m4_t1	918,435,925,439	18	body XOR (A/B)	not adjudicated	D388
+AT23-6_m4_t1	723,436,728,439	11	body XOR (A/B)	not adjudicated	D389
+AT23-6_m4_t1	1037,437,1041,442	12	body XOR (A/B)	not adjudicated	D391
+AT23-6_m4_t1	520,438,530,451	54	body XOR (A/B)	not adjudicated	D392
+AT23-6_m4_t1	535,438,541,443	20	body XOR (A/B)	not adjudicated	D393
+AT23-6_m4_t1	738,439,747,449	41	body XOR (A/B)	not adjudicated	D394
+AT23-6_m4_t1	803,439,806,443	10	body XOR (A/B)	not adjudicated	D395
+AT23-6_m4_t1	846,438,858,446	51	body XOR (A/B)	not adjudicated	D396
+AT23-6_m4_t1	940,438,947,444	23	body XOR (A/B)	not adjudicated	D397
+AT23-6_m4_t1	1105,438,1113,445	37	body XOR (A/B)	not adjudicated	D399
+AT23-6_m4_t1	603,441,618,447	43	body XOR (A/B)	not adjudicated	D400
+AT23-6_m4_t1	684,440,689,444	12	body XOR (A/B)	not adjudicated	D401
+AT23-6_m4_t1	750,440,756,445	17	body XOR (A/B)	not adjudicated	D402
+AT23-6_m4_t1	762,441,770,448	37	body XOR (A/B)	not adjudicated	D403
+AT23-6_m4_t1	906,441,922,450	84	body XOR (A/B)	not adjudicated	D405
+AT23-6_m4_t1	1000,440,1005,443	13	body XOR (A/B)	not adjudicated	D406
+AT23-6_m4_t1	1137,441,1149,446	40	body XOR (A/B)	not adjudicated	D407
+AT23-6_m4_t1	579,442,584,446	15	body XOR (A/B)	not adjudicated	D408
+AT23-6_m4_t1	666,443,673,450	31	body XOR (A/B)	not adjudicated	D409
+AT23-6_m4_t1	927,443,932,448	15	body XOR (A/B)	not adjudicated	D410
+AT23-6_m4_t1	955,443,963,451	33	body XOR (A/B)	not adjudicated	D411
+AT23-6_m4_t1	1125,442,1131,446	15	body XOR (A/B)	not adjudicated	D412
+AT23-6_m4_t1	972,444,977,450	15	body XOR (A/B)	not adjudicated	D413
+AT23-6_m4_t1	1075,444,1080,448	12	body XOR (A/B)	not adjudicated	D414
+AT23-6_m4_t1	565,447,573,452	26	body XOR (A/B)	not adjudicated	D415
+AT23-6_m4_t1	788,447,799,456	63	body XOR (A/B)	not adjudicated	D416
+AT23-6_m4_t1	526,449,531,454	13	body XOR (A/B)	not adjudicated	D418
+AT23-6_m4_t1	747,448,759,455	61	body XOR (A/B)	not adjudicated	D419
+AT23-6_m4_t1	777,448,782,451	12	body XOR (A/B)	not adjudicated	D420
+AT23-6_m4_t1	852,448,856,451	10	body XOR (A/B)	not adjudicated	D421
+AT23-6_m4_t1	876,448,886,454	42	body XOR (A/B)	not adjudicated	D422
+AT23-6_m4_t1	917,449,921,454	12	body XOR (A/B)	not adjudicated	D423
+AT23-6_m4_t1	928,450,944,457	61	body XOR (A/B)	not adjudicated	D425
+AT23-6_m4_t1	1116,451,1121,456	21	body XOR (A/B)	not adjudicated	D426
+AT23-6_m4_t1	582,452,587,456	14	body XOR (A/B)	not adjudicated	D427
+AT23-6_m4_t1	797,452,812,460	76	body XOR (A/B)	not adjudicated	D428
+AT23-6_m4_t1	953,453,959,460	25	body XOR (A/B)	not adjudicated	D429
+AT23-6_m4_t1	963,453,968,458	17	body XOR (A/B)	not adjudicated	D430
+AT23-6_m4_t1	1092,453,1097,457	16	body XOR (A/B)	not adjudicated	D431
+AT23-6_m4_t1	1074,454,1079,459	15	body XOR (A/B)	not adjudicated	D432
+AT23-6_m4_t1	709,457,713,460	10	body XOR (A/B)	not adjudicated	D433
+AT23-6_m4_t1	929,457,937,460	20	body XOR (A/B)	not adjudicated	D435
+AT23-6_m4_t1	653,192,666,204	75	B	not adjudicated	B1
+AT23-6_m4_t1	651,204,662,219	75	B	not adjudicated	B7
+AT23-6_m4_t1	833,235,855,241	31	B	not adjudicated	B18
+AT23-6_m4_t1	852,239,863,262	82	B	not adjudicated	B25
+AT23-6_m4_t1	795,258,803,268	21	B	not adjudicated	B34
+AT23-6_m4_t1	734,264,751,273	56	B	not adjudicated	B35
+AT23-6_m4_t1	756,269,801,305	581	B	not adjudicated	B38
+AT23-6_m4_t1	577,271,584,276	17	B	not adjudicated	B40
+AT23-6_m4_t1	834,273,850,284	30	B	not adjudicated	B44
+AT23-6_m4_t1	741,276,747,280	12	B	not adjudicated	B46
+AT23-6_m4_t1	799,284,833,291	50	B	not adjudicated	B49
+AT23-6_m4_t1	735,295,757,296	22	B	not adjudicated	B55
+AT23-6_m4_t1	757,296,768,301	20	B	not adjudicated	B62
+AT23-6_m4_t1	721,303,747,322	126	B	not adjudicated	B65
+AT2-3_m6_t1	1018,357,1186,403	4443	body XOR (A/B)	not adjudicated	D1
+AT2-3_m6_t1	926,400,1032,476	1909	body XOR (A/B)	not adjudicated	D3
+AT2-3_m6_t1	1187,400,1212,417	249	body XOR (A/B)	not adjudicated	D5
+AT2-3_m6_t1	1217,400,1275,467	2025	body XOR (A/B)	not adjudicated	D6
+AT2-3_m6_t1	971,411,990,425	112	body XOR (A/B)	not adjudicated	D7
+AT2-3_m6_t1	300,417,324,432	145	body XOR (A/B)	not adjudicated	D8
+AT2-3_m6_t1	501,444,520,457	99	body XOR (A/B)	not adjudicated	D9
+AT2-3_m6_t1	301,456,332,485	235	body XOR (A/B)	not adjudicated	D10
+AT2-3_m6_t1	521,460,529,481	76	body XOR (A/B)	not adjudicated	D11
+AT2-3_m6_t1	537,467,553,478	76	body XOR (A/B)	not adjudicated	D12
+AT2-3_m6_t1	1274,468,1303,538	936	body XOR (A/B)	not adjudicated	D13
+AT2-3_m6_t1	334,470,353,479	73	body XOR (A/B)	not adjudicated	D14
+AT2-3_m6_t1	928,475,1034,505	638	body XOR (A/B)	not adjudicated	D15
+AT2-3_m6_t1	301,478,529,591	9659	body XOR (A/B)	not adjudicated	D16
+AT2-3_m6_t1	775,491,790,503	82	body XOR (A/B)	not adjudicated	D17
+AT2-3_m6_t1	406,492,438,505	174	body XOR (A/B)	not adjudicated	D18
+AT2-3_m6_t1	435,492,493,504	327	body XOR (A/B)	not adjudicated	D19
+AT2-3_m6_t1	509,496,531,503	65	body XOR (A/B)	not adjudicated	D20
+AT2-3_m6_t1	637,496,657,503	61	body XOR (A/B)	not adjudicated	D21
+AT2-3_m6_t1	1186,508,1271,574	2673	body XOR (A/B)	not adjudicated	D23
+AT2-3_m6_t1	315,512,329,528	113	body XOR (A/B)	not adjudicated	D24
+AT2-3_m6_t1	540,516,761,576	5454	body XOR (A/B)	not adjudicated	D25
+AT2-3_m6_t1	751,517,860,565	2293	body XOR (A/B)	not adjudicated	D26
+AT2-3_m6_t1	519,519,535,537	146	body XOR (A/B)	not adjudicated	D27
+AT2-3_m6_t1	538,520,561,528	92	body XOR (A/B)	not adjudicated	D28
+AT2-3_m6_t1	1100,520,1115,530	76	body XOR (A/B)	not adjudicated	D30
+AT2-3_m6_t1	1264,520,1274,530	35	body XOR (A/B)	not adjudicated	D31
+AT2-3_m6_t1	290,529,303,552	100	body XOR (A/B)	not adjudicated	D32
+AT2-3_m6_t1	736,531,750,545	82	body XOR (A/B)	not adjudicated	D33
+AT2-3_m6_t1	1014,539,1031,551	83	body XOR (A/B)	not adjudicated	D37
+AT2-3_m6_t1	1030,538,1054,564	205	body XOR (A/B)	not adjudicated	D38
+AT2-3_m6_t1	303,540,324,550	96	body XOR (A/B)	not adjudicated	D40
+AT2-3_m6_t1	654,543,667,553	60	body XOR (A/B)	not adjudicated	D41
+AT2-3_m6_t1	290,544,342,586	593	body XOR (A/B)	not adjudicated	D43
+AT2-3_m6_t1	1050,550,1061,564	53	body XOR (A/B)	not adjudicated	D45
+AT2-3_m6_t1	1062,560,1175,574	412	body XOR (A/B)	not adjudicated	D46
+AT2-3_m6_t1	1216,576,1233,587	84	body XOR (A/B)	not adjudicated	D48
+AT2-3_m6_t1	596,589,642,599	97	body XOR (A/B)	not adjudicated	D49
+AT2-3_m6_t1	680,589,698,602	125	body XOR (A/B)	not adjudicated	D50
+AT2-3_m6_t1	761,589,778,600	98	body XOR (A/B)	not adjudicated	D51
+AT2-3_m6_t1	998,589,1022,598	97	body XOR (A/B)	not adjudicated	D52
+AT2-3_m6_t1	1120,589,1153,604	235	body XOR (A/B)	not adjudicated	D53
+AT2-3_m6_t1	551,590,564,603	65	body XOR (A/B)	not adjudicated	D54
+AT2-3_m6_t1	663,591,678,602	84	body XOR (A/B)	not adjudicated	D55
+AT2-3_m6_t1	894,590,913,599	78	body XOR (A/B)	not adjudicated	D56
+AT2-3_m6_t1	1104,591,1117,603	81	body XOR (A/B)	not adjudicated	D57
+AT2-3_m6_t1	808,592,823,603	63	body XOR (A/B)	not adjudicated	D58
+AT2-3_m6_t1	1166,592,1189,610	178	body XOR (A/B)	not adjudicated	D59
+AT2-3_m6_t1	1186,592,1209,602	67	body XOR (A/B)	not adjudicated	D60
+AT2-3_m6_t1	290,594,312,608	121	body XOR (A/B)	not adjudicated	D61
+AT2-3_m6_t1	791,603,805,610	63	body XOR (A/B)	not adjudicated	D62
+AT2-3_m6_t1	618,604,635,613	65	body XOR (A/B)	not adjudicated	D63
+AT2-3_m6_t1	1159,618,1171,627	70	body XOR (A/B)	not adjudicated	D64
+AT2-3_m6_t1	631,634,644,646	70	body XOR (A/B)	not adjudicated	D65
+AT2-3_m6_t1	555,640,572,650	60	body XOR (A/B)	not adjudicated	D66
+AT2-3_m6_t1	1006,640,1017,650	61	body XOR (A/B)	not adjudicated	D67
+AT2-3_m6_t1	1140,395,1148,402	35	B	not adjudicated	B5
+AT2-3_m6_t1	1082,433,1089,440	22	B	not adjudicated	B22
+AT2-3_m6_t1	1068,438,1078,443	29	B	not adjudicated	B23
+AT2-3_m6_t1	1093,444,1103,450	23	B	not adjudicated	B26
+AT2-3_m6_t1	1056,446,1064,452	26	B	not adjudicated	B28
+AT2-3_m6_t1	1052,458,1059,464	27	B	not adjudicated	B32
+AT2-3_m6_t1	1082,458,1086,461	11	B	not adjudicated	B33
+AT2-3_m6_t1	1076,460,1080,464	12	B	not adjudicated	B34
+AT2-3_m6_t1	1132,460,1138,465	23	B	not adjudicated	B35
+AT2-3_m6_t1	1001,468,1007,472	17	B	not adjudicated	B40
+AT2-3_m6_t1	1249,475,1264,486	80	B	not adjudicated	B45
+AT2-3_m6_t1	1088,482,1100,492	62	B	not adjudicated	B47
+AT2-3_m6_t1	1106,482,1111,487	15	B	not adjudicated	B48
+AT2-3_m6_t1	1247,503,1266,524	156	B	not adjudicated	B55
+AT2-3_m6_t1	491,518,505,526	61	B	not adjudicated	B68
+AT2-3_m6_t1	538,521,544,528	23	B	not adjudicated	B75
+AT2-3_m6_t1	1100,521,1110,529	42	B	not adjudicated	B79
+AT2-3_m6_t1	1193,521,1203,528	44	B	not adjudicated	B80
+AT2-3_m6_t1	1231,522,1239,528	23	B	not adjudicated	B88
+AT2-3_m6_t1	1221,524,1232,531	34	B	not adjudicated	B92
+AT2-3_m6_t1	598,530,608,536	38	B	not adjudicated	B108
+AT2-3_m6_t1	637,531,642,536	17	B	not adjudicated	B109
+AT2-3_m6_t1	1015,545,1026,551	27	B	not adjudicated	B122
+AT2-3_m6_t1	1030,553,1045,561	59	B	not adjudicated	B126
+AT2-3_m6_t1	1235,565,1246,569	23	B	not adjudicated	B141
+AT5-1_m4_t1	358,294,816,597	21339	body XOR (A/B)	not adjudicated	D1
+AT5-1_m4_t1	823,470,841,499	149	body XOR (A/B)	not adjudicated	D5
+AT5-1_m4_t1	938,508,951,518	60	body XOR (A/B)	not adjudicated	D10
+AT5-1_m4_t1	857,514,862,522	24	body XOR (A/B)	not adjudicated	D11
+AT5-1_m4_t1	470,538,917,660	11295	body XOR (A/B)	not adjudicated	D19
+AT5-1_m4_t1	990,561,1007,573	77	body XOR (A/B)	not adjudicated	D22
+AT5-1_m4_t1	470,564,480,574	60	body XOR (A/B)	not adjudicated	D24
+AT5-1_m4_t1	784,610,862,611	78	body XOR (A/B)	not adjudicated	D25
+AT5-1_m4_t1	829,622,864,632	183	body XOR (A/B)	not adjudicated	D27
+AT5-1_m4_t1	642,382,659,398	61	B	not adjudicated	B2
+AT5-1_m4_t1	653,382,713,412	621	B	not adjudicated	B3
+AT5-1_m4_t1	722,382,728,401	43	B	not adjudicated	B4
+AT5-1_m4_t1	686,412,692,418	19	B	not adjudicated	B24
+AT5-1_m4_t1	593,414,607,424	66	B	not adjudicated	B27
+AT5-1_m4_t1	653,419,663,425	24	B	not adjudicated	B39
+AT5-1_m4_t1	578,423,596,428	37	B	not adjudicated	B50
+AT5-1_m4_t1	692,423,793,499	266	B	not adjudicated	B53
+AT5-1_m4_t1	634,424,648,437	55	B	not adjudicated	B57
+AT5-1_m4_t1	644,424,652,432	28	B	not adjudicated	B58
+AT5-1_m4_t1	570,427,578,435	35	B	not adjudicated	B60
+AT5-1_m4_t1	786,443,796,462	40	B	not adjudicated	B86
+AT5-1_m4_t1	586,444,590,449	12	B	not adjudicated	B88
+AT5-1_m4_t1	586,448,596,461	47	B	not adjudicated	B96
+AT5-1_m4_t1	709,457,745,484	487	B	not adjudicated	B113
+AT5-1_m4_t1	636,463,657,477	99	B	not adjudicated	B121
+AT5-1_m4_t1	782,465,791,471	33	B	not adjudicated	B129
+AT5-1_m4_t1	627,467,638,485	82	B	not adjudicated	B130
+AT5-1_m4_t1	656,466,684,498	269	B	not adjudicated	B131
+AT5-1_m4_t1	609,478,616,491	35	B	not adjudicated	B144
+AT5-1_m4_t1	755,480,764,488	25	B	not adjudicated	B150
+AT5-1_m4_t1	640,489,648,505	44	B	not adjudicated	B168
+AT5-1_m4_t1	708,488,775,554	1010	B	not adjudicated	B170
+AT5-1_m4_t1	749,488,768,502	27	B	not adjudicated	B171
+AT5-1_m4_t1	698,490,703,494	14	B	not adjudicated	B174
+AT5-1_m4_t1	699,491,710,503	49	B	not adjudicated	B175
+AT5-1_m4_t1	741,494,754,502	44	B	not adjudicated	B183
+AT5-1_m4_t1	690,498,708,527	118	B	not adjudicated	B190
+AT5-1_m4_t1	809,499,813,503	13	B	not adjudicated	B192
+AT5-1_m4_t1	796,501,912,585	978	B	not adjudicated	B197
+AT5-1_m4_t1	779,502,793,511	31	B	not adjudicated	B202
+AT5-1_m4_t1	757,510,767,518	24	B	not adjudicated	B223
+AT5-1_m4_t1	624,514,645,526	74	B	not adjudicated	B229
+AT5-1_m4_t1	688,515,697,520	21	B	not adjudicated	B231
+AT5-1_m4_t1	780,514,834,552	383	B	not adjudicated	B234
+AT5-1_m4_t1	752,516,760,524	28	B	not adjudicated	B238
+AT5-1_m4_t1	770,521,833,565	714	B	not adjudicated	B244
+AT5-1_m4_t1	623,525,636,530	26	B	not adjudicated	B251
+AT5-1_m4_t1	656,528,671,533	35	B	not adjudicated	B267
+AT5-1_m4_t1	660,529,697,551	186	B	not adjudicated	B269
+AT5-1_m4_t1	868,529,874,532	14	B	not adjudicated	B271
+AT5-1_m4_t1	859,538,871,544	32	B	not adjudicated	B290
+AT5-1_m4_t1	731,551,773,561	176	B	not adjudicated	B313
+AT5-1_m4_t1	564,552,585,559	50	B	not adjudicated	B316
+AT5-1_m4_t1	683,552,691,556	27	B	not adjudicated	B319
+AT5-1_m4_t1	801,553,811,558	20	B	not adjudicated	B322
+AT5-1_m4_t1	655,555,666,561	26	B	not adjudicated	B324
+AT5-1_m4_t1	588,562,595,571	20	B	not adjudicated	B341
+AT5-1_m4_t1	681,566,700,574	52	B	not adjudicated	B353
+AT5-1_m4_t1	719,568,746,581	89	B	not adjudicated	B355
+AT5-1_m4_t1	740,569,750,576	23	B	not adjudicated	B358
+AT5-1_m4_t1	759,571,767,580	27	B	not adjudicated	B361
+AT5-1_m4_t1	793,571,798,577	20	B	not adjudicated	B364
+AT5-1_m4_t1	860,578,899,584	89	B	not adjudicated	B384
+AT5-1_m4_t1	866,590,887,594	29	B	not adjudicated	B399
+AT5-1_m4_t1	641,600,649,607	28	B	not adjudicated	B412
+AT5-1_m4_t1	642,610,711,611	69	B	not adjudicated	B420
+AT5-1_m4_t1	716,610,736,611	20	B	not adjudicated	B421
+AT5-1_m4_t1	784,610,862,611	78	B	not adjudicated	B422
+AT5-1_m4_t1	606,612,619,622	31	B	not adjudicated	B423
+AT5-1_m4_t1	626,615,642,622	26	B	not adjudicated	B425
+AT24-2_m1_t1	150,120,224,215	3517	body XOR (A/B)	not adjudicated	D1
+AT24-2_m1_t1	180,120,202,129	122	body XOR (A/B)	not adjudicated	D2
+AT24-2_m1_t1	209,120,269,170	963	body XOR (A/B)	not adjudicated	D3
+AT24-2_m1_t1	286,120,296,133	77	body XOR (A/B)	not adjudicated	D4
+AT24-2_m1_t1	307,120,320,127	70	body XOR (A/B)	not adjudicated	D5
+AT24-2_m1_t1	356,120,363,127	30	body XOR (A/B)	not adjudicated	D6
+AT24-2_m1_t1	400,120,408,125	27	body XOR (A/B)	not adjudicated	D7
+AT24-2_m1_t1	409,120,415,127	27	body XOR (A/B)	not adjudicated	D8
+AT24-2_m1_t1	421,120,450,137	355	body XOR (A/B)	not adjudicated	D9
+AT24-2_m1_t1	334,126,345,138	55	body XOR (A/B)	not adjudicated	D10
+AT24-2_m1_t1	375,128,404,148	407	body XOR (A/B)	not adjudicated	D11
+AT24-2_m1_t1	464,128,472,134	30	body XOR (A/B)	not adjudicated	D12
+AT24-2_m1_t1	200,131,216,150	163	body XOR (A/B)	not adjudicated	D13
+AT24-2_m1_t1	408,130,418,140	55	body XOR (A/B)	not adjudicated	D14
+AT24-2_m1_t1	287,133,292,138	13	body XOR (A/B)	not adjudicated	D15
+AT24-2_m1_t1	299,134,308,143	54	body XOR (A/B)	not adjudicated	D16
+AT24-2_m1_t1	361,134,377,149	150	body XOR (A/B)	not adjudicated	D17
+AT24-2_m1_t1	274,136,279,141	13	body XOR (A/B)	not adjudicated	D18
+AT24-2_m1_t1	445,136,454,147	60	body XOR (A/B)	not adjudicated	D19
+AT24-2_m1_t1	308,138,317,146	36	body XOR (A/B)	not adjudicated	D20
+AT24-2_m1_t1	346,140,363,157	172	body XOR (A/B)	not adjudicated	D21
+AT24-2_m1_t1	405,142,421,153	101	body XOR (A/B)	not adjudicated	D22
+AT24-2_m1_t1	278,148,288,157	43	body XOR (A/B)	not adjudicated	D23
+AT24-2_m1_t1	334,149,356,180	312	body XOR (A/B)	not adjudicated	D24
+AT24-2_m1_t1	196,150,222,177	287	body XOR (A/B)	not adjudicated	D25
+AT24-2_m1_t1	358,154,392,174	503	body XOR (A/B)	not adjudicated	D26
+AT24-2_m1_t1	301,159,308,167	33	body XOR (A/B)	not adjudicated	D27
+AT24-2_m1_t1	311,159,329,175	132	body XOR (A/B)	not adjudicated	D28
+AT24-2_m1_t1	272,161,283,170	46	body XOR (A/B)	not adjudicated	D29
+AT24-2_m1_t1	251,172,262,179	49	body XOR (A/B)	not adjudicated	D30
+AT24-2_m1_t1	228,180,238,188	43	body XOR (A/B)	not adjudicated	D31
+AT24-2_m1_t1	150,210,166,234	292	body XOR (A/B)	not adjudicated	D33
+AT24-2_m1_t1	167,210,174,218	33	body XOR (A/B)	not adjudicated	D34
+AT24-2_m1_t1	456,228,461,233	13	body XOR (A/B)	not adjudicated	D35
+AT24-2_m1_t1	154,244,319,566	16895	body XOR (A/B)	not adjudicated	D36
+AT24-2_m1_t1	150,246,154,253	22	body XOR (A/B)	not adjudicated	D37
+AT24-2_m1_t1	153,253,165,263	73	body XOR (A/B)	not adjudicated	D38
+AT24-2_m1_t1	631,253,636,258	13	body XOR (A/B)	not adjudicated	D39
+AT24-2_m1_t1	289,272,294,278	18	body XOR (A/B)	not adjudicated	D40
+AT24-2_m1_t1	566,281,572,286	18	body XOR (A/B)	not adjudicated	D41
+AT24-2_m1_t1	243,297,258,314	46	body XOR (A/B)	not adjudicated	D42
+AT24-2_m1_t1	246,325,249,343	37	body XOR (A/B)	not adjudicated	D56
+AT24-2_m1_t1	252,325,255,342	26	body XOR (A/B)	not adjudicated	D57
+AT24-2_m1_t1	240,327,242,343	30	body XOR (A/B)	not adjudicated	D58
+AT24-2_m1_t1	197,357,214,373	197	body XOR (A/B)	not adjudicated	D60
+AT24-2_m1_t1	244,372,249,385	33	body XOR (A/B)	not adjudicated	D65
+AT24-2_m1_t1	283,394,353,427	952	body XOR (A/B)	not adjudicated	D73
+AT24-2_m1_t1	477,396,579,470	1830	body XOR (A/B)	not adjudicated	D75
+AT24-2_m1_t1	448,404,457,409	20	body XOR (A/B)	not adjudicated	D78
+AT24-2_m1_t1	458,406,472,411	54	body XOR (A/B)	not adjudicated	D80
+AT24-2_m1_t1	454,415,462,422	35	body XOR (A/B)	not adjudicated	D88
+AT24-2_m1_t1	434,416,444,424	41	body XOR (A/B)	not adjudicated	D91
+AT24-2_m1_t1	464,416,472,422	28	body XOR (A/B)	not adjudicated	D92
+AT24-2_m1_t1	364,422,404,423	40	body XOR (A/B)	not adjudicated	D100
+AT24-2_m1_t1	230,427,242,440	67	body XOR (A/B)	not adjudicated	D101
+AT24-2_m1_t1	342,427,346,435	18	body XOR (A/B)	not adjudicated	D105
+AT24-2_m1_t1	379,431,404,433	30	body XOR (A/B)	not adjudicated	D108
+AT24-2_m1_t1	280,438,321,502	659	body XOR (A/B)	not adjudicated	D119
+AT24-2_m1_t1	443,446,465,450	25	body XOR (A/B)	not adjudicated	D125
+AT24-2_m1_t1	275,493,298,531	380	body XOR (A/B)	not adjudicated	D128
+AT24-2_m1_t1	300,518,366,529	240	body XOR (A/B)	not adjudicated	D130
+AT24-2_m1_t1	367,520,388,524	65	body XOR (A/B)	not adjudicated	D131
+AT24-2_m1_t1	215,251,233,256	37	B	not adjudicated	B7
+AT24-2_m1_t1	252,252,269,258	37	B	not adjudicated	B11
+AT24-2_m1_t1	193,260,210,287	169	B	not adjudicated	B12
+AT24-2_m1_t1	244,283,271,292	97	B	not adjudicated	B14
+AT24-2_m1_t1	238,376,244,383	19	B	not adjudicated	B34
+AT24-2_m1_t1	176,394,188,398	34	B	not adjudicated	B44
+AT24-2_m1_t1	352,407,498,448	1136	B	not adjudicated	B46
+AT24-2_m1_t1	455,408,475,414	56	B	not adjudicated	B48
+AT24-2_m1_t1	312,411,326,426	55	B	not adjudicated	B49
+AT24-2_m1_t1	476,411,495,425	41	B	not adjudicated	B50
+AT24-2_m1_t1	286,415,335,443	425	B	not adjudicated	B51
+AT24-2_m1_t1	455,414,469,417	24	B	not adjudicated	B52
+AT24-2_m1_t1	454,425,470,428	22	B	not adjudicated	B64
+AT24-2_m1_t1	249,431,255,446	26	B	not adjudicated	B69
+AT24-2_m1_t1	800,492,813,496	52	B	not adjudicated	B83
+AT24-2_m1_t1	800,498,813,504	66	B	not adjudicated	B85
+AT24-2_m1_t1	290,530,294,535	14	B	not adjudicated	B95
+AT24-2_m1_t1	215,251,233,256	35	C	not adjudicated	C-held-mark4
+AT24-2_m1_t1	252,252,268,257	35	C	not adjudicated	C-held-mark8
+AT24-2_m1_t1	194,260,209,285	151	C	not adjudicated	C-held-mark9
+AT24-2_m1_t1	244,283,269,291	78	C	not adjudicated	C-held-mark11
+AT24-2_m1_t1	238,376,244,383	19	C	not adjudicated	C-held-mark30
+AT24-2_m1_t1	176,394,188,398	34	C	not adjudicated	C-held-mark40
+AT24-2_m1_t1	352,407,498,448	976	C	not adjudicated	C-held-mark41
+AT24-2_m1_t1	457,408,475,414	51	C	not adjudicated	C-held-mark44
+AT24-2_m1_t1	312,411,326,426	54	C	not adjudicated	C-held-mark45
+AT24-2_m1_t1	476,411,495,425	41	C	not adjudicated	C-held-mark46
+AT24-2_m1_t1	287,415,335,438	297	C	not adjudicated	C-held-mark47
+AT24-2_m1_t1	454,425,470,428	22	C	not adjudicated	C-held-mark61
+AT24-2_m1_t1	249,431,255,446	26	C	not adjudicated	C-held-mark66
+AT24-2_m1_t1	298,431,307,436	27	C	not adjudicated	C-held-mark67
+AT24-2_m1_t1	304,436,316,443	32	C	not adjudicated	C-held-mark70
+AT61-1_m1_t2	177,250,191,261	60	body XOR (A/B)	not adjudicated	D1
+AT61-1_m1_t2	405,260,430,281	125	body XOR (A/B)	not adjudicated	D2
+AT61-1_m1_t2	225,267,411,289	560	body XOR (A/B)	not adjudicated	D3
+AT61-1_m1_t2	389,266,405,275	82	body XOR (A/B)	not adjudicated	D4
+AT61-1_m1_t2	139,269,195,295	242	body XOR (A/B)	not adjudicated	D5
+AT61-1_m1_t2	431,270,451,283	103	body XOR (A/B)	not adjudicated	D6
+AT61-1_m1_t2	451,274,471,287	82	body XOR (A/B)	not adjudicated	D8
+AT61-1_m1_t2	198,276,224,283	83	body XOR (A/B)	not adjudicated	D9
+AT61-1_m1_t2	473,279,489,288	39	body XOR (A/B)	not adjudicated	D10
+AT61-1_m1_t2	162,288,179,297	69	body XOR (A/B)	not adjudicated	D12
+AT61-1_m1_t2	16,297,184,463	2486	body XOR (A/B)	not adjudicated	D14
+AT61-1_m1_t2	494,315,520,396	165	body XOR (A/B)	not adjudicated	D17
+AT61-1_m1_t2	524,397,616,408	218	body XOR (A/B)	not adjudicated	D18
+AT61-1_m1_t2	628,402,659,407	31	body XOR (A/B)	not adjudicated	D23
+AT61-1_m1_t2	591,405,870,449	1417	body XOR (A/B)	not adjudicated	D27
+AT61-1_m1_t2	535,442,590,478	385	body XOR (A/B)	not adjudicated	D32
+AT61-1_m1_t2	571,453,583,460	45	body XOR (A/B)	not adjudicated	D33
+AT61-1_m1_t2	231,457,263,479	458	body XOR (A/B)	not adjudicated	D34
+AT61-1_m1_t2	28,471,48,516	269	body XOR (A/B)	not adjudicated	D36
+AT61-1_m1_t2	480,470,521,514	133	body XOR (A/B)	not adjudicated	D37
+AT61-1_m1_t2	540,480,555,503	86	body XOR (A/B)	not adjudicated	D38
+AT61-1_m1_t2	58,482,106,518	616	body XOR (A/B)	not adjudicated	D39
+AT61-1_m1_t2	46,486,61,500	81	body XOR (A/B)	not adjudicated	D40
+AT61-1_m1_t2	468,489,484,515	38	body XOR (A/B)	not adjudicated	D41
+AT61-1_m1_t2	494,502,505,512	56	body XOR (A/B)	not adjudicated	D43
+AT61-1_m1_t2	558,502,578,521	69	body XOR (A/B)	not adjudicated	D45
+AT61-1_m1_t2	213,504,223,510	36	body XOR (A/B)	not adjudicated	D46
+AT61-1_m1_t2	463,505,470,512	21	body XOR (A/B)	not adjudicated	D47
+AT61-1_m1_t2	162,510,167,517	22	body XOR (A/B)	not adjudicated	D48
+AT61-1_m1_t2	170,510,174,517	19	body XOR (A/B)	not adjudicated	D49
+AT61-1_m1_t2	136,512,147,524	63	body XOR (A/B)	not adjudicated	D50
+AT61-1_m1_t2	192,512,210,529	91	body XOR (A/B)	not adjudicated	D51
+AT61-1_m1_t2	284,519,291,524	21	body XOR (A/B)	not adjudicated	D54
+AT61-1_m1_t2	33,523,168,598	4518	body XOR (A/B)	not adjudicated	D56
+AT61-1_m1_t2	221,524,226,531	21	body XOR (A/B)	not adjudicated	D60
+AT61-1_m1_t2	129,529,134,534	16	body XOR (A/B)	not adjudicated	D65
+AT61-1_m1_t2	201,534,213,540	33	body XOR (A/B)	not adjudicated	D70
+AT61-1_m1_t2	287,553,304,571	121	body XOR (A/B)	not adjudicated	D81
+AT61-1_m1_t2	242,555,290,584	373	body XOR (A/B)	not adjudicated	D83
+AT61-1_m1_t2	372,554,380,562	21	body XOR (A/B)	not adjudicated	D84
+AT61-1_m1_t2	305,556,322,576	148	body XOR (A/B)	not adjudicated	D85
+AT61-1_m1_t2	320,563,368,591	238	body XOR (A/B)	not adjudicated	D97
+AT61-1_m1_t2	376,567,427,588	355	body XOR (A/B)	not adjudicated	D103
+AT61-1_m1_t2	175,568,243,623	722	body XOR (A/B)	not adjudicated	D105
+AT61-1_m1_t2	520,578,526,591	40	body XOR (A/B)	not adjudicated	D114
+AT61-1_m1_t2	144,581,164,606	162	body XOR (A/B)	not adjudicated	D115
+AT61-1_m1_t2	549,586,560,593	40	body XOR (A/B)	not adjudicated	D124
+AT61-1_m1_t2	198,276,224,283	83	A	not adjudicated	A1
+AT61-1_m1_t2	180,297,184,301	13	A	not adjudicated	A4
+AT61-1_m1_t2	480,470,488,484	48	A	not adjudicated	A7
+AT61-1_m1_t2	58,482,106,518	616	A	not adjudicated	A8
+AT61-1_m1_t2	49,486,61,500	78	A	not adjudicated	A9
+AT61-1_m1_t2	213,504,223,510	36	A	not adjudicated	A10
+AT61-1_m1_t2	463,505,470,512	21	A	not adjudicated	A11
+AT61-1_m1_t2	162,510,167,517	22	A	not adjudicated	A12
+AT61-1_m1_t2	170,510,174,517	19	A	not adjudicated	A13
+AT61-1_m1_t2	136,512,147,524	63	A	not adjudicated	A14
+AT61-1_m1_t2	284,519,291,524	21	A	not adjudicated	A18
+AT61-1_m1_t2	221,524,226,531	21	A	not adjudicated	A20
+AT61-1_m1_t2	129,529,134,534	16	A	not adjudicated	A24
+AT61-1_m1_t2	146,530,156,536	42	A	not adjudicated	A25
+AT61-1_m1_t2	201,534,213,540	33	A	not adjudicated	A29
+AT61-1_m1_t2	293,553,304,563	57	A	not adjudicated	A40
+AT61-1_m1_t2	284,555,290,561	21	A	not adjudicated	A42
+AT61-1_m1_t2	372,554,380,562	21	A	not adjudicated	A43
+AT61-1_m1_t2	305,556,322,573	136	A	not adjudicated	A44
+AT61-1_m1_t2	411,298,416,310	25	B	not adjudicated	B25
+AT61-1_m1_t2	461,323,478,334	72	B	not adjudicated	B71
+AT61-1_m1_t2	476,326,486,351	82	B	not adjudicated	B79
+AT61-1_m1_t2	459,334,466,341	23	B	not adjudicated	B105
+AT61-1_m1_t2	458,335,477,355	106	B	not adjudicated	B106
+AT61-1_m1_t2	384,359,388,367	21	B	not adjudicated	B170
+AT61-1_m1_t2	486,367,496,380	20	B	not adjudicated	B200
+AT61-1_m1_t2	497,368,507,377	22	B	not adjudicated	B208
+AT61-1_m1_t2	449,380,471,390	53	B	not adjudicated	B237
+AT61-1_m1_t2	377,389,396,405	128	B	not adjudicated	B266
+AT61-1_m1_t2	401,389,435,410	136	B	not adjudicated	B267
+AT61-1_m1_t2	448,389,468,409	72	B	not adjudicated	B268
+AT61-1_m1_t2	74,396,80,404	20	B	not adjudicated	B292
+AT61-1_m1_t2	547,405,593,445	339	B	not adjudicated	B326
+AT61-1_m1_t2	609,404,630,411	54	B	not adjudicated	B328
+AT61-1_m1_t2	565,406,601,415	89	B	not adjudicated	B332
+AT61-1_m1_t2	639,407,649,411	22	B	not adjudicated	B333
+AT61-1_m1_t2	652,406,660,411	19	B	not adjudicated	B334
+AT61-1_m1_t2	500,408,512,414	25	B	not adjudicated	B337
+AT61-1_m1_t2	680,409,695,418	40	B	not adjudicated	B340
+AT61-1_m1_t2	690,408,700,414	24	B	not adjudicated	B341
+AT61-1_m1_t2	740,409,751,414	21	B	not adjudicated	B348
+AT61-1_m1_t2	459,410,553,443	765	B	not adjudicated	B355
+AT61-1_m1_t2	522,411,544,422	54	B	not adjudicated	B358
+AT61-1_m1_t2	701,411,714,416	37	B	not adjudicated	B364
+AT61-1_m1_t2	359,413,378,430	103	B	not adjudicated	B369
+AT61-1_m1_t2	448,413,467,430	64	B	not adjudicated	B378
+AT61-1_m1_t2	628,413,649,423	78	B	not adjudicated	B384
+AT61-1_m1_t2	666,412,675,420	34	B	not adjudicated	B386
+AT61-1_m1_t2	790,412,808,414	25	B	not adjudicated	B389
+AT61-1_m1_t2	436,417,467,439	187	B	not adjudicated	B417
+AT61-1_m1_t2	582,416,588,422	14	B	not adjudicated	B420
+AT61-1_m1_t2	687,419,776,440	900	B	not adjudicated	B432
+AT61-1_m1_t2	283,420,289,427	21	B	not adjudicated	B439
+AT61-1_m1_t2	419,420,439,438	129	B	not adjudicated	B443
+AT61-1_m1_t2	576,420,613,441	306	B	not adjudicated	B445
+AT61-1_m1_t2	621,421,696,445	757	B	not adjudicated	B446
+AT61-1_m1_t2	323,422,330,431	21	B	not adjudicated	B451
+AT61-1_m1_t2	379,422,397,430	61	B	not adjudicated	B452
+AT61-1_m1_t2	400,422,416,436	95	B	not adjudicated	B454
+AT61-1_m1_t2	466,427,474,433	20	B	not adjudicated	B470
+AT61-1_m1_t2	341,434,352,441	30	B	not adjudicated	B484
+AT61-1_m1_t2	394,448,418,465	98	B	not adjudicated	B507
+AT61-1_m1_t2	221,458,240,466	60	B	not adjudicated	B521
+AT61-1_m1_t2	288,468,297,475	24	B	not adjudicated	B546
+AT61-1_m1_t2	178,487,186,494	25	B	not adjudicated	B587
+AT61-1_m1_t2	339,499,344,508	26	B	not adjudicated	B609
+AT61-1_m1_t2	245,501,254,510	24	B	not adjudicated	B614
+AT61-1_m1_t2	460,505,468,511	29	B	not adjudicated	B629
+AT61-1_m1_t2	269,517,278,527	36	B	not adjudicated	B670
+AT61-1_m1_t2	403,528,418,537	55	B	not adjudicated	B706
+AT61-1_m1_t2	186,532,200,536	24	B	not adjudicated	B719
+AT61-1_m1_t2	540,533,547,543	34	B	not adjudicated	B722
+AT61-1_m1_t2	562,532,568,539	20	B	not adjudicated	B724
+AT61-1_m1_t2	562,540,576,555	71	B	not adjudicated	B741
+AT61-1_m1_t2	516,543,522,552	26	B	not adjudicated	B746

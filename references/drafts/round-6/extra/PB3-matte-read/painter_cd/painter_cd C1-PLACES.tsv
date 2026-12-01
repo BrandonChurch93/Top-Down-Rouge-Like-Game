@@ -1,0 +1,57 @@
+still	candidate	box (xyxy exclusive)	pixels	question	decision	observation	against maker
+AT2-3_m1_t1	A11	493,536,501,543	41	A	cannot tell	Dark rear claw edge meets crimson floor.	no
+AT2-3_m1_t1	A17	476,570,492,576	49	A	cannot tell	Toe ends and white outline nearly coincide.	no
+AT2-3_m1_t1	A3	475,505,484,516	36	A	floor or mark	White lane edge and bare floor behind the leg.	no
+AT2-3_m2_t1	A1	525,500,565,521	309	A	cannot tell	One component contains tongue, tooth edges and open-mouth gaps.	no
+AT2-3_m2_t1	A2	467,503,509,528	432	A	floor or mark	White and crimson lane start behind the foreleg.	no
+AT2-3_m2_t1	A20	496,542,503,550	28	A	cannot tell	Thin paw edge and grass shadow are mixed.	no
+AT2-3_m2_t1	T1	531,501,542,517	65	A	body	Red tongue interior lies within the maker footprint.	yes
+AT2-3_m3_t1	A10	470,533,491,547	157	A	floor or mark	Shadowed red paint continues behind the foreclaw.	no
+AT2-3_m3_t1	A4	620,527,628,542	21	A	cannot tell	Mouth corner, lip and tinted floor meet here.	no
+AT2-3_m4_t1	L1	575,535,603,544	121	B	mark	Red floor under hound shadow remains outside paint.	yes
+AT2-3_m4_t1	A1	468,500,511,505	203	A	floor or mark	Grass directly above red lane, under the leaping hound.	no
+AT2-3_m4_t1	A11	628,507,655,538	211	A	cannot tell	Paw ridge, shadow and tinted floor enter the same patch.	no
+AT2-3_m4_t1	A34	664,560,691,572	99	A	cannot tell	Black paw silhouette and visible crimson floor touch.	no
+AT2-3_m5_t1	A13	933,522,953,541	171	A	body	Red tongue inside the mouth, framed by teeth.	yes
+AT2-3_m5_t1	A20	875,529,1005,571	1511	A	cannot tell	Paw, mouth and tinted floor share one connected patch.	no
+AT2-3_m5_t1	A21	500,531,517,557	97	A	cannot tell	Claw points and warm floor meet along broken edge.	no
+AT2-3_m5_t1	A3	687,506,726,520	296	A	floor or mark	Pebbly lane passes below the abdomen.	no
+AT2-3_m5_t1	A46	912,573,926,581	56	A	cannot tell	Paw edge overlaps bright lane border.	no
+AT4-1_m1_t1	L1	412,405,430,415	31	B	cannot tell	Ground border and magenta bolt tip overlap in projection.	no
+AT4-1_m1_t1	L2	393,413,396,426	25	B	cannot tell	Crossbow front sits beside a very short magenta start.	no
+AT4-1_m2_t1	D1	229,330,272,343	312	D	body	Blue hood curves above the flat maker outline.	no
+AT4-1_m2_t1	D5	308,345,351,376	461	D	cannot tell	Bow limb, bowstring and grass share one connected patch.	no
+AT4-1_m2_t1	D6	318,345,354,361	198	D	cannot tell	Bow upper limb and nearby grass share this patch.	no
+AT4-1_m2_t1	D7	192,347,221,357	77	D	body	Dark blue trailing garment edge rises above the shoulder.	no
+AT4-1_m2_t1	D13	340,359,350,368	34	D	body	Continuous brass detail in the curved upper bow limb.	no
+AT4-1_m2_t1	D15	353,361,367,373	29	D	body	Continuous golden bow limb approaching the wooden stock.	no
+AT4-1_m2_t1	D22	293,370,311,375	44	D	floor or mark	Grass visible through the gap above the stock.	no
+AT4-1_m2_t1	D26	391,372,423,391	167	D	cannot tell	Attached magenta tip shares a patch with clear background.	no
+AT4-1_m2_t1	D55	155,419,170,448	147	D	cannot tell	Narrow patch is partly cloak edge, partly green floor.	no
+AT4-1_m2_t1	D65	260,435,289,473	333	D	cannot tell	Patch joins trailing cloth and grass below the arm.	no
+AT4-1_m2_t1	D66	279,435,298,449	114	D	cannot tell	Metal forearm edge lies directly over vivid green floor.	no
+AT4-1_m2_t1	D86	127,484,142,511	194	D	cannot tell	Ragged cloth tips and gaps are not separately traced.	no
+AT4-1_m2_t1	D88	148,486,155,495	29	D	body	Gold threads lie on the blue cloak, not grass.	no
+AT4-1_m2_t1	D99	265,513,277,542	107	D	cannot tell	Scalloped knee trim meets thin bright background.	no
+AT4-1_m2_t1	D100	310,512,326,537	148	D	cannot tell	Right cuff outline crosses green floor and brown leather.	no
+AT4-1_m2_t1	D101	114,515,131,544	151	D	cannot tell	Two ragged cloak points share their gaps with grass.	no
+AT4-1_m2_t1	D103	131,519,149,535	65	D	body	Tan stitches continue diagonally across dark teal fabric.	no
+AT4-1_m2_t1	D105	277,522,304,543	283	D	body	Scalloped gold cuff extends through the difference.	no
+AT4-1_m2_t1	D112	305,536,315,543	39	D	cannot tell	Outer scallop and adjacent green edge both enter.	no
+AT4-1_m2_t1	D118	123,545,127,550	15	D	cannot tell	Minute dark cloth edge touches similarly dark grass.	no
+AT4-1_m2_t1	D120	308,545,313,557	42	D	body	Dark leather boot side below the knee cuff.	no
+AT4-1_m2_t1	D136	109,556,196,622	1047	D	cannot tell	Left boot, trailing fabric and fused ground shadow mix.	no
+AT4-1_m2_t1	D137	206,557,214,563	20	D	cannot tell	Small cloth tip and edge of grass are both present.	no
+AT4-1_m2_t1	D152	259,570,304,592	160	D	cannot tell	Tread silhouette cannot be split from adjacent shadow here.	no
+AT4-1_m2_t1	D157	311,585,328,589	27	D	cannot tell	Boot's thin sole and ground shadow lie together.	no
+AT4-1_m3_t1	L1	401,404,428,413	184	B	cannot tell	Protected bolt tip meets the brightest magenta track edge.	no
+AT5-1_m1_t1	A4	635,531,706,562	1566	A	floor or mark	Floor gap beneath shell shows continuous crimson shading.	no
+AT5-1_m1_t1	A5	605,546,649,575	541	A	cannot tell	A dark claw and red floor share the component.	no
+AT5-1_m1_t1	A6	520,548,598,619	2202	A	floor or mark	Leaf-strewn floor and cast shadow beneath the body.	no
+AT5-1_m1_t1	L2	750,571,767,584	87	B	cannot tell	Shell toe and dark cast shadow cross crimson floor.	no
+AT5-1_m2_t1	A1	638,534,695,554	556	A	floor or mark	The middle white lane stripe runs beneath the shell.	no
+AT5-1_m2_t1	A3	593,551,630,581	452	A	floor or mark	Tinted floor gap between foreleg and shell tip.	no
+AT5-1_m2_t1	A4	532,555,556,574	165	A	cannot tell	Tiny dark spur meets textured floor beneath shell.	no
+AT5-1_m2_t1	A5	547,574,563,586	119	A	cannot tell	Shadow and the near claw touch in the candidate.	no
+AT5-1_m2_t1	A11	614,598,621,612	47	A	cannot tell	Pixel-thin gold ankle edge adjacent to bright lane.	no
+AT5-1_m2_t1	L1	697,555,752,579	321	B	cannot tell	Bronze leg edge and red cast-shadow floor intermingle.	no

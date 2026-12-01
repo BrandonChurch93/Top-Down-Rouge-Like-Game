@@ -1,0 +1,19 @@
+file	tile	where	before	after	why
+data6	AT113-1	moments[0].image	assets6/older/AT21-1_m1.jpg	assets6/shown/AT113-1_m1_t2.webp	AT21-1_m1_t1
+data6	AT113-1	moments[0].code	r5:AT21-1_m1	AT113-1_m1	AT21-1_m1_t1
+data6	AT113-1	moments[0].stamp	AT21-1 m1, take 1	AT113-1 m1, take 2	AT21-1_m1_t1
+data6	AT113-1	extra[1] (added)		"{""image"": ""assets6/older/AT21-1_m1.jpg"", ""name"": ""Earlier take, kept for comparison"", ""code"": ""AT113-1_m1"", ""stamp"": ""AT21-1 m1, take 1"", ""evidenceOnly"": true}"	AT21-1_m1_t1
+data6	AT96-1	moments[0].image	assets6/older/AT4-1_m1.jpg	assets6/shown/AT96-1_m1_t2.webp	AT4-1_m1_t1
+data6	AT96-1	moments[0].code	r5:AT4-1_m1	AT96-1_m1	AT4-1_m1_t1
+data6	AT96-1	moments[0].stamp	AT4-1 m1, take 1	AT96-1 m1, take 2	AT4-1_m1_t1
+data6	AT96-1	extra[1] (added)		"{""image"": ""assets6/older/AT4-1_m1.jpg"", ""name"": ""Earlier take, kept for comparison"", ""code"": ""AT96-1_m1"", ""stamp"": ""AT4-1 m1, take 1"", ""evidenceOnly"": true}"	AT4-1_m1_t1
+data6	AT96-1	moments[1].image	assets6/older/AT4-1_m2.jpg	assets6/shown/AT96-1_m2_t2.webp	AT4-1_m2_t1
+data6	AT96-1	moments[1].code	r5:AT4-1_m2	AT96-1_m2	AT4-1_m2_t1
+data6	AT96-1	moments[1].stamp	AT4-1 m2, take 1	AT96-1 m2, take 2	AT4-1_m2_t1
+data6	AT96-1	extra[2] (added)		"{""image"": ""assets6/older/AT4-1_m2.jpg"", ""name"": ""Earlier take, kept for comparison"", ""code"": ""AT96-1_m2"", ""stamp"": ""AT4-1 m2, take 1"", ""evidenceOnly"": true}"	AT4-1_m2_t1
+data6	-	groundMarks.stills.6	"{""done"": 22, ""left"": 45}"	"{""done"": 25, ""left"": 42}"	all rows
+data6	-	files	3127	3130	new asset names
+data6	AT113-1	faceLines[6] (removed)	Ground mark being removed (Brandon, Nov 30). Moment 1 still shows a ground mark. Project Planner's ruling MW: this attack has none in the game. Repaint in work.		no List B still row left on the tile
+LANDED	AT113-1	pictures[1031] (new; later entries move down by one)		"{""tile"": ""AT113-1"", ""pic"": ""AT113-1_m1"", ""take"": 2, ""verdict"": ""unreviewed"", ""shown"": true, ""file"": ""clean/Rouge lite Game - Round 6 AT113-1_m1 take 2 - Clean - 640x360.webp"", ""reference"": ""DRY RUN made-up"", ""faults"": []}"	AT21-1_m1_t1
+LANDED	AT96-1	pictures[826] (new; later entries move down by one)		"{""tile"": ""AT96-1"", ""pic"": ""AT96-1_m1"", ""take"": 2, ""verdict"": ""unreviewed"", ""shown"": true, ""file"": ""clean/Rouge lite Game - Round 6 AT96-1_m1 take 2 - Clean - 640x360.webp"", ""reference"": ""DRY RUN made-up"", ""faults"": []}"	AT4-1_m1_t1
+LANDED	AT96-1	pictures[827] (new; later entries move down by one)		"{""tile"": ""AT96-1"", ""pic"": ""AT96-1_m2"", ""take"": 2, ""verdict"": ""unreviewed"", ""shown"": true, ""file"": ""clean/Rouge lite Game - Round 6 AT96-1_m2 take 2 - Clean - 640x360.webp"", ""reference"": ""DRY RUN made-up"", ""faults"": []}"	AT4-1_m2_t1

@@ -1,0 +1,18 @@
+still	region	native polygon	decision	observation
+AT1-1_m6_t1	body	478,557 576,565 675,588 673,599 598,592 530,582 477,580	floor or mark	Grass texture remains visible within the cast shadow between boots.
+AT93-1_m6_t2	body	523,570 607,576 674,586 683,596 648,597 569,591 522,584	floor or mark	Unbroken floor pattern inside the cast shadow, apart from boots.
+AT2-5_m6_t1	body	955,566 994,570 996,587 968,581	floor or mark	Grass at cone apex stays under shadow, not inside boot.
+AT2-5_m6_t1	body	1113,586 1197,598 1184,607 1136,604 1110,599	floor or mark	Ground and grass inside shadow between both boots.
+AT1-1_m1_t1	body	550,568 681,572 687,595 618,595 552,589	floor or mark	Floor pattern remains visible in dark cast shadow between boots.
+AT1-1_m2_t1	body	570,553 627,557 666,573 687,590 637,588 588,580 571,576	floor or mark	Grass under the shadow between boots, not garment or leather.
+AT1-1_m3_t1	body	554,558 618,560 683,577 686,594 632,593 554,582	floor or mark	Floor seen through the shadow below both knees.
+AT1-1_m4_t1	body	549,566 608,570 666,578 680,596 623,591 554,588	floor or mark	Grass and mottling show in the shadow between boots.
+AT1-1_m5_t1	body	529,570 625,572 677,587 683,596 608,595 530,586	floor or mark	Grass pattern continues through dark shadow between the boots.
+AT1-1_m5_t1	mark in body	754,517 780,500 825,477 853,462 849,467 816,485 772,508 754,522	floor or mark	White outer cone stripe continues under disconnected body sliver.
+AT1-1_m5_t1	mark in body	919,477 948,462 978,448 1002,435 993,444 960,462 920,482	floor or mark	White cone border extends to the right of weapon.
+AT1-1_m4_t1	cue in paint	990,454 998,455 1010,466 1007,473 1000,479 993,478 1002,471 1003,465	bright cue	White swing edge adjacent to cleaver is distinct from cone.
+AT2-5_m1_t1	body	1001,560 1071,557 1130,569 1165,585 1140,594 1058,582 1005,575	floor or mark	Visible green floor is darkened under midstride shadow.
+AT2-5_m2_t1	body	1004,555 1065,550 1110,560 1164,584 1157,594 1100,586 1044,574 1008,568	floor or mark	Continuous mottled floor behind grounded boot.
+AT2-5_m3_t1	body	1231,573 1263,574 1300,581 1300,592 1264,592 1231,584	floor or mark	Green cast-shadow grass to the right of grounded ankle.
+AT2-5_m4_t1	body	1142,589 1174,588 1206,597 1204,610 1162,604 1140,598	floor or mark	Floor pattern continues in narrow shadow left of resting boot.
+AT2-5_m5_t1	body	1173,584 1205,587 1246,597 1248,608 1211,606 1177,598	floor or mark	Cast shadow trails left of the boot over visible grass.

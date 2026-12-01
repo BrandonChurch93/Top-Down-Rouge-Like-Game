@@ -1,0 +1,84 @@
+[
+  {
+    "still": "AT23-4_m3_t1",
+    "shifts": {
+      "AT23-4_m5_t1.webp": [
+        -0.0015,
+        -0.1173
+      ],
+      "AT23-4_m1_t1.webp": [
+        -0.1128,
+        0.0425
+      ]
+    },
+    "diag": {
+      "body_matte_px": 63995,
+      "staying_cue_px": 1197,
+      "paint_fp_px": 75944,
+      "body_bbox_xyxy": [
+        282,
+        165,
+        824,
+        376
+      ],
+      "fp_bbox_xyxy": [
+        252,
+        241,
+        1412,
+        390
+      ],
+      "bg_drift_Lab": [
+        -0.784,
+        0.0,
+        0.0
+      ],
+      "w_body_px": 0
+    },
+    "sha256": {
+      "body_matte": "6a2b34f320c5b05da716a153a98104a5ff002660cd9a5337fcd0c5bd5a8bca8a",
+      "staying_cue": "c86d65bd304d3cec4dcbd1348d007d6d8f54801b9a773cba65e989448d2a24da",
+      "paint_fp": "a17a8b0f2c02834bd0c8f3461d225bfed5e421bc6638868a3b58e8c0f3ad93f5"
+    }
+  },
+  {
+    "still": "AT23-4_m4_t1",
+    "shifts": {
+      "AT23-4_m5_t1.webp": [
+        -0.2031,
+        0.0403
+      ],
+      "AT23-4_m1_t1.webp": [
+        -0.2339,
+        0.1166
+      ]
+    },
+    "diag": {
+      "body_matte_px": 61406,
+      "staying_cue_px": 0,
+      "paint_fp_px": 70205,
+      "body_bbox_xyxy": [
+        930,
+        165,
+        1450,
+        371
+      ],
+      "fp_bbox_xyxy": [
+        306,
+        263,
+        1405,
+        392
+      ],
+      "bg_drift_Lab": [
+        -0.392,
+        0.0,
+        0.0
+      ],
+      "w_body_px": 0
+    },
+    "sha256": {
+      "body_matte": "2e84d43071c5dc9d8e1d4e622e802e5f2ee95ca95ce09b2c18e19e48db1e44d9",
+      "staying_cue": "bc110cd87867da04e0b7c69282430ac07068956813cf154cf9e1970c556a1343",
+      "paint_fp": "4ee4e41f725f48b04d522d4f1a42f92b69da55affac96d071a2735ff910c96e5"
+    }
+  }
+]

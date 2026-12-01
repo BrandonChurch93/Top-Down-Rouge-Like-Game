@@ -1,0 +1,25 @@
+Root to painter_ab, Mon Nov 30, 2026 (clock read 8:49 PM MT). PAB48: one line first, then three jobs in this order. Nothing here is Brandon's rule; the picks are root's working picks, not approvals.
+
+One line first: is the build 19 tool (r6/kit/out/pab46/build19b.py with marklib.py, the proof json and the ledger) ready for painter_cd's PCD23-D read as it stands: yes with the four sha256, or no with what is missing. Root sends the go-ahead.
+Revision 5a is received (md c681d3ff, tsv b725f121). Root rules on the held rows when it runs the dry run; until then they stay held. Your path references/drafts/round-6/extra/briefs/<part>/ for the briefs stands as root's working pick. A correction to root's 8:47 PM mail: the stale browser profiles were removed at 8:44 PM MT (the list's header carries the clock), not at 8:47.
+
+A. PP9-NUMBERS: a table for root's ninth note to Project Planner. One row per number: topic, the number, label (MEASURED by whom, or STATED by whom), file, line, the words on that line. You judge nothing and add up nothing that a file does not add up; where two files disagree, give both. Do not open either root_only folder, any key or any blind folder; root fills those rows itself. Topics (files under r6/marks/inbox/, r6/marks/out/, r6/kit/inbox/, r6/state/):
+ 1. HBB-PAINT1-CHECK (x_hbb_PAINT1_check/final/): bins; per still its faults with box and px; unwitnessed px per still.
+ 2. LDB-PAINT-1 (x_ldb_PAINT1_* and x_ldb_PAINT1_witness/): the maker's own counts, and its withdrawal of "100% witness".
+ 3. PCD24-A (r6/marks/out/pb3_matte_read/painter_cd/PCD24-A.md, decided/PCD24-A-DECIDED.tsv): sets, restore px, paint-add px, the five tie rows, the held places. PCD24-T: the packet's sha256 and card count only.
+ 4. painter_ef's 13 stills: painter_cd's first read of the _d1 sets (bins); HBB-EF-D2 final (x_hbb_EF_D2/final/: bins, moved-to-neither px and patches); HBB-EF-D3 (x_hbb_EF_D3/: changed px, stills).
+ 5. The C1 third hand (painter_ef on AT2-3 m2, m4, m5): the three faults with box and px.
+ 6. KBB35 (x_kbb35/): bins and place counts per still. KBB32-r1, KBB33, KBB34 (wherever filed): one line each with bins.
+ 7. LDA-PB-E (x_lda_PBE_AT4-2/) and the second hand's stop on AT4-2 m1 (x_kba_AT42_stop/, a zip: list its members and quote the top lines of its table).
+ 8. HBA-B8-read and LDA-B8-r2; HBB-W5-CHECK-2 and W5-r3; HBA-E3-check and E3-r2; PEF-M4; PAB43: one line each with bins and the file.
+ 9. The page: build 18 (r6/state/root_test6_build18_hosted.log, deploy_raw_page_b18.json), the groundMarks counts in rr6-deploy/data6.js, PCD25-R5's result (painter_cd's file, if it wrote one).
+ 10. The reads of the makers' masks before this evening: how many stills were read and how many faulted (root's notes carry "26 of 26": find the files that carry it, or say that none does).
+ Write r6/kit/out/pab48/PP9-NUMBERS.tsv and a .md of at most two pages that lists at its top every number you looked for and could not find in a file.
+
+B. KIT-FINAL-REPORT r4. The done condition of this run: every picture K01 to K31 of kit revision 3.2 is reported to Project Planner as passed or as shown with its fault after its tries. From r3, one line per picture: its bin as the files give it (passed / shown with fault after its tries / not yet reported / UNKNOWN), its tries, the mail and line where it was reported to Planner, and what is missing for it to be reportable. Then the 21 UNKNOWN cells: for each, where the answer could be (a helper to ask, a file root holds, a root_only folder) or that no source exists. Six numbers have no order line (K10, K11, K12, K16, K25, K27): say what r3 knows of each. r3 is kept as it is.
+
+C. Picks 122 to 139 for r6/kit/ROOT-PICKS-R7.md, which ends at 121: a draft r6/kit/out/pab48/ROOT-PICKS-122-139-DRAFT.md. For each number: the wording quoted from the brief that first states it (r6/marks/briefs/nov30_part8, part9, part10; r6/kit/briefs), file, line and the clock of that brief. Where one number is used for two different picks (122 may be), show both. Root appends it itself.
+
+Hand in A as soon as it is done; do not wait for B and C. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date. No git, nothing on disk outside r6/kit/out/pab48/, nothing under game/.
+
+[sent to /root/painter_ab in one message, 0 attachments, clock read 8:49:03 PM MT after sending]

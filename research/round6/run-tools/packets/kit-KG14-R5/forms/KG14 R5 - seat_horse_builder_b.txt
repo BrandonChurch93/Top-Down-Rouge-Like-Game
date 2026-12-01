@@ -1,0 +1,23 @@
+01: holds
+02: holds
+03: fails “straight, parallel inner and outer lines and an even plain edge from corner to corner” (intermittent uneven dark breaks along the inner vertical edges). The original key colour is not tellable on the two displayed backings.
+04: holds
+05: fails “straight plain middle, even tone and straight parallel rim lines end to end, with no rivet, gem, crack, dent, sheen band, fleck or any mark that could be found twice” (unasked paired gold rivets on the flat face beside the chamfers).
+06: fails “match this metal, gold line, rivets and wear” (no rivets are visible).
+07: fails “gold line channel with small diamond ends” (besides the actual diamond-shaped ends each end carries a second inset diamond; the words do not ask for inset emblems).
+08: holds
+09: holds
+10: holds
+11: fails “each a square block about 60 px on a side” (the corners meet in plain diagonal mitres, with no square block visible). The original key colour is not tellable on the two displayed backings.
+12: fails “straight plain middle, even tone and straight parallel rim lines end to end, with no rivet, gem, crack, dent, sheen band, fleck or any mark that could be found twice” (unasked paired gold rivets on the flat face beside the chamfers).
+13: holds
+14: fails “No separate centre or grain” (no separate centre, but a pronounced hammered texture covers the face).
+15: fails “an even plain edge from corner to corner with uniform tone and no rivet, gem, crack, dent, sheen band or mark along any straight edge that could be found twice” (visible mottled and crack-like marks across the straight rails). The original key colour is not tellable on the two displayed backings.
+16: fails “one blank dark iron rounded plate” (straight clipped diagonals form angular ends, rather than a rounded pill outline).
+17: fails “pointed bevelled top and bottom tips, 180 x 340 px (exact 9:17 width to height)” (both tips are large round knobs; the silhouette is visibly much narrower for its height).
+18: fails “one blank dark circular disc with thin gold trim” (the face itself is gold, not dark).
+
+How I viewed: I opened each supplied native PNG individually and read by eye from the supplied views, without resizing the files, zooming, or running measuring code. Exact pixel dimensions were not tested.
+Minutes: about 0.8 minutes (50 seconds from first clock read through the last read).
+Clock read: 16:04:36 MST, Nov 30, 2026 (America/Boise).
+Disclosure: I recognize the brown-leather/brass frame and dark-oak/iron-strap frame corner types from the preceding corner packet, but cannot verify that they are the exact same cuts. I do not recall previously seeing the other exact kit pieces. I painted none of these pieces.

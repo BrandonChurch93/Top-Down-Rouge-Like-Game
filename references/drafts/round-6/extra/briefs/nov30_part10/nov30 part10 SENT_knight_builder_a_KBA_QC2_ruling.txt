@@ -1,0 +1,15 @@
+Root to knight_builder_a, Mon Nov 30, 2026 (clock read 9:12 PM MT). QC2 ruling, and receipts. The picks are root's working picks, not approvals; nothing here is Brandon's rule. Do the blind packet PCD27-U (separate message) first.
+
+Received and filed: the AT4-2 base d1 (zip sha256 6fbf48e62abca53f78664ab9ca28c8211eb1c73ace08ad1f31a3f022a91d9110, 44 masks, two outline zips), now with the maker for its read; your QC2 freeze; "KBA QC2 stop.zip" (sha256 76459ccec8ec843177e69c1c6d7920647ec161c339df18b40a6c3e3f1996acab; 31 places on AT1-3_m2_t1, by your TSV 11 paint, 14 cue, 6 body); the AT21-1_m1 head figures (689 px traced, 334 danger-colour px by your working rule, 309 px glint cue), kept as a reading, not a verdict.
+
+Ruling on QC2, by the line of your AT4-2 brief (more than about 30 places a still, and the way changes):
+1. Strip AT1-3 (m1, m2): base switch confirmed. Bins for the maker's v2: AT1-3_m2_t1 fault (31 confirmed places, a lower bound); AT1-3_m1_t1 not judged, reason "way changed after m2". Your frozen masks become the base.
+2. The other four strips (AT5-1 m3, m5, m6; AT21-1 m1; AT21-2 m1, m2; AT21-3 m1, m2): compare the first still of each strip with the maker's v2. Where the stop line is reached, the switch holds for that strip without asking: send the stop evidence for that one still, and bin the rest of the strip "not judged, way changed". Where it is not reached, adjudicate place by place as briefed at 8:41 PM MT.
+3. What you hand in per still, whichever way: <still>_body_matte_d1.png, _paint_fp_d1.png, _staying_cue_d1.png. For a base set, every change from your frozen mask is listed with box, px and why: what the compare showed the maker had right and you had wrong; gear edges that touch the mark traced from the parent; the 12 px ring outside the footprint; cannot-tell places cut out of the footprint PNG and listed. Counts that must be 0: body and paint, cue and paint, body and cue. QC2-DECIDED.tsv with a column "way" (base / adjudicated), each mask's sha256 and px, the cannot-tell list, unwitnessed px and its box; one whole-outline sheet per still at 200%, under 3,000,000 B.
+4. The working masks you moved out of your outbox stay working files until they are frozen as _d1 under point 3. Nothing of QC2 is a record before another pair of eyes has read it: a base set goes to a difference read and then to a third hand, as with AT4-2. No paint before.
+5. The cue on AT1-3: MW1 point 5 ("Harmless cues are not danger marks and stay as their cards say") holds for the amber roots where you can see root material. Floor between the roots is floor, and a fallen leaf is floor. Where you cannot tell root from floor, cut it out of both cue and paint and list it.
+
+AT5-2 and AT3-2: the maker has started AT5-2; its masks come to you when they are in. Order now: PCD27-U, then QC2 by strip (AT1-3 first), reporting after every strip. Give your free disk when you answer.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; no git, no generator, no paint, nothing addressed to Brandon.
+
+[sent to /root/knight_builder_a in one message, 0 attachments, priority high, clock read 9:12:22 PM MT after sending]

@@ -1,0 +1,37 @@
+reader	id	parent (from /home/user/workspace)	witnesses the maker names	maker body matte	maker paint footprint	maker staying cue
+painter_ef	AT1-1_m1_t1	r5/clean/AT1-1_m1_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m1_t1_body_matte_v2.png	masks/AT1-1_m1_t1_paint_fp_v2.png	
+painter_ef	AT1-1_m2_t1	r5/clean/AT1-1_m2_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m2_t1_body_matte_v2.png	masks/AT1-1_m2_t1_paint_fp_v2.png	
+painter_ef	AT1-1_m3_t1	r5/clean/AT1-1_m3_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m3_t1_body_matte_v2.png	masks/AT1-1_m3_t1_paint_fp_v2.png	
+painter_ef	AT1-1_m4_t1	r5/clean/AT1-1_m4_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m4_t1_body_matte_v2.png	masks/AT1-1_m4_t1_paint_fp_v2.png	masks/AT1-1_m4_t1_staying_cue_v2.png
+painter_ef	AT1-1_m5_t1	r5/clean/AT1-1_m5_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m5_t1_body_matte_v2.png	masks/AT1-1_m5_t1_paint_fp_v2.png	
+painter_ef	AT1-1_m6_t1	r5/clean/AT1-1_m6_t1.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT1-1_m6_t1_body_matte_v2.png	masks/AT1-1_m6_t1_paint_fp_v2.png	
+painter_ef	AT93-1_m6_t2	r6/clean/AT93-1_m6_t2.webp	r5/clean/AT1-1_m9_t1.webp	masks/AT93-1_m6_t2_body_matte_v2.png	masks/AT93-1_m6_t2_paint_fp_v2.png	
+painter_ef	AT2-5_m1_t1	r5/clean/AT2-5_m1_t1.webp	r5/clean/AT2-5_m9_t1.webp	masks/AT2-5_m1_t1_body_matte_v2.png	masks/AT2-5_m1_t1_paint_fp_v2.png	
+painter_ef	AT2-5_m2_t1	r5/clean/AT2-5_m2_t1.webp	r5/clean/AT2-5_m9_t1.webp	masks/AT2-5_m2_t1_body_matte_v2.png	masks/AT2-5_m2_t1_paint_fp_v2.png	
+painter_ef	AT2-5_m3_t1	r5/clean/AT2-5_m3_t1.webp	r5/clean/AT2-5_m9_t1.webp	masks/AT2-5_m3_t1_body_matte_v2.png	masks/AT2-5_m3_t1_paint_fp_v2.png	
+painter_ef	AT2-5_m4_t1	r5/clean/AT2-5_m4_t1.webp	r5/clean/AT2-5_m9_t1.webp	masks/AT2-5_m4_t1_body_matte_v2.png	masks/AT2-5_m4_t1_paint_fp_v2.png	
+painter_ef	AT2-5_m5_t1	r5/clean/AT2-5_m5_t1.webp	r5/clean/AT2-5_m9_t1.webp;r5/clean/AT2-5_m8_t1.webp	masks/AT2-5_m5_t1_body_matte_v2.png	masks/AT2-5_m5_t1_paint_fp_v2.png	
+painter_ef	AT2-5_m6_t1	r5/clean/AT2-5_m6_t1.webp	r5/clean/AT2-5_m9_t1.webp	masks/AT2-5_m6_t1_body_matte_v2.png	masks/AT2-5_m6_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m1_t1	r5/clean/AT3-1_m1_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m1_t1_body_matte_v2.png	masks/AT3-1_m1_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m2_t1	r5/clean/AT3-1_m2_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m2_t1_body_matte_v2.png	masks/AT3-1_m2_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m3_t1	r5/clean/AT3-1_m3_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m3_t1_body_matte_v2.png	masks/AT3-1_m3_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m4_t1	r5/clean/AT3-1_m4_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m4_t1_body_matte_v2.png	masks/AT3-1_m4_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m5_t1	r5/clean/AT3-1_m5_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m5_t1_body_matte_v2.png	masks/AT3-1_m5_t1_paint_fp_v2.png	
+painter_cd	AT3-1_m6_t1	r5/clean/AT3-1_m6_t1.webp	r5/clean/AT3-1_m9_t1.webp	masks/AT3-1_m6_t1_body_matte_v2.png	masks/AT3-1_m6_t1_paint_fp_v2.png	
+painter_cd	AT23-5_m3_t1	r5/clean/AT23-5_m3_t1.webp	r5/clean/AT23-5_m5_t1.webp;r5/clean/AT23-5_m2_t1.webp	masks/AT23-5_m3_t1_body_matte_v2.png	masks/AT23-5_m3_t1_paint_fp_v2.png	masks/AT23-5_m3_t1_staying_cue_v2.png
+painter_cd	AT23-6_m3_t1	r5/clean/AT23-6_m3_t1.webp	r5/clean/AT23-6_m5_t1.webp	masks/AT23-6_m3_t1_body_matte_v2.png	masks/AT23-6_m3_t1_paint_fp_v2.png	masks/AT23-6_m3_t1_staying_cue_v2.png
+painter_cd	AT23-6_m4_t1	r5/clean/AT23-6_m4_t1.webp	r5/clean/AT23-6_m5_t1.webp	masks/AT23-6_m4_t1_body_matte_v2.png	masks/AT23-6_m4_t1_paint_fp_v2.png	masks/AT23-6_m4_t1_staying_cue_v2.png
+painter_cd	AT2-3_m6_t1	r5/clean/AT2-3_m6_t1.webp	r5/clean/AT2-3_m8_t1.webp;r5/clean/AT2-3_m9_t1.webp;r5/clean/AT2-3_m7_t1.webp	masks/AT2-3_m6_t1_body_matte_v2.png	masks/AT2-3_m6_t1_paint_fp_v2.png	
+painter_cd	AT5-1_m4_t1	r5/clean/AT5-1_m4_t1.webp	r5/clean/AT5-1_m9_t1.webp;r5/clean/AT5-1_m7_t1.webp	masks/AT5-1_m4_t1_body_matte_v2.png	masks/AT5-1_m4_t1_paint_fp_v2.png	
+painter_cd	AT24-2_m1_t1	r5/clean/AT24-2_m1_t1.webp	r5/clean/AT24-2_m3_t1.webp	masks/AT24-2_m1_t1_body_matte_v2.png	masks/AT24-2_m1_t1_paint_fp_v2.png	masks/AT24-2_m1_t1_staying_cue_v2.png
+painter_cd	AT61-1_m1_t2	r5/clean/AT61-1_m1_t2.webp	r5/clean/AT61-1_m4_t1.webp	(r6/marks/inbox/x_ldb_PB3_item4_AT61/) AT61-1_m1_t2_body_matte_p8d2.png	none sent (body matte only)	
+painter_cd (batch C1, after its 13)	AT2-3_m1_t1	r5/clean/AT2-3_m1_t1.webp	r5/clean/AT2-3_m8_t1.webp, r5/clean/AT2-3_m9_t1.webp, r5/clean/AT2-3_m7_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m1_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m1_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT2-3_m2_t1	r5/clean/AT2-3_m2_t1.webp	r5/clean/AT2-3_m8_t1.webp, r5/clean/AT2-3_m9_t1.webp, r5/clean/AT2-3_m7_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m2_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m2_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT2-3_m3_t1	r5/clean/AT2-3_m3_t1.webp	r5/clean/AT2-3_m8_t1.webp, r5/clean/AT2-3_m9_t1.webp, r5/clean/AT2-3_m7_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m3_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m3_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT2-3_m4_t1	r5/clean/AT2-3_m4_t1.webp	r5/clean/AT2-3_m8_t1.webp, r5/clean/AT2-3_m9_t1.webp, r5/clean/AT2-3_m7_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m4_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m4_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT2-3_m5_t1	r5/clean/AT2-3_m5_t1.webp	r5/clean/AT2-3_m8_t1.webp, r5/clean/AT2-3_m9_t1.webp, r5/clean/AT2-3_m7_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m5_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT2-3_m5_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT4-1_m1_t1	r5/clean/AT4-1_m1_t1.webp	r5/clean/AT4-1_m9_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m1_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m1_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT4-1_m2_t1	r5/clean/AT4-1_m2_t1.webp	r5/clean/AT4-1_m9_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m2_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m2_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT4-1_m3_t1	r5/clean/AT4-1_m3_t1.webp	none named by the maker	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m3_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT4-1_m3_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT5-1_m1_t1	r5/clean/AT5-1_m1_t1.webp	r5/clean/AT5-1_m7_t1.webp, r5/clean/AT5-1_m8_t1.webp, r5/clean/AT5-1_m8_t2.webp, r5/clean/AT5-1_m9_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT5-1_m1_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT5-1_m1_t1_paint_fp_v1.png	
+painter_cd (batch C1, after its 13)	AT5-1_m2_t1	r5/clean/AT5-1_m2_t1.webp	r5/clean/AT5-1_m7_t1.webp, r5/clean/AT5-1_m8_t1.webp, r5/clean/AT5-1_m8_t2.webp, r5/clean/AT5-1_m9_t1.webp	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT5-1_m2_t1_body_matte_v1.png	(r6/marks/inbox/x_ldb_PB3_queueC_b1/masks_only/) masks/AT5-1_m2_t1_paint_fp_v1.png	

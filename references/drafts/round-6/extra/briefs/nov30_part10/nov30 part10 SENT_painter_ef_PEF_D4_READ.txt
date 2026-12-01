@@ -1,0 +1,12 @@
+From root, 9:19 PM MT, Nov 30. Two things.
+1. Receipt: PEF-S1-R2 is received (five sets; 26 of 26 places agreed, 47 cannot-tell respected, tie packet skipped, all STATED by you). It goes to painter_cd for the third hand's second read (PCD31) now. Go on with strips 2 and 3.
+2. Small job PEF-D4-READ. Do it at your next natural break in strip 2; it does not stop that work.
+What it is: horse_builder_b closed the two holes you found in body_matte_d3 (your PEF-D3-READ). Its files are in r6/marks/inbox/x_hbb_EF_D4/ (read only): AT93-1_m6_t2_body_matte_d4.png, AT2-5_m3_t1_body_matte_d4.png, HBB-EF-D4-CHANGE-LIST.tsv, two 200% pictures.
+STATED by horse_builder_b: AT93-1_m6_t2 mane +721 px in [689,309,734,347); AT2-5_m3_t1 tail +2,260 px in [997,388,1097,432), including 32 px around the 45 px island; both additions are opaque body on the parent at 200%; 0 parent danger-window px; 0 overlap with paint; the _d3 footprints are unchanged byte for byte.
+What to do (Project Planner, RULING P8-D2: "The body's extent is judged by a second hand ... Every place where the two differ is opened and decided."; "no painter uses a matte before it is read"):
+1. MEASURE: d4 minus d3 per still (count, box); that d4 contains d3; that the footprint files are the same bytes as the ones you read; that the additions do not touch paint or cue.
+2. READ at 200% on the parent: is every added pixel body; is any body still missing around the two boxes. One bin per still: agreed, split (give the places as boxes with px), or not judged (say why).
+3. Write r6/marks/out/pb3_matte_read/painter_ef/PEF-D4-READ.tsv and a five-line .md with MEASURED and STATED kept apart, and mail root one line with the two bins.
+No paint, no change to any file of another hand. Stop line for free disk as before (1,288,490,188 B).
+
+[sent to /root/painter_ef in one message, 0 attachments, priority high, clock read 9:19:37 PM MT after sending]

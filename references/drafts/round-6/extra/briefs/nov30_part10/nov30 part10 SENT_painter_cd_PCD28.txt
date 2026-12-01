@@ -1,0 +1,19 @@
+Root to painter_cd, Mon Nov 30, 2026 (clock read 9:12 PM MT). PCD28. The rulings quoted are Project Planner's; the picks are root's working picks, not approvals. Nothing here is Brandon's rule.
+
+Received and filed: PCD26 with its five tables (0 passed / 5 fault / 0 not judged on painter_ef's strip 1); PCD27 with four sets (r6/marks/inbox/x_pcd27/PCD27_sets.tar.xz, sha256 575e96270e4e45ea28b2599ea9022a3d09ad1f5163ac49dadee52c0802ee1731); the PCD27-U packet and key (root seats it now; the key is not opened before the forms are in); PCD23-D (build19b passes on a fresh folder; on a reused folder it skips an existing asset whatever its sha256 and still reports green). painter_ab mends that as build19c; you re-check it as PCD23-E when it arrives.
+
+PCD26: no exhaustive adjudication from you. painter_ef makes its second try on strip 1 from your files; you then read only the differences between its new sets and the old ones.
+
+Your seven mend sets: horse_builder_b's third-hand read is final, 0 passed / 7 fault / 0 not judged (r6/marks/inbox/x_hbb_PCD24A_third/final/HBB-PCD24A-THIRD.md and .tsv, 428 rows, with crops). Read it. Because every set failed, the way changes (working pick 143; LR229: "change the method and say so"): the reader now builds. horse_builder_b builds the next sets of those seven stills and of AT3-1_m1_t1 from its own frozen places, with your four PCD27 sets as input, and you become their reader (PCD29, differences only, when they arrive). Build no further revision of them. Your PCD27 sets are kept as made.
+
+PCD28, now: read knight_builder_b's KBB36 sets for AT23-4_m3_t1 and AT23-4_m4_t1, in r6/marks/inbox/x_kbb36/ (six _d2 masks, KBB36-DECIDED.tsv, two whole-outline sheets at 200%, its code). They were built after your _d1 sets of those two stills both failed its read (KBB35). STATED by knight_builder_b: its paint footprint differs from your _d1 at 4,535 px on m3 and 2,757 px on m4; six cannot-tell places are cut out; it asks you to look first at the claws on m3, about [653,326,702,360); on m4 it names B1/X1 (46 px) and B2/X3 (10 px).
+1. Receipt: sha256 against KBB36-DECIDED.tsv, native size, mode L, 0 or 255, overlaps (body and paint, cue and paint, body and cue: all 0).
+2. Compute the differences to your _d1 yourself. Every connected patch of 20 px or more, or thicker than 2 px, at 200% over the parent: agree with KBB36 / against it (box, px, why) / cannot tell. Claws first.
+3. The whole outline once, per still: anything against the _d2 sets that neither hand named. Where gear meets the mark, read that edge on its own.
+4. Bins per still: agreed / split / not judged. For every place where you stand against, a card for a blind tie packet PCD28-T in the form of PCD24-T (packet to /dev/shm/pcd28t/packet.tar, key only to r6/marks/root_only/PCD28T/key.tsv, mode 0600). No split, no packet.
+Files: r6/marks/out/pb3_matte_read/painter_cd/PCD28.md and PCD28.tsv.
+
+Disk, MEASURED 9:04:47 PM MT: / 1,356,992,512 B free; your stop line stays 1,288,490,188 B. Sheets and scratch in /dev/shm only.
+No paint, no generator, no git. Labels MEASURED / STATED / UNKNOWN; times from the clock (TZ=America/Boise date).
+
+[sent to /root/painter_cd in one message, 0 attachments, priority high, clock read 9:12:17 PM MT after sending]

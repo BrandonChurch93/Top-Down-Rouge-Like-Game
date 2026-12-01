@@ -1,0 +1,101 @@
+still	box (xyxy exclusive)	pixels	question	decision	observation	candidate	against maker
+AT3-1_m1_t1	539,320,622,442	2749	A	body	Red scarf folds and gold trim continue through the footprint.	A1	yes
+AT3-1_m1_t1	715,320,763,392	1790	A	body	Vertical shield grain, rust and metal rivets, not floor.	A4	yes
+AT3-1_m1_t1	754,320,772,361	396	A	cannot tell	Shield rim and nearby floor both enter the traced patch.	A5	no
+AT3-1_m1_t1	510,449,533,472	256	A	body	Belt edge and red hanging garment are continuous.	A6	yes
+AT3-1_m1_t1	510,472,526,503	221	A	body	Torn layered cloth continues directly into the outlined patch.	A7	yes
+AT3-1_m1_t1	722,614,747,657	477	A	floor or mark	Crimson lane and white arc are visible outside the toe.	A10	no
+AT3-1_m1_t1	648,645,654,653	22	A	cannot tell	Dark boot edge and green grass meet inside the patch.	A11	no
+AT3-1_m1_t1	657,650,666,660	49	A	cannot tell	Lower boot edge and grass cannot be separated pixel-exactly.	A12	no
+AT3-1_m1_t1	650,654,656,659	21	A	floor or mark	Grass lies below the dark underside of the boot.	A14	no
+AT3-1_m1_t1	916,740,1187,753	3271	B	floor or mark	Grass and stones continue beneath red tint past straight footprint cutoff.	B298	yes
+AT3-1_m2_t1	510,320,526,332	139	A	body	Lit torn scarf edge crosses the straight footprint boundary.	A1	yes
+AT3-1_m2_t1	529,320,537,329	53	A	body	Gold-orange scarf edge between chest and shield.	A2	yes
+AT3-1_m2_t1	543,321,550,332	38	A	body	Scarf and shield meet; both are attached to the figure.	A4	yes
+AT3-1_m2_t1	566,320,603,338	283	A	body	Oblique silver shield trim and round fastener.	A6	yes
+AT3-1_m2_t1	651,320,680,360	522	A	body	Straight wood grain follows the shield panel, not witness floor.	A9	yes
+AT3-1_m2_t1	680,320,687,339	73	A	body	Rusted vertical shield boards continue through the patch.	A11	yes
+AT3-1_m2_t1	510,339,530,383	543	A	body	Red scarf folds continue into the waist belt.	A14	yes
+AT3-1_m2_t1	510,447,518,459	50	A	body	Pale hanging cloth beside the waist plates.	A15	yes
+AT3-1_m2_t1	510,459,558,516	817	A	body	Pale patterned hanging cloth continues across the straight cutoff.	A16	yes
+AT3-1_m2_t1	913,740,981,753	612	B	floor or mark	Diagonal white and red border continues below the horizontal footprint cutoff.	B239	yes
+AT3-1_m2_t1	975,740,1186,753	2629	B	floor or mark	Red tint covers the same rocks and grass as witness.	B240	yes
+AT3-1_m3_t1	587,320,591,326	17	A	body	Dark scarf overlaps the interior behind the shield.	A2	yes
+AT3-1_m3_t1	710,320,767,405	2380	A	body	Wood boards, corrosion and gold stripe form a continuous shield.	A7	yes
+AT3-1_m3_t1	567,322,573,327	21	A	body	Small red scarf fold below the straight cutoff.	A9	yes
+AT3-1_m3_t1	707,322,711,329	17	A	body	Bolted metal shield band crosses the small candidate.	A11	yes
+AT3-1_m3_t1	588,328,617,377	324	A	body	Red layered scarf wraps beneath the tusk.	A12	yes
+AT3-1_m3_t1	510,447,528,479	251	A	body	Red waist cloth beyond the belt continues into the patch.	A14	yes
+AT3-1_m3_t1	510,477,524,505	142	A	body	Torn garment lies against pale hanging cloth.	A17	yes
+AT3-1_m3_t1	748,599,763,608	31	A	floor or mark	White ground border runs immediately below the shield.	A30	no
+AT3-1_m3_t1	915,740,1172,753	3112	B	floor or mark	Red tint continues below footprint, preserving the witness rocks.	B282	yes
+AT3-1_m3_t1	1169,740,1188,753	147	B	floor or mark	Short end of the diagonal boundary continues below the cutoff.	B283	yes
+AT3-1_m4_t1	565,320,588,332	126	A	body	Rusted shoulder armour inside the silhouette.	A1	yes
+AT3-1_m4_t1	727,320,737,326	23	A	cannot tell	Shield rim meets very dark space beneath the face.	A4	no
+AT3-1_m4_t1	745,320,808,355	931	A	body	Oblique bright shield rim contains aligned round studs.	A6	yes
+AT3-1_m4_t1	799,320,851,390	1778	A	cannot tell	Most is shield, but the patch reaches the grass edge.	A7	no
+AT3-1_m4_t1	836,320,845,335	74	A	cannot tell	Outer metal edge crosses into similar-coloured bright floor.	A10	no
+AT3-1_m4_t1	512,461,541,483	231	A	body	Crimson waist garment, studs and torn gold edging.	A16	yes
+AT3-1_m4_t1	510,480,538,517	367	A	body	Torn waist cloth is contiguous with the garment above.	A18	yes
+AT3-1_m4_t1	727,629,740,657	115	A	floor or mark	Pink arc and red lane curve outside the boot.	A19	no
+AT3-1_m4_t1	913,740,1186,753	3272	B	floor or mark	White border and red tint continue below straight footprint cutoff.	B294	yes
+AT3-1_m5_t1	561,320,597,336	203	A	body	Rusted rounded shoulder plate beside the scarf.	A1	yes
+AT3-1_m5_t1	559,320,648,427	2980	A	body	Red torso scarf and gold folds, not grass.	A2	yes
+AT3-1_m5_t1	770,320,811,401	1641	A	body	Vertical shield trim, rivets and wood remain continuous.	A8	yes
+AT3-1_m5_t1	814,320,855,395	1629	A	body	Rusted shield board beside the diagonal gold stripe.	A12	yes
+AT3-1_m5_t1	842,320,855,329	68	A	body	Upper wood panel continues below the straight cutoff.	A13	yes
+AT3-1_m5_t1	857,320,889,376	1041	A	body	Second wood panel and right-hand trim.	A14	yes
+AT3-1_m5_t1	878,320,884,326	30	A	body	Wood grain and rust beneath upper shield crossbar.	A15	yes
+AT3-1_m5_t1	891,320,901,385	473	A	cannot tell	Bolted right rim meets green floor along its edge.	A16	no
+AT3-1_m5_t1	512,429,517,434	17	A	body	Opening intersects the brass details on the waist garment.	A19	yes
+AT3-1_m5_t1	510,450,538,472	334	A	body	Red and gold torn waist cloth.	A21	yes
+AT3-1_m5_t1	510,476,584,547	1494	A	cannot tell	Torn red cloth is clear; extreme fringe borders visible grass.	A22	no
+AT3-1_m5_t1	510,487,514,492	16	A	body	Light and red threads inside the garment.	A23	yes
+AT3-1_m5_t1	916,740,1186,753	2984	B	floor or mark	Marked floor and pebbles remain below the straight footprint cutoff.	B388	yes
+AT3-1_m6_t1	561,320,586,333	168	A	body	Rusted silver shoulder plate.	A1	yes
+AT3-1_m6_t1	587,320,603,341	172	A	body	Orange-gold trim on the inner shoulder plate.	A2	yes
+AT3-1_m6_t1	728,320,784,338	495	A	body	Helmet band crosses above eye and brow.	A3	yes
+AT3-1_m6_t1	783,320,798,331	102	A	cannot tell	Helmet and shield meet at a narrow dark gap.	A4	no
+AT3-1_m6_t1	791,320,909,361	1749	A	body	Continuous metal rim and bolt heads on shield.	A6	yes
+AT3-1_m6_t1	867,320,874,324	20	A	body	Small section of the same top shield rim.	A7	yes
+AT3-1_m6_t1	510,467,516,476	34	A	body	Belt studs against brown and gold waist cloth.	A10	yes
+AT3-1_m6_t1	510,479,517,484	21	A	body	Gold-tipped cloth near the waist.	A12	yes
+AT3-1_m6_t1	510,485,555,536	749	A	body	Crimson torn waist cloth continues below the belt.	A13	yes
+AT3-1_m6_t1	1170,740,1182,753	81	B	cannot tell	Faint diagonal line may be residual mark or witness floor change.	B462	no
+AT3-1_m6_t1	934,743,959,753	118	B	cannot tell	Subtle diagonal brown strip; same-colour grass also differs in witness.	B463	no
+AT23-5_m3_t1	434,275,439,282	21	A	cannot tell	Dark lantern silhouette meets cyan glow and green floor.	A1	no
+AT23-5_m3_t1	438,275,453,333	196	A	body	Continuous lantern side upright and lit brass edge.	A2	yes
+AT23-5_m3_t1	437,277,443,302	37	A	cannot tell	Dark lantern edge meets green background beside the highlight.	A3	no
+AT23-5_m3_t1	360,325,393,338	203	A	cannot tell	Cloak edge and cyan tether approach the same patch.	A6	no
+AT23-5_m3_t1	360,402,370,428	160	A	body	Blue patterned cloak continues through straight footprint cutoff.	A7	yes
+AT23-5_m3_t1	473,408,479,413	19	A	cannot tell	Small panel crosses the cloak tip and pink lane edge.	A8	no
+AT23-5_m3_t1	451,417,460,426	28	A	cannot tell	Cloak tip lies on top of the white lane edge.	A10	no
+AT23-6_m3_t1	590,211,603,236	160	A	body	Gold-edged blue hanging garment; witness shows plain green floor.	A1	yes
+AT23-6_m4_t1	590,205,610,214	92	A	body	Gold seam on blue garment above the elbow.	A1	yes
+AT23-6_m4_t1	590,227,618,240	155	A	body	Grey shoulder cloth folds continue to both sides.	A3	yes
+AT23-6_m4_t1	590,241,601,247	38	A	body	Grey cloth seam and folded garment, not green witness floor.	A5	yes
+AT23-6_m4_t1	590,292,600,300	25	A	body	Narrow band of gold cloak trim below the arm.	A9	yes
+AT23-6_m4_t1	727,296,759,307	161	A	cannot tell	Pink lane, fingers and mirror handle meet within one patch.	A10	no
+AT23-6_m4_t1	590,304,651,333	515	A	body	Blue patterned garment and gold hem replace witness greenery.	A11	yes
+AT2-3_m6_t1	1062,560,1175,574	412	A	cannot tell	Claw tips and their cast shadow merge over the lane.	A8	no
+AT2-3_m6_t1	466,515,485,529	111	B	floor or mark	Red-tinted lane retains stone and grass pattern across witnesses.	B64	yes
+AT2-3_m6_t1	519,522,531,536	99	B	floor or mark	Same pebbles remain visible inside the red-tinted lane.	B84	yes
+AT2-3_m6_t1	1251,566,1288,582	204	B	floor or mark	Pebbles beyond the lane; no straight border or tint.	B144	no
+AT5-1_m4_t1	890,551,911,575	75	A	cannot tell	Glowing shell tip meets narrow dark edge and tinted floor.	A3	no
+AT5-1_m4_t1	801,572,860,584	283	B	body	Orange and dark shell layers, not floor or ground mark.	B373	no
+AT5-1_m4_t1	827,590,865,595	93	B	floor or mark	Red floor directly below pointed shell keeps witness texture.	B398	yes
+AT24-2_m1_t1	278,501,298,526	248	A	cannot tell	Dark robe border beside pink and white ground line.	A2	no
+AT24-2_m1_t1	800,493,1371,518	14275	B	floor or mark	Straight pink lane and white centre persist over bare witness tile.	B-core	yes
+AT61-1_m1_t2	21,420,78,463	1212	A	floor or mark	Stone pattern continues through the gap between torn cape edges.	A5	no
+AT61-1_m1_t2	192,512,210,529	91	A	body	Burning thigh plate has contiguous orange relief and armour edge.	A15	yes
+AT61-1_m1_t2	144,581,164,606	162	A	floor or mark	Bright angled stripe is part of the ground lane.	A70	no
+AT61-1_m1_t2	208,510,232,522	106	B	body	Orange fissure follows the torn armour edge.	B646	no
+AT61-1_m1_t2	263,519,301,539	262	B	body	Hot orange fissures are part of the thigh armour.	B675	no
+AT61-1_m1_t2	531,532,561,563	244	B	body	Glowing orange is within the metal cage, not floor.	B723	no
+AT61-1_m1_t2	256,551,268,559	22	B	body	Orange fissure lies inside the dark cape tip.	B753	no
+AT61-1_m1_t2	261,552,270,562	27	B	body	Orange seam follows edge of black cape, not stone.	B757	no
+AT61-1_m1_t2	238,554,246,561	36	B	body	Orange belongs to the dark torn cape.	B758	no
+AT61-1_m1_t2	521,556,529,567	31	B	body	Orange spots are inside the hanging cage.	B767	no
+AT61-1_m1_t2	559,556,571,572	34	B	body	Glowing surface and metal cage strut remain continuous.	B768	no
+AT61-1_m1_t2	536,564,544,575	25	B	body	Glowing metal cage ribs enclose this patch.	B787	no
+AT61-1_m1_t2	189,595,193,606	21	B	body	Boot seam and adjacent rivet are continuous.	B830	no

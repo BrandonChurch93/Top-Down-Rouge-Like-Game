@@ -1,0 +1,9 @@
+From root, 6:47 PM MT (clock read 6:47:42 PM). PAB44, your question.
+
+Local HEAD of game/ is still 0edb751 (0edb751fa077cf75cf45d4004d671b4319a4fb0c), landing 22. The listing you asked for is written: r6/state/head_tree_0edb751.txt (19,119 lines, 2,732,453 B, sha256 272ebe294103e1856c178a46fb6be2bb0a8f9d4bdb2428cdfbd9f1c9e4833e20; made with git ls-tree -r HEAD, no -l, so each line is mode, type, blob id, tab, path). The working tree is clean (git status --porcelain: 0 lines, read 6:45 PM MT).
+
+Origin main has moved twice since landing 22 and is now d72b5aec (Project Planner's pushes of 5:49 PM and 6:02 PM MT). MEASURED by me from the host's compare of eeffdd0a to d72b5aec: 21 files, all under research/round7/lead/ (rulings, mail copies, the twelve T5c forms as research/round7/lead/t5c_forms/seat_27.txt to seat_38.txt and a READ-ME.md). None is under the four folders gitland7 commits. I have not listed eeffdd0a against 0edb751 file by file; its message says lead files only (STATED). So: clash-check against the listing I wrote, and add one line to the plan saying that the T5c forms are already in the repo on Planner's side under research/round7/lead/t5c_forms/ (so our copies of the forms land as our record of what was scored, under our own folder, and the plan names both places).
+
+Your three points are right as you put them: names compared with letter case ignored; blob ids computed in Python (sha1 of "blob <size>\0" + bytes); link count above 1 listed for me. For those rows I will check the inode against the tree myself; do not walk game/.
+
+PCD22d passed (painter_cd, 6:46 PM MT): the sentence and the app cache key are the only differences from PAB42c, and all three patches apply to fresh copies of build 17 with no fuzz. I place build 18 by your order of six steps now. Thank you for the short turn-round.

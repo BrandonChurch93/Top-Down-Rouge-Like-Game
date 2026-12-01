@@ -1,0 +1,17 @@
+Blind Corner Packet N: answer form
+Seat name: painter_ef
+Write one of: steps / does not step / cannot tell
+
+card 01: steps
+card 02: steps
+card 03: steps
+card 04: does not step
+card 05: does not step
+card 06: does not step
+card 07: steps
+card 08: does not step
+
+How I looked at each card: both (1:1 and 4x for all eight cards, by eye only, no measuring code)
+Minutes it took: 1 minute (4:02:48 PM MT to 4:03:23 PM MT)
+Time read from the clock: 4:03:23 PM MT (Mon Nov 30, 2026)
+Disclosure: yes, earlier on Nov 30, 2026 (PEF32 Job 3), I measured top-rail corners on four picture frame parts in r6/kit/land4c/parts/: card.frame.default, card.frame.cosmetic.2, card.frame.cosmetic.3, and card.frame.cosmetic.5.

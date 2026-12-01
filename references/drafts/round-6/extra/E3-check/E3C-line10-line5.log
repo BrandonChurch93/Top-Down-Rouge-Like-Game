@@ -1,0 +1,26 @@
+LINE10 running {'paint_single': 250} {}
+LINE10 running {'paint_single': 500} {}
+LINE10 running {'paint_single': 750} {}
+LINE10 running {'paint_single': 1000} {}
+LINE10 running {'paint_single': 1250} {}
+LINE10 running {'paint_single': 1500} {}
+LINE10 running {'paint_single': 1750} {}
+LINE10 running {'paint_single': 2000} {}
+LINE10 running {'paint_single': 2250} {}
+LINE10 running {'paint_single': 2500} {}
+LINE10 running {'paint_single': 2750} {}
+LINE10 running {'paint_single': 3000} {}
+LINE10 running {'paint_single': 3250} {}
+LINE10 running {'paint_single': 3500} {}
+LINE10 running {'paint_single': 3750} {}
+a {'cases': 2844, 'diff_px': 0, 'fp_unequal': 0} [] motion marks ['FX10-3', 'FX6-2', 'FX6-3', 'FX6-4', 'FX6-5', 'FX6-6', 'FX6-7', 'FX6-8', 'FX6-9', 'FX8-1', 'FX8-2', 'FX8-3', 'FX8-4', 'FX9-6', 'FX9-6 attack entry']
+LINE10 running {'paint_single': 3840, 'paint_overlap': 160} {}
+LINE10 running {'paint_single': 3840, 'paint_overlap': 410} {}
+a stacked 506 diff 0 [] E1 split {'cases': 900, 'diff_px': 549090, 'cases_with_diff': 270}
+LINE10 running {'paint_single': 3994, 'paint_overlap': 506} {}
+b {'cases': 396, 'diff_px': 0, 'fp_unequal': 0} []
+LINE10 running {'paint_single': 4236, 'paint_overlap': 510, 'paint_mark_on_floor': 4} {}
+c {'cases': 30, 'diff_px': 0, 'groups': 0} []
+mf {'MF5a E with BD9 on, FX8-5 st1 LA1 96.4': 5242, 'MF5b cone FX8-1 st1 at 80 px/L (E1)': 164, 'MF5c FX8-5 st1 at 40 px/L (E1)': 248}
+LINE10 e3c_line5 {"calls": {"paint_single": 4239, "paint_overlap": 536, "paint_mark_on_floor": 8}, "calls_with_diff": {}, "examples": []}
+LINE10 MF10 {'preview_vs_E_px': 49661, 'live_vs_E_px': 0}

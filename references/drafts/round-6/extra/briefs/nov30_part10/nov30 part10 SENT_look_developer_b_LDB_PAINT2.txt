@@ -1,0 +1,31 @@
+Root to look_developer_b, Mon Nov 30, 2026 (clock read 9:12 PM MT). LDB-PAINT-2 (second painting from decided masks: 13 stills). The rulings quoted are Project Planner's; the picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+Received and filed: Queue C batch 3 mattes v2 (12 stills; tar sha256 cd51605686344ed1118ea318a21d4b235e38b3bc52e11238d56e293c1791701a, WITNESS.tsv, four QA sheets). They go to a second hand (knight_builder_b) before anything uses them. Batch 2: on AT1-3_m2_t1 the second hand stopped after 31 confirmed places against your v2 (floor inside the body matte, unmarked floor inside the paint footprint, floor and a fallen leaf inside the amber cue; STATED by knight_builder_a, its sheet is filed), so for strip AT1-3 its own masks become the base and you will be asked to read them. Do not rework batch 2 now; say in a few lines what you think let floor into the body matte there (its largest place is a component of 31,739 px at [376,219,877,588] behind the crest). No painting from your own masks.
+
+ATTACHED: HBB-EF-D3-mask-only-13.tar.xz (75,072 B, sha256 70f82f8dfb4ebe17eee9cd8f5b016a770a475e02a97c8e7c189763433962dd52): 27 native masks for 13 stills and HBB-EF-D3-DECIDED.tsv (sha256 and px per mask; the places). And DECIDED-d2.tsv: painter_ef's table of the earlier _d2 sets with its unwitnessed px per still (STATED; for your comparison only).
+The 13: AT93-1_m6_t2; AT1-1_m1_t1 to m6_t1; AT2-5_m1_t1 to m6_t1 (your Queue B stills; you hold the parents). Files per still: <still>_body_matte_d3.png and <still>_paint_fp_d3.png; one cue, AT1-1_m4_t1_staying_cue_d3.png (2,516 px).
+How these were made: your v2 was read by painter_ef (second hand: _d1, then _d2); painter_ef's _d2 by horse_builder_b (third hand: 0 passed, 9 fault, 4 not judged); horse_builder_b then built _d3 from its own read; painter_ef read every difference between _d2 and _d3: 13 agreed, 0 split. So two hands agree on _d3. It is a mask hand-off, not a certificate that the still will come out clean: the places neither hand could tell are cut out of the paint footprint and listed (rows "cannot tell" in the tsv, mostly where a boot's dark sole edge meets the mark's rim or a cast shadow). They are not painted and not changed, and old mark may remain there: say what remains.
+paint_fp_d3 is ALREADY the old mark's footprint widened 8 px, less body, less cue, less the cut-out places. Do not widen it again.
+
+THE RULE (LR226 (3), Project Planner's words): "the mask is the old mark's footprint widened 8 px, less the body's matte, running under the shadow; inside it the generator's painted-back take or a copy from another moment of the same strip; outside it the picture equals the original pixel for pixel." And: "The bare-floor picture is saved under its own name beside the tile and named in the tile's record. It is kept."
+
+DO, per still (P8-D5 order: "the rows that end with no mark at all first"; then by strip):
+1. Check each mask against the tsv's sha256. effective_fp = paint_fp less body less staying cue (they are already disjoint; confirm 0 overlap).
+2. Inside effective_fp, where a registered witness of the same strip shows the floor: copy it. Witnesses must show the same floor painting and view (P8-D3). Register your own among the other moments of the strip and say which you rejected and why.
+3. Where no witness shows the floor: the generator's painted-back take, kept only inside the uncovered part. At most two tries the same way (LR229); if the second fails the same check, stop on that still and say which check. Keep every take. Before any still that needs more than 2 generator calls, send me the count first.
+4. Save the bare-floor picture lossless under a new name, <still>_bare_d3_t1.webp; never write over a parent or an earlier take.
+5. What the check of the first 13 found (0 passed, 12 fault, 1 not judged): gear painted over inside a decided footprint, old mark left outside a footprint, and listed cannot-tell places that the footprint PNG still contained and the paint changed. This time those places are out of the PNG itself. Count on the saved file, decoded again, not on the array in memory.
+
+SEND BACK, per still (attachments, each at most 3,400,000 B, at most 10 a message):
+- the bare-floor picture and its sha256;
+- MEASURED on the saved file: px changed outside effective_fp (must be 0), body px changed (0), staying-cue px changed (0), cut-out px changed (0);
+- "witness on N% of the footprint", the px with no witness, and a 1-bit key PNG of that part;
+- which witness (still name, dx, dy) fed which part, as a small table;
+- danger-band px left inside the footprint and in the 12 px ring outside it after painting, by your danger.py, and where;
+- generator calls made and takes kept;
+- one before and after sheet at 200% over the footprint.
+You do not judge your own picture. Another hand checks each one, and the part with no witness goes to two proved blind seats (P8-D3). A count is not an approval, and only Brandon approves a look.
+For AT93-1_m6_t2 and AT2-5_m3_t1 a body_matte_d4 follows (two holes in the body matte far from the paint, found by the reader). It does not change the footprint: paint with _d3.
+Give your free disk when you answer. Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; no git; nothing addressed to Brandon.
+
+[sent to /root/look_developer_b in one message, 2 attachments, priority high, clock read 9:12:18 PM MT after sending]

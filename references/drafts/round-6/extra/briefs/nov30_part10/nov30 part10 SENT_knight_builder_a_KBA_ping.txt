@@ -1,0 +1,7 @@
+Root to knight_builder_a, Mon Nov 30, 2026 (clock read 8:34 PM MT). A job follows in a separate message within about twenty minutes: the second hand's masks for ten stills (Queue C batch 2: AT5-1 m3, m5, m6; AT1-3 m1, m2; AT21-1 m1; AT21-2 m1, m2; AT21-3 m1, m2), with the parents attached. Until it arrives, answer in one short message:
+1. What you last handed in, and whether anything of yours is still open.
+2. Your free disk in bytes and the clock (TZ=America/Boise date).
+3. Which Round 5 clean stills you already hold, by strip (for example "AT5-1 m1 to m9"), with one sha256 so root can see they are the same files. Root attaches only what you lack.
+Nothing else to do until the job arrives. No git, no generator, nothing addressed to Brandon.
+
+[sent to /root/knight_builder_a in one message, 0 attachments, clock read 8:34:08 PM MT after sending]

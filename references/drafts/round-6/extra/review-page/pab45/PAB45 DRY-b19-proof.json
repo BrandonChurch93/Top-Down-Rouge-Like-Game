@@ -1,0 +1,126 @@
+{
+ "clock": "Mon Nov 30 19:25:47 2026",
+ "base": {
+  "data6.js": "c70198afd9d3efbc52194ded817d35cb7141a57cb45ee6854d95b624aa00393f",
+  "index.html": "04445c51827946df66e665939c1433e2adef7e5fb56c6c185aa4444b845e415c",
+  "app.js": "d6a4b648fafcd0b8bd8d5c44b2168611eb046ed3cf4d978a6a2fe5016de093de"
+ },
+ "landed_base": "a85611e64712a4a16e3a8e45d5258582842f68667144af1c479be35d16ab71a7",
+ "list": "1c520107d85b0a9b1958a58b441f07af84fa52a09535f4f0f06bae9878075ba5",
+ "rows": 3,
+ "data6_reverses_to_base_byte_for_byte": true,
+ "labels_restored_by_reverse": {
+  "AT113-1": "painter_ef's words removed",
+  "AT96-1": "kept (rows left)"
+ },
+ "landed_reverses_to_base_byte_for_byte": true,
+ "picture_paths_added": [
+  "assets6/shown/AT113-1_m1_t2.webp",
+  "assets6/shown/AT96-1_m1_t2.webp",
+  "assets6/shown/AT96-1_m2_t2.webp"
+ ],
+ "picture_paths_removed": [],
+ "picture_paths_added_are_the_new_takes": true,
+ "assets6_missing": [],
+ "groundMarks": {
+  "before": {
+   "5": {
+    "done": 0,
+    "left": 62
+   },
+   "6": {
+    "done": 22,
+    "left": 45
+   }
+  },
+  "after": {
+   "5": {
+    "done": 0,
+    "left": 62
+   },
+   "6": {
+    "done": 25,
+    "left": 42
+   }
+  }
+ },
+ "left6_equals_list_less_ledger": true,
+ "labels": {
+  "AT113-1": {
+   "left": [],
+   "label": "painter_ef's words removed",
+   "kept_words": ""
+  },
+  "AT96-1": {
+   "left": [
+    "AT4-1_m3_t1"
+   ],
+   "label": "kept (rows left)"
+  }
+ },
+ "tellKeys_unchanged": true,
+ "tiles_changed": [
+  "AT96-1",
+  "AT113-1"
+ ],
+ "tiles_changed_only_listed": true,
+ "page_errors": [],
+ "page_top_line": "Ground marks being removed (Brandon, Nov 30; which attacks: Project Planner's ruling MW1): 25 pictures done, 104 left. On this page (Round 6): 25 done, 42 left. Moving preview: the mark being removed is no longer drawn on any of its 12 listed clip rows; 0 left. Marks that stay under Project Planner's ruling (RULING-MARKS-WHO) are still drawn.",
+ "page_checks": {
+  "AT21-1_m1_t1": {
+   "new_take_in_view": true,
+   "kept_take_in_view": true,
+   "old_label_on_card": false
+  },
+  "AT4-1_m1_t1": {
+   "new_take_in_view": true,
+   "kept_take_in_view": true,
+   "old_label_on_card": true
+  },
+  "AT4-1_m2_t1": {
+   "new_take_in_view": true,
+   "kept_take_in_view": true,
+   "old_label_on_card": true
+  }
+ },
+ "base_untouched": {
+  "files": 3127,
+  "listing_sha256_before": "84d98508f27f1ccb6145d72379423c6e086199aa2a525b3aa42a0079a55e752f",
+  "listing_sha256_after": "84d98508f27f1ccb6145d72379423c6e086199aa2a525b3aa42a0079a55e752f",
+  "same": true
+ },
+ "outputs": {
+  "data6.b19.proposed.js": {
+   "sha256": "b2a9231e091121fee3e6092a824ea8f058b1b6d0db3bb9cd0f2a2676a9e2c73d",
+   "bytes": 9407499
+  },
+  "LANDED.b19.proposed.json": {
+   "sha256": "8837f5d1efa065ec4e4c8769acc7a40e0ba7aba456e244a71fec8e091cc8b086",
+   "bytes": 407425
+  },
+  "b19-rr6-index.html.patch": {
+   "sha256": "2510a6e088c0744d8f6fd2e485aaf104589b11801a5c51a51b81c517627357f8",
+   "bytes": 378
+  },
+  "b19-differences.tsv": {
+   "sha256": "179adeb93169ba7204e57963c2f0cc4c28e04207f7abf054cf5ed2e460b51704",
+   "bytes": 2793
+  },
+  "ground_marks_done.b19.tsv": {
+   "sha256": "d25c21aa919bee45bc2cc7407f35337521b52ae609468cf91c5c4b048e9466a7",
+   "bytes": 917
+  },
+  "assets6/shown/AT113-1_m1_t2.webp": {
+   "sha256": "035aad8cea4521db13fa0ba263f9696c12277957867734ca80bd15699a38c36f",
+   "bytes": 1370
+  },
+  "assets6/shown/AT96-1_m1_t2.webp": {
+   "sha256": "fd3daaf8a53817353786d3faceb998ac3d4a2211af4ec3971b94e72bfb904ce4",
+   "bytes": 1386
+  },
+  "assets6/shown/AT96-1_m2_t2.webp": {
+   "sha256": "87b15d2c4e250ef81bf577e90fb2c042e7c2a9ea4b9e98ee9395b7befc5e5698",
+   "bytes": 1396
+  }
+ }
+}

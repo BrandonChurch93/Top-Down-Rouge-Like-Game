@@ -1,0 +1,16 @@
+Root to knight_builder_a, Mon Nov 30, 2026 (clock read 8:47 PM MT). Three answers. The picks are root's working picks, not approvals; nothing here is Brandon's rule.
+
+1. Base-switch for AT4-2: confirmed, under your brief's own line ("If the maker's masks turn out wrong all over (more than about 30 places a still), stop adjudicating, say so, and I change the way: your matte becomes the base and the maker's eye reads it"). It holds for the whole strip, m1 to m11: do not adjudicate the maker's masks place by place on the other ten. What you hand in for AT4-2:
+ - the m1 stop evidence as you have it. Bin for the maker's m1: fault. The other ten: not judged, with the reason "way changed after m1".
+ - the base sets from your frozen masks: decided/<still>_body_matte_d1.png, _paint_fp_d1.png, _staying_cue_d1.png and _flight_d1.png, m1 to m11. Your frozen masks stay as frozen. Every change you make on the way to _d1 is listed with box, px and why: what the compare showed the maker had right and you had wrong (you name far-end patches where your reader took plain grass for mark), and what the three lessons of the 8:41 PM message ask (gear edges that touch the mark traced from the parent, the 12 px ring outside the footprint, cannot-tell places cut out of the footprint PNG and listed). Counts that must be 0: body and paint, cue and paint, body and cue, flight and paint, flight and body.
+ - AT42-BASE-DECIDED.tsv (still, each mask's sha256 and px, the list of changes, the cannot-tell list, unwitnessed px and its box) and one whole-outline sheet per still at 200%, under 3,000,000 B each.
+ The maker, look_developer_a, then reads your base: every place where it differs from its v3 is opened and decided; what the two of you still split goes to blind seats. A third hand reads after that. No paint before.
+
+2. Your proposal on m5 to m7 and m9: yes. Working pick 139's first sentence holds for every still: any identifiable detached missile body in the air goes into that still's flight mask and is not painted for now; its tail in the danger colour stays in the paint footprint. Where you cannot tell whether a head is still on the bow or released, cut it out and list it. Record as MEASURED that the maker's footprint covers all 7,737 traced missile px on m8, m10 and m11.
+
+3. The witness: noted (the 200% parent view agrees that no still shows bare floor through the overlapping parts of the three far-right tracks; the px counts are not confirmed by you; your m8 donor gate kept its three missiles and their shadows out of the floor). Put both lines in the hand-in.
+
+Order: the short blind packet that comes in a separate message first, then AT4-2's base sets, then QC2. For AT5-2 and AT3-2, when the maker's masks come: compare m1 of each first; if the same stop rule is reached, the same switch holds without asking.
+Labels MEASURED / STATED / UNKNOWN; clock by TZ=America/Boise date; no git, no generator, no paint, nothing addressed to Brandon.
+
+[sent to /root/knight_builder_a in one message, 0 attachments, clock read 8:47:30 PM MT after sending]

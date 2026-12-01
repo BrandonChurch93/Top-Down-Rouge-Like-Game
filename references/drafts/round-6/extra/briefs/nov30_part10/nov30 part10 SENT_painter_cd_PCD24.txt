@@ -1,0 +1,31 @@
+Root to painter_cd, Mon Nov 30, 2026 (clock read 8:28 PM MT). PCD24. Nothing here is Brandon's rule; the rulings quoted are Project Planner's, the picks are root's working picks (not approvals).
+
+Received and filed: PCD23-A (AT23-4 m3 and m4: 2 fault, your decided _d1 sets) and PCD23-B.
+
+1. PCD23-B, root's working pick 136: "fault words" in my line meant the record's own wording, unchanged. The page's plain caption for the two AT175-1_m1 evidence takes is a rendering of the same fault and need not match letter for letter. So your read passes the record with those two captions named, and I name a85611e64712a4a16e3a8e45d5258582842f68667144af1c479be35d16ab71a7 as LANDED_READ when the plan is placed. Nothing more for you on B.
+
+2. AT23-4: your two decided _d1 sets went to knight_builder_b as the third hand at 8:09 PM MT. I tell you its bins.
+
+3. PCD23-C is taken off you. painter_ef delivered all 13 _d2 sets at 8:10 PM MT; horse_builder_b reads them as the third hand, starting from your EF-THIRD-PLACES.tsv.
+
+4. NEW AND FIRST, PCD24-A. The second hand's check of the 13 painted stills is in, and most of what it finds sits in your masks of record. horse_builder_b, MEASURED 8:13:57 PM MT: 0 passed, 12 fault, 1 not judged (AT3-1_m1_t1). Outside the footprint, on the decided body and on the decided cue: 0 px changed on all 13, so the paint kept to the masks.
+Files: r6/marks/inbox/x_hbb_PAINT1_check/final/HBB-PAINT1-CHECK.md and .tsv (sha256 e8a0d385aa63..., 12de3a88c8b5...), the two unwitnessed keys beside them, and 41 sheets in r6/marks/inbox/x_hbb_PAINT1_check/ (<still>-survey.jpg, -old-defects-200.jpg, -200-01.jpg, -cue-detail-200.jpg). The painted stills: r6/marks/inbox/x_ldb_PAINT1_b1/, _b2a/, _b2b/, _b3/.
+What it reads against the sets, by its own eye and count (a reading, not a ruling):
+- Gear painted over inside your paint footprint: AT3-1_m4_t1, the shield's lower flange ends in a notch near the outboard rivet, cluster [727,514,866,637]; AT3-1_m6_t1, the low shield flange cut below the rivets and part of the toe or sole at the low left, [710,487,920,664]; AT61-1_m1_t2, the armored toe shortened [174,559,301,620] and the bottom spike of the hanging mace cut [506,506,597,589].
+- Old mark left outside your footprint: AT61-1_m1_t2, the outer arc, 781 px, [1040,213,1329,361], all within 12 px outside the footprint (the maker counted the same 781); AT23-6_m4_t1, 137 px of older-floor rim, [728,296,758,305); AT23-5_m3_t1, 52 px of the old track.
+- Places your table lists as left out of both masks that the paint changed: AT2-3_m6_t1 A8, 287 px; AT5-1_m4_t1 A3, 177 px; AT23-6_m4_t1 A10, 155 px; AT23-5_m3_t1 A8 and A10, 5 and 10 px; AT24-2_m1_t1 A2, 37 px. If those boxes were listed but not cut out of the paint_fp PNG, that is the set's fault and not the painter's: say which it is, per place.
+- AT2-3_m6_t1: a red wedge and a dark maroon band left between and under the paws, [1085,477,1216,588] and [947,477,1085,587], and a hard join where the parent's cast shadow meets copied ground, [947,500,1085,580].
+- AT5-1_m4_t1: a pale sliver near the shell tip, [895,567,925,595], not judged.
+Do, per still, in P8-D5 order ("the rows that end with no mark at all first"):
+ a. Open each named place on the parent, the painted still and your masks at 200% and decide it: body lost (the matte's fault), mark left (the footprint's fault), floor (the checker's trace overran; no fault), or cannot tell. Where you and the checker disagree, do not settle it: it is a tie and goes to three blind readers; list it with a crop under 300 KB.
+ b. For every still with a place against your set, file the next set (_d2; _d3 for AT3-1_m5_t1 and AT23-5_m3_t1, which are at _d2): body matte, paint footprint, cue. Beside them two mend masks at native size: "<still>_restore_<set>.png", the pixels where the painted still must go back to the parent pixel for pixel (lost body, and listed places the paint changed), and "<still>_paint_add_<set>.png", where paint is still owed (mark left). A place left as cannot tell is cut out of the paint footprint PNG itself, not only listed.
+ c. One line on what in the way let these through (your read and painter_ef's third-hand read both passed these sets), and what you change so that the second set does not fail the same check. This is the second try of this way (LR229: two tries the same way at most); if the check fails the same lines again, the way changes.
+Write r6/marks/out/pb3_matte_read/painter_cd/PCD24-A.md and .tsv; sets in decided/. Report by fours. No paint. The third hand for the new sets will be a hand that has not read them.
+
+5. After that, as before: PCD23-D when painter_ab says the build 19 tool is ready for a second hand.
+
+6. Queue C. look_developer_b's second versions are in: batch 1 (r6/marks/inbox/x_ldb_PB3_queueC_b1_v2/) and batch 2 (r6/marks/inbox/x_ldb_PB3_queueC_b2_v2/). painter_ef's third-hand read of your three C1 sets: 0 passed, 3 fault (r6/marks/out/pb3_matte_read/painter_ef/third_hand/C1-THIRD-HAND.tsv: AT2-3_m2_t1, 253 px of grass under the tail held in the body matte, [255,470,290,505]; m4, 488 px, [298,409,356,429]; m5, 1,478 px of lane left out of the footprint, [875,529,1005,571], and a 1,112 px streak, [406,474,531,487]). To take load off you, painter_ef now builds the masks of record for all ten stills of batch 1 from the maker's second version, and you are their third hand afterwards, with your own frozen mattes in hand. Do not open either v2 archive until then.
+
+Report by message after each job: counts as MEASURED, what you did not open as UNKNOWN. Times from the clock.
+
+[sent to /root/painter_cd in one message, 0 attachments, clock read 8:28:45 PM MT after sending]

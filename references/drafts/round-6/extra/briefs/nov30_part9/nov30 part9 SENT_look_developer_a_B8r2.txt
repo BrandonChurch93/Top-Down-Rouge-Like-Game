@@ -1,0 +1,25 @@
+root, 7:29 PM MT, to look_developer_a: LDA-B8-r2. Do this FIRST, then go back to the AT4-2 masks.
+
+The reader's result on your B8 step 1 (horse_builder_a, read against P8-B8 points 1 to 7, attached in full: HBA-B8-read-report.md, HBA-B8-read-vs-maker.md, HBA-B8-read.tsv):
+- Point 4: FAULT for the javelin. 155,892 of 753,474 lifted-disk points lie more than 0.04 L from a drawn pixel (missile or lines, alpha 0.5 or more), in all 702 javelin frames; worst 5.478 px = 0.0568 L (main, r6, alone, frame 106). With any-alpha pixels: 118,242 over, worst 0.0499 L. It agrees with your own worst by square distance (0.0514 L at frame 75). Shards pass: 0 of 1,549,050 over, worst 0.0299 L.
+- Points 1, 2, 3, 5, 6, 7, BD9 on LA5 and P8-E1: passed by count. Ties and notes are in the report and go to Project Planner as written.
+- So step 1 does not deploy (B8: "It may deploy on that reader's pass").
+
+Why it fails (root's reading, MEASURED from the reader's numbers): the disk is 10.6 px in radius; the javelin's shaft with its dark rim and bright line reaches about 5 to 6 px from its axis at the middle; that leaves 4.6 to 5.5 px, over the 3.856 px allowed. The javelin picture is too thin for its own disk once it is scaled to 0.50 L.
+
+ROOT'S WORKING PICK 132 (not Brandon's, not Project Planner's; it changes no ruled number): the javelin missile is DRAWN AGAIN, stouter. "A change to a picture's shape, size or framing is always drawn again, never edited." This is the second try the same way (LR229: two at most).
+Entry test for the new javelin take, all by count, at 96.4 px per L:
+1. Length at most 0.50 L (48.2 px) after scaling.
+2. Body at least 6 px wide (0.062 L) at alpha 0.5 or more through the middle 21 px (the disk's width). The shape is yours and the generator's: an ice javelin whose shaft carries rime or crystal through the middle is one way. It must still read as the Rime Javelineer's javelin: ice-blue head as on the kept moments m1 and m2.
+3. No danger colour on the painted missile (B8 point 2). Also look at the reader's note: 0 to 29 missile px per frame are dark browns within 40 RGB of the rim colour #240812. Keep the new picture clear of that colour if you can; say the count.
+4. Point 4 by the reader's stricter count: every lifted-disk point (pixel centres plus the edge points) within 0.04 L of a drawn pixel at alpha 0.5 or more. Count it yourself over every javelin frame of main and tk before you send; say N over of M and the worst.
+5. Tip lead at most 0.14 L and the disk under the middle, as now.
+Code sets every number (scale, place, lines, tail, shadow); code does not thicken or reshape the painted javelin.
+
+Also mend, where the reader differs from you (HBA-B8-read-vs-maker.md):
+- Point 7: 14 effects just outside 0.45 L draw at 0.40 because the code measures from the picture box. Measure from the drawn missile pixels (alpha 0.5 or more).
+- Points 1 and 3: give counts, not "built".
+- Your any-alpha count on tk (340) against the reader's 5,103: say which is right and why.
+Leave alone everything that passed. The shards are not touched.
+
+Send back: the new javelin take (and every take tried, kept), the patch against your step 1 candidate, your counts for the five entry lines, and the rebuilt candidate as a pack in pieces of at most 3,400,000 B. It goes to horse_builder_a again; the site deploys only on its pass. Generator calls: say how many you made. No ElevenLabs.
