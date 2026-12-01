@@ -85,3 +85,30 @@ PROPOSAL of the lead unless marked. Points 7 to 9 above are corrected in place, 
    - Paint one piece, fixed, on a clear ground: the left spark, its tail to the left; the right one is its mirror. 200 px wide. Crop: `timer.flourish.webp` (cut by me from the first painting, opened from the saved file, whole). With the icons of priority 3.
 
 13. More is coming. The writers have lettered the kit's gaps again on the Part 2 build (the K rows of each `out/<screen>/look/DIFF.md`). The comparer checks each against this order and writes what the order lacks to `kit-redraw/THIRD-LIST.md`. Known so far, not yet compared: the HUD's health and experience fills (glossy, with a gold rim and a rivet at the tip, against the kit's flat fill), the angled gold-rimmed plates of gold and kills, the Stable's stall name plate and round gems.
+
+## Fourth list, from the comparer's third list (written 2:41 AM MT, Tue Dec 1, 2026; ruling P2C-41 of `lead/g2/RULINGS-G2.md`)
+
+PROPOSAL of the lead unless marked. `THIRD-LIST.md` in this folder is the comparer's: 215 rows of the writers read against the order, thirteen pieces the order did not carry (T1 to T13), each with its crop, painting and measures, and six corrections to the order. Read it for the measures; this list says what is painted.
+
+14. Painted, new (the entries T1, T2, T3, T5, T7, T9, T11, T12 of the third list):
+   - T1 `plate.level`: the HUD's level plate, one point at the right, its left end under the seal, joined to the health bar's left point. Crop `hud.strip.webp`.
+   - T2 `bar.health.track`: bronze-gold bevel rim, a domed rivet inside the right tip. The order's "SAME" for it is withdrawn. Its fills are colour numbers, set by code.
+   - T3 `pill.dark`, plain state: the octagon of entry 1.10 without end rivets, with the HUD's bevel rim. Crops `pill.dark.plain.webp`, `pill.dark.plain.stable.webp`.
+   - T5 `frame.page` (the riveted frame round the whole screen: Mount won on the wide shapes, the campaign ending) and the mount's name plate. Form only: the Round 5 boards are too coarse to paint from (MEASURED by the comparer, 0.56 to 0.68 px per pt). Crops `frame.page.board.webp`, `plate.name.mount.board.webp`.
+   - T7 `link.chain`, T9 `base.knight` (no horse on it), T11 `banner.save` (the plate alone), T12 `plate.note` with the dark face of Import.
+
+15. Not painted, and what stands instead:
+   - T4, the stall's name plate: it is `plate.notice` (point 7) with one stud, at the left.
+   - T6, the results' block box: the kit's `plate.stat` at the block's size.
+   - T8 the dash ahead, T10 the dim coin, the bars' fills: by code.
+   - T13, the ride lesson's spark: `timer.flourish` (point 12).
+   - Stars for ranks: the rank's sign is the diamond (entry 2.12 stands).
+   - The focus double rim: the tool's ring, by code.
+   - A rivet on `button.small.iron`: entry 3.4 stands, no rivet on any shape.
+   - The brown note of the Refund prompt.
+
+16. The pill is one piece in two states: riveted (entry 1.10: the Level up counter, the Buy price) and plain (T3: the HUD's gold and kills, `Equipped`, the World map count). Entry 1.10 is painted at 156 px high, not 90 (MEASURED by the comparer on the Buy price plate, 165 by 52 pt).
+
+17. The HUD's set moves up. The HUD is on screen through every run, so its pieces are painted together, straight after the card frames of priority 1: the seal (1.6, point 11), the slot (1.14), the Pause box (3.2), the experience track (3.21), and T1, T2, T3 above. They are one family: bronze-gold bevel rims of 2 to 3 pt.
+
+18. One question: Mount won's name on the iPad and the computer stands on a plate (dark, gold rim, cut corners, end rivets). Does the head's plate serve as that plate without its seal, or is it a piece of its own? Say which before T5 is painted.
