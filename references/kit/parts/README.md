@@ -285,7 +285,7 @@ Prepared by painter_ab (PAB-REDRAW-22) for root, from the cutter's measures (r6/
 
 MEASURED in this revision's kit_parts_status.json: 138 redraw rows; passed 0, fault 13, not judged 125.
 
-## Revision 11: the ninth redraw landing (`redraw/`)
+## Revision 11: the ninth redraw landing (`redraw/`, landing 9)
 
 Prepared by painter_ab (PAB-REDRAW-24) for root. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
 
@@ -295,3 +295,12 @@ Prepared by painter_ab (PAB-REDRAW-24) for root. Root's working picks and Projec
 - header.bar: words only; Project Planner's four widest boxes and his words; take 3 stays as landed with its fault, no further call.
 
 MEASURED in this revision's kit_parts_status.json: 141 redraw rows; passed 0, fault 16, not judged 125.
+
+## Revision 12: the tenth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-25) for root. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
+
+- icon.stat, entry RI.8: six more stat icons, each a fixed piece, not judged, as the four of landing 3: `redraw/icon.stat.heart.png` (RI.8ag take 1, 36x33), `redraw/icon.stat.blue_gem.png` (RI.8b take 1, 36x36), `redraw/icon.stat.horseshoe.png` (RI.8b take 1, 36x36), `redraw/icon.stat.pouch.png` (RI.8b take 1, 33x36), `redraw/icon.stat.sun_ring.png` (RI.8b take 1, 36x33), `redraw/icon.stat.magnet.png` (RI.8bg take 1, 35x36). The cutter's T6 passes on all six; the cutter lists no fault on these takes.
+- field.text: the old `redraw/field.text.field.png` (landing 3, no row pointed to it) is taken out of main; `redraw/field.text.field_c2.png` stays the piece (Project Planner, 10:41 AM MT; root, PAB-REDRAW-25).
+
+MEASURED in this revision's kit_parts_status.json: 147 redraw rows; passed 0, fault 16, not judged 131.

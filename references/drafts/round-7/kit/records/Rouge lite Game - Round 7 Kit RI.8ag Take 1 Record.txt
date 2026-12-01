@@ -1,0 +1,70 @@
+STATED RI.8ag take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:07:14 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:07:44 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, green key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1247x1261, 1365214 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+055b6638a552f78036f16e4440e8894c2a45c555e4bde9b8e0acb3b152a85d75  Rouge lite Game - Round 7 Kit RI.8ag Take 1 Raw - 1247x1261.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+b210092ba880da99ff752eaebc429d454cdcc1e81d9466ff08d5209bf2afd8e7  icon.stat.webp
+f9467c9c49f338581cb176f98dee38169a6638ec99822aacc7d1b65c5b6b3e39  icon.stat-L600.png
+STATED Exact words sent:
+Image 1 is a vertical set of painted fantasy-game icons cut from a game screen, and image 2 is the same cut enlarged. Repaint ONLY the second icon, the simple bright lacquered red heart with close thin gold rim, a dark narrow outline and a small upper-left reflected highlight on its face. It is the heart SHAPE itself; no bottle, vial, stopper, wings, wand, second heart or plate. Preserve the two lobes and tapered downward point. Upright front scan, one icon only, about 510 pixels long. Omit all other stat icons, letters, numbers, rows, tiles, stripes or artwork. Leave at least 60 px of bare key around it. Exterior is one opaque flat #00FF00 green with no shadows, floor, halo, dust or gradient.
+
+STATED T1 PASS: one plain red heart only, no vial or other art. Green-key split per pick 195.
+MEASURED T2 PASS in sampled key: exterior median RGB (3,248,3), max channel drift 15, no measured qualifying patch.
+STATED T3 PASS: two red lobes, one downward point, narrow continuous gold rim and dark outline.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: upright front view.
+MEASURED T6 PASS: 616 px long, 565 px tall, 313 px minimum margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1247,
+  "height": 1261,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "green",
+  "border_median": [
+    3.0,
+    248.0,
+    2.0
+  ],
+  "ground_median": [
+    3.0,
+    248.0,
+    3.0
+  ],
+  "spread": 15.0,
+  "patches": [],
+  "parts": [
+    [
+      313,
+      374,
+      616,
+      565,
+      232884
+    ]
+  ],
+  "boxes": [
+    [
+      313,
+      374,
+      929,
+      939
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    313
+  ],
+  "longs": [
+    616
+  ],
+  "heights": [
+    565
+  ]
+}

@@ -1,0 +1,70 @@
+STATED RI.8bg take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:09:14 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:09:45 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, green key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1448x1086, 1397816 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+caa5b126b9de2dcd6688a03bd8bb162aa36bbaccadc680ae0f3c3ebf8ff4a569  Rouge lite Game - Round 7 Kit RI.8bg Take 1 Raw - 1448x1086.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+b210092ba880da99ff752eaebc429d454cdcc1e81d9466ff08d5209bf2afd8e7  icon.stat.webp
+f9467c9c49f338581cb176f98dee38169a6638ec99822aacc7d1b65c5b6b3e39  icon.stat-L600.png
+STATED Exact words sent:
+Image 1 is a vertical crop from a painted fantasy game screen, and image 2 is the exact same crop enlarged. Paint ONLY its red horseshoe magnet, eighth icon down. Copy its bold diagonal U with red enamel band and two small flat square silver tips. Keep the open space between its two ends bare key. No horseshoe, heart, gems, sparkles, lettering, number, box, tile or any other item. It is one plain standalone icon, upright in its original diagonal icon orientation, front view without added perspective. About 500 pixels on its long side; keep at least 60 pixels of opaque flat #00FF00 around it. No exterior shading, halo, floor or glow.
+
+STATED T1 PASS: one magnet only, green-key split per pick 195.
+MEASURED T2 PASS in sampled key: exterior median RGB (4,249,5), max channel drift 13, no measured qualifying patch.
+STATED T3 PASS: red open U, two silver tips, one dark outline and bare key between branches.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: frontal orientation, inherent diagonal matches crop direction.
+MEASURED T6 PASS: 683 px long, 186 px minimum margin.
+STATED No preceding failed call.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1448,
+  "height": 1086,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "green",
+  "border_median": [
+    3.0,
+    248.0,
+    3.0
+  ],
+  "ground_median": [
+    4.0,
+    249.0,
+    5.0
+  ],
+  "spread": 13.0,
+  "patches": [],
+  "parts": [
+    [
+      387,
+      186,
+      668,
+      683,
+      215038
+    ]
+  ],
+  "boxes": [
+    [
+      387,
+      186,
+      1055,
+      869
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    186
+  ],
+  "longs": [
+    683
+  ],
+  "heights": [
+    683
+  ]
+}
