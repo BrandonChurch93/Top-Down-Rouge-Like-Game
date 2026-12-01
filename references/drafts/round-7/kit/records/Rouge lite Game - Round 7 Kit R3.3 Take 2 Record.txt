@@ -1,0 +1,33 @@
+R3.3 button.disabled take 2 (call 2 of 4). painter_ab, on PAB-REDRAW-11 (root, 5:37:06 AM MT Dec 1).
+Clock: call sent after 5:41:09 AM MT, returned by 5:41:35 AM MT, Tue Dec 1 2026 (read from the clock).
+Generator: generate_image (default model), background "opaque", no aspect ratio given. One call; no failed calls.
+Handed in, in this order:
+1. r6/kit/redraw/send/guides/R3.3_t2_guide.png (2172 x 724, sha256 3cb44fb6ab7d6193f808fe74ef0572f63f997d6554b69a83bf4fa1a397e0cd23): LAYOUT ONLY.
+2. r6/kit/redraw/inbox/R3.3_t1/Rouge lite Game - Round 7 Kit R3.3 Take 1 Raw - 1672x941.png (sha256 369f00175ea3b189a3c227b4f9a4cb16561d00d9ad4ba22befff64de37ea2637): THE LOOK ONLY.
+Size asked: 2172 x 724 (the guide). Returned: 2172 x 724 (MEASURED). Raw: Rouge lite Game - Round 7 Kit R3.3 Take 2 Raw - 2172x724.png, sha256 6b135bbfee66cde43b12ec75823b2e270e07f7a987e3042128718773048a07a0, kept as returned (renamed by mv only).
+Words sent, in full:
+---
+Two pictures are handed in, in this order. Picture 1 (R3.3_t2_guide.png, 2172 x 724) controls LAYOUT ONLY: flat magenta #FF00FF with thin dark outlines showing the plate's outer edge (a long level plate, 2080 x 216 px, from x 46 to 2125 and y 254 to 469, with its four corners cut off at 45 degrees, 44 px cuts) and the line where the steel rim ends (a band 22 px wide on all four sides and across the cut corners). Picture 2 (a dark steel plate) controls THE LOOK ONLY: its steel bevel rim, its dark dead face and its cut corners. Do not copy its rust, and do not copy its length or proportions; follow picture 1 for the shape and size.
+
+Paint one game UI button plate alone, level and flat-on, exactly where picture 1 has it, on a flat pure #FF00FF magenta background that fills the rest of the canvas edge to edge. The plate's outer edge sits on picture 1's outer outline. The rim is a clean steel bevel exactly as wide as picture 1's band, one width and one tone along each side, its edges straight and parallel, running unbroken across the four cut corners. The face inside the rim is dark, even and blank.
+
+No rust fleck, stain, pit, wear patch, nick, seam or step of tone anywhere on the rim or the face. No rivet. No highlight or hot spot travelling along the run; the lighting is even from end to end. The run is repeated in the game, so the whole length must be plain and uniform.
+
+None of picture 1's dark outlines may remain in the painting: the plate's own steel and face replace them, and the magenta outside the plate is clean and flat.
+
+Never: any letter, number, symbol, heraldry or scratch that looks like writing; any icon; a pressed, disabled, locked or focused look; glow, rays, sparkles or dust; a cast shadow or floor outside the plate; tilt, curve, perspective or depth of field.
+---
+painter_ab's own readings (MEASURED by painter_ab with /dev/shm/pab53/p6/read6.py; the readings that count are the cutter's). Full figures in R3.3_t2_readings.json.
+- Piece box against the guide's (positive = past the guide): left 0, top -1 (1 px inside), right 0, bottom 0.
+- Band width (outer edge to first face pixel) at 1/4, 1/2, 3/4: top [19, 20, 19], bottom [26, 25, 26], left [24, 24, 24], right [25, 25, 25]; asked 22.
+- Guide stroke left: 2667 of 13108 guide-ink pixels read as the ink colour (#202020, RGB distance under 45). On the outer edge line: 687 of 8820. On the rim line: 1980 of 4288. The face is dark (median L* 10.85) and the plate has a painted dark edge, so whether any of these are traces of the guide is UNKNOWN.
+- Rails in thirds, dE 1v2 / 2v3 / 1v3: top [0.68, 0.088, 0.663]; bottom [0.118, 0.35, 0.269]; left [0.344, 0.867, 0.606]; right [0.736, 1.857, 1.186]
+- Longest run with no structure (per-line mean within 3.0 dE of the rail median): top 203 of 1971 px; bottom 468 of 1971 px; left 85 of 107 px; right 61 of 107 px
+- Face spread: dE to its median p50 0.983, p95 2.004, max 4.58; Lab std [0.892, 0.577, 0.547].
+- Ground spread (30 px clear of the plate): RGB std [0.732, 0.801, 0.652]; RGB distance to #FF00FF p50/p99/max [8.77, 10.68, 45.01].
+- Half-alpha key pixels (Lab distance 12 to 70 from the key): 4448.
+Own checks that this take fails (handed in, not painted again, per root):
+- Band: top 19-20 px and bottom 25-26 px against 22, so the two rails differ in width.
+- Rails: the longest plain run is 203 of 1971 px on the top rail and 468 of 1971 on the bottom; the steel is brushed along its length.
+- Guide-ink-colour pixels lie on the guide's lines; see above.
+Not judged. No word here is an approval; only Brandon approves a look.

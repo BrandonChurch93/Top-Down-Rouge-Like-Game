@@ -1,0 +1,38 @@
+STATED header.bar R2.8c take 6, root HBB-REDRAW-7 released one final H1 Way 2 call; not approved.
+STATED full generator words:
+Paint exactly one complete, bare, blank dark rusted-steel header plate for a game UI, square-on with no perspective. Reference 1 is the only look: use just the outer header's dark steel face and narrow bevel material, not its rivets, borders of inner controls, title, arrow, wallet, seal, laurel, rules or any UI. Match the aged steel color while making the bevel tonally even, without the reference's discrete rust patches or bright scuffs. Reference 2 is the outline-only geometry stencil. Use its full 2172 by 724 canvas and plate bounding box x74 through 2097 and y186 through 537, width 2024 by height 352, four 41 px chamfers, continuous 21 px bevel interval, intact 88 px end caps on either side and 1848 px flat stock between them. Both end faces and all four corner pockets are the same uninterrupted charcoal steel as the center: ZERO rivets, ZERO studs, ZERO holes, bosses, rings, dimples, inset impressions or decoration anywhere. At the two ends, through each chamfer and along each long rail carry through the same steel band of constant width, profile and tone; no bright or rusty local patch, shift at either cap join, local highlight, nick, step, jog, protrusion, or warped edge. The central face is quiet even dark charcoal steel, solid and opaque. Preserve both complete ends, level straight parallel rails, and the supplied margins. Ground beyond the plate must be opaque flat exact #FF00FF. No floor, haze, shadow, artwork, lettering or texture on the ground. Remove all stencil ink; no visible guide line or mark. Return one complete bare plate only.
+STATED generate_image default; opaque; aspect_ratio omitted; requested 2172×724, one image. UNKNOWN underlying model identity.
+MEASURED America/Boise clock before 2026-12-01 09:11:44 MST; after 2026-12-01 09:12:08 MST. STATED failed/no-picture calls: Zero.
+MEASURED untouched raw: 2172×724 PNG/RGB, 1,613,256 B, SHA-256 04251eb530fbc91732ca6129eb0cfa32d2ce371a777dad140fc0c900ec5ffe37.
+STATED exactly two inputs in this order:
+1. header.bar.webp: steel and bevel only. MEASURED 829×175 WEBP/RGB, 41,800 B, SHA-256 9a1a3c3565f6b59208d96b5b22f936a6d864bf8400d70596ff69bfcff9dfdb9d.
+2. R2.8c_t6_bare_outline.png: layout only. MEASURED 2172×724 PNG/RGB, 6,999 B, SHA-256 31df5ed6e5c84677c1af55c88fd3e4c1977207eb8ca2ab5b7c42bcbdc3c2d965.
+MEASURED other two packet checks (not passed to generator): ORDER.txt 1d222f3c8d9e9901ca627407cc5b7a93b9de10a6c4af8da93e7b3e06a3c1ddc0; geometry JSON 55bab61d7470be596c790a74906d17b308fe524cc436645ec08054650ef64a6c.
+STATED 29×29 px take 3 upper-left separate rivet, cut with alpha only, already with cutter per the order; it is neither an input nor an output of this call. UNKNOWN compositor placement, actual composed inset and final cutter/approval. No additional call.
+STATED T1 overview and four 300% crops: both ends are complete and bare, solid quiet charcoal face; no rivet, stud, hole, ring, inset impression, lettering or trim marks seen. T2 no surviving stencil lines by eye; guide-color near hits are isolated color coincidences, not exact matches. Ground is not exact FF00FF, no qualifying off-art patch. No matte cleanup or edits performed. T3 warm-rim reach is an apparent metal-width proxy, not a cutter crest-to-crest reading. T4 the metal varies subtly near the bevels; no t5-like pronounced local patch seen, no obvious hard cap join on uncut art. T5 two long rails straight on silhouette screen; 1–2 px short-end edge spread and slight asymmetry in chamfer reaches retained as readings. T6 no-repeat width projection is geometry only, no compositing, repeat, enlargement or added rivet performed. UNKNOWN actual cutter joins, separable collar lay and final disposition.
+MEASURED box inclusive [73, 186, 2097, 536]; raw minus guide L/T/R/B [-1, 0, 0, -1]; LONG 5.7692H vs 5.7; nominal caps 88 native px each, run 1849; native H1 offset limit 43.875 px from plate-end outermost pixel coordinate; joins raw x [161, 2010]
+MEASURED half-alpha 0; alpha-zero 0
+MEASURED guide exact/near color coincidences 0/26 across 9048 coordinates; no guide ticks or rivet marks. Coincidence is not retained ink.
+MEASURED T nominal actual-edge rail depth [2,21) px; central-half warm-rim proxy 19 px; cap joins L/R adjacent 24px CIE76 [step, left-strip vs run mean, right-strip vs run mean] [[0.579, 1.891, 1.325], [0.864, 1.543, 0.887]]
+MEASURED B nominal actual-edge rail depth [2,21) px; central-half warm-rim proxy 22 px; cap joins L/R adjacent 24px CIE76 [step, left-strip vs run mean, right-strip vs run mean] [[0.531, 1.197, 0.801], [0.646, 0.556, 1.185]]
+MEASURED T1 centre solid screen: 0 key-like pixels in central 60% × 60%.
+MEASURED T chamfer reaches 41/40 px (±1 px rail-edge tolerance), flat span 1849, edge span 0 px, warm-rim reach 19 px proxy; same-depth thirds 1.093 dE across depths [2,21).
+MEASURED B chamfer reaches 40/39 px (±1 px rail-edge tolerance), flat span 1849, edge span 0 px, warm-rim reach 22 px proxy; same-depth thirds 0.305 dE across depths [2,21).
+MEASURED L chamfer reaches 40/40 px (±1 px rail-edge tolerance), flat span 271, edge span 2 px, warm-rim reach 20 px proxy; same-depth thirds 1.664 dE across depths [2,21).
+MEASURED R chamfer reaches 40/40 px (±1 px rail-edge tolerance), flat span 271, edge span 1 px, warm-rim reach 21 px proxy; same-depth thirds 2.106 dE across depths [2,21).
+MEASURED T6 nominal uniformly height-fit P5 1179×216 (393×72 pt): 0.615385× raw-to-paint and 1.625000× height supply; full source width at 216 px height is 1246.15 px. Native central stock 1849 px; no-repeat diagnostic needs 1739.88 px of it after two full caps, allowing 109.12 px to trim from interior. Diagnostic only; UNKNOWN matte, exact cut, other actual lays and composed H1 reach.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 707024 px, bbox [73, 186, 2098, 537], size (2025, 351), margins 73,186,74,187
+MEASURED key >6 px: 837545 px; median [248.0, 3.0, 250.0], spread [14.0, 32.0, 13.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 2025x351
+MEASURED horizontal flipped silhouette IoU 0.9990
+MEASURED vertical flipped silhouette IoU 0.9999
+MEASURED LONG overall 2025/351 = 5.7692 heights; gate 5.7; cap 88px, plain span 1849px = 5.2678 heights; height scaling 1.6250×
+MEASURED T: cut reaches (41, 40), local thirds [88, 704, 1321, 1937], CIE76 max 0.7378, tilt +0.00000, edge span 0 px, middle span 0 px
+MEASURED T adjacent averaged 36px windows: max 2.2753 dE across split at local run x/y +1742; last quarter max 2.2753 dE
+MEASURED B: cut reaches (40, 39), local thirds [88, 704, 1321, 1937], CIE76 max 0.5388, tilt -0.00000, edge span 0 px, middle span 0 px
+MEASURED B adjacent averaged 36px windows: max 2.8454 dE across split at local run x/y +1206; last quarter max 1.7497 dE
+MEASURED face x thirds max 0.8309 dE
+MEASURED center-height face adjacent averaged 36px windows: max 1.7560 dE across split at local run x/y +1673; last quarter max 1.7560 dE

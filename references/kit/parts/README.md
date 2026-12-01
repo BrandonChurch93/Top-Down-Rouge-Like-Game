@@ -230,7 +230,7 @@ Not in this landing (root, PAB-REDRAW-16): frame.page RT5a take 1 (its band agai
 
 A status is not an approval. Only Brandon approves a look.
 
-## Revision 7: the fifth redraw landing (`redraw/`)
+## Revision 7: the fifth redraw landing (`redraw/`, landing 5, on main at 7f90a1e)
 
 Prepared by painter_ab (PAB-REDRAW-18) for root, from JR11 (r6/kit/redraw/ledger_in/JR11-cards-sizes.tsv, sha256 0efe8e34f7e97abb, and JR11-words-to-measure.tsv, sha256 14b548bc67fb1817; JR11 scored 8:21:28 AM MT, STATED by root; every seat 8 of 8 on the controls of both questions, STATED by root). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look.
 
@@ -246,3 +246,16 @@ Prepared by painter_ab (PAB-REDRAW-18) for root, from JR11 (r6/kit/redraw/ledger
 - frame_5 (JR11-001 969 x 754 px (New TB rails once; take 2 corners and the other two sides held.): join does not show, rivet or blotch does not show; JR11-009 962 x 734 px (New TB rails once; take 2 corners and the other two sides held.): join shows, rivet or blotch does not show; join: yes "top and bottom rails, step joins 55 px from corners"; JR11-030 594 x 624 px (New TB rails once; take 2 corners and the other two sides held.): join shows, rivet or blotch does not show; join: yes "top and bottom rails, step joins 45 px from corners"; JR11-033 1698 x 303 px (New TB rails once; take 2 corners and the other two sides held.): join shows, rivet or blotch does not show; join: yes "top and bottom rails, step joins 55 px from corners").
 
 MEASURED in this revision's kit_parts_status.json: 128 redraw rows; passed 0, fault 5, not judged 123.
+
+## Revision 8: the sixth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-19) for root, from JR12 (r6/kit/redraw/ledger_in/JR12-cards-sizes.tsv, sha256 3f1cb3f2871ce802, JR12-RESULT-states.tsv, sha256 829e4eea406fcadc, and JR12-words-to-measure.tsv, sha256 687b20f323c168a3; JR12 scored, all three seats count on both questions (STATED by root, PAB-REDRAW-19)). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
+
+- card.frame.cosmetic frame_3 RA1.3L take 2 (lay B): new, as `redraw/card.frame.cosmetic.frame_3_t2.png` (fault).
+- card.frame.cosmetic frame_4 RA1.4L take 2 (lay B): new, as `redraw/card.frame.cosmetic.frame_4_t2.png` (fault).
+- card.frame.cosmetic frame_5 RA1.5L take 2 (lay B): new, as `redraw/card.frame.cosmetic.frame_5_t2.png` (fault).
+- button.disabled R3.3 take 2: new, as `redraw/button.disabled.run970_t2.webp` (not judged), for the 970 x 90 px use only, laid by G22 way 3 as read clear in JR10 (JR10-022). Take 3 (`redraw/button.disabled.plate.png`) keeps 1566 x 156 and 1002 x 102 px. The two share no name.
+- field.text.field (cut 2 of R3.19 take 3): words only. Laid by way 3 it read without a join or a mark at 2088 x 394 and 969 x 394 px in JR12; its bin stays fault (likeness).
+- JR12 read lay A (the call-3 rails) of all three frames showing on all four cards; lay A does not land.
+
+MEASURED in this revision's kit_parts_status.json: 132 redraw rows; passed 0, fault 8, not judged 124.

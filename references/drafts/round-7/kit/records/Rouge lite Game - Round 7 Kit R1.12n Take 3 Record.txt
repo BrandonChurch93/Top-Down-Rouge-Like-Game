@@ -1,0 +1,96 @@
+R1.12n_t3.txt - plate.row NORMAL, R1.12n take 3, call 3 of 4 (LDA-REDRAW-15, root's mail of 9:09:10 AM MT; working pick 269, a changed method). Written 09:14:54 MT, Tue Dec 1 2026.
+Root's working picks and Project Planner's proposals; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+INPUTS CHECKED BEFORE THE CALL (MEASURED, sha256 equal to root's mail)
+- ORDER.txt 69059259…b2f4. Its HOLD line is lifted for this one call by root's mail.
+- R1.12n_t3_p269_guide.png 92162ed3…ef79 and .json e98f7ce7…880a.
+- plate.row.webp 7ec118d0…994c.
+
+CALL (MEASURED)
+- Clock before (TZ=America/Boise date): Tue Dec  1 09:09:55 MST 2026. After: Tue Dec  1 09:10:13 MST 2026.
+- Generator: generate_image, background "opaque", aspect ratio left out. One call. Failed calls: none.
+- Handed in, in this order, nothing else: 1) read/plate.row.webp (929x347); 2) read/R1.12n_t3_p269_guide.png (2172x724).
+- The t2 raw was not handed in and not used.
+- Size asked: none. Size returned: 2172x724.
+- Raw: "Rouge lite Game - Round 7 Kit R1.12n Take 3 Raw - 2172x724.png", 1,233,437 B, sha256 8b4a33cb5fbbdd43478d5115198d5ebc28135cf6cc47d60d409b2e7b58c461f1. Kept as returned (mv only, from raw_out.png.png).
+
+WORDS SENT IN FULL (prompt.txt, sha256 e0f0e9ce8d4f51df03ade243f864225de0fc739c9b1de1de80988d9c53e0d385):
+-----
+Paint one short, empty normal plate row from the lower look: dark muted steel-bronze, a single fine gold inner line of constant width, four identical small domed rivets and four neat straight notched corners, on one flat solid exact #FF00FF background. Keep image 2's canvas exactly: the plate level and alone, exactly where image 2 has it.
+
+Two pictures are handed in, and each controls one thing only:
+- Image 1 is THE ONLY LOOK: the LOWER row in it (the normal row, not the glowing upper one). Paint its materials: the dark muted steel-bronze, the fine gold line, the small domed rivets and the dark face. Leave out EVERYTHING that sits on it: no words, no letters, no numbers, no round emblem, no portrait card, no lock, no progress bar, no divider line. The upper row is not painted at all.
+- Image 2 is a LAYOUT GUIDE drawn in thin dark outlines on flat magenta. LAYOUT ONLY, never paint its lines. The two closely spaced outlines that run all the way round are the gold line itself: the gold fills exactly the narrow band between them, starting right at the plate's outer edge, with nothing at all outside it but magenta. The outer of the two outlines is the plate's outer edge: four long straight sides and four straight 45-degree notched corners exactly as drawn. Inside the gold line comes the dark muted steel-bronze, then the dark face. The four small circles are exactly where the four rivets sit and exactly how large they are: small domes, no bigger than the circles. The guide's dark lines must NOT appear anywhere in the painting: paint over every one of them.
+
+The gold line: one constant width on all four sides and across all four notched corners, exactly the width of the band between the two outlines, never thicker. The rails: each one tone along its whole length, ruler-straight and parallel from corner to corner, with no lighting travel, no highlight moving along it, no seam, speck, nick, blotch, texture patch, mottling, stain, repeat or interruption.
+
+The face: a continuous quiet dark blank face (not a hole), even, one tone from end to end, nothing on it.
+
+The entire outside ground is flat exact #FF00FF right out to all four edges of the picture. One plate only; no standalone corners or rails in the picture.
+
+Never: type, lettering, numbers, an icon, a symbol, heraldry; a pressed, disabled, locked or focused look; vignette, speck, dust, gloss flare, glare, glow, rays, sparkles; a floor or a cast shadow; tilt, curve, perspective, depth of field. Leave no guide ink.
+-----
+
+READERS (all proofs run first and pass)
+- read/n3_read.py v3: box, legs, gold/rail per side, thirds, bins, runs, face, ground, fringe, trace.
+  Proof: a good synthetic plate reads gold 13, rail 14, domes 36, legs 90, thirds 0.0, trace 0. A bad one reads gold max 19, top rail thirds 12.1, trace 1.0.
+- v1 and v2 are kept beside it as n3_read_v1_unproved.py and n3_read_v2_unproved.py. Their trace tests failed their own proofs, and neither judged the take.
+- read/n3_extra.py: dome extents, the surround, guards from the measured domes, and the shortest 38 pt use. Proof: 36 and 27 px discs read back; the guide's domes give 111/101 and 140/3.
+- read/n3_where.py: bins over 3.0 by position. Proof: an even series lists none; one bin at +30 lists that bin.
+
+SIX CHECKS (MEASURED)
+T1 face: blank and dark. Mean (22.8, 19.3, 16.8), luma std 0.46, thirds along 0.08, across 0.03. No lettering or marks seen at 200%. PASS.
+
+T2 key and guide ink:
+- Ground (px 20+ outside the plate): mean (249.8, 2.8, 251.3), largest deviation 32, 2 px over 25 of 518,396.
+- Fringe 1-3 px outside the plate: 2,059 of 14,073 px over 25 (largest 92). This is the painting's thin dark edge; nothing trimmed by me.
+- Guide ink (ink-like px, within 10 of #202020, that differ from their surroundings): outer 0.000, inner 0.000, circles 0.000.
+- FLAG, dark paint on the strokes (v2 dip test): outer 0.058, inner 0.402, circles 0.000. The painting has a dark seam at the gold's inner edge on the guide's inner line.
+- Result: PASS on ink. Flag the fringe and the dark seam for the cutter.
+
+T3 sizes against B/D/N 13.5/36/90:
+- Gold line, bright gold px only, at every position of the straight run: top median 8 (8-9), bottom 8 (8-9), left 6 (6-10), right 6 (5-9).
+- The painted band from the edge to the gold's inner dark seam is about 13 px (edge dark 122-123, gold 124-131, seam 132-134 at x 1000). The gold itself is 8 / 6 against 13.5: FAIL.
+- Notch legs (read 2 px in, +2): tl 90/89, tr 89/90, bl 90/90, br 89/90 against 90. PASS.
+- Domes: 35x34, 35x34, 35x35, 35x35 against 36. Centres (150.0,195.5), (2022.0,195.5), (150.0,525.0), (2022.0,525.0); guide (150.5,196.5)…; offsets within 1.5 px. PASS.
+- Face: see T1.
+- Steel-bronze rail between the gold and the face: top median 16, bottom 15, left 16, right 15. The guide does not set it.
+
+T4 rails, CIE76 (sRGB to Lab, D65). Guard A is the order's 111 per horizontal end and 101 per vertical end. Guard B is the cutter's chamfer + 8 (98).
+- Full straight runs: top/bottom 1856, left/right 295 px. Guarded A: 1818 / 1818 / 277 / 277. Guarded B: 1844 / 1844 / 283 / 283.
+- Gold thirds, A then B: top 0.73/0.73, bottom 0.85/0.90, left 4.45/4.49, right 3.35/3.39.
+- Rail thirds, A then B: top 1.11/1.18, bottom 0.17/0.14, left 7.55/7.44, right 2.28/2.46.
+- Lighting travel and texture, the largest 20 px bin against the side median (A): rail top 9.10, bottom 8.80, left 10.37, right 5.69; gold top 13.86 (bin from x 217), bottom 4.47, left 5.24, right 5.02.
+- Bins over 3.0 dE: top rail 60 of 91, bottom rail 28 of 91, left rail 3 (y 423-483, toward the lower left notch), right rail 2 (y 303, 463).
+- Longest clear run (bins within 2.0 dE of the side median): rail top 40, bottom 140, left 180, right 140; gold top 480, bottom 280, left 200, right 120.
+- Result: FAIL. The rails carry mottled texture and patches along the length (the order: "no lighting travel, texture patch"). The left rail and the left and right gold fail thirds against 3.0.
+- Comparator history from the order, kept separate: t2 cutter gold L/R 8.004/7.093 (chamfer+8), 0.982/0.796 (rivet guards). Not a reading of t3.
+
+T5 straightness and symmetry:
+- Outer edge spread along each straight run 0 / 1 / 0 / 0 px. Rail width std 0.46 / 0.14 / 0.58 / 0.46 px. Parallel to 1 px.
+- Box x 66..2105, y 122..600 = 2040x479 against 2040x480; the bottom is 1 px inside.
+- Legs symmetric to 1 px. Domes symmetric: x 150.0 / 2022.0 (guide 150.5 / 2020.5), y 195.5 / 525.0 (guide 196.5 / 526.5).
+- Gold bright width: 8 top/bottom against 6 left/right, so not the same on all four sides.
+- FLAG, dome surround luma (ring r+2..r+8): the bottom side is the darkest at all four domes, by 2.6-6.2 luma. A slight shading below each dome; whether it reads as a cast shadow is UNKNOWN.
+- Result: PASS on line and placement, FAIL on equal gold width.
+
+T6 native size and scale:
+- Native 2040x479. Key margins T/B/L/R 122/123/66/66, all 40 or more. PASS.
+- Projected (measured x scale) against the F3 targets gold/dome/notch:
+  phone 1/3: gold T/B 2.67, L/R 2.00 (4.5); dome 11.3-11.7 (12); notch 29.7-30.0 (30); plate 680.0x159.7.
+  iPad 2/9: gold 1.78 / 1.33 (3); dome 7.6-7.8 (8); notch 19.8-20.0 (20); plate 453.3x106.4.
+  computer 2x 14/45: gold 2.49 / 1.87 (4.2); dome 10.6-10.9 (11.2); notch 27.7-28.0 (28); plate 634.7x149.0.
+  computer 1x 7/45: gold 1.24 / 0.93 (2.1); dome 5.3-5.4 (5.6); notch 13.8-14.0 (14); plate 317.3x74.5.
+- No lay needs the plate made larger: every scale is under 1.
+- Guards from the measured domes (outermost dome px + 8): top 99, bottom 101, left 110, right 109. Guarded runs 1821 across and 279 down.
+- Shortest phone use, 38 pt = 114 raster px at 1/3: 114 - (99+101)/3 = 47.33 px remaining (plan 46.67). Positive.
+- The destination canvases (upright 1047x858, sideways 2202x183, iPad 1952x138, computer 1724x871 and 3648x190) are the cutter's lays. Not laid by me.
+
+SUMMARY
+- FAILS my checks: T3 gold 8/6 against 13.5; T4 rail texture and patches (top rail 60 of 91 bins over 3.0), left rail thirds 7.55, gold thirds L/R 4.45/3.35; T5 unequal gold width.
+- PASSES: T1 face; T2 key and ink; notch legs; domes and centres; straightness; T6 margins and fit.
+- Handed in, not painted again.
+
+LIMITS
+- No second take without root's word. stamp.py not run; no candidate changed by me.
+- Free disk (df /) 09:14:18 MT: 1,573,400,576 B, above the 1,560,000,000 B line.
