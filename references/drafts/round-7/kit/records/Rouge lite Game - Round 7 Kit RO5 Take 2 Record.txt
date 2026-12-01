@@ -1,0 +1,65 @@
+Order: LDB-REDRAW-27 item 2 (retake 2 of LDB-REDRAW-25 / P2C-131 Order 7 of 9, O5, flourish.rule.credits; second and last try this way per LR229)
+Take: RO5_t2
+Clock (America/Boise): Tue Dec  1 12:24 MST 2026
+Free disk: 4.2G available of 25G (83% used) on / [MEASURED]
+
+Asked vs actual size:
+- Order canvas / art request (root working pick 310): same 3:1 shape as take 1 (2172x724 came back), flat #00FF00 green key, centre group >= 190 px tall (~1,060 px wide of 2,172), side bars ending square-cut 48-64 px from canvas edges, >= 48 px clear key all round [STATED]
+- Tool setting used (same as take 1 per LDB-REDRAW-26 pick 300): aspect_ratio="16:9", background="opaque", model omitted (default) [STATED]
+- Actual untouched raw returned: 2172 x 724 px, 1,283,868 B, SHA-256 98dbfa7eaf4d2b79338b5c7519c967334d6ffd26df28adde2f04d491836eea15 [MEASURED]
+- Packed untouched raw filename: Rouge lite Game - Round 7 Kit RO5 Take 2 Raw - 2172x724.png [MEASURED]
+- Failed calls before take 2: 0 [MEASURED]
+- Local repair / crop / resize: NONE (raw untouched) [STATED]
+- What changed from take 1: (1) Removed take 1's 16:1 / 1185x72 sizing cue and directed a large bold center ornament group (30-33% of canvas height, >= 200 px tall, ~50% of canvas width) with straight side bars running out to ~55-64 px from the left/right edges per root's working pick 310; (2) added root's exact LDB-REDRAW-27 paint words enforcing constant-height side bars with zero taper or swelling, uniform gold tone end-to-end, crisp edges with no green tint, and cleanly open or cleanly closed curl gaps; (3) replaced "upper-left lighting" with uniform overhead lighting.
+
+Exact inputs in order (same 4 model/look files used on take 1 from the 5 LDB-REDRAW-25 attachments; tiny 6 KB scaled-down flourish.rule.credits.look.webp omitted per LDB-REDRAW-25 MODELS note, all SHA-256 verified):
+1. O5 flourish rule top from Round 5 UI46-1_m5 full size crop x420 y218 - 812x67.png | 812x67 | 59,106 B | SHA-256 50da13f36b71f3b40c7b4638866afa07f3237787be8ee98401ab0c823b66c57f [MEASURED]
+2. O5 flourish rule foot from Round 5 UI46-1_m5 full size crop x420 y645 - 812x80.png | 812x80 | 55,387 B | SHA-256 6dc4471ad5b8b67b381b3eb1bfde967795ecb1c3f3dcf475605bd3568504e0bc [MEASURED]
+3. Rouge lite Game - Round 5 UI46-1_m5 - Clean - 1672x941.webp | 1672x941 | 437,898 B | SHA-256 38cd8af14882cc57cbe77954144c4cb8d78f4625fd2a3457a27ce67cb4de7b47 [MEASURED]
+4. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png | 1671x941 | 2,283,317 B | SHA-256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af [MEASURED]
+
+Settings:
+- Tool: default image generator (model omitted)
+- aspect_ratio: "16:9"
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_25/takes/RO5_t2_raw"
+
+Word-for-word prompt:
+A single isolated horizontal decorative sculpted antique-gold divider rule asset floating centered on an exact, completely flat, solid, uniform opaque chroma-key bright green (#00FF00) background with zero gradient, zero vignette, zero texture, zero dark board behind it, zero drop shadow, zero cast shadow, and zero glow. Paint ONLY ONE single continuous sculpted antique-gold credits flourish rule modeled directly on the top gold rule in Image 1 (and corroborated by Image 2 and Image 3), completely isolated on solid flat #00FF00 green with NO dark patterned background board, NO text, NO letters, NO "CREDITS", and NO second rule.
+
+Exact large-scale size and canvas proportions (CRITICAL — paint the center ornament BOLD and LARGE on this wide 3:1 canvas):
+- Center the single strictly horizontal, perfectly level gold flourish rule horizontally and vertically on the flat #00FF00 green canvas.
+- Make the central ornament group (the center four-pointed diamond plus its symmetrical left and right scroll curls) LARGE and bold: about 30% to 33% of the total canvas height tall (at least 200 to 235 pixels tall on a 724-pixel-tall canvas, NOT small or thin) and spanning about 50% of the total canvas width (roughly half the canvas width).
+- From the outer left and outer right curl ends of that large central ornament group, extend one straight horizontal plain gold side bar outward to the left and one matching straight horizontal plain gold side bar outward to the right, running cleanly outward until each bar terminates in a crisp square-cut outer end roughly 55 to 64 pixels inside the left and right edges of the canvas (so the entire rule spans about 94% of the canvas width, leaving a clean 55 to 64 pixel flat #00FF00 green margin on the left and right, and wide empty flat #00FF00 green margins above and below).
+
+Exact form (matching the sculpted antique-gold top rule design in Image 1 and the warm brushed antique-gold palette of Image 4 as style reference only; do not copy any UI from Image 3 or Image 4):
+- Large fixed center diamond: At the exact horizontal center is one large, bold, crisp faceted four-pointed antique-gold diamond lozenge (taller vertically than wide, concave curved sides, sharp points at top, bottom, left, and right, four crisp bevelled metallic gold facets meeting at a center ridge).
+- Large symmetrical flanking scroll curls (exact left and right mirror images of the top rule in Image 1): Emerging seamlessly from the left and right tips of the center diamond is one bold symmetrical sculpted gold filigree scroll curl on each side — curving out from the diamond with a clean inward-curling lower spiral volute and inner leaf flick, arching cleanly upward and outward with a crisp pointed leaf spur beneath the outer arch, and curving smoothly into its outer spiral scroll tip where it meets the straight horizontal side bar cleanly. Keep all spaces between scroll branches cleanly open and several pixels wide (or cleanly fused solid gold where branches join) with zero narrow pinched slits and zero disconnected floating flecks.
+- Perfectly straight, constant-height, uniform-tone side bars: Each side bar is one straight gold bar of one constant height from the curl to its square-cut end: the same height at both ends, no taper, no swelling toward the curl. Each bar is one even gold tone along its whole length: no wear, nick or change of highlight. Every edge is crisp against the ground: no green tint on the gold, and no hairline slit or pinhole in the curls; a gap between two curls is either clearly open, several pixels wide, or closed with gold.
+- Paint both straight side bars as strictly rigid, parallel-edged extruded metallic gold moldings with completely uniform overhead lighting and identical vertical cross-section from the curl joint all the way to the crisp square-cut outer tips — strictly zero narrowing toward the tips, zero widening toward the curls, zero specular hotspots, zero dark blotches, and zero color drift along either bar.
+
+Strictly front-facing and flat with zero perspective tilt, zero green color cast or green reflection anywhere on the gold, crisp hard edges directly against exact flat #00FF00 green. Strictly no dark background board, no second rule, no text, no letters, no numbers, no glow, no sparkles, no cast shadow, no drop shadow, no dust, no extra icons, and no red heart vial.
+
+Own dry-run measurements (kitcut7 rev 2 on green key (0,255,0); cutter readings govern) [MEASURED]:
+- T1 pieces / debris: 1 single continuous connected gold flourish rule (1 blob, area 116,090 px), no dark background board, no second rule, no text/letters, nothing from NEVER list. Note: kitcut7 flagged 4 single-pixel (1 px each) green-key-noise specks just outside mask_band=16 at (605,337) [20,239,16], (716,355) [20,247,15], (1596,378) [19,245,19], (888,409) [6,229,2] (bright green background noise, not gold flecks).
+- T2 key ground (kitcut7 rev 2):
+  - Corner medians spread: 2.0 RGB (<= 4.0 pass)
+  - 16px frame p99 spread: 3.0 RGB (<= 12.0 pass); frame_max 13.0 RGB; mask_band 16 RGB
+  - Measured key: rgb(3, 248, 2) (dist 7.0 RGB from literal (0,255,0), in asked hue band, pass)
+  - Dry-run matte stats: solved 4,542 px, ambiguous 1,240 px, max_recompose_channel_error 2.996
+  - FLAGGED key-hue edge/crevice pixels on dry-run matte:
+    - 1,240 opaque (alpha>=250) valid_key_hue px: 1,206 at outer AA boundary dist<=1.5 px, plus 34 deeper pixels (dist 2.00 to 6.08 px) trapped in narrow V-notches where curl leaves join (raw x~1423..1427 y~328..331 right, x~1241..1244 y~338..339 right, x~930..931 y=339 left, x=750 y=328 left), plus 75 half-alpha valid_key_hue px.
+    - 3,125 opaque green-dominant pixels (G > max(R,B)+4, max dist 10.20 px). Flagged for cutter's native key check.
+- T3 native painted extent & center flourish (pick 310 scale check):
+  - alpha>=128 bbox [85,238,2087,474] = 2003 x 237 px (short side 237 px >= 180 px cutter floor and >= 190 px root target; aspect 8.4515).
+  - Fixed center flourish group (diamond + left/right scroll curls): rel x [482..1520] = 1,039 px wide (on target vs ~1,060 px of 2,172).
+- T4 plain left & right side bars:
+  - Constant height achieved (zero taper):
+    - Left bar (rel x 12..470, 458 px run): height min/med/max = 34 / 35.0 / 35 px (samples [34,34,34,35,35,35,35]; y0 span 0 px, y1 span 1 px).
+    - Right bar (rel x 1532..1991, 459 px run): height min/med/max = 34 / 35.0 / 35 px (samples [35,35,35,35,35,35,34]; y0 span 0 px, y1 span 1 px).
+  - FLAGGED lengthwise brightness/tone gradient along both bars (slightly brighter toward the curl joint):
+    - Left bar thirds mean RGB [198.5,132.3,36.7] -> [201.9,138.5,48.7] -> [204.1,144.3,54.2], thirds dE 5.385 (> 3.0).
+    - Right bar thirds mean RGB [202.0,140.6,51.1] -> [200.8,137.5,47.2] -> [200.3,133.2,36.1], thirds dE 4.543 (> 3.0).
+- T5/T6 margins & clearance:
+  - Canvas 2172 x 724 px
+  - Outer margins: left 85 px, right 84 px, top 238 px, bottom 249 px (all >= 48 px; left/right slightly wider than 48-64 px outer-tip aim).

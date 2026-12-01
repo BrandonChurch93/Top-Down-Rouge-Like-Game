@@ -1,0 +1,64 @@
+RO6_t2.txt - RO6 take 2, O6 ribbon.card, a blank cream ribbon (LDA-REDRAW-22, item 2; LR229: the second and last try this way). Written 12:21:26 MT, Tue Dec 1 2026.
+Root's working picks and Planner's proposals; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+CALL (MEASURED)
+- Clock before: Tue Dec  1 12:20:31 MST 2026. After: Tue Dec  1 12:20:50 MST 2026. One call, no failed calls.
+- Free disk before the call (df, its own step): 1,538,781,184 B, above my line of 1,300,000,000 B.
+- Generator: generate_image, background "opaque", aspect_ratio "16:9".
+- Sizes: the canvas ordered 896x448 with the painted extent 555x108; 16:9 asked; 2172x724 (3:1) returned, as take 1. Not shrunk or cropped.
+- Inputs, the same two files as take 1, in order:
+  1) read/ribbon.new.card_x3.png, 155a806a649013a0f14a885e0283eda92232fe6dc87138fd81ed69cbd74a7a4b, from ribbon.new.card.webp 03c9a59b1553b000b7ed816c46d4af81cd23ea1d0bcd25b8a8c8144bffdcf102
+  2) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png, d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af
+- Raw: "Rouge lite Game - Round 7 Kit RO6 Take 2 Raw - 2172x724.png", 1278287 B, sha256 cd3f54bbdbefad170e586b787a04324524d313393c47f6ece4619c6ab0a1008e. Name changed with mv only.
+
+WORDS SENT IN FULL (prompt.txt)
+- Take 1's words unchanged, plus root's added paragraph verbatim, placed before "Every edge is crisp...".
+- Take 1's line "take from it only the painted metal finish, the fine gold line, a little wear, and the soft upper-left light" was left as it stood, since the order stands word for word.
+-----
+Paint a clean game interface piece: ONE blank card state ribbon, alone, on one flat solid pure green background, exact #00FF00, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is THE MODEL: the ribbon in it, a warm cream field with a fine gold rim and a notched end at each side, where the end cuts inward in a V. Paint that ribbon's materials, rim and notched ends. Leave out EVERYTHING else in the crop: no word, no letters, no card, no screen behind it, no line above it.
+- Image 2 is a STYLE LOOK only: take from it only the painted metal finish, the fine gold line, a little wear, and the soft upper-left light. Do not paint anything from that screen.
+
+Shape: one long, low ribbon, dead straight, seen exactly front-on. It is about five times as wide as it is high, and about three fifths of the picture's width. Centred in the picture, level, with wide flat green margins to every edge. Both ends are complete and identical in shape, mirror images of each other, each with its inward V notch as in the model. The open pocket of each notch is flat green.
+
+The long straight middle: the cream field one even tone from end to end. The two long gold lines along the top and the bottom are each one width and one tone from end to end, ruler-straight and parallel. Nothing in the middle changes along its length, so it can be stretched later: no word, mark, pip, badge, stain, patch, seam, crack or moving highlight.
+
+The two long gold lines are clean and unbroken: no rivet, dot, nick, scratch, wear mark or bright patch anywhere on them between the notched ends; one even gold tone and one line weight from end to end. The cream face is one even tone from end to end: no stain, mottling, lighter or darker patch, and no darkening toward the ends. A slice of the ribbon taken near the left notch looks exactly like a slice from the middle and a slice near the right notch.
+
+Every edge is crisp and clean against the flat green.
+
+Never: letters, numbers or anything that reads as writing; a dark pill; any symbol, icon, badge or heraldry; glow, rays, sparkles, dust; a shadow or floor; tilt, curve, wave, perspective, depth of field; a pressed, disabled, locked or focused look. The background stays flat exact #00FF00 right out to every edge of the picture.
+-----
+
+READINGS (MEASURED)
+- From ../sheet_read.py v1 (proof ok), read/RO6_t2_read.json:
+  - One part, no specks, no holes.
+  - Box x 358..1813, y 262..461 = 1456x200 raw (7.28:1). Centre (1085.5, 361.5) against (1086, 362).
+  - At the asked scale 0.41252: 600.6x82.5.
+  - Margins 358/262/358/262.
+  - Ground mean (3.24, 249.20, 3.45), largest deviation 17, 0 px over 25.
+  - Fringe: 162 of 9,565 over 25 (largest 56).
+  - Key-like px in the piece: 808.
+- From read/ro6_middle_v2.py (the same file as take 1's, proof ok), read/RO6_t2_middle_v2.json. Take 1's figures are in brackets.
+  - Columns matching the centre profile on every row: x 451..1718, 1,268 raw px [1,021].
+  - Per-column mean deviation: median 3.7 [6.5], 95th percentile 7.7 [10.1], largest 14.3 [21.3].
+  - Px over 40: 521 [1,004], in 8 small groups [25], at x 579, 981-990, 1140, 1345, 1521, 1530, 1592, 1596-1598.
+  - By rows: top gold line 415, cream 0, bottom gold line 106.
+  - Cream, 31-px smoothed luminance: 186.3-193.7, range 7.3 [12.1]. 100-px means 190.3-193.0, with the lowest at the left end window (190.3) and the right end window (191.5).
+  - Slices of 100 columns near the left (451-551), the middle (1034-1134) and the right (1618-1718), median column profiles:
+    - left against middle, mean abs 2.3, largest 30;
+    - right against middle, mean abs 4.0, largest 36.
+- Seen (not measured):
+  - Both notched ends complete, mirror images, with pockets of open flat key.
+  - The top-left glint of take 1 is gone. The gold lines are much cleaner, with a few faint nicks left, mostly on the top line.
+  - No word, symbol, glow, shadow or floor.
+
+AGAINST THE ORDER
+- Against the added words ("no rivet, dot, nick ..."), my checker still finds 8 small marked groups (521 px over 40) on the gold lines, 415 of them on the top line. Cream 0.
+- Not fully met by my check. Better than take 1 on every figure above. The cutter's probe judges.
+- LR229: this was the second and last try this way. Handed in, not painted again.
+
+LIMITS
+- stamp.py not run. Free disk at writing: 1537490944 B.

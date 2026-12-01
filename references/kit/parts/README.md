@@ -305,7 +305,7 @@ Prepared by painter_ab (PAB-REDRAW-25) for root. Root's working picks and Projec
 
 MEASURED in this revision's kit_parts_status.json: 147 redraw rows; passed 0, fault 16, not judged 131.
 
-## Revision 13: the twelfth redraw landing (`redraw/`)
+## Revision 13: the twelfth redraw landing (`redraw/`, landing 12)
 
 Prepared by painter_ab (PAB-REDRAW-27) for root. Landing 11 carried report files only, so this revision sits on revision 12. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Every new row is not judged (picks 296, 308, 311, 313, 327); the cutter's status and words are on each row as he wrote them.
 
@@ -316,3 +316,15 @@ Prepared by painter_ab (PAB-REDRAW-27) for root. Landing 11 carried report files
 - The cutter's letter check fires on the ordered models themselves, so its tokens judge nothing on these illustrations (pick 314); JR17 read 15 of its 16 real cards clear, and every JR17 card here is clear.
 
 MEASURED in this revision's kit_parts_status.json: 164 redraw rows; passed 0, fault 16, not judged 148.
+
+## Revision 14: the thirteenth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-28) for root. This revision sits on revision 13 (landing 12). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Each bin is set from the cutter's tests by painter_ab's standing bin rule (pick 241), not by a blind reading; the cutter's status and words are on each row as he wrote them.
+
+- The four long pieces JR19 read: `redraw/bar.boss.dread.png` (R3.25 take 3, 1875x152, not judged); `redraw/plate.boss_name.png` (R3.5 take 2, the edge way, 1809x159, not judged); `redraw/flourish.rule.png` (RO5 take 2, the edge way, 1185x72, not judged); `redraw/ribbon.card.png` (RO6 take 2, 555x108, fault). JR19: each "does not show" (plate.boss_name by two counting readers after the set-aside, three without it, "not judged" the strict way); each reads clear of a step or break across the run, or where it meets an end, at the size it is drawn. Clear is not "passed" and not an approval.
+- `redraw/toggle.track.off.png` (RO3 take 2, the exact-alpha edge way, 273x117, not judged), beside `redraw/toggle.track.on.png` (R3.8 take 3, landing 3), with the on alpha byte for byte. Not in a blind reading.
+- `redraw/icon.achievement.keeper_of_the_bestiary.png` (RI.26c take 2, 228x228, not judged): the ninth emblem. JR18 read take 2 clear of writing (Q1 no / no / no). Take 1 stays in the record with its JR17 fault and does not land.
+- `redraw/panel.parchment.ornament.corner.png` (R3.33 take 1, the cutter's second cut, 216x162, not judged) replaces the 72x54 file of landing 3 at the same path (Project Planner's Ask 2: "Ask 2: taken. My side loads the 216 by 162 px ornament at landing 13 into the same box.").
+- Words changed, picture unchanged: `redraw/icon.element.fire.png` now carries JR18 (JR18-002, Q1 no / no / no = clear) and the cutter's answer on its two islands (his job 2 mail).
+
+MEASURED in this revision's kit_parts_status.json: 170 redraw rows; passed 0, fault 17, not judged 153.

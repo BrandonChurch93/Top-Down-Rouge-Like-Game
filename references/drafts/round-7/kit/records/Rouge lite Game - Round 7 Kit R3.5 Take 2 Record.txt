@@ -1,0 +1,63 @@
+Order: LDB-REDRAW-27 item 1 (retake 2 of LDB-REDRAW-24 / P2C-131 Order 5 of 9, 3.5, plate.boss_name; second and last try this way per LR229)
+Take: R3.5_t2
+Clock (America/Boise): Tue Dec  1 12:21 MST 2026
+Free disk: 4.2G available of 25G (83% used) on / [MEASURED]
+
+Asked vs actual size:
+- Order canvas / art request: 2172x724 canvas (flat #00FF00 green), 1809x159 painted extent [STATED]
+- Tool setting used (same as take 1 per LDB-REDRAW-26 pick 300): aspect_ratio="16:9", background="opaque", model omitted (default) [STATED]
+- Actual untouched raw returned: 2172 x 724 px, 1,223,241 B, SHA-256 22ff77556afaabe07ff8279ac7e845cc224d4767bb32ab0df09f30804b546493 [MEASURED]
+- Packed untouched raw filename: Rouge lite Game - Round 7 Kit R3.5 Take 2 Raw - 2172x724.png [MEASURED]
+- Failed calls before take 2: 0 [MEASURED]
+- Local repair / crop / resize: NONE (raw untouched) [STATED]
+- What changed from take 1: Added root's exact LDB-REDRAW-27 paint words enforcing one even tone and line weight on both gold rims from left stud to right stud (slice-invariant across the stretch run), even dark face end to end, and crisp dark outer edge with no green tint; replaced take 1's "upper-left lighting" phrase with uniform overhead lighting and explicit anti-mottling / anti-hotspot wording on the horizontal rails.
+
+Exact inputs in order (same 3 files as take 1, all SHA-256 verified):
+1. plate.pointed.computer.webp | 472x67 | 13,208 B | SHA-256 e4717fc65e719590eb9bae8f8561e9cd50a4f44607fe5b1d8ed6235f3447c679 [MEASURED]
+2. bar.boss.dread.computer.webp | 657x115 | 102,288 B | SHA-256 74188224f4065e57963c7338770ad8094e5228dfd2dcf7453aa801e4e85078dc [MEASURED]
+3. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png | 1671x941 | 2,283,317 B | SHA-256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af [MEASURED]
+
+Settings:
+- Tool: default image generator (model omitted)
+- aspect_ratio: "16:9"
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_24/takes/R3.5_t2_raw"
+
+Word-for-word prompt:
+A single isolated horizontal game-UI nameplate asset floating centered on an exact, completely flat, solid, uniform opaque chroma-key bright green (#00FF00) background with zero gradient, zero vignette, zero texture, zero grass, zero floor, zero shadow, and zero glow. Paint ONLY the blank horizontal dark metallic lord nameplate from Image 1 (also shown above the red bar in Image 2), completely blank with NO text, NO letters, NO words, NO numbers, NO red bar below it, NO horizontal gold bar beneath it, and NO background scenery.
+
+Exact geometry and proportions: One long, narrow, strictly horizontal octagonal nameplate centered horizontally and vertically on the flat #00FF00 green field, spanning about 83% of the canvas width with a sleek wide aspect ratio of about 11.4 to 1 (width to height, matching a 1809x159 silhouette), leaving generous empty flat #00FF00 green margins of at least 80 pixels on the left and right and wide empty flat #00FF00 green margins above and below. The plate has strictly straight, parallel, perfectly level horizontal top and bottom edges, crisp symmetrical 45-degree clipped chamfered corners on all four corners (top-left, bottom-left, top-right, bottom-right), and short vertical flat left and right end edges (do NOT make sharp pointed arrow ends).
+
+Exact rim, studs, and face (matching Image 1's architecture and Image 3's dark-fantasy brushed antique gold palette as style reference only; do not copy any screen layout from Image 3):
+- Perimeter frame: An intact, continuous double bevelled metallic antique-gold rim following the entire clipped-corner octagon with crisp 45-degree mitered corners — a thicker outer bevelled gold border rim, a thin dark recessed channel groove, and a thinner crisp inner gold rim fillet framing the dark interior face.
+- Matched opposite fixed ends: Inside the dark interior near the left end is one smooth, round, domed metallic gold stud centered vertically; near the right end is an identical, symmetrically placed round domed metallic gold stud centered vertically.
+- Plain stretchable middle and perfectly uniform lengthwise shading: Both gold rims, top and bottom, are one even tone and one line weight from the left stud to the right stud: no wear, nick, scratch, bright spot, dark patch or change of highlight anywhere along the run. A slice of the plate taken near the left stud looks exactly like a slice from the middle and a slice near the right stud. The dark face is one even tone from end to end. The plate's outer edge is one crisp dark line all round, with no green tint on it or inside it.
+- Keep the metallic bevel shading strictly smooth, extruded, and invariant horizontally across the entire run between the left stud and right stud, with uniform overhead lighting and zero mottled reflections, zero specular hotspots, zero hammered texture, zero bronze blotches, zero extra studs, and zero ornaments along the middle.
+
+Strictly front-facing and flat with zero perspective tilt, zero green tint or green reflection anywhere on the gold or dark plate, crisp hard dark outer edge directly against exact flat #00FF00 green. Strictly no text, no letters, no words, no numbers, no Dread bar, no red health bar, no bottom horizontal line below the plate, no grass or terrain, no drop shadow, no cast shadow, no glow, no sparkles, no dust, no extra icons, and no red heart vial.
+
+Own dry-run measurements (kitcut7 rev 2 on green key (0,255,0); cutter readings govern) [MEASURED]:
+- T1 pieces / debris / holes: 1 complete blank plate, 0 debris (0 px), 0 interior holes, no text, no Dread bar, no grass/floor, nothing from NEVER list.
+- T2 key ground (kitcut7 rev 2):
+  - Corner medians spread: 4.0 RGB (<= 4.0 pass)
+  - 16px frame p99 spread: 4.0 RGB (<= 12.0 pass); frame_max 20.0 RGB; mask_band 23 RGB
+  - Measured key: rgb(4, 249, 9) (dist 9.0 RGB from literal (0,255,0), in asked hue band, pass)
+  - Dry-run matte stats: solved 4,149 px, ambiguous 1 px, max_recompose_channel_error 4.0
+  - FLAGGED key-hue / dark-green outer-edge pixels on dry-run matte:
+    - 1 opaque (alpha>=250) valid_key_hue pixel at raw (137, 375), rgba [4,77,8,255], dist 1.0 px on left outer edge; 1,463 half-alpha valid_key_hue pixels.
+    - 4,454 opaque (alpha>=250) dark green-dominant pixels (G > max(R,B)+4, median RGB [2,38,0], max G-max(R,B)=69, all within dist <= 4.47 px on the outer dark rim outline against the #00FF00 key; 0 in gold rails or dark interior face). Flagged for cutter's native dark-key check.
+- T3 native painted extent & geometry:
+  - alpha>=128 bbox [137,259,2034,463] = 1898 x 205 px (both dimensions >= ordered 1809x159; aspect 9.2585 vs ordered 11.3774).
+  - Symmetric clipped 45-degree corners: left/right chamfers 63/63 px (top row 1 & bot row -1); flat vertical ends left 80 px, right 78 px.
+  - Matched domed gold end studs: left stud rel x=[53..89] (37 px wide), right stud rel x=[1807..1843] (37 px wide).
+- T4 straightness & lengthwise uniformity across full stretch run between studs (rel x=[99..1797], 1,698 px run; top gold rows [6..31], bot gold rows [169..189]):
+  - Top/bot edge straightness span: top 1 px, bot 0 px.
+  - Full stretch-run thirds dE: full 0.129, top_gold_band 0.111, top_rail_22pct 0.245, face 0.178, bot_gold_band 0.645, bot_rail_22pct 0.361 (all << 3.0).
+  - Full stretch-run six-slice dE: full 0.217, top_gold_band 0.223, face 0.298, bot_gold_band 1.157.
+  - Worst single-row thirds dE inside gold bevel bands: top_gold_band 0.910, bot_gold_band 1.869 (both < 3.0).
+  - Worst single-row six-slice dE inside gold bevel bands: top_gold_band 1.419, bot_gold_band 3.796 (flagged).
+  - Middle-70% thirds dE: full 0.106, top_rail 0.164, face 0.162, bot_rail 0.092.
+  - Plain dark face median RGB: [34, 30, 32].
+- T5/T6 margins & clearance:
+  - Canvas 2172 x 724 px
+  - Outer margins: left 137 px, right 137 px, top 259 px, bottom 260 px (all >= 48 px).
