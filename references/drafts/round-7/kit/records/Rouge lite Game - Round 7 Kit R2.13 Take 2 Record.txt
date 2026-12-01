@@ -1,0 +1,29 @@
+STATED R2.13 take 2. Project Planner lead proposal, not Brandon approval.
+STATED method: One changed-words redraw on T4: constant-value rail facets and a shorter ask.
+STATED exact words:
+Paint the blank dark iron section pill in image 1, a cut from a painted Dusk Knight game screen. Image 2 is the identical crop enlarged. Isolate only the pill. Remove the words, the rail beyond the end caps, and all screen scenery. This is a correction for uneven illumination along the top bronze rail: paint a compact short horizontal plaque, about 1000 by 280 pixels, with both ends complete and a plain uncluttered middle. Keep the characteristic angular clipped ends, one small domed bronze-gold rivet in the middle of each end cap, two in all; end geometry reaches less than six tenths of the height into the side. Narrow bronze-gold rail bevel, warm-matte dark iron face. The horizontal middle of each top and bottom bronze bevel is made of simple, precisely straight bands of solid metal colours, each uniform from left cap to right cap: one slim pale highlight, a steady bronze facet and a darker crisp outer lip. The brightness of each stripe does not change along the width; no alternating bright or dark sections, mottling, patina patches, rust, cracks, scratches, dents or pattern anywhere in the run. Dark face evenly painted, no writing. One complete opaque plate, at least 65 pixels of empty background on every side. Perfectly flat frontal scan view, top edge straight and parallel to bottom, no perspective. One exact flat solid digital chroma magenta #FF00FF / RGB 255,0,255 outside the whole silhouette, completely unlit; no glow, gradient, shadow, texture or floor. No letters, numbers, symbols, pictures, or separate items.
+MEASURED pass-in 1: section.pill.webp, 384x65, SHA-256 7875651ae5f88864ced2270648eee5f03cd9a70b3d812c508e3295e151c8b380.
+MEASURED pass-in 2: section.pill_3x-lanczos.png, 1152x195, SHA-256 f47bedd3193af453bf39b0bf4b3d96214b79be824786b37a3e8792ea1ef34797.
+STATED generate_image default, opaque, schema enum aspect 16:9; ask in words: short piece approx 1000×280, 65 px key. UNKNOWN model identity.
+MEASURED Dec 1 local clock: 00:32:01 MST to 00:32:23 MST. Zero failed calls.
+MEASURED returned PNG/RGB 2135x736; untouched SHA-256 57ee3cb2c01cbda343790e64f1e76b8af3d243591f55856e5768de1eda0085f1.
+T1 STATED PASS blank at native 200%; no title, words, icon, or separate side rail.
+T2 MEASURED PASS pick 184. Zero ground patches; spread 31 (RGB [14,31,15] from median [250,4,250]); drift left to cutter.
+T3 STATED PASS one iron pill, straight cut ends and exactly two rivets (one per cap); centres approx (183,360),(1949,360), diameter ~63 px/.216 H; cuts ~89 px/.306 H inside .6 H caps; rail band ~39 px/.134 H.
+T4 MEASURED PASS max CIE76 T/face/B=.2611/.0616/.2942; x[272,1862) central bands even without patches at native 200%.
+T5 STATED PASS scan-straight, no camera perspective; MEASURED top/bottom ≈0°, sides −.2797°/+.2397° including intentional cap cuts, 4.5/5.5 px fit residual.
+T6 MEASURED PASS 1940x291 at [97,215,2037,506), 2.425× paint height; margins ≥97 px.
+STATED choice/follow-up: Prefer t2; no new call before cutter's phone-size join read.
+MEASURED reproducer results:
+MEASURED file format/mode PNG/RGB
+MEASURED frame 2135x736, main bbox [97, 215, 2037, 506], piece 1940x291, scale 2.4250; margins 97,215,98,230; cap measure proxy 175 px
+MEASURED key >6 px: 995551 px; median [250.0, 4.0, 250.0], spread [14.0, 31.0, 15.0], max 31.0; exact #FF00FF 0; dev>0 861312 at [0, 0, 2135, 736]; dev>2 8053 at [0, 0, 2135, 736]; dev>10 411 at [0, 0, 2135, 736]
+MEASURED T2 pick 184 (>48 RGB, >2px from piece, outer canvas 2px ignored): largest joined patch 0 px at None; qualifying patches 0
+MEASURED T2 pick 184 (>48 RGB, >6px from piece, outer canvas 2px ignored): largest joined patch 0 px at None; qualifying patches 0
+MEASURED run T, y[221,247) x thirds [272, 802, 1332, 1862], CIE76 max 0.2611, means [[65.29, 10.42, 42.83], [65.22, 10.32, 42.75], [65.38, 10.21, 42.7]]
+MEASURED run face, y[256,465) x thirds [272, 802, 1332, 1862], CIE76 max 0.0616, means [[11.17, 0.33, 0.54], [11.14, 0.35, 0.56], [11.17, 0.31, 0.6]]
+MEASURED run B, y[474,500) x thirds [272, 802, 1332, 1862], CIE76 max 0.2942, means [[56.64, 12.93, 38.37], [56.71, 12.88, 38.4], [56.76, 13.12, 38.57]]
+MEASURED top tilt -0.0000 deg, fit max deviation 0.000 px, min-max 215,215
+MEASURED bottom tilt +0.0000 deg, fit max deviation 0.000 px, min-max 505,505
+MEASURED left tilt from vertical -0.2797 deg, fit max deviation 4.495 px
+MEASURED right tilt from vertical +0.2397 deg, fit max deviation 5.446 px

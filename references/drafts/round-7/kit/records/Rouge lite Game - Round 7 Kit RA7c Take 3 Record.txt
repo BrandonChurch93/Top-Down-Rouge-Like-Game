@@ -1,0 +1,12 @@
+RA7c take 3 (LDA-REDRAW-5), plate.notice: the method changed once, as the take rule says: an EDIT of t2 (the better take on LONG) thinning the rim at the same outer size. Call 3 of 4. Called 03:08:27 MT; written 03:09:18 MT.
+Hand-in: the t2 raw only (the input). The crops were handed in on t2.
+Raw: Rouge lite Game - Round 7 Kit RA7c Take 3 Raw - 2172x724.png, sha256 bdc7ef2c..., 1188480 B. 2172x724, as the edit kept the input's size.
+MEASURED (read12_v2.py 1053 87, proofs ok; green-channel profiles at x=500, 1086, 1600 top, x=500, 1086 bottom, y=362 left, in the shell log):
+- Plate 2088x210 at (42,256); bare key 42 px left and right, 256-258 above and below.
+- Rim: line about 6.3, gap about 1.5-2, hairline about 1.9 (a 1 px darker line inside it): rim about 11.5 px; read12_v2 rim depth 11-12 all sides. Corner cut 17-18 px along each side.
+- LONG at rim 12 (the higher reading): 2088 / 12 = 174 rims wide (needed 126): PASS. 210 / 12 = 17.5 rims high (needed 13.2): PASS.
+- T4 thirds dE76: top 1.07, bottom 1.07, left 1.62, right 1.18; face 0.0. Line 3.0: PASS. Face luma 26.8, std 0.55. T5 0.01-0.10 deg. Ground p99 spread 2, no patch.
+- T6: 2088/1053 = 1.98x, 210/109 = 1.93x.
+Faults written (seen and MEASURED): the gap is now narrow (about 1.5-2 px, against P4's 5 next to a line of 8): the three parts keep their order but not P4's shares; at the widest use (0.50x) the gap is under 1 px and may close up. The hairline's corner cuts are a little larger than the line's (seen at the ends).
+Name: t3 for LONG (the only take that meets it); t2 is the better take on the rim's shares. Stop here, as the take rule says. 3 of 4 calls used.
+Stamps: stamp.py not run; no candidate changed.

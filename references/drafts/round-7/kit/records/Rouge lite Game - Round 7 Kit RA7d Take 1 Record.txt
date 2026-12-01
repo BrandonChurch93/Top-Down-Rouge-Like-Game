@@ -1,0 +1,17 @@
+LDA-REDRAW-4  RA7d plate.notice.stud (one small FLAT gold stud alone)  take 1        look_developer_a
+Clock (MT, read): call sent 02:29:52; returned, renamed 02:30:28; record written 02:31:07.
+Failed calls: 0. Calls used on RA7d: 1 of 4.
+Where painted: ALONE in a 1:1 picture (the brief's first choice). My RA7c t1 raw was handed in as the gold to match.
+Generator: generate_image, 1:1, opaque, key magenta. Returned 1254x1254.
+Handed in: (1) crops_p4/plate.notice.r6.found.webp 778x96 sha256 efa2d3b4...42b. (2) hand/plate.notice.stud_x24_lanczos.png 624x576 sha256 a7afef26b2fc1fb4e7f6298fe07bae55b4b90a72bd3361261a982492b4b80b31 (the crop's left stud, crop box x 10-36, y 36-60, Lanczos x24); (1) and (2) show the same stud. (3) RA7c_t1 raw, sha 2f3c1455...
+Raw: "Rouge lite Game - Round 7 Kit RA7d Take 1 Raw - 1254x1254.png" 1,201,585 B
+     sha256 79fdd15058d5cc9141973504ad487c72a66810a042f96e572debb7e7d6c8b25c
+Read: read_fx.py v2 plain (read/stdout.txt) + one-off read/disc_read.py (read/disc_read.json; its proof is a drawn circle, which passes, and a 0.8 ellipse, which fails). View: read/RA7d_t1_disc_at_9px_x10.png (the box squeezed to 9 px with Lanczos on the RA7c face colour; the key is not removed, so the magenta corners are the box; diagnostic only).
+
+Piece (MEASURED): 1, 497x504 at (377,375). w/h 0.986 (proof gate 0.03: PASS), radius 248.9. Bare key 377/380/375/375: PASS.
+T1/T3 flat: face (inside 0.8 r) (184.8,154.9,86.0), luma std 0.69, px dev > 25: 0. The upper-left and lower-right halves are the same, (185.0,155.3,86.3) against (184.6,154.5,85.7): no dome and no highlight. A darker edge ring about 22 px of luma about 79, inside a 1-2 px lighter outer edge. Asked: flat disc with a thin darker edge, as the crop: PASS.
+Colour: face (184.8,154.9,86.0); the crop stud centre (168.8,142.4,85.9) and its edge (47-52,36-41,8-10), so the take is a touch brighter. The RA7c rim line is about (203,163,80).
+T2: PASS. Note1 patches none, p999 8. T4: n/a (no run); the face is even.
+T5: n/a (round). T6: 497 px across >= 320 (the ask) and >= 13.5 (1.5 x 9): PASS.
+At 9 px (view, by eye): a round gold disc with a darker edge, clean.
+Named: t1.

@@ -1,0 +1,12 @@
+Code: R1.2c (card.frame.dark cure, Take 2 of 4; Take 1 kept in workspace)
+Raw file: R1.2c_t2_raw.png (1,277,732 B, sha256 044808b59d079f34f651bbbebec7169d6a755e08737b4e6331f2489dccd9eaca)
+Canvas: 1838 x 856 px, key magenta (#FF00FF), hollow
+Piece bbox: [69, 99, 1769, 756], size 1701 x 658 px (ask ~1700 x 660; margins L 69 / T 99 / R 68 / B 99 >= 40)
+Band thickness (MEASURED): top 21.0 px, bot 21.0 px, left 22.0 px, right 22.0 px; overall median 21.5 px, max rail 22.0 px (<= 23 px)
+Corners: ~44 px 45-deg chamfered corners with 1 domed gold rivet each; no gold inner line; 4 plain rails
+LONG (MEASURED): 79.12 bands wide x 30.60 bands high by 21.5 px overall band median (77.32 x 29.91 by 22.0 px max rail) — passes ask >= 73 bands wide and >= 28.5 bands high
+T1/T2: 1 piece, 0 debris px, 0 hole fg px, ground median [251, 11, 250], far inner max diff 8.0, p99 3.0, 0 Note-1 patches (>=25 px, >48)
+T4 rail uniformity (MEASURED, 48 px corner inset): thirds dE top 0.186, bot 0.411, left 1.240, right 1.355; 6-slice dE top 1.704, bot 1.655, left 1.645, right 2.487
+Corner-to-rail join (MEASURED, 24 px ends vs mid): top L-vs-R 0.913 dE (2.38/2.11 vs mid), bot L-vs-R 0.797 dE (0.90/1.07 vs mid), left 2.42/2.09 vs mid, right 3.30/2.15 vs mid (engraved corner seam lines removed in Take 2)
+T5 straightness (MEASURED): all 4 outer edges 0.0000 deg tilt, 0 px span, 0.0 px kink
+T6 phone scale (1083 x 420 px, 15 px band): 1.57x wide, 1.57x high (>= 1.5x)

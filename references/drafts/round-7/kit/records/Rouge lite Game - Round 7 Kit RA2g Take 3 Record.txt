@@ -1,0 +1,138 @@
+STATED RA2g take 3; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 02:30:30 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 02:30:50 MST 2026
+STATED generate_image, default model not overridden, opaque. Aspect enum 16:9 because 3:1 not exposed; requested composition 3:1 in words, plate about 1800x300 px unless prompt says otherwise. UNKNOWN provider model name.
+MEASURED Returned 2172x724, 1220997 bytes.
+STATED Attached original crop first (a cut from a painted game screen), then the same crop enlarged to 300% by Lanczos, not a second style.
+STATED Localized edit with previous raw RA2g-t2.png as first input, then the crop pair.
+MEASURED Files (SHA-256):
+df557bd5223078b2e377bcf82ced3959db40123512d83cbe4f19c3003dc27c8e  Rouge lite Game - Round 7 Kit RA2g Take 3 Raw - 2172x724.png
+fd7bbe92bed6dc1d2a3e2be67e75af1ca8183aa462844794cfba074d4298a1c7  plate_read.py
+35fdc1c609066df3ec0fd1001fd4424e3c154432bad78110be215a16d408a3d4  RA2g-t2.png
+fea5c1310802238b15bf0ab20854086e5735d298e8999a1ca33706b7d45c71b3  button.tool.gold.webp
+2bc121f08ff3fc960bb0c33b7e0a9cab80319b0c3779a4cbd9e5f60332147c48  button.tool.gold-L3.png
+STATED Exact words sent:
+Edit image 1, the existing blank gold button on magenta. Change ONLY its vertical size: keep its current left and right extremities and its exact horizontal center, move the top edge up 54 pixels and the bottom edge down 54 pixels to make the rectangle about 329 px high in this 2172x724 image. Do not zoom the entire frame; leave its original width approximately 2056 pixels. Retain the same short clipping on the corners and the existing double bevel profile and thickness, and keep each rail a perfectly continuous horizontal stripe from cap to cap with no center ornament, no patch and no seam. Reflow the existing smooth gold face across the enlarged vertical area, with the same warm midline, slight darkening toward the rails, and a constant tone horizontally at each y. Do not add any mark, stud, symbol, word, numeral, shadow, floor, texture, sparkle or glow. Entire outside remains solid flat opaque #FF00FF. Images 2 and 3 show the original cut from a painted game screen and the same cut enlarged, as color and bevel reference only. Keep the existing long button design from image 1.
+
+STATED T1 PASS: one blank gold plate; no word, icon, numeral or extra art.
+MEASURED T2 PASS in sampled key: exterior median RGB (251,10,250), max channel drift 32, no qualifying connected patch.
+STATED T3 PASS: pale outer bevel, dark inner bevel, four clipped corners, no rivets; smooth face fall from bright center y toward both rails. MEASURED nominal ends 124 px each (0.4 × 310 px).
+MEASURED T4 PASS by thirds: top rail 0.482426066921606, face 0.24947873635527149, bottom rail 0.5683282854118946 CIE76. STATED no visible middle ornament or rail seam at 200%.
+MEASURED T5 PASS: top y=206–207, bottom y=515; top fit -0.0005235692513859693 degrees. STATED no visible tilt or perspective.
+MEASURED T6 PASS: 2058x310 px and 56 px min margin. Run 1810 px or 5.838709677419355 heights, exceeds 4.25 heights even if full use width is conservatively applied to run; height above 288 px minimum.
+STATED t1 lacked long-use width, t2 lacked minimum height. t3 changed method to an edit of t2 focused on increasing height while holding rail construction; preferred maker take, not approval.
+
+MEASURED Machine output; coordinates are native and half-open except extrema (inclusive).
+{
+  "width": 2172,
+  "height": 724,
+  "box": [
+    58,
+    206,
+    2116,
+    516
+  ],
+  "part_width": 2058,
+  "part_height": 310,
+  "margin": 56,
+  "ground_median": [
+    251.0,
+    10.0,
+    250.0
+  ],
+  "spread": 32.0,
+  "patches": [],
+  "run": [
+    182,
+    1992
+  ],
+  "run_over_height": 5.838709677419355,
+  "tilt_top_deg": -0.0005235692513859693,
+  "tilt_bottom_deg": -1.7383775399993752E-14,
+  "rail_top_extrema": [
+    206,
+    207
+  ],
+  "rail_bottom_extrema": [
+    515,
+    515
+  ],
+  "bands": {
+    "top_rail": {
+      "y": [
+        208,
+        230
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          66.94593561599288,
+          3.7544422038208887,
+          52.754123751378565
+        ],
+        [
+          66.77932700546656,
+          3.859321172454229,
+          52.60629276416307
+        ],
+        [
+          66.75109741108069,
+          3.9164609182587102,
+          53.084490473793366
+        ]
+      ],
+      "max_CIE76": 0.482426066921606
+    },
+    "face": {
+      "y": [
+        230,
+        493
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          75.36243142008247,
+          15.697254475798687,
+          75.0895373179353
+        ],
+        [
+          75.3967476232359,
+          15.597184317975312,
+          75.10969603175978
+        ],
+        [
+          75.26621688062743,
+          15.806702930595447,
+          75.07359456235426
+        ]
+      ],
+      "max_CIE76": 0.24947873635527149
+    },
+    "bottom_rail": {
+      "y": [
+        493,
+        514
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          53.68768781364527,
+          15.992251727422646,
+          48.35392684362061
+        ],
+        [
+          53.92005328051962,
+          16.01599071541396,
+          48.495328335196405
+        ],
+        [
+          53.53480116678982,
+          16.260338651083234,
+          48.1564007098837
+        ]
+      ],
+      "max_CIE76": 0.5683282854118946
+    }
+  },
+  "local_diagnostic": {}
+}

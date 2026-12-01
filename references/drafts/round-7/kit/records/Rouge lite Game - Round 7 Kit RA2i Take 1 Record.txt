@@ -1,0 +1,136 @@
+STATED RA2i take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 02:31:13 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 02:31:35 MST 2026
+STATED generate_image, default model not overridden, opaque. Aspect enum 16:9 because 3:1 not exposed; requested composition 3:1 in words, plate about 1800x300 px unless prompt says otherwise. UNKNOWN provider model name.
+MEASURED Returned 2172x724, 1168284 bytes.
+STATED Attached original crop first (a cut from a painted game screen), then the same crop enlarged to 300% by Lanczos, not a second style.
+MEASURED Files (SHA-256):
+ad99d88a66b147221693bb596cf5d9a7d8e9b651b96826eb229e667a2f02f3d2  Rouge lite Game - Round 7 Kit RA2i Take 1 Raw - 2172x724.png
+fd7bbe92bed6dc1d2a3e2be67e75af1ca8183aa462844794cfba074d4298a1c7  plate_read.py
+b3fc8f50702abe10292d76a6dd19a85665ef607812062dc55ed549d190b5a6b1  button.tool.iron.webp
+d2c335272b4fd6c52067e1bb97de88d9eb33757c5af573f99d69d1d063264920  button.tool.iron-L3.png
+STATED Exact words sent:
+Paint exactly one long blank IRON tool-button plate. Image 1 is a cut from a painted fantasy game screen and image 2 is the same cut enlarged, not a second style. Extract only its blackened warm-charcoal iron face, pale silvery steel bevel rim with narrow dark inner seat, and four clipped forty-five-degree corners. Keep the face near black, smooth and even with no grain, no wear, no lighter oval. Do not copy the skip triangles, the word Skip, the experience points, or any writing, sign or other artwork. No rivets anywhere, no ornament at either end or at mid-span. The upper and lower rails must each have a perfectly straight, uninterrupted, identical profile across the entire long middle section: uniform pale steel bands without seams, glint, spot, scratch, small diamond, notch, lights or stain even at the exact center of the button. Soft shading across the thickness of the bevel only. Long horizontal plate about 1800 px wide by 300 px high, approximately 120 px per intact cap and a plain run of about 1560 px, a very wide 3:1 composition. Leave 60 pixels or more clear on all sides. Flat front view like a scan, perfectly level, no tilt or perspective. All ground single flat opaque #FF00FF magenta; no floor, cast shadow, glow, frame or other art.
+
+STATED T1 PASS: one blank iron plate; no word, icon, numeral or extra art.
+MEASURED T2 PASS in sampled key: exterior median RGB (250,4,250), max channel drift 33, no qualifying connected patch.
+STATED T3 PASS: pale steel bevel, dark warm-charcoal face, four clipped corners, no rivets. MEASURED nominal ends 141 px each (ceiling of 0.4 × 352 px = 140.8 px).
+MEASURED T4 PASS by thirds: top rail 0.10094860511059019, face 0.1312760948394527, bottom rail 0.11529183276665322 CIE76. STATED no visible middle ornament or rail seam at 200%.
+MEASURED T5 PASS: rails constant y=185 and y=536 along nominal run, no measurable slope; STATED no perspective.
+MEASURED T6 PASS: 2039x352 px and 66 px min margin. Run 1757 px or 4.9914772727272725 heights, exceeds 4.25 heights; height above 288 px minimum.
+STATED No preceding failed call. Preferred maker take, not approval.
+
+MEASURED Machine output; coordinates are native and half-open except extrema (inclusive).
+{
+  "width": 2172,
+  "height": 724,
+  "box": [
+    67,
+    185,
+    2106,
+    537
+  ],
+  "part_width": 2039,
+  "part_height": 352,
+  "margin": 66,
+  "ground_median": [
+    250.0,
+    4.0,
+    250.0
+  ],
+  "spread": 33.0,
+  "patches": [],
+  "run": [
+    208,
+    1965
+  ],
+  "run_over_height": 4.9914772727272725,
+  "tilt_top_deg": 6.0507852829983174E-15,
+  "tilt_bottom_deg": 8.427686108065483E-15,
+  "rail_top_extrema": [
+    185,
+    185
+  ],
+  "rail_bottom_extrema": [
+    536,
+    536
+  ],
+  "bands": {
+    "top_rail": {
+      "y": [
+        187,
+        216
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          69.52210463541404,
+          2.709090618087042,
+          5.3224420294658685
+        ],
+        [
+          69.56673156011433,
+          2.728246296064941,
+          5.287179420393963
+        ],
+        [
+          69.47054389081761,
+          2.757604375693072,
+          5.2959347793007145
+        ]
+      ],
+      "max_CIE76": 0.10094860511059019
+    },
+    "face": {
+      "y": [
+        216,
+        507
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          11.384061231715947,
+          1.523736484079832,
+          2.8266000164590577
+        ],
+        [
+          11.3421476614779,
+          1.5434771942466852,
+          2.804940060883595
+        ],
+        [
+          11.467471783757345,
+          1.5177676951866808,
+          2.8343730204573023
+        ]
+      ],
+      "max_CIE76": 0.1312760948394527
+    },
+    "bottom_rail": {
+      "y": [
+        507,
+        535
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          58.31017059179794,
+          3.8529447404283643,
+          6.573386796330622
+        ],
+        [
+          58.27000374373087,
+          3.866973576150184,
+          6.557823975441354
+        ],
+        [
+          58.2031926363859,
+          3.895926941937592,
+          6.574060674638116
+        ]
+      ],
+      "max_CIE76": 0.11529183276665322
+    }
+  },
+  "local_diagnostic": {}
+}

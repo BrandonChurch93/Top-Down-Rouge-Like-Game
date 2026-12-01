@@ -1,0 +1,16 @@
+RA7b (plate.lesson.stud) Take 1
+Time: 2026-12-01 02:34 MST (TZ=America/Boise date)
+Placement choice (asked by brief): painted in a 1:1 picture of its own (separate from RA7a), with RA7a_t1_raw.png handed in as the gold to match [STATED].
+Model: default image-generation model (model unset), aspect_ratio=1:1, background=opaque [STATED]
+References handed in (4):
+1. RA7a_t1_raw.png (RA7a lesson plate gold to match)
+2. zoom_left_plate.notice.r6.lesson.png (4x crop of lesson plate stud)
+3. zoom_left_bar.hint.png (4x crop of bar.hint stud)
+4. zoom_left_plate.notice.r5.png (4x crop of Round 5 lesson stud)
+MEASURED on untouched RA7b_t1_raw.png (sha256 e01674575a38d929b741bf5404f4337d2c61a379ee2a47f8d0ea896eb229dd3a, 1,431,533 B):
+- Canvas: 1254 x 1254 (1:1)
+- Piece: 1 piece, 0 debris, bbox [268,262,977,980] = 710 x 719 px (>= 320 px asked, aspect 0.9875, fill ratio vs ellipse 0.9914)
+- Margins: L 268, T 262, R 276, B 273 (min 262 >= 40 px)
+- Highlight peak: upper-left at relative (0.363, 0.267)
+- T2 ground: median RGB [251,4,250], far inner max diff 3.0, 0 Note-1 patches >= 25 px > 48
+- Visual check: clean round domed antique-gold stud with thin dark recessed seat ring, zero cast shadow or glow outside seat ring, reads clearly as a raised domed stud at 18 px on dark lesson face.

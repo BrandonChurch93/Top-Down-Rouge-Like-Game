@@ -71,3 +71,50 @@ File names: `<part id>.<piece>.png`, the form of pick 67 (KIT-PARTS.md line 364)
 Counts, revision 3: the 86 revision 2 pieces as above (passed 41, fault 31, not judged 14), plus 13 redraw pieces not judged. Root's count, not an approval.
 
 A status is not an approval. Only Brandon approves a look.
+
+## Revision 4: the second redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-7) for root. As in revision 3, the pieces land beside the revision 2 parts under `references/kit/parts/redraw/` and replace nothing (pick 189). Revision 3's rows stand as written, except one: `card.frame.default.frame.png` (R1.1 take 3), whose picture is unchanged and whose words now read: "laid with a mirrored run a join showed at 311.3 x 126 pt (blind reading JR3b); laid under pick 221, the whole frame scaled 378/374 so that both posts are 315 px with no mirror or repeat, it was read without a join at 311.3 x 126 and 311.3 x 118 pt (blind reading JR4); not judged".
+
+28 redraw pieces, all `not judged`, none `passed`, none `fault`. Each carries the line "cap join: read by eye, not by dE". Each painted piece read blind carries "read blind without a join (root, PAB-REDRAW-7)"; the two fixed pieces of the fifth list carry "a fixed piece of the fifth list, no run to read (root, PAB-REDRAW-7)". Each also carries: "painted on Project Planner's redraw order of Nov 30; not approved by Brandon".
+
+Two pictures of one piece land side by side where root asked it: icon.crown takes 1, 2 and 4 (none marked as chosen), and the seal's star in two readings, RA5 take 1 (red wax) and RA5b take 1 (pale cream), neither marked as chosen: Project Planner rules which is used. header.plate lands take 3 under pick 227; take 2 is kept and not landed.
+
+File names: `<part id>.<piece>.png` (pick 67). The four priority 2 pieces keep the cutter's names. Where revision 2 has the part, its piece name is used (button.small.gold.normal, badge.iron, timer.flourish.flourish, card.frame.dark.frame, ...). Where a part lands twice its piece name carries the take or the reading (icon.crown.crown_t1, seal.star_wax). The rest are painter_ab's names for root to confirm.
+
+Held out of this landing: slot R1.14 take 3 and the Pause box R3.2h take 2 (each waits for Project Planner's word on the HUD's rim); plate.note RT12 (take to be named: root names take 2 or take 3 when the cutter's line and corner readings are in); the riveted pill R1.10c take 1 (not yet read blind); card.frame.evolved R1.4c take 2 (a join showed in the blind reading); every code whose last take has a measured fault.
+
+| file | take | slices (from each side) | status |
+|---|---|---|---|
+| `redraw/section.pill.pill.png` | R2.13 take 2 | left 52 right 52 | not judged |
+| `redraw/plate.wallet.plate.png` | R2.9 take 2 | left 54 right 54 | not judged |
+| `redraw/button.gold.normal.png` | R2.1 take 2 | left 90 right 90 | not judged |
+| `redraw/button.warn.normal.png` | R2.6 take 2 | left 38 right 38 | not judged |
+| `redraw/button.small.gold.normal.png` | RA2g take 3 | rail T caps 110/110 paint px rail B caps 110/110 paint px | not judged |
+| `redraw/button.small.iron.normal.png` | RA2i take 1 | rail T caps 96/96 paint px rail B caps 96/96 paint px | not judged |
+| `redraw/badge.iron.png` | RA3d take 1 | rail T caps 50/50 paint px rail B caps 50/50 paint px | not judged |
+| `redraw/badge.gold.png` | RA3g take 3 | rail T caps 44/86 paint px rail B caps 44/86 paint px | not judged |
+| `redraw/strip.parchment.strip.png` | RA8 take 1 | rail T caps 210/37 paint px rail B caps 210/37 paint px | not judged |
+| `redraw/pennant.victory.pennant.png` | RA6 take 1 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/timer.flourish.flourish.png` | RA12 take 3 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/plate.lesson.stud.png` | RA7b take 1 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/plate.notice.stud.png` | RA7d take 1 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/icon.crown.crown_t1.png` | RA9 take 1 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/icon.crown.crown_t2.png` | RA9 take 2 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/icon.crown.crown_t4.png` | RA9 take 4 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/seal.star_wax.png` | RA5 take 1 | none: a fixed piece (SLICES.tsv has a header and no rail) | not judged |
+| `redraw/seal.star.pale.png` | RA5b take 1 | none: a fixed piece | not judged |
+| `redraw/plate.level.plate.png` | RT1 take 2 | left 35 right 35 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/pill.dark.plain.png` | RT3 take 1 | left 44 right 165 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/button.iron.normal.png` | R2.2c take 2 | left 129 right 129 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/button.dock.normal.png` | R2.5c take 1 | left 155 right 120 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/header.plate.plate.png` | R2.10c take 3 | left 120 right 120 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/plate.notice.frame.png` | RA7c take 3 | L 118 T 14 R 119 B 15 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/card.frame.dark.frame.png` | R1.2c take 2 | L 30 T 30 R 31 B 30 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/card.frame.gold.frame.png` | R1.3c take 1 | L 39 T 38 R 39 B 37 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/link.chain.link.png` | RT7 take 2 | none: a fixed piece | not judged |
+| `redraw/base.knight.base.png` | RT9 take 1 | none: a fixed piece | not judged |
+
+Counts, revision 4: the 86 revision 2 pieces as in revision 2 (passed 41, fault 31, not judged 14), plus 13 redraw pieces of revision 3 and 28 of revision 4, all not judged. Root's count, not an approval.
+
+A status is not an approval. Only Brandon approves a look.

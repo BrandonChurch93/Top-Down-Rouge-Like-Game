@@ -1,0 +1,5 @@
+Edit image 1. It is a long dark plate with a thin gold rim on flat magenta.
+
+Change ONLY the rim: make it about HALF as thick. Keep its three parts: an outer pale gold line about 5 pixels wide, then a dark gap about 3 pixels, then a thin darker gold hairline about 2 pixels on the inside: about 10 pixels in all, where it is now about 19. The rim grows thinner INWARD: the plate's outer edge stays exactly where it is, the same length and the same height. The face grows to fill the space the rim gave up, in the same flat near-black warm brown. The small 45 degree corner cuts stay the same size, with the line, gap and hairline following them.
+
+Keep everything else exactly as it is: the same plate, the same place, the same outer size, the same flat even face with nothing on it, the same gold colours, each part one tone and one thickness all the way round. The same flat pure magenta #FF00FF background out to every edge, with nothing on it. No glow, no shadow, no gradient, no texture, no words, no studs, no marks.

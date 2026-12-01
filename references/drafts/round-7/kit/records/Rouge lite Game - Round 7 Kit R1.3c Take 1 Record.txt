@@ -1,0 +1,17 @@
+Code: R1.3c (card.frame.gold cure, Take 1 of 4)
+Raw file: R1.3c_t1_raw.png (1,237,224 B, sha256 05da9d1f03440fc32350d96fdc7cdef69092b61002a1d96bb73c86f4599c0623)
+Canvas: 1838 x 856 px, key magenta (#FF00FF), hollow, no outer glow
+Piece bbox: [68, 47, 1770, 806], size 1703 x 760 px (ask ~1700 x 760; margins L 68 / T 47 / R 67 / B 49 >= 40)
+Band thickness (MEASURED): top 30.0 / bot 30.0 / left 31.0 / right 31.0 px; overall med 30.5 px, max rail 31.0 px (<= 32 px)
+Corners: ~54 px 45-deg chamfered corners with 1 domed gold rivet each; 4 plain straight rails; zero outer glow
+LONG (MEASURED): 55.84 bands wide x 24.92 bands high by 30.5 px overall med (54.94 x 24.52 by 31.0 px max rail) — passes ask >= 52.5 bands wide and >= 23.5 bands high
+Nick/speck scan (MEASURED along full rail centers): top min 161.4 vs med 164.5 (std 3.35), bot min 154.1 vs med 157.8 (std 2.50), left min 153.2 vs med 163.6 (std 5.57), right min 154.1 vs med 164.7 (std 5.96); 0 drops > 25 luminance on all 4 rails
+T1/T2: 1 piece, 0 debris px, 0 hole fg px, ground median [251, 4, 250], far inner max diff 4.0, p99 2.0, 0 Note-1 patches (>=25 px, >48)
+T4 rail uniformity (MEASURED, 58 px corner inset): thirds dE top 0.553, bot 0.344, left 2.923, right 2.300; 6-slice dE top 2.187, bot 1.930, left 4.715, right 3.896
+Corner-to-rail join step dE (MEASURED, 24 px ends vs mid): top 1.77/1.23, bot 2.57/1.95, left 1.44/1.80, right 2.61/2.13
+T5 straightness (MEASURED): bot/left/right outer 0.0000 deg tilt / 0 px span; top outer 0.0088 deg / 1 px span
+T6 phone scale vs 1083 x 480 px (21 px band): 1.57x wide, 1.58x high (>= 1.5x)
+
+Words sent (prompt):
+Hand-painted dark fantasy RPG game UI gold card frame, orthographic straight-on flat view, rendered on a completely uniform pure flat solid #FF00FF magenta background both outside the frame and inside its completely hollow center. Image 1 is the exact pixel-locked geometry template: preserve its exact 1838x856 canvas dimensions, exact 1700x760 outer frame silhouette, exact 29-30 px slim gold rail band thickness (do NOT thicken the rails), exact 45-degree chamfered corners, exact single smooth round domed gold rivet inside each of the four corners, and pure flat #FF00FF magenta margins and hollow interior with zero bleed. Image 2 is the painted material and color reference for the rich luminous burnished gold bevelled metal and domed gold corner rivets (ignore the fire icon, text, dark interior, and outer glow in Image 2). Paint ONLY the hollow gold frame with a crisp dark-brown outer outline and inner outline directly against pure flat #FF00FF magenta — STRICT: ZERO outer glow, ZERO yellow halo, ZERO bloom, and ZERO drop shadow on the magenta ground. CRITICAL UNIFORMITY AND CLEANLINESS: (1) all four straight rails (top, bottom, left, right) are completely pristine, smooth, plain, and straight between the four corners — ZERO nicks, ZERO specks, ZERO notches, ZERO dark dots, ZERO dents, ZERO scratches, and ZERO weathering blotches anywhere on any rail; (2) paint the burnished gold bevel continuously and seamlessly from corner to corner with ZERO engraved dark seam line and ZERO tone step or cast shadow where each corner meets its rail, keeping identical brightness and warm gold tone at both ends and the middle of every rail. Nothing inside the completely empty hollow magenta center.
+Images supplied: [r7/LDB_REDRAW_5/refs/R1.3c_template.png, r7/LDB_REDRAW_5/refs/card.frame.gold.png]

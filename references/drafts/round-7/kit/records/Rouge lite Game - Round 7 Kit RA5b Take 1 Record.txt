@@ -1,0 +1,11 @@
+RA5b take 1 (LDA-REDRAW-5), the pale cream star, by EDIT of RA5 t1 raw. One edit; a second reading, not a retake. Called 03:02:44 MT; written 03:03:57 MT.
+Hand-in: RA5 t1 raw (1254x1254, the input), crops_p5/seal.webp, crops_p5/hud.strip.webp.
+Raw: Rouge lite Game - Round 7 Kit RA5b Take 1 Raw - 1254x1254.png, sha256 8f512775...2874, 1387429 B. Key green #00FF00, bg mean (3,248,6), std about 1.5 (MEASURED).
+MEASURED (star_read.py, same proof: 8 and 6 tips found):
+- 8 tips; tip angles the same as RA5 t1 to the degree; short/long 0.876 (RA5 t1 0.876); long spread 25.6 px both.
+- Bbox 992x1039 (RA5 t1 993x1039); shape overlap with RA5 t1 IoU 0.993. Bare key 105 to 132 px to every edge.
+- Colour: mean RGB (230.5,204.4,164.7), lit top 5% (254,247,231); light upper left: luma UL 209.9 vs LR 190.0. Red pixels in the star (R-G > 70): 0.
+- Crop's lit star centre was (250.9,168.4,154.3), a pink-cream; this is a warmer ivory cream with no pink. STATED: the brief says pale cream; I worded it ivory cream.
+- 37 px: read/RA5b_t1_star_37px.png and read/RA5b_t1_on_wax_37px.png (keyed onto wax red): eight points read, the four long ones plain (seen).
+Fault: none found by me. Both readings (RA5 t1 red wax, RA5b t1 pale cream) go to Project Planner; only Brandon approves a look.
+Stamps: stamp.py not run; no candidate changed.

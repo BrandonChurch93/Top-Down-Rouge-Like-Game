@@ -1616,7 +1616,7 @@
    }
   }
  },
- "revision": "3 (PAB53, prepared for root, not landed). Revision 2 (PAB32/PAB33) rows are kept as they were; revision 3 adds the block \"redraw_parts\" only: the first redraw landing under references/kit/parts/redraw/ (root's working pick 189: beside the revision 2 parts, replacing nothing). Revision 1 is in git at d88b942.",
+ "revision": "4 (PAB-REDRAW-7, prepared for root, not landed). Revision 3 (the first redraw landing) is kept; revision 4 adds 28 pieces to \"redraw_parts\" (the second redraw landing under references/kit/parts/redraw/, beside the revision 2 parts, replacing nothing: pick 189) and brings one row up to date, card.frame.default frame (R1.1 take 3), picture unchanged.",
  "redraw_parts": {
   "card.frame.default": {
    "frame": {
@@ -1634,7 +1634,7 @@
     "filed_size": "1075x374",
     "measured_on_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
     "measured_on_size": "1075x374",
-    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+    "note": "cap join: read by eye, not by dE; laid with a mirrored run a join showed at 311.3 x 126 pt (blind reading JR3b); laid under pick 221, the whole frame scaled 378/374 so that both posts are 315 px with no mirror or repeat, it was read without a join at 311.3 x 126 and 311.3 x 118 pt (blind reading JR4); not judged; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
    }
   },
   "tab": {
@@ -1726,6 +1726,23 @@
     "measured_on_sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
     "measured_on_size": "302x90",
     "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "plain": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 44 right 165 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "5.2917",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RT3_t1_cut/MEASURED.json (sha256 ec36fb21295baf03d41e989919563214b808592dc7bed511f6898ba67d7172bf)",
+    "file": "redraw/pill.dark.plain.png",
+    "filed_sha256": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+    "filed_size": "381x72",
+    "measured_on_sha256": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+    "measured_on_size": "381x72",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); the plain state of pill.dark, made by edit of R1.10c take 1 (pick 220); the riveted state R1.10c take 1 is held out of this landing; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
    }
   },
   "pill.pale": {
@@ -1802,6 +1819,40 @@
     "measured_on_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
     "measured_on_size": "240x240",
     "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "star_wax": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "0.9583",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA5_t1_cut/MEASURED.json (sha256 9009489db6b98d1d22b9f31a726c9e0f1b4b6f8162c1a96f46e4bbed2929c684)",
+    "file": "redraw/seal.star_wax.png",
+    "filed_sha256": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
+    "filed_size": "115x120",
+    "measured_on_sha256": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
+    "measured_on_size": "115x120",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); the seal's star, reading 1 of 2 (red wax, lit facets); both land, neither is marked as chosen; Project Planner rules which is used; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "star.pale": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "0.9583",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA5b_t1_cut/MEASURED.json (sha256 4f4f859a8e5cb27aa80576a82776d3fd667ab5f880a99a6ae8a2fa9ef3c21c08)",
+    "file": "redraw/seal.star.pale.png",
+    "filed_sha256": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
+    "filed_size": "115x120",
+    "measured_on_sha256": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
+    "measured_on_size": "115x120",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); the seal's star, reading 2 of 2 (pale cream); both land, neither is marked as chosen; Project Planner rules which is used; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
    }
   },
   "card.frame.cosmetic": {
@@ -1855,6 +1906,473 @@
     "measured_on_sha256": "75743825cf37eef808b2c6885bc6fb52e29dbdc9a8623838f3f9042b734f2096",
     "measured_on_size": "183x183",
     "note": "cap join: read by eye, not by dE; blind join reading JR1b: no seat of three saw a join or a mark at the sizes laid; scaled from the bought frame on Project Planner's redraw order of Nov 30 (a bought frame, not painted); not approved by Brandon."
+   }
+  },
+  "section.pill": {
+   "pill": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 52 right 52",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "6.6667",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 108-109 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/section.pill.pill.png",
+    "filed_sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+    "filed_size": "800x120",
+    "measured_on_sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+    "measured_on_size": "800x120",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "plate.wallet": {
+   "plate": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 54 right 54",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.7500",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 104-105 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/plate.wallet.plate.png",
+    "filed_sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
+    "filed_size": "585x156",
+    "measured_on_sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
+    "measured_on_size": "585x156",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.gold": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 90 right 90",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.8067",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 82-83 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/button.gold.normal.png",
+    "filed_sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "filed_size": "842x300",
+    "measured_on_sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "measured_on_size": "842x300",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.warn": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 38 right 38",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.5833",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 100-101 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/button.warn.normal.png",
+    "filed_sha256": "472e6cf413062702a265b83f957dc23f78b8d8de97eb684dbbf4b849dae41437",
+    "filed_size": "731x204",
+    "measured_on_sha256": "472e6cf413062702a265b83f957dc23f78b8d8de97eb684dbbf4b849dae41437",
+    "measured_on_size": "731x204",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.small.gold": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "rail T caps 110/110 paint px rail B caps 110/110 paint px",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "6.6562",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA2g_t3_cut/SLICES.tsv (sha256 aa1458b57c727b25edac7c8514d3108742973cff543731896e0c470a3f572774)",
+    "file": "redraw/button.small.gold.normal.png",
+    "filed_sha256": "be0b1f2b9ee3d2b7f773e2397c964b5592a17ff7dd38506b2d07e486cff88ef3",
+    "filed_size": "1278x192",
+    "measured_on_sha256": "be0b1f2b9ee3d2b7f773e2397c964b5592a17ff7dd38506b2d07e486cff88ef3",
+    "measured_on_size": "1278x192",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.small.iron": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "rail T caps 96/96 paint px rail B caps 96/96 paint px",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "5.8073",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA2i_t1_cut/SLICES.tsv (sha256 54d7b5dad9b7e997d6042fd3802866ad9cbb020982464207482bc9f8df9e6ab0)",
+    "file": "redraw/button.small.iron.normal.png",
+    "filed_sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+    "filed_size": "1115x192",
+    "measured_on_sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+    "measured_on_size": "1115x192",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "badge": {
+   "iron": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "rail T caps 50/50 paint px rail B caps 50/50 paint px",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "8.0972",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA3d_t1_cut/SLICES.tsv (sha256 5b3a5d7668220023048577afbae180e203cbc68c547c3fc7f2e232e2361720ec)",
+    "file": "redraw/badge.iron.png",
+    "filed_sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+    "filed_size": "583x72",
+    "measured_on_sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
+    "measured_on_size": "583x72",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "gold": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "rail T caps 44/86 paint px rail B caps 44/86 paint px",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "9.0556",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA3g_t3_cut/SLICES.tsv (sha256 089312dbc70381bfa1a826747a5a1bd4041db3e48ceb6e3a0561507dbcd82789)",
+    "file": "redraw/badge.gold.png",
+    "filed_sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+    "filed_size": "652x72",
+    "measured_on_sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+    "measured_on_size": "652x72",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "strip.parchment": {
+   "strip": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "rail T caps 210/37 paint px rail B caps 210/37 paint px",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "8.2903",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA8_t1_cut/SLICES.tsv (sha256 236e705cebbd1df1574af3b9e732575b8530a44fbb0448d0853398afc0210848)",
+    "file": "redraw/strip.parchment.strip.png",
+    "filed_sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "filed_size": "771x93",
+    "measured_on_sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "measured_on_size": "771x93",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "pennant.victory": {
+   "pennant": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.9594",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA6_t1_cut/MEASURED.json (sha256 408492d47565577a4ff4fff737398f42c53b7e049e11df823fb8ad4e9f416a36)",
+    "file": "redraw/pennant.victory.pennant.png",
+    "filed_sha256": "23b1977223fbeec3861ab3143fa00bdc6640e9232be5a7ec861a18f722c4e85d",
+    "filed_size": "780x197",
+    "measured_on_sha256": "23b1977223fbeec3861ab3143fa00bdc6640e9232be5a7ec861a18f722c4e85d",
+    "measured_on_size": "780x197",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "timer.flourish": {
+   "flourish": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.0202",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA12_t3_cut/MEASURED.json (sha256 4c036a2c07320814629c7c3c346e06f155b767fefb8cc1c181822f1d707c7d2f)",
+    "file": "redraw/timer.flourish.flourish.png",
+    "filed_sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "filed_size": "200x99",
+    "measured_on_sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "measured_on_size": "200x99",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "plate.lesson": {
+   "stud": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0000",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA7b_t1_cut/MEASURED.json (sha256 fb5a91a4d2247e90ddc99a5d2cd79754bd9a834b5d91e9fd390184eaa7194290)",
+    "file": "redraw/plate.lesson.stud.png",
+    "filed_sha256": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b",
+    "filed_size": "18x18",
+    "measured_on_sha256": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b",
+    "measured_on_size": "18x18",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "plate.notice": {
+   "stud": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0000",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA7d_t1_cut/MEASURED.json (sha256 2a74ac5ee82a62350f24390aaa7b8e61e39a56581bc0ad3d135597e1d520fb26)",
+    "file": "redraw/plate.notice.stud.png",
+    "filed_sha256": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15",
+    "filed_size": "9x9",
+    "measured_on_sha256": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15",
+    "measured_on_size": "9x9",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "frame": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "L 118 T 14 R 119 B 15 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "10.0072",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA7c_t3_cut/MEASURED.json (sha256 687a70f2acae73a2ebbfbcf70d3c81aaad500662323f63f09acb7ca507eba7c4)",
+    "file": "redraw/plate.notice.frame.png",
+    "filed_sha256": "6c6f23f8d5873ae0b8d39d06bfa9abdbd5b19b49a97007bc195cc1e0768c40ad",
+    "filed_size": "1391x139",
+    "measured_on_sha256": "6c6f23f8d5873ae0b8d39d06bfa9abdbd5b19b49a97007bc195cc1e0768c40ad",
+    "measured_on_size": "1391x139",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "icon.crown": {
+   "crown_t1": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.5652",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA9_t1_cut/MEASURED.json (sha256 2971d400e19e63d200fddbd6cbfd12ed002a6b411cc443f70be6d8248a33cff6)",
+    "file": "redraw/icon.crown.crown_t1.png",
+    "filed_sha256": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1",
+    "filed_size": "36x23",
+    "measured_on_sha256": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1",
+    "measured_on_size": "36x23",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); one of three takes asked by the lead (RA9 t1, t2, t4); all three land; none is marked as chosen; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "crown_t2": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.5652",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA9_t2_cut/MEASURED.json (sha256 e8b5c4e90b05806a9b7fa47a1e5b2cbd54cb976815a53e7e854947d206ac3d37)",
+    "file": "redraw/icon.crown.crown_t2.png",
+    "filed_sha256": "c1631707a6aa845c92a292e1a12b16114c7f0f59da89d48f6da4e4bcc861c7d6",
+    "filed_size": "36x23",
+    "measured_on_sha256": "c1631707a6aa845c92a292e1a12b16114c7f0f59da89d48f6da4e4bcc861c7d6",
+    "measured_on_size": "36x23",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); one of three takes asked by the lead (RA9 t1, t2, t4); all three land; none is marked as chosen; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "crown_t4": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece (SLICES.tsv has a header and no rail)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.5652",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RA9_t4_cut/MEASURED.json (sha256 448912dd550e5d82116a61f6e4a13b0809fb28807f9cc7cd59fe9f51a9d3a6b5)",
+    "file": "redraw/icon.crown.crown_t4.png",
+    "filed_sha256": "194cf20ba943bef01b93f12023e748b085337c3661f2eab43c7978f57169e69a",
+    "filed_size": "36x23",
+    "measured_on_sha256": "194cf20ba943bef01b93f12023e748b085337c3661f2eab43c7978f57169e69a",
+    "measured_on_size": "36x23",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); one of three takes asked by the lead (RA9 t1, t2, t4); all three land; none is marked as chosen; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "plate.level": {
+   "plate": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 35 right 35 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "7.0172",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RT1_t2_cut/MEASURED.json (sha256 316b0f7a9991b15c755f5b1cf9e59958cbb677a2323b654777741da08c68357f)",
+    "file": "redraw/plate.level.plate.png",
+    "filed_sha256": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
+    "filed_size": "407x58",
+    "measured_on_sha256": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
+    "measured_on_size": "407x58",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.iron": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 129 right 129 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "9.6154",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_R2.2c_t2_cut/MEASURED.json (sha256 033616ea8fb5c4526b97e36b12103bbb188862188434c7c71f81cfab1306491c)",
+    "file": "redraw/button.iron.normal.png",
+    "filed_sha256": "4109f0d869da535539822290bcddf481ac2e54e823ef8efe9ac951f796b98a65",
+    "filed_size": "1500x156",
+    "measured_on_sha256": "4109f0d869da535539822290bcddf481ac2e54e823ef8efe9ac951f796b98a65",
+    "measured_on_size": "1500x156",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "button.dock": {
+   "normal": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 155 right 120 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "4.6333",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_R2.5c_t1_cut/MEASURED.json (sha256 4d1a84dfe0eeb77424cba6e3fbad1b785d4409e5f3a600bbbbf6c4ab603b82d1)",
+    "file": "redraw/button.dock.normal.png",
+    "filed_sha256": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594",
+    "filed_size": "1112x240",
+    "measured_on_sha256": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594",
+    "measured_on_size": "1112x240",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "header.plate": {
+   "plate": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "left 120 right 120 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "5.7917",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_R2.10c_t3_cut/MEASURED.json (sha256 85babde4c0bdf37e3159ee16055fb88f71ab3277df75ac77deae4acb7ddf664e)",
+    "file": "redraw/header.plate.plate.png",
+    "filed_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "filed_size": "1390x240",
+    "measured_on_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "measured_on_size": "1390x240",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); pick 227 (root's): of two takes without a measured fault the one whose rails read more even lands: rail p95 0.960 / 1.153 dE against take 2's 2.493 / 1.832; take 2 (x_kba_R2.10c_t2_cut) is kept, not landed; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "card.frame.dark": {
+   "frame": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "L 30 T 30 R 31 B 30 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.5951",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_R1.2c_t2_cut/MEASURED.json (sha256 60a90dfab65e8c5f6f7db7184295ceda7c3b87e946ba17bce610b92271c29856)",
+    "file": "redraw/card.frame.dark.frame.png",
+    "filed_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+    "filed_size": "1160x447",
+    "measured_on_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+    "measured_on_size": "1160x447",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "card.frame.gold": {
+   "frame": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "L 39 T 38 R 39 B 37 paint px (MEASURED.json paint_caps)",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.2429",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_R1.3c_t1_cut/MEASURED.json (sha256 c6d5b4d6c5a809873b4e993908d532da4cbbf7c8d450ebd2b913966f7fa79f2b)",
+    "file": "redraw/card.frame.gold.frame.png",
+    "filed_sha256": "f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c",
+    "filed_size": "1191x531",
+    "measured_on_sha256": "f0198cf0f6e0240d2b02a28167e54ab2bcb7da65375addac11e1f6664c2b9a5c",
+    "measured_on_size": "1191x531",
+    "note": "cap join: read by eye, not by dE; read blind without a join (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "link.chain": {
+   "link": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.6818",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RT7_t2_cut/MEASURED.json (sha256 6ca259a5e1821ddd8189e3215c1c0f8e15e3e19c5dceb3094071304ac4d7426f)",
+    "file": "redraw/link.chain.link.png",
+    "filed_sha256": "d669453fe7eed6bfcbc21092613a95d734dfd85a7994efbf8a1126df767a06e0",
+    "filed_size": "59x22",
+    "measured_on_sha256": "d669453fe7eed6bfcbc21092613a95d734dfd85a7994efbf8a1126df767a06e0",
+    "measured_on_size": "59x22",
+    "note": "cap join: read by eye, not by dE; a fixed piece of the fifth list, no run to read (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "base.knight": {
+   "base": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.7333",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_RT9_t1_cut/MEASURED.json (sha256 97b3ee455afbd07e5187bfb048f0178dcbf8acd4661fa08d170974a31c6f8974)",
+    "file": "redraw/base.knight.base.png",
+    "filed_sha256": "db5a208eae09f247088faf96e8b6203214e69a822885aac9d5422571ce975151",
+    "filed_size": "123x45",
+    "measured_on_sha256": "db5a208eae09f247088faf96e8b6203214e69a822885aac9d5422571ce975151",
+    "measured_on_size": "123x45",
+    "note": "cap join: read by eye, not by dE; a fixed piece of the fifth list, no run to read (root, PAB-REDRAW-7); painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
    }
   }
  }

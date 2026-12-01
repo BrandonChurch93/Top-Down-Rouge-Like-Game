@@ -1,0 +1,133 @@
+STATED R2.2c take 2; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 03:04:05 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 03:04:31 MST 2026
+STATED generate_image, default model not overridden, opaque, aspect enum 16:9. UNKNOWN provider model name.
+MEASURED Returned 2172x724, 1472244 B.
+MEASURED Raw SHA-256 8689a506e819000cfdb1f81625a9144c8c21d926296c03c78581be8f460c3e27  /dev/shm/pcd-redraw8/R2.2c-t2.png
+MEASURED Inputs in call order (SHA-256):
+d62225b865a4cb094946033f3ad1625d35f4cbf4e72773a9e95a35ab516183c4  /dev/shm/pcd-redraw8/R2.2c-t1.png
+452f4d5fbe96ab29570a2d409f22515e2d9b1f621a187d92257848d320408348  /home/user/workspace/r6/kit/redraw/send/p5_crops/button.iron.webp
+STATED Exact prompt:
+Edit the first image, the complete raw, into its very thin long version. KEEP the left and right extremities of the raw at the same x coordinates, roughly x=63 to x=2109 on a 2172x724 composition. Center vertically. MOVE the top rail down around 70 pixels to y=236 and the bottom rail up around 70 pixels to y=483: overall plate height about 248 pixels and width about 2046, meaning width at least 7.3 times height. Do not shorten it or enlarge the rivets. Keep four small round rivets at the ends in vertical pairs, and shrink the existing diagonal corner cuts to fit the decreased height. Make the bevel even: the same metal tone and shading along each rail all the way through both end joins; no ends brighter than their run, no wear spots or blemishes. Dark matte face has an even field of low-contrast nonrepeating cracks; no mirrored center fold or repeated motif. No text. Whole single flat horizontal front view, on unchanged pure uniform #FF00FF. At least 40 px clear key to every edge. The second image is only the original game's material and shape reference; do not copy any of its lettering or neighbors.
+
+T1 maker pass: no lettering or icon.
+T2 MEASURED 61 px minimum margin, no qualifying key patch.
+T3 maker: four round rivets, two at each end, four corner cuts.
+T4 MEASURED LONG passes, overall 2050/215 heights ≥ 73/10; nominal half-height end zones, integer-conservative run x=169 to 2003, 1834 px, 1834/215 heights. Rail and face thirds measured below. No repeated pattern recognized by maker; UNKNOWN exact cap join at cutter scale. Changed method: height-only redraw of t1.
+T5 MEASURED native straightness below.
+T6 MEASURED 2050 × 215 vs 1624.5 × 234; width meets 1.5x and height does not. LONG takes precedence per pick 217, no retake for T6.
+
+MEASURED Native profile (6 px object clearance for conservative key spread/patch scan):
+{
+  "width": 2172,
+  "height": 724,
+  "box": [
+    61,
+    254,
+    2111,
+    469
+  ],
+  "part_width": 2050,
+  "part_height": 215,
+  "margin": 61,
+  "ground_median": [
+    251.0,
+    5.0,
+    250.0
+  ],
+  "spread": 34.0,
+  "patches": [],
+  "run": [
+    169,
+    2003
+  ],
+  "run_over_height": 8.530232558139534,
+  "tilt_top_deg": -0.00008654609431505964,
+  "tilt_bottom_deg": -8.618677821787843E-15,
+  "rail_top_extrema": [
+    254,
+    255
+  ],
+  "rail_bottom_extrema": [
+    468,
+    468
+  ],
+  "bands": {
+    "top": {
+      "y": [
+        258,
+        270
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          62.35859623150431,
+          5.960483896857771,
+          14.344627836362445
+        ],
+        [
+          63.28002722045056,
+          5.784029433194612,
+          14.164434722566735
+        ],
+        [
+          62.645542970650155,
+          6.127992895131056,
+          14.131381928327773
+        ]
+      ],
+      "max_CIE76": 0.9553223557504144
+    },
+    "bottom": {
+      "y": [
+        446,
+        461
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          54.969983235518725,
+          6.294942346546089,
+          15.782349476365795
+        ],
+        [
+          55.6416905710255,
+          6.517971635567695,
+          16.030826492658623
+        ],
+        [
+          54.85682325563063,
+          6.362796014609362,
+          15.958961427379043
+        ]
+      ],
+      "max_CIE76": 0.8032812482079935
+    },
+    "face": {
+      "y": [
+        285,
+        438
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          14.462052514059039,
+          0.08746585677234528,
+          3.1478200199842994
+        ],
+        [
+          14.585720878035435,
+          0.18167201090854163,
+          3.08601000548623
+        ],
+        [
+          14.522254599925613,
+          0.13044109110118832,
+          3.0076390447405155
+        ]
+      ],
+      "max_CIE76": 0.16729955653851175
+    }
+  },
+  "local_diagnostic": {}
+}

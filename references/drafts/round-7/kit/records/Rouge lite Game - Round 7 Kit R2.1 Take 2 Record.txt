@@ -1,0 +1,16 @@
+R2.1 t2 | button.gold | revised draw after t1 T2 T3 T4 T6
+MEASURED: Tue Dec 1 00:21:41 MST before; 00:22:18 MST after.
+STATED: generate_image default requested, opaque, 16:9; asked plate 1540–1570 x 500–520 px. Model UNKNOWN. Failed calls none. Changed to higher absolute plate size, smaller explicit rivet dimensions, constant horizontal tones and literal key fill.
+MEASURED: returned PNG RGB 1672x941, 1,256,720 B, SHA-256 b7a98190c6cf0c9c34a01eb37846603b755f5cc1e7b60708101ebf921c976a0b; raw byte-identical.
+MEASURED references in order:
+button.gold.webp aeb1b83a101601aeb3b2d4258a2d5cab0d623de2a1a0e32f41b5eb872ac320c1
+button.gold-3x.png 9120997029c42cf285dd54e3b7b31c6f507c1db9b944af1031182617a3893237
+STATED T1 PASS at 200%: blank throughout.
+MEASURED T2 FAULT: ground median RGB [252,4,249], spread 32 at (0,940), no exact key pixels.
+MEASURED/STATED T3 FAULT: one state, four clipped corners, four corner rivets. Rivets 69/553 high by width vs 0.09H, centers 120.5–122.5 px horizontally from the corresponding end (vs 0.14H), y positions and manual boxes in readings. Rim sampled 65/553 vs 0.14H.
+MEASURED/STATED T4 PASS on this raw reading: visually even at 200% through x475..1196; max CIE76 between thirds top 0.3488212893665602, face 0.24250007597345566, bottom 0.37820762872862734. Not the cutter's join result.
+MEASURED/STATED T5 PASS: no apparent tilt or perspective; top fit -0.0015473071382879008 degrees, all fits in JSON.
+MEASURED T6 PASS: 1552 x 553 px; height >=450 and <=900.
+
+Exact prompt:
+Production sprite, one blank gold fantasy game button. Images 1 and 2 are the exact same crop from the painted game screen; image 2 is the 3× enlargement. Use only its central gold button, never the text or backdrop. In the 1672 by 941 class wide canvas, make the entire button 1540 to 1570 pixels wide and 500 to 520 pixels high, fully inside bare margin on four sides. This height is essential; do not make the plate skinny. Flat front scan, four clipped corners, sharp level edges, warm amber-orange face, thin cream-gold bevel about 14% of the plate height. Four tiny gold rivets only, one at each corner, each about 45 pixels across (9% of plate height), each centered about 70 pixels inward from its nearest horizontal and vertical outer edges; never oversize them. End caps alone can darken and hold the chamfer and rivets. In the middle, every horizontal row of both bevels and the face has exactly the same color from left cap to right cap: use continuous solid-tone strips, no irregular glints, cloud, texture, stain, crack or hot patch. Allow color change vertically only for the bevel and reference orange profile. No text, number, icon, or recognizable mark. Outside silhouette use a literal flat digital fill RGB (255,0,255) #FF00FF, edge to edge, no painted texture, no vignette, false pink, halo, or shadow.

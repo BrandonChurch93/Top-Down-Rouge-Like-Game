@@ -1,0 +1,32 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R2.10c take 3.
+STATED method: Method change: generator EDIT of untouched t2, exact supplied crop as shape reference, remove rail/corner marks.
+STATED exact prompt:
+EDIT IMAGE 1, the complete blank stepped header plate already on magenta. Image 2 is a cut from a game screen, for the original dark iron shape only; do not copy its wear, patterns, color bands, emblems, or text. Do not redraw the silhouette or change the scale, angle, or positions: keep image 1's whole outer contour, its exact straight horizontal rail baselines, the four angular iron brackets and four tiny gold ball rivets, and the dark empty face. Remove the visible scratches and mottling on the metal, including the upper and lower stock rails and all four iron corners. Each rail facet should be precisely one solid desaturated iron color from corner to corner; use a second uniform color on a different facet, never mixed grunge, grain, scuff or speck over it. Keep the narrow gold border uninterrupted, turning around the four iron brackets by short sharp aligned segments, no curves. Blank face one even charcoal tone. Maintain the existing very wide plate footprint (approximately 2045 by 356 px, 5.75:1), centered in a 3:1 canvas with more than 60 px of bare key at both sides. The top and bottom outer rails remain continuous on one scanline apiece between the bracket steps, no nub, notch, bend or kink at the midpoint. Flat frontal scan, soft upper-left metal bevel light, no shading variation along a rail. Perfect opaque flat #FF00FF. No words, pictures, symbols, center divider, floor, cast shadow or glow.
+MEASURED pass-in 1: R2.10c-t2.png, 2172x724; SHA-256 152eaa7eaea3bbaf3cb9fe9694875582cb725f0de8cbbfc467f960f44f648e2d.
+MEASURED pass-in 2: header.plate.webp, 754x227; SHA-256 0e31ab577648437caeda2b61265b08aaa5aa2a082f0828a126b503dd2bc437cd.
+STATED generate_image default, opaque, schema aspect 16:9; ask: 3:1 canvas, preserve 2045 × 356 geometry. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 03:08:17 MST to 03:08:44 MST. Zero failed calls.
+MEASURED native PNG/RGB, 2172x724; 1193650 B; SHA-256 4436b2ae7584c6477bc396d2b3e7166b3876759a9c4cccd8afdc88d3c5a176da.
+T1 STATED pass at 200%: blank face, none of the UI objects.
+T2 MEASURED no qualifying patches; median RGB 251/5/251; spread 14/32/15 >6 px from art.
+T3 MEASURED caps 176 px (0.5H), outer bracket reach about 141 px each. STATED all four stepped outer caps and four domes; gold turns angular around each but is a straight chamfer, not a strictly parallel offset copy of the outer step.
+T4 MEASURED LONG 2045/353=5.7932H >4.5H; nominal plain span 1693 px. T/B/face .1545/.1727/.0556 dE; adjacent 36 px T/B .6313/.6786 dE. STATED rails no visible wear mark, blotch or midpoint projection at 200%. UNKNOWN phone joins.
+T5 MEASURED T/B full stock X-run and midpoint span 0/1 px. Bottom threshold oscillates y520/521 in many spans, no continuous shift at center; both x1086 and x1087 are y521. Slopes 0/+.00230°. STATED scan-straight.
+T6 MEASURED art 2045×353 (1.471× paint-use height), key min 63 px. 217 no retry for height.
+STATED disposition: Prefer t3 for even rails and no sustained center step; t2 is silhouette-zero alternate with texture fault. Keep notes on gold-turn geometry. Stop pre-cutter after permitted method change.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 668612 px, bbox [64, 181, 2109, 534], size (2045, 353), margins 64,181,63,190
+MEASURED key >6 px: 875309 px; median [251.0, 5.0, 251.0], spread [14.0, 32.0, 15.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 2045x353
+MEASURED horizontal flipped silhouette IoU 0.9986
+MEASURED vertical flipped silhouette IoU 0.9906
+MEASURED LONG overall 2045/353 = 5.7932 heights; gate 4.5; cap 176px, plain span 1693px = 4.7960 heights; height scaling 1.4708×
+MEASURED T: cut reaches (14, 15), local thirds [176, 740, 1305, 1869], CIE76 max 0.1545, tilt +0.00000, edge span 0 px, middle span 0 px
+MEASURED T adjacent averaged 36px windows: max 0.6313 dE across split at local run x/y +861; last quarter max 0.5515 dE
+MEASURED B: cut reaches (16, 17), local thirds [176, 740, 1305, 1869], CIE76 max 0.1727, tilt +0.00230, edge span 1 px, middle span 1 px
+MEASURED B adjacent averaged 36px windows: max 0.6786 dE across split at local run x/y +177; last quarter max 0.6197 dE
+MEASURED face x thirds max 0.0556 dE
+MEASURED center-height face adjacent averaged 36px windows: max 0.1799 dE across split at local run x/y +1024; last quarter max 0.1228 dE

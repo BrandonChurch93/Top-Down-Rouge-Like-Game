@@ -1,0 +1,17 @@
+R2.6 t2 | button.warn | revised draw after T4
+MEASURED: Tue Dec 1 00:32:13 MST before; 00:32:40 MST after.
+STATED: generate_image default requested, opaque, 4:3; asked about 1050 × 370 px. Model UNKNOWN. Failed calls none. Shorter aspect cue; isolated the lower rail continuity issue and confined end shading to caps.
+MEASURED: PNG RGB 2012x781, 1,226,272 B, SHA-256 d918e8dd27318f808109d18b43bd30a33c4e3e497e87138b26bef48ea29d1ea8, raw byte-identical.
+MEASURED references in order:
+button.warn.webp 52d7f28f122b33beb18d91b41050cd9fdbd06c84a28f3fb10d199520997193c5
+button.warn-3x.png d3d4b9ca6a16cd67ca21716c80803ce0e320527e4d85209f599960c0317358e0
+STATED T1 PASS at 200%: no text, icons or marks.
+MEASURED T2 PASS under pick 184: median RGB [251,8,249], spread 32, no qualifying patch.
+MEASURED/STATED T3 PASS: one orange state with bronze rim, four clipped corners, no rivets. Rim 41/513H sampled (order 0.08H); center face RGB means (223.017,94.5016,7.44558), as printed by ImageMagick for [850,300,1150,460], against order's approximately (225,100,7).
+MEASURED/STATED T4 PASS: x341..1666. Top/face/bottom thirds dE 0.611016554288867 / 0.08709289259306698 / 0.35630810029633747, under maker retake line.
+MEASURED/STATED T5 PASS: no apparent tilt/perspective; nominally axis-aligned, fits in JSON.
+MEASURED T6 PASS: 1838 × 513 px, height permitted 306–612 px.
+STATED: t2 better raw; cutter decides actual joins.
+
+Exact prompt:
+Single blank orange warning button sprite. Images 1 and 2 are the same crop from a painted game screen, with image 2 enlarged 3×. Copy just the button's orange face and thin bronze rim shape, not its DELETE SAVE words or darkness behind it. One centered orthographic flat plate, about 1050 × 370 pixels; leave 60 pixels of bare ground all around, using a straight run about two heights long. Exactly four short diagonal corner clips, no rivets on any corner, no lettering or marks. Overall orange is warm strong burnt orange about RGB 225,100,7, not gold or maroon. Bronze bevel is about eight percent of the plate's height. Confine darkened contours and local edge lighting to the last half-height of plate at the left and right ends. Especially on the LOWER rail, the entire run must be one horizontally constant color profile: every row exactly uniform from end cap to end cap with no stripe dimming, reflections, patches or gradual shaded ends bleeding into the run. The same applies to the upper rail and the orange face. No decoration or scratch. Upper-left bevel illumination with variation across rail thickness only. The ground is an empty opaque one-color matte pure #FF00FF, no halo, cast shadow, vignette or gradient.

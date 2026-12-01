@@ -1,0 +1,27 @@
+RT3, take 1 (generate_image EDIT of R1.10c t1, 16:9 opaque, words RT3_t1.txt). painter_ab, job PAB-REDRAW-5 (REDRAW-BRIEF-P5.md). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RT3 Take 1 Raw - 2172x724.png
+  sha256 88a2670a617d28a0b4820a109028a492e61d5e8f84424c5925d7ad0ea4952b58, 1,219,970 B, RGB, 2172x724.
+  The generator wrote it as RT3_t1_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9" (the tool has no 3:1 setting).
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 03:09:20 MST 2026; after, Tue Dec  1 03:09:41 MST 2026. Calls on RT3 so far: 1 (limit 4, plus one after the cutter's read; pick 216).
+Handed in (MEASURED sha256; pick 219 asks for hud.strip.webp as the rim to match):
+  Rouge lite Game - Round 7 Kit R1.10c Take 1 Raw - 2172x724.png (2172x724) b8026c1c70aa59861f1d01b37f8a2edb4a080ecd9a7855e5e420f1e7a8ae784d
+  pill.dark.plain.webp (162x115) 65a4ec613c00f463e6ab89227a44bdd8aa240d259106ac91372c57373e5e85f7
+  pill.dark.plain.stable.webp (237x69) 82778df9642eea94b0d26a3f85380d7534f2fb7b4dfb937794932b8d1c3b12f9
+  hud.strip.webp (377x65) 968d3727da417db349a515e188b1907ce77e43ba6ca6288b01a90a0e45d432a9
+Key magenta.
+
+Words sent, exactly (696 characters):
+-----
+Edit image 1 only. Remove the two round gold rivets, one near each end of the plate, and fill where each one was with the same smooth near-black face that is around it, so the face is one even tone from end to end with no mark, ring, shadow or bump where the rivets were.
+
+Change nothing else: keep the plate's outline, the cut corners, the gold bevel rim, the face tone, the size, the position and the flat magenta background exactly as they are in image 1, pixel for pixel. Images 2 and 3 show a plain pill with no rivets, for the idea only; take no words, icons or shapes from them. Image 4 is the HUD strip whose rim this matches; do not change the rim to it. No text, no letters, no numbers.
+-----
+
+MEASURED rivets gone; by eye no mark where they were
+MEASURED piece 1996x378 (was 1996x380); bottom edge at col 1000 moved 544->542, top 170->171
+MEASURED rim incl outline top 33 px (was 35), bottom 46 (was 48)
+MEASURED diff vs R1.10c t1 outside rivet zones: mean 4.9, 2.4% of px over 30; top rim band mean 13.3, bottom rim 19.0; face mid 3.2 (face RGB 28.5,21.0,15.6 -> 26.0,18.4,12.8)
+MEASURED T4 face 0.082, rims 1.405/1.004; T2 spread 9, 0 patches; edge 88
+FAULT/STOP: edit changed more than the rivets (whole picture re-rendered: rim texture, edge 1-2 px, face a little darker). Per RT3 rule, stopped and told root; no second edit.

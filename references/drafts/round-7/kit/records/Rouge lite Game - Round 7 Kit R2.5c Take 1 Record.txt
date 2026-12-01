@@ -1,0 +1,133 @@
+STATED R2.5c take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 03:05:20 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 03:05:39 MST 2026
+STATED generate_image, default model not overridden, opaque, aspect enum 16:9. UNKNOWN provider model name.
+MEASURED Returned 2129x739, 1531902 B.
+MEASURED Raw SHA-256 637327aee29661c452db95a5acc8e4f59024a993876cf1b72cb9196c2fb8675e  /dev/shm/pcd-redraw8/R2.5c-t1.png
+MEASURED Inputs in call order (SHA-256):
+8bc707663775f61785e919752764f0abbfbde14558350aedd9b0aa48b59a8d44  /home/user/workspace/r6/kit/redraw/inbox/R2.5_t2/Rouge lite Game - Round 7 Kit R2.5 Take 2 Raw - 2127x739.png
+dc738e9baa9aaff27f5681d0902f9d9b47f411c2d452229553eca206f7a15204  /home/user/workspace/r6/kit/redraw/send/p5_crops/button.dock.webp
+STATED Exact prompt:
+Make a strictly localized photo retouch of the first image, the original raw Dusk Knight dock plate; it must remain its original composition, dimensions and placement. Remove exactly one object: the small round gold rivet centered near native pixel (1914,255) inside the top right of the plate face. Heal only the roughly 62 x 62 px square around this rivet, with the same near-black subtle texture immediately beside it until the face is even and no rivet, ring, halo or dark patch remains. The second image is the painted dock look reference only; do not copy any content from it. Retain all other pixels: no redrawing the rim, no changing its width, finish or shading; no changing the four corner cuts or position, central and right face tone, key margins or flat magenta ground. Do not recenter or resize. No letters, icons, new rivets or symbols. Output the entire original uncropped keyed sprite with just this single healed rivet.
+
+T1 maker pass: no lettering or icon.
+T2 MEASURED 97 px minimum margin and no qualifying key patch. The key is not pixel-identical to the source (median RGB [247,9,248] here vs [250,4,250] on original maker record).
+T3 maker: single upper-right rivet removed, no ring or mark seen; four cut corners retained. STRICT EDIT FAULT: source canvas 2127×739, returned 2129×739; original measured silhouette 1932×419 and new 1934×419. The one authorized edit did not leave all else unchanged. No second edit without ruling, since there is no visible residual rivet mark.
+T4 plate thirds measured below.
+T5 native straightness below.
+T6 MEASURED 1934×419; height in original R2.5 allowed 360–720 px.
+
+MEASURED Native profile (6 px object clearance for conservative key spread/patch scan):
+{
+  "width": 2129,
+  "height": 739,
+  "box": [
+    97,
+    154,
+    2031,
+    573
+  ],
+  "part_width": 1934,
+  "part_height": 419,
+  "margin": 97,
+  "ground_median": [
+    247.0,
+    9.0,
+    248.0
+  ],
+  "spread": 31.0,
+  "patches": [],
+  "run": [
+    307,
+    1821
+  ],
+  "run_over_height": 3.613365155131265,
+  "tilt_top_deg": 6.992226331350477E-16,
+  "tilt_bottom_deg": -0.006674237685873586,
+  "rail_top_extrema": [
+    154,
+    154
+  ],
+  "rail_bottom_extrema": [
+    571,
+    572
+  ],
+  "bands": {
+    "top": {
+      "y": [
+        159,
+        182
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          73.94564043706536,
+          7.219237009001677,
+          21.225381513782402
+        ],
+        [
+          76.38961080005569,
+          6.538615103453821,
+          21.602487837704842
+        ],
+        [
+          74.23636542719728,
+          7.154655359270245,
+          21.98567135582169
+        ]
+      ],
+      "max_CIE76": 2.5648482397656527
+    },
+    "bottom": {
+      "y": [
+        530,
+        551
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          56.584912278112725,
+          14.360425971149795,
+          33.65828544316316
+        ],
+        [
+          55.83909701197636,
+          14.745256458014987,
+          33.830498624141086
+        ],
+        [
+          55.83405059106642,
+          14.489618453424416,
+          33.3345831646917
+        ]
+      ],
+      "max_CIE76": 0.8567335026281506
+    },
+    "face": {
+      "y": [
+        221,
+        508
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          9.052179791266688,
+          0.44296394324070604,
+          2.015333990228838
+        ],
+        [
+          8.858354905060093,
+          0.43740802369991993,
+          1.997238177028976
+        ],
+        [
+          8.85892728466645,
+          0.4660769841537221,
+          1.9640510744594235
+        ]
+      ],
+      "max_CIE76": 0.20127265442015416
+    }
+  },
+  "local_diagnostic": {}
+}

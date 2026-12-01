@@ -1,0 +1,18 @@
+LDA-REDRAW-4  RA5 the seal's star alone  take 1        look_developer_a
+Clock (MT, read): call sent 02:35:31; returned, renamed 02:36:10; record written 02:37:09.
+Failed calls: 0. Calls used on RA5: 1 of 4.
+Working pick (told to root at 02:36 as one line): the row says "pale" and seal.webp shows red wax with pale lit facets. I painted (a), as the crop: red wax with its lit facets pale. (b), a pale cream star, is open if root picks it.
+Generator: generate_image, 1:1, opaque, key GREEN #00FF00 (the piece is red). Returned 1254x1254.
+Handed in (both show the same thing): crops_p4/seal.webp 143x142 sha256 019ec67714aeafdc36f20788e50c460cef2dbc05fe4cfbd7e9f8d518607cb2df
+           hand/seal_x6_lanczos.png 858x852 sha256 d5b13fb7470938deb5fd4facbdf35c06f7160cd3f186ebdfd3a07cbc0fb637c4
+Raw: "Rouge lite Game - Round 7 Kit RA5 Take 1 Raw - 1254x1254.png" 1,409,527 B
+     sha256 59972af4ba727e5152a63d7316c462d7d82ccb6efaf38307adf726c8d73f9448
+Read: read_fx.py v2 plain (read/stdout.txt) + one-off read/star_read.py (read/star_read.json). Its proof: a drawn 8-point star gives 8 tips (pass) and a drawn 6-point gives 6 (fail).
+View (diagnostic only, not a hand-in; a mock lay of this take on my R1.6 t1 seal at 75/150/240 px with the star at half): read/RA5_t1_on_R1.6_t1_at_37_75_120.png.
+
+Piece (MEASURED): 1, 993x1039 at (129,105). Bare key 129/132/105/110: PASS.
+T3: 8 tips. Long (up/down/left/right) 517/521 vertical and 495/497 horizontal; short (diagonals) 442-447, spread 4.4 px. Short/long 0.876. Crop by eye at x4: about 0.94, with the star about 0.93 as wide as tall (take 0.956). Sharp points; two faces per point by eye. No seal, ring or wax round it. PASS. Written: the diagonals a little shorter than the crop's.
+Light: star luma, upper-left half 111.8 against lower-right 82.3, lit from the upper left. Lit facets up to (254,178,171) (p95), crop lit centre (250.9,168.4,154.3); mean (193.4,51.7,45.8).
+T1: no letters or marks. T2: PASS, note1 patches none, p999 3. T4: n/a (no run). T5: n/a. T6: 993 px wide >= 600 (the ask) and >= 56 (1.5 x 37): PASS.
+At 37 px (view, by eye, STATED): it reads as an eight-point star on the seal, red on red and fine; clearer at 75 and 120.
+Named: t1.

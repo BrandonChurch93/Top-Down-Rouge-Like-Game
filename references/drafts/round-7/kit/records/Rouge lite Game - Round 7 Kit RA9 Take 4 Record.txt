@@ -1,0 +1,31 @@
+RA9 icon.crown, take 4 (an edit of take 3, words asking for an outline twice as thick as in image 1, thickened inward). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RA9 Take 4 Raw - 1254x1254.png
+  sha256 a5a55b109c05e98d17390a3d5019ca71d8e921646ae2b8a581eb0a12f5cde152, 1,290,166 B, RGB, 1254x1254.
+  The generator wrote it as RA9_t4_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: a crown about 700 px across in a 1:1 picture. Returned (MEASURED): 1254x1254, crown 972x620.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 02:36:14 MST 2026; after, Tue Dec 1 02:36:50 MST 2026. Calls on RA9 so far: 4 (limit 4, plus one after the cutter's read).
+Handed in (MEASURED sha256):
+  image 1: Rouge lite Game - Round 7 Kit RA9 Take 3 Raw - 1254x1254.png (1254x1254) 0fbbc05aece7233e55d3ea71bf11e3aced6cad35cd4758855da0b9489e7227dd
+Key magenta.
+
+Words sent, exactly (992 characters):
+-----
+Image 1 is a plain gold crown icon on a flat magenta #FF00FF background: a gold crown of five points filled with warm polished gold, with a darker bronze gold outline line around the whole shape. Edit image 1 and change only one thing:
+
+Make the dark bronze outline line TWICE AS THICK as it is in image 1, the same thickness all the way round the whole crown: round each of the five points and their small round tips, along the top edge between the points, and along the band. Thicken it INWARD, over the gold fill, so the crown's outer edge, its size and its place stay exactly as in image 1; the gold inside becomes a little smaller.
+
+Keep everything else exactly as it is in image 1: the crown's shape, its five points, the gold fill and its soft light from the upper left, the plain band, and the flat magenta #FF00FF background with nothing on it (no shadow, no glow). No jewels, no ring, no ground, no text, no letters, no numbers, no symbols. Flat front view, no tilt, no perspective.
+-----
+
+Readings (read_icon.py; RA9_t4_readings.json). 1 piece found, 0 small islands; nearest edge 141 px (MEASURED).
+  box x141-1113 y275-895, 972x620 px. Asked about 700 across; came back 972 (MEASURED).
+  Outline weight (MEASURED, dark px under luminance 110 / outer edge px): about 38.4 px. t1 9.0, t2 27.4, t3 28.8, t4 38.4.
+T1 blank: pass by eye; no letters, numbers or symbols; no jewels, ring, ground or cushion.
+T2 ground: pass (pick 184). Median (251, 11, 250); spread 9.0; 0 patches (MEASURED).
+T3 shape: five points, the crop's outline, by eye. The cutter's read is the judge.
+T4 plain run: n/a for an icon.
+T5 straight: by eye level, flat front view.
+T6 size: pass. 972 px across against 1.5x phone size; 141 px of key to the nearest edge against 40 (MEASURED).
+Read at 36 px: a Lanczos view at 36 px is /dev/shm/pab53/ra9/view36.png (my working file); the cutter's read is the judge.
+Notes: Take 4 is the retake for t3's missed ask (a failed measured ask, not taste), with changed words: a relative ask on t3. It came back at about 38 px, bolder than t2/t3; the box and place are the same as t3 (972x620), so it thickened inward as asked. This was the 4th and last call on RA9 before the cutter's read.

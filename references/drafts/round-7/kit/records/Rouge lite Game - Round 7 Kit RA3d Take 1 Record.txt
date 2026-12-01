@@ -1,0 +1,32 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; RA3d take 1.
+STATED method: First long run, two screen crops plus identical Lanczos enlargements.
+STATED exact prompt:
+Image 1 and 2 are crops of painted game screens, showing the dark kind and state badges. Images 3 and 4 are their identical Lanczos enlargements, respectively. Paint ONE long blank dark badge, same low bronze-gold bevel and chamfered ends as image 1, with one tiny domed gold rivet at each end, reference image 2. Entire plate around 1930 pixels wide and 265 pixels high, in an exceptionally wide 3:1 canvas, full uncut with at least 45 px pure opaque #FF00FF magenta around it. Make it at least 7 times as wide as tall. Preserve four small diagonal corner cuts and a flat vertical center segment at each end. Keep both domed rivets and end bevel transitions wholly within the first 0.6 plate heights from each outer end, on the horizontal centerline. Central gold rail profiles are straight, long, constant width and EXACTLY the same shade throughout their length, across all facets. The near-black warm charcoal face is silky smooth, one constant color, without grain, texture, flecks, highlights, or any change of value along it. Soft upper-left metal light across the bevel only; each bevel facet holds a single tone lengthwise. Front-on scan; no writing, horseshoe, icons, crease, border decoration, floor, cast shadow or glow. One plate only.
+MEASURED pass-in 1: badge.state.webp, 340x50; SHA-256 925fc05da7246ff782dc8c13c33410163e58d1f1b6d1d59359114ab496e5ba96.
+MEASURED pass-in 2: badge.webp, 347x69; SHA-256 5ca130d84ca2c522e5acc8a8de961f8903c66b261ae256d5c50bc5763e290122.
+MEASURED pass-in 3: badge.state_lanczos.png, 600x88; SHA-256 7c1947c8bc29154c506bbf0552df70837b3ada559e38ad879e524c9f6bdd37fa.
+MEASURED pass-in 4: badge_lanczos.png, 600x119; SHA-256 69a3146acbe14bd3f6ad02baa7a2661e24bb82170357e33914fb5cd1828b78ad.
+STATED generate_image default, opaque, schema aspect 16:9; ask: 1930x265 intended 3:1. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 02:28:26 MST to 02:28:56 MST. Zero failed calls.
+MEASURED native PNG/RGB, 2172x724; 1188874 B; SHA-256 ccd23de1eb019bf8fd5c2663efe469e4f90ca038b79669dc41948201d526a0ea.
+T1 STATED PASS blank at 200%, no word or horseshoe.
+T2 MEASURED PASS zero ground patches, key RGB [251,4,250], spread [12,32,13].
+T3 STATED two domed gold rivets at end midpoints; diameter ~54 px/.21 H, far extent ~115 px inside 153 cap, gold rim and charcoal face; MEASURED outer corner horizontal reaches 69–70 px.
+T4 MEASURED PASS T/face/B .225/.090/.201 dE; run 1761 px / 6.906 H above 5.8 H ask. STATED no isolated marks or shade change at 200%.
+T5 MEASURED top/bottom tilt ≈0°, both zero span; STATED front-on.
+T6 MEASURED PASS 2067×255, 3.542× paint H, margins ≥52, native 2172×724.
+STATED disposition: Prefer t1; cutter join UNKNOWN.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 516844 px, bbox [52, 234, 2119, 489], size (2067, 255), margins 52,234,53,235
+MEASURED key >6 px: 1028857 px; median [251.0, 4.0, 250.0], spread [12.0, 32.0, 13.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 2067x255; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.9992
+MEASURED vertical flipped silhouette IoU 0.9999
+MEASURED cap 153px each, straight interval 153..1914, run 1761px / 6.906 H; total ratio 8.106; scale 3.542
+MEASURED corner horizontal reaches T 70/69, B 69/69 px
+MEASURED T CIE76 max 0.2252, tilt +0.0000, span 0 px
+MEASURED B CIE76 max 0.2005, tilt +0.0000, span 0 px
+MEASURED face x thirds max 0.0904

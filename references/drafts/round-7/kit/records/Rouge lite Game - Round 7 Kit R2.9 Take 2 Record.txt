@@ -1,0 +1,29 @@
+STATED R2.9 take 2. Project Planner lead proposal, not Brandon approval.
+STATED method: One changed-words redraw on T4; smooth cap-to-cap rails, shorten the span.
+STATED exact words:
+Paint only the blank angle-corner wallet plate from image 1, a cut from a painted Dusk Knight game screen; image 2 is the same crop enlarged. No coin or number, title, letter, decorative mark, or surrounding panel. One scan-straight normal-state rectangle, warm black face, slim iron bevel and four small warm gold ball rivets, one per corner, two on each short fixed cap. Preserve the crop's corner cuts and subdued warm iron palette. Paint a shorter plate, about 1120 wide by 380 pixels high, not a nearly full-width strip. Both caps are half a plate-height wide, with the clear middle span about two plate-heights wide. Leave at least 65 pixels of plain key all around. Correct the uneven upper bevel from the first take: from the left cap to the right cap every facet of the top and bottom bevel is one even polished iron tone across, identical thickness, no worn highlight patches, rust, long gradients, grain, scratches, glare or darker zones. Warm brown aging only inside the cap areas, not on either horizontal run. The matte dark face stays even and blank. Orthographic frontal scan, perfectly parallel horizontal top/bottom. Digital unlit single field of exact pure magenta #FF00FF outside the complete silhouette, no shadow, gloss, glow, texture or floor.
+MEASURED pass-in 1: plate.wallet.webp, 236x91, SHA-256 2666eca268afae855ebcefe030b67fb0df621a394496bf78209cfba36bd0dad8.
+MEASURED pass-in 2: plate.wallet_3x-lanczos.png, 708x273, SHA-256 ae6e75e3726809f465f704b49890656b0215b9c7e261af684b3b220f873e7ccd.
+STATED generate_image default, opaque, schema enum aspect 16:9; ask in words: shorter piece about 1120×380, 65 px key margins. UNKNOWN model identity.
+MEASURED Dec 1 local clock: 00:26:53 MST to 00:27:19 MST. Zero failed calls.
+MEASURED returned PNG/RGB 2151x731; untouched SHA-256 7d412ce16c18f2217e8a609711cafe94f8585c882d5ad8551b2ac10a956a35e0.
+T1 STATED PASS blank at native 200%; no coin, figure, text or other piece.
+T2 MEASURED PASS pick 184. Zero qualifying off-median joined patches; spread 32 (RGB [13,32,14] from median [249,3,250]); zero exact #FF00FF. Drift left to cutter.
+T3 STATED PASS named geometry: one state and four warm rivets, two confined to each .50 H cap; approximate centers (361,230),(361,488),(1790,230),(1790,488), diameter ~68 px/.155 H; outer cuts ~78 px/.18 H; horizontal bevel ~40 px/.09 H.
+T4 MEASURED PASS max CIE76 T/face/B=.5237/.1086/.4015, x[473,1678); both middle rails look even at 200%.
+T5 STATED PASS scan-straight, no perspective. MEASURED all four axis tilts and fit residuals approximately zero.
+T6 MEASURED PASS 1643x438 at [254,141,1897,579), 2.8077× paint height; margins ≥141 px.
+STATED choice/follow-up: Prefer t2. No additional generation before phone-size cutter read.
+MEASURED reproducer results:
+MEASURED file format/mode PNG/RGB
+MEASURED frame 2151x731, main bbox [254, 141, 1897, 579], piece 1643x438, scale 2.8077; margins 254,141,254,152; cap measure proxy 219 px
+MEASURED key >6 px: 840505 px; median [249.0, 3.0, 250.0], spread [13.0, 32.0, 14.0], max 32.0; exact #FF00FF 0; dev>0 680700 at [0, 0, 2151, 731]; dev>2 7108 at [0, 0, 2151, 731]; dev>10 602 at [0, 0, 2151, 731]
+MEASURED T2 pick 184 (>48 RGB, >2px from piece, outer canvas 2px ignored): largest joined patch 0 px at None; qualifying patches 0
+MEASURED T2 pick 184 (>48 RGB, >6px from piece, outer canvas 2px ignored): largest joined patch 0 px at None; qualifying patches 0
+MEASURED run T, y[150,189) x thirds [473, 875, 1276, 1678], CIE76 max 0.5237, means [[35.78, 3.29, 8.71], [35.27, 3.3, 8.62], [35.27, 3.25, 8.74]]
+MEASURED run face, y[202,518) x thirds [473, 875, 1276, 1678], CIE76 max 0.1086, means [[6.75, 1.11, 3.16], [6.64, 1.12, 3.17], [6.67, 1.08, 3.13]]
+MEASURED run B, y[531,570) x thirds [473, 875, 1276, 1678], CIE76 max 0.4015, means [[42.48, 5.68, 12.84], [42.18, 5.61, 12.57], [42.22, 5.82, 12.8]]
+MEASURED top tilt +0.0000 deg, fit max deviation 0.000 px, min-max 141,141
+MEASURED bottom tilt +0.0000 deg, fit max deviation 0.000 px, min-max 578,578
+MEASURED left tilt from vertical -0.0000 deg, fit max deviation 0.000 px
+MEASURED right tilt from vertical -0.0000 deg, fit max deviation 0.000 px

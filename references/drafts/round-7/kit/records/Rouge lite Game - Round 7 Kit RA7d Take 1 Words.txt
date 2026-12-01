@@ -1,0 +1,7 @@
+Image 1 is a cut from a painted fantasy game screen: a dark notice plate with a thin gold rim, and at each end of it, at mid-height, a tiny flat gold stud. Image 2 is that left stud enlarged many times with Lanczos (it is blurry because it is tiny in the cut). Image 3 is my painted notice plate: its gold rim line is the gold to match.
+
+Paint ONE small FLAT gold stud alone, very large, centred in a square picture, on one flat solid pure magenta background (#FF00FF).
+
+The stud: a FLAT round disc, a perfect circle about 400 pixels across, seen straight from the front. Its face is one flat even pale matte gold (about RGB 185, 155, 85, the gold of the rim line in image 3, with the stud of image 1's soft tan-gold tone), smooth, with no dome, no highlight spot, no shine, no texture, no engraving. Round its edge, one thin darker gold-brown ring (about RGB 110, 85, 40), about 24 pixels wide, even all the way round. It is NOT domed and NOT a button: it is a flat coin-like disc that must stay a clean flat disc when made tiny.
+
+Plain flat magenta of at least 250 pixels on every side of the disc. Nothing else in the picture: no plate, no rim, no second stud. Flat straight front view, no perspective, no tilt. The background is one flat pure magenta #FF00FF, the same colour everywhere right out to all four edges: no glow, no shadow, no gradient, no vignette, no sparkles. No words, letters or numbers.

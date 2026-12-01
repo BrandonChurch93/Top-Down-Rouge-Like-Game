@@ -1,0 +1,5 @@
+Edit image 1. Image 1 is an eight-point star on flat green. Images 2 and 3 are cuts from the game: a red wax seal whose star reads pale, and the game's HUD strip where the seal is at its smallest and its star reads as pale cream lines.
+
+Change ONLY the colour of the star in image 1: make it PALE CREAM, like ivory, in place of red wax. Its lit faces (toward the upper left) a light warm cream, nearly ivory white (about RGB 245, 232, 205); its shaded faces (toward the lower right) a deeper warm cream (about RGB 205, 185, 150); the ridges crisp. No red, no pink, no gold on it.
+
+Keep everything else EXACTLY as it is: the same star, the same eight points with the same lengths and the same sharp tips, the same size and the same place in the picture, the same light from the upper left, and the same flat pure green #00FF00 background out to every edge with nothing on it: no glow, no shadow, no gradient. Nothing added. No seal, no ring, no words.

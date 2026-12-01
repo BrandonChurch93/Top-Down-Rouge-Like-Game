@@ -1,0 +1,38 @@
+RA9 icon.crown, take 1 (new paint from the crop). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RA9 Take 1 Raw - 1254x1254.png
+  sha256 10fe133c42c4437dcb2b67148c56993ca2c4f75342658100f963c2cc12586975, 1,296,396 B, RGB, 1254x1254.
+  The generator wrote it as RA9_t1_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: a crown about 700 px across in a 1:1 picture. Returned (MEASURED): 1254x1254, crown 949x603.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 02:33:29 MST 2026; after, Tue Dec 1 02:34:07 MST 2026. Calls on RA9 so far: 1 (limit 4, plus one after the cutter's read).
+Handed in (MEASURED sha256):
+  image 1: icon.crown.webp (142x142) 11ca1fc7bbb07667424ed4dd42d24958c3d402620366a370b9693498ee0c6659
+  image 2: icon.crown_568_lanczos.png (568x568, the crop at 4x by Lanczos, my working file) 2795d9320a235e815c4c2a23108f0cb2952557c18742caa5213a87ed6def4fee
+Key magenta.
+
+Words sent, exactly (1498 characters):
+-----
+Image 1 is a cut from a painted game screen: an achievement emblem with a gold crown of five points, red jewels, on a red round ground inside a gold ring. Image 2 is the same cut enlarged. Take ONLY the outline of its crown from them: the shape of the band and of the five points, with their small round tips and the tall middle point.
+
+Paint a PLAIN crown mark alone, as a clean game interface icon: the crown's outline from image 1, five points, filled with warm polished gold and drawn with one even outline line of darker bronze gold around the whole shape, like a gold coin or gold tool icon in a dark fantasy game. Soft light from the upper left: the gold fill a little brighter at the top left and a little deeper at the bottom right, smooth. The outline line is THIN: about 14 px wide, the same width all the way round. The band of the crown is plain gold.
+
+Leave out: the jewels, the red round ground, the gold ring, any cushion or cloth, any pattern, engraving or texture on the crown. No glow, no rays, no sparkles, no shadow on the ground.
+
+Layout: a square 1:1 picture. The crown centred, about 700 px across, upright, level and seen straight from the front. At least 150 px of bare background to every edge of the picture.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the crown, with nothing on it: no shadow, no glow, no gradient, no texture.
+
+No text, no letters, no numbers, no symbols other than the crown itself. Flat front view, no tilt, no perspective.
+-----
+
+Readings (read_icon.py; RA9_t1_readings.json). 1 piece found, 0 small islands; nearest edge 152 px (MEASURED).
+  box x152-1101 y282-885, 949x603 px. Asked about 700 across; came back 949 (MEASURED).
+  Outline weight (MEASURED, dark px under luminance 110 / outer edge px): about 9.0 px. t1 9.0, t2 27.4, t3 28.8, t4 38.4.
+T1 blank: pass by eye; no letters, numbers or symbols; no jewels, ring, ground or cushion.
+T2 ground: pass (pick 184). Median (252, 4, 249); spread 9.0; 0 patches (MEASURED).
+T3 shape: five points, the crop's outline, by eye. The cutter's read is the judge.
+T4 plain run: n/a for an icon.
+T5 straight: by eye level, flat front view.
+T6 size: pass. 949 px across against 1.5x phone size; 152 px of key to the nearest edge against 40 (MEASURED).
+Read at 36 px: a Lanczos view at 36 px is /dev/shm/pab53/ra9/view36.png (my working file); the cutter's read is the judge.
+Notes: The thin line of the three.

@@ -1,0 +1,55 @@
+STATED RT7 take 2; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 03:07:35 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 03:07:59 MST 2026
+STATED generate_image, default model not overridden, opaque, aspect enum 16:9. UNKNOWN provider model name.
+MEASURED Returned 2172x724, 1356170 B.
+MEASURED Raw SHA-256 d0d0dfbe5c03d6b10fc50578a4d2409f2a1da906b7b7b8d3ba8435a7697b8c44  /dev/shm/pcd-redraw8/RT7-t2.png
+MEASURED Inputs in call order (SHA-256):
+b2977055de275bc8faacea86dfbeddcff79107ae102ad17c31b29006854a8d42  /dev/shm/pcd-redraw8/RT7-t1.png
+2b0647993edc64b5c16957c80c7f4401ce34180e9946f4dd043ad8552ef0ad7b  /home/user/workspace/r6/kit/redraw/send/p5_crops/link.chain.webp
+STATED Exact prompt:
+Edit the first image as a localized shape refinement. Keep its silhouette extents broadly unchanged (about 1227 by 467 pixels), centered, exactly two joined horizontal oval gold loops, not a third loop, with pure magenta outside and in both holes. Make BOTH openings taller and wider by carving away metal on the INSIDE, until the gold stroke measures about 85 to 93 pixels thick at the straight top and bottom (never more than 97), compared to the full 467 pixel height. Existing stroke is about 134 pixels, too thick. At 24 px displayed height the stroke should be 4–5 px. Preserve the warm gold, beveled face-on section and neat crossing of the two links; no enlargement or fat matte pipe. Second image shows the small source chain between plates; references only the little gold links, not the plates. No shadows outside, no adornments, letters, panels, or added hardware. Whole canvas requested 3:1 with at least 40 px plain #FF00FF margin.
+
+T1 maker pass: no lettering or unrelated mark.
+T2 MEASURED 136 px minimum margin, no qualifying key patch.
+T3 one connected pair with two holes. MEASURED top and bottom sampled crown strokes 81 and 87 native px (top 136→217; bottom 500→587), projecting to 1944/451 and 2088/451 px at 24 px high, both within 4–5 px. Thinner than t1.
+T4 no stretch run: fixed piece.
+T5 maker front-on, horizontal arrangement; curved edges by design.
+T6 MEASURED 1214×451 vs minimum 88.5×36: passes; P5 master ask 1200 px, comparer said 60 px master, P5 controls.
+
+MEASURED Native profile (6 px object clearance for conservative key spread/patch scan):
+{
+  "width": 2172,
+  "height": 724,
+  "box": [
+    474,
+    136,
+    1688,
+    587
+  ],
+  "partWidth": 1214,
+  "partHeight": 451,
+  "margin": 136,
+  "groundMedian": [
+    251.0,
+    8.0,
+    250.0
+  ],
+  "spread": 34,
+  "patches": [],
+  "inside_holes_xywh": [
+    [
+      1133,
+      217,
+      477,
+      283
+    ],
+    [
+      551,
+      217,
+      480,
+      283
+    ]
+  ],
+  "other_components_xywha": []
+}

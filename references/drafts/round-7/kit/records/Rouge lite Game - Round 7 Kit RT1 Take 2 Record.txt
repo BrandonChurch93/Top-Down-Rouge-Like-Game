@@ -1,0 +1,28 @@
+RT1, take 2 (generate_image 16:9 opaque, words RT1_t2.txt (retake for point length)). painter_ab, job PAB-REDRAW-5 (REDRAW-BRIEF-P5.md). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RT1 Take 2 Raw - 2172x724.png
+  sha256 282e066b6433f7deed0ce815240f60a2f535eee57867367200bc316e39b20ca6, 1,225,834 B, RGB, 2172x724.
+  The generator wrote it as RT1_t2_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9" (the tool has no 3:1 setting).
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 03:13:20 MST 2026; after, Tue Dec  1 03:13:39 MST 2026. Calls on RT1 so far: 2 (limit 4, plus one after the cutter's read; pick 216).
+Handed in (MEASURED sha256; pick 219 asks for hud.strip.webp as the rim to match):
+  hud.strip.webp (377x65) 968d3727da417db349a515e188b1907ce77e43ba6ca6288b01a90a0e45d432a9
+  Rouge lite Game - Round 7 Kit RT1 Take 1 Raw - 2172x724.png (2172x724) aeed3faeeecf3085d828b2405d06bc5bb84053413a606f20a6503b8452cac842
+Key magenta.
+
+Words sent, exactly (1398 characters):
+-----
+A flat game interface piece on a plain flat magenta #FF00FF background: a blank level plate, painted alone, front view, perfectly level.
+
+Image 2 is my earlier painting of this plate: keep it as it is in every way (the same size, the same bronze-gold BEVEL rim, the rim's width and gold to stay exactly as they are, the same smooth dark face, the same square upright LEFT end, the same flat magenta) except the one change below. Image 1 is a game HUD strip: its rim is the rim to match.
+
+The one change, a SHORT BLUNT POINT: the RIGHT end still comes to one blunt point at mid-height, but the point is SHORT, about half as long as in image 2: from where the top and bottom edges start to angle in to the tip, about a quarter of the plate's height (about 60 px for a plate about 235 px high). The slopes are steep and the tip is blunt. The rim follows the point with its width unchanged.
+
+Everything else stays: one horizontal plate, centred, with at least 60 px of flat magenta above, below and at each side; no rivet, stud or nub anywhere; the rim one even tone and one even thickness from end to end; the face one smooth even near-black tone; no notch, nick, crack, scratch, speck, wear mark, ornament or change of shade. Flat magenta #FF00FF background, nothing on it: no shadow, no glow, no sparkle. No text, letters, numbers or symbols. Straight level edges, no tilt, no curve, no perspective.
+-----
+
+MEASURED piece 1650x237, LONG 6.96 heights
+MEASURED right point 66 px on the top edge, 64 on the bottom (0.27-0.28 of height; asked about a quarter, ~60); t1 was 103
+MEASURED left end upright (top-edge offset 2 px)
+MEASURED rim incl outline top 28.5, bottom 34 (t1 29/34)
+MEASURED T4 face 0.157, rims 1.043/1.907; T2 spread 7, 0 patches; edge 243; T6 4.09x of 58

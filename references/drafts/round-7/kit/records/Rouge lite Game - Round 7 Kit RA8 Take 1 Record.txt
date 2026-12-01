@@ -1,0 +1,32 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; RA8 take 1.
+STATED method: First long run; no-stud screen geometry and parchment color, with identical Lanczos enlargements.
+STATED exact prompt:
+Images 1 and 2 are crops of painted game screens showing the same parchment strip. Use the first crop's no-stud form; use the second's warm cream parchment hue. Images 3 and 4 are their identical Lanczos enlargements. Paint exactly one long thin recipe strip, about 1980 pixels wide and 280 pixels high in a 3:1 canvas, entirely horizontal and front-facing, with 45 px or more of empty key to all frame edges. Each of the four corners is cleanly cut about 90 px long horizontally and 72 px deep vertically, leaving a short straight upright end at the outermost left and right, matching the computer crop's gently shaped cuts. One fine gold line, about 9 px thick, runs without interruption around the outside, follows the cuts, rim lit softly across its profile only. Along each straight run the line has exactly constant color and thickness. The face is warm cream rendered absolutely smooth and even from end to end, without fibers, noise, texture, stains, speckles, creases, mottling, gradient or dark patches. No studs, rivets, text, pictures, symbols, surrounding UI, seams, shadow, glow, or floor. Flat solid opaque #FF00FF magenta everywhere else. The strip is seven times as wide as tall.
+MEASURED pass-in 1: strip.parchment.computer.webp, 450x78; SHA-256 4eefce14c59d8abbdc34f94e45bb71e8bd7011ac8d1088974503a70330a73cdf.
+MEASURED pass-in 2: strip.parchment.webp, 499x95; SHA-256 fb89232bab6e2b63e4603e0c9f6f0539bad9e0bc5f7297519a190e89a800781a.
+MEASURED pass-in 3: strip.parchment.computer_lanczos.png, 600x104; SHA-256 486c94bdd1574845a7425797024a80a80a1331fecc6cad82eb830180b378a6d1.
+MEASURED pass-in 4: strip.parchment_lanczos.png, 600x114; SHA-256 12d400b9bc15246c4abf337a4c1e71a7a043063c48b894aae52bf82d26ce1e5d.
+STATED generate_image default, opaque, schema aspect 16:9; ask: 1980x280 intended 3:1. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 02:32:42 MST to 02:33:04 MST. Zero failed calls.
+MEASURED native PNG/RGB, 2172x724; 1149815 B; SHA-256 6d312bfcaa135ab7823190cd09d1d4005d3a3efa94dcbf241fa44868035ca62f.
+T1 STATED PASS blank at 200%, no words, icon or picture.
+T2 MEASURED PASS zero ground patches, key RGB [252,4,250], spread [14,31,15].
+T3 STATED four gentle concave end cuts, upright ends, no studs; thin bright gold ~7–9 px with a thicker darker seat, flat ends about 121 px. MEASURED 76 px horizontal corner reach vs 80 px normalized target.
+T4 MEASURED PASS T/face/B .259/.116/.927 dE; run 1897 px / 7.649 H, enough for 220x31 pt at paint ratio. STATED no fibers, seam or blotch at 200%.
+T5 MEASURED top/bottom tilt ≤.004°, spans 0/1 px; STATED front-on.
+T6 MEASURED PASS 2057×248, 2.667× H, margins ≥57, native 2172×724.
+STATED disposition: Prefer t1; cutter join and rim depth UNKNOWN.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 496152 px, bbox [58, 237, 2115, 485], size (2057, 248), margins 58,237,57,239
+MEASURED key >6 px: 1049602 px; median [252.0, 4.0, 250.0], spread [14.0, 31.0, 15.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 2057x248; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.9989
+MEASURED vertical flipped silhouette IoU 0.9932
+MEASURED cap 80px each, straight interval 80..1977, run 1897px / 7.649 H; total ratio 8.294; scale 2.667
+MEASURED corner horizontal reaches T 76/76, B 76/76 px
+MEASURED T CIE76 max 0.2593, tilt +0.0000, span 0 px
+MEASURED B CIE76 max 0.9267, tilt -0.0034, span 1 px
+MEASURED face x thirds max 0.1157

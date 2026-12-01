@@ -1,0 +1,27 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; RA12 take 3.
+STATED method: Targeted t2 tail edit for repeat proportion fault, crop with identical Lanczos enlargement.
+STATED exact prompt:
+Image 1 is a base painting to edit. Keep its one four-point gold star exactly as-is: same shape, size around 669px high, same right tip, same coordinates, metal shading, thin dark rim, upright orientation. Edit just the left tapered gold tail. Move its most distant left tip rightward by exactly about 167 native pixels, from x=119 to x=286, without moving the junction at the star. Redraw the two tail outlines as long straight taper lines to this nearer tip, shrinking only the tail length while preserving the tail thickness where it joins the star. Final foreground width about 1431 px and height 669 px, ratio 2.14:1, not the base painting's 2.389. Image 2 is the source crop for this intended shape; image 3 is image 2 Lanczos-enlarged. Pure opaque #FF00FF entirely bare where the removed tail used to be and everywhere outside this one asset. Keep flat front-on scan and all sides inside the frame. There must still be exactly one concave four-point gold star at right and exactly one sharp tapering left tail. No glow, dust, writing, clock, word, other stars, extra line or object. Do not redraw the star or rebalance the canvas.
+MEASURED pass-in 1: RA12-t2.png, 1836x857; SHA-256 ea1a5ee8e7e927aeb09f8361afbc5aeec5efce1f3a5d8e5409b65136121951bc.
+MEASURED pass-in 2: timer.flourish.webp, 76x48; SHA-256 251699d65f1e9696147c4b686908873bf941eb2b3ef92134d6a31615aa7538ae.
+MEASURED pass-in 3: timer.flourish_lanczos.png, 600x379; SHA-256 57d76affdf9dbb66766777556494b5767ec8ab128b6fb4f440afa7c08602f286.
+STATED generate_image default, opaque, schema aspect 16:9; ask: tail-only edit; target 1431×669. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 02:36:16 MST to 02:36:44 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1833x858; 1320974 B; SHA-256 d6d61b4f1383a5ac7ebbd9135f76a4a893e400440f3f5b77370a3a7c8ade259d.
+T1 STATED PASS only the requested spark without other marks at 200%.
+T2 MEASURED PASS zero ground patches, key RGB [250,6,250], spread [14,33,14].
+T3 STATED exactly one four-point gold star and one tapering left tail, no other ornament; more closely matches crop. MEASURED 2.031:1 vs approx 2.14:1, ~5.1% narrower, residual reported; star height −1 px and rightmost x −3.
+T4 STATED not judged as a run (fixed spark); metal facet shape intentional, no rail or repeated face.
+T5 MEASURED centerline proxy +.004°; STATED star vertical, flat front.
+T6 MEASURED PASS 1357×668, 6.785× width, margins ≥94, native 1833×858.
+STATED disposition: Prefer t3; no more calls. Actual at-phone shape judgment UNKNOWN.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1833x858
+MEASURED foreground candidate 1 224064 px, bbox [357, 94, 1714, 762], size (1357, 668), margins 357,94,119,96
+MEASURED key >6 px: 1329465 px; median [250.0, 6.0, 250.0], spread [14.0, 33.0, 14.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 1357x668; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.2728
+MEASURED vertical flipped silhouette IoU 0.9613
+MEASURED width:height 2.031, width scale 6.785, distal horizontal centerline proxy +0.0041 deg

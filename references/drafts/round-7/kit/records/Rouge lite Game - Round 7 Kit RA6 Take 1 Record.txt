@@ -1,0 +1,15 @@
+LDA-REDRAW-4  RA6 the Victory pennant (one fixed piece: rod, cloth, eight-point gold star)  take 1        look_developer_a
+Clock (MT, read): call sent 02:37:35; returned, renamed 02:38:04; record written 02:38:36.
+Failed calls: 0. Calls used on RA6: 1 of 4. No longer held: root's note of 02:25 (additions points 5, 6 and 11).
+Generator: generate_image, 16:9 (no 3:1 setting; root's working pick), opaque, key GREEN (the piece is red). Returned 2172x724 (3:1).
+Handed in: (1) crops_p4/pennant.victory.webp 523x146 sha256 409b8cef8cbdbed99a2d7f6d782741caaec444cea004823db8339b1be9f5c0e9 and (2) hand/pennant.victory_x3_lanczos.png 1569x438 sha256 043f1a82f0103bc3bbbce3215cdd88a95d84e3ed096ac3994bd17bd048f98867: (1) and (2) show the same thing. (3) my RA5 t1 raw (sha 59972af4...) as the star's SHAPE only; the words ask for gold.
+Raw: "Rouge lite Game - Round 7 Kit RA6 Take 1 Raw - 2172x724.png" 1,700,931 B
+     sha256 e3064eec7c06b08188b501aa8f79ab874c3ff4b64a0fcd257a2619a4f2c7a1da
+Read: read_fx.py v2 plain (read/stdout.txt, paint 780x199 from 235x60 pt) + the RA5 star_read.py on a gold mask of the cloth's middle (read/RA6_t1_star_mask.png, a colour threshold, diagnostic; read/star_read.json).
+
+Piece (MEASURED): 1 component, 2022x511 at (75,116), w/h 3.96 (235x60 pt = 3.92). Bare key 75/75/116/97: PASS.
+T3 (by eye at 100-200%, STATED): a gold rod with a spear point and collar rings at each end, the two ends alike; a crimson cloth with a fine cloth texture; a gold edge band on both sides and along the bottom; forked tails (points at both lower corners and the middle, two notches), as the crop. ONE gold star in the middle.
+Star (MEASURED on the mask): 8 tips. Long 165/181/206/184, short 139-158, short/long 0.807 (RA5 0.876); its box about 312x333 px. Eight points, not the crop's many rays: PASS. Written: the mask is a colour threshold, so the tip lengths are rough (spread 41 px).
+T1: no word, no VICTORY, by eye. T2: PASS, note1 patches none, p999 4. T4: the run is not a nine-slice (a fixed piece, scaled whole); n/a. T5: the rod is level by eye; read_fx's axis proof passes, and no per-piece tilt is read in plain mode (UNKNOWN beyond the eye).
+T6: 2022 = 2.59x 780: PASS (>= 1.5).
+Named: t1.
