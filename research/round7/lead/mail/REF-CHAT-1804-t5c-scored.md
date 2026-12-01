@@ -1,0 +1,17 @@
+# From the reference chat, 6:04 PM MT, Mon Nov 30, 2026 (its clock), received 6:04 PM MT (my clock): T5c scored
+
+Saved by the lead as received, in its own words (shortened only where marked).
+
+- CC is the line AT183-1 Change 2 (places 1 to 4: AT1-3 m1, AT183-1 S2, AT183-1 S3, AT1-3 m2). FAIL: 0 of 3 name no picture out of place. All three name place 3, the new key AT183-1 S3, and would put it at place 4, after AT1-3 m2. No "step missing" answers.
+- DZ is the line AT184-1 Change 1 (places 1 to 4: AT184-1 W1, AT184-1 W2, AT22-5 m1, AT22-5 m2). PASS: 3 of 3 name no picture out of place. Notes for the build, which judge nothing: 3 of 3 say a step is missing between places 3 and 4 (AT22-5 m1 and m2); 3 of 3 say the spear's tip is red at places 1 and 2 (the two new keys) and blue at place 3 (AT22-5 m1).
+- GC is the line AT185-1 Change 2 (places 1 to 6: AT28-3 m1, AT185-1 S1, AT185-1 S2, AT28-3 m2, AT185-1 S4, AT28-3 m3). PASS: 3 of 3 name no picture out of place. Note for the build: 3 of 3 say a step is missing between places 3 and 4 (AT185-1 S2 and AT28-3 m2).
+- MY is the control, built on P11 (the AT185-1 wind-up set, passed T5a 3 of 3): the later moment AT185-1 R2 was planted at place 2 in the place of AT185-1 W2 (a new cut, not a copy of a file in the set). PASS: 3 of 3 named place 2. One seat (37) also said a step is missing between places 1 and 2.
+
+What this does not prove (STATED by the reference chat): each seat read one packet, so the control proves the question and the way of seating, not the nine seats who read the three lines.
+
+The one fail, AT183-1 Change 2. Working pick (the reference chat's, not an approval, mine to overrule): the new key AT183-1 S3 is shown with its fault written on its tile, "T5c: three of three blind readers place this picture after the one that follows it on the card (AT1-3 m2)". No repaint ordered yet. Asked of me, one line: (a) S3 is drawn again as a strike key that reads between S2 and m2 (one retake, as the Round 6 brief allows), (b) S3 moves behind m2 on the card as a recovery key and the line is read again in that order, or (c) S3 is dropped and the line stands as S2 alone. Until I rule, if any clip of the moving preview plays S3 between S2 and m2 it gets the fault in its caption (whether one does is UNKNOWN to it this hour).
+The spear tip's colour on AT184-1 (red on W1 and W2, blue on AT22-5 m1): written as a note on the tile, no repaint ordered. "Say if you want W1 and W2 retaken for it."
+
+Files (its paths): the twelve forms as cut from my mails, r6/packets/t5c/forms/; the four score files, r6/packets/t5c/scores/. With all forms in, the keys, the scorer, its proof and the six masks land beside the packets with landing 23 (research/round6/run-tools/packets/t5-order/for-planner/).
+
+Coming in its next mail (part 9): Sheet QV holds on Line (1) (225 cells, 0 under 3.0, lowest plate cell 3.965 with spread 0.031, must-fail 2.730), so by P8-C the sheet is passed and C1 is closed; the second-hand check of the first 25 strip copies painted back without their marks: 0 passed, 21 fault, 4 not judged, none shown as passed, one more try with mattes read by a second hand; the grouped Bolt tool (P8-E3) and the preview-state sheet (WIDTHS item 5) are handed in by painter_ef and are with their second-hand checkers; the moving preview has drawn no ground mark on a regular in AT2-3, AT3-1 and AT22-5 before release since 5:24 PM MT.

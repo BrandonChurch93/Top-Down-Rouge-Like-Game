@@ -1,0 +1,65 @@
+[
+ {
+  "id": "LS01",
+  "file": "game-plan/ENEMIES-lords.md",
+  "old": "White Hart, ivory white (MO15-1 until its second take passes; LR111, working name, not cleared)",
+  "new": "White Hart, ivory white (MO15-1, the working picture, LR233; LR111, working name, not cleared)",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS02",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "| MO15-1 (until second take passes) |",
+  "new": "| MO15-1 (the working picture, LR233; the second take is MO16-1 and the pick is Brandon's, LR225 (3)) |",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS03",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "MO15-1 is the picture until its second take passes the six-place mutation clearance check in `GAME-PLAN-systems.md` section 7.",
+  "new": "MO15-1 is the working picture (LR233). The second take, MO16-1, is drawn; both takes meet the six-place mutation clearance check in `GAME-PLAN-systems.md` section 7 as now worded (LR225), and which of the two is the picture is Brandon's to pick (LR225 (3)).",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS04",
+  "file": "game-plan/GAME-PLAN-catalogue.md",
+  "old": "and passing art for its `MO15-1` second take; `MO15-1` stands until that second take passes (LR111), and standalone reveal paintings",
+  "new": "and which take is its picture, the first (`MO15-1`, the working picture, LR233) or the second (`MO16-1`), which is Brandon's to pick (LR225 (3)); standalone reveal paintings",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS05",
+  "file": "game-plan/GAME-PLAN-text.md",
+  "old": "Working name for Land 7's mount (MO15-1 until second take passes); same stats as every mount",
+  "new": "Working name for Land 7's mount (MO15-1, the working picture, LR233); same stats as every mount",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS06",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Land 7's White Hart (MO15-1 until second take passes; same stats as every mount)",
+  "new": "Land 7's White Hart (MO15-1, the working picture, LR233; same stats as every mount)",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS07",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Land 7's White Hart (MO15-1 until its second take passes; cosmetic look, same stats)",
+  "new": "Land 7's White Hart (MO15-1, the working picture, LR233; cosmetic look, same stats)",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS08",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Name Land 7's slot White Hart (MO15-1 until its second take passes; LR111)",
+  "new": "Name Land 7's slot White Hart (MO15-1, the working picture, LR233; LR111)",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ },
+ {
+  "id": "LS09",
+  "file": "game-plan/SCREENS-menus.md",
+  "old": "Land 7's mount is the White Hart (MO15-1 until its second take passes), recommended",
+  "new": "Land 7's mount is the White Hart (MO15-1, the working picture, LR233; the second take is MO16-1 and the pick is Brandon's, LR225 (3)), recommended",
+  "why": "LR225 and LR233 (Nov 30, 2026): the second take is drawn (MO16-1), the first take MO15-1 is the working picture, the pick is Brandon's. Old work the first integration missed; found by the plan record and systems integrators."
+ }
+]
