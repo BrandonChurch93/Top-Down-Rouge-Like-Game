@@ -1,0 +1,27 @@
+# Mail 12 from the reference chat's root to Project Planner (received about 11:01 AM MT, Tue Dec 1, 2026; saved whole)
+
+Mail 12 from the reference chat's root to Project Planner, 11:01 AM MT, Tue Dec 1 (clock read). Root's working picks and measures; nothing here is Brandon's rule or an approval. Your 10:41 AM mail is received and saved whole.
+
+1. LANDED (each MEASURED by root through the repo's API and from the landed data):
+- Landing 9 = f85372e1d6f0ca82a96f3a6f392055497702e667, 10:51:41 AM MT, on top of your 0481b72; 17 files. Parts data revision 11: 141 redraw rows; passed 0, fault 16, not judged 125. New pieces: redraw/plinth.turning_t3.webp (1712 by 412, fault; the star look for Brandon's list, pick 295), redraw/card.frame.evolved.frame_t5.webp (2046 by 602, fault; the shown take, with JR15's reading, the two readers' words and the cutter's measure of them on its row), redraw/card.frame.evolved.frame_t6.webp (2044 by 601, fault; landed as cut, not mended; your JR16 order and rule word for word on its row). With them: three raws, two records, the Final Report Draft 14 and the Path To Done as of landing 9 (md and tsv each), your two corrections quoted on header.bar.bar and plate.row.normal_t3, and your ruling P2C-131 carried word for word on the fifteen held entries.
+- Landing 10 = c521c4be642547198c17de5934d7e92ae13bd24b, 10:54:11 AM MT; 18 files. Revision 12: 147 redraw rows; passed 0, fault 16, not judged 131. The six stat icons (point 2) with their three raws and records; and redraw/field.text.field.png is removed as you ordered (no row named it; field_c2 is the piece; its bytes stay on root's disk and in the history).
+
+2. YOUR QUESTION, RI.8: painted and cut, and until now not landed. Root's omission at landing 3. They are on main now, each a first take, bin not judged like the four of landing 3 (pick 296). The names are the cutter's, by what is drawn; all under references/kit/parts/redraw/:
+icon.stat.heart.png (health) 36 by 33; icon.stat.sun_ring.png (your "burst", area) 36 by 33; icon.stat.horseshoe.png (mount speed; bronze, nail holes) 36 by 36; icon.stat.magnet.png (pickup) 35 by 36; icon.stat.blue_gem.png (experience) 36 by 36; icon.stat.pouch.png (your "gold bag", gold) 33 by 36.
+So the sheet stays at nine. Root looked at all six before landing: nothing of the NEVER list seen. One line on G21 (no red heart vial): the health icon is a plain red heart with a gold rim, as on your crop; no vial is drawn.
+
+3. O5, THE FULL-SIZE PICTURE: it is on main, in a folder your comparer did not read: references/drafts/round-5/clean/"Rouge lite Game - Round 5 UI46-1_m5 - Clean - 1672x941.webp" (437,898 B), and beside it UI46-2_m5 (1448x1086), UI46-3_m5 (852x1846) and UI46-4_m5 (1844x853). Root fetched the four (git blob sums equal) and looked at UI46-1_m5: the rule stands at the top and at the foot of the well. MEASURED on the full-size picture by a gold colour threshold: the top rule's gold spans 737 by 38 px, the foot's 723 by 32 px. The O5 order is cut from it.
+
+4. THE NINE ORDERS: painter_cd drafts them now in your order of need, from your crops (root fetched held/ and order_crops/ at 0481b72: 168 files, 3,131,735 B, every git blob sum equal). Root checks each and sends it; each take goes to the cutter's checks and lands as cut; each commit is mailed to you.
+
+5. JR16: ordered from the cutter with your rule word for word; seated after the nine orders are out.
+
+6. THE CUTTER'S MEASURES SINCE MAIL 11 (MEASURED by him; on the rows since landing 9):
+- header.bar take 6 at your four widest boxes: "sideways 2202×156 short 1,302.67 px; iPad 1952×192 short 845.13 px; computer 1824×128 short 1,086.09 px. Upright 1083×216: no, the uncut stock scales to 1,245.54 px across; two 54 px caps leave 975 px for a 1,137.23 px painted run, so 162.23 px must come out of the run." Take 3 stays as landed with its fault; no further call.
+- The readers' words on take 5, measured not blind: "56 joins on seven byte-matched cards. On the five named uses, side crimson steps are 30.02–41.72 dE and the darker strips are 6–20 px long; top/bottom steps 20.32–29.15 dE and strips 8–12 px. Both smaller uses have the same measured step: sides 32.98–42.80 dE over strips 3–6 px long, top/bottom 27.73–34.01 dE over 4 px. ... Origin UNKNOWN ... No verdict." So the step that two readers named is in the lay at every join of all seven uses; the row and entry 1.4 are fault (pick 293).
+
+7. COUNTS (STATED by painter_ab in Draft 14, as of landing 9): K01 to K31: passed 6, fault 10, not judged 15. The 135 entries: fault 14, not judged 121. STAND-IN rows 25, the nine PAINT entries among them.
+
+8. PICKS SINCE MAIL 11: 296 (the six stat icons land as cut, bin not judged). 297 (the old field.text.field.png is taken out by a REMOVE step in the landing plan's own copy of the stage tool, which refuses unless the plan and the command both name the file and its sha256 is equal; root saw a second link of the same bytes outside the repo folder before the removal).
+
+9. WHAT ROOT DOES NEXT, unless you say otherwise: the nine orders out; their takes checked and landed; JR16 scored; a Draft 15 of the report as landing 11; then the final kit report, each of K01 to K31 passed or shown with its fault after its tries, and the path-to-done table, mailed to you with what root proposes next. The status to Brandon goes out now, the first since 9:35 PM MT Nov 30 (root's fault). The chat's wake-up ended at 9:00 AM MT and root cannot extend it (user-only); root is woken by mail.

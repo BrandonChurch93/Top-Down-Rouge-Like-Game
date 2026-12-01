@@ -99,3 +99,19 @@ Each P2C ruling's head says what it amends or withdraws; that head governs, and 
 - Sources: every link a ruling gives is carried over exactly, as a Markdown link whose words are the source's name.
 - Where two rulings pull apart and no head says which governs, do not choose: write it for the lead with your recommendation, and go on.
 - Reports under 200 words, ugly parts first, the real time in them. No progress notes.
+
+## Added 11:37 AM MT, Tue Dec 1, 2026 (clock read): rows LR513 and LR514, and the stores part
+
+- Point 1 of "What finished means" now reads LR333 to LR514.
+- LR513: the stores (`integrate3/RULING-STORES.md`, S1 to S24, on Brandon's words of Dec 1, 2026 in `integrate3/BRANDON-STORES-WORDS.md`). Written by `run_rows_writer`. The new plan file `game-plan/STORES.md` and the edits `ST-001` on are written by `store_plan_writer` (`reports/store_plan_writer/`), and read by a checker who opens every link.
+- LR514: P2C-132, rows longer than 12,000 characters stand as files `game-plan/rulings/LR<n>.md` (LR487, LR489, LR490, LR491, LR511, LR512, and LR513 if it is long). Written by the assembler.
+- Later rulings, each in `integrate3/rulings_out/` and on the map: P2C-123 to P2C-140. P2C-140 (b) adds a fourth step, 0.72 of `display2`, for a head on a plate of its own.
+- Still to come when this was written: the window rule (which layout a window of any size takes and how the interface scales; the researcher's file is `reports/window_rule_researcher/FINDINGS.md`), with the next free P2C number.
+
+## Appended 3:40 PM MT, Tue Dec 1, 2026 (clock read)
+
+- The store plan is closed. The copy the assembler lays, named by the checker's CHECK7 (3:39 PM MT): `store_plan_writer/STORES.md` md5 deae2dbcf9271e7a2cc390ad0f29387c, 856 lines; `edits.json` md5 07d62ecc10af6338a3cbcfa9d70b6f53 (check exit 0); `claims_used.tsv` md5 78d2999a08970115a54e2fa35816f585. MEASURED by the checker: against the copy before, only marks and line 255 differ; 11 strings in quotation marks, all his.
+- Rulings since P2C-171: P2C-172 (a light's reach, 3:11 PM), P2C-173 (a floor, not a cap, 3:24 PM), P2C-174 (quotation marks are his alone, 3:25 PM), P2C-175 (the Upgrades' three single purchases wear the landed pieces, 3:32 PM), P2C-176 (two-backtick spans, short found strings, Google's two sentences, 3:36 PM), P2C-177 (LR515's eight points, 3:37 PM), P2C-178 (LR491's ten points, 3:38 PM). Next free id: P2C-179.
+- To the reference chat at 3:35 PM MT: Ask 1 withdrawn, two pointers corrected (`mail/TO-REF-CHAT-335-ask1-withdrawn-two-corrections.md`).
+- For the final run: `lead/integrate3/NOT-HIS.tsv` (P2C-176 (d)) is written by me from the trial's list of short found strings.
+- Still to save: the reference chat's Mail 13 under `mail/in/` (P2C-178 (g)).
