@@ -296,7 +296,7 @@ Prepared by painter_ab (PAB-REDRAW-24) for root. Root's working picks and Projec
 
 MEASURED in this revision's kit_parts_status.json: 141 redraw rows; passed 0, fault 16, not judged 125.
 
-## Revision 12: the tenth redraw landing (`redraw/`)
+## Revision 12: the tenth redraw landing (`redraw/`, landing 10)
 
 Prepared by painter_ab (PAB-REDRAW-25) for root. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
 
@@ -304,3 +304,15 @@ Prepared by painter_ab (PAB-REDRAW-25) for root. Root's working picks and Projec
 - field.text: the old `redraw/field.text.field.png` (landing 3, no row pointed to it) is taken out of main; `redraw/field.text.field_c2.png` stays the piece (Project Planner, 10:41 AM MT; root, PAB-REDRAW-25).
 
 MEASURED in this revision's kit_parts_status.json: 147 redraw rows; passed 0, fault 16, not judged 131.
+
+## Revision 13: the twelfth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-27) for root. Landing 11 carried report files only, so this revision sits on revision 12. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Every new row is not judged (picks 296, 308, 311, 313, 327); the cutter's status and words are on each row as he wrote them.
+
+- icon.achievement, entry RI.26: eight of the nine emblems, each a fixed piece: `redraw/icon.achievement.dawnbringer.png` (RI.26a take 1, 228x228), `redraw/icon.achievement.rider_of_every_beast.png` (RI.26a take 1, 228x228), `redraw/icon.achievement.unbroken_oath.png` (RI.26a take 1, 228x228), `redraw/icon.achievement.forge_master.png` (RI.26b take 1, 228x228), `redraw/icon.achievement.bound_in_union.png` (RI.26b take 1, 228x228), `redraw/icon.achievement.unscathed.png` (RI.26b take 1, 228x228), `redraw/icon.achievement.all_six_ablaze.png` (RI.26c take 1, 228x228), `redraw/icon.achievement.slayer_of_hosts.png` (RI.26c take 1, 228x228). keeper_of_the_bestiary waits for landing 13 (JR17 read rows like text lines on it; take 2 is cut and is read in JR18; picks 323 to 325).
+- icon.element, entry RI.25: all six element marks: `redraw/icon.element.storm.png` (RI.25a take 1, 186x186), `redraw/icon.element.steel.png` (RI.25a take 1, 186x186), `redraw/icon.element.frost.png` (RI.25b take 1, 186x186), `redraw/icon.element.holy.png` (RI.25b take 1, 186x186), `redraw/icon.element.blight.png` (RI.25b take 1, 186x186), `redraw/icon.element.fire.png` (RI.25a take 2, 186x186). Fire is take 2, with the cutter's two tiny islands written as its fault; JR18 reads it (pick 327).
+- slot.hud, entry O9: `redraw/slot.hud.slot.png` (RO9 take 1, 220x220), beside the revision-2 part slot, which is not changed. Its rim is a look question for Project Planner and Brandon (pick 311).
+- icon.lesson.mouse, entry O7: `redraw/icon.lesson.mouse.lit.png` (RO7 take 1, 78x114), `redraw/icon.lesson.mouse.unlit.png` (RO7b take 1, 78x114). The unlit is its own paint under lit's alpha byte for byte (pick 307, 313).
+- The cutter's letter check fires on the ordered models themselves, so its tokens judge nothing on these illustrations (pick 314); JR17 read 15 of its 16 real cards clear, and every JR17 card here is clear.
+
+MEASURED in this revision's kit_parts_status.json: 164 redraw rows; passed 0, fault 16, not judged 148.

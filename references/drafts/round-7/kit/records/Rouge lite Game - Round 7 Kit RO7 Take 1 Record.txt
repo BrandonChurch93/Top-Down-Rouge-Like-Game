@@ -1,0 +1,52 @@
+RO7_t1.txt - RO7 take 1, O7 icon.lesson.mouse, LIT left button (LDA-REDRAW-19, run under LDA-REDRAW-21; pick 300: 1:1 asked). Written 11:20:07 MT, Tue Dec 1 2026.
+Root's working picks and Planner's order; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+CALL (MEASURED)
+- Clock before: Tue Dec  1 11:19:00 MST 2026. After: Tue Dec  1 11:19:23 MST 2026. One call, no failed calls.
+- Free disk before the call (df, its own step): 1,551,220,736 B.
+- Generator: generate_image, background "opaque", aspect_ratio "1:1".
+- Sizes: the canvas ordered 512x512 with the mouse 114 px high; 1:1 asked of the tool; 1672x941 (16:9) returned. Not shrunk or cropped.
+- Inputs, in order:
+  1) read/icon.lesson.mouse_x4.png, the model icon.lesson.mouse.webp (78x98, bb28947a…275b) enlarged 4x to 312x392 (LANCZOS, proportional; saved RGBA, fully opaque), 8a1665473753222b41c350fb380ca01b5d2329b1d9dab933b2806d7a244bcbf5
+  2) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png, the style look, d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af
+- Raw: "Rouge lite Game - Round 7 Kit RO7 Take 1 Raw - 1672x941.png", 1279459 B, sha256 2d9d150c58a2e87052f646d2e78cdeb18073f23eba28fd3e2ddd7f8fc6c6698c. Name changed with mv only.
+
+WORDS SENT IN FULL (prompt.txt):
+-----
+Paint a clean game interface icon: ONE computer mouse, alone, on one flat solid pure green background, exact #00FF00, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is THE MODEL: the mouse in it. Paint that mouse as it is: the same rounded upright oval body, a little taller than wide, in the same proportions; the same warm ivory body with a fine soft sheen; the same thick dark outline; the line across that splits the two buttons from the palm; the line between the two buttons; the small upright scroll wheel between them. The LEFT button is lit, a warm gold-yellow as in the model; the right button and the palm stay ivory. Leave out EVERYTHING else in the crop: no dark panel, no gold frame, no border lines behind it.
+- Image 2 is a STYLE LOOK only: take from it only the painted finish, a little wear, and the soft upper-left light. Do not paint anything from that screen.
+
+Size and place: the mouse stands upright and dead level, seen exactly from above, centred in the picture. It is about one quarter of the picture's height, never smaller, with wide flat green margins to every edge. Its width follows from its own proportions as in the model; do not stretch or squash it.
+
+The lit left button is a flat warm gold-yellow fill inside its outline, like the model, with no light spilling past its outline. Every edge is crisp and clean against the flat green.
+
+Never: a hand, a cursor, a cable or cord, letters, numbers or anything that reads as writing; any symbol, icon, arrow or badge; glow, rays, sparkles, dust; a shadow or floor; tilt, perspective, depth of field; a pressed, disabled, locked or focused look. The background stays flat exact #00FF00 right out to every edge of the picture.
+-----
+
+READINGS (MEASURED)
+- From ../sheet_read.py v1 (proof ok), saved in read/RO7_t1_read.json. The asked scale is the 512 square against the frame's height, 512/941 = 0.54411, so askW was given as 909.7556.
+  - One part, no specks, no holes.
+  - Box x 695..976, y 270..679 = 282x410 raw. Centre (835.5, 474.5), against the frame centre (836, 470.5).
+  - At the asked scale 153.4x223.1, 196% of 114 high, so it only scales down. At 114 high it is 78.4 wide.
+  - Margins L/T/R/B 695/270/695/261.
+  - Ground (px 12+ px from the part) mean (3.38, 248.80, 3.23), largest deviation 17, 0 px over 25.
+  - Fringe 1-3 px: 224 of 3,183 over 25 (largest 58).
+  - Key-like px in the piece: 342.
+- Body proportion. On the model, the dark outline cannot be told from its dark panel, so the light body inside the outline is compared:
+  - The model's light body: x 17..60, y ~15..81 of 78x98 = 44x67, 0.657 w:h (luminance over 150, rows read every 4 px, so the height is +-2).
+  - The raw's light body: 252x379, 0.665. The raw is about 1% wider, within the reading's error.
+  - Whole silhouette with the outline: 282x410, 0.688.
+- Colours (mean of the matching px):
+  - Lit left button (R>190, 120<G<215, B<110): model (235, 187, 36); raw (233, 178, 43).
+  - Ivory (lum>170, B>120): model (234, 212, 169); raw (238, 207, 157).
+- Seen (not measured):
+  - Upright, level, from above.
+  - Thick dark brown outline, a cross line under the buttons, a split line between the buttons, a small upright wheel with a dark rim.
+  - Left button gold-yellow; right button and palm ivory with soft wear.
+  - No glow past the button outline, no hand, no cord, no text, no shadow or floor.
+
+LIMITS
+- stamp.py not run. Free disk at writing: 1549934592 B, above my line of 1,300,000,000 B.

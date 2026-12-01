@@ -1,0 +1,55 @@
+Order: LDB-REDRAW-23 (P2C-131 Order 1 of 9, RI.26, subpicture RI.26b: forge_master / bound_in_union / unscathed)
+Take: RI.26b_t1
+Clock (America/Boise): Tue Dec  1 11:16 MST 2026
+Free disk: 4.2G available of 25G (83% used) on / [MEASURED]
+
+Asked vs actual size:
+- Order canvas / art request: 1024x512 canvas (flat #00FF00 green), three separate 228x228 emblems at x=176,512,848 y=256 [STATED]
+- Tool setting used (per LDB-REDRAW-26 pick 300, nearest supported shape): aspect_ratio="16:9", background="opaque", model omitted (default) [STATED]
+- Actual untouched raw returned: 2172 x 724 px (3:1), 2,012,386 B, SHA-256 bc61a3059b9844418d610f4dcd051e89a4dc6df8d94770fb529d0f4496e518a4 [MEASURED]
+- Packed untouched raw filename: Rouge lite Game - Round 7 Kit RI.26b Take 1 Raw - 2172x724.png [MEASURED]
+- Failed calls before take 1: 0 [MEASURED]
+- Local repair / crop / resize: NONE (raw untouched) [STATED]
+- What changed: First take for RI.26b.
+
+Exact inputs in order (4 files, all SHA-256 verified against LDB-REDRAW-23 before call):
+1. icon.achievement.forge_master.webp | 152x152 | 10,420 B | SHA-256 ade18f733c102a681cc0a649e92a365a3f43cdd2d7e9abfe5eb635f382285448 [MEASURED]
+2. icon.achievement.bound_in_union.webp | 152x152 | 10,316 B | SHA-256 e8d1fc3a7259c466abfe1e8c1148f64c68348b37dca105b28fb0daa7a1320356 [MEASURED]
+3. icon.achievement.unscathed.webp | 152x152 | 10,268 B | SHA-256 184bf85351379fac3fe766f600614f353d435f4d3227cab81d86db40efd14a72 [MEASURED]
+4. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png | 1671x941 | 2,283,317 B | SHA-256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af [MEASURED]
+
+Settings:
+- Tool: default image generator (model omitted)
+- aspect_ratio: "16:9"
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_23/RI26b/RI.26b_t1_raw"
+
+Word-for-word prompt:
+A clean game-UI asset sprite sheet on an exact, completely flat, solid, uniform opaque chroma-key bright green (#00FF00) background with zero gradient, zero vignette, zero texture, zero shadow, and zero glow. Arranged in one crisp horizontal row centered vertically along the horizontal midline are exactly three separate, identical-diameter, circular metallic gold achievement emblem medallions, evenly spaced left to right at roughly 18%, 50%, and 82% of the image width, each circle spanning about 22% to 24% of the image width so there are wide empty flat #00FF00 green margins on all four outer edges and wide empty flat #00FF00 green gaps between the three medallions. Paint ONLY the three complete circular bevelled gold rings and the painted emblem scenes inside each ring; completely omit the dark square tile, square borders, and corner rivets visible outside the rings in Images 1, 2, and 3, so each circular gold ring meets the solid flat #00FF00 green background directly with a crisp, clean outer edge. Match the warm brushed antique gold metal finish, crisp rim highlights, upper-left lighting, and painted dark-fantasy RPG UI polish of Image 4 (style and metal finish reference only; do not copy any screen layout or UI from Image 4). Keep every medallion strictly front-facing and flat with zero perspective tilt and zero green color cast or green reflection anywhere on the gold or inside the emblems.
+
+Left medallion (matching Image 1 exactly): A complete circular bevelled gold ring enclosing a dark warm-brown recessed circular interior with a small contained warm golden-amber forge highlight directly behind the crossed hammer handles inside the ring (strictly no glow outside the ring). In the lower foreground sits a heavy dark steel blacksmith anvil seen straight-on, with a flat steel top face, squared left heel, pointed right horn, concave waisted dark iron body, and flared arched base. Crossing in an X behind the anvil are two heavy blacksmith hammers with wooden handles (left-to-right handle crossing in front of right-to-left handle) and thick bevelled grey steel rectangular heads each wrapped with a thin golden center band.
+
+Center medallion (matching Image 2 exactly): An identical-size complete circular bevelled gold ring enclosing a deep dark warm-brown recessed circular interior. Centered inside are two crossed silver-steel medieval broadswords pointing upward in an X (upper-left to lower-right blade crossing in front of upper-right to lower-left blade), with double-edged faceted steel blades, straight golden crossguards, short golden-brown hilts, and round gold pommels. Flanking the crossed swords inside the ring is a symmetrical pair of curved golden laurel wreath branches curving upward along the left and right inner sides, with thin crossed golden stems meeting at the bottom center below the swords.
+
+Right medallion (matching Image 3 exactly): An identical-size complete circular bevelled gold ring enclosing a dark warm near-black recessed circular interior. Centered inside is a sculpted medieval steel heater shield seen straight-on, with a gently peaked top edge, pointed bottom tip, brushed silver-grey iron face, and a bevelled gold-and-steel outer border rim studded with small round gold rivets along the edges. Mounted at the center of the steel shield is a solid, slightly domed glossy crimson-red heraldic heart emblem set cleanly onto the metal face (a solid heraldic heart crest only, strictly NOT a glass bottle, potion, or vial).
+
+Strictly no dark square backing tiles, no corner rivets outside the rings, no cast shadows, no drop shadows, no outer glow, no rays or sparkles outside the rings, no dust, no text, no letters, no numbers, no labels, no extra icons, no potion bottle or vial, and no artwork anywhere outside the three circular gold rings.
+
+Own dry-run measurements (kitcut7 rev 2 on green key (0,255,0); cutter readings govern) [MEASURED]:
+- T1 pieces / debris / holes: 3 disconnected complete circular emblems in named left-to-right order (forge_master, bound_in_union, unscathed), 0 debris (0 px), 0 interior holes in all 3 pieces, no text, no dark square backing tiles, no corner rivets outside rings, nothing from NEVER list (heart on unscathed is a solid sculpted heraldic crest on steel shield matching model, not a vial).
+- T2 key ground (kitcut7 rev 2):
+  - Corner medians spread: 3.0 RGB (<= 4.0 pass)
+  - 16px frame p99 spread: 3.0 RGB (<= 12.0 pass); frame_max 17.0 RGB; mask_band 20 RGB
+  - Measured key: rgb(3, 249, 5) (dist 6.0 RGB from literal (0,255,0), in asked hue band, pass)
+  - Dry-run matte stats: solved 5,847 px, ambiguous 153 px, max_recompose_channel_error 3.0
+  - Key-hue edge flag on dry-run matte: 153 opaque (alpha>=250) key-hue pixels and 22 half-alpha key-hue pixels; all 153 opaque key-hue pixels lie strictly at distance 1.0 to 1.41 px on the outer anti-aliased ring boundary (0 interior key-hue pixels). Flagged for cutter review.
+- T3 native painted extents (alpha>=128 dry-run matte, all >= 228x228 so no enlargement needed):
+  - 1. forge_master: bbox [122,79,666,628] = 545 x 550 px (aspect 0.9909, center 394.0, 353.5)
+  - 2. bound_in_union: bbox [807,78,1350,627] = 544 x 550 px (aspect 0.9891, center 1078.5, 352.5)
+  - 3. unscathed: bbox [1492,79,2038,629] = 547 x 551 px (aspect 0.9927, center 1765.0, 354.0)
+  - Visual check at 456x456, 228x228, and 76x76 on dark ground: all three match their models closely (forge_master anvil + crossed hammers + contained warm highlight; bound_in_union crossed broadswords + flanking golden laurel branches; unscathed riveted steel heater shield + crimson solid heraldic heart).
+- T4: not applicable (per order).
+- T5/T6 margins & clearance:
+  - Canvas 2172 x 724 px
+  - Outer margins: left 122 px, right 133 px, top min 78 px, bottom min 94 px (all >= 48 px)
+  - Inter-piece gaps: gap 0-1 = 140 px, gap 1-2 = 141 px (both >= 80 px)

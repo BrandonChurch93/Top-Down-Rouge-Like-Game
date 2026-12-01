@@ -1,0 +1,65 @@
+RI.25a_t1.txt - RI.25a take 1, the element marks fire / storm / steel (P2C-131 order 2 of 9, LDA-REDRAW-17; root's picks 298 for the key and 300 for the canvas). Written 11:12:35 MT, Tue Dec 1 2026.
+Project Planner's order (his proposal) and root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+CALL (MEASURED)
+- Clock before (TZ=America/Boise date): Tue Dec  1 11:10:49 MST 2026. After: Tue Dec  1 11:11:12 MST 2026. One call, no failed calls.
+- Generator: generate_image, background "opaque", aspect_ratio "16:9" (pick 300: the tool has no 2:1).
+- Size asked: 896x448 (2:1) by the order; 16:9 asked of the tool. Size returned: 1774x887, exactly 2:1. Not shrunk, not cropped.
+- Inputs, in this order, nothing else. The three models are enlarged 4x (84 to 336, LANCZOS, whole crop, proportion unchanged, as the order allows).
+  1) read/icon.element.fire_x4.png (from icon.element.fire.webp 6fb56a35…1f13)
+  2) read/icon.element.storm_x4.png (from 9eb817e0…7e232)
+  3) read/icon.element.steel_x4.png (from 3ee16782…8581)
+  4) read/medallion.element.medallion.png (3cbdc94c…ed043), fit witness
+  5) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png (d3bcec1e…d84af), style look
+- Raw: "Rouge lite Game - Round 7 Kit RI.25a Take 1 Raw - 1774x887.png", 1402845 B, sha256 b1427e01e783c60ef0636fe06830ee8f55b0ea32c6d6bfb6ab92902c7277d9fb. Kept as returned (mv only).
+- Input and file sums:
+edbdca11455db6e954fdc544ed2e02ebf8bbc07a0a0eb98fff6147c16927b93d read/icon.element.blight_x4.png
+3fd924c9add49e252b20a3f39f7ca05ff9675aa36f7f4585285dbdf58bc211d9 read/icon.element.fire_x4.png
+f0cff4a21bc8c36c1767cc06e83fadb5d014aea3728016a5634c94f2b15072f5 read/icon.element.frost_x4.png
+54e14e097284cc635bf586d1fcf35d45a0aa726d96d080c9536bd879f1b88571 read/icon.element.holy_x4.png
+c15e13cd95f736266bebd5d21d52cda03dc225788254da30d212b77d86898adf read/icon.element.steel_x4.png
+2d1ea3a0f13ebe1f7e0b8bcd7e21fa6e3239a7d55bf89fa5eecf33f099d77b9e read/icon.element.storm_x4.png
+3cbdc94cb1a330cc53d9446c6a8f174a69a1bdc045c7e280be64f58121bed043 read/medallion.element.medallion.png
+d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png
+0178004d607cbe45ee47f51f064bb102c2c762652c1195c88a07293f07d40d72 prompt.txt
+2f08f086006d1521fbadb14f2d4036bd627615b34ad60924aa0caaf57ee9b5fd ../sheet_read.py
+3417b85e7e9de4f7da40e4578e7a8a1045b86403a60dbf1153d8d398ee142294 read/RI.25a_t1_read.json
+
+WORDS SENT IN FULL (prompt.txt):
+-----
+Paint a clean game interface sheet: THREE free-standing element marks in one horizontal row, left to right FIRE, STORM, STEEL, on one flat solid pure green background, exact #00FF00, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is the FIRE model, image 2 the STORM model, image 3 the STEEL model. Each shows a mark sitting inside a dark disc with a gold ring on a painted screen. Paint ONLY the mark itself, free-standing: no dark disc, no gold ring, no frame, no medallion, no backing, no screen behind it. Keep each mark's own shape, silhouette and colours exactly as its model shows:
+  FIRE: the orange-to-yellow flame with its licking tongues.
+  STORM: the pale blue lightning bolt, a single sharp zigzag bolt, crisp-edged.
+  STEEL: the silver steel shield with its faceted plates and dark outline.
+  Storm and Steel must never look alike: one is a thin zigzag bolt, the other a broad shield.
+- Image 4 is the medallion the marks will later sit in: FIT ONLY. Do not paint it. Each mark must be a shape that fits well inside that round dark disc.
+- Image 5 is a STYLE LOOK only: take from it only the painted metal finish, fine gold line and soft upper-left light. Do not paint anything from that screen.
+
+Layout: the three marks are the same size, each filling a square about one fifth of the picture's width, centred on one level line across the middle of the picture, evenly spaced with wide gaps of flat green between them and wide flat green margins to every edge. No mark touches another or an edge.
+
+Every edge of every mark is crisp and clean against the flat green; any true gaps inside a mark show the same flat green.
+
+Never: a disc, ring, medallion, frame or backing; letters, numbers, ST or any mark that reads as writing; made-up symbols or heraldry; any other icon; glow, halo, rays, sparkles, embers, dust; a shadow or floor; tilt, perspective, depth of field; a pressed, disabled, locked or focused look. The background stays flat exact #00FF00 right out to every edge of the picture.
+-----
+
+READINGS (MEASURED; ../sheet_read.py v1. Proof first: 3 squares read 3 pieces at 100x100 with the 400 px hole and ground 0; a 4x4 speck reads 1 speck; a ground px off by 40 reads 40; ok)
+- Scale to the asked canvas: 896/1774 = 0.50507. A 186 px envelope is 368.3 px in this canvas.
+- Parts 3 (one per mark), specks 0, loose parts 0.
+- FIRE: box x 180..498, y 224..649 = 319x426. Centre (339.0, 436.5). At the asked scale 161.1x215.2. Holes 0.
+- STORM: box x 782..1016, y 226..658 = 235x433. Centre (899.0, 442.0). At the asked scale 118.7x218.7. Holes 0.
+- STEEL: box x 1262..1624, y 236..658 = 363x423. Centre (1443.0, 447.0). At the asked scale 183.3x213.6. Holes 0.
+- Size against the 186 envelope: every mark's tallest side is 213.6-218.7 at the asked scale, 15-18% over 186. So every lay scales the mark down, none up (the order: "at least as large as ordered").
+- Centres against the order's x 160/448/736, y 224 at the asked scale: x 171.2/454.1/728.8, y 220.5-225.8.
+- Gaps between marks: 283 and 245 px (at least 80). Margins (L,T,R,B) fire 180/224/1275/237; storm 782/226/757/228; steel 1262/236/149/228. Smallest 149, at least 40.
+- Ground (px 12+ px from any part, 1,321,365 px): mean (3.11, 248.45, 3.17), largest channel deviation 17, 0 px over 25.
+- Fringe 1-3 px outside the parts: 1,031 of 10,644 px over 25 (largest 60), the soft edge.
+- Key-like px (within 120 of #00FF00) inside each piece: 522 / 507 / 389, all at the anti-aliased edge. No green paint seen in any mark at 100%.
+- Seen at 50% (not measured): three free-standing marks, no disc, ring, backing, text or ST. Storm is a thin pale blue zigzag bolt; steel is a broad silver faceted shield with a gold rim and four small studs; they do not read alike. Fire is an orange-yellow flame with a dark red heart. No glow, shadow or floor seen.
+- FLAG for the cutter: the steel shield's gold rim and studs are a little brighter than the model's bronze edge; fidelity is the cutter's T3.
+- Not done by me: the 62x62 medallion composite (the cutter's test).
+
+LIMITS
+- stamp.py not run; no candidate changed. Free disk (df /) at writing: 1554300928 B, above the 1,560,000,000 B line.

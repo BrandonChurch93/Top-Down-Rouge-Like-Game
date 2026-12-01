@@ -1,0 +1,63 @@
+RI.25b_t1.txt - RI.25b take 1, the element marks frost / holy / blight (P2C-131 order 2 of 9, LDA-REDRAW-17; root's picks 298 for the key, 300 for the canvas and 301 for the disk line). Written 11:16:10 MT, Tue Dec 1 2026.
+Project Planner's order (his proposal) and root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+CALL (MEASURED)
+- Clock before (TZ=America/Boise date): Tue Dec  1 11:12:59 MST 2026. After: Tue Dec  1 11:13:20 MST 2026. One call, no failed calls.
+- Generator: generate_image, background "opaque", aspect_ratio "16:9" (pick 300).
+- Size asked: 896x448 (2:1) by the order; 16:9 asked of the tool. Size returned: 2172x724, 3:1 (not 16:9, not 2:1). Not shrunk, not cropped.
+- DISK NOTE: the reading of 1,554,292,736 B (under the old 1,560,000,000 B line) came back in the same step that started this call, so the call ran before I saw it. Root's answer (pick 301): the line is now 1,300,000,000 B, and the old line guarded root's disk, not mine.
+- Inputs, in this order, nothing else. The three models are enlarged 4x (84 to 336, LANCZOS, whole crop, proportion unchanged).
+  1) read/icon.element.frost_x4.png (from icon.element.frost.webp a5a8d8fc…ffc68)
+  2) read/icon.element.holy_x4.png (from c3e9da44…eab5)
+  3) read/icon.element.blight_x4.png (from e747f8f3…7e57)
+  4) read/medallion.element.medallion.png, fit witness
+  5) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png, style look
+- Raw: "Rouge lite Game - Round 7 Kit RI.25b Take 1 Raw - 2172x724.png", 1453362 B, sha256 adcc2d2ad324d6f7cf14c3bf8e807f8e12c116f7477a87278f04bd42f14ef386. Kept as returned (mv only).
+- Sums:
+f0cff4a21bc8c36c1767cc06e83fadb5d014aea3728016a5634c94f2b15072f5 read/icon.element.frost_x4.png
+54e14e097284cc635bf586d1fcf35d45a0aa726d96d080c9536bd879f1b88571 read/icon.element.holy_x4.png
+edbdca11455db6e954fdc544ed2e02ebf8bbc07a0a0eb98fff6147c16927b93d read/icon.element.blight_x4.png
+3cbdc94cb1a330cc53d9446c6a8f174a69a1bdc045c7e280be64f58121bed043 read/medallion.element.medallion.png
+d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png
+cf8453731065811f8ee15061282186570d30f7e5e891a4b9fb9cca21d6e885c1 prompt.txt
+2f08f086006d1521fbadb14f2d4036bd627615b34ad60924aa0caaf57ee9b5fd ../sheet_read.py
+1d358d27e5e9bd63d17d7fb4798bacc82343ca9da92d33ffb3b341e5f3f13e3b read/RI.25b_t1_read.json
+
+WORDS SENT IN FULL (prompt.txt):
+-----
+Paint a clean game interface sheet: THREE free-standing element marks in one horizontal row, left to right FROST, HOLY, BLIGHT, on one flat solid pure magenta background, exact #FF00FF, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is the FROST model, image 2 the HOLY model, image 3 the BLIGHT model. Each shows a mark sitting inside a dark disc with a gold ring on a painted screen. Paint ONLY the mark itself, free-standing: no dark disc, no gold ring, no frame, no medallion, no backing, no screen behind it. Keep each mark's own shape, silhouette and colours exactly as its model shows:
+  FROST: the pale icy blue six-armed snowflake with its branched arms.
+  HOLY: the golden sun with its many sharp pointed rays round a dark round centre, exactly as the model has it.
+  BLIGHT: the yellow-green drop with the small drips hanging from its base.
+- Image 4 is the medallion the marks will later sit in: FIT ONLY. Do not paint it. Each mark must be a shape that fits well inside that round dark disc.
+- Image 5 is a STYLE LOOK only: take from it only the painted metal finish, fine gold line and soft upper-left light. Do not paint anything from that screen.
+
+Layout: the three marks are the same size, each filling a square about one fifth of the picture's width, centred on one level line across the middle of the picture, evenly spaced with wide gaps of flat magenta between them and wide flat magenta margins to every edge. No mark touches another or an edge.
+
+Every edge of every mark is crisp and clean against the flat magenta; the gaps between the snowflake's arms and between the sun's rays show the same flat magenta.
+
+Never: a disc, ring, medallion, frame or backing; letters, numbers or any mark that reads as writing; made-up symbols or heraldry; any other icon; glow, halo, rays of light, sparkles, dust; a shadow or floor; tilt, perspective, depth of field; a pressed, disabled, locked or focused look. The background stays flat exact #FF00FF right out to every edge of the picture.
+-----
+
+READINGS (MEASURED; ../sheet_read.py v1, proof ok as in RI.25a_t1.txt)
+- Scale to the asked canvas: 896/2172 = 0.41252. A 186 px envelope is 450.9 px in this canvas.
+- Parts 3, specks 0, loose parts 0. The blight drips are joined to the drop.
+- FROST: box x 230..628, y 118..586 = 399x469. Centre (429.0, 352.0). At the asked scale 164.6x193.5.
+- HOLY: box x 849..1322, y 114..601 = 474x488. Centre (1085.5, 357.5). At the asked scale 195.5x201.3.
+- BLIGHT: box x 1622..1858, y 130..590 = 237x461. Centre (1740.0, 360.0). At the asked scale 97.8x190.2.
+- Size against the 186 envelope: tallest sides 190.2-201.3 at the asked scale, 2-8% over 186, so lays only scale down.
+- Centres at the asked scale: x 177.0/447.8/717.8 against 160/448/736; y 145.2-148.5 against 224. The y differs because the canvas is 3:1: at that scale the canvas is 896x298.7, and the marks sit at its middle (half of 298.7 is 149.4).
+- Gaps: 220 and 299 px. Margins (L,T,R,B) frost 230/118/1543/137; holy 849/114/849/122; blight 1622/130/313/133. Smallest 114, at least 40.
+- Holes: none enclosed. The snowflake's and the sun's gaps are open to the ground and are flat key.
+- Ground (px 12+ px from any part, 1,270,430 px): mean (250.93, 3.08, 249.48), largest deviation 33, 2 px over 25.
+- Fringe 1-3 px outside the parts: 2,463 of 22,708 over 25 (largest 56).
+- Key-like px (within 120 of #FF00FF) inside each piece: 1,514 / 1,054 / 499, at the anti-aliased edges. No magenta paint seen in the marks at 50%.
+- Seen at 50% (not measured): a pale icy blue six-armed snowflake; a gold sun with sharp rays round a dark brown centre, painted as in the model and not a hole; a yellow-green drop with three drips.
+- No disc, ring, text, glow, shadow or floor seen.
+- Not done by me: the 62x62 medallion composite (the cutter's test).
+
+LIMITS
+- stamp.py not run. Free disk (df /) at writing: 1552826368 B, above my line of 1,300,000,000 B.

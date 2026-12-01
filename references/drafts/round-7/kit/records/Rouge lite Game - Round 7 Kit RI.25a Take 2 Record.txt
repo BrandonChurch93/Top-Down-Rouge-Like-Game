@@ -1,0 +1,51 @@
+RI.25a_t2.txt - RI.25a take 2: FIRE ALONE (LDA-REDRAW-22, item 1; LR229: the second and last try this way). Target redraw/icon.element.fire.png. Written 12:20:15 MT, Tue Dec 1 2026.
+Root's working picks and Planner's proposals; not Brandon's rule, not an approval. Only Brandon approves a look.
+
+CALL (MEASURED)
+- Clock before: Tue Dec  1 12:18:54 MST 2026. After: Tue Dec  1 12:19:24 MST 2026. One call, no failed calls.
+- Free disk before the call (df, its own step): 1,543,991,296 B, above my line of 1,300,000,000 B.
+- Generator: generate_image, background "opaque", aspect_ratio "1:1".
+- Sizes: 1024x1024 ordered, 1:1 asked, 1254x1254 returned (square). Not shrunk or cropped.
+- Inputs, in order (as LDA-REDRAW-17: the model, then the medallion, fit only, then the look; storm and steel not painted):
+  1) read/icon.element.fire_x4.png, the model icon.element.fire.webp (6fb56a35156f16df…) at 4x, the same file as take 1, 3fd924c9add49e252b20a3f39f7ca05ff9675aa36f7f4585285dbdf58bc211d9
+  2) read/medallion.element.medallion.png, 3cbdc94cb1a330cc53d9446c6a8f174a69a1bdc045c7e280be64f58121bed043
+  3) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png, d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af
+- Raw: "Rouge lite Game - Round 7 Kit RI.25a Take 2 Raw - 1254x1254.png", 1297056 B, sha256 99317267e687fc909e1f7a85bcce6ad28975580f28f4947247b56800c4d8f767. Name changed with mv only.
+
+WORDS SENT IN FULL (prompt.txt). Root's added words are in it verbatim:
+-----
+Paint a clean game interface icon: ONE free-standing element mark, the FIRE mark, alone on one flat solid pure green background, exact #00FF00, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is the FIRE model. It shows the mark sitting inside a dark disc with a gold ring on a painted screen. Paint ONLY the mark itself, free-standing: no dark disc, no gold ring, no frame, no medallion, no backing, no screen behind it. Keep the mark's own shape, silhouette and colours exactly as the model shows: the orange-to-yellow flame with its licking tongues.
+- Image 2 is the medallion the mark will later sit in: FIT ONLY. Do not paint it. The mark must be a shape that fits well inside that round dark disc.
+- Image 3 is a STYLE LOOK only: take from it only the painted metal finish, fine gold line and soft upper-left light. Do not paint anything from that screen.
+
+Layout: one mark only, centred in the picture, upright and level. Its longer side is about six tenths of the picture's side, with wide flat green margins of at least one seventh of the picture's side to every edge. It touches no edge.
+
+One mark only. The flame's outer edge is crisp against the ground. No green tint, green speck or green line on or inside the flame; no pinhole or slit in it. The flame is whole and closed.
+
+Never: a disc, ring, medallion, frame or backing; letters, numbers or any mark that reads as writing; made-up symbols or heraldry; any other icon; glow, halo, rays, sparkles, embers, dust; a shadow or floor; tilt, perspective, depth of field; a pressed, disabled, locked or focused look. The background stays flat exact #00FF00 right out to every edge of the picture.
+-----
+
+READINGS (MEASURED)
+- From ../sheet_read.py v1 (proof ok), read/RI.25a_t2_read.json:
+  - One part, no specks, no holes.
+  - Box x 335..905, y 205..1028 = 571x824. Centre (620.0, 616.5) against (627, 627).
+  - Longer side 824/1254 = 0.657 of the side (asked about 0.6). At the 1024 scale: 466x673.
+  - Margins L/T/R/B 335/205/348/225 raw, 274/167/284/184 at the 1024 scale; all at least 150.
+  - Ground mean (2.81, 248.29, 2.49), largest deviation 18, 0 px over 25.
+  - Fringe 1-3 px: 654 of 7,908 over 25 (largest 57).
+  - Key-like px in the piece: 956, at the edge.
+- From read/keyhue_inside.py v1, the key's hue inside the mark (new), read/RI.25a_t2_keyhue.json.
+  - The proof is ok: a clean disc gives 0 key-hue px and 0 hole px; one with a green dot and a key slit gives 7 and 6.
+  - The rule: hue 90-150 degrees, saturation over 0.25, value over 0.2, in the mark's filled shape eroded 3 px.
+  - Inside (247,941 px): 0 key-hue px. Enclosed holes 0. In the outer 3 px edge band: 920 key-hue px (the anti-aliased rim against the green).
+  - The same check on take 1's fire (box 180,224..498,649), read/RI.25a_t1_fire_keyhue_ref.json: 0 inside, 729 in the edge band.
+  - So my check does NOT reproduce the cutter's 2 px on take 1. His 2 px are likely in or near the edge, by a different rule. His gate is the one that judges.
+- Seen at half size (not measured):
+  - One flame, the orange-to-yellow tongues of the model with a tall left-leaning tip and two side tongues, a deep red core low in the middle.
+  - Closed and whole; no disc, ring, glow, embers, shadow or text.
+
+LIMITS
+- stamp.py not run. Free disk at writing: 1541181440 B.

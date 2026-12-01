@@ -1,0 +1,164 @@
+{
+  "m1": {
+    "key": "W3",
+    "head_box_half_open": [
+      359,
+      282,
+      446,
+      318
+    ],
+    "head_mask_px": 1538,
+    "head_mask_sha256": "e0bb0988ca467fea4721c7cb714ada005c68370771958bd2591df5ccfdeb585f",
+    "EN18_4_px": 2300,
+    "EN18_4_size": [
+      87,
+      43
+    ],
+    "median_L_a_b": {
+      "source": [
+        56.735461980811394,
+        -3.5137630077130275,
+        -15.424458045257627
+      ],
+      "v1": [
+        56.70480886586549,
+        21.062659665276094,
+        3.6234845677447556
+      ],
+      "v2": [
+        34.37341602351404,
+        28.84469323295255,
+        5.048834771220351
+      ],
+      "v3": [
+        34.39908390802317,
+        27.003388432739126,
+        4.734358746017325
+      ],
+      "EN18_4": [
+        34.35362348446027,
+        29.03039346156079,
+        3.3728873221118616
+      ]
+    },
+    "hue_degrees": 9.850541716695203,
+    "L_offset": -22.381838496351122,
+    "L_clipped_px": 372,
+    "chroma_gamut_reduced_px": 0,
+    "L_target_median": 34.35362348446027,
+    "L_encoded_median_minus_ref": 0.04546042356290059,
+    "L_encoded_max_abs_error": 0.20295218285397,
+    "outside_box_changed_pixels": 0,
+    "outside_mask_changed_pixels": 0,
+    "outside_box_checked_pixels": 1570220,
+    "output_rgb_sha256": "22a97e773d47b68e1ce3f58d1207a5163a33af81f0accc4618d776b79fcbba14",
+    "inputs": [
+      {
+        "file": "Rouge lite Game - Round 5 AT22-5_m1 - Clean - 1672x941.webp",
+        "bytes": 690906,
+        "sha256": "33b672009dc79c32c616ed5a0ed5964651952ef99e4ff9876371e3b48c92ead4"
+      },
+      {
+        "file": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour - 1672x941.png",
+        "bytes": 3287523,
+        "sha256": "99543d880afd5b74dc71fae1da6626456ce28efc9fc828441dd48490dc280c62"
+      },
+      {
+        "file": "Rouge lite Game - Round 6 AT22-5 m1 Head Recolour v2 - 1672x941.png",
+        "bytes": 3287397,
+        "sha256": "ea68e67ceb93ebf05c7142bec314c00855182b3ecab4d446734518898a656c0c"
+      }
+    ],
+    "output": {
+      "file": "Rouge lite Game - Round 7 AT22-5 m1 Head Recolour v3 - 1672x941.jxl",
+      "bytes": 1955592,
+      "sha256": "c2b07f6ec01cd0d2f8bb333d7f27b591c14fd5f40555688af5229489c836f99b"
+    }
+  },
+  "m2": {
+    "key": "S2",
+    "head_box_half_open": [
+      1113,
+      420,
+      1207,
+      454
+    ],
+    "head_mask_px": 1621,
+    "head_mask_sha256": "f420494891cbe2e23e6010fa1af5af226e94077980bd05571144771671743a2a",
+    "EN18_4_px": 2651,
+    "EN18_4_size": [
+      94,
+      46
+    ],
+    "median_L_a_b": {
+      "source": [
+        55.58697465058172,
+        -3.3619843863364194,
+        -14.319498712158252
+      ],
+      "v1": [
+        55.61854106936353,
+        20.31389855092719,
+        3.400851575045749
+      ],
+      "v2": [
+        34.46346779504093,
+        28.846573393257273,
+        4.922383195698882
+      ],
+      "v3": [
+        34.46346779504093,
+        26.998934602517842,
+        4.653360822094266
+      ],
+      "EN18_4": [
+        34.463908172811415,
+        28.929317560124456,
+        3.3147968230845093
+      ]
+    },
+    "hue_degrees": 9.780795497815994,
+    "L_offset": -21.12306647777031,
+    "L_clipped_px": 377,
+    "chroma_gamut_reduced_px": 11,
+    "L_target_median": 34.463908172811415,
+    "L_encoded_median_minus_ref": -0.00044037777048799853,
+    "L_encoded_max_abs_error": 0.20616240969432909,
+    "outside_box_changed_pixels": 0,
+    "outside_mask_changed_pixels": 0,
+    "outside_box_checked_pixels": 1569215,
+    "output_rgb_sha256": "dd93fd770b325520bdda174a11a6adab903acd65a486ef0774877718d728824e",
+    "inputs": [
+      {
+        "file": "Rouge lite Game - Round 5 AT22-5_m2 - Clean - 1671x941.webp",
+        "bytes": 587308,
+        "sha256": "988ae3ef468c9abc20cf10b4433a86950a481a8ee9958c20c0b208714b2685d0"
+      },
+      {
+        "file": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour - 1671x941.png",
+        "bytes": 3067130,
+        "sha256": "00f55d3e16fc983bcc330a0c9d333e104ab182271bebefb42c2bc00761b44edd"
+      },
+      {
+        "file": "Rouge lite Game - Round 6 AT22-5 m2 Head Recolour v2 - 1671x941.png",
+        "bytes": 3066992,
+        "sha256": "f012f07de56d1df4d6d2d7365be60e0884c1ec5a383152f424cdd2f71a48f8b0"
+      }
+    ],
+    "output": {
+      "file": "Rouge lite Game - Round 7 AT22-5 m2 Head Recolour v3 - 1671x941.jxl",
+      "bytes": 1852631,
+      "sha256": "933532f6de7953aaf1fbb7ac4dc4cb1f95e5125c5513e5549718f0cf1e32468b"
+    }
+  },
+  "board": {
+    "file": "Rouge lite Game - Round 7 TK12 AT22-5 m1 m2 Head Recolour v1 v2 v3 Board - 1790x702.png",
+    "bytes": 182826,
+    "sha256": "bfb511f1df12ecbd31509df57c6217a99e21dbd3697f5b789a4e57c92d7e0e7b"
+  },
+  "script": {
+    "file": "tk12_v3.py",
+    "bytes": 11257,
+    "sha256": "2e1df1080d2e71218026181f29928bd4f6d6045af054ae45fa2a4c94030dc2ef"
+  }
+}

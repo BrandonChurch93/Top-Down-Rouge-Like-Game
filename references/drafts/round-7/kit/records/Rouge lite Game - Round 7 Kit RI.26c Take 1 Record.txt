@@ -1,0 +1,55 @@
+Order: LDB-REDRAW-23 (P2C-131 Order 1 of 9, RI.26, subpicture RI.26c: all_six_ablaze / slayer_of_hosts / keeper_of_the_bestiary)
+Take: RI.26c_t1
+Clock (America/Boise): Tue Dec  1 11:18 MST 2026
+Free disk: 4.2G available of 25G (83% used) on / [MEASURED]
+
+Asked vs actual size:
+- Order canvas / art request: 1024x512 canvas (flat #00FF00 green), three separate 228x228 emblems at x=176,512,848 y=256 [STATED]
+- Tool setting used (per LDB-REDRAW-26 pick 300, nearest supported shape): aspect_ratio="16:9", background="opaque", model omitted (default) [STATED]
+- Actual untouched raw returned: 2172 x 724 px (3:1), 1,984,664 B, SHA-256 6e5580668db299392f6c7429de674ecbd0d8557a9f170447229689a1b3b6042d [MEASURED]
+- Packed untouched raw filename: Rouge lite Game - Round 7 Kit RI.26c Take 1 Raw - 2172x724.png [MEASURED]
+- Failed calls before take 1: 0 [MEASURED]
+- Local repair / crop / resize: NONE (raw untouched) [STATED]
+- What changed: First take for RI.26c.
+
+Exact inputs in order (4 files, all SHA-256 verified against LDB-REDRAW-23 before call):
+1. icon.achievement.all_six_ablaze.webp | 152x152 | 9,760 B | SHA-256 0800f9830433d49530b6f11cc25809eadeb70bb57ab4d377cfca48caf068b414 [MEASURED]
+2. icon.achievement.slayer_of_hosts.webp | 152x152 | 9,894 B | SHA-256 06a530283f1c0982da388548c49d911aaeb00a4e34031b1daa335fcb2ca7c463 [MEASURED]
+3. icon.achievement.keeper_of_the_bestiary.webp | 152x152 | 9,974 B | SHA-256 4d62adb139b4b43470a9ec1bbc550b4ff5407b30053470062ff275ddd525954e [MEASURED]
+4. Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png | 1671x941 | 2,283,317 B | SHA-256 d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af [MEASURED]
+
+Settings:
+- Tool: default image generator (model omitted)
+- aspect_ratio: "16:9"
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_23/RI26c/RI.26c_t1_raw"
+
+Word-for-word prompt:
+A clean game-UI asset sprite sheet on an exact, completely flat, solid, uniform opaque chroma-key bright green (#00FF00) background with zero gradient, zero vignette, zero texture, zero shadow, and zero glow. Arranged in one crisp horizontal row centered vertically along the horizontal midline are exactly three separate, identical-diameter, circular metallic gold achievement emblem medallions, evenly spaced left to right at roughly 18%, 50%, and 82% of the image width, each circle spanning about 22% to 24% of the image width so there are wide empty flat #00FF00 green margins on all four outer edges and wide empty flat #00FF00 green gaps between the three medallions. Paint ONLY the three complete circular bevelled gold rings and the painted emblem scenes inside each ring; completely omit the dark square tile, square borders, and corner rivets visible outside the rings in Images 1, 2, and 3, so each circular gold ring meets the solid flat #00FF00 green background directly with a crisp, clean outer edge. Match the warm brushed antique gold metal finish, crisp rim highlights, upper-left lighting, and painted dark-fantasy RPG UI polish of Image 4 (style and metal finish reference only; do not copy any screen layout or UI from Image 4). Keep every medallion strictly front-facing and flat with zero perspective tilt and zero green color cast or green reflection anywhere on the gold or inside the emblems.
+
+Left medallion (matching Image 1 exactly): A complete circular bevelled gold ring enclosing a dark warm-brown recessed circular interior. Inside are exactly six separate, symmetrical sculpted flames arranged radially around a small dark open center (at 12, 2, 4, 6, 8, and 10 o'clock), with their bright golden-yellow rounded bases facing inward toward the center and their flickering orange and deep crimson-red pointed tips pointing outward toward the gold ring. No outer glow or sparks outside the ring.
+
+Center medallion (matching Image 2 exactly): An identical-size complete circular bevelled gold ring enclosing a dark warm-brown recessed circular interior. Centered inside are two sculpted pale ivory-bone human cranium skulls (upper jaws and teeth, no lower jaw) positioned side by side and turned slightly outward in three-quarter profile (left skull facing slightly left, right skull facing slightly right), resting atop two crossed pale ivory-gold leg bones forming an X below them with rounded knuckle ends at lower-left and lower-right (the upper-right to lower-left bone crossing in front).
+
+Right medallion (matching Image 3 exactly): An identical-size complete circular bevelled gold ring enclosing a dark warm near-black recessed circular interior. Centered inside is a thick, open antique hardcover book viewed straight-on from a slight upper angle, with dark leather cover edges, thick stacked gilded page edges, gently curved warm golden-parchment open pages, and a crimson-red V-notched ribbon bookmark hanging straight down from beneath the right page. The open parchment pages carry only subtle painted decorative ruled borders and soft abstract horizontal ink-line shading texture matching the warm medieval book look in Image 3, with strictly NO readable letters, NO words, NO alphabet characters, NO numbers, and NO legible writing of any kind.
+
+Strictly no dark square backing tiles, no corner rivets outside the rings, no cast shadows, no drop shadows, no outer glow, no rays or sparkles outside the rings, no dust, no text, no letters, no numbers, no labels, no extra icons, no red heart vial, and no artwork anywhere outside the three circular gold rings.
+
+Own dry-run measurements (kitcut7 rev 2 on green key (0,255,0); cutter readings govern) [MEASURED]:
+- T1 pieces / debris / holes: 3 disconnected complete circular emblems in named left-to-right order (all_six_ablaze, slayer_of_hosts, keeper_of_the_bestiary), 0 debris (0 px), 0 interior holes in all 3 pieces, no dark square backing tiles or corner rivets outside rings, no readable letters/words/numbers on book pages (only abstract wavy ruled lines and corner border rules), nothing from NEVER list.
+- T2 key ground (kitcut7 rev 2):
+  - Corner medians spread: 4.0 RGB (<= 4.0 pass)
+  - 16px frame p99 spread: 3.0 RGB (<= 12.0 pass); frame_max 17.0 RGB; mask_band 20 RGB
+  - Measured key: rgb(3, 249, 5) (dist 6.0 RGB from literal (0,255,0), in asked hue band, pass)
+  - Dry-run matte stats: solved 6,229 px, ambiguous 114 px, max_recompose_channel_error 3.0
+  - Key-hue edge flag on dry-run matte: 114 opaque (alpha>=250) key-hue pixels and 48 half-alpha key-hue pixels; all 114 opaque key-hue pixels lie strictly at distance 1.0 px on the outer anti-aliased ring boundary (0 interior key-hue pixels). Flagged for cutter review.
+- T3 native painted extents (alpha>=128 dry-run matte, all >= 228x228 so no enlargement needed):
+  - 1. all_six_ablaze: bbox [98,65,659,630] = 562 x 566 px (aspect 0.9929, center 378.5, 347.5)
+  - 2. slayer_of_hosts: bbox [793,65,1355,630] = 563 x 566 px (aspect 0.9947, center 1074.0, 347.5)
+  - 3. keeper_of_the_bestiary: bbox [1492,65,2057,633] = 566 x 569 px (aspect 0.9947, center 1774.5, 349.0)
+  - Visual check at 456x456, 228x228, and 76x76 on dark ground: all three match their models closely (all_six_ablaze 6 radial flames; slayer_of_hosts twin skulls + crossed bones; keeper_of_the_bestiary open gilded parchment book with crimson ribbon and non-writing ruled texture).
+- T4: not applicable (per order).
+- T5/T6 margins & clearance:
+  - Canvas 2172 x 724 px
+  - Outer margins: left 98 px, right 114 px, top min 65 px, bottom min 90 px (all >= 48 px)
+  - Inter-piece gaps: gap 0-1 = 133 px, gap 1-2 = 136 px (both >= 80 px)

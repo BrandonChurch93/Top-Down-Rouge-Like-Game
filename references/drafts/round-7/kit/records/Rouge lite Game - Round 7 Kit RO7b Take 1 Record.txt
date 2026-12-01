@@ -1,0 +1,58 @@
+RO7b_t1.txt - RO7b take 1, O7 icon.lesson.mouse, UNLIT left button (LDA-REDRAW-19, run under LDA-REDRAW-21; pick 300: 1:1 asked). Written 11:22:24 MT, Tue Dec 1 2026.
+Root's working picks and Planner's order; not Brandon's rule, not an approval. Only Brandon approves a look.
+The witness input is my working pick (a), asked of root in the RO7 t1 mail at about 11:20 MT. Root had not answered at the call.
+
+CALL (MEASURED)
+- Clock before: Tue Dec  1 11:20:42 MST 2026. After: Tue Dec  1 11:21:05 MST 2026. One call, no failed calls.
+- Free disk before the call (df, its own step): 1,549,914,112 B.
+- Generator: generate_image, background "opaque", aspect_ratio "1:1".
+- Sizes: the canvas ordered 512x512 with the mouse 114 px high; 1:1 asked; 1672x941 (16:9) returned, the same as the witness. Not shrunk or cropped.
+- Inputs, in order:
+  1) read/witness - Rouge lite Game - Round 7 Kit RO7 Take 1 Raw - 1672x941.png, a byte copy of the RO7 t1 raw, 2d9d150c58a2e87052f646d2e78cdeb18073f23eba28fd3e2ddd7f8fc6c6698c
+  2) read/icon.lesson.mouse_x4.png, the model at 4x, 8a1665473753222b41c350fb380ca01b5d2329b1d9dab933b2806d7a244bcbf5
+  3) read/Rouge lite Game - Round 4 UI17-1 - Clean - 1671x941.png, the style look, d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af
+- Raw: "Rouge lite Game - Round 7 Kit RO7b Take 1 Raw - 1672x941.png", 1253161 B, sha256 0962f0ccadb0549c51dc3c8f9993935433d7853b63deffe3d1ba0dd1166d4443. Name changed with mv only.
+
+WORDS SENT IN FULL (prompt.txt):
+-----
+Paint a clean game interface icon: the SAME computer mouse as in Image 1, in its unlit state, alone on one flat solid pure green background, exact #00FF00, with nothing else in the picture.
+
+The pictures handed in, and what each one controls:
+- Image 1 is THE STATE WITNESS and controls the geometry: the lit mouse already painted. Keep everything of it the same: the same body shape and proportions, the same size, the same place in the picture, the same thick dark outline, the same lines splitting the buttons and the palm, the same small upright scroll wheel, the same ivory right button and palm, the same wear and soft upper-left light, the same flat green ground.
+- Image 2 is THE MODEL the witness was painted from; it only confirms the subject. Paint nothing else from its crop: no dark panel, no gold frame.
+- Image 3 is a STYLE LOOK only: the painted finish and the soft upper-left light. Do not paint anything from that screen.
+
+The only change: the LEFT button is no longer lit. Paint the left button the same warm ivory as the right button, with the same sheen, wear and light as the right button, so the two buttons match. No gold-yellow anywhere on the mouse. This is the ordinary resting state, not a greyed, faded, disabled, pressed or focused look; the mouse stays as bright and solid as in Image 1.
+
+Every edge is crisp and clean against the flat green.
+
+Never: a hand, a cursor, a cable or cord, letters, numbers or anything that reads as writing; any symbol, icon, arrow or badge; glow, rays, sparkles, dust; a shadow or floor; tilt, perspective, depth of field. The background stays flat exact #00FF00 right out to every edge of the picture.
+-----
+
+READINGS (MEASURED)
+- From ../sheet_read.py v1 (proof ok), saved in read/RO7b_t1_read.json:
+  - One part, no specks, no holes.
+  - Box x 695..976, y 270..679 = 282x410, the same box as RO7 t1 to the pixel. Centre (835.5, 474.5).
+  - At the asked scale (512/941) 153.4x223.1.
+  - Ground mean (2.90, 249.01, 6.86), largest deviation 18, 0 px over 25.
+  - Fringe 1-3 px: 340 of 3,186 over 25 (largest 59). The witness had 224.
+  - Key-like px in the piece: 329.
+- State against the witness, from read/ro7b_state_v2.py, saved in read/RO7b_t1_state_v2.json. v1 and its json are kept beside it; v1's gold rule caught warm outline px, so its own good case failed and it does not judge.
+  - Proof ok:
+    - the witness with only its lit button painted ivory passes;
+    - the witness unchanged (still lit) fails;
+    - the same moved 40 px fails.
+  - Body silhouette overlap (IoU) with the witness: 0.9985.
+  - Gold px (R>200, 140<G<215, B<80): 11,877 in the witness's button region, 0 in the take, 0 on the whole take body.
+  - Take left button mean (246.9, 212.8, 169.1); take right button, light px, mean (238.8, 204.3, 166.0).
+  - Outside the button region (the gold area grown 4 px), px differing over 40 from the witness: 4,232 of 83,365 = 5.08%, mean abs difference 14.9.
+  - The bar is under 5%, set before this take, so it FAILS MY OWN CHECK by 0.08 points.
+  - Where the differences lie (whole body, over 40, 18,432 px): left half 17,145, right half 1,287; button row (y<480) 18,167, palm 265.
+  - So almost all of the change is at and around the left button, including its rim bevel, which was warm in the lit state and is now ivory. The right button, wheel and palm are near unchanged.
+- Seen side by side (not measured; view /dev/shm/lda/ro7b_pair.png, not in the tar):
+  - Same shape, outline, wheel and lines.
+  - The left button is ivory like the right button, as bright and solid, not greyed.
+  - The wear scratches are re-painted a little differently.
+
+LIMITS
+- stamp.py not run. Free disk at writing: 1544957952 B, above my line of 1,300,000,000 B.
