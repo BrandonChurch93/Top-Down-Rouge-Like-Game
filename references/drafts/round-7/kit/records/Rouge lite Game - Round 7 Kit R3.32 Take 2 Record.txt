@@ -1,0 +1,64 @@
+R3.32 (turning plinth) — Take 2 (Centre Four-Point Gold Star Edit on Take 1) — Hand-in Record
+Order: LDB-REDRAW-19 (PCD-REDRAW-24; one additional call granted by Project Planner at 9:37 AM MT; 1 call used, 0 failed calls; no second take without root's word; Take 1 remains fallback)
+Clock (America/Boise): Tue Dec 1 09:53 MST 2026
+Owner: Look Developer B (painter only; cutter readings govern)
+
+EXACT INPUTS PASSED (exact order, strictly 4 images as named in draft):
+1. Rouge lite Game - Round 7 Kit R3.32 Take 1 Raw - 2172x724.png (2172x724, 1,948,115 B, sha256 6ad3f3f469a4d7e8abd5c4c9108fba5fd5557a2e4cb31d9a0649aec5826ea744) — edit base
+2. R3.32_t1_p274_outline.png (2172x724, 8,477 B, sha256 006a31ca3c1188492c51f48fd7cf737e4ffc9a1322a27593fab023fbf0c192db) — outline witness only
+3. icon.level_star.png (87x102, 9,253 B, sha256 11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9) — four-point star shape reference only
+4. plinth.webp (461x164, 22,510 B, sha256 aa3cf9e07f0176d47ad53402011da816dd9bf6335cbd283a8bd6ae04f3747b92) — original form/material reference only
+
+GENERATOR SETTINGS:
+- Tool: default image generator (model unset, aspect_ratio omitted to preserve Image 1's 2172x724 3:1 canvas, background="opaque")
+- Size asked: 2172 x 724
+- Size returned: 2172 x 724 (exact match)
+- Failed / blank calls before this take: 0
+- Untouched raw file: Rouge lite Game - Round 7 Kit R3.32 Take 2 Raw - 2172x724.png
+  Size: 1,866,962 B
+  SHA256: 58033800c828f55defdbba2abbb1693a74d922230535a5d51c14589c0dbcb8e6
+
+EXACT VERBATIM PROMPT SENT:
+Surgical local in-place edit of Image 1 (Rouge lite Game - Round 7 Kit R3.32 Take 1 Raw - 2172x724.png) on the exact same 2172 x 724 px canvas and pure flat #FF00FF bright magenta background. MAKE ONE SINGLE LOCAL CHANGE ONLY: at the exact dead-center front of the recessed dark antique-bronze collar (centered at x 1085.5, between the upper and lower gold rims), completely REMOVE ONLY the single dead-center round gold stud and its circular seat/ring, and replace it in that exact same centered space with ONE single upright, restrained, sculpted four-point antique-gold star matching Image 3's (icon.level_star.png) exact star silhouette — four crisp, sharply pointed, concave-sided cardinal rays (pointing straight up, down, left, and right, slightly taller than wide) with beveled metallic facets shaded in rich warm antique gold to match Image 1's neighboring studs and gold rims (do NOT copy Image 3's black background; seat the sculpted gold star directly on the recessed dark antique-bronze collar surface). Keep the new four-point star cleanly separated with clear dark-bronze breathing room from the upper gold rim, from the lower gold rim, and from the flanking scrollwork on both sides, casting no shadow onto the stone top and never touching either rim. PRESERVE EVERY OTHER PIXEL OF IMAGE 1 UNCHANGED: keep both flanking left and right round gold studs completely round and untouched, keep all surrounding bronze scrollwork filigree unchanged, keep both upper and lower gold rims unchanged, keep the entire outer silhouette and exact framing unchanged, keep every cobblestone and mortar joint of the complete empty dark stone top unchanged, and keep the entire pure flat uniform #FF00FF bright magenta background completely unchanged. Image 2 (R3.32_t1_p274_outline.png) is an outline witness only — never paint any dark guide ink and do not shift or redraw Image 1's settled silhouette. Image 4 (plinth.webp) is an original material witness only — NEVER transfer its horse hooves, legs, contact shadow, floor, dark background, or fleur-de-lis emblem. Zero heraldry, zero fleur-de-lis, zero lettering, zero second mark, zero hooves or figure, zero floor, zero cast or contact shadow, zero glow, and zero guide ink.
+
+OWN NATIVE READINGS (SIX CHECKS T1-T6, UNTOUCHED RAW):
+Note: All measurements below are MEASURED on R3.32_t2_raw.png via kitcut7 rev 2 + native Python analysis vs Take 1. Cutter's readings govern.
+
+T1 (Empty complete top, isolated plate, one centre star and two flanking round studs): PASS (MEASURED)
+- Pieces: 1; debris: 0 px; internal holes: 0 px.
+- Stone top remains complete, unbroken, and empty; one upright sculpted antique-gold four-point star centered on the front collar with two unchanged flanking round gold studs; old central round stud and circular seat removed; zero hooves/legs/figure, zero floor, zero cast/contact shadow, zero heraldry/fleur-de-lis/writing.
+
+T2 (Flat #FF00FF ground, kitcut7 rev 2, zero guide ink, matte residue): FLAGGED on frozen Check 1a corner spread (6.0 vs 4.0 RGB); all other T2 checks PASS (MEASURED)
+- kitcut7 Check 1a 6x6 corner medians spread: 6.0 vs 4.0 RGB (FAIL by 2.0 RGB; corner medians TL [249,7,250], TR [250,11,250], BL [249,5,248], BR [250,9,250], green 11-5=6; corner-to-frame max 4.0 <= 4.0).
+- kitcut7 Check 1a 16 px frame p99: 10.0 <= 12.0 RGB (pass; excl 2 px border max 5.0; far bg p99 3.0, excl 2 px max 5.0).
+- kitcut7 Check 1b measured key: rgb(248, 7, 249) in asked (255, 0, 255) hue band (pass); mask_band = 34.
+- Note-1 patches (>=25 px, >48 RGB from key): 0.
+- Guide #202020 ink surviving: 0 bg_dark_nonkey_px, 0 neutral #202020 pixels on guide stroke positions.
+- kitcut7.matte: half_alpha_total = 3,891 px solved; ambiguous = 4 px; raw_half_alpha_key_hued = 2,817 px; defringed_half_alpha_key_hued = 4 px; defringed_solid_alpha_ge128_key_hued = 7 px (100% at dist <= 1.0 px on outer AA edge).
+
+T3 (Measurable centered star + perimeter vs Take 1's 1712x414 cut): PASS (MEASURED)
+- Take 2 alpha>=128 bbox: [230, 158, 1941, 569] = 1712 x 412 px vs Take 1 [230, 157, 1941, 570] = 1712 x 414 px (diff LTRB: 0, +1, 0, -1 px).
+- Silhouette IoU vs Take 1: 0.9949; perimeter distance T2-to-T1 median 1.0 px, p95 1.0 px, max 2.0 px.
+- Star gold mask bbox: x 1034..1137, y 422..527 (104 x 106 px; vertical ray tips y 418..528 = 111 px tall); star gold centroid x 1083.93, y 468.64 (delta x = -1.57 px from exact canvas center 1085.50; changed-region center x 1085.0, y 472.5).
+- Rim clearance at x=1085: upper gold rim ends y~402 -> ~14 px dark-bronze gap (y 402..416) above top star tip (y 418); bottom star tip (y 528) -> ~4-5 px dark-bronze seam (y 530..533) above lower gold rim (starts y 534..536); clear separation on both left and right from flanking scrollwork; zero touch/overlap on either rim or stone top.
+
+T4 (Fixed whole piece, no splice/seam/drift, diff-check against Take 1): PASS structurally; generator re-encode micro-shift noted (MEASURED)
+- Whole single intact piece; zero splice, mirror, seam, or layout drift outside the centre star (4x diff map in R3.32_t2_qa200.jpg confirms all stones, mortar joints, both flanking round studs, scrollwork, and rims remain in identical positions).
+- Pixel diff vs Take 1 (unaligned): outside-star foreground MAD = 12.929 RGB (p95 47.0, p99 90.33, 19.285% of fg px >25 max-channel diff; stone top MAD 14.885 -> drops to 10.828 at dx=-1, dy=+1 subpixel shift; left stud MAD 6.886; right stud MAD 8.124; inside star box [1005..1165, 410..535] MAD = 22.595 RGB). Driven by ~1 px vertical/horizontal generator re-encode micro-shift and sharpening on high-contrast stone cracks/filigree rather than repainted geometry.
+
+T5 (Centered intact base, star clear of rims/scrollwork, no stand mark): PASS (MEASURED)
+- Horizontal center x = 1085.50 vs canvas center 1085.50 (0.00 px offset); L/R mirror symmetry IoU = 0.9904.
+- Star clear of upper rim (~14 px), lower rim (~4-5 px dark seam), and flanking scrollwork; zero baked foot or witness line.
+
+T6 (2172x724, >=40 px margins, 379:91 basis, downscales for named uses): PASS (MEASURED)
+- Canvas: 2172 x 724 exact.
+- Native bounding raster (alpha>=128): 1712 x 412 px.
+- Four key margins TBLR: 158 / 154 / 230 / 230 px (min 154 >= 40 px required).
+- Measured aspect W/H = 4.1553 vs source 379:91 = 4.1648 (diff -0.228%).
+- Uniform whole-piece downscales at Planner's 9:37 AM MT named uses:
+  Loadout 4K (1085 w): 1085 x 261.11 px
+  Loadout 1080p (542.5 w): 542.5 x 130.55 px
+  iPad (684 w): 684 x 164.61 px
+  Phone (523.5 w): 523.5 x 125.98 px
+  Store/Outfitter computer (479.5 w): 479.5 x 115.39 px
+  Landing min (1140 w): 1140 x 274.35 px

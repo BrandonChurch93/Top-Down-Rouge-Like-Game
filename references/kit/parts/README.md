@@ -260,7 +260,7 @@ Prepared by painter_ab (PAB-REDRAW-19) for root, from JR12 (r6/kit/redraw/ledger
 
 MEASURED in this revision's kit_parts_status.json: 132 redraw rows; passed 0, fault 8, not judged 124.
 
-## Revision 9: the seventh redraw landing (`redraw/`)
+## Revision 9: the seventh redraw landing (`redraw/`, landing 7, on main at 34871fe)
 
 Prepared by painter_ab (PAB-REDRAW-21) for root, from JR13 and JR14 (STATED by root, PAB-REDRAW-21; files in r6/kit/redraw/ledger_in/). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
 
@@ -272,3 +272,15 @@ Prepared by painter_ab (PAB-REDRAW-21) for root, from JR13 and JR14 (STATED by r
 - header.bar: words only; JR14 read take 6 showing at all four uses by way 3 and as painted at 1179 x 216 px; take 3 stays shown with its fault.
 
 MEASURED in this revision's kit_parts_status.json: 137 redraw rows; passed 0, fault 10, not judged 127.
+
+## Revision 10: the eighth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-22) for root, from the cutter's measures (r6/kit/redraw/ledger_in/). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
+
+- frame.page RT5a, the hybrid: final as filed. Both pictures (`redraw/frame.page.corners_t2.png`, `redraw/frame.page.rails_t1.png`) go from not judged to fault: an outer rail-edge fault, the readers' flecks being a dark purple tint in the rail's own first row (1920 x 1080 px: 30 tinted and 42 darker px over art x 844 to 1144; 2048 x 1536 px: 9 px near x 949); 0 px removed.
+- header.bar: words only; nothing lands and no further lay is coming; the cutter's answer to pick 288 and the step measures at x 54 and 1125 are on the row.
+- plinth R3.32: the foot line is 0.308 H (pick 290; 127.4 px on take 1); take 1 stays the piece (pick 292). Take 2 (the star) lands beside it as `redraw/plinth.turning_t2.webp`, fault (T2 corner spread 6 against 4 RGB; one 3 px alpha-zero hole inside the rear stone contour; changed outside the centre mark).
+- button.danger plate_c_t1 and plate.row normal_t3: the readers' words measured by the cutter are on the rows (weak broad shading, no hard seam; weak upright grain; the "brown band" is the bottom rail's own median rows).
+- field.text: the old `redraw/field.text.field.png` is still on main with no row; removals are left to Project Planner.
+
+MEASURED in this revision's kit_parts_status.json: 138 redraw rows; passed 0, fault 13, not judged 125.
