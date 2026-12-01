@@ -1,0 +1,59 @@
+R3.32 (turning plinth) — Take 1 (Working Picks 267 and 274) — Hand-in Record
+Order: LDB-REDRAW-18 (call 1; 1 call used, 0 failed calls; no second take without root's word)
+Clock (America/Boise): Tue Dec 1 09:27 MST 2026
+Owner: Look Developer B (painter only; cutter readings govern)
+
+EXACT INPUTS PASSED (exact order, strictly 2 images):
+1. R3.32_t1_p274_outline.png (2172x724, sha256 006a31ca3c1188492c51f48fd7cf737e4ffc9a1322a27593fab023fbf0c192db) — outer silhouette geometry only
+2. plinth.webp (461x164, sha256 aa3cf9e07f0176d47ad53402011da816dd9bf6335cbd283a8bd6ae04f3747b92) — sole look reference
+
+GENERATOR SETTINGS:
+- Tool: default image generator (model unset, aspect_ratio omitted to preserve Image 1's 2172x724 3:1 canvas, background="opaque")
+- Size asked: 2172 x 724
+- Size returned: 2172 x 724 (exact match)
+- Failed / blank calls before this take: 0
+- Untouched raw file: Rouge lite Game - Round 7 Kit R3.32 Take 1 Raw - 2172x724.png
+  Size: 1,948,115 B
+  SHA256: 6ad3f3f469a4d7e8abd5c4c9108fba5fd5557a2e4cb31d9a0649aec5826ea744
+
+EXACT VERBATIM PROMPT SENT:
+Hand-painted dark fantasy RPG UI asset isolated on a pure, completely flat solid #FF00FF bright magenta chroma-key background, exact 2172 x 724 px wide canvas matching Image 1's dimensions. Image 1 (R3.32_t1_p274_outline.png) controls OUTER SILHOUETTE AND PROPORTION ONLY: paint ONE single complete, unbroken, low fixed round stone turning plinth filling Image 1's exact outer contour pixel-for-pixel (1710 x 411 px centered silhouette from x 231 to 1940 and y 156 to 566, preserving the exact stepped upper-stone shoulder and smooth elliptical top and bottom curves of Image 1). Completely paint over every pixel of Image 1's thin dark #202020 outline so ZERO guide ink survives anywhere inside, on, or outside the plinth. Image 2 (plinth.webp) is THE ONLY LOOK: match Image 2's straight-on slightly elevated viewing angle, warm-grey dark weathered fitted cobblestone/flagstone top slab with crisp dark joints and warm beveled stone edges, rich warm antique-gold upper and lower molding rings, recessed dark antique-bronze side collar with delicate low-relief curling scrollwork filigree, and smooth domed round gold studs. CRITICAL CLEANUP AND SUBSTITUTION: (1) Make the entire circular dark stone top 100% WHOLE, CONTINUOUS, EVENLY LIT, AND COMPLETELY EMPTY — completely OMIT the horse legs and hooves, completely OMIT any figure or object, completely OMIT any dark contact shadow or smudge on the stone where the hooves stood, and paint clean continuous fitted dark stone slabs seamlessly all the way across the center and rear rim with no stand line or witness mark. (2) At the dead-center front of the bronze collar, completely REMOVE the fleur-de-lis emblem and replace it with one matching domed round gold stud identical in size, finish, and spacing to the neighboring round gold studs on the left and right (restrained evenly spaced domed round gold studs with continuous scrollwork filigree between them, and ZERO fleur-de-lis or heraldry of any kind anywhere). (3) Completely OMIT the dark background, completely OMIT the floor and stone/wood shelf beneath the plinth, and completely OMIT any cast shadow, ambient occlusion shadow, glow, reflections, lettering, or arrows outside the plinth. Crisp, clean, solid outer perimeter cleanly meeting pure flat uniform #FF00FF bright magenta everywhere outside the plinth, with ZERO magenta fringe or magenta tint on the stone, bronze, or gold.
+
+OWN NATIVE READINGS (SIX CHECKS T1-T6, UNTOUCHED RAW):
+Note: All measurements below are MEASURED on R3.32_t1_raw.png via kitcut7 rev 2 + native Python analysis. Cutter's readings govern.
+
+T1 (Isolated and blank above): PASS (MEASURED)
+- Pieces: 1; debris: 0 px; internal holes: 0 px.
+- Stone top is whole, continuous, evenly lit, and empty: 5-segment horizontal mean luminance [106.99, 104.56, 108.62, 110.11, 112.26] (std 36.08-39.35); center vs flanks mean lum = 107.93 vs 108.48 (-0.56 lum).
+- Zero figure, zero horse legs/hooves, zero contact shadow on stone, zero fleur-de-lis or heraldry (matching domed round gold stud centered in front), zero floor/ledge, zero cast shadow outside plinth, zero lettering/arrows/glow.
+
+T2 (Flat #FF00FF key, kitcut7 rev 2, matte residue, guide ink): PASS (MEASURED)
+- kitcut7 Check 1a corner medians spread: 3.0 <= 4.0 RGB (pass); corner medians [248,3,249], [251,4,250], [248,3,248], [250,3,250]; corner-to-frame max 2.0.
+- kitcut7 Check 1a 16 px frame p99: 10.0 <= 12.0 RGB (pass); excl 2 px border max = 5.0 RGB; far bg p99 = 3.0, excl 2 px max = 5.0 RGB.
+- kitcut7 Check 1b measured key: rgb(249, 3, 249) in asked (255, 0, 255) hue band (pass); mask_band = 34.
+- Note-1 patches (>=25 px, >48 RGB from key): 0.
+- Guide #202020 ink surviving: 0 bg_dark_nonkey_px, 0 neutral #202020 pixels on guide stroke positions.
+- kitcut7.matte: half_alpha_total = 3,969 px solved; ambiguous = 10 px; raw_half_alpha_key_hued = 2,928 px; defringed_half_alpha_key_hued = 12 px; defringed_solid_alpha_ge128_key_hued = 18 px (100% at dist <= 1.0 px on outer AA edge).
+
+T3 (Whole perimeter, ratio, rim and top continuity vs order): PASS with minor +4 px bottom rim delta noted (MEASURED)
+- Actual alpha>=128 bbox: [230, 157, 1941, 570] = 1712 x 414 px (main_mask [230, 156, 1941, 571] = 1712 x 416 px).
+- Guide bbox: [231, 156, 1940, 566] = 1710 x 411 px (diff LTRB vs guide: -1, +1, +1, +4 px).
+- Measured aspect ratio: W/H = 4.1353 (H/W = 0.24182) vs source 379/91 = 4.1648 (H/W = 0.24011), diff -0.71%.
+- Contour IoU vs guide scaled_trace_xy polygon: 0.9772; perimeter distance median 4.0 px, p95 8.0 px, max 9.0 px (smooth upper-stone shoulder curve and +4 px lower gold rim).
+- Continuous unbroken rim and stone top; no stencil-box substitution.
+
+T4 (Whole single piece, no slice/stretch/mirror/seam/repeat, no baked shadow): PASS (MEASURED)
+- Single whole hand-painted piece; cobblestones and filigree scrollwork are continuous and non-mirrored (no seam, slice, stretch, or tile repeat); no baked contact or floor shadow.
+- Uniform whole-piece downscale at historical ~570 px order width: 570 x 137.84 px (3.00x native downscale headroom).
+
+T5 (Centered full base, external figure placement): PASS (MEASURED)
+- Measured horizontal center x = 1085.50 vs canvas center 1085.50 (0.00 px offset).
+- Left/right silhouette mirror symmetry IoU: 0.9910.
+- No asset-baked foot, hoof, contact shadow, or witness line.
+
+T6 (Native bounding raster, four margins >= 40 px, widest laid raster): PASS (MEASURED; widest laid raster UNKNOWN)
+- Canvas: 2172 x 724 exact.
+- Native bounding raster (alpha>=128): 1712 x 414 px (main_mask 1712 x 416 px).
+- Four key margins TBLR: 157 / 153 / 230 / 230 px (min 153 px >= 40 px required).
+- Documented historical order width downscale: 570 x 137.84 px (uniform whole-piece scale).
+- Widest laid raster across previews: UNKNOWN (pending Planner's answer).

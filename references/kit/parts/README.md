@@ -247,7 +247,7 @@ Prepared by painter_ab (PAB-REDRAW-18) for root, from JR11 (r6/kit/redraw/ledger
 
 MEASURED in this revision's kit_parts_status.json: 128 redraw rows; passed 0, fault 5, not judged 123.
 
-## Revision 8: the sixth redraw landing (`redraw/`)
+## Revision 8: the sixth redraw landing (`redraw/`, landing 6, on main at c44d981)
 
 Prepared by painter_ab (PAB-REDRAW-19) for root, from JR12 (r6/kit/redraw/ledger_in/JR12-cards-sizes.tsv, sha256 3f1cb3f2871ce802, JR12-RESULT-states.tsv, sha256 829e4eea406fcadc, and JR12-words-to-measure.tsv, sha256 687b20f323c168a3; JR12 scored, all three seats count on both questions (STATED by root, PAB-REDRAW-19)). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
 
@@ -259,3 +259,16 @@ Prepared by painter_ab (PAB-REDRAW-19) for root, from JR12 (r6/kit/redraw/ledger
 - JR12 read lay A (the call-3 rails) of all three frames showing on all four cards; lay A does not land.
 
 MEASURED in this revision's kit_parts_status.json: 132 redraw rows; passed 0, fault 8, not judged 124.
+
+## Revision 9: the seventh redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-21) for root, from JR13 and JR14 (STATED by root, PAB-REDRAW-21; files in r6/kit/redraw/ledger_in/). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
+
+- frame.page RT5a, the hybrid: new, as `redraw/frame.page.corners_t2.png` (the four corner blocks, from take 2) and `redraw/frame.page.rails_t1.png` (the four rails, from take 1), laid together; not judged. JR13: clear at 1920 x 1080 and 2048 x 1536 px; take 2 alone shows its joins at both and is the fallback. The readers' flecks above the top rail are with the cutter to measure (pick 289); this piece may be replaced.
+- card.frame.cosmetic frame_4: lay B2 replaces lay B (JR13 clear on all four cards); `redraw/card.frame.cosmetic.frame_4_t2.png` is the same bytes, so only its recipe and words change; still fault by the cutter's band measure.
+- button.danger R3.1c take 1: new, as `redraw/button.danger.plate_c_t1.webp` (fault: T4 local bevel 4.45/4.80 dE; end rivet boxes 56x57/57x57 px against the 47 px guide). JR13 clear on all four cards; the second call is not spent.
+- plate.row.normal R1.12n take 3 by way 3: new, as `redraw/plate.row.normal_t3.webp` (fault: the cutter's T4 on the rails as painted). JR14 clear at all five uses; T3 held by Project Planner's measure; the fourth call is not made.
+- plinth R3.32 take 1 at its painted size: new, as `redraw/plinth.turning_t1.webp`, 1712 x 414 px (not judged). Foot line UNKNOWN until the cutter measures it (pick 290). Take 2 (the four-point star) replaces it only if it holds the six checks.
+- header.bar: words only; JR14 read take 6 showing at all four uses by way 3 and as painted at 1179 x 216 px; take 3 stays shown with its fault.
+
+MEASURED in this revision's kit_parts_status.json: 137 redraw rows; passed 0, fault 10, not judged 127.
