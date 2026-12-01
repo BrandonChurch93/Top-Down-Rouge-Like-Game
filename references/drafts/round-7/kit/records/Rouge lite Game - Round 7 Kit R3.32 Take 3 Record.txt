@@ -1,0 +1,45 @@
+JOB: LDB-REDRAW-20 — R3.32 Turning Plinth Take 3 (PCD-REDRAW-26, root working pick 292; call 3 of at most 4; local star retake on Take 1 cut laid on exact flat #FF00FF)
+CLOCK: 2026-12-01 10:08 MST (America/Boise)
+STATUS: ONE CALL USED, 0 FAILED CALLS. NO LOCAL REPAIR. UNTOUCHED RAW. CUTTER READINGS GOVERN. TAKE 1 REMAINS FALLBACK IF TAKE 3 DOES NOT HOLD.
+
+EXACT INPUTS IN ORDER (WITH VERIFIED SHA-256):
+1. R3.32_t3_edit_input_t1_cut_flat_key.png | 2172x724 | 1,147,528 B | sha256 7a3b6ca9a632e2d565722088250f84424e270a7f31ba44d1911df457b9884884
+2. R3.32_t1_p274_outline.png | 2172x724 | 8,477 B | sha256 006a31ca3c1188492c51f48fd7cf737e4ffc9a1322a27593fab023fbf0c192db
+3. icon.level_star.png | 87x102 | 9,253 B | sha256 11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9
+4. plinth.webp | 461x164 | 22,510 B | sha256 aa3cf9e07f0176d47ad53402011da816dd9bf6335cbd283a8bd6ae04f3747b92
+ORDER.txt (reference text only, not passed as image) | 5,855 B | sha256 96894f3ad8a1c4fbc5e27bf7699439b550953fbbe771e4cdfa6741764abcecaf
+
+SETTINGS:
+- image generation default model (omitted to inherit Image 1 2172x724 canvas)
+- aspect_ratio: omitted (inherited 2172x724 from Image 1)
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_20/takes/R3.32_t3_raw"
+- failed calls: 0
+
+PROMPT WORD FOR WORD:
+Edit image 1, for one strictly local centre mark change only. At the exact centre front of the recessed dark bronze collar, replace the single dead-centre round gold stud and its circular border seat with one upright four-point antique-gold star matching image 3's exact silhouette: four clearly distinct, symmetrical concave-sided pointed rays at the cardinal directions (up, down, left, right), crafted in warm burnished antique gold with subtle beveled facets matching the material, lighting, and shading of the flanking studs and filigree. Keep the four-point star restrained in size and evenly centred vertically and horizontally inside the same dark collar space, with clear dark recessed bronze collar visible between the star's top tip and the upper gold rim, clear dark recessed bronze collar between the star's bottom tip and the lower gold rim, and clear dark bronze between its side tips and the adjacent scrollwork. Remove the old central round dome and circular ring cleanly; do not add any second mark, heraldry, fleur-de-lis, letter, or symbol that reads as writing. The star sits strictly on the front bronze collar as a recessed relief detail, never overlapping the rims and casting no shadow onto the stone. Keep every other part of image 1 completely unchanged and locked in place: both left and right flanking round gold studs, all surrounding carved scrollwork filigree, both upper and lower bevelled gold rims, the entire outer silhouette and continuous unbroken rear stone contour (with no pinholes or background specks along the rear stones), all stone paving slabs and recessed mortar joints on the completely empty stone top, and the exact 2172x724 framing. Keep the entire background one completely uniform, perfectly flat pure #FF00FF magenta from corner to corner and edge to edge, with zero corner-to-corner colour drift, zero vignette, zero gradient, zero grain, and zero magenta noise. Image 1 controls every preserved pixel. Use image 2 strictly as an outline witness only — do not redraw or shift image 1's silhouette and never paint any dark guide line or outline ink. Use image 3 strictly as the four-point star shape reference only — match its antique gold colour and finish to image 1's bronze-gold collar and never add image 3's glow or background. Use image 4 strictly as the original form and material reference only — never carry over its hooves, legs, shadow, or fleur-de-lis. Same 2172x724 canvas, level and centred, completely empty stone top, no hoof, no leg, no figure, no object, no floor, no cast or contact shadow, no glow, no heraldry, no fleur-de-lis, no letter, no wording, and no guide ink.
+
+OUTPUT FILE:
+- Rouge lite Game - Round 7 Kit R3.32 Take 3 Raw - 2172x724.png | 2172x724 | 1,858,504 B | sha256 7d6df850e7a5dc11dd1bae1474fa4a1215ca135a6b79f40903c68429b5beea20
+
+OWN READINGS (MEASURED; CUTTER READINGS GOVERN):
+- T1 (isolated empty-top plinth, star + 2 flanking studs): PASS. 1 unbroken piece, 0 debris px, 0 internal holes on alpha>=128, 0 internal holes on alpha>=250, 0 internal holes on main_mask (rear stone contour completely continuous, take 2's 3-px hole is gone). Stone top completely empty and continuous; single upright four-point antique-gold star in dead centre front; both flanking round gold studs intact; zero hooves, legs, floor, cast or contact shadow, glow, heraldry, fleur-de-lis, or writing.
+- T2 (ground, key, guide ink, matte): PASS on all frozen kitcut7 rev 2 checks.
+  - Check 1a 6x6 corner medians spread: 4.0 vs 4.0 RGB (PASS; corners [248,3,249], [250,6,250], [248,3,248], [252,6,252]; corner-to-frame max 3.0 RGB).
+  - Check 1a 16 px frame p99 spread: 10.0 vs 12.0 RGB (PASS; 16 px excl 2 px max 4.0 RGB; far bg p99 2.0 RGB, far bg excl 2 px max 4.0 RGB).
+  - Check 1b measured key: rgb(249, 4, 249) (PASS, dist 6.0 RGB from literal #FF00FF).
+  - 0 Note-1 patches (>=25 px >48 RGB); 0 dark non-key bg px; 0 #202020 guide strokes on guide ink.
+  - kitcut7.matte: 3,791 half-alpha solved, 3 ambiguous, 0 defringed half-alpha key-hued px (2,837 raw -> 0 defringed), 3 defringed solid (alpha>=128) key-hued px (all <= 1.0 px from outer edge), max_recompose_channel_error 9.906.
+- T3 / T5 / T6 (geometry vs Take 1 1712x414 cut, star placement, margins, scaling): PASS.
+  - Canvas returned: exact 2172 x 724.
+  - alpha>=128 bbox: [230, 158, 1941, 569] = 1712 x 412 px (diff vs Take 1 [230, 157, 1941, 570] LTRB: 0 / +1 / 0 / -1 px).
+  - Silhouette IoU vs Take 1: 0.9932; perimeter distance T3-to-T1 median 1.0 px, p95 2.0 px, max 3.0 px.
+  - Margins TBLR: 158 / 154 / 230 / 230 px (min 154 >= 40 px).
+  - Aspect ratio W/H: 1712 / 412 = 4.1553 vs source 379 / 91 = 4.1648 (-0.228%).
+  - Centre x: 1085.50 vs canvas 1085.50 (0.00 px offset); L/R mirror symmetry IoU: 0.9902.
+  - Four-point gold star bbox: [1037, 420, 1132, 523] (96 x 104 px), gold centroid (1084.02, 467.74), changed-region center (1085.0, 472.0). Clear dark bronze collar gap above top tip: 14 px (y 403..419); clear dark bronze collar gap below bottom tip: 10 px (y 524..533); well separated from both rims and flanking scrollwork.
+  - Named whole-piece downscales (W x H): Loadout 4K 1085 x 261.11, Loadout 1080p 542.5 x 130.55, iPad 684 x 164.61, Phone 523.5 x 125.98, Store/Outfitter 479.5 x 115.39, Landing min 1140 x 274.35.
+- T4 (local edit difference check vs Image 1 flat-key Take 1 cut): FLAGGED (same whole-canvas diffusion re-encode behaviour as Take 2; zero structural changes visually outside star).
+  - Shared opaque pixels outside centre box [1005..1165, 410..535]: 586,715 total; 586,050 changed (>0 RGB), 420,911 >5 RGB, 100,259 >25 RGB, 48,831 >40 RGB.
+  - Outside-star shared MAD vs Image 1: 11.685 RGB (p95 41.0, p99 76.0); best integer registration shift dx=+1, dy=0 -> 11.472 RGB; registered + sigma=1.5 Gaussian low-pass MAD -> 5.269 RGB. (vs Take 1 raw outside-star MAD: 11.682 RGB.)
+  - Zone MADs outside star: stone top 13.972 RGB, left stud 6.790 RGB, right stud 7.271 RGB; inside star box 22.032 RGB. Visually at 200% zoom, every stone slab joint, rim nick, flanking round stud, and scrollwork curve remains structurally identical to Take 1.

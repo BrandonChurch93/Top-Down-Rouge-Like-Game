@@ -273,7 +273,7 @@ Prepared by painter_ab (PAB-REDRAW-21) for root, from JR13 and JR14 (STATED by r
 
 MEASURED in this revision's kit_parts_status.json: 137 redraw rows; passed 0, fault 10, not judged 127.
 
-## Revision 10: the eighth redraw landing (`redraw/`)
+## Revision 10: the eighth redraw landing (`redraw/`, landing 8, on main at ed9c602)
 
 Prepared by painter_ab (PAB-REDRAW-22) for root, from the cutter's measures (r6/kit/redraw/ledger_in/). Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
 
@@ -284,3 +284,14 @@ Prepared by painter_ab (PAB-REDRAW-22) for root, from the cutter's measures (r6/
 - field.text: the old `redraw/field.text.field.png` is still on main with no row; removals are left to Project Planner.
 
 MEASURED in this revision's kit_parts_status.json: 138 redraw rows; passed 0, fault 13, not judged 125.
+
+## Revision 11: the ninth redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-24) for root. Root's working picks and Project Planner's proposals; nothing here is Brandon's rule or an approval. A status is not an approval. Only Brandon approves a look. Bins follow the ledger's rule from the cutter's tests, not the readings.
+
+- plinth R3.32 take 3: new, as `redraw/plinth.turning_t3.webp`, fault: ground and cut checks hold, but the picture changed outside the star box. No further star call; take 1 stays the piece; the star goes on Brandon's stand-in list with take 3 named as the look (pick 295).
+- card.frame.evolved R1.4c take 5: new, as `redraw/card.frame.evolved.frame_t5`, the shown take, fault (band 57/57/55/56 px against 50; sharp cap-to-rail colour changes). JR15: binding clear at all seven uses, strict not judged at all seven; two of three readers name a darker block or collar on the side rails at five uses (the cutter is measuring it).
+- card.frame.evolved R1.4c take 6: new, as `redraw/card.frame.evolved.frame_t6`, fault (one opaque key-hue pixel, an outright T2 fail; near-shoulder T4 peaks). The revision-2 row card.frame.evolved.frame (K20) is not changed.
+- header.bar: words only; Project Planner's four widest boxes and his words; take 3 stays as landed with its fault, no further call.
+
+MEASURED in this revision's kit_parts_status.json: 141 redraw rows; passed 0, fault 16, not judged 125.

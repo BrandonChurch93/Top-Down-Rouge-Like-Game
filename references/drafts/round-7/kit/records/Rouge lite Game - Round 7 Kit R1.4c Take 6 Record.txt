@@ -1,0 +1,60 @@
+JOB: LDB-REDRAW-21 — R1.4c card.frame.evolved Take 6 (PCD-REDRAW-26, root working pick 291; second and last of two F7 calls; compact same-picture frame with explicit stroke-to-stroke 50 px band wording)
+CLOCK: 2026-12-01 10:12 MST (America/Boise)
+STATUS: ONE CALL USED (FINAL F7 CALL), 0 FAILED CALLS. NO LOCAL REPAIR. UNTOUCHED RAW. NO PRIOR TAKE PASSED. CUTTER READINGS GOVERN.
+
+EXACT INPUTS IN ORDER (WITH VERIFIED SHA-256):
+1. R1.4c_t6_p291_compact_outline.png | 2172x724 | 6,395 B | sha256 810da9a00b81a836a6ebc3cea5c915274499e588f084f60ebf0b216c56aae265
+2. card.frame.evolved.webp | 141,552 B | sha256 00349df8b32c419e91bdd4951326e0e048d8b2ab88b12c4c976cb4f3727f8236
+Reference-only files not passed as images:
+- R1.4c_t6_p291_compact_outline.json | 1,193 B | sha256 0efc24452a5786967b7faf8413e955813b9197eb7bc8c4e72e97e4fa04c15a4b
+- ORDER.txt | 6,972 B | sha256 3980b1a39533082b1029e726d1c7ea8649864723e2193db9ad7fc1e39e8187fb
+
+SETTINGS:
+- image generation default model (omitted to inherit Image 1 2172x724 canvas)
+- aspect_ratio: omitted (inherited 2172x724 from Image 1)
+- background: "opaque"
+- filename: "r7/LDB_REDRAW_21/takes/R1.4c_t6_raw"
+- failed calls: 0
+
+PROMPT WORD FOR WORD:
+Paint one blank, square-on, perfectly symmetrical hollow evolved card frame with four complete pointed antique-gold and deep-crimson corner flares and all four straight rails on an exact 2172x724 canvas. Use image 1 strictly as the exact geometry boundary for the four straight rails and never leave any dark #202020 guide ink visible anywhere. Treat image 1's outer outline stroke as the exact outermost painted silhouette pixel of each straight rail (x90, x2081, y85, y638) and treat image 1's inner outline stroke as the exact innermost painted silhouette pixel before the open hollow centre (x139, x2032, y134, y589) — NEVER treat the strokes as rail centrelines, NEVER add outer bronze padding outside the outer stroke, and NEVER add inner trim inside the inner stroke. Every straight rail band must measure strictly 50 pixels wide from stroke to stroke inclusive of both dark boundary edges: top rail y85 to y134, bottom rail y589 to y638, left rail x90 to x139, right rail x2032 to x2081. Along the straight runs, pure flat #00FF00 starts immediately outside the outer stroke and immediately inside the inner stroke. Only the four pointed corner flares may extend outward beyond the straight outer edges, and every flare tip must remain completely intact with at least 40 pixels of pure flat #00FF00 green margin to the canvas edges. Use image 2 as the only material, colour, and corner-flare look reference: rich smooth satin-gloss deep crimson enamel centre inlay flanked by crisp stepped bevelled antique-gold outer and inner trim mouldings, and four full matching pointed gold/crimson/gold ornate corner flares where the rails turn (never square filler corners). Do NOT copy image 2's dark card interior, seal, top crest or collar, side clasps, bottom diamond, glow, vignette, or any inner art. Maintain the exact same line order, exact gold-bevel and crimson-inlay widths, and identical cross-section along the full straight length of all four rails right up into the corner flares. Every straight rail and straight tail must be completely even, flatly lit, and plain across its full length: smooth untextured crimson enamel and even antique-gold bevels with ZERO cast shadow, ZERO ambient occlusion darkening, ZERO brightness ramp, ZERO sheen or hue shift beside the corner flares or anywhere on the straight shoulders, so that a straight rail made from its own guarded median meets the painted corner tail seamlessly with zero visible step or texture-to-flat join. Keep all decorative flare detail strictly inside the turning corners; put zero speckling, grain, marbling, veins, crest, bump, stud, clasp, line, tint, or ornament on any straight rail or straight tail. The open rectangular centre and the entire outer background are one completely uniform, perfectly flat pure #00FF00 bright chroma green from corner to corner, with crisp clean edges, zero corner-to-corner green drift, zero vignette, zero drop shadow, zero soft glow, zero perspective, zero lettering, zero object, and zero guide ink.
+
+OUTPUT FILE:
+- Rouge lite Game - Round 7 Kit R1.4c Take 6 Raw - 2172x724.png | 2172x724 | 1,269,640 B | sha256 107647c345e7e29c0ce88f9213c2bbfca6b2ada96e11372fb7f8fe7e98539467
+
+OWN READINGS T1 TO T6 (MEASURED; CUTTER READINGS GOVERN):
+- T1 (blank and hollow): PASS. 1 unbroken piece, 0 debris px, open centre hole 845,205 px, hole far p99 key diff 2.0 RGB / max 4.0 RGB. Zero seal, collar, side clasps, bottom diamond, inner card art, glow, studs, blotches, or text.
+- T2 (ground, key, guide ink, matte): kitcut7 Check 1a/1b PASS; edge AA green-hue FLAGGED.
+  - Check 1a 6x6 corner medians spread: 4.0 vs 4.0 RGB PASS (corners [4,249,10], [3,249,7], [3,249,6], [2,248,6]; corner-to-frame max 2.0 RGB).
+  - Check 1a 16 px frame p99 spread: 4.0 vs 12.0 RGB PASS (16 px excl 2 px max 5.0; far bg p99 3.0, far bg excl 2 px max 6.0).
+  - Check 1b measured key: rgb(4, 249, 8) PASS (dist 8.0 from literal #00FF00).
+  - 0 Note-1 patches (>=25 px >48 RGB); 0 dark non-key bg px; 0 #202020 guide strokes left.
+  - kitcut7.matte: 2,427 half-alpha solved, 84 defringed half-alpha key-hued px (down from 860 on Take 5), max_recompose_channel_error 4.0.
+  - FLAGGED edge AA: 6,450 ambiguous px and 6,472 defringed solid (alpha>=128) key-hued px — 100% (all 6,472 of 6,472) strictly at dist<=1.0 px from outer/inner edge (0 px at dist>1.0 px; median RGB [27,134,4], p95 [33,161,7]). Green-dom proxy (G > max(R,B)+2) on alpha>=128: 9,089 px (9,007 at <=1 px, 9,087 at <=2 px, 2 at >2 px; green_dom_core_dist_ge2_px = 4).
+- T3 / T5 / T6 (bands, rail box, flares, symmetry, margins, straightness): STRONG MATCH (+1 px on 3 of 4 bands).
+  - Canvas returned: exact 2172 x 724.
+  - Full art bbox (alpha>=128): [64, 62, 2107, 662] = 2044 x 601 px; margins TBLR 62 / 61 / 64 / 64 px (min 61 >= 40 px).
+  - Straight rail box measured: [89, 88, 2083, 636] vs guide [90, 85, 2081, 638] (diff LTRB: -1 / +3 / +2 / -2 px).
+  - Straight band widths T/B/L/R: 51 / 51 / 50 / 51 px vs 50 px guide (+1 / +1 / 0 / +1 px; subbands outerGold/crimson/innerGold: Top 13/25/13, Bot 13/24/14, Left 13/23/14, Right 14/23/14).
+  - Straightness edge span across central straight spans: top_out 0, top_in 0, bot_in 0, bot_out 0, left_out 1, left_in 0, right_in 0, right_out 0 px.
+  - Four complete matching pointed gold/crimson/gold corner flares: TL vs TR flip-H IoU 0.9940, BL vs BR flip-H IoU 0.9944, TL vs BL flip-V IoU 0.9726, TR vs BR flip-V IoU 0.9745.
+- T4 (rails, guarded medians, 8 transitions, 45-60 px texture-to-flat check): IMPROVED SHARPLY vs Take 5; residual 0-40 px corner cast-shadow FLAGGED.
+  - Geometry-plain spans (after actual flare ends): H x 203..1968 (geom guards 114/115 px), V y 198..526 (geom guards 110/110 px).
+  - Shade-settled spans (crimson <= 3 dE vs rail median): Top x 261..1920 (len 1660, guards 172/163), Bot x 259..1919 (len 1661, guards 170/164), Left y 233..498 (len 266, guards 145/138), Right y 233..497 (len 265, guards 145/139).
+  - Guarded thirds dE (all | OG/CR/IG): Top 0.255 (0.471/0.456/0.389), Bot 0.371 (0.871/0.644/0.558), Left 1.407 (4.141/0.969/2.580), Right 1.357 (3.265/0.578/2.541).
+  - Crimson smoothness: silky smooth, zero marbling/veins/studs/blotches (guarded crimson along-R std 1.35-1.75 RGB; inside-cut tail along_std_cr 0.67-1.25 RGB).
+  - 8 transitions at 45-60 px past actual flare end (OG / CR / IG / ALL CIE76 dE vs own guarded median):
+    * Top start [248..263]: 1.52 / 3.39 / 3.35 / 2.90 | Top end [1908..1923]: 1.49 / 2.15 / 2.88 / 2.17
+    * Bot start [248..263]: 1.46 / 3.09 / 2.55 / 2.53 | Bot end [1908..1923]: 1.10 / 2.41 / 2.30 / 2.05
+    * Left start [243..258]: 4.30 / 1.13 / 3.36 / 2.58 | Left end [466..481]: 1.08 / 0.58 / 1.34 / 0.92
+    * Right start [243..258]: 4.00 / 1.00 / 4.23 / 2.71 | Right end [466..481]: 1.62 / 0.29 / 1.76 / 1.06
+  - 8 transitions immediately INSIDE shade-settled cut (24 px window, OG / CR / IG dE; all width & material boundary offsets 0 px):
+    * Top [261..284]: 1.34 / 2.30 / 1.91 | [1897..1920]: 1.57 / 1.75 / 2.03
+    * Bot [259..282]: 2.44 / 1.72 / 0.99 | [1896..1919]: 2.02 / 1.53 / 0.68
+    * Left [233..256]: 5.59 / 1.37 / 4.51 | [475..498]: 0.96 / 0.69 / 1.14
+    * Right [233..256]: 4.80 / 1.32 / 4.47 | [474..497]: 0.76 / 1.20 / 0.48
+  - FLAGGED residual corner cast-shadow immediately beside flares (0-40 px past flare end):
+    * Crimson L* drop right beside flare tips: Top -7.59 / -7.59, Bot -7.47 / -7.23, Left -10.34 / -7.03, Right -9.66 / -6.51.
+    * 8 transitions immediately OUTSIDE shade-settled cut (24 px window, OG / CR / IG dE): Top [237..260] 0.91/3.91/3.49, [1921..1944] 0.78/4.44/4.05; Bot [235..258] 2.57/4.02/0.87, [1920..1943] 3.50/4.77/1.04; Left [209..232] 9.86/6.10/7.96, [499..522] 5.72/7.18/4.98; Right [209..232] 9.20/6.29/6.95, [498..521] 4.30/6.14/5.35.
+    * Local 36 px window outside shade cut (ALL dE): Top 3.72 / 4.31, Bot 3.58 / 4.12, Left 9.66 / 6.79, Right 9.34 / 6.33.
+    * Guide-144 tail (24 px outside guide 144, ALL dE): Top 6.34 / 6.27, Bot 5.43 / 5.74, Left 8.54 / 4.79, Right 8.24 / 4.50.
