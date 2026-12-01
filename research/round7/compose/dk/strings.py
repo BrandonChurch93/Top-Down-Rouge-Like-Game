@@ -98,8 +98,24 @@ RULED_NEW = [
     ('menu.save.play_unsaved', 'Play without saving', (132, 16, 2), 'M32 (LR409)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
     ('menu.map.enter', 'ENTER', (132, 16, 1), 'RULINGS-7 TX5', 'menu.map.lock_place', 'The land\'s action in the World Map\'s land tip (RULINGS-6 M37); opens the Land view; room as `menu.land.start`'),
     ('menu.land.found_named', 'Found here: {weapon}', (312, 16, 2), 'M41 (LR418)', 'menu.land.found_hint', 'Takes the place of `menu.land.found_hint` once the level\'s weapon is revealed'),
-    ('menu.stable.equip', 'EQUIP', (92, 27, 1), 'RULINGS-G2 P2-54 (N7, `stable 6`, P2-22; first RULINGS-6 M64, LR441)', 'menu.stable.equipped',
-     'Action of an owned mount that is not equipped: gold `main`. Room PROPOSAL of the text tools builder: the 139 pt plate of P2-22 less its ends (23.3 and 23.0 pt on a `main` 56 high, `dk/widgets.py` plate_ends), 92 pt in whole numbers, the word at the second step of the button ladder (32 x 0.85 is 27.2; 27 in whole numbers); MEASURED `EQUIP` is 101.7 pt at 32 and 85.8 at 27'),
+    ('menu.stable.equip', 'EQUIP', (102, 32, 1), 'RULINGS-G2 P2-54, P2C-29 (N7, `stable 6`; first RULINGS-6 M64, LR441)', 'menu.stable.equipped',
+     'Action of an owned mount that is not equipped: gold `main`. P2C-29: the plate is as wide as the word at `main` and the plate\'s ends ask (`equip_w`, about 148 on the upright phone); P2-22\'s 139 falls. The room is the word\'s own: MEASURED `EQUIP` is 101.7 pt at 32, 102 in whole numbers'),
+    ('menu.abandon.action', 'ABANDON', (132, 16, 1), 'RULINGS-G2 P2C-26', 'menu.abandon.title_ride',
+     'The action of the Abandon prompt on both of its titles, in place of `menu.common.confirm` (`CONFIRM`): a button that names its act is read without its title. Room as `menu.resume.abandon` (line 331)'),
+    # RULINGS-G2 P2C-43 (2:47 AM MT, Dec 1, 2026): keys the writers asked for. Words by the lead; a room the ruling does not give is a PROPOSAL of the text tools builder and says why.
+    ('menu.loadout.mount_line', '{mount} \u2022 {state}', (478, 20, 1), 'RULINGS-G2 P2C-43 (a) (P2C-16)', 'menu.loadout.mount_lock',
+     'The Loadout\'s focus line where it holds on one line (iPad, computer): the mount\'s name, the bullet, then `menu.loadout.owned`, `menu.loadout.equipped` or `menu.loadout.mount_lock`. On the two phones the name stands over the state, two lines, no mark, and this key is not drawn. '
+     'Room: no phone draws it, so it is the iPad\'s box, not the upright phone\'s (PROPOSAL of the text tools builder): MEASURED by the Loadout writer on its layout, 3:03 AM MT, Dec 1, 2026: 478 pt wide at 20, one line, at Text size 100% (the computer: 922 px at 30). MEASURED (dk.measure, `item_name` at 20) the widest real line, `Wingless Drake \u2022 Beat The Ashen Monarch`, is 396.9 pt'),
+    ('menu.achievements.reward_label', 'Reward:', (312, 14, 1), 'RULINGS-G2 P2C-43 (b)', 'menu.achievements.reward',
+     'The label of an achievement\'s reward where the prize\'s name stands beside or under it; the name is the catalogue\'s shown name of the Reward ID. `menu.achievements.reward` stays where a layout draws one line. Room PROPOSAL of the text tools builder: the width of `menu.achievements.reward`, one line'),
+    ('menu.codex.entry_name', '{item_caps}', (312, 22, 2), 'RULINGS-G2 P2C-43 (c)', 'menu.codex.title',
+     'A Codex entry\'s name in capitals: an Armoury thing or a Bestiary body. Room PROPOSAL of the text tools builder: as `menu.upgrades.buy_title`, the other capitals name line'),
+    ('menu.codex.attacks', 'ATTACKS', (312, 22, 1), 'RULINGS-G2 P2C-43 (d)', 'menu.codex.phases',
+     'The head over an entry\'s attack plates. Room PROPOSAL of the text tools builder: as `menu.codex.rule_heading`, the page\'s other head'),
+    ('menu.codex.attack_name', '{attack}', (312, 16, 2), 'RULINGS-G2 P2C-43 (d)', 'menu.codex.attacks',
+     'An attack\'s shown name on its plate, as the `ENEMIES-*.md` files write it. Room PROPOSAL of the text tools builder: the lore block\'s 312 pt at the size of the rule names, two lines'),
+    ('menu.codex.lesson_la1', 'This land has no rule of its own. Learn how each foe attacks.', (312, 16, 2), 'RULINGS-G2 P2C-43 (e)', 'menu.codex.rule_la8',
+     'The Keep\'s land page: it stands where the other lands\' rule words stand; the page draws no `LAND RULE` head and no rule name (`SCREENS-menus.md` line 240)'),
     ('menu.upgrades.rank_count', '{rank}/5', (55, 18, 1), 'RULINGS-G2 P2-54 (`upgrades UQ7`)', 'menu.upgrades.rank',
      'A maxed row shows it where the price was, in `number`. Room PROPOSAL of the text tools builder: the price\'s place, as wide as the longest price `99,999` at 18 (MEASURED 54.7 pt); `5/5` is 26.7'),
     ('run.evolve.recipe', '{base_weapon} + {relic}', (250, 14, 1), 'RULINGS-G2 P2-54 (`evolution O7`, LR76)', 'run.evolve.continue',
@@ -127,6 +143,76 @@ RULED_NEW = [
     ('menu.remap.tab_controller', 'Controller', None, 'M26a (in LR403)', 'menu.remap.tab_keyboard', 'Only if M26a stays: tab of the controller list; the row gives no room'),
     ('menu.remap.capture_pad', 'Press a button, or B to cancel', None, 'M26a (in LR403)', 'menu.remap.tab_controller', 'Only if M26a stays: the capture line of the controller list; the row gives no room'),
 ]
+
+# RULINGS-7 TX6, ruled in RULINGS-G2 P2C-61 (e): the 28 keys whose ruling row gives no room take the room of the
+# layout that draws them: the key's home layout (Settings, Remap keys); the upright phone where it draws the key, else
+# the iPad (no phone draws the Remap view). MEASURED by dk/tests/tx6_rooms.py on the layouts at 100%, 2:56 AM MT, Dec 1,
+# 2026 (list/tx6_rooms.md, the table the lead read). Two changes by the ruling: every action name of the Remap view
+# takes the list row's room; menu.remap.capture_pad takes the room of menu.remap.capture.
+TX6_RULING = 'RULINGS-7 TX6, RULINGS-G2 P2C-61 (e)'
+TX6_ROOMS = {
+    'menu.settings.shake_reduced': (138, 16, 1),
+    'menu.settings.save_browser': (185, 16, 2),
+    'menu.settings.save_version': (311, 14, 1),
+    'menu.remap.title': (390, 60, 1),
+    'menu.remap.primary': (134, 26, 1),
+    'menu.remap.secondary': (134, 26, 1),
+    'menu.remap.reset': (211, 18, 1),
+    'menu.remap.capture': (321, 20, 4),
+    'menu.remap.move_up': (572, 26, 2),
+    'menu.remap.move_down': (572, 26, 2),
+    'menu.remap.move_left': (572, 26, 2),
+    'menu.remap.move_right': (572, 26, 2),
+    'menu.remap.pause': (572, 26, 2),
+    'menu.remap.reroll': (572, 26, 2),          # read 133/44/1; ruled: an action name takes the list row's room
+    'menu.remap.banish': (572, 26, 2),
+    'menu.remap.hold': (572, 26, 2),
+    'menu.remap.skip': (572, 26, 2),
+    'menu.remap.quick_pick_1': (572, 26, 2),
+    'menu.remap.quick_pick_2': (572, 26, 2),
+    'menu.remap.quick_pick_3': (572, 26, 2),
+    'menu.remap.previous_tab': (572, 26, 2),          # read 100/16/1; ruled: an action name takes the list row's room
+    'menu.remap.next_tab': (572, 26, 2),          # read 68/16/1; ruled: an action name takes the list row's room
+    'menu.remap.turn_plinth_left': (572, 26, 2),
+    'menu.remap.turn_plinth_right': (572, 26, 2),
+    'menu.remap.open_settings': (572, 26, 2),
+    'menu.remap.tab_keyboard': (458, 26, 1),
+    'menu.remap.tab_controller': (458, 26, 1),
+    'menu.remap.capture_pad': (321, 20, 4),          # drawn by no layout at 2:56 AM; ruled: the room of menu.remap.capture
+}
+# The style of the box each room was read from (the two tabs are judged by the tab rule, so they are not here); the
+# three action names and menu.remap.capture_pad take the style of the box whose room the ruling gives them.
+# measure.style_for gives this style for the key, so the fit list judges the room in the face the layout draws.
+TX6_STYLES = {
+    'menu.settings.shake_reduced': 'number',
+    'menu.settings.save_browser': 'number',
+    'menu.settings.save_version': 'small_bold',
+    'menu.remap.title': 'title',
+    'menu.remap.primary': 'item_name',
+    'menu.remap.secondary': 'item_name',
+    'menu.remap.reset': 'button_on_iron',
+    'menu.remap.capture': 'small_bold',
+    'menu.remap.move_up': 'label',
+    'menu.remap.move_down': 'label',
+    'menu.remap.move_left': 'label',
+    'menu.remap.move_right': 'label',
+    'menu.remap.pause': 'label',
+    'menu.remap.reroll': 'label',
+    'menu.remap.banish': 'label',
+    'menu.remap.hold': 'label',
+    'menu.remap.skip': 'label',
+    'menu.remap.quick_pick_1': 'label',
+    'menu.remap.quick_pick_2': 'label',
+    'menu.remap.quick_pick_3': 'label',
+    'menu.remap.previous_tab': 'label',
+    'menu.remap.next_tab': 'label',
+    'menu.remap.turn_plinth_left': 'label',
+    'menu.remap.turn_plinth_right': 'label',
+    'menu.remap.open_settings': 'label',
+    'menu.remap.capture_pad': 'small_bold',
+}
+assert all(room is None for key, _t, room, *_ in RULED_NEW if key in TX6_ROOMS) and sum(1 for r in RULED_NEW if r[2] is None) == len(TX6_ROOMS), 'TX6_ROOMS is not the keys of RULED_NEW that have no room'
+RULED_NEW = [(key, txt, room if room is not None else TX6_ROOMS[key], row, after, what) for key, txt, room, row, after, what in RULED_NEW]
 
 # A new key whose blank a caller may still fill under another name while the key is pending: key -> {blank: the other name}
 _NEW_ALIAS = {'run.evolve.recipe': {'base_weapon': 'weapon'}}          # P2-54 wrote `{weapon} + {relic}`; the blank is `{base_weapon}` (see the row)
@@ -190,7 +276,9 @@ PENDING_TEXT = {
     'run.card.partner_evolves_one': ('Evolves {weapon}', 'Evolves {base_weapon}', 'RULINGS-G2 P2-60', {'base_weapon': 'weapon'}),
     # SHARED S11: in the pane or foot bar the achievement's name stands on one line (a name: from the catalogue by its
     # id, no key), and under it the goal and the count. One key, not two: PROPOSAL of the text tools builder.
-    'menu.store.achievement_task': ('{achievement}: {done} of {count}', '{goal} \u2022 {done} of {count}', 'RULINGS-G2 P2-54 (SHARED S11)', {'goal': None}),
+    # RULINGS-G2 P2C-61 (f): no-break spaces (U+00A0) after the dot and inside the count, so the count never splits; with
+    # P2C-61 (g) the dot is not drawn where the count starts a line (measure._lay).
+    'menu.store.achievement_task': ('{achievement}: {done} of {count}', '{goal} \u2022\u00a0{done}\u00a0of\u00a0{count}', 'RULINGS-G2 P2-54 (SHARED S11), P2C-61 (f)', {'goal': None}),
     'run.card.partner_evolves_two': ('Evolves {weapon_a} or {weapon_b}', 'Evolves {base_weapon_a} or {base_weapon_b}', 'RULINGS-G2 P2-60',
                                      {'base_weapon_a': 'weapon_a', 'base_weapon_b': 'weapon_b'}),
 }
@@ -234,6 +322,90 @@ def _longest_base_weapon():
     return max(c, key=len) if c else 'Cinder Hatchets'
 
 
+_attacks = None
+# A shown name the lead ruled to be spelled otherwise than the plan's file spells it today. Read in place of the plan's
+# word until the plan carries the ruled one (then the old word is found nowhere and the row does nothing).
+#   the plan's word today -> (the ruled word, the ruling)
+RULED_SPELLING = {
+    'Judgment Halberd-Cross': ('Judgement Halberd-Cross', 'RULINGS-G2 P2C-61 (b): spelled as the weapon `Thurible of Judgement` is; the shown words are British'),
+}
+
+
+def lord_phases():
+    """RULINGS-G2 P2C-61 (d): the attack a lord's Codex entry names on each phase, by the rule that gives Castellan
+    Vane's line (SCREENS-menus.md line 254) from his `Fight order` line in ENEMIES-lords.md: each phase names the first
+    card of its order that no earlier phase used; Phase III names the signature as well where that is another card.
+    -> [dict(lord, file, line (of the Fight order), phases=[[attack name, ...], [..], [..]], cards=[[code, ...], ...])]"""
+    gp = os.path.dirname(TEXT_FILE); out = []; lord = None
+    by = {(r['body'], r['code']): r['name'] for r in attack_rows() if r['code']}
+    with open(os.path.join(gp, 'ENEMIES-lords.md'), encoding='utf-8') as f:
+        for n, l in enumerate(f, 1):
+            if l.startswith('## '): m = re.match(r'## [^:]+: (.+?)\s*$', l); lord = m.group(1) if m else None
+            m = re.match(r'- \*\*Fight order\*\*: I: (.+?)\. II: (.+?)\. III: (.+?)\. Plain fallback: .+?\. Signature: (\w\d+)\.', l) if lord else None
+            if not m: continue
+            used = set(); cards = []
+            for seg in m.group(1, 2, 3):
+                order = re.findall(r'\b[A-Z]\d+\b', seg); first = next((c for c in order if c not in used), None)
+                cards.append([first] if first else []); used.update(order)
+            if m.group(4) not in cards[2]: cards[2].append(m.group(4))
+            out.append(dict(lord=lord, file='ENEMIES-lords.md', line=n, cards=cards, phases=[[by[(lord, c)] for c in ph] for ph in cards]))
+    return out
+
+
+def attack_rows():
+    """The attacks the plan names for the bodies whose Codex entry shows attack plates (SCREENS-menus.md line 236): the
+    16 named elites (`#### Name, Elite` in ENEMIES-elites.md) and the 8 lords (`### V1. Name, Lord` in
+    ENEMIES-lords.md). A name in RULED_SPELLING is given as ruled, with the plan's word of today in `plan_name`.
+    -> [dict(body (the shown name), name, file, line, code (a lord's card, else ''), plan_name)]"""
+    global _attacks
+    if _attacks is None:
+        out = []; gp = os.path.dirname(TEXT_FILE)
+        try:
+            ls = open(os.path.join(gp, 'ENEMIES-elites.md'), encoding='utf-8').read().split('\n')
+            el = [m.group(1) for m in (re.match(r'### \d+\. (.+?) \(LA\d Named Elite \d\)\s*$', l) for l in ls) if m]
+            for n, l in enumerate(ls, 1):
+                b = next((e for e in el if l.startswith('#### ') and l.rstrip().endswith(', ' + e)), None)
+                if b: out.append(dict(body=b, name=l.rstrip()[5:-len(b) - 2].strip(), file='ENEMIES-elites.md', line=n, code=''))
+            ls = open(os.path.join(gp, 'ENEMIES-lords.md'), encoding='utf-8').read().split('\n'); lord = None
+            for n, l in enumerate(ls, 1):
+                m = re.match(r'## [^:]+: (.+?)\s*$', l)
+                if l.startswith('## '): lord = m.group(1) if m else None
+                m = re.match(r'### (\w\d+)\. (.+), ' + re.escape(lord) + r'\s*$', l) if lord else None
+                if m: out.append(dict(body=lord, name=m.group(2).strip(), file='ENEMIES-lords.md', line=n, code=m.group(1)))
+        except OSError: pass
+        for r in out: r['plan_name'] = r['name']; r['name'] = RULED_SPELLING.get(r['name'], (r['name'],))[0]
+        _attacks = out
+    return [dict(r) for r in _attacks]
+
+
+def _widest_of(words, key):
+    """The widest of the words in the real typeface, in the style and at the size the key is checked in (the plan's
+    table carries the widest since LR327; the gate, dk.tests.check_text_real, asks so). Most letters if it cannot
+    be measured."""
+    if not words: return ''
+    try:
+        from dk import measure          # measure imports strings; this runs after both are loaded
+        size = _rows[key]['room'][1]; st = measure.style_for(words[0], size, key=key)
+        return max(words, key=lambda w: (measure.width(w, st, size), len(w)))
+    except Exception: return max(words, key=len)
+
+
+def _longest_attack(): return _widest_of([r['name'] for r in attack_rows()], 'menu.codex.attack_name')
+
+
+def _states():
+    """What can fill `{state}` in the Loadout's focus line (P2C-16, P2C-43 (a)): Owned, Equipped, or the lock sentence
+    `menu.loadout.mount_lock` with a lord's name."""
+    _load(); names._load()
+    out = [_rows[k]['text'] for k in ('menu.loadout.owned', 'menu.loadout.equipped') if k in _rows]
+    lords = [names.name(i) for i in names.ids() if names.get(i)['row'].get('kind and role', '').split(':')[0] == 'Lord']
+    if 'menu.loadout.mount_lock' in _rows: out += [_resolve(_rows['menu.loadout.mount_lock']['text'], {'lord': l}, 'menu.loadout.mount_lock') for l in lords]
+    return out
+
+
+def _longest_state(): return _widest_of(_states(), 'menu.loadout.mount_line')
+
+
 #   (placeholder names, longest value or a function that reads it from the plan, what the row says, the ruling,
 #    the table's value the ruling replaces or None for a new row)
 PENDING_PH = [
@@ -241,8 +413,126 @@ PENDING_PH = [
                         'One digit is the bound: a setting that lets a tool hold ten charges is a layout change, and the level up layouts are linted again.', 'N17 (1)', None),
     (('xp',), '9,999', 'Skip\'s experience: `skip_xp_share` of the level\'s cost, 2,551 at run level 199; four digits hold to about run level 400.', 'N17 (3)', '99,999'),
     (('base_weapon', 'base_weapon_a', 'base_weapon_b'), _longest_base_weapon, 'A base weapon a relic evolves', 'RULINGS-G2 P2-60', None),
+    (('state',), _longest_state, 'A mount\'s state in the Loadout\'s focus line: `menu.loadout.owned`, `menu.loadout.equipped`, or the lock sentence `menu.loadout.mount_lock` with its lord', 'RULINGS-G2 P2C-43 (a)', None),
+    (('attack',), _longest_attack, 'An attack\'s shown name, as `ENEMIES-elites.md` and `ENEMIES-lords.md` write it in the head of its card (`GAME-PLAN-catalogue.md` holds them by ID once the table lands)', 'RULINGS-G2 P2C-43 (d); the spelling `Judgement` is P2C-61 (b), and the cards of `ENEMIES-elites.md` still write `Judgment` until that row of the plan is made', None),
     (('goal',), _longest_goal, 'An achievement\'s goal sentence: its line `achievement.<id>.task` with the count filled (`strings.goal(id)`)', 'RULINGS-G2 P2-54 (SHARED S11)', None),
 ]
+
+
+def _achievement_cases():
+    """One case for each achievement: its goal, and the count it ends at (`{done}` at its most is `{count}`)."""
+    _load(); out = []
+    for k in _order:
+        m = re.fullmatch(r'achievement\.([a-z0-9_]+)\.task', k)
+        if m: t = _target(k) or '1'; out.append({'goal': goal(m.group(1)), 'done': t, 'count': t})
+    return out
+
+
+def _reward_cases():
+    """One case for each achievement's reward: the shown name of its Reward ID (the catalogue's achievements table)."""
+    names._load(); out = []
+    for i in names.ids():
+        rid = (names.get(i)['row'].get('reward id') or '').strip('` ')
+        if i.startswith('achievement_') and rid:
+            try: out.append({'look': names.name(rid)})
+            except KeyError: pass
+    return out
+
+
+BALANCE_FILE = os.path.join(REPO, 'game-plan', 'BALANCE.md')
+_UP_RANKS = 5          # STATED `BALANCE.md`, Permanent upgrades: "Ten kinds with five ranks each"
+_UP_PCT = ('up_damage', 'up_health', 'up_attack_speed', 'up_area', 'up_mount_speed', 'up_pickup', 'up_xp', 'up_gold')        # the eight kinds its table writes in percent
+
+
+def upgrade_worths():
+    """The worth of one rank of each permanent upgrade: `BALANCE.md`, the settings row "Worth of each permanent rank"
+    (ten IDs in its first cell, ten numbers in its second). -> ({id: worth}, the row's line number)"""
+    with open(BALANCE_FILE, encoding='utf-8') as f:
+        for no, line in enumerate(f, 1):
+            c = [x.strip() for x in line.strip().strip('|').split('|')]
+            if len(c) >= 3 and c[2].startswith('Worth of each permanent rank'):
+                ids = re.findall(r'`(up_\w+)`', c[0]); nums = [x.strip() for x in c[1].split(',')]
+                if len(ids) == len(nums) and ids: return {i: float(n) for i, n in zip(ids, nums)}, no
+    raise KeyError(f'no row "Worth of each permanent rank" in {BALANCE_FILE}')
+
+
+def _upgrade_cases(blank, kinds, form):
+    """A function -> one case for each value a rank (1 to five) of these kinds can show: rank times the kind's worth."""
+    def cases():
+        w = upgrade_worths()[0]; seen = []
+        for k in kinds:
+            for r in range(1, _UP_RANKS + 1):
+                v = form(r * w[k])
+                if v not in seen: seen.append(v)
+        return [{blank: v} for v in sorted(seen, key=float, reverse=True)]          # the full rank first: the figures are of one width, and a tie goes to the first
+    return cases
+
+
+def _mount_line_cases():
+    """One case for each state a mount can show: Owned and Equipped for all nine, and the lock sentence with the lord
+    of the mount's own row (the Stable table, column Opened by: `First clear LA1 level 10, Castellan Vane`)."""
+    _load(); names._load(); out = []
+    own = [_rows[k]['text'] for k in ('menu.loadout.owned', 'menu.loadout.equipped') if k in _rows]
+    for i in names.of('mount'):
+        nm = names.name(i); m = re.search(r'level \d+, (.+?)\s*$', names.get(i)['row'].get('opened by', ''))
+        out += [{'mount': nm, 'state': s} for s in own]
+        if m and 'menu.loadout.mount_lock' in _rows: out.append({'mount': nm, 'state': _resolve(_rows['menu.loadout.mount_lock']['text'], {'lord': m.group(1)}, 'menu.loadout.mount_lock')})
+    return out
+
+
+_CODEX_TABLES = ('Armoury and build IDs', 'Relics')
+def _entry_name_cases():
+    """One case for each thing the Codex gives an entry: the Armoury's (the catalogue's `Armoury and build IDs` and
+    `Relics` tables) and the Bestiary's 176 bodies (its tables `LA1:` to `LA8:`), the name in capitals."""
+    names._load(); seen = []
+    for i in names.ids():
+        t = names.get(i)['table']
+        if t in _CODEX_TABLES or re.match(r'LA\d: ', t):
+            n = names.name(i).upper()
+            if n not in seen: seen.append(n)
+    return [{'item_caps': n} for n in seen]
+
+
+# RULINGS-G2 Part 2 corrections 1, P2C-24: a key's longest value is its own where a rule or a measure bounds it.
+# No bound without one: a writer who wants a bound mails the rule's file and line.
+#   (key, {blank: value}, or a function -> [{blank: value}] (the cases the plan allows; their blanks are tied),
+#    the rule or the measure that bounds it, the ruling)
+# Used by longest() and by the lint's --longest (measure.widest_fill) until the text file's row carries the bound in
+# its last cell, as `Longest: `{blank}` `value``; a case function reads the plan's own tables and stays.
+_HUD_M = 'MEASURED by the HUD writer on the plan\'s model (`model/balance_model.py`, 1,000 seeds a lord level, 10:26 PM MT, Nov 30, 2026)'          # its table: dk_compose/out/hud/look/VALUES.md
+_HUD_STEP = 'past them the numeral steps down to `fine` Bold (RULINGS-G2 P2C-23 (a))'
+KEY_LONGEST = [
+    ('run.hud.level', {'run_level': '99'}, f'No rule caps the run level. {_HUD_M}: the largest seen is 48. Two digits are laid for; {_HUD_STEP}.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.hud.health', {'hp': '200', 'max_hp': '200'}, 'STATED `BALANCE-build.md` line 40: `max_health_mult_cap` = 2.00, times `knight_health` = 100 (`BALANCE.md` line 69).', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.hud.gold', {'gold': '99,999'}, f'No rule caps gold in a run. {_HUD_M}: the largest seen is 6,190. Five digits are laid for; {_HUD_STEP}.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.hud.kills', {'kills': '99,999'}, f'No rule caps kills in a run. {_HUD_M}: the largest seen is 11,578. Five digits are laid for; {_HUD_STEP}.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.hud.levelups_waiting', {'n': '9'}, f'No rule caps the count. {_HUD_M}: the largest seen is +2, from one boss. One digit is laid for.', 'RULINGS-G2 P2C-23 (a), P2C-24'),
+    ('run.chest.redraw', {'n': '9'}, 'STATED `BALANCE.md` line 1046: `chest_redraw_charges` = 1. One digit is the bound: a setting of ten or more is a layout change.', 'RULINGS-G2 P2C-24'),
+    ('menu.store.achievement_task', _achievement_cases, 'The goal and the count are one achievement\'s: the rows `achievement.<id>.task` and their counts (section 15); `{done}` ends at `{count}`.', 'RULINGS-G2 P2C-24'),
+    ('menu.loadout.mount_line', _mount_line_cases, 'STATED `GAME-PLAN-catalogue.md`, the Stable table, column Opened by: a locked mount names its own lord; an owned one reads `menu.loadout.owned` or `menu.loadout.equipped`.', 'RULINGS-G2 P2C-43 (a), P2C-24'),
+    ('menu.codex.entry_name', _entry_name_cases, 'STATED `GAME-PLAN-catalogue.md`: a Codex entry is a row of `Armoury and build IDs`, `Relics` or the Bestiary\'s eight land tables; a look is not an entry.', 'RULINGS-G2 P2C-43 (c), P2C-24'),
+    ('menu.upgrades.value_pct', _upgrade_cases('pct', _UP_PCT, lambda x: str(int(round(x * 100)))), 'STATED `BALANCE.md` lines 97 to 110 (Permanent upgrades) and line 1014 (the row "Worth of each permanent rank"): five ranks, rank times the kind\'s worth; no percent kind passes +50% (Health, Pickup range).', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
+    ('menu.upgrades.value_armour', _upgrade_cases('s', ('up_armour',), lambda x: f'{x:.1f}'), 'STATED `BALANCE.md` line 103 and line 1014: Armour is 0.6 a rank, 3.0 at rank 5.', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
+    ('menu.upgrades.value_healing', _upgrade_cases('s', ('up_healing',), lambda x: f'{x:.1f}'), 'STATED `BALANCE.md` line 104 and line 1014: Healing is +0.1 a second a rank, +0.5 at rank 5.', 'RULINGS-G2 P2C-24 (asked by the Upgrades writer, 3:47 AM MT, Dec 1, 2026)'),
+    ('menu.achievements.reward', _reward_cases, 'STATED `GAME-PLAN-catalogue.md` lines 160 to 168, column Reward ID: the nine rewards an achievement gives.', 'RULINGS-G2 P2C-24'),
+]
+_BOUND = re.compile(r'Longest: ((?:`\{\w+\}` `[^`]*`(?:, | and )?)+)')
+
+
+def key_longest(key):
+    """P2C-24: the bound of a key's own longest values, or None.
+    -> dict(cases=[{blank: value}], bound, ruling, landed (the text file's row carries it), source)"""
+    r = get(key); m = _BOUND.search(r.get('fills') or '') if r['kind'] == 'text' else None
+    ent = next((e for e in KEY_LONGEST if e[0] == key), None)
+    if m:
+        case = dict(re.findall(r'`\{(\w+)\}` `([^`]*)`', m.group(1)))
+        return dict(cases=[case], bound=r['fills'], ruling=ent[3] if ent else None, landed=True, source='the text file')
+    if ent is None or not _pending_on: return None
+    spec = ent[1]; cases = [dict(c) for c in spec()] if callable(spec) else [dict(spec)]
+    landed = callable(spec) and 'Longest:' in (r.get('fills') or '')
+    return dict(cases=cases, bound=ent[2], ruling=ent[3], landed=landed, source='the plan\'s tables' if callable(spec) else 'strings.KEY_LONGEST') if cases else None
+
+
 PENDING_TEXT['menu.store.achievement_task'][3]['goal'] = _goal_from_name      # a caller that still passes achievement=<the name> gets that achievement's goal
 _pending_on = True; _ph_lazy = {}; _pending_seen = []; _old_used = {}
 
@@ -258,6 +548,11 @@ def pending():
     'placeholder row', 'placeholder value'), name, was, now, ruling, landed (the file carries it), line)]."""
     _phs(); out = [dict(what='new key', name=r['key'], was=None, now=r['text'], ruling=_rows[r['key']].get('new') or r['row'], landed=r['in_file'], line=_rows[r['key']]['line']) for r in ruled_new()]
     out += [dict(d) for d in _pending_seen]
+    for key, spec, bound, ruling in KEY_LONGEST:          # P2C-24
+        if key not in _rows: continue
+        kl = key_longest(key) or {}
+        out.append(dict(what='longest of a key', name=key, was=None, now=(', '.join(f'{{{b}}} {v}' for b, v in kl['cases'][0].items()) if len(kl.get('cases', ())) == 1 else f'{len(kl.get("cases", ()))} cases read from the plan'),
+                        ruling=ruling, landed=bool(kl.get('landed')), line=_rows[key]['line'], bound=bound))
     for d in out:          # how often, in this run, a blank of the key was filled under its old name (the lint prints each: a note now, a failure once the file lands)
         if d['what'] in ('new key', 'words'): d['old_names_used'] = sum(n for (k, _o, _n), n in _old_used.items() if k == d['name'])
     return out
@@ -381,12 +676,13 @@ def text(key): return get(key)['text']
 
 
 def ruled_new():
-    """The keys of RULED_NEW: [dict(key, text, room, row, after, what, in_file, file_text)]. in_file: the text file
-    holds the key now (then its row is the one get() gives; file_text is its words there)."""
+    """The keys of RULED_NEW: [dict(key, text, room, row, after, what, in_file, file_text, tx6)]. in_file: the text
+    file holds the key now (then its row is the one get() gives; file_text is its words there). tx6: its room is
+    one of TX6_ROOMS (read from the layout that draws the key), not its ruling row's."""
     _load(); out = []
     for key, txt, room, row, after, what in RULED_NEW:
         r = _rows[key]; inf = r.get('new') is None
-        out.append(dict(key=key, text=txt, room=room, row=row, after=after, what=what, in_file=inf, file_text=r['text'] if inf else None))
+        out.append(dict(key=key, text=txt, room=room, row=row, after=after, what=what, in_file=inf, file_text=r['text'] if inf else None, tx6=key in TX6_ROOMS))
     return out
 
 
@@ -487,7 +783,12 @@ def longest(key, **override):
     after filling). override: other values for some placeholders, e.g. longest(key, look='Black and white dye, quartered')."""
     r = get(key)
     if r['kind'] == 'rank_card': return r['text']
-    vals = dict(_phs()); vals.update(_alias(r, override))
+    vals = dict(_phs()); pick_form = lambda forms, var, v: max(forms.values(), key=lambda f: len(_resolve(f.replace('#', '{' + var + '}'), v, key, pick=lambda fo, v2: max(fo.values(), key=len))))
+    kl = key_longest(key)
+    if kl:          # P2C-24: the key's own longest values; of several cases the one with the most letters (the lint takes the widest: measure.widest_fill)
+        try: vals.update(max(kl['cases'], key=lambda c: len(_resolve(r['text'], dict(vals, **c), key, pick=lambda forms, var: pick_form(forms, var, dict(vals, **c))))))
+        except Unfilled: vals.update(kl['cases'][0])
+    vals.update(_alias(r, override))
     return _resolve(r['text'], vals, key, pick=lambda forms, var: max(forms.values(), key=lambda f: len(_resolve(f.replace('#', '{' + var + '}'), vals, key, pick=lambda fo, v: max(fo.values(), key=len)))))
 
 
@@ -605,6 +906,8 @@ def _values(placeholder):
         # ruled by the lead, 2:23 AM MT, Nov 30: {upgrade} stands inside a sentence, so the capitals names are set in mixed case
         return st + [w.title() for w in txt('menu.upgrades.up_', ('_desc',)) + txt('menu.upgrades.single_', ('_desc', '_note'))], \
             'the starter weapons of `GAME-PLAN-catalogue.md` (Opened by: starter) and the upgrade names `menu.upgrades.up_*` and `menu.upgrades.single_*` of the text file, set in mixed case (ruled by the lead, 2:23 AM MT, Nov 30)'
+    if p == 'attack': return [r['name'] for r in attack_rows()], 'the attack cards\' heads of `ENEMIES-elites.md` (named elites) and `ENEMIES-lords.md` (lords) (`strings.attack_rows`)'
+    if p == 'state': return _states(), 'the text file\'s keys `menu.loadout.owned`, `menu.loadout.equipped` and `menu.loadout.mount_lock` with each lord\'s name'
     if p == 'goal': return _goals(), 'the text file\'s keys `achievement.<id>.task`, each with its count filled (`strings.goal`)'
     if p == 'rule': return txt('menu.codex.rule_la'), 'the text file\'s keys `menu.codex.rule_la2` to `_la8` (the catalogue has no land rule names)'
     if p == 'element': return txt('card.element.'), 'the text file\'s keys `card.element.*` (the catalogue has no table of elements)'

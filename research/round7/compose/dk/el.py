@@ -234,10 +234,14 @@ def nest(parent, kids, origin=None):
 
 
 def text(S, box, w, role='body', *, on='dark', tone=None, style=None, align='center', valign='center', lines=1,
-         name=None, pad=None, kind=None, **kw):
+         name=None, pad=None, kind=None, scales=None, **kw):
     """Words in a box. role: a type role of S.t, or a tuple of roles (the first that fits the box is used, so a long
     title steps down: role=('title', 'head')). The size is S.t.<role>; there is no way to give a bare size.
-    kind='read' marks a readout (a count, a clock) that must lie inside the design box."""
+    kind='read' marks a readout (a count, a clock) that must lie inside the design box.
+    scales=False: words that are a name and no sentence, set in a role that grows (LR327 (1): a boss's name in
+    `call`): they keep the role's size at every Text size. True is not taken: the role decides what grows."""
+    if scales not in (None, False): raise LayoutError('text(scales=): only False (a name that is no sentence, LR327 (1)); the role decides what grows')
+    fixed = scales is False
     w = words(w); roles = role if isinstance(role, (tuple, list)) else (role,)
     p = pad if pad is not None else 0
     room = box.w - (sum(p) if isinstance(p, (list, tuple)) else 2 * p)
@@ -247,12 +251,12 @@ def text(S, box, w, role='body', *, on='dark', tone=None, style=None, align='cen
     for r in roles:
         st = style or (_role_style(r) if r in ('button', 'button2', 'button_s', 'tab', 'chip', 'badge') else style_for(r, on, tone))
         if st not in STYLES: raise LayoutError(f'no style {st!r}; the styles are {STYLES}')
-        ok = fits(S, w, r, st, room, box.h, lines, kw.get('line_height') or 1.2)
+        ok = fits(S, w, r, st, room, box.h, lines, kw.get('line_height') or 1.2, fixed)
         if pick is None or ok: pick = (r, st, ok)
         if ok: break
     r, st, ok = pick
     if S.type_size(r) < S.display_face_min and r in _DISPLAY_ROLES: raise LayoutError(f'{r} is under {S.display_face_min} pt: Noto Sans only (LR232)')
-    e = el(box, name or w.label(), style=st, **S.type(r), role=kind, pad=pad,
+    e = el(box, name or w.label(), style=st, **(dict(S.type(r), scales=False) if fixed else S.type(r)), role=kind, pad=pad,
            align=None if align == 'center' else align, valign=None if valign == 'center' else valign,
            lines=None if lines == 1 else lines, **kw)
     w.put(e)
@@ -262,13 +266,13 @@ def text(S, box, w, role='body', *, on='dark', tone=None, style=None, align='cen
     return e
 
 
-def fits(S, w, role, style, room_w, room_h, lines=1, line_height=1.2):
+def fits(S, w, role, style, room_w, room_h, lines=1, line_height=1.2, fixed=False):
     """True when the words fit: in `lines` lines, or one line more at a larger text scale if the box has the height
     (GAME-PLAN-text.md section 1, as SCHEMA.md section 7 reads it)."""
-    w = words(w); size = S.drawn(role); st = _measure_style(style)
+    w = words(w); size = S.type_size(role) if fixed else S.drawn(role); st = _measure_style(style)
     if measure.widest(w.text, st, size, room_w) > room_w + 1 / 64: return False
     n = measure.lines(w.text, st, size, room_w)
-    if n > lines + (1 if S.text_scale > 1 and lines == 1 and S.scales(role) else 0): return False
+    if n > lines + (1 if S.text_scale > 1 and lines == 1 and S.scales(role) and not fixed else 0): return False
     return n * size * line_height <= room_h + 0.5
 
 
@@ -343,7 +347,7 @@ def tap_h(S, drawn):
 KEYS = set('''box name role bleed opacity rotate flip effect source children fill shape radius stroke stroke_w points dash
 cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side icon_color text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
-clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
+clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind cut break'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10); cut: a rect's corners cut at 45 degrees (fourth corrections list, 25 (d); the tool's release of Dec 1)
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
 _kit = None

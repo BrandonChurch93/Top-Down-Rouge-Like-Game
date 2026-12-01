@@ -30,12 +30,12 @@ def main(argv):
     for t in HARD:
         for st in ('item_name', 'small', 'button_on_gold'):
             for w in (40, 75, 120, 200): cases.append(dict(key='(made up)', plain=t, style=st, size=13, width=w))
-    for c in cases: c['text'] = measure.glue_last(c['plain'], c['style'], c['size'], c['width'])
+    for c in cases: c['text'] = measure.broken(c['plain'], c['style'], c['size'], c['width'], None, pair_last=True)[0]          # the words as the tool gives them: glue_last's, and P2C-61 (g)'s forced line end at a separator dot
     res, ver, _fonts = chromium.draw(cases, 3, tmp='/tmp/dk_pair_last_check.html')
     diffs = []; changed = 0; glued = 0; alone_before = 0; alone_after = 0; worst = 0.0; many = 0; worst_c = None
     for r, c in zip(res, cases):
         mine = measure.wrap(c['plain'], c['style'], c['size'], c['width'], pair_last=True)
-        theirs = [re.sub(' +', ' ', l[0].strip(' ').replace(measure.NBSP, ' ')) for l in r['lines']]      # a no-break space at a line's start is kept: it is drawn
+        theirs = [re.sub(' +', ' ', l[0].replace('\n', '').strip(' ').replace(measure.NBSP, ' ')) for l in r['lines']]      # a no-break space at a line's start is kept: it is drawn
         old = measure.wrap(c['plain'], c['style'], c['size'], c['width'])
         glued += c['text'] != measure._clean(c['plain']); changed += mine != old
         if len(old) > 1:

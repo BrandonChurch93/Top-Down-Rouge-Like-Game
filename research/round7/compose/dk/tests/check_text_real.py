@@ -166,7 +166,7 @@ for (p, tv, best), ks in sorted(widest_err.items()):
     else: err(f'placeholder {{{p}}}: the table gives `{tv}`; `{best}` is wider in the real typeface (keys {", ".join(ks)})')
 worst.sort(reverse=True)
 say('Tightest five strings (lines used / lines allowed, then widest line / room width): ' + '; '.join(f'{k} {n}/{l}, {wide:.1f}/{w} pt' for _, _, k, n, l, wide, w in worst[:5]))
-if retired_rows: say('Rows of keys a ruling retired, still in the file (fit checked; they leave with edit C1 of list/text_file_edits_r6.md): ' + '; '.join(f'line {i} {k} ({RETIRED[k]["ruling"]}, use {RETIRED[k]["use"]})' for i, k in retired_rows))
+if retired_rows: say('Rows of keys a ruling retired, still in the file (fit checked; they leave with the delete of section C of list/text_file_edits_g2.md): ' + '; '.join(f'line {i} {k} ({RETIRED[k]["ruling"]}, use {RETIRED[k]["use"]})' for i, k in retired_rows))
 
 # rank rows
 texts = {k: t for _, k, t, *_ in keyrows}

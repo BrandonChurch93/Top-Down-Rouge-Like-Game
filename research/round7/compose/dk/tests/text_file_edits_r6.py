@@ -157,7 +157,7 @@ def widths(r):
 def main(argv):
     prove = '--prove' in argv
     src, rows = plan()
-    with_room = [p for p in rows if p['r']['room']]; no_room = [p for p in rows if not p['r']['room']]
+    with_room = [p for p in rows if not p['r']['tx6']]; no_room = [p for p in rows if p['r']['tx6']]          # tx6: the ruling row gave no room; RULINGS-G2 P2C-61 (e) ruled one
     m26 = [p for p in rows if p['r']['row'].startswith('M26a')]
     o = []
     o.append('# Lines to add to `%s` for the keys RULINGS-6 created, as ruled in RULINGS-7 (TX1 to TX6)' % REL)
@@ -165,7 +165,7 @@ def main(argv):
     o.append('Written %s by `python3 -B -m dk.tests.text_file_edits_r6%s` (text tools builder). The keys, words, rooms and ruling rows are read from `strings.ruled_new()` in `dk/strings.py`, which holds them letter for letter from `dk_decisions/round7/lead/RULINGS-6.md` and `RULINGS-7.md`. Line numbers are those of the plan clone at commit `%s` (%d lines). Nothing here is applied: the clone is read only for me.'
              % (now(), ' --prove' if prove else '', commit(), len(src) - (1 if src[-1] == '' else 0)))
     o.append('')
-    o.append('Counts, MEASURED by this script: %d new keys (%d `run.`, %d `menu.`); %d have a room in their ruling row (Part A), %d have none (Part B); %d of Part B stand only if M26a stays.'
+    o.append('Counts, MEASURED by this script: %d new keys (%d `run.`, %d `menu.`); %d have a room in their ruling row (Part A); %d had none and got one by RULINGS-G2 P2C-61 (e): those rows are in `list/text_file_edits_g2.md`, section C, and not here (Part B); %d of those stand only if M26a stays.'
              % (len(rows), sum(1 for p in rows if p['r']['key'].startswith('run.')), sum(1 for p in rows if p['r']['key'].startswith('menu.')), len(with_room), len(no_room), len(m26)))
     o.append('')
     o.append('How to apply: for each block, paste its lines, in order, directly after the named line. Work from the bottom of the file up, or by the key named, so the line numbers hold. Each line is a full table row in the file\'s form: key, text, status, room, fills. Every status is `PROPOSAL (RULINGS-6 row, LR number)` or `PROPOSAL (RULINGS-7 TXn ...)`, the mark that the key is new by that ruling. Part A may go in now. Part B and the two edits of Part C wait for their rooms (RULINGS-7 TX6).')
@@ -200,45 +200,19 @@ def main(argv):
         judged = 'MISS' if miss else ('one line more at %s (allowed, T1 (2); the layout must give the height)' % ' and '.join(z for z, x in zip(('125%', '150%'), ls[1:]) if x == n + 1) if more else 'fits')
         o.append('| `%s` | %d/%d/%d | `%s` | %s | %d | %s | %s |' % (r['key'], w, size, n, st, '/'.join(map(str, ls)), n, 'yes' if grows else 'no', judged))
     o.append('')
-    o.append('## Part B. Rows whose ruling gives no room (%d): the room is owed' % len(no_room))
+    o.append('## Part B. Rows whose ruling gave no room (%d): moved to `list/text_file_edits_g2.md`' % len(no_room))
     o.append('')
-    o.append('STATED: RULINGS-6 rows M19, M24 and M26a give these keys no room, and RULINGS-7 TX6 rules that each gets its room from the layout that shows it once that layout passes; until then these rows stay out of the text file. Each line below carries `%s` where the room goes, as width/size/lines (for example `200/16/1`). I write the rooms in from the writers\' reports and run this list again.' % OWED)
-    o.append('')
-    blocks(no_room)
-    o.append('To help set the rooms, MEASURED width of each (placeholders at their widest) at 16 pt, the size of the Settings rows beside them (`menu.settings.*.label` are 200/16/1, STATED `%s` lines 572 to 611), at Text size 100 / 125 / 150%%:' % REL)
-    o.append('')
-    o.append('| Key | Words | Style | Width in pt at 100 / 125 / 150% |')
-    o.append('|---|---|---|---|')
-    for p in no_room:
-        st, w = widths(p['r']); o.append('| `%s` | `%s` | `%s` | %s |' % (p['r']['key'], p['r']['text'], st, w))
-    o.append('')
-    ret = strings.retired(); cl = [n for n, l in enumerate(src, 1) if l == COV_OLD]
-    o.append('## Part C. Two more edits that go in with Part B, and what the lead ruled')
-    o.append('')
-    o.append('C1. STATED RULINGS-7 TX4: `menu.remap.reset` and `menu.remap.capture` are the Remap view\'s keys, and the two older keys that hold the same words are retired in the same edit. So when the Part B rows of those two go in, these rows come out of section 11e (`menu.settings.key_bindings.label`, the Settings row, stays):')
-    o.append('')
-    o.append('```')
-    for k, v in sorted(ret.items(), key=lambda kv: kv[1]['line'] or 0):
-        o.append('delete line %s: %s' % (v['line'], src[v['line'] - 1]) if v['line'] else 'the row of `%s` is not in the file any more' % k)
-    o.append('```')
-    o.append('')
-    o.append('`dk/strings.py` treats both as retired now: `K(...)` on one fails with the name of the key to use (`%s`). MEASURED by a search of `screens/` and `layouts/` in `dk_compose` at %s: no file there uses either retired key. STATED: `list/screens_menus.json` (lines 1600, 1620, 1650; the screen list, not my file) still names both for the states of `remap_keys`.'
-             % ('; '.join('`%s` -> `%s`' % (k, v['use']) for k, v in ret.items()), now()))
-    o.append('')
-    o.append('C2. PROPOSAL (mine): in the same edit the coverage row at line %s (section 17) names the prefix `menu.remap.`, so the Remap keys view is counted as covered. Old line, then new line:' % (cl[0] if cl else 'UNKNOWN (not found)'))
-    o.append('')
-    o.append('```'); o.append(COV_OLD); o.append(COV_NEW); o.append('```')
+    o.append('STATED `dk_decisions/round7/lead/g2/part2/PART2-CORRECTIONS-2.md` P2C-61 (e): the lead ruled the rooms that RULINGS-7 TX6 left open. The %d rows, each with its room, and the two edits that go in with them (the two retired rows of RULINGS-7 TX4 come out; the coverage row gains `menu.remap.`) are in section C of `list/text_file_edits_g2.md`, the one list the text file integrator takes. They are not listed here a second time. The keys: %s.'
+             % (len(no_room), ', '.join('`%s`' % p['r']['key'] for p in no_room)))
     o.append('')
     o.append('What the lead ruled (STATED `dk_decisions/round7/lead/RULINGS-7.md`, Part A):')
     o.append('')
     o.append('- TX1. M19 named the wrong key. `menu.settings.save_status` stays the row\'s label `Save status` (line %s); `Saved in this browser` takes `menu.settings.save_browser`, beside `menu.settings.save_ok` (line %s).' % (strings.get('menu.settings.save_status')['line'], strings.get('menu.settings.save_ok')['line']))
     o.append('- TX2. `menu.remap.primary` `Primary` and `menu.remap.secondary` `Secondary` are confirmed.')
     o.append('- TX3. The 17 action keys stand as named, `menu.remap.move_up` to `menu.remap.open_settings`; words STATED `game-plan/GAME-PLAN-settings.md` line 234.')
-    o.append('- TX4. C1 above.')
+    o.append('- TX4. `menu.remap.reset` and `menu.remap.capture` are the Remap view\'s keys; `menu.settings.key_bindings.reset` and `menu.settings.key_bindings.prompt` are retired in the same edit.')
     o.append('- TX5. `menu.map.enter` `ENTER`, room 132/16/1 as `menu.land.start`: the land\'s action in the World Map\'s land tip (RULINGS-6 M37). It is in Part A. MEASURED: `ENTER` is %.1f pt wide at 16 pt in `button_on_gold`.' % measure.width('ENTER', 'button_on_gold', 16))
-    o.append('- TX6. The %d rooms of Part B come from the Settings and Remap keys layouts once they pass; I fill them in from the writers\' reports. Until then Part B, C1 and C2 stay out of the text file.' % len(no_room))
-    o.append('')
-    o.append('Still open: M26a. The rows of `menu.remap.tab_keyboard`, `menu.remap.tab_controller` and `menu.remap.capture_pad` are added only if M26a stays (STATED RULINGS-6 line 142: an addition Brandon can cut). `Owed from Part 2` of RULINGS-6 also asks for the rooms of the R38 and R39 lines, measured from the layout; those keys are in the file already, and no line is listed here for them.')
+    o.append('- TX6. The %d rooms come from the Settings and Remap keys layouts; ruled in RULINGS-G2 P2C-61 (e).' % len(no_room))
     o.append('')
     ok = True
     if prove:
@@ -251,18 +225,10 @@ def main(argv):
         base = _errs(_old_check_as_it_stands())
         res, ok1, _ = run_checks(added(src, with_room), {p['r']['key'] for p in with_room}, base); o += res; ok &= ok1
         o.append('')
-        o.append('Copy 2: all %d rows added, each Part B row with `%s` in its room cell, and the two edits of Part C. This shows what the checks do if a row goes in before its room is set.' % (len(rows), OWED))
-        o.append('')
-        res, _ok2, _ = run_checks(added(src, rows, cover=True, retire=True), {p['r']['key'] for p in rows}, base); o += res
-        o.append('')
-        o.append('Copy 3: all %d rows added, each Part B row with a stand-in room of `312/16/2` (not a proposal; only to show that the keys, words and fills of Part B pass once any room that holds them is written), and the two edits of Part C.' % len(rows))
-        o.append('')
-        res, ok3, _ = run_checks(added(src, rows, room_text='312/16/2', cover=True, retire=True), {p['r']['key'] for p in rows}, base); o += res; ok &= ok3
-        o.append('')
-        o.append('Result: %s' % ('Copy 1 and copy 3 pass the plan\'s check (`check_text_real`), the old check says nothing new of them, and `dk/strings.py` reads every added row with the ruling\'s words. Copy 2 shows that a row with no room must not go in.' if ok else 'a check failed; see the lines above.'))
+        o.append('Result: %s' % ('The copy passes the plan\'s check (`check_text_real`), the old check says nothing new of it, and `dk/strings.py` reads every added row with the ruling\'s words and room. The proof with the %d rows of Part B is in `list/text_file_edits_g2.md`, section E.' % len(no_room) if ok else 'a check failed; see the lines above.'))
         o.append('')
     with open(OUTFILE, 'w', encoding='utf-8') as fh: fh.write('\n'.join(o))
-    print('%d new keys: %d with a room, %d with none (%d only if M26a stays); wrote %s%s' % (len(rows), len(with_room), len(no_room), len(m26), OUTFILE, '' if not prove else '; proof ' + ('ok' if ok else 'FAILED')))
+    print('%d new keys: %d with a room in their ruling row, %d with a room by P2C-61 (e), listed in text_file_edits_g2.md (%d only if M26a stays); wrote %s%s' % (len(rows), len(with_room), len(no_room), len(m26), OUTFILE, '' if not prove else '; proof ' + ('ok' if ok else 'FAILED')))
     return 0 if ok else 1
 
 

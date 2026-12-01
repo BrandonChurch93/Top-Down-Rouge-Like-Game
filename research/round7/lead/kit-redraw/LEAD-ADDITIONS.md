@@ -112,3 +112,11 @@ PROPOSAL of the lead unless marked. `THIRD-LIST.md` in this folder is the compar
 17. The HUD's set moves up. The HUD is on screen through every run, so its pieces are painted together, straight after the card frames of priority 1: the seal (1.6, point 11), the slot (1.14), the Pause box (3.2), the experience track (3.21), and T1, T2, T3 above. They are one family: bronze-gold bevel rims of 2 to 3 pt.
 
 18. One question: Mount won's name on the iPad and the computer stands on a plate (dark, gold rim, cut corners, end rivets). Does the head's plate serve as that plate without its seal, or is it a piece of its own? Say which before T5 is painted.
+
+## Fifth list, from the comparer's appended parts (written 4:15 AM MT, Tue Dec 1, 2026; ruling P2C-63 of `lead/g2/RULINGS-G2.md`)
+
+All PROPOSALS of the lead. The measures are the comparer's (`THIRD-LIST.md`, the parts appended 2:48 AM MT: the HUD's set on the sideways phone, the iPad and the computer, and `boss_bar` rows 2, 3 and 8).
+
+19. The HUD's set is one painted piece each for the four shapes. The paint agrees with T1, T2 and T3 on the sideways phone (`UI57-4_m2`), the iPad (`UI57-2_m2`) and the computer (`UI57-1_m2`): bronze-gold bevel rim on the level plate and both bars, a domed rivet in the health bar's tip, octagon plates with no end rivets. Painted at three times the largest figure: level plate 145 px high, health track 130, the gold and kills plates 160, the Pause box 245, the slot 220. The slot is square. The rank marks in a slot are not painted (five diamonds by code).
+
+20. The boss's bar is two pieces on every shape: the name plate with pointed ends and a rivet each end (entry 3.5) standing on the pointed bar (entry 3.22), the two gold rims about 2 pt apart with a dark line between. Not painted: the upright phone's one framed block (`UI57-3` moments 2, 3, 7) and the sideways phone's plain octagon name plate (`UI57-4_m2`). Entry 3.5 is painted as a nine-slice along its length: the plate follows the name's width and, by its lines, its height.

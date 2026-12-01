@@ -53,7 +53,13 @@ def main():
             if r['room'] is None and not r.get('new'): bad.append(k); print(f'MISS  {k} (line {r["line"]}): no room')
             if r['kind'] == 'text':
                 vals = {p: strings.placeholders()[p] for p in strings.used(k)}
-                if strings.fill(k, **vals) != t and 'plural' not in r['text']: bad.append(k); print(f'MISS  {k}: fill with the longest values differs from longest()')
+                kl = strings.key_longest(k)          # P2C-24: a key with a bound of its own is filled with one of its cases
+                if kl:
+                    fills = [strings.fill(k, **dict(vals, **c)) for c in kl['cases']]
+                    if t not in fills or len(t) != max(len(x) for x in fills): bad.append(k); print(f'MISS  {k}: longest() is not the longest of the key\'s own cases')
+                    for c in kl['cases']:
+                        if set(c) - set(strings.used(k)): bad.append(k); print(f'MISS  {k}: its bound names a blank the key does not hold: {sorted(set(c) - set(strings.used(k)))}')
+                elif strings.fill(k, **vals) != t and 'plural' not in r['text']: bad.append(k); print(f'MISS  {k}: fill with the longest values differs from longest()')
             n += 1
         except Exception as e: bad.append(k); print(f'MISS  {k} (line {r["line"]}): {e}')
     check('every key loads, has a room (a key new by a ruling may have none) and fills with the longest values', n == len(allk), f'{n} of {len(allk)}')

@@ -182,6 +182,11 @@
    "font": "display",
    "weight": 700,
    "treatment": "outline"
+  },
+  "hud_count_outline": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "outline_gold"
   }
  },
  "treatments": {
@@ -292,6 +297,16 @@
    "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)",
    "halo": true,
    "_note": "Dec 1, 2026 (P2-15, hud 3): cream numerals with a dark outline all round and no plate. \"halo\": the outline is the letters' own ground for the contrast check (rules.json halo_min_em). Width: 0.12 em in all, 0.06 em outside the letter (the HUD writer MEASURED 0.05 to 0.057 em outside on UI57-4_m2, UI57-2_m2, UI57-1_m2, 1:44 AM MT; its PROPOSAL 0.12). Colour: the cream treatment's base, #0c0906 (the HUD writer MEASURED the painted dark at a median of #130e00, core about #050200)."
+  },
+  "outline_gold": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.12,
+   "base_dy_em": 0,
+   "edge": "#f6c95a",
+   "edge_dy_em": 0,
+   "fill": "linear-gradient(180deg,#f6c95a,#f6c95a)",
+   "halo": true,
+   "_note": "Dec 1, 2026 (P2C-23 (b); asked by the HUD writer, 2:22 AM MT): the outlined numeral in gold, for the count of level-ups waiting on the seal's face. The outline is the treatment `outline`'s own (0.12 em in all, #0c0906, \"halo\"). PROPOSAL of the tool builder: the face is the flat gold of `small_gold` and `number_gold`, #f6c95a, with no highlight (at 12 pt a gradient is two or three px high)."
   }
  },
  "effects": {
@@ -365,7 +380,8 @@
    "glow": false
   },
   "ahead": {
-   "filter": "grayscale(.7) brightness(.55)"
+   "filter": "grayscale(1) brightness(.94)",
+   "_note": "P2C-47 point 2 (Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. Painted ahead: cool white (220, 219, 221); travelled: warm cream (249, 234, 196) (THIRD-LIST T8, MEASURED by the comparer)."
   },
   "lag ghost": {
    "filter": "saturate(.35) brightness(1.5)",
@@ -418,6 +434,10 @@
  "icon_colors": {
   "light": "#f1e3bd",
   "dark": "#23150a"
+ },
+ "icon_filters": {
+  "_note": "P2C-47 point 3 (Dec 1, 2026). A named treatment of an icon, asked by an element with \"icon_filter\": \"<name>\"; drawn by code as a CSS filter on the icon's own picture. 'dim': the grey coin stack before Gold lost on Defeat (THIRD-LIST T10), fitted by the tool builder to the crop lead/kit-redraw/order_crops/icon.coin_stack.dim.webp (gold row against grey row).",
+  "dim": "grayscale(.9) brightness(.75)"
  },
  "hl_color": "#f6c95a",
  "emblem": {

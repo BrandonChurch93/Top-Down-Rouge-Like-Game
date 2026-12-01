@@ -254,3 +254,101 @@ Where this section and section 11 differ, this section stands.
 - The boss dict has a new key `dread` (default False): a Dread of another kind, such as a Dread Runner. The `deep`
   fixture is kind `runner` with `dread: True`.
 - STAND-INs 3 and 4 of 11.5 stand as written.
+
+## 13. After PART2-CORRECTIONS-1, P2C-23 (added Dec 1, 2:06 AM MT; nothing above is changed)
+
+Where this section and sections 11 and 12 differ, this section stands. Calls, keys and room names are as before.
+
+- Longest values on every shape: `Level 99`, `200 / 200`, gold `99,999`, kills `99,999`, `+9` (P2C-23 (a)). Typed
+  in `dk/hud.py` (STAND-IN 4) until `strings.PENDING_PH` holds them per key (P2C-24).
+- The count of level-ups waiting stands on the seal's face, centred, `fine` Bold, gold. The level plate ends after
+  `Level 99` on every shape. STAND-IN 6: no outline on the gold count until the tool has that style.
+- The clock: `name_l` (21) on the upright phone with 8 pt of air on each side; `head` on the other three. The
+  outline's room is 0.06 of the type size.
+- The health bar: 83.5 on the upright phone (what the row leaves, 90 at the most; pads 4), 108, 170, 260 on the
+  others. `hud.health_plate_size(S)`: 83.5 by 21, 108 by 21, 170 by 36, 260 by 52.
+- The experience bar is 17 high on the iPad and 27 on the computer (10 on both phones). On the iPad the level row,
+  the slots and the boss's zone stand 3 pt lower than in 11.4.
+- MEASURED boxes at 100% (x, y, width, height):
+
+| Box | Upright | Sideways | iPad | Computer |
+| --- | --- | --- | --- | --- |
+| Experience bar | 16, 60, 309, 10 | 59, 12, 678, 10 | 10, 32, 932, 17 | 20, 12, 1880, 27 |
+| Seal | 16, 78, 29, 29 | 59, 22, 29, 29 | 10, 46, 50, 50 | 20, 43, 72, 72 |
+| Level plate | 30.5, 82, 74, 21 | 73.5, 26, 78.5, 21 | 35, 53, 111.5, 36 | 56, 53, 161, 52 |
+| Health | 104.5, 82, 83.5, 21 | 152, 26, 108, 21 | 146.5, 53, 170, 36 | 217, 53, 260, 52 |
+| Clock | 196, 79, 52.5, 27 | 394, 21.5, 64, 30 | 459, 46, 106.5, 50 | 887, 44.5, 146.5, 69 |
+| Gold | 256.5, 82, 68.5, 21 | 574, 26, 77.5, 21 | 682, 53, 126, 36 | 1419, 53, 189.5, 52 |
+| Kills | 256.5, 105, 68.5, 21 | 659.5, 26, 77.5, 21 | 816, 53, 126, 36 | 1619.5, 53, 189.5, 52 |
+| Slots | 16, 117, 154, 51 | 59, 59, 180.5, 59.5 | 10, 104, 281.5, 93.5 | 20, 126, 462, 153 |
+| Boss zone, from | 178, 131, 199 wide | 247.5, 53.5, 357 wide | 299.5, 98, 425 wide | 493, 116.5, 934 wide |
+
+- The boss's block is the boss writer's: ask `hud.rooms(S, st)['boss']` and `hud.deepest_boss(S)` for its foot;
+  the feet written in 11.4 and 12 no longer hold.
+
+## 14. After PART2-CORRECTIONS-2, P2C-39 (added Dec 1, 2:39 AM MT; nothing above is changed)
+
+Where this section and section 13 differ, this section stands. Calls, keys and room names are as before.
+
+- The longest values are read from `strings.longest` (held per key in `strings.KEY_LONGEST` since 2:25 AM, P2C-24).
+  Nothing is typed in `dk/hud.py`: STAND-IN 4 is cured.
+- Upright phone, the level row (P2C-39 (a), (b)): a word or a number keeps 8 pt from its plate's end, an icon 6;
+  the health bar gives the room. MEASURED boxes at 100% (x, y, width, height): level plate 30.5, 82, 78, 21;
+  health 108.5, 82, 73.5, 21; clock 190, 79, 52.5, 27; gold 250.5, 82, 74.5, 21; kills 250.5, 105, 74.5, 21.
+  `hud.health_plate_size(S)` on the upright phone: 73.5 by 21. Every other box of section 13 stands.
+- Every shape (P2C-39 (c)): in the gold and kills pills the number starts right after its icon (3, 3, 5, 7.5 pt
+  after it); the air stands at the pill's end. No box moved on the sideways phone, the iPad or the computer.
+- STAND-IN 3 stands: the library's `w.line2` (2:29 AM) carries two sizes, but the text file has no key for the
+  word `Level` alone. STAND-IN 6 stands (P2C-39 (e)).
+- `run_panel: 'level_up'` is also what P2C-40 asks for the Evolve or Fuse choice: on the upright phone kills,
+  slots and the boss's block are not drawn; on the sideways phone nothing of the HUD is drawn.
+
+## 15. After P2C-46 (added Dec 1, 3:22 AM MT; nothing above is changed)
+
+Where this section and sections 13 and 14 differ, this section stands. Calls, keys and room names are as before.
+
+- The level line is one line in one size on every shape: `small` Bold (14) on the phones, `body` Bold (20, 30) on
+  the iPad and the computer. STAND-IN 3 is closed (P2C-46 (a)); no split line, no new key.
+- Sideways phone, iPad, computer: in the gold and kills pills the number stands a quarter of the pill's height
+  after its icon (5.5, 9, 13) and the icon is as high as the pill's inside (18.5, 31.5, 45). The upright phone
+  keeps 3 and 14.5.
+- MEASURED boxes at 100% that moved (x, y, width, height); every other box of sections 13 and 14 stands:
+
+| Box | Sideways | iPad | Computer |
+| --- | --- | --- | --- |
+| Level plate | 73.5, 26, 78.5, 21 (as before) | 35, 53, 119, 36 | 56, 53, 176, 52 |
+| Health | 152, 26, 108, 21 (as before) | 154, 53, 170, 36 | 232, 53, 260, 52 |
+| Gold | 561, 26, 84, 21 | 661, 53, 136.5, 36 | 1391, 53, 203.5, 52 |
+| Kills | 653, 26, 84, 21 | 805.5, 53, 136.5, 36 | 1605.5, 53, 203.5, 52 |
+
+- Not moved: the experience bar, the seal, the clock, the slots, the boss's zone, `stays`, `top`, the Pause box,
+  `hud.health_plate_size(S)`, and every box on the upright phone.
+- A sixth digit (past `99,999`) steps to `fine` Bold in the game (P2C-23 (a), P2C-46 (g)); no layout shows it.
+
+## 16. STAND-IN 6 cured (added Dec 1, 3:44 AM MT; nothing above is changed)
+
+- The count of level-ups waiting on the seal (`+9` at the longest) is now in the tool's style
+  `hud_count_outline` (flat gold, dark outline; STATED live in styles.json since 3:35 AM by the compose tool
+  builder). Its role (`fine`), its box (the seal) and its key are as before. No STAND-IN stands in `dk/hud.py`.
+- No box, call, key or room name moved. Nothing for a neighbour to change.
+- MEASURED 3:43 AM: tool exit 0 at 100, 125, 150%; fit check PASS; `--longest` 0 misses in 58 files at each size.
+
+## 17. After P2C-58 (added Dec 1, 3:59 AM MT; nothing above is changed)
+
+- The health numerals are in the tool's cream outlined style (`hud_clock_outline`) on all four shapes, in the
+  HUD and in `hud.health_plate(S, st, x, y)`. Same role, same box, same key. Why: on the painted red of the fill
+  (#e00c08, P2C-47 (f)) plain cream numerals read 4.22 to 1 on the phones, under the floor's 4.5 (MEASURED by
+  the evolve, lessons and chest writers in renders after 3:39 AM).
+- No box, call, key or room name moved. A neighbour renders again to pass; it changes nothing of its own.
+- MEASURED 3:54 AM and again 3:59 AM: tool exit 0, fit check PASS, `--longest` 0 misses in 58 files (100, 125,
+  150% at 3:54 AM; 100% at 3:59 AM). Contrast in a render: see `out/hud/look/DIFF.md` once the pictures are made.
+
+## 18. `hide=('all',)` (added Dec 1, 4:20 AM MT; nothing above is changed)
+
+- `hud.hud(S, dict(..., hide=('all',)))` draws nothing of the HUD on any shape and at any Text size: `.over` is
+  empty, `.under` is the field alone, no Pause box. `.rooms` is as ever. Asked by the Level up writer for
+  P2C-56 (e) (the upright hand that has risen to the design box's top).
+- It gives what `run_panel: 'level_up'` gives on the sideways phone, on every shape. It can stand beside
+  `run_panel`.
+- MEASURED 4:19 AM: on the four shapes at 100% and 150%, `.over` 0 elements, `.under` 1 (the field); tool exit
+  0, fit check PASS, `--longest` 0 misses in 58 files at 100, 125, 150%. No picture of mine shows it.

@@ -29,7 +29,7 @@ EL_KEYS = {'box', 'name', 'role', 'bleed', 'opacity', 'rotate', 'flip', 'effect'
            'fill', 'shape', 'radius', 'cut', 'stroke', 'stroke_w', 'points', 'dash', 'cap', 'inner_shadow', 'dim',
            'picture', 'crop', 'fit', 'anchor', 'darken',
            'part', 'state', 'focus', 'slice_pt', 'floor', 'amount', 'well', 'seat', 'padlock', 'kind',
-           'icon', 'icon_h', 'icon_side', 'icon_color', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines',
+           'icon', 'icon_h', 'icon_side', 'icon_color', 'icon_filter', 'as_label', 'text_key', 'vars', 'text', 'name_id', 'free', 'style', 'size', 'align', 'valign', 'lines', 'break',
            'line_height', 'pad', 'gap', 'weight', 'color', 'tracking_em', 'hl', 'hl_color', 'fixed_size', 'scales',
            'clip', 'content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar',
            'on', 'value', 'at_start', 'at_end', 'touch_pad', 'note'}
@@ -321,16 +321,27 @@ class Kit:
         else: said = 'no field named for its grain ("grain_from"), so it is a flat ramp' if not gid else f'its grain field {gid} is not in parts.json, so it is a flat ramp'
         return Image.fromarray(out.clip(0, 255).astype('uint8'), 'RGBA'), f'{pid}: way 3: the run ({W / k:.0f} pt) is laid from the row colours of its {run.width} px painted plain run; {said}'
 
+    def ramp_rows(self, pid, n):
+        """The colour of each of the n rows of a fill made by code, top to bottom. A ramp from "top" to "bottom" with a soft gloss line; or, with
+        "flat": true (P2C-41 (g), Dec 1, 2026: the fills as painted), flat bands: "top" down to "split" of the height (0.5 where not given), "bottom" below it,
+        and the gloss a flat band "gloss_h" of the height high with its middle at "gloss_at". A row that a band's edge crosses takes its share of each."""
+        e = self.P[pid]; rgb = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
+        for f in ('top', 'bottom', 'gloss'):
+            if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(e.get(f, ''))): raise LayoutError(f'parts.json: "{pid}" is a ramp and needs "{f}": "#RRGGBB"')
+        if e.get('flat'):
+            i = np.arange(n, dtype=float); t = np.clip(float(e.get('split', 0.5)) * n - i, 0, 1); col = rgb(e['top'])[None, :] * t[:, None] + rgb(e['bottom'])[None, :] * (1 - t[:, None])
+            gh = float(e.get('gloss_h', 0.12)); at = float(e.get('gloss_at', 0.22)); lo, hi = (at - gh / 2) * n, (at + gh / 2) * n
+            gw = np.clip(np.minimum(i + 1, hi) - np.maximum(i, lo), 0, 1) * e.get('gloss_strength', 0.85)
+        else:
+            y = (np.arange(n) + 0.5) / n; col = rgb(e['top'])[None, :] * (1 - y[:, None]) + rgb(e['bottom'])[None, :] * y[:, None]
+            gh = max(1.0 / n, e.get('gloss_h', 0.12)); gw = np.clip(1 - np.abs(y - e.get('gloss_at', 0.22)) / (gh / 2 + 0.5 / n), 0, 1) * e.get('gloss_strength', 0.85)
+        return col * (1 - gw[:, None]) + rgb(e['gloss'])[None, :] * gw[:, None]
+
     def ramp(self, pid, w, h, k):
         """G22 way 5: a bar fill made by code. A ramp from top to bottom and a gloss line in the top third. The look does not depend on the length."""
         W, H = max(1, round(w * k)), max(1, round(h * k)); key = ('r', pid, W, H)
         if key in self.cache: return self.cache[key]
-        e = self.P[pid]; rgb = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
-        for f in ('top', 'bottom', 'gloss'):
-            if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(e.get(f, ''))): raise LayoutError(f'parts.json: "{pid}" is a ramp and needs "{f}": "#RRGGBB"')
-        y = (np.arange(H) + 0.5) / H; col = rgb(e['top'])[None, :] * (1 - y[:, None]) + rgb(e['bottom'])[None, :] * y[:, None]
-        gh = max(1.0 / H, e.get('gloss_h', 0.12)); gw = np.clip(1 - np.abs(y - e.get('gloss_at', 0.22)) / (gh / 2 + 0.5 / H), 0, 1) * e.get('gloss_strength', 0.85)
-        col = col * (1 - gw[:, None]) + rgb(e['gloss'])[None, :] * gw[:, None]
+        col = self.ramp_rows(pid, H)
         out = np.concatenate([np.repeat(col[:, None, :], W, axis=1), np.full((H, W, 1), 255.0)], axis=2)
         self.cache[key] = self._save(key, Image.fromarray(out.clip(0, 255).astype('uint8'), 'RGBA')); return self.cache[key]
 
@@ -378,12 +389,7 @@ class Kit:
         W, H = max(1, round(w * k)), max(1, round(h * k)); amount = max(0.0, min(1.0, float(amount))); key = ('wf', pid, track, W, H, round(amount, 4))
         M, (x0, y0, x1, y1), why = self.well(track, w, h, k)
         if key in self.cache: return self.cache[key], (x0, y0, x1, y1), why
-        e = self.P[pid]; rgb = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float); n = y1 - y0 + 1
-        for f in ('top', 'bottom', 'gloss'):
-            if not re.fullmatch(r'#[0-9a-fA-F]{6}', str(e.get(f, ''))): raise LayoutError(f'parts.json: "{pid}" is a ramp and needs "{f}": "#RRGGBB"')
-        y = (np.arange(n) + 0.5) / n; col = rgb(e['top'])[None, :] * (1 - y[:, None]) + rgb(e['bottom'])[None, :] * y[:, None]
-        gh = max(1.0 / n, e.get('gloss_h', 0.12)); gw = np.clip(1 - np.abs(y - e.get('gloss_at', 0.22)) / (gh / 2 + 0.5 / n), 0, 1) * e.get('gloss_strength', 0.85)
-        col = col * (1 - gw[:, None]) + rgb(e['gloss'])[None, :] * gw[:, None]
+        n = y1 - y0 + 1; col = self.ramp_rows(pid, n)
         out = np.zeros((H, W, 4)); out[y0:y1 + 1, :, :3] = col[:, None, :]; out[:y0, :, :3] = col[0]; out[y1 + 1:, :, :3] = col[-1]
         shown = np.clip(x0 + amount * (x1 + 1 - x0) - np.arange(W), 0, 1)       # the leading edge is cut upright, on a part of a pixel where it falls there
         out[..., 3] = M * shown[None, :] * 255
@@ -504,14 +510,29 @@ class Composer:
     def glue_last(self, el, st, txt, size, room_w):
         """G2R-13 point 41: no last word alone on the last line of a centred paragraph. Switch: rules.json "pair_last_word". The test is dk/measure.py's own
         (glue_last), so the tool and the measure agree by construction; where dk cannot be imported nothing is glued."""
-        if not self.R.get('pair_last_word') or room_w is None or room_w <= 0 or el.get('align', 'center') != 'center': return txt
+        how = el.get('break'); pair = bool(self.R.get('pair_last_word')) and el.get('align', 'center') == 'center'
+        if how and (room_w is None or room_w <= 0): self.note('break not made', el.get('name', ''), f'"break": "{how}": the room of these words is not known here; the words break as they fall'); how = None
+        # RULINGS-G2 P2C-61 (g) (4:11 AM MT, Dec 1, 2026; agreed with the text tools builder, 4:16 AM): for every string a line never begins or ends with the
+        # separator dot; where the wrap falls at it the dot is not drawn. So a text that holds the sign goes to measure.broken with how None too. A text with
+        # no such sign takes the path it took before, unchanged. Switch: rules.json "separator_dot_rule" (the frozen rules of the proofs do not have it).
+        dot = bool(self.R.get('separator_dot_rule')) and any(q in txt for q in ('\u2022', '\u00b7')) and room_w is not None and room_w > 0
+        if not how and not dot and (not pair or room_w is None or room_w <= 0): return txt
         try:
             if ROOT not in sys.path: sys.path.insert(0, ROOT)
             from dk import measure as _m
-            out = _m.glue_last(txt, el['style'], size, room_w, weight=el.get('weight'), tracking_em=el.get('tracking_em'))
+            if how or dot:
+                # P2-57 and P2C-31 (the lead's word of 2:02 AM MT, Dec 1, 2026; asked by the lessons writer): where the words break is dk/measure.py's own
+                # count (broken), so the tool and the lint agree by construction. In its answer a no-break space is glue and a line feed is a forced line end.
+                out = _m.broken(txt, el['style'], size, room_w, how, hl=el.get('hl'), weight=el.get('weight'), tracking_em=el.get('tracking_em'), pair_last=pair)[0]
+            else: out = _m.glue_last(txt, el['style'], size, room_w, weight=el.get('weight'), tracking_em=el.get('tracking_em'))
         except Exception as e:
-            self.note('last pair not glued', el.get('name', ''), f'dk/measure.py glue_last could not be called ({type(e).__name__}: {e}); the words are drawn as they are'); return txt
-        return out if isinstance(out, str) and out.replace('\u00a0', ' ').split() == txt.split() else txt
+            self.note('break not made' if how else ('separator dot rule not made' if dot else 'last pair not glued'), el.get('name', ''), f'dk/measure.py {"broken" if (how or dot) else "glue_last"} could not be called ({type(e).__name__}: {e}); the words are drawn as they are'); return txt
+        sep = ('\u2022', '\u00b7') if (how or dot) else ()      # P2C-50 (f), P2C-61 (g): the separator dot at which a line ends is left out; nothing else may differ
+        if not (isinstance(out, str) and [q for q in out.replace('\u00a0', ' ').split() if q not in sep] == [q for q in txt.split() if q not in sep]): return txt
+        gone = sum(txt.count(q) - out.count(q) for q in sep)
+        if not how and not pair and gone == 0: return txt      # nothing to do: the words go to the browser as they came
+        if gone > 0: self.note('separator dot not drawn', el.get('name', ''), f'{gone} of the text\'s separator dots {"is" if gone == 1 else "are"} left out where a line ends (P2C-61 (g)' + ('; "break": "dot", P2C-50 (f)' if how == 'dot' else '') + '); the words of the text file are whole')
+        return out
 
     def file(self, rel, who=''):
         if os.path.isabs(rel) and os.path.exists(rel): return rel
@@ -527,6 +548,7 @@ class Composer:
     def use(self, pid):
         e = self.P.get(pid, {})
         self.used[pid] = self.kit.status(pid)[0] == 'placeholder'
+        if isinstance(e.get('stand_in'), str): self.note('STAND-IN', pid, e['stand_in'])      # P2C-47 point 4: a part that is another part's picture until its own is painted says so
         if pid in self.kit.stand_ins and e.get('rivets', True) is not False:     # RULINGS-5 L15 (2): said in the measures every time it is drawn
             self.kit.image(pid); self.note('STAND-IN', pid, self.kit.stand_in_notes[pid].split(': ', 1)[1])
 
@@ -594,6 +616,8 @@ class Composer:
         if 'size' not in el: raise LayoutError(f'{self.name}: {who} has words but no "size" (pt)')
         tr = treat or st['treatment']; t = self.S['treatments'][tr]; size = self.size_at(el)
         lines = el.get('lines', 1); wrap = lines > 1 or (self.ts > 1 and self.grows(el))
+        if el.get('break') not in (None, 'sentence', 'hl', 'dot'):
+            raise LayoutError(f'{self.name}: {who}: "break" is "sentence" (at a sentence end, P2-57), "hl" (before the "hl" words that end the text, P2C-31) or "dot" (at the separator dot, which is then not drawn, P2C-50 (f)); {json.dumps(el["break"])} is none of them')
         if wrap: txt = self.glue_last(el, st, txt, size, room_w)
         esc = html.escape(txt).replace('\u00a0', '&nbsp;')
         fam = f"F_{st['font']}" + (',F_text' if st['font'] != 'text' and 'text' in self.S['fonts'] and self.S.get('fallback_face', False) else '')
@@ -607,10 +631,12 @@ class Composer:
             if el.get('hl') or el.get('color'): self.note('colour not applied', who, '"color" and "hl" work on the plain treatments only; this style is drawn in layers')
             # RULINGS-5 L16 (a): each line of the words takes the whole gradient (the picture of the fill is one line high and is repeated down the block)
             per = f' style="background-size:100% {float(el.get("line_height", 1.2)):g}em;background-repeat:repeat-y"' if t.get('fill_per_line', True) else ''
+            esc = esc.replace('\n', '<br>')                                                   # "break": a forced line end
             return f'<span class="fx t-{tr}{ml}" data-t="{eid}" style="{css}"><i class="b">{esc}</i><i class="e">{esc}</i><i class="f"{per}>{esc}</i></span>'
         if el.get('color') and not treat: css += f"color:{el['color']};"
         for wd in el.get('hl', []):
             esc = esc.replace(html.escape(str(wd)), f'<b style="font-weight:inherit;color:{el.get("hl_color", self.S.get("hl_color", "#f6c95a"))}">{html.escape(str(wd))}</b>')
+        esc = esc.replace('\n', '<br>')                                                       # "break": a forced line end (after "hl", which reads the words)
         return f'<span class="tx t-{tr}{ml}" data-t="{eid}" style="{css}">{esc}</span>'
 
     @staticmethod
@@ -859,7 +885,7 @@ class Composer:
         style = f'left:{x:g}px;top:{y:g}px;width:{w:g}px;height:{h:g}px;'
         if 'opacity' in el: style += f'opacity:{el["opacity"]};'
         if el.get('rotate'): style += f'transform:rotate({el["rotate"]:g}deg);'; self.turned = True
-        md = cd if is_ctl else None; visual = ''; label = ''; over = ''; part_e = None; code_states = states; part_own = None
+        md = cd if is_ctl else None; visual = ''; label = ''; over = ''; ring_h = ''; part_e = None; code_states = states; part_own = None
         # ---- what it draws
         if isinstance(el.get('dim'), str) and not isinstance(self.S.get('dim_layer_' + el['dim']), dict):
             raise LayoutError(f'{self.name}: {who}: "dim" is true (styles.json dim_layer: behind a prompt over a menu) or one of ' + ', '.join(f'"{k[10:]}"' for k in sorted(self.S) if k.startswith('dim_layer_') and isinstance(self.S[k], dict))
@@ -876,6 +902,7 @@ class Composer:
             if not ('picture' in el and not any(q in el for q in ('fill', 'stroke', 'shape'))): visual += self.shape_html(el, w, h, who)
         if 'picture' in el: visual += self.pic_html(el, w, h, who)
         st_css = []; glow = True; st_eff = None; lab_treat = None; whole = False; ring = False; padlock = False; dy = 0
+        lab_in = getattr(self, 'lab_in', None); self.lab_in = None      # "as_label" (P2C-47): the label treatment of the parent's state, for this element's own label only
         known = self.S['states']
         if role == 'toggle':
             tk = self.sz['toggle']['knob']; on = bool(el.get('on')); kx = (w - tk - (h - tk) / 2) if on else (h - tk) / 2
@@ -929,6 +956,7 @@ class Composer:
             if sd.get('opacity') is not None: style += f'opacity:{sd["opacity"]};'
             if sd.get('stripes'): over += '<div class="v" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.45) 0 4px,rgba(0,0,0,0) 4px 8px)"></div>'
             dy += sd.get('dy', 0)
+        if lab_in and not lab_treat: lab_treat = lab_in[0]
         rec['disabled'] = lab_treat == 'disabled'
         # ---- label: icon and words
         txt = self.words(el, who); rec['words'] = txt; icon = el.get('icon'); dark = bool(part_e and part_e.get('label') == 'dark') and not rec['disabled']
@@ -949,7 +977,15 @@ class Composer:
                 raise LayoutError(f'{self.name}: {who}: "align" is left, center or right; "valign" is top, center or bottom')
             side = el.get('icon_side', 'left'); c = ''
             if side not in ('left', 'right', 'top'): raise LayoutError(f'{self.name}: {who}: "icon_side" is left, right or top')
-            ic = self.icon_html(icon, el.get('icon_h', round(h * 0.5, 2)), icol, who) if icon else ''
+            ifx = ''
+            if 'icon_filter' in el:     # P2C-47 point 3: a named treatment of an icon (styles.json "icon_filters"), drawn by code on the icon's own picture
+                ifs = {k: v for k, v in self.S.get('icon_filters', {}).items() if not k.startswith('_')}
+                if el['icon_filter'] not in ifs: raise LayoutError(f'{self.name}: {who}: "icon_filter": {json.dumps(el["icon_filter"])} is not in styles.json "icon_filters" ({", ".join(ifs) or "none"})')
+                if not el.get('icon'): raise LayoutError(f'{self.name}: {who} has "icon_filter" but no "icon"')
+                if icon == el.get('icon'): ifx = ifs[el["icon_filter"]]
+            if lab_in and lab_in[1]: ifx = (ifx + ' ' + lab_in[1]).strip()      # "as_label": the icon keeps the grey of the parent's state; the words alone change
+            if ifx: ifx = f'filter:{ifx};'
+            ic = self.icon_html(icon, el.get('icon_h', round(h * 0.5, 2)), icol, who, ifx) if icon else ''
             tx = self.text_html(el, eid, who, txt, lab_treat, room_w=None if icon else w - pl - pr) if txt is not None else ''
             c = (tx + ic) if side == 'right' else (ic + tx)
             fd = 'flex-direction:column;' if side == 'top' else ''
@@ -964,11 +1000,11 @@ class Composer:
                 def band(a_, b_, col):      # the line between the box grown by a_ and the box grown by b_ (a_ > b_), in the ring's own div, which is the box grown by d2
                     o_ = self.octagon(d2 - a_, d2 - a_, w + d2 + a_, h + d2 + a_, c0 + a_ * g); i_ = self.octagon(d2 - b_, d2 - b_, w + d2 + b_, h + d2 + b_, c0 + b_ * g)
                     return f'<div style="position:absolute;inset:0;background:{col};clip-path:polygon(evenodd,{o_},{o_.split(",")[0]},{i_},{i_.split(",")[0]})"></div>'
-                over += f'<div class="ring" style="inset:{-d2:g}px">{band(d2, d1, fr["dark"])}{band(d1, d0, fr["gold"])}</div>'
+                ring_h = f'<div class="ring" style="inset:{-d2:g}px">{band(d2, d1, fr["dark"])}{band(d1, d0, fr["gold"])}</div>'
             else:
-                over += f'<div class="ring" style="inset:{-off:g}px;border:{fr["gold_w"]:g}px solid {fr["gold"]};border-radius:{rad};box-shadow:0 0 0 {fr["dark_w"]:g}px {fr["dark"]}"></div>'
+                ring_h = f'<div class="ring" style="inset:{-off:g}px;border:{fr["gold_w"]:g}px solid {fr["gold"]};border-radius:{rad};box-shadow:0 0 0 {fr["dark_w"]:g}px {fr["dark"]}"></div>'
         # ---- children
-        kids = ''; ncd = cd + (1 if is_ctl else 0)
+        kids = kids_out = ''; ncd = cd + (1 if is_ctl else 0)
         cm = el.get('clip')
         if cm not in (None, False, True, 'y', 'x'):
             raise LayoutError(f'{self.name}: {who}: "clip" is true (all four sides), "y" (the top and the foot only) or "x" (the two sides only); {json.dumps(cm)} is none of them')
@@ -979,6 +1015,8 @@ class Composer:
             far = 100000; cut_css = {True: 'overflow:hidden', 'y': f'clip-path:inset(0 {-far}px)', 'x': f'clip-path:inset({-far}px 0)'}[cm]; cut_at = f' data-clip="{cm}"' if cm in ('y', 'x') else ''
             bh, bw = h, w; ch = float(el.get('content_h', bh)); cw = float(el.get('content_w', bw)); sc = float(el.get('scroll', 0)); scx = float(el.get('scroll_x', 0))
             sc = max(0.0, min(sc, max(0.0, ch - bh))); scx = max(0.0, min(scx, max(0.0, cw - bw)))
+            for i, c in enumerate(el.get('children', [])):
+                if c.get('as_label') and lab_treat: self.note('as_label not made', c.get('name') or f'{eid}.{i}', 'its parent is a region that is cut ("clip"); it is drawn under the grey of its parent\'s state as before')
             inner = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, eid, ax + x - scx, ay + y - sc) for i, c in enumerate(el.get('children', [])))
             kids = f'<div class="clipbox"{cut_at} style="position:absolute;inset:0;{cut_css}"><div style="position:absolute;left:{-scx:g}px;top:{-sc:g}px;width:{cw:g}px;height:{ch:g}px">{inner}</div></div>'
             if ch > bh + 0.01 and el.get('scrollbar', True):
@@ -989,18 +1027,40 @@ class Composer:
         else:
             for q in ('content_h', 'scroll', 'content_w', 'scroll_x', 'scrollbar'):
                 if q in el: raise LayoutError(f'{self.name}: {who}: "{q}" needs "clip": true' + (', "x"' if q in ('content_w', 'scroll_x') else ', "y"' if q != 'scrollbar' else ' or "y"'))
-            kids = ''.join(self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, clip, ax + x, ay + y) for i, c in enumerate(el.get('children', [])))
+            # P2C-47 (the lead's word of 3:19 AM MT, Dec 1, 2026; a fault the Upgrades writer MEASURED on a dead button with a price): a child with "as_label": true
+            # under a state of this element that gives a label treatment is drawn as this element's own label is: outside the state's filter, its words in that treatment.
+            # The child's picture, its own children and its icon keep the state's grey; a marked child with a state, a focus or an effect of its own, and a child of a
+            # region that is cut ("clip"), is drawn under the grey as before, with a note.
+            lab_out = lab_treat if (lab_treat and not whole and any(known.get(s, {}).get('label') for s in code_states)) else None
+            lab_grey = ' '.join(known[s]['filter'] for s in code_states if known.get(s, {}).get('filter'))
+            for i, c in enumerate(el.get('children', [])):
+                if 'as_label' in c and c['as_label'] not in (True, False): raise LayoutError(f'{self.name}: {who}: a child\'s "as_label" is true or false')
+                mine = bool(lab_out and c.get('as_label'))
+                if mine and (c.get('state') or c.get('focus') or c.get('effect')):
+                    mine = False; self.note('as_label not made', c.get('name') or f'{eid}.{i}', 'it has a state, a focus or an effect of its own; it is drawn under the grey of its parent\'s state as before')
+                if mine: self.lab_in = (lab_out, lab_grey)
+                hc = self.el_html(c, f'{eid}.{i}', eid, ncd, eff_bleed, clip, ax + x, ay + y); self.lab_in = None
+                if mine: kids_out += hc
+                else: kids += hc
         self.cur = prev
         f = f'filter:{" ".join(st_css)};' if st_css else ''; mv = f'transform:translateY({dy:g}px);' if dy else ''
+        # Dec 1, 2026 (asked by the layout library builder at 1:59 AM MT; a fault the Level up writer MEASURED: a focused card's ring struck through the badges that
+        # ride its top edge): where an element in focus has children, its ring is drawn after its own picture and label and before its children, so a child that
+        # rides the edge sits on the ring. An element in focus without children is drawn as before (the ring last), and so is every element out of focus.
+        rk = ring_h if (kids or kids_out) else ''; over += '' if (kids or kids_out) else ring_h
         if part_own is not None and st_css and visual.endswith(part_own):       # the part carries the state's filter itself, its glow after it
             wrap = lambda q: f'<div class="stw" style="{f}{mv}">{q}</div>' if q else ''
-            if any(known.get(s, {}).get('label') for s in code_states): body = f'{wrap(visual[:-len(part_own)])}{part_own}{wrap(kids)}{label}{over}'
-            else: body = f'{wrap(visual[:-len(part_own)])}{part_own}{label}{kids}{over}'
+            if any(known.get(s, {}).get('label') for s in code_states): body = f'{wrap(visual[:-len(part_own)])}{part_own}{rk}{wrap(kids)}{label}{kids_out}{over}'
+            else: body = f'{wrap(visual[:-len(part_own)])}{part_own}{label}{rk}{kids}{over}'
         elif st_css or dy:
-            if whole: body = f'<div class="stw" style="{f}{mv}">{visual}{label}{kids}</div>{over}'
-            elif any(known.get(s, {}).get('label') for s in code_states): body = f'<div class="stw" style="{f}{mv}">{visual}{kids}</div>{label}{over}'
-            else: body = f'<div class="stw" style="{f}{mv}">{visual}</div>{label}{kids}{over}'
-        else: body = visual + label + kids + over
+            sw = lambda q: f'<div class="stw" style="{f}{mv}">{q}</div>'
+            if whole: body = (f'{sw(visual + label)}{rk}{sw(kids)}{over}' if rk else f'{sw(visual + label + kids)}{over}')
+            elif any(known.get(s, {}).get('label') for s in code_states): body = (f'{sw(visual)}{rk}{sw(kids)}{label}{kids_out}{over}' if rk else f'{sw(visual + kids)}{label}{kids_out}{over}')
+            else: body = f'{sw(visual)}{label}{rk}{kids}{over}'
+        elif lab_in and lab_in[1]:      # a child with "as_label" under a label state of its parent: its picture and its children keep the grey, its label is clear of it
+            sg = lambda q: f'<div class="stw" style="filter:{lab_in[1]};">{q}</div>' if q else ''
+            body = sg(visual) + label + rk + sg(kids) + over
+        else: body = visual + label + rk + kids + kids_out + over
         return f'<div class="el" data-id="{eid}"' + (' data-rot="1"' if el.get('rotate') else '') + f' style="{style}">{body}</div>'
 
     def page(self):

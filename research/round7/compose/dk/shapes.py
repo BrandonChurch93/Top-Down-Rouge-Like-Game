@@ -32,6 +32,7 @@ _RULES = {
  'second_h': ('secondary', 'h'),                                     # LR223 (3): 52; computer 73
  'tab_h': ('tab', 'h'), 'tab_min_w': ('tab', 'min_w'),               # LR223 (3), LR-K7 (1): 52 by 88
  'row_h': ('row', 'h'),                                              # LR223 (3): a row that is tapped, at least 52
+ 'toggle_row_min': ('toggle', 'row_h'),                              # LR-K3 (1): the least height of the row a toggle sits in (the tool's check): 52, 52, 52, 73
  'small_h': ('small', 'h'), 'small_min_w': ('small', 'min_w'),       # LR-K3 (4): drawn 40, at least 64 wide
  'iconbox': ('iconbox', 'w'),                                        # LR-K3 (5): Pause, gear, Back, 48 by 48
  'icon': ('icon', 'w'),                                              # LR-K3 (5): Close and info on a panel, drawn 40
@@ -63,6 +64,8 @@ _SIZES = {
  'side_lost_w':   (0, 269, 348, 668),     # P2-16, S7: the side panel of Controller lost (upright: the panel stands at the foot, as wide as the box gives)
  'side_fallen_w': (0, 309, 400, 718),     # P2-16: the side panel of FALLEN, as painted, its inner edge 1 L clear of the rider's ring
  'equip_w':       (139, 0, 0, 0),         # P2-22: `EQUIP` at a foot bar's trailing end on the upright phone, as painted; the other shapes: w.equip_w(S, word)
+ 'evolve_choice_art': (128, 96, 136, 192),     # P2C-49 (b): the ceiling of the new weapon's picture, square, where the Evolve or Fuse choice shows one card alone (STATED by the lead; painted on UI84 m1). Its floor is card_well.
+ 'rail_w':        (0, 158, 0, 0),         # P2C-5, P2C-40: the sideways phone's rail of a run panel (Level up, Evolve or Fuse), one width at every Text size. The chest's rail is as wide as its gold block (the chest writer's count).
  'boss_bar_h':    (16, 16, 24, 38),       # P2-32: the boss's bar
  'boss_bar_w':    (0, 296, 400, 625),     # P2-32: its length (upright: from the slots to S.boss_bar_x1)
  'boss_bar_x1':   (377, 0, 0, 0),         # P2-32: the bar's right end on the upright phone
@@ -77,12 +80,17 @@ _SIZES = {
  'lettering_main_w':  (312, 256, 466, 573),
  'lettering_main_card_w': (0, 218, 0, 0),    # P2-45: on the sideways Main beside a Resume card, the word alone (STATED by the Title writer)
  'action_col_w':  (343, 306, 456, 796),     # the Title's and the Main menu's column of actions, the painted stack (STATED by the Title writer)  # SHARED S2: on the Main menu (MEASURED by the Title writer)
+ 'knight_l':      (32.1, 32.1, 49.3, 80.0),  # 1 L, the knight's length on screen (STATED BALANCE-feel.md lines 57 to 60); the Results writer's ask
  'knight_marker_h': (68, 68, 100, 116),    # SHARED S4: the knight marker, one height on the Land view and the World map
  'node_seal':     (52, 56, 92, 128),       # `land_view 1` (menus_b.md line 91): a level's seal across; its number in `number_l`
  'buy_tile':      (94, 94, 120, 160),      # `store 7`: the Buy prompt's picture tile on `well.art` (STATED by the Store writer)
  'prompt_plain_w': (0, 530, 770, 1016),    # SHARED S7: a plain confirm or notice is as wide as its longest line asks, up to this; upright the full column
  'prompt_buy_w':   (0, 470, 635, 1060),    # SHARED S7: the Buy prompt
  'prompt_refund_w': (0, 0, 467, 1000),     # SHARED S7: the Refund prompt (the sideways phone is not named)
+ 'notice_w':      (348, 357, 500, 934),     # P2C-31 (the HUD's caption room: 357 and 934 where P2-31 read 390 and 976); P2-31 (the lessons writer's read-offs, out/found_banner/look/DIFF.md): the notice plate is never wider than this
+ 'map_panel_w':   (0, 216, 0, 440),         # the World map's side panel (the World map writer: UI70-4; P2-46 for the computer)
+ 'level_panel_w': (0, 277, 360, 633),       # the Land view's level panel (the Land view writer: UI71-4_m1 take 2, UI71-2_m1, UI71-1_m1); upright: the page's width
+ 'chest_card_pic': (85, 62, 125, 186),     # the chest's summary card: the picture's field, high (the chest writer, UI22 m6, by eye; its DIFF.md)
  'pause_h':       (0, 0, 0, 820),          # SHARED S7: Pause's height on the computer
  'outfitter_preview_h': (190, 0, 0, 0),    # P2-49: the Outfitter's preview on the upright phone
  'pause_w':       (0, 0, 788, 1180),       # SHARED S7: Pause on the iPad and the computer (820 px high there); the left column two fifths
@@ -222,6 +230,8 @@ PAINTED = {
  'chest_lock_gap':   (14, 30, 42, 85),
  'chest_lock_rise':  (14, 10, 10, 10),         # the middle tile stands higher
  'chest_lock_foot':  (543, 239, 438, 634),     # y of the outer tiles' foot
+ 'mount_name_plate_w': (0, 0, 720, 1008),      # the Stable writer, 2:03 AM MT Dec 1 (P2-34, P2-31): Mount won's name plate. iPad MEASURED by the writer on UI46-2 state 1 (about 4 pt of error); the computer a PROPOSAL (the iPad's times 1.40)
+ 'mount_name_plate_h': (0, 0, 78, 109),
  'chest_fan_turn':   (8, 8, 8, 8),             # degrees: the fan's outer items, outward
  'chest_fan_item':   (149, 93, 150, 248),      # an item's longer side in the fan
  'chest_peak_w':     (129, 122, 194, 314),     # the peak's one card; UI23 m1
@@ -229,6 +239,28 @@ PAINTED = {
  'chest_peak_w5':    (100, 100, 153, 280),     # each of five; UI23 m3
  'resume_card_art_w': (118, 88, 150, 210),     # the Resume card's picture (`title 7`). Title writer, its DIFF.md
  'resume_card_art_h': (97, 56, 106, 154),
+ # Victory and Defeat. Results writer, 1:56 AM, Dec 1: look_measurer_upright_run/MEASURES.md lines 19, 26; look_measurer_computer/table.md line 149
+ 'stat_plate_gap':   (4, 4, 6, 16.5),          # between stat plates; upright 4.2 and computer 16.5 MEASURED; sideways and iPad the writer's PROPOSAL
+ 'damage_row_h':     (28, 28, 37, 49),         # a damage row's least height (P2-44); upright 28.1 and computer 49 MEASURED; iPad the writer's PROPOSAL
+ 'gold_strip_share': (0.6, 0.6, 0.6, 0.6),     # the GOLD strip's share of the two boxes' width (iPad strip MEASURED 318 px, raw.tsv line 271)
+ 'fallen_ring_l':    (3, 3, 3, 3),             # P2-35: the ring round the fallen rider, in L (S.knight_l)
+ # the Credits (`campaign_ending`). Ending writer, its DIFF.md; 0: the page's width, or the band's
+ 'credits_w':        (0, 562, 736, 1094),
+ 'credits_top':      (54, 27, 70, 74),
+ 'credits_foot':     (802, 353, 686, 1014),
+ 'credits_map_w':    (0, 245, 389, 566),
+ # Upgrades. Upgrades writer, 1:48 AM, Dec 1 (out/upgrades/look/DIFF.md)
+ 'forge_panel_share': (0, 0, 0, 0.72),         # the forge panel's share of the screen's width on the computer
+ 'upgrade_card_share': (0, 0.46, 0.46, 0),     # the card's share of list and card, sideways phone and iPad
+ # the Resume panel's land column. Title writer, 1:52 AM, Dec 1: sideways off UI82-2_m1; iPad and computer its PROPOSAL (no reference: grown as the tile grows)
+ 'resume_land_w':    (0, 110, 136, 205),
+ 'resume_land_pic_min': (0, 100, 124, 186),
+ # the Codex. Codex writer, 1:59 AM, Dec 1, by eye ("about"); 0: not read on that shape
+ 'codex_emblem':     (56, 0, 0, 0),            # the achievements' emblem; UI79-3_m1 take 2
+ 'codex_armoury_well': (103, 70, 0, 0),        # the Armoury's detail picture well; UI77-1_m1 take 2, UI77-2_m1 take 2
+ 'codex_cell_w':     (112, 0, 0, 0),           # a Bestiary cell; UI78-3_m1 take 2
+ 'codex_cell_h':     (115, 0, 0, 0),
+ 'codex_cell_pitch': (0, 0, 186, 349),         # the Bestiary cells' pitch; UI78-2_m1, UI78-1_m1
  'lost_w_large':     (0, 309, 0, 0),           # Controller lost on the sideways phone at Text size 125% and 150% (`pause 10`). Pause writer, PROPOSAL of its: the same part's painted FALLEN width (R6 UI65-4 m1 take 2); out/controller_lost/look/DIFF.md
 }
 #                    # P2-31: sizes a block left to the painted figure. name: (upright, sideways, iPad, computer), read off the painting by the screen's

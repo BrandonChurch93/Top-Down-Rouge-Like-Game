@@ -58,11 +58,15 @@
  },
  "bar.fill.cyan": {
   "kind": "ramp",
-  "top": "#0B91D4",
-  "bottom": "#0B7AB5",
-  "gloss": "#8AE0FE",
+  "top": "#06A5EF",
+  "bottom": "#06A5EF",
+  "gloss": "#AAFFFF",
+  "flat": true,
+  "gloss_h": 0.28,
+  "gloss_at": 0.37,
+  "gloss_strength": 1,
   "by_code": true,
-  "made": "by code (G22 way 5). Colours: MEASURED by the compose tool builder on UI17-1_clean.png, experience bar, x 785 to 1420: rows 160, 165 and 154"
+  "made": "by code (G22 way 5), flat with a gloss band (P2C-41 (g), Dec 1, 2026). Colours: the lead's, from the kit comparer's read (THIRD-LIST.md T2): (6, 165, 239) with a gloss band 1.8 pt of (170, 255, 255). Where the band stands: MEASURED by the compose tool builder on UI56-1 take 2 (clean, 852 by 1846), experience bar, x 49 to 149: the fill is rows 17 to 30 (14 px, 6.5 pt), the gloss rows 19 to 24 with its weight 3.9 px (0.28 of the height) about row 21.2 (0.37 of the height from the top). PROPOSAL: a flat band of that height there; the painted one has soft edges. Before: a ramp #0B91D4 to #0B7AB5, gloss #8AE0FE"
  },
  "bar.fill.gold": {
   "kind": "ramp",
@@ -74,11 +78,13 @@
  },
  "bar.fill.red": {
   "kind": "ramp",
-  "top": "#C11A17",
-  "bottom": "#870F0E",
-  "gloss": "#D11F1B",
+  "top": "#E00C08",
+  "bottom": "#B00806",
+  "gloss": "#E00C08",
+  "flat": true,
+  "gloss_strength": 0,
   "by_code": true,
-  "made": "by code (G22 way 5). Colours: MEASURED by the compose tool builder on UI17-1_clean.png, health bar, x 785 to 1625: median of rows 66 to 78, of rows 84 to 98, and the lightest row (80)"
+  "made": "by code (G22 way 5), flat bands (P2C-41 (g), Dec 1, 2026). Colours: the lead's, from the kit comparer's read of the painting (THIRD-LIST.md T2): two flat bands, (224, 12, 8) over (176, 8, 6), 4.6 pt each. MEASURED by the compose tool builder on hud.strip.webp (UI56-1 take 2, clean), x 183 to 199: rows 22 to 33 about (219, 13, 10), rows 34 to 45 about (178, 8, 6): the split is at the middle. No gloss. Before: a ramp #C11A17 to #870F0E, gloss #D11F1B"
  },
  "bar.groove.track": {
   "kind": "plate",
@@ -463,10 +469,10 @@
  },
  "path.dash": {
   "states": {
-   "travelled": "path.dash.travelled",
-   "ahead": "path.dash.ahead"
+   "travelled": "path.dash.travelled"
   },
-  "default_state": "ahead"
+  "default_state": "travelled",
+  "_note": "P2C-47 point 2 (Dec 1, 2026): state \"ahead\" has no picture of its own; it is the travelled dash through the filter of styles.json states \"ahead\"."
  },
  "path.dash.ahead": {
   "kind": "piece"
@@ -716,5 +722,13 @@
   "floor_inset_pt": 2.4,
   "inner_shadow_pt": 5.4,
   "corner_of_width": 0.0536
+ },
+ "box.block": {
+  "kind": "frame",
+  "slice_pt": 5,
+  "floor_fill": "#23201f",
+  "floor_inset_pt": 2.5,
+  "inner_shadow_pt": 0,
+  "corner_of_width": 0.0192
  }
 }

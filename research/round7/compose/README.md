@@ -598,3 +598,128 @@ md5: `rules.json` ea7ac22bb7bc7ff6ff0be92291201113.
     about the colours; the line above (before the move) is the one that counts.
 - Not done: a true-distance read of gap and overlap for a turned control (the lead's word: not asked for; a turned
   control goes to the lead first). The outline's colour stays `#0c0906` (the HUD writer: within its read).
+
+### 2:25 AM MT, Dec 1: the focus ring lies under an element's children (P2C-32; asked by the layout library builder, 1:59 AM; the lead's word of 2:02 AM)
+
+- 2:24:56 AM: `compose.py` moved in (md5 c19bb7e820c55d50190df702b6583cc2; before: d6245e9fa08fa05369265657b9f8b439).
+- What changed: the ring of an element in focus that has `children` is drawn after the element's own picture and its
+  label and before its children, in every kind of element (plain, `cut`, `part`, with a state or without). Before, it
+  was drawn over the children and struck through a badge or key cap that laps the edge (seen by the lead on the
+  computer's Level up sheets). `paused stripes` and the padlock of `locked` stay over the children. No key. An element
+  with no children, or not in focus: the HTML is byte for byte what it was.
+- MEASURED by the tool builder, through the slot wrapper with `nice`, on the file that was moved in (as a scratch copy):
+  - `python3 proof/check_p2.py --old-tool <compose.py before Part 2> --old-ring <compose.py before the ring>` exit 0,
+    31 lines, 0 not as it must be (it waited 1819 s for a slot and ended at 2:43 AM). Section 8: a black child 60 by
+    20 that rides the top edge of an element in focus keeps all its black, 1200.0 pt2, on plain, cut, pressed,
+    disabled, part, part disabled and part locked selected; on the tool before it kept 960.0 pt2; 2160 px differ
+    between the two tools, 0 of them outside the child. Without children: 0 px differ on both pages, and the checks of
+    all 9 pages are the same on both tools.
+  - `python3 proof/check_kg6.py` exit 0, 50 pictures, 0 differ (2:10:52 AM).
+- Not run on this file: `proof/run_proofs.py` (the whole set). The queue for a slot was about 30 minutes long.
+- `proof/check_p2.py` takes `--old-ring <file>` beside `--old-tool <file>`: each control is the tool from before the
+  change it proves, and stands in the live folder for the run.
+
+### 3:36 AM MT, Dec 1: `"break"` on a text, `hud_count_outline`, the two bars' fills (P2-57, P2C-31, P2C-23 (b), P2C-39 (e), P2C-41 (g); accepted by the lead at 3:19 AM, P2C-47 point 5)
+
+- 3:35:41 AM, moved in together:
+  - `compose.py` md5 f1b671e141471f0e6fe957bedc252108 (before: c19bb7e820c55d50190df702b6583cc2);
+  - `styles.json` md5 e334c32ff7a0edfe1c99a19d5a1a87b2 (before: 7349f6d77ca181b409f5701d2f285a00): two entries added,
+    treatment `outline_gold` and style `hud_count_outline`; nothing else changed (MEASURED by a key by key compare);
+  - `parts.template.json` md5 a8ded1834f25d352a86cf6020ba132e7 (before: f6cc0564a4142c16166dd27612b1fd19) and
+    `parts/parts.json` md5 e5388b72d096d6b9f6d9969917fab970 (before: e8e8230d237486c673552bce2c4fb5b2): only
+    `bar.fill.red` and `bar.fill.cyan` changed (MEASURED by the same compare).
+- `"break": "sentence"` and `"break": "hl"` on a text that wraps. Where the lines end is counted by
+  `dk/measure.py` `broken` (the text tools builder's function, the one the lint calls); the tool writes its answer.
+  `SCHEMA.md` has the rows. PROPOSALS of the tool builder: the key does nothing on words that do not wrap; it is not
+  made, with the note `break not made`, on an element with an `icon` beside its words.
+- `hud_count_outline`: Vollkorn Bold, treatment `outline_gold`: the outline of `hud_clock_outline` (0.12 em in all,
+  `#0c0906`, read against its own outline) with a flat gold face `#f6c95a` (PROPOSAL: flat, no highlight).
+- The fills: a fill made by code with `"flat": true` is drawn in flat bands. `bar.fill.red` `#E00C08` over `#B00806`;
+  `bar.fill.cyan` `#06A5EF` with a gloss band `#AAFFFF`, 0.28 of the height, its middle 0.37 from the top (the lead's
+  colours; the band's place MEASURED by the tool builder on `UI56-1 take 2`; a flat band is a PROPOSAL). A fill
+  without `"flat"` is drawn as it was: the stand-in parts of the proofs keep the old ramps.
+- MEASURED by the tool builder, in one call through the slot wrapper with `nice` (it waited 2230 s; ran 3:21 to
+  3:34 AM), on the files that were moved in (as scratch copies):
+  - `python3 proof/check_break.py --old-tool <compose.py before>` exit 0, 10 lines, 0 not as it must be
+    (`out/proof/BREAK.md`). `hl`: the Found line with `Censer` at 125% in a box 265 pt wide, Bold 20, is 3 lines,
+    ink 244.0, 90.3 and 64.7 pt wide (`broken` gives 244.3 / 91.2 / 65.2); without the key 2 lines, 244.0 and
+    160.3. `sentence`: `run.hud.land_rule_la6` in 347 pt is 203.7 and 263.7 (without: 339.7 and 127.0);
+    `run.hud.land_rule_la2` is 193.7 and 231.3 (without: 342.0 and 82.3). `"middle"` stops, exit 2. One line: 0 px
+    differ. The tool before stops on the key (exit 2); three pages without the key: 0 px differ, the same checks.
+  - `python3 proof/check_fills.py --old-tool <compose.py before>` exit 0, 5 lines (`out/proof/FILLS.md`). Red,
+    100 by 9 pt: 13 rows of rgb(224, 12, 8), 13 rows of rgb(176, 8, 6), 1 row of a mix. Cyan, 100 by 7 pt: 14 rows
+    of rgb(6, 165, 239), 5 rows of rgb(170, 255, 255) (rows 5 to 9), a mix on rows 4 and 10. In the well of
+    `bar.health.track`: 18 and 19 rows. On the stand-in parts, against the tool before: 0 px differ.
+  - `python3 proof/check_kg6.py` exit 0: 50 pictures, 0 differ (ended 3:31 AM).
+  - `python3 proof/check_p2.py --old-tool <before Part 2> --old-ring <before the ring>` with the new styles: exit 0,
+    34 lines, 0 not as it must be (ended 3:34 AM). Section 4b: `+2` at 12 pt in `hud_count_outline` reads 12.69 to
+    1 against its outline on wax `#a81513` and on grass `#6f9440` (nearest tenth of the ground 12.68 and 12.62;
+    asked 4.5), no miss; the control, `small_gold` bare on the grass, reads 2.24 to 1 and misses.
+- Not run on these files: `proof/run_proofs.py` (the whole set); `check_break.py` and `check_fills.py` are now in its
+  list. `proof/check_kg6.py --remake` is not made yet after the change of `styles.json` (queued), so until then that
+  proof compares no picture.
+
+### 4:52 AM MT, Dec 1: `"as_label"`, `box.block`, the dash ahead, `"icon_filter": "dim"`, `"break": "dot"`, the separator dot at a line's end (P2C-47, P2C-50 (f), P2C-55, P2C-61 (g))
+
+Moved in together at 4:51:50 AM MT (clock read). md5 before and after: `compose.py` f1b671e141471f0e6fe957bedc252108
+to 7e76d399541ea1c8db03d9b5015f559f; `styles.json` e334c32ff7a0edfe1c99a19d5a1a87b2 to
+16826f9d107f3d6f6b547a1ec587d5ad; `parts.template.json` a8ded1834f25d352a86cf6020ba132e7 to
+427a30ecc3602d71b2861129dc538e90; `parts/parts.json` e5388b72d096d6b9f6d9969917fab970 to
+68484f19090ae0110a6c1ed14df0f235; `rules.json` 7a0b7cc15f84cb85c5024470a123230a to
+5776b40ceb6bc86926ee5d4d73070a81. `SCHEMA.md` has the rows (stamped 4:52 AM MT). This block was written at 4:52 AM MT.
+
+- `"as_label": true` on a child (P2C-47 point 1; the fault the Upgrades writer MEASURED at 2:47 AM MT): under a parent
+  state that gives the dead label (`disabled`, `locked`, `used up`) the child's words are drawn as the parent's own
+  label is, clear of the grey, in the dead label's colour. Its icon, its own picture and its children keep the grey
+  (accepted, P2C-55 (a)). A marked child with a `state`, `focus` or `effect` of its own, or in a `clip` region, is
+  left as before with the note `as_label not made`. A value that is not true or false stops the tool (exit 2).
+- `"icon_filter": "<name>"` and `styles.json` `icon_filters`; one name, `dim`: `grayscale(.9) brightness(.75)`
+  (accepted, P2C-55 (b)).
+- `path.dash`, state `ahead`: the travelled dash through `styles.json` `states` `ahead`, now
+  `grayscale(1) brightness(.94)` (the lead's numbers, P2C-47 point 2). `path.dash` with no state now draws the
+  travelled dash. OPEN, told to the lead: MEASURED on the kit's piece the travelled dash is rgb(244, 177, 7) and the
+  dash ahead comes out rgb(168, 168, 168); the painted dash ahead is (220, 219, 221) (MEASURED by the comparer).
+  PROPOSAL: `brightness(1.23)` while the kit's piece is this gold. Not changed by me.
+- `box.block`: the stat plate's picture as a nine-slice, corners 5 pt, a STAND-IN (accepted, P2C-55 (c)). A part
+  with `"stand_in": "<sentence>"` in `parts.json` says `STAND-IN` in the measures each time it is drawn. Its `file`
+  line in `parts/parts.json` is set by hand; what a later run of `load_kit.py` does with it is UNKNOWN (not tried).
+- `"break": "dot"` (P2C-50 (f); the name agreed with the text tools builder): the line ends at the separator dot and
+  the dot is not drawn. The lines are `dk/measure.py` `broken`'s.
+- The separator dot at a line's end, for every string (P2C-61 (g); the contract agreed with the text tools builder,
+  4:16 AM MT): new switch `rules.json` `"separator_dot_rule": true`. A text that may wrap, whose room the tool knows
+  and that holds U+2022 or U+00B7 goes to `dk/measure.py` `broken` with no `"break"` named too; where the wrap falls
+  at the dot, the dot is not drawn, and the element gets the note `separator dot not drawn`. A text with neither
+  sign takes the path it took before. PROPOSALS of the tool builder: the switch (so the proofs' frozen rules draw as
+  before) and the note. STATED by the text tools builder: a centred text with a separator dot that holds one line
+  loses the last pair's glue.
+- MEASURED by the tool builder, on the files that were moved in (as scratch copies), each run through the slot
+  wrapper with `nice`:
+  - `python3 proof/check_p2c47.py --old-tool <compose.py before>` exit 0, 12 lines, 0 not as it must be
+    (`out/proof/P2C47.md`, ended 4:50 AM). On the kit's `button.gold`, dead, on the iPad: without the mark `BUY`
+    reads 2.75 to 1 and the price 2.72 (asked 3.0, two misses); with the mark 3.36 and 3.42, no miss; the boxes the
+    same; outside the two words the largest difference is 2 of 255; the unmarked page against the tool before: 0 px
+    differ. `box.block` at 217 by 151 pt and at 100 by 60 pt: the four corners the same px, the face rgb(35, 32, 31).
+    Dash ahead: 100.0% of the px within 3 of 255 of the travelled dash through the filter (largest 6); no state: 0
+    px differ from travelled. Dim coin: rgb(183, 133, 51) to rgb(107, 103, 97); 99.8% within 3 of 255 of the filter.
+  - `python3 proof/check_break.py --old-tool <compose.py before> --rules <the new rules.json>` exit 0, 16 lines
+    (`out/proof/BREAK.md`, ended 4:51 AM). `dot`: `menu.map.lock_place` with Borderland Keep in 150 pt, Bold 16: 2
+    lines, ink 127.0 and 60.3 pt. Without the key, the rule: the same 2 lines, one note; the tool before draws the
+    dot (136.0 and 60.3). `menu.codex.found_where` in 180 pt without the key: 2 lines, 160.3 and 109.7, the dot
+    inside the second line, no note; with `dot`: 3 lines, 69.7, 127.0, 60.3. In 300 pt: 0 px differ.
+  - `python3 proof/check_kg6.py` exit 0: 50 pictures, 0 differ (ended 4:47 AM), against a store made again by the
+    tool before at about 4:36 AM (`--remake`, exit 0, 50 pictures).
+  - `python3 proof/check_fills.py --old-tool <compose.py before>` exit 0, 5 lines (ended 4:49 AM).
+  - No browser: the HTML of 1,211 layouts of `layouts/`, this tool against the tool before, the same styles and
+    parts. With the switch off: 1,211 the same. With the rule on (before the switch was made): 1,169 the same, 42
+    differ; the first difference of each of 13 of them was read by me and is a text with a separator dot (the dot
+    gone at a line end, or the glue gone on one line); the other 29 were not read.
+- Faults of mine in this gate, mended:
+  - `proof/check_kg6.py --remake` at 4:07 AM drew 21 of 50 pictures and wrote the store over. Why it stopped is
+    UNKNOWN (the tool's output was not kept; the run at about 4:36 AM drew all 50). Since 4:16 AM a remake that does
+    not draw every picture leaves the store as it was and shows the tool's last lines.
+  - `proof/check_p2c47.py` stopped at its second line in the first run (it read a check row that is written only on
+    a miss) and compared three dashes on one page (the same picture differs in a few hundred px at another place on
+    the page). Both mended; each part of the proof now runs on its own.
+  - `proof/check_break.py` section 4 asked every old tool to stop on the key; an old tool made since 3:36 AM knows it.
+- Not run on these files: `proof/run_proofs.py` (the whole set; queued next, with `check_kg6.py --remake` first,
+  because `styles.json` changed). `check_p2c47.py` is now in its list.

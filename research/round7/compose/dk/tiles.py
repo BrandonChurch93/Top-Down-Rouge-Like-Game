@@ -73,14 +73,47 @@ above, the words under it, all inside the rim; rim and ground by code as the wid
   tile has no name), every other line (the price) in a column of its own, then the button's room at the trailing
   end, foot_w= wide and never under S.row_min high. In two columns a wide tile takes no button and stops.
 
-Nothing here draws a picture or reads art from git: a tile takes the path the writer got from dk.art.
+The low tile (Part 2, `store 1`; the builder's order of 1:33 AM MT, Dec 1, 2026): name_at='under' with high=
+and no tall. The tile is as wide as its cell and `high` or more; the picture above, the words under it, inside a
+rim and on a ground drawn by code as the wide tile's (the rim line by the tile's short side), STAND-IN. The
+picture stands on the name's line box with no gap of its own and keeps 0.48 or more of the room inside the rim
+(ruling P2C-44, which changes point 19 (d) for this tile; LOW_PIC_LEAST): where the words ask more than `high`
+gives, the grid's one height GROWS and the plan says so (.grew, a sentence; .high, what was asked). The upright
+Store's card: 18 of rim and inset, 45 of picture, 47 of words (name 19.5, rule 5.5, price 22) = 110. No column is given
+up for the words' height; one is for a word that does not hold, as ever.
+
+divider=True (an 'under' grid; the Store's card): a hairline rule with a diamond between the name and the first
+line under it, as w.rule_diamond draws one, 5.5 pt high with a diamond of 5.5 (Part 2 corrections, P2C-25 (a);
+S.pt(5.5) on each shape), counted with the words.
+
+name_role= (Part 2, P2-49): the role of the grid's names, 'name' (N10, the default) or 'small', which is `small`
+Bold (the Outfitter's wide tile). One role for one grid; up to two lines either way.
+
+The name's colour (Part 2 corrections, P2C-25 (c)): a tile's name is cream; the tile in focus takes gold, as
+painted (`Pyre Nova` on UI75-3_m1), and the `small` Bold names the same. Here gold is worn by a tile laid with
+selected=True (the chosen tile, the painted one) or focus=True (the ring). Every name is measured in both
+styles and the grid keeps the room of the wider, so a tile does not move when it is chosen. tone= is no longer
+a colour: None or 'plain' are taken and change nothing.
+
+A locked tile carries the padlock alone (P2C-25 (b)): its lock pair stands in the pane or the foot bar of the
+tile in focus, never on the tile. The padlock stands on the picture, centred at its foot, on every form (P2C-8).
+The dim of a locked tile lies on the tile's ground only (P2C-25 (d)): a painting laid by back= lies over it.
+
+Two pictures in one tile (P2-55, `codex_bestiary Q7`): back= the path of a painting. It fills the picture's room
+to the rim (cover; back_anchor= the spot that stays in view) and the tile's picture, a cut-out body, stands on
+it: stand= says where the painting's ground lies, as a share of the painting's height as laid, from its foot; it
+is the writer's, read from its painting, and the library does not guess it. The body is laid whole (contain), its
+foot on that line, half of S.pad_s clear of the rim at the sides and the top.
+
+Nothing here draws a picture or reads art from git: a tile takes the path the writer got from dk.art. (With
+back= the body's own shape is read from its file's head, to stand it on the ground line.)
 """
 import json
 import math
 import os
 
 from .box import Box, r05
-from .el import LayoutError, TOL, el, group, need, picture, words
+from .el import LayoutError, TOL, el, group, need, part, picture, rect, words
 # dk.widgets is read at the FOOT of this file (as `w`): widgets.py reads this module at its own foot, so either may be
 # imported first. Nothing at module level here uses `w`.
 
@@ -95,6 +128,8 @@ LOCK_SHARE = 0.18               # point 19 (b): the padlock's height as a share 
 LOCK_MIN = 12                   # point 19 (b), pt: the padlock is never smaller
 PIC_LEAST = 0.5                 # point 19 (d): with words under the picture inside the rim, the picture keeps this share or more of
                                 # the room inside the rim, else the grid gives up a column
+LOW_PIC_LEAST = 0.48            # ruling P2C-44 (RULINGS-G2.md; changes 19 (d) for the LOW tile only): its picture keeps 0.48 or more of the room
+                                # inside the rim, and stands on the name's line box with no gap of its own. The upright Store's card: 18 + 45 + 47 = 110
 LOCKED = ('known', 'unknown')   # point 30
 NAME_AT = ('under', 'right')    # point 19 (a): under the picture inside the rim, or at the picture's right on a wide tile. The writer's
 WIDE_RIM = '#585051'            # MEASURED on well.art (Nov 30): the median of its light iron band, rgb 88, 80, 81. The wide tile's rim by code
@@ -103,6 +138,9 @@ WIDE_CORNER = 3                 # 21 (a), 25 (d): the code-drawn tile's corners 
 TALL_SHAPE = RIM_PX[1] / RIM_PX[0]   # ruling 25 (a): the tall tile's picture room keeps the well's proportion (540 by 564)
 WIDE_GROUND = '#272221'         # MEASURED on well.art: the median of its ground, rgb 39, 34, 33. The wide tile's ground by code
 NAME_ROLE = 'name'              # G2R-13a point 4: the one size of a name (no `name_s`); its number is shapes.py's
+DIV_PT = 5.5                    # Part 2 corrections, P2C-25 (a): the rule between a tile's name and its status line takes 5.5 pt, its diamond 5.5
+DIV_LINE = '#b58a2e'            # the gold of w.rule_diamond's two hairlines (the library's own rule with a diamond)
+NAME_ROLES = ('name', 'small')  # Part 2, P2-49: the Outfitter's tile takes `small` Bold for its name; a grid says which (name_role=)
 NAME_LINES = 2                  # G2R-13a point 4, LR316: "on up to two lines"
 GROUNDS = (None, 'dim')
 
@@ -183,45 +221,85 @@ def lock_h(S, tb):
 
 
 # ------------------------------------------------------------------ the name: one size for one grid
-def name_style(tone=None):
-    """The style of a tile's name on the well's dark ground: gold, or tone='plain' for cream (as w.card's name)."""
+def _role(role):
+    role = role or NAME_ROLE
+    if role not in NAME_ROLES:
+        raise LayoutError(f'name_role is one of {NAME_ROLES}, not {role!r}: `name` (G2R-13a point 4) or `small` Bold (Part 2, P2-49)')
+    return role
+
+
+def name_style(tone=None, role=None, gold=False):
+    """The style of a tile's name on the well's dark ground (Part 2 corrections, P2C-25 (c)): cream; gold=True
+    for the tile in focus. role `name`: the library's cream name (`heading`) and its gold one (`item_name`);
+    role `small` (P2-49): `small` Bold (`small_bold`) and the same weight in gold (`small_gold`). tone: None or
+    'plain' (kept from before the ruling; both give the ruled colours); a tone is no longer a tile's choice."""
     from .el import style_for
-    return style_for('name', 'dark', tone)
+    role = _role(role)
+    if tone not in (None, 'plain'):
+        raise LayoutError(f'a tile\'s name is cream, and gold on the tile in focus (Part 2 corrections, P2C-25 (c)); it takes no tone {tone!r}')
+    if role == 'small': return style_for('small', 'dark', 'gold' if gold else 'bold')
+    return style_for('name', 'dark', None if gold else 'plain')
 
 
-def _name(x, tone=None):
-    return w.L(x.w if isinstance(x, w.L) else x, NAME_ROLE, lines=NAME_LINES, style=name_style(tone))
+def _name(x, tone=None, role=None, gold=False):
+    return w.L(x.w if isinstance(x, w.L) else x, _role(role), lines=NAME_LINES, style=name_style(tone, role, gold))
 
 
-def grid_name_fits(S, names, width, tone=None):
-    """True where `width` holds the longest word that cannot break of every name, at `name`."""
-    return all(_name(x, tone).word_fits(S, width) for x in names if x is not None)
+def _names(x, tone=None, role=None):
+    """A name as it is drawn in cream and in gold: a grid keeps the room of the wider."""
+    return _name(x, tone, role, False), _name(x, tone, role, True)
 
 
-def grid_name_lines(S, names, width, tone=None):
-    """The most lines any name of the grid needs in that width at `name` (0 with no names): the lines every
-    cell of the grid keeps for its name."""
-    return max([_name(x, tone).need(S, width) for x in names if x is not None] or [0])
+def grid_name_fits(S, names, width, tone=None, role=None):
+    """True where `width` holds the longest word that cannot break of every name, at the name's role, in cream
+    and in gold."""
+    return all(nm.word_fits(S, width) for x in names if x is not None for nm in _names(x, tone, role))
 
 
-def name_cap(S):
+def grid_name_lines(S, names, width, tone=None, role=None):
+    """The most lines any name of the grid needs in that width at the name's role, in cream or in gold (0 with no
+    names): the lines every cell of the grid keeps for its name."""
+    return max([nm.need(S, width) for x in names if x is not None for nm in _names(x, tone, role)] or [0])
+
+
+def name_cap(S, role=None):
     """The most lines a name may take: two, and more at a larger Text size as every line of the library (T1 (2))."""
-    return math.ceil(NAME_LINES * S.text_scale) if S.scales(NAME_ROLE) else NAME_LINES
+    return math.ceil(NAME_LINES * S.text_scale) if S.scales(_role(role)) else NAME_LINES
+
+
+def div_h(S):
+    """The height a tile's divider takes between the name and the line under it, and its diamond's size: 5.5 pt
+    (Part 2 corrections, P2C-25 (a); S.pt(5.5), to the half point)."""
+    return r05(S.pt(DIV_PT))
+
+
+def _divider(S, box, name):
+    """The rule with a diamond between a tile's name and the line under it: w.rule_diamond's own drawing (two
+    code hairlines fading at the outer ends, the kit's diamond pip between them) with the diamond at div_h(S)."""
+    p = div_h(S); cy = box.cy; half = (box.w - p) / 2 - S.pad_s / 2
+    kids = [rect(Box(box.x, cy - 0.5, half, 1), f'linear-gradient(90deg,#0000,{DIV_LINE} 40%,{DIV_LINE})', name=f'{name} left'),
+            rect(Box(box.x1 - half, cy - 0.5, half, 1), f'linear-gradient(90deg,{DIV_LINE},{DIV_LINE} 60%,#0000)', name=f'{name} right'),
+            part(Box(box.cx - p / 2, cy - p / 2, p, p), 'pips', state='diamond filled', name=f'{name} diamond')]
+    return group(Box(box.x, cy - p / 2, box.w, p), kids, name)
 
 
 def _lines(lines):
     return [x if isinstance(x, w.L) else w.L(x, 'small') for x in (lines or ()) if x is not None]
 
 
-def _words_rows(S, width, name, lines, tone, title, align='center'):
-    """(height, maker) for a tile's name and the lines under it, in `width`."""
+def _words_rows(S, width, name, lines, tone, title, align='center', role=None, divider=False, gold=False):
+    """(height, maker) for a tile's name and the lines under it, in `width`. divider: a rule with a diamond between
+    the name and the first line (drawn only where the tile has both). gold: the name of the tile in focus; its
+    room is that of the taller of its cream and its gold drawing, so a tile is one size chosen or not."""
     rows = []
     if name is not None:
-        nm = _name(name, tone)
-        if not nm.word_fits(S, width) or nm.need(S, width) > nm.cap(S):
-            raise LayoutError(f'tile "{title}": its name does not stand in {width:g} pt at `{NAME_ROLE}` on {nm.cap(S)} lines, and no name is '
+        nm = _name(name, tone, role, gold); both = _names(name, tone, role)
+        if any(not x.word_fits(S, width) or x.need(S, width) > x.cap(S) for x in both):
+            raise LayoutError(f'tile "{title}": its name does not stand in {width:g} pt at `{_role(role)}` on {nm.cap(S)} lines, and no name is '
                               f'shrunk to its cell (G2R-13a point 4): plan the grid with every name (tiles.tile_grid(names=...))')
-        rows.append([nm.h(S, width), lambda b, valign: nm.make(S, b, align=align, valign=valign, name=f'{title} name')])
+        rows.append([max(x.h(S, width) for x in both), lambda b, valign: nm.make(S, b, align=align, valign=valign, name=f'{title} name')])
+        if divider and _lines(lines):
+            rows.append([div_h(S), lambda b, valign: _divider(S, b, f'{title} rule')])
     for i, ln in enumerate(_lines(lines)):
         rows.append([ln.h(S, width), lambda b, valign, ln=ln, i=i: ln.make(S, b, align=align, name=f'{title} line {i + 1}')])
     return rows
@@ -279,6 +357,45 @@ def tall_h(S, wide_, words_h, foot=0):
     return r05(2 * tall_in(S, wide_) + tall_pic_h(S, wide_) + S.pad_s / 2 + words_h + ((S.pad_s / 2 + foot) if foot else 0))
 
 
+def low_rim(S, wide_, high):
+    """The low tile's rim line in pt: the wide tile's (the light band of a well of the tile's height), by its
+    short side where it is higher than the well's shape."""
+    return max(0.5, band_pt(min(wide_, tile_w(high))))
+
+
+def low_in(S, wide_, high):
+    """From a low tile's edge to its picture and its words: the rim line and half of S.pad_s (point 29)."""
+    return r05(low_rim(S, wide_, high) + S.pad_s / 2 + 0.249)
+
+
+def low_h(S, wide_, words_h, high=0):
+    """The height of a low tile that wide with `words_h` pt of words under its picture: `high`, or more where the
+    picture would keep under LOW_PIC_LEAST of the room inside the rim (ruling P2C-44; no gap between the picture
+    and the words); to the half point."""
+    th = r05(high or 0)
+    for _ in range(60):
+        own = 2 * low_in(S, wide_, th) + words_h / (1 - LOW_PIC_LEAST)
+        if own <= th + TOL: return th
+        th = r05(own + 0.249)
+    raise LayoutError(f'a low tile {wide_:g} pt wide with {words_h:g} pt of words does not come to a height')
+
+
+_PX = {}
+
+
+def _art_px(path_):
+    """(px wide, px high) of a picture, read once from its file's head (for a body that stands on a ground line)."""
+    if path_ not in _PX:
+        from . import shapes
+        from PIL import Image
+        try:
+            with Image.open(path_ if os.path.isabs(path_) else os.path.join(shapes.ROOT, path_)) as im: _PX[path_] = im.size
+        except Exception as e:
+            raise LayoutError(f'tile: the picture "{path_}" cannot be read for its shape ({type(e).__name__}); with back= the body\'s shape is '
+                              f'needed to stand it on the painting\'s ground: give a path from dk.art.path()')
+    return _PX[path_]
+
+
 def corner(S):
     """The corner of a code-drawn tile in pt, drawn with the composer's `cut` key: the corner cut at 45 degrees (ruling 25 (d);
     the key was released at 12:22 AM MT, Dec 1, 2026). The tile, its ground dim, its chosen line and, by the tool, its focus
@@ -295,7 +412,8 @@ def wide_boxes(S, tb):
 # ------------------------------------------------------------------ the tile
 def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, name_h=None, selected=False, focus=False,
          locked=None, ground=None, tone=None, tapped=True, fit='contain', anchor=None, valign='center', label=None, note=True,
-         tall=False, foot=None, foot_w=None, side_w=None):
+         tall=False, foot=None, foot_w=None, side_w=None, low=False, divider=False, name_role=None, back=None, stand=None,
+         back_anchor=None):
     """A picture tile (point 29): one thin rim, the picture to the rim less half of S.pad_s, nothing else inside.
     With no words or with name_at='under' the rim is well.art at its own shape in `box` (valign='top' sets it at
     the box's top). With name_at='right' it is a wide tile and takes the whole box; its rim and ground are drawn
@@ -306,6 +424,8 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
     locked (point 30): 'known' (full colour, the padlock) or 'unknown' (its silhouette, the padlock). The padlock
     stands at the centre of the picture's foot (point 19 (b)).
     ground='dim': black 25% over a locked tile's ground, under the picture (point 19 (c)). Left out: no dim.
+    The name is cream; the chosen tile's and the focused tile's is gold (P2C-25 (c)). A locked tile carries the
+    padlock alone, never its lock pair (P2C-25 (b)).
     name, lines: the tile's words, the name in `name` on up to two lines, lines in `small` (or w.L); tone='plain':
     a cream name. name_at says where they stand and is needed with them (point 19 (a); the library does not
     guess): 'under' the picture inside the rim, or at the picture's 'right' on a wide tile.
@@ -322,8 +442,20 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
     tapped: the tile is a control (role `row`, S.row_min high or more). fit, anchor: the picture's (`contain`).
     label: its name in the measures where it has no name. note: False, no STAND-IN sentence for the locked look or
     the code-drawn rim on this tile; or which of ('locked', 'wide', 'tall') to say (a plan says each on the first tile of its kind).
+    low=True (with name_at='under'; `store 1`): the low tile. It takes the whole box; rim and ground by code as the
+    wide tile's; the picture stands on the words with no gap and keeps 0.48 or more of the room inside the rim
+    (ruling P2C-44), else it stops: take the height
+    from the grid's plan (tile_grid(name_at='under', high=)) or from tiles.low_h(S, width, words_h, high).
+    divider=True (name_at='under'): a rule with a diamond between the name and the first line under it.
+    name_role: 'name' (the default) or 'small' (`small` Bold; P2-49).
+    back= (P2-55, `codex_bestiary Q7`): the path of a painting laid under the picture, filling the picture's room
+    to the rim (cover; back_anchor=[fx, fy], the spot that stays in view); a locked tile's ground dim lies under it. `art` is then a cut-out body laid whole
+    with its foot on the painting's ground: stand= is that ground's height over the painting's foot as a share
+    of the painting's height as laid (.back; 0 to under 1; the body's foot is never nearer the rim than the
+    picture's room is). It is needed with back= and is the writer's, read from its painting.
     .b the rim's box, .inner the room inside the rim less half of S.pad_s, .pic the picture's box, .lock the
-    padlock's box (or None), .rim the rim's reach in pt, .locked, .name_at, .tall, .foot (a Box or None)."""
+    padlock's box (or None), .rim the rim's reach in pt, .locked, .name_at, .tall, .low, .foot (a Box or None),
+    .back and .body (with back=: the painting's box and the body's; else None)."""
     if locked not in (None,) + LOCKED:
         raise LayoutError(f'locked is None, "known" (full colour and the padlock) or "unknown" (the silhouette and the padlock), not {locked!r} (G2R-13 point 30)')
     if ground not in GROUNDS: raise LayoutError(f'ground is one of {GROUNDS}, not {ground!r}')
@@ -333,21 +465,35 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
     if has_words and name_at is None:
         raise LayoutError('a tile with words: say where they stand, name_at="under" (under the picture, inside the rim) or "right" (at the picture\'s '
                           'right on a wide tile). The place is the writer\'s, read from its painting; the library does not guess it (third corrections, point 19 (a))')
-    wide = name_at == 'right'; tall = bool(tall); fb = None
-    if tall and not (name_at == 'under' and has_words):
+    wide = name_at == 'right'; tall = bool(tall); low = bool(low); fb = None; name_role = _role(name_role); gold = bool(selected or focus)
+    if tall and not (name_at == 'under' and (has_words or words_h is not None)):
         raise LayoutError('tall=True is the tile with its words under the picture, higher than the well\'s own shape (ruling 25): it needs words and name_at="under"')
+    if low and (tall or name_at != 'under'):
+        raise LayoutError('low=True is the low tile with its words under the picture, rim and ground by code (`store 1`): it needs name_at="under" and is not tall')
+    if divider and name_at != 'under':
+        raise LayoutError('divider=True is the rule with a diamond between the name and the line under it on a tile with its words under the picture (name_at="under")')
+    if back is None and (stand is not None or back_anchor is not None):
+        raise LayoutError('stand= and back_anchor= go with back=, the painting under a cut-out body (P2-55, `codex_bestiary Q7`)')
+    if back is not None:
+        if not art: raise LayoutError('back= is the painting UNDER a tile\'s picture: give the body as art (P2-55, `codex_bestiary Q7`)')
+        if stand is None:
+            raise LayoutError('back=: say where the painting\'s ground lies, stand= (its height over the painting\'s foot as a share of the '
+                              'painting\'s height as laid, 0 to under 1). It is the writer\'s, read from its painting; the library does not guess it (`codex_bestiary Q7`)')
+        if not (0 <= stand < 1): raise LayoutError(f'stand= is a share of the painting\'s height, 0 to under 1, not {stand!r}')
+        if fit != 'contain' or anchor is not None:
+            raise LayoutError('with back= the body is laid whole with its foot on the painting\'s ground: fit and anchor are not the writer\'s (back_anchor= is the painting\'s)')
     if foot and not (tall or (wide and foot_w)):
         raise LayoutError('foot= is the room at the foot of a TALL tile (tall=True, name_at="under"), or with foot_w= the room for a button at the '
                           'trailing end of a wide tile in a grid of one column (ruling 25 (e))')
     title = label or (words(name.w if isinstance(name, w.L) else name).text if has_name else 'tile')
     if wide:
         tb = Box(box.x, box.y, box.w, box.h); ref_w = tile_w(tb.h)
-    elif tall:
+    elif tall or low:
         tb = Box(box.x, box.y, box.w, box.h); ref_w = tb.w
     else:
         tb = tile_box(box, valign); ref_w = tb.w
     if tapped: need(S, tb, f'tapped tile "{title}"', h=S.row_min)          # the floor of a tapped thing (rules.json `row.h`; fourth corrections, 21 (c) and (f))
-    rim = rim_pt(ref_w); inner = tb.inset(tile_in(S, ref_w)); pic = inner; kids = []; texts = []
+    rim = rim_pt(ref_w); inner = tb.inset(tile_in(S, ref_w)); pic = inner; kids = []; texts = []; code = wide or tall or low
     if wide and foot:
         rim = wide_rim(S, tb.h); inner, pic, wb = wide_boxes(S, tb)
         if inner.h + TOL < max(foot, S.row_min):
@@ -358,7 +504,7 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
         sw = side_w if side_w is not None else max([ln.width(S) for ln in side] or [0])
         if sw: sb, wb = wb.cut_right(sw, S.pad_s)
         if wb.w < 1: raise LayoutError(f'wide tile "{title}": {tb.w:g} by {tb.h:g} pt leaves its name no room between the picture and the button: a wider tile')
-        rows = _words_rows(S, wb.w, name, head, tone, title); own = _own_h(rows, has_name, name_h)
+        rows = _words_rows(S, wb.w, name, head, tone, title, role=name_role, gold=gold); own = _own_h(rows, has_name, name_h)
         srows = _words_rows(S, sb.w, None, side, tone, f'{title} trailing') if sw else []
         if max(own, sum(h for h, _ in srows)) > inner.h + TOL:
             raise LayoutError(f'wide tile "{title}": its words need {max(own, sum(h for h, _ in srows)):g} pt of height and the tile keeps {inner.h:g}: '
@@ -367,7 +513,7 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
     elif wide:
         rim = wide_rim(S, tb.h); inner, pic, wb = wide_boxes(S, tb)
         if wb.w < 1: raise LayoutError(f'wide tile "{title}": {tb.w:g} by {tb.h:g} pt leaves its words no room at the picture\'s right: a wider tile')
-        rows = _words_rows(S, wb.w, name, lines, tone, title); own = _own_h(rows, has_name, name_h)
+        rows = _words_rows(S, wb.w, name, lines, tone, title, role=name_role, gold=gold); own = _own_h(rows, has_name, name_h)
         if own > wb.h + TOL or (words_h is not None and own > words_h + TOL):
             raise LayoutError(f'wide tile "{title}": its words need {own:g} pt of height and the tile keeps {min(wb.h, words_h if words_h is not None else wb.h):g}: '
                               f'take the tile\'s height from the grid\'s plan (tiles.tile_grid)')
@@ -375,7 +521,7 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
     elif tall:
         rim = tall_rim(S, tb.w); inner = tb.inset(tall_in(S, tb.w)); room = inner
         if foot: fb, room = room.cut_bottom(foot, S.pad_s / 2)
-        rows = _words_rows(S, inner.w, name, lines, tone, title); own = _own_h(rows, has_name, name_h)
+        rows = _words_rows(S, inner.w, name, lines, tone, title, role=name_role, divider=divider, gold=gold); own = _own_h(rows, has_name, name_h)
         if words_h is not None and own > words_h + TOL:
             raise LayoutError(f'tall tile "{title}": its words need {own:g} pt and words_h keeps {words_h:g}: take words_h and name_h from the grid\'s plan')
         wb, pic = room.cut_bottom(own if words_h is None else words_h, S.pad_s / 2)
@@ -384,8 +530,19 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
                               f'room is {tall_pic_h(S, tb.w):g} pt or more and the words never make it lower (ruling 25 (c)): take the height from the '
                               f'grid\'s plan (tiles.tile_grid(tall=True)), or tiles.tall_h()')
         texts = _lay_words(wb, rows, has_name, name_h, 'foot')
+    elif low:
+        rim = low_rim(S, tb.w, tb.h); inner = tb.inset(low_in(S, tb.w, tb.h))
+        rows = _words_rows(S, inner.w, name, lines, tone, title, role=name_role, divider=divider, gold=gold); own = _own_h(rows, has_name, name_h)
+        if words_h is not None and own > words_h + TOL:
+            raise LayoutError(f'low tile "{title}": its words need {own:g} pt and words_h keeps {words_h:g}: take words_h and name_h from the grid\'s plan')
+        wb, pic = inner.cut_bottom(own if words_h is None else words_h, 0)          # P2C-44: the picture stands on the name's line box
+        if pic.h + TOL < LOW_PIC_LEAST * inner.h:
+            raise LayoutError(f'low tile "{title}": {tb.w:g} by {tb.h:g} pt, its words inside the rim leave the picture {max(0, pic.h):g} pt of {inner.h:g}, '
+                              f'under {LOW_PIC_LEAST:g} of it (ruling P2C-44): a higher tile; take the height from the grid\'s plan '
+                              f'(tiles.tile_grid(name_at="under", high=)), which grows it and says so, or from tiles.low_h()')
+        texts = _lay_words(wb, rows, has_name, name_h, 'foot')
     else:
-        rows = _words_rows(S, inner.w, name, lines, tone, title); own = _own_h(rows, has_name, name_h)
+        rows = _words_rows(S, inner.w, name, lines, tone, title, role=name_role, divider=divider, gold=gold); own = _own_h(rows, has_name, name_h)
         if rows or words_h:
             if words_h is not None and own > words_h + TOL:
                 raise LayoutError(f'tile "{title}": its words need {own:g} pt and words_h keeps {words_h:g}: take words_h and name_h from the grid\'s plan')
@@ -396,12 +553,26 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
             texts = _lay_words(wb, rows, has_name, name_h, 'foot')
     if ground == 'dim':
         kids.append(el(tb.inset(r05(rim)), f'{title} ground dim', fill=f'rgba(0,0,0,{GROUND_DIM:g})',
-                       cut=max(0, corner(S) - r05(rim)) or None if (wide or tall) else None))
+                       cut=max(0, corner(S) - r05(rim)) or None if code else None))
+    bk = body = None
+    if back is not None:
+        # the painting fills the picture's room to the rim (point 29; `codex_bestiary Q7`): out to the rim at every side of the room that faces it
+        e_ = tb.inset(r05(rim)); x0 = e_.x if pic.x <= inner.x + TOL else pic.x; x1 = e_.x1 if pic.x1 >= inner.x1 - TOL else pic.x1
+        y0 = e_.y if pic.y <= inner.y + TOL else pic.y; y1 = e_.y1 if pic.y1 >= inner.y1 - TOL else pic.y1
+        bk = Box(x0, y0, x1 - x0, y1 - y0)
+        kids.append(picture(bk, back, name=f'{title} painting', fit='cover', anchor=back_anchor,           # over the ground's dim: the dim is never on a picture (P2C-25 (d))
+                            cut=max(0, corner(S) - r05(rim)) or None if code else None))
+        pw, ph = _art_px(art); half = S.pad_s / 2
+        room = Box(max(pic.x, bk.x + half), max(pic.y, bk.y + half), 0, 0)
+        room = Box(room.x, room.y, min(pic.x1, bk.x1 - half) - room.x, min(pic.y1, r05(bk.y1 - stand * bk.h)) - room.y)
+        if room.w < 1 or room.h < 1: raise LayoutError(f'tile "{title}": stand={stand:g} leaves the body no room over the painting\'s ground')
+        k = min(room.w / pw, room.h / ph); bw = r05(pw * k); bh = r05(ph * k)
+        body = Box(r05(room.cx - bw / 2), room.y1 - bh, bw, bh)
     if art:
-        kids.append(picture(pic, art, name=f'{title} picture', fit=fit, anchor=anchor, darken=SILHOUETTE if locked == 'unknown' else None))
+        kids.append(picture(body or pic, art, name=f'{title} picture', fit=fit, anchor=anchor, darken=SILHOUETTE if locked == 'unknown' else None))
     if selected:
-        kids.append(el(tb, f'{title} gold rim', stroke=RIM_GOLD, stroke_w=max(S.pt(WIDE_GOLD_W), rim) if (wide or tall) else band_pt(ref_w),
-                       cut=corner(S) if (wide or tall) else None,
+        kids.append(el(tb, f'{title} gold rim', stroke=RIM_GOLD, stroke_w=max(S.pt(WIDE_GOLD_W), rim) if code else band_pt(ref_w),
+                       cut=corner(S) if code else None,
                        note='STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow; '
                             'the kit has no selected picture tile (G2R-13 point 29; K)'))
     lb = None
@@ -409,23 +580,24 @@ def tile(S, box, art=None, *, name=None, lines=(), name_at=None, words_h=None, n
         lh = lock_h(S, tb)
         lb = Box(pic.cx - lh / 2, pic.y1 - lh, lh, lh)
         kids.append(el(lb, f'{title} padlock', icon='icon.padlock', icon_h=lh))
-    said = []; note = {'wide', 'tall', 'locked'} if note is True else set(note or ())
-    if (wide and 'wide' in note) or (tall and 'tall' in note):
-        said.append(f'STAND-IN: the rim and the ground of a {"wide" if wide else "tall"} tile are drawn by code in the colours of well.art, until '
-                    f'well.art is painted as a nine-slice ({"fourth corrections, point 21 (a)" if wide else "ruling 25 (a)"}; redraw order 1.13; K)')
+    said = []; note = {'wide', 'tall', 'low', 'locked'} if note is True else set(note or ())
+    if (wide and 'wide' in note) or (tall and 'tall' in note) or (low and 'low' in note):
+        said.append(f'STAND-IN: the rim and the ground of a {"wide" if wide else "tall" if tall else "low"} tile are drawn by code in the colours of well.art, until '
+                    f'well.art is painted as a nine-slice ({"fourth corrections, point 21 (a)" if wide else "ruling 25 (a)" if tall else "Part 2, store 1, as the wide tile"}; redraw order 1.13; K)')
     if locked and 'locked' in note:
         said.append('STAND-IN: the kit has no locked picture tile; ' +
                     ('the thing is drawn in full colour and the padlock is laid by code at its foot' if locked == 'known'
                      else 'the silhouette is the picture darkened by code, and the padlock is laid by code at its foot') +
                     ' (G2R-13 point 30; K)')
     said = ' '.join(said) or None
-    if wide or tall:
+    if code:
         e = el(tb, f'tile {title}', role='row' if tapped else None, fill=WIDE_GROUND, stroke=WIDE_RIM, stroke_w=rim, cut=corner(S),
                effect='glow_gold_soft' if selected else None, focus=focus, children=kids + texts, note=said)
     else:
         e = el(tb, f'tile {title}', role='row' if tapped else None, part=RIM, state='selected' if selected else None,
                focus=focus, children=kids + texts, note=said)
     e.inner, e.pic, e.lock, e.rim, e.locked, e.name_at, e.tall, e.foot = inner, pic, lb, rim, locked, name_at, tall, fb
+    e.low, e.back, e.body = low, bk, body
     return e
 
 
@@ -449,7 +621,9 @@ class TileGrid:
     .role ('name', or None with no names); .name_lines .name_h .lines_h .words_h; .text_w (the names' room);
     .height (all rows); .name_at ('under', 'right', or None with no words); .tall; .foot_h, .foot_w, .side_w (a
     button's room and the lines' column before it); .fell (None, or why
-    a grid asked tall was planned as wide tiles: ruling 25 (c2))."""
+    a grid asked tall was planned as wide tiles: ruling 25 (c2)); .low (a grid of low tiles: name_at='under' with
+    high=), .high (the height asked) and .grew (None, or the sentence saying the grid's one height is more than
+    was asked and why); .div_h (the divider's room, 0 with none)."""
     def __init__(self, S, **kw):
         self.S = S; self._noted = set()
         for k, v in kw.items(): setattr(self, k, v)
@@ -468,13 +642,15 @@ class TileGrid:
     def height_of(self, rows):
         return r05(rows * self.cell_h + max(0, rows - 1) * self.gap)
 
-    def tile(self, cell, art=None, *, name=None, lines=(), selected=False, focus=False, locked=None, label=None, fit='contain', anchor=None):
+    def tile(self, cell, art=None, *, name=None, lines=(), selected=False, focus=False, locked=None, label=None, fit='contain', anchor=None,
+             back=None, stand=None, back_anchor=None):
         """One tile of the grid in its cell, with the grid's own name place and room, ground and tone. Only the
         first locked tile of each kind, and the first wide tile, carry the STAND-IN sentence."""
         note = set()
         if locked and locked not in self._noted: note.add('locked'); self._noted.add(locked)
         if self.name_at == 'right' and 'wide' not in self._noted: note.add('wide'); self._noted.add('wide')
         if self.tall and 'tall' not in self._noted: note.add('tall'); self._noted.add('tall')
+        if self.low and 'low' not in self._noted: note.add('low'); self._noted.add('low')
         if (name is not None or _lines(lines)) and self.name_at is None:
             raise LayoutError('this grid was planned with no words: plan it with every name and line of the grid and name_at= (tiles.tile_grid)')
         return tile(self.S, Box(cell.x + (cell.w - self.tile_w) / 2, cell.y, self.tile_w, self.tile_h), art,
@@ -482,11 +658,12 @@ class TileGrid:
                     name_h=self.name_h if (name is not None and self.name_at) else None,
                     selected=selected, focus=focus, locked=locked, ground=self.ground if locked else None,
                     tone=self.tone, tapped=self.tapped, fit=fit, anchor=anchor, label=label, note=note, tall=self.tall, foot=self.foot_h or None,
-                    foot_w=self.foot_w if self.name_at == 'right' else None, side_w=self.side_w if (self.name_at == 'right' and self.foot_h) else None)
+                    foot_w=self.foot_w if self.name_at == 'right' else None, side_w=self.side_w if (self.name_at == 'right' and self.foot_h) else None,
+                    low=self.low, divider=bool(self.div_h), name_role=self.role, back=back, stand=stand, back_anchor=back_anchor)
 
 
 def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None, lines=None, name_at=None, high=None, tone=None,
-              gap=None, ground=None, tapped=True, tall=False, foot=None, foot_w=None):
+              gap=None, ground=None, tapped=True, tall=False, foot=None, foot_w=None, divider=False, name_role=None):
     """Plan one grid of picture tiles across `width`. Ask it once per grid, with every name of the grid.
     n: how many tiles (left out: as many as names). cols: the columns, fixed; or least (and most): as many columns
     as give a tile `least` pt wide or more.
@@ -512,6 +689,14 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
     break, or a name needs more lines than it may take, or (name_at='under') the words leave the picture under
     half of the room inside the rim (point 19 (d)): a grid with free columns gives one up (as w.grid_cols does,
     T1 (2)); a grid with cols= fixed stops, and the writer reports it.
+    high with name_at='under' and no tall (Part 2, `store 1`): LOW tiles, each as wide as its cell and `high` or
+    more, rim and ground by code as the wide tile's. Where the words under the picture would leave it under 0.48
+    of the room inside the rim (ruling P2C-44; no gap between them), or `high` is under S.row_min on a tapped tile, the grid's one height
+    grows: read .tile_h (.cell_h) and .grew (the sentence; None where `high` holds) and report it.
+    divider=True (name_at='under'): a rule with a diamond between each name and the first line under it; its
+    room (5.5 pt; P2C-25 (a)) is counted with the words on every tile of the grid.
+    name_role: the role of the grid's names, 'name' (the default) or 'small' (`small` Bold; Part 2, P2-49).
+    The names are cream and the chosen or focused tile's is gold (P2C-25 (c)); the plan keeps the room of both.
     ground ('dim': on the locked tiles), tone, tapped: the same for every tile of the grid (see tile()).
     Returns a TileGrid: cut the room with .height or .cell_h, lay with .cells(box) and .tile(cell, ...)."""
     if name_at is not None and name_at not in NAME_AT: raise LayoutError(f'name_at is one of {NAME_AT}, not {name_at!r}')
@@ -536,16 +721,22 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
                               'tiles in one column (name_at="right", cols=1, foot_w=); a tile on well.art keeps none (ruling 25)')
         if cols != 1: raise LayoutError('tile_grid: a wide tile takes a button only in a grid of ONE column (cols=1); in two columns it takes none (ruling 25 (e))')
         if not foot_w: raise LayoutError('tile_grid: a wide tile with a button: say the button\'s width, foot_w= (ruling 25 (e))')
-    if high is not None and not (name_at == 'right' or tall):
-        raise LayoutError('tile_grid: high= is the height of a wide tile (name_at="right") or of a tall one (tall=True); a tile on well.art has the well\'s own shape')
-    wide = name_at == 'right'; foot = foot or 0; side_w = 0
+    if high is not None and name_at is None:
+        raise LayoutError('tile_grid: high= is the height of a wide tile (name_at="right"), of a tall one (tall=True) or of a low one (name_at="under"); '
+                          'a grid with no words is tiles on well.art, which has the well\'s own shape')
+    if divider and name_at != 'under':
+        raise LayoutError('tile_grid: divider=True is the rule with a diamond between the name and the line under it on tiles with their words under '
+                          'the picture (name_at="under")')
+    name_role = _role(name_role); name_style(tone, name_role)
+    wide = name_at == 'right'; foot = foot or 0; side_w = 0; low = name_at == 'under' and high is not None and not tall; grew = None
+    dh = div_h(S) if (divider and has_names and any(x is not None and _lines(ls) for x, ls in zip(names, lines))) else 0
     gap = S.gap if gap is None else gap
     fixed = cols is not None
     if not fixed:
         if not least: raise LayoutError('tile_grid: give cols=, or least= (the least width of a tile in pt)')
         cols = max(1, int((width + gap + TOL) // (least + gap)))
         if most: cols = min(cols, most)
-    role = NAME_ROLE if has_names else None; cap = name_cap(S)
+    role = name_role if has_names else None; cap = name_cap(S, name_role)
 
     def lines_h_in(text_w): return max([sum(ln.h(S, text_w) for ln in _lines(ls)) for ls in lines] or [0])
 
@@ -559,7 +750,7 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
 
     def words_fit(text_w):
         """True where every single word of every name and line holds in that room."""
-        return (not has_names or grid_name_fits(S, names, text_w, tone)) and all(ln.word_fits(S, text_w) for ls in lines for ln in _lines(ls))
+        return (not has_names or grid_name_fits(S, names, text_w, tone, name_role)) and all(ln.word_fits(S, text_w) for ls in lines for ln in _lines(ls))
 
     def names_in(text_w):
         """(lines the names need, why not) in that room."""
@@ -568,8 +759,8 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
 
     def _names_in(text_w):
         if not has_names: return 0, ''
-        if not grid_name_fits(S, names, text_w, tone): return 0, f'a word of a name is wider than {text_w:g} pt at `{role}`'
-        k = grid_name_lines(S, names, text_w, tone)
+        if not grid_name_fits(S, names, text_w, tone, name_role): return 0, f'a word of a name is wider than {text_w:g} pt at `{role}`'
+        k = grid_name_lines(S, names, text_w, tone, name_role)
         return k, (f'a name needs {k} lines in {text_w:g} pt at `{role}` and may take {cap}' if k > cap else '')
 
     while True:
@@ -590,25 +781,45 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
                 for c2 in ((1,) if foot else (2, 1)):
                     try:
                         p = tile_grid(S, width, n, cols=c2, names=names if has_names else None, lines=lines, name_at='right', tone=tone, gap=gap,
-                                      ground=ground, tapped=tapped, foot=foot or None, foot_w=foot_w if foot else None)
-                        p.fell = f'{cols} tall tiles across {width:g} pt: {why}; wide tiles in {c2} column{"s" if c2 > 1 else ""} (ruling 25 (c2))'
+                                      ground=ground, tapped=tapped, foot=foot or None, foot_w=foot_w if foot else None, name_role=name_role)
+                        p.fell = (f'{cols} tall tiles across {width:g} pt: {why}; wide tiles in {c2} column{"s" if c2 > 1 else ""} (ruling 25 (c2))'
+                                  + ('; a wide tile draws no divider' if dh else ''))
                         return p
                     except LayoutError as e: last = e
                 raise LayoutError(f'tile_grid: {cols} tall tiles across {width:g} pt: {why}; and as wide tiles (ruling 25 (c2)): {last}')
-            name_h = S.line_h(role, nl) if has_names else 0; lines_h = lines_h_in(text_w); words_h = r05(name_h + lines_h)
+            name_h = S.line_h(role, nl) if has_names else 0; lines_h = lines_h_in(text_w); words_h = r05(name_h + dh + lines_h)
             own = tall_h(S, tw, words_h, foot)                      # as high as its picture and its words ask: one height, the tallest tile's
             if high is not None and high + TOL < own:
                 raise LayoutError(f'tile_grid: high={high:g} is lower than the {own:g} pt the picture and the words of a tall tile {tw:g} pt wide ask; '
                                   f'high= may raise a tall tile, never lower it (ruling 25 (b))')
             th = r05(max(own, high or 0, S.row_min if tapped else 0)); inner_h = th - 2 * inset
             pic_h = inner_h - (words_h + S.pad_s / 2) - ((foot + S.pad_s / 2) if foot else 0)
+        elif low:                   # Part 2, `store 1`: as wide as its cell, `high` or more; 19 (d) is kept by growing the grid's one height
+            th0 = th = r05(max(high, S.row_min if tapped else 0)); grew = None
+            for _ in range(40):         # a higher tile has a wider rim line and less room for its words: until both stand
+                inset = low_in(S, tw, th); pic_w = text_w = tw - 2 * inset
+                if text_w <= 0: raise LayoutError(f'tile_grid: {cols} columns across {width:g} pt leave a tile {tw:g} pt wide')
+                nl, why = names_in(text_w)
+                if why: break
+                name_h = S.line_h(role, nl) if has_names else 0; lines_h = lines_h_in(text_w); words_h = r05(name_h + dh + lines_h)
+                own = low_h(S, tw, words_h, th)
+                if own <= th + TOL: break
+                th = own
+            else:
+                why = f'a low tile {tw:g} pt wide does not come to a height that holds its words'
+            if not why:
+                inner_h = th - 2 * inset; pic_h = inner_h - words_h
+                if th > high + TOL:
+                    grew = (f'the low tiles were asked {high:g} pt high and are {th:g}: ' +
+                            (f'{words_h:g} pt of words under the picture would leave it under {LOW_PIC_LEAST:g} of the room inside the rim '
+                             f'(ruling P2C-44)' if th > th0 + TOL else f'a tapped tile is never under S.row_min, {S.row_min:g}'))
         elif not wide:
             th = tile_h(tw); inset = tile_in(S, tw); inner_h = th - 2 * inset; pic_w = text_w = tw - 2 * inset; pic_h = inner_h
             if text_w <= 0: raise LayoutError(f'tile_grid: {cols} columns across {width:g} pt leave a tile {tw:g} pt wide')
             if has_words:
                 nl, why = names_in(text_w)
                 if not why:
-                    name_h = S.line_h(role, nl) if has_names else 0; lines_h = lines_h_in(text_w); words_h = r05(name_h + lines_h)
+                    name_h = S.line_h(role, nl) if has_names else 0; lines_h = lines_h_in(text_w); words_h = r05(name_h + dh + lines_h)
                     pic_h = inner_h - (words_h + S.pad_s / 2)
                     if pic_h + TOL < PIC_LEAST * inner_h:
                         why = (f'a tile {tw:g} by {th:g} pt with {words_h:g} pt of words under its picture leaves the picture {max(0, pic_h):g} pt '
@@ -655,7 +866,7 @@ def tile_grid(S, width, n=None, *, cols=None, least=None, most=None, names=None,
     rows = (n + cols - 1) // cols
     return TileGrid(S, width=width, n=n, cols=cols, rows=rows, gap=gap, cell_w=cell_w, cell_h=th, tile_w=tw, tile_h=th,
                     pic_w=pic_w, pic_h=pic_h, role=role, name_lines=nl, name_h=name_h, lines_h=lines_h, words_h=words_h,
-                    text_w=text_w, name_at=name_at, tone=tone, ground=ground, tapped=tapped, tall=tall, foot_h=foot, foot_w=foot_w if (foot and wide) else None, side_w=side_w if (foot and wide) else None, fell=None,
+                    text_w=text_w, name_at=name_at, tone=tone, ground=ground, tapped=tapped, tall=tall, low=low, high=high, grew=grew, div_h=dh, foot_h=foot, foot_w=foot_w if (foot and wide) else None, side_w=side_w if (foot and wide) else None, fell=None,
                     height=r05(rows * th + (rows - 1) * gap))
 
 

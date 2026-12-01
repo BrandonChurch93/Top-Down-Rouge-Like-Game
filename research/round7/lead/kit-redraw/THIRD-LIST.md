@@ -216,3 +216,112 @@ Paintings are in `r6_drafts/references/drafts/round-6/clean/` as `Rouge lite Gam
 - `land_view` line 234: the dark shape of the found weapon.
 - T1 to T4 on the shapes not named in their Sizes line; the XP bar's fill on the wide shapes.
 - The legend inset on the phones (cut from the tablet picture alone).
+
+## The HUD's set on the other three shapes (appended 2:48 AM MT, Tue Dec 1, 2026)
+
+Asked by the lead at 2:43 AM. No render; paintings only, each opened whole and then on gridded zooms. Paintings: sideways phone `UI57-4_m2 - Clean - 1846x852`, iPad `UI57-2_m2 - Clean - 1448x1086`, computer `UI57-1_m2 - Clean - 1672x941` (the three the HUD writer names for these shapes, STATED in its DIFF.md lines 34 to 36). The upright column repeats `UI56-1 take 2` from above for comparison.
+
+Units: sideways and upright in pt (2.168 px per pt, error about 0.5); iPad in iPad pt (1.414 px per pt, error about 0.7); computer in px of 1920 (0.871 picture px per px, error about 1.2). All MEASURED by me from colour runs along a line, checked against the zoom, unless a cell says otherwise. Heights are from the bright gold line to the bright gold line; the dark outline round each piece adds the figure in brackets. "Rim" runs from the outline's outer edge to the face (plates, slot, Pause) or to the fill (bars).
+
+| Piece | Measure | Upright (pt) | Sideways (pt) | iPad (pt) | Computer (px) |
+|---|---|---|---|---|---|
+| Seal | across | 26.3 | 32.5 | 44 | 74 |
+| T1 level plate | height | 19.2 | 21.7 (24.4) | 31.8 | 48.2 |
+| | rim | about 2 | 2.3 | 4.2 | 5.8 |
+| | in view, seal's edge to the point | about 52 | 61 | 86 | 124 |
+| T2 health track | width, point to point | 91 | 108 | 161.5 | 263 |
+| | height | 18.4 | 18.9 (22.1) | 28.3 (33.2) | 42.5 (51.6) |
+| | rim | 2.8 | 3.7 | about 5 | about 7 |
+| | fill's height | 11.7 | 12.0 | 18.4 | 28.7 |
+| | rivet at the tip | about 3 | 3.5 | 4.5 | 7 |
+| T3 gold plate | width x height | 65.1 x 22.2 | 69.2 x 24.5 | 86.3 x 33.9 | 140 x 52.8 |
+| | rim | about 2.5 | 2.3 | 3.5 | 5.8 |
+| | coin, from the left end | 5.6 to 20.8 | 9.2 to 27.2 | 9.9 to 35.4 | 16 to 56.2 |
+| | number starts, from the left end | 28.2 | 34.2 | 42.2 | 70.6 |
+| | number ends, before the right end | 7.8 | 10.5 | 11.5 | 21.2 |
+| T3 kills plate | width x height | 66 x 22.8 | 71.1 x 24.5 | 93.3 x 33.2 | 137.7 x 53 |
+| | skull, from the left end | 7.9 to 18.9 | 7.0 to 21.3 | 9.9 to 26.8 | 16 to 43.6 |
+| | number starts, from the left end | 27.8 | 27.6 | 35.2 | 55.8 |
+| | number ends, before the right end | 8.2 | 7.5 | 10.0 | 16.5 |
+| Digits in both plates | height | 10.6 | 11.1 | 14.9 | about 21 |
+| Slot, first row | width x height | 22.5 | 31.8 x 27.7 | 43.8 x 44 | 72.3 x 73.5 |
+| | rim | UNKNOWN (not measured) | 1.8 | 2.1 | 4.6 |
+| | gap; pitch | UNKNOWN | 2.8; 34.8 | about 4; 47.6 | 3.4; 75.7 |
+| Slot, second row | height | UNKNOWN | 24.6 | 20 | only its top 8 px are in the picture |
+| Pause box | width x height, over the outline | 55.4 x 55 | 55.8 x 55 | 81.3 x 82 | 74.6 x 72.4 |
+| | rim | about 5 | 5.5 | 7.8 | 6.9 |
+| | bars: each, gap, height | 7 at the waist, 4.2, 24.6 | 6.9 and 6.5, 6.5, 23.5 | 9.9, 10.6, 34.7 | 9.2 and 8, 9.2, 29.8 |
+| Experience track | height | 14.5 (entry 3.21; how it was taken is UNKNOWN) | 9.2 (10.6) | 13.4 (16.2) | about 22 (26), error 3 |
+| | rim | UNKNOWN | 2.3 | 3.5 | UNKNOWN (top line not clear) |
+| | fill's height | 7 | 5.1 | 7.1 | 11.5 |
+| | tip to tip, of the screen's width | 380 of 393 | 800 of 851.5 | 1006 of 1024 | 1882 of 1920 |
+
+What the table shows (MEASURED):
+
+- The paint agrees with T1 to T3 on all three shapes: bronze-gold bevel rim on the level plate and both bars, a domed rivet in the health bar's tip, octagon plates with no end rivets. The level plate is taller than the health bar on every shape (by 0.8, 2.8, 3.5 and 5.7).
+- The red fill is two flat bands on all three: about (200 to 217, 8, 10) over (155 to 169, 2, 2). The cyan fill is a gloss band of about (130 to 184, 255, 255) over a body of about (5 to 9, 170 to 192, 236 to 239). T2's colour numbers hold.
+- Gold and kills plates: the two plates are near one width on each shape (within 7 pt) though the numbers differ by two characters. The number does not start at one x: it starts 6 to 15 after its icon and ends 7.5 to 21 before the right rim, so each number sits in the room its icon leaves. On the upright phone alone both numbers start at the same x (28 from the left end).
+- The Pause box is as large on the sideways phone as on the upright (55.8 against 55.4). On the computer it is small against its neighbours: 74.6 px beside plates 53 px high (ratio 1.4; on the phones 2.3 to 2.5, on the iPad 2.4).
+- Slots: square on the iPad and the computer, wider than high on the sideways phone (31.8 x 27.7). The second row is painted lower than the first on the sideways phone (24.6) and the iPad (20), and is cut by the picture's content on the computer.
+- Rank marks in the slots are five-point stars on all three (seen; the lead has ruled diamonds, P2C-41).
+
+Crops (WebP, each opened from its saved file, whole): `hud.left.sideways.webp`, `hud.right.sideways.webp`, `hud.left.ipad.webp`, `hud.right.ipad.webp`, `hud.left.computer.webp`, `hud.right.computer.webp`. Left holds the seal, level plate, health bar and slots; right holds the two plates and the Pause box. Paint sizes that follow at 3 x the largest figure: level plate 145 px high, health track 130, plates 160, Pause box 245, slot 220 (the computer column, taken as px).
+
+## `boss_bar` rows 2, 3 and 8: one framed block or two pieces (appended 2:48 AM MT, Tue Dec 1, 2026)
+
+- Row 2, upright phone: one framed block. MEASURED on `UI57-3_m2 - Clean - 852x1846`: one panel 225.6 x 34.6 pt, gold bevel rim about 2.4, cut corners, a stud of about 3.5 at each end beside the name; the name inside it; under the name an inner track 205 x 10.2 with a thin gold line, pointed ends, fill 6.9 high, no rivet. Seen the same on my crops of `UI57-3_m3` (Dread) and `UI57-3_m7` (Twin); m4 to m6 STATED by the writer. Crop: `bar.boss.block.webp`.
+- Row 3, wide shapes: two pieces. MEASURED on `UI57-4_m2 - Clean - 1846x852`: a name plate 214 x 23 (octagon, gold bevel rim, no studs) standing on a bar 240 x 12.9 (pointed ends, a rivet in each tip); the plate is 0.89 of the bar's width (the writer STATED about 0.85). On the iPad `UI57-2_m2` and the computer `UI57-1_m2` the same two pieces, but the name plate has two points and a stud at each end, which is 3.5's form (seen on zooms, not measured). Crop: `bar.boss.wide.webp`.
+- Row 8: on the sideways phone the two gold rims are 1.8 pt apart with a dark line between and no ground showing (MEASURED). The under-row was not measured (UNKNOWN).
+- Against the order: 3.5 (`plate.pointed`, two points with rivets) was cut from the lord fight `UI56-1 take 2` (STATED in the order), where plate and bar are apart; 3.22 is 226 x 18.5. The iPad and the computer are covered by 3.5 and 3.22. The upright block is not: its frame is the form of the notice plate (LA 7: gold rim, cut corners, a stud each end) at 34.6 pt high, and its inner track (10.2) is thinner than 3.22. The sideways name plate is the plain octagon of T3 at 23 pt high. Whether the upright keeps the block, and whether the sideways plate takes 3.5's points, is the lead's to rule.
+
+
+## Art owed against the plan, and the K rows since 2:30 AM (written 4:29 AM MT, Tue Dec 1)
+
+Asked by the lead's seventh mail. No render. Nothing in the order or in `LEAD-ADDITIONS.md` is changed by me.
+
+### (1) Art owed, checked against the plan
+
+What was read. The order's art list is "Art owed, not kit", `KIT-REDRAW-ORDER.md` lines 332 to 343 (eight lines of items, 336 to 343). The plan holds no file named an art list (MEASURED by search of `tdr_r6/`). What serves as one: `references/kit/KIT-PARTS.md` section 4, "What stays painted art and is only placed" (line 294); the picture column of `game-plan/GAME-PLAN-catalogue.md`; `dk_compose/art/ART-INDEX.md`, "No art exists at all" (lines 95 to 105).
+
+| Item | In the order's list | In the plan | Art today | Missing; where to write it |
+|---|---|---|---|---|
+| Dyes | Only "the three dye swatches (codex_achievements)", line 340 (MEASURED) | KIT-PARTS section 4 names dyes among the Store's cosmetics; 24 catalogue rows (MEASURED) | 23 of 24 rows have a picture; `dye_default` (Original Colours) has none of its own (MEASURED by script on `art_index.json`) | The Store's dye tiles are not in the order. Write on line 340: the 24 dye tiles, 23 placed, the default one owed |
+| Banners | "Store banner ... art" and "wall banners", lines 340 and 343 (MEASURED) | KIT-PARTS section 4; 13 rows; catalogue line 93: `banner_default`, "stock banner tile to draw" (STATED) | 12 of 13 (MEASURED); the default owed (ART-INDEX point 8, STATED) | Covered, but line 340 does not say which. Write there: the default banner tile, `Crimson Standard` |
+| Six bought card frames | Not in the art list. "Not ordered": `card.frame.cosmetic.1` to `.6`, "not compared, no reference found (UNKNOWN)" | Kit part "Bought card frames" (KIT-PARTS line 128), not art; catalogue has 6 rows | 6 pictures on `CO7`, cut-outs whose well is dark paint, alpha 253 (STATED, ART-INDEX point 9) | Missing as a numbered entry: `LEAD-ADDITIONS.md` point 1 gives the band (5 to 6 pt) but no entry, sizes or crop. Write as an entry of the kit order beside 1.1 to 1.4, the six with a clear well; crops from `CO7` |
+| Horse cloth | "cloth swatches", line 340 (MEASURED) | KIT-PARTS section 4; 6 rows | 6 of 6 (MEASURED) | Nothing owed. Line 340 can say so: 6 placed |
+| A large picture of each of the 24 new weapons | Not named (MEASURED) | KIT-PARTS section 4 names them only as card art for the well; P2C-49 (b): "the same large picture the reveal shows" (STATED) | 24 of 24, one picture each, 1254 x 1254 px on a clear ground (MEASURED by script) | No new painting is owed by size: the largest ruled use is 192 px on the computer and 128 pt x 3 = 384 px on the phone (STATED, P2C-49 (b)); 1254 px holds both (MEASURED). Missing is the line that names it. Write a new line in the order's list: "the 24 evolved and fused weapon pictures: placed, 1254 px" |
+| Six app icon export files | Not in the list (MEASURED) | Not in KIT-PARTS section 4; `SCREENS-menus.md` lines 44, 417, 444, 592 call the sizes exports by script (STATED) | Masters exist: `app_icon` (1254 px) and `app_icon_square` (STATED, ART-INDEX) | Missing, and P2C-62 (g) orders them onto the art order (STATED). Five are exports of the master; Android one colour 432 "cannot be made from the master by a layout" (STATED, `app_icon` DIFF I5), so it is one new drawing. Write a new line in the order's list, and a line in KIT-PARTS section 4 |
+| Ending painting, each shape | Not in the list; "the keep at sunset" (line 338) is the Title's and Main menu's (MEASURED) | Not in KIT-PARTS section 4; ART-INDEX point 7, "Credits and ending art" (STATED) | None clean. `campaign_ending` DIFF: "one clean plate per shape, no word on it (upright 1179 by 2556, sideways 2556 by 1179, iPad 2048 by 1536, computer 1920 by 1080)" (STATED) | Missing. Write a new line in the order's list with the four sizes, and a line in KIT-PARTS section 4 |
+| Title painting | Only as the backdrop "the keep at sunset", line 338; not per shape (MEASURED) | KIT-PARTS section 4 names only the title lettering; ART-INDEX point 4: "The title painting without controls" (STATED) | None clean on any shape (STATED, `title` T9) | Half covered. Write on line 338: the Title painting, one per shape, no controls, no lettering; and the `DUSK KNIGHT` lettering as a cut-out (`title` line 127, "the redraw is owed") |
+| Greatsword rider | Line 339 (MEASURED) | `SCREENS-menus.md` line 477, "the crimson knight on the bay horse" (STATED) | No piece of that name in `art_index.json` (MEASURED by search); whether a rider cut-out serves is UNKNOWN | Covered. KIT-PARTS section 4 lacks it |
+| Menu landscape | As "the keep at sunset" and "the scene behind Settings", line 338: one painting under two names (STATED by `SCREENS-menus.md` line 476, "the kept menu landscape"; P2-50) | `SCREENS-menus.md` line 476 | None clean (STATED, `settings` D1, `main_menu` M12) | Covered under other names. Write on line 338: one name, "the menu landscape", for Main menu and Settings |
+| Realm painting of the World map | Line 341 (MEASURED). The ruling at `PART2-CORRECTIONS-2.md` line 150, (h), cites it as the order's line 341 (STATED) | KIT-PARTS section 4 (land painting, road, eight lord flags, knight marker) | None without header, plaques, flags and marker (STATED, ART-INDEX point 2) | Covered in both |
+
+Also lettered in the new rows and in neither list: the land thumbnails of the Resume card (can be cut from `LA1` to `LA8`, STATED by ART-INDEX line 107); `mutation_steel_war_barding` untrimmed (`level_up` U11); the default card border (catalogue line 113, "updated card border to draw": it is entry 1.1).
+
+Where to write, in short: the order is for kit pieces, and its list at lines 332 to 343 is the only art list there is. Six of the eleven need a line there (dyes, bought frames as a kit entry, the 24 weapon pictures, the app icon files, the Ending painting, the Title painting per shape); KIT-PARTS section 4 lacks the app icon files, the Ending painting, the Title painting, the rider and the menu landscape. I may not edit either file.
+
+### (2) K rows since 2:30 AM
+
+MEASURED: 35 `DIFF.md` files were written after 2:30 AM MT; 204 K or STAND-IN lines are new or changed against my 2:28 AM reading (list at `/tmp/kc/k2/new.txt`). All 204 read. Paintings opened for twelve candidates; crops opened from the saved WebP, whole.
+
+Painted, and carried by neither the order nor the additions (four):
+
+- **The Pause frame's stepped top** (`pause` 14). MEASURED on `UI61-2_m1a` and `m1b` (iPad): the top rail rises about 42 pt over a width of about 330 pt, with a slanted step at each side (zoom, within 5 pt). The computer's `UI61-1_m1a` and `m1b` have a flat top (MEASURED by view), so the row's "and the computer" does not hold. Crop `frame.pause.stepped.webp`. One painting on one shape: paint only if the lead wants it.
+- **The Stable's lock plate** (`stable` T9). MEASURED: rusted steel bevel, cut corners, a gold ball rivet in each corner, a thin gold inner line: the form of entry 2.8. Sizes: 283 x 73 pt sideways (within 3), about 656 x 107 pt on the iPad (within 8), about 301 x 277 px of 1920 on the computer (within 6). Entry 2.8 is a three-slice at 72, 52, 96, 128 high (STATED), so it fits the sideways phone only; the other two need it as a nine-slice. Crops `plate.lock.stable.webp`, `plate.lock.stable.computer.webp`.
+- **A gold star medallion on a chest card's top edge** (`chest` 24). MEASURED on Round 5 `UI23-3_m2`: a gold ring about 27 pt across, dark face, gold eight-point star, no red wax. One moment of one Round 5 picture; entry 1.6's star seal serves the rest. Crop `medallion.star.chest.webp`.
+- **`icon.hits_taken`** (`pause` 19). Not in the icon table (MEASURED by search). No painting shows it: the strips of `UI61-1`, `UI61-2` and `UI61-3` hold Time, Gold so far and Kills only (MEASURED by view); `out/USES.md` line 69: "icon, not painted yet" (STATED). It belongs under "Pieces with no clean crop".
+
+Rows that read as new but are carried, or are not paint:
+
+- `settings` D10, the computer's rail: steel plates with a rivet at each end, the chosen one hammered gold (MEASURED on `UI69-1_m8`): entry 1.7. Settings is not among 1.7's askers.
+- `settings` D27, "on a riveted plate": no rivet on the stepper of `UI69-4_m6` (MEASURED by view); the arrowhead is in the icon table. Other shapes not opened (UNKNOWN).
+- `world_map` 13, "a rivet at each corner": the iPad's plaques carry one rivet at each end (MEASURED on `UI81-2_m2_c`): entry 3.18 as written.
+- `land_view` 21, the found weapon's dark shape: a dark flame on a pale gold disc, the same on seal 5 and in the level's panel (MEASURED on `UI71-3_m3_c`); it is the flame of the icon table's `icon.land_badge`. Whether it is drawn per weapon is UNKNOWN (one weapon is painted). My third list's "not opened" for it is closed.
+- `victory` T5 and `defeat` T4, damage rows: low plates with a thin steel line and cut corners, no rivets, the top one with a gold line and a glow (MEASURED on `UI62-1`): the look of `plate.stat`; the gold line and glow by code, as the stand-in does (STATED).
+- `outfitter`, the thin line round the looks: the same thin steel box (MEASURED on `UI74-3_m1 take 2`): `LEAD-ADDITIONS.md` point 15, `plate.stat` at the box's size.
+- `credits` C10: the upright head is a riveted plate of entry 2.8's form; the star rules beside the word are point 12's spark drawn longer, as T13 (MEASURED on the look sheets, coarse).
+- `pause` 15, the tabs: two plates side by side, no rivets on `UI61-2_m1a` and `UI61-3_m1a` (MEASURED by view): entry 1.7, whose crop has a rivet at each end.
+- By code or by the library: hatches on the paused clock and the Guarded bar (`boss_bar` 22, 23); the plain sheet ground (`app_icon` I6, `kit_swatch` S10); the red ring of the revive; the chest's name ribbon with no rivets on a view of five (P2C-35 (a): point 7's plate laid without its studs).
+
+The other rows map to entries already written: 1.5, 1.6, 1.7, 1.10 to 1.12, 2.1, 2.6, 2.11, 3.5, 3.6, 3.10, 3.11, 3.17, 3.18, 3.22, 3.24 to 3.28, 3.34, 3.35, the icon table, T1 to T13, points 6, 7, 14 to 20, and "Art owed".

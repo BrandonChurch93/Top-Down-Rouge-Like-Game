@@ -21,11 +21,19 @@ this module's own stand-in block stands there.
 The clock is bare, `head`, in the tool's style `hud_clock_outline` (P2-15, hud 3; in styles.json since 1:27 AM, Dec 1).
 The slot is the library's `S.hud_slot` (P2-8). The boss's block is screens/boss_bar.block() (live since 1:33 AM).
 
-STAND-IN, each named again where it stands (1, 2 and 5 are cured and keep their numbers):
-  3. the level line whole in `small` on the iPad and the computer, until one keyed line can carry two sizes or the
-     numeral has a key of its own (P2-15: the word `small`, its numerals `value`);
-  4. the longest values on the upright phone (`Level 99`, `+9`, `200 / 200`, `99,999`: L2) are typed here; the plan's
-     placeholder table still says `Level 199`, `+99`, `9,999 / 9,999`, `9,999,999`;
+STAND-IN: none stands (1, 2, 4, 5 and 6 are cured, 3 is closed; they keep their numbers):
+  3. closed 3:15 AM, Dec 1, by P2C-46 (a): the level line is one line in one size on every shape; no split line;
+  4. cured 2:27 AM, Dec 1: the longest values (`Level 99`, `+9`, `200 / 200`, `99,999`: P2C-23 (a)) are read from
+     `strings.longest` (held per key in `strings.KEY_LONGEST`, P2C-24);
+  6. cured 3:42 AM, Dec 1: the count of level-ups waiting on the seal is in the tool's style `hud_count_outline`
+     (flat gold, outlined; in styles.json since 3:35 AM, Dec 1).
+Rebuilt 3:21 AM, Dec 1, to P2C-46 (RULINGS-G2): the level line whole in one size (`small` Bold on the phones, `body`
+Bold on the iPad and the computer); on the three wide shapes the number stands a quarter of the pill's height after
+its icon and the icon is as high as the pill's inside. Rebuilt 2:38 AM, Dec 1, to P2C-39 (PART2-CORRECTIONS-2): on the upright phone a word or a number keeps 8 pt from its
+plate's end and an icon 6, the health bar gives the room (73.5), and on every shape a pill's number starts right
+after its icon. Rebuilt 2:10 AM, Dec 1, to PART2-CORRECTIONS-1 P2C-23: the count on the seal, the upright clock `name_l` with 8 pt of
+air, the health bar 90 at the most upright and 108, 170, 260 wide, the experience bar 17 and 27 on iPad and computer.
+Rebuilt 3:54 AM, Dec 1, to P2C-58: the health numerals in the tool's cream outlined style on all four shapes.
   The outline's colour and width in styles.json are working values until read off the painting (P2-31).
 """
 import math
@@ -37,10 +45,12 @@ from . import widgets as w, art, strings, shapes
 # ------------------------------------------------------------------ type roles (the library's table 7; none grows here)
 def role(S, what):
     """The library's type role of one of the HUD's words on this shape (L2, P2-15, S5).
-    word: the level line and +n. value: the numerals of health, gold and kills. clock. boss_name. under: the tags
+    word: the level line. plus: the count of level-ups waiting, on the seal (P2C-23 (b)). value: the numerals of health, gold and kills. clock. boss_name. under: the tags
     under the boss's bar in this module's stand-in block (the boss writer's block has its own)."""
     wide = not S.is_phone
-    return {'word': 'small', 'plus': 'small', 'value': 'value' if wide else 'small', 'clock': 'head',
+    return {'word': 'body' if wide else 'small',                   # P2C-46 (a), (b): the level line whole in one size: `small` Bold 14 on the phones, `body` Bold 20, 30
+            'plus': 'fine', 'value': 'value' if wide else 'small',
+            'clock': 'name_l' if S.is_upright else 'head',        # P2C-23 (c): 21 on the upright phone; 24, 40, 55
             'boss_name': 'value', 'under': 'value', 'hit': 'small', 'big_hit': 'value'}[what]
 
 
@@ -79,7 +89,7 @@ _BOSS_DEFAULTS = dict(hp=1.0, phase=1, phases=3, guarded=False, clear=False, esc
 _BOSS_KINDS = ('boss', 'giant', 'dread', 'runner', 'lord', 'twins')
 _SIDES = (None, 'right', 'left', 'top', 'bottom')
 _PANELS = (None, 'level_up', 'head')
-_PIECES = ('clock', 'boss', 'kills', 'slots')
+_PIECES = ('clock', 'boss', 'kills', 'slots', 'all')
 DASH = '\u2013'          # R9: a dash where a value is not modelled
 
 
@@ -125,7 +135,9 @@ def hidden(S, st):
     sideways phone nothing of the HUD is drawn (P2-38); the iPad and the computer keep all of it.
     run_panel 'head' (a panel with a head plate: chest, evolution, fusion, the choice): the sideways phone loses the
     clock and the boss's block (P2-1). The upright phone keeps all (P2-2 is not ruled): a writer whose head collides
-    with the boss's block there passes hide=('boss',) and says so."""
+    with the boss's block there passes hide=('boss',) and says so.
+    hide=('all',), on any shape: nothing of the HUD is drawn, the Pause box included; .over is empty and .under is the
+    field alone (P2C-56 (e): the upright Level up's risen hand)."""
     h = set(st.get('hide') or ()); rp = st.get('run_panel')
     if rp == 'level_up':
         if S.is_upright: h |= {'kills', 'slots', 'boss'}
@@ -141,9 +153,9 @@ def hidden(S, st):
 # under 4. The HUD's own (PROPOSAL where no ruling is named), in the order upright, sideways, iPad, computer:
 _NAMES = ('upright_phone', 'sideways_phone', 'ipad', 'computer')
 _OWN = {
-    'xp_h':   (10, 10, 14, 16),      # L2 on the phones; read off UI57-2_m2 and UI57-1_m2 on the others
+    'xp_h':   (10, 10, 17, 27),      # L2 on the phones; P2C-23 (f) on the iPad and the computer, as painted
     'row_h':  (21, 21, None, None),  # L2; None: S.pill_h
-    'hp_w':   (None, 130, 200, 300), # the health bar's seen length beside the plate; the upright phone's is what its row leaves
+    'hp_w':   (90, 108, 170, 260),   # P2C-23 (d), (f): the health bar as long as painted; on the upright phone 90 is the most, the row gives what is left
     'mark':   (32, 32, 40, 56),      # an edge marker's side
     'boss_w': (None, 300, 420, 760), # the fallback block's bar (dormant: screens/boss_bar.block() is live)
     'boss_h': (16, 16, 20, 26),
@@ -155,9 +167,9 @@ _PPL = {'upright_phone': (96.4, 96.4), 'sideways_phone': (96.4, 77.2), 'ipad': (
 _RING_L = {'boss': 6, 'giant': 6, 'dread': 6, 'twins': 6, 'lord': 8, 'runner': 9}
 _RING_PPL = {'upright_phone': {6: 96.4, 8: 96.4, 9: 96.4}, 'sideways_phone': {6: 79.2, 8: 77.2, 9: 77.2},
              'ipad': {6: 98.5, 8: 81.4, 9: 78.8}, 'computer': {6: 74.2, 8: 64.0, 9: 64.0}}
-# L2's longest values (the HUD writer's VALUES.md): the upright phone's row is laid for these (STAND-IN 4).
-_L2_LONGEST = {'run.hud.level': dict(run_level='99'), 'run.hud.levelups_waiting': dict(n='9'),
-               'run.hud.health': dict(hp='200', max_hp='200'), 'run.hud.gold': dict(gold='99,999'), 'run.hud.kills': dict(kills='99,999')}
+# The HUD's longest values (P2C-23 (a): the HUD writer's VALUES.md): every shape is laid for these. They are held per
+# key in `strings.KEY_LONGEST` (P2C-24, the text tools builder, 2:25 AM MT, Dec 1) and read by `strings.longest`:
+# `Level 99`, `200 / 200`, gold `99,999`, kills `99,999`, `+9`. STAND-IN 4 is cured: nothing is typed here.
 
 
 def slot_size(S):
@@ -165,7 +177,10 @@ def slot_size(S):
     return S.size('hud_slot')
 
 
-_OUTLINE_EM = 0.1         # styles.json treatment `outline`: 0.2 em in all, 0.1 em outside the letter
+_OUTLINE_EM = 0.06        # P2C-23 (e), styles.json treatment `outline`: 0.12 em in all, 0.06 em outside the letter
+_CLOCK_AIR = 8            # P2C-23 (d): the upright clock's letters keep this much air or more on each side
+_PILL_RIM = 13 / 200      # the rim of the kit's `pill.dark`: MEASURED on the piece, 13 px of its 200 at the most (10 over, 13 under)
+_ICON_AIR = 6             # P2C-39 (a): on the upright phone an icon keeps this much from its pill's end
 
 
 def _own(S, k): return _OWN[k][_NAMES.index(S.name)]
@@ -173,7 +188,7 @@ def _own(S, k): return _OWN[k][_NAMES.index(S.name)]
 
 def _style(S, what, tone=None):
     r = role(S, what)
-    if r == 'small': return 'small_gold' if tone == 'gold' else 'small_bold'
+    if r in ('small', 'fine', 'body'): return 'small_gold' if tone == 'gold' else 'small_bold'
     return style_for(r, 'dark', tone)
 
 
@@ -181,8 +196,8 @@ def _up(x): return math.ceil(x * 2 - 1e-6) / 2          # up to the next half po
 
 
 def _longest(S, key, what):
-    """The width the longest value of a key asks: L2's on the upright phone, the placeholder table's elsewhere."""
-    words = strings.longest(key, **(_L2_LONGEST.get(key, {}) if S.is_upright else {}))
+    """The width the longest value of a key asks (P2C-23 (a))."""
+    words = strings.longest(key)
     return _up(width_of(S, F(words, 'longest'), role(S, what), _style(S, what)))
 
 
@@ -194,12 +209,16 @@ def geo(S):
     S = _S0(S); g = Geo(); g.S = S; b = S.box; pz = S.pause_box; scr = S.screen; cx = scr.cx
     rh = _own(S, 'row_h') or S.pill_h                             # the level row's height: every plate of it
     seal = rh + 2 * round(rh * 0.2)                               # the seal stands a fifth of the row over each edge
-    gi = r05(rh / 7); gs = r05(gi * 2 / 3)                        # icon to number; seal to word, word to +n
-    ih = r05(rh * 0.7)                                            # an icon's height in a pill: the pill's inner height
-    lvl_w = _longest(S, 'run.hud.level', 'word'); plus_w = _longest(S, 'run.hud.levelups_waiting', 'plus')
+    gs = r05(r05(rh / 7) * 2 / 3)                                 # seal to word
+    if S.is_upright:
+        gi = r05(rh / 7); ih = r05(rh * 0.7)                      # P2C-46 (c), (e): 3 after the icon, the icon 14.5 (P2C-39 (b)'s count)
+    else:
+        gi = _up(rh / 4)                                          # P2C-46 (c): a quarter of the pill's height, to the half point
+        ih = r05(rh * (1 - 2 * _PILL_RIM))                        # P2C-46 (e): the icon as high as the pill's inside
+    lvl_w = _longest(S, 'run.hud.level', 'word')
     hp_w = _longest(S, 'run.hud.health', 'value')
     ol = r05(S.drawn(role(S, 'clock')) * _OUTLINE_EM)             # the outline's room round the clock's numerals
-    # on the upright phone the outline laps into the row's two gaps: the row has no room to hold it inside the box
+    # on the upright phone the clock's box is its letters: the outline stands in the 8 pt of air (P2C-23 (d))
     clock_w = _longest(S, 'run.hud.clock', 'clock') + (0 if S.is_upright else 2 * ol); ch = math.ceil(S.drawn(role(S, 'clock')) * 1.25)
     gold_w = _longest(S, 'run.hud.gold', 'value'); kills_w = _longest(S, 'run.hud.kills', 'value')
     left = b.x if S.is_touch else 20; top = b.y if S.is_touch else 12
@@ -207,28 +226,28 @@ def geo(S):
     g.xp = Box(left, top, (right if S.is_touch else scr.w - 20) - left, _own(S, 'xp_h'))
     if S.is_upright:
         ry = b.y + 22                                             # L2: the row y 82 to 103
-        fixed = seal + gs + lvl_w + gs + plus_w + hp_w + clock_w + ih + gi + gold_w
-        spare = (right - left) - fixed - 2 * 4
-        if spare < 5 * 3: raise LayoutError(f'HUD on {S.name}: the level row asks {fixed + 8:g} pt of {right - left:g} before its pads')
-        p = min(math.floor(spare / 5 * 2) / 2, r05(rh * 0.4)); val_w = gold_w
+        # P2C-39 (a): a word or a number keeps 0.4 of the row from its plate's end, to the half point under (8); an icon 6
+        p = math.floor(rh * 0.4 * 2) / 2; pi = _ICON_AIR; val_w = gold_w
     else:
         ry = g.xp.y1 + 4 if S.is_touch else r05(pz.cy - seal / 2) - round(rh * 0.2)
-        p = r05(rh * 0.4); val_w = max(gold_w, kills_w)
-    g.row = (ry, rh); rcy = ry + rh / 2; g.pad = p; g.gi = gi; g.gs = gs; g.icon_h = ih; g.ol = ol
+        p = r05(rh * 0.4); pi = p; val_w = max(gold_w, kills_w)
+    g.row = (ry, rh); rcy = ry + rh / 2; g.pad = p; g.icon_pad = pi; g.gi = gi; g.gs = gs; g.icon_h = ih; g.ol = ol
     g.seal = Box(left, rcy - seal / 2, seal, seal)
-    g.level_in = Box(g.seal.x1 + gs, ry, lvl_w + gs + plus_w, rh)
+    g.level_in = Box(g.seal.x1 + gs, ry, lvl_w, rh)               # P2C-23 (b): the plate ends after `Level 99`
     g.plate = Box.ltrb(g.seal.cx, ry, g.level_in.x1 + p, ry + rh)
-    hw = _own(S, 'hp_w') or hp_w + 2 * p
-    if hw < hp_w + 2 * p: raise LayoutError(f'HUD on {S.name}: the health bar does not hold its longest value')
+    g.pill_w = pi + ih + gi + val_w + p                           # P2C-39 (c): the air at the pill's end; one width, the longest value's
+    hw = _own(S, 'hp_w')
+    if S.is_upright:                                              # P2C-23 (d), P2C-39 (b): what the row leaves, up to the painted 90
+        hw = min(hw, math.floor(((right - g.pill_w) - g.plate.x1 - clock_w - 2 * _CLOCK_AIR) * 2) / 2)
+    if hw < hp_w + 2 * p: raise LayoutError(f'HUD on {S.name}: the health bar ({hw:g}) does not hold its longest value ({hp_w + 2 * p:g})')
     g.health = Box(g.plate.x1, ry, hw, rh)                        # what is seen of the bar: its numerals stand in it
     g.health_track = Box.ltrb(g.plate.x1 - r05(rh / 2), ry, g.health.x1, ry + rh)          # hud 9: its left end under the plate
-    g.pill_w = p + ih + gi + val_w + p
     sl = slot_size(S); sg = r05(sl / 12); rg = r05(sl / 8)
     if S.is_upright:
         g.gold = Box(right - g.pill_w, ry, g.pill_w, rh)
         g.kills = Box(g.gold.x, ry + rh + 2, g.pill_w, rh)        # L2: y 105 to 126, under gold
-        between = (g.gold.x - g.health.x1 - clock_w) / 2          # the two gaps share what is left
-        if between < 4 - 0.01: raise LayoutError(f'HUD on {S.name}: the level row leaves {between:g} pt for a gap; 4 is the least')
+        between = (g.gold.x - g.health.x1 - clock_w) / 2          # the clock's air: 8 or more on each side
+        if between < _CLOCK_AIR - 0.01: raise LayoutError(f'HUD on {S.name}: the level row leaves {between:g} pt of air beside the clock; {_CLOCK_AIR} is the least')
         g.clock = Box(r05(g.health.x1 + between), r05(rcy - ch / 2), clock_w, ch)
         sy = ry + 35                                              # L2: y 117 and 144
         rows_y = (sy, ry + 62)
@@ -362,7 +381,8 @@ def rooms(S, st=None):
 # ------------------------------------------------------------------ small pieces
 def _t(S, box, words, what, **kw):
     kw.setdefault('kind', 'read'); r = role(S, what); tone = kw.pop('tone', None)
-    if r == 'small': kw['style'] = 'small_gold' if tone == 'gold' else 'small_bold'
+    if kw.get('style'): pass                                   # a style of the tool's, named by the caller
+    elif r == 'small': kw['style'] = 'small_gold' if tone == 'gold' else 'small_bold'
     elif tone and tone != 'plain': kw['tone'] = tone          # a number is cream as it stands: no 'plain' tone
     e = text(S, box, words, r, **kw); e['scales'] = False          # LR336: nothing in the HUD grows with Text size
     return e
@@ -373,12 +393,16 @@ def _clock_style():
     return 'hud_clock_outline' if 'hud_clock_outline' in STYLES else None
 
 
+def _count_style(): return 'hud_count_outline'
+
+
 def _chip(S, g, room, words, icon, tone=None, name='pill'):
-    """A dark pill as wide as its room, which holds the longest value: the icon at its left, the number at its right."""
-    p = g.pad; ih = g.icon_h
+    """A dark pill as wide as its room, which holds the longest value: the icon at its left, the number right after
+    it (P2C-39 (c): both numbers start at one x on every shape; the air stands at the pill's end)."""
+    p = g.pad; pi = g.icon_pad; ih = g.icon_h
     return [part(room, 'pill.dark', name=f'{name} plate', role='read'),
-            part(Box(room.x + p, r05(room.cy - ih / 2), ih, ih), icon, name=f'{name} icon'),
-            _t(S, Box.ltrb(room.x + p + ih + g.gi, room.y, room.x1 - p, room.y1), words, 'value', tone=tone, align='right', name=name)]
+            part(Box(room.x + pi, r05(room.cy - ih / 2), ih, ih), icon, name=f'{name} icon'),
+            _t(S, Box.ltrb(room.x + pi + ih + g.gi, room.y, room.x1 - p, room.y1), words, 'value', tone=tone, align='left', name=name)]
 
 
 def _pips(S, slot, rank):
@@ -424,7 +448,10 @@ def health_plate(S, st=None, x=None, y=None, width=None, g=None, _lap=0):
     # hud 9: where the bar's left end lies under the level plate, zero is the plate's visible edge
     out.append(w.bar(S, track, (_lap + share * b.w) / track.w if share else 0.0, track='bar.health.track', fill='bar.fill.red', name='health bar'))
     hw = F(DASH, 'health: not modelled (R9)') if dash else K('run.hud.health', hp=num(st['hp']), max_hp=num(st['max_hp']))
-    out.append(_t(S, b.inset(g.pad, 0), hw, 'value', name='health'))
+    # P2C-58 (3:55 AM, Dec 1): the numerals outlined, in the tool's cream outlined style, on all four shapes. Why: on
+    # the painted red of P2C-47 (f) (#e00c08) plain cream numerals read 4.22 to 1 at `small` Bold on the phones, under
+    # the floor's 4.5. The outline (0.06 em outside the letter) stands in the air at the bar's ends, as the clock's does.
+    out.append(_t(S, b.inset(g.pad, 0), hw, 'value', style=_clock_style(), name='health'))
     return out
 
 
@@ -602,20 +629,20 @@ def hud(S, st=None):
         ov.append(w.bar(S, g.xp, st['xp'], track='bar.xp.track', fill='bar.fill.cyan', name='experience bar'))
         # health first: its left end lies under the level plate (hud 9)
         ov += health_plate(S, st, g=g, _lap=g.health.x - g.health_track.x)
-        # level: the plate under the seal's right half, the word, +n directly after it (R2)
+        # level: the plate under the seal's right half, the word; the count of level-ups waiting on the seal (P2C-23 (b))
         ov.append(part(g.plate, 'pill.dark', name='level plate', role='read'))
         ov.append(part(g.seal, 'seal', name='level seal'))
-        # STAND-IN 3: on the iPad and the computer the numeral is ruled `value` and the word `small` (P2-15); one keyed
-        # line carries one size, so the whole line is `small` until the tool or the text file gives a way.
+        # P2C-46 (a), (b): one keyed line in one size: `small` Bold on the phones, `body` Bold on the iPad and the computer
         lv = F(DASH, 'level: not modelled (R9)') if st['level'] is None else K('run.hud.level', run_level=st['level'])
         n = int(st['levelups_waiting'] or 0); li = g.level_in
         ov.append(_t(S, li, lv, 'word', align='left', name='level'))
         if n:
-            px = li.x + _up(width_of(S, lv, role(S, 'word'), _style(S, 'word'))) + g.gs
-            ov.append(_t(S, Box.ltrb(px, li.y, max(li.x1, px), li.y1), K('run.hud.levelups_waiting', n=n), 'plus', tone='gold',
-                         align='left', name='level-ups waiting'))
+            # on the seal's face, centred, `fine` Bold, gold, outlined: the tool's style `hud_count_outline`
+            # (P2C-23 (b), P2C-46 (f); STAND-IN 6 cured). The plain wax seal is the kit's as it stands.
+            ov.append(_t(S, g.seal, K('run.hud.levelups_waiting', n=n), 'plus', style=_count_style(),
+                         name='level-ups waiting'))
         if 'clock' not in hid:
-            # bare, outlined numerals (P2-15, hud 3): the size is `head`, the face the tool's `hud_clock_outline`
+            # bare, outlined numerals (P2-15, hud 3): `head`, on the upright phone `name_l` (P2C-23 (c)); the tool's face
             ov.append(_t(S, g.clock, K('run.hud.clock', clock=st['clock']), 'clock', style=_clock_style(), name='clock'))
             if g.sparks:
                 ov.append(part(g.sparks[0], 'timer.flourish', name='clock flourish left'))

@@ -98,7 +98,10 @@ def part_b(quick, log):
     for t in HARD:
         for s in ('item_name', 'small', 'button_on_gold'):
             for w in (5, 40, 75): cases.append(dict(text=t, style=s, size=13, width=w, key='(made up)'))
-    out = dict(widths=[], wraps_plan=0, wraps_hard=0, wrap_diffs=[], line=[], line_hard=[], per_dsf={})
+    out = dict(widths=[], wraps_plan=0, wraps_hard=0, wrap_diffs=[], line=[], line_hard=[], per_dsf={}, forced=0)
+    for c in cases:          # RULINGS-G2 P2C-61 (g): the browser is given the words as the tool gives them (measure.broken, how None): a separator dot at a line's end or start is a forced line end
+        if c['width'] is not None:
+            c['raw'] = c['text']; c['text'] = measure.broken(c['raw'], c['style'], c['size'], c['width'], None)[0]; out['forced'] += '\n' in c['text']
     for dsf in (3, 2, 1):
         sub = cases if dsf == 3 else cases[:n_one:7]
         res, ver, fonts = chromium.draw(sub, dsf); out['chromium'] = ver; out['fonts'] = fonts
@@ -109,10 +112,10 @@ def part_b(quick, log):
                 if d > worst[0]: worst = (d, c, r['w'], mine)
                 if dsf == 3: out['widths'].append((d, c, r['w'], mine))
             elif dsf == 3:
-                mine = measure.wrap(c['text'], c['style'], c['size'], c['width']); theirs = [re.sub(' +', ' ', l[0].strip()) for l in r['lines']]
+                mine = measure.wrap(c['raw'], c['style'], c['size'], c['width']); theirs = [re.sub(' +', ' ', l[0].replace('\n', '').strip()) for l in r['lines']]
                 hard = c['key'] == '(made up)'; out['wraps_hard' if hard else 'wraps_plan'] += 1
                 if mine != theirs: out['wrap_diffs'].append((c, mine, theirs)); continue
-                for l, ml, w in zip(r['lines'], mine, measure.line_widths(c['text'], c['style'], c['size'], c['width'])):
+                for l, ml, w in zip(r['lines'], mine, measure.line_widths(c['raw'], c['style'], c['size'], c['width'])):
                     out['line_hard' if hard else 'line'].append((abs(l[1] - w), ml, c['style'], c['size'], l[1], w))
         out['per_dsf'][dsf] = (len([c for c in sub if c['width'] is None]), worst)
         log(f'part B at {dsf} px per pt: {len(sub)} cases drawn')

@@ -42,7 +42,9 @@ def page(cases):
         s = f"font-family:F_{st['font']};font-weight:{st['weight']};font-size:{c['size']}px;letter-spacing:{st.get('tracking_em', 0)}em;"
         t = html.escape(str(c['text']))
         if c.get('width') is None: body += f'<div class="one"><span data-i="{i}" style="{s}">{t}</span></div>\n'
-        else: body += f'<div class="ml" data-i="{i}" data-ml="1" style="{s}width:{c["width"]}px">{t}</div>\n'
+        else:          # a line feed in the words is a forced line end (measure.broken): drawn with white-space pre-line, which breaks as <br> does
+            pre = 'white-space:pre-line;' if '\n' in str(c['text']) else ''
+            body += f'<div class="ml" data-i="{i}" data-ml="1" style="{s}{pre}width:{c["width"]}px">{t}</div>\n'
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>'
 
 

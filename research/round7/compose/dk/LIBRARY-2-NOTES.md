@@ -324,3 +324,139 @@ Findings (MEASURED by me unless said):
 
 STAND-INS (K): the counter pill and the section pill on `pill.dark`; the kind pill on the iron badge; a spent
 tool on `button.small` in iron, disabled; the choice card's frame for the painted bevel; a tile's selected and locked marks.
+
+## The Part 2 stamp and its first corrections (Dec 1, 2:20 AM MT)
+
+What is live is in `dk/README.md`, sections 0b and "The first corrections of Part 2". PROPOSALS of mine in it,
+each for the lead to rule:
+
+- The price group on a button: the gap from word to coin 0.30 of the word's size, the coin 0.95 high, coin to
+  figure 0.20 (`PRICE_GAP`, `PRICE_COIN`, `PRICE_AIR`). Why: read off `store 8` by eye; no figure is ruled.
+- The Buy prompt's price is `w.price_pill` (no plus sign). Why: a price must not read as gold won.
+- The note's colours (`NOTE_INK`), the lined well's (`WELL_INK`), the war chest pill's (`WAR_PILL`), the flat
+  notice plate's (`NOTICE_FLAT`, cut corners 4 pt): drawn by code until the kit paints them (K).
+- A hint in an empty text box: `small` cream at `body` size. Why: it must read; the box is empty.
+- A node's mark under its number is asked for by name (`under='tick'|'padlock'`), 0.27 of the seal.
+- A named prompt width is where the prompt starts: it widens where its words do not hold the height. MEASURED by
+  me: the Buy prompt on the sideways phone at 125% needs 361.5 pt of height at 470 wide and the box gives 357.
+- `cancel_kind=` on a prompt, for Delete's first step.
+- `chrome.header(lap=True)` is asked for by the screen (the five upright views of `store 2`).
+- A notice takes one line more at 125% and 150% on every shape, not on the two phones only (P2C-31). MEASURED by
+  my count (2:18 AM MT): the chest's lesson on the iPad at 150% needs three lines in 333 pt.
+- A picture as a notice's lead gives way to one line's height before a line is added (P2C-31 names no size).
+- `w.equip_w` is the word at the plate's full word size: 157, 147, 195, 274 (P2C-29 says about 148 on the
+  upright phone; the least plate that holds the word at its smallest step is 120, 120, 148, 204).
+- `w.line2`: a word space of 0.25 of the smaller size between two parts.
+- The notice plate's skin left out is `lesson` (as built before P2C-4), so a passing notice must say
+  `skin='notice'`. Why: no module in use stops at the stamp; the end read checks every notice's skin.
+
+Changed calls that were in use: the banner's heights (S3); the foot bar's height (64, 60, 88, 113); the turn
+arrows at `S.tool_h`; `w.equip_w`; `S.notice_w` on the sideways phone and the computer; the gold block's war
+line over the block; a tile's name cream (tiles version 9); notices and buttons laid for the widest fill;
+`w.Scroll`'s clip; button groups by dim layer; `w.head_fit`'s 3 lines; a warn prompt's gold Cancel.
+
+Not lifted in this stamp (one screen each today): the stat plates and damage rows (Results); a one-line row plate
+(Upgrades); the World map's header; `second2` variants (Title); a chip on two lines and a read gold plate
+(Codex); a fact row's value of two words and the narrow wide cell (Saves); the worn mount's tick badge (Loadout).
+
+## The third stamp: the writers' asks after the second, and P2C-42 (Dec 1, about 3:15 AM MT)
+
+P2C-42 (the lead, 2:47 AM MT) rules the PROPOSALS above: they stand as built. One change: the hint of an empty
+text box is the dim ink (`small_dim`) at `body` size. MEASURED by me: `#d9d0bd` on the box's floor `#0d0b09` is
+12.8 to 1 (cream 16.7).
+
+New PROPOSALS of mine, for the lead to rule:
+
+- `drop_seal=True` on `chrome.header` is asked for by the screen. Why: the Codex probes the header's least width
+  by the row a title takes, so a seal that gave way by itself took the Codex's seal away (MEASURED by my count:
+  27 of 108 layouts of `codex_bestiary` changed, the sideways phone's).
+- Every header that shows a wallet should give `coins_most=True`. Why: nothing under it then moves when the gold
+  grows. Not forced in this stamp: it would change headers in use.
+- A lined row keeps the rule's least gap itself (half of `S.gap` over and under its own box), and a tapped lined
+  row is the rule's least tapped row and `S.gap` high: 60, 60, 62, 84. Why: two lined rows that are whole-row
+  controls touched (MEASURED by the Saves writer's render, 2:59 AM MT: gap 0 of 8). The other way out is the
+  lead's: a rule that lets the rows of one lined well touch. The library does not decide that.
+- The mark under a node's number is gold, dark ink on the current seal (as painted on UI71: STATED by the Land
+  view writer). The colours are the treatments `gold_plain` and `ink` of `styles.json`.
+- A badge with an icon alone is as wide as the icon and `S.pad_s` at each side, never under its height.
+
+Changed calls that were in use: a title on a row of its own stands between the plate's corner rivets (a lower
+step where it did not hold there); a header whose title's key has a blank is laid for the widest fill; a lined
+row cut with `lined=True` is higher where it is tapped; the hint's colour; the ring check of a list.
+
+Not built, and whose it is: a dead button's price and word are under 3 to 1 (MEASURED by the Upgrades writer,
+2:47 AM MT: 2.75 and 2.72): the compose tool draws a dead part's children inside the grey; its builder is told
+by the writer. `plate.stat` does not hold at the results' block size as registered (three-slice by height; at
+217 by 151 pt its corner is 25.7 pt and its rim 14.5): the lead has the measure. A lead wider than high and a
+trailing part on a notice (`lead_h=`, `trail=`, the Lessons writer, 3:04 AM MT): the next stamp.
+
+## The fourth stamp: P2C-45 (j) and the writers' asks after the third (Dec 1, 4:05 AM MT)
+
+What was asked, by whom, and what was built. MEASURED lines are by my own tests on the four shapes at the
+three Text sizes (`section_head`, `notice`, `button_w`, `header`), and by the count over every module.
+
+- The lead, 3:11 AM MT, P2C-45 (j): `section_head` gains two forms. Built: `form='lead'` and `form='side'`,
+  `w.section_head_h(S, form)`, `w.section_head_w(S, heads)`. PROPOSAL: the names. PROPOSAL: the lead form's
+  row is one line of `section` and `S.pad_s / 2` of air, not `strip_h(S)` (MEASURED by me on `UI73-3_m1 take 2`,
+  934 px wide: from the frame's top to the tiles about 50 px, 21 pt; `strip_h` is 32). PROPOSAL: after a side
+  head the content starts `S.pad` on. `plate.row` holds at a group's size: STATED `parts/parts.json`, kind
+  `frame`, nine-slice, `slice_pt` 8.5.
+- Lessons, 3:04 AM MT: a lead wider than high and a part after the words on the notice plate. Built:
+  `lead_h=`, `trail=`, `trail_w=`, `trail_h=` on `w.notice`, `notice_h`, `notice_in`, `notice_w`; `w.part_size`.
+  PROPOSAL: on one line with no lead the words and the trail are one centred group; with a lead the group
+  starts at the lead.
+- Ending, 3:12 AM MT: (1) a locked plate counts its padlock. Built in `button_w`, `button_holds` (`state=`)
+  and in `w.button`'s own step where the padlock holds; where only the word holds: drawn as before with a WARN
+  (a MISS there broke the Main menu's doors, which hang the lock on the plate's top edge: MEASURED by my count,
+  36 misses, taken back). `w.button(padlock=False)` says so in the call. (2) the plain sheet ground. Built: `w.backdrop(S, plain=True)`. PROPOSAL: the
+  colour `#150f0f` (MEASURED by me on the two boards: `UI47-1` `#150f0f`, `UI55-1_c` `#29282d`).
+- Codex, 3:28 AM MT: at the least width the header's title lay on the plate's two right rivets. Built: at an
+  end with no control the title's room ends at the rivets (`w.plate_ends('header.plate', h, whole=True)`, 0.31
+  of the height), on the plate with the title on its middle line (sideways phone, iPad, computer); the upright
+  phone's plate with the seal over it is left as it was (a first build moved the World map's title from 28 to
+  24 there with no measure behind it: taken back; UNKNOWN). The Codex's own cure (`screens/_codex.py` `RIVET_CLEAR` 0.32) still holds and may go at the
+  end read.
+- Evolve, 3:35 AM MT: a name for P2C-49 (b)'s ceiling. Built: `S.evolve_choice_art` (128, 96, 136, 192).
+- Boss, 3:41 AM MT, P2C-51 (b): the got-away plate follows its words. Built: `follow=True` on `w.notice`,
+  `notice_w`, `notice_h`, `notice_in`; `follow=<a width>` on `w.notice` lays the words' own box for the widest
+  fill (the writer's ask, as its `name_plate()` does). MEASURED by my test, Fox Plunder-Rider's line: upright
+  phone 150% 345 by 41 pt (the widest fill 361 by 70); sideways phone 100% 239 by 31.5 (364 by 31.5).
+- The compose tool builder, 3:38 AM MT: `"break"` is live. Built: `break` in `el.KEYS`; `w.notice` sets
+  `"break": "sentence"` on a sentence of two lines or more. PROPOSAL: the cut of the words' box by width (the
+  stand-in for the key) stays for now, so no picture moves; it goes at the end read. `"hl"` stays with
+  `screens/found_banner.py`, which plans the extra line.
+- Store, 3:33 AM MT, and Upgrades, 2:47 AM MT: a dead priced plate's word and figure under 3.0 to 1. Not the
+  library's: the compose tool's `"as_label"` on a child, asked of the lead by its builder at 3:13 AM MT. When
+  it is live `w.button(price=)` marks the two children and `el.KEYS` takes the key.
+
+## The fifth stamp: P2C-57, P2C-56 (b), P2C-60 (e), P2C-62 (b), P2C-64 (d) and the writers' asks after the fourth
+
+- The lead, after 4:07 AM MT, P2C-57: one drawing of the rank marks in a slot. Built: `w.slot(rank=)` and
+  `w.slot_ranks()`, the arithmetic of `dk/hud.py` `_pips` (MEASURED by my test: the same boxes and states on
+  every shape, Text size, slot size and rank). `w.build_strip` uses it in both forms. PROPOSAL: the plain strip
+  (the small slots, `of=5`) takes the marks inside its slots too, so its cells lose the row of pips under them;
+  one sign everywhere is the ruling's point. Asked of the HUD writer: call `w.slot(rank=)` in place of `_pips`
+  (its file; I do not edit it). Told: Level up, Pause, Title (the Resume panel draws the held ranks only in its
+  tiles, by its own code: `w.slot_ranks(S, tile_box, rank)` is the same drawing for a tile).
+- The lead, P2C-56 (b), and the Level up writer, 4:14 AM MT: the foot lines follow the card's lines. Built in
+  `w.card_foot(align=)`; the card passes its form's. PROPOSAL: two foot items that stand side by side on one
+  line stay side by side on the phones (the first on the edge, the second after the hairline); it costs no
+  height. PROPOSAL: set left, point 41 is kept by cutting the words' box to the paired lines' width (the tool
+  pairs only a centred paragraph); a key on the element would be cleaner and can replace it at the end read.
+  The first build centred the words' box on the drawn words and the lint read 25, 34 and 9 LOOK lines on the
+  Level up (the longest value in a box sized for a shorter one); the words are now a centred paragraph in the
+  whole room and the lint reads none (MEASURED by me, `make.py level_up --no-render` in my private copy).
+  P2C-56 (c) is the Level up writer's (`screens/level_up.py` line 312).
+- Results, 4:15 AM MT: `buttons_widths()` counted every plate of a row at the taller plate's height. Built: a
+  row of more than two is counted at each kind's own height (P2-6); a pair as before. `Actions.own()` in
+  `screens/victory.py` may go; the library's form gives the widths, the step is `w.buttons_step(...).i`.
+- Chest, 4:13 AM MT, P2C-60 (e): `w.note(role='small')`, `w.note_h(role=)`, `w.note_w(most=)`. Built.
+- Saves, after 4:17 AM MT, P2C-64 (d): `"break": "sentence"` on `chrome.prompt`'s body lines and on `w.note`'s
+  words. Built (`w.L(brk=)`); the bare note hugs the lines the break gives, where its box still gives it.
+- The lead, P2C-62 (b): the lettering by its width. Built: `w.mark_size`, `w.lettering_h(w=, width=)`; a box
+  cut the old way keeps the old word with a WARN (a stop there would have stopped the Title, the Main menu and
+  the Ending until their writers pass the two arguments). Told: Title, Ending.
+- Title, 4:14 AM MT: a panel's head keeps no room for the Close X (its `head_step` in
+  `screens/resume_panel.py` is the STAND-IN). Not built in this stamp: the head's room must give way only where
+  the word's line meets the X's box, and `w.head_h` and the panel must then agree on it. For the end read.
+- Still waiting on the compose tool's `"as_label"` (Store 3:33 AM MT, Upgrades 2:47 AM MT).

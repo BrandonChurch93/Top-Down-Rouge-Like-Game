@@ -175,9 +175,13 @@ def _breaks(t):
     return out
 
 
-def _wrap(t, st, size, width_pt):
-    """-> [(line, width in pt)] for cleaned text t."""
-    if not t: return [('', 0.0)]
+def _wrap(t, st, size, width_pt): return [(l, w) for l, w, _e in _wrap_ends(t, st, size, width_pt)]
+
+
+def _wrap_ends(t, st, size, width_pt):
+    """-> [(line, width in pt, the index in t where the next line starts)] for cleaned text t. The breaker alone:
+    what the browser does with these words and no help (proved against Chromium by dk/tests/test_measure.py)."""
+    if not t: return [('', 0.0, 0)]
     out = []; start = 0; stops = _breaks(t) + [len(t)]
     while start < len(t):
         best = None
@@ -186,11 +190,13 @@ def _wrap(t, st, size, width_pt):
             ln = t[start:e].rstrip(' '); w = _w(ln, st, size, space_after=len(ln) < e - start)
             if best is None or not _over(w, width_pt): best = (e, ln, w)     # one word wider than the line stays whole and overflows
             if _over(w, width_pt): break
-        out.append((best[1], best[2])); start = best[0]
+        out.append((best[1], best[2], best[0])); start = best[0]
     return out
 
 
 NBSP = '\u00a0'
+_DOTS = '\u2022\u00b7'; _SP = ' \u00a0'
+_DOT = re.compile('([ \u00a0][\u2022\u00b7][ \u00a0])')          # the separator dot (P2C-50 (f), P2C-61 (g)): a bullet or a middle dot with a space or a no-break space each side
 
 
 def _glue(t, st, size, width_pt):
@@ -211,6 +217,29 @@ def _glue(t, st, size, width_pt):
     return glued if not _over(_w(glued[j + 1:], st, size), width_pt) else t
 
 
+def _lay(t, st, size, width_pt, pair_last=False):
+    """The lines of cleaned text t as the game draws them: the breaker's, and RULINGS-G2 P2C-61 (g) on top of it: a
+    line never begins or ends with the separator dot; where the wrap falls at it the dot is not drawn. The dot, with
+    the space or no-break space on each side of it, gives way to a forced line end (U+000A), and the words after it
+    are laid again from a new line. A dot that starts or ends the whole text is no separator and is left alone;
+    words on one line are never touched. pair_last: G2R-13 point 41 on each run of lines between forced ends.
+    -> (the words for the browser, [(line, width pt)]); a line keeps the no-break spaces of the words."""
+    rows = []; rest = t
+    while True:
+        g = _glue(rest, st, size, width_pt) if pair_last else rest; cut = None
+        if _DOT.search(rest):
+            if pair_last:          # words with a dot that hold one line are left as they are: the glue's no-break space is kerned a little otherwise than a space, and at the room's edge it could push the dot to a new line
+                one = _wrap(rest, st, size, width_pt)
+                if len(one) == 1 and not _over(one[0][1], width_pt): rows.append(rest); break
+            for _l, _w_, e in _wrap_ends(g, st, size, width_pt)[:-1]:
+                if g[e - 1] != ' ': continue                    # the line ends after a hyphen or a dash, not at a space
+                if e - 3 > 0 and g[e - 2] in _DOTS and g[e - 3] in _SP: cut = (e - 3, e); break                   # the line would end with the dot
+                if e + 2 < len(g) and g[e] in _DOTS and g[e + 1] in _SP and e - 1 > 0: cut = (e - 1, e + 2); break      # the next line would begin with it
+        if cut is None: rows.append(g); break
+        head = rest[:cut[0]]; rows.append(_glue(head, st, size, width_pt) if pair_last else head); rest = rest[cut[1]:]
+    return '\n'.join(rows), [lw for r in rows for lw in _wrap(r, st, size, width_pt)]
+
+
 def glue_last(text, style, size, width_pt, weight=None, tracking_em=None):
     """G2R-13 point 41 (no last word alone on the last line of a centred paragraph): the words to give the browser.
     A no-break space (U+00A0) stands in place of the last space where the last two words fit the room together."""
@@ -226,7 +255,9 @@ def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
        line each (then the breaker's lines stand: wrap()); else a dict:
        lines   [first line, second line]
        glued   ONE string for the browser: a no-break space (U+00A0) for every space but the one at the break, so
-               the browser can break nowhere else (as glue_last does for point 41). wrap(glued, ...) gives `lines`
+               the browser can break nowhere else (as glue_last does for point 41). wrap(glued, ...) gives `lines`.
+               Where a separator dot follows the sentence end (P2C-61 (g)) the break is a line feed (U+000A) and
+               the dot is left out of `lines` and of `glued`
        widths  [width of each line, pt]: the wider of the line drawn plain and drawn with the glue
        room    the narrowest whole pt of room that holds both lines
        by_width  True where the plain words, with no glue, break at that sentence end in a box `room` wide (with
@@ -234,30 +265,74 @@ def sentence_break(text, style, size, width_pt, weight=None, tracking_em=None):
                no key and no glue. False where no width does it (a short first sentence: the browser pulls words
                of the second up beside it); then only `glued` gives the break"""
     t = _clean(text); st = _style(style, weight, tracking_em)
-    if len(_wrap(t, st, size, width_pt)) != 2: return None
+    if len(_lay(t, st, size, width_pt)[1]) != 2: return None
     best = None
     for m in re.finditer(r'[.?!]["\u201d\u2019)]?(?= )', t):
         a, b = t[:m.end()], t[m.end() + 1:]
         if not b: continue
         ga, gb = a.replace(' ', NBSP), b.replace(' ', NBSP); g = ga + ' ' + gb
+        if len(b) > 2 and b[0] in _DOTS and b[1] in _SP: b = b[2:]; gb = gb[2:]          # P2C-61 (g): a separator dot after the sentence end is not drawn at the break (_lay makes it a forced line end)
         # the widths as drawn with the glue (the typeface kerns a no-break space a little otherwise than a space), and plain: both must hold
         wa = max(width(ga, style, size, weight, tracking_em), width(a, style, size, weight, tracking_em))
         wb = max(width(gb, style, size, weight, tracking_em), width(b, style, size, weight, tracking_em))
         if _over(wa, width_pt) or _over(wb, width_pt): continue
-        got = [l.replace(NBSP, ' ') for l, _ in _wrap(g, st, size, width_pt)]
+        g, got = _lay(g, st, size, width_pt); got = [l.replace(NBSP, ' ') for l, _ in got]
         if got != [a, b]: continue          # a hyphen in the second part lets the browser pull a piece of it up: not this end
         if best is None or abs(wa - wb) < abs(best[2] - best[3]): best = (a, b, wa, wb, g)
     if best is None: return None
     a, b, wa, wb, g = best; room = math.ceil(max(wa, wb))
     if not _over(max(wa, wb), room - 1): room -= 1
-    plain = [l for l, _ in _wrap(t, st, size, room)] == [a, b] and [l.replace(NBSP, ' ') for l, _ in _wrap(_glue(t, st, size, room), st, size, room)] == [a, b]
+    plain = [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room)[1]] == [a, b] and [l.replace(NBSP, ' ') for l, _ in _lay(t, st, size, room, True)[1]] == [a, b]
     return dict(lines=[a, b], glued=g, widths=[wa, wb], room=room, by_width=plain)
 
 
+def broken(text, style, size, width_pt, how, hl=None, weight=None, tracking_em=None, pair_last=False):
+    """A text element's "break" key, one place for the tool and the lint (so they agree by construction).
+    how 'sentence' (P2-57): sentence_break(); where it gives None the breaker's lines stand.
+    how 'hl' (P2C-31, asked by the lessons writer, 2:07 AM MT, Dec 1, 2026): a forced line end before the element's
+        `hl` words where they end the text (the found line: the sentence, then the weapon's name alone on the last
+        line). The words before it break by the breaker (with point 41's pairing where pair_last); the `hl` words
+        break by the breaker too if they are wider than the room. Where no `hl` word ends the text: the breaker's.
+    how 'dot' (RULINGS-G2 P2C-50 (f); the name agreed with the compose tool builder, 3:55 AM MT, Dec 1, 2026): a line
+        ends at the separator dot and the dot is not drawn there. The dot is U+2022 or U+00B7 with one space or
+        no-break space each side. Where the whole text holds one line of the room it is left untouched, dot and all. Else the parts
+        between dots are set like words: a line takes each next part, with its dot, while the line still holds the
+        room; where the next part does not hold, the dot and its two spaces give way to a forced line end. A part
+        wider than the room breaks by the breaker (with point 41's pairing where pair_last). No dot: the breaker's.
+    how None, or any other word: the breaker's lines.
+    In every case RULINGS-G2 P2C-61 (g) holds, for every string: a line never begins or ends with the separator dot;
+        where the wrap falls at it the dot, with the space each side of it, gives way to a forced line end (_lay).
+        So the tool calls this for every text that may wrap, with how=None where the layout names no "break".
+    -> (the words for the browser, [(line, width pt)]). In the words a no-break space (U+00A0) is glue and a line
+       feed (U+000A) is a forced line end: the tool writes it as <br>."""
+    t = _clean(text); st = _style(style, weight, tracking_em); kw = dict(weight=weight, tracking_em=tracking_em)
+    plain = lambda r: (r[0], [(l.replace(NBSP, ' '), w) for l, w in r[1]])
+    if how == 'sentence':
+        sb = sentence_break(t, style, size, width_pt, **kw)
+        if sb: return plain(_lay(sb['glued'], st, size, width_pt))
+    elif how == 'hl':
+        tail = next((h for h in sorted((_clean(str(x)) for x in (hl or [])), key=len, reverse=True) if h and t.endswith(' ' + h)), None)
+        if tail:
+            a = plain(_lay(t[:-len(tail) - 1], st, size, width_pt, pair_last)); b = plain(_lay(tail, st, size, width_pt))
+            return a[0] + '\n' + b[0], a[1] + b[1]
+    elif how == 'dot':
+        bits = _DOT.split(t)                       # part, dot, part, dot, part
+        one = _wrap(t, st, size, width_pt)
+        if len(bits) > 1 and (len(one) > 1 or _over(one[0][1], width_pt)):
+            rows = [bits[0]]
+            for sep, part in zip(bits[1::2], bits[2::2]):
+                cand = rows[-1] + sep + part; cw = _wrap(cand, st, size, width_pt)
+                if len(cw) == 1 and not _over(cw[0][1], width_pt): rows[-1] = cand
+                else: rows.append(part)
+            rows = [_glue(r, st, size, width_pt) if pair_last else r for r in rows]
+            return '\n'.join(rows), [(l.replace(NBSP, ' '), w) for r in rows for l, w in _wrap(r, st, size, width_pt)]
+    return plain(_lay(t, st, size, width_pt, pair_last))
+
+
 def _wrapped(text, style, size, width_pt, weight, tracking_em, pair_last):
-    t = _clean(text); st = _style(style, weight, tracking_em)
-    if pair_last: return [(l.replace(NBSP, ' '), w) for l, w in _wrap(_glue(t, st, size, width_pt), st, size, width_pt)]
-    return _wrap(t, st, size, width_pt)
+    t = _clean(text); st = _style(style, weight, tracking_em)          # P2C-61 (g) is in _lay: every public measure gives the lines the game draws
+    if pair_last: return [(l.replace(NBSP, ' '), w) for l, w in _lay(t, st, size, width_pt, True)[1]]
+    return _lay(t, st, size, width_pt)[1]
 
 
 def wrap(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False):
@@ -332,6 +407,10 @@ def style_for(text, size, raw=None, key=None):
     `tab_selected` (`tab_unselected` sets the same widths)."""
     raw = text if raw is None else raw
     if is_tab_key(key): return 'tab_selected'       # a tab's label is a tab's style whatever size the set gives (G2R-13 correction 13); never `small`
+    if key is not None:
+        try: from dk import strings as _s
+        except ImportError: import strings as _s
+        if key in _s.TX6_STYLES: return _s.TX6_STYLES[key]          # a key whose room was read from a layout (TX6, P2C-61 (e)): the style of that box
     if size < 12: return 'small'
     letters = [c for c in text if c.isalpha()]
     if letters and all(c.isupper() for c in letters): return 'button_on_gold'        # capitals: a title, a button, a tab
@@ -401,6 +480,10 @@ def widest_fill(key, style, size=16, ruled=True):
     r = strings.get(key)
     if r['kind'] != 'text': return r['text'], []
     ph = strings.placeholders(); over = {}; notes = []
+    kl = strings.key_longest(key) if hasattr(strings, 'key_longest') else None
+    if kl:          # P2C-24: the key's own longest values, where a rule or a measure bounds them; of several cases the widest in this style
+        best = max(kl['cases'], key=lambda c: width(strings.longest(key, **c), style, size))
+        return strings.longest(key, **best), notes
     caps = 'in capitals' in r['fills'] and not any(q.endswith('_caps') for q in strings.used(key))
     for p in strings.used(key):
         base = p[:-5] if p.endswith('_caps') else p
@@ -585,6 +668,13 @@ def fit_all(out_path=None, quiet=False):
         if r.get('pending'): ruled.append((k, r['pending'], f'`{r["file_text"]}` (line {r["line"]})', f'`{r["text"]}`'))
         for p_ in strings.used(k) if r['kind'] == 'text' else ():
             for d_ in pend_ph.get(p_, ()): ruled.append((k, d_['ruling'], f'`{{{p_}}}` ' + (f'at its longest is `{d_["was"]}` (the placeholder table)' if d_['was'] else 'is not in the placeholder table'), f'`{{{p_}}}` at its longest is `{d_["now"]}`'))
+        kl_ = strings.key_longest(k) if not r.get('own') else None
+        if kl_ and not kl_['landed']:          # P2C-24
+            strings.set_pending(False)
+            try: was_ = f'longest by the placeholder table: `{strings.longest(k)}`'
+            except strings.Unfilled: was_ = 'a blank of it is not in the placeholder table'          # a new key with a new blank (P2C-43)
+            finally: strings.set_pending(True)
+            ruled.append((k, kl_['ruling'], was_, f'its own longest: `{strings.longest(k)}`' + (f' (the widest of {len(kl_["cases"])} cases read from the plan)' if len(kl_['cases']) > 1 else '')))
         t = text_over or (r['text'] if r.get('own') else strings.longest(k))       # a new key of strings is filled as any other (its blanks at their longest)
         tabkey = is_tab_key(k)
         if k in uses:      # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
@@ -593,11 +683,11 @@ def fit_all(out_path=None, quiet=False):
             for f2, e2 in uses[k]:
                 if e2.get('size') is not None and abs(e2['size'] - size) > 0.01: size_diff.append((k, f2, e2.get('name', ''), e2['size'], size))
         else:
-            st = 'tab_selected' if tabkey else style_for(t, size, text_over or (r['text'] if r['kind'] == 'text' else None)); src = None; grows = scales(st)
+            st = 'tab_selected' if tabkey else style_for(t, size, text_over or (r['text'] if r['kind'] == 'text' else None), key=k); src = None; grows = scales(st)
         if not (text_over or r.get('own')):
             t, wider = widest_fill(k, st, size)
             for x in wider: wider_names.setdefault(x, []).append(k)
-            if src is None and not tabkey: st = style_for(t, size, r['text'] if r['kind'] == 'text' else None); grows = scales(st)
+            if src is None and not tabkey: st = style_for(t, size, r['text'] if r['kind'] == 'text' else None, key=k); grows = scales(st)
         hud = k.startswith(_HUD) and not re.search(r'[.?]$', r['text'])
         if hud and src is None: grows = False
         other = 'small' if _style(st)['font'] == 'display' else ('button_on_gold' if t.upper() == t else 'item_name')
@@ -791,6 +881,16 @@ def _tab_words(el, strings):
     except Exception: return None
 
 
+def _long_hl(template, words, long_words, hl):
+    """The `hl` words of a "break": "hl" element when its blanks hold their longest values: a layout names the value
+    it draws (`"hl": ["Pyre Nova"]`), and the longest fill ends with another. Where the key ends with a blank and the
+    drawn words end with an `hl` word, the tail of the longest fill after the key's last fixed words stands for it."""
+    m = re.search(r'([^{}]*)\{\w+\}$', template or ''); lit = _clean(m.group(1)) if m else ''
+    if not lit or not any(_clean(words).endswith(' ' + _clean(str(h))) for h in (hl or [])): return hl
+    lw = _clean(long_words); i = lw.rfind(lit)
+    return [lw[i + len(lit):].strip()] if i >= 0 and lw[i + len(lit):].strip() else hl
+
+
 def fit_layout(path, text_scales=None, longest=False, quiet=False):
     """The layout lint (RULINGS-3 T1; asked by the lead, 2:23 AM MT, Nov 30, 2026). Every text element of one layout
     file is measured in its own box at Text size 100%, 125% and 150%, the way compose.py lays it:
@@ -821,7 +921,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         if el.get('role') == 'tab' and 'part' in el and 'size' in el and 'box' in el: tabs.append((el, who, ' > '.join(trail)))
         for c in el.get('children', []) or []: walk(c, trail + [str(nm)])
     for e in L.get('elements', []): walk(e, [])
-    def judge(el, who, words, s, what):
+    def judge(el, who, words, s, what, hl=None):
         st = el['style']; x, y, w, h = el['box']; role = el.get('role')
         pad = el.get('pad', inset if (role in _PAD_ROLES and 'part' in el) else (h if role == 'stepper' else 0))
         pl, pr = (pad, pad) if isinstance(pad, (int, float)) else pad
@@ -835,10 +935,10 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
         grows = scales(st, el.get('scales'), el.get('fixed_size')); size = size_at(st, el['size'], s, element_scales=grows, shape=L.get('shape'))     # G2R-13 point 11
         kw = dict(weight=el.get('weight'), tracking_em=el.get('tracking_em')); lh = size * el.get('line_height', 1.2)
         nl = el.get('lines', 1); allowed = nl + (1 if (s > 1 and grows) else 0); wraps = nl > 1 or (s > 1 and grows)
-        if wraps and el.get('break') == 'sentence':          # P2-57: a notice's two lines break at a sentence end (PROPOSAL of the key's name: "break": "sentence")
-            sb = sentence_break(words, st, size, rw, **kw)
-            if sb: words = sb['glued']
-        if wraps:
+        if wraps and el.get('break') in ('sentence', 'hl', 'dot'):          # P2-57, P2C-31: the element's "break" key, judged by the same function the tool calls
+            lw = [w_ for _l, w_ in broken(words, st, size, rw, el['break'], hl=hl if hl is not None else el.get('hl'), pair_last=pair and el.get('align', 'center') == 'center', **kw)[1]]
+            used = len(lw); wide = max(lw) if lw else 0; over_y = used * lh - min(rh, allowed * lh) - 0.5
+        elif wraps:
             # G2R-13 point 41: a centred paragraph keeps no last word alone (in force when rules.json says "pair_last_word": true, as the tool then draws it)
             lw = line_widths(words, st, size, rw, pair_last=pair and el.get('align', 'center') == 'center', **kw); used = len(lw); wide = max(lw) if lw else 0
             over_y = used * lh - min(rh, allowed * lh) - 0.5
@@ -879,7 +979,7 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
             m = judge(el, who, words, s, 'drawn')
             if m: misses.append(m)
             if long_words and long_words != words:
-                m2 = judge(el, who, long_words, s, 'longest values')
+                m2 = judge(el, who, long_words, s, 'longest values', hl=_long_hl(strings.get(key)['text'], words, long_words, el.get('hl')) if el.get('break') == 'hl' else None)
                 if m2 and not m: (misses if longest else warns).append(m2)
     # G2R-13 correction 13 (it re-rules RULINGS-5 L15 (3)): a set of tabs is the tabs of one parent, in all its rows
     sets_ = {}; R13 = 'G2R-13 correction 13'

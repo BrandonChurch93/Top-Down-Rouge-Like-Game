@@ -1,0 +1,204 @@
+app_icon:25:0.18: - I5 [K] Six export files are not in `dk.art`: App Store 1024, Play 512, Manifest any 512, Manifest maskable 512, Android ground 432, Android one colour 432. Each is a marked box at one sixth of its file. The last cannot be made from the master by a layout.
+app_icon:26:0.19: - I6 [K] The ground. The board: plain dark. Composed: the menu floor. STAND-IN.
+app_icon:37:0.37: ## STAND-IN
+boss_bar:57:0.38: 8. B, waits on K. Gate clock. Painted: a square gate tile joined to the track's left end; paused, the pause mark in a
+boss_bar:59:0.40:    word in the track; the tiles are round (`pill.dark`, STAND-IN) and the chevrons are marked discs (STAND-IN).
+boss_bar:80:0.45: 15. K, STAND-IN. Name plate: painted, a thick gold rim, cut corners, a rivet each end. Composed `plate.pointed`: a thin
+boss_bar:82:0.71: 16. K. Bar track: painted, a gold rim and pointed ends with a stud. Composed `bar.boss.track`: an iron rim, cut corners.
+boss_bar:84:0.74: 18. K. Twin divider: painted, a gold diamond on each rim joined by a pin. Composed `bar.boss.twin`: one diamond.
+boss_bar:85:0.58: 19. K. Dread band: painted, a heavy riveted frame with corner brackets round the whole panel. Composed
+boss_bar:87:0.34: 20. K, STAND-IN. Tags and tiles: painted, an iron pill with a gold rim and a rivet each end; square tiles. Composed `pill.dark`.
+boss_bar:88:0.47: 21. K, STAND-IN. `icon.gate` and `icon.chevrons` are not in the kit: marked discs.
+boss_bar:89:0.33: 22. K, STAND-IN. Paused gate clock: painted steel blue with a fine light hatch and a white end marker. Composed: a
+boss_bar:91:0.36: 23. K, STAND-IN. Guarded hatch: painted light slanted lines over bright red (UI83-1_m1 take 2). Composed: light slanted
+boss_bar:98:0.83: ## STAND-INs (each marked `STAND-IN` in `screens/boss_bar.py`)
+boss_warning:62:0.39: 9. K, STAND-IN. The plate. Painted: cut corners, a thick gold rim, a rivet at each end, a dark crimson patterned face.
+boss_warning:65:0.31: 10. K, small. The rules: painted, tapering to a point. Composed: the library's plain short rule (`w.rule`, the figures
+boss_warning:73:0.35: ## STAND-INs (marked `STAND-IN` in `screens/boss_warning.py`)
+campaign_ending:34:0.79: - E7 [K] An iron frame with gold corner rivets round the whole screen. The kit has no full-screen frame.
+campaign_ending:35:0.42: - E8 [K] The seal's eight-point star (KG7), the thin sprigs of the crest, the hammered amber face of the gold plate. The kit's pieces stand.
+campaign_ending:36:0.38: - E9 [K] The dark bevel on the title's letters and the soft shade behind the group. The library's `title` style has a drop shadow only.
+campaign_ending:40:0.67: ## STAND-IN (one search of the module finds each)
+campaign_ending:42:0.35: - The painting: `w.backdrop(S, owed='the Ending painting')`, a marked ground at the whole picture. Waits on the art: one clean plate per shape, no word on it (upright 1179 by 2556, sideways 2556 by 1179, iPad 2048 by 1536, computer 1920 by 1080).
+chest:16:0.34: - The boards of the first run (14) are deleted: they showed the old pictures and no sheet uses them.
+chest:37:0.37: 5. K (the crest is one kit piece; the seal's star is not in the kit). The crest: painted thin dark-gold sprigs and a star on the seal; composed broad pale leaves and a plain seal.
+chest:38:0.34: 6. K (the library's head has no rule on a plate). The rule with a diamond under `TREASURE` (UI22): not drawn. STAND-IN.
+chest:40:0.51: 8. K. Skip's mark: painted two filled gold triangles; composed the kit's chevron pair.
+chest:41:0.32: 9. R (P2C-10). The gold block: 48, 45, 69, 88 high (with the war line 69, 66, 95, 125), cut for the longest amount. Painted about 39 high upright, 50 iPad, 99 computer. K for its trim: the pill's rim and the coin stack are the library's STAND-IN (P2-55).
+chest:42:0.34: 10. K (art, P2-58). The chest: a cut of the Round 5 painting stands in, closed and open. No glow, ring of light, dust, rays or flying coins on any moment.
+chest:43:0.65: 11. K (the kit's gold plate). Collect's face: painted hammered amber with a dark edge; composed the kit's flat yellow.
+chest:50:0.40: 15. K (art). `burst`: the beam of light is a placeholder at its true size. Its words stand in the band under the rising items on the upright phone; on the other three shapes they stand centred and the items cover part of them (they pass contrast; they are not the player's words).
+chest:53:0.65: 18. K. `lock_in`: the tile's frame. Painted a bright gold rim with cut corners; composed the selected picture tile, a gold line drawn by code. STAND-IN.
+chest:62:0.35: 24. K. The seal on a peak card's top edge: the kit's plain seal; painted a star seal (a gold medallion on UI23-3 m2). Its size on the sideways phone and the iPad is set to scale from the two shapes read. STAND-IN.
+chest:63:0.54: 25. K (art). The burst of light and the swirl round the cards: none.
+chest:75:0.34: 34. R (R22, P2C-21 (f)). The reason of a spent Redraw: under Redraw on upright, iPad and computer; at Redraw's left in the foot row on the sideways phone. Painted: none. K: the spent plate is the library's STAND-IN (iron, disabled; point 36's dashed dark plate is not in the kit).
+chest:77:0.26: 36. K. The card: `card.frame.dark` stands in for a loot card; the picture's field is drawn by code; no warm glow. On iPad and computer the one-line ribbon stands close to the name.
+chest:86:0.38: 42. K. The list's frame is `card.frame.dark`; the pale pill is the library's parchment strip. STAND-IN.
+chest:87:0.31: 43. R (P2C-35 (a), (e)). iPad and computer: one row of five cards 169.5 and 330 wide, the ribbon with no rivets and plain cut ends (drawn by code, STAND-IN), the name on two lines' room. The picture's field is at 62.5 and 84 and the chest at 80% and 60%. On the iPad the tags break in a card 169.5 wide (line 28).
+chest:88:0.33: 44. R (P2C-10). `War chest: +300` on a dark pill centred just over the gold block. The pill is drawn by code. STAND-IN.
+chest:161:0.88: ## Every STAND-IN, and what it waits on
+controller_lost:21:0.74: 5. K. Icon. Painted: a gold controller struck by a bolt, about 84 by 40 pt. Composed: the placeholder `icon.controller_lost` at 40 pt (56 px on the computer).
+controller_lost:22:0.64: 6. K. Crest and gold face (KG7, LOOK.md).
+controller_lost:37:0.51: STAND-IN in `screens/controller_lost.py`: none. Placeholder: `icon.controller_lost`. Kit parts as above (K).
+credits:38:0.65: - C8 [K] The scrollwork flourish rules at the top and foot of the well. The kit's diamond rule stands. STAND-IN.
+credits:39:0.89: - C9 [K] The faint sun emblem in the middle of the empty well. Not drawn.
+credits:40:0.39: - C10 [K] The head as a plate of its own with rivets (upright phone, computer), the star rules beside the word (sideways phone), the seal's star, the thin sprigs, the hammered amber face, the heavy riveted frame.
+credits:50:0.67: ## STAND-IN (one search of the module finds each)
+credits:52:0.60: - The kit's `divider` for the flourish rules (C8); the sun emblem left out (C9). K.
+defeat:44:0.60: - T1 [K] The scene. Painted: the fallen knight, the horse, a banner and a ruin. Composed: a purple box marked `Defeat art`. Art owed: one plate for each shape.
+defeat:46:0.48: - T3 [K] Stat icons: discs marked `HO` and `LE` for the hourglass and the star (STAND-IN).
+defeat:47:0.33: - T4 [K] Damage rows by code (STAND-IN until the library lifts them); the two boxes' frames by code (P2-55).
+defeat:48:0.49: - T5 [K] The `GOLD` strip. Painted: a gold plate with a coin stack, the word centred. Kit: flat yellow, no coins, the word at the left on the upright phone.
+defeat:49:0.68: - T6 [K] Frame and button faces. Painted: heavy iron, hammered amber gold. Kit: a thinner frame, flat yellow.
+defeat:53:0.78: R 9, F 4, C 1, K 6, B 0.
+delete_save:83:0.29: 6. K. Head: the rule under the title is the kit's short rule with a small diamond; painted a long rule with a four-point star. The seal has no star.
+delete_save:84:0.36: 7. K. DELETE SAVE is the kit's red `danger` plate; painted orange.
+delete_save:88:0.14: STAND-INs left: none.
+end_run_confirm:19:0.42: 4. K. End the run. Painted: iron with a thin red rim. Composed: the kit's `warn` face (Part 1 point 44).
+end_run_confirm:20:0.64: 5. K. Crest and gold face (KG7, LOOK.md).
+end_run_confirm:27:0.34: STAND-IN in `screens/end_run_confirm.py`: none (the 2:29 AM stamp gave `chrome.prompt` its stack, `kind='warn'` and `width='plain'`). Kit parts as above (K).
+found_banner:19:0.41: 9. K, STAND-IN (P2C-4). Skin: `plate.notice`, a flat dark face, a thin gold rim, one small flat stud at each end, drawn by code until the kit's piece lands. Painted ends on the three Round 5 tiles are pointed; P2-5 rules cut corners.
+found_banner:27:0.27: - STAND-IN (P2C-31): at 125% and 150% on both phones, and at 150% on the iPad, the sentence itself takes two lines and no width keeps every one of the 42 names alone on the last line (a short name is pulled up beside `this level:`). The breaker's lines stand until the compose tool draws `"break": "hl"` (the lint judges the key since 2:31 AM; `compose.py` does not read it yet).
+hud:126:0.70: | T1 | all | seal carries a pale star; plain red wax on every moment (ruled plain only while the count shows) | K: `seal` |
+hud:131:0.84: | T6 | wide shapes | a gold four-point spark with a tail each side of the clock; a faint thin spark on the iPad, none I can see on the sideways phone and the computer | K: `timer.flourish` draws thin. The boxes are laid |
+import_save:111:0.40: 6. K. Head rule and seal as on Delete (short rule, no star).
+import_save:115:0.34: STAND-INs left (both the library builder's, to be lifted at the end read; his mail of 2:32 AM MT):
+kit_swatch:32:0.38: - S10 [K] The ground. Painted: plain near-black. Composed: the menu floor. STAND-IN.
+kit_swatch:33:0.68: - S11 [K] The seal's star (KG7), the thin sprigs, the hammered amber gold face, the gold rim on the two bars, the iron frame with heavy rivets on the panels.
+kit_swatch:37:0.13: ## STAND-IN
+land_rules:16:0.30: 6. STAND-IN (P2-57). Lands 2 and 6: the breaker's lines on every shape, as no width leads the break to the sentence end (the first sentence is the short one). Seen on the sheets: land 2 `... They do not / hurt. Ride a clean path.` on the phones and `... Ride a / clean path.` on the computer; land 6 `... Wait for the / embers, then take the gems.` on the phones and iPad and `... then take / the gems.` on the computer. It waits on `"break": "sentence"` in the compose tool (the lint judges the key since 2:31 AM; `compose.py` does not read it yet). Sheet `land_rule_la6_computer.jpg`.
+land_rules:18:0.28: 8. K, STAND-IN (P2C-4). Skin: `plate.notice`, flat dark face, thin gold rim, one small flat stud at each end, drawn by code until the kit's piece lands. Round 6 paints the same plain plate; the Round 5 tiles' pointed ends, crests and laurels are struck (points 3 and 20 of Part 1): R.
+land_rules:23:0.40: ## The ground marks (STAND-IN, drawn by code; the art is not painted)
+land_rules:76:0.28: ### (history) The ground marks (stand-ins drawn by code; the art is not painted: K for all seven, B where code can come nearer)
+land_view:47:0.77: the piece; B to be rebuilt to the painting. Counts: R 10, F 3, C 0, K 13, B 5.
+land_view:102:0.48:     and laps the digit's foot; the kit's tick is thin (K 26).
+land_view:106:0.89: 19. K. Current seal: painted red wax with a glow; the kit's `node.current` is a gold coin.
+land_view:107:0.54: 20. K. Lord's flag under the number of an open seal 10: no piece; the crown icon stands in.
+land_view:108:0.38: 21. K. Found-weapon badge before the weapon is known: painted a dark shape of the weapon; the icon darkened by
+land_view:110:0.51: 22. K. Fog: painted storm cloud; a flat grey-blue layer by code stands in (`126,134,146` at .86).
+land_view:111:0.75: 23. K. The route's ground: painted for the route, with the path under the seals; the land's general painting
+land_view:114:0.55: 25. K. The way ahead: painted cream dashes; cream rectangles by code (the kit's dash ahead is dark grey).
+land_view:115:0.45: 26. K. Icons: the kit's tick, padlock, coin and crown are thinner or plainer than painted; the coin stack is
+land_view:117:0.67: 27. K. The lord's bar: painted with pointed iron ends and diamond markers; a plain bar with two gold lines.
+land_view:118:0.43: 28. K. The long rule between blocks: `w.rule_diamond`; painted a hairline nearly as wide as the panel.
+land_view:119:0.80: 29. K. The crest's seal: painted with a star (KG7) and thin sprigs; the kit's is blank with fat leaves.
+land_view:120:0.90: 30. K. START's face: painted hammered amber; the kit's `button.gold` is flatter and yellower.
+land_view:121:0.38: 31. K. The scroll rail: the library's, a gold thumb on a dark track; painted a thin gold line.
+land_view:147:0.46: | The lord's flag: the crown icon swapped onto `w.node`'s mark | painters (K); the library (`under=` takes a tick or a padlock only) |
+land_view:148:0.73: | Crown badge on a locked seal 10 | painters (K), P2-46 |
+land_view:149:0.64: | Dark shape of the found weapon; the badge with a weapon's picture laid in the module | painters (K) |
+land_view:150:0.74: | Cream dashes ahead of the knight | painters (K) |
+land_view:156:0.67: | Long rule between blocks | painters (K) |
+leave_prompt:21:0.49: 5. K. End the run. Painted: iron with a thin red rim. Composed: the kit's `warn` face, maroon whole (Part 1 point 44, the kit's list).
+leave_prompt:22:0.71: 6. K. Cancel. Painted on the upright phone and the computer: a thin plain outline. Composed: the kit's iron button with rivets.
+leave_prompt:23:0.49: 7. K. Crest and gold face (KG7, LOOK.md).
+leave_prompt:36:0.34: STAND-IN in `screens/leave_prompt.py`: none. Kit parts as above (K).
+level_up:12:0.36: (STAND-IN); H the HUD's; L the library's; B mine to rebuild.
+level_up:24:0.42: - U5 [K] Card frame: the kit frame at a band of 6 for the painted gold bevel with cut corners. STAND-IN.
+level_up:25:0.35: - U6 [K] Kind pill (`Steel`, `Holy`): badge iron for the painted pale pill. STAND-IN.
+level_up:26:0.40: - U7 [K] `Mutation` badge: the horseshoe is a marked disc. The kit has no `icon.horseshoe`. STAND-IN, name needed.
+level_up:27:0.45: - U8 [K] Hold's icon: a pin drawn by code; painted a bookmark. `icon.hold` is asked painted as the bookmark.
+level_up:28:0.40: - U9 [K] Tool faces: flat gold `button.small` (P2-59); the picture well is the kit's plain well. STAND-INs.
+level_up:29:0.45: - U10 [K] Reroll, Banish and Skip icons: the kit's line glyphs; painted heavier (two arrows, a ringed cross, two
+level_up:31:0.35: - U11 [K] Mutation foot picture: `mutation_steel_war_barding` is untrimmed art and shows as a speck; painted a
+level_up:33:0.45: - U12 [K] Crest: painted a seal with a star. Composed a plain seal (`icon.emblem` is not in parts.json).
+level_up:34:0.42: - U13 [K] Counter `1 of 3`: painted a cut-corner plate with a gold rim. Composed a round pill.
+level_up:44:0.28: - S4 [K] As U5 to U13.
+level_up:60:0.32: - I8 [K] As U5 to U13.
+level_up:69:0.37: - C5 [K] As U5 to U13. The focus ring now lies under the badges and the key cap (P2C-32, seen on card 1).
+loadout:29:0.45: 2. K. No hall behind the figure and no plinth art: page ground and a `PLINTH` placeholder. The rider holds a lance where the painting has a sword (the art's cut-out).
+loadout:30:0.39: 3. K. Mount tiles and the rider's tile are painted as head portraits; the art has body cut-outs only (`art_index.json`, `portrait_rule`).
+loadout:31:0.34: 4. R (P2C-28), K for the badge. The worn mount: painted with its name and `Equipped` on the tile; built with the gold rim and a gold tick badge at the upper right, and `Equipped` on the focus line. The badge is a STAND-IN.
+loadout:35:0.63: 8. K. RIDE OUT's hammered amber face; the gold plate of the kit stands.
+loadout:55:0.34: 19. R (P2C-45 (i)). The figure takes the left column down to the found weapons' box: 396 by 271.5, as wide as the column; bare ground under it, with the turn arrows at the column's foot (K: the cut-out is as wide as its lance).
+loadout:72:0.34: - K: plinth, hall, portraits.
+main_menu:99:0.30: - M18, M26: the doors as `dock`, 56 / 18, 48 / 18, 72 / 26 w, 96 / 36 w, icon at the left (point 13), one group, one size (point 16); the icons the kit lacks are OPEN 10.
+main_menu:141:0.27: - K: where LEVEL SELECT is gold with two lines (after an abandon) the sideways and iPad plates stand without the icon seat; SEEN on `after_abandon_sideways_phone.jpg`. The seat with its rule is not in `w.button`. STAND-IN.
+main_menu:145:0.28: - K: icons castle, crossed_swords, horse_head, book are not in the kit: a marked disc (`CA`, `CR`, `HO`, `BO`) keeps the seat. STAND-IN.
+main_menu:146:0.33: - K: `second2` holds one helper line and does not nest its word; I lay the second line and nest them. STAND-IN.
+main_menu:147:0.30: - K: the NEW badge is `gold='word'` on a dark tab, the painted one a gold tab; View victory's seal is an `icon=` path. STAND-IN.
+main_menu:148:0.33: - K: lettering and painting as on the Title. STAND-IN.
+mount_won:27:0.44: | A4 | upright | The mount in the middle of its painting | The mount's own picture stands at the scene's foot, the land's painting over it | K | STAND-IN: the picture marks the room. Falls with the eight reveal paintings |
+mount_won:43:0.35: | S6 | sideways, iPad, computer | The mount about 0.55 of the page's width | 414 of 852 pt (0.49), 458 of 1,024 (0.45), 697 of 1,920 px (0.36) | K | STAND-IN: the mount's own picture in the room between title and name plate |
+mount_won:44:0.63: | S7 | iPad | Rules at both sides of the name on its plate | The name alone on `header.plate` | K | UNKNOWN whether the kit paints this plate with a rule each side |
+mount_won:51:0.69: | T1 | all | The scene: the mount in its lord's land, lit by a low sun | The land's painting, the placeholder's wash over it (it reads purple), the mount's own picture | K | The eight reveal paintings |
+mount_won:52:0.86: | T2 | all | Gold button: a hammered amber face | A flat yellow face | K | STATED LOOK.md: on the kit list |
+mount_won:53:0.47: | T3 | upright | A dusk land behind the panel | The land's painting under the menu dim | K | The same art |
+mount_won:55:0.83: ## STAND-INs that remain (search the module for `STAND-IN`)
+mount_won:84:0.68: R 9, K 6, MATCH 4, B 1.
+outfitter:38:0.37: 5. K. The hall and the plinth: plain ground and the `PLINTH` placeholder. Bust pictures: the art has body cut-outs only, so each tile's picture is the whole rider, small. The default banner and the default card frame have no art: the marked `ART` box.
+outfitter:42:0.38: 9. K (STAND-IN). The thin line of the panel round the looks is not drawn; the kit has no thin frame.
+outfitter:69:0.32: - The `Equipped` pill: `pill.dark` with the word in gold, as the Stable's bar stands in (`screens/stable.py` line 244), until the kit paints the gold-rimmed pill (K).
+outfitter:71:0.29: - The thin panel line round the looks (K).
+pause:28:0.34: 10. R and PROPOSAL. HUD under the panel. Painted: the whole HUD dimmed, the clock clear above the seal, the slot rows lapped by the panel. Composed: the readouts stand at full strength over the dim (Part 1 point 35), and the HUD draws no piece the panel's frame or seal would cut (my proposal, new 2:25 AM): no slot rows and no boss block on any shape, no clock on the iPad and the computer, nothing of the HUD on the sideways phone. Why: the first render showed slivers of the readouts at the sideways panel's edge (a contrast miss, exit 1) and the seal over the clock. Sheet: `pause_build_ipad.jpg`.
+pause:34:0.54: 14. K. Crest: the kit's leaves are fatter and paler, the seal has no star (KG7). The painted frame's stepped top on the iPad and the computer is not in the kit.
+pause:35:0.51: 15. K. Tabs. Painted: one joined pair across the column, the selected half a hammered gold plate. Composed: two of the kit's tab pieces.
+pause:36:0.61: 16. K. Row plate: one thin gold line painted; `plate.row` is a double frame.
+pause:37:0.56: 17. K. Gold and iron button faces (LOOK.md).
+pause:38:0.70: 18. K. Rank marks: painted four-point stars, only the ranks held; composed the kit's diamonds, filled and empty.
+pause:39:0.68: 19. K. Placeholder in view: `icon.hits_taken`.
+pause:51:0.46: STAND-IN in `screens/pause.py`: none (the 2:29 AM stamp gave `shapes.PAUSE_LEFT`; `S.pause_w` is live).
+pause:52:0.54: Placeholders: `icon.hits_taken`. Kit parts as above (K).
+post_revive:19:0.44: - S1 [K] The aura's strength. Painted: a thick bright gold ring, a glow that fills it, and flames rising about one rider's height; it is the brightest thing on the screen. Composed by code: a thin gold ring on the ground, a glow at its rim, and a pale arch of light over the rider, clear in its middle so the rider keeps his own colours. It reads as a ring, at about a third of the painted strength (by eye).
+post_revive:24:0.78: - T1 [K] The painted effect itself (flames, sparks, the ring's soft edge). No kit or catalogue piece; art owed.
+post_revive:29:0.71: R 4, F 0, C 0, K 2, B 0.
+remap_keys:74:0.84: 4. K. Key caps and controller caps: no painted cap to match; the kit's caps stand. An empty slot shows a dash.
+remap_keys:78:0.21: STAND-INs left: none.
+restart_confirm:21:0.40: 5. K. Restart. Painted: iron with a thin red rim. Composed: the kit's `warn` face (Part 1 point 44).
+restart_confirm:22:0.65: 6. K. Crest and gold face (KG7, LOOK.md).
+restart_confirm:23:0.33: 7. K. The kept line's plate is the flat notice plate drawn by code (the library's STAND-IN for `plate.pointed`). No painting.
+restart_confirm:31:0.33: STAND-IN in `screens/restart_confirm.py`: none. Kit parts as above (K).
+resume_panel:113:0.25: - F (K for the cause): upright: the head `RESUME RUN` stands at the head's third step (34, not 46) so that it clears the Close X. MEASURED before: at 46 it lay 30 pt over the X. The library's head keeps no room for the X. STAND-IN (`head_step`).
+resume_panel:120:0.26: - K: the land's picture is the catalogue's field tile. STAND-IN.
+revive_prompt:30:0.51: - T1 [K] The divider. Painted: a long rule with a four-point star under the title. Kit: a short rule with a diamond.
+revive_prompt:31:0.80: - T2 [K] The crest. Painted: thin dark-gold sprigs and a seal with an eight-point star. Kit: fat pale leaves, a blank seal.
+revive_prompt:32:0.74: - T3 [K] The fallen rider. Painted on the computer: the knight and the horse lying down. Composed: the rider as the HUD's field draws him. Art owed.
+revive_prompt:33:0.33: - T4 [K] The red ring. STAND-IN by code: an outline with four points, 3 L across, the ground inside untouched (P2-35). Painted: a filled red disc on the three wide shapes, a ring with four points on the upright phone.
+revive_prompt:34:0.86: - T5 [K] The frame and the button faces. Painted: a heavy iron frame, hammered amber gold on `Rise again`. Kit: a thinner frame, flat yellow.
+revive_prompt:39:0.86: R 9, F 3, C 0, K 5, B 0.
+save_notices:63:0.33: - Stand, no painting departs: the recovery view as one panel with no header and no Back; three stacked buttons in M32's order; the second sentence owed for a broken save (the text file's); the ring stays after a controller is unplugged; the moment is the parent built whole with the banner on it.
+save_notices:81:0.41: 3. K. The banner's warning mark is a small pale outline; painted a large filled gold triangle. Its plate is plain; painted riveted.
+save_notices:86:0.24: STAND-INs left: none in this module.
+settings:28:0.38: | D1 | The menu landscape (sunset and ruin) round the panel | The library's marked placeholder under black 60%: a dark violet field | K, STAND-IN, ART OWED (`settings 1` (c)) |
+settings:37:0.34: | D10 | Computer: rail of riveted plates | Rail 311 px, plate 75, words 38; the plates carry no rivet and unselected words are greyer | R for the sizes (P2C-13); K for the rivets and the tone (`tab`, library) |
+settings:39:0.33: | D12 | Wide shapes: rows as lines in one well, a gold line between | The library's lined well; rows 60, 62, 84 | MATCH in kind (`settings 5`); the well's colours are STAND-IN (P2C-42, `WELL_INK`, library) |
+settings:54:0.85: | D26 | Warning sign: a filled gold triangle | A thin outline | K (the kit's `warning` icon, library) |
+settings:55:0.69: | D27 | Stepper: filled gold arrowheads about 14 pt on a riveted plate | Small pale marks on a plain plate | K (the kit's stepper, library) |
+settings:63:0.41: ## STAND-IN (what still stands in)
+settings:90:0.32: The text below is the first reading of Nov 30 and the notes of 10:23 PM and 1:29 AM. Its B lines are built or ruled now; its STAND-IN list of 1:29 AM is out of date.
+stable:30:0.36: | A7 | all | Cloth strip closing the stall's foot: `HORSE CLOTH`, a rule, swatch, cloth name, `Equipped` pill | A fact row under the stall: `HORSE CLOTH` at the leading end, the cloth's name at the trailing end; a stepper once two cloths are owned | R | P2-4. K: the swatch picture |
+stable:67:0.46: | T2 | all | Flame at the hooves, lightning at mane and tail | Marked layers on the mount | K | Eighteen stage layers on a clear ground |
+stable:69:0.48: | T4 | all | Three round gems at the row's end, lit gold up to the stage | Round dots (`w.pips`, large) | K | Round gem art |
+stable:71:0.50: | T6 | all | The name plate: cut corners, a gold rim | `plate.pointed` | K | The painted name plate |
+stable:72:0.75: | T7 | all | The pill: a gold rim | `pill.dark` with a gold word | K | The gold-rimmed pill |
+stable:73:0.82: | T8 | all | Back: a gold arrow in a long notched plate | The header's Back box | K | The header's, on the lead's kit list |
+stable:74:0.42: | T9 | sideways, iPad, computer | The lock plate riveted | `plate.row`, no rivets | K | A riveted plate at this size |
+stable:75:0.53: | T10 | all | The mount stands on the stall's straw | A plinth mark under the mount, lettered PLINTH | K | The stall's floor in the backdrop |
+stable:79:0.83: ## STAND-INs that remain (search the module for `STAND-IN`)
+stable:83:0.80: | The stall's name plate | `plate.pointed` | the kit's plate (K) |
+stable:85:0.89: | The round gems | `w.pips` dots | gem art (K) |
+stable:86:0.86: | The stall's backdrop and plinth | a marked placeholder | the painting (K) |
+stable:121:0.29: PROPOSAL of mine, built 4:03 AM MT (`list_plan`, `list_keep`): in a list, tall tiles stand where one of them holds whole in the list's view with the stall at its least height; the list then keeps one whole tile. Where not even one holds, the tiles are the library's wide tile in one column and the list keeps `LIST_ROWS` of them. One answer for a shape and a Text size, whatever the save. Before it, at 150% the views showed under one tall tile on every shape (iPad: a tile 315 pt high in a view of 157; computer: 465.5 px in 146), so no mount's name was in view. Nothing changes at 100% or 125% (MEASURED: the 34 layout files at 100% compared; the 125% boxes read).
+stable:141:0.61: R 15, F 12, K 9, B 3, C 1, MATCH 4.
+title:118:0.35: - K: the first frame is drawn with no sample hit numbers (`damage_numbers` off). MEASURED 3:59 AM MT: with them, one sample hit under the faint rider fell to 3.78 to 1 on the sideways phone (a MISS). The painting shows no hit and no foe at 00:00. Owed by the HUD: a first-frame field with no foes and no hits. STAND-IN.
+title:122:0.35: - K: the rider is the catalogue's cut-out with a lance at 0.76 of the screen's width on the upright phone (298 by 204) and 0.86 of his region on the wide shapes (410 by 281, 456 by 312, 908 by 622); the painted rider with cloak and Greatsword spans about 0.95 of the upright width. PROPOSAL: the two shares. STAND-IN until the art.
+title:127:0.44: - K: the lettering is the kit's word set by `w.lettering(width=)`; the redraw is owed (TW). STAND-IN.
+title:128:0.50: - K: the Title painting is a marked box (`ART OWED: Title painting`). STAND-IN.
+title:129:0.40: - K: the land picture on the card is the catalogue's field tile, not the painted Keep. STAND-IN.
+victory:38:0.28: - S2 [R] Button words (fixed after the first sheets, which showed the iPad at 23 and 18 and the computer at 40 and 32). NEXT LEVEL and the other three: upright phone 27 and 23.5 (one step down: UPGRADES beside RETRY set the group); sideways phone 21.5 and 20 (step 2; with CONTINUE 18 and 17, equal widths by point 16); iPad 32 and 25.5 (step 1); computer 56 and 45 (the table's size). Painted: upright 31 to 33, iPad 28, computer about 48.
+victory:44:0.48: - T1 [K] The pennant. Painted: a red pennant on a rod with a gold star. Composed: `ribbon.red`, blank (STAND-IN).
+victory:45:0.71: - T2 [K] The crest. Painted: thin dark-gold sprigs and a seal with an eight-point star. Kit: fat pale leaves, a blank seal.
+victory:46:0.67: - T3 [K] Stat icons. Painted: an hourglass and a four-point star. Composed: discs marked `HO` and `LE` (STAND-IN); the skull is the kit's.
+victory:47:0.59: - T4 [K] The `GOLD` strip. Painted: hammered gold, the word centred (upright). Kit: flat yellow, the word at the left.
+victory:48:0.36: - T5 [K] Damage rows. Painted: low plates, the top one in a lit gold frame, weapon pictures free on the row. Composed by code (STAND-IN until the library lifts them): low plates, the top row's amount in gold with a lit rim.
+victory:49:0.38: - T6 [K] The two boxes' frames by code (STAND-IN, P2-55 names a well with lined rows).
+victory:50:0.50: - T7 [K] The divider. Painted: a long rule with a four-point star. Kit: a hairline with a diamond.
+victory:51:0.68: - T8 [K] Frame and button faces. Painted: heavy iron, hammered amber gold. Kit: a thinner frame, flat yellow.
+victory:55:0.80: R 12, F 3, C 1, K 8, B 1.
+world_map:34:0.37: 1. K (art). The realm is eight ground tiles cut from the lands' Round 3 paintings. Their seams are straight lines, no landmark stands in the middle of a land, and there is no far country or sky. Painted: one country with a landmark in each land. Painter order in the layout notes.
+world_map:35:0.36: 2. K (art). The fog is one grey wash at .74 over each locked tile, with a soft run only where it meets an open land. Painted: banks of cloud with the landmark as a grey shape. STAND-IN by code; the Land view's fog is .86 (same colour), as built until the lead rules.
+world_map:36:0.41: 3. K (art). The road is a pale line by code, `S.pad` wide. Painted: a sand road with edges, winding.
+world_map:37:0.49: 4. K (art). The flags are squares cut from UI70-1 and carry their ground (a yellow or grey patch round the cloth); the poles are by code. Painted: cut-out flags.
+world_map:40:0.35: 7. K (kit). The seal on the three wide shapes stands at the word's left with no laurels (the tool's note: `icon.emblem` is not in the parts, the seal is drawn bare). Painted: the seal between two laurel sprays. On the upright phone the seal with its laurels stands above the plate (13a), painted beside the word.
+world_map:46:0.27: 13. K (kit). The iPad's plaques are `plate.row` (a flat dark plate). Painted: a gold rim, cut corners, a rivet at each corner. Phones and computer: `plaque.land` and `pill.dark`; painted the same gold-rimmed forms.
+world_map:55:0.35: 22. K (art), R (`world_map 9`). `fog_lifting`: the lifting fog is a fade by code over the Weald, still dull. Painted: the cloud curls back and sun rays fall on the great tree. The knight stands on the Keep; UI81 paints no knight.
