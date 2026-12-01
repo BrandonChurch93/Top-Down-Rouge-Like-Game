@@ -14,13 +14,15 @@ scroll bar. LR-K4 (LR241): the design boxes; the computer is the iPad's numbers 
 (kit/kit_parts.json drawn_pt): pill, badge, section strip, pip, key cap heights. Lines marked PROPOSAL are this
 library's and are listed in dk/README.md.
 """
-import json, os
+import copy, json, os
 from types import SimpleNamespace
 from .box import Box, r05
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 NAMES = ('upright_phone', 'sideways_phone', 'ipad', 'computer')
+DEVICES = ('touch', 'keys', 'pad')
+BANNERS = ('cannot_save', 'other_tab')
 TEXT_SCALES = (1.0, 1.25, 1.5)       # GAME-PLAN-settings.md line 40: Text size 100, 125, 150%
 
 # ---- sizes of controls. The tool's rules.json is the one source for every size it tests (SCHEMA.md section 8);
@@ -47,27 +49,54 @@ _RULES_TOP = {'scroll_w': 'scrollbar_w', 'gap': 'gap_min', 'text_min': 'text_min
 # ---- sizes the tool does not test, pt (computer: px). One row per name: upright, sideways, iPad, computer.
 _SIZES = {
  'touch':         (48,  48,  48,  0),        # LR223 (1); the computer has no touch rectangle (LR-K4 (1))
- 'pill_h':        (28,  28,  32,  40),       # kit order, pill.dark
- 'badge_h':       (20,  20,  24,  28),       # kit order, badge
- 'strip_h':       (32,  28,  36,  40),       # kit order, section.strip
+ 'pill_h':        (28, 28, 36, 52),       # kit order, pill.dark on the phones; iPad and computer PROPOSAL (w): it holds `number` at the G2R-13 sizes (painted counter pills 37.6 pt, 55.6 px)
+ 'badge_h':       (20, 20, 24, 36),       # kit order, badge; computer PROPOSAL: it holds `fine` at 26 px
+ 'strip_h':       (32, 28, 40, 48),       # a section head's row (the iron strip, the `rules` form, the pill's row); kit order on the phones, iPad and computer PROPOSAL
+ 'gold_strip_h':  (36, 36, 60, 82),       # the gold strip, the one strongest head of a screen; its word in `head` (G2R-13a point 8: 36 on the phones; iPad, computer PROPOSAL: 1.5 times `head`)
  'pip':           (8,   8,   10,  12),       # kit order, pips (6 to 10; 8 to 12; 10 to 16)
+ 'pip_l':         (14, 14, 21, 30),       # G2R-13 point 31: a pip where the rank is the thing read
+ 'card_well':     (64,  56,  88,  104),      # PROPOSAL (w): the picture's well on a choice card (MEASURED by the run measurer on the painted Level up: 64.6 by 62.7 pt on the upright phone)
+ 'foot_art':      (16,  16,  22,  30),       # PROPOSAL (w): a small picture before a card's foot line (painted: about 16 pt beside a line of 12)
  'cap_h':         (24,  24,  28,  34),       # kit order, key and controller caps (20 to 28; 24 to 32; 24 to 40)
  'divider_h':     (18,  18,  20,  24),       # kit order, divider
+ 'slot_s':        (36,  32,  40,  50),       # PROPOSAL: a small slot at the head of a row (the damage rows of Victory and Defeat, a build strip)
+ 'slot_l':        (42, 36, 50, 72),       # G2R-13 point 32, G2R-13a point 21: a build strip's slot
+ 'slot_min':      (24,  24,  32,  40),       # PROPOSAL (w): the least a build strip's slot is drawn (twelve in one row; MEASURED painted: 28.1 by 25.8 pt on the upright phone)
+                                             # sideways, iPad, computer UNKNOWN until the measurers' tables
+ 'title_plate_w': (340, 305, 500, 800),   # G2R-13 point 21: the head's own plate, up to; as wide as its word and its air ask
+ 'title_plate_h': (80, 64, 104, 140),       # G2R-13 point 21, G2R-13a point 18
+ 'title_plate_s_h': (56, 56, 76, 96),       # PROPOSAL: the small head's plate (the word in `display2`: the Level up on iPad and computer, correction 15): about 1.7 times the word
+ 'crest_w':       (216, 163, 304, 425),   # the crest piece at S.crest_h (one piece, 1628 by 429: the seal fills its height; K where the word is narrower, point 21)
+ 'crest_h':       (57, 43, 80, 112),       # G2R-13 point 21, G2R-13a point 18: the seal on a head
+ 'pip_pitch':     (19, 19, 28, 40),       # G2R-13 point 31: from one large pip to the next
+ 'crest_plate_h': (51, 43, 80, 112),      # G2R-13a point 18: the seal on a plate of its own (the upright phone's is 51; on a panel S.crest_h)
+ 'crest_s_w':     (156, 159, 213, 296),      # the crest piece at S.crest_s_h
+ 'crest_s_h':     (41, 42, 56, 78),       # G2R-13a point 18: the seal on a small head (the Level up's, a prompt on the sideways phone)
+ 'header_seal':   (30, 42, 62, 100),       # G2R-13a point 19: the seal on the header. Upright: above the word, astride the plate's top edge; elsewhere at the word's left inside the bar
+ 'wallet_h':      (34, 34, 52, 78),       # G2R-13a point 19: the wallet's plate; its figure in the role `wallet`
+ 'section_pill_h':(24,  22,  40,  47),       # G2R-13 point 33: a section head's pill
+ 'card_band':     (6,   6,   8,   12),       # third corrections list, point 20 (a): the band every Card Frame is drawn with on a choice card (iPad and computer: working numbers), so a frame never changes a card's size
+ 'counter_h':     (24,  24,  38,  56),       # G2R-13 point 22: the counter's pill beside a head (iPad, computer MEASURED by the measurers: 37.6 pt, 55.6 px). w
+ 'head_rule_w':   (200, 160, 280, 395),      # G2R-13 point 22: the rule with a diamond under a head, about (upright MEASURED 202; computer 395 on Pause; others w)
+ 'hero_min_w':    (180, 156, 248, 392),      # PROPOSAL: 2.8 times the hero's height, so it reads as a plate
+ 'label_floor':   (15,  15,  18,  26),       # G2R-13 point 14, G2R-13a point 6: the least size of a word on a control
+ 'main_max_w':    (361, 272, 320, 448),      # PROPOSAL: a main button that stands alone on a wide view is no wider than this (the upright phone's
+                                             # full width; elsewhere 2.27 times S.main_min_w, rounded), so it reads as a button, not a bar
  'node_max':      (56,  56,  64,  90),       # RULINGS-3 F12: a level node is drawn S.seal (52) to 56 pt on the phones; iPad, computer: kit list
  'node_badge':    (20,  20,  24,  28),       # kit list, node.badge (18 to 22; 22 to 26; 24 to 30), MEASURED by eye there
  'ribbon_h':      (36,  36,  36,  50),       # RULINGS-3 F12, LR-U18: ribbon.caption, at least; it grows with its words
- 'ribbon_pad':    (8,   8,   8,   11),       # RULINGS-3 F12: kept free above and below the ribbon's words
  'tab_pad':       (16,  16,  16,  23),       # RULINGS-5 L15 (1): from a tab's left and right edges to its label, at least
+ 'card_floor':    (8,   8,   10,  14),       # RULINGS-G2 G2R-9 (1): a card's inset before the real pieces; the frame rule never gives less
  'pad_min':       (8,   8,   8,   11),       # RULINGS-3 T1 (3): padding is given up down to this
  'art_min':       (48,  48,  48,  67),       # RULINGS-3 T1 (3): then a card's picture down to this
  'stat_h':        (56,  48,  60,  84),       # plate.stat. Upright and iPad MEASURED by the pilot; sideways kit order; computer iPad times 1.40
- 'header_h':      (48,  48,  48,  67),       # PROPOSAL: the header row is as high as its Back box
+ 'header_h':      (72, 52, 96, 128),       # G2R-13 points 23, 24: the header's plate (sideways: the short form)
  'pad':           (12,  10,  14,  20),       # PROPOSAL: room inside a panel, card or plate
  'pad_s':         (8,   8,   8,   11),       # PROPOSAL: the small room (inside a row plate, between a label and its value)
  'margin':        (0,   0,   14,  48),       # PROPOSAL: S.page is the design box less this (iPad 24 pt from the edge)
  'dock_pad':      (16,  0,   0,   0),        # under the dock. SCREENS-menus line 541 (Buy ends at y 802 of 818), line 542 (at y 369); others PROPOSAL
- 'panel_in':      (18,  16,  20,  28),       # from a panel's edge to its content. Upright MEASURED by the pilot (clear of the band); others PROPOSAL
- 'card_in':       (8,   8,   10,  14),       # PROPOSAL: from a card's or a plate's edge to its content
+ 'panel_in':      (19,  19,  20,  28),       # from a panel's edge to its content. RULINGS-G2 G2R-7: at least the panel's band (11 pt),
+                                            # the focus ring's reach (7) and 1 pt: 19 on both phones; iPad and computer stand
  'tip_max_w':     (329, 329, 360, 420),      # kit order, tooltip
  'tip_min_h':     (44,  44,  44,  48),       # kit order, tooltip
  'stick_s':       (116, 116, 116, 0),        # LR-K8 (1), BALANCE-feel section 5
@@ -78,35 +107,77 @@ _SIZES = {
 # ---- the one type scale, pt at Text size 100% (computer: px). Faces: LR232.
 #      Where the plan gives two sizes for one kind of text the larger is taken; dk/README.md has the table of sources.
 _TYPE = {
+ # RULINGS-G2 G2R-13 Part 1 point 7, with the corrections of 10:27 PM: the sizes at Text size 100%, read from the paintings (the lead's table). The two
+ # phones share one scale but for the heads (point 9); the iPad and the computer have their own (point 12).
+ # The cells are as G2R-13a left them (10:40 PM): no cell is a working number. A change of a size is made here and nowhere else.
  #             upright sideways iPad computer
- 'display':   (48, 32, 40, 56),   # big gold word (PAUSED, LEVEL UP, VICTORY). LR232: 48 to 49 pt; pilot MEASURED 31, 40, 56
- 'title':     (28, 28, 28, 39),   # a screen's title in its header. SCREENS-menus line 515; text file rooms 300/28/1
- 'head':      (22, 22, 22, 31),   # panel heading, section head, prompt title. SCREENS-menus line 515 (312 px at 22)
- 'name':      (18, 18, 18, 25),   # the name of a thing. Plan 16 (menu.store.item_name); pilot's Pause rows 18: larger taken
- 'label':     (16, 16, 16, 22),   # a setting's label, a row's label, a value in words. SCREENS-menus line 515 (16)
- 'body':      (16, 16, 16, 22),   # prompts, notes, help sentences (Noto Sans). SCREENS-menus line 515 (312 px at 16)
- 'small':     (14, 14, 14, 20),   # card lines, task lines, effect lines (Noto Sans). Plan 13 and 14: larger taken
- 'fine':      (12, 12, 12, 18),   # captions, badges, legends (Noto Sans). Plan 11 and 12: larger taken; computer floor 18
- 'count':     (16, 16, 16, 22),   # a number in a pill, a badge or at a row's end (Vollkorn). Plan 16 (menu.store.price 90/16/1)
- 'number':    (18, 18, 18, 25),   # a number that is read as a value (stat, price). Pilot 19 and 17; plan 16: set with name
- 'button':    (19, 19, 19, 27),   # label of a main button. Pilot MEASURED 19 against the painted Pause; plan 13 and 16
- 'button2':   (17, 17, 17, 24),   # label of a second button and of a danger button. Pilot 17
- 'button_s':  (15, 15, 15, 21),   # label of a small button. LR-K3 (4): at least 15
- 'tab':       (15, 15, 15, 21),   # label of a tab, one or two lines. LR-K7 (2): at least 15; plan's 12 is retired.
-                                 # 15 keeps a word clear of the plate's rivets on the narrowest tab (115 pt, the Store)
- 'chip':      (15, 15, 15, 21),   # label of a chip. SCHEMA section 3: a label is 15 or more
- 'value':     (15, 15, 15, 21),   # the value shown in a stepper (LR-K3 (3)); set with the small button's label
- 'heading':   (22, 22, 22, 31),   # a heading in mixed case inside a view (Found weapons). Text file rooms 312/22/1
- 'badge':     (12, 12, 12, 18),   # the word on a badge. Set with `fine`
- 'mark':      (16, 16, 16, 22),   # a number that is part of a drawn thing (a level node's number). Set with `count`
- 'hud':       (16, 16, 16, 22),   # PROPOSAL, a stand-in until dk/hud.py sets the HUD's own sizes: numerals, name plate
+ 'display':       (46, 34, 60, 82),   # the head of a whole panel or of a reveal. Set by fit: DISPLAY_STEPS, w.head_fit()
+ 'display2':      (32, 32, 44, 56),   # a panel's title inside a view, a prompt's title, a head that shares its line with a counter
+ 'title':         (28, 28, 52, 72),       # the header's title
+ 'head':      (24, 24, 40, 55),   # a detail's name, a box's own title, a total
+ 'section':   (16, 16, 26, 39),   # a section head (w.section_head: pill or rules)
+ 'name_l':        (21, 21, 30, 42),   # the name on a choice card
+ 'name':          (16, 16, 22, 42),       # a name, on up to two lines (LR316; G2R-13a point 4: one name size, no name is shrunk to its cell)
+ 'label':     (20, 20, 26, 32),   # a row's label
+ 'body':          (16, 16, 20, 30),       # running text, a line of facts; in Bold a prompt's lines (G2R-13a point 7)
+ 'small':     (14, 14, 18, 26),   # stat lines, helper lines
+ 'fine':          (12, 12, 16, 26),   # a foot line, a badge's word
+ 'number':    (18, 18, 24, 38),   # a number that is read (price, count, time)
+ 'value':     (16, 16, 22, 34),   # a value at a row's end; the value shown in a stepper
+ 'number_l':  (28, 28, 38, 56),   # a reward's figure
+ # ---- roles the table does not name. PROPOSAL of the library: each is set with the table's nearest role.
+ 'section_pill': (16, 16, 26, 32),  # the word on a section head's pill (G2R-13a point 22; the `rules` form keeps `section`)
+ 'wallet':    (18, 18, 30, 46),   # the wallet's figure on its plate in the header (G2R-13a point 19)
+ 'count':     (16, 16, 22, 34),   # a number in a pill, a badge or at a row's end: set with `value`
+ 'heading':   (22, 22, 36, 50),   # a heading in mixed case inside a view; phones as before, iPad and computer in `head`'s proportion
+ 'badge':         (12, 12, 16, 26),   # the word on a badge: set with `fine`
+ 'mark':      (16, 16, 22, 34),   # a number that is part of a drawn thing (a level node's number): set with `value`
+ # ---- words on plates. A button's word is no role a writer passes: w.button() sets it from its kind (KINDS below).
+ #      These roles are the size a word takes on a writer's own plate and the floor of a ladder.
+ 'button':    (19, 19, 27, 38),   # retired for buttons (G2R-13 point 14): the word on a writer's own gold plate
+ 'button2':   (17, 17, 24, 34),   # retired for buttons: the word on a writer's own iron plate
+ 'button_s':  (15, 15, 18, 26),   # the least size of a word on a control (point 14: 15 pt, iPad 18; computer 26 px: G2R-13a point 6, nothing on the computer under 26 px)
+ 'tab':           (18, 18, 26, 38),   # a tab's word (point 13); it steps down to `button_s` (point 17)
+ 'chip':          (18, 18, 26, 28),       # a chip's word, mixed case (point 13)
+ 'tool':      (22, 22, 28, 31),   # a Level up tool's word (point 13)
+ 'hud':       (14, 14, 18, 26),   # PROPOSAL of the HUD's writer (Nov 30, 12:44 PM): the level word, health, gold, kills. Vollkorn Bold
+ 'hud_clock': (22, 22, 28, 40),   # PROPOSAL of the HUD's writer: the run clock. Vollkorn Bold
+ 'hud_name':  (14, 14, 16, 26),   # PROPOSAL of the HUD's writer: the boss's name on its plate, the phase tag. Vollkorn Bold
+ 'hud_tag':   (12, 12, 12, 26),   # PROPOSAL of the HUD's writer: READY over a slot, the +{n} after the level word
 }
 
 # RULINGS-3 T1 (1): reading text grows with the Text size setting; these roles do not. Named by T1: buttons, tabs,
 # header titles, the title lettering, the HUD. A badge grows, and its plate with it (RULINGS-5 L2). `mark`: SCHEMA.md section 2.2 (words that are part of a picture).
 # Ruled as proposed (RULINGS-5 L2): `head` is fixed (panel and prompt titles are set in capitals, as header titles);
 # `chip`, `value`, `heading`, `count`, `number` and a section strip's `label` grow (mixed case, or a value).
-FIXED = ('display', 'title', 'head', 'button', 'button2', 'button_s', 'tab', 'mark', 'hud')       # ruled: RULINGS-5 L2 (a badge grows)
+FIXED = ('display', 'display2', 'title', 'head', 'number_l', 'button', 'button2', 'button_s', 'tab', 'tool', 'mark', 'hud', 'hud_clock', 'hud_name', 'hud_tag')       # ruled: RULINGS-5 L2 (a badge grows)
+
+# ---- buttons: kinds, plates and words (RULINGS-G2 G2R-13 Part 1 point 13). (plate height, word size) per shape,
+#      pt (computer px), with the corrections of 10:27 PM (the sideways iron plates are 52: LR223 (3)). The phones' plates are LR223's and LR240's; the iPad's and computer's the painted ones.
+#      A word on a plate of another height scales with the plate (point 14). `w`: working, see _TYPE.
+KINDS = {
+ #               upright    sideways   iPad       computer        (as G2R-13a left the cells)
+ 'hero':       ((64, 44),  (56, 38),  (88, 50),  (140, 90)),    # gold; the one action a view exists for
+ 'hero_title': ((86, 54),  (64, 44),  (100, 64), (162, 80)),    # the Title's own hero (iPad, computer: no painting; laid values)
+ 'main':       ((56, 32),  (52, 30),  (80, 38),  (102, 56)),
+ 'second':     ((52, 28),  (52, 28),  (68, 30),  (90, 45)),     # and danger, warn
+ 'second2':    ((72, 28),  (60, 28),  (84, 30),  (118, 45)),    # iron; a word and a helper line under it.
+                                                                # The table gives no word: PROPOSAL `second`'s, not scaled
+ 'small':      ((40, 18),  (40, 18),  (48, 24),  (72, 34)),     # in a row, a notice, a card
+ 'dock':       ((56, 18),  (52, 18),  (80, 28),  (96, 36)),     # iron, icon at the left: STORE, STABLE, CODEX
+ 'tool':       ((52, 22),  (52, 22),  (64, 28),  (76, 31)),
+ 'tab':        ((52, 18),  (52, 18),  (64, 26),  (75, 38)),
+ 'chip':       ((40, 18),  (40, 18),  (52, 26),  (52, 28)),     # mixed case
+}
+KINDS['danger'] = KINDS['warn'] = KINDS['second']
+BTN_LADDER = (1.0, 0.85, 0.72, 0.61)            # point 14: a word steps down so until it fits, then G2R-5's cures
+DISPLAY_STEPS = (1.0, 0.87, 0.74, 0.65)         # point 8 (rewritten by correction 8): `display` by fit on one line; a head of three words or more, or one that holds at none, is set in `display2`
+DISPLAY2_STEPS = (1.0, 0.87, 0.75)              # point 8
+PLATE_HEAD_FROM = (1, 0, 0, 0)                  # G2R-13a point 9: a head on a plate of its own starts at this step of `display` (the upright phone: 40)
+CREST_LAP = 0.40                                # G2R-13a point 18: the seal laps over the edge it stands on by this share of its height
+TITLE_STEPS = (1.0, 0.86, 0.72)                 # point 8: then the title takes a row of its own
+LIST_PITCH = 1.1                                # point 10: single lines stacked as a list stand at 1.1 times their size
+CAP_H = 0.676                                   # Vollkorn Bold: a capital's height as a share of the type size (MEASURED on the font file)
 
 _R = json.load(open(os.path.join(ROOT, 'rules.json')))     # design boxes (LR-K4 (2), (3)), px per pt, Pause boxes
 
@@ -116,7 +187,7 @@ class Shape:
     def __init__(self, name, text_scale=1.0):
         if name not in NAMES: raise ValueError(f'shape must be one of {NAMES}, not {name!r}')
         if text_scale not in TEXT_SCALES: raise ValueError(f'text scale must be one of {TEXT_SCALES}, not {text_scale!r}')
-        i = NAMES.index(name); d = _R['shapes'][name]
+        i = NAMES.index(name); d = _R['shapes'][name]; self.i = i
         self.name = name; self.text_scale = text_scale; self.k = d['px_per_pt']
         self.W, self.H = d['pt']; self.screen = Box(0, 0, self.W, self.H)
         self.box = Box.ltrb(*d['design_box']); self.pause_box = Box(*d['pause_box'])
@@ -126,9 +197,53 @@ class Shape:
         for key, (a, b) in _RULES.items(): setattr(self, key, d['sizes'][a][b])
         for key, rk in _RULES_TOP.items(): setattr(self, key, d[rk])
         for key, row in _SIZES.items(): setattr(self, key, row[i])
+        # G2R-13 point 13: the plates of the kinds. rules.json holds the floors the tool tests; the table rules.
+        for key, kind in (('main_h', 'main'), ('second_h', 'second'), ('small_h', 'small'), ('tab_h', 'tab'), ('chip_h', 'chip'),
+                          ('hero_h', 'hero'), ('hero_title_h', 'hero_title'), ('second2_h', 'second2'), ('dock_h', 'dock'), ('tool_h', 'tool')):
+            setattr(self, key, KINDS[kind][i][0])
+        self.row_min = self.row_h                                  # the floor of a thing that is tapped as a row is (rules.json `row.h`; a tapped card, a tile): the lint's number
+        self.row_h = max(self.row_h, (0, 0, 62, 0)[i])             # third corrections list, point 17 (a): the iPad's row is 62 pt (painted 61.4 and 63.0 on UI69-2_m6); rules.json keeps 52 as the floor
+        self.iconbox = (48, 48, 56, 76)[i]                         # point 13, G2R-13a point 17: the Back box (and Pause, Close)
+        self.gearbox = (48, 48, 64, 76)[i]                         # the gear
+        self.hero_title_min_w = r05(self.hero_title_h * 2.8)
         self.page = self.box.inset(self.margin)
         self.tap = max(self.touch, 0)             # the touch space a small control must be given (0 on the computer)
         self.t = SimpleNamespace(**{role: row[i] for role, row in _TYPE.items()})     # sizes at Text size 100%
+        self.device = 'touch' if self.is_touch else 'keys'     # the device last used: 'touch', 'keys' or 'pad' (RULINGS-6 M25)
+        self.banner = None                                      # a standing banner of rule BN: 'cannot_save' or 'other_tab'
+
+    # RULINGS-G2 G2R-6: these two are no numbers of their own any more. What a framed piece holds starts at the
+    # frame's band plus a quarter of S.pad_s (widgets.frame_in), read on the kit's piece.
+    @property
+    def card_in(self):
+        """From a card's edge to what it holds, for a dark card and a gold one alike (12 pt; computer 14): a card
+        keeps one room in all its states (RULINGS-G2 G2R-9 (2)). Another frame, a set of frames, or a dark card
+        that is never gold: w.card_in(S, frame, among)."""
+        from . import widgets
+        return widgets.card_in(self, 'dark')
+
+    @property
+    def ribbon_pad(self):
+        """From the caption ribbon's edge to what it holds, on all four sides (13 pt; computer 14): w.ribbon_in(S)."""
+        from . import widgets
+        return widgets.ribbon_in(self)
+
+    def using(self, *, device=None, banner=None):
+        """This shape with another device last used ('touch', 'keys', 'pad': RULINGS-6 M25, key and controller caps and
+        the focus ring show when it is not touch) or with a standing banner ('cannot_save', 'other_tab': rule BN).
+        A moment says it at the top of build(): S = S.using(device='pad')."""
+        if device not in (None,) + DEVICES: raise ValueError(f'device must be one of {DEVICES}, not {device!r}')
+        if banner not in (None,) + BANNERS: raise ValueError(f'banner must be one of {BANNERS}, not {banner!r}')
+        if device == 'touch' and not self.is_touch: raise ValueError('the computer has no touch (LR-K4 (1))')
+        s = copy.copy(self)
+        if device: s.device = device
+        if banner: s.banner = banner
+        return s
+
+    @property
+    def shows_focus(self):
+        """True when a focus ring and key or controller caps are drawn: the device last used is not touch."""
+        return self.device != 'touch'
 
     def pt(self, v):
         """A size the plan gives in pt for touch shapes, as this shape draws it (times 1.40 on the computer)."""
@@ -150,12 +265,43 @@ class Shape:
     def drawn(self, role):
         """The size a type role is drawn at: its size times the text scale for reading text, its size for a fixed
         role (T1). The layout file carries the size at 100% (the tool multiplies); boxes are laid for the drawn size."""
-        return self.type_size(role) * (self.text_scale if role not in FIXED else 1.0)
+        return self.grow(self.type_size(role), role)
 
     def type(self, role):
         """What an element carries for its words: el(box, name, **S.type('tab'), ...). The size at 100%, and
         `scales`: whether the tool draws it larger at Text size 125% and 150% (the role decides: T1 (1))."""
         return {'size': self.type_size(role), 'scales': role not in FIXED}
+
+    def kind_h(self, kind):
+        """The named plate height of a button kind (G2R-13 point 13)."""
+        return KINDS[kind][self.i][0]
+
+    def kind_word(self, kind, h=None):
+        """The size of a kind's word on a plate h pt high: the table's size, scaled with the plate (point 14)."""
+        ph, wd = KINDS[kind][self.i]
+        return wd if not h or kind == 'second2' else wd * h / ph
+
+    def button_ladder(self, kind, h=None):
+        """The sizes a button's word may take on a plate h pt high, largest first: the kind's size scaled with the
+        plate, then the steps of BTN_LADDER, none under `button_s` (the least word on a control). Always
+        len(BTN_LADDER) long, so a group of unlike kinds steps together, each on its own ladder (point 16)."""
+        top = self.kind_word(kind, h); floor = self.t.button_s
+        return [max(floor, r05(top * f - 0.249)) for f in BTN_LADDER]
+
+    def steps(self, role, steps):
+        """The sizes a head may take by fit, largest first (point 8): S.steps('display', shapes.DISPLAY_STEPS)."""
+        return [r05(self.type_size(role) * f) for f in steps]
+
+    def grow(self, size, role=None):
+        """A size as it is drawn at this Text size (point 11): a role that grows gains 25% and 50% of its own size,
+        but never more points than `body` gains on this shape (4 and 8 pt on the phones). The cap is the tool's:
+        rules.json "text_grow_max", read by dk.measure.grow_cap(); while the tool does not carry it the size grows
+        in full, as the tool draws it, so a box always holds what is drawn."""
+        if role is not None and role in FIXED: return size
+        gain = size * (self.text_scale - 1.0)
+        from . import measure
+        cap = measure.grow_cap(self.name, self.text_scale)
+        return size + (gain if cap is None else min(gain, cap))
 
     def line_h(self, role, lines=1, line_height=1.2):
         """The height that many lines of a type role need at this text scale, in pt (rounded up to half a pt)."""
@@ -166,6 +312,16 @@ class Shape:
         return max(h, r05(self.line_h(role, lines) + room + 0.249))
 
     def __repr__(self): return f'<Shape {self.name} {self.W}x{self.H} text x{self.text_scale}>'
+
+
+def _tool_g13():
+    try: return 'dim_layer_play' in json.load(open(os.path.join(ROOT, 'styles.json')))
+    except (OSError, ValueError): return False
+
+
+TOOL_G13 = _tool_g13()  # True once the tool holds G2R-13 Part 1 (its styles.json has `dim_layer_play`): the library then
+                        # writes the new keys ("dim": "play" and "panel", "kind" on a control). Before that it writes
+                        # what the tool reads, and says so in a `note`. Nothing to switch by hand.
 
 
 _cache = {}

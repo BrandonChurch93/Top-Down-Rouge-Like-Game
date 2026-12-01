@@ -18,7 +18,13 @@ The interface (names fixed Nov 30, 2026):
                                    longest(key, look='...') puts another value in place of the table's
     strings.used(key)           -> the placeholder names in a key's text
     strings.find(text)          -> list of keys whose text equals the words given
-    strings.keys()              -> every key, in file order
+    strings.keys()              -> every key, in file order; then the keys a ruling created that the file does
+                                   not hold yet (RULED_NEW, from RULINGS-6 and RULINGS-7): get() gives those
+                                   'line' None, 'new' the ruling's row, 'room' None where the row gives none.
+                                   A key a ruling retired (RETIRED) is not listed, and get() on it raises
+                                   strings.RetiredKey (an UnknownKey) that names the key to use
+    strings.retired()           -> {retired key: {'use': the new key, 'ruling', 'line': its row in the file or None}}
+    strings.ruled_new()         -> those keys, each with its row and whether the text file holds it now
     strings.placeholders()      -> {placeholder name: longest value}
     strings.names.get(id)       -> {'id', 'name', 'line', 'file', 'table', 'row'}; raises strings.UnknownKey
     strings.names.name(id)      -> the name
@@ -62,15 +68,68 @@ CATALOGUE_FILE = os.path.join(REPO, 'game-plan', 'GAME-PLAN-catalogue.md')
 BUILD_FILE = os.path.join(REPO, 'game-plan', 'BALANCE-build.md')
 
 
+# Keys the rulings created and game-plan/GAME-PLAN-text.md does not hold yet (asked by the lead, 12:38 PM MT, Nov 30,
+# 2026). Source: dk_decisions/round7/lead/RULINGS-6.md; each entry names its row. The words are the row's, letter for
+# letter. A room is given only where the row gives one (`fine` is 12 pt, STATED dk/README.md, the type scale).
+# Once the text file holds a key, the file's row is used and the entry here is ignored.
+# (key, words, room or None, row, the existing key it goes after in the text file, what the row says of it)
+_R6_ACTIONS = ('Move Up', 'Move Down', 'Move Left', 'Move Right', 'Pause', 'Reroll', 'Banish', 'Hold', 'Skip', 'Quick-pick 1', 'Quick-pick 2',
+               'Quick-pick 3', 'Previous Tab', 'Next Tab', 'Turn Plinth Left', 'Turn Plinth Right', 'Open Settings')      # STATED GAME-PLAN-settings.md line 234, in its order
+RULED_NEW = [
+    ('run.chest.war_gold', 'War chest: +{amount}', (300, 12, 1), 'R23 (LR356)', 'run.chest.gold', 'One line under the chest summary\'s gold number, only for a war chest; room 300 pt, `fine`, 1 line'),
+    ('run.chest.redraw_dim_used', 'Used this run', (300, 12, 2), 'R22 (LR355)', 'run.chest.redraw', 'Reason line under a dimmed Redraw with no charge left; room 300 pt, `fine`, 2 lines'),
+    ('run.chest.redraw_dim_none', 'Nothing to redraw in this chest', (300, 12, 2), 'R22 (LR355)', 'run.chest.redraw_dim_used', 'Reason line under a dimmed Redraw with a charge left and no other way to give the ranks'),
+    ('run.victory.continue', 'CONTINUE', (150, 13, 1), 'R41 (LR374)', 'run.victory.next', 'The main button on every lord\'s level, in the place and room of `run.victory.next`'),
+    ('menu.resume.incompatible', 'This run is from an older version of the game and cannot be resumed.', (312, 16, 3), 'M13 (LR390)', 'menu.resume.abandon', 'Reason line under the dimmed `RESUME` for a saved run this build cannot read'),
+    ('menu.resume.discard', 'DISCARD RUN', (132, 16, 1), 'M13 (LR390)', 'menu.resume.incompatible', 'Stands in the place of `ABANDON` for such a run'),
+    ('menu.resume.discard_title', 'DISCARD THIS RUN?', (312, 22, 1), 'M13 (LR390)', 'menu.resume.discard', 'Title of the discard prompt'),
+    ('menu.resume.discard_body', 'It cannot be resumed. Your gold and unlocks stay as they are.', (312, 16, 3), 'M13 (LR390)', 'menu.resume.discard_title', 'Body of the discard prompt'),
+    ('menu.resume.discard_btn', 'DISCARD', (132, 16, 1), 'M13 (LR390)', 'menu.resume.discard_body', 'Confirm button of the discard prompt'),
+    ('menu.save.play_unsaved', 'Play without saving', (132, 16, 2), 'M32 (LR409)', 'menu.save.incompatible', 'Second button on the view for a save this build cannot read'),
+    ('menu.map.enter', 'ENTER', (132, 16, 1), 'RULINGS-7 TX5', 'menu.map.lock_place', 'The land\'s action in the World Map\'s land tip (RULINGS-6 M37); opens the Land view; room as `menu.land.start`'),
+    ('menu.land.found_named', 'Found here: {weapon}', (312, 16, 2), 'M41 (LR418)', 'menu.land.found_hint', 'Takes the place of `menu.land.found_hint` once the level\'s weapon is revealed'),
+    ('menu.stable.equip', 'EQUIP', (132, 16, 1), 'M64 (LR441)', 'menu.stable.equipped', 'Action of an owned mount that is not equipped'),
+    ('menu.settings.needs_steer', 'Needs Mouse control set to Steer', (312, 14, 1), 'M22 (LR399)', 'menu.settings.mouse_steer_hold_required.label', 'Reason line under the dimmed `Hold click to steer`'),
+    ('menu.settings.shake_reduced', '0 (Reduce Motion)', None, 'M19 (LR396)', 'menu.settings.screen_shake_pct.label', 'Value of Screen shake while Reduce Motion is active; the row gives no room'),
+    ('menu.settings.save_browser', 'Saved in this browser', None, 'RULINGS-7 TX1 (words: RULINGS-6 M19, LR396)', 'menu.settings.save_ok',
+     'Save status value, beside `menu.settings.save_ok`. M19 named `menu.settings.save_status`, which is the row\'s label `Save status` and stays (TX1); the row gives no room'),
+    ('menu.settings.save_version', 'Save version {version}', None, 'M19 (LR396)', 'menu.settings.save_browser', 'In the Save group; the words of `menu.save.import_version`; the row gives no room'),
+    ('menu.settings.save_scope', 'This save stays on this device. Importing a code replaces it.', (312, 14, 2), 'M19 (LR396)', 'menu.settings.save_version', 'In the Save group'),
+    ('menu.settings.not_in_run', 'Not during a run. Open Settings from the main menu.', (312, 14, 2), 'M19 (LR396)', 'menu.settings.save_scope', 'Reason line under Import and Delete when Settings is opened from Pause'),
+    ('menu.remap.title', 'REMAP KEYS', None, 'M24 (LR401)', 'menu.settings.choice.delay_s', 'Title of the Remap keys view; the row gives no room'),
+    ('menu.remap.primary', 'Primary', None, 'RULINGS-7 TX2 (key: RULINGS-6 M24, LR401; word: M23, LR400)', 'menu.remap.title', 'Head of the first key slot; the row gives no room'),
+    ('menu.remap.secondary', 'Secondary', None, 'RULINGS-7 TX2 (key: RULINGS-6 M24, LR401; word: M23, LR400)', 'menu.remap.primary', 'Head of the second key slot; the row gives no room'),
+    ('menu.remap.reset', 'Reset to defaults', None, 'RULINGS-7 TX4 (RULINGS-6 M24, LR401)', 'menu.remap.secondary', 'Fixed outside the scroll; the row gives no room. Takes the place of `menu.settings.key_bindings.reset`, retired by TX4'),
+    ('menu.remap.capture', 'Press any key, or Esc to cancel', None, 'RULINGS-7 TX4 (RULINGS-6 M24, LR401)', 'menu.remap.reset', 'The small prompt over the view while a slot waits for a key; the row gives no room. Takes the place of `menu.settings.key_bindings.prompt`, retired by TX4'),
+] + [('menu.remap.' + re.sub(r'[^a-z0-9]+', '_', a.lower()), a, None, 'RULINGS-7 TX3 (RULINGS-6 M24, LR401)',
+      'menu.remap.' + (re.sub(r'[^a-z0-9]+', '_', _R6_ACTIONS[i - 1].lower()) if i else 'capture'), 'Action name, row %d of 17 (`GAME-PLAN-settings.md` line 234); the row gives no room' % (i + 1))
+     for i, a in enumerate(_R6_ACTIONS)] + [
+    ('menu.remap.tab_keyboard', 'Keyboard', None, 'M26a (in LR403)', 'menu.remap.open_settings', 'Only if M26a stays (an addition Brandon can cut): tab of the keyboard list; the row gives no room'),
+    ('menu.remap.tab_controller', 'Controller', None, 'M26a (in LR403)', 'menu.remap.tab_keyboard', 'Only if M26a stays: tab of the controller list; the row gives no room'),
+    ('menu.remap.capture_pad', 'Press a button, or B to cancel', None, 'M26a (in LR403)', 'menu.remap.tab_controller', 'Only if M26a stays: the capture line of the controller list; the row gives no room'),
+]
+
+# Keys a ruling retired: old key -> (the key that takes its place, the ruling). get() on one raises RetiredKey (an
+# UnknownKey) that names the new key, whether or not the text file still holds the old row.
+RETIRED = {
+    'menu.settings.key_bindings.reset': ('menu.remap.reset', 'RULINGS-7 TX4'),
+    'menu.settings.key_bindings.prompt': ('menu.remap.capture', 'RULINGS-7 TX4'),
+}
+
+
 class UnknownKey(KeyError):
     def __str__(self): return self.args[0] if self.args else ''
+
+
+class RetiredKey(UnknownKey):
+    pass
 
 
 class Unfilled(ValueError):
     pass
 
 
-_rows = None; _order = []; _ph = {}; _problems = []
+_rows = None; _order = []; _ph = {}; _problems = []; _retired_in_file = {}
 
 
 def _cells(line):
@@ -137,6 +196,15 @@ def _load():
         if key in rows: problems.append((TEXT_FILE, n, f'key twice: {key} (first on line {rows[key]["line"]})')); continue
         rows[key] = dict(key=key, text=txt, room=room, status=d.get('status', ''), fills=d.get('fills', ''), line=n, section=section, kind='text')
         order.append(key)
+    for key, txt, room, row, after, what in RULED_NEW:          # a key a ruling created: used until the text file holds it
+        if key in rows: continue
+        mark = row if row.startswith('RULINGS-') else f'RULINGS-6 {row}'
+        rows[key] = dict(key=key, text=txt, room=(float(room[0]), float(room[1]), int(room[2])) if room else None, status=f'PROPOSAL ({mark})', fills=what,
+                         line=None, section='new by a ruling, not in the text file yet', kind='text', new=mark)
+        order.append(key)
+    global _retired_in_file
+    _retired_in_file = {k: rows[k]['line'] for k in RETIRED if k in rows}
+    for k in _retired_in_file: del rows[k]; order.remove(k)          # a retired key is not a key any more
     _rows, _order, _ph, _problems = rows, order, ph, problems
     for key in rank:          # a rank card body: each part is a stat key filled at the start value
         r = rows[key]; ls = []
@@ -150,11 +218,28 @@ def _load():
 
 def get(key):
     _load()
+    if key in RETIRED: raise RetiredKey(f'key "{key}" is retired by {RETIRED[key][1]}: use "{RETIRED[key][0]}"')
     if key not in _rows: raise UnknownKey(f'no key "{key}" in {TEXT_FILE}')
     return dict(_rows[key])
 
 
 def text(key): return get(key)['text']
+
+
+def ruled_new():
+    """The keys of RULED_NEW: [dict(key, text, room, row, after, what, in_file, file_text)]. in_file: the text file
+    holds the key now (then its row is the one get() gives; file_text is its words there)."""
+    _load(); out = []
+    for key, txt, room, row, after, what in RULED_NEW:
+        r = _rows[key]; inf = r.get('new') is None
+        out.append(dict(key=key, text=txt, room=room, row=row, after=after, what=what, in_file=inf, file_text=r['text'] if inf else None))
+    return out
+
+
+def retired():
+    """-> {old key: dict(use (the key that takes its place), ruling, line (its row in the text file, None once the
+    row is gone))}"""
+    _load(); return {k: dict(use=v[0], ruling=v[1], line=_retired_in_file.get(k)) for k, v in RETIRED.items()}
 
 
 def keys(): _load(); return list(_order)

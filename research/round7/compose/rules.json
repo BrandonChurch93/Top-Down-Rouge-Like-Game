@@ -1,5 +1,5 @@
 {
- "_note": "Sizes in pt (computer: px at 1 px per pt). Sources: LR223 (drawn sizes, touch rectangle, gaps), LR125 (text floor), LR-K3 / LR240 (sizes the plan did not give), LR-K4 / LR241 (design boxes, the computer at 1.40 times, capital height). Every size is tested as 'this size or more'. 'std' is the standard size; a control drawn at another size is a NOTE.",
+ "_note": "Sizes in pt (computer: px at 1 px per pt). Sources: LR223 (drawn sizes, touch rectangle, gaps), LR125 (text floor), LR-K3 / LR240 (sizes the plan did not give), LR-K4 / LR241 (design boxes, the computer at 1.40 times, capital height). Every size is tested as 'this size or more'. 'std' is the standard size; a control drawn at another size is a NOTE. RULINGS-G2 G2R-13 Part 1 with G2R-13a (Nov 30, 2026, the table as it stood at 10:40 PM MT): the heights of primary, secondary, small, tab, chip and iconbox are table 13's, per shape, tested as this size or more; \"kinds\" holds the heights of hero, hero_title, second2, dock and tool; display_face_min is no longer tested by compose.py (point 6; dk/shapes.py still reads the key). G2R-13a point 6 and the corrections' line on rows (10:41 PM MT): on the computer nothing is set under 26 px: \"text_min\", \"label_min\" and the tab label's \"min\" are 26 there.",
  "shapes": {
   "upright_phone": {
    "pt": [
@@ -41,7 +41,7 @@
      "h": 52
     },
     "chip": {
-     "h": 32,
+     "h": 40,
      "min_w": 56
     },
     "pause": {
@@ -80,6 +80,28 @@
      "w": 52,
      "h": 52
     }
+   },
+   "kinds": {
+    "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+    "hero": {
+     "h": 64
+    },
+    "hero_title": {
+     "h": 86
+    },
+    "second2": {
+     "h": 72
+    },
+    "dock": {
+     "h": 56
+    },
+    "tool": {
+     "h": 52
+    }
+   },
+   "tab_label": {
+    "size": 18,
+    "min": 15
    },
    "scrollbar_w": 6,
    "gap_min": 8,
@@ -133,7 +155,7 @@
      "h": 52
     },
     "chip": {
-     "h": 32,
+     "h": 40,
      "min_w": 56
     },
     "pause": {
@@ -173,6 +195,28 @@
      "h": 52
     }
    },
+   "kinds": {
+    "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+    "hero": {
+     "h": 56
+    },
+    "hero_title": {
+     "h": 64
+    },
+    "second2": {
+     "h": 60
+    },
+    "dock": {
+     "h": 52
+    },
+    "tool": {
+     "h": 52
+    }
+   },
+   "tab_label": {
+    "size": 18,
+    "min": 15
+   },
    "scrollbar_w": 6,
    "gap_min": 8,
    "touch_min": [
@@ -207,25 +251,25 @@
    ],
    "sizes": {
     "primary": {
-     "h": 56,
+     "h": 80,
      "min_w": 120
     },
     "secondary": {
-     "h": 52
+     "h": 68
     },
     "small": {
-     "h": 40,
+     "h": 48,
      "min_w": 64
     },
     "tab": {
-     "h": 52,
+     "h": 64,
      "min_w": 88
     },
     "row": {
      "h": 52
     },
     "chip": {
-     "h": 36,
+     "h": 52,
      "min_w": 56
     },
     "pause": {
@@ -233,8 +277,8 @@
      "h": 48
     },
     "iconbox": {
-     "w": 48,
-     "h": 48
+     "w": 56,
+     "h": 56
     },
     "icon": {
      "w": 40,
@@ -264,6 +308,28 @@
      "w": 52,
      "h": 52
     }
+   },
+   "kinds": {
+    "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+    "hero": {
+     "h": 88
+    },
+    "hero_title": {
+     "h": 100
+    },
+    "second2": {
+     "h": 84
+    },
+    "dock": {
+     "h": 80
+    },
+    "tool": {
+     "h": 64
+    }
+   },
+   "tab_label": {
+    "size": 26,
+    "min": 18
    },
    "scrollbar_w": 8,
    "gap_min": 8,
@@ -299,25 +365,25 @@
    ],
    "sizes": {
     "primary": {
-     "h": 78,
+     "h": 102,
      "min_w": 168
     },
     "secondary": {
-     "h": 73
+     "h": 90
     },
     "small": {
-     "h": 56,
+     "h": 72,
      "min_w": 90
     },
     "tab": {
-     "h": 73,
+     "h": 75,
      "min_w": 123
     },
     "row": {
      "h": 73
     },
     "chip": {
-     "h": 45,
+     "h": 52,
      "min_w": 78
     },
     "pause": {
@@ -325,8 +391,8 @@
      "h": 67
     },
     "iconbox": {
-     "w": 67,
-     "h": 67
+     "w": 76,
+     "h": 76
     },
     "icon": {
      "w": 56,
@@ -357,15 +423,38 @@
      "h": 73
     }
    },
+   "kinds": {
+    "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+    "hero": {
+     "h": 140
+    },
+    "hero_title": {
+     "h": 162
+    },
+    "second2": {
+     "h": 118
+    },
+    "dock": {
+     "h": 96
+    },
+    "tool": {
+     "h": 76
+    }
+   },
+   "tab_label": {
+    "size": 38,
+    "min": 26
+   },
+   "tab_label_inset": 11,
    "scrollbar_w": 12,
    "gap_min": 11,
    "touch_min": [
     67,
     67
    ],
-   "text_min": 18,
+   "text_min": 26,
    "cap_min": 10.5,
-   "label_min": 21,
+   "label_min": 26,
    "display_face_min": 17,
    "large_text": 25,
    "_note": "LR-K4 (1): every LR223 and LR-K3 number times 1.40, rounded. No touch test. PROPOSAL (tool builder): cap_min 10.5 px, display_face_min 17 px and large_text 25 px are the same 1.40; the rulings name only 18 px and 21 px."
@@ -378,11 +467,36 @@
  },
  "label_inset_pt": 8,
  "tolerance_px": 1,
+ "fixed_piece_shape_tolerance": 0.02,
+ "_fixed_piece_shape_tolerance": "RULINGS-G2 G2R-2 point 3: a fixed piece is laid whole, never stretched; a layout that asks for it at another shape gets a MISS. PROPOSAL (tool builder): 'another shape' is a box whose width over height is more than 2% off the piece's.",
+ "browser_limit_s": 120,
+ "_browser_limit_s": "RULINGS-G2 G2R-2 points 8 and 9: three times the slowest good render under load, not under 120 s; one retry; then exit 2 with the layout's name. MEASURED by the tool builder on Nov 30, 2026, 4:27 PM MT: the slowest of 3511 measures files in out/ took 15.0 s (out/hud/hud_wave_upright_phone); three times that is 45 s, so the limit is 120 s for one layout.",
  "text_scales": [
   1,
   1.25,
   1.5
  ],
+ "text_grow_max": {
+  "upright_phone": [
+   4,
+   8
+  ],
+  "sideways_phone": [
+   4,
+   8
+  ],
+  "ipad": [
+   5,
+   10
+  ],
+  "computer": [
+   7.5,
+   15
+  ]
+ },
+ "_text_grow_max_note": "RULINGS-G2 G2R-13 point 11: a text that grows with the Text size gains its own 25% and 50%, but never more pt (computer px) than this, per shape, at each entry of \"text_scales\" after the first: what `body` gains there. Drawn size = size + min(size x (Text size - 1), cap). Read by compose.py (size_at) and by dk/measure.py (grow_cap, size_at): one number for both. The computer's 7.5 and 15 px: corrections, third list, point 17 (b) (11:23 PM MT, Nov 30, 2026): `body` is 30 px there since G2R-13a.",
+ "pair_last_word": true,
+ "_pair_last_word_note": "RULINGS-G2 G2R-13 point 41: no last word alone on the last line of a centred paragraph. true: compose.py gives the browser the words of dk/measure.py glue_last (a no-break space in place of the last space where the last two words fit the room together), for a text that may wrap and is centred, with no icon. The measures keep the plain words. dk/measure.py's lint reads the same switch.",
  "face_colour": {
   "_note": "The mean colour of the face of a piece (the solid region of one colour round its centre, inside its rim line), sRGB mean, CIE76. Checked on every screen that uses the piece.",
   "button.danger": {
@@ -396,8 +510,17 @@
    "ruling": "kit list, G7"
   }
  },
- "tab_label_inset_pt": 16,
- "_tab_label_inset_note": "RULINGS-5 L15 (1): a tab's label stands at least this far from its plate's left and right edges, in both states (MISS). On the computer it is this times the shape's scale (PROPOSAL).",
+ "tab_label_inset_pt": 8,
+ "_tab_label_inset_note": "RULINGS-G2 G2R-13 point 17 (amends RULINGS-5 L15 (1)): a tab's label keeps at least S.pad_s from its plate's left and right edges (MISS under it): 8 pt; on the computer the shape's own \"tab_label_inset\" (11 px). A tab with no \"pad\" gets this as its room. dk/measure.py reads this key.",
+ "tab_label_room_pt": 16,
+ "_tab_label_room_note": "RULINGS-3 F2 with G2R-13 point 17: the full side room of a tab's label. The test 'tab widths in one row' asks equal widths only where every label fits with this beside it (on the computer times the shape's scale). PROPOSAL of the tool builder: the test is as it was before G2R-13.",
+ "label_steps": [
+  1.0,
+  0.85,
+  0.72,
+  0.61
+ ],
+ "_label_steps_note": "RULINGS-G2 G2R-13 points 14 and 17: a tab's label is the shape's \"tab_label\" size (18, 18, 26, 38) and steps down by these shares, not under the shape's \"tab_label\" min (15, 15, 18, 26: MISS). The steps are the shares at or over the min; a size between the min and the lowest step counts as the lowest step. One size for a row (MISS) and one size for a set, the tabs of one group, in every row (MISS; corrections of 10:36 PM, point 13). In a grid of rows whose columns line up, a column is as wide as its widest word asks. No test from above: a taller tab's word scales with its plate.",
  "line_face_max_step": 30,
  "_line_face_note": "RULINGS-5 L16 (a): the face colour of the first and of the last line of a layered text may differ by this much of 255 in one channel (PROPOSAL; MEASURED 8 at most with each line taking the whole gradient, 56 at least the old way).",
  "plate_run_from": "ends",
@@ -409,11 +532,5 @@
    "why": "RULINGS-5 L15 (2): the selected tab's plate is drawn without rivets on every screen",
    "until": "the reference chat cuts tab.selected without rivets"
   }
- },
- "tab_label_sizes_pt": [
-  15,
-  14,
-  13
- ],
- "_tab_label_sizes_note": "RULINGS-5 L15 (3), amended 3:12 AM MT: a tab's label is 15 pt; a whole row of tabs may carry 14 or 13 pt, one size for the row, never one tab alone. On the computer each is times the shape's scale (PROPOSAL: 21, 19.6, 18.2 px)."
+ }
 }

@@ -15,7 +15,16 @@ The interface (names fixed Nov 30, 2026):
     measure.flow(items, style, size, width, gap_pt)  -> rows of whole items (tags) side by side, never broken
     measure.styles()                                 -> the style names
     measure.scales(style, element_scales=None, fixed_size=None)   -> does this text grow with Text size (RULINGS-3 T1)
-    measure.size_at(style, size, text_scale, element_scales=None) -> the size it is drawn at under 1, 1.25 or 1.5
+    measure.size_at(style, size, text_scale, element_scales=None, fixed_size=None, grow_max=None, shape=None)
+                                                     -> the size it is drawn at under 1, 1.25 or 1.5. G2R-13 point 11:
+                                                        a text never gains more pt than `body` gains on its shape. Give
+                                                        the cap in pt as grow_max=, or the shape's name as shape= (the
+                                                        cap is then read from rules.json); with neither, no cap
+    measure.grow_cap(shape, text_scale)              -> that cap in pt, or None while rules.json does not carry it
+    measure.glue_last(text, style, size, width)      -> G2R-13 point 41: the words with a no-break space in place of
+                                                        the last space, so that the last word is not alone on the last
+                                                        line; unchanged where the last two words are wider than width
+    wrap, line_widths, lines, widest and fit take pair_last=True to break the words so (for a centred paragraph)
 
 style is a name in styles.json ('title', 'small', ...). size is in pt (1 pt = 1 CSS px in the tool).
 width, wrap, lines, widest and fit also take weight= and tracking_em= to change the style for one call, as a layout
@@ -43,11 +52,29 @@ import functools, json, math, os, re, sys
 ROOT = os.environ.get('DK_COMPOSE', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STYLES_FILE = os.path.join(ROOT, 'styles.json')
 EPS = 1 / 64          # Chromium lays out in 1/64 px; a line this much over still fits
+_FINE = 1024          # HarfBuzz works in whole units of the font's scale: at the font's own units per em it rounds each glyph's
+                      # advance at a weight between the masters to a whole unit (0.0075 pt a glyph at 15 pt). At 1024 times that
+                      # scale the sum agrees with Chromium's to its 1/64 px (MEASURED 11:17 PM MT, Nov 30, 2026, on seven words)
+
+
+def _over(w, room):
+    """Is a line w wide too wide for a room, as Chromium decides it? MEASURED on Chromium 159 (11:17 PM MT, Nov 30,
+    2026; dk/tests/test_measure.py proves it on every string): the browser rounds a line's width UP to 1/64 px and
+    the room's width DOWN to 1/64 px, and the line stays if it is no more than 1/64 px over. (Vollkorn Bold `New
+    foes` at 16 pt with 0.03 em: 70.010, drawn as 70.015625, stays in 70 and breaks in 69.98.)"""
+    return math.ceil(w * 64 - 1e-6) > math.floor(room * 64 + 1e-6) + 1
 
 
 @functools.lru_cache(None)
 def _styles():
     with open(STYLES_FILE, encoding='utf-8') as f: return json.load(f)
+
+
+@functools.lru_cache(None)
+def _rules():
+    try:
+        with open(os.path.join(ROOT, 'rules.json'), encoding='utf-8') as f: return json.load(f)
+    except OSError: return {}
 
 
 def _style(style, weight=None, tracking_em=None):
@@ -84,9 +111,9 @@ def _face(fam):
 
 @functools.lru_cache(None)
 def _hbfont(fam, weight):
-    hb = _hb(); face = _face(fam); font = hb.Font(face); font.scale = (face.upem, face.upem)
+    hb = _hb(); face = _face(fam); font = hb.Font(face); font.scale = (face.upem * _FINE, face.upem * _FINE)
     font.set_variations({'wght': float(weight)})
-    return font, face.upem
+    return font, face.upem * _FINE
 
 
 @functools.lru_cache(None)
@@ -139,9 +166,10 @@ def _breaks(t):
     out = []
     for i in range(1, len(t)):
         a, b = t[i - 1], t[i]
-        if b == ' ': continue
+        if b == ' ' or a == '\u00a0': continue                      # never after a no-break space (glue_last puts one in)
         if a == ' ': out.append(i)
-        elif a == '-' and not (b.isdigit() and (i < 2 or t[i - 2] == ' ')): out.append(i)
+        elif a == '-' and not (b.isdigit() and (i < 2 or t[i - 2] in ' \u00a0')): out.append(i)
+        elif b == '\u00a0' and a == '\u2014': continue            # an em dash holds on to a no-break space after it
         elif a == '\u2013' or a == '\u2014' or b == '\u2014': out.append(i)
         elif a == '?' and b.isalnum(): out.append(i)
     return out
@@ -156,20 +184,54 @@ def _wrap(t, st, size, width_pt):
         for e in stops:
             if e <= start: continue
             ln = t[start:e].rstrip(' '); w = _w(ln, st, size, space_after=len(ln) < e - start)
-            if best is None or w <= width_pt + EPS: best = (e, ln, w)     # one word wider than the line stays whole and overflows
-            if w > width_pt + EPS: break
+            if best is None or not _over(w, width_pt): best = (e, ln, w)     # one word wider than the line stays whole and overflows
+            if _over(w, width_pt): break
         out.append((best[1], best[2])); start = best[0]
     return out
 
 
-def wrap(text, style, size, width_pt, weight=None, tracking_em=None):
-    """The lines the browser makes of these words in a box width_pt wide. Greedy; spaces at a line end hang."""
-    return [l for l, _ in _wrap(_clean(text), _style(style, weight, tracking_em), size, width_pt)]
+NBSP = '\u00a0'
 
 
-def line_widths(text, style, size, width_pt, weight=None, tracking_em=None):
+def _glue(t, st, size, width_pt):
+    """G2R-13 point 41 for cleaned text t: a no-break space in place of the last space, where the last two words set
+    on one line are no wider than width_pt. The browser then cannot leave the last word alone on the last line: it
+    brings the word before it down too. Where the two are wider than the room the words are left as they are (a
+    pair that cannot stand on one line would run out of its box). Words that all stand on one line are not changed
+    by it, and a last line that holds two words or more already breaks the same with it or without."""
+    i = t.rfind(' ')
+    if i < 0: return t
+    j = t.rfind(' ', 0, i); glued = t[:i] + NBSP + t[i + 1:]
+    if t[i - 1] in '-\u2013\u2014':
+        # a dash before the last space: a line may end after a hyphen or an en dash, so the glue alone would not hold.
+        # A dash that stands by itself is not a word: the word before it comes down with it. A hyphen at the end of
+        # a word (not seen in the plan's text) is left alone.
+        if j < 0 or j != i - 2: return t
+        glued = glued[:j] + NBSP + glued[j + 1:]; j = t.rfind(' ', 0, j)
+    return glued if not _over(_w(glued[j + 1:], st, size), width_pt) else t
+
+
+def glue_last(text, style, size, width_pt, weight=None, tracking_em=None):
+    """G2R-13 point 41 (no last word alone on the last line of a centred paragraph): the words to give the browser.
+    A no-break space (U+00A0) stands in place of the last space where the last two words fit the room together."""
+    return _glue(_clean(text), _style(style, weight, tracking_em), size, width_pt)
+
+
+def _wrapped(text, style, size, width_pt, weight, tracking_em, pair_last):
+    t = _clean(text); st = _style(style, weight, tracking_em)
+    if pair_last: return [(l.replace(NBSP, ' '), w) for l, w in _wrap(_glue(t, st, size, width_pt), st, size, width_pt)]
+    return _wrap(t, st, size, width_pt)
+
+
+def wrap(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False):
+    """The lines the browser makes of these words in a box width_pt wide. Greedy; spaces at a line end hang.
+    pair_last=True: broken as G2R-13 point 41 asks of a centred paragraph (see glue_last)."""
+    return [l for l, _ in _wrapped(text, style, size, width_pt, weight, tracking_em, pair_last)]
+
+
+def line_widths(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False):
     """The width in pt of each wrapped line, as the browser draws it."""
-    return [w for _, w in _wrap(_clean(text), _style(style, weight, tracking_em), size, width_pt)]
+    return [w for _, w in _wrapped(text, style, size, width_pt, weight, tracking_em, pair_last)]
 
 
 def flow(items, style, size, width_pt, gap_pt):
@@ -178,22 +240,22 @@ def flow(items, style, size, width_pt, gap_pt):
     rows = [[]]; x = 0.0
     for it in items:
         w = width(it, style, size)
-        if rows[-1] and x + gap_pt + w > width_pt + EPS: rows.append([]); x = 0.0
+        if rows[-1] and _over(x + gap_pt + w, width_pt): rows.append([]); x = 0.0
         x += (gap_pt if rows[-1] else 0) + w; rows[-1].append(it)
     return rows
 
 
-def lines(text, style, size, width_pt, weight=None, tracking_em=None): return len(wrap(text, style, size, width_pt, weight, tracking_em))
+def lines(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False): return len(wrap(text, style, size, width_pt, weight, tracking_em, pair_last))
 
 
-def widest(text, style, size, width_pt, weight=None, tracking_em=None):
-    return max(line_widths(text, style, size, width_pt, weight, tracking_em))
+def widest(text, style, size, width_pt, weight=None, tracking_em=None, pair_last=False):
+    return max(line_widths(text, style, size, width_pt, weight, tracking_em, pair_last))
 
 
-def fit(text, style, size, width_pt, lines=1, weight=None, tracking_em=None):
+def fit(text, style, size, width_pt, lines=1, weight=None, tracking_em=None, pair_last=False):
     """True if the words fit in at most `lines` lines of width_pt, with no line wider than width_pt."""
-    w = line_widths(text, style, size, width_pt, weight, tracking_em)
-    return len(w) <= lines and all(x <= width_pt + EPS for x in w)
+    w = line_widths(text, style, size, width_pt, weight, tracking_em, pair_last)
+    return len(w) <= lines and not any(_over(x, width_pt) for x in w)
 
 
 def height(n_lines, size, line_height=1.2): return n_lines * size * line_height
@@ -211,6 +273,13 @@ def missing(text, style):
 
 # ---------------------------------------------------------------------------------------------- --fit-all
 
+def face_of(style):
+    """The face a style is set in, in words, read from styles.json: 'Vollkorn 700' or 'Vollkorn 700, letter spacing 0.02 em'."""
+    st = _style(style); f = _styles()['fonts'][st['font']]['file']
+    name = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', re.sub(r'[-_](wght|var).*$', '', os.path.splitext(os.path.basename(f))[0]))
+    return f'{name} {st["weight"]:g}' + (f', letter spacing {st["tracking_em"]:g} em' if st.get('tracking_em') else '')
+
+
 def is_tab_key(key):
     """Is this the key of a tab's label (run.pause.tab_build, menu.store.tab_dyes, menu.codex.tab_bestiary)?"""
     return bool(key and re.search(r'(^|\.)tab_[a-z0-9_]+$', key))
@@ -218,13 +287,14 @@ def is_tab_key(key):
 
 def style_for(text, size, raw=None, key=None):
     """PROPOSAL (text tools builder): which style a key is checked in, since the text file gives a size but no face.
-    STATED LR232: Vollkorn Bold for titles, button labels, names and numerals; Noto Sans for small text and help
-    lines. STATED LR-K4 (5): text under 12 pt is Noto Sans.
+    The style gives the face (styles.json; since G2R-13 Part 1 point 6 every style is Vollkorn, so the choice only
+    moves the weight and the letter spacing): `small` for text under 12 pt, a sentence or a help line;
+    `button_on_gold` for capitals; `item_name` for a name, a label or a number.
     text: the filled words. raw: the words with the placeholders still in (a name that fills a placeholder is not
     counted as a sentence). key: the key, if known: a tab's key (is_tab_key) is always judged in
-    `tab_selected` (Vollkorn Bold, letter spacing 0.02 em; `tab_unselected` sets the same widths)."""
+    `tab_selected` (`tab_unselected` sets the same widths)."""
     raw = text if raw is None else raw
-    if is_tab_key(key): return 'tab_selected'       # a tab's label is a tab's style at 15, 14 or 13 pt (RULINGS-5 L15 (3)), whatever size the row gives; never `small`
+    if is_tab_key(key): return 'tab_selected'       # a tab's label is a tab's style whatever size the set gives (G2R-13 correction 13); never `small`
     if size < 12: return 'small'
     letters = [c for c in text if c.isalpha()]
     if letters and all(c.isupper() for c in letters): return 'button_on_gold'        # capitals: a title, a button, a tab
@@ -248,14 +318,55 @@ def scales(style, element_scales=None, fixed_size=None):
     return bool(st['scales']) if 'scales' in st else _SCALES_START.get(style, True)
 
 
-def size_at(style, size, text_scale=1, element_scales=None, fixed_size=None):
-    """The size in pt a text is drawn at under a Text size of 1, 1.25 or 1.5."""
-    return size * (text_scale if scales(style, element_scales, fixed_size) else 1)
+PAIR_KEY = 'pair_last_word'      # rules.json: true once the tool breaks a centred paragraph as G2R-13 point 41 asks
+GROW_KEY = 'text_grow_max'       # rules.json: {shape: [cap in pt at 125%, cap at 150%]}, beside "text_scales" after its first entry
 
 
-def widest_fill(key, style, size=16):
+def grow_cap(shape, text_scale):
+    """G2R-13 point 11: the most pt a text may gain on this shape at this Text size, which is what `body` gains there
+    (STATED in the ruling: 4 and 8 on the phones, 5 and 10 on the iPad, 7 and 14 on the computer). Read from
+    rules.json "text_grow_max"; None while rules.json does not carry it (the tool does not cap yet), for a shape it
+    does not name, and at 100%. For a Text size between or beyond the listed ones the cap follows in proportion."""
+    t = (_rules().get(GROW_KEY) or {}).get(shape)
+    if not t or text_scale <= 1: return None
+    sc = [x for x in _rules().get('text_scales', [1, 1.25, 1.5]) if x > 1]
+    for x, cap in zip(sc, t):
+        if abs(x - text_scale) < 1e-9: return float(cap)
+    return float(t[-1]) * (text_scale - 1) / (sc[min(len(sc), len(t)) - 1] - 1)
+
+
+def size_at(style, size, text_scale=1, element_scales=None, fixed_size=None, grow_max=None, shape=None):
+    """The size in pt a text is drawn at under a Text size of 1, 1.25 or 1.5. G2R-13 point 11: a text that grows
+    gains 25% and 50% of its own size, but never more pt than `body` gains on that shape. grow_max: that cap in pt
+    for this Text size (the library passes it from its shape); or shape: the shape's name, and the cap is read from
+    rules.json (grow_cap). With neither, or while rules.json has no cap, the size is not capped."""
+    if text_scale == 1 or not scales(style, element_scales, fixed_size): return size
+    cap = grow_max if grow_max is not None else (grow_cap(shape, text_scale) if shape else None)
+    if cap is None or size * (text_scale - 1) <= cap: return size * text_scale
+    return size + cap
+
+
+# N17 (STATED, dk_decisions/round7/lead/integrate2/NEW-SMALL-RULINGS.md line 98; a PROPOSAL of the lead): the charges of
+# a card tool fill as `{charges}`, longest `9`; Skip's `{xp}` is `9,999` at its longest. key -> (placeholder the text
+# file writes today, the table value the ruling replaces, the ruled longest value). Each entry falls away by itself
+# when the text file carries the ruling: the key no longer writes that placeholder, or the table holds another value.
+_RULED_FILL = {'run.card.tool_reroll': ('n', '99', '9'), 'run.card.tool_banish': ('n', '99', '9'), 'run.card.tool_hold': ('n', '99', '9'),
+               'run.card.tool_skip_xp': ('xp', '99,999', '9,999')}
+
+
+def ruled_fill(key):
+    """-> {placeholder: longest value} where a ruling the text file does not carry yet sets it (N17), else {}."""
+    try: from dk import strings
+    except ImportError: import strings
+    if key not in _RULED_FILL: return {}
+    p, was, now_ = _RULED_FILL[key]
+    return {p: now_} if p in strings.used(key) and strings.placeholders().get(p) == was else {}
+
+
+def widest_fill(key, style, size=16, ruled=True):
     """The words of a key with each placeholder at its widest value in the real typeface: the placeholder table's
     longest value, or a wider word read from the plan (strings.values: names of the catalogue and the other lists).
+    ruled=False: the text file as it stands, without a ruling it does not carry yet (N17); the plan's gate asks so.
     -> (words, [(placeholder, table value, wider word)])"""
     try: from dk import strings
     except ImportError: import strings
@@ -273,6 +384,7 @@ def widest_fill(key, style, size=16):
         if base == 'item' and 'look' in r['fills'].lower(): cand += strings.values('look')          # "the upgrade, weapon or look name"
         if base == 'item' and 'upgrade' in r['fills'].lower(): cand += strings.values('upgrade')
         if p not in ph: continue
+        if ruled and p in ruled_fill(key): over[p] = ruled_fill(key)[p]; notes.append((p, ph[p], over[p] + ' (N17)')); continue
         tv = ph[p].upper() if capsp else ph[p]
         if capsp: cand = [c.upper() for c in cand]
         if base in _RULED_OUT and ph[p] not in strings.values(p) and ph[p] not in cand and cand:   # the table's value is not one of the words (ruling 3 of 2:23 AM MT)
@@ -381,6 +493,9 @@ _STEP_WORDS = {'a': '(a) equal widths at 15 pt', 'b': '(b) label plus the same p
 def _tab_rows_text(strings):
     """The section of the fit list on rows of tabs: each row laid by tab_row(), with what was tried before."""
     o = ['## The rows of tabs (F1, F2, L15)', '',
+         '**Re-ruled.** G2R-13 correction 13 (`dk_decisions/round7/lead/g2/RULINGS-G2.md`, 10:16 PM and 10:41 PM MT, Nov 30, 2026) replaces the rule this section lays rows by: a set is at 18 pt or at the floor of 15 pt, '
+         'the side room goes from 16 pt down to 8, and a set takes more rows before its letters step down. The rows below are RULINGS-5 L15\'s and are kept as a record until the layouts are rebuilt; '
+         'the lint (`--fit-layout`) judges a set of tabs by correction 13 in the layout that draws it.', '',
          f'STATED RULINGS-5 L15: (1) the label stands at least {_TAB_PAD} pt from each edge of its plate; (3), as amended 3:12 AM MT, Nov 30, 2026: a row is laid by the first of '
          f'(a) equal widths at 15 pt, (b) label plus the same padding at 15 pt, none under {_TAB_MIN} pt, the row filling its box, (c) as (b) at 14 pt then 13 pt for every label of the row, '
          '(d) a grid of fewer columns at 15 pt whose rows each fill the width. MEASURED by `dk.measure.tab_row()` in `tab_selected` (Vollkorn Bold, letter spacing 0.02 em; `tab_unselected` sets the same widths). '
@@ -437,7 +552,9 @@ def fit_all(out_path=None, quiet=False):
         if k in _RULED_TEXT and r['text'] != _RULED_TEXT[k][0]:
             ruled.append((k, _RULED_TEXT[k][1], f'`{r["text"]}` (line {r["line"]})', f'`{_RULED_TEXT[k][0]}`')); text_over = _RULED_TEXT[k][0]
         w, size, nl = room
-        t = text_over or (r['text'] if r.get('new') else strings.longest(k))
+        if ruled_fill(k):
+            for p_, v_ in ruled_fill(k).items(): ruled.append((k, 'N17', f'`{{{p_}}}` at its longest is `{strings.placeholders()[p_]}` (the placeholder table)', f'`{v_}`'))
+        t = text_over or (r['text'] if r.get('new') else strings.longest(k, **ruled_fill(k)))
         tabkey = is_tab_key(k)
         if k in uses:      # the layout's style decides the face (ruled by the lead, 2:05 AM MT)
             f, el = max(uses[k], key=lambda fe: width(t, fe[1]['style'], size, fe[1].get('weight'), fe[1].get('tracking_em')))
@@ -454,7 +571,7 @@ def fit_all(out_path=None, quiet=False):
         if hud and src is None: grows = False
         other = 'small' if _style(st)['font'] == 'display' else ('button_on_gold' if t.upper() == t else 'item_name')
         d = dict(key=k, line=r['line'], text=t, room=room, style=st, kind=r.get('kind', 'text'), grows=grows, hud=hud, layout=src)
-        sz = {s: size * (s if grows else 1) for s in SCALES}
+        sz = {s: size_at(st, size, s, element_scales=grows, shape='upright_phone') for s in SCALES}          # the text file's rooms are the upright phone's
         if r.get('kind') == 'rank_card':
             # a rank card body: whole stat lines side by side as tags, three spaces apart, wrapping; a tag is not broken
             ls = r['lines']; d['tags'] = len(ls)
@@ -465,7 +582,7 @@ def fit_all(out_path=None, quiet=False):
             d['wide'] = {s: widest(t, st, sz[s], w) for s in SCALES}
             d['one_line'] = width(t, st, size); d['other'] = other; d['other_fits'] = fit(t, other, size, w, nl)
         d['widest'] = d['wide'][1]
-        d['over'] = {s: d['wide'][s] > w + EPS for s in SCALES}                 # a word (or a tag) wider than the room
+        d['over'] = {s: _over(d['wide'][s], w) for s in SCALES}                 # a word (or a tag) wider than the room
         d['more'] = {s: max(0, d['n'][s] - nl) for s in SCALES}                # lines beyond the room's
         d['fits'] = not d['over'][1] and d['more'][1] == 0
         # under T1 (2) a text that grows may take a second line; the tool allows one line more (compose.py, "allowed = lines + 1")
@@ -489,7 +606,7 @@ def fit_all(out_path=None, quiet=False):
     o = ['# Text fit: every key against its room on the upright phone, in the real typeface, at Text size 100%, 125% and 150%', '',
          f'Written by `python3 -m dk.measure --fit-all` on {now}. Do not edit by hand; run it again.', '',
          '## What was done', '',
-         f'- MEASURED by `dk/measure.py` (HarfBuzz {_hb().version_string()} on `fonts/Vollkorn-wght.ttf` and `fonts/NotoSans-var.ttf`, weights and letter spacing from `styles.json`, features `lnum` and `tnum`). '
+         f'- MEASURED by `dk/measure.py` (HarfBuzz {_hb().version_string()} on the font files `styles.json` names for its styles, ' + ', '.join(sorted({'`' + _styles()['fonts'][_style(x)['font']]['file'] + '`' for x in styles()})) + f', weights and letter spacing from `styles.json`, features `lnum` and `tnum`). '
          'The measure agrees with what the tool draws in Chromium; the proof and its largest difference are in `dk/tests/MEASURE-PROOF.md`.',
          f'- Source: `game-plan/GAME-PLAN-text.md`. Keys read: {len(strings.keys())} ({len([d for d in checked if d["kind"] == "text" and d["line"]])} with words, {len([d for d in checked if d["kind"] == "rank_card"])} rank card bodies). '
          f'Rows not parsed: {len(strings.problems())}. Keys added by a ruling and not yet in the file: {len([d for d in checked if not d["line"]])}.',
@@ -504,8 +621,8 @@ def fit_all(out_path=None, quiet=False):
          '- A rank card body is checked as the file says it is shown: "Each line is a whole line from the stat table below; lines sit side by side with a wide gap and wrap as tags" (STATED, `GAME-PLAN-text.md` line 658), '
          'in the room 250/11/3 (STATED, line 768), filled at the start values the table gives; a tag is kept whole, the gap is three spaces (accepted by the lead, 2:05 AM MT).',
          f'- Style: the layout\'s style decides the face (ruled by the lead, 2:05 AM MT). {len([d for d in checked if d["layout"]])} keys are drawn by an upright phone layout in `layouts/` and take its style. '
-         'For the others, PROPOSAL (text tools builder) until a layout draws them: a tab label `tab_selected`; under 12 pt `small` (Noto Sans; STATED LR-K4 (5)); all capitals `button_on_gold` (Vollkorn Bold, letter spacing 0.02 em); '
-         'a sentence or a line of more than six words `small`; any other label, name or number `item_name` (Vollkorn Bold). Basis: STATED LR232.', '',
+         f'For the others, PROPOSAL (text tools builder) until a layout draws them: a tab label `tab_selected` ({face_of("tab_selected")}); under 12 pt `small` ({face_of("small")}); all capitals `button_on_gold` ({face_of("button_on_gold")}); '
+         f'a sentence or a line of more than six words `small`; any other label, name or number `item_name` ({face_of("item_name")}). The faces are read from `styles.json` at this run (G2R-13 Part 1 point 6: every style is Vollkorn).', '',
          '## Counts', '',
          '| what | 100% | 125% | 150% |', '|---|---|---|---|',
          f'| keys checked | {len(checked)} | {len(checked)} | {len(checked)} |',
@@ -578,6 +695,7 @@ def fit_all(out_path=None, quiet=False):
         o += ['| placeholder | value in the table | word used in its place | why | keys checked with it |', '|---|---|---|---|---|']
         for (p, tv, nm), ks in sorted(wider_names.items()):
             why = 'the table\'s value is not one of the plan\'s words; this is the widest of them' if tv not in strings.values(p) else 'wider in the real typeface'
+            if nm.endswith(' (N17)'): nm = nm[:-6]; why = 'N17 (a PROPOSAL of the lead): the longest value the plan can reach; the text file does not carry it yet'
             o.append(f'| `{{{p}}}` | `{tv}` | `{nm}` | {why} | ' + ', '.join(f'`{k}`' for k in ks) + ' |')
         o.append('')
     o += ['Where the words for each placeholder were read (`strings.values`):', '']
@@ -604,7 +722,25 @@ def fit_all(out_path=None, quiet=False):
 # ---------------------------------------------------------------------------------------------- --fit-layout
 
 _PAD_ROLES = ('primary', 'secondary', 'tab', 'small', 'chip', 'field')     # as compose.py: these labels keep 8 pt each side on a plate
-_TAB_INSET = 16      # RULINGS-5 L15 (1): a tab's label stands at least 16 pt from each edge of its plate
+_TAB_INSET = 16      # RULINGS-5 L15 (1): a tab's label stood at least 16 pt from each edge of its plate (re-ruled: see _tab_rule)
+# G2R-13 correction 13 with its line "Rows", G2R-13a points 6 and 15 (STATED dk_decisions/round7/lead/g2/RULINGS-G2.md): a tab's
+# label is at its kind's size or lower, never under the floor; its side room goes from 16 pt down to S.pad_s. shape ->
+# (the kind's size, the floor, the least side room), in the shape's own unit (px on the computer). Used while rules.json
+# does not carry these (the compose tool builder's keys, named in its mail of 11:09 PM MT, Nov 30, 2026).
+_TAB_RULE = {'upright_phone': (18, 15, 8), 'sideways_phone': (18, 15, 8), 'ipad': (26, 18, 8), 'computer': (38, 26, 11)}
+
+
+def _tab_rule(RJ, shape):
+    """-> (the kind's size, the floor, the least side room, where the numbers come from) for a tab's label on this
+    shape, in the shape's own unit. From rules.json where it carries the new keys: shapes.<shape>.tab_label
+    {"size", "min"}; shapes.<shape>.tab_label_inset, else tab_label_inset_pt times the shape's scale. Else the table
+    above (rules.json still holds RULINGS-5 L15's 16 pt and 15, 14, 13)."""
+    sh = (RJ.get('shapes', {}) or {}).get(shape, {}) or {}; tl = sh.get('tab_label')
+    if isinstance(tl, dict) and 'size' in tl and 'min' in tl:
+        ins = sh['tab_label_inset'] if 'tab_label_inset' in sh else RJ.get('tab_label_inset_pt', 8) * float(sh.get('scale', 1) or 1)
+        return float(tl['size']), float(tl['min']), float(ins), 'rules.json'
+    top, floor, ins = _TAB_RULE.get(shape, _TAB_RULE['upright_phone'])
+    return float(top), float(floor), float(ins), 'dk/measure.py (rules.json does not carry correction 13 yet)'
 _TOL = 0.05                                                                 # as compose.py: an overflow under 0.05 is not a miss
 
 
@@ -642,7 +778,8 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     with open(path, encoding='utf-8') as f: L = json.load(f)
     with open(os.path.join(ROOT, 'rules.json'), encoding='utf-8') as f: RJ = json.load(f)
     unit = float((RJ.get('shapes', {}).get(L.get('shape'), {}) or {}).get('scale', 1) or 1)     # the computer draws every size at 1.40 times (LR-K4 (1))
-    inset = RJ.get('label_inset_pt', 8); tab_inset = RJ.get('tab_label_inset_pt', _TAB_INSET) * unit
+    inset = RJ.get('label_inset_pt', 8); tab_top, tab_floor, tab_inset, tab_src = _tab_rule(RJ, L.get('shape'))
+    pair = bool(RJ.get(PAIR_KEY))
     own = L.get('text_scale')
     scales_ = list(text_scales) if text_scales else ([float(own)] if own else [1, 1.25, 1.5])
     texts = []; misses = []; warns = []; tabs = []
@@ -657,19 +794,20 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
     def judge(el, who, words, s, what):
         st = el['style']; x, y, w, h = el['box']; role = el.get('role')
         pad = el.get('pad', inset if (role in _PAD_ROLES and 'part' in el) else (h if role == 'stepper' else 0))
-        if role == 'tab' and 'part' in el: pad = max(pad, tab_inset)        # L15 (1)
         pl, pr = (pad, pad) if isinstance(pad, (int, float)) else pad
+        if role == 'tab' and 'part' in el: pl, pr = max(pl, tab_inset), max(pr, tab_inset)        # correction 13: the side room is S.pad_s or more
         rw, rh = w - pl - pr, h; side = el.get('icon_side', 'left'); note = ''
         if el.get('icon'):
             ih = el.get('icon_h', round(h * 0.5, 2)); iw, known = _icon_w(el['icon'], ih)
             if side == 'top': rh -= ih + el.get('gap', 8)
             else: rw -= iw + el.get('gap', 8)
             if not known: note = f' (icon {el["icon"]} is not in parts.json; taken as a square)'
-        grows = scales(st, el.get('scales'), el.get('fixed_size')); size = el['size'] * (s if grows else 1)
+        grows = scales(st, el.get('scales'), el.get('fixed_size')); size = size_at(st, el['size'], s, element_scales=grows, shape=L.get('shape'))     # G2R-13 point 11
         kw = dict(weight=el.get('weight'), tracking_em=el.get('tracking_em')); lh = size * el.get('line_height', 1.2)
         nl = el.get('lines', 1); allowed = nl + (1 if (s > 1 and grows) else 0); wraps = nl > 1 or (s > 1 and grows)
         if wraps:
-            lw = line_widths(words, st, size, rw, **kw); used = len(lw); wide = max(lw) if lw else 0
+            # G2R-13 point 41: a centred paragraph keeps no last word alone (in force when rules.json says "pair_last_word": true, as the tool then draws it)
+            lw = line_widths(words, st, size, rw, pair_last=pair and el.get('align', 'center') == 'center', **kw); used = len(lw); wide = max(lw) if lw else 0
             over_y = used * lh - min(rh, allowed * lh) - 0.5
         else:
             used = 1; wide = width(words, st, size, **kw); over_y = lh - rh - 0.5
@@ -707,25 +845,35 @@ def fit_layout(path, text_scales=None, longest=False, quiet=False):
             if long_words and long_words != words:
                 m2 = judge(el, who, long_words, s, 'longest values')
                 if m2 and not m: (misses if longest else warns).append(m2)
-    # RULINGS-5 L15 (3), as amended 3:12 AM MT, Nov 30, 2026: a tab label is 15, 14 or 13 pt, the same for every label of its row
-    rows_ = {}
-    for el, who, parent in tabs: rows_.setdefault((parent, round(el['box'][1], 1), round(el['box'][3], 1)), []).append((el, who))
-    u = 'px' if unit != 1 else 'pt'; tol = 0.05 if unit == 1 else 0.5 / unit
-    for (parent, y, h), row in sorted(rows_.items(), key=lambda kv: (kv[0][0], kv[0][1])):
-        pts = [el['size'] / unit for el, _ in row]; near = [min(_TAB_SIZES, key=lambda z: abs(z - v)) for v in pts]
-        names = ', '.join(who.split(' > ')[-1] for _, who in row); where = (parent + ' > ' if parent else '') + f'row of tabs at y {y:g} ({names})'
-        said = ', '.join(sorted({f'{el["size"]:g}' for el, _ in row}, key=float)) + f' {u}'
-        okv = '{:g}, {:g} or {:g}'.format(*(z * unit for z in _TAB_SIZES)) + f' {u}' + ('' if unit == 1 else ' (15, 14 or 13 pt times {:g})'.format(unit))
-        if any(abs(v - z) > tol for v, z in zip(pts, near)):
-            misses.append(dict(file=path, element=where, at=None, what='rule', words='', why=f'RULINGS-5 L15 (3): a tab label is {okv}; this row is at {said}'))
-        elif len(set(near)) > 1:
-            misses.append(dict(file=path, element=where, at=None, what='rule', words='', why=f'RULINGS-5 L15 (3): every label of one row of tabs has the same size; this row has {said}'))
-        elif near[0] < _TAB_SIZES[0]:
-            xs = sorted((el['box'][0], el['box'][2]) for el, _ in row); gp = min((b[0] - (a[0] + a[1]) for a, b in zip(xs, xs[1:])), default=_TAB_GAP * unit)
-            wd = [w for w in (_tab_words(el, strings) for el, _ in sorted(row, key=lambda t: t[0]['box'][0])) if w]
-            lay = tab_row(wd, box=(xs[-1][0] + xs[-1][1] - xs[0][0]) / unit, gap=max(gp, 0) / unit, lines=max(el.get('lines', 1) for el, _ in row)) if len(wd) == len(row) else None
-            rule = '' if not lay else (f'; in this box the rule gives {_STEP_WORDS[lay["step"]].format(size=lay["size"])}' + (f', {len(lay["rows"])} rows' if lay['step'] == 'd' else ''))
-            warns.append(dict(file=path, element=where, at=None, what='rule', words='', why=f'RULINGS-5 L15 (3c): this row of tabs is at {said}, under {_TAB_SIZES[0] * unit:g} {u}{rule}'))
+    # G2R-13 correction 13 (it re-rules RULINGS-5 L15 (3)): a set of tabs is the tabs of one parent, in all its rows
+    sets_ = {}; R13 = 'G2R-13 correction 13'
+    for el, who, parent in tabs: sets_.setdefault(parent, []).append((el, who))
+    u = 'px' if unit != 1 else 'pt'; tol = 0.05
+    for parent, tset in sorted(sets_.items()):
+        sizes = sorted({round(float(el['size']), 2) for el, _ in tset}); said = ', '.join(f'{v:g}' for v in sizes) + f' {u}'
+        names = ', '.join(who.split(' > ')[-1] for _, who in tset); where = (parent + ' > ' if parent else '') + f'set of {len(tset)} tabs ({names})'
+        miss = lambda why: misses.append(dict(file=path, element=where, at=None, what='rule', words='', why=why))
+        look = lambda why: warns.append(dict(file=path, element=where, at=None, what='rule', words='', why=why))
+        if len(sizes) > 1: miss(f'{R13}: every tab of one set wears one size, in every row; this set has {said}')
+        if sizes[0] < tab_floor - tol: miss(f'{R13}: a tab label is never under the floor, {tab_floor:g} {u} on this shape; this set has {said}')
+        if sizes[-1] > tab_top + tol:
+            look(f'{R13}: a tab label is at its kind\'s size, {tab_top:g} {u} on this shape, or lower; this set has {said} (right only on a plate taller than the kind\'s: G2R-13 point 14)')
+        two = [who.split(' > ')[-1] for el, who in tset if el.get('lines', 1) > 1 and float(el['size']) > tab_floor + tol]
+        if two: miss(f'{R13} (d): a label takes two lines only at the floor, {tab_floor:g} {u}; at {said} two lines are given to {", ".join(two)}')
+        if len(sizes) == 1 and sizes[0] < tab_top - tol:
+            # under the kind's size: would step (b) hold at the kind's size in the rows the set has? Then the set stepped down too soon
+            rws = {}
+            for el, _ in tset: rws.setdefault(round(el['box'][1], 1), []).append(el)
+            rws = [sorted(r, key=lambda e: e['box'][0]) for _, r in sorted(rws.items())]
+            wd = [[(_tab_words(e, strings), e) for e in r] for r in rws]
+            if all(w for r in wd for w, _ in r):
+                need = [[width(w, e['style'], tab_top, e.get('weight'), e.get('tracking_em')) + 2 * tab_inset for w, e in r] for r in wd]
+                grid = len(rws) > 1 and len({len(r) for r in rws}) == 1 and all(abs(a['box'][0] - b['box'][0]) <= 0.5 for r in rws[1:] for a, b in zip(rws[0], r))
+                if grid: need = [[max(col) for col in zip(*need)]] * len(rws)        # the columns line up: each as wide as its widest word asks
+                room = [sum(e['box'][2] for e in r) for r in rws]
+                if all(sum(n) <= rm + tol for n, rm in zip(need, room)):
+                    look(f'{R13}: this set is at {said}, under the kind\'s {tab_top:g} {u}; yet in the rows it has every label holds on one line at {tab_top:g} {u} with {tab_inset:g} {u} beside it (step (b)). '
+                         'A set goes under the kind\'s size only when the most rows its view allows do not hold it')
     if not quiet:
         pc = lambda s: f'{s * 100:g}%'
         print(f'{path}: {len(texts)} texts at ' + ', '.join(pc(s) for s in scales_) + (f' (the file is laid out for {pc(float(own))})' if own and not text_scales else '')
@@ -765,7 +913,7 @@ _CARD_KINDS = [   # (kind, what it is, test on the key)
     ('Found-weapon caption', 'one sentence', lambda k: k == 'run.found.banner'),
 ]
 _RELIC_NOT_RANK1 = {'quiver': ('extra_damage',)}   # STATED GAME-PLAN-text.md line 848: Quiver's extra shot damage line shows at ranks 2 and 4 only
-_CARD_STYLES = ('ink_text', 'small')       # the card face of the level-up pilot layout (Noto Sans 500 on parchment), and plain small text (Noto Sans 400)
+_CARD_STYLES = ('ink_text', 'small')       # the card style of the level-up pilot layout (on parchment), and plain small text; faces from styles.json
 
 
 def card_bodies(out_path=None, quiet=False):
@@ -820,7 +968,7 @@ def card_bodies(out_path=None, quiet=False):
          '## How to read it', '',
          '- MEASURED by `dk/measure.py` in the real typeface (proof: `dk/tests/MEASURE-PROOF.md`). Words: `game-plan/GAME-PLAN-text.md`, each blank at its widest value. Room: width / size / most lines, as the text file gives it (STATED there).',
          '- Each cell is the tallest key of that kind: lines, then height in pt = lines x size x Text size x 1.2 (line height 1.2 is the tool\'s default, STATED `SCHEMA.md`). Card text is reading text, so it grows (RULINGS-3 T1 (1)).',
-         '- Two faces are given. `ink_text` (Noto Sans, weight 500) is the face the level-up pilot layout draws card words in (STATED `layouts/levelup_upright_phone.json`); `small` (Noto Sans, weight 400) is plain small text. The layout\'s style decides; use the row of the style you draw in. A name and a number (the mutation stage name, the chest\'s gold) are given in `item_name` (Vollkorn Bold; STATED LR232: names and numerals) and in `ink_text`.',
+         f'- Two styles are given. `ink_text` ({face_of("ink_text")}) is the style the level-up pilot layout draws card words in (STATED `layouts/levelup_upright_phone.json`); `small` ({face_of("small")}) is plain small text. The faces are read from `styles.json` at this run. The layout\'s style decides; use the row of the style you draw in. A name and a number (the mutation stage name, the chest\'s gold) are given in `item_name` ({face_of("item_name")}) and in `ink_text`.',
          '- "over" counts the keys of that kind that need more lines than the room has at that size. At 125% and 150% one line more is allowed where the card has the height (T1 (2)); the card must grow to the height given here. '
          '"too wide" counts keys where one word or one tag alone is wider than the room.',
          '- Ruling 2 of the lead (2:23 AM MT, Nov 30, 2026): widen before wrapping where the card has room. The last column of the second table gives the width a one-line kind needs to stay on one line at 150%.',

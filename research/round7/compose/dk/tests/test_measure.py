@@ -78,7 +78,7 @@ def part_a(one, ml, log):
 
 
 def part_b(quick, log):
-    ks = [k for k in strings.keys() if strings.get(k)['kind'] == 'text']
+    ks = [k for k in strings.keys() if strings.get(k)['kind'] == 'text' and strings.get(k)['room']]      # a key new by a ruling may have no room yet (RULINGS-7 TX6)
     if quick: ks = ks[::4]
     st = measure.styles(); cases = []
     for k in ks:
@@ -155,11 +155,11 @@ def main(argv):
     B = part_b('--quick' in argv, log)
     wd = sorted(B['widths'], key=lambda x: -x[0]); ld = sorted(B['line'], key=lambda x: -x[0]); lh = sorted(B['line_hard'], key=lambda x: -x[0])
     plan_diffs = [x for x in B['wrap_diffs'] if x[0]['key'] != '(made up)']; hard_diffs = [x for x in B['wrap_diffs'] if x[0]['key'] == '(made up)']
-    bad |= wd[0][0] >= 1 or bool(B['wrap_diffs']) or ld[0][0] >= 1 or any(st != 'loaded' for _, st in B['fonts'])
+    bad |= wd[0][0] >= 1 or bool(B['wrap_diffs']) or ld[0][0] >= 1 or any(st != 'loaded' for fam, st in B['fonts'] if fam in {'F_' + measure._style(x)['font'] for x in measure.styles()})      # a font file no style names is not asked for by the page (G2R-13 point 6: no style is on `text`)
     log(f'part B: {len(wd)} one-line widths, largest difference {wd[0][0]:.3f} pt; {B["wraps_plan"]} wraps of plan strings, {len(plan_diffs)} differ; {len(ld)} wrapped lines, largest difference {ld[0][0]:.3f} pt; '
         f'{B["wraps_hard"]} made-up hard cases, {len(hard_diffs)} differ, largest line difference {lh[0][0] if lh else 0:.3f} pt')
     o += ['## Part B: against Chromium direct, with the tool\'s CSS', '',
-          f'Chromium {B["chromium"]}, HarfBuzz {measure._hb().version_string()} in `measure.py`. Fonts loaded: {", ".join(f"{a} {b}" for a, b in B["fonts"])}. '
+          f'Chromium {B["chromium"]}, HarfBuzz {measure._hb().version_string()} in `measure.py`. Fonts: {", ".join(f"{a} {b}" for a, b in B["fonts"])} (a font no style names stays unloaded). '
           'The page uses the CSS the tool uses: the font files of `styles.json`, `font-feature-settings` from `styles.json`, the style\'s weight and letter spacing, `white-space: nowrap` for one line and normal wrapping in a box of the given width.', '',
           f'- One line: every key with words ({len({c["key"] for _, c, _, _ in B["widths"] if "." in c["key"]})} keys, longest values filled, at the size of its room) in all {len(measure.styles())} styles, and every name ({len(strings.names.ids())}) in 4 styles at 17.5 pt: {len(wd)} widths. '
           f'Largest difference **{wd[0][0]:.3f} pt** (`{wd[0][1]["text"][:70]}`, {wd[0][1]["style"]}, {wd[0][1]["size"]:g} pt: Chromium {wd[0][2]:.3f}, measure.py {wd[0][3]:.3f}).',

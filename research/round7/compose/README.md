@@ -96,6 +96,10 @@ Run `python3 -m dk.measure --fit-layout layouts/<your>.json` (more than one file
   pt), beside the named reference. `SCHEMA.md` section 10.
 - `parts_json.py FOLDER`: writes `parts.json` for a folder of cut parts from `parts.template.json` (how each
   kit id is fitted) and the pictures' real sizes. No entry is written without its picture.
+- `load_kit.py FOLDER` (KIT-RULINGS-2 KP42): takes the kit's pieces into `parts/`, each with its status
+  (`passed`, `fault` with its words, `not judged`), and prints every part of this tool with no piece and every
+  piece with no part. `--dry-run` writes nothing; `--to DIR` loads into another parts folder; `--point` copies
+  nothing. Its first lines say what it reads; `SCHEMA.md` section 10.
 - `make.py <module>` and `dk/`: the layout library (its own `dk/README.md`; owner the layout library builder).
   `make.py` needs `screens/<module>.py`; no screen module is in this folder.
 - `icons.json`: the icon names and the plain marks the tool draws for an icon that has no cut picture yet
@@ -116,11 +120,39 @@ MEASURED by the tool builder, on stand-in parts (the Round 7 pilot's cuts, kept 
   words on two lines is one centred group. A tab's label 16 pt from its plate's ends; a tab row at 14 or 13 pt.
 - The commands of the section above were run on a folder of stand-in pictures named like cut parts: exit 0.
 
+- KIT-RULINGS-2, Nov 30 (3:49 PM MT):
+  - KG6 (`python3 proof/check_kg6.py`, exit 0, on the installed tool, between 3:49 and 4:11 PM MT): a frame's floor inset and
+    inner shadow are read from `parts.json` in pt. The tool before the change against the tool now, on 49 pictures
+    (the three examples frozen at Text size 1 on four shapes, 36; the five hand layouts; eight proof layouts):
+    138,645,552 px, 0 differ. Must-fail control: the two numbers of `panel.frame` changed in a scratch copy move
+    276,070 to 607,859 px a shape. The slice fitted again (76 px to 50 px, band 35 pt to 24 pt) with the two numbers
+    untouched: 0 px of the floor and shadow differ on three shapes.
+  - KP42 (`python3 proof/check_kit_load.py`, exit 0, 19 lines): every part has a status; `load_kit.py` on a scratch
+    folder of three made-up pieces (one passed, one with a fault, one with no part): pieces copied in and fitted,
+    status and fault set, every part with no piece and the piece with no part named, the standing `parts/` untouched;
+    the measures list each part used with its status and the board's foot prints the line; a status word that is not
+    known stops the tool (exit 2).
+  - KP42 on the kit's own folder (`python3 load_kit.py <repo>/references/kit/parts --dry-run`, exit 0, 3:51 PM MT,
+    revision 2 of its status file): 86 pieces, all 86 map to a part of this tool: 41 passed, 31 fault, 14 not judged.
+    14 parts of this tool have no piece (3 fills made by code, 8 icons, `path.dash.ahead`, `stick.knob`,
+    `stick.ring`). One picture is named by no piece (`floor.iron.floor.2274x1422.png`, the kit's variant). The
+    standing `parts/` was NOT loaded: that changes every picture and waits for the lead's word.
+  - KG7 (`python3 proof/check_emblem.py`, exit 0, 6 lines): off, 0 px differ and the note `emblem not laid`; on,
+    4309 px change, all inside the seal, darker crimson, a light edge on the lower right only.
+  - All of it in one run: `python3 proof/run_proofs.py`: 82 lines, 0 not as it must be, exit 0, with the same
+    files in a scratch folder before they went in (3:42 to 3:49 PM MT). On the installed tool (3:49 to 4:02 PM MT): 81 of the 82 as they must; the one, the five layouts at Text size 1.5, stood still
+    after its browser died and was ended by hand (exit -15): not a miss. Run again with the next tool (5:31 to
+    5:40 PM MT, from a scratch folder, on the stand-in parts): 86 lines, 0 not as it must be, exit 0.
+
 Not proved:
 
-- Nothing has been run on a real cut part. `parts_json.py`'s cap measuring was right to within 3 px on two
-  stand-in plates (29 and 30 for 32; 42 and 44 for 40); on a painted plate it is UNKNOWN.
-- Way 2 on a painted plate: the rim finder and the tone match were looked at on one stand-in only.
+- Layouts are composed from the kit's real pieces since 5:40 PM MT (the last block of this file). The caps and
+  corners of a kit piece are the kit's own, not this tool's measuring. `parts_json.py`'s cap measuring was right to within 3 px on
+  two stand-in plates (29 and 30 for 32; 42 and 44 for 40); on the kit's painted plates it differs from the kit's
+  own measure (KIT-RULINGS-2, below).
+- Way 2 on a painted plate: the rim finder and the tone match were looked at on one stand-in, and on the kit's
+  iron button at 616, 505 and 168 px wide (the pilot layout on the real pieces, 5:41 PM MT): no difference from
+  its own run seen by eye by the tool builder; not measured.
 - Ways 1, 3 and 5 of G22 are built and MEASURED on stand-ins only (`python3 proof/check_ways.py`, exit 0, in
   the builder's folder): on a painted track the row medians of way 3 and the look of the grain are UNKNOWN.
   The gold fill's colours are a PROPOSAL (sheet `UI17-1` shows no gold fill); red and cyan were read from it.
@@ -133,12 +165,345 @@ Not proved:
 - `button.danger` and `button.warn` are tinted by code from `button.iron` and held to their colour by the check
   `face colour of a piece` (I3: dE 2 of `#CC2C16`). MEASURED on the pilot's cut iron button: dE 0.08. How the
   face is found (the solid region round the centre, ending at the gold line) is UNKNOWN on the new painted plate.
+- KIT-RULINGS-2 and G2R-2: the loader takes the kit's caps, corners and kinds from `kit_parts_measured.json` (the
+  second cut where the kit names one, else the stock cut). This tool's own fit differs from those by more than 5 px,
+  or in kind, for 48 of the 86 pieces: the table is in `proof/KIT-LOADED.md`. Where the loader does not take the
+  kit's number as written, the table says so and why: `divider` (a plate of two bars round a diamond in the kit;
+  laid whole here), `card.frame.default` (one corner number of 232 px left out as an outlier), six frames whose
+  slice is where the kit's run begins (the last block of this file), `scroll.track` and `scroll.thumb` (no kit number).
+  The scale a frame's art is drawn at is the kit list's px per pt: a PROPOSAL, not ruled.
+- The emblem's icon is not there (`icon.emblem`), so the press was proved on a made-up shape. The seal finder is
+  proved on the kit's blank crest (`python3 proof/check_seal.py`, exit 0, 6 lines; MEASURED on the 1628 by 429 px
+  piece: the seal is 394 px across, its centre at 811, 211; the finder before it stood on the leaves, at x 662).
+  Every emblem value in `styles.json` is a start value (G2R-2 point 7), and `wax_ratio` 2.6 is a PROPOSAL.
+- `slot` is a fixed piece with its own painted floor (G2R-2 point 4): no floor is drawn behind it and it has no
+  floor number. Disabled or used up plus selected was not ruled and draws as before.
 - An icon beside centred words that wrap to two lines is set at the box's left edge, not beside the words.
 - Text size: the five screens were laid out for 100%; at 125% and 150% they MISS (text inside its box).
 
 ## Files
 
-`compose.py`, `board.py`, `parts_json.py`, `parts.template.json`, `icons.json`, `rules.json` (every number of
+`compose.py`, `board.py`, `parts_json.py`, `load_kit.py`, `parts.template.json`, `icons.json`, `rules.json` (every number of
 the rulings), `styles.json` (typefaces, text styles, states by code), `SCHEMA.md`, `kit_pilot/` (the two proofs'
 layouts and the script that writes them), `fonts/` (Vollkorn and Noto Sans, each with its SIL Open Font License
 text), `make.py` and `dk/` (the layout library).
+
+## Since the layout writers started (Nov 30, 12:38 PM MT)
+
+- 3:49 PM MT: KIT-RULINGS-2 KG6, KP42 and KG7 went in (`SCHEMA.md` section 10, last block). No layout key changed
+  and no picture changed (MEASURED, `proof/check_kg6.py`). The measures file has three new things (`parts`,
+  `parts_not_passed`, the note `parts not passed` in place of `placeholder parts used`); the board has a foot line.
+- 3:49 PM MT, a fault of the tool shown by the writers' run (found by the Saves writer, told by the layout library
+  builder at 1:56 PM MT): a `cap.small` in a box 86 by 28 pt with a word on it is drawn about 42 pt wide (a piece is
+  scaled whole), the word hung out on both sides, and every check passed. Fixed by the smallest thing: the new check
+  `words inside the piece they are on` (a MISS; `SCHEMA.md` section 10, last block; proof `proof/wrong_piece_words.json`).
+  Nothing draws differently. `cap.small` as a plate with caps and a run is the kit's to decide (PROPOSAL of the
+  library builder); until then `dk` draws a cap that carries a word on `key.wide`.
+- 3:49 PM MT, a second fault shown by the writers' run (found by the Pause writer, told by the layout library builder
+  at 2:35 PM MT, and by the Title writer at 3:38 PM MT: a tooltip over the UPGRADES button): a HUD number that lies wholly under a panel drawn after it was read as "MISS contrast of text,
+  1.0 to 1". The tool already lists a covered text as covered; it failed where a text of the panel lay across
+  the hidden one. Fixed by the smallest thing, in how a hidden text is told (`SCHEMA.md` section 10, last block;
+  proofs `proof/right_covered_text_upright_phone.json` and `proof/wrong_crossed_text_seen.json`). Nothing draws
+  differently. A writer who set `'damage_numbers': 'off'` for this can set it back.
+- `parts/make_placeholders.py` writes every placeholder picture and `parts/parts.json` again. Do not run it after
+  `load_kit.py` has taken pieces in (they would be lost), and not while writers are drawing.
+- The files in `layouts/_example_*/` are written again by every `make.py` run, at the Text size it ran last
+  (MEASURED: written at 12:47 PM and 12:56 PM MT with Text size 1.5). A proof that needs them still reads the copy
+  in `proof/kg6_layouts/` (Text size 1, frozen Nov 30).
+- 5:40 PM MT, G2R-2 (`RULINGS-G2.md`): the tool moved in and the kit's pieces were loaded into `parts/parts.json`
+  (`nice python3 load_kit.py /home/user/workspace/tdr_r6/references/kit/parts --report proof/KIT-LOADED.md`, exit 0):
+  86 pieces (41 passed, 31 fault, 14 not judged), each named where it lies in the repo clone, none copied (COMMON
+  line 30); 10 stand-ins are left (7 icons, `path.dash.ahead`, `stick.knob`, `stick.ring`). What a writer needs is in
+  `proof/REAL-PIECES.md`. The frozen stand-ins are in `proof/standin_parts`; every older proof runs on them
+  (`DK_PARTS`, or `--parts proof/standin_parts`). Do not run `parts/make_placeholders.py`.
+- What changed in the tool with it (`SCHEMA.md`, the block "Added 5:40 PM MT"; no layout key changed):
+  - The six fixed pieces (`button.iconbox`, `frame.ready`, `slot`, `toggle.track.off`, `toggle.track.on`,
+    `well.art`) are laid whole. A box more than 2% off the piece's shape is the MISS `fixed piece at its own shape`
+    (2% is a PROPOSAL). Proof: `python3 proof/check_fixed_shape.py`, exit 0, 8 lines.
+  - Locked plus selected: the glow and the focus ring at full strength outside the grey filter, the content greyed
+    (`python3 proof/check_locked_glow.py`, 24 lines, 0 not as it must be). A frame's glow also falls inward over
+    its floor, as on a selected part that is not locked.
+  - A browser that stands still ends the run: 120 s (three times the slowest of 3511 measured renders, 15.0 s,
+    is under 120 s), one retry, then a non-zero exit that names the screen (`proof/check_browser_limit.py`).
+  - All proofs in one run, 5:31 to 5:40 PM MT: `python3 proof/run_proofs.py`, 86 lines, 0 not as it must be, exit 0;
+    `check_ways.py` exit 0; `check_no_stretch.py` exit 0.
+- 5:48 PM MT, a fault seen on the first panel made of real pieces: `panel.frame` had a small mark at every join of
+  its mirrored run. MEASURED on the piece (1439 by 917 px): the kit's corner numbers are 85 to 88 px, three of its
+  four corner plates reach about 123 px, and the kit's own runs begin at 99 to 124 px. A slice at the corner number
+  left the end of the plate in the run. The loader now takes, per side, where the kit's run begins when that is
+  further in than the corner number and no more than half again as far (PROPOSAL; `load_kit.py` `RUN_REACH`). Six
+  frames changed: `panel.frame` (slices 124/100/124/96 px), `card.frame.default`, `card.frame.gold`,
+  `card.frame.cosmetic.1`, `.4`, `.6`. Looked at before and after by the tool builder, composed at twice the
+  piece's size: the marks are gone on `panel.frame`, `card.frame.default` and `card.frame.cosmetic.6`; no new mark
+  on the other three. The drawn scale did not change. The kit lists `panel.frame` as a fault ("The joins failed the
+  phone-size test."): whether this is that fault is UNKNOWN.
+- What the stand-ins hid (seen on the real pieces, by eye unless a number is given): caps hold rivets and tips, so
+  icons and words must clear them (`button.iron` caps 0.49 of its height, was 0.3; `button.gold` 0.63 and 0.75,
+  unequal); frame bands and corner blocks differ on every frame; six pieces cannot change shape (`well.art` is
+  1.044 to 1, not square; a toggle is 2 to 1); the corner plates of `panel.frame` are not of one size; the header
+  bar is taller; `divider` is 6.6 to 1 and laid whole; `card.frame.cosmetic.1` and `.4` show a thin dark line
+  where a run is mirrored (their grain is lit from one side).
+- Two things seen while proving, neither a fault of a layout: a focus ring's corner is drawn a little differently
+  where its edge lies on a multiple of 256 px (41 px differed; the browser's tile seam), and a painted floor is laid
+  by where the part stands on the screen, so one part in two columns differs by up to 15 levels. And one not
+  explained: `check_kg6.py` once said `build_ipad: 5644 px differ` (4:49 to 4:58 PM MT run); not in three later
+  full runs, and the same layout composed four times gave one picture. Cause UNKNOWN.
+
+- G2R-4 (ruled 6:00 PM MT): the slice rule above stands; `RUN_REACH` 1.5 in `load_kit.py` is a start value tied to
+  this kit. `proof/KIT-LOADED.md` now lists, for each of the 16 frames, which number each side is sliced at (corner
+  or run) and the five sides where the kit's run begins past the corner number and was not taken, with both numbers
+  (MEASURED by `load_kit.py` at 6:45 PM MT into a scratch folder; its parts.json is the same as `parts/parts.json`
+  in all 114 entries but the `made` lines, so `parts/parts.json` was not written again). The four pictures the
+  lead ruled on are in `proof/run_reach/` (before and after, `panel.frame` and `card.frame.cosmetic.1`, 1:1). The
+  thin dark line on `card.frame.cosmetic.1` and `.4` is a fault of the kit, passed on by the lead.
+- Three faults of the tool shown by the writers' runs on the real pieces. The fixes are IN: `compose.py` moved in
+  at 7:23:17 PM MT (md5 ef4cd42a11f101f801a1e582dd7a261c), after one run in a slot of the machine, by the lead's
+  word. MEASURED in that run, in this order: `check_kit_load.py` exit 0; `check_fixed_shape.py` exit 0;
+  `check_knob_px.py` exit 0 (7 lines; 18 reads on each of the four shapes, knobs 28 to 28 pt, computer 39, none
+  short; the must-fail control, the tool of 5:40 PM MT, read 19 short: upright phone 4, sideways phone 9, iPad 6,
+  computer 0); `check_kg6.py`, all 49 pictures, exit 0, 0 pictures differ; `run_proofs.py` exit 0 (86 lines, 0 not
+  as it must be). After the move, composed on the live tool: two Buy confirm layouts of the Store writer and three
+  Settings layouts that had the MISS: all five PASS (sliders read knob 28 by 28). A picture made before 7:23 PM MT
+  that carries one of these three MISSes is the tool's fault, not the layout's: make it again.
+  1. `drawn size` on a control that the picture shows whole, read short at an edge 256 px from the next (Store
+     writer, 6:07 PM MT: tabs 30.67 pt wide in a box of 115). My reading, not proved (the fault was not made again
+     on purpose): the browser had not painted one tile when the render the sizes are read from was taken. Fix: two
+     animation frames before that render; a part read short of its box makes the render be taken again until two
+     reads agree (at most four more; stderr says `read again: <screen>`); pictures are decoded before their tile is
+     painted (`--disable-checker-imaging`).
+  2. `drawn size`: a slider or toggle knob read 27 where 28 is asked (Settings writer, 6:25 PM MT). Cause MEASURED
+     on `out/settings/group_sound_upright_phone`: the browser draws a picture from a whole point to a whole point
+     (each edge rounded). The real knob is 197 by 199 px, so 27.72 pt wide in its 28 pt box; in a box that begins
+     between 0.36 and 0.64 of a point both edges round inward and it is drawn 240 to 267: 27 pt. The square
+     stand-in knob could not show it. Fix: the knob of a slider and of a toggle is laid on a whole point of the page
+     (it moves by half a point at most; the gold fill still ends at the value). A knob that was drawn 28 stays
+     where it was. MEASURED without a browser at 6:43 PM MT: of the 49 pages of `check_kg6.py`, 44 are the same to
+     the letter and 5 differ only in where a knob is laid (the four Settings examples and
+     `proof/right_controls_upright_phone.json`).
+  3. `drawn size`: a toggle 32 pt high read 31.5 (Saves writer's `cannot_save_banner_upright_phone`, 100%). Cause
+     MEASURED from its measures: the toggle is laid at 795.5 pt and drawn from 796; its list ends at 818 and hid
+     half a point more than its box says. Fix: what a clip hides is counted on the whole points the piece is drawn
+     at. A piece that no clip cuts is read as before; no picture changes.
+  `proof/check_knob_px.py` proves 2 and 3 on the repo's kit folder, on every shape, with a must-fail control
+  (`--old-tool`). It fails on the tool of 5:40 PM MT: that is the fault, shown.
+- A fourth fault of the same kind, found at 7:30 PM MT in the Land view writer's measures, fixed, IN since
+  9:16 PM MT with the rivet and bar work below: a seal in a box that begins on a half point across
+  is drawn and read 51 pt across where 52 is laid (63 for 64, 89 for 90). The real pieces `node.open`,
+  `node.current` (350 by 352 px) and `node.cleared` (352 by 353) are a hair narrower than high; the square
+  `node.locked` is not hit. MEASURED on `out/land_view`: 51 files carry `drawn size, pt: seal N: 51.00 x 52.00`;
+  every seal on a whole point reads 52. Fix: a control's own piece is laid on a whole point of the page, as the
+  knobs are, but only where the browser then draws it a point larger (a piece drawn as large as it can be
+  stays where it was). `proof/check_knob_px.py` now reads four seals on half points too; they read short on the
+  tool of 7:23 PM MT (the must-fail control) and whole on this one.
+- Not fixed, STATED so that a writer knows: any piece that does not fill its box (a fixed piece in a box up to 2%
+  off its shape, an icon) can be drawn a point narrower by the browser when its box begins on a part of a point.
+  Only the knobs are moved for it.
+- How the count for the lead was made (G2R-2): from the writers' own measures files in `out/`, made after the
+  5:48 PM MT load, against a snapshot of the same files taken at 4:24 PM MT. Nothing is drawn for it. The layout
+  files on disk cannot be used: `make.py` leaves each at the Text size it wrote last.
+
+### 9:16 PM MT: rivets, the bar's well (RULINGS-G2 G2R-5 points 3 and 6, G2R-8)
+
+In since 9:16:17 PM MT: `compose.py` md5 fba836e2bb9f35e5af0781e2a29ab0bf, `load_kit.py` md5
+a65fd7f3b4686675d6834f0678691f78. The kit was loaded again at 9:16:24 PM MT (114 entries; MEASURED: differs from the
+5:48 PM load only in `made`, `clear_from`, `well` and `seat`). The rows are in `SCHEMA.md`.
+
+MEASURED in a browser, through the slot wrapper (ticket 142), 8:57 to 9:16 PM MT, on the repo's kit folder:
+
+| command | exit | what it shows |
+|---|---|---|
+| `python3 proof/check_rivets.py --tool <new> --old-tool <the tool of 7:23 PM>` | 0, 21 lines | `clear_from` of the four buttons as the lead MEASURED (gold [84, 83], iron [76, 75], small [22, 22]); 30 plates have the field; on two shapes a button whose icon and word touch a rivet is a MISS by the tool and by the pixels, one that clears it a PASS; a chip gets the note, no MISS; stand-in parts read as before; the tool before gives no row (must-fail) |
+| `python3 proof/check_bar_well.py --tool <new>` | 0, 37 lines | four tracks on two shapes: at amount 1 the fill covers 100.0% of the well and nothing outside it; at 0.5 it ends within 1.5 px of the middle; `well` of `parts.json` is within 1.5 px of the well in the picture; the old way (a box inside the ends) leaves 25 to 61 px dark at each end and gets the note (must-fail) |
+| `python3 proof/check_knob_px.py --tool <new> --old-tool <the tool of 7:23 PM>` | 0, 7 lines | knobs, toggles and seals on parts of a point are drawn at the size laid |
+| `python3 proof/run_proofs.py` | 0, 86 lines | all proofs before this change still hold |
+| `python3 proof/check_kg6.py` | 0 | all 49 stored pictures unchanged |
+
+Results: `out/proof/RIVETS.md`, `out/proof/BAR-WELL.md`, `out/proof/KNOB-PX.md`, `proof/KIT-LOADED.md` (new parts:
+where a plate's end art stops; the well of each track; the seat).
+
+MEASURED without a browser (8:26 and 8:35 PM MT): 150 layouts of the writers, held as copies, built with the tool of
+7:23 PM and with the tool that has this change and the seat, on the parts before and on the new parts: 150 pages
+the same to the letter (the page, not the checks: the new check is read in the browser).
+
+What is new for a writer:
+- A button (role `primary`, `secondary`, `small`) on a kit plate whose icon and word together touch or lie over a
+  rivet is now a MISS: `button content clear of its rivets`. The 8 pt of air is the library's lint, not this check.
+- A bar's fill may be asked with `"well": true` (the library's `w.bar` does it). A full bar laid the old way gets
+  the note `full bar not filled to the ends of its well`.
+- Every folder made before 9:16 PM MT carries the old parts date; `board.py` draws every board again.
+
+PROPOSALs of the tool builder in this change (one line of why each):
+- The rivet MISS is for button roles only; a chip or a tab gets the note. Why: the ruling names buttons.
+- A column counts as end art where it differs from the plain run by more than 45 of 765 in rows 40% to 60%.
+  Why: it gives the lead's four numbers to the px.
+- The well is the dark floor no lighter than its middle by more than 30 of 255. Why: on the seven tracks it stops
+  at the rim's inner line (viewed, and MEASURED against the picture within 1.5 px).
+
+Not done, STATED:
+- The slider's own groove fill is laid as before (G2R-8 names bars).
+- The new proofs are in the list of `proof/run_proofs.py` since 9:05 PM MT. That list ran with four of them (all but
+  `check_seat.py`) at 10:07 to 10:20 PM MT: exit 0, 90 lines.
+- The seat of a level up tool's cap (G2R-10): in the tool since 10:34 PM MT (the block of that time below).
+
+### 10:21 PM MT: pieces drawn larger than their pixels (the lead's job D); a false MISS on words with no height
+
+In since 10:21:51 PM MT: `compose.py` md5 432aa939f64dc71f93fb991730e39a64. No picture changes and no layout key
+changes. The rows are in `SCHEMA.md` (added 10:22 PM MT).
+
+Job D (the lead, 9:21 PM MT): a note, never a MISS, for each kit piece drawn at more device px than its picture has.
+- Device px = pt times `px_per_pt` of the shape (STATED `rules.json`: phones 3, iPad 2, computer 1).
+- A plate is read by its height, a frame by its band, a floor by its tile, any other piece whole in its box.
+- The note `piece drawn larger than its pixels` names the piece, the drawn size and the factor; the rows are in the
+  measures under `stretched` and in the `.md`; a run prints one table at its end.
+- `python3 compose.py <folders> --stretched` draws nothing (no slot): it reads the measures files in the folders
+  and prints the table over all of them.
+- A piece made by code and a placeholder get no note. The icons of the live kit are placeholders, so none has one.
+  The pictures in `art/` are not kit pieces and get none.
+- A child run that was started again prints only its own part of the run's table; `--stretched` gives the whole.
+
+A fault of the tool, found by the Codex writer's run at 9:50 PM MT, fixed in this tool at 10:21 PM MT: the MISS
+`words inside the design box` tested words the browser lays 0 pt high (the placeholder word `ART:` of an art
+picture squeezed out at Text size 150% on the sideways phone). Only the width was looked at. Now a word with no
+width or no height is not tested: nothing of it is drawn. MEASURED on the writer's layout, held as a copy: the
+tool before exit 1 with 3 MISS lines (1 of this kind), the tool now exit 0 with 0 MISS lines, the two pictures
+the same file byte for byte.
+
+MEASURED in a browser, through the slot wrapper (ticket 161), 10:06 to 10:21 PM MT, on the repo's kit folder:
+
+| command | exit | what it shows |
+|---|---|---|
+| `python3 proof/check_stretch.py --tool <new> --old-tool <the tool of 9:16 PM>` | 0, 20 lines | on the upright phone `button.gold` 86 pt high has factor 1.28, `button.iron` 1.44, `node.open` 200 pt 1.71, `floor.iron` 1.50, `card.frame.cosmetic.1` at twice its band 1.49; on the iPad only `node.open` 1.14; on the computer none. Each factor is within 0.01 of the one worked out from the picture's size. The tool before gives no such note, the same misses, the same other notes and the same picture pixel for pixel |
+| `python3 proof/check_rivets.py`, `check_knob_px.py` (with their must-fail runs) | 0, 0 | as at 9:16 PM |
+| `DK_PROOFS_SKIP=check_seat.py python3 proof/run_proofs.py` | 0, 90 lines | every proof but the seat's holds |
+| `python3 proof/check_kg6.py` | 0 | all 49 stored pictures unchanged |
+
+Result: `out/proof/STRETCH.md`.
+
+PROPOSAL of the tool builder: the note is told when the factor, rounded to two places, is over 1.00. Why: a hair
+of rounding is not a stretch, and the floors on the phones (1.50) must be told.
+
+### 10:34 PM MT: the seat of a level up tool's cap (RULINGS-G2 G2R-10 points 3 (ii), 5 and 7; the lead's job C)
+
+Written 10:42 PM MT, Nov 30, 2026. `"seat": true` on a plate draws it without its trailing rivet, so a key cap or a
+controller cap may stand where the rivet was. Only `button.iron` has `seat` in `parts.json` ([37, 75, 71, 113] px,
+MEASURED by `load_kit.py`); any other part stops the tool, exit 2. The rivet's box is filled by code from the plain
+run beside it: a derived piece, STAND-IN, and every seated plate gets the note `trailing rivet not drawn (STAND-IN)`.
+The rivet check ends the run at the rivet's outer edge on the seated side. No other drawing changed.
+
+MEASURED by me in one slot (ticket 163, 10:22 to 10:34 PM MT), compose.py md5 7b8adc04bb153f638d7184495ca8c09a:
+
+| command | exit | what it shows |
+|---|---|---|
+| `python3 proof/check_seat.py` | 0, 22 lines | upright phone and iPad: the seated plate is plain to 20 px (phone) and 13 px (iPad) from its right end, the rivet's outer edge is 32.2 and 21.5 px in; left of the seat the two plates are the same picture (0 of 255); states pressed, disabled, selected, focused: the step where the rivet stood is 0.03 to 0.10 of the leading rivet's; a tool with the seat: word and cap PASS; the same tool without it: the cap's letter is a MISS (the must-fail control); `"seat"` on button.gold and on the stand-in parts: exit 2 |
+| `python3 proof/check_rivets.py` | 0 | the rivet check as before, with its must-fail on the tool of 7:23 PM |
+| `python3 proof/run_proofs.py` | 0, 91 lines | every proof, all five new ones in the list |
+| `python3 proof/check_kg6.py` | 0 | all 49 stored pictures unchanged: no other screen changed |
+
+Proof: `out/proof/SEAT.md`, and `out/proof/seat_tool_upright_phone.webp` (cut 1:1 from the upright phone's picture:
+above a tool with the seat, below the same tool without it).
+
+Open, PROPOSAL: the seat is on `button.iron` only (G2R-10 point 5). The lead MEASURED the rivet 37 to 73 px from the
+end; `load_kit.py` reads its inner edge at 75. The painted end without a rivet is asked of the reference chat.
+
+### 11:14 PM MT: G2R-13 Part 1, the first group (the lead's word of 10:25 PM, corrections of 10:36 PM, G2R-13a of 10:41 PM)
+
+In the tool since 11:13:59 PM MT, Nov 30, 2026 (`parts/parts.json` since 11:14:03 PM).
+
+What changed:
+
+- `styles.json`: every style is on the display face, Vollkorn. The eleven `small*` and `ink_*` styles that were Noto Sans
+  are Bold 700; `label` is 700. New: `text` (Medium 500, light: running text of more than one line on dark),
+  `ink_running` (600, ink; PROPOSAL). The ink is rgb(28, 20, 12). `"fallback_face": true` (PROPOSAL): Noto Sans stands
+  behind Vollkorn in the page for a sign Vollkorn lacks.
+- `styles.json`, the dim layers, all blur 0: `dim_layer` black 60% (`"dim": true`, a prompt over a menu),
+  `dim_layer_play` 75% (`"dim": "play"`, over live play), `dim_layer_panel` 45% (`"dim": "panel"`, a prompt over a run
+  panel; the word is a PROPOSAL). Another word after `"dim"` stops the tool, exit 2.
+- `rules.json`: the heights of table 13 with G2R-13a, tested as this size or more; `"kinds"` per shape (`hero`,
+  `hero_title`, `second2`, `dock`, `tool`), asked by `"kind"` on a button; the tab label per shape (`tab_label`: size
+  18, 18, 26, 38; least 15, 15, 18, 26), side room 8 pt (computer 11 px); `tab_label_sizes_pt` is gone.
+- `rules.json`, the computer (G2R-13a point 6): `text_min` 26 (was 18; PROPOSAL), `label_min` 26 (was 21).
+- `compose.py`: `"kind"`; the words after `"dim"`; one size for a tab row and for a tab set; a grid of tabs read by its
+  columns; the check `small text is Noto Sans` is gone; `--rules` falls back on `$DK_RULES`.
+- `load_kit.py`: `panel.frame` `slice_pt` 29 (was 25). In `parts/parts.json` nothing else changed but the `made` stamps
+  (MEASURED: 87 differences, 86 of them `made`).
+- The proofs: all but `check_g13.py` run on `proof/rules_proof.json` (the new rules with the sizes as they were), because
+  their layouts are laid by hand for those sizes. `check_g13.py` proves the live table.
+- A fault of my own example, found by the gate: `layouts/levelup_upright_phone.json` had lines at 11 pt. In Vollkorn the
+  capitals at 11 pt are 7.44 pt high, under the floor of 7.5. They are 12 now (`proof/make_layouts.py`).
+
+MEASURED by the tool builder through the slot wrapper:
+
+| what | command | result |
+|---|---|---|
+| the first group, 26 lines | `python3 proof/check_g13.py` (ticket 170, 11:01 PM; again inside run_proofs, 11:13 PM) | exit 0; `out/proof/G13.md` |
+| the new code draws the old pictures | new `compose.py` on the old styles and rules against the 49 stored pictures (ticket 169, 10:46 PM) | exit 0, 49 unchanged |
+| the store on the new styles | `python3 proof/check_kg6.py --remake` (ticket 170) | exit 0, 50 pictures |
+| all proofs | `python3 proof/run_proofs.py` (ticket 170, done 11:13:59 PM) | exit 0; 90 lines, 0 not as it must be |
+| the kit loaded again | `python3 load_kit.py <kit folder>` | exit 0; `proof/KIT-LOADED.md` |
+
+The first run of the gate (ticket 169, 10:42 to 10:58 PM) ended with run_proofs exit 1, 2 of 90 lines: the Level up
+example above. Nothing was moved in then.
+
+From `out/proof/G13.md`: 28 of 28 styles on the display face; ink rgb(28, 20, 12) on 47093 of 47912 dark px; white
+under the three dim layers 102, 64, 140 of 255; 0 px blurred at a hard edge (the control with blur 3: 26 px); on four
+shapes 12 controls at the table's heights 0 MISS, 2 under: 12 of 12 MISS; tabs at the top size and at the least: no
+miss, under the least: MISS; the Store's six tabs at 15 in two rows of three: no miss; on the computer a line, a
+button and two tabs at 26 px no miss, at 25 MISS.
+
+md5 after the move: `compose.py` ef088049e215cede6d1d1a2707f89a7b, `styles.json` 7127993ff2ae2350aae57e4e048dd284,
+`rules.json` 754334acca34c02d1c7d53902f1f6125, `load_kit.py` bab4b91174002a25bee1b323fc9d2e54.
+
+Open, PROPOSAL (told to the lead): `"dim": "panel"` as the word; `ink_running` at 600; `fallback_face`; the computer's
+`text_min` 26 for every text; a tab set is the tabs of one parent group; no test from above on a tab label's size;
+`pause`, `row`, `field`, the toggle, the slider, the stepper and the seal keep their sizes; the iPad's gear (64) is
+not tested apart from the icon box (56); `panel.frame` keeps `floor_inset_pt` 10.5 and `inner_shadow_pt` 31.5.
+
+### 11:17 PM MT: G2R-13 Part 1, the second group (points 11 and 41)
+
+In `rules.json` since 11:16:42 PM MT, Nov 30, 2026 (the code came with the first group and did nothing without the keys).
+
+- `"text_grow_max"`: upright phone and sideways phone [4, 8], iPad [5, 10], computer [7, 14] (7.5 and 15 since 11:29 PM, see
+  the next block): what a text may gain at
+  Text size 125% and 150%. PROPOSED by the text tools builder at 10:23 PM; the numbers are STATED in G2R-13 point 11.
+- `"pair_last_word": true`: no last word alone on the last line of a centred paragraph.
+- The proofs other than `check_g13b.py` run on `proof/rules_proof.json`, which has neither key (PROPOSAL: their
+  layouts were laid for the old growth).
+
+MEASURED by the tool builder through the slot wrapper (ticket 174): `python3 proof/check_g13b.py --before` exit 0 (scratch
+rules with and without the keys), then the keys, then `python3 proof/check_g13b.py` exit 0 (17 lines, 0 not as it must
+be; `out/proof/G13B.md`) and `python3 proof/check_g13.py` exit 0 (26 lines). The first run of `--before` (ticket 172)
+ended exit 1 on 4 lines: a fault of the proof, not of the tool (it read `width`, which is the room's width for a text
+that wraps; it reads the ink now). The sizes were right in both runs.
+
+From `out/proof/G13B.md`: upright phone 12, 16, 24, 40 pt at 125%: 15, 20, 28, 44; at 150%: 18, 24, 32, 48; the ink
+of the capped words 1.166, 1.100, 1.333, 1.200 times its width at 100%; without the key 40 at 150% is 60. The sentence
+of `run.pause.restart_desc` at 14 pt, centred, in 15 widths from 120 to 330 pt: in the 6 widths where the last word
+would stand alone the last line is "clear bonuses." (87.0 pt; `dk/measure.py` 87.9); in the other 9 the picture is
+the same with and without the switch; every line within 1.0 pt of `dk/measure.py`. Set left: the same, px for px.
+
+md5: `rules.json` ea7ac22bb7bc7ff6ff0be92291201113.
+
+### 11:37 PM MT: the corrections' third list, point 17 (the lead's word of 11:24 PM)
+
+- 11:29 PM: `rules.json` `text_grow_max` computer [7.5, 15] (it was [7, 14]; point 17 (b)). MEASURED: `python3
+  proof/check_g13b.py` exit 0, 17 lines: computer 40 px at 125% is 47.5, 64 is 71.5; at 150% 55 and 79.
+- 11:34:49 PM: the seat on `button.gold` (point 17 (g)). `load_kit.py` `SEATED` names `button.iron` and `button.gold`;
+  `parts/parts.json` gained `button.gold` `"seat"` [37, 83, 80, 129] and nothing else but the `made` stamps (MEASURED:
+  87 differences, 86 of them `made`). MEASURED: `python3 proof/check_seat.py` exit 0, 42 lines, on iron and gold, upright
+  phone and iPad; `out/proof/SEAT.md`, `out/proof/seat_tool_gold_upright_phone.webp`. The Level up writer MEASURED the
+  gold rivet 9.52 to 21.37 pt in on a plate 52 pt high; the loader reads 37 to 83 px of 202, the same.
+  Two reads of the proof were wrong on gold and are changed, not the tool: the plates stood 12 pt apart and the glow of
+  the gold plate below lay on the last rows of the plate above (now 36 pt apart); and the gold face is lighter at its
+  middle, so the read "plain within 45 of the middle" stops 1.8 pt before the rivet's outer edge on the upright phone.
+  The line now also passes where no step stands there (MEASURED: 2 of 765 against the leading rivet's 149).
+- 11:36:55 PM: a stepper higher than `stepper.h` keeps its arrow boxes (point 17 (c); asked by the layout library
+  builder at 11:29 PM). `compose.py`: the end box's width, the arrow's size, the value's room and the arrows' touch
+  rectangles are taken from min(the plate's height, `stepper.h`). MEASURED: `python3 proof/check_stepper.py --old-tool
+  <compose.py as it was>` exit 0, 8 lines: upright phone 40 and 60 pt high, arrows 18 by 32 px on both (as it was: 27
+  by 48 on the higher); computer 56 and 84 px, 9 by 15 on both (as it was: 13 by 23). Moved in before the whole proof
+  set ran, because the library's stamp was minutes away; the set ran right after (the next lines).
+- The whole proof set on the last `compose.py` (md5 85ff8dd164ab38ffb481b98b263c5815), through the slot, done 11:50:09 PM:
+  `python3 proof/run_proofs.py` exit 0 (92 lines, 0 not as it must be; `check_g13b.py` and `check_stepper.py` are in
+  its list), `python3 proof/check_kg6.py` exit 0 (the stored pictures against the tool of now).
+- md5: `rules.json` 419a563dc3b2f70e0e1cdb585b91a1f0, `load_kit.py` 8e30641c9317c181aa91884cee18406d.
+

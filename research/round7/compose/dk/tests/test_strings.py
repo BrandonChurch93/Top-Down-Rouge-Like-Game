@@ -14,9 +14,15 @@ def main():
         print(('ok    ' if ok else 'MISS  ') + what + (f': {detail}' if detail else ''))
         if not ok: bad.append(what)
 
-    ks = strings.keys(); words = [k for k in ks if strings.get(k)['kind'] == 'text']; rank = [k for k in ks if strings.get(k)['kind'] == 'rank_card']
+    allk = strings.keys(); newk = [k for k in allk if strings.get(k).get('new')]          # keys a ruling created that the text file does not hold yet
+    ks = [k for k in allk if k not in newk]; words = [k for k in ks if strings.get(k)['kind'] == 'text']; rank = [k for k in ks if strings.get(k)['kind'] == 'rank_card']
     print(f'source: {strings.TEXT_FILE}')
-    print(f'keys: {len(ks)} ({len(words)} with words, {len(rank)} rank card bodies); placeholders: {len(strings.placeholders())}; names: {len(strings.names.ids())}')
+    print(f'keys in the file: {len(ks)} ({len(words)} with words, {len(rank)} rank card bodies); placeholders: {len(strings.placeholders())}; names: {len(strings.names.ids())}')
+    rn = strings.ruled_new(); held = [r for r in rn if r['in_file']]
+    print(f'keys new by a ruling (RULINGS-6, RULINGS-7), not in the file yet: {len(newk)} ({len([k for k in newk if strings.get(k)["room"] is None])} with no room in their row); entries the file holds already: {len(held)}')
+    for r in held: print(f'   {r["key"]}: the file says `{r["file_text"]}`, the ruling `{r["text"]}`' + ('' if r['file_text'] == r['text'] else '  (the words differ; the file is used)'))
+    for r in rn:
+        if not r['in_file'] and r['after'] not in allk: check(f'{r["key"]}: the key it goes after is known', False, r['after'])
     ps = strings.problems()
     print(f'rows not parsed: {len(ps)}')
     for p in ps: print(f'   {os.path.basename(p[0])} line {p[1]}: {p[2]}')
@@ -24,26 +30,33 @@ def main():
 
     # the same count by a plain search of the file: every table row that starts with a key in code marks
     raw = [l for l in open(strings.TEXT_FILE, encoding='utf-8').read().split('\n') if re.match(r'\| `[a-z][a-z0-9_]*(\.[a-z0-9_]+)+` \|', l)]
-    check('every row that starts with a key was read', len(raw) == len(ks), f'{len(raw)} rows in the file, {len(ks)} keys read')
+    ret = strings.retired(); ret_in = [k for k, v in ret.items() if v['line']]
+    print(f'keys retired by a ruling: {len(ret)} ({len(ret_in)} still have a row in the file)')
+    check('every row that starts with a key was read', len(raw) == len(ks) + len(ret_in), f'{len(raw)} rows in the file, {len(ks)} keys read and {len(ret_in)} retired')
+    for k, v in ret.items():
+        try: strings.get(k); check(f'{k}: get() on a retired key fails', False)
+        except strings.RetiredKey as e: check(f'{k}: get() on a retired key fails and names the key to use', v['use'] in str(e) and v['use'] in strings.keys(), str(e))
     # the plan's own count (game-plan/model/check_text_output.txt)
     try:
         m = re.search(r'Keys with text: (\d+); rank card keys: (\d+); total keys: (\d+)', open(os.path.join(strings.REPO, 'game-plan', 'model', 'check_text_output.txt')).read())
-        check("the plan's own check counts the same", (len(words), len(rank), len(ks)) == tuple(int(x) for x in m.groups()), m.group(0))
-    except Exception as e: check("the plan's own check counts the same", False, str(e))
+        infile = (len(words) + len(ret_in), len(rank), len(ks) + len(ret_in)); same = infile == tuple(int(x) for x in m.groups())          # the file's rows, the retired ones too
+        # the old check's stored report is kept as a record and is not run again (lead, 3:18 AM MT, Nov 30, 2026: check_text_real is the plan's check), so it may lag the file
+        print(('ok    ' if same else 'NOTE  ') + f"the old check's stored report (game-plan/model/check_text_output.txt, a record): {m.group(0)}" + ('' if same else f'; the file now holds {infile[0]}, {infile[1]}, {infile[2]}'))
+    except Exception as e: print(f"NOTE  the old check's stored report was not read: {e}")
 
     n = 0
-    for k in ks:
+    for k in allk:
         r = strings.get(k)
         try:
             t = strings.longest(k)
             if '{' in t or '}' in t or not t.strip(): bad.append(k); print(f'MISS  {k} (line {r["line"]}): longest() left a bracket or is empty: {t}')
-            if r['room'] is None: bad.append(k); print(f'MISS  {k} (line {r["line"]}): no room')
+            if r['room'] is None and not r.get('new'): bad.append(k); print(f'MISS  {k} (line {r["line"]}): no room')
             if r['kind'] == 'text':
                 vals = {p: strings.placeholders()[p] for p in strings.used(k)}
                 if strings.fill(k, **vals) != t and 'plural' not in r['text']: bad.append(k); print(f'MISS  {k}: fill with the longest values differs from longest()')
             n += 1
         except Exception as e: bad.append(k); print(f'MISS  {k} (line {r["line"]}): {e}')
-    check('every key loads, has a room and fills with the longest values', n == len(ks), f'{n} of {len(ks)}')
+    check('every key loads, has a room (a key new by a ruling may have none) and fills with the longest values', n == len(allk), f'{n} of {len(allk)}')
     und = sorted({p for k in words for p in strings.used(k) if p not in strings.placeholders()})
     check('every placeholder used is in the placeholder table', not und, ', '.join(und))
 

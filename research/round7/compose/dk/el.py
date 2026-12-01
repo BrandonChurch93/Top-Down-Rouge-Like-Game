@@ -79,6 +79,16 @@ def num(n):
     return f'{int(n):,}'
 
 
+def caps(x):
+    """A name in capitals, for a blank that asks for one ({item_caps}): K('menu.upgrades.buy_title', item_caps=caps(N(id)))."""
+    return words(x).text.upper()
+
+
+def amount(n, what='amount'):
+    """A whole number as free words: a count or an amount of gold from a plan file or a fixture (never a typed word)."""
+    return Words('free', num(n), what=what)
+
+
 def words(x):
     if isinstance(x, Words): return x
     if isinstance(x, str): return K(x)
@@ -92,7 +102,7 @@ STYLES = ('title title_red heading item_name button_on_gold button_on_iron butto
 try:        # the tool's own list is the source: a style the tool gains is a style here
     STYLES = sorted(set(STYLES) | set(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'styles.json')))['styles']))
 except (OSError, ValueError, KeyError): pass
-_DISPLAY_ROLES = ('display', 'title', 'head', 'name', 'label', 'number', 'count')      # Vollkorn (LR232)
+_DISPLAY_ROLES = ('display', 'display2', 'title', 'head', 'section', 'section_pill', 'wallet', 'name', 'name_l', 'label', 'number', 'number_l', 'count')      # Vollkorn (LR232)
 _TEXT_ROLES = ('body', 'small', 'fine')                                        # Noto Sans (LR232)
 _TONES_DARK = {None: 'small', 'dim': 'small_dim', 'bold': 'small_bold', 'gold': 'small_gold', 'good': 'small_good',
                'danger': 'small_danger', 'cyan': 'small_cyan'}
@@ -110,7 +120,7 @@ def style_for(role, on='dark', tone=None):
         t = _TONES_INK if ink else _TONES_DARK
         if tone not in t: raise bad
         return t[tone]
-    if role in ('display', 'title'):
+    if role in ('display', 'display2', 'title'):
         if ink: return 'ink_name'
         if tone not in (None, 'danger'): raise bad
         return 'title_red' if tone == 'danger' else 'title'
@@ -118,7 +128,7 @@ def style_for(role, on='dark', tone=None):
         if ink: return 'ink_name'
         if tone not in (None, 'gold'): raise bad
         return 'item_name' if tone == 'gold' else 'heading'
-    if role == 'name':
+    if role in ('name', 'name_l', 'hud_name'):
         if ink: return 'ink_name'
         if tone not in (None, 'plain'): raise bad
         return 'heading' if tone == 'plain' else 'item_name'
@@ -126,11 +136,20 @@ def style_for(role, on='dark', tone=None):
         if ink: return 'ink_name'
         if tone not in (None,): raise bad
         return 'label'
+    if role in ('section', 'section_pill'):
+        if ink: return 'ink_name'
+        if tone not in (None, 'plain'): raise bad
+        return 'heading' if (tone == 'plain' or role == 'section_pill') else 'item_name'
+    if role == 'wallet':
+        return 'number_ink' if ink else 'number_gold'
     if role == 'heading':
         if ink: return 'ink_name'
         if tone not in (None, 'gold'): raise bad
         return 'item_name' if tone == 'gold' else 'heading'
-    if role in ('number', 'count', 'mark', 'hud', 'value'):
+    if role == 'hud_tag':
+        if ink or tone is not None: raise bad
+        return 'small_bold'
+    if role in ('number', 'number_l', 'count', 'mark', 'hud', 'hud_clock', 'value'):
         if ink: return 'number_ink'
         if tone not in (None, 'gold'): raise bad
         return 'number_gold' if tone == 'gold' else 'number'
@@ -158,7 +177,7 @@ def lines_of(S, w, role, width, style=None):
 
 def _role_style(role):
     return {'button': 'button_on_gold', 'button2': 'button_on_iron', 'button_s': 'button_on_iron', 'tab': 'tab_selected',
-            'chip': 'tab_selected', 'badge': 'small_bold'}.get(role) or style_for(role)
+            'chip': 'tab_selected', 'badge': 'small_bold', 'hud_tag': 'small_bold'}.get(role) or style_for(role)
 
 
 # ------------------------------------------------------------------ elements
@@ -217,7 +236,7 @@ def text(S, box, w, role='body', *, on='dark', tone=None, style=None, align='cen
     for r in roles:
         st = style or (_role_style(r) if r in ('button', 'button2', 'button_s', 'tab', 'chip', 'badge') else style_for(r, on, tone))
         if st not in STYLES: raise LayoutError(f'no style {st!r}; the styles are {STYLES}')
-        ok = fits(S, w, r, st, room, box.h, lines)
+        ok = fits(S, w, r, st, room, box.h, lines, kw.get('line_height') or 1.2)
         if pick is None or ok: pick = (r, st, ok)
         if ok: break
     r, st, ok = pick
@@ -311,9 +330,9 @@ def tap_h(S, drawn):
 
 
 KEYS = set('''box name role bleed opacity rotate flip effect source children fill shape radius stroke stroke_w points dash
-cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side text_key
+cap inner_shadow dim picture crop fit anchor darken part state focus slice_pt floor amount icon icon_h icon_side icon_color text_key
 vars text name_id free style size align valign lines line_height pad gap weight color tracking_em hl hl_color fixed_size scales
-clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note'''.split())
+clip content_h scroll content_w scroll_x scrollbar on value at_start at_end note padlock touch_pad well seat kind'''.split())   # well, seat: the tool's keys of its ticket 142 (a bar's shaped fill, G2R-8; a tool's seat, G2R-10)
 ROLES = set('primary secondary small tab row chip pause iconbox icon toggle slider stepper field seal read'.split())
 CONTROL_ROLES = ROLES - {'read'}
 _kit = None

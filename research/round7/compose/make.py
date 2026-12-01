@@ -6,6 +6,8 @@
 Imports screens/<module>.py, builds each moment on each shape, writes layouts/<module>/<moment>_<shape>.json, runs
 compose.py on them (pictures and measures in out/<module>/), prints one line per picture, and makes one board per
 moment with board.py (all four shapes; beside the moment's "ref" picture when it names one).
+A moment may carry "shapes": ["ipad", "computer"] where the list gives it fewer shapes; the others are not built.
+OWED lines: a prompt's parent screen (chrome.parent) is not written yet or does not build; the exit code is 1 or more.
 --text-scale all runs Text size 100%, 125% and 150% one after the other (RULINGS-3 T1 (4): a miss at any of them
 is a layout fault) and exits with the worst code.
 Exit code: 0 all pass; 1 a MISS; 2 a layout could not be built or read. The board does not change the exit code.
@@ -16,7 +18,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 from dk import shapes
 from dk.el import LayoutError
-from dk import strings
+from dk import strings, chrome
 
 
 def main(argv=None):
@@ -49,16 +51,26 @@ def main(argv=None):
         for k in ('id', 'entry', 'state', 'note'):
             if k not in m: print(f'ERROR moment {m.get("id")} has no "{k}"'); return 2
         if not re.fullmatch(r'[a-z0-9][a-z0-9_]*', m['id']): print(f'ERROR moment id {m["id"]!r}: small letters, digits and _ only'); return 2
+        if 'only_shapes' in m: print(f'ERROR moment {m["id"]}: the key is "shapes", e.g. "shapes": ["ipad", "computer"] (dk/README.md section 3)'); return 2
+        if 'shapes' in m and (not m['shapes'] or any(x not in shapes.NAMES for x in m['shapes'])):
+            print(f'ERROR moment {m["id"]}: "shapes" must be a list of one or more of {list(shapes.NAMES)}, not {m["shapes"]!r}'); return 2
     if a.moment:
         for mid in a.moment:
             if mid not in ids: print(f'ERROR no moment {mid!r}; moments are {ids}'); return 2
         moments = [m for m in moments if m['id'] in a.moment]
     outdir = os.path.join(ROOT, 'layouts', name); os.makedirs(outdir, exist_ok=True)
-    files, bad, warns = [], 0, 0
+    files, bad, warns, owed, missed = [], 0, 0, [], 0
     for m in moments:
-        for sn in (a.shape or shapes.NAMES):
+        for sn in shapes.NAMES:
+            p = os.path.join(outdir, f'{m["id"]}_{sn}.json')
+            if sn not in m.get('shapes', shapes.NAMES):      # a moment the list gives fewer shapes: no layout, no picture
+                for old in [p] + [os.path.join(ROOT, 'out', name, f'{m["id"]}_{sn}{t}{x}') for t in ('', '_t125', '_t150') for x in ('.webp', '_measures.json')]:
+                    if os.path.exists(old): os.remove(old)
+                continue
+            if a.shape and sn not in a.shape: continue
             S = shapes.get(sn, a.text_scale)
             try:
+                del chrome.OWED[:]
                 lay = mod.build(S, m)
             except Exception as e:
                 if not isinstance(e, (LayoutError, strings.UnknownKey, strings.Unfilled)): traceback.print_exc()
@@ -70,13 +82,19 @@ def main(argv=None):
             ws = lay.pop('_warnings', [])
             for wn in ws: print(f'WARN  {name} {m["id"]} {sn}: {wn}')
             warns += len(ws)
-            p = os.path.join(outdir, f'{m["id"]}_{sn}.json')
+            ms = lay.pop('_misses', [])         # the library's own misses (G2R-5 (6): a button's word on a rivet; G2R-9 (2): a set's cards)
+            for mi in ms: print(f'MISS  {name} {m["id"]} {sn}: {mi}')
+            missed += len(ms)
+            for o in chrome.OWED: print(f'OWED  {name} {m["id"]} {sn}: {o}')
+            owed += chrome.OWED; del chrome.OWED[:]
             json.dump(lay, open(p, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); files.append(p)
-    print(f'{len(files)} layout file(s) in layouts/{name}/' + (f', {bad} not built' if bad else '') + (f', {warns} warning(s)' if warns else ''))
-    lint = 0
+    print(f'{len(files)} layout file(s) in layouts/{name}/' + (f', {bad} not built' if bad else '') + (f', {warns} warning(s)' if warns else '')
+          + (f', {missed} MISS of the library (a button\'s content on its rivets, or cards of one set at unlike rooms: exit 1)' if missed else '')
+          + (f', {len(owed)} with a parent that is owed (the screen is not done: exit 1 or more)' if owed else ''))
+    lint = 1 if (owed or missed) else 0
     if files:           # the layout lint (text tools builder; the lead's rule for every G2 layout): each text in its own box
         r = subprocess.run([sys.executable, '-m', 'dk.measure', '--fit-layout'] + files, cwd=ROOT, capture_output=True, text=True)
-        ll = (r.stdout + r.stderr).splitlines(); lint = 1 if r.returncode else 0
+        ll = (r.stdout + r.stderr).splitlines(); lint = 1 if (r.returncode or owed or missed) else 0
         looks = sum(1 for l in ll if l.strip().startswith('LOOK'))
         bad_l = [l for l in ll if l.strip().startswith('MISS')] if r.returncode else []
         for l in bad_l[:12]: print('LINT  ' + l.strip()[:400])
@@ -99,11 +117,12 @@ def main(argv=None):
         for l in r.stderr.strip().splitlines()[-8:]: print('   ' + l)
         print('   the tool stopped before it finished (compose.py may be mid-edit): run again; if it stops again, tell /root/compose_tool_builder')
         code = 2
-    print(f'{"ERROR" if bad or code == 2 else "PASS" if code == 0 else "MISS"}: {name}, {len(files)} picture(s) in out/{name}/, '
+    print(f'{"ERROR" if bad or code == 2 else "PASS" if (code == 0 and not missed) else "MISS"}: {name}, {len(files)} picture(s) in out/{name}/, '
           + (f'{bad} layout(s) not built, ' if bad else '') + f'tool exit {code}, {time.time() - t0:.0f} s')
     board = os.path.join(ROOT, 'board.py')
     if os.path.exists(board) and not a.no_board and not a.shape and code != 2 and not bad:
         for m in moments:               # the board: the four shapes side by side, beside the moment's reference
+            if len(m.get('shapes', shapes.NAMES)) < 2: continue          # one shape alone is its own picture
             cmd = [sys.executable, board, os.path.join('layouts', name, m['id']), '--out', out, '--format', 'webp']
             cmd += ['--ref', m['ref']] if m.get('ref') else ['--no-ref']
             if a.text_scale != 1: cmd += ['--text-scale', f'{a.text_scale:g}']

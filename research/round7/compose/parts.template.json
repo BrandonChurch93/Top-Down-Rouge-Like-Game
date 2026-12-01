@@ -32,6 +32,8 @@
   "kind": "frame",
   "band": 14,
   "slice_pt": 6,
+  "floor_inset_pt": 2.4,
+  "inner_shadow_pt": 5.4,
   "corner_of_width": 0.0225
  },
  "bar.boss.notch": {
@@ -120,9 +122,10 @@
   "kind": "frame",
   "slice_pt": 10,
   "floor_fill": "#17130f",
-  "floor_inset": 0.5,
   "effect": "plate_shadow",
   "fixed": true,
+  "floor_inset_pt": 5.0,
+  "inner_shadow_pt": 9.0,
   "corner_of_width": 0.064
  },
  "button.iron": {
@@ -200,6 +203,8 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.cosmetic.2": {
@@ -207,6 +212,8 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.cosmetic.3": {
@@ -214,6 +221,8 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.cosmetic.4": {
@@ -221,6 +230,8 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.cosmetic.5": {
@@ -228,6 +239,8 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.cosmetic.6": {
@@ -235,21 +248,25 @@
   "band": 18,
   "floor": "floor.parchment",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.0401
  },
  "card.frame.dark": {
   "kind": "frame",
   "slice_pt": 5.04,
   "floor": "floor.iron",
-  "floor_inset": 0.5,
+  "floor_inset_pt": 2.5,
+  "inner_shadow_pt": 4.5,
   "corner_of_width": 0.0092
  },
  "card.frame.default": {
   "kind": "frame",
   "slice_pt": 11,
   "floor": "floor.parchment",
-  "floor_inset": 0.3,
   "effect": "plate_shadow",
+  "floor_inset_pt": 3.3,
+  "inner_shadow_pt": 9.9,
   "corner_of_width": 0.0259
  },
  "card.frame.evolved": {
@@ -258,6 +275,8 @@
   "effect": "glow_gold",
   "floor": "floor.iron",
   "slice_pt": 11,
+  "floor_inset_pt": 4.4,
+  "inner_shadow_pt": 9.9,
   "corner_of_width": 0.0427
  },
  "card.frame.gold": {
@@ -266,6 +285,8 @@
   "effect": "glow_gold_soft",
   "floor": "floor.iron",
   "slice_pt": 9,
+  "floor_inset_pt": 3.6,
+  "inner_shadow_pt": 8.1,
   "corner_of_width": 0.024
  },
  "chip": {
@@ -299,6 +320,8 @@
   "band": 12,
   "floor_fill": "#0d0b09",
   "slice_pt": 7,
+  "floor_inset_pt": 2.8,
+  "inner_shadow_pt": 6.3,
   "corner_of_width": 0.0203
  },
  "fill.goldleaf": {
@@ -331,6 +354,8 @@
   "effect": "glow_gold",
   "fixed": true,
   "slice_pt": 4,
+  "floor_inset_pt": 1.6,
+  "inner_shadow_pt": 3.6,
   "corner_of_width": 0.1053
  },
  "header.bar": {
@@ -352,6 +377,9 @@
   "kind": "piece"
  },
  "icon.coin": {
+  "kind": "piece"
+ },
+ "icon.emblem": {
   "kind": "piece"
  },
  "icon.gear": {
@@ -412,22 +440,25 @@
   "effect": "plate_shadow"
  },
  "panel.crest": {
-  "kind": "piece"
+  "kind": "piece",
+  "emblem": true
  },
  "panel.frame": {
   "kind": "frame",
   "slice_pt": 35,
   "floor": "floor.iron",
-  "floor_inset": 0.3,
   "effect": "panel_shadow",
+  "floor_inset_pt": 10.5,
+  "inner_shadow_pt": 31.5,
   "corner_of_width": 0.066
  },
  "panel.parchment.frame": {
   "kind": "frame",
   "slice_pt": 11,
   "floor": "floor.parchment",
-  "floor_inset": 0.3,
   "effect": "plate_shadow",
+  "floor_inset_pt": 3.3,
+  "inner_shadow_pt": 9.9,
   "corner_of_width": 0.0259
  },
  "path.dash": {
@@ -506,7 +537,8 @@
   "kind": "frame",
   "slice_pt": 5.04,
   "floor": "floor.iron",
-  "floor_inset": 0.5,
+  "floor_inset_pt": 2.5,
+  "inner_shadow_pt": 4.5,
   "corner_of_width": 0.0058
  },
  "plate.stat": {
@@ -522,6 +554,8 @@
   "band": 10,
   "floor_fill": "rgba(12,10,8,.82)",
   "slice_pt": 6,
+  "floor_inset_pt": 2.4,
+  "inner_shadow_pt": 5.4,
   "corner_of_width": 0.0175
  },
  "ribbon.red": {
@@ -583,8 +617,19 @@
   "kind": "frame",
   "slice_pt": 4.48,
   "floor_fill": "#15110d",
-  "floor_inset": 0.5,
   "fixed": true,
+  "floor_inset_pt": {
+   "upright_phone": 2.166667,
+   "sideways_phone": 2.166667,
+   "ipad": 2.25,
+   "computer": 2.0
+  },
+  "inner_shadow_pt": {
+   "upright_phone": 3.9,
+   "sideways_phone": 3.9,
+   "ipad": 4.05,
+   "computer": 3.6
+  },
   "corner_of_width": 0.0427
  },
  "stepper.plate": {
@@ -655,6 +700,8 @@
   "effect": "plate_shadow",
   "floor_fill": "#16120d",
   "slice_pt": 8,
+  "floor_inset_pt": 3.2,
+  "inner_shadow_pt": 7.2,
   "corner_of_width": 0.0408
  },
  "tooltip.pointer": {
@@ -666,6 +713,8 @@
   "fixed": true,
   "floor_fill": "#0f0c0a",
   "slice_pt": 6,
+  "floor_inset_pt": 2.4,
+  "inner_shadow_pt": 5.4,
   "corner_of_width": 0.0536
  }
 }

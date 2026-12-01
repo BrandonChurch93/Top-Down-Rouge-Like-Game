@@ -122,7 +122,7 @@ def fits(t, w, f, l, raw=None, style=None, key=None):
     """The real measure. -> (fits, lines, widest line in pt, style). A tab's key is judged in the tab's style."""
     st = style or measure.style_for(t, f, raw, key)
     lw = measure.line_widths(t, st, f, w) or [0.0]
-    return (len(lw) <= l and max(lw) <= w + 0.01), len(lw), max(lw), st
+    return (len(lw) <= l and not measure._over(max(lw), w)), len(lw), max(lw), st      # measure._over: the browser's own test of a line against its room (1/64 px), as wrap() breaks by it
 
 def fits_tags(tags, w, f, l, style='small'):
     """A rank card body: whole tags side by side, three spaces apart; a tag is never broken."""
@@ -139,7 +139,7 @@ def compare(where, key, words, room, old, new):
     diffs.append(dict(where=where, key=key, words=words, room=room, old_ok=old[0], old_n=old[1], cpl=old[2], longest_line=max((len(x) for x in (textwrap.wrap(words, old[2], break_long_words=False) or [''])), default=0),
                       new_ok=new[0], new_n=new[1], wide=new[2], style=new[3]))
 
-worst = []; widest_err = {}
+worst = []; widest_err = {}; retired_rows = []; RETIRED = strings.retired() if hasattr(strings, 'retired') else {}
 for i, k, t, w, f, l in keyrows:
     for ch, name in BANNED.items():
         if ch in t: err(f'line {i} {k}: {name}')
@@ -150,8 +150,11 @@ for i, k, t, w, f, l in keyrows:
     compare(f'line {i}', k, full, f'{w}/{f}/{l}', old, new)
     worst.append((n / l, wide / w, k, n, l, wide, w))
     if not ok: err(f'line {i} {k}: {n} lines, widest {wide:.1f} pt in {st}, room {w}/{f}/{l}: `{full}`')
+    # a key a ruling retired whose row is still in the file: its words and room are checked above like any row;
+    # the placeholder step below asks dk/strings.py for the key, which no longer gives it, so it is noted instead
+    if k in RETIRED: retired_rows.append((i, k)); continue
     # 4b: the widest word the plan holds for each placeholder
-    try: full2, wider = measure.widest_fill(k, st, f)
+    try: full2, wider = measure.widest_fill(k, st, f, ruled=False)      # the gate reads the file as it stands; N17's shorter fills are the lint's until the file carries them
     except Exception as x: err(f'line {i} {k}: widest fill not made: {x}'); continue
     for p, tv, best in wider: widest_err.setdefault((p, tv, best), []).append(k)
     if wider and ok:
@@ -162,6 +165,7 @@ for (p, tv, best), ks in sorted(widest_err.items()):
     else: err(f'placeholder {{{p}}}: the table gives `{tv}`; `{best}` is wider in the real typeface (keys {", ".join(ks)})')
 worst.sort(reverse=True)
 say('Tightest five strings (lines used / lines allowed, then widest line / room width): ' + '; '.join(f'{k} {n}/{l}, {wide:.1f}/{w} pt' for _, _, k, n, l, wide, w in worst[:5]))
+if retired_rows: say('Rows of keys a ruling retired, still in the file (fit checked; they leave with edit C1 of list/text_file_edits_r6.md): ' + '; '.join(f'line {i} {k} ({RETIRED[k]["ruling"]}, use {RETIRED[k]["use"]})' for i, k in retired_rows))
 
 # rank rows
 texts = {k: t for _, k, t, *_ in keyrows}

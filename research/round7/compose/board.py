@@ -22,6 +22,15 @@ WORDS = dict(upright_phone='Upright phone', sideways_phone='Sideways phone', ipa
 BG, INK, DIM, RED, GREEN, LINE = (24, 22, 20), (236, 230, 216), (160, 152, 138), (232, 96, 72), (130, 190, 120), (70, 64, 56)
 
 
+def parts_line(parts):
+    """KP42, one line: how many kit parts are used, how many are not passed, and their names by status (the same words as compose.py writes)."""
+    notp = [q for q in parts if q['status'] != 'passed']; said = []
+    for st in ('fault', 'not judged', 'placeholder'):
+        ids = [q['id'] + (f' ({q["fault"]})' if q.get('fault') else '') for q in notp if q['status'] == st]
+        if ids: said.append(f'{st}: ' + ', '.join(ids))
+    return f'{len(parts)} kit parts used, {len(notp)} not passed' + (': ' + '; '.join(said) if said else '')
+
+
 def find(rel, bases):
     if os.path.isabs(rel): return rel if os.path.exists(rel) else None
     for b in bases:
@@ -59,7 +68,7 @@ def main(argv=None):
     for s, p in lay.items():
         ts = float(a.text_scale if a.text_scale else L[s].get('text_scale', 1)); name[s] = f'{base}_{s}' + (f'_t{round(ts * 100)}' if ts != 1 else '')
         pic = os.path.join(a.out, f'{name[s]}.{a.format}'); mj = os.path.join(a.out, f'{name[s]}_measures.json')
-        newest = max(os.path.getmtime(x) for x in (p, f'{ROOT}/compose.py', f'{ROOT}/rules.json', f'{ROOT}/styles.json', os.path.join(a.parts or f'{ROOT}/parts', 'parts.json')) if os.path.exists(x))
+        newest = max(os.path.getmtime(x) for x in (p, f'{ROOT}/compose.py', f'{ROOT}/rules.json', f'{ROOT}/styles.json', os.path.join(a.parts or os.environ.get('DK_PARTS') or f'{ROOT}/parts', 'parts.json')) if os.path.exists(x))
         if a.fresh or not (os.path.exists(pic) and os.path.exists(mj) and min(os.path.getmtime(pic), os.path.getmtime(mj)) >= newest): todo.append(p)
     if todo:
         cmd = [sys.executable, f'{ROOT}/compose.py'] + todo + ['--out', a.out, '--format', a.format, '--quiet'] + (['--text-scale', str(a.text_scale)] if a.text_scale else []) + (['--repo', repo] if repo else []) + (['--parts', a.parts] if a.parts else [])
@@ -84,13 +93,15 @@ def main(argv=None):
         except Exception:
             try: f.set_variation_by_axes([wt])
             except Exception: pass
-    cells = []; row_h = round(max(rules[s]['pt'][1] for s in SHAPES) * k)
+    cells = []; row_h = round(max(rules[s]['pt'][1] for s in SHAPES) * k); kit = {}; old = []
     for s in SHAPES:
         w, h = (round(v * k) for v in rules[s]['pt']); im = None; l1 = f'{WORDS[s]}, {rules[s]["pt"][0]} by {rules[s]["pt"][1]} ' + ('px' if not rules[s]['touch'] else 'pt'); l2 = ''; col = DIM
         if s in lay:
             pic = os.path.join(a.out, f'{name[s]}.{a.format}'); mj = os.path.join(a.out, f'{name[s]}_measures.json')
             if os.path.exists(pic) and os.path.exists(mj):
                 m = json.load(open(mj)); im = Image.open(pic).convert('RGB').resize((w, h), Image.LANCZOS)
+                if 'parts' in m: kit.update({q['id']: q for q in m['parts']})        # KIT-RULINGS-2 KP42: the foot line
+                else: old.append(s)
                 l2 = f'{m["result"]}' + (f', {m["misses"]} misses' if m['misses'] else '') + f', {len(m["notes"])} notes  ·  {os.path.relpath(lay[s], ROOT)}'; col = RED if m['misses'] else GREEN
             else: l2 = f'not drawn: compose.py could not read {os.path.relpath(lay[s], ROOT)}'; col = RED; missing.append(s)
         else: l2 = f'no layout: {base}_{s}.json'; col = RED; missing.append(s)
@@ -99,7 +110,16 @@ def main(argv=None):
         im = Image.open(ref).convert('RGB'); h = row_h; w = round(im.width * h / im.height); wmax = round(1920 * k)
         if w > wmax: w = wmax; h = round(im.height * w / im.width)
         cells.append((w, h, im.resize((w, h), Image.LANCZOS), 'Reference, fitted to the height', f'{os.path.basename(refrel)}  ·  {im.width} by {im.height} px', DIM))
-    W = pad + sum(c[0] + pad for c in cells); H = head + row_h + cap_h + pad
+    W = pad + sum(c[0] + pad for c in cells)
+    # the foot (KIT-RULINGS-2 KP42): one line, how many kit parts the screen uses, how many are not passed, and their names. It is broken only if it is wider than the board.
+    foot = parts_line([kit[i] for i in sorted(kit)]) if kit else 'kit parts: no measures file to read them from'
+    if old: foot += f'  ·  {", ".join(old)}: measures written before the tool listed part status; draw again with --fresh'
+    flines = ['']
+    for wd in foot.split(' '):
+        t = (flines[-1] + ' ' + wd).strip()
+        if f3.getlength(t) > W - 2 * pad and flines[-1]: flines.append(wd)
+        else: flines[-1] = t
+    foot_h = 22 * len(flines) + 10; H = head + row_h + cap_h + foot_h + pad
     B = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(B); scr = next((L[s].get('screen') for s in SHAPES if s in L and L[s].get('screen')), base)
     ts_all = sorted({float(a.text_scale if a.text_scale else L[s].get('text_scale', 1)) for s in L})
     now = subprocess.run(['date', '+%b %-d, %Y, %-I:%M %p'], env=dict(os.environ, TZ='America/Boise'), capture_output=True, text=True).stdout.strip()
@@ -114,12 +134,15 @@ def main(argv=None):
             while d.textlength(t, font=f) > w and len(t) > 8: t = t.rstrip('…')[:-1].rstrip() + '…'
             return t
         d.text((x, head + h + 10), cut(l1, f2), font=f2, fill=INK); d.text((x, head + h + 36), cut(l2, f3), font=f3, fill=col); x += w + pad
+    notp = any(q['status'] != 'passed' for q in kit.values()) or not kit or old
+    for i, t in enumerate(flines): d.text((pad, head + row_h + cap_h + 6 + 22 * i), t, font=f3, fill=RED if notp else GREEN)
     suffix = f'_t{round(a.text_scale * 100)}' if a.text_scale and a.text_scale != 1 else ''
     outp = os.path.join(a.out, f'{base}{suffix}_board.{a.format}')
     if a.format == 'webp': B.save(outp, quality=88, method=4)
     elif a.format == 'jpg': B.save(outp, quality=90)
     else: B.save(outp)
     if ref: print(f'reference: {ref}')
+    print(foot)
     print(f'{outp}  {W}x{H} px, {os.path.getsize(outp) // 1024} KB' + (f'  MISSING: {", ".join(missing)}' if missing else ''))
     return 1 if missing else 0
 

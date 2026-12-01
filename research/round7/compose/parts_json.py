@@ -10,13 +10,19 @@ floor, its glow, its label colour) whose picture is in the folder, an entry is w
   plate: the two end caps are MEASURED on the picture (where the columns stop changing), or given with --caps in px.
   frame: the corner is taken from the kit list (corner_px, scaled to the picture), or given with --slice in px.
   floor: px per pt is kept in step with the picture's width.
+A frame's floor inset and inner shadow are its own numbers in pt in the template ("floor_inset_pt", "inner_shadow_pt",
+KIT-RULINGS-2 KG6): they are copied as they stand and never worked out from the corner. Every entry is written with
+"status": "not judged" (KP42); load_kit.py reads the kit's status lines and sets each.
 Ids with no picture are left out and listed; a layout that uses one stops with "part ... is not in parts.json".
 Nothing here is a stand-in: no entry is written without its picture. Exit 0 written; 2 no picture found."""
 import argparse, json, os, re, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); EXT = ('.png', '.webp', '.jpg', '.jpeg')
-DROP = ('file', 'size', 'placeholder', 'made', 'run', 'caps', 'slice', 'by_code')
+DROP = ('file', 'size', 'placeholder', 'made', 'run', 'caps', 'slice', 'by_code', 'status', 'fault', 'floor_inset')
+# What the template holds that no placeholder parts.json does, kept when the template is written again:
+# KIT-RULINGS-2 KG7, the crest's seal is painted blank and the emblem "icon.emblem" is pressed into it by code.
+KEEP_KEYS = ('emblem',); KEEP_IDS = ('icon.emblem',)
 
 
 def measure_caps(im):
@@ -50,7 +56,12 @@ def main(argv=None):
             if e.get('kind') == 'frame' and e.get('slice'): t['corner_of_width'] = round(e['slice']['left'] / e['size'][0], 4)
             if e.get('kind') == 'floor': t['px_per_pt_at_width'] = [e.get('px_per_pt', 2), e['size'][0]]
             T[pid] = t
-        json.dump(T, open(a.template, 'w'), indent=1); print(f'{a.template}: {len(T)} ids'); return 0
+        old = json.load(open(a.template)) if os.path.exists(a.template) else {}
+        for pid, t in old.items():
+            if pid in KEEP_IDS and pid not in T: T[pid] = t
+            for k in KEEP_KEYS:
+                if k in t and pid in T: T[pid].setdefault(k, t[k])
+        json.dump(dict(sorted(T.items())), open(a.template + '.new', 'w'), indent=1); os.replace(a.template + '.new', a.template); print(f'{a.template}: {len(T)} ids'); return 0
     T = json.load(open(a.template)); folder = os.path.abspath(a.folder)
     if not os.path.isdir(folder): print(f'ERROR no such folder: {folder}', file=sys.stderr); return 2
     kp = a.kit or os.path.join(os.path.dirname(folder), 'kit_parts.json'); kit = {}
@@ -64,7 +75,7 @@ def main(argv=None):
     out = {}; said = []; missing = []
     for pid, t in T.items():
         if 'states' in t or 'copy_of' in t: continue
-        if t.get('kind') == 'ramp': out[pid] = dict(t); said.append(f'{pid}: a fill made by code (G22 way 5), no picture: ramp {t["top"]} to {t["bottom"]}, gloss {t["gloss"]}'); continue
+        if t.get('kind') == 'ramp': out[pid] = dict(t, status=t.get('status', 'not judged')); said.append(f'{pid}: a fill made by code (G22 way 5), no picture: ramp {t["top"]} to {t["bottom"]}, gloss {t["gloss"]}'); continue
         f = fmap.get(pid) or files.get(pid)
         if not f or not os.path.exists(os.path.join(folder, f)): missing.append(pid); continue
         with Image.open(os.path.join(folder, f)) as im:
@@ -89,6 +100,9 @@ def main(argv=None):
             elif kind == 'floor':
                 pp, w0 = t.get('px_per_pt_at_width', [2, w]); e['px_per_pt'] = round(pp * w / w0, 3); said.append(f'{pid}: floor {w} by {h} px at {e["px_per_pt"]} px per pt')
             else: said.append(f'{pid}: piece {w} by {h} px')
+        e.setdefault('status', 'not judged')      # KIT-RULINGS-2 KP42: a cut part is not passed until its status line says so (load_kit.py sets it)
+        if kind == 'frame' and not all(isinstance(e.get(q), (int, float, dict)) for q in ('floor_inset_pt', 'inner_shadow_pt')):
+            said.append(f'{pid}: WARNING the template gives no "floor_inset_pt" and "inner_shadow_pt" (KG6): a layout that draws its floor stops until they are written')
         out[pid] = e
     if all(e.get('kind') == 'ramp' for e in out.values()): out = {}
     for pid, t in T.items():
