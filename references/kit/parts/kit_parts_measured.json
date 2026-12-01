@@ -1616,5 +1616,246 @@
    }
   }
  },
- "revision": "2 (PAB32): adds the second floor picture as a variant; no measured value changed."
+ "revision": "3 (PAB53, prepared for root, not landed). Revision 2 (PAB32/PAB33) rows are kept as they were; revision 3 adds the block \"redraw_parts\" only: the first redraw landing under references/kit/parts/redraw/ (root's working pick 189: beside the revision 2 parts, replacing nothing). Revision 1 is in git at d88b942.",
+ "redraw_parts": {
+  "card.frame.default": {
+   "frame": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "B1 slice used from side px: left 43 top 30 right 39 bottom 33",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "2.8743",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 2-5 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/card.frame.default.frame.png",
+    "filed_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "filed_size": "1075x374",
+    "measured_on_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "measured_on_size": "1075x374",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "tab": {
+   "selected": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 60 right 64",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.5260",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 18-19 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/tab.selected.png",
+    "filed_sha256": "b71025ea63e20fb83ee7b38d1fee1311974d9a05805d2899bbbea8b7daffb0c9",
+    "filed_size": "677x192",
+    "measured_on_sha256": "b71025ea63e20fb83ee7b38d1fee1311974d9a05805d2899bbbea8b7daffb0c9",
+    "measured_on_size": "677x192",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "unselected": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 64 right 64",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.4948",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 20-21 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/tab.unselected.png",
+    "filed_sha256": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
+    "filed_size": "671x192",
+    "measured_on_sha256": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
+    "measured_on_size": "671x192",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "chip": {
+   "selected": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 41 right 42",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "4.1987",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 22-23 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/chip.selected.png",
+    "filed_sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+    "filed_size": "655x156",
+    "measured_on_sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+    "measured_on_size": "655x156",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   },
+   "unselected": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 38 right 32",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "4.1795",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 24-25 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/chip.unselected.png",
+    "filed_sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+    "filed_size": "652x156",
+    "measured_on_sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+    "measured_on_size": "652x156",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "pill.dark": {
+   "pill": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 40 right 41",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.3556",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 30-31 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/pill.dark.pill.png",
+    "filed_sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+    "filed_size": "302x90",
+    "measured_on_sha256": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+    "measured_on_size": "302x90",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "pill.pale": {
+   "pill": {
+    "slice_kind": "plate",
+    "stock_caps_or_slices": "B1 slice used from side px: left 15 right 15",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.8148",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 32-33 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/pill.pale.pill.png",
+    "filed_sha256": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+    "filed_size": "206x54",
+    "measured_on_sha256": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+    "measured_on_size": "206x54",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "plate.row": {
+   "row": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "B1 slice used from side px: left 507 top 64 right 99 bottom 61",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "5.9381",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 34-37 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/plate.row.row.png",
+    "filed_sha256": "88390664c8d662b625745483363f7035fc52e6001944c284c29b3fd236246c60",
+    "filed_size": "1152x194",
+    "measured_on_sha256": "88390664c8d662b625745483363f7035fc52e6001944c284c29b3fd236246c60",
+    "measured_on_size": "1152x194",
+    "note": "cap join: read by eye, not by dE; blind join reading JR1b: no seat of three saw a join or a mark at the sizes laid; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "panel.crest": {
+   "crest": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece, no row in SLICES.tsv",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "3.6018",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv has no row for panel.crest (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/panel.crest.crest.png",
+    "filed_sha256": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "filed_size": "407x113",
+    "measured_on_sha256": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "measured_on_size": "407x113",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "seal": {
+   "seal": {
+    "slice_kind": "fixed",
+    "stock_caps_or_slices": "none: a fixed piece, no row in SLICES.tsv",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0000",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv has no row for seal (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/seal.seal.png",
+    "filed_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+    "filed_size": "240x240",
+    "measured_on_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+    "measured_on_size": "240x240",
+    "note": "cap join: read by eye, not by dE; painted on Project Planner's redraw order of Nov 30; not approved by Brandon."
+   }
+  },
+  "card.frame.cosmetic": {
+   "frame_1": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "B1 slice used from side px: left 25 top 25 right 23 bottom 24",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0050",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 58-61 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/card.frame.cosmetic.frame_1.png",
+    "filed_sha256": "fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807",
+    "filed_size": "203x202",
+    "measured_on_sha256": "fa4384af02a1a98f1687ba542f9e8397ad33b6bb1800b01e2cd054e4e914f807",
+    "measured_on_size": "203x202",
+    "note": "cap join: read by eye, not by dE; scaled from the bought frame on Project Planner's redraw order of Nov 30 (a bought frame, not painted); not approved by Brandon."
+   },
+   "frame_2": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "B1 slice used from side px: left 26 top 27 right 26 bottom 27",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0099",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 62-65 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/card.frame.cosmetic.frame_2.png",
+    "filed_sha256": "77e968c4b3a9f6f1d58098e2088f3650487d1c9a4297b88b016b8f9f46974975",
+    "filed_size": "204x202",
+    "measured_on_sha256": "77e968c4b3a9f6f1d58098e2088f3650487d1c9a4297b88b016b8f9f46974975",
+    "measured_on_size": "204x202",
+    "note": "cap join: read by eye, not by dE; blind join reading JR1b: no seat of three saw a join or a mark at the sizes laid; scaled from the bought frame on Project Planner's redraw order of Nov 30 (a bought frame, not painted); not approved by Brandon."
+   },
+   "frame_6": {
+    "slice_kind": "hollow",
+    "stock_caps_or_slices": "B1 slice used from side px: left 27 top 28 right 27 bottom 29",
+    "second_cut_caps": "none",
+    "band_depth_px": "not read here",
+    "hole_box_px": "not read here",
+    "wh_ratio": "1.0000",
+    "box_follows_piece": "not read here",
+    "alpha_path": "not read here",
+    "evidence_file": "r6/kit/redraw/inbox/x_kba_SLICES_B1/SLICES.tsv lines 78-81 (sha256 cf83e4e8436fb1f7d0c85343c9171add1111114c275a07b6a8de2cd0b729f848)",
+    "file": "redraw/card.frame.cosmetic.frame_6.png",
+    "filed_sha256": "75743825cf37eef808b2c6885bc6fb52e29dbdc9a8623838f3f9042b734f2096",
+    "filed_size": "183x183",
+    "measured_on_sha256": "75743825cf37eef808b2c6885bc6fb52e29dbdc9a8623838f3f9042b734f2096",
+    "measured_on_size": "183x183",
+    "note": "cap join: read by eye, not by dE; blind join reading JR1b: no seat of three saw a join or a mark at the sizes laid; scaled from the bought frame on Project Planner's redraw order of Nov 30 (a bought frame, not painted); not approved by Brandon."
+   }
+  }
+ }
 }

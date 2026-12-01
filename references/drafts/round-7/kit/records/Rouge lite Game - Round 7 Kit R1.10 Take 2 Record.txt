@@ -1,0 +1,39 @@
+R1.10 pill.dark, take 2 (a retake of take 1, with the words changed for T4). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R1.10 Take 2 Raw - 1672x941.png
+  sha256 81ebd64f7e50b659f550da62a26bd9b762540b9caeb101786787658d9a0760eb, 1,328,872 B, RGB, 1672x941.
+  The generator wrote it as R1.10_t2_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9". Size asked: 16:9, one plate about 1100 x 360 px (a shorter piece, per pick 183). Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 00:32:19 MST 2026; after, Tue Dec 1 00:32:48 MST 2026 (the first clock read after the call returned). Calls on R1.10 so far: 2 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: pill.dark.webp (166x70) 835b20be19c6392048447356669819067057e00b3cd8f61f7ac39a8504b1a7df
+  image 2: pill.dark_x3_lanczos.png (pill.dark.webp x3, PIL Lanczos) 85caaff707ef08020c4f37c0175a57a4677c0f0be7d171c65298c971a1ce0f97
+Rivets: one at each end, as the brief's entry and pill.dark.webp show.
+What changed from take 1: the rim words now ask for a smooth cast and polished rim, with no hammer marks, ripples or flecks, and an even highlight line along each long side.
+
+Words sent, exactly (2,150 characters):
+-----
+Image 1 is a cut from a painted game screen: a small dark label pill plate from a dark fantasy game interface, with a gold rim and a gold rivet at each end. Image 2 is image 1 enlarged 3 times; both show the same thing. The words on it are type laid later: leave every word, letter, number and picture out. The plate you paint is blank.
+
+Paint this pill plate again as a clean game interface piece, in exactly the painted look of image 1: its shape, its cut corners, its rim, its rivets, its colours and its surface.
+
+Layout: a wide 16:9 picture with one plate, centred. The plate is a short horizontal plate about 360 px high and about 1100 px wide. Leave bare background around it, at least 80 px to every edge of the picture. Both ends of the plate are whole and inside the picture.
+
+Shape: a rectangle with the four corners cut off at 45 degrees (a flat octagon), a raised smooth polished warm gold bevelled rim about one eighth of the plate's height (smooth like cast and polished metal, with no hammer marks, ripples or bright and dark flecks; its highlight is one even line of the same brightness along each long side), and a flat very dark brown-black iron face inside it. One small round domed gold rivet near each end, centred in the height, close to the cut corners. The two ends hold the cut corners and the rivets; all end detail stays within a short zone at each end, no longer than about half the plate's height. The middle between the ends is plain and even: the same rim, the same face, the same light from one end to the other, with no rivet, blotch, crack, stain, rust patch, bright scratch, glare, dent or change of shading anywhere in it, and the rim and face beside the ends look exactly like the middle.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the plate, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view like a scan: edges straight and level, square to the picture, no tilt, no curve, no perspective, no depth of field. Soft light from the upper left. No text, no letters, no numbers, no symbols, no icons, no pictures on the plate.
+-----
+
+Readings (read_take.py; R1.10_t2_readings.json). 1 piece(s) found, 0 small islands (0 px); nearest edge 201 px (MEASURED).
+  piece 1 (one state): box x201-1471 y278-657, 1270x379 px; run face mean RGB [50.1, 41.2, 31.5].
+T1 blank: pass. By eye at 200%, there are no letters, numbers, symbols, icons or pictures.
+T2 ground: pass (pick 184). Median (251,3,250); spread 30; p99.9 11; no joined patch of 25 px or more is over 48 off (MEASURED).
+T3 shape: pass by eye. One plate, 4 cut corners, a smooth gold rim, a dark face, a domed gold rivet at each end. End share by the centre-row profile: 0.409/0.414 against 0.6 (MEASURED).
+T4 plain run (MEASURED, dE between thirds): face 0.129, top rim 1.108, bottom rim 0.519. All are under the 3.0 working line. The cutter's join check is the judge.
+T5 straight: tilt is at most 0.067 degrees (MEASURED).
+T6 size: pass. 379 px high against 90: 4.211 times.
+Bin: the better R1.10 take by my six tests, for the cutter's read. Calls on R1.10: 2.
+
+Cutter note (knight_builder_a, after 00:35 MST): this asks for no repaint. Both rivet cores cross the stock run x134-1132, piece-local. A diagnostic run of x168-1098 clears the full rings: thirds top 1.029, bottom 1.387, face 0.125 dE. The cutter keeps the original cut and its readings separately.

@@ -1,0 +1,7 @@
+Edit image 1. Image 1 is a game interface kit piece: one gold laurel sprig on flat magenta, the stem lying level with its tip at the left. It has four leaves on the upper side, one at the tip, and only three on the lower side. Image 2 is a cut from a painted game screen showing the look (its seal, words and pictures are to be left out).
+
+Make two changes only:
+1. Add one more leaf on the LOWER side, under the right-most upper leaf (about 1480 pixels from the left edge of the picture), growing from the stem and angled back toward the tip like the other three lower leaves, the same size and colour as them, so the lower side has four leaves, evenly spaced, in pairs with the four upper leaves.
+2. Make every leaf narrower: long, slim and pointed, about three times as long as it is wide, keeping each leaf's length, place, angle and centre vein.
+
+Keep everything else exactly as in image 1: the same picture size, the same stem, its position and thickness, the same tip leaf, the same light from the upper left, and the same flat magenta #FF00FF background out to every edge with nothing on it (no shadow, glow, gradient or texture). The magenta shows clearly between every leaf; no leaf overlaps another. Flat front view, no tilt, no perspective. No words, letters, numbers, symbols, icons or pictures anywhere.

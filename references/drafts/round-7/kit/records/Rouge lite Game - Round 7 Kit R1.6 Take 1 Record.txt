@@ -1,0 +1,23 @@
+LDA-REDRAW-1  R1.6 seal (blank)  take 1        look_developer_a
+Clock (MT, read): crop/folder 00:39:00; call returned, read 00:39:54; record written 00:40:38 (clock read before writing).
+Failed calls: 0. Calls used on R1.6: 1 of 4.
+Generator: generate_image, model omitted, aspect 1:1, background opaque.
+Size asked: seal ~800 px across, >=120 px green border. Returned: 1254x1254.
+Handed in: crops/seal.webp 143x142 sha256 019ec67714aeafdc36f20788e50c460cef2dbc05fe4cfbd7e9f8d518607cb2df
+           hand/seal_x3_lanczos.png 429x426 sha256 677f046a2e28a6f243862c44d43528cf202c04a6730f0b3b0a50a509399ee653
+Raw: "Rouge lite Game - Round 7 Kit R1.6 Take 1 Raw - 1254x1254.png" 1,625,013 B
+     sha256 b4763e213a3405586a771e9e2eb41df4f804b96a1166f8f1ab00c1dd88a2c891
+Words: prompt.txt (exact, in tar).
+Read: read5.py v2 (sha 13c78a37...) round mode -> read/R1.6_t1.json; colour lines by one-off code (below).
+
+T1 blank: PASS (MEASURED by eye at 200%): no star, no symbol, no letters; field inside the inner ring smooth, faint wax mottle only.
+T2 ground: PASS (MEASURED): median (3,250,4); p99 2, p999 4; max 19 at the corner pixel (0,1253); NOTE-1 patches: none. Proof of the patch check: flat 0 / patch 1, ok.
+T3 shape: PASS (MEASURED): one piece 1076x1075, w/h 1.001; enclosing diameter 1079; r min/max/std 493/539/11.2 (the wavy edge).
+   Radial luminance (MEASURED): flat field to r~330 (L 53), groove r 360-390 (L 40-47), inner ring/rim rise from r~405, crest r 420-435 (L 77-93), falls to the edge 539. Field ~0.63-0.67 of radius; by eye this matches the crop's sunken field, inner ring and thick wavy raised rim (shares on the crop itself not measured: UNKNOWN to the pixel).
+   Colour (MEASURED, same mask r>g+50 and r>b+50 on both): crop mean (140.2,32.8,28.4), Lab spread mean 17.1; take mean (139.7,20.2,12.1), Lab spread 13.1. Mean vs order (124,21,16): crop dE 5.2, take dE 8.4. The order's 18.1 spread is not of a stated metric (UNKNOWN which); my Lab-deviation reads 17.1 on the crop, 13.1 on the take: take a little more even and a little more saturated than the crop; same red channel.
+T4: not judged (fixed piece, no run).
+T5 tilt: PASS (MEASURED): w/h 1.001, centre in box (536.9,537.0) of 1076x1075; flat front view by eye.
+T6 size: PASS (MEASURED): diameter 1079 = 4.48x the 240 paint size (floor 360; 700+ asked).
+Edges: 88/90/89/90 px (asked 120; brief floor 40): PASS on the brief floor.
+Light: upper-left by eye; gloss highlights on the upper-left rim.
+PROPOSAL: name t1 for R1.6; no retake needed. The star stays held.

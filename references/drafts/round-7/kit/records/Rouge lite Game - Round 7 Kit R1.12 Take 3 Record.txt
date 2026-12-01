@@ -1,0 +1,38 @@
+R1.12 plate.row, Take 3 (normal state alone) - look_developer_a - LDA-REDRAW-1
+Written Tue Dec 1, 2026, 00:26 MT (TZ=America/Boise date).
+
+Method [STATED]: changed after T6 failed on takes 1 and 2 (brief section 4; root's reply at 00:23 MT): (b) one state to a picture. This take is the NORMAL state alone; the selected state comes next as an edit of this picture (take 4). Call 3 of the entry.
+Clock [MEASURED, TZ=America/Boise date]: before the call 00:25:27 MST; after the picture was saved 00:26:16 MST.
+Failed calls: none. [MEASURED]
+Generator [STATED]: generate_image, model argument omitted (tool default; name UNKNOWN), aspect_ratio "16:9", background "opaque". Seed and version UNKNOWN.
+Size asked [STATED]: 16:9, with the words asking for a picture about three times as wide as tall and one plate about 2000 x 340. Size returned [MEASURED]: 2172 x 724.
+Note [STATED]: this call was sent at 00:25:27, before I read REDRAW-NOTE-1 (root, 00:25:12; read by me at 00:25:55), so it asks for a long plate, not the shorter piece of pick 183. It reached 1.5x anyway (below).
+Handed in [MEASURED]: image 1 = plate.row.webp, 929 x 347, sha256 7ec118d0146230edbc333cb447beece1a5314cc82ad0bbe3bce034ff1630994c. No image 2 (long side 929 px).
+Raw [MEASURED]: "Rouge lite Game - Round 7 Kit R1.12 Take 3 Raw - 2172x724.png", 2172 x 724 RGB PNG, 1,200,004 B, sha256 5b4a637e0532f0642be578f2f253d8776908734130c06fa517a61ac02c9c991e; renamed with mv only.
+Words changed from take 2 [STATED]: one plate only (the lower, normal one; the upper plate left out); a picture about 3 times as wide as tall; plate about 2000 x 340; border at least 60 px; the gold line about 7 px thick.
+
+Words sent, exactly:
+----------
+Image 1 is a cut from a painted fantasy game screen showing two list-row plates. The plate meant here is the lower one, the normal (not selected) plate. Paint a clean game interface kit piece of that one plate alone, empty, on one flat solid magenta background (#FF00FF).
+
+Picture: a wide picture about three times as wide as it is tall, with the one plate centred in it. The plate is a long horizontal rectangle about 2000 pixels wide and about 340 pixels tall (about 6 times as wide as it is tall), with a plain flat magenta border of at least 60 pixels on all four sides.
+
+The plate, as image 1's lower plate: a dark charcoal-black face, even and plain, smooth, with no pattern, no words, no pictures, no icons, no round emblems, no inner frames, no progress bar and no divider line. A slim dark bronze rim whose main feature is one clear gold line running all the way round, the gold line about 7 pixels thick. The four corners are small notched (cut-in) corners, each with one small round gold rivet. Between the corners all four edges are plain, straight and even: the same rim and the same face from one end to the other, with no rivet, scratch, stain or change of shading anywhere between the corners. No glow.
+
+Flat straight front view like a scan: edges exactly horizontal and vertical, no perspective, no tilt, no depth of field. Soft light from the upper left. The background is one flat magenta #FF00FF, exactly the same colour everywhere right out to all four edges of the picture, with nothing on it: no shadow, no glow, no gradient, no vignette, no sparkles, no texture. Leave out every word, number, picture, icon and emblem that image 1 shows, and leave out the upper plate.
+----------
+
+Reading [MEASURED unless marked]: read12_v2.py (beside read12.py; v2 adds root's REDRAW-NOTE-1 lines: the T2 patch test with its own proof (flat ground 0 patches must pass; a 36 px patch 60 off must fail; a 25 px run in the outer 2 px is not read) and the T4 line 3.0 dE on rails and face only). sha256 234cbb8a98f81ab4bb3ccf48cacbd7589532ad60e5a4e4f26319e8854b638b4e. All proofs held. Output read/R1.12_t3.json.
+Box: x57 y184 2059 x 347; key to the edge 57 left, 56 right, 184 top, 193 bottom [MEASURED].
+
+T1 blank: PASS. By eye at 200% [STATED]: nothing that reads as a letter, number, symbol, icon or picture. Face luma 15.9, std 0.60, largest local deviation 2, 0 px over 25 [MEASURED].
+T2 ground: PASS. 0 patches under NOTE-1 pick 184 [MEASURED]. Spread 32 at x0 y723, the picture's own corner pixel; p99 2, p99.9 10; median (250,3,251); thirds equal within 0.12 [MEASURED].
+T3 shape: one state, normal [MEASURED]. Notched corners at all 4, 28 px along each edge = 0.081 h [MEASURED], inside the order's 30 px corner at 195 (0.154 h) [STATED from the order]. Rivets: 4, one in each corner (centres about 31 / 2024 x, 28 / 307 y in the box), about 26 px = 0.075 h against the order's 4 pt of 65 = 0.062 [MEASURED/STATED]. Rim: bronze rim 21.5 px (0.062 h) carrying a gold line about 5.5 px (0.016 h) [MEASURED] against the order's one gold line 1.5 pt (0.02): close, a little thin (takes 1 and 2: 0.007 and 0.009). No glow [STATED].
+T4 plain run (rails and face between the caps; caps of 0.25 h = 86 px left out), CIE76 dE between thirds [MEASURED]: top rail 0.39, bottom rail 2.32, face 0.00. Under the 3.0 line: PASS. By eye at 200%: soft mottling of the bronze along the rails, no rivet, crack, stain or blotch [STATED]. The cutter's phone-size join check is the judge (pick 185).
+T5 straight: PASS. Tilt top 0.00, bottom 0.00, left 0.00, right 0.03 deg; top and bottom edge range 0 px [MEASURED].
+T6 size: PASS. 2059 x 347 = 1.79x x 1.78x of 1152 x 195; plate shape 5.93:1 against the paint's 5.91:1 [MEASURED].
+Layout: PASS. Bare key 56 px or more on every side [MEASURED].
+
+Re-read of takes 1 and 2 against REDRAW-NOTE-1, no new call [MEASURED, read12_v2.py, outputs R1.12_t1/read/R1.12_t1_v2.json and R1.12_t2/read/R1.12_t2_v2.json]:
+- Take 1: T2 still a FAULT by the letter of pick 184 (35 joined patches more than 48 off, the largest 7,685 px at x971 y696, 594 x 29), all in the bottom band where the blue drifts from 249 to 199. It is the slow drift, written for the cutter's key check. T6 still a FAULT: the height is 1.41x, and the 1.5x floor stays.
+- Take 2: T2 PASS (0 patches). T6 PASS under pick 183: the height is 1.73x / 1.77x; the width of 1.44x is a short run that the composer repeats. Take 2 still carries its other written faults (26-27 px side edge; normal gold line 0.009 h).

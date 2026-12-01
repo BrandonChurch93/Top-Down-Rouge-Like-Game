@@ -41,3 +41,33 @@ Pick 67: the parts folder's file names follow KIT-PARTS.md line 364 (`<part id>.
 - `game/references/kit/KIT-PARTS.md`: `d30eaef634107fd47536181a6a6fbf96e7f1e057f19d62b27a67442b06658e09`
 - `r6/pp/in/repo_21397e6/KIT-RULINGS-2.md (KP42)`: `c51bc1ec0a290882916572a66a6d945098895d531965c586d41d8ce3800311a5`
 - `r6/kit/KIT-TRACKER.md`: `54bd3d042022e07d4441f38685407b76a0c456df4187b08a977f0783e5a517b2`
+
+## Revision 3: the first redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB53) for root. Root's working pick 189: redraw pieces land beside the revision 2 parts under `references/kit/parts/redraw/` and replace nothing until Project Planner says which way. The 86 pieces above and their rows are unchanged; their counts stand as written.
+
+Thirteen redraw pieces, all `not judged`, none `passed`, none `fault`. Each carries the line "cap join: read by eye, not by dE" (Project Planner, answer B1 of 1:21 AM, Dec 1). `plate.row` row, `card.frame.cosmetic` frame_2 and frame_6 also carry "blind join reading JR1b: no seat of three saw a join or a mark at the sizes laid". The ten painted pieces also carry: "painted on Project Planner's redraw order of Nov 30; not approved by Brandon". The three `card.frame.cosmetic` frames are bought frames scaled by the cutter and were not painted; they carry: "scaled from the bought frame on Project Planner's redraw order of Nov 30 (a bought frame, not painted); not approved by Brandon". (Wording of the three bought frames set by root at landing; painter_ab's build is kept at r6/kit/out/pab53/land_r1_asbuilt_pab/.)
+
+The rows are in `kit_parts_status.json` under `redraw_parts`, in `kit_parts_measured.json` under `redraw_parts`, and in the two TSVs as rows whose `variant` is `redraw`. In the status TSV the painter, the cutter and the B1 slices are in the `evidence` column, so that the revision 2 rows keep their bytes.
+
+File names: `<part id>.<piece>.png`, the form of pick 67 (KIT-PARTS.md line 364). They are the PNG bytes the cutter cut and read, so the extension is .png (the rule this README gives for the second floor picture). The slices are knight_builder_a's, from `x_kba_SLICES_B1/SLICES.tsv` (where each run begins, pick 206). The painted takes, their words and the cutter's landing sheets are under `references/drafts/round-7/kit/`.
+
+| file | take | painter | slices (B1, px from each side) | status |
+|---|---|---|---|---|
+| `redraw/card.frame.default.frame.png` | R1.1 take 3 | look_developer_b | left 43 top 30 right 39 bottom 33 | not judged |
+| `redraw/tab.selected.png` | R1.7 take 4 | painter_ab | left 60 right 64 | not judged |
+| `redraw/tab.unselected.png` | R1.7 take 4 | painter_ab | left 64 right 64 | not judged |
+| `redraw/chip.selected.png` | R1.8 take 4 | painter_ab | left 41 right 42 | not judged |
+| `redraw/chip.unselected.png` | R1.8 take 4 | painter_ab | left 38 right 32 | not judged |
+| `redraw/pill.dark.pill.png` | R1.10 take 2 | painter_ab | left 40 right 41 | not judged |
+| `redraw/pill.pale.pill.png` | R1.11 take 1 | painter_ab | left 15 right 15 | not judged |
+| `redraw/plate.row.row.png` | R1.12 take 3 | look_developer_a | left 507 top 64 right 99 bottom 61 | not judged |
+| `redraw/panel.crest.crest.png` | R1.5 take 3 | look_developer_a | none: a fixed piece, no row in SLICES.tsv | not judged |
+| `redraw/seal.seal.png` | R1.6 take 1 | look_developer_a | none: a fixed piece, no row in SLICES.tsv | not judged |
+| `redraw/card.frame.cosmetic.frame_1.png` | bought frame, scaled by the cutter (pick 182); no painted take | none (bought frame) | left 25 top 25 right 23 bottom 24 | not judged |
+| `redraw/card.frame.cosmetic.frame_2.png` | bought frame, scaled by the cutter (pick 182); no painted take | none (bought frame) | left 26 top 27 right 26 bottom 27 | not judged |
+| `redraw/card.frame.cosmetic.frame_6.png` | bought frame, scaled by the cutter (pick 182); no painted take | none (bought frame) | left 27 top 28 right 27 bottom 29 | not judged |
+
+Counts, revision 3: the 86 revision 2 pieces as above (passed 41, fault 31, not judged 14), plus 13 redraw pieces not judged. Root's count, not an approval.
+
+A status is not an approval. Only Brandon approves a look.

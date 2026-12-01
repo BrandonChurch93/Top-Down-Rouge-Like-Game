@@ -1,0 +1,36 @@
+R1.11 pill.pale, take 1. painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R1.11 Take 1 Raw - 1672x941.png
+  sha256 d6a2a972984ed8daafb1281585cf15d5542f16ffb94a0121e7de606a38ee5205, 1,257,370 B, RGB, 1672x941.
+  The generator wrote it as R1.11_t1_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9". Size asked: 16:9, one plate about 1000 x 330 px (a shorter piece, per pick 183). Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 00:33:08 MST 2026; after, Tue Dec 1 00:33:34 MST 2026 (the first clock read after the call returned). Calls on R1.11 so far: 1 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: pill.pale.webp (141x56) 94f7731b11f8dc43edd4b436bafa4a43e72ca24e05197340b9ccba131298e837
+  image 2: pill.pale_x3_lanczos.png (pill.pale.webp x3, PIL Lanczos) 944ed9852ca889e740c0c9286ce48c58153dccd676a06b0f81c3f85ef2aa76e4
+No rivets, as the brief's entry and pill.pale.webp show.
+
+Words sent, exactly (2,040 characters):
+-----
+Image 1 is a cut from a painted game screen: a small pale steel label pill plate from a dark fantasy game interface, with a silver bevelled rim and no rivets. Image 2 is image 1 enlarged 3 times; both show the same thing. The word on it is type laid later: leave every word, letter and picture out. The plate you paint is blank.
+
+Paint this pill plate again as a clean game interface piece, in exactly the painted look of image 1: its shape, its cut corners, its rim, its colours and its surface.
+
+Layout: a wide 16:9 picture with one plate, centred. The plate is a short horizontal plate about 330 px high and about 1000 px wide. Leave bare background around it, at least 80 px to every edge of the picture. Both ends of the plate are whole and inside the picture.
+
+Shape: a rectangle with the four corners cut off at 45 degrees (a flat octagon), a raised smooth silver steel bevelled rim about one eighth of the plate's height, and a flat pale grey steel face inside it (about RGB 188,179,163). There are no rivets, as in image 1. The two ends hold the cut corners; all end detail stays within a short zone at each end, no longer than about half the plate's height. The middle between the ends is plain and even: the same rim, the same face, the same light from one end to the other, with no rivet, blotch, crack, stain, rust patch, bright scratch, glare, dent or change of shading anywhere in it. The rim is smooth polished metal with no hammer marks, ripples or flecks; its highlight is one even line of the same brightness along each long side, and the rim and face beside the ends look exactly like the middle.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the plate, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view like a scan: edges straight and level, square to the picture, no tilt, no curve, no perspective, no depth of field. Soft light from the upper left. No text, no letters, no numbers, no symbols, no icons, no pictures on the plate.
+-----
+
+Readings (read_take.py; R1.11_t1_readings.json). 1 piece(s) found, 0 small islands (0 px); nearest edge 261 px (MEASURED).
+  piece 1 (one state): box x261-1411 y321-625, 1150x304 px; run face mean RGB [184.1, 175.7, 158.2].
+T1 blank: pass. By eye at 200%, there are no letters, numbers, symbols, icons or pictures.
+T2 ground: pass (pick 184). Median (251,3,250); spread 33; p99.9 10; no joined patch of 25 px or more is over 48 off (MEASURED).
+T3 shape: pass by eye. One plate, 4 cut corners, a silver bevel, a pale steel face, no rivets. End share by the centre-row profile: 0.164/0.178 against 0.6 (MEASURED).
+T4 plain run (MEASURED, dE between thirds): face 0.466, top rim 0.210, bottom rim 0.509. All are under the 3.0 working line. The cutter's join check is the judge. The run face is RGB (184,176,158); the brief asks for about (188,179,163).
+T5 straight: tilt is at most 0.011 degrees (MEASURED).
+T6 size: pass. 304 px high against 54: 5.630 times.
+Bin: for the cutter's read. Calls on R1.11: 1.

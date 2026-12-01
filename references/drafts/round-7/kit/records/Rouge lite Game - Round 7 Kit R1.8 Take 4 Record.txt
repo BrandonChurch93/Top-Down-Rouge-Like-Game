@@ -1,0 +1,38 @@
+R1.8 chip, take 4 (root's pick 186: the one call after the cutter's read, an edit of take 3). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R1.8 Take 4 Raw - 1672x941.png
+  sha256 6ebbfcc1eb80b0cbf989e87889c49d6b6f3e7d3570675cdfd325387fba81dc73, 1,463,178 B, RGB, 1672x941.
+  The generator wrote it as R1.8_t4_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9", as an edit of one handed-in picture. Size asked: 16:9, the same as image 1. Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 00:31:22 MST 2026; after, Tue Dec 1 00:31:54 MST 2026 (the first clock read after the call returned). Calls on R1.8 so far: 4 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: take 3's raw f3cc04814969a7648f37cacf5ab6520cb61e89b83ce623c5a6fda921d83684f0
+No rivets, as chip.webp shows them: root's working pick 177. The order's fault line (line 76) names end rivets; Project Planner is asked which holds.
+Which fault this call answers: the cutter's read of take 3. The selected chip joins are 2.680 dE (34.67x40 pt, right, x70) and 6.653/7.161 dE (361x40 pt). The iron joins are 2.342 (95.67x40 pt) and 3.902 (361x52 pt, x1040), all against 2.000. The cutter asked to even the bevel and face just across the ends of the measured run, at raw x89/x1207 gold and x85/x1208 iron, and to leave the mid-run alone.
+The edit re-drew 182,223 px of take 3 by more than 8 on a channel (MEASURED). The boxes stay within 1 px.
+
+Words sent, exactly (1,144 characters):
+-----
+Image 1 is a picture of two blank game interface chip plates on a flat magenta #FF00FF background: a gold plate above and a dark plate with a steel rim below. Edit image 1 and change only this:
+
+On both plates, look at the narrow bands where each end zone (the cut corners and the short worn part beside them) meets the long plain middle, about one twelfth of the plate's length in from each end. There the rim, the inner bevel and the face change tone. Make the rim, the inner bevel and the face in those bands exactly the same colour, brightness and shading as the long plain middle, so that the middle runs unchanged right up to the cut corners. Keep any wear only in the cut corners themselves.
+
+Keep everything else exactly as it is in image 1. Do not change the long plain middle of either plate. Keep the picture size, the position, size and outline of both plates, the cut corners, the rim widths, the face colours, the light from the upper left, no rivets, and the flat magenta #FF00FF background with nothing on it. Flat front view, straight level edges, no tilt, no perspective. No text, no letters, no numbers, no symbols, no icons.
+-----
+
+Readings (read_take.py; R1.8_t4_readings.json). 2 piece(s) found, 0 small islands (0 px); gap [118] px; nearest edge 101 px (MEASURED).
+  piece 1 (selected): box x189-1483 y101-410, 1294x309 px; run face mean RGB [179.0, 90.9, 2.2].
+  piece 2 (unselected): box x189-1483 y528-838, 1294x310 px; run face mean RGB [67.9, 49.6, 34.1].
+T1 blank: pass. By eye at 200%, there are no letters, numbers, symbols, icons or pictures.
+T2 ground: pass (pick 184). Median (247,4,249); spread 30; p99.9 10; no joined patch of 25 px or more is over 48 off (MEASURED).
+T3 shape: pass by eye. Two states, 4 cut corners each, no rivets (pick 177). End share by the centre-row profile at 3.0 dE (MEASURED): selected 0.262/0.693, unselected 0.171/0.255, against 0.5. The selected right end still reads past 0.5; this is for the cutter.
+T4 plain run (MEASURED, dE between thirds): selected face 1.052, top rim 0.522, bottom rim 0.886; unselected face 0.682, top rim 0.713, bottom rim 0.345. All are under the 3.0 working line. The cutter's join check is the judge.
+T5 straight: tilt is at most 0.410 degrees, on the selected plate's left end edge; the long edges are at most 0.007 (MEASURED).
+T6 size: pass. 309 and 310 px high: 1.981 and 1.987 times 156.
+Bin: R1.8's last call (pick 186; 4 calls). If the cutter's check fails, it is shown with its fault and R1.8 stops.
+
+Cutter read of take 4 (knight_builder_a, copied to root): gold cap start 0.651 dE at 40 pt; gold 32x40 right x64 2.404 dE; 361x40 right 5.760; iron 27.67x40 right x58 13.072 dE, against 2.000. This was the one call after the cutter's read (pick 186), so R1.8 stops here. Take 4 is shown with this fault.
+
+Root pick 187 (STATED; relayed by knight_builder_a, received after 00:35 MST): the cap-join fault lines for R1.7, R1.8, R1.9 and R1.10 are withdrawn until they are proved on the painted pieces themselves. R1.7 and R1.8 are held as cut, not closed. No repaint is to be made to answer those numbers. Cap geometry, rivets in the run and the thirds readings still stand.
+
+Cutter geometry note (knight_builder_a, after 00:41 MST): this asks for no repaint and gives no cap-join verdict. The unselected trailing cap is 62 raw px. Its outer top chamfer is still 6 px off the straight rail at that boundary, and runs 67 px inward. The cutter can keep the painted end with a later boundary adjustment, if asked.

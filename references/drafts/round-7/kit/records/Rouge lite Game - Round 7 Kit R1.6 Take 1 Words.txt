@@ -1,0 +1,7 @@
+Images 1 and 2 show the same thing: image 1 is a cut from a painted fantasy game screen, and image 2 is the same cut enlarged three times. It shows a round red wax seal on a panel header. The thing meant here is the wax seal itself. Paint a clean game interface kit piece of that one seal alone, BLANK, on one flat solid pure green background (#00FF00).
+
+Picture: a square picture with the seal centred in it, the seal about 800 pixels across, with a plain flat green border of at least 120 pixels on all sides.
+
+The seal, as in the cut: deep red sealing wax, glossy, colour about RGB 124, 21, 16, with the soft natural light and dark variation of wax. A raised, thick outer rim with a gently wavy, irregular edge, as wax spreads when pressed. Inside the rim, a slightly sunken round field with a raised inner ring around it, as in the cut. The field inside the inner ring is smooth, plain and EMPTY: leave out the eight-point star and any other mark; nothing is pressed into it. Light from the upper left.
+
+Flat straight front view like a scan, seen from directly above: no perspective, no tilt, no depth of field. The background is one flat pure green #00FF00, exactly the same colour everywhere right out to all four edges of the picture, with nothing on it: no shadow, no glow, no gradient, no vignette, no sparkles, no drips, no texture. Leave out the panel, the bar, the sprigs and the landscape behind the seal. No words, letters, numbers, symbols, stars, icons or pictures anywhere.

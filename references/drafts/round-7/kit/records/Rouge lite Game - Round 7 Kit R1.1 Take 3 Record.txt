@@ -1,0 +1,36 @@
+Code: R1.1
+Entry: 1.1 card.frame.default
+Take: 3 (edit-in-place of R1.1_t2 answering knight_builder_a's cutter read, per REDRAW-NOTE-1 point 186)
+Method: edit-in-place of R1.1_t2_raw.png with card.frame.default.webp reference (STATED)
+Which cutter fault this call answered: knight_builder_a's R1.1_t2 read found (1) corners projected to 40x40 / 41x40 vs 36x36 paint px and (2) pooled horizontal cross-section varied outside raw x770..1145 (top) and x765..1134 (bottom), leaving ends too wide for RUN_REACH on the shortest 934 px box (STATED).
+Time before call: 2026-12-01 00:27:23 MST (MEASURED via TZ=America/Boise date)
+Time after call: 2026-12-01 00:28:20 MST (MEASURED via TZ=America/Boise date)
+Generator: generate_image, default model (model omitted; exact backend model name UNKNOWN), background="opaque" (STATED)
+Aspect asked: 16:9 (STATED)
+Size asked in prompt: edit-in-place of R1.1_t2_raw.png (2022 x 778 px) keeping >= 80 px margins and ~28 px band (STATED)
+Size returned: 2022 x 778 px (MEASURED; raw PNG 1,192,571 bytes, sha256=6dd341985017a2ece11bb111bbad5ba3e763b7248183e4cdf34ed5f5b24230f5)
+Failed calls: 0 (MEASURED)
+Handed in to generator (2 files):
+- image 1: R1.1_t2_raw.png (2022 x 778 px, sha256=d1762314afd6b36f12dae4e4ebef8184be26c3d236e5cf751be0865000f37aac) (MEASURED)
+- image 2: card.frame.default.webp (713 x 275 px, sha256=989519bdcc4a24f751c86562d3473c5aaa89b0371d89da7e4e1b96d1d51719a2) (MEASURED)
+
+Exact prompt sent:
+---
+Edit image 1 in place, preserving its exact canvas size, completely flat solid magenta (#FF00FF) exterior and hollow interior background, generous bare magenta outer margins (at least 80 pixels on all four sides), dead-square 0-degree straight horizontal and vertical alignment, pure black crisp outer and inner contour lines, and slender 28-pixel gold bevel band width. Image 2 is the original painted game-screen reference crop for the gold bevel colour and small notched corner shape.
+
+Make ONLY these two targeted fixes to image 1 while keeping everything else unchanged:
+1. Flatten the cross-section brightness and colour along the ENTIRE straight length of the top rail and bottom rail (and left and right rails) so that every single vertical slice across the top rail and across the bottom rail is completely identical, smooth, and constant from just past one corner notch all the way to just before the opposite corner notch—eliminate ALL subtle light/dark waves, highlights, or mottled variations along the left third, center, and right third of the top and bottom horizontal rails, and eliminate the slight darkening near the upper corners of the left and right vertical rails.
+2. Pull the four concave notched corners slightly tighter and more compact (about 15 percent smaller corner cutout than in image 1, matching image 2's compact corner notch) so the entire corner cut and mitre finishes sharply and cleanly close to each corner, leaving a longer, completely uniform straight rail on all four sides.
+
+Keep the frame completely blank and hollow with ZERO rivets, ZERO glow, ZERO shadow, and pure flat solid #FF00FF magenta outside and inside.
+---
+
+Six tests (read at 200% on R1.1_t3_qa200.jpg and measured by read_redraw_take.py; judged against REDRAW-NOTE-1; a measure is not an approval):
+- T1 blank: PASS (MEASURED by 200% visual inspection). Completely hollow blank frame; zero letters, numbers, symbols, icons, or parchment.
+- T2 ground: PASS (MEASURED). Median key ground RGB [251, 4, 250]; hollow interior 100.0% key. Overall spread > 6 px from piece: max channel diff 33.0 (R=13, G=33, B=13; p99.9=5.0). Outside outer 2 px border: 0 joined patches >= 25 px > 48 off median (max_far_inner_diff = 11.0).
+- T3 shape: PASS on geometry/corners, FAULT (plain bevel) logged honestly (MEASURED by 200% visual inspection). 1 hollow frame (bbox x=148..1874, y=87..688; 1727 x 602 px; aspect 2.8688); 4 symmetrical concave-cut corners tightened to 30 x 29 px raw (TL 30x29, TR 31, BL 28 -> ~18 x 17 px at 1x paint scale, well inside 36x36 paint px); 0 rivets; bands top 27, bot 28, left 27, right 28 px (4.49%..4.65% of height). HOWEVER, visually at 200% the edit also flattened the cross-band 3D gold bevel highlight/shadow compared to card.frame.default.webp and R1.1_t2, making the band read as flatter yellow-gold rather than a bright 3D bevel.
+- T4 plain run: PASS (MEASURED). Max CIE76 dE between first/middle/last thirds: top 0.229 dE (0-1: 0.173, 1-2: 0.229, 0-2: 0.056), bottom 0.294 dE (0.130, 0.261, 0.294), left 0.315 dE (0.315, 0.195, 0.142), right 0.088 dE (0.088, 0.044, 0.082) — all <= 0.315 dE.
+- T5 straight: PASS (MEASURED). Top 0.0000 deg, bottom 0.0000 deg, left -0.0000 deg, right 0.0121 deg (max abs tilt 0.0121 deg); zero perspective.
+- T6 size: PASS (MEASURED). Piece 1727 x 602 px, band 27..28 px (~1.50x..1.87x paint band 15..18 px, >= 1.5x PASS). Outer margins: left 148 px, right 147 px, top 87 px, bottom 89 px (all >= 40 px PASS).
+
+Decision: Stopped at 3 calls for R1.1 per REDRAW-NOTE-1 point 186 (R1.1_t3 cures both cutter faults — compact corners and <= 0.315 dE runs — at the cost of a flatter gold bevel than R1.1_t2; both takes are handed in honestly for cutter and lead review). Moving on to R1.3 card.frame.gold.
