@@ -1,0 +1,40 @@
+R3.21c, take 2 (retake of t1 for its 36 px edge, with changed words; same pictures handed in). painter_ab, job PAB-REDRAW-5 (REDRAW-BRIEF-P5.md). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R3.21c Take 2 Raw - 2172x724.png
+  sha256 69699d1538d82b7a9b5b30b93a243e1dd5d528f5fe4e9d573dda587922cb2017, 1,179,181 B, RGB, 2172x724.
+  The generator wrote it as R3.21c_t2_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9" (the tool has no 3:1 setting).
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 03:06:57 MST 2026; after, Tue Dec 1 03:07:19 MST 2026. Calls on R3.21c so far: 2 (limit 4, plus one after the cutter's read; pick 216).
+Handed in (MEASURED sha256; pick 219 asks for hud.strip.webp as the rim to match):
+  bar.xp.track.webp (841x49) 8802cd27ad2b368a7d0f9dd2f70c4081f18d99c88894e0ab614ab42b23432524
+  bar.xp.track_x2.png (1682x98) 065a0e05175c8055d466592e2c25a9a09788847449aec4042cb15eb550641c6e
+  hud.strip.webp (377x65) 968d3727da417db349a515e188b1907ce77e43ba6ca6288b01a90a0e45d432a9
+Key magenta.
+
+Words sent, exactly (1780 characters):
+-----
+A flat game interface piece on a plain flat magenta #FF00FF background: the empty track of an experience bar, painted alone, front view, perfectly level.
+
+Image 1 shows the experience bar (image 2 is image 1 enlarged). Image 3 shows a game HUD strip: match the bronze-gold bevelled rim of its bars exactly (colour, bevel, light). Take from image 1 ONLY the track's frame: its rim, its pointed ends each with a small finial on the tip, and the dark trough. Leave out the blue fill and the grass: the track is EMPTY.
+
+Paint ONE VERY LONG, VERY THIN horizontal bar across the picture: about 1950 px wide and only about 60 px high, centred, with a clear margin of flat magenta of at least 90 px at the left end and at least 90 px at the right end of the picture, and plenty above and below. The bar must not reach near the picture's sides. It must be at least 30 times as long as it is high.
+- Each end comes to a POINT at mid-height, with one small round gold finial on the very tip. Each pointed end about 64 px long.
+- A thin bronze-gold BEVEL rim runs all round the bar and follows both points, lit softly from the upper left: one even tone and one even thickness from end to end. The top rail and the bottom rail are each perfectly even along their whole length.
+- Inside the rim, a dark EMPTY trough: near-black warm grey, one smooth even tone from end to end, no fill, no bands, no texture.
+- Between the two points the bar is plain: no rivet, stud, nub, notch, nick, crack, scratch, speck, wear mark, ornament, tick or change of shade on any rail or in the trough.
+
+Flat magenta #FF00FF background, one flat colour, nothing on it: no shadow, no glow, no floor, no sparkle. No text, letters, numbers or symbols anywhere. Straight level edges, no tilt, no curve, no perspective.
+-----
+
+Readings (read_take.py; R3.21c_t2_readings.json; read_icon.py for T2 patches). 1 piece, 0 small islands; nearest edge 57 px (MEASURED).
+  Track box x57-2114 y335-388, 2057x53 px (asked about 1950x60).
+LONG (MEASURED): 2057 / 53 = 38.8 heights, against at least 27. Pass.
+Rim (MEASURED, rough): top median 8 px, bottom 11 px.
+Ends: each a point with a small domed gold finial just inside the tip. End share read at dE 3: 40 / 40 px (0.75 of the height).
+T1 blank: pass by eye. No fill.
+T2 ground: pass (pick 184). Median (251,4,249); spread 9; 0 patches (MEASURED).
+T3 shape: as t1, by eye.
+T4 plain run (MEASURED, my run, dE between thirds): face 0.393, top rim 1.330, bottom rim 1.689.
+T5 straight: top 0.0, bottom 0.0 degrees (MEASURED).
+T6 size: 53 px high against 44: 1.20 times, under 1.5, kept by pick 217 (LONG wins). Nearest edge 57 px against 40: pass.
+Notes: thinner than t1 (53 against 62 px).

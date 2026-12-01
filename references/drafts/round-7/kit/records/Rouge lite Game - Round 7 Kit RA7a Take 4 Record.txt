@@ -1,0 +1,17 @@
+Code: RA7a (plate.lesson, Take 4 of 4 — single in-place edit of RA7a_t3_raw.png per LDB-REDRAW-7)
+Raw file: RA7a_t4_raw.png (1,343,511 B, sha256 c190bcacf3becd49931f4cae5ae01d22795c828b4eaa77b4a7b1a089a6bc5082)
+Canvas: 2172 x 724 px, key magenta (#FF00FF), blank plate (no stud)
+Piece bbox: [94, 249, 2076, 469], size 1983 x 221 px (vs Take 3 1982 x 222: <= 1 px outline drift; margins L 94 / T 249 / R 95 / B 254 >= 40)
+Corner 45-deg cuts (MEASURED): tl [49,47], tr [48,47], bl [48,48], br [48,47] px; flat upright ends 126 / 127 px
+Rim thickness (MEASURED): gold rim 13.0 px on all 4 sides (top/bot/left/right 13/13/13/13, med 13.0, max 13); full rim including dark inner groove 14 px top/bot/left, 13 px right
+LONG (MEASURED): 141.64 rims wide x 15.79 rims high by worst-case 14 px full rim including groove (152.54 x 17.00 by 13.0 px gold rim) — passes ask >= 122 rims wide and >= 13.7 rims high
+Right upright rail fix (MEASURED): thirds dE dropped from 3.069 (cutter 3.770) to 1.811 dE (left upright rail 1.800 dE); sweep across vertical insets pad=48/52/56/60 px: right 1.659/2.708/1.878/1.626 dE, left 1.486/2.736/1.827/1.707 dE
+Other rails & face (MEASURED): thirds dE top_rail 0.946, face 0.179 (std_L 1.061), bot_rail 0.709; 6-slice dE top 2.177, face 0.292, bot 2.309; L-vs-R end cap mean 3.679 dE (vert rail mean 4.198 dE)
+T5 straightness (MEASURED): top/bot/right 0.0000 deg / 0 px span / 0.0 px kink; left 0.2503 deg / 1 px span / 0.76 px max resid
+T1/T2: 1 piece, 0 debris px, ground median [246, 9, 248], far inner max diff 5.0, p99 3.0, 0 Note-1 patches (>=25 px, >48)
+Drift vs Take 3 (MEASURED): full-canvas MAD 5.116/255 (mostly uniform magenta ground shift 251/4/250 -> 246/9/248, still 0 Note-1 patches and max diff 5.0)
+T6 phone scale vs tallest 1089 x 122 px: 1.82x wide, 1.81x high (>= 1.5x)
+
+Words sent (prompt):
+Surgical in-place edit of Image 1 (hand-painted dark fantasy RPG blank octagonal notice plate on pure flat solid #FF00FF magenta). Change ONLY ONE local detail on the RIGHT vertical upright gold rim segment (the straight vertical gold rail on the far right end between the top-right 45-degree corner miter and bottom-right 45-degree corner miter): paint that right vertical upright gold rail ONE completely even, uniform warm burnished-gold tone from top to bottom, matching the EXACT same warm burnished-gold color, brightness, and clean bevel highlight as the LEFT vertical upright gold rail in Image 1. Remove the slight darker shading near the top of the right vertical rail and the brighter shift near its bottom so the top third, middle third, and bottom third of the right vertical upright rail are completely identical in brightness, warmth, and hue. DO NOT CHANGE ANYTHING ELSE IN IMAGE 1: preserve the exact 2172x724 canvas dimensions, exact 1982x222 plate silhouette and position, exact slim 12-13 px gold rim thickness (do NOT thicken any rim), exact 45-degree corner cuts, exact razor-straight top/bottom/left/right outer edges with zero kink, exact top horizontal gold rail, exact bottom horizontal gold rail, exact left vertical upright rail, exact completely blank smooth dark charcoal-slate interior face (no stud, no texture shift), and exact pure flat solid #FF00FF magenta background with zero bleed, zero glow, and zero drift.
+Images supplied: [r7/LDB_REDRAW_5/takes/RA7a_t3_raw.png]

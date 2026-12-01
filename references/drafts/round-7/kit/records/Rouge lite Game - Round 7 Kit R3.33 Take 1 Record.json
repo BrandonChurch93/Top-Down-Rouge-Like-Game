@@ -1,0 +1,53 @@
+{
+  "file": "r7/LDB_REDRAW_2/takes/R3.33_t1_raw.png",
+  "sha256": "3d1da07c2aeaf64f0786b83a7f4a8605eb6e6d47607308ae802f21497e142ca2",
+  "image_size": [
+    1448,
+    1086
+  ],
+  "key": "magenta",
+  "ground_gt6px": {
+    "median_rgb": [
+      251.0,
+      3.0,
+      251.0
+    ],
+    "max_channel_diff": 31.0,
+    "p999_channel_diff": 9.0,
+    "per_channel_max_diff": [
+      14.0,
+      31.0,
+      17.0
+    ],
+    "px_gt12_from_median": 9,
+    "far_inner_max_diff": 17.0,
+    "note1_patches_ge25_gt48": 0,
+    "note1_patch_list": [],
+    "small_debris_px": 0
+  },
+  "num_pieces": 1,
+  "pieces": [
+    {
+      "bbox": [
+        159,
+        131,
+        1303,
+        990
+      ],
+      "width": 1145,
+      "height": 860,
+      "long_side": 1145,
+      "short_side": 860,
+      "aspect": 1.3314,
+      "area_px": 170643,
+      "margins_px": {
+        "left": 159,
+        "top": 131,
+        "right": 144,
+        "bottom": 95
+      },
+      "min_margin_px": 95
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,35 @@
+RI.24bg settings picture: letter (the red one, on green), take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.24bg Take 1 Raw - 1254x1254.png
+  sha256 4759807ef3f4504375779da519201108cc265532ffe2d0ade1b0fde70f83e660, 1,567,309 B, 1254x1254. The generator wrote it as RI.24bg_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: 1:1, the icon about 650 px on its long side. Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:08:00 MST 2026; after, Tue Dec 1 01:08:35 MST 2026. Calls on RI.24bg so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: green (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.settings_tile.webp (760x641) e3aef4dce104004f1faf66243d2cd77283bf59cab8bbf7774800847ba1fcfd1e
+
+Words sent, exactly (1,231 characters):
+-----
+Image 1 is a cut from a painted game settings screen: a grid of dark tiles, each with a small painted picture and a word under it. Only the small pictures are wanted. The tiles, their rims, the gold glow of the selected tile, every word and the rows of text at the right are not part of the pictures: leave them all out.
+
+Paint one of these pictures again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading. Paint it without its tile.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no glow, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: the LETTER (the bottom middle tile): a closed cream parchment envelope with its folds lightly shaded, sealed in the middle with a round dark red wax seal stamped with an eight-point star.
+
+Background: one flat solid pure green colour #00FF00 everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.24bg_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 230 px.
+  piece 1 (letter): box x230-1022 y375-894, 792x519 px, long side 792.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (3, 249, 4); spread 7; p99.9 2; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. A closed parchment envelope with folds and a dark red wax seal with an eight-point star, as the crop. Without its tile or word. Key: green (pick 195).
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 792 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.
+Note: icon.settings_tile.webp is 760x641, over 600 px on its long side, so only the crop was handed in, with no enlargement. The 'Lanczos enlargement' words in the Handed in line do not apply to this take.

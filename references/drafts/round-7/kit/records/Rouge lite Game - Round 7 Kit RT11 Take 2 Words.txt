@@ -1,0 +1,5 @@
+Edit image 1. Image 1 is a long dark plate with a steel bevel rim and cut corners on flat magenta. Image 2 is the game cut it was painted from (its form only; its sign, words, line and buttons are NOT to be painted).
+
+Make ONE change: make each of the four 45 degree corner cuts SMALLER, a little over half as large as now. Each cut is now about 55 pixels along each side; make it about 30 pixels along each side, all four the same, the steel rim following the smaller cut at the same width. The plate's straight sides grow longer into the corners to meet the smaller cuts; the plate's outer length and height stay exactly the same.
+
+Keep everything else exactly as it is: the same plate in the same place and the same size, the same steel bevel rim (one tone and one thickness all the way round), the same dark even face with nothing on it, no rivets, no hairline, no sign, no words, no buttons, and the same flat pure magenta #FF00FF background out to every edge with nothing on it: no glow, no shadow, no gradient, no marks.

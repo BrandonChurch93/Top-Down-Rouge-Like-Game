@@ -1,0 +1,35 @@
+RI.17 back arrow, without its box, take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.17 Take 1 Raw - 1672x941.png
+  sha256 9bddeadcc15437c857afc214ab34f8ad937b1596a65ff8878c42e18b2eed6dc2, 1,265,678 B, 1672x941. The generator wrote it as RI.17_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9". Size asked: 16:9, the icon about 800 px on its long side. Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:03:50 MST 2026; after, Tue Dec 1 01:04:17 MST 2026. Calls on RI.17 so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: magenta (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.back.webp (130x100) 803e8768fa5d799c2285f2a14f043c754c6f6e9ebabc1be990308c038f8ee890
+  image 2: icon.back_600_lanczos.png (600x462) 9670d3e769d6625d92f82c6568c95afeb1b4ecdcbecab5e398e12a64944620ff
+
+Words sent, exactly (1,139 characters):
+-----
+Image 1 is a cut from a painted game screen: a gold back arrow icon on a dark plate. Image 2 is image 1 enlarged; both show the same thing. The dark plate, its gold rim and the studs at the left are not part of the icon: leave them out. Paint the arrow without its box.
+
+Paint this icon again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading.
+
+Layout: a 16:9 picture with the icon alone, centred, about 800 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: a polished gold arrow pointing left: a wide triangular head at the left and a straight thick shaft to the right with a square end, soft gold shading and a thin dark edge, as image 1.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.17_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 207 px.
+  piece 1 (back arrow): box x444-1227 y208-734, 783x526 px, long side 783.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (252, 4, 249); spread 7; p99.9 3; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. One gold arrow pointing left, a wide head and a straight shaft with a square end, no box or studs, as the crop.
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 783 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.

@@ -1,0 +1,18 @@
+RT12 take 4 (LDA-REDRAW-8 JOB 2), plate.note, blank, painted NEW over root's layout guide (picks 226, 229). Call 4 of 4: the code's last call. Called 04:07:22 MT; written 04:08:22 MT.
+Handed in, in this order, and what each controls (as worded in prompt.txt):
+ (a) RT12_t4_guide.png, sha256 dcd5e344f4818e02810df234e44e0de7376c4e70b8800d993ecb0b4759d143ff: shape, place and sizes; the 11 px line band; its strokes not to show.
+ (b) Rouge lite Game - Round 7 Kit RT12 Take 2 Raw - 2174x723.png, sha256 88c0b6a9b139182870e5a5d2f9639638b8eda480beb3182a2ba5e2dfbb059ff3: the look only, NOT its line width or corner size.
+ (c) plate.note.webp, sha256 f6095ad8d127fe2ea085e08d15b85b4f50546d5d9b40459f7228f3f41568168a: the form only.
+Raw: Rouge lite Game - Round 7 Kit RT12 Take 4 Raw - 2172x724.png, sha256 fce5ec60188e6f05..., 1169624 B. 2172x724.
+Reader: RT5b_t1/read/guide_read.py; its proof on this guide: pass case trace 0.000, offset 0, line 11 all sides; fail case trace 0.504: ok. Output read/RT12_t4_guide_read.json.
+MEASURED on my raw:
+- Box x 105-2066, y 224-499: 1962x276 (guide 1960x280, x 106-2066, y 222-502).
+- Line at the middle of each side (gold mask): top 10, bottom 9, left 10, right 9 px (band 11). At the phone (969/1962 = 0.494): 4.9 / 4.4 / 4.9 / 4.4 px = 1.6 / 1.5 / 1.6 / 1.5 pt at 3 px per pt (row 2 pt; t2 and t3 read 3.00-3.33 at the cutter). read12_v2 rim depth 11-12 px with the dark edges.
+- Corner cuts, read 2 px inside the edge: 27-28 px on all four (the same read gives the guide 26): about 29-30 against 28. At the phone: about 14.5 px = 4.8 pt (row 5 pt).
+- Vertex offsets from the guide's eight outer points, dx/dy px (TLtop, TRtop, TRright, BRright, BRbot, BLbot, BLleft, TLleft): (0,2) (-1,2) (0,3) (0,-5) (-1,-3) (1,-3) (-1,-5) (-1,3): at most 5 (the bottom 3 px high).
+- No rivets (none found). Nothing on the face (seen).
+- Guide trace: 244 of 5848 checked stroke px show a dip, all on the two end strokes (x 105-106 and x 2066-2067). There the take's own outline lies on the guide's outer stroke, and the take has a dark 2 px edge (luma 74-99) at x 105-106 and x 2065-2066. The bottom has the same kind of dark edge at y 497-498, 4 px inside the guide's stroke at 502, and the top has none. So it may be the bevel's shaded edge or the guide's end strokes; the pixels cannot tell them apart. The cutter judges. Seen at 4x: no stroke shows on the face or in the key.
+- LONG: 1962 / 276 = 7.11 heights (needed 6.8): PASS. T6: 2.02x / 1.84x: PASS.
+- T4 thirds dE76 (read12_v2 969 150): top 1.41, bottom 1.00, left 1.47, right 1.07; face 0.0. Line 3.0: PASS. Face luma 29.8, std 0.62. Ground p99 spread 2.
+4 of 4 calls used on RT12; one more only after the cutter's read (pick 186/211/216).
+Stamps: stamp.py not run; no candidate changed.

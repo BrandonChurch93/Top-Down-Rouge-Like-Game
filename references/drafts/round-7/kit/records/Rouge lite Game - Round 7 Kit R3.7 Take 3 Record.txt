@@ -1,0 +1,35 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R3.7 take 3.
+STATED method: Targeted edit of t2 for repeat corner-rivet fault and irregular hammered face.
+STATED exact prompt:
+Image 1 is the gold panel painting to edit in place. Keep every outer edge, four short chamfers, the level narrow gold rails and the 1189x1323 framing unchanged. Its existing outer bounding box is [58,58,1131,1261). Replace the four visible brass rivets with only four TINY round pinheads, complete including their dark edges at diameter 10–12 pixels. Mount each pinhead centered at exact canvas pixel coordinates (87,87), (1102,87), (87,1232), (1102,1232); this moves each rivet toward its nearest corner by about eleven pixels on each axis. Put each pinhead on the INNER shoulder of its existing corner bevel, not farther into the face. Every rivet pixel must be inside the outermost 36 pixels of both adjacent edges. Paint over the old larger rivets so their rings, marks and shadows vanish. Also make the face's regular scalloped lines disappear into very fine randomly hammered matte gold microtexture, matching the same gold color, subtle surface and perfectly even face brightness. Keep the rail profiles unchanged, smooth and plain end to end. Keep opaque uniform #FF00FF bare key, soft upper-left metal light, no copy, images, picture well, decoration, extra rivets, glow or shadow. This is a surgical edit to the rivets and the grain only; preserve the existing full-height and fully visible frame.
+MEASURED pass-in 1: R3.7-t2.png, 1189x1323; SHA-256 9326677634a19a618365b40d093816fb331c48e2ea1414d109f35cd1fc0dff4c.
+STATED generate_image default, opaque, schema aspect 3:4; ask: in-place four tiny pins fully within 36 native px; irregular hammered micrograin. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 01:29:10 MST to 01:29:48 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1103x1426; 2187862 B; SHA-256 7154691b176a44ede830335337f60523e374a17ef2700d67bd51103865edf0ac.
+T1 STATED PASS blank at 200%; no well, image, words, icon or divider.
+T2 MEASURED PASS zero qualifying patches, RGB median [244,6,251], spread [14,32,14]. Ground was not pixel-locked.
+T3 MEASURED FAULT dark rivet-edge candidates validated visually reach 44 px vertically at all four corners vs 39.8 limit (.04 width); x reach 39–40 px. This is improvement over t2's visual 52–54 px but still beyond strict limit. Four outer chamfers 33–37 px pass. STATED four gold domes approx 12 px each; narrow bevel about 11–15 px.
+T4 MEASURED rail T/B/L/R .433/.234/.705/.676 and face x/y .110/.491 dE. STATED face pattern softened, but faint repetitive scallops persist under native 200%; actual joins UNKNOWN.
+T5 STATED PASS flat scan front view; MEASURED slope magnitudes ≈0°.
+T6 MEASURED PASS 995x1300, 1.813× paint height; bbox [54,63,1049,1363); min key 54 px. Generator changed aspect/framing vs t2.
+STATED disposition: Prefer t3 with explicit rivet reach fault; stop maker calls after changed method as brief requires.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1103x1426
+MEASURED foreground candidate 1 1290677 px, bbox [54, 63, 1049, 1363], size (995, 1300), margins 54,63,54,63
+MEASURED key >6 px: 255154 px; median [244.0, 6.0, 251.0], spread [14.0, 32.0, 14.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 995x1300
+MEASURED horizontal flipped silhouette IoU 1.0000
+MEASURED vertical flipped silhouette IoU 0.9999
+MEASURED corner horizontal reaches T L/R, B L/R [[34, 33], [34, 33]]; vertical reaches L T/B, R T/B [[37, 36], [37, 36]]; 2 px tolerance
+MEASURED T CIE76 max 0.4326, piece-local cuts [40, 345, 650, 955], band depth [2,32), tilt +0.0000 deg
+MEASURED B CIE76 max 0.2341, piece-local cuts [40, 345, 650, 955], band depth [2,32), tilt -0.0000 deg
+MEASURED L CIE76 max 0.7046, piece-local cuts [40, 447, 853, 1260], band depth [2,25), tilt +0.0000 deg
+MEASURED R CIE76 max 0.6761, piece-local cuts [40, 447, 853, 1260], band depth [2,25), tilt -0.0000 deg
+MEASURED face x thirds CIE76 max 0.1102
+MEASURED face y thirds CIE76 max 0.4907
+MEASURED TL largest dark rivet-edge candidate at G<120: inboard-exclusive box [27, 31, 40, 44], count 93 px; crop search [18,100), 4%-width limit 39.80 px (verify visually)
+MEASURED TR largest dark rivet-edge candidate at G<120: inboard-exclusive box [26, 32, 39, 44], count 96 px; crop search [18,100), 4%-width limit 39.80 px (verify visually)
+MEASURED BL largest dark rivet-edge candidate at G<120: inboard-exclusive box [27, 31, 40, 44], count 99 px; crop search [18,100), 4%-width limit 39.80 px (verify visually)
+MEASURED BR largest dark rivet-edge candidate at G<120: inboard-exclusive box [26, 30, 39, 44], count 109 px; crop search [18,100), 4%-width limit 39.80 px (verify visually)

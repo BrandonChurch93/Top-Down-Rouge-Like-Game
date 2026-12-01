@@ -1,0 +1,37 @@
+R1.10c, take 1 (generate_image 16:9 opaque, words R1.10c_t1.txt). painter_ab, job PAB-REDRAW-5 (REDRAW-BRIEF-P5.md). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R1.10c Take 1 Raw - 2172x724.png
+  sha256 b8026c1c70aa59861f1d01b37f8a2edb4a080ecd9a7855e5e420f1e7a8ae784d, 1,248,850 B, RGB, 2172x724.
+  The generator wrote it as R1.10c_t1_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9" (the tool has no 3:1 setting).
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 03:08:01 MST 2026; after, Tue Dec  1 03:08:26 MST 2026. Calls on R1.10c so far: 1 (limit 4, plus one after the cutter's read; pick 216).
+Handed in (MEASURED sha256; pick 219 asks for hud.strip.webp as the rim to match):
+  pill.dark.price.webp (380x135) 200aa0bf3e17a8b499b7dfc95cb3d24a94d2e6dedfc37c4a56f019be401d117f
+  pill.dark.price_x3.png (1140x405) e1a0ac265ede104a2676d587772f264b8594d37e2d94a5add4ab68e8ee7994e0
+  pill.dark.webp (166x70) 835b20be19c6392048447356669819067057e00b3cd8f61f7ac39a8504b1a7df
+  hud.strip.webp (377x65) 968d3727da417db349a515e188b1907ce77e43ba6ca6288b01a90a0e45d432a9
+Key magenta.
+
+Words sent, exactly (1807 characters):
+-----
+A flat game interface piece on a plain flat magenta #FF00FF background: a blank price plate, painted alone, front view, perfectly level.
+
+Image 1 shows the price plate (image 2 is image 1 enlarged); image 3 is the same pill small. Take from them ONLY the plate's form and rim: a long octagon with all four corners cut at 45 degrees, its gold BEVEL rim, and ONE domed gold rivet at each end at mid-height. Image 4 is a game HUD strip: match its bronze-gold bevel rim colour and light. Leave out the coins, the number and the dark background around it. Leave out the crop's cracked-stone texture too.
+
+Paint ONE horizontal plate, centred, about 1600 px wide and 300 px high, in a wide picture, with at least 60 px of flat magenta above, below and at each side.
+- A long octagon: each of the four corners cut at 45 degrees, each cut about 75 px, so each end keeps a flat upright stretch between its two cuts.
+- A gold BEVEL rim about 36 px wide runs all round the plate and follows the cuts, lit softly from the upper left: one even tone and one even thickness from end to end, the top and bottom rails each the same along their whole length, both ends the same tone.
+- Inside the rim, a near-black warm face, SMOOTH and even: one tone from end to end, no stone, no cracks, no grain, no speckle, no texture.
+- ONE domed gold rivet about 60 px across at each end, at mid-height, just inside the flat end. Only these two rivets.
+- Between the two rivets the plate is plain: no stud, nub, notch, nick, crack, scratch, speck, wear mark, ornament or change of shade on any rail or on the face.
+
+Flat magenta #FF00FF background, one flat colour, nothing on it: no shadow, no glow, no floor, no sparkle. No coins, no text, letters, numbers or symbols anywhere. Straight level edges, no tilt, no curve, no perspective.
+-----
+
+MEASURED piece 1996x380; LONG 5.25 heights (asked >=4.6)
+MEASURED rim incl outline top 35 px (0.092 h), bottom 48 px (0.126 h); asked 0.12 h; top thinner than bottom
+MEASURED corner cut ~104 px each way (0.27 h; asked ~0.25)
+MEASURED rivets 86 px tall with ring (0.23 h; asked ~0.2), centred y 355 vs piece mid 359, one at each end
+MEASURED T4 face 0.051, top rim 1.529, bottom rim 0.549; T2 spread 9, 0 patches; edge 88 px; 1 component
+MEASURED T6 2.44x of 156 px
+By eye: face smooth, no texture, run between rivets plain

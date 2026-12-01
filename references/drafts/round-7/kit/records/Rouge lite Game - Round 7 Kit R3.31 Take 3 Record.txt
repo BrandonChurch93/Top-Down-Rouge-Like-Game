@@ -1,0 +1,29 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R3.31 take 3.
+STATED method: One changed-method targeted edit of t2 to narrow T3 silhouette; image 3 is image 2 Lanczos-enlarged to 600 px.
+STATED exact prompt:
+Image 1 is a base painting to edit, two antique gold wings forming a seal collar. Images 2 and 3 are the same source game-screen crop (3 is a Lanczos enlargement): they supply only the collar look, not its red wax, star or background. EDIT THE SILHOUETTE of image 1 only. Keep the almost 650-pixel height at exactly the same vertical level, but make the two flanks TOGETHER at most 1020 pixels wide wingtip-to-wingtip instead of 1242. Pull the left outer rail end about 110 pixels toward center and the right outer rail end about 110 pixels toward center. At the 1569x1002 base layout, the desired collar envelope is x=275 to1293, y=128 to776. Aim for WIDTH TO HEIGHT 1.56:1. The two gold rails on each side have the same heights, the same thin bevel and highlights, but the metal curves become correspondingly shorter horizontally; retain the empty opening around x=780. Make the lower tips as far inward as the upper tips, returning to the crop's balanced opening around where the wax would sit; no new border or plate. Keep the same gold, soft upper-left light, rail structure, bilateral alignment, flat front-on scan pose and utterly flat opaque #FF00FF. No words, red wax, star, scenery, glow or extra metal. Do not make this a wide bar: the goal is a compact collar with tall curled tips exactly as described.
+MEASURED pass-in 1: R3.31-t2.png, 1569x1002; SHA-256 b19f939e9db12bc46ebd75cbcac9d870439cc53d0840c1730319648a3409e5b4.
+MEASURED pass-in 2: seal.collar.webp, 190x128; SHA-256 789cca8f000776a41f354beee95cca8d72db75fb4bad81c36939a407e2a16b8a.
+MEASURED pass-in 3: seal.collar_lanczos.png, 600x404; SHA-256 75aefd17c423c5cb2620d644f8376fb7dec86dbd23b93a7aad8b2fb742fa5ccb.
+STATED generate_image default, opaque, schema aspect 1:1; ask: hold approx 648 height, shorten span to ~1018. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 01:10:37 MST to 01:11:11 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1552x1013; 1397132 B; SHA-256 08a2096eb3a4ccf06b67b329b5a978d02d8c02a02c1a62c91d43ed7fc2544c24.
+T1 STATED PASS only the two matching gold collar wings; no seal, star, writing or backdrop at native 200%.
+T2 MEASURED PASS zero qualifying patches, RGB median [252,7,250], spread [12,34,11].
+T3 MEASURED ratio 1003×635 / 1.580:1, 0.92% wider than 1.565:1, versus t2 +22.45%; exactly two 453×635 wings, 97 px between bounds. STATED crop shows left/right swept gold strips and bottom rails; t3's upper tips rise higher above outer rails than its lower tips descend and bottom rail has a shallow key notch at outside. Exact obscured gold behind original wax UNKNOWN.
+T4 STATED Not judged (fixed part, pick 193).
+T5 STATED PASS front-on and horizontally aligned; MEASURED outer centroid tilt −.016°, side-flipped IoU .995, extrema offsets 0 px.
+T6 MEASURED PASS 4.644× width/4.601× height, ≥700 ask; min margin 125; native 1552×1013 despite square enum.
+STATED disposition: Prefer t3; meets fixed proportion closely without stretching. Disclose exact residual and rail/seat fit to cutter; no more calls.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1552x1013
+MEASURED foreground candidate 2 97626 px, bbox [824, 125, 1277, 760], size (453, 635), margins 824,125,275,253
+MEASURED foreground candidate 1 97515 px, bbox [274, 125, 727, 760], size (453, 635), margins 274,125,825,253
+MEASURED key >6 px: 1346906 px; median [252.0, 7.0, 250.0], spread [12.0, 34.0, 11.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED fixed piece 1003x635; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.9951
+MEASURED vertical flipped silhouette IoU 0.0481
+MEASURED collar silhouette bbox [274, 125, 1277, 760], overall margins 274,125,275,253; extreme left/right y centroids 597.92/597.65; horizontal tilt proxy -0.0157 deg
+MEASURED clear collar center bbox gap 97 px; upper/lower extrema offset 0/0 px

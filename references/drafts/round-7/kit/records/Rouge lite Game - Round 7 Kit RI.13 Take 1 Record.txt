@@ -1,0 +1,35 @@
+RI.13 open book, take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.13 Take 1 Raw - 1254x1254.png
+  sha256 0711bc5117be51516360dd2ab0e1d0e0242adb322d53c032f7675569e80deadd, 1,372,326 B, 1254x1254. The generator wrote it as RI.13_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: 1:1, the icon about 650 px on its long side. Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:00:29 MST 2026; after, Tue Dec 1 01:01:09 MST 2026. Calls on RI.13 so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: magenta (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.book.webp (107x101) 5295a0e350b8cc91dad97c9f99558f34abfbb1db13fb1f0e453dd19e5c7724f4
+  image 2: icon.book_600_lanczos.png (600x566) 42b87dc64115bec1afa5c915bedb5b466f40d12eba44d3ed983db157132fcdb5
+
+Words sent, exactly (1,068 characters):
+-----
+Image 1 is a cut from a painted game screen: an open book icon on a dark plate. Image 2 is image 1 enlarged; both show the same thing. The dark plate, its rim and the letter beside it are not part of the icon: leave them out.
+
+Paint this icon again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: an open book seen from the front, with cream-white pages in two fanned stacks, a gold cover edge under the pages and a thin dark outline, as image 1.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.13_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 188 px.
+  piece 1 (open book): box x188-1063 y341-891, 875x550 px, long side 875.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (252, 4, 250); spread 7; p99.9 2; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. One open book from the front, two page stacks with a centre fold, a gold cover edge under them, a dark outline, as the crop.
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 875 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.

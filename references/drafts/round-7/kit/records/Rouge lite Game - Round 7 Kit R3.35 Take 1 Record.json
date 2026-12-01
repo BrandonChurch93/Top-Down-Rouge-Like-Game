@@ -1,0 +1,84 @@
+{
+  "file": "r7/LDB_REDRAW_2/takes/R3.35_t1_raw.png",
+  "sha256": "d741f7da82d0a59dd83c5f9b8a0a1a6d537965415c9a5cff13d1c5a77c6da162",
+  "image_size": [
+    1254,
+    1254
+  ],
+  "key": "magenta",
+  "ground_gt6px": {
+    "median_rgb": [
+      251.0,
+      4.0,
+      249.0
+    ],
+    "max_channel_diff": 30.0,
+    "p999_channel_diff": 8.0,
+    "per_channel_max_diff": [
+      14.0,
+      30.0,
+      15.0
+    ],
+    "px_gt12_from_median": 5,
+    "far_inner_max_diff": 9.0,
+    "note1_patches_ge25_gt48": 0,
+    "note1_patch_list": [],
+    "small_debris_px": 0
+  },
+  "num_pieces": 2,
+  "pieces": [
+    {
+      "bbox": [
+        218,
+        334,
+        659,
+        920
+      ],
+      "width": 442,
+      "height": 587,
+      "long_side": 587,
+      "short_side": 442,
+      "aspect": 0.753,
+      "area_px": 134759,
+      "margins_px": {
+        "left": 218,
+        "top": 334,
+        "right": 594,
+        "bottom": 333
+      },
+      "min_margin_px": 218
+    },
+    {
+      "bbox": [
+        579,
+        333,
+        1021,
+        920
+      ],
+      "width": 443,
+      "height": 588,
+      "long_side": 588,
+      "short_side": 443,
+      "aspect": 0.7534,
+      "area_px": 134977,
+      "margins_px": {
+        "left": 579,
+        "top": 333,
+        "right": 232,
+        "bottom": 333
+      },
+      "min_margin_px": 232
+    }
+  ],
+  "gaps": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "horiz_gap_px": -81,
+      "vert_gap_px": -587,
+      "clear_gap_px": -81
+    }
+  ]
+}

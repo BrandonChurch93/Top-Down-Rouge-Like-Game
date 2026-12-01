@@ -1,0 +1,146 @@
+STATED RI.10 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:12:51 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:13:10 MST 2026
+STATED generate_image; default model (no override), opaque, 16:9 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 2172x724, 1246050 bytes.
+STATED Actual reference inputs were two unlabeled contact strips arranged in crop order, native first and individual Lanczos-to-600-px enlargements second; each pair shows the same thing. Individual originals and enlargements retained.
+STATED Exact words sent to the rejected eight-reference call (no returned take):
+Four small painted fantasy-game UI marks, in one left-to-right row in the precise order Reroll, Hold, Banish, Skip; do not write those names. Images 1 and 2 are the same Reroll crop from a painted game screen, with #2 enlarged; images 3 and 4 are Hold original and same enlargement, 5 and 6 are Banish original and same enlargement, 7 and 8 are Skip original and same enlargement. Extract only the dark bronze-black rimmed circular pair of curved arrows, the dark hollow bookmark outline with V notch, the dark X inside a dark circular outline (graphic cross, not typography), and finally the two solid adjacent cream triangles pointing right. Keep any narrow cream or warm edging that belongs to the strokes, but remove every orange or black button field and all other lettering and bevels. All open glyph holes are bare key. Keep the four icons upright and at equal height about 310–320 px with a clear 120 px of ground between glyph bounds and 60 px or more at the canvas edge. Center the single row in a landscape picture. Opaque flat #FF00FF, no tile, symbols beyond these four, dust, bevel plate, exterior glow, cast shadows or backdrop.
+MEASURED Files (SHA-256):
+48cc04bed1764ff05b5e4eb08498cbfa1140e04a736cac956189b6da977bc25f  Rouge lite Game - Round 7 Kit RI.10 Take 1 Raw - 2172x724.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+d20ba13f5f2a82b0ffa727f945b64153ec8c681c45c2eb407b6481519cb95b79  RI.10-contact-native.png
+8d15d87a88ae8b92ad927934a989f66c8e3a2ee45726897ac545523674cee574  RI.10-contact-L600.png
+aa15ebfe37eb8c597e39ae9d78ca35530da7cfe3833619cd3b5d22cf15baee0d  icon.reroll.webp
+cc883072728203c37bd855c6e2648c73ef7319510e77ba78a682747ca500a5ad  icon.reroll-L600.png
+622ecd90addcc04a634fc9bfe1638ab97e197bd8b3fe9b797670a5a6d8983701  icon.hold.webp
+b4700eecd4dec505eac4aead357f99c777b431b4699936ee5b2abb0aff502a5f  icon.hold-L600.png
+78fd55f729336bd704db99ea8d1e646c1e0016c215c6b4488f05e3578fd2e8c1  icon.banish.webp
+ea128ab6081c73a5201c09e4d80bc0b342236da4a446cfae0bc9f0fd2b182304  icon.banish-L600.png
+2c841fe61ed7d0c72427a1e54287446794626606b51e18f05029194294639968  icon.skip.webp
+8f69084c935aea5aef001c292f7ec2f1ce46bf501cd3737a715639a3e98fd1a6  icon.skip-L600.png
+STATED Exact words sent:
+Four small fantasy-game UI marks, in one left-to-right row in the same order as both image strips. Image 1 combines four original crops from the painted game screen; image 2 shows the same four, each enlarged, in the same order. Paint the glyphs only: first a dark bronze-black rimmed circular pair of curved arrows, with one arrowhead at upper right and the other at lower left; second a dark hollow upright bookmark outline with one V notch in the bottom edge; third a dark diagonal graphic cross within a dark circular outline, with the center field bare key; fourth two adjacent cream triangles pointing right with small dark outlines. Match the thicknesses, warm narrow edging, and original orientations of the glyphs. Remove every orange or black button field and all other lettering and bevels. Never include a portion of neighboring lettering. All holes in the glyphs must be bare #FF00FF. Keep four icons isolated, upright and at roughly the same height about 330–350 pixels, with at least 120 pixels of bare ground between glyph bounds and 60 pixels or more at the canvas edge. Center a single row in a landscape picture. Opaque perfectly flat #FF00FF, no tile, no extra symbols, no dust, no bevel plate, no exterior glow, cast shadows or backdrop.
+
+STATED T1 PASS: the requested four glyphs only, no tiles or neighboring lettering; the cross in the third glyph is intrinsic. MEASURED bare x gaps 222/227/234 px and 115 px minimum outer margin.
+MEASURED T2 PASS in sampled key: exterior median RGB (251,3,249), max channel drift 31, no measured qualifying patch.
+STATED T3 PASS: two curved arrows, hollow straight-sided bookmark with one notch, circular border with inner graphic cross, and adjacent two pale triangles with dark edging. The first three show a thin warm edge, not the crop button bevel.
+STATED T4 NOT READ: fixed icons; no run.
+STATED T5 PASS: all four glyphs frontal in native orientations, in one row.
+MEASURED T6 PASS: icon long sides 327/315/328/340 px; respective heights 304/315/328/281 px. STATED height inequality is logged and not a test under pick 198.
+MEASURED initial call start Tue Dec 1 01:11:38 MST 2026; no separate clock captured at rejection. STATED tool returned ValueError: Too many reference images; no raw. Actual successful t1 uses two unlabeled contact strips instead of eight individual references.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 2172,
+  "height": 724,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    251.0,
+    4.0,
+    250.0
+  ],
+  "ground_median": [
+    251.0,
+    3.0,
+    249.0
+  ],
+  "spread": 31.0,
+  "patches": [],
+  "parts": [
+    [
+      115,
+      368,
+      316,
+      154,
+      15984
+    ],
+    [
+      127,
+      218,
+      315,
+      151,
+      15542
+    ],
+    [
+      664,
+      207,
+      257,
+      315,
+      35220
+    ],
+    [
+      1148,
+      210,
+      326,
+      328,
+      29060
+    ],
+    [
+      1233,
+      296,
+      156,
+      157,
+      11377
+    ],
+    [
+      1708,
+      234,
+      340,
+      281,
+      55337
+    ]
+  ],
+  "boxes": [
+    [
+      115,
+      218,
+      442,
+      522
+    ],
+    [
+      664,
+      207,
+      921,
+      522
+    ],
+    [
+      1148,
+      210,
+      1474,
+      538
+    ],
+    [
+      1708,
+      234,
+      2048,
+      515
+    ]
+  ],
+  "expected": 4,
+  "gap": [
+    222,
+    227,
+    234
+  ],
+  "clearance": [
+    115,
+    202,
+    186,
+    124
+  ],
+  "longs": [
+    327,
+    315,
+    328,
+    340
+  ],
+  "heights": [
+    304,
+    315,
+    328,
+    281
+  ]
+}

@@ -1,0 +1,32 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R2.8c take 3.
+STATED method: Method change: generator EDIT of t2-derived geometry guide, with crop for rusted steel. Guide from t2 native 2172x724: rows [0,283), Lanczos compress [283,439) from 156 to 75 px, rows [439,724); append and center-pad #FA03FA to 2172x724; raw t2 unchanged.
+STATED exact prompt:
+EDIT image 1, the layout guide derived from a previous bar: paint one single rusted-steel header bar, with exactly the same very long thin silhouette and small rivets as the guide. Image 2 is the original UI crop for its outermost rusted-steel bevel colors only; none of its contents. The guide's bar is already the correct target footprint, around 2000 by 323 px, width 6.2 times height, centered in a 3:1 magenta layout, with about 86 px bare ground on each side. Do not make it taller or wider, do not zoom in and do not change rivet positions. Keep all four tiny gold ball rivets, two at each clipped end with each ENTIRE rivet inside the outer 0.25 height. Repaint the bevel with the crop's rusty dark steel, muted brown over gray steel, no orange copper blanket. Each long top and bottom facet is solid and visually identical all the way from corner to corner; remove all dark freckles, patches and glints in the guide's bevel, no nubs or notches anywhere. No central decoration. The face is a single smooth charcoal tone. Full-front orthographic scan with gentle upper-left light across the bevel thickness, not along its length. No UI content, lettering, shadow, glow, floor or decoration. Perfect flat opaque #FF00FF key.
+MEASURED pass-in 1: HBBP5-R2.8c-t3-guide.png, 2172x724; SHA-256 684b7e1eb9ed9cd8415a559ef42b555f61258e51a67f2f558f1b4e2e0057eb22.
+MEASURED pass-in 2: header.bar.webp, 829x175; SHA-256 9a1a3c3565f6b59208d96b5b22f936a6d864bf8400d70596ff69bfcff9dfdb9d.
+STATED generate_image default, opaque, schema aspect 16:9; ask: 3:1 canvas, approx 2000 × 323, retain guide margins. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 03:04:34 MST to 03:05:03 MST. Zero failed calls.
+MEASURED native PNG/RGB, 2172x724; 1327011 B; SHA-256 6e30d38a1672273caefa74c11f8da2a44231e788eaf19dccf210867a3460ae66.
+T1 STATED pass at 200%: face blank, none of the UI objects.
+T2 MEASURED no qualifying patches; median RGB 248/10/249; spread 13/29/14 >6 px from art.
+T3 STATED four domed ball rivets, two at each cut end; collar inward reach by eye about 64 px within MEASURED 79 px caps.
+T4 MEASURED LONG 2001/317=6.3123H >5.7H; plain span 1843 px. Thirds T/B/face .5882/1.1221/.1331 dE, but local T/B 36 px jumps 7.4132/6.6586 dE; STATED FAIL distinct bright and rusty patches on all rails at 200%. UNKNOWN phone joins.
+T5 MEASURED T/B outer edge spans 1/0 px, middle 1/0 px, slopes -.00433/0°. No visible central projection.
+T6 MEASURED art 2001×317 (1.468× paint-use height), clean key min 85 px. 217 no retry for height.
+STATED disposition: Better geometry t3; no fault-free maker take. Stop pre-cutter after permitted method change. Keep all three.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 630797 px, bbox [86, 201, 2087, 518], size (2001, 317), margins 86,201,85,206
+MEASURED key >6 px: 914423 px; median [248.0, 10.0, 249.0], spread [13.0, 29.0, 14.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 2001x317
+MEASURED horizontal flipped silhouette IoU 0.9986
+MEASURED vertical flipped silhouette IoU 0.9981
+MEASURED LONG overall 2001/317 = 6.3123 heights; gate 5.7; cap 79px, plain span 1843px = 5.8139 heights; height scaling 1.4676×
+MEASURED T: cut reaches (37, 38), local thirds [79, 693, 1308, 1922], CIE76 max 0.5882, tilt -0.00433, edge span 1 px, middle span 1 px
+MEASURED T adjacent averaged 36px windows: max 7.4132 dE across split at local run x/y +205; last quarter max 6.7857 dE
+MEASURED B: cut reaches (37, 37), local thirds [79, 693, 1308, 1922], CIE76 max 1.1221, tilt -0.00000, edge span 0 px, middle span 0 px
+MEASURED B adjacent averaged 36px windows: max 6.6586 dE across split at local run x/y +242; last quarter max 5.4429 dE
+MEASURED face x thirds max 0.1331 dE
+MEASURED center-height face adjacent averaged 36px windows: max 0.1907 dE across split at local run x/y +382; last quarter max 0.1512 dE

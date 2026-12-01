@@ -1,0 +1,20 @@
+LDA-REDRAW-2  R2.12 pips.diamond (filled left, empty right)  take 1        look_developer_a
+Clock (MT, read): call sent 01:02:43; returned, read 01:03:09; record written 01:03:46.
+Failed calls: 0. Calls used on R2.12: 1 of 4.
+Generator: generate_image, model omitted, aspect 16:9, background opaque. Asked: each gem ~450 px tall, ~300 px apart. Returned: 1774x887.
+Handed in: crops_p3/pips.diamond.webp 178x42 sha256 9e85c83f20114fb372040e3eb5de2b60c5297129a340fcb5a31ce1f51de8d064
+           hand/pips.diamond_x6_lanczos.png 1068x252 sha256 2a27f30145bcb50698b34bde9c6f24a51289fea1e6d38eac70549195c565584e (the crop enlarged 6 times, as the row asks)
+Raw: "Rouge lite Game - Round 7 Kit R2.12 Take 1 Raw - 1774x887.png" 1,308,410 B
+     sha256 b4ce69c35070601e315b9d33adf08b0fcf07a080587da0ee92bae5eb5870beac
+Words: prompt.txt (exact). Read: read_fx.py v2 mode pips -> read/R2.12_t1.json; inner colour and outline runs by one-off code (below).
+
+T1 blank: PASS (MEASURED by eye at 200%): two gems only; no glow, no word.
+T2 ground: PASS (MEASURED): median (252,3,250); p99 2, p999 10, max 32; NOTE-1 patches: none.
+T3 shape (MEASURED): both gems 522x545, w/h 0.958 (crop 29x29 = 1.00, +-1 px reads 0.93-1.07): PASS. Corners by polygon fit: 4 and 4. Four facets meeting at the centre: by eye, both.
+   Outline at the tip, run/gem size: take 26/545 = 0.048 and 24/522 = 0.046; crop 2/29 = 0.07 (a 2 px run: 0.05-0.09). Written: a little thinner than the crop (at 63 px: about 3 px against 4), not faulted.
+   Edge ring dark share: 0.89 filled, 0.88 empty.
+   Colour, inner diamond (|dx|+|dy| <= 10/14 of the half-diagonal, same rule on both): filled take (250.6,212.8,37.2), crop (246.9,219.8,54.0); empty take (70.4,70.8,68.9), crop (54.2,53.5,51.8). Empty a little lighter than the crop (written).
+T4: not judged. T5: PASS (MEASURED): w/h 0.958 both, same top line y=170 both; upright by eye.
+T6: PASS (MEASURED): 522x545 = 8.29x/8.65x of 63 (row asks >= 400 px: pass).
+Edges 182/183/170/172; gap between gems 365 px: PASS.
+PROPOSAL: name t1 for R2.12; no retake.

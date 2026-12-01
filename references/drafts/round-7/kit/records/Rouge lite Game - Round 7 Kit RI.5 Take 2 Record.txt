@@ -1,0 +1,70 @@
+STATED RI.5 take 2; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:02:40 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:03:23 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1235x1274, 1601170 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+6d029f10fbc73b89468578cfa32246d41f26cb165c55aec341963a2272826c7e  Rouge lite Game - Round 7 Kit RI.5 Take 2 Raw - 1235x1274.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+8429a96521032357e0452f0c4504b2be8585b525171034dac4b92ed61e10c5f6  icon.hourglass.webp
+4a821e9607f83a2ad3b0e1c8f0c50b9821d1e6d6e76be64347429a9a363a87d2  icon.hourglass-L600.png
+STATED Exact words sent:
+Only one isolated hourglass icon. Image 1 is a cut from a painted fantasy game screen and image 2 is the same cut enlarged, not a second style. Match the top and bottom narrow curved gold caps, two straight gold posts with middle collars, and the two pinched glass bulbs and deep yellow sand stream. CRITICAL: the entire glass in each bulb is painted neutral smoky gray with silver-white highlights, keeping detailed light neutral gray where the reference is gray; no color from the backdrop can be seen through, refract into, or tint the glass. Keep all inside-glass pixels either warm gold sand or neutral gray glass, never purple, rose, pink or magenta. Outside the glass, in the plain empty openings between the posts and the bulbs, use the same opaque solid #FF00FF as the entire field around the hourglass. Upright centered direct front view, about 550 pixels high with clear margins; no tile, no letters, no others, no glare, no words, no dust, no glow, no shadow or floor. Gentle upper-left light contained in the icon only.
+
+STATED T1 PASS: one hourglass only.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,3,249), max channel drift 29, no measured qualifying exterior patch.
+STATED T3 PASS: two straight side posts, two curved caps and two silver-gray bulbs carrying connected gold sand, now without background magenta tint. MEASURED representative upper-bulb sample at (620,365) RGB (113,108,104).
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: upright frontal form, columns vertical.
+MEASURED T6 PASS: 955 px long, 139 px minimum margin.
+STATED t1 was faulted for magenta visible in the glass. t2 changed the prompt to depict fully painted neutral glass with bare key only around it; preferred maker take, not approval.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1235,
+  "height": 1274,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "ground_median": [
+    252.0,
+    3.0,
+    249.0
+  ],
+  "spread": 29.0,
+  "patches": [],
+  "parts": [
+    [
+      233,
+      139,
+      760,
+      955,
+      523129
+    ]
+  ],
+  "boxes": [
+    [
+      233,
+      139,
+      993,
+      1094
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    139
+  ],
+  "longs": [
+    955
+  ],
+  "heights": [
+    955
+  ]
+}

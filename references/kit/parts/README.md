@@ -118,3 +118,101 @@ Held out of this landing: slot R1.14 take 3 and the Pause box R3.2h take 2 (each
 Counts, revision 4: the 86 revision 2 pieces as in revision 2 (passed 41, fault 31, not judged 14), plus 13 redraw pieces of revision 3 and 28 of revision 4, all not judged. Root's count, not an approval.
 
 A status is not an approval. Only Brandon approves a look.
+
+## Revision 5: the third redraw landing (`redraw/`)
+
+Prepared by painter_ab (PAB-REDRAW-9 and -10) for root. Priority 3, the icons and the pieces read blind with no join seen. It holds 61 fixed pieces from the 35 ledger rows (r6/kit/redraw/LEDGER-P3-ICONS.tsv, sha256 d5ae61b4cf52e96d24784b68e3474893af374db2dbabdbb144c4c7a2285fe443) that read "no measured fault, fixed piece, waits for landing 3", and 22 pieces with a run that were read blind in JR5 or JR6 with no join seen (r6/kit/redraw/ledger_in/JR5-JR6-cards-sizes.tsv, sha256 a7324adb04d9c562a11c89b8f19a169286e6fd5f11281e9b45ad65aa28695a78). They land beside the revision 2 parts under `references/kit/parts/redraw/` and replace nothing (pick 189). Revision 4's rows stand as written.
+
+Pass 6 (PAB-REDRAW-14) adds button.danger R3.1 take 3; pass 7 (PAB-REDRAW-15, pick 244) adds bar.xp.track R3.21c take 2 (the native 2056 x 52 cut, one-direction repeat, its fault named), bar.bestlord.track R3.27 take 2 and bar.groove.track R3.23 take 2, the cuts the seats read in JR9. Every piece is `not judged` except header.bar R2.8c t3 and button.second2 R2.4c t1, which are `fault` with the reading written on them (Project Planner, answer 10); none is `passed`. slider.track R3.9 t1 is `not judged` and its words begin "HELD": held until JR10 is scored (root, PAB-REDRAW-14). Under pick 241 a not judged row names every fault its piece carries. Beside these: A fixed piece carries "a fixed piece, no run to read"; a piece with a run carries "cap join: read by eye, not by dE" and "read blind at <its card sizes>: no join seen (three seats; a reading, not an approval)". Each ends with "painted on Project Planner's redraw order of Nov 30; not approved by Brandon". A blind reading with no join seen is a reading, not a pass.
+
+File names are the cutter's piece names (pick 67; working names, pick 230). The four JR5 pieces have names given by painter_ab, for root to confirm.
+
+Held out of this landing (root, PAB-REDRAW-10 to -14): bar.boss.track R3.22 (a join shows in JR8); button.disabled R3.3 t2 (a join shows on all four JR9 cards; the cutter tries another lay for JR10); plaque.land R3.18 (not until the cutter has measured takes 3 and 4 against Project Planner's F2 band); plate.row and frame.page (provisional); card.frame.evolved R1.4c t4; the rim and face layers of the wells; RI.8's other takes; the HUD heights recut. Each is listed with its reason in LANDING-R3-REPORT.md.
+
+| file | take | slices | status |
+|---|---|---|---|
+| `redraw/pips.diamond.filled.png` | R2.12 take 1 | none: a fixed piece | not judged |
+| `redraw/pips.diamond.empty.png` | R2.12 take 1 | none: a fixed piece | not judged |
+| `redraw/toggle.track.on.png` | R3.8 take 3 | none: a fixed piece | not judged |
+| `redraw/knob.round.knob.png` | R3.8 take 3 | none: a fixed piece | not judged |
+| `redraw/node.current.node.png` | R3.10 take 1 | none: a fixed piece | not judged |
+| `redraw/path.dash.travelled.png` | R3.12 take 3 | none: a fixed piece | not judged |
+| `redraw/banner.red.banner.png` | R3.13 take 1 | none: a fixed piece | not judged |
+| `redraw/ring.medallion.ring.png` | R3.20 take 2 | none: a fixed piece | not judged |
+| `redraw/bar.boss.twin.pin.png` | R3.26 take 1 | none: a fixed piece | not judged |
+| `redraw/marker.chest.plate.png` | R3.30 take 1 | none: a fixed piece | not judged |
+| `redraw/seal.collar.collar.png` | R3.31 take 3 | none: a fixed piece | not judged |
+| `redraw/panel.parchment.ornament.corner.png` | R3.33 take 1 | none: a fixed piece | not judged |
+| `redraw/pips.dot.filled.png` | R3.34 take 2 | none: a fixed piece | not judged |
+| `redraw/pips.dot.empty.png` | R3.34 take 2 | none: a fixed piece | not judged |
+| `redraw/medallion.element.medallion.png` | R3.34 take 2 | none: a fixed piece | not judged |
+| `redraw/mark.chevron.mark.png` | R3.35 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.padlock.png` | RI.1 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.laurel_padlock.png` | RI.2 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.tick.png` | RI.3 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.coin_stack.png` | RI.4 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.hourglass.png` | RI.5 take 2 | none: a fixed piece | not judged |
+| `redraw/icon.skull.large.png` | RI.6 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.level_star.png` | RI.7 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.single.card_pair.png` | RI.9 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.single.winged_heart.png` | RI.9g take 1 | none: a fixed piece | not judged |
+| `redraw/icon.single.chest.png` | RI.9g take 1 | none: a fixed piece | not judged |
+| `redraw/icon.reroll.png` | RI.10 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.hold.png` | RI.10 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.banish.png` | RI.10 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.skip.png` | RI.10 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.horse.black.png` | RI.11 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.horse.gold.png` | RI.11 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.horseshoe.png` | RI.12 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.book.png` | RI.13 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.menu.castle.png` | RI.14 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.menu.crossed_swords.png` | RI.14 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.gear.png` | RI.15 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.pause.png` | RI.16 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.back.png` | RI.17 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.turn.png` | RI.18 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.stepper.png` | RI.19 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.warning.png` | RI.20 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.controller_lost.png` | RI.21 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.portcullis.png` | RI.23 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.bell.png` | RI.24a take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.painting.png` | RI.24a take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.flag.png` | RI.24a take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.controller.png` | RI.24b take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.book.png` | RI.24b take 1 | none: a fixed piece | not judged |
+| `redraw/icon.settings_tile.letter.png` | RI.24bg take 1 | none: a fixed piece | not judged |
+| `redraw/icon.land_badge.tower.png` | RI.27 take 1 | none: a fixed piece | not judged |
+| `redraw/icon.land_badge.flame.png` | RI.27 take 1 | none: a fixed piece | not judged |
+| `redraw/plate.lesson.frame.png` | RA7a take 4 | L 30 T 29 R 30 B 30 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/banner.save.plate.png` | RT11 take 2 | left 30 right 30 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/bar.health.track.track.png` | RT2 take 3 | left 83 right 83 paint px (hud_recut/MEASURED.json new_caps) | not judged |
+| `redraw/plate.note.plate.png` | RT12 take 4 | left 28 right 20 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/tag.new.tag.png` | R3.28 take 2 | paint run of 240x87 px: T 44-196 of 240 (caps 44/44); B 44-196 of 240 (caps 44/44) | not judged |
+| `redraw/field.text.field.png` | R3.19 take 3 | paint run of 969x154 px: T 83-886 of 969 (caps 83/83); B 83-886 of 969 (caps 83/83); L 29-127 of 154 (caps 29/27); R 28-127 of 154 (caps 28/27) | not judged |
+| `redraw/banner.danger.plate.png` | R3.14 take 2 | paint run of 715x153 px: T 77-638 of 715 (caps 77/77); B 270-638 of 715 (caps 270/77) | not judged |
+| `redraw/section.strip.gold.strip.png` | R3.6 take 3 | paint run of 864x108 px: T 108-756 of 864 (caps 108/108); B 108-756 of 864 (caps 108/108) | not judged |
+| `redraw/button.iconbox.box.png` | R3.2 take 3 | paint run of 192x192 px: T 36-156 of 192 (caps 36/36); B 36-156 of 192 (caps 36/36); L 36-156 of 192 (caps 36/36); R 36-156 of 192 (caps 36/36) | not judged |
+| `redraw/bar.escape.track.track.png` | R3.24 take 2 | paint run of 698x44 px: T 60-638 of 698 (caps 60/60); B 60-638 of 698 (caps 60/60) | not judged |
+| `redraw/scroll.thumb.png` | R3.17 take 2 | paint run, read on the cutter's rotated diagnostic (36x127, the piece turned on its side): T 17-112 of 127 (caps 17/15); B 17-110 of 127 (caps 17/17) | not judged |
+| `redraw/button.iconbox.pause.png` | R3.2h take 2 | L 53 T 53 R 53 B 53 paint px (hud_recut/MEASURED.json new_caps) | not judged |
+| `redraw/pill.dark.riveted.png` | R1.10c take 1 | left 94 right 355 paint px (MEASURED.json paint_caps) | not judged |
+| `redraw/panel.gold.panel.png` | R3.7 take 3 | paint run of 549x717 px: T 46-503 of 549 (caps 46/46); B 46-503 of 549 (caps 46/46); L 46-671 of 717 (caps 46/46); R 46-671 of 717 (caps 46/46) | not judged |
+| `redraw/icon.stat.sword.png` | RI.8a take 2 | none: a fixed piece | not judged |
+| `redraw/icon.stat.shield.png` | RI.8a take 2 | none: a fixed piece | not judged |
+| `redraw/icon.stat.leaf_drop.png` | RI.8a take 2 | none: a fixed piece | not judged |
+| `redraw/icon.stat.crossed_swords.png` | RI.8a take 2 | none: a fixed piece | not judged |
+| `redraw/plate.name.mount.png` | RT5b take 2 | left 56 right 57 paint px (CUT FACTS.json paint_caps) | not judged |
+| `redraw/well.art.normal.png` | RA4n take 1 | none: laid whole, 564x540, no slices, no mirror | not judged |
+| `redraw/well.art.chosen.png` | RA4c take 1 | none: laid whole, 564x540, no slices, no mirror | not judged |
+| `redraw/well.art.locked.png` | RA4l take 1 | none: laid whole, 564x540, no slices, no mirror | not judged |
+| `redraw/header.bar.bar.png` | R2.8c take 3 | left 54 right 54 paint px (CUT FACTS.json paint_caps) | fault |
+| `redraw/button.second2.plate.png` | R2.4c take 1 | left 107 right 107 paint px (CUT FACTS.json paint_caps) | fault |
+| `redraw/slider.track.track.png` | R3.9 take 1 | paint run of 262x20 px: T 23-239 of 262 (caps 23/23); B 22-239 of 262 (caps 22/23) | not judged (HELD) |
+| `redraw/plate.level.plate_h145.png` | RT1 take 2 | left 88 right 88 paint px (hud_recut/MEASURED.json new_caps) | not judged |
+| `redraw/pill.dark.plain_h160.png` | RT3 take 1 | left 98 right 367 paint px (hud_recut/MEASURED.json new_caps) | not judged |
+| `redraw/bar.xp.track.track.webp` | R3.21c take 2 | caps left 72 right 72 paint px; repeated tile X[189,1190) of 2056, original direction only (CUT FACTS.json) | not judged |
+| `redraw/bar.bestlord.track.track.png` | R3.27 take 2 | caps left 66 right 51 paint px (CUT FACTS.json paint_caps); run X[66,2025) | not judged |
+| `redraw/bar.groove.track.track.png` | R3.23 take 2 | caps left 30 right 30 paint px (CUT FACTS.json paint_caps) | not judged |
+| `redraw/button.danger.plate.png` | R3.1 take 3 | paint run of 676x204 px: T 103-573 of 676 (caps 103/103); B 103-573 of 676 (caps 103/103) | not judged |
+
+A status is not an approval. Only Brandon approves a look.

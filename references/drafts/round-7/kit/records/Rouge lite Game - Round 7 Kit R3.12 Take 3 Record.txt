@@ -1,0 +1,14 @@
+LDA-REDRAW-2  R3.12 path.dash.travelled (one dash)  take 3        look_developer_a
+Clock (MT, read): call sent 01:13:11; returned, read 01:13:44; record written 01:13:55.
+Failed calls: 0. Calls used on R3.12: 3 of 4. Method changed: an edit of take 2 (ends pulled in to ~740 px at ~303 tall).
+Generator: generate_image, model omitted, aspect 16:9, background opaque. Returned: 1774x887.
+Handed in: image 1 = take 2 raw (sha 548fd4c5...), image 2 = hand/path.dash_x4_lanczos.png (sha 8fabd7a3...).
+Raw: "Rouge lite Game - Round 7 Kit R3.12 Take 3 Raw - 1774x887.png" 1,250,043 B
+     sha256 cd849ed8b2113a513b21ac8319fdde9ea7c4add4d5fceb1df163a885429e9cd6
+Words: prompt.txt (exact). Read: read_fx.py v2 -> read/R3.12_t3.json; one-off code as take 1.
+
+T1: PASS. T2: PASS (MEASURED): median (251,6,250); p99 2, p999 9, max 32; no patches.
+T3: PASS (MEASURED): 765x301, length/height 2.54; paint 2.45 (+3.7%), order's pt 2.57 (-1%). (t1 3.37, t2 3.02; cutter on t1: 860x253, 3.399, lands 27x8.)
+   Outline 18 left, 19/19 top/bottom = 0.063. Inner (251.7,239.5,187.6); crop cores (253,237-241,196-201).
+T4: not judged. T5: PASS, axis -0.016 deg. T6: PASS, 28.3x / 27.4x (>= 500 long: pass). Edges 504/505/293/293: PASS.
+PROPOSAL: name t3 for R3.12.

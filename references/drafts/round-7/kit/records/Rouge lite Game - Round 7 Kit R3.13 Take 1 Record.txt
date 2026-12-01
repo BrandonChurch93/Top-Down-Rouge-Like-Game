@@ -1,0 +1,22 @@
+LDA-REDRAW-2  R3.13 banner.red (the hanging banner, no word)  take 1        look_developer_a
+Clock (MT, read): call sent 01:15:40; returned, read 01:16:14; record written 01:17:02.
+Failed calls: 0. Calls used on R3.13: 1 of 4.
+Generator: generate_image, model omitted, aspect 16:9, background opaque, key green (pick 194: red cloth). Asked: ~1700 px tip to tip. Returned: 1881x836.
+Handed in (both show the same thing): crops_p3/banner.red.webp 534x161 sha256 4a49ae3fb6f0219cc0933289c9fd2ad0aebd033fdc7ac2b68386554734a67742
+           hand/banner.red_x2_lanczos.png 1068x322 sha256 af0b75c9e62b6b5388d796a19821d92a295dc6c92117b2ef0ea7bc4494164c51
+Raw: "Rouge lite Game - Round 7 Kit R3.13 Take 1 Raw - 1881x836.png" 1,670,795 B
+     sha256 6211addc5874ce28016e84132b3dba27b6144174bf85352330be8381a493b816
+Words: prompt.txt (exact). Read: read_fx.py v2 plain -> read/R3.13_t1.json; shares by one-off column runs on crop and take.
+
+T1: PASS (by eye at 200%): banner only; no VICTORY, no letters.
+T2: PASS (MEASURED): median (4,249,7); p99 4, p999 7, max 16; no patches.
+T3 (MEASURED, same column-run rule on crop and take):
+   whole w/h: take 1773/498 = 3.56; order 714x198 = 3.61 (-1.5%): PASS against the order. Crop reads about 497/124 = 4.0: the crop and the order's figure differ (UNKNOWN which is the truer; written for the cutter).
+   cloth (with side trims) width/whole width: take 1152/1773 = 0.65, crop about 323/497 = 0.65: PASS.
+   point drop/side drop (from the cloth top): take about 497/421 = 1.18, crop about 123/105 = 1.17: PASS.
+   star width/cloth width: take 370/1152 = 0.32, crop 102/323 = 0.32: PASS. Twelve rays, long and short alternating: by eye, as the crop.
+   spearheads with ringed collars at both ends, gold side and lower trims, woven diamond pattern: by eye, as the crop.
+T4: not judged. T5: PASS: top line of the cloth y 173-176 across x 364-1516 (MEASURED, 3 px over 1152 = 0.15 deg).
+T6: PASS (MEASURED): 1773x498 = 2.48x / 2.52x of 714x198 (row asks >= 1200 wide: pass).
+Edges 54/54/164/174: PASS. Colour (MEASURED): piece mean (172.4,53.0,15.0); crop cloth samples (183,31,23) lit, (91,4,4) shade.
+PROPOSAL: name t1 for R3.13.

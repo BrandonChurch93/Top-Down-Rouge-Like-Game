@@ -1,0 +1,12 @@
+Paint a clean game interface kit piece: a blank name plate, on one flat solid pure magenta background (#FF00FF). A wide 3 to 1 picture.
+
+Three pictures are handed in, and each controls one thing only:
+- Image 1 is a LAYOUT GUIDE drawn in thin dark outlines on magenta. It controls the SHAPE, the PLACE and the SIZES, exactly: the plate fills the OUTER outline (a long strip with four 45 degree cut corners); the gold rim line is the very narrow band between the outer outline and the thin inner outline just inside it, and no wider anywhere; the two small circles are exactly where the two rivets sit and how large they are. The guide's dark outline strokes must NOT appear in the painting: paint over them completely. Nothing in the guide is a colour to keep except the flat magenta round the plate.
+- Image 2 is an earlier kit plate. It controls the LOOK only: the dark even near-black warm charcoal face, the gold, the bevel, and how thin its gold line is against its height. NOT its shape and NOT its corner size.
+- Image 3 is a coarse cut from the game of this name plate. It controls the FORM only (a long dark plate, thin gold rim, cut corners, a rivet inside each end). Do not paint its words, its two short gold rules, its frame or its background.
+
+The plate: a dark, EVEN face, one flat tone from end to end, no grain, streaks or texture. Its rim: ONE gold bevel LINE, HAIRLINE THIN, about one fortieth of the plate's height, exactly in the band of the guide. It is exactly as thin along the bottom, at the two short ends and on the four corner cuts as along the top: one tone and one thickness all the way round, no spot, nick, glint or change of shade. NO second line inside it and NO dark lip or dark edge beside it. Four cut corners. Two small DOMED gold rivets, ONE inside each end on the face at mid-height, each filling its circle in the guide, clear of the gold line, their gold the line's gold.
+
+EMPTY otherwise: no name, no words, no letters, no rules, no seal, no laurel, nothing else on the face.
+
+Flat straight front view: no perspective, no tilt, no curve, no depth of field. The magenta #FF00FF the same right out to all four edges, with nothing on it: no glow, no shadow, no outline, no gradient, no vignette, no sparkles, and no trace of the guide's lines.

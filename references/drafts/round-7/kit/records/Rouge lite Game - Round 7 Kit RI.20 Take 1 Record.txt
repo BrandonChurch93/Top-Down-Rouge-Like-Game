@@ -1,0 +1,35 @@
+RI.20 warning triangle, take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.20 Take 1 Raw - 1254x1254.png
+  sha256 a221bddc3fc4f3588cb888edb683f1864b4f6e7dafbf0ee0bb1e20a8f4a64259, 1,340,722 B, 1254x1254. The generator wrote it as RI.20_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: 1:1, the icon about 650 px on its long side. Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:05:26 MST 2026; after, Tue Dec 1 01:06:01 MST 2026. Calls on RI.20 so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: magenta (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.warning.webp (79x74) f2c205b100592954cc4750fa869474c92c754e2c7fe61644a3875ae4920ca27d
+  image 2: icon.warning_600_lanczos.png (600x562) 303deec9b033a5aac31b6d15b132094342cfbd87c0166a5d443650f39a5913af
+
+Words sent, exactly (1,069 characters):
+-----
+Image 1 is a cut from a painted game screen: a gold warning triangle icon. Image 2 is image 1 enlarged; both show the same thing. The dark background is not part of the icon: leave it out.
+
+Paint this icon again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: a polished gold triangle pointing up with rounded corners and a raised bevelled edge, and a dark brown exclamation mark (an upright tapering bar over a round dot) on its face, as image 1.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.20_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 188 px.
+  piece 1 (warning triangle): box x188-1064 y230-993, 876x763 px, long side 876.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (251, 3, 249); spread 8; p99.9 3; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. One gold triangle pointing up with rounded corners and a bevelled edge, and a dark exclamation mark (a bar over a dot), as the crop. The exclamation mark is a part of the icon as the crop shows it, not a letter added beside it (pick 193).
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 876 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.

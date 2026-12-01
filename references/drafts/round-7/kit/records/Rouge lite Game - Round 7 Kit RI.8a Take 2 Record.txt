@@ -1,0 +1,186 @@
+STATED RI.8a take 2; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:06:13 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:06:36 MST 2026
+STATED generate_image; default model (no override), opaque, 16:9 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 2032x774, 1451782 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+eb713da636847935dc35af512a8f009fe454b8b1ba9f280a3efcc0c808577145  Rouge lite Game - Round 7 Kit RI.8a Take 2 Raw - 2032x774.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+b210092ba880da99ff752eaebc429d454cdcc1e81d9466ff08d5209bf2afd8e7  icon.stat.webp
+f9467c9c49f338581cb176f98dee38169a6638ec99822aacc7d1b65c5b6b3e39  icon.stat-L600.png
+STATED Exact words sent:
+Four standalone icons cut from a painted game screen, using the exact designs in the two images (original crop and same crop enlarged). Repaint the upper-half icons 1, 3, 4 and 5, in that exact left-to-right order: one silver diagonal sword with gold hilt; silver frontal shield with three bands; one green diagonal leaf plus one small blue droplet at its lower right; and two UNEQUAL silver swords crossing over gold strokes. In the last icon the larger and longer sword points UP-RIGHT and extends well above the smaller shorter sword pointing UP-LEFT. Do not make a symmetrical X or equal weapons. Surround it only with the same small flat gold dashes shown in the crop, in offset horizontal tiers, attached to this one design visually: two long dashes behind the upper-left half, two short dashes left below them, and four small dashes on the right. No halos, gems, sparks or additional strokes. Do not paint the red heart or any other art, numbers, lines, tile or words. Request the same height around 330 px for each icon, with at least 120 px of flat bare key across each gap and 60 px from all edges. Keep one landscape line of four icons. Every empty pixel is opaque flat #FF00FF, no floor, cast shadow or glow.
+
+STATED T1 PASS: the requested four icons only (gold dashes intrinsic to crossed swords); no heart, tile or words. MEASURED bare x gaps 187/185/172 px under chroma-core mask; minimum outer clearance 128 px.
+MEASURED T2 PASS in sampled key: exterior median RGB (251,4,250), max channel drift 30, no measured qualifying patch.
+STATED T3 PASS: silver sword, silver shield, leaf and blue drop, and crossed swords with visibly taller up-right blade and 8 offset dashes. The leaf and drop touch but remain distinct objects.
+STATED T4 NOT READ: fixed icons; no run.
+STATED T5 PASS: frontal icons in native orientations, in one row.
+MEASURED T6 PASS using border-distance edge check at close threshold: chroma-core longs 313/305/299/352 px and heights 313/305/297/328 px; leaf plus drop is 300x299 px by supporting max-channel distance >28 from border median and retains 300 px width at thresholds 36, 48, 60, 80 and 100. No rounding. STATED height inequality is logged and not a test under pick 198; cutter keyed edge is separate.
+STATED t1 faulty symmetric crossed-sword shape and dash arrangement; t2 changes words to the requested asymmetry. t2 preferred, not approval.
+MEASURED separate frozen cutter contour for leaf/drop, reported by knight_builder_a: 299x297 px, 1 px under the 300 px long-side working floor. MEASURED maker edge read: 300 px long. These two contour reads disagree and both are retained. STATED root working pick 201, clock read 1:12:09 AM MT Dec 1: no edit or retake for this discrepancy; within 2% under the floor, log both, carry on. This is not Brandon's rule or approval.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 2032,
+  "height": 774,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    251.0,
+    4.0,
+    251.0
+  ],
+  "ground_median": [
+    251.0,
+    4.0,
+    250.0
+  ],
+  "spread": 30.0,
+  "patches": [],
+  "parts": [
+    [
+      129,
+      230,
+      313,
+      313,
+      30815
+    ],
+    [
+      629,
+      230,
+      267,
+      305,
+      59618
+    ],
+    [
+      1081,
+      229,
+      299,
+      297,
+      58542
+    ],
+    [
+      1552,
+      381,
+      50,
+      16,
+      771
+    ],
+    [
+      1557,
+      419,
+      61,
+      16,
+      928
+    ],
+    [
+      1561,
+      306,
+      167,
+      19,
+      2913
+    ],
+    [
+      1593,
+      215,
+      311,
+      328,
+      36965
+    ],
+    [
+      1595,
+      274,
+      176,
+      18,
+      2974
+    ],
+    [
+      1812,
+      401,
+      63,
+      17,
+      1023
+    ],
+    [
+      1813,
+      450,
+      53,
+      15,
+      742
+    ],
+    [
+      1829,
+      427,
+      61,
+      15,
+      880
+    ],
+    [
+      1839,
+      373,
+      60,
+      15,
+      846
+    ]
+  ],
+  "boxes": [
+    [
+      129,
+      230,
+      442,
+      543
+    ],
+    [
+      629,
+      230,
+      896,
+      535
+    ],
+    [
+      1081,
+      229,
+      1380,
+      526
+    ],
+    [
+      1552,
+      215,
+      1904,
+      543
+    ]
+  ],
+  "expected": 4,
+  "gap": [
+    187,
+    185,
+    172
+  ],
+  "clearance": [
+    129,
+    230,
+    229,
+    128
+  ],
+  "longs": [
+    313,
+    305,
+    299,
+    352
+  ],
+  "heights": [
+    313,
+    305,
+    297,
+    328
+  ]
+}
+Local box by max-channel distance from border median; half-open and native:
+28 [1080, 228, 300, 299, 59422]
+36 [1080, 229, 300, 298, 59309]
+48 [1080, 229, 300, 298, 59196]
+60 [1080, 229, 300, 298, 59111]
+80 [1080, 229, 300, 297, 58984]
+100 [1080, 229, 300, 297, 58855]

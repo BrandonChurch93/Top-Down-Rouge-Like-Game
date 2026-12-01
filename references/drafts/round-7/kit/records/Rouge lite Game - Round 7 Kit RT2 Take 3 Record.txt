@@ -1,0 +1,33 @@
+RT2, take 3 (generate_image 16:9 opaque over a code-drawn outline guide (pick 226), words RT2_t3.txt). painter_ab, job PAB-REDRAW-5 (REDRAW-BRIEF-P5.md). Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RT2 Take 3 Raw - 2172x724.png
+  sha256 d1104b6c0f69b3374a7769cc4996b77bc89b9381f82c45d47280c552e3605665, 1,218,274 B, RGB, 2172x724.
+  The generator wrote it as RT2_t3_raw.png. It was renamed by mv only.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9" (the tool has no 3:1 setting).
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec  1 03:43:26 MST 2026; after, Tue Dec  1 03:43:53 MST 2026. Calls on RT2 so far: 3 (limit 4, plus one after the cutter's read; pick 216).
+Handed in (MEASURED sha256; pick 219 asks for hud.strip.webp as the rim to match):
+  RT2_t3_guide.png (2172x724) 082607aa9590484bad271430ff5c420e41076b6269df4cb09eb324112cef7be1
+  Rouge lite Game - Round 7 Kit RT1 Take 2 Raw - 2172x724.png (2172x724) 282e066b6433f7deed0ce815240f60a2f535eee57867367200bc316e39b20ca6
+  hud.strip.webp (377x65) 968d3727da417db349a515e188b1907ce77e43ba6ca6288b01a90a0e45d432a9
+Key magenta.
+
+Words sent, exactly (1868 characters):
+-----
+A flat game interface piece on a plain flat magenta #FF00FF background: the empty track of a health bar, painted alone, front view, perfectly level.
+
+Image 1 is a LAYOUT GUIDE and controls ONLY the OUTLINE of the track: paint the bar exactly on that thin dark line, the same size and place, its outer edge on the line. The bar is 1700 px long and 230 px high; each end comes to a point at mid-height, and each pointed end is 138 px long, exactly as the guide's six corners show. The guide's thin line must not show in the painting, and its dark colour is not a colour to copy.
+Image 2 is a finished plate: it controls ONLY the rim's width, bevel and gold. Paint the rim that wide (about 35 px), with that bronze-gold bevel and that light. Take no shape from it.
+Image 3 is a game HUD strip: it controls ONLY the look of the pointed end and of the small rivet. Take nothing else from it: no red fill, no numbers, no words, no seal, no plate.
+
+The track: EMPTY. A bronze-gold BEVEL rim about 35 px wide runs all round the bar and follows both points, lit softly from the upper left: one even tone and one even thickness from end to end, the top rail and the bottom rail each the same along their whole length. Inside the rim, a dark EMPTY trough: near-black warm grey, one smooth even tone from end to end, no fill, no bands, no texture, no marks. ONE small domed gold rivet inside the right pointed tip, at mid-height, no wider than the rim (about 30 px across). No other rivet anywhere. Between the two points the bar is plain: no stud, nub, notch, nick, crack, scratch, speck, wear mark, ornament or change of shade on any rail or in the trough.
+
+Flat magenta #FF00FF background all round, one flat colour, nothing on it: no shadow, no glow, no floor, no sparkle. No text, letters, numbers or symbols anywhere. Straight level edges, no tilt, no curve, no perspective.
+-----
+
+Images: guide = OUTLINE only (line not to show, not a colour); RT1 t2 = rim width, bevel, gold only; hud.strip = look of point and rivet (said in the words)
+Guide RT2_t3_guide.png sha256 082607aa9590484bad271430ff5c420e41076b6269df4cb09eb324112cef7be1, 2172x724, #FF00FF, one closed 2 px outline (40,30,20), corners (236,362) (374,247) (1798,247) (1936,362) (1798,477) (374,477)
+MEASURED painted outline vs guide (dx,dy px): left tip (+3,0); top-left (-6,-1); top-right (+7,-1); right tip (-6,0); bottom-right (+6,+2); bottom-left (-6,+2)
+MEASURED piece 1692x234, LONG 7.23 heights; points 129 px left, 125 px right (0.55/0.53 of h; asked 0.6, 138)
+MEASURED rim incl outline top 31, bottom 34; rivet 35 px wide, 36 tall (rows 345-380, cols 1828-1862): about the rim's width, a little wider than the top rail
+By eye: guide line does not show; trough even; one rivet
+MEASURED T4 face 0.098, rims 0.571/0.663; T2 spread 10, 0 patches; edge 239; T6 4.27x of 55

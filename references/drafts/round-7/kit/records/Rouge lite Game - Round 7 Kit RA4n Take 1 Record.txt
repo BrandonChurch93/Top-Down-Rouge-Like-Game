@@ -1,0 +1,16 @@
+RA4n (well.art normal) Take 1
+Time: 2026-12-01 02:37 MST (TZ=America/Boise date)
+Model: default image-generation model (model unset), aspect_ratio=4:3, background=opaque [STATED]
+References handed in (3):
+1. RA4n_template_4to3.png (1448x1086 pixel-exact 4:3 geometry and radial-falloff template on flat #FF00FF magenta: 1060x820 tile, 48 px 45-deg corners, 14 px rim)
+2. well_normal_crop.png (top-left normal tile crop from well.art.webp)
+3. well.art.png (full well.art.webp crop)
+MEASURED on untouched RA4n_t1_raw.png (sha256 797ed3367b207c58dd2b7e6e801c92d51a849b9f158e0ec88ebb54193c912672, 1,320,848 B):
+- Canvas: 1448 x 1086 (4:3)
+- Piece: 1 piece, 0 debris, bbox [193,132,1254,953] = 1062 x 822 px (2x of 528x408), margins L/T/R/B = 193/132/193/132 (>= 40 px)
+- Corners: 44-46 px 45-deg cuts; straight spans 928 x 688 px
+- Edge straightness: top -0.0017 deg (1 px), bot 0.0000 deg (0 px), left 0.0000 deg (0 px), right 0.0000 deg (0 px)
+- T4 rails thirds dE: top 0.328, bot 0.307, left 0.365, right 0.300 (6-slice: 0.552 / 0.837 / 0.574 / 0.829 dE)
+- Face smooth light falloff: L_center 32.17 (RGB 103.9/67.2/44.2) -> L_mid 24.49 -> L_edge 17.31 (RGB 59.7/37.3/26.4), delta L = 14.86, hf_noise_L_std 0.314, LR sym MAD 0.444 L*, TB sym MAD 0.637 L*
+- T2 ground: median RGB [249,2,251], far inner max diff 4.0, 0 Note-1 patches >= 25 px > 48
+- Visual 200% check: completely empty warm brown face with clean symmetric soft fall of light, crisp thin bevelled bronze rim with clean mitered corners, zero glow, zero cast shadow, zero filigree/noise.

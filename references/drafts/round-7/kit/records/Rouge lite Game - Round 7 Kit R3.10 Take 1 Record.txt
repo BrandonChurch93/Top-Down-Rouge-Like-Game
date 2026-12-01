@@ -1,0 +1,21 @@
+LDA-REDRAW-2  R3.10 node.current (red wax seal alone, blank)  take 1        look_developer_a
+Clock (MT, read): call sent 01:04:22; returned, read 01:05:05; record written 01:05:58.
+Failed calls: 0. Calls used on R3.10: 1 of 4.
+Generator: generate_image, model omitted, aspect 1:1, background opaque. Asked: seal ~800 px, >=120 px border. Returned: 1254x1254.
+Handed in (both show the same thing): crops_p3/node.current.webp 143x139 sha256 b21570df75c8b8e77b626b8e72c3d110ba03a9cee05e95f05c3f4b6a78d88731
+           hand/node.current_x4_lanczos.png 572x556 sha256 5afc22e02db9e5fa8c8adba0025449f528ab598c623feaa4e2ed7e6bb04e85e2
+Raw: "Rouge lite Game - Round 7 Kit R3.10 Take 1 Raw - 1254x1254.png" 1,440,105 B
+     sha256 5daf92fa31ebb8683ff1e008a38dde340bf5812ec89c1e15a1300ebc646a58f3
+Words: prompt.txt (exact). Read: read5.py v2 round -> read/R3.10_t1.json; lobes and colour by one-off code (below).
+
+T1 blank: PASS (MEASURED by eye at 200%): seal only; no number, no tick, no glow, no rays.
+T2 ground: PASS (MEASURED): median (3,249,2); p99 2, p999 4, max 17 at the corner pixel (0,0); NOTE-1 patches: none.
+T3 shape (MEASURED): one piece 820x852; enclosing diameter 854; r min/max 383/427 (0.90).
+   Lobes by a 1-degree radius profile (proof: a 10-lobe test reads 10, a 12-lobe reads 12, a circle 0): take 10. Crop: 9 (x1) and 10 (x4), but the crop mask is broken by the glow and the number (UNKNOWN to the lobe; by eye about 10 to 12). PASS as read.
+   Raised scalloped rim, sunken field, inner ring: by eye, as in the crop.
+T4: not judged (fixed piece).
+T5: w/h 0.962 (MEASURED: 4% taller than wide). Written, not faulted; a round piece, upright by eye.
+T6: PASS (MEASURED): 854 = 4.67x of 183 (row asks >= 600 px: pass).
+Edges 209/225/189/213: PASS.
+Colour (MEASURED): take field (r < 0.55 R) (163.4,18.1,3.3), whole take (168.2,28.8,12.3); crop field with the number box left out (140.0,26.3,7.3). dE76 11.5: the take's red is brighter and purer than the crop's. Written as a fault of colour for the cutter's read at phone size; not a T1-T6 test (UNKNOWN whether the order holds it a fault).
+PROPOSAL: name t1 for R3.10. If the cutter faults the red, one call after its read (pick 186), an edit of t1 darkening the wax to the crop's.

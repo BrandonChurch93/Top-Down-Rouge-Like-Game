@@ -1,0 +1,53 @@
+{
+  "file": "r7/LDB_REDRAW_2/takes/RI.23_t1_raw.png",
+  "sha256": "9d9ae88a25b546248895f62d8aac80a69dae1fef74cf09c0b4c30960bb711756",
+  "image_size": [
+    1254,
+    1254
+  ],
+  "key": "magenta",
+  "ground_gt6px": {
+    "median_rgb": [
+      250.0,
+      2.0,
+      250.0
+    ],
+    "max_channel_diff": 31.0,
+    "p999_channel_diff": 9.0,
+    "per_channel_max_diff": [
+      14.0,
+      31.0,
+      15.0
+    ],
+    "px_gt12_from_median": 6,
+    "far_inner_max_diff": 5.0,
+    "note1_patches_ge25_gt48": 0,
+    "note1_patch_list": [],
+    "small_debris_px": 0
+  },
+  "num_pieces": 1,
+  "pieces": [
+    {
+      "bbox": [
+        192,
+        192,
+        1061,
+        1062
+      ],
+      "width": 870,
+      "height": 871,
+      "long_side": 871,
+      "short_side": 870,
+      "aspect": 0.9989,
+      "area_px": 753491,
+      "margins_px": {
+        "left": 192,
+        "top": 192,
+        "right": 192,
+        "bottom": 191
+      },
+      "min_margin_px": 191
+    }
+  ],
+  "gaps": []
+}

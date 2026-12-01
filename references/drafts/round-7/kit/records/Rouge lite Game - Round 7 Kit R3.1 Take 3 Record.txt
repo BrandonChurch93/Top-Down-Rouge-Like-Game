@@ -1,0 +1,34 @@
+R3.1 button.danger, take 3 (the one change of method: an edit of take 1). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R3.1 Take 3 Raw - 1671x941.png
+  sha256 f271d46bdb78ecb7285d99d8fd347d1d83684d05bd9d48f8b2cb910330785c25, 1,341,141 B, RGB, 1671x941.
+  The generator wrote it as R3.1_t3_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9", as an edit of one handed-in picture. Size asked: 16:9, the same as image 1; the plate about 1150 x 450 px. Returned (MEASURED): 1671x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:26:09 MST 2026; after, Tue Dec 1 01:26:36 MST 2026. Calls on R3.1 so far: 3 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: Rouge lite Game - Round 7 Kit R3.1 Take 1 Raw - 1672x941.png (1672x941) b47f2b6379b24f19e93c85c2ee8603cdeef3951b74bf4d63d5baa21ac86a5340
+Why: T6 and T4 failed twice the same way, so the method changed once. This is an edit of take 1, the better on T6.
+Raw size: the generator returned 1671x941, one px narrower than takes 1 and 2. My script first named the file 1672x941; I renamed it by mv to 1671x941. The sha256 is the same, f271d46b..., and the raw itself is unchanged.
+Because the sizes differ, the count of re-drawn px against take 1 was not read. By eye the plate was re-drawn: it is shorter and taller.
+Key green (pick 194).
+
+Words sent, exactly (1,035 characters):
+-----
+Image 1 is a picture of one blank red game interface button plate with a gold rim and a gold rivet at each end, on a flat pure green #00FF00 background. Edit image 1 and change only these things:
+
+1. Make the plate taller and shorter: about 450 px high (nearly half the picture's height) and about 1150 px wide, centred in the picture. Keep its look exactly: the same cut corners at 45 degrees, the same rim width in proportion, the same crimson face, and the same two small domed gold rivets, one near each end, centred in the height.
+
+2. Make the gold rim smooth and even: one even line of light of the same brightness along the whole top rim and the whole bottom rim, with no brighter or darker patches, flecks or ripples anywhere along them.
+
+Keep everything else as it is in image 1: the colours, the light from the upper left, and the flat pure green #00FF00 background with nothing on it (no shadow, no glow). Flat front view, straight level edges, no tilt, no perspective. No text, no letters, no numbers, no symbols, no icons.
+-----
+
+Readings (read_take.py; R3.1_t3_readings.json). 1 piece(s) found, 0 small islands (0 px); nearest edge 252 px (MEASURED).
+  piece 1 (one state): box x252-1419 y293-647, 1167x354 px; run face mean RGB [160.1, 2.5, 0.7].
+T1 blank: pass. By eye at 200%, there are no letters, numbers, symbols, icons or pictures.
+T2 ground: pass (pick 184). Median (3,248,5); spread 18; no joined patch of 25 px or more is over 48 off (MEASURED).
+T3 shape: pass by eye. Cut corners, a smooth gold rim, a crimson face, one gold rivet at each end at mid-height. End share by the centre-row profile: 0.452/0.619 against 0.5 (MEASURED); the right end reads a little past 0.5, for the cutter.
+T4 plain run (MEASURED, dE between thirds): face 1.407, top rim 0.794, bottom rim 0.955. All are under the 3.0 working line.
+T5 straight: pass; tilt at most 0.015 degrees (MEASURED).
+T6 size: pass. 354 px high against 204: 1.735 times; the nearest edge is 252 px (MEASURED).
+Bin: the better R3.1 take by my six tests, for the cutter's read. Calls on R3.1: 3. One is left for the cutter's read (pick 186).

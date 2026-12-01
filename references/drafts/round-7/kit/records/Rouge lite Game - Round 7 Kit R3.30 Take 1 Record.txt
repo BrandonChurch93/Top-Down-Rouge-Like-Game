@@ -1,0 +1,27 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R3.30 take 1.
+STATED method: First pointed-plate redraw; image 2 is the same image 1 enlarged by Lanczos to 600 px.
+STATED exact prompt:
+Images 1 and 2 show the same cut from a painted game screen; image 2 is only a Lanczos enlargement of image 1. Paint only the gold-rimmed charcoal HUD plate that holds the chest in the crop. Remove the chest completely and paint through its old location: solid dark charcoal face, even and blank, not air or a cutout. Copy the crop's compact horizontally right-pointing outline: straight left edge, modest chamfers on the two left corners, long level upper/lower edges, and two longer straight diagonals converging on one rightward point at midheight. One continuous dark bronze and pale warm gold bevel rim with the crop's narrow facet widths. The tiny pale facet at the tip stays a highlight in the metal rim, not a white symbol, gem or second piece. Face stays blank with no image, number or label. One large sprite about 820x520 px, plate at least 500 px high in a square picture with all edges uncut. Flat front-on view with soft upper-left metal lighting. Everything outside the plate is uniform opaque #FF00FF; no grassy backdrop, cast shadow, glow, lettering, or perspective.
+MEASURED pass-in 1: marker.chest.webp, 102x82; SHA-256 34396eed8de8bebca5ff6f4429aa42bd58c463669841bf0585aabd7bb3c9c9e7.
+MEASURED pass-in 2: marker.chest_lanczos.png, 600x482; SHA-256 30ebe30b108aca4c02750603ecd0d905299298ffae5360f6d691192c70fa572b.
+STATED generate_image default, opaque, schema aspect 1:1; ask: about 820x520 and ≥500 high. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 01:06:33 MST to 01:07:06 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1575x999; 1542132 B; SHA-256 f91bf0be3dde6908057a34497f6978bc4ca6a9a4cf3450d9d8ade6c16e803bf4.
+T1 STATED PASS solid charcoal face, blank at native 200%; no chest, letter, line, icon or picture.
+T2 MEASURED PASS zero qualifying patches, RGB median [251,2,251], spread [13,32,14].
+T3 STATED PASS exactly one continuous gold-rimmed pointed plate, two cut left corners, two diagonals meeting at right; thin outer dark lip, pale-gold point facet integral to rim. Rim approx 79–82 px at central rails (10.3–10.7% H).
+T4 STATED Not judged (fixed part, pick 193).
+T5 STATED PASS front-on; MEASURED level edges slopes −.099°/0°, vertical flipped silhouette IoU .992.
+T6 MEASURED PASS 1328x766, 8.511× the 90 px paint height, ≥500 px ask; margins ≥103 px. File 1575x999 despite 1:1 setting.
+STATED disposition: Prefer t1; no further maker call.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1575x999
+MEASURED foreground candidate 1 878246 px, bbox [144, 107, 1472, 873], size (1328, 766), margins 144,107,103,126
+MEASURED key >6 px: 673639 px; median [251.0, 2.0, 251.0], spread [13.0, 32.0, 14.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED fixed piece 1328x766; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.7705
+MEASURED vertical flipped silhouette IoU 0.9922
+MEASURED top segment angle -0.0987 deg, x=396..966, max residual 0.56 px
+MEASURED bottom segment angle +0.0000 deg, x=396..966, max residual 0.00 px

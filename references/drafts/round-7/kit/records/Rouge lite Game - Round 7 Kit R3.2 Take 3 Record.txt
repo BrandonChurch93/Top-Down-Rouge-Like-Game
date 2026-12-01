@@ -1,0 +1,35 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R3.2 take 3.
+STATED method: Targeted edit of t2 for cap reach, hold its clean rail profile and box geometry.
+STATED exact prompt:
+Image 1 is the existing painted steel icon box to EDIT IN PLACE. Alter only its four brass fasteners. Each fastener must be a small round brass dome on a thin dark mounting lip, all four the same. Reduce each diameter including the lip to only 44 pixels (about 4.8 percent of the existing 912 pixel box side). Place the four exact rivet centers at canvas coordinates (274,274), (980,274), (274,980), and (980,980). These centers are just inside the corner steel bevel and are more OUTWARD toward the nearest two outside edges than in the input; the whole rivet including outer lip has to fit within about 125 pixels of each nearest box edge, with the 164 px line entirely clear. Reliably move both lower rivets OUTWARD and DOWN toward the bottom edge, never inward. Each dome retains only a soft upper-left metal glint. Cover any exposed old rivet locations with the surrounding identical matte charcoal face; no residual shadows, circles or marks. Do not redraw the rest of this picture: lock the existing 1254-square canvas, box outer and inner silhouette, straight smooth steel rails and chamfers, flat blank charcoal face, and solid opaque #FF00FF. Keep exactly four fasteners, no arrow, text, marking, glow or extra element.
+MEASURED pass-in 1: R3.2-t2.png, 1254x1254; SHA-256 45ab891588e69b0272515c67a39232273f3025ad1d833e539de2351c34519a6a.
+STATED generate_image default, opaque, schema aspect 1:1; ask: in-place four rivets only; diameter about 44 px, centers 274/980 axes. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 01:24:31 MST to 01:25:12 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1254x1254; 1491344 B; SHA-256 e58740eb101a00eae164ab79b7ec9965fbeca0cf874c72e14098fbd3074cc18d.
+T1 STATED PASS blank at 200%; no arrow or other marks.
+T2 MEASURED PASS zero qualifying patches, RGB median [248,7,251], spread [13,32,13]. Ground not pixel-locked.
+T3 STATED PASS four round domed brass rivets, each 40–44 px including dark ring by 200% visual estimate. MEASURED cores inboard up to 16.89% (vs t2 19.63%); STATED visible full collars end by approx 17.6% on both axes. MEASURED 78–80 px chamfers. Same 912 px outer box, approximate dark steel bevel depth 73–76 px.
+T4 MEASURED PASS T/B/L/R .184/.097/.691/.822 dE, run local [164,748); face x/y .122/1.188. STATED no isolated marks on runs at native 200%.
+T5 STATED PASS orthographic; MEASURED four straight-edge inclinations ≈0°.
+T6 MEASURED PASS 912×912, bbox [171,171,1083,1083), 4.75× paint; 171 px margins on all sides.
+STATED disposition: Prefer t3; cutter corner allocation and joins UNKNOWN; no more maker calls.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1254x1254
+MEASURED foreground candidate 1 818488 px, bbox [171, 171, 1083, 1083], size (912, 912), margins 171,171,171,171
+MEASURED key >6 px: 733338 px; median [248.0, 7.0, 251.0], spread [13.0, 32.0, 13.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 912x912
+MEASURED horizontal flipped silhouette IoU 0.9998
+MEASURED vertical flipped silhouette IoU 0.9998
+MEASURED corner horizontal reaches T L/R, B L/R [[78, 79], [78, 79]]; vertical reaches L T/B, R T/B [[79, 79], [79, 80]]; 2 px tolerance
+MEASURED T CIE76 max 0.1843, piece-local cuts [164, 359, 553, 748], band depth [2,137), tilt +0.0000 deg
+MEASURED B CIE76 max 0.0973, piece-local cuts [164, 359, 553, 748], band depth [2,137), tilt +0.0000 deg
+MEASURED L CIE76 max 0.6905, piece-local cuts [164, 359, 553, 748], band depth [2,137), tilt +0.0000 deg
+MEASURED R CIE76 max 0.8220, piece-local cuts [164, 359, 553, 748], band depth [2,137), tilt +0.0000 deg
+MEASURED face x thirds CIE76 max 0.1220
+MEASURED face y thirds CIE76 max 1.1875
+MEASURED TL warm rivet core box [111, 117, 143, 151], inboard x/y 15.68%/16.56% (outer dark collar may extend farther)
+MEASURED TR warm rivet core box [768, 116, 799, 151], inboard x/y 15.79%/16.56% (outer dark collar may extend farther)
+MEASURED BL warm rivet core box [110, 758, 143, 792], inboard x/y 15.68%/16.89% (outer dark collar may extend farther)
+MEASURED BR warm rivet core box [769, 758, 800, 792], inboard x/y 15.68%/16.89% (outer dark collar may extend farther)

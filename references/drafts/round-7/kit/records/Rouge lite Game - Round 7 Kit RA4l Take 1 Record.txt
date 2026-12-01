@@ -1,0 +1,16 @@
+RA4l (well.art locked) Take 1 — in-place edit of RA4n Take 1
+Time: 2026-12-01 02:40 MST (TZ=America/Boise date)
+Model: default image-generation model (model unset), aspect_ratio=4:3, background=opaque [STATED]
+References handed in (2):
+1. RA4n_t1_raw.png (base tile edited in place)
+2. well_locked_crop.png (darker face tone reference from well.art.webp; padlock and dark silhouette omitted)
+MEASURED on untouched RA4l_t1_raw.png (sha256 9531e1bea3b02fb4d014ef1440dc36098b68c45074adb08451c51d0495a2594b, 1,341,224 B):
+- Canvas: 1448 x 1086 (4:3)
+- Piece: 1 piece, 0 debris, bbox [194,133,1254,953] = 1061 x 821 px (agrees with RA4n 1062x822 and RA4c 1061x820 within 1 px), margins L/T/R/B = 194/133/193/132 (>= 40 px)
+- Corners: 44-45 px 45-deg cuts; straight spans 927 x 687 px
+- Edge straightness: top/bot/left/right ALL 0.0000 deg (0 px span on all 4 sides)
+- T4 rails thirds dE: top 0.279, bot 0.445, left 0.350, right 0.426 (6-slice: 0.550 / 0.680 / 1.072 / 0.793 dE)
+- Rim agreement vs RA4n: top rim mean RGB [178.8, 147.8, 111.1] -> [178.1, 145.5, 106.2]
+- Darker smooth face: L_center 18.34 (RGB 66.1/37.7/24.5) -> L_mid 13.20 -> L_edge 7.63 (RGB 34.6/18.8/13.5), delta L 10.71 (-13.8 L* darker at center vs RA4n 32.17), hf_noise_L_std 0.303
+- T2 ground: median RGB [248,3,252], far inner max diff 3.0, 0 Note-1 patches >= 25 px > 48
+- Visual 200% check: completely empty darker warm-brown face with subtle smooth light falloff, zero padlock, zero dark silhouette, exact matching bronze rim to RA4n, zero glow.

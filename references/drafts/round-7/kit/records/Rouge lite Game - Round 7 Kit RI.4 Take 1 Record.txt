@@ -1,0 +1,70 @@
+STATED RI.4 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:01:00 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:01:28 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1536x1024, 1304236 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+f57e530e7fee3229c2f0664c643a078aa707def20bf7b76a6850232196ba4add  Rouge lite Game - Round 7 Kit RI.4 Take 1 Raw - 1536x1024.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+6136afdae26e28616b96f6eed11185b15fdee9588fff552b95b4f731da560424  icon.coin_stack.webp
+88d41d766ceff7bf43326f5a796acc198dd6471a041ef6a9c5ddf31f9f4bf687  icon.coin_stack-L600.png
+STATED Exact words sent:
+One currency icon isolated on opaque flat #FF00FF. Images 1 and 2 show the same painted game-screen crop at original and enlarged size. Recreate one instance of the repeat in it (choose the upper complete instance): exactly two overlapping short stacks of warm gold coins, the lower stack in front-left, taller stack behind-right. Each stack has the crop's elliptical gold top and several narrow bronze-separated bright bands beneath; subtle simple embossed relief as seen in the crop, no writing or separate symbol. Use the same shallow coin-top view intrinsic to the glyph, with no added scene perspective, neither tilted nor rotated as a group. Make the icon about 580 pixels across. Show only this pair of stacks once, no other copies, no border, tile, price, number, letters, background object, shadow, sparkle or glow. Keep at least 60 pixels empty key all around; every exterior pixel is flat opaque magenta.
+
+STATED T1 PASS: one icon with two stacks, no other instance or lettering; faint stamped geometric coin relief is intrinsic.
+MEASURED T2 PASS in sampled key: exterior median RGB (251,4,250), max channel drift 33, no measured qualifying patch.
+STATED T3 PASS: short overlapping gold stacks, back right higher, elliptical tops and bronze-separated gold bands.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: no added overall tilt; elliptical tops match the crop convention.
+MEASURED T6 PASS: 647 px long, 276 px minimum edge margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1536,
+  "height": 1024,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    251.0,
+    4.0,
+    251.0
+  ],
+  "ground_median": [
+    251.0,
+    4.0,
+    250.0
+  ],
+  "spread": 33.0,
+  "patches": [],
+  "parts": [
+    [
+      442,
+      276,
+      647,
+      472,
+      229618
+    ]
+  ],
+  "boxes": [
+    [
+      442,
+      276,
+      1089,
+      748
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    276
+  ],
+  "longs": [
+    647
+  ],
+  "heights": [
+    472
+  ]
+}

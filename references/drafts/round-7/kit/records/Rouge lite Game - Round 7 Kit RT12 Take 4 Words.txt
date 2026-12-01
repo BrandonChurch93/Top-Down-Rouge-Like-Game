@@ -1,0 +1,12 @@
+Paint a clean game interface kit piece: a blank note plate, on one flat solid pure magenta background (#FF00FF). A wide 3 to 1 picture.
+
+Three pictures are handed in, and each controls one thing only:
+- Image 1 is a LAYOUT GUIDE drawn in thin dark outlines on magenta. It controls the SHAPE, the PLACE and the SIZES, exactly: the plate fills the OUTER outline (a long plate with four SMALL 45 degree cut corners); the gold rim line is the narrow band between the outer outline and the inner outline just inside it, and no wider anywhere. The guide's dark outline strokes must NOT appear in the painting: paint over them completely. Nothing in the guide is a colour to keep except the flat magenta round the plate.
+- Image 2 is an earlier kit plate. It controls the LOOK only: the dark even near-black warm charcoal face, the gold, the small bevel of the gold line. NOT its line width and NOT its corner size: both are too large there. Use the guide's.
+- Image 3 is a cut from the game of this note plate. It controls the FORM only (a dark plate, a thin gold bevel line, small cut corners). Do not paint its warning sign, its upright rule, its words or its background.
+
+The plate: a dark, EVEN face, one flat tone from end to end, no grain, streaks or texture. Its rim: ONE thin gold bevel LINE, exactly in the band of the guide, one tone and one thickness all the way round, following the four small cut corners: no spot, nick, glint or change of shade, no second line inside it. NO rivets.
+
+EMPTY: no warning sign, no upright rule, no words, no letters, nothing on the face.
+
+Flat straight front view: no perspective, no tilt, no curve, no depth of field. The magenta #FF00FF the same right out to all four edges, with nothing on it: no glow, no shadow, no outline, no gradient, no vignette, no sparkles, and no trace of the guide's lines.

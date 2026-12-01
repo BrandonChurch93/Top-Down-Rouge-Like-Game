@@ -1,0 +1,44 @@
+R3.27 bar.bestlord, Take 2 (the track alone, painted new over a code-drawn layout guide) - look_developer_a - LDA-REDRAW-11 picture 3
+Written Tue Dec 1, 2026, 05:42:32 MT (TZ=America/Boise date).
+
+Why [STATED, root]: take 1's top rail read 4.345 dE against the 3.0 gate at the cutter (sweep 3.859 to 5.002).
+Clock [MEASURED, TZ=America/Boise date +%H:%M:%S]: before the call 05:40:37 MST; after the picture was saved 05:40:59 MST.
+Calls: ONE (take 2 of R3.27). Failed calls: none. [MEASURED]
+Generator [STATED]: generate_image, model argument omitted (tool default; name UNKNOWN), aspect_ratio LEFT OUT (as ordered), background "opaque". Seed and version UNKNOWN.
+Size asked [STATED]: none set; the words ask to keep image 1's canvas. Size returned [MEASURED]: 2172 x 724 (= the guide).
+Raw [MEASURED]: "Rouge lite Game - Round 7 Kit R3.27 Take 2 Raw - 2172x724.png", 2172 x 724 RGB PNG, 1,184,513 B, sha256 e23a0f9d90f177f9ec9a9867d64d244fe6156f0dc958bd0ad6645324c1d627b8; renamed with mv only.
+
+Handed in, in this order [MEASURED shas]:
+ image 1 = R3.27_t2_guide.png, 2172 x 724, sha256 5871d24685133da08537a6f0f3a5332c6beb9b742188d11dc94fb12e593e999c (root's file; sha matches). Controls: LAYOUT ONLY.
+ image 2 = "Rouge lite Game - Round 7 Kit R3.27 Take 1 Raw - 1616x973.png", sha256 f4d7d23556d7035041227ae659806dfc00c9c22f8d12f0f90fd39b90f4c235fa. Controls: THE LOOK ONLY (this iron, these pointed ends, this dark groove), not its length, not the diamond, not its rivets or flecks.
+
+Full words sent [STATED; also prompt.txt]:
+-----
+Paint a clean game interface kit piece: one long thin progress TRACK alone, empty, on one flat solid pure magenta background (#FF00FF). Keep image 1's canvas exactly: the track level and alone, exactly where image 1 has it.
+
+Two pictures are handed in, and each controls one thing only:
+- Image 1 is a LAYOUT GUIDE drawn in thin dark outlines on flat magenta. LAYOUT ONLY: the track fills its OUTER outline exactly (a long thin bar with a pointed end at each side); the thin inner outline is the edge of the GROOVE, so the iron band is the strip between the two outlines, the SAME width along the top and the bottom and round both points. The guide's dark lines must NOT appear anywhere in the painting: paint over every one of them. Nothing in the guide is a colour to keep except the flat magenta round the track.
+- Image 2 is the same track painted earlier (the upper piece in it). It controls THE LOOK ONLY: this iron, these pointed ends, this dark groove. NOT its length or size, NOT the gold diamond below it, NOT its rivets and NOT its bronze flecks.
+
+The iron band: ONE width (exactly the guide's band) and ONE even tone from point to point, like machined iron. The top rail and the bottom rail MATCH each other: the same tone, the same width, the same bevel. Outer and inner edges DEAD STRAIGHT and PARALLEL from point to point, like a ruled line. NO rivet, stud, fleck, seam, wear patch, scratch or step of tone anywhere, and no bright hot spot travelling along the run: the light is the same at the left end, the middle and the right end.
+
+The groove: dark, EVEN and EMPTY from end to end, one flat deep charcoal. No diamond marker (it is its own piece), no fill, nothing in it.
+
+Never: a letter, number, symbol, heraldry or scratch that looks like writing; an icon; a pressed, disabled, locked or focused look; glow, rays, sparkles, dust; a cast shadow or floor outside the piece; tilt, curve, perspective, depth of field. Only the one track in the picture. The magenta #FF00FF the same right out to all four edges, with nothing on it, and no trace of the guide's lines.
+-----
+
+My readings [MEASURED; the readings that count are the cutter's]. Reader: read/track_guide_read.py (one-off, written for this guide; proof ok: a fill of the guide's polygons reads band 16 / 16, points 22 / 22, thirds 0.00, trace 0.0; a lighter right third plus the guide's strokes reads 12.99 top-rail thirds and trace 1.0). Guide: track x 48..2123, y 314..409; groove outline y 330..393; band 17 px including both strokes (its fill reads 16 on this reader); point band along the middle row 23 (fill reads 22).
+
+1. Box against the guide: take x 48..2123, y 314..408. Left 0, top 0, right 0, bottom 1 px inside. Both tips at the guide's tip (0 px).
+2. Band width at 0.25 / 0.5 / 0.75: top rail 17/17/17 (16-18 along the run); bottom rail 18/18/18 (18-18). Along the middle row at the points: left 25, right 24 px.
+ Edges along the straight run x 110..2060: top outer edge 0-1 px (29 one-px flips), top inner 17-18 (1 flip); bottom outer 1 px and inner 19 px from the guide's bottom, 0 flips. No step of 2 px or more.
+3. Guide stroke left (count): outer stroke 4171 of 8312 px show a dip (0.502). Cause seen: the painting's own 1 px dark outer edge (luma about 60 at y 315, the same along the bottom) lies on the guide's 2 px outer stroke, since the track's edge is at the guide's line (0-1 px). This is the generator's usual dark edge (lesson from RT12/RT5b/R1.12s); I flag it as a possible trace. Groove line: 3 of 4068 (0.0007) - NOT PROVED (the fail case also reads 0.002; the dip test cannot see a dark stroke against the dark groove).
+4. Rails in thirds (dE76, strip inset 3 px from the guide's lines, x 110..2060): top rail 0.23, bottom rail 0.43, groove 0.07. All under 3.0 (take 1's top rail: 4.345 at the cutter).
+5. Longest run with no structure (extra_reads.py, band strip mean more than 2.0 dE76 from the rail's median; proof ok): top rail 1922 of 1951 px (0.985; 2 structure px at x 2032-2033, max 2.04 dE); bottom rail 779 of 1951 (0.399; 54 structure px at x 110-148 (beside the left point), 240-249, 1029-1034 and 1797-1835, max 3.44 dE). Bottom rail L per 200 px from its median: -1.11 at the left end, otherwise -0.27 to +0.46; top rail -0.13 to +0.40. No travelling hot spot found by this read.
+6. Groove luma spread (y 334..389, x 110..2060): mean 30.11, std 2.61, p1-p99 16.0-32.7 (the low end is the shadow under the top edge), min-max 12.7-34.7, 0 px more than 25 from the median.
+7. Ground spread (every px 40 px or more outside the guide box, 1,193,072 px): mean RGB (250.53, 4.03, 249.58), std 0.63 / 0.80 / 0.63, largest channel deviation 38, p99 7, 2 px over 25.
+8. Half-alpha key pixels (extra_reads.py, proof ok): 93 of 37,440 ring px.
+9. By eye at full size (views only): no rivet, diamond, fleck, seam or fill seen; the band reads as bright steel-grey with a dark edge. I claim nothing beyond the numbers.
+
+Own checks [MEASURED, my judgement only]: box within 1 px; band 17-18 px against the guide's 17 (fill 16); straight; thirds under 3.0 on both rails and the groove; groove even and empty; ground flat. FLAG: outer-stroke trace 0.50 from the painting's dark edge on the guide's line; the cutter reads it. FLAG: the bottom rail's no-structure run is 40% of the length (breaks of 2.0-3.4 dE at four places). No check of mine fails outright.
+A count is not an approval; only Brandon approves a look. stamp.py not run; no candidate changed.

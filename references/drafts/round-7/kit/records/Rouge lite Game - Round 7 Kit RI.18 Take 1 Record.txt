@@ -1,0 +1,35 @@
+RI.18 turn arrow, take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.18 Take 1 Raw - 1254x1254.png
+  sha256 98b6ec48e207742739c3bc4985ccf7c0fedc3344c489bb2122f67353c50ab3c8, 1,361,858 B, 1254x1254. The generator wrote it as RI.18_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: 1:1, the icon about 650 px on its long side. Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:04:17 MST 2026; after, Tue Dec 1 01:04:53 MST 2026. Calls on RI.18 so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: magenta (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.turn.webp (126x136) 60ae34b5c1ac7262c88c45dd1dc059d54d19e54d997b993f6386a0afb08a9601
+  image 2: icon.turn_600_lanczos.png (556x600) fa21906305b844ac27813172f71c7d7cbc510d19224d9d1906b9fd9d73cdbdad
+
+Words sent, exactly (1,130 characters):
+-----
+Image 1 is a cut from a painted game screen: a gold turn arrow icon on a dark plate. Image 2 is image 1 enlarged; both show the same thing. The dark plate, its steel rim and corner studs are not part of the icon: leave them out.
+
+Paint this icon again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: a polished gold curved arrow: an open circle that turns around from the bottom and up the right side, ending at the top left in an arrow head pointing left, soft gold shading and a thin dark edge, as image 1.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.18_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 191 px.
+  piece 1 (turn arrow): box x275-977 y191-1022, 702x831 px, long side 831.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (251, 3, 249); spread 9; p99.9 3; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. One gold curved arrow: the head at the top left points left, and the arc runs round the right side to an open tail at the lower left, as the crop. No plate or studs.
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 831 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.

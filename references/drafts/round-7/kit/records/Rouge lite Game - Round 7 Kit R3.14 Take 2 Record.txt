@@ -1,0 +1,38 @@
+R3.14 banner.danger, take 2 (retake: the cutter's bottom-rail read 3.308). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R3.14 Take 2 Raw - 1672x941.png
+  sha256 6cce84d2e8b4cff0aeb306e4e165609d032e245c27f16381d1ab32c7d969d892, 1,468,001 B, RGB, 1672x941.
+  The generator wrote it as R3.14_t2_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9". Size asked: 16:9; a shorter strip. Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:27:34 MST 2026; after, Tue Dec 1 01:28:01 MST 2026. Calls on R3.14 so far: 2 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: banner.danger.webp (492x120) eeadcf62e1d2c270e93631a1acabb824750a67ca6179693bdf1d91dace73f9ed
+  image 2: banner.danger_600_lanczos.png (600x146) af884b9fac3c9a53e38780398afbb7c5720be710be6fb982b18e20f3e040e6c0
+Why: the cutter read the t1 bottom rail at 3.308 dE on its run; my own t1 read was 2.748. The words changed only to ask for an even frame and gold line along the top and bottom.
+Image 2 is image 1 enlarged by PIL Lanczos to 600 px wide.
+Key green (pick 194). No words, no rules. Calls on R3.14: 2.
+
+Words sent, exactly (2,232 characters):
+-----
+Image 1 is a cut from a painted game screen: a red danger banner plate from a dark fantasy game interface. Image 2 is image 1 enlarged; both show the same thing. The words and the two thin gold rules beside the lower word are type laid later: leave every word, letter and rule out. The plate you paint is blank.
+
+Paint this banner plate again as a clean game interface piece, in exactly the painted look of image 1: its shape, its cut corners, its frame, its rivets, its colours and its surface. The map behind it in image 1 is not part of it: leave it out.
+
+Layout: a wide 16:9 picture with one plate, centred. The plate is a short horizontal plate about 380 px high and about 1100 px wide. Leave bare background around it, at least 80 px to every edge of the picture. All four corners are whole and inside the picture.
+
+Shape: a rectangle with the four corners cut off at 45 degrees, an outer frame of dark rusted iron, a thin smooth gold inner bevel line inside the frame (the frame and the gold line are the same colour and light all along the top and all along the bottom, with no rust patch, bright fleck or darker part along the long sides; the bottom side is as even as the top), and a deep crimson red face inside it with a fine, even, subtle surface. One small round gold rivet in each of the four corners of the frame. The two ends hold the cut corners and the corner rivets; all end detail stays within a short zone at each end, no longer than about half the plate's height. The long middle between the ends is plain and even: the same rim, the same face, the same light from one end to the other, with no rivet, blotch, crack, stain, rust patch, bright scratch, glare, dent or change of shading anywhere in it, and the rim and face beside the ends look exactly like the middle.
+
+Background: one flat solid pure green colour #00FF00 everywhere outside the plate, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view like a scan: edges straight and level, square to the picture, no tilt, no curve, no perspective, no depth of field. Soft light from the upper left, as in image 1. No text, no letters, no numbers, no symbols, no icons, no pictures on the plate.
+-----
+
+Readings (read_take.py; R3.14_t2_readings.json). 1 piece(s) found, 0 small islands (0 px); nearest edge 92 px (MEASURED).
+  piece 1 (one state): box x92-1579 y313-631, 1487x318 px; run face mean RGB [107.6, 1.3, 0.8].
+T1 blank: pass. By eye there are no words, rules, letters or symbols.
+T2 ground: pass (pick 184). Median (4,248,5); spread 19; 0 patches (MEASURED).
+T3 shape: pass by eye. Cut corners, a gold frame, a thin gold inner line, a crimson face, four corner rivets. End share 0.588/1.006 against 0.5 (MEASURED); the corner rivets sit in the ends, for the cutter.
+T4 plain run (MEASURED, dE between thirds): face 0.445, top rim 0.586, bottom rim 0.463. All are under 3.0; the cutter's run is the judge.
+T5 straight: pass; tilt 0.0 degrees (MEASURED).
+T6 size: pass. 318 px high against 153: 2.078 times; the nearest edge is 92 px (MEASURED).
+Bin: the better R3.14 take by my tests, for the cutter's read.

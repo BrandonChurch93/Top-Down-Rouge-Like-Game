@@ -1,0 +1,16 @@
+RA4c (well.art chosen) Take 1 — in-place edit of RA4n Take 1
+Time: 2026-12-01 02:38 MST (TZ=America/Boise date)
+Model: default image-generation model (model unset), aspect_ratio=4:3, background=opaque [STATED]
+References handed in (2):
+1. RA4n_t1_raw.png (base tile edited in place)
+2. well_chosen_crop.png (bright gold rim colour reference from well.art.webp; glow and creature omitted)
+MEASURED on untouched RA4c_t1_raw.png (sha256 b860e8278a7d07d96bca054c91d44a3d45816da2d76f123cf285864f1b3da1f8, 1,322,625 B):
+- Canvas: 1448 x 1086 (4:3)
+- Piece: 1 piece, 0 debris, bbox [194,133,1254,952] = 1061 x 820 px (agrees with RA4n 1062x822 within 1-2 px), margins L/T/R/B = 194/133/193/133 (>= 40 px)
+- Corners: 43-45 px 45-deg cuts; straight spans 927 x 686 px
+- Edge straightness: top/bot/left/right ALL 0.0000 deg (0 px span on all 4 sides)
+- T4 rails thirds dE: top 0.489, bot 0.434, left 1.018, right 0.208 (6-slice: 0.670 / 0.954 / 1.305 / 0.613 dE)
+- Rim change vs RA4n: top rim mean RGB [178.8, 147.8, 111.1] -> [218.1, 203.1, 129.0] (bright gold line, zero glow)
+- Face agreement vs RA4n: inner face MAD 2.35 RGB (p95 5.0); smooth light falloff L_center 32.87 -> L_edge 18.46 (delta L 14.41, hf_noise_L_std 0.389)
+- T2 ground: median RGB [248,3,251], far inner max diff 6.0, 0 Note-1 patches >= 25 px > 48
+- Visual 200% check: crisp bright gold bevelled rim with zero outer glow or halo, identical smooth warm-brown face to RA4n.

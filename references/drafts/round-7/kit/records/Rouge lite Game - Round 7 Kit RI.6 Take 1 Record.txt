@@ -1,0 +1,70 @@
+STATED RI.6 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:03:39 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:04:11 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1023x1538, 1550862 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+27dde6a1870de65afe99b86304b83b6a28d792b84ae2915ec7dc2c44c6109554  Rouge lite Game - Round 7 Kit RI.6 Take 1 Raw - 1023x1538.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+7ff838c41fbd0d845b0207a8ca8cc59c113aed58052a4904379a3f59af833dd7  icon.skull.large.webp
+bd21d90821855bca009661c5493d653d55935273de2a1fd24a27bd94d0855a6a  icon.skull.large-L600.png
+STATED Exact words sent:
+One isolated front-facing warm golden skull UI icon matching image 1, a cut from a painted fantasy game screen; image 2 shows the same crop enlarged. Copy the shape of the rounded domed cranium, slight central seam, two dark symmetrical recessed eye sockets, small dark inverted-heart nasal opening, wide cheek wings, and single short row of visible upper teeth. No separate lower jaw, bones, gore, red, helmet, words, plate or frame. Keep the sober sculpted bronze-gold with a pale warm forehead and dark bronze in sculpted recesses, using soft paint rather than alternate style. Upright and centered, no perspective or tilt. Icon around 540 pixels high, 60 pixels of opaque flat #FF00FF on all sides. No cast shadow, rays, glow, sparkles, floor or backdrop.
+
+STATED T1 PASS: one gold skull only.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,3,250), max channel drift 32, no measured qualifying patch.
+STATED T3 PASS on required visible components: one domed skull, two dark sockets, one nasal aperture, one upper tooth row and no lower jaw. MEASURED eight painted tooth lobes distinguishable in raw; UNKNOWN exact individual tooth count at edges of source row because of source resolution.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: upright front view.
+MEASURED T6 PASS: 888 px long, 104 px minimum margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1023,
+  "height": 1538,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    252.0,
+    3.0,
+    251.0
+  ],
+  "ground_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "spread": 32.0,
+  "patches": [],
+  "parts": [
+    [
+      104,
+      279,
+      804,
+      888,
+      555767
+    ]
+  ],
+  "boxes": [
+    [
+      104,
+      279,
+      908,
+      1167
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    104
+  ],
+  "longs": [
+    888
+  ],
+  "heights": [
+    888
+  ]
+}

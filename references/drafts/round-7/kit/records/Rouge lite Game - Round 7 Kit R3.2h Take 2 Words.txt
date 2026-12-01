@@ -1,0 +1,15 @@
+A single game UI piece, painted flat and straight-on, on a flat pure magenta #FF00FF background.
+
+The piece: an EMPTY square box with its four corners cut off at 45 degrees. About 640 px across, centred, with at least 250 px of bare flat magenta on every side.
+
+The rim, most important: a bronze-gold bevel rim about 70 px wide, made like an extruded moulding: along each side it is EXACTLY THE SAME from one end to the other, as if the same strip were repeated. Each strip has the same bands across its width everywhere: a thin light outer edge, a mid gold slope, a darker inner edge. The light is FLAT along the length: no bright spot in the middle of a side, no darker ends, no streaks, no shine patches, no scratches. Every side the same tone and the same width. Smooth, polished, even.
+
+Corner cuts: each slanted cut about 93 px long, all four the same, the rim carried round them at the same width.
+
+EIGHT small round steel rivets on the rim, TWO at each corner, one at each end of the slanted cut, like image 1. Each about 18 px, silver-grey steel. None elsewhere.
+
+Face: dark near-black charcoal, flat, one even tone, no marks. EMPTY: no pause bars, no symbol, nothing on it.
+
+Image 1 is the game's crop of this box (do NOT paint its two cream bars); image 2 the same crop enlarged; images 3 and 4 the HUD strip of the same bronze-gold family.
+
+No tilt, no perspective, no curve. No glow, no rays, no sparkles, no dust, no cast or drop shadow, no depth of field. No letters, numbers, symbols, icons or words. Not pressed, disabled or focused. One flat magenta background out to every edge.

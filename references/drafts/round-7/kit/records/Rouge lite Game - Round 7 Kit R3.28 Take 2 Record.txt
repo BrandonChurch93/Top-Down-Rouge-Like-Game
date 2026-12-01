@@ -1,0 +1,18 @@
+LDA-REDRAW-3  R3.28 tag.new (the gold tag alone, blank)  take 2 (retake for T4, words changed)        look_developer_a
+Clock (MT, read): returned, renamed 01:28:28; record written 01:28:52.
+Failed calls: 0. Calls used on R3.28: 2 of 4.
+Generator: generate_image, aspect 16:9, background opaque, key magenta. Returned 1920x819.
+Handed in (same as t1, both show the same thing): crops_p3b/tag.new.webp sha256 a1ca7983...6fcf02749...; hand/tag.new_x5_lanczos.png sha256 85a589e2...cf6c3
+Raw: "Rouge lite Game - Round 7 Kit R3.28 Take 2 Raw - 1920x819.png" 1,230,395 B
+     sha256 a9399d2d9dd3f09efa6e1a5ee16ded1f809778c84f15f1e149b8c064fa57f4c3
+Changed words (prompt.txt exact): "MATTE EVEN RIM ... NO sparkles, NO star glints, NO bright hot spots", and the face "soft honey gold ... about RGB 214, 157, 40".
+Read: read_fx.py v2 plain (read/stdout.txt) + read/tag_read.py, the same as in t1 (read/tag_read.json). The proofs pass their pass cases and fail their fail cases. Paint width is a stand-in (209), as in t1.
+
+Piece (MEASURED): 1, at (396,198), 1127x409, w/h 2.76 (crop 2.40; under pick 183: ends 0.5 h each, run about 1.8 h).
+T1 blank: PASS: face luma 135.0, std 0.58, px dev > 25: 0; no word and no line leaving the tag, by eye.
+T2: PASS: note1 patches none, p999 9.
+T3 (MEASURED): notch 106 px = 0.26 h (crop about 0.25). End flat edges rows 107-303 on both sides. Rivets alike by eye. PASS.
+T4 (pick 185, 205 px ends left out = 0.5 h): top rim 0.29, face 0.10, bottom rim 0.17, face by the rims 0.23 / 0.35. PASS.
+T5: 0.000 deg on both edges (range 0 px): PASS. T6: 409 high = 4.70 x 87 (>= 1.5): PASS. Bare key 396/397/198/212: PASS.
+Colour (MEASURED): face (217.3,151.0,36.6); crop sample (214.2,157.3,38.3), much nearer than t1 (243,168,5). Written: the face and rim are flatter and more matte than the crop's polished sheen (face std 0.58).
+Better take: t2. Named t2.

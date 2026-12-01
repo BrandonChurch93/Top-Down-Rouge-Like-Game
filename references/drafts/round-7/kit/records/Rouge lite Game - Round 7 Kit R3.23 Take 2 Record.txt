@@ -1,0 +1,24 @@
+STATED R3.23 take 2, HBB-REDRAW-10. Project Planner proposals and root working picks, not a Brandon approval.
+STATED full generator words:
+PAINT OVER IMAGE 1 IN PLACE, one game UI track, and return its exact 2172 by 724 wide canvas. Image 1 is a flat geometry guide ONLY: paint right up to its outer contour (x=48 through 2123, y=299 through 424, 2076 by 126 pixels), do not move, resize, change its aspect or redraw shorter. Fill over all dark construction strokes: none should survive as ink. The outer tip on each end is 58 px long, each bevel band 24 px wide, following the two guided lengths with truly straight horizontal parallel rails. Image 2 is the painter's previous take, for antique gold-bronze bevel finish, dark recessed groove and tips only; do not copy its size or proportions. Image 3 is a game-screen crop, for the form only; ignore its blue fill and letters. Paint the long uninterrupted top and bottom rails in matched gold-bronze, each bevel facet exactly one color and width from left to right, with flat full-front lighting across facets only. Make the recessed track between them a dark smooth even empty groove, not a hole or a colored fill. Both pointed ends complete and clean. No mark along the entire 1960-pixel straight section: no fleck, scratch, nick, rivet, lip step, highlight patch, seam or texture changing along the rails. Perfect uniform opaque #FF00FF ground outside the track. No letters, numbers, icons, heraldry, glow, rays, dust, cast shadow, floor or perspective. Deliver one picture with this track alone.
+STATED generate_image default; opaque; aspect_ratio OMITTED, to follow guide canvas (2172×724 asked). UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 05:36:20 MST to 05:36:44 MST. STATED failed/no-picture calls: Zero.
+MEASURED returned 2172×724 PNG/RGB; 1181805 B; SHA-256 eb336c83668d8bfb124257db04639ad6c37dd0989f666e915bd02d4e5c4ad631.
+STATED picture pass-ins in exact order:
+1. R3.23_t2_guide.png: LAYOUT ONLY: outer footprint, points, groove contour and rail width, erase ink; MEASURED 2172×724, 7266 B, SHA-256 d0a3037cf0dca4352027df7e00a6cbf9ca9108346ccf018a54b3ce2c2c4331a4.
+2. Rouge lite Game - Round 7 Kit R3.23 Take 1 Raw - 1602x981.png: LOOK ONLY: gold-bronze bevel finish, dark groove, pointed ends, not length or canvas; MEASURED 1602×981, 1221549 B, SHA-256 086ec615c2dc8179d29403b6948a331acda1b7baa97c3824fca70a4c79f0a936.
+3. bar.groove.track.webp: FORM ONLY: ignore blue fill and words; MEASURED 363×43, 3704 B, SHA-256 6d92384cb7b3a31b2a9c75a5057f3dae4f3fd3811692efed660443c437bd9b8a.
+STATED maker disposition: Empty pointed gold-bronze track; no visible guide ink. Both maker runs clear 375 px at 30 high, but art falls +1/+3/0/-2 px off guide, and rail widths 26/27 instead of 24 px are faults against the exact guide. No second call authorized.
+UNKNOWN cutter reads, blind joins and approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED half-alpha raw pixels (0<alpha<255): 0; alpha-zero 0
+MEASURED art 2075x121; bbox inclusive [49, 302, 2123, 422]; raw minus guide L/T/R/B [1, 3, 0, -2]; key margins L/T/R/B [49, 302, 48, 301]
+MEASURED ground >6 px from art 1302817 px; RGB median [251.0, 5.0, 249.0], max channel deviation from median [14.0, 31.0, 12.0]
+MEASURED key >48 deviation: joined patches ≥25 px 0; largest 0 px
+MEASURED guide stroke diagnostic: 0/12360 exact #202020 at guide-ink coordinates; near (±5 all channels) 0; exact #202020 elsewhere 0. Color coincidences are not evidence of retained ink.
+MEASURED key pixels enclosed in track component 0
+MEASURED T band width Q1/mid/Q3 [26, 26, 26] native px; rail thirds 0.240 dE; structural interval [56,2019), edge span 1 px; longest baseline-matching run [76,1999) length 1923 native px / 476 sample px (30px-height); p90 depth deviation ≤3 dE per longitudinal cell, diagnostic only
+MEASURED B band width Q1/mid/Q3 [27, 27, 27] native px; rail thirds 0.317 dE; structural interval [56,2019), edge span 1 px; longest baseline-matching run [96,2007) length 1911 native px / 473 sample px (30px-height); p90 depth deviation ≤3 dE per longitudinal cell, diagnostic only
+MEASURED groove face central 34% height: RGB median [46.0, 38.0, 26.0], max channel deviation [5.0, 5.0, 4.0]; column p95/max dE about median [0.416, 1.202].
+MEASURED left tip band along horizontal probes at 40/50/60% height: [36, 35, 35] px; not perpendicular to tip slope.
+MEASURED right tip band along horizontal probes at 40/50/60% height: [35, 35, 36] px; not perpendicular to tip slope.

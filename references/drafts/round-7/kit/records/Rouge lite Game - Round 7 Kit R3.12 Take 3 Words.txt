@@ -1,0 +1,6 @@
+Image 1 is a painted game kit piece: one cream-white rounded dash with a soft dark outline, lying level on flat magenta #FF00FF. Image 2 is the cut from the game map it was painted from, enlarged four times; it shows the dashes of the path.
+
+Edit image 1. Change only this, and keep everything else exactly as it is (the height of the dash, its cream colour, its soft painting, its outline, its level position, the flat magenta background):
+Make the dash SHORTER. Pull both rounded ends in toward the middle so the whole dash is only about 740 pixels long while it stays about 303 pixels tall: its length becomes about two and a half times its height (now it is three times). The rounded ends stay half circles as tall as the dash; only the straight middle part gets shorter. The dash stays centred.
+
+The dash stays straight and level. The background stays one flat pure magenta #FF00FF out to all four edges, with no shadow, glow, gradient or marks. No letters, numbers or symbols.

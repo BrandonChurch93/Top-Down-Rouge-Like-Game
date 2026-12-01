@@ -1,0 +1,84 @@
+STATED RI.9 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:09:59 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:10:34 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1312x1199, 1639387 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+0adc36fbaaebe61b4625786ec83767c6d07d21ebe231811ef7e2a703ea34b003  Rouge lite Game - Round 7 Kit RI.9 Take 1 Raw - 1312x1199.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+6449f17a48fb702aeb5895e4eff06a3fdac768a4795b91b50291d11cbbe78b01  icon.single.webp
+b0bded266fcd9af77eb75d8af5e0ac1abf299ee10634218b58e665195f6a787a  icon.single-L600.png
+STATED Exact words sent:
+Image 1 is a cut from a painted fantasy game screen; image 2 is exactly the same cut enlarged. Make only the middle single-purchase icon, two overlapping small parchment-color cards rotated in their original positions within two curved gold arrows sweeping in opposite directions, with the simple small circular medallion relief on the front card. Keep the key open between the arrows and cards where separated. Copy the warm gold and parchment from the crop, not the heart or the chest or any dark UI. One isolated standalone icon about 550 pixels long, centered and upright in its native arrangement. No tile or separator, word, letter, number, floor, glow, shadow, or second icon. Opaque flat #FF00FF around all parts with 60 pixels or more clear to the outer image edges.
+
+STATED T1 PASS: the card pair emblem only, no heart, chest, frame or words.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,3,250), max channel drift 33, no measured qualifying patch.
+STATED T3 PASS: two parchment cards, one circular relief, two gold arcs with upper head at left and lower arc visibly tipped at both ends as in crop.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: front view, card rotations are intrinsic to the crop arrangement.
+MEASURED T6 PASS: 923 px long, 863 px tall, 154 px minimum margin.
+STATED No preceding failed call.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1312,
+  "height": 1199,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    252.0,
+    3.0,
+    251.0
+  ],
+  "ground_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "spread": 33.0,
+  "patches": [],
+  "parts": [
+    [
+      181,
+      154,
+      603,
+      406,
+      63759
+    ],
+    [
+      259,
+      602,
+      845,
+      415,
+      108771
+    ],
+    [
+      429,
+      259,
+      558,
+      589,
+      224041
+    ]
+  ],
+  "boxes": [
+    [
+      181,
+      154,
+      1104,
+      1017
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    154
+  ],
+  "longs": [
+    923
+  ],
+  "heights": [
+    863
+  ]
+}

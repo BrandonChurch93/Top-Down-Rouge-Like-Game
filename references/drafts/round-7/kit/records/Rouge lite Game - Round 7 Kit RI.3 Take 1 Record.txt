@@ -1,0 +1,70 @@
+STATED RI.3 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:00:13 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:00:48 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1266x1242, 1317041 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+0ab69860bf9f60e600c9b1271aa0cf7cf67821c4313a06af651ec0e9ab638173  Rouge lite Game - Round 7 Kit RI.3 Take 1 Raw - 1266x1242.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+cf909ed36419aaba3e5deea91e636ab95d3132ca39428b9e17efd0f9870a8c40  icon.tick.webp
+5ded0d2d6c4e85470b093dc23e22fc82bb33ea3b52ee94fac16138cdb1666fff  icon.tick-L600.png
+STATED Exact words sent:
+One isolated gold check mark as painted in image 1, a cut from a painted game screen; image 2 shows the same crop enlarged. Draw only the check: the short arm descends from upper left to a low corner and a longer arm rises from there to upper right; softly beveled gold edge around pale warm gold, narrow bronze side shading contained within the silhouette, squared softly rounded tips. Match the reference check's silhouette and directional angle as an upright glyph, without tilting the image. About 490 pixels across with at least 60 pixels empty all around. Do not draw the red wax seal, the numeral, grass, other art, lettering, square or tile. Flat opaque digital #FF00FF across all exterior pixels; no floor, cast shadow, glow, haze or dust.
+
+STATED T1 PASS: one gold tick, no seal, numeral or other art.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,3,250), max channel drift 29, no measured qualifying patch.
+STATED T3 PASS: single beveled gold mark with short left arm, low vertex, long upper-right arm.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: front view; diagonal arms are intrinsic.
+MEASURED T6 PASS: 803 px long, 225 px minimum edge margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1266,
+  "height": 1242,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "ground_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "spread": 29.0,
+  "patches": [],
+  "parts": [
+    [
+      231,
+      225,
+      803,
+      729,
+      174519
+    ]
+  ],
+  "boxes": [
+    [
+      231,
+      225,
+      1034,
+      954
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    225
+  ],
+  "longs": [
+    803
+  ],
+  "heights": [
+    729
+  ]
+}

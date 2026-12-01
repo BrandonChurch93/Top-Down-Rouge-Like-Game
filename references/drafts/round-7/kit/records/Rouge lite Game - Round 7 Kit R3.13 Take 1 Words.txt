@@ -1,0 +1,12 @@
+Images 1 and 2 show the same thing: image 1 is a cut from a painted fantasy game victory screen, and image 2 is the same cut enlarged two times. It shows a hanging banner under the word VICTORY. The word above and the dark panel and frames below are not part of it. Paint a clean game interface kit piece of that banner alone on one flat solid pure green background (#00FF00).
+
+Picture: a wide picture with the banner centred in it, about 1700 pixels wide from spear tip to spear tip, with a plain flat green border of at least 120 pixels on all sides.
+
+The banner, as in the cut:
+- Across the top, one straight horizontal gold spear pole running the full width, with a ringed collar and a pointed spearhead at each end, sticking out well beyond the cloth on both sides (the cloth is about two thirds of the pole's length, centred).
+- Hanging from the pole, a deep red cloth (about RGB 180, 30, 22 in the light, darker crimson in the folds) with a faint woven diamond pattern in the cloth, a little wider than it is tall.
+- A gold trim band down the left and right sides and along the lower edge; the lower edge is cut to a shallow point in the middle (a wide, flat V), the point reaching a little lower than the sides.
+- In the middle of the cloth, a gold twelve-point star (twelve sharp rays, the long and short rays alternating), about a third as wide as the cloth.
+Bevelled gold with light from the upper left, as in the cut.
+
+Flat straight front view like a scan: no perspective, no tilt, no curve, no depth of field, no wind. The background is one flat pure green #00FF00, exactly the same colour everywhere right out to all four edges of the picture, with nothing on it: no glow, no shadow, no gradient, no vignette, no sparkles. No words, letters or numbers anywhere; leave out VICTORY.

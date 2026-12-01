@@ -1,0 +1,17 @@
+LDA-REDRAW-3  R3.19 field.text  take 3 (method changed: an edit of t2, after the cutter's read of t2)        look_developer_a
+Clock (MT, read): call sent 01:29:07; returned, renamed 01:29:49; record written 01:30:10.
+Failed calls: 0. Calls used on R3.19: 3 of 4. Working pick (a), told to root at 01:27; root has not answered yet.
+Why: the cutter read t2 at B/L/R 5.616/3.143/4.181 dE on narrower structural spans (STATED by knight_builder_a) and found no join. That is the same test failing again, so per the take rule the method is changed once.
+Generator: generate_image edit, the only image given being the t2 raw (sha 407118a3...). Aspect 16:9, opaque. Returned 2166x726, the same size as t2.
+Raw: "Rouge lite Game - Round 7 Kit R3.19 Take 3 Raw - 2166x726.png" 1,331,764 B
+     sha256 241e81f857c5f2eafb47403e5021f252761f72e145d7909f0999f153298dd38a
+Words: prompt.txt (exact). The rim was made one even pale silver all the way round, the bronze flecks taken out, and a fine even brushed grain kept.
+Read: read12_v2.py -> read/stdout.txt; all proofs pass their pass cases and fail their fail cases.
+
+T1: PASS: face luma 37.9, std 2.31, max dev 7, px dev > 25: 0.
+T2: PASS: note1 patches none, p999 10.
+T3 (MEASURED): 1846x293, aspect 6.30 (paint 6.21); rim median 30.5 px = 0.10 h; notches 49-50 px = 0.17 h. Same layout as t2.
+T4 (corners 73 px out): top 0.78, bottom 0.39, LEFT 0.78, RIGHT 0.78, face 1.07, by the rims 0.78 / 1.47. All under 3.0, the ends as well (t2's ends read 9.0 / 6.3). PASS on my reader; the cutter's narrower spans judge.
+T5: PASS, 0.000 deg. T6: PASS, 1.91x / 1.88x. Bare key 160/160/216/216.
+FAULT WRITTEN (likeness, by eye + MEASURED): the bronze/rust flecks of the crop are gone. The rim is plain grey steel, top (198.9,196.8,196.3) and bottom (190.1,189.5,188.9), against the crop rim (206.9,189.2,175.9), which is warmer. It is plainer than the crop. Face (40.3,39.1,33.2).
+Better take: on the join, t3 (every rim and end even); on likeness, t2 (it has the flecks). I name t3 for the join check, with this fault written. One call is left, plus the pick-186 call only if the cutter finds a fault. Stopped here under the take rule.

@@ -1,0 +1,70 @@
+STATED RI.7 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:04:28 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:05:04 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1254x1254, 1279397 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+b0b8e755e30834f432649d0c57832fdcffbd0b9e5d4ae409612ba8dbedb31b04  Rouge lite Game - Round 7 Kit RI.7 Take 1 Raw - 1254x1254.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+be732204da28769fa49bf68f662289bc10b6ee1ab3ec6a86dd59275ad7759988  icon.level_star.webp
+9684dccfbe53989c65d8c73fb874743f8396a3cb5d8ef894c88a865f7be68f2f  icon.level_star-L600.png
+STATED Exact words sent:
+Paint only the single isolated four-point gold level star in image 1, a cut from a painted fantasy game screen. Image 2 is that exact same crop enlarged. One point in each cardinal direction, top and bottom slightly longer as in reference, curved inward edges, a raised tiny central ridge from which four simple subdued gold facets meet, pale warm gold upper left and deeper amber lower right. Keep the back and the entire outline upright, no rotated diamond, other points, sparkles or bevel outside the silhouette. No letters, tile, panel rim, scene, flames, extra star or drop shadow. Center it about 530 pixels long on a single opaque flat #FF00FF field and leave at least 60 pixels of clean key from each edge.
+
+STATED T1 PASS: one gold star; no panel or other art.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,3,250), max channel drift 31, no measured qualifying patch.
+STATED T3 PASS: four cardinal points, four concave bounds, four warm facets with a raised ridge.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: vertical axis and horizontal side points, front view.
+MEASURED T6 PASS: 850 px long, 202 px minimum margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1254,
+  "height": 1254,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    252.0,
+    4.0,
+    250.0
+  ],
+  "ground_median": [
+    252.0,
+    3.0,
+    250.0
+  ],
+  "spread": 31.0,
+  "patches": [],
+  "parts": [
+    [
+      263,
+      202,
+      726,
+      850,
+      219333
+    ]
+  ],
+  "boxes": [
+    [
+      263,
+      202,
+      989,
+      1052
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    202
+  ],
+  "longs": [
+    850
+  ],
+  "heights": [
+    850
+  ]
+}

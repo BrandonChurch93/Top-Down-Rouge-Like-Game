@@ -1,0 +1,123 @@
+{
+  "file": "r7/LDB_REDRAW_2/takes/R3.34_t2_raw.png",
+  "sha256": "212cb10881e1553d6b293895636ba6d5d6fe7c2811c4368d3a7a859539ff9e27",
+  "image_size": [
+    1254,
+    1254
+  ],
+  "key": "magenta",
+  "ground_gt6px": {
+    "median_rgb": [
+      252.0,
+      3.0,
+      250.0
+    ],
+    "max_channel_diff": 29.0,
+    "p999_channel_diff": 9.0,
+    "per_channel_max_diff": [
+      15.0,
+      29.0,
+      14.0
+    ],
+    "px_gt12_from_median": 5,
+    "far_inner_max_diff": 10.0,
+    "note1_patches_ge25_gt48": 0,
+    "note1_patch_list": [],
+    "small_debris_px": 0
+  },
+  "num_pieces": 3,
+  "pieces": [
+    {
+      "bbox": [
+        375,
+        122,
+        872,
+        629
+      ],
+      "width": 498,
+      "height": 508,
+      "long_side": 508,
+      "short_side": 498,
+      "aspect": 0.9803,
+      "area_px": 197740,
+      "margins_px": {
+        "left": 375,
+        "top": 122,
+        "right": 381,
+        "bottom": 624
+      },
+      "min_margin_px": 122
+    },
+    {
+      "bbox": [
+        188,
+        779,
+        489,
+        1089
+      ],
+      "width": 302,
+      "height": 311,
+      "long_side": 311,
+      "short_side": 302,
+      "aspect": 0.9711,
+      "area_px": 73519,
+      "margins_px": {
+        "left": 188,
+        "top": 779,
+        "right": 764,
+        "bottom": 164
+      },
+      "min_margin_px": 164
+    },
+    {
+      "bbox": [
+        761,
+        779,
+        1063,
+        1089
+      ],
+      "width": 303,
+      "height": 311,
+      "long_side": 311,
+      "short_side": 303,
+      "aspect": 0.9743,
+      "area_px": 73724,
+      "margins_px": {
+        "left": 761,
+        "top": 779,
+        "right": 190,
+        "bottom": 164
+      },
+      "min_margin_px": 164
+    }
+  ],
+  "gaps": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "horiz_gap_px": -115,
+      "vert_gap_px": 149,
+      "clear_gap_px": 149
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "horiz_gap_px": -112,
+      "vert_gap_px": 149,
+      "clear_gap_px": 149
+    },
+    {
+      "pair": [
+        1,
+        2
+      ],
+      "horiz_gap_px": 271,
+      "vert_gap_px": -311,
+      "clear_gap_px": 271
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+STATED RI.1 take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 00:57:23 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 00:57:57 MST 2026
+STATED generate_image; default model (no override), opaque, 1:1 aspect requested, magenta key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 1122x1402, 1583600 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+e3f49fb725509bd8d9e87d3f5c715e0f49f634403129627c3ef38ce477aff460  Rouge lite Game - Round 7 Kit RI.1 Take 1 Raw - 1122x1402.png
+97567fad21a28ed3382414693b449f4701d70fc812a63083ae05cd2ac77f231f  icon_read.py
+ae6433e3f3aec43cec9da66388c94b0d7bbe14fc570f5a626c15376d2778aa69  icon.padlock.webp
+27831e0786b9a9ec8cb3e7186437a7ae6a3cb7585cd858f942ae1f26481a9818  icon.padlock-L600.png
+STATED Exact words sent:
+Paint one single isolated upright front-view padlock icon, the exact look of image 1, a cut from a painted fantasy game screen. Image 2 is the same cut enlarged, not a second style. Extract only the chunky padlock: smooth pale silver rounded U shackle, compact gray softly cracked stone/metal face, short clipped corners, bronze thin beveled trim, four small brass domed rivets exactly one in each body corner, and one centered classic silhouette keyhole with a circular head above its narrow stem. Keep actual holes (shackle opening and keyhole) bare key. Omit the red material and all shapes at the crop's upper edge, all surrounding art and dark backing. Orthographic front scan, upright, no perspective; keep the small-icon readable silhouette. Center the icon about 440 pixels wide and 550 pixels high with at least 60 pixels of clear key on every side. The entire empty field and holes are flat opaque solid #FF00FF magenta. No tile, word, letter, number, border, outer glow, drop shadow, dust, or floor. Gentle upper-left light within the icon only.
+
+STATED T1 PASS: one padlock, no frame, lettering or other art.
+MEASURED T2 PASS in sampled key: exterior median RGB (251,3,250), max channel drift 31, no measured qualifying patch; shackle opening and keyhole visually bare key.
+STATED T3 PASS: silver U, clipped cracked face, four brass studs and centered keyhole.
+STATED T4 NOT READ: fixed icon; no run.
+STATED T5 PASS: upright, front view.
+MEASURED T6 PASS: 1007 px long, 164 px minimum outer margin.
+STATED No preceding failed call for this entry.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 1122,
+  "height": 1402,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "magenta",
+  "border_median": [
+    251.0,
+    3.0,
+    251.0
+  ],
+  "ground_median": [
+    251.0,
+    3.0,
+    250.0
+  ],
+  "spread": 31.0,
+  "patches": [],
+  "parts": [
+    [
+      164,
+      167,
+      782,
+      1007,
+      546588
+    ]
+  ],
+  "boxes": [
+    [
+      164,
+      167,
+      946,
+      1174
+    ]
+  ],
+  "expected": 1,
+  "gap": [],
+  "clearance": [
+    164
+  ],
+  "longs": [
+    1007
+  ],
+  "heights": [
+    1007
+  ]
+}

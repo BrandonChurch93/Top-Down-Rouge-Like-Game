@@ -1,0 +1,7 @@
+Images 1 and 2 show the same thing: image 1 is a cut from a painted fantasy game screen, and image 2 is the same cut enlarged six times. It shows a row of rank pips: three filled gold diamond gems and, at the right, one empty dark gem. The word above them and the soft yellow glow around the gold ones are not part of the pips. Paint a clean game interface kit sheet of two pips on one flat solid pure magenta background (#FF00FF).
+
+The sheet holds two gems side by side in one row, the same size, about 450 pixels tall each, with a wide plain magenta gap of about 300 pixels between them, centred in the picture:
+1. LEFT, the FILLED pip: a diamond-shaped gem (a square turned on its corner, as wide as it is tall), faceted into four facets that meet at a point in the centre like a low pyramid, bright warm gold (about RGB 250, 200, 40 in the light, deeper orange-gold in the shade), lit from the upper left, with a crisp dark brown-black outline all round.
+2. RIGHT, the EMPTY pip: exactly the same shape, size and four facets, but dark charcoal-black glassy stone (grey on the lit facets, near black in the shade), with the same dark outline.
+
+Flat straight front view like a scan: no perspective, no tilt, no depth of field. The background is one flat pure magenta #FF00FF, exactly the same colour everywhere right out to all four edges of the picture, with nothing on it: no glow, no halo, no shadow, no gradient, no vignette, no sparkles. No letters, numbers or other symbols anywhere.

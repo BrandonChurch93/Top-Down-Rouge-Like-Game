@@ -1,0 +1,11 @@
+Images 1 and 2 show the same thing: image 1 is a small cut from a painted fantasy game screen, and image 2 is the same cut enlarged five times with Lanczos. It shows a small gold tag with the word NEW on it. The thing meant here is the gold tag itself, BLANK. Paint a clean game interface kit piece of that tag alone on one flat solid pure magenta background (#FF00FF).
+
+Picture: a wide picture with the tag centred, about 800 pixels wide and 300 pixels tall, with plain flat magenta of at least 200 pixels on every side.
+
+The tag, as in the cut: a flat horizontal gold plate with notched ends, each end with its two corners cut off at 45 degrees, both ends exactly alike. Round it, a raised gold bevel rim about 18 pixels wide with a thin dark outside line. Inside, a flat face of soft honey gold, the colour of the tag in the cut (about RGB 214, 157, 40: a warm muted gold, not orange, not lemon), smooth and even. One small round domed gold rivet near each end, centred in height, both the same size, about 30 pixels across.
+
+MATTE EVEN RIM: the rim has one smooth satin sheen that runs the same along its whole length. NO sparkles, NO star glints, NO bright hot spots on the rim; the top rim is exactly as bright at its left end, its middle and its right end, and so is the bottom rim. Soft even light from straight above.
+
+The face is BLANK: no word, no letters, no NEW, no engraving. Nothing leaves the tag: no line, no frame, no rail, no bar behind it or from its ends.
+
+Flat straight front view like a scan: no perspective, no tilt, no depth of field. The background is one flat pure magenta #FF00FF, the same colour everywhere right out to all four edges, with nothing on it: no glow, no shadow, no gradient, no vignette. Nothing else in the picture. No words, letters or numbers anywhere.

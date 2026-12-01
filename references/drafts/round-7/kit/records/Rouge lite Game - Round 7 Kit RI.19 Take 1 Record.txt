@@ -1,0 +1,35 @@
+RI.19 stepper arrow head, take 1. painter_ab, REDRAW-BRIEF-P3. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit RI.19 Take 1 Raw - 1254x1254.png
+  sha256 a1640397dcc1e64a317cffb8c451485f095962c8faecd3c1ab1c3b43bb31ee16, 1,265,194 B, 1254x1254. The generator wrote it as RI.19_t1_raw.png; it was renamed by mv only, and the sha256 is the same.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "1:1". Size asked: 1:1, the icon about 650 px on its long side. Returned (MEASURED): 1254x1254.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:04:53 MST 2026; after, Tue Dec 1 01:05:26 MST 2026. Calls on RI.19 so far: 1 (at most 4, plus 1 after the cutter's read).
+Key: magenta (pick 194).
+Handed in (MEASURED sha256; each crop and its Lanczos enlargement to 600 px on the long side show the same thing):
+  image 1: icon.stepper.webp (69x81) c8c13d5c8fdacb214479a471f198136ca9444dfbae9ea1552f72ced3e65acaf4
+  image 2: icon.stepper_600_lanczos.png (511x600) b8376461ed12ade7601fbb869164e34a2958a18f56833ab1ddd4f484758ad9d9
+
+Words sent, exactly (1,086 characters):
+-----
+Image 1 is a cut from a painted game screen: a gold stepper arrow head icon on a dark plate. Image 2 is image 1 enlarged; both show the same thing. The dark plate and its steel rim are not part of the icon: leave them out.
+
+Paint this icon again as a clean game interface icon, in exactly the painted look of image 1: the same shape, outline, colours and shading.
+
+Layout: a square 1:1 picture with the icon alone, centred, about 650 px on its long side. The icon is alone on the bare background: no box, no tile, no plate, no frame, no circle, no word. Leave at least 100 px of bare background to every edge of the picture.
+
+The icon: a polished gold solid triangle pointing left, with a faceted bevel (a lighter top face and a darker lower face), a slightly rounded tip, and a thin dark edge, as image 1.
+
+Background: one flat solid magenta colour #FF00FF everywhere outside the icon, with nothing on it: no shadow, no glow, no gradient, no texture, no floor, no sparkles, no dust.
+
+Flat front view, upright, no tilt, no perspective. No text, no letters, no numbers, no other symbols.
+-----
+
+Readings (read_icon.py; RI.19_t1_readings.json, MEASURED): 1 piece(s) found, 1 expected; 0 small islands (0 px); gaps between icons [] px; nearest edge 264 px.
+  piece 1 (arrow head): box x351-902 y269-990, 551x721 px, long side 721.
+T1 blank: pass. By eye at 200%, the icon is alone, with no box, plate, letter or number.
+T2 ground: pass (pick 184). Median (252, 3, 249); spread 6; p99.9 2; 0 joined patches of 25 px or more over 48 off (MEASURED).
+T3 parts: pass by eye. One gold triangle pointing left, with a light top facet and a darker lower facet, no plate, as the crop.
+T4: not read on an icon (pick 193).
+T5 upright: pass by eye; no tilt or perspective.
+T6 size: pass. Long side 721 px, against the 300 px floor (pick 193) (MEASURED).
+Bin: for the cutter's read.

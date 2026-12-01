@@ -1,0 +1,31 @@
+R3.6 section.strip.gold, take 3 (the one change of method: an edit of take 2). painter_ab, job PAB53. Record.
+
+Raw (MEASURED): Rouge lite Game - Round 7 Kit R3.6 Take 3 Raw - 1672x941.png
+  sha256 615e85cf4cea3a63cc373f1d79214e59bc26c109d8a2176cef3e8edd8053f8ad, 1,341,106 B, RGB, 1672x941.
+  The generator wrote it as R3.6_t3_raw.png. It was renamed by mv only; the sha256 is the same before and after.
+Generator (STATED): generate_image, the tool's default model (UNKNOWN which), background "opaque", aspect_ratio "16:9", as an edit of one handed-in picture. Size asked: 16:9, the same as image 1. Returned (MEASURED): 1672x941.
+Calls: 1. Failed calls: 0. Clock (TZ=America/Boise date): before, Tue Dec 1 01:30:13 MST 2026; after, Tue Dec 1 01:30:38 MST 2026. Calls on R3.6 so far: 3 (limit 4).
+Handed in (MEASURED sha256):
+  image 1: Rouge lite Game - Round 7 Kit R3.6 Take 2 Raw - 1672x941.png (1672x941) 022014a6439e481cc7015041fe2061a8ee396845c686f28744ca3d6de43daa86
+Why: the cutter's T4 run read the bottom rim at 3.199 on t1 and 3.026 on t2, so the same test failed twice. The method changed once, to an edit of t2 asking only for an even bottom rim. This is the one call after the cutter's read (pick 186). Calls on R3.6: 3.
+Share of px changed by more than 24 against t2: 2.46% (MEASURED).
+Key magenta.
+
+Words sent, exactly (838 characters):
+-----
+Image 1 is a picture of one blank gold game interface section strip with a gold rim and a gold rivet at each end, on a flat magenta #FF00FF background. Edit image 1 and change only this one thing:
+
+Make the bottom gold rim smooth and even from end to end: one even line of light of the same brightness and the same colour along the whole bottom rim, matching the top rim, with no brighter or darker patches, flecks, ripples or warm and cool changes anywhere along it.
+
+Keep everything else exactly as it is in image 1: the size and place of the strip, its cut corners, the top rim, the face, the two rivets, the light from the upper left, and the flat magenta #FF00FF background with nothing on it (no shadow, no glow). Flat front view, straight level edges, no tilt, no perspective. No text, no letters, no numbers, no symbols, no icons.
+-----
+
+Readings (read_take.py; R3.6_t3_readings.json). 1 piece(s) found, 0 small islands (0 px); nearest edge 63 px (MEASURED).
+  piece 1 (one state): box x63-1608 y372-567, 1545x195 px; run face mean RGB [243.0, 154.7, 3.4].
+T1 blank: pass. By eye there are no letters, numbers or symbols.
+T2 ground: pass (pick 184). Median (251,7,249); spread 29; 0 patches (MEASURED).
+T3 shape: pass by eye, the same as t2. End share by the centre-row profile: 1.728/2.179 against 1.0 (MEASURED); it follows the hammered face, as in t2, for the cutter.
+T4 plain run (MEASURED, my run, dE between thirds): face 0.543, top rim 1.325, bottom rim 1.535. The cutter's run is the judge.
+T5 straight: top and bottom tilt 0.0 degrees; the left edge reads -0.201 degrees (MEASURED), which t2 did not. By eye it is level. For the cutter: a possible T5 fault.
+T6 size: pass. 195 px high against 108: 1.806 times; the nearest edge is 63 px (MEASURED).
+Bin: R3.6 is closed for calls. Show the better of t2 and t3 by the cutter's bottom-rim read.

@@ -1,0 +1,88 @@
+STATED RI.9g take 1; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:10:50 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:11:13 MST 2026
+STATED generate_image; default model (no override), opaque, 16:9 aspect requested, green key requested. UNKNOWN provider model name, requested pixel dimensions.
+MEASURED Returned 2035x773, 1609470 bytes.
+STATED Input pairs were original crop then the same crop enlarged, Lanczos to 600 px on its long side; they show the same thing.
+MEASURED Files (SHA-256):
+326d7fbb67d18bca60cc572101d2e409f0465e8121e75f2b55bcf9e0728f1353  Rouge lite Game - Round 7 Kit RI.9g Take 1 Raw - 2035x773.png
+114451b6dfc2b629cbd15936aefa81c4612c94ed47f107c6776b847ca9773900  icon_read.py
+6449f17a48fb702aeb5895e4eff06a3fdac768a4795b91b50291d11cbbe78b01  icon.single.webp
+b0bded266fcd9af77eb75d8af5e0ac1abf299ee10634218b58e665195f6a787a  icon.single-L600.png
+STATED Exact words sent:
+Image 1 is a cut from a painted fantasy game screen; image 2 is the exact same crop enlarged. In one landscape row paint only TWO separate single-purchase icons from it: left the first, the rich red heart edged in gold with one gold feather wing on each side; right the third, the gold edged dark burgundy leather chest with domed lid, short latch and the single attached gold arrow sweeping upward to the right as pictured. Omit the card icon and any plate, text, numbers, flourish, or neighboring UI. The heart must stay a heart shape, not a vessel or vial. Match crop colors, front view and native orientations. Both icons the same height about 330–360 pixels, at least 120 pixels bare between their full silhouettes and 60 pixels to the canvas edge. Every exterior pixel flat opaque #00FF00 green without glow, floor or cast shadow.
+
+STATED T1 PASS: the requested two icons only on green under pick 195, no vial, card, text or plate. MEASURED bare gap 342 px and 143 px minimum outer margin.
+MEASURED T2 PASS in sampled key: exterior median RGB (4,248,5), max channel drift 16, no measured qualifying patch.
+STATED T3 PASS: red heart with two gold feather wings, then burgundy domed chest with latch and one upward gold arrow. UNKNOWN exact crop outline at left end of chest arrow where bottom edge clips it.
+STATED T4 NOT READ: fixed icons; no run.
+STATED T5 PASS: frontal heart; chest uses the original shallow side view intrinsic to that icon.
+MEASURED T6 PASS: icon long sides 668/594 px; heights 469/462 px. STATED height inequality is logged and not a test under pick 198.
+STATED No preceding failed call.
+
+MEASURED Machine output (half-open foreground boxes; automated exterior estimate; manual exclusions/findings above):
+{
+  "width": 2035,
+  "height": 773,
+  "format": "PNG",
+  "mode": "RGB",
+  "key": "green",
+  "border_median": [
+    3.0,
+    248.0,
+    4.0
+  ],
+  "ground_median": [
+    4.0,
+    248.0,
+    5.0
+  ],
+  "spread": 16.0,
+  "patches": [],
+  "parts": [
+    [
+      195,
+      144,
+      668,
+      469,
+      169601
+    ],
+    [
+      1205,
+      143,
+      594,
+      462,
+      212208
+    ]
+  ],
+  "boxes": [
+    [
+      195,
+      144,
+      863,
+      613
+    ],
+    [
+      1205,
+      143,
+      1799,
+      605
+    ]
+  ],
+  "expected": 2,
+  "gap": [
+    342
+  ],
+  "clearance": [
+    144,
+    143
+  ],
+  "longs": [
+    668,
+    594
+  ],
+  "heights": [
+    469,
+    462
+  ]
+}

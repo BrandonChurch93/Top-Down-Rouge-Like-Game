@@ -1,0 +1,171 @@
+STATED R3.24 take 2; maker read, not approval.
+MEASURED Before call (America/Boise): Tue Dec 1 01:26:25 MST 2026
+MEASURED After call (America/Boise): Tue Dec 1 01:26:53 MST 2026
+STATED generate_image, default model not overridden, opaque, requested aspect 16:9, requested piece/canvas: about 1500x130 px, on a 1672 px-wide canvas, per pick 203. UNKNOWN provider model name.
+MEASURED Returned 1602x981, 1193968 bytes.
+STATED Attached original crop first (a cut from a painted game screen); any Lanczos input is the same crop enlarged, not a second style.
+MEASURED Files (SHA-256):
+f9ea9e44ab257be67a13f4a05ac624a118305e9896396e81fbb980bcc7d35c18  Rouge lite Game - Round 7 Kit R3.24 Take 2 Raw - 1602x981.png
+fd7bbe92bed6dc1d2a3e2be67e75af1ca8183aa462844794cfba074d4298a1c7  track_read.py
+b45cec96df7cf48960dc5b8f529a48395b8aa5f7eab5d4d8e881aab6b396c198  bar.escape.track.webp
+08a0bce1aba265e6e2a65c33a608f8aef38d1d7ecbc3ef9cd85b8c8c74a35147  bar.escape.track-L600.png
+STATED Exact words sent:
+One isolated EMPTY lower escape timer track, front-on level scan. Image 1 is the painted game screen cut and image 2 is the same cut enlarged, not a second style. Extract exclusively the lower bar with golden bronze rails, near black-brown empty groove, and whole right pointed cap with its very small muted gold stud; match it on the left as a complete mirror. The red bar, gate, tile and all fill and imagery are absent. LONG thin piece about 1500 by 130 pixels in a 1672 pixel wide picture, whole caps with generous bare borders. Matrix-flat horizontal tone: the upper rail should look like continuous subdued satin bronze whose cross-section has a narrow unbroken pale ochre edge of a single tone. The lower rail should have the same continuous satin treatment at its own fixed cross-sectional tone. No shiny specs, glints, bright blotches, white streaks, polished variations, hammered texture or repeated highlight spots anywhere on the rails. Make each individual horizontal tone band the same shade all the way along, and the empty near-black groove quiet and even. Only modest highlights contained in the two small end studs. Bare opaque #FF00FF magenta on the whole exterior with at least 60 pixels of blank border. No floor, cast shadow, reflection on the key, tilt or perspective.
+
+STATED T1 PASS: one empty lower escape track, no red bar, yellow fill, gate, tile, letters or other art.
+MEASURED T2 PASS in sampled key: exterior median RGB (252,4,250), max drift 33, no qualifying connected patch.
+STATED T3 PASS: continuous gold rims, full pointed caps with stud at the apex, one stud per end, left mirrors visible crop right; no gate or art. MEASURED nominal cap boxes 95 px each (1.0 of measured height); central x=[157,1445).
+MEASURED T4 PASS: CIE76 maxima between thirds: top rail 0.33828789612401355, groove 0.14542530101015677, bottom rail 0.4281319462317021. STATED no visible local blotches at 200%; MEASURED local diagnostic maxima 1.9227561824775257 top and 1.9145926514026155 bottom.
+MEASURED T5 PASS: bottom constant y=536, top y=442 to 443, fitted top angle -0.0021321020244193453 degrees; STATED no visually discernible tilt or perspective.
+MEASURED T6 PASS: piece 1478x95, min edge 62, exceeds 66 px min height and 40 px key. MEASURED run 1288 px at nominal cap cuts.
+STATED t1 had visible local bright rail blotches despite passing the broad thirds test; t2 changes words to satin bands with no localized highlights. t2 preferred, not approval.
+
+MEASURED Machine output; coordinates are native and half-open except extrema (inclusive).
+{
+  "width": 1602,
+  "height": 981,
+  "box": [
+    62,
+    442,
+    1540,
+    537
+  ],
+  "part_width": 1478,
+  "part_height": 95,
+  "margin": 62,
+  "ground_median": [
+    252.0,
+    4.0,
+    250.0
+  ],
+  "spread": 33.0,
+  "patches": [],
+  "run": [
+    157,
+    1445
+  ],
+  "run_over_height": 13.557894736842105,
+  "tilt_top_deg": -0.0021321020244193453,
+  "tilt_bottom_deg": 1.6621299878197168E-14,
+  "rail_top_extrema": [
+    442,
+    443
+  ],
+  "rail_bottom_extrema": [
+    536,
+    536
+  ],
+  "bands": {
+    "top_rail": {
+      "y": [
+        444,
+        461
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          43.9242394238909,
+          4.813702718822962,
+          35.79885114818263
+        ],
+        [
+          43.79541859425773,
+          4.658811220774697,
+          35.586085172000885
+        ],
+        [
+          43.87970589729298,
+          4.587230982488176,
+          35.55153350159373
+        ]
+      ],
+      "max_CIE76": 0.33828789612401355
+    },
+    "groove": {
+      "y": [
+        461,
+        519
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          9.217655897381853,
+          -0.691868742770724,
+          9.003441037141155
+        ],
+        [
+          9.125204199975604,
+          -0.755904665278424,
+          8.941667732242982
+        ],
+        [
+          9.232108350162736,
+          -0.7113077228717973,
+          9.029594597162879
+        ]
+      ],
+      "max_CIE76": 0.14542530101015677
+    },
+    "bottom_rail": {
+      "y": [
+        519,
+        535
+      ],
+      "empty_pixels": 0,
+      "lab": [
+        [
+          46.65323220605226,
+          4.162129721176184,
+          38.93984976562503
+        ],
+        [
+          46.917451269602566,
+          4.136019408301971,
+          39.27571209069641
+        ],
+        [
+          46.75381545466585,
+          4.323510646840199,
+          39.28368414730147
+        ]
+      ],
+      "max_CIE76": 0.4281319462317021
+    }
+  },
+  "local_diagnostic": {
+    "top_highlight": {
+      "y": [
+        446,
+        454
+      ],
+      "x_windows": [
+        [
+          850,
+          874
+        ],
+        [
+          898,
+          922
+        ]
+      ],
+      "diagnostic_max_CIE76": 1.9227561824775257
+    },
+    "bottom_highlight": {
+      "y": [
+        522,
+        531
+      ],
+      "x_windows": [
+        [
+          730,
+          754
+        ],
+        [
+          1126,
+          1150
+        ]
+      ],
+      "diagnostic_max_CIE76": 1.9145926514026155
+    }
+  }
+}

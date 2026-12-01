@@ -1,0 +1,28 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R3.20 take 2.
+STATED method: One changed-words redraw for more framing margin and narrow double band; image 2 is the same image 1 enlarged by Lanczos to 600 px.
+STATED exact prompt:
+Image 1 is a cut from a painted game screen; image 2 is the identical crop enlarged by Lanczos. Extract only its small-scale gold metal frame, complete and clearly centered in a SQUARE panel. Make the entire frame, from outer left leaf-bracket point to outer right point, occupy only the middle 74 percent of image width (about 900 px wide), leaving roughly 150 px of absolutely bare magenta at BOTH sides. Whole outline ≥800 px wide at native size. Thin antique gold DOUBLE hoop; two very fine close-set gold lines with a narrow shadow channel between them, both rails together only about 3% of ring height. One slender faceted diamond stud on the hoop at each exact cardinal point: four total, matching the crop. From the side studs mirror the exact crop's modest upper and lower gold leaf clusters and single pointed flared bracket at each flank; don't add more leaves or thicken them. The entire center opening and all space outside is the same solid opaque #FF00FF. No interior plate; remove the orange fire image, title, lettering, floor, cast shadow, glow, rays, sparkles and other UI. Straight front-on upright medallion, soft upper-left metal light.
+MEASURED pass-in 1: ring.medallion.webp, 358x310; SHA-256 a342511fe185d75b2bb8dc39d241f0fd4109c42ead2e4b5a5404574e82396740.
+MEASURED pass-in 2: ring.medallion_lanczos.png, 600x520; SHA-256 5d2e20a575eceb08c71f9439fcd951bc9a5481b26000794c8b6f34e4ebdb0aec.
+STATED generate_image default, opaque, schema aspect 1:1; ask: about 900 px wide, ≥800, 150 px side key. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 01:04:03 MST to 01:04:43 MST. Zero failed calls.
+MEASURED native PNG/RGB, 1254x1254; 1505201 B; SHA-256 01e1f7ec3187f56db00e6954c603a8cbe8858f6f68f6339f2cbd46f4d4c2f5a3.
+T1 STATED PASS only the requested metal, studs and sprigs; no fire, writing, icon or disc at native 200%.
+T2 MEASURED PASS zero qualifying patches, RGB median [251,3,250], spread [13,33,12]; aperture center [251,3,250], enclosed void 568627 px.
+T3 STATED PASS one hollow double ring, four cardinal diamond studs, two flared brackets and upper/lower sprigs on both flanks. MEASURED radial band probes 27.51–31.76 px, 2.76–3.19% H vs about 2.8% cue. STATED lower hooked terminals fuller than source.
+T4 STATED Not judged (fixed part, pick 193).
+T5 STATED PASS upright front scan; MEASURED cardinal vertical tilt proxy −.033°.
+T6 MEASURED PASS 1094x997, 2.481× width/2.659× height; bbox [79,104,1173,1101); margins ≥79 px.
+STATED disposition: Prefer t2; no further maker call.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 1254x1254
+MEASURED foreground candidate 1 145301 px, bbox [79, 104, 1173, 1101], size (1094, 997), margins 79,104,81,153
+MEASURED key >6 px: 1383952 px; median [251.0, 3.0, 250.0], spread [13.0, 33.0, 12.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED largest enclosed void 568627 px bbox [194, 184, 1050, 1031], sample centre [622, 607] RGB [251, 3, 250]
+MEASURED double band radial thickness proxies at 70/110/250/290 degrees: [27.51, 28.51, 30.51, 31.76] px
+MEASURED fixed piece 1094x997; no T4 repeat rail
+MEASURED horizontal flipped silhouette IoU 0.8557
+MEASURED vertical flipped silhouette IoU 0.7598
+MEASURED extreme top/bottom x centroids 626.69/626.14; vertical tilt proxy -0.0326 deg

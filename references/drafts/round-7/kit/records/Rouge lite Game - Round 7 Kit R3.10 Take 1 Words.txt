@@ -1,0 +1,7 @@
+Images 1 and 2 show the same thing: image 1 is a cut from a painted fantasy game map screen, and image 2 is the same cut enlarged four times. It shows a level node: a round red wax seal with a number on it and a bright golden ray glow behind it, on a grassy map. The thing meant here is the wax seal itself. Paint a clean game interface kit piece of that one seal alone, BLANK, on one flat solid pure green background (#00FF00).
+
+Picture: a square picture with the seal centred in it, about 800 pixels across, with a plain flat green border of at least 120 pixels on all sides.
+
+The seal, as in the cut: glossy deep red sealing wax (about RGB 150, 30, 20, with soft wax highlights and darker shade). Its outer edge is scalloped into about twelve soft rounded lobes, evenly round the seal, as wax spreads when pressed. A thick raised rim follows that edge; inside it, a slightly sunken round field with a raised inner ring around it. The field is smooth, plain and EMPTY: leave out the number and any other mark; nothing is pressed into it. Light from the upper left.
+
+Flat straight front view like a scan, seen from directly above: no perspective, no tilt, no depth of field. Leave out the golden glow and its rays, the map, the path dashes and anything else behind the seal. The background is one flat pure green #00FF00, exactly the same colour everywhere right out to all four edges of the picture, with nothing on it: no glow, no halo, no shadow, no gradient, no vignette, no sparkles. No words, letters, numbers, ticks, symbols or icons anywhere.

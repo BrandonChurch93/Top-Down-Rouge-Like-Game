@@ -1,0 +1,46 @@
+STATED Project Planner lead proposal with root working picks, not Brandon approval; R2.4c take 1.
+STATED method: Direct redraw from exact crop and original own R2.4 Take 3 Raw for the left plate look only.
+STATED exact prompt:
+Image 1 is a cut from a painted game screen; image 2 is the painter's original plate material look. Paint ONE NEW standalone long blank `button.second2` plate, matching only the iron face and antique gold iron bevel of the LEFT plate in image 2. Completely omit the ball shown beside it. No rivet on the plate, no rivet anywhere next to it, and no studs or holes. Target an exact-looking 1920 by 365 px plate (over 5.2 times as long as tall) centered alone in a 3:1 canvas, with at least 100 px of solid magenta visible at each end. Four equal, straight 45-degree corner cuts, each about 69–70 px in both directions, ends whole. All-in bevel rim, from outer black lip to dark face, about 27–28 px wide uniformly on every side. Soft upper-left metal light across each beveled cross section only, so along each long rail every separate stripe is the same width and color from corner to corner. In particular do not let either rail or the dark iron face get darker or lighter near the RIGHT end; continue the exact same pigments all the way to that end. No tone steps, spots, nubs, notches, streaks, rust patches, cracks or wear marks. The face is a single smooth mid-dark graphite tone, not a gradient, worn leather or stone texture. Orthographic frontal scan, ruler-straight level rails and upright ends. Remove all letters, numbers, horizontal divider line, icon and symbols from the crop. Solid opaque pure #FF00FF ground, no glow, cast shadow or floor.
+MEASURED pass-in 1: button.second2.webp, 724x166; SHA-256 75813102332dfc05f28981a4003342cb1cb6cbd739794f8eacc9e7ea34559355.
+MEASURED pass-in 2: R2.4-t3.png, 1672x941; SHA-256 ffba6ed0a1f0abfdb7c301d211a109d9c0ddbf44e2dac4e29998decc3f323094.
+STATED generate_image default, opaque, schema aspect 16:9; ask: 3:1 canvas, approx 1920 × 365. UNKNOWN underlying model identity.
+MEASURED clock Dec 1: 03:09:33 MST to 03:10:00 MST. Zero failed calls.
+MEASURED native PNG/RGB, 2172x724; 1407469 B; SHA-256 ecd659f3dbae12650a22be1e1cdbd42c1b8811d0bc0912c486a51bd5e0d44e3b.
+T1 STATED pass at 200%: no text, icon, mark, or divider. T4 face has visible nonsymbol texture.
+T2 MEASURED no qualifying patches; median RGB 248/6/249; spread 13/32/14 >6 px from art.
+T3 STATED zero mounted or detached rivets. MEASURED outer corner horizontal/vertical reach 76–79 px versus about 70 px asked; full rim proxy T/B/L/R 28/30/28/27 native (17.41/18.66/17.41/16.79 paint px) versus 16–17 paint px.
+T4 MEASURED LONG 1998/357=5.5966H ≥5H; nominal span 1862 px and measured T/B rail span 1842 px. Apparent full rail thirds T/B/L/R 1.619/.838/3.278/3.130 dE; L/R over 3.0 maker gate. Face thirds 1.357, extended far-right local jump 1.002 dE. STATED face patterned at 200%; no abrupt old-location step seen. UNKNOWN phone join.
+T5 MEASURED T/B/L/R tilt 0/0/0/-.07741°, edge span 1/1/1/2 px, all midpoint spans 0 px. STATED no visible warp.
+T6 MEASURED art 1998×357 (1.608× paint-use height); min key 87 px.
+STATED disposition: Keep, one changed-words redraw for side rails over 3.0 and smooth face, retaining LONG and blank zero-rivet geometry.
+UNKNOWN cutter acceptance/scene approval.
+MEASURED file PNG/RGB 2172x724
+MEASURED foreground candidate 1 700367 px, bbox [87, 182, 2085, 539], size (1998, 357), margins 87,182,87,185
+MEASURED key >6 px: 845066 px; median [248.0, 6.0, 249.0], spread [13.0, 32.0, 14.0]; exact #FF00FF 0
+MEASURED T2 distance >2: qualifying patches 0, largest 0 px bbox None
+MEASURED T2 distance >6: qualifying patches 0, largest 0 px bbox None
+MEASURED piece 1998x357
+MEASURED horizontal flipped silhouette IoU 0.9994
+MEASURED vertical flipped silhouette IoU 0.9995
+MEASURED LONG overall 1998/357 = 5.5966 heights; gate 5.0; cap 68px, plain span 1862px = 5.2157 heights; height scaling 1.6081×
+MEASURED T: cut reaches (78, 78), local thirds [78, 692, 1306, 1920], CIE76 max 1.6718, tilt +0.00000, edge span 1 px, middle span 0 px
+MEASURED T adjacent averaged 36px windows: max 4.0287 dE across split at local run x/y +128; last quarter max 2.4356 dE
+MEASURED T lip+metal R-B≥12 central probe: 28 native px; 17.41 paint px
+MEASURED T apparent full metal band [2,28) CIE76 max 1.6188; adjacent averaged 36px windows: max 3.9094 dE across split at local run x/y +129; last quarter max 2.4849 dE
+MEASURED B: cut reaches (78, 78), local thirds [78, 692, 1306, 1920], CIE76 max 0.8298, tilt +0.00000, edge span 1 px, middle span 0 px
+MEASURED B adjacent averaged 36px windows: max 3.6299 dE across split at local run x/y +36; last quarter max 1.9430 dE
+MEASURED B lip+metal R-B≥12 central probe: 30 native px; 18.66 paint px
+MEASURED B apparent full metal band [2,30) CIE76 max 0.8380; adjacent averaged 36px windows: max 4.1315 dE across split at local run x/y +36; last quarter max 1.3387 dE
+MEASURED L: cut reaches (79, 77), local thirds [79, 146, 213, 280], CIE76 max 3.4974, tilt -0.00000, edge span 1 px, middle span 0 px
+MEASURED L adjacent averaged 36px windows: max 5.7719 dE across split at local run x/y +36; last quarter max 2.3716 dE
+MEASURED L lip+metal R-B≥12 central probe: 28 native px; 17.41 paint px
+MEASURED L apparent full metal band [2,28) CIE76 max 3.2775; adjacent averaged 36px windows: max 5.1829 dE across split at local run x/y +36; last quarter max 1.8117 dE
+MEASURED R: cut reaches (79, 76), local thirds [79, 146, 214, 281], CIE76 max 3.1304, tilt -0.07741, edge span 2 px, middle span 0 px
+MEASURED R adjacent averaged 36px windows: max 4.2226 dE across split at local run x/y +42; last quarter max 4.0876 dE
+MEASURED R lip+metal R-B≥12 central probe: 27 native px; 16.79 paint px
+MEASURED R apparent full metal band [2,27) CIE76 max 3.1304; adjacent averaged 36px windows: max 4.2226 dE across split at local run x/y +42; last quarter max 4.0876 dE
+MEASURED face x thirds max 1.3567 dE
+MEASURED center-height face adjacent averaged 36px windows: max 0.4688 dE across split at local run x/y +1517; last quarter max 0.4688 dE
+MEASURED face extended to 41px from both ends: adjacent averaged 36px windows: max 1.0016 dE across split at local run x/y +1880; last quarter max 1.0016 dE
+MEASURED face first/last 36px windows in extended span: 1.7799 dE

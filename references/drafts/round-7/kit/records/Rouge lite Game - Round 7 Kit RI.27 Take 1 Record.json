@@ -1,0 +1,84 @@
+{
+  "file": "r7/LDB_REDRAW_2/takes/RI.27_t1_raw.png",
+  "sha256": "710146b3efd03b67ac2dc8b3f88105a193fbb0553e1511a62827031d80e242f6",
+  "image_size": [
+    1672,
+    941
+  ],
+  "key": "magenta",
+  "ground_gt6px": {
+    "median_rgb": [
+      252.0,
+      4.0,
+      251.0
+    ],
+    "max_channel_diff": 31.0,
+    "p999_channel_diff": 9.0,
+    "per_channel_max_diff": [
+      15.0,
+      31.0,
+      14.0
+    ],
+    "px_gt12_from_median": 5,
+    "far_inner_max_diff": 8.0,
+    "note1_patches_ge25_gt48": 0,
+    "note1_patch_list": [],
+    "small_debris_px": 0
+  },
+  "num_pieces": 2,
+  "pieces": [
+    {
+      "bbox": [
+        184,
+        204,
+        703,
+        735
+      ],
+      "width": 520,
+      "height": 532,
+      "long_side": 532,
+      "short_side": 520,
+      "aspect": 0.9774,
+      "area_px": 215663,
+      "margins_px": {
+        "left": 184,
+        "top": 204,
+        "right": 968,
+        "bottom": 205
+      },
+      "min_margin_px": 184
+    },
+    {
+      "bbox": [
+        959,
+        204,
+        1480,
+        736
+      ],
+      "width": 522,
+      "height": 533,
+      "long_side": 533,
+      "short_side": 522,
+      "aspect": 0.9794,
+      "area_px": 216694,
+      "margins_px": {
+        "left": 959,
+        "top": 204,
+        "right": 191,
+        "bottom": 204
+      },
+      "min_margin_px": 191
+    }
+  ],
+  "gaps": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "horiz_gap_px": 255,
+      "vert_gap_px": -532,
+      "clear_gap_px": 255
+    }
+  ]
+}
